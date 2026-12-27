@@ -42,6 +42,11 @@ def main() -> None:
     doc_dir = options.doc_dir.resolve()
     if not (doc_dir / "index.html").is_file():
         raise SystemExit(f"{doc_dir} 里没有 index.html，不像 rustdoc 生成的 doc 目录")
+    with (doc_dir / "index.html").open("rb") as stream:
+        head = stream.read(400)
+    if b'<html lang="en">' in head:
+        # rustdoc 把页面语言写死成 en；中文站点应该是 zh-CN，先改再发
+        raise SystemExit("文档的页面语言还是 en：先运行 python tools/set_html_lang.py --doc-dir <同一个目录>，再来发布")
     repository = options.repo.resolve()
     git_dir = Path(git("rev-parse", "--git-dir", cwd=repository))
     if not git_dir.is_absolute():

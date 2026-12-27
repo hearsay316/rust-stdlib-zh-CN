@@ -7,7 +7,7 @@ Rust 1.101.0 标准库（`core`、`alloc`、`std`）文档的简体中文翻译�
 - **中文文档（GitHub Pages）：<https://hearsay316.github.io/rust-stdlib-zh-CN/>**
 - 官方英文文档：<https://doc.rust-lang.org/std/>
 
-中文文档和官方文档的目录结构一样，`std/struct.String.html`、`core/primitive.u32.html` 这样的路径可以直接把域名换掉对照着看。
+中文文档和官方文档的目录结构一样，`alloc/string/struct.String.html`、`core/primitive.u32.html` 这样的路径可以直接把域名换掉对照着看。页面上的搜索框可以用，输入条目名（例如 `Vec::push`）会列出 `core`、`alloc`、`std` 里的结果，结果里的描述是中文。rustdoc 自带的界面文字（Settings、Help、Summary、搜索页的 “In Names” 等）还是英文——这份 rustdoc 没有界面本地化的机制，只有文档正文是翻译的。
 
 ### 翻译原则
 
@@ -29,7 +29,7 @@ Rust 1.101.0 标准库（`core`、`alloc`、`std`）文档的简体中文翻译�
 ## 仓库内容
 
 - `src/rustdoc_zh/`：工具源码（`extract`、`pack`、`translate`、`status`、`commit`、`validate`、`apply` 等子命令）。
-- `tools/`：免安装启动器 `rustdoc_zh.py`、发布脚本 `publish_pages.py`。
+- `tools/`：免安装启动器 `rustdoc_zh.py`、改页面语言的 `set_html_lang.py`、发布脚本 `publish_pages.py`。
 - `translations/1.101.0/`
   - `catalog.jsonl`：逐行翻译清单，带源文件、行号和稳定编号。
   - `batches/`：给模型翻译用的批次（原文）。
@@ -44,7 +44,7 @@ Rust 1.101.0 标准库（`core`、`alloc`、`std`）文档的简体中文翻译�
 
 译文只是源码的覆盖层，要用 rustdoc 重新构建才能得到 HTML：
 
-1. 复制一份 Rust 源码（至少要 `library/` 目录和根目录的 `Cargo.toml`、`Cargo.lock`），把 `translations/1.101.0/overlay/library/` 里的文件按相同路径覆盖进去。
+1. 复制一份 Rust 源码（至少要 `library/` 目录和根目录的 `Cargo.toml`、`Cargo.lock`），把 `translations/1.101.0/overlay/library/` 里的文件按相同路径覆盖进去。再把 `library/core`、`library/alloc`、`library/std` 三个目录里 `Cargo.toml` 的 `version = "0.0.0"` 改成 `version = "1.101.0"`：源码树里写的是占位符，官方发布时由构建工具填入真实版本号，不改的话每个页面侧栏都显示 `0.0.0`。
 2. 安装和这份源码匹配的 nightly 工具链：`rustup toolchain install nightly-2026-12-26`。
 3. 在 `library` 目录里**按 core → alloc → std 的顺序**构建，一个跑完再跑下一个：
 
@@ -57,6 +57,14 @@ cargo +nightly-2026-12-26 doc --no-deps -p std --features std/backtrace,std/pani
 ```
 
 生成的 HTML 在 `target/doc/` 里，打开其中的 `index.html` 即可。整份文档约 740 MB、6 万多个文件；三个 crate 各自重新生成一遍合计大约 1 分钟。更新译文之后先 `touch` 一下对应 crate 的 `src/lib.rs`，确保 cargo 重新运行 rustdoc。
+
+4. 把页面语言改成中文：
+
+```bash
+python tools/set_html_lang.py --doc-dir <target/doc 的路径>
+```
+
+rustdoc 把每页的语言都写死成英文（`<html lang="en">`）。标成英文的话，浏览器挑中文字体、读屏软件朗读都会按英文的规则来。这个脚本只改 `<html>` 这一个标签；每次重新构建之后都要再运行一遍，然后再发布。
 
 > **不要把这三个命令同时跑。** 三个 rustdoc 进程会抢同一个 `target/doc` 目录（尤其是 `core/`），互相覆盖的结果是：alloc、std 的页面里指向 core 的链接整批丢失，页面上文字还在，但点不动。
 
