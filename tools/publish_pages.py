@@ -15,6 +15,7 @@ import argparse
 import os
 import subprocess
 import tempfile
+from collections import Counter
 from datetime import date
 from pathlib import Path
 
@@ -75,8 +76,12 @@ def main() -> None:
         Path(index).unlink(missing_ok=True)
 
     if parent:
-        changes = git("diff", "--shortstat", parent, commit, env=env)
-        print(f"分支 {options.branch} 已提交 {commit[:10]}：共 {files} 个文件，相比上一版{changes}")
+        # 只比对对象编号，不逐个比对文件内容：六万多个 HTML 逐个 diff 要好几分钟
+        changes = Counter(line[0] for line in git("diff-tree", "-r", "--name-status", parent, commit, env=env).splitlines())
+        print(
+            f"分支 {options.branch} 已提交 {commit[:10]}：共 {files} 个文件，"
+            f"相比上一版新增 {changes['A']} 个、内容变化 {changes['M']} 个、删除 {changes['D']} 个"
+        )
     else:
         print(f"分支 {options.branch} 已提交 {commit[:10]}：首次发布，共 {files} 个文件")
     if not options.push:

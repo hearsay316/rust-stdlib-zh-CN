@@ -76,7 +76,7 @@ rustdoc 把每页的语言都写死成英文（`<html lang="en">`）。标成英
 python tools\publish_pages.py --doc-dir <第 3 步里 target\doc 的路径> --version 1.101.0 --push
 ```
 
-不加 `--push` 只在本地提交，可以先用 `git show gh-pages --stat` 看一眼再推。第一次发布前要在仓库的 **Settings → Pages** 里把 Source 设为 **Deploy from a branch**，分支选 `gh-pages`、目录选 `/(root)`。脚本会自动加上空的 `.nojekyll`，GitHub Pages 就不会用 Jekyll 处理这些文件。推送之后要等几分钟到十几分钟才会在线上生效。
+不加 `--push` 只在本地提交。脚本会打印相比上一版新增、变化、删除了多少个文件；想看具体是哪些文件，用 `git diff-tree -r --name-status gh-pages~1 gh-pages`（不要用 `git show --stat`，六万多个文件要算很久）。第一次发布前要在仓库的 **Settings → Pages** 里把 Source 设为 **Deploy from a branch**，分支选 `gh-pages`、目录选 `/(root)`。脚本会自动加上空的 `.nojekyll`，GitHub Pages 就不会用 Jekyll 处理这些文件。推送之后要等几分钟到十几分钟才会在线上生效。
 
 ## 工具用法
 
