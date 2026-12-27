@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="一个用于在单个线程内部进行同步的原子栅栏。"><title>compiler_fence in std::sync::atomic - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../static.files/favicon-044be391.svg"></head><body class="rustdoc fn"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">compiler_fence</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../../std/index.html"><img class="rust-logo" src="../../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">compiler_<wbr>fence</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#可能引发-panic-的情况" title="可能引发 panic 的情况">可能引发 panic 的情况</a></li><li><a href="#示例" title="示例">示例</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="index.html">In std::<wbr>sync::<wbr>atomic</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../index.html">std</a>::<wbr><a href="../index.html">sync</a>::<wbr><a href="index.html">atomic</a></div><h1>Function <span class="fn">compiler_<wbr>fence</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><span class="since" title="Stable since Rust version 1.21.0, const unstable">1.21.0 (const: <a href="https://github.com/rust-lang/rust/issues/160078" title="Tracking issue for const_atomic">unstable</a>)</span> · <a class="src" href="../../../src/core/sync/atomic.rs.html#4911">Source</a> </span></div><pre class="rust item-decl"><code>pub fn compiler_fence(order: <a class="enum" href="enum.Ordering.html" title="enum std::sync::atomic::Ordering">Ordering</a>)</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>一个用于在单个线程内部进行同步的原子栅栏。</p>
+<p>和 <a href="fn.fence.html" title="fn std::sync::atomic::fence"><code>fence</code></a> 一样，这个函数会和其他原子操作以及
+栅栏建立同步。不过，和 <a href="fn.fence.html" title="fn std::sync::atomic::fence"><code>fence</code></a> 不同的是，<code>compiler_fence</code> 只和
+<em>同一个线程内</em>的操作建立同步。这乍一听可能没什么用，因为一个线程内的
+代码通常已经是有全序的了，不需要任何进一步的同步。
+不过，确实有同一线程上的代码在没有同步的情况下运行的情况：</p>
+<ul>
+<li>最常见的情况是<em>信号处理函数</em>（signal handler）：信号处理函数运行在
+被它中断的代码所在的同一个线程里，但它并没有和那段代码同步。可以用 <code>compiler_fence</code>
+在一个线程和它的信号处理函数之间建立同步，
+就像可以用 <code>fence</code> 跨线程建立同步那样。</li>
+<li>类似的情况也可能出现在嵌入式编程的中断处理函数中，或者在自定义的
+抢占式绿色线程（green thread）实现中。一般来说，<code>compiler_fence</code> 可以和
+保证运行在同一个硬件 CPU 上的代码建立同步。</li>
+</ul>
+<p>关于如何用栅栏来实现同步，请参阅 <a href="fn.fence.html" title="fn std::sync::atomic::fence"><code>fence</code></a>。注意，就像
+<a href="fn.fence.html" title="fn std::sync::atomic::fence"><code>fence</code></a> 一样，同步仍然要求两个线程都使用原子操作——
+不可能只靠栅栏和非原子操作来完成同步。</p>
+<p><code>compiler_fence</code> 不会生成任何机器码。不过，注意 <code>compiler_fence</code> 也
+<em>不是</em>一个“编译器屏障”。把 <code>compiler_fence</code> 想成是阻止编译器围绕它
+重新排列某些类型的内存操作，会有助于理解，但这只是一个简化的
+模型，它没能体现出一些细微之处。它真正给出的唯一保证是，
+<code>compiler_fence</code> 能和信号处理函数以及类似的代码建立同步，
+前提是遵守 <a href="fn.fence.html" title="fn std::sync::atomic::fence"><code>fence</code></a> 文档中描述的规则。</p>
+<p><code>compiler_fence</code> 对应于 C 和 C++ 中的 <a href="https://en.cppreference.com/w/cpp/atomic/atomic_signal_fence"><code>atomic_signal_fence</code></a>。</p>
+<h2 id="可能引发-panic-的情况"><a class="doc-anchor" href="#%E5%8F%AF%E8%83%BD%E5%BC%95%E5%8F%91-panic-%E7%9A%84%E6%83%85%E5%86%B5">§</a><a id="panics"></a>可能引发 panic 的情况</h2>
+<p>如果 <code>order</code> 是 <a href="enum.Ordering.html#variant.Relaxed" title="variant std::sync::atomic::Ordering::Relaxed"><code>Relaxed</code></a>，就会触发 panic。</p>
+<h2 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="examples"></a>示例</h2>
+<p>如果没有这两个 <code>compiler_fence</code> 调用，<code>signal_handler</code> 里对 <code>IMPORTANT_VARIABLE</code> 的读取
+就是<em>未定义行为</em>，因为它构成了数据竞争，尽管一切都是发生在单个线程里的。
+这是因为信号处理函数被认为是和与它关联的线程并发运行的，
+要在线程和它的信号处理函数之间传递数据，需要显式的同步。
+下面的代码使用两个 <code>compiler_fence</code> 调用来建立常见的
+release-acquire（释放-获取）同步模式（图示请参阅 <a href="fn.fence.html" title="fn std::sync::atomic::fence"><code>fence</code></a>）。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::sync::atomic::AtomicBool;
+<span class="kw">use </span>std::sync::atomic::Ordering;
+<span class="kw">use </span>std::sync::atomic::compiler_fence;
+
+<span class="kw">static </span><span class="kw-2">mut </span>IMPORTANT_VARIABLE: usize = <span class="number">0</span>;
+<span class="kw">static </span>IS_READY: AtomicBool = AtomicBool::new(<span class="bool-val">false</span>);
+
+<span class="kw">fn </span>main() {
+    <span class="kw">unsafe </span>{ IMPORTANT_VARIABLE = <span class="number">42 </span>};
+    <span class="comment">// Marks earlier writes as being released with future relaxed stores.
+    </span>compiler_fence(Ordering::Release);
+    IS_READY.store(<span class="bool-val">true</span>, Ordering::Relaxed);
+}
+
+<span class="kw">fn </span>signal_handler() {
+    <span class="kw">if </span>IS_READY.load(Ordering::Relaxed) {
+        <span class="comment">// Acquires writes that were released with relaxed stores that we read from.
+        </span>compiler_fence(Ordering::Acquire);
+        <span class="macro">assert_eq!</span>(<span class="kw">unsafe </span>{ IMPORTANT_VARIABLE }, <span class="number">42</span>);
+    }
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+std::sync::atomic::AtomicBool;%0Ause+std::sync::atomic::Ordering;%0Ause+std::sync::atomic::compiler_fence;%0A%0Astatic+mut+IMPORTANT_VARIABLE:+usize+=+0;%0Astatic+IS_READY:+AtomicBool+=+AtomicBool::new(false);%0A%0Afn+main()+%7B%0A++++unsafe+%7B+IMPORTANT_VARIABLE+=+42+%7D;%0A++++//+Marks+earlier+writes+as+being+released+with+future+relaxed+stores.%0A++++compiler_fence(Ordering::Release);%0A++++IS_READY.store(true,+Ordering::Relaxed);%0A%7D%0A%0Afn+signal_handler()+%7B%0A++++if+IS_READY.load(Ordering::Relaxed)+%7B%0A++++++++//+Acquires+writes+that+were+released+with+relaxed+stores+that+we+read+from.%0A++++++++compiler_fence(Ordering::Acquire);%0A++++++++assert_eq!(unsafe+%7B+IMPORTANT_VARIABLE+%7D,+42);%0A++++%7D%0A%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>

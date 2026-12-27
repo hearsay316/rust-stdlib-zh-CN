@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="用于动态类型（程序运行时才处理值的类型）或类型反射（程序运行时查看值的类型信息）的工具。"><title>core::any - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="core" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module any</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../core/index.html"><img class="rust-logo" src="../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../core/index.html">core</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module any</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#any-和-typeid" title="`Any` 和 `TypeId`"><code>Any</code> 和 <code>TypeId</code></a></li><li><a href="#智能指针和-dyn-any" title="智能指针和 `dyn Any`">智能指针和 <code>dyn Any</code></a><ul><li><a href="#示例" title="示例">示例</a></li></ul></li></ul><h3><a href="#structs">Module Items</a></h3><ul class="block"><li><a href="#structs" title="Structs">Structs</a></li><li><a href="#traits" title="Traits">Traits</a></li><li><a href="#functions" title="Functions">Functions</a></li></ul></section><div id="rustdoc-modnav"><h2 class="in-crate"><a href="../index.html">In crate core</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">core</a></div><h1>Module <span>any</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><span class="since" title="Stable since Rust version 1.6.0">1.6.0</span> · <a class="src" href="../../src/core/any.rs.html#1-1199">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>用于动态类型（程序运行时才处理值的类型）或类型反射（程序运行时查看值的类型信息）的工具。</p>
+<h2 id="any-和-typeid"><a class="doc-anchor" href="#any-%E5%92%8C-typeid">§</a><a id="any-and-typeid"></a><code>Any</code> 和 <code>TypeId</code></h2>
+<p><code>Any</code> 本身可以用来获取 <code>TypeId</code>；把它当作 trait 对象（像 dyn Trait 这样，只说明值满足哪些约定的类型）来用时，
+它还有更多功能。作为 <code>&amp;dyn Any</code>（借来的 trait 对象），它有 <code>is</code>
+和 <code>downcast_ref</code> 这两个方法，用来判断里面装的值是不是某个给定的类型，
+以及按指定的类型取得指向里面那个值的引用。作为 <code>&amp;mut dyn Any</code>，还
+有 <code>downcast_mut</code> 方法，用来取得指向里面那个值的可变引用。
+<code>Box&lt;dyn Any&gt;</code> 则多了一个 <code>downcast</code> 方法，它尝试把盒子
+转换成 <code>Box&lt;T&gt;</code>。完整的细节请看 <a href="../../std/boxed/struct.Box.html"><code>Box</code></a> 的文档。</p>
+<p>注意，<code>&amp;dyn Any</code> 只能判断一个值是不是某个指定的
+具体类型（确切是哪个类型），不能用来判断某个类型是否实现了某个 trait。</p>
+<h2 id="智能指针和-dyn-any"><a class="doc-anchor" href="#%E6%99%BA%E8%83%BD%E6%8C%87%E9%92%88%E5%92%8C-dyn-any">§</a><a id="smart-pointers-and-dyn-any"></a>智能指针和 <code>dyn Any</code></h2>
+<p>把 <code>Any</code> 当作 trait 对象来用时，有一点行为要记住，
+尤其是用 <code>Box&lt;dyn Any&gt;</code> 或 <code>Arc&lt;dyn Any&gt;</code> 这样的类型时：如果只是简单地
+对值调用 <code>.type_id()</code>，得到的是 <code>TypeId</code>，但那是
+<em>容器</em>的，不是里面那个 trait 对象的。想避免这一点，可以
+改为把智能指针（能访问数据，还能处理额外任务的指针）转换成 <code>&amp;dyn Any</code>，这样返回的
+就是对象自己的 <code>TypeId</code>。例如：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::any::{Any, TypeId};
+
+<span class="kw">let </span>boxed: Box&lt;<span class="kw">dyn </span>Any&gt; = Box::new(<span class="number">3_i32</span>);
+
+<span class="comment">// You're more likely to want this:
+</span><span class="kw">let </span>actual_id = (<span class="kw-2">&amp;*</span>boxed).type_id();
+<span class="comment">// ... than this:
+</span><span class="kw">let </span>boxed_id = boxed.type_id();
+
+<span class="macro">assert_eq!</span>(actual_id, TypeId::of::&lt;i32&gt;());
+<span class="macro">assert_eq!</span>(boxed_id, TypeId::of::&lt;Box&lt;<span class="kw">dyn </span>Any&gt;&gt;());</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::any::%7BAny,+TypeId%7D;%0A++++%0A++++let+boxed:+Box%3Cdyn+Any%3E+=+Box::new(3_i32);%0A++++%0A++++//+You're+more+likely+to+want+this:%0A++++let+actual_id+=+(%26*boxed).type_id();%0A++++//+...+than+this:%0A++++let+boxed_id+=+boxed.type_id();%0A++++%0A++++assert_eq!(actual_id,+TypeId::of::%3Ci32%3E());%0A++++assert_eq!(boxed_id,+TypeId::of::%3CBox%3Cdyn+Any%3E%3E());%0A%7D&amp;edition=2024"></a></div><h3 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="examples"></a>示例</h3>
+<p>设想这样一种情况：我们想把传给某个函数的值记录到日志里。
+我们知道手头这个值实现了 <code>Debug</code>，但不知道它的
+具体类型（确切是哪个类型）。我们想对某些类型做特殊处理：在这个例子中，
+就是在打印 <code>String</code> 值本身之前，先打印出它的长度。
+我们在编译时并不知道这个值的具体类型，所以需要
+改用运行时反射（程序运行时查看值的类型信息）。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::fmt::Debug;
+<span class="kw">use </span>std::any::Any;
+
+<span class="comment">// Logger function for any type that implements `Debug`.
+</span><span class="kw">fn </span>log&lt;T: Any + Debug&gt;(value: <span class="kw-2">&amp;</span>T) {
+    <span class="kw">let </span>value_any = value <span class="kw">as </span><span class="kw-2">&amp;</span><span class="kw">dyn </span>Any;
+
+    <span class="comment">// Try to convert our value to a `String`. If successful, we want to
+    // output the `String`'s length as well as its value. If not, it's a
+    // different type: just print it out unadorned.
+    </span><span class="kw">match </span>value_any.downcast_ref::&lt;String&gt;() {
+        <span class="prelude-val">Some</span>(as_string) =&gt; {
+            <span class="macro">println!</span>(<span class="string">"String ({}): {}"</span>, as_string.len(), as_string);
+        }
+        <span class="prelude-val">None </span>=&gt; {
+            <span class="macro">println!</span>(<span class="string">"{value:?}"</span>);
+        }
+    }
+}
+
+<span class="comment">// This function wants to log its parameter out prior to doing work with it.
+</span><span class="kw">fn </span>do_work&lt;T: Any + Debug&gt;(value: <span class="kw-2">&amp;</span>T) {
+    log(value);
+    <span class="comment">// ...do some other work
+</span>}
+
+<span class="kw">fn </span>main() {
+    <span class="kw">let </span>my_string = <span class="string">"Hello World"</span>.to_string();
+    do_work(<span class="kw-2">&amp;</span>my_string);
+
+    <span class="kw">let </span>my_i8: i8 = <span class="number">100</span>;
+    do_work(<span class="kw-2">&amp;</span>my_i8);
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+std::fmt::Debug;%0Ause+std::any::Any;%0A%0A//+Logger+function+for+any+type+that+implements+%60Debug%60.%0Afn+log%3CT:+Any+%2B+Debug%3E(value:+%26T)+%7B%0A++++let+value_any+=+value+as+%26dyn+Any;%0A%0A++++//+Try+to+convert+our+value+to+a+%60String%60.+If+successful,+we+want+to%0A++++//+output+the+%60String%60's+length+as+well+as+its+value.+If+not,+it's+a%0A++++//+different+type:+just+print+it+out+unadorned.%0A++++match+value_any.downcast_ref::%3CString%3E()+%7B%0A++++++++Some(as_string)+=%3E+%7B%0A++++++++++++println!(%22String+(%7B%7D):+%7B%7D%22,+as_string.len(),+as_string);%0A++++++++%7D%0A++++++++None+=%3E+%7B%0A++++++++++++println!(%22%7Bvalue:?%7D%22);%0A++++++++%7D%0A++++%7D%0A%7D%0A%0A//+This+function+wants+to+log+its+parameter+out+prior+to+doing+work+with+it.%0Afn+do_work%3CT:+Any+%2B+Debug%3E(value:+%26T)+%7B%0A++++log(value);%0A++++//+...do+some+other+work%0A%7D%0A%0Afn+main()+%7B%0A++++let+my_string+=+%22Hello+World%22.to_string();%0A++++do_work(%26my_string);%0A%0A++++let+my_i8:+i8+=+100;%0A++++do_work(%26my_i8);%0A%7D&amp;edition=2024"></a></div></div></details><h2 id="structs" class="section-header">Structs<a href="#structs" class="anchor">§</a></h2><dl class="item-table"><dt><a class="struct" href="struct.TypeId.html" title="struct core::any::TypeId">TypeId</a></dt><dd><code>TypeId</code> 是类型的全局唯一标识符（可以把它理解成每种类型独有的编号）。</dd></dl><h2 id="traits" class="section-header">Traits<a href="#traits" class="anchor">§</a></h2><dl class="item-table"><dt><a class="trait" href="trait.Any.html" title="trait core::any::Any">Any</a></dt><dd>用来模拟动态类型（程序运行时才处理值的类型）的 trait（规定类型需要提供哪些能力的约定）。</dd><dt><a class="trait" href="trait.TryAsDynCompatible.html" title="trait core::any::TryAsDynCompatible">TryAs<wbr>DynCompatible</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>一个 trait，会自动为所有不带关联类型约束的 <code>dyn Trait&lt;'b, C&gt; + 'a</code> 实现。
+这里的生命周期参数，应当与用来约束那些泛型类型参数的生命周期一致，
+这些泛型类型参数之后会被转换成由 <code>TryAsDynCompatible</code> 约束的 dyn trait。</dd></dl><h2 id="functions" class="section-header">Functions<a href="#functions" class="anchor">§</a></h2><dl class="item-table"><dt><a class="fn" href="fn.type_name.html" title="fn core::any::type_name">type_<wbr>name</a></dt><dd>以字符串切片的形式返回类型的名字。</dd><dt><a class="fn" href="fn.type_name_of_val.html" title="fn core::any::type_name_of_val">type_<wbr>name_<wbr>of_<wbr>val</a></dt><dd>以字符串切片的形式返回所指向的值的类型名。</dd><dt><a class="fn" href="fn.try_as_dyn.html" title="fn core::any::try_as_dyn">try_<wbr>as_<wbr>dyn</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>如果 <code>T</code> 可以被强制转换（自动转换类型）为 dyn trait 类型 <code>U</code>，就返回 <code>Some(&amp;U)</code>；否则返回 <code>None</code>。</dd><dt><a class="fn" href="fn.try_as_dyn_mut.html" title="fn core::any::try_as_dyn_mut">try_<wbr>as_<wbr>dyn_<wbr>mut</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>如果 <code>T</code> 可以被强制转换（自动转换类型）为 dyn trait 类型 <code>U</code>，就返回 <code>Some(&amp;mut U)</code>；否则返回 <code>None</code>。</dd></dl></section></div></main></body></html>

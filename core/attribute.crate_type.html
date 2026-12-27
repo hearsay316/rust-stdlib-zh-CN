@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="指定 crate 的类型。"><title>crate_type - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../" data-static-root-path="../static.files/" data-current-crate="core" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../static.files/favicon-044be391.svg"></head><body class="rustdoc attribute"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">crate_type</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../core/index.html"><img class="rust-logo" src="../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../core/index.html">core</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><div id="rustdoc-modnav"></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1>Attribute <span class="attribute">crate_<wbr>type</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../src/core/attribute_docs.rs.html#295">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>指定 crate 的类型。</p>
+<p><code>crate_type</code> 要写成内部属性，放在 crate 根的顶部，用来
+指定一个 crate 的类型。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#![crate_type = <span class="string">"lib"</span>]</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bcrate_type+=+%22lib%22%5D%0Afn+main()+%7B%0A%0A%7D&amp;edition=2024"></a></div>
+<p>指定的 crate 类型必须是已知的 crate 类型（有效 crate 类型的列表请看 <a href="../reference/linkage.html">Linkage</a>），
+否则 <code>rustc</code> 会报错：</p>
+<div class="example-wrap"><pre class="language-text"><code>error: invalid `crate_type` value
+ --&gt; typo.rs:1:17
+  |
+1 | #![crate_type = &quot;dyllib&quot;]
+  |                 ^^^^^^^^ help: did you mean: `&quot;dylib&quot;`
+  |
+  = note: `#[deny(unknown_crate_types)]` on by default</code></pre></div>
+<p>在一次编译过程中，编译器可以生成多个产物（编译出来的东西，比如库文件、可执行程序），办法是
+使用命令行标志，或者使用 <code>crate_type</code> 属性。注意，输出产物是可以叠加的，意思是：
+如果指定了多个，编译器就会把每一种形式的输出都生成出来，而且
+不需要重新编译。</p>
+<p>例如，如果一个 crate 有下面这些 <code>crate_type</code> 属性：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#![crate_type = <span class="string">"staticlib"</span>]
+#![crate_type = <span class="string">"dylib"</span>]</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bcrate_type+=+%22staticlib%22%5D%0A%23!%5Bcrate_type+=+%22dylib%22%5D%0Afn+main()+%7B%0A%0A%7D&amp;edition=2024"></a></div>
+<p>那么编译器会同时构建一个静态库和一个动态库。</p>
+<p>如果传入了 <code>--test</code> 标志，<code>crate_type</code> 属性就会被忽略，这个 crate 会被构建成
+测试框架（test harness，专门用来运行测试的程序）。</p>
+<p>对于 <code>[lib]</code>/<code>[[bin]]</code> 目标，Cargo 会根据目标（<code>[lib] crate-type</code>、<code>[[bin]]</code>）传入 <code>--crate-type</code>；
+测试（test）和基准测试（bench）目标则用 <code>--test</code> 来编译。在所有这些情况下，这个属性都会被忽略。</p>
+<p>注意，<code>bin</code> 类型和 <code>proc-macro</code> 类型不能和任何其他 crate 类型混用，
+否则 <code>rustc</code> 会报错：</p>
+<div class="example-wrap"><pre class="language-text"><code>error: cannot mix `bin` crate type with others</code></pre></div><div class="example-wrap"><pre class="language-text"><code>error: cannot mix `proc-macro` crate type with others</code></pre></div>
+<p>一般来说，crate 类型 <code>bin</code> 和 crate 类型 <code>lib</code> 就足以满足所有的编译需要，
+其他选项只是备用：如果你想更细致地控制一个 crate 的输出格式，
+就可以用它们。</p>
+<p>更多信息请看 Rust 参考手册（Reference）里的 <a href="../reference/linkage.html">Linkage</a>。</p>
+</div></details></section></div></main></body></html>

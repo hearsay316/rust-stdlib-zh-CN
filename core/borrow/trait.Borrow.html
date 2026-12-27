@@ -1,0 +1,131 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="一个用于借用数据的 trait（规定类型需要提供哪些能力的约定）。"><title>Borrow in core::borrow - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="core" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc trait"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Borrow</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../core/index.html"><img class="rust-logo" src="../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../core/index.html">core</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Borrow</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#示例" title="示例">示例</a></li></ul><h3><a href="#required-methods">Required Methods</a></h3><ul class="block"><li><a href="#tymethod.borrow" title="borrow">borrow</a></li></ul><h3><a href="#dyn-compatibility">Dyn Compatibility</a></h3><h3><a href="#implementors">Implementors</a></h3></section><div id="rustdoc-modnav"><h2><a href="index.html">In core::<wbr>borrow</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">core</a>::<wbr><a href="index.html">borrow</a></div><h1>Trait <span class="trait">Borrow</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><span class="since" title="Stable since Rust version 1.6.0, const unstable">1.6.0 (const: <a href="https://github.com/rust-lang/rust/issues/143773" title="Tracking issue for const_convert">unstable</a>)</span> · <a class="src" href="../../src/core/borrow.rs.html#158-180">Source</a> </span></div><pre class="rust item-decl"><code>pub trait Borrow&lt;Borrowed: ?<a class="trait" href="../marker/trait.Sized.html" title="trait core::marker::Sized">Sized</a>&gt; {
+    // Required method
+    fn <a href="#tymethod.borrow" class="fn">borrow</a>(&amp;self) -&gt; <a class="primitive" href="../primitive.reference.html">&amp;Borrowed</a>;
+}</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>一个用于借用数据的 trait（规定类型需要提供哪些能力的约定）。</p>
+<p>在 Rust 中，针对不同的使用场景提供同一个类型的不同表示形式，
+这是很常见的做法。例如，一个值的
+存放位置和管理方式，可以借助
+诸如 <a href="../../std/boxed/struct.Box.html"><code>Box&lt;T&gt;</code></a> 或 <a href="../../std/rc/struct.Rc.html"><code>Rc&lt;T&gt;</code></a> 这样的指针类型，按具体用途来专门选择。除了这些
+能用于任何类型的通用包装类型之外，有些类型还提供可选的附加部分，用来提供
+可能开销不小的功能。这类类型的一个例子是
+<a href="../../std/string/struct.String.html"><code>String</code></a>，它在基本的
+<a href="../primitive.str.html" title="primitive str"><code>str</code></a> 的基础上增加了延长字符串的能力。这需要保存额外的信息，而对于
+简单的不可变字符串来说，这些信息并不需要。</p>
+<p>这些类型让你通过指向底层数据所属类型的引用，来访问
+底层数据。这时就说它们被“借用为”那种类型。
+例如，<a href="../../std/boxed/struct.Box.html"><code>Box&lt;T&gt;</code></a> 可以借用为 <code>T</code>，而 <a href="../../std/string/struct.String.html"><code>String</code></a>
+可以借用为 <code>str</code>。</p>
+<p>类型通过实现 trait 来表明自己可以借用为某个类型 <code>T</code>。具体做法是实现
+<code>Borrow&lt;T&gt;</code>，并提供一个指向 <code>T</code> 的引用；这个引用是在 trait 的
+<a href="trait.Borrow.html#tymethod.borrow" title="method core::borrow::Borrow::borrow"><code>borrow</code></a> 方法里给出的。一个类型可以随意地借用为好几种不同的类型。
+如果它想以可变的方式借用为这个类型，也就是允许修改底层的数据，
+那就可以另外再实现 <a href="trait.BorrowMut.html" title="trait core::borrow::BorrowMut"><code>BorrowMut&lt;T&gt;</code></a>。</p>
+<p>此外，在为其他 trait 提供实现时，需要
+考虑：既然这个类型是底层类型的一种表示形式，这些实现的行为
+是否就应该和底层类型的相应实现完全相同。
+泛型代码通常会使用 <code>Borrow&lt;T&gt;</code>，用在它依赖
+这些额外 trait 实现具有一致行为的情况下。
+这些 trait 很可能会以额外 trait 约束的形式出现。</p>
+<p>特别是，<code>Eq</code>、<code>Ord</code> 和 <code>Hash</code> 对于借用的值和拥有的值必须是等价的：
+<code>x.borrow() == y.borrow()</code> 应该给出
+和 <code>x == y</code> 相同的结果。</p>
+<p>如果泛型代码只需要对所有能
+提供指向相关类型 <code>T</code> 的引用的类型都行得通，那么通常更好的选择是使用
+<a href="../convert/trait.AsRef.html" title="trait core::convert::AsRef"><code>AsRef&lt;T&gt;</code></a>，因为有更多的类型能安全地实现它。</p>
+<h2 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="examples"></a>示例</h2>
+<p><a href="../../std/collections/struct.HashMap.html"><code>HashMap&lt;K, V&gt;</code></a> 是一种存放数据的集合，键和值都归它所有。如果
+键的实际数据被包在某种起管理作用的类型里，那么
+仍然应该可以只拿着一个引用去查找值，这个引用指向的是
+键的数据。举个例子，如果键是字符串，那么
+它多半会以 <a href="../../std/string/struct.String.html"><code>String</code></a> 的形式存放在哈希表（按键快速查找数据的表）里，而查找时
+应该可以用 <a href="../primitive.str.html" title="primitive str"><code>&amp;str</code></a> 来进行。因此，<code>insert</code> 需要处理的是
+<code>String</code>，而 <code>get</code> 需要能使用 <code>&amp;str</code>。</p>
+<p>稍微简化一下，<code>HashMap&lt;K, V&gt;</code> 中相关的部分看起来像
+下面这样：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::borrow::Borrow;
+<span class="kw">use </span>std::hash::Hash;
+
+<span class="kw">pub struct </span>HashMap&lt;K, V&gt; {
+    <span class="comment">// fields omitted
+</span>}
+
+<span class="kw">impl</span>&lt;K, V&gt; HashMap&lt;K, V&gt; {
+    <span class="kw">pub fn </span>insert(<span class="kw-2">&amp;</span><span class="self">self</span>, key: K, value: V) -&gt; <span class="prelude-ty">Option</span>&lt;V&gt;
+    <span class="kw">where </span>K: Hash + Eq
+    {
+        <span class="comment">// ...
+    </span>}
+
+    <span class="kw">pub fn </span>get&lt;Q&gt;(<span class="kw-2">&amp;</span><span class="self">self</span>, k: <span class="kw-2">&amp;</span>Q) -&gt; <span class="prelude-ty">Option</span>&lt;<span class="kw-2">&amp;</span>V&gt;
+    <span class="kw">where
+        </span>K: Borrow&lt;Q&gt;,
+        Q: Hash + Eq + <span class="question-mark">?</span>Sized
+    {
+        <span class="comment">// ...
+    </span>}
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::borrow::Borrow;%0A++++use+std::hash::Hash;%0A++++%0A++++pub+struct+HashMap%3CK,+V%3E+%7B%0A++++marker:+::std::marker::PhantomData%3C(K,+V)%3E,%0A++++++++//+fields+omitted%0A++++%7D%0A++++%0A++++impl%3CK,+V%3E+HashMap%3CK,+V%3E+%7B%0A++++++++pub+fn+insert(%26self,+key:+K,+value:+V)+-%3E+Option%3CV%3E%0A++++++++where+K:+Hash+%2B+Eq%0A++++++++%7B%0A++++unimplemented!()%0A++++++++++++//+...%0A++++++++%7D%0A++++%0A++++++++pub+fn+get%3CQ%3E(%26self,+k:+%26Q)+-%3E+Option%3C%26V%3E%0A++++++++where%0A++++++++++++K:+Borrow%3CQ%3E,%0A++++++++++++Q:+Hash+%2B+Eq+%2B+?Sized%0A++++++++%7B%0A++++unimplemented!()%0A++++++++++++//+...%0A++++++++%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<p>整个哈希表对键的类型 <code>K</code> 是泛型的（可以让同一份代码适用于多种类型）。由于这些键
+要存放在哈希表里，所以这个类型必须拥有键的数据。
+插入键值对时，哈希表会拿到一个这样的 <code>K</code>，它需要
+找到正确的哈希桶（哈希表里的小格子，数据该放在哪一格由它的哈希值决定），并检查这个键是否已经存在，
+检查时依据的就是那个 <code>K</code>。因此它要求 <code>K: Hash + Eq</code>。</p>
+<p>然而，在哈希表里查找值时，如果必须提供一个
+<code>K</code> 的引用作为要查找的键，就意味着每次都得先
+创建这样一个拥有所有权的值。对于字符串键，这意味着只为了查找就得创建一个 <code>String</code>
+值，哪怕手头有的只是一个
+<code>str</code>。</p>
+<p>取而代之，<code>get</code> 方法对底层键数据的类型是泛型的，
+这个类型在上面的方法签名里叫作 <code>Q</code>。它表明 <code>K</code>
+可以借用为 <code>Q</code>，做法是要求 <code>K: Borrow&lt;Q&gt;</code>。此外，再
+要求 <code>Q: Hash + Eq</code>，这就表明了一项要求：<code>K</code> 和 <code>Q</code>
+对 <code>Hash</code> 和 <code>Eq</code> 这两个 trait（特征，用来规定一组方法的接口）的实现必须产生完全相同的
+结果。</p>
+<p><code>get</code> 的实现尤其依赖于完全一致的
+<code>Hash</code> 实现：它通过调用
+<code>Hash::hash</code> 处理 <code>Q</code> 值来确定键所在的哈希桶，
+尽管当初插入这个键时，依据的是用 <code>K</code> 值算出的哈希值。</p>
+<p>因此，如果某个包着 <code>Q</code> 值的 <code>K</code>
+算出的哈希值与 <code>Q</code> 不同，哈希表就无法正常工作了。举个例子，假设你有一个
+类型，它包着一个字符串，但比较 ASCII 字母时不区分大小写：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">pub struct </span>CaseInsensitiveString(String);
+
+<span class="kw">impl </span>PartialEq <span class="kw">for </span>CaseInsensitiveString {
+    <span class="kw">fn </span>eq(<span class="kw-2">&amp;</span><span class="self">self</span>, other: <span class="kw-2">&amp;</span><span class="self">Self</span>) -&gt; bool {
+        <span class="self">self</span>.<span class="number">0</span>.eq_ignore_ascii_case(<span class="kw-2">&amp;</span>other.<span class="number">0</span>)
+    }
+}
+
+<span class="kw">impl </span>Eq <span class="kw">for </span>CaseInsensitiveString { }</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++pub+struct+CaseInsensitiveString(String);%0A++++%0A++++impl+PartialEq+for+CaseInsensitiveString+%7B%0A++++++++fn+eq(%26self,+other:+%26Self)+-%3E+bool+%7B%0A++++++++++++self.0.eq_ignore_ascii_case(%26other.0)%0A++++++++%7D%0A++++%7D%0A++++%0A++++impl+Eq+for+CaseInsensitiveString+%7B+%7D%0A%7D&amp;edition=2024"></a></div>
+<p>因为两个相等的值必须产生相同的哈希值，所以
+<code>Hash</code> 的实现也必须忽略 ASCII 大小写：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">impl </span>Hash <span class="kw">for </span>CaseInsensitiveString {
+    <span class="kw">fn </span>hash&lt;H: Hasher&gt;(<span class="kw-2">&amp;</span><span class="self">self</span>, state: <span class="kw-2">&amp;mut </span>H) {
+        <span class="kw">for </span>c <span class="kw">in </span><span class="self">self</span>.<span class="number">0</span>.as_bytes() {
+            c.to_ascii_lowercase().hash(state)
+        }
+    }
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::hash::%7BHash,+Hasher%7D;%0A++++pub+struct+CaseInsensitiveString(String);%0A++++impl+Hash+for+CaseInsensitiveString+%7B%0A++++++++fn+hash%3CH:+Hasher%3E(%26self,+state:+%26mut+H)+%7B%0A++++++++++++for+c+in+self.0.as_bytes()+%7B%0A++++++++++++++++c.to_ascii_lowercase().hash(state)%0A++++++++++++%7D%0A++++++++%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<p><code>CaseInsensitiveString</code> 能实现 <code>Borrow&lt;str&gt;</code> 吗？它当然可以
+通过它内部保存的那个拥有所有权的字符串，提供一个指向字符串切片（连续的一段字符串）的引用。
+但由于它的 <code>Hash</code> 实现不一样，它的行为和
+<code>str</code> 不同，所以实际上不可以实现 <code>Borrow&lt;str&gt;</code>。
+如果它想让别人能访问底层的 <code>str</code>，可以
+通过 <code>AsRef&lt;str&gt;</code> 来做到，它不附带任何额外的要求。</p>
+</div></details><h2 id="required-methods" class="section-header">Required Methods<a href="#required-methods" class="anchor">§</a></h2><div class="methods"><details class="toggle method-toggle" open><summary><section id="tymethod.borrow" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.0.0, const unstable">1.0.0 (const: <a href="https://github.com/rust-lang/rust/issues/143773" title="Tracking issue for const_convert">unstable</a>)</span> · <a class="src" href="../../src/core/borrow.rs.html#179">Source</a></span><h4 class="code-header">fn <a href="#tymethod.borrow" class="fn">borrow</a>(&amp;self) -&gt; <a class="primitive" href="../primitive.reference.html">&amp;Borrowed</a></h4></section></summary><div class="docblock"><p>不可变借用（只读访问）一个拥有所有权的值。</p>
+<h5 id="示例-1"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-1">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::borrow::Borrow;
+
+<span class="kw">fn </span>check&lt;T: Borrow&lt;str&gt;&gt;(s: T) {
+    <span class="macro">assert_eq!</span>(<span class="string">"Hello"</span>, s.borrow());
+}
+
+<span class="kw">let </span>s = <span class="string">"Hello"</span>.to_string();
+
+check(s);
+
+<span class="kw">let </span>s = <span class="string">"Hello"</span>;
+
+check(s);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::borrow::Borrow;%0A++++%0A++++fn+check%3CT:+Borrow%3Cstr%3E%3E(s:+T)+%7B%0A++++++++assert_eq!(%22Hello%22,+s.borrow());%0A++++%7D%0A++++%0A++++let+s+=+%22Hello%22.to_string();%0A++++%0A++++check(s);%0A++++%0A++++let+s+=+%22Hello%22;%0A++++%0A++++check(s);%0A%7D&amp;edition=2024"></a></div></div></details></div><h2 id="dyn-compatibility" class="section-header">Dyn Compatibility<a href="#dyn-compatibility" class="anchor">§</a></h2><div class="dyn-compatibility-info"><p>This trait <b>is</b> <a href="https://doc.rust-lang.org/nightly/reference/items/traits.html#dyn-compatibility">dyn compatible</a>.</p><p><i>In older versions of Rust, dyn compatibility was called "object safety".</i></p></div><h2 id="implementors" class="section-header">Implementors<a href="#implementors" class="anchor">§</a></h2><div id="implementors-list"><div class="negative-marker"></div><section id="impl-Borrow%3C%5Bu8%5D%3E-for-ByteStr" class="impl"><a class="src rightside" href="../../src/core/byte_str/mod.rs.html#306-311">Source</a><a href="#impl-Borrow%3C%5Bu8%5D%3E-for-ByteStr" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.Borrow.html" title="trait core::borrow::Borrow">Borrow</a>&lt;[<a class="primitive" href="../primitive.u8.html">u8</a>]&gt; for <a class="struct" href="../byte_str/struct.ByteStr.html" title="struct core::byte_str::ByteStr">ByteStr</a></h3></section><section id="impl-Borrow%3C%5BT%5D%3E-for-%5BT;+N%5D" class="impl"><span class="rightside"><span class="since" title="Stable since Rust version 1.4.0, const unstable">1.4.0 (const: <a href="https://github.com/rust-lang/rust/issues/143773" title="Tracking issue for const_convert">unstable</a>)</span> · <a class="src" href="../../src/core/array/mod.rs.html#223-227">Source</a></span><a href="#impl-Borrow%3C%5BT%5D%3E-for-%5BT;+N%5D" class="anchor">§</a><h3 class="code-header">impl&lt;T, const N: <a class="primitive" href="../primitive.usize.html">usize</a>&gt; <a class="trait" href="trait.Borrow.html" title="trait core::borrow::Borrow">Borrow</a>&lt;<a class="primitive" href="../primitive.slice.html">[T]</a>&gt; for <a class="primitive" href="../primitive.array.html">[T; N]</a></h3></section><section id="impl-Borrow%3CT%3E-for-%26T" class="impl"><span class="rightside"><span class="since" title="Stable since Rust version 1.0.0, const unstable">1.0.0 (const: <a href="https://github.com/rust-lang/rust/issues/143773" title="Tracking issue for const_convert">unstable</a>)</span> · <a class="src" href="../../src/core/borrow.rs.html#229-233">Source</a></span><a href="#impl-Borrow%3CT%3E-for-%26T" class="anchor">§</a><h3 class="code-header">impl&lt;T: ?<a class="trait" href="../marker/trait.Sized.html" title="trait core::marker::Sized">Sized</a>&gt; <a class="trait" href="trait.Borrow.html" title="trait core::borrow::Borrow">Borrow</a>&lt;T&gt; for <a class="primitive" href="../primitive.reference.html">&amp;T</a></h3></section><section id="impl-Borrow%3CT%3E-for-%26mut+T" class="impl"><span class="rightside"><span class="since" title="Stable since Rust version 1.0.0, const unstable">1.0.0 (const: <a href="https://github.com/rust-lang/rust/issues/143773" title="Tracking issue for const_convert">unstable</a>)</span> · <a class="src" href="../../src/core/borrow.rs.html#237-241">Source</a></span><a href="#impl-Borrow%3CT%3E-for-%26mut+T" class="anchor">§</a><h3 class="code-header">impl&lt;T: ?<a class="trait" href="../marker/trait.Sized.html" title="trait core::marker::Sized">Sized</a>&gt; <a class="trait" href="trait.Borrow.html" title="trait core::borrow::Borrow">Borrow</a>&lt;T&gt; for <a class="primitive" href="../primitive.reference.html">&amp;mut T</a></h3></section><section id="impl-Borrow%3CT%3E-for-T" class="impl"><span class="rightside"><span class="since" title="Stable since Rust version 1.0.0, const unstable">1.0.0 (const: <a href="https://github.com/rust-lang/rust/issues/143773" title="Tracking issue for const_convert">unstable</a>)</span> · <a class="src" href="../../src/core/borrow.rs.html#212-217">Source</a></span><a href="#impl-Borrow%3CT%3E-for-T" class="anchor">§</a><h3 class="code-header">impl&lt;T: ?<a class="trait" href="../marker/trait.Sized.html" title="trait core::marker::Sized">Sized</a>&gt; <a class="trait" href="trait.Borrow.html" title="trait core::borrow::Borrow">Borrow</a>&lt;T&gt; for T</h3></section></div><script src="../../trait.impl/core/borrow/trait.Borrow.js" async></script></section></div></main></body></html>

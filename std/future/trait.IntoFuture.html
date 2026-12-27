@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="转换成 `Future`。"><title>IntoFuture in std::future - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc trait"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">IntoFuture</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../std/index.html"><img class="rust-logo" src="../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Into<wbr>Future</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#await-的脱糖把简写展开成基本写法" title="`.await` 的脱糖（把简写展开成基本写法）"><code>.await</code> 的脱糖（把简写展开成基本写法）</a></li><li><a href="#异步构建器" title="异步构建器">异步构建器</a></li><li><a href="#在-trait-约束中的用法" title="在 trait 约束中的用法">在 trait 约束中的用法</a></li></ul><h3><a href="#required-associated-types">Required Associated Types</a></h3><ul class="block"><li><a href="#associatedtype.IntoFuture" title="IntoFuture">IntoFuture</a></li><li><a href="#associatedtype.Output" title="Output">Output</a></li></ul><h3><a href="#required-methods">Required Methods</a></h3><ul class="block"><li><a href="#tymethod.into_future" title="into_future">into_future</a></li></ul><h3><a href="#dyn-compatibility">Dyn Compatibility</a></h3><h3><a href="#implementors">Implementors</a></h3></section><div id="rustdoc-modnav"><h2><a href="index.html">In std::<wbr>future</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">std</a>::<wbr><a href="index.html">future</a></div><h1>Trait <span class="trait">Into<wbr>Future</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><span class="since" title="Stable since Rust version 1.64.0">1.64.0</span> · <a class="src" href="../../src/core/future/into_future.rs.html#108">Source</a> </span></div><pre class="rust item-decl"><code>pub trait IntoFuture {
+    type <a href="#associatedtype.Output" class="associatedtype">Output</a>;
+    type <a href="#associatedtype.IntoFuture" class="associatedtype">IntoFuture</a>: <a class="trait" href="trait.Future.html" title="trait std::future::Future">Future</a>&lt;Output = Self::<a class="associatedtype" href="trait.IntoFuture.html#associatedtype.Output" title="type std::future::IntoFuture::Output">Output</a>&gt;;
+
+    // Required method
+    fn <a href="#tymethod.into_future" class="fn">into_future</a>(self) -&gt; Self::<a class="associatedtype" href="trait.IntoFuture.html#associatedtype.IntoFuture" title="type std::future::IntoFuture::IntoFuture">IntoFuture</a>;
+}</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>转换成 <code>Future</code>。</p>
+<p>给某个类型实现 <code>IntoFuture</code>，你就定义了如何把它转换成
+future（代表一次异步计算、结果可能还没算出来的值）。</p>
+<h2 id="await-的脱糖把简写展开成基本写法"><a class="doc-anchor" href="#await-%E7%9A%84%E8%84%B1%E7%B3%96%E6%8A%8A%E7%AE%80%E5%86%99%E5%B1%95%E5%BC%80%E6%88%90%E5%9F%BA%E6%9C%AC%E5%86%99%E6%B3%95">§</a><a id="await-desugaring"></a><code>.await</code> 的脱糖（把简写展开成基本写法）</h2>
+<p><code>.await</code> 关键字会先脱糖成对 <code>IntoFuture::into_future</code> 的一次调用，
+然后才去轮询这个 future，直到它完成。<code>IntoFuture</code> 已经为
+所有 <code>T: Future</code> 做了实现，这意味着 <code>into_future</code> 方法
+在所有 future 上都可以使用。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::future::IntoFuture;
+
+<span class="kw">let </span>v = <span class="kw">async </span>{ <span class="string">"meow" </span>};
+<span class="kw">let </span><span class="kw-2">mut </span>fut = v.into_future();
+<span class="macro">assert_eq!</span>(<span class="string">"meow"</span>, fut.<span class="kw">await</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::future::IntoFuture;%0A++++%0A++++async+fn+foo()+%7B%0A++++let+v+=+async+%7B+%22meow%22+%7D;%0A++++let+mut+fut+=+v.into_future();%0A++++assert_eq!(%22meow%22,+fut.await);%0A++++%7D%0A%7D&amp;edition=2024"></a></div><h2 id="异步构建器"><a class="doc-anchor" href="#%E5%BC%82%E6%AD%A5%E6%9E%84%E5%BB%BA%E5%99%A8">§</a><a id="async-builders"></a>异步构建器</h2>
+<p>手动实现 future 时，常常需要做这样的选择：
+是为某个类型实现 <code>Future</code>，还是实现 <code>IntoFuture</code>。在大多数情况下，实现 <code>Future</code>
+都是不错的选择。不过，在实现“异步构建器”类型时，实现 <code>IntoFuture</code>
+最有用；这类类型允许它们的值在被
+<code>.await</code> 之前修改多次。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::future::{ready, Ready, IntoFuture};
+
+<span class="doccomment">/// Eventually multiply two numbers
+</span><span class="kw">pub struct </span>Multiply {
+    num: u16,
+    factor: u16,
+}
+
+<span class="kw">impl </span>Multiply {
+    <span class="doccomment">/// Constructs a new instance of `Multiply`.
+    </span><span class="kw">pub fn </span>new(num: u16, factor: u16) -&gt; <span class="self">Self </span>{
+        <span class="self">Self </span>{ num, factor }
+    }
+
+    <span class="doccomment">/// Set the number to multiply by the factor.
+    </span><span class="kw">pub fn </span>number(<span class="kw-2">mut </span><span class="self">self</span>, num: u16) -&gt; <span class="self">Self </span>{
+        <span class="self">self</span>.num = num;
+        <span class="self">self
+    </span>}
+
+    <span class="doccomment">/// Set the factor to multiply the number with.
+    </span><span class="kw">pub fn </span>factor(<span class="kw-2">mut </span><span class="self">self</span>, factor: u16) -&gt; <span class="self">Self </span>{
+        <span class="self">self</span>.factor = factor;
+        <span class="self">self
+    </span>}
+}
+
+<span class="kw">impl </span>IntoFuture <span class="kw">for </span>Multiply {
+    <span class="kw">type </span>Output = u16;
+    <span class="kw">type </span>IntoFuture = Ready&lt;<span class="self">Self</span>::Output&gt;;
+
+    <span class="kw">fn </span>into_future(<span class="self">self</span>) -&gt; <span class="self">Self</span>::IntoFuture {
+        ready(<span class="self">self</span>.num * <span class="self">self</span>.factor)
+    }
+}
+
+<span class="comment">// NOTE: Rust does not yet have an `async fn main` function, that functionality
+// currently only exists in the ecosystem.
+</span><span class="kw">async fn </span>run() {
+    <span class="kw">let </span>num = Multiply::new(<span class="number">0</span>, <span class="number">0</span>)  <span class="comment">// initialize the builder to number: 0, factor: 0
+        </span>.number(<span class="number">2</span>)                 <span class="comment">// change the number to 2
+        </span>.factor(<span class="number">2</span>)                 <span class="comment">// change the factor to 2
+        </span>.<span class="kw">await</span>;                    <span class="comment">// convert to future and .await
+
+    </span><span class="macro">assert_eq!</span>(num, <span class="number">4</span>);
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::future::%7Bready,+Ready,+IntoFuture%7D;%0A++++%0A++++///+Eventually+multiply+two+numbers%0A++++pub+struct+Multiply+%7B%0A++++++++num:+u16,%0A++++++++factor:+u16,%0A++++%7D%0A++++%0A++++impl+Multiply+%7B%0A++++++++///+Constructs+a+new+instance+of+%60Multiply%60.%0A++++++++pub+fn+new(num:+u16,+factor:+u16)+-%3E+Self+%7B%0A++++++++++++Self+%7B+num,+factor+%7D%0A++++++++%7D%0A++++%0A++++++++///+Set+the+number+to+multiply+by+the+factor.%0A++++++++pub+fn+number(mut+self,+num:+u16)+-%3E+Self+%7B%0A++++++++++++self.num+=+num;%0A++++++++++++self%0A++++++++%7D%0A++++%0A++++++++///+Set+the+factor+to+multiply+the+number+with.%0A++++++++pub+fn+factor(mut+self,+factor:+u16)+-%3E+Self+%7B%0A++++++++++++self.factor+=+factor;%0A++++++++++++self%0A++++++++%7D%0A++++%7D%0A++++%0A++++impl+IntoFuture+for+Multiply+%7B%0A++++++++type+Output+=+u16;%0A++++++++type+IntoFuture+=+Ready%3CSelf::Output%3E;%0A++++%0A++++++++fn+into_future(self)+-%3E+Self::IntoFuture+%7B%0A++++++++++++ready(self.num+*+self.factor)%0A++++++++%7D%0A++++%7D%0A++++%0A++++//+NOTE:+Rust+does+not+yet+have+an+%60async+fn+main%60+function,+that+functionality%0A++++//+currently+only+exists+in+the+ecosystem.%0A++++async+fn+run()+%7B%0A++++++++let+num+=+Multiply::new(0,+0)++//+initialize+the+builder+to+number:+0,+factor:+0%0A++++++++++++.number(2)+++++++++++++++++//+change+the+number+to+2%0A++++++++++++.factor(2)+++++++++++++++++//+change+the+factor+to+2%0A++++++++++++.await;++++++++++++++++++++//+convert+to+future+and+.await%0A++++%0A++++++++assert_eq!(num,+4);%0A++++%7D%0A%7D&amp;edition=2024"></a></div><h2 id="在-trait-约束中的用法"><a class="doc-anchor" href="#%E5%9C%A8-trait-%E7%BA%A6%E6%9D%9F%E4%B8%AD%E7%9A%84%E7%94%A8%E6%B3%95">§</a><a id="usage-in-trait-bounds"></a>在 trait 约束中的用法</h2>
+<p>在 trait 约束里使用 <code>IntoFuture</code>，可以让一个函数同时对下面两者泛型（不限定成某一种具体类型）：
+<code>Future</code> 和 <code>IntoFuture</code>。这对函数的使用者很方便，这样一来，
+他们使用这个函数时，就不必多调用一次
+<code>IntoFuture::into_future</code> 来得到一个 <code>Future</code> 实例：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::future::IntoFuture;
+
+<span class="doccomment">/// Converts the output of a future to a string.
+</span><span class="kw">async fn </span>fut_to_string&lt;Fut&gt;(fut: Fut) -&gt; String
+<span class="kw">where
+    </span>Fut: IntoFuture,
+    Fut::Output: std::fmt::Debug,
+{
+    <span class="macro">format!</span>(<span class="string">"{:?}"</span>, fut.<span class="kw">await</span>)
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::future::IntoFuture;%0A++++%0A++++///+Converts+the+output+of+a+future+to+a+string.%0A++++async+fn+fut_to_string%3CFut%3E(fut:+Fut)+-%3E+String%0A++++where%0A++++++++Fut:+IntoFuture,%0A++++++++Fut::Output:+std::fmt::Debug,%0A++++%7B%0A++++++++format!(%22%7B:?%7D%22,+fut.await)%0A++++%7D%0A%7D&amp;edition=2024"></a></div></div></details><h2 id="required-associated-types" class="section-header">Required Associated Types<a href="#required-associated-types" class="anchor">§</a></h2><div class="methods"><details class="toggle" open><summary><section id="associatedtype.Output" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.64.0">1.64.0</span> · <a class="src" href="../../src/core/future/into_future.rs.html#111">Source</a></span><h4 class="code-header">type <a href="#associatedtype.Output" class="associatedtype">Output</a></h4></section></summary><div class="docblock"><p>这个 future 完成时会产出的结果。</p>
+</div></details><details class="toggle" open><summary><section id="associatedtype.IntoFuture" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.64.0">1.64.0</span> · <a class="src" href="../../src/core/future/into_future.rs.html#115">Source</a></span><h4 class="code-header">type <a href="#associatedtype.IntoFuture" class="associatedtype">IntoFuture</a>: <a class="trait" href="trait.Future.html" title="trait std::future::Future">Future</a>&lt;Output = Self::<a class="associatedtype" href="trait.IntoFuture.html#associatedtype.Output" title="type std::future::IntoFuture::Output">Output</a>&gt;</h4></section></summary><div class="docblock"><p>我们会把这个值转换成哪一种 future？</p>
+</div></details></div><h2 id="required-methods" class="section-header">Required Methods<a href="#required-methods" class="anchor">§</a></h2><div class="methods"><details class="toggle method-toggle" open><summary><section id="tymethod.into_future" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.64.0">1.64.0</span> · <a class="src" href="../../src/core/future/into_future.rs.html#134">Source</a></span><h4 class="code-header">fn <a href="#tymethod.into_future" class="fn">into_future</a>(self) -&gt; Self::<a class="associatedtype" href="trait.IntoFuture.html#associatedtype.IntoFuture" title="type std::future::IntoFuture::IntoFuture">IntoFuture</a></h4></section></summary><div class="docblock"><p>从一个值创建 future。</p>
+<h5 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="examples"></a>示例</h5>
+<p>基本用法：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::future::IntoFuture;
+
+<span class="kw">let </span>v = <span class="kw">async </span>{ <span class="string">"meow" </span>};
+<span class="kw">let </span><span class="kw-2">mut </span>fut = v.into_future();
+<span class="macro">assert_eq!</span>(<span class="string">"meow"</span>, fut.<span class="kw">await</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::future::IntoFuture;%0A++++%0A++++async+fn+foo()+%7B%0A++++let+v+=+async+%7B+%22meow%22+%7D;%0A++++let+mut+fut+=+v.into_future();%0A++++assert_eq!(%22meow%22,+fut.await);%0A++++%7D%0A%7D&amp;edition=2024"></a></div></div></details></div><h2 id="dyn-compatibility" class="section-header">Dyn Compatibility<a href="#dyn-compatibility" class="anchor">§</a></h2><div class="dyn-compatibility-info"><p>This trait <b>is</b> <a href="https://doc.rust-lang.org/nightly/reference/items/traits.html#dyn-compatibility">dyn compatible</a>.</p><p><i>In older versions of Rust, dyn compatibility was called "object safety".</i></p></div><h2 id="implementors" class="section-header">Implementors<a href="#implementors" class="anchor">§</a></h2><div id="implementors-list"><div class="negative-marker"></div><details class="toggle implementors-toggle"><summary><section id="impl-IntoFuture-for-F" class="impl"><span class="rightside"><span class="since" title="Stable since Rust version 1.64.0">1.64.0</span> · <a class="src" href="../../src/core/future/into_future.rs.html#138">Source</a></span><a href="#impl-IntoFuture-for-F" class="anchor">§</a><h3 class="code-header">impl&lt;F&gt; <a class="trait" href="trait.IntoFuture.html" title="trait std::future::IntoFuture">IntoFuture</a> for F<div class="where">where
+    F: <a class="trait" href="trait.Future.html" title="trait std::future::Future">Future</a>,</div></h3></section></summary><div class="impl-items"><section id="associatedtype.Output-1" class="associatedtype trait-impl"><a class="src rightside" href="../../src/core/future/into_future.rs.html#139">Source</a><a href="#associatedtype.Output-1" class="anchor">§</a><h4 class="code-header">type <a href="#associatedtype.Output" class="associatedtype">Output</a> = &lt;F as <a class="trait" href="trait.Future.html" title="trait std::future::Future">Future</a>&gt;::<a class="associatedtype" href="trait.Future.html#associatedtype.Output" title="type std::future::Future::Output">Output</a></h4></section><section id="associatedtype.IntoFuture-1" class="associatedtype trait-impl"><a class="src rightside" href="../../src/core/future/into_future.rs.html#140">Source</a><a href="#associatedtype.IntoFuture-1" class="anchor">§</a><h4 class="code-header">type <a href="#associatedtype.IntoFuture" class="associatedtype">IntoFuture</a> = F</h4></section></div></details></div><script src="../../trait.impl/core/future/into_future/trait.IntoFuture.js" async></script></section></div></main></body></html>

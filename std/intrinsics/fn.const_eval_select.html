@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="根据具体情境选择调用哪个函数。"><title>const_eval_select in std::intrinsics - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc fn"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">const_eval_select</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../std/index.html"><img class="rust-logo" src="../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">const_<wbr>eval_<wbr>select</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#类型要求" title="类型要求">类型要求</a></li><li><a href="#稳定性方面的注意事项" title="稳定性方面的注意事项">稳定性方面的注意事项</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="index.html">In std::<wbr>intrinsics</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">std</a>::<wbr><a href="index.html">intrinsics</a></div><h1>Function <span class="fn">const_<wbr>eval_<wbr>select</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../src/core/intrinsics/mod.rs.html#2524-2531">Source</a> </span></div><pre class="rust item-decl"><code>pub const fn const_eval_select&lt;ARG, F, G, RET&gt;(
+    _arg: ARG,
+    _called_in_const: F,
+    _called_at_rt: G,
+) -&gt; RET<div class="where">where
+    ARG: <a class="trait" href="../marker/trait.Tuple.html" title="trait std::marker::Tuple">Tuple</a>,
+    G: <a class="trait" href="../ops/trait.FnOnce.html" title="trait std::ops::FnOnce">FnOnce</a>&lt;ARG, Output = RET&gt;,
+    F: <a class="trait" href="../ops/trait.FnOnce.html" title="trait std::ops::FnOnce">FnOnce</a>&lt;ARG, Output = RET&gt;,</div></code></pre><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>core_intrinsics</code>)</span></div></span><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>根据具体情境选择调用哪个函数。</p>
+<p>如果这个函数是在编译期（compile-time，也就是编译的时候）求值的，那么对
+这个intrinsic的调用会被替换成对 <code>called_in_const</code> 的调用；否则
+它会被替换成对 <code>called_at_rt</code> 的调用。</p>
+<p>调用这个函数是安全的，不过请注意下面关于稳定性的说明。</p>
+<h2 id="类型要求"><a class="doc-anchor" href="#%E7%B1%BB%E5%9E%8B%E8%A6%81%E6%B1%82">§</a><a id="type-requirements"></a>类型要求</h2>
+<p>这两个函数必须都是函数项（function item，直接写出函数名得到的那种值）。它们不能是函数
+指针，也不能是闭包（closure）。第一个函数必须是 <code>const fn</code>。</p>
+<p><code>arg</code> 是打包成元组（tuple，把几个值组合在一起）的参数，它会被传给这两个函数中的
+那一个函数，因此这两个函数都必须接受同一类型的
+参数。两个函数都必须返回 RET。</p>
+<h2 id="稳定性方面的注意事项"><a class="doc-anchor" href="#%E7%A8%B3%E5%AE%9A%E6%80%A7%E6%96%B9%E9%9D%A2%E7%9A%84%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9">§</a><a id="stability-concerns"></a>稳定性方面的注意事项</h2>
+<p>Rust 还没有决定是否允许 <code>const fn</code> 自己判断它
+是在编译期（compile-time，编译的时候）还是在运行期（runtime，程序运行的时候）执行。因此，只要是在稳定版（stable，正式发布的版本）代码能访问到的地方使用这个
+intrinsic，最关键的就是：
+那个稳定的 <code>const fn</code> 在两种
+执行方式下的整体行为必须相同。（这里，未定义行为被算作与任何其他行为“相同”，
+所以如果这个函数在运行期表现出未定义行为，
+那么它在编译期就可以想怎么做就怎么做。）</p>
+<p>下面这个例子说明了它可能怎样引发问题：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#![feature(const_eval_select)]
+#![feature(core_intrinsics)]
+</span><span class="kw">use </span>std::intrinsics::const_eval_select;
+
+<span class="comment">// Standard library
+</span><span class="kw">pub const fn </span>inconsistent() -&gt; i32 {
+    <span class="kw">fn </span>runtime() -&gt; i32 { <span class="number">1 </span>}
+    <span class="kw">const fn </span>compiletime() -&gt; i32 { <span class="number">2 </span>}
+
+    <span class="comment">// ⚠ This code violates the required equivalence of `compiletime`
+    // and `runtime`.
+    </span>const_eval_select((), compiletime, runtime)
+}
+
+<span class="comment">// User Crate
+</span><span class="kw">const </span>X: i32 = inconsistent();
+<span class="kw">let </span>x = inconsistent();
+<span class="macro">assert_eq!</span>(x, X);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(const_eval_select)%5D%0A%23!%5Bfeature(core_intrinsics)%5D%0A%23!%5Ballow(internal_features)%5D%0A%0Afn+main()+%7B%0A++++use+std::intrinsics::const_eval_select;%0A++++%0A++++//+Standard+library%0A++++pub+const+fn+inconsistent()+-%3E+i32+%7B%0A++++++++fn+runtime()+-%3E+i32+%7B+1+%7D%0A++++++++const+fn+compiletime()+-%3E+i32+%7B+2+%7D%0A++++%0A++++++++//+%E2%9A%A0+This+code+violates+the+required+equivalence+of+%60compiletime%60%0A++++++++//+and+%60runtime%60.%0A++++++++const_eval_select((),+compiletime,+runtime)%0A++++%7D%0A++++%0A++++//+User+Crate%0A++++const+X:+i32+=+inconsistent();%0A++++let+x+=+inconsistent();%0A++++assert_eq!(x,+X);%0A%7D&amp;version=nightly&amp;edition=2024"></a></div>
+<p>目前，这样的断言总是会成功；在 Rust 做出
+别的决定之前，都不应该违反这条原则。</p>
+</div></details></section></div></main></body></html>

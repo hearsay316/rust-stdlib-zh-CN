@@ -1,0 +1,264 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="rustc（Rust 编译器）内部用来手写 MIR（Rust 的一种中间表示，也就是编译器在生成机器码之前用的一种代码形式）的工具。"><title>core::intrinsics::mir - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="core" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module mir</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../../core/index.html"><img class="rust-logo" src="../../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../../core/index.html">core</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module mir</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#示例" title="示例">示例</a></li><li><a href="#语法" title="语法">语法</a><ul><li><a href="#局部变量" title="局部变量">局部变量</a></li><li><a href="#位置place" title="位置（Place）">位置（Place）</a></li><li><a href="#操作数operand" title="操作数（Operand）">操作数（Operand）</a></li><li><a href="#语句" title="语句">语句</a></li><li><a href="#右值rvalue" title="右值（Rvalue）">右值（Rvalue）</a></li><li><a href="#终止语句terminator" title="终止语句（Terminator）">终止语句（Terminator）</a></li><li><a href="#调试信息debuginfo" title="调试信息（Debuginfo）">调试信息（Debuginfo）</a></li></ul></li></ul><h3><a href="#reexports">Module Items</a></h3><ul class="block"><li><a href="#reexports" title="Re-exports">Re-exports</a></li><li><a href="#macros" title="Macros">Macros</a></li><li><a href="#structs" title="Structs">Structs</a></li><li><a href="#enums" title="Enums">Enums</a></li><li><a href="#functions" title="Functions">Functions</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In core::<wbr>intrinsics</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../index.html">core</a>::<wbr><a href="../index.html">intrinsics</a></div><h1>Module <span>mir</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../src/core/intrinsics/mir.rs.html#1-783">Source</a> </span></div><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>custom_mir</code>)</span></div></span><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>rustc（Rust 编译器）内部用来手写 MIR（Rust 的一种中间表示，也就是编译器在生成机器码之前用的一种代码形式）的工具。</p>
+<p>如果出于某些原因，你并不是在编写 rustc 测试，却发现自己正在考虑使用
+这个功能，那就回头吧。它<em>极其</em>不稳定。我们完全没有打算让
+除了 rustc 的测试套件（编译器自带的一整套测试）刚好用到的那些东西之外，其他任何写法都能正常工作。如果你打错
+一个字，编译器很可能会报内部错误（ICE，即编译器自己出了故障）。说真的，这个功能解决不了你的问题。不如转而
+支持 <a href="https://github.com/rust-lang/rustc_public">rustc public 项目组</a>。</p>
+<p>本模块的文档讲的是怎么使用这个功能。如果你感兴趣的是
+怎么修改它的实现，那些文档大部分都在
+<code>rustc_mir_build/src/build/custom/mod.rs</code> 里。</p>
+<p>典型的用法看起来是这样：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#![feature(core_intrinsics, custom_mir)]
+#![allow(internal_features)]
+
+</span><span class="kw">use </span>core::intrinsics::mir::<span class="kw-2">*</span>;
+
+<span class="attr">#[custom_mir(dialect = <span class="string">"built"</span>)]
+</span><span class="kw">pub fn </span>simple(x: i32) -&gt; i32 {
+    <span class="macro">mir!</span> {
+        <span class="kw">let </span>temp2: i32;
+
+        {
+            <span class="kw">let </span>temp1 = x;
+            Goto(my_second_block)
+        }
+
+        my_second_block = {
+            temp2 = Move(temp1);
+            RET = temp2;
+            Return()
+        }
+    }
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(core_intrinsics,+custom_mir)%5D%0A%23!%5Ballow(internal_features)%5D%0A%0A%0A%23%5Ballow(unused_extern_crates)%5D%0Aextern+crate+r%23core;%0Afn+main()+%7B%0A++++use+core::intrinsics::mir::*;%0A++++%0A++++%23%5Bcustom_mir(dialect+=+%22built%22)%5D%0A++++pub+fn+simple(x:+i32)+-%3E+i32+%7B%0A++++++++mir!+%7B%0A++++++++++++let+temp2:+i32;%0A++++%0A++++++++++++%7B%0A++++++++++++++++let+temp1+=+x;%0A++++++++++++++++Goto(my_second_block)%0A++++++++++++%7D%0A++++%0A++++++++++++my_second_block+=+%7B%0A++++++++++++++++temp2+=+Move(temp1);%0A++++++++++++++++RET+=+temp2;%0A++++++++++++++++Return()%0A++++++++++++%7D%0A++++++++%7D%0A++++%7D%0A%7D&amp;version=nightly&amp;edition=2024"></a></div>
+<p><code>custom_mir</code> 属性告诉编译器把这个函数当作自定义 MIR 来处理。这个
+属性只能用在函数上——没有任何办法把自定义 MIR 插到
+另一个函数的中间。<code>dialect</code> 和 <code>phase</code> 这两个参数用来说明你在这里插入的是哪一种 <a href="https://doc.rust-lang.org/nightly/nightly-rustc/rustc_middle/mir/enum.MirPhase.html">MIR 版本</a>。一般来说，你会想用 <code>#![custom_mir(dialect = "built")]</code>，
+前提是你希望自己写的 MIR 被完整的 MIR 流水线（编译器处理 MIR 时依次执行的一串步骤）修改；否则就用 <code>#![custom_mir(dialect = "runtime", phase = "optimized")]</code>。</p>
+<p><a href="macro.mir.html" title="macro core::intrinsics::mir::mir"><code>mir!</code></a> 宏的输入包括：</p>
+<ul>
+<li>可选的返回类型标注，写法是 <code>type RET = ...;</code>。遇到下面的情况时必须写：
+编译器推断不出 RET 的类型。</li>
+<li>一串局部变量的声明，可以为空。局部变量也可以就地声明，也就是直接写在
+用 <code>let</code> 赋值的地方。类型推断（编译器自动推出变量的类型）一般都能用；遮蔽（用同一个名字重新声明一个新变量）则不行。</li>
+<li>一串基本块（一段按顺序执行的代码）。其中第一个是起始块，程序从这里开始执行。
+除了起始块，其余每个块都要起一个名字，这样才能在后面
+引用它们。
+<ul>
+<li>每个块都是一串以分号结尾的语句，最后跟着一个终止语句（terminator，决定接下来执行哪个块）。
+各种语句和终止语句的写法，都设计得尽可能接近
+Rust 本身类似概念的语法。完整列表见下文。</li>
+</ul>
+</li>
+</ul>
+<h2 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="examples"></a>示例</h2>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#![feature(core_intrinsics, custom_mir)]
+#![allow(internal_features)]
+#![allow(unused_assignments)]
+
+</span><span class="kw">use </span>core::intrinsics::mir::<span class="kw-2">*</span>;
+
+<span class="attr">#[custom_mir(dialect = <span class="string">"built"</span>)]
+</span><span class="kw">pub fn </span>choose_load(a: <span class="kw-2">&amp;</span>i32, b: <span class="kw-2">&amp;</span>i32, c: bool) -&gt; i32 {
+    <span class="macro">mir!</span> {
+        {
+            <span class="kw">match </span>c {
+                <span class="bool-val">true </span>=&gt; t,
+                <span class="kw">_ </span>=&gt; f,
+            }
+        }
+
+        t = {
+            <span class="kw">let </span>temp = a;
+            Goto(load_and_exit)
+        }
+
+        f = {
+            temp = b;
+            Goto(load_and_exit)
+        }
+
+        load_and_exit = {
+            RET = <span class="kw-2">*</span>temp;
+            Return()
+        }
+    }
+}
+
+<span class="attr">#[custom_mir(dialect = <span class="string">"built"</span>)]
+</span><span class="kw">fn </span>unwrap_unchecked&lt;T&gt;(opt: <span class="prelude-ty">Option</span>&lt;T&gt;) -&gt; T {
+    <span class="macro">mir!</span> {
+        {
+            RET = Move(Field(Variant(opt, <span class="number">1</span>), <span class="number">0</span>));
+            Return()
+        }
+    }
+}
+
+<span class="attr">#[custom_mir(dialect = <span class="string">"runtime"</span>, phase = <span class="string">"optimized"</span>)]
+</span><span class="kw">fn </span>push_and_pop&lt;T&gt;(v: <span class="kw-2">&amp;mut </span>Vec&lt;T&gt;, value: T) {
+    <span class="macro">mir!</span> {
+        <span class="kw">let </span>_unused;
+        <span class="kw">let </span>popped;
+
+        {
+            Call(_unused = Vec::push(v, value), ReturnTo(pop), UnwindContinue())
+        }
+
+        pop = {
+            Call(popped = Vec::pop(v), ReturnTo(drop), UnwindContinue())
+        }
+
+        drop = {
+            Drop(popped, ReturnTo(ret), UnwindContinue())
+        }
+
+        ret = {
+            Return()
+        }
+    }
+}
+
+<span class="attr">#[custom_mir(dialect = <span class="string">"runtime"</span>, phase = <span class="string">"optimized"</span>)]
+</span><span class="kw">fn </span>annotated_return_type() -&gt; (i32, bool) {
+    <span class="macro">mir!</span> {
+        <span class="kw">type </span>RET = (i32, bool);
+        {
+            RET.<span class="number">0 </span>= <span class="number">1</span>;
+            RET.<span class="number">1 </span>= <span class="bool-val">true</span>;
+            Return()
+        }
+    }
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(core_intrinsics,+custom_mir)%5D%0A%23!%5Ballow(internal_features)%5D%0A%0A%23!%5Ballow(unused_assignments)%5D%0A%0A%0A%23%5Ballow(unused_extern_crates)%5D%0Aextern+crate+r%23core;%0Afn+main()+%7B%0A++++use+core::intrinsics::mir::*;%0A++++%0A++++%23%5Bcustom_mir(dialect+=+%22built%22)%5D%0A++++pub+fn+choose_load(a:+%26i32,+b:+%26i32,+c:+bool)+-%3E+i32+%7B%0A++++++++mir!+%7B%0A++++++++++++%7B%0A++++++++++++++++match+c+%7B%0A++++++++++++++++++++true+=%3E+t,%0A++++++++++++++++++++_+=%3E+f,%0A++++++++++++++++%7D%0A++++++++++++%7D%0A++++%0A++++++++++++t+=+%7B%0A++++++++++++++++let+temp+=+a;%0A++++++++++++++++Goto(load_and_exit)%0A++++++++++++%7D%0A++++%0A++++++++++++f+=+%7B%0A++++++++++++++++temp+=+b;%0A++++++++++++++++Goto(load_and_exit)%0A++++++++++++%7D%0A++++%0A++++++++++++load_and_exit+=+%7B%0A++++++++++++++++RET+=+*temp;%0A++++++++++++++++Return()%0A++++++++++++%7D%0A++++++++%7D%0A++++%7D%0A++++%0A++++%23%5Bcustom_mir(dialect+=+%22built%22)%5D%0A++++fn+unwrap_unchecked%3CT%3E(opt:+Option%3CT%3E)+-%3E+T+%7B%0A++++++++mir!+%7B%0A++++++++++++%7B%0A++++++++++++++++RET+=+Move(Field(Variant(opt,+1),+0));%0A++++++++++++++++Return()%0A++++++++++++%7D%0A++++++++%7D%0A++++%7D%0A++++%0A++++%23%5Bcustom_mir(dialect+=+%22runtime%22,+phase+=+%22optimized%22)%5D%0A++++fn+push_and_pop%3CT%3E(v:+%26mut+Vec%3CT%3E,+value:+T)+%7B%0A++++++++mir!+%7B%0A++++++++++++let+_unused;%0A++++++++++++let+popped;%0A++++%0A++++++++++++%7B%0A++++++++++++++++Call(_unused+=+Vec::push(v,+value),+ReturnTo(pop),+UnwindContinue())%0A++++++++++++%7D%0A++++%0A++++++++++++pop+=+%7B%0A++++++++++++++++Call(popped+=+Vec::pop(v),+ReturnTo(drop),+UnwindContinue())%0A++++++++++++%7D%0A++++%0A++++++++++++drop+=+%7B%0A++++++++++++++++Drop(popped,+ReturnTo(ret),+UnwindContinue())%0A++++++++++++%7D%0A++++%0A++++++++++++ret+=+%7B%0A++++++++++++++++Return()%0A++++++++++++%7D%0A++++++++%7D%0A++++%7D%0A++++%0A++++%23%5Bcustom_mir(dialect+=+%22runtime%22,+phase+=+%22optimized%22)%5D%0A++++fn+annotated_return_type()+-%3E+(i32,+bool)+%7B%0A++++++++mir!+%7B%0A++++++++++++type+RET+=+(i32,+bool);%0A++++++++++++%7B%0A++++++++++++++++RET.0+=+1;%0A++++++++++++++++RET.1+=+true;%0A++++++++++++++++Return()%0A++++++++++++%7D%0A++++++++%7D%0A++++%7D%0A%7D&amp;version=nightly&amp;edition=2024"></a></div>
+<p>我们也能触发那种要到编译器足够靠后的阶段才会出现的
+编译失败：</p>
+
+<div class="example-wrap compile_fail"><a href="#" class="tooltip" title="This example deliberately fails to compile">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="attr">#![feature(core_intrinsics, custom_mir)]
+
+</span><span class="kw">extern crate </span>core;
+<span class="kw">use </span>core::intrinsics::mir::<span class="kw-2">*</span>;
+
+<span class="attr">#[custom_mir(dialect = <span class="string">"built"</span>)]
+</span><span class="kw">fn </span>borrow_error(should_init: bool) -&gt; i32 {
+    <span class="macro">mir!</span> {
+        <span class="kw">let </span>temp: i32;
+
+        {
+            <span class="kw">match </span>should_init {
+                <span class="bool-val">true </span>=&gt; init,
+                <span class="kw">_ </span>=&gt; use_temp,
+            }
+        }
+
+        init = {
+            temp = <span class="number">0</span>;
+            Goto(use_temp)
+        }
+
+        use_temp = {
+            RET = temp;
+            Return()
+        }
+    }
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(core_intrinsics,+custom_mir)%5D%0A%0A%0Aextern+crate+core;%0Afn+main()+%7B%0A++++use+core::intrinsics::mir::*;%0A++++%0A++++%23%5Bcustom_mir(dialect+=+%22built%22)%5D%0A++++fn+borrow_error(should_init:+bool)+-%3E+i32+%7B%0A++++++++mir!+%7B%0A++++++++++++let+temp:+i32;%0A++++%0A++++++++++++%7B%0A++++++++++++++++match+should_init+%7B%0A++++++++++++++++++++true+=%3E+init,%0A++++++++++++++++++++_+=%3E+use_temp,%0A++++++++++++++++%7D%0A++++++++++++%7D%0A++++%0A++++++++++++init+=+%7B%0A++++++++++++++++temp+=+0;%0A++++++++++++++++Goto(use_temp)%0A++++++++++++%7D%0A++++%0A++++++++++++use_temp+=+%7B%0A++++++++++++++++RET+=+temp;%0A++++++++++++++++Return()%0A++++++++++++%7D%0A++++++++%7D%0A++++%7D%0A%7D&amp;version=nightly&amp;edition=2024"></a></div><div class="example-wrap"><pre class="language-text"><code>error[E0381]: used binding is possibly-uninitialized
+  --&gt; test.rs:24:13
+   |
+8  | /     mir! {
+9  | |         let temp: i32;
+10 | |
+11 | |         {
+...  |
+19 | |             temp = 0;
+   | |             -------- binding initialized here in some conditions
+...  |
+24 | |             RET = temp;
+   | |             ^^^^^^^^^^ value used here but it is possibly-uninitialized
+25 | |             Return()
+26 | |         }
+27 | |     }
+   | |_____- binding declared here but left uninitialized
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0381`.</code></pre></div><h2 id="语法"><a class="doc-anchor" href="#%E8%AF%AD%E6%B3%95">§</a><a id="syntax"></a>语法</h2>
+<p>下面的列表完整地说明了各种 MIR 结构可以怎样创建。
+列表里没有的东西，都应当当作不支持；欢迎大家提交 PR（拉取请求，也就是请求把自己的代码合并进项目）。</p>
+<h5 id="局部变量"><a class="doc-anchor" href="#%E5%B1%80%E9%83%A8%E5%8F%98%E9%87%8F">§</a><a id="locals"></a>局部变量</h5>
+<ul>
+<li>返回值所在的局部变量 <code>_0</code> 总是可以通过 <code>RET</code> 来访问。</li>
+<li>函数参数可以用它们原本的名字来访问。</li>
+<li>其余所有局部变量都需要先在某个地方用 <code>let</code> 声明，之后就能按名字访问。</li>
+</ul>
+<h5 id="位置place"><a class="doc-anchor" href="#%E4%BD%8D%E7%BD%AEplace">§</a><a id="places"></a>位置（Place）</h5>
+<ul>
+<li>局部变量会隐式地（也就是自动地，不用额外写代码）转换成位置。</li>
+<li>访问字段、解引用（顺着指针取出它指向的东西）和索引都按平常的写法用。</li>
+<li>要访问枚举变体（variant，枚举的某一种取值）里的字段，可以用 <a href="fn.Variant.html" title="fn core::intrinsics::mir::Variant"><code>Variant</code></a> 和 <a href="fn.Field.html" title="fn core::intrinsics::mir::Field"><code>Field</code></a> 这两个关联函数，
+详情请看它们的文档。</li>
+</ul>
+<h5 id="操作数operand"><a class="doc-anchor" href="#%E6%93%8D%E4%BD%9C%E6%95%B0operand">§</a><a id="operands"></a>操作数（Operand）</h5>
+<ul>
+<li>位置会隐式地转换成 <code>Copy</code>（复制）操作数。</li>
+<li><code>Move</code>（移动）操作数可以用 <a href="fn.Move.html" title="fn core::intrinsics::mir::Move"><code>Move</code></a> 来创建。</li>
+<li>常量代码块、字面量（直接写在代码里的值）、具名常量和常量参数都能直接使用。</li>
+<li><a href="fn.Static.html" title="fn core::intrinsics::mir::Static"><code>Static</code></a> 和 <a href="fn.StaticMut.html" title="fn core::intrinsics::mir::StaticMut"><code>StaticMut</code></a> 可以用来创建指向静态变量的 <code>&amp;T</code> 和 <code>*mut T</code>。它们在 MIR 里是
+常量，也是访问静态变量的唯一方式。</li>
+</ul>
+<h5 id="语句"><a class="doc-anchor" href="#%E8%AF%AD%E5%8F%A5">§</a><a id="statements"></a>语句</h5>
+<ul>
+<li>赋值语句就用 Rust 平常的赋值写法。</li>
+<li><a href="fn.StorageLive.html" title="fn core::intrinsics::mir::StorageLive"><code>StorageLive</code></a>、<a href="fn.StorageDead.html" title="fn core::intrinsics::mir::StorageDead"><code>StorageDead</code></a>、<a href="fn.StorageAlloc.html" title="fn core::intrinsics::mir::StorageAlloc"><code>StorageAlloc</code></a> 这几种语句都有对应的关联函数。</li>
+</ul>
+<h5 id="右值rvalue"><a class="doc-anchor" href="#%E5%8F%B3%E5%80%BCrvalue">§</a><a id="rvalues"></a>右值（Rvalue）</h5>
+<ul>
+<li>操作数会隐式地转换成 <code>Use</code>（使用）右值。</li>
+<li><code>&amp;</code>、<code>&amp;mut</code>、<code>addr_of!</code> 和 <code>addr_of_mut!</code> 都可以用来创建各自对应的右值。</li>
+<li><a href="fn.CastTransmute.html" title="fn core::intrinsics::mir::CastTransmute"><code>CastTransmute</code></a>、<a href="fn.CastPtrToPtr.html" title="fn core::intrinsics::mir::CastPtrToPtr"><code>CastPtrToPtr</code></a>、<a href="fn.CastUnsize.html" title="fn core::intrinsics::mir::CastUnsize"><code>CastUnsize</code></a> 和 <a href="fn.Discriminant.html" title="fn core::intrinsics::mir::Discriminant"><code>Discriminant</code></a>
+都有对应的关联函数。</li>
+<li>一元运算和二元运算就用 Rust 平常的写法，比如 <code>a * b</code>、<code>!c</code> 等。</li>
+<li>二元运算 <code>Offset</code>（偏移）可以用 <a href="fn.Offset.html" title="fn core::intrinsics::mir::Offset"><code>Offset</code></a> 来创建。</li>
+<li>带溢出检查的二元运算，写法是把对应的二元运算包在 <a href="fn.Checked.html" title="fn core::intrinsics::mir::Checked"><code>Checked</code></a> 里。</li>
+<li>数组重复语法（<code>[foo; 10]</code>）会创建对应的右值。</li>
+</ul>
+<h5 id="终止语句terminator"><a class="doc-anchor" href="#%E7%BB%88%E6%AD%A2%E8%AF%AD%E5%8F%A5terminator">§</a><a id="terminators"></a>终止语句（Terminator）</h5>
+<ul>
+<li><a href="fn.Goto.html" title="fn core::intrinsics::mir::Goto"><code>Goto</code></a>、<a href="fn.Return.html" title="fn core::intrinsics::mir::Return"><code>Return</code></a>、<a href="fn.Unreachable.html" title="fn core::intrinsics::mir::Unreachable"><code>Unreachable</code></a> 和 <a href="fn.Drop.html" title="fn core::intrinsics::mir::Drop"><code>Drop</code></a> 都有关联函数。</li>
+<li><code>match some_int_operand</code> 会变成 <code>SwitchInt</code>。每个分支都应写成 <code>literal =&gt; basic_block</code>
+<ul>
+<li>例外的是最后一个分支，它必须写成 <code>_ =&gt; basic_block</code>，对应的是
+“其余情况”分支（前面的值都没匹配上时走的那一支）。</li>
+</ul>
+</li>
+<li><a href="fn.Call.html" title="fn core::intrinsics::mir::Call"><code>Call</code></a> 也有一个关联函数，写法比较特殊：
+<code>Call(ret_val = function(arg1, arg2, ...), ReturnTo(next_block), UnwindContinue())</code>。</li>
+<li><a href="fn.TailCall.html" title="fn core::intrinsics::mir::TailCall"><code>TailCall</code></a> 没有存放返回值的目标位置，也没有下一个块，所以它的写法只是
+<code>TailCall(function(arg1, arg2, ...))</code>。</li>
+</ul>
+<h5 id="调试信息debuginfo"><a class="doc-anchor" href="#%E8%B0%83%E8%AF%95%E4%BF%A1%E6%81%AFdebuginfo">§</a><a id="debuginfo"></a>调试信息（Debuginfo）</h5>
+<p>调试信息会把源代码里的变量名（这些变量可能已经不存在了）和
+指明该变量的值存放在哪里的 MIR 表达式关联起来。这样写所用的语法
+是：</p>
+<div class="example-wrap"><pre class="language-text"><code>debug source_var_name =&gt; expression;</code></pre></div>
+<p><code>expression</code> 里既可以用位置，也可以用常量。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#![allow(internal_features)]
+#![feature(core_intrinsics, custom_mir)]
+
+</span><span class="kw">use </span>core::intrinsics::mir::<span class="kw-2">*</span>;
+
+<span class="attr">#[custom_mir(dialect = <span class="string">"built"</span>)]
+</span><span class="kw">fn </span>debuginfo(arg: <span class="prelude-ty">Option</span>&lt;<span class="kw-2">&amp;</span>i32&gt;) {
+    <span class="macro">mir!</span>(
+        <span class="comment">// Debuginfo for a source variable `plain_local` that just duplicates `arg`.
+        </span>debug plain_local =&gt; arg;
+        <span class="comment">// Debuginfo for a source variable `projection` that can be computed by dereferencing
+        // a field of `arg`.
+        </span>debug projection =&gt; <span class="kw-2">*</span>Field::&lt;<span class="kw-2">&amp;</span>i32&gt;(Variant(arg, <span class="number">1</span>), <span class="number">0</span>);
+        <span class="comment">// Debuginfo for a source variable `constant` that always holds the value `5`.
+        </span>debug constant =&gt; <span class="number">5_usize</span>;
+        {
+            Return()
+        }
+    )
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Ballow(internal_features)%5D%0A%23!%5Bfeature(core_intrinsics,+custom_mir)%5D%0A%0A%0A%23%5Ballow(unused_extern_crates)%5D%0Aextern+crate+r%23core;%0Afn+main()+%7B%0A++++use+core::intrinsics::mir::*;%0A++++%0A++++%23%5Bcustom_mir(dialect+=+%22built%22)%5D%0A++++fn+debuginfo(arg:+Option%3C%26i32%3E)+%7B%0A++++++++mir!(%0A++++++++++++//+Debuginfo+for+a+source+variable+%60plain_local%60+that+just+duplicates+%60arg%60.%0A++++++++++++debug+plain_local+=%3E+arg;%0A++++++++++++//+Debuginfo+for+a+source+variable+%60projection%60+that+can+be+computed+by+dereferencing%0A++++++++++++//+a+field+of+%60arg%60.%0A++++++++++++debug+projection+=%3E+*Field::%3C%26i32%3E(Variant(arg,+1),+0);%0A++++++++++++//+Debuginfo+for+a+source+variable+%60constant%60+that+always+holds+the+value+%605%60.%0A++++++++++++debug+constant+=%3E+5_usize;%0A++++++++++++%7B%0A++++++++++++++++Return()%0A++++++++++++%7D%0A++++++++)%0A++++%7D%0A%7D&amp;version=nightly&amp;edition=2024"></a></div></div></details><h2 id="reexports" class="section-header">Re-exports<a href="#reexports" class="anchor">§</a></h2><dl class="item-table reexports"><dt id="reexport.ReasonAbi"><code>pub use UnwindTerminateReason::<a class="enum" href="enum.UnwindTerminateReason.html#variant.Abi" title="enum core::intrinsics::mir::UnwindTerminateReason">Abi</a> as ReasonAbi;</code><wbr><span class="stab unstable" title="">Experimental</span></dt><dt id="reexport.ReasonInCleanup"><code>pub use UnwindTerminateReason::<a class="enum" href="enum.UnwindTerminateReason.html#variant.InCleanup" title="enum core::intrinsics::mir::UnwindTerminateReason">InCleanup</a> as ReasonInCleanup;</code><wbr><span class="stab unstable" title="">Experimental</span></dt></dl><h2 id="macros" class="section-header">Macros<a href="#macros" class="anchor">§</a></h2><dl class="item-table"><dt><a class="macro" href="macro.mir.html" title="macro core::intrinsics::mir::mir">mir</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>用来生成自定义 MIR 的宏。</dd><dt><a class="macro" href="macro.place.html" title="macro core::intrinsics::mir::place">place</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>辅助宏，让你能把一个值表达式当作位置表达式来用。</dd></dl><h2 id="structs" class="section-header">Structs<a href="#structs" class="anchor">§</a></h2><dl class="item-table"><dt><a class="struct" href="struct.ReturnToArg.html" title="struct core::intrinsics::mir::ReturnToArg">Return<wbr>ToArg</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dt><a class="struct" href="struct.UnwindActionArg.html" title="struct core::intrinsics::mir::UnwindActionArg">Unwind<wbr>Action<wbr>Arg</a><wbr><span class="stab unstable" title="">Experimental</span></dt></dl><h2 id="enums" class="section-header">Enums<a href="#enums" class="anchor">§</a></h2><dl class="item-table"><dt><a class="enum" href="enum.BasicBlock.html" title="enum core::intrinsics::mir::BasicBlock">Basic<wbr>Block</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>表示基本块（一段按顺序执行的代码）的类型。</dd><dt><a class="enum" href="enum.CastKind.html" title="enum core::intrinsics::mir::CastKind">Cast<wbr>Kind</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dt><a class="enum" href="enum.PointerCoercion.html" title="enum core::intrinsics::mir::PointerCoercion">Pointer<wbr>Coercion</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dt><a class="enum" href="enum.Safety.html" title="enum core::intrinsics::mir::Safety">Safety</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dt><a class="enum" href="enum.UnwindTerminateReason.html" title="enum core::intrinsics::mir::UnwindTerminateReason">Unwind<wbr>Terminate<wbr>Reason</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>在栈展开过程中终止进程的原因。</dd></dl><h2 id="functions" class="section-header">Functions<a href="#functions" class="anchor">§</a></h2><dl class="item-table"><dt><a class="fn" href="fn.Assume.html" title="fn core::intrinsics::mir::Assume">Assume</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dt><a class="fn" href="fn.Call.html" title="fn core::intrinsics::mir::Call">Call</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>调用一个函数。</dd><dt><a class="fn" href="fn.Cast.html" title="fn core::intrinsics::mir::Cast">Cast</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>生成一个指定种类的转换。</dd><dt><a class="fn" href="fn.CastPtrToPtr.html" title="fn core::intrinsics::mir::CastPtrToPtr">Cast<wbr>PtrTo<wbr>Ptr</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>生成一个 <code>CastKind::PtrToPtr</code> 类型的转换。</dd><dt><a class="fn" href="fn.CastTransmute.html" title="fn core::intrinsics::mir::CastTransmute">Cast<wbr>Transmute</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>生成一个 <code>CastKind::Transmute</code> 类型的转换（cast）。</dd><dt><a class="fn" href="fn.CastUnsize.html" title="fn core::intrinsics::mir::CastUnsize">Cast<wbr>Unsize</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>生成一个 <code>CastKind::PointerCoercion(Unsize)</code> 类型的转换。</dd><dt><a class="fn" href="fn.Checked.html" title="fn core::intrinsics::mir::Checked">Checked</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dt><a class="fn" href="fn.Discriminant.html" title="fn core::intrinsics::mir::Discriminant">Discriminant</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>获取某个位置的判别值（discriminant，用来区分枚举是哪一个变体的那个值）。</dd><dt><a class="fn" href="fn.Drop.html" title="fn core::intrinsics::mir::Drop">Drop</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>丢弃（drop）某个位置里存放的内容。</dd><dt><a class="fn" href="fn.Field.html" title="fn core::intrinsics::mir::Field">Field</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>访问某个位置里指定序号的字段。</dd><dt><a class="fn" href="fn.Goto.html" title="fn core::intrinsics::mir::Goto">Goto</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dt><a class="fn" href="fn.Move.html" title="fn core::intrinsics::mir::Move">Move</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dt><a class="fn" href="fn.Offset.html" title="fn core::intrinsics::mir::Offset">Offset</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dt><a class="fn" href="fn.PtrMetadata.html" title="fn core::intrinsics::mir::PtrMetadata">PtrMetadata</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dt><a class="fn" href="fn.Return.html" title="fn core::intrinsics::mir::Return">Return</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dt><a class="fn" href="fn.ReturnTo.html" title="fn core::intrinsics::mir::ReturnTo">Return<wbr>To</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dt><a class="fn" href="fn.SetDiscriminant.html" title="fn core::intrinsics::mir::SetDiscriminant">SetDiscriminant</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dt><a class="fn" href="fn.Static.html" title="fn core::intrinsics::mir::Static">Static</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dt><a class="fn" href="fn.StaticMut.html" title="fn core::intrinsics::mir::StaticMut">Static<wbr>Mut</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dt><a class="fn" href="fn.StorageAlloc.html" title="fn core::intrinsics::mir::StorageAlloc">Storage<wbr>Alloc</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>如果这个局部变量是存活的但还没有分配存储空间，就为它分配一块装着未初始化
+字节的存储空间。如果这个局部变量已经有了存储空间，这条语句就没有任何效果。</dd><dt><a class="fn" href="fn.StorageDead.html" title="fn core::intrinsics::mir::StorageDead">Storage<wbr>Dead</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dt><a class="fn" href="fn.StorageLive.html" title="fn core::intrinsics::mir::StorageLive">Storage<wbr>Live</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dt><a class="fn" href="fn.TailCall.html" title="fn core::intrinsics::mir::TailCall">Tail<wbr>Call</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>调用一个函数。</dd><dt><a class="fn" href="fn.Unreachable.html" title="fn core::intrinsics::mir::Unreachable">Unreachable</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dt><a class="fn" href="fn.UnwindCleanup.html" title="fn core::intrinsics::mir::UnwindCleanup">Unwind<wbr>Cleanup</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>一种让程序在指定的基本块里继续执行的展开动作。</dd><dt><a class="fn" href="fn.UnwindContinue.html" title="fn core::intrinsics::mir::UnwindContinue">Unwind<wbr>Continue</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>一种继续栈展开的展开动作。</dd><dt><a class="fn" href="fn.UnwindResume.html" title="fn core::intrinsics::mir::UnwindResume">Unwind<wbr>Resume</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>一个让栈展开继续进行下去的终止语句。</dd><dt><a class="fn" href="fn.UnwindTerminate.html" title="fn core::intrinsics::mir::UnwindTerminate">Unwind<wbr>Terminate</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>一种终止程序执行的展开动作。</dd><dt><a class="fn" href="fn.UnwindUnreachable.html" title="fn core::intrinsics::mir::UnwindUnreachable">Unwind<wbr>Unreachable</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>一种会触发未定义行为（编译器不保证结果）的展开动作。</dd><dt><a class="fn" href="fn.Variant.html" title="fn core::intrinsics::mir::Variant">Variant</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>给这个位置加上一个指定序号的变体投影（也就是从它进一步取到某个变体）。</dd></dl></section></div></main></body></html>

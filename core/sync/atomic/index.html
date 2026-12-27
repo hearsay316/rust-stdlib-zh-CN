@@ -1,0 +1,197 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="原子类型"><title>core::sync::atomic - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="core" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module atomic</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../../core/index.html"><img class="rust-logo" src="../../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../../core/index.html">core</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module atomic</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#原子访问的内存模型" title="原子访问的内存模型">原子访问的内存模型</a></li><li><a href="#可移植性" title="可移植性">可移植性</a></li><li><a href="#对只读内存的原子访问" title="对只读内存的原子访问">对只读内存的原子访问</a></li><li><a href="#示例" title="示例">示例</a></li></ul><h3><a href="#structs">Module Items</a></h3><ul class="block"><li><a href="#structs" title="Structs">Structs</a></li><li><a href="#enums" title="Enums">Enums</a></li><li><a href="#constants" title="Constants">Constants</a></li><li><a href="#traits" title="Traits">Traits</a></li><li><a href="#functions" title="Functions">Functions</a></li><li><a href="#types" title="Type Aliases">Type Aliases</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In core::<wbr>sync</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../index.html">core</a>::<wbr><a href="../index.html">sync</a></div><h1>Module <span>atomic</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><span class="since" title="Stable since Rust version 1.6.0">1.6.0</span> · <a class="src" href="../../../src/core/sync/atomic.rs.html#1-4958">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>原子类型</p>
+<p>原子类型在线程之间提供基本的共享内存通信，
+并且是其他并发
+类型的构建块。</p>
+<p>这个模块定义了少数几种原始类型的原子版本，
+包括 <a href="type.AtomicBool.html" title="type core::sync::atomic::AtomicBool"><code>AtomicBool</code></a>、<a href="type.AtomicIsize.html" title="type core::sync::atomic::AtomicIsize"><code>AtomicIsize</code></a>、<a href="type.AtomicUsize.html" title="type core::sync::atomic::AtomicUsize"><code>AtomicUsize</code></a>、
+<a href="type.AtomicI8.html" title="type core::sync::atomic::AtomicI8"><code>AtomicI8</code></a>、<a href="type.AtomicU16.html" title="type core::sync::atomic::AtomicU16"><code>AtomicU16</code></a> 等。
+原子类型提供了一些操作，只要使用得当，就能同步
+线程之间的更新。</p>
+<p>原子变量可以安全地在线程之间共享（它们实现了 <a href="../../marker/trait.Sync.html" title="trait core::marker::Sync"><code>Sync</code></a>），
+但它们本身并不提供共享的机制，并且遵循
+<a href="../../../std/thread/index.html#the-threading-model">线程模型</a>。
+共享一个原子变量最常见的方式是把它放进一个 <a href="../../../std/sync/struct.Arc.html"><code>Arc</code></a>（一个
+原子引用计数的共享指针）里。</p>
+<p>原子类型可以存放在静态变量里，用
+像 <a href="struct.Atomic.html#method.new" title="associated function core::sync::atomic::Atomic::new"><code>AtomicBool::new</code></a> 这样的常量初始化函数来初始化。原子静态变量
+常常用于惰性的全局初始化。</p>
+<h3 id="原子访问的内存模型"><a class="doc-anchor" href="#%E5%8E%9F%E5%AD%90%E8%AE%BF%E9%97%AE%E7%9A%84%E5%86%85%E5%AD%98%E6%A8%A1%E5%9E%8B">§</a><a id="memory-model-for-atomic-accesses"></a>原子访问的内存模型</h3>
+<p>Rust 原子操作目前遵循和 <a href="https://en.cppreference.com/w/cpp/atomic">C++20 原子操作</a> 相同的规则，具体来说是
+<a href="https://timsong-cpp.github.io/cppwp/n4868/intro.multithread#intro.races"><code>intro.races</code></a> 一节中的规则，但不包括“consume”内存顺序。由于
+C++ 使用基于对象的内存模型，而 Rust 是基于访问的，所以要
+把 C++ 规则应用到 Rust 上，需要做一些转换工作：每当 C++ 谈到“某个对象的
+值”时，我们把它理解为执行一次读取所得到的字节。当 C++
+标准谈到“某个原子对象的值”时，这指的是执行一次
+原子加载的结果（通过这个模块里提供的操作）。“对原子对象的修改”
+指的是一次原子存储。</p>
+<p>最终的结果<em>几乎</em>等价于这样说：创建一个指向 Rust 原子类型之一的<em>共享引用</em>，
+对应于在 C++ 中创建一个 <code>atomic_ref</code>，并且当这个共享引用的生命周期结束时，这个 <code>atomic_ref</code> 就
+被销毁。主要的区别是，Rust
+允许对同一块内存并发地进行原子读取和非原子读取，因为这在
+C++ 内存模型里不会造成任何问题；它们在 C++ 中被禁止，只是因为 C++ 把内存划分成了“原子
+对象”和“非原子对象”（<code>atomic_ref</code> 会暂时把一个非原子对象
+转换成原子对象）。</p>
+<p>这个模型最重要的方面是<em>数据竞争</em>是未定义行为。数据竞争
+被定义为相互冲突的、未同步的访问，且其中至少有一个访问是
+非原子的。这里，如果两个访问影响的内存区域重叠，并且
+其中至少有一个是写入，它们就是<em>冲突的</em>。（一个没有成功的 <code>compare_exchange</code> 或 <code>compare_exchange_weak</code>
+不算写入。）如果按照内存模型的“先发生于”顺序，它们
+谁都不<em>先发生于</em>另一个，它们就是<em>未同步的</em>。</p>
+<p>在这个内存模型中，另一个可能导致未定义行为的原因是混合大小的访问：Rust
+继承了 C++ 的限制：未同步的原子访问不能部分重叠，
+但有一个例外：只要所有访问都是读取，就允许混合大小的访问。换句
+话说，每一对未同步的原子访问都必须要么互不相交，要么访问完全
+相同的内存（包括使用相同的访问大小），要么两者都是读取。这个访问
+自身会带来的任何同步，在判断这两个
+访问是否同步时<em>不</em>被考虑：不同大小的访问之间的“从中读取”边永远不能增加
+新的同步，它只能由已经发生的同步来证明其合理性。</p>
+<p>每次原子访问都带有一个 <a href="enum.Ordering.html" title="enum core::sync::atomic::Ordering"><code>Ordering</code></a>，它定义了这次操作如何和
+“先发生于”顺序交互。这些顺序的行为和对应的 <a href="https://en.cppreference.com/w/cpp/atomic/memory_order">C++20 原子
+顺序</a>相同。更多信息请参阅 <a href="../../../nomicon/atomics.html">nomicon</a>。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::sync::atomic::{AtomicU16, AtomicU8, Ordering};
+<span class="kw">use </span>std::mem::transmute;
+<span class="kw">use </span>std::thread;
+
+<span class="kw">let </span>atomic = AtomicU16::new(<span class="number">0</span>);
+
+thread::scope(|s| {
+    <span class="comment">// This is UB: conflicting non-synchronized accesses, at least one of which is non-atomic.
+    </span>s.spawn(|| atomic.store(<span class="number">1</span>, Ordering::Relaxed)); <span class="comment">// atomic store
+    </span>s.spawn(|| <span class="kw">unsafe </span>{ atomic.as_ptr().write(<span class="number">2</span>) }); <span class="comment">// non-atomic write
+</span>});
+
+thread::scope(|s| {
+    <span class="comment">// This is fine: the accesses do not conflict (as none of them performs any modification).
+    // In C++ this would be disallowed since creating an `atomic_ref` precludes
+    // further non-atomic accesses, but Rust does not have that limitation.
+    </span>s.spawn(|| atomic.load(Ordering::Relaxed)); <span class="comment">// atomic load
+    </span>s.spawn(|| <span class="kw">unsafe </span>{ atomic.as_ptr().read() }); <span class="comment">// non-atomic read
+</span>});
+
+thread::scope(|s| {
+    <span class="comment">// This is fine: `join` synchronizes the code in a way such that the atomic
+    // store happens-before the non-atomic write.
+    </span><span class="kw">let </span>handle = s.spawn(|| atomic.store(<span class="number">1</span>, Ordering::Relaxed)); <span class="comment">// atomic store
+    </span>handle.join().expect(<span class="string">"thread won't panic"</span>); <span class="comment">// synchronize
+    </span>s.spawn(|| <span class="kw">unsafe </span>{ atomic.as_ptr().write(<span class="number">2</span>) }); <span class="comment">// non-atomic write
+</span>});
+
+thread::scope(|s| {
+    <span class="comment">// This is UB: non-synchronized conflicting differently-sized atomic accesses.
+    </span>s.spawn(|| atomic.store(<span class="number">1</span>, Ordering::Relaxed));
+    s.spawn(|| <span class="kw">unsafe </span>{
+        <span class="kw">let </span>differently_sized = transmute::&lt;<span class="kw-2">&amp;</span>AtomicU16, <span class="kw-2">&amp;</span>AtomicU8&gt;(<span class="kw-2">&amp;</span>atomic);
+        differently_sized.store(<span class="number">2</span>, Ordering::Relaxed);
+    });
+});
+
+thread::scope(|s| {
+    <span class="comment">// This is fine: `join` synchronizes the code in a way such that
+    // the 1-byte store happens-before the 2-byte store.
+    </span><span class="kw">let </span>handle = s.spawn(|| atomic.store(<span class="number">1</span>, Ordering::Relaxed));
+    handle.join().expect(<span class="string">"thread won't panic"</span>);
+    s.spawn(|| <span class="kw">unsafe </span>{
+        <span class="kw">let </span>differently_sized = transmute::&lt;<span class="kw-2">&amp;</span>AtomicU16, <span class="kw-2">&amp;</span>AtomicU8&gt;(<span class="kw-2">&amp;</span>atomic);
+        differently_sized.store(<span class="number">2</span>, Ordering::Relaxed);
+    });
+});</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::sync::atomic::%7BAtomicU16,+AtomicU8,+Ordering%7D;%0A++++use+std::mem::transmute;%0A++++use+std::thread;%0A++++%0A++++let+atomic+=+AtomicU16::new(0);%0A++++%0A++++thread::scope(%7Cs%7C+%7B%0A++++++++//+This+is+UB:+conflicting+non-synchronized+accesses,+at+least+one+of+which+is+non-atomic.%0A++++++++s.spawn(%7C%7C+atomic.store(1,+Ordering::Relaxed));+//+atomic+store%0A++++++++s.spawn(%7C%7C+unsafe+%7B+atomic.as_ptr().write(2)+%7D);+//+non-atomic+write%0A++++%7D);%0A++++%0A++++thread::scope(%7Cs%7C+%7B%0A++++++++//+This+is+fine:+the+accesses+do+not+conflict+(as+none+of+them+performs+any+modification).%0A++++++++//+In+C%2B%2B+this+would+be+disallowed+since+creating+an+%60atomic_ref%60+precludes%0A++++++++//+further+non-atomic+accesses,+but+Rust+does+not+have+that+limitation.%0A++++++++s.spawn(%7C%7C+atomic.load(Ordering::Relaxed));+//+atomic+load%0A++++++++s.spawn(%7C%7C+unsafe+%7B+atomic.as_ptr().read()+%7D);+//+non-atomic+read%0A++++%7D);%0A++++%0A++++thread::scope(%7Cs%7C+%7B%0A++++++++//+This+is+fine:+%60join%60+synchronizes+the+code+in+a+way+such+that+the+atomic%0A++++++++//+store+happens-before+the+non-atomic+write.%0A++++++++let+handle+=+s.spawn(%7C%7C+atomic.store(1,+Ordering::Relaxed));+//+atomic+store%0A++++++++handle.join().expect(%22thread+won't+panic%22);+//+synchronize%0A++++++++s.spawn(%7C%7C+unsafe+%7B+atomic.as_ptr().write(2)+%7D);+//+non-atomic+write%0A++++%7D);%0A++++%0A++++thread::scope(%7Cs%7C+%7B%0A++++++++//+This+is+UB:+non-synchronized+conflicting+differently-sized+atomic+accesses.%0A++++++++s.spawn(%7C%7C+atomic.store(1,+Ordering::Relaxed));%0A++++++++s.spawn(%7C%7C+unsafe+%7B%0A++++++++++++let+differently_sized+=+transmute::%3C%26AtomicU16,+%26AtomicU8%3E(%26atomic);%0A++++++++++++differently_sized.store(2,+Ordering::Relaxed);%0A++++++++%7D);%0A++++%7D);%0A++++%0A++++thread::scope(%7Cs%7C+%7B%0A++++++++//+This+is+fine:+%60join%60+synchronizes+the+code+in+a+way+such+that%0A++++++++//+the+1-byte+store+happens-before+the+2-byte+store.%0A++++++++let+handle+=+s.spawn(%7C%7C+atomic.store(1,+Ordering::Relaxed));%0A++++++++handle.join().expect(%22thread+won't+panic%22);%0A++++++++s.spawn(%7C%7C+unsafe+%7B%0A++++++++++++let+differently_sized+=+transmute::%3C%26AtomicU16,+%26AtomicU8%3E(%26atomic);%0A++++++++++++differently_sized.store(2,+Ordering::Relaxed);%0A++++++++%7D);%0A++++%7D);%0A%7D&amp;edition=2024"></a></div><h2 id="可移植性"><a class="doc-anchor" href="#%E5%8F%AF%E7%A7%BB%E6%A4%8D%E6%80%A7">§</a><a id="portability"></a>可移植性</h2>
+<p>这个模块里的所有原子类型，只要它们是可用的，就保证是<a href="https://en.wikipedia.org/wiki/Non-blocking_algorithm">无锁的</a>。这
+意味着它们不会在内部获取一个全局互斥锁。原子
+类型和操作不保证是无等待的（wait-free）。这意味着
+像 <code>fetch_or</code> 这样的操作可能是用一个“比较并交换”循环实现的。</p>
+<p>原子操作可能在指令层用
+更大尺寸的原子类型来实现的。例如，有些平台用 4 字节的原子
+指令来实现 <code>AtomicI8</code>。注意，这种模拟不应该
+影响代码的正确性，只是需要知道有这么回事。</p>
+<p>这个模块里的原子类型可能并不是在所有平台上都可用。不过，
+这里的原子类型都是广泛可用的，一般
+可以认为它们存在。一些值得注意的例外是：</p>
+<ul>
+<li>使用 32 位指针的 PowerPC 和 MIPS 平台没有 <code>AtomicU64</code> 或
+<code>AtomicI64</code> 类型。</li>
+<li>像 ARMv4T 和 ARMv5TE 这样的老式 ARM 平台对原子的硬件
+支持非常有限。裸机目标完全禁用了这个模块，
+但 Linux 目标会<a href="https://www.kernel.org/doc/Documentation/arm/kernel_user_helpers.txt">借助内核</a>来协助（这会
+带来性能损失）。直到 ARMv6K 及之后，ARM CPU 才
+在硬件上支持加载/存储和“比较并交换”（CAS）原子操作。</li>
+<li>ARMv6-M 目标（<code>thumbv6m-*</code>）只提供 <code>load</code> 和 <code>store</code> 操作，不
+支持“比较并交换”（CAS）操作，比如 <code>swap</code>、
+<code>fetch_add</code> 等。完整的 CAS 支持在 ARMv7-M 和 ARMv8-M
+（<code>thumbv7m-*</code>、<code>thumbv7em*</code>、<code>thumbv8m.base-*</code> 和 <code>thumbv8m.main-*</code>）上是可用的。</li>
+</ul>
+<p>注意，将来可能会加入一些同样不支持
+某些原子操作的平台。要写出可移植性最高的代码，就需要小心
+选择所用的原子类型。<code>AtomicUsize</code> 和 <code>AtomicIsize</code> 通常
+是可移植性最好的，但即使如此，它们也不是在所有地方都可用。
+作为参考，<code>std</code> 库要求有 <code>AtomicBool</code> 和指针大小的原子类型，而
+<code>core</code> 不要求。</p>
+<p><code>#[cfg(target_has_atomic)]</code> 属性可以用来根据
+目标支持的位宽有条件地编译。它是一个键值
+选项，对每个支持的大小都设置一个，值是 “8”、“16”、“32”、“64”、
+以及针对指针大小原子类型的 “ptr”。</p>
+<h2 id="对只读内存的原子访问"><a class="doc-anchor" href="#%E5%AF%B9%E5%8F%AA%E8%AF%BB%E5%86%85%E5%AD%98%E7%9A%84%E5%8E%9F%E5%AD%90%E8%AE%BF%E9%97%AE">§</a><a id="atomic-accesses-to-read-only-memory"></a>对只读内存的原子访问</h2>
+<p>一般来说，对只读内存的<em>所有</em>原子访问都是未定义行为。例如，尝试
+做一个注定会失败的 <code>compare_exchange</code>（从概念上讲这是一个只读
+操作），如果底层内存页被映射为只读，仍然可能导致段错误。由于
+原子 <code>load</code> 可能是用“比较并交换”操作实现的，所以即使是 <code>load</code> 也能
+在只读内存上出错。</p>
+<p>在本节中，“只读内存”被定义为在
+底层目标上是只读的内存，也就是说，这些页是用只读标志映射的，任何写入的尝试
+都会导致页错误。特别是，一个指向按可读写方式映射的内存的 <code>&amp;u128</code> 引用，
+<em>不</em>被认为是指向“只读内存”的。在 Rust 中，几乎所有内存
+都是可读写的；唯一的例外是由 <code>const</code> 项或没有内部可变性的 <code>static</code> 项创建的内存，
+以及操作系统通过平台特有的 API
+专门标记为只读的内存。</p>
+<p>作为上述一般规则的一个例外，“足够小”的原子加载（使用
+<code>Ordering::Relaxed</code>）的实现方式是能在只读内存上工作的，因此不是
+未定义行为。什么样的加载算“足够小”，其确切的大小限制
+取决于目标：</p>
+<div class="table"><table><thead><tr><th><code>target_arch</code></th><th>大小限制</th></tr></thead><tbody>
+<tr><td><code>x86</code>, <code>arm</code>, <code>loongarch32</code>, <code>mips</code>, <code>mips32r6</code>, <code>powerpc</code>, <code>riscv32</code>, <code>sparc</code>, <code>hexagon</code></td><td>4 字节</td></tr>
+<tr><td><code>x86_64</code>, <code>aarch64</code>, <code>loongarch64</code>, <code>mips64</code>, <code>mips64r6</code>, <code>powerpc64</code>, <code>riscv64</code>, <code>sparc64</code>, <code>s390x</code></td><td>8 字节</td></tr>
+</tbody></table>
+</div>
+<p>大于这个限制的原子加载，以及使用其他顺序的原子加载，
+即顺序不是 <code>Relaxed</code> 的，以及表中未列出的目标上的<em>所有</em>原子加载，在某些条件下可能仍然能在
+只读内存上工作，但这不是一个稳定的保证，不应该依赖
+它。</p>
+<p>如果你需要在只读内存上做一次 acquire 加载，可以先做一次 relaxed 加载，然后再加一个
+acquire 栅栏。</p>
+<h2 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="examples"></a>示例</h2>
+<p>一个简单的自旋锁：</p>
+
+<div class="example-wrap ignore"><a href="#" class="tooltip" title="This example is not tested on wasm">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::sync::Arc;
+<span class="kw">use </span>std::sync::atomic::{AtomicUsize, Ordering};
+<span class="kw">use </span>std::{hint, thread};
+
+<span class="kw">fn </span>main() {
+    <span class="kw">let </span>spinlock = Arc::new(AtomicUsize::new(<span class="number">1</span>));
+
+    <span class="kw">let </span>spinlock_clone = Arc::clone(<span class="kw-2">&amp;</span>spinlock);
+
+    <span class="kw">let </span>thread = thread::spawn(<span class="kw">move </span>|| {
+        spinlock_clone.store(<span class="number">0</span>, Ordering::Release);
+    });
+
+    <span class="comment">// Wait for the other thread to release the lock
+    </span><span class="kw">while </span>spinlock.load(Ordering::Acquire) != <span class="number">0 </span>{
+        hint::spin_loop();
+    }
+
+    <span class="kw">if let </span><span class="prelude-val">Err</span>(panic) = thread.join() {
+        <span class="macro">println!</span>(<span class="string">"Thread had an error: {panic:?}"</span>);
+    }
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+std::sync::Arc;%0Ause+std::sync::atomic::%7BAtomicUsize,+Ordering%7D;%0Ause+std::%7Bhint,+thread%7D;%0A%0Afn+main()+%7B%0A++++let+spinlock+=+Arc::new(AtomicUsize::new(1));%0A%0A++++let+spinlock_clone+=+Arc::clone(%26spinlock);%0A%0A++++let+thread+=+thread::spawn(move+%7C%7C+%7B%0A++++++++spinlock_clone.store(0,+Ordering::Release);%0A++++%7D);%0A%0A++++//+Wait+for+the+other+thread+to+release+the+lock%0A++++while+spinlock.load(Ordering::Acquire)+!=+0+%7B%0A++++++++hint::spin_loop();%0A++++%7D%0A%0A++++if+let+Err(panic)+=+thread.join()+%7B%0A++++++++println!(%22Thread+had+an+error:+%7Bpanic:?%7D%22);%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<p>维护一个全局的存活线程计数：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::sync::atomic::{AtomicUsize, Ordering};
+
+<span class="kw">static </span>GLOBAL_THREAD_COUNT: AtomicUsize = AtomicUsize::new(<span class="number">0</span>);
+
+<span class="comment">// Note that Relaxed ordering doesn't synchronize anything
+// except the global thread counter itself.
+</span><span class="kw">let </span>old_thread_count = GLOBAL_THREAD_COUNT.fetch_add(<span class="number">1</span>, Ordering::Relaxed);
+<span class="comment">// Note that this number may not be true at the moment of printing
+// because some other thread may have changed static value already.
+</span><span class="macro">println!</span>(<span class="string">"live threads: {}"</span>, old_thread_count + <span class="number">1</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::sync::atomic::%7BAtomicUsize,+Ordering%7D;%0A++++%0A++++static+GLOBAL_THREAD_COUNT:+AtomicUsize+=+AtomicUsize::new(0);%0A++++%0A++++//+Note+that+Relaxed+ordering+doesn't+synchronize+anything%0A++++//+except+the+global+thread+counter+itself.%0A++++let+old_thread_count+=+GLOBAL_THREAD_COUNT.fetch_add(1,+Ordering::Relaxed);%0A++++//+Note+that+this+number+may+not+be+true+at+the+moment+of+printing%0A++++//+because+some+other+thread+may+have+changed+static+value+already.%0A++++println!(%22live+threads:+%7B%7D%22,+old_thread_count+%2B+1);%0A%7D&amp;edition=2024"></a></div></div></details><h2 id="structs" class="section-header">Structs<a href="#structs" class="anchor">§</a></h2><dl class="item-table"><dt><a class="struct" href="struct.Atomic.html" title="struct core::sync::atomic::Atomic">Atomic</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>一个可以安全地从多个线程修改的内存位置。</dd></dl><h2 id="enums" class="section-header">Enums<a href="#enums" class="anchor">§</a></h2><dl class="item-table"><dt><a class="enum" href="enum.Ordering.html" title="enum core::sync::atomic::Ordering">Ordering</a></dt><dd>原子内存顺序</dd></dl><h2 id="constants" class="section-header">Constants<a href="#constants" class="anchor">§</a></h2><dl class="item-table"><dt class="deprecated"><a class="constant" href="constant.ATOMIC_BOOL_INIT.html" title="constant core::sync::atomic::ATOMIC_BOOL_INIT">ATOMIC_<wbr>BOOL_<wbr>INIT</a><wbr><span class="stab deprecated" title="">Deprecated</span></dt><dd>一个初始化为 <code>false</code> 的 <a href="type.AtomicBool.html" title="type core::sync::atomic::AtomicBool"><code>AtomicBool</code></a>。</dd><dt class="deprecated"><a class="constant" href="constant.ATOMIC_ISIZE_INIT.html" title="constant core::sync::atomic::ATOMIC_ISIZE_INIT">ATOMIC_<wbr>ISIZE_<wbr>INIT</a><wbr><span class="stab deprecated" title="">Deprecated</span></dt><dd>一个初始化为 <code>0</code> 的 <a href="type.AtomicIsize.html" title="type core::sync::atomic::AtomicIsize"><code>AtomicIsize</code></a>。</dd><dt class="deprecated"><a class="constant" href="constant.ATOMIC_USIZE_INIT.html" title="constant core::sync::atomic::ATOMIC_USIZE_INIT">ATOMIC_<wbr>USIZE_<wbr>INIT</a><wbr><span class="stab deprecated" title="">Deprecated</span></dt><dd>一个初始化为 <code>0</code> 的 <a href="type.AtomicUsize.html" title="type core::sync::atomic::AtomicUsize"><code>AtomicUsize</code></a>。</dd></dl><h2 id="traits" class="section-header">Traits<a href="#traits" class="anchor">§</a></h2><dl class="item-table"><dt><a class="trait" href="trait.AtomicPrimitive.html" title="trait core::sync::atomic::AtomicPrimitive">Atomic<wbr>Primitive</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>一个标记 trait，用于可以原子地修改的原始类型。</dd></dl><h2 id="functions" class="section-header">Functions<a href="#functions" class="anchor">§</a></h2><dl class="item-table"><dt><a class="fn" href="fn.compiler_fence.html" title="fn core::sync::atomic::compiler_fence">compiler_<wbr>fence</a></dt><dd>一个用于在单个线程内部进行同步的原子栅栏。</dd><dt><a class="fn" href="fn.fence.html" title="fn core::sync::atomic::fence">fence</a></dt><dd>一个原子栅栏（fence）。</dd><dt class="deprecated"><a class="fn" href="fn.spin_loop_hint.html" title="fn core::sync::atomic::spin_loop_hint">spin_<wbr>loop_<wbr>hint</a><wbr><span class="stab deprecated" title="">Deprecated</span></dt><dd>提示处理器：现在正处于一个忙等的自旋循环（“自旋锁”）里。</dd></dl><h2 id="types" class="section-header">Type Aliases<a href="#types" class="anchor">§</a></h2><dl class="item-table"><dt><a class="type" href="type.AtomicBool.html" title="type core::sync::atomic::AtomicBool">Atomic<wbr>Bool</a></dt><dd>一个可以安全地在线程之间共享的布尔类型。</dd><dt><a class="type" href="type.AtomicI8.html" title="type core::sync::atomic::AtomicI8">Atomic<wbr>I8</a></dt><dd>一种能在线程之间安全共享的原子整数类型。</dd><dt><a class="type" href="type.AtomicI16.html" title="type core::sync::atomic::AtomicI16">Atomic<wbr>I16</a></dt><dd>一种能在线程之间安全共享的原子整数类型。</dd><dt><a class="type" href="type.AtomicI32.html" title="type core::sync::atomic::AtomicI32">Atomic<wbr>I32</a></dt><dd>一种能在线程之间安全共享的原子整数类型。</dd><dt><a class="type" href="type.AtomicI64.html" title="type core::sync::atomic::AtomicI64">Atomic<wbr>I64</a></dt><dd>一种能在线程之间安全共享的原子整数类型。</dd><dt><a class="type" href="type.AtomicIsize.html" title="type core::sync::atomic::AtomicIsize">Atomic<wbr>Isize</a></dt><dd>一种能在线程之间安全共享的原子整数类型。</dd><dt><a class="type" href="type.AtomicPtr.html" title="type core::sync::atomic::AtomicPtr">Atomic<wbr>Ptr</a></dt><dd>一个可以安全地在线程之间共享的裸指针类型。</dd><dt><a class="type" href="type.AtomicU8.html" title="type core::sync::atomic::AtomicU8">Atomic<wbr>U8</a></dt><dd>一种能在线程之间安全共享的原子整数类型。</dd><dt><a class="type" href="type.AtomicU16.html" title="type core::sync::atomic::AtomicU16">Atomic<wbr>U16</a></dt><dd>一种能在线程之间安全共享的原子整数类型。</dd><dt><a class="type" href="type.AtomicU32.html" title="type core::sync::atomic::AtomicU32">Atomic<wbr>U32</a></dt><dd>一种能在线程之间安全共享的原子整数类型。</dd><dt><a class="type" href="type.AtomicU64.html" title="type core::sync::atomic::AtomicU64">Atomic<wbr>U64</a></dt><dd>一种能在线程之间安全共享的原子整数类型。</dd><dt><a class="type" href="type.AtomicUsize.html" title="type core::sync::atomic::AtomicUsize">Atomic<wbr>Usize</a></dt><dd>一种能在线程之间安全共享的原子整数类型。</dd><dt><a class="type" href="type.AtomicI128.html" title="type core::sync::atomic::AtomicI128">Atomic<wbr>I128</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>一种能在线程之间安全共享的原子整数类型。</dd><dt><a class="type" href="type.AtomicU128.html" title="type core::sync::atomic::AtomicU128">Atomic<wbr>U128</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>一种能在线程之间安全共享的原子整数类型。</dd></dl></section></div></main></body></html>

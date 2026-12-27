@@ -1,0 +1,111 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="原生线程。"><title>std::thread - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module thread</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../std/index.html"><img class="rust-logo" src="../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module thread</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#线程模型" title="线程模型">线程模型</a></li><li><a href="#创建线程" title="创建线程">创建线程</a></li><li><a href="#配置线程" title="配置线程">配置线程</a></li><li><a href="#thread-类型" title="`Thread` 类型"><code>Thread</code> 类型</a></li><li><a href="#线程本地存储" title="线程本地存储">线程本地存储</a></li><li><a href="#给线程起名字" title="给线程起名字">给线程起名字</a></li><li><a href="#栈大小" title="栈大小">栈大小</a></li></ul><h3><a href="#structs">Module Items</a></h3><ul class="block"><li><a href="#structs" title="Structs">Structs</a></li><li><a href="#functions" title="Functions">Functions</a></li><li><a href="#types" title="Type Aliases">Type Aliases</a></li></ul></section><div id="rustdoc-modnav"><h2 class="in-crate"><a href="../index.html">In crate std</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">std</a></div><h1>Module <span>thread</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../src/std/thread/mod.rs.html#1-269">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>原生线程。</p>
+<h3 id="线程模型"><a class="doc-anchor" href="#%E7%BA%BF%E7%A8%8B%E6%A8%A1%E5%9E%8B">§</a><a id="the-threading-model"></a>线程模型</h3>
+<p>一个正在运行的 Rust 程序由一组操作系统原生线程组成，
+每个线程都有自己的栈和本地状态。线程可以有名字，
+并且提供了一些内置的底层同步支持。</p>
+<p>线程之间的通信可以通过
+<a href="../sync/mpsc/index.html" title="mod std::sync::mpsc">channels</a>（Rust 用来传递消息的类型）来进行，也可以配合<a href="../../std/sync/index.html">其他形式的线程
+同步</a>以及共享内存的数据
+结构。特别是，那些保证是
+线程安全的，就能很容易地在线程之间共享，用的是
+原子引用计数（用原子操作来统计“有几个主人”）的容器 <a href="../sync/struct.Arc.html" title="struct std::sync::Arc"><code>Arc</code></a>。</p>
+<p>在 Rust 里，致命的逻辑错误会导致<em>线程 panic</em>（线程报错并中止），在此期间
+线程会对栈进行回退展开（unwind，一层层退出函数），运行析构函数并释放
+它拥有的资源。虽然 panic 并不是被设计成“try/catch”那样的机制，
+但 Rust 里的 panic 仍然可以被捕获（除非编译时设置了 <code>panic=abort</code>），方法是
+用 <a href="../panic/fn.catch_unwind.html" title="fn std::panic::catch_unwind"><code>catch_unwind</code></a>，捕获之后可以从中恢复，
+也可以用
+<a href="../panic/fn.resume_unwind.html" title="fn std::panic::resume_unwind"><code>resume_unwind</code></a> 把它继续传播出去。如果这个 panic
+没有被捕获，线程就会退出，不过也可以选择在另一个线程里
+用 <a href="struct.JoinHandle.html#method.join" title="method std::thread::JoinHandle::join"><code>join</code></a> 察觉到这个 panic。如果主线程发生了 panic
+而这个 panic 没有被捕获，整个程序就会以一个
+非零的退出码结束。</p>
+<p>当 Rust 程序的主线程终止时，整个程序都会
+关闭，即使其他线程还在运行；而剩下的这些线程栈上的析构函数
+可能不会被执行。不过，这个模块
+提供了方便的工具，可以自动等待一个线程
+终止（也就是 join）。</p>
+<h3 id="创建线程"><a class="doc-anchor" href="#%E5%88%9B%E5%BB%BA%E7%BA%BF%E7%A8%8B">§</a><a id="spawning-a-thread"></a>创建线程</h3>
+<p>用 <a href="fn.spawn.html" title="fn std::thread::spawn"><code>thread::spawn</code></a> 函数可以创建一个新线程：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::thread;
+
+thread::spawn(<span class="kw">move </span>|| {
+    <span class="comment">// some work here
+</span>});</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::thread;%0A++++%0A++++thread::spawn(move+%7C%7C+%7B%0A++++++++//+some+work+here%0A++++%7D);%0A%7D&amp;edition=2024"></a></div>
+<p>在这个例子中，新创建的线程是“分离的”（detached），意思是程序
+没有办法知道这个线程什么时候运行完毕，或者以别的
+方式终止。</p>
+<p>想知道线程什么时候运行完毕，就必须拿到 <a href="struct.JoinHandle.html" title="struct std::thread::JoinHandle"><code>JoinHandle</code></a>
+对象，它是调用 <a href="fn.spawn.html" title="fn std::thread::spawn"><code>spawn</code></a> 时返回的，它提供了
+一个 <code>join</code> 方法，让调用者可以等待新创建的线程
+运行完毕：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::thread;
+
+<span class="kw">let </span>thread_join_handle = thread::spawn(<span class="kw">move </span>|| {
+    <span class="comment">// some work here
+</span>});
+<span class="comment">// some work here
+</span><span class="kw">let </span>res = thread_join_handle.join();</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::thread;%0A++++%0A++++let+thread_join_handle+=+thread::spawn(move+%7C%7C+%7B%0A++++++++//+some+work+here%0A++++%7D);%0A++++//+some+work+here%0A++++let+res+=+thread_join_handle.join();%0A%7D&amp;edition=2024"></a></div>
+<p><a href="struct.JoinHandle.html#method.join" title="method std::thread::JoinHandle::join"><code>join</code></a> 方法返回一个 <a href="type.Result.html" title="type std::thread::Result"><code>thread::Result</code></a>：如果线程正常结束，里面是 <a href="../result/enum.Result.html#variant.Ok" title="variant std::result::Result::Ok"><code>Ok</code></a>，装着新创建的线程
+最后产生的值；如果线程 panic 了，里面是 <a href="../result/enum.Result.html#variant.Err" title="variant std::result::Result::Err"><code>Err</code></a>，装着传给
+<a href="../macro.panic.html" title="macro std::panic"><code>panic!</code></a> 调用的那个值。</p>
+<p>注意，创建新线程的那个线程和被创建出来的线程之间，并没有父/子关系。
+特别是，被创建出来的线程可能比创建它的线程活得久，也
+可能不比它久，除非创建它的线程是主线程。</p>
+<h3 id="配置线程"><a class="doc-anchor" href="#%E9%85%8D%E7%BD%AE%E7%BA%BF%E7%A8%8B">§</a><a id="configuring-threads"></a>配置线程</h3>
+<p>新线程在被创建出来之前，可以通过 <a href="struct.Builder.html" title="struct std::thread::Builder"><code>Builder</code></a> 类型来配置，
+它目前允许你设置线程的名字和栈大小：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::thread;
+
+thread::Builder::new().name(<span class="string">"thread1"</span>.to_string()).spawn(<span class="kw">move </span>|| {
+    <span class="macro">println!</span>(<span class="string">"Hello, world!"</span>);
+});</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Ballow(unused_must_use)%5D%0A%0Afn+main()+%7B%0A++++use+std::thread;%0A++++%0A++++thread::Builder::new().name(%22thread1%22.to_string()).spawn(move+%7C%7C+%7B%0A++++++++println!(%22Hello,+world!%22);%0A++++%7D);%0A%7D&amp;edition=2024"></a></div><h3 id="thread-类型"><a class="doc-anchor" href="#thread-%E7%B1%BB%E5%9E%8B">§</a><a id="the-thread-type"></a><code>Thread</code> 类型</h3>
+<p>线程用 <a href="struct.Thread.html" title="struct std::thread::Thread"><code>Thread</code></a> 类型来表示，你可以通过下面两种
+办法之一拿到它：</p>
+<ul>
+<li>创建一个新线程，比如用 <a href="fn.spawn.html" title="fn std::thread::spawn"><code>thread::spawn</code></a>
+函数来创建线程，然后在得到的 <a href="struct.JoinHandle.html" title="struct std::thread::JoinHandle"><code>JoinHandle</code></a> 上调用 <a href="struct.JoinHandle.html#method.thread" title="method std::thread::JoinHandle::thread"><code>thread</code></a> 方法。</li>
+<li>获取当前线程：使用 <a href="fn.current.html" title="fn std::thread::current"><code>thread::current</code></a> 函数。</li>
+</ul>
+<p>即使线程不是由这个模块的接口创建出来的，<a href="fn.current.html" title="fn std::thread::current"><code>thread::current</code></a>
+函数也照样能用。</p>
+<h3 id="线程本地存储"><a class="doc-anchor" href="#%E7%BA%BF%E7%A8%8B%E6%9C%AC%E5%9C%B0%E5%AD%98%E5%82%A8">§</a><a id="thread-local-storage"></a>线程本地存储</h3>
+<p>这个模块还为 Rust 程序提供了线程本地存储的实现。
+线程本地存储是一种把数据存进“全局变量”的方法，
+但程序里的每个线程都有属于自己的一份副本。
+各线程不共享这份数据，所以访问它不需要同步。</p>
+<p>线程本地键（thread-local key）拥有它所装的那个值，并会在
+线程退出时销毁这个值。它用 <a href="../macro.thread_local.html" title="macro std::thread_local"><code>thread_local!</code></a> 宏来创建，可以装任何
+是 <code>'static</code> 的值（不能装借来的指针）。它提供一个访问函数，
+<a href="struct.LocalKey.html#method.with" title="method std::thread::LocalKey::with"><code>with</code></a>，它把指向这个值的一个共享引用交给指定的
+闭包。线程本地键只允许对值进行共享访问，因为如果允许可变借用，就没
+办法保证唯一性。大多数值
+都会想借助某种形式的<strong>内部可变性（interior mutability）</strong>，
+也就是通过 <a href="../cell/struct.Cell.html" title="struct std::cell::Cell"><code>Cell</code></a> 或 <a href="../cell/struct.RefCell.html" title="struct std::cell::RefCell"><code>RefCell</code></a> 类型来实现。</p>
+<h3 id="给线程起名字"><a class="doc-anchor" href="#%E7%BB%99%E7%BA%BF%E7%A8%8B%E8%B5%B7%E5%90%8D%E5%AD%97">§</a><a id="naming-threads"></a>给线程起名字</h3>
+<p>线程可以带上一个名字，方便识别。默认情况下，新创建出来的
+线程都是没有名字的。想给线程指定一个名字，可以用 <a href="struct.Builder.html" title="struct std::thread::Builder"><code>Builder</code></a> 来创建线程，并把
+想要的名字传给 <a href="struct.Builder.html#method.name" title="method std::thread::Builder::name"><code>Builder::name</code></a>。想在线程内部
+获取线程名，可以用 <a href="struct.Thread.html#method.name" title="method std::thread::Thread::name"><code>Thread::name</code></a>。线程名会被用到的几个例子：</p>
+<ul>
+<li>如果一个有名字的线程里发生了 panic（程序报错并中止），panic 消息里会打印出线程名。</li>
+<li>在适用的情况下，线程名会提供给操作系统（比如 <code>pthread_setname_np</code>，
+在类 Unix 平台上就会用到它）。</li>
+</ul>
+<h3 id="栈大小"><a class="doc-anchor" href="#%E6%A0%88%E5%A4%A7%E5%B0%8F">§</a><a id="stack-size"></a>栈大小</h3>
+<p>默认的栈大小取决于平台，而且将来可能会变。
+目前，在所有第 1 层（Tier-1）平台上它都是 2 MiB。</p>
+<p>有两种办法可以手动指定新创建线程的栈大小：</p>
+<ul>
+<li>用 <a href="struct.Builder.html" title="struct std::thread::Builder"><code>Builder</code></a> 创建线程，并把想要的栈大小传给 <a href="struct.Builder.html#method.stack_size" title="method std::thread::Builder::stack_size"><code>Builder::stack_size</code></a>。</li>
+<li>把环境变量 <code>RUST_MIN_STACK</code> 设为一个整数，表示你想要的栈
+大小（单位是字节）。注意，如果设置了 <a href="struct.Builder.html#method.stack_size" title="method std::thread::Builder::stack_size"><code>Builder::stack_size</code></a>，它的值会覆盖这里设的。另外要知道，
+程序启动之后再修改 <code>RUST_MIN_STACK</code>，可能会被忽略。</li>
+</ul>
+<p>注意，主线程的栈大小<em>不</em>是由 Rust 决定的。</p>
+</div></details><h2 id="structs" class="section-header">Structs<a href="#structs" class="anchor">§</a></h2><dl class="item-table"><dt><a class="struct" href="struct.AccessError.html" title="struct std::thread::AccessError">Access<wbr>Error</a></dt><dd>由 <a href="struct.LocalKey.html#method.try_with"><code>LocalKey::try_with</code></a> 返回的一种错误。</dd><dt><a class="struct" href="struct.Builder.html" title="struct std::thread::Builder">Builder</a></dt><dd>线程工厂，可以用它来配置新线程的
+各项属性。</dd><dt><a class="struct" href="struct.JoinHandle.html" title="struct std::thread::JoinHandle">Join<wbr>Handle</a></dt><dd>一份拥有所有权的许可，用来 join（等待结束）一个线程，也就是阻塞到它终止为止。</dd><dt><a class="struct" href="struct.LocalKey.html" title="struct std::thread::LocalKey">Local<wbr>Key</a></dt><dd>一个拥有其内容的线程本地存储（TLS）键。</dd><dt><a class="struct" href="struct.Scope.html" title="struct std::thread::Scope">Scope</a></dt><dd>一个用来在其中创建作用域线程的作用域。</dd><dt><a class="struct" href="struct.ScopedJoinHandle.html" title="struct std::thread::ScopedJoinHandle">Scoped<wbr>Join<wbr>Handle</a></dt><dd>一份拥有所有权的许可，用来 join（等待结束）一个作用域线程，也就是阻塞到它终止为止。</dd><dt><a class="struct" href="struct.Thread.html" title="struct std::thread::Thread">Thread</a></dt><dd>指向一个线程的句柄。</dd><dt><a class="struct" href="struct.ThreadId.html" title="struct std::thread::ThreadId">Thread<wbr>Id</a></dt><dd>一个正在运行的线程的唯一标识符。</dd></dl><h2 id="functions" class="section-header">Functions<a href="#functions" class="anchor">§</a></h2><dl class="item-table"><dt><a class="fn" href="fn.available_parallelism.html" title="fn std::thread::available_parallelism">available_<wbr>parallelism</a></dt><dd>返回一个估计值，表示程序应该使用的默认并行度。</dd><dt><a class="fn" href="fn.current.html" title="fn std::thread::current">current</a></dt><dd>获取一个指向调用它的那个线程的句柄。</dd><dt><a class="fn" href="fn.panicking.html" title="fn std::thread::panicking">panicking</a></dt><dd>判断当前线程是否正在 panic（程序报错并中止）。</dd><dt><a class="fn" href="fn.park.html" title="fn std::thread::park">park</a></dt><dd>阻塞（停下来等待），除非或者直到当前线程的令牌变为可用。</dd><dt><a class="fn" href="fn.park_timeout.html" title="fn std::thread::park_timeout">park_<wbr>timeout</a></dt><dd>阻塞（停下来等待），除非或者直到当前线程的令牌变为可用，或者
+指定的时长已经过去（可能会被虚假唤醒，也就是没有真正的原因就被叫醒）。</dd><dt class="deprecated"><a class="fn" href="fn.park_timeout_ms.html" title="fn std::thread::park_timeout_ms">park_<wbr>timeout_<wbr>ms</a><wbr><span class="stab deprecated" title="">Deprecated</span></dt><dd>用的是 <a href="fn.park_timeout.html" title="fn std::thread::park_timeout"><code>park_timeout</code></a>。</dd><dt><a class="fn" href="fn.scope.html" title="fn std::thread::scope">scope</a></dt><dd>创建一个用来创建作用域线程的作用域。</dd><dt><a class="fn" href="fn.sleep.html" title="fn std::thread::sleep">sleep</a></dt><dd>让当前线程至少睡眠指定的时间。</dd><dt class="deprecated"><a class="fn" href="fn.sleep_ms.html" title="fn std::thread::sleep_ms">sleep_<wbr>ms</a><wbr><span class="stab deprecated" title="">Deprecated</span></dt><dd>用的是 <a href="fn.sleep.html" title="fn std::thread::sleep"><code>sleep</code></a>。</dd><dt><a class="fn" href="fn.spawn.html" title="fn std::thread::spawn">spawn</a></dt><dd>创建一个新线程，并返回它的 <a href="struct.JoinHandle.html" title="struct std::thread::JoinHandle"><code>JoinHandle</code></a>。</dd><dt><a class="fn" href="fn.yield_now.html" title="fn std::thread::yield_now">yield_<wbr>now</a></dt><dd>协作式地把时间片让给操作系统的调度器。</dd><dt><a class="fn" href="fn.add_spawn_hook.html" title="fn std::thread::add_spawn_hook">add_<wbr>spawn_<wbr>hook</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>注册一个函数，每当有线程被新创建出来时都会运行它。</dd><dt><a class="fn" href="fn.current_id.html" title="fn std::thread::current_id">current_<wbr>id</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>获取调用它的那个线程的唯一标识符。</dd><dt><a class="fn" href="fn.sleep_until.html" title="fn std::thread::sleep_until">sleep_<wbr>until</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>让当前线程一直睡到指定的截止时刻过去为止。</dd></dl><h2 id="types" class="section-header">Type Aliases<a href="#types" class="anchor">§</a></h2><dl class="item-table"><dt><a class="type" href="type.Result.html" title="type std::thread::Result">Result</a></dt><dd>一种专门给线程用的 <a href="../result/enum.Result.html" title="enum std::result::Result"><code>Result</code></a> 类型。</dd></dl></section></div></main></body></html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="创建一个指向某个位置（place）的 `const` 裸指针，不创建中间的引用。"><title>addr_of in core::ptr - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="core" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc macro"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">addr_of</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../core/index.html"><img class="rust-logo" src="../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../core/index.html">core</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">addr_of</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#安全要求" title="安全要求">安全要求</a></li><li><a href="#示例" title="示例">示例</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="index.html">In core::<wbr>ptr</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">core</a>::<wbr><a href="index.html">ptr</a></div><h1>Macro <span class="macro">addr_of</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><span class="since" title="Stable since Rust version 1.51.0">1.51.0</span> · <a class="src" href="../../src/core/ptr/mod.rs.html#2871-2873">Source</a> </span></div><pre class="rust item-decl"><code>pub macro addr_of($place:expr) {
+    ...
+}</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>创建一个指向某个位置（place）的 <code>const</code> 裸指针，不创建中间的引用。</p>
+<p><code>addr_of!(expr)</code> 等价于 <code>&amp;raw const expr</code>。这个宏已经被<em>软弃用</em>；
+请改用 <code>&amp;raw const</code>。</p>
+<p>在什么条件下允许通过 <code>addr_of!</code> 创建的
+指针进行写入，仍然是一个未决问题。如果表达式 <code>expr</code> 求值得到的位置是基于一个裸指针的，那么
+<code>addr_of!</code> 的结果会继承那个裸指针的所有权限。不过，如果这个位置是
+基于引用、局部变量或 <code>static</code> 的，那么在所有细节确定之前，适用
+和共享引用相同的规则：通过这个操作创建的指针进行写入是未定义行为（UB），
+但位于 <code>UnsafeCell</code> 内部的字节除外。请用 <code>&amp;raw mut</code>（或 <a href="macro.addr_of_mut.html" title="macro core::ptr::addr_of_mut"><code>addr_of_mut</code></a>）
+来创建一个明确允许修改的裸指针。</p>
+<p>用 <code>&amp;</code>/<code>&amp;mut</code> 创建引用只有在该指针正确对齐
+并且指向已初始化的数据时才被允许。对于不满足这些要求的情况，
+应该改用裸指针。不过，<code>&amp;expr as *const _</code> 会先创建一个引用，
+再把它转换为裸指针，而那个引用要遵守和
+所有其他引用一样的规则。这个宏可以创建一个裸指针，<em>而不</em>先创建
+引用。</p>
+<p>关于如何创建指向未初始化数据的指针，请看 <a href="macro.addr_of_mut.html" title="macro core::ptr::addr_of_mut"><code>addr_of_mut</code></a>。
+用 <code>addr_of</code> 这样做没有多大意义，因为只能
+读取数据，而那是未定义行为。</p>
+<h2 id="安全要求"><a class="doc-anchor" href="#%E5%AE%89%E5%85%A8%E8%A6%81%E6%B1%82">§</a><a id="safety"></a>安全要求</h2>
+<p><code>addr_of!(expr)</code> 中的 <code>expr</code> 会作为一个位置表达式来求值，但绝不会从那个
+位置加载数据，也不要求那个位置可解引用。这意味着 <code>addr_of!((*ptr).field)</code>
+仍然要求到 <code>field</code> 的投影在边界内，使用和 <a href="../primitive.pointer.html#method.offset" title="method pointer::offset"><code>offset</code></a> 相同的规则。
+不过，即使 <code>ptr</code> 是空的、悬垂的或者没有对齐，<code>addr_of!(*ptr)</code> 也是已定义的行为。</p>
+<p>注意，<code>Deref</code>/<code>Index</code> 强制转换（以及它们的可变版本）在
+<code>addr_of!</code> 内部也会像在其他地方一样被应用，这时会创建一个引用来调用 <code>Deref::deref</code> 或
+<code>Index::index</code>。上面的那些说法只在没有应用这类
+强制转换时才成立。</p>
+<h2 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="example"></a>示例</h2>
+<p><strong>正确用法：创建一个指向未对齐数据的指针</strong></p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::ptr;
+
+<span class="attr">#[repr(packed)]
+</span><span class="kw">struct </span>Packed {
+    f1: u8,
+    f2: u16,
+}
+
+<span class="kw">let </span>packed = Packed { f1: <span class="number">1</span>, f2: <span class="number">2 </span>};
+<span class="comment">// `&amp;packed.f2` would create an unaligned reference, and thus be Undefined Behavior!
+</span><span class="kw">let </span>raw_f2 = <span class="macro">ptr::addr_of!</span>(packed.f2);
+<span class="macro">assert_eq!</span>(<span class="kw">unsafe </span>{ raw_f2.read_unaligned() }, <span class="number">2</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::ptr;%0A++++%0A++++%23%5Brepr(packed)%5D%0A++++struct+Packed+%7B%0A++++++++f1:+u8,%0A++++++++f2:+u16,%0A++++%7D%0A++++%0A++++let+packed+=+Packed+%7B+f1:+1,+f2:+2+%7D;%0A++++//+%60%26packed.f2%60+would+create+an+unaligned+reference,+and+thus+be+Undefined+Behavior!%0A++++let+raw_f2+=+ptr::addr_of!(packed.f2);%0A++++assert_eq!(unsafe+%7B+raw_f2.read_unaligned()+%7D,+2);%0A%7D&amp;edition=2024"></a></div>
+<p><strong>不正确用法：越界的字段投影</strong></p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::ptr;
+
+<span class="attr">#[repr(C)]
+</span><span class="kw">struct </span>MyStruct {
+    field1: i32,
+    field2: i32,
+}
+
+<span class="kw">let </span>ptr: <span class="kw-2">*const </span>MyStruct = ptr::null();
+<span class="kw">let </span>fieldptr = <span class="kw">unsafe </span>{ <span class="macro">ptr::addr_of!</span>((<span class="kw-2">*</span>ptr).field2) }; <span class="comment">// Undefined Behavior ⚠️</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::ptr;%0A++++%0A++++%23%5Brepr(C)%5D%0A++++struct+MyStruct+%7B%0A++++++++field1:+i32,%0A++++++++field2:+i32,%0A++++%7D%0A++++%0A++++let+ptr:+*const+MyStruct+=+ptr::null();%0A++++let+fieldptr+=+unsafe+%7B+ptr::addr_of!((*ptr).field2)+%7D;%0A%7D&amp;edition=2024"></a></div>
+<p>字段投影 <code>.field2</code> 会把指针偏移 4 个字节，
+但对于 4 个字节来说，这个指针并不在一次分配的边界之内，
+所以这个偏移是未定义行为。
+关于边界内指针算术的完整要求列表，请看 <a href="../primitive.pointer.html#method.offset" title="method pointer::offset"><code>offset</code></a> 的文档；同样的
+要求也适用于字段投影，即使是在 <code>addr_of!</code> 内部。（特别是，
+指针是空的还是悬垂的都没有区别。）</p>
+</div></details></section></div></main></body></html>

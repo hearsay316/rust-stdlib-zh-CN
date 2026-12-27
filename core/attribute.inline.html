@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="建议编译器在调用这个函数的各个地方把它内联（用函数体的副本代替这次调用）。"><title>inline - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../" data-static-root-path="../static.files/" data-current-crate="core" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../static.files/favicon-044be391.svg"></head><body class="rustdoc attribute"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">inline</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../core/index.html"><img class="rust-logo" src="../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../core/index.html">core</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><div id="rustdoc-modnav"></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1>Attribute <span class="attribute">inline</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../src/core/attribute_docs.rs.html#645">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>建议编译器在调用这个函数的各个地方把它内联（用函数体的副本代替这次调用）。</p>
+<p>内联会用被调用函数的函数体副本来替换一次调用，这样就能省掉
+这次调用的开销。<code>inline</code> 属性只是一个提示：编译器可能不理会它，而且
+只要它觉得值得，本来就会自己内联函数。哪些函数该内联选得不好，
+可能让程序变得更大或者更慢。</p>
+<p>它真正起作用的地方，是跨 crate（Rust 的代码包）边界做内联。非泛型（不带类型参数）的函数一般不会
+被内联到另一个 crate 里，因为调用它的那个 crate 编译时只拿得到它的
+签名（参数和返回值的类型）。给它标上 <code>#[inline]</code> 之后，它的函数体就对其他 crate 可用了，这些 crate 也就能
+把它内联：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#[inline]
+</span><span class="kw">pub fn </span>square(x: i32) -&gt; i32 {
+    x * x
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Ballow(dead_code)%5D%0A%0Afn+main()+%7B%0A++++%23%5Binline%5D%0A++++pub+fn+square(x:+i32)+-%3E+i32+%7B%0A++++++++x+*+x%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<p>泛型函数不需要这样做。每个用到它们的 crate 都会各自实例化（按实际用到的类型参数生成一份具体代码），所以
+它们的函数体本来就已经可以拿来内联。</p>
+<p>这个属性用在函数上，有三种写法：</p>
+<ul>
+<li><code>#[inline]</code> 建议内联这个函数。</li>
+<li><code>#[inline(always)]</code> 建议在每一处调用它的地方都内联。</li>
+<li><code>#[inline(never)]</code> 建议永远不内联它。</li>
+</ul>
+<p>你几乎从来都不需要 <code>#[inline(always)]</code>：最好让编译器自己决定，除非
+性能分析（profiling，测出程序哪里最耗时）表明，有一个小而频繁调用的“热点”函数，加上它有好处。<code>#[inline(never)]</code> 则很有用，可以把
+很少走到的路径挡在调用者的代码之外，比如一个只用来报告错误的函数。</p>
+<p>更多信息请看 Rust 参考手册（Reference）里关于 <a href="../reference/attributes/codegen.html#the-inline-attribute"><code>inline</code> 属性</a> 的说明。</p>
+</div></details></section></div></main></body></html>

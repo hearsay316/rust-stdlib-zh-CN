@@ -1,0 +1,293 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `alloc\src\lib.rs`."><title>lib.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="alloc" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="../../static.files/src-script-813739b1.js"></script><script defer src="../../src-files.js"></script><script defer src="../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc src"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">alloc/</div>lib.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-3"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="doccomment">//! # &lt;a id="the-rust-core-allocation-and-collections-library"&gt;&lt;/a&gt;Rust 核心的内存分配与集合库
+<a href=#2 id=2 data-nosnippet>2</a>//!
+<a href=#3 id=3 data-nosnippet>3</a>//! 这个库提供了智能指针（能访问数据，还能处理额外任务的指针）和集合（collections，用来装多个值的数据结构），用于管理
+<a href=#4 id=4 data-nosnippet>4</a>//! 分配在堆（按需申请内存的区域）上的值。
+<a href=#5 id=5 data-nosnippet>5</a>//!
+<a href=#6 id=6 data-nosnippet>6</a>//! 这个库和 core 一样，通常不需要直接使用，
+<a href=#7 id=7 data-nosnippet>7</a>//! 因为它的内容已经重新导出（原样转手拿出来）到 [`std` crate](../std/index.html)（Rust 代码包）里了。
+<a href=#8 id=8 data-nosnippet>8</a>//! 不过，使用了 `#![no_std]` 属性（attribute，给代码附加的标记）的 crate 通常
+<a href=#9 id=9 data-nosnippet>9</a>//! 不会依赖 `std`，所以它们会改用这个 crate。
+<a href=#10 id=10 data-nosnippet>10</a>//!
+<a href=#11 id=11 data-nosnippet>11</a>//! ## &lt;a id="boxed-values"&gt;&lt;/a&gt;装箱的值（Boxed values）
+<a href=#12 id=12 data-nosnippet>12</a>//!
+<a href=#13 id=13 data-nosnippet>13</a>//! [`Box`] 类型是一种智能指针类型。同一个
+<a href=#14 id=14 data-nosnippet>14</a>//! [`Box`] 只能有一个所有者（owner，拥有它、并在不用时负责释放它的一方），而这个所有者可以修改里面的内容（这些内容存放在
+<a href=#15 id=15 data-nosnippet>15</a>//! 堆上）。
+<a href=#16 id=16 data-nosnippet>16</a>//!
+<a href=#17 id=17 data-nosnippet>17</a>//! 这种类型可以高效地在线程之间传递，因为一个 `Box` 值的大小
+<a href=#18 id=18 data-nosnippet>18</a>//! 和一个指针相同。树形的数据结构经常用
+<a href=#19 id=19 data-nosnippet>19</a>//! box 来构建，因为每个节点通常只有一个所有者，也就是它的父节点。
+<a href=#20 id=20 data-nosnippet>20</a>//!
+<a href=#21 id=21 data-nosnippet>21</a>//! ## &lt;a id="reference-counted-pointers"&gt;&lt;/a&gt;引用计数指针
+<a href=#22 id=22 data-nosnippet>22</a>//!
+<a href=#23 id=23 data-nosnippet>23</a>//! [`Rc`] 类型是一种线程不安全的引用计数（reference counted，记录有多少个指针指向同一个值）指针类型，用于
+<a href=#24 id=24 data-nosnippet>24</a>//! 在同一个线程内共享内存。[`Rc`] 指针包装着某个类型 `T`，并且
+<a href=#25 id=25 data-nosnippet>25</a>//! 只允许通过 `&amp;T`（共享引用，只读、不能独占修改的引用）来访问它。
+<a href=#26 id=26 data-nosnippet>26</a>//!
+<a href=#27 id=27 data-nosnippet>27</a>//! 当继承式可变性（inherited mutability，比如使用 [`Box`] 时，能不能改里面的值取决于外面的变量本身可不可变）对应用来说
+<a href=#28 id=28 data-nosnippet>28</a>//! 限制太多时，这个类型就很有用。它经常和 [`Cell`] 或
+<a href=#29 id=29 data-nosnippet>29</a>//! [`RefCell`] 类型搭配使用，以便修改数据。
+<a href=#30 id=30 data-nosnippet>30</a>//!
+<a href=#31 id=31 data-nosnippet>31</a>//! ## &lt;a id="atomically-reference-counted-pointers"&gt;&lt;/a&gt;原子引用计数指针
+<a href=#32 id=32 data-nosnippet>32</a>//!
+<a href=#33 id=33 data-nosnippet>33</a>//! [`Arc`] 类型相当于线程安全版的 [`Rc`] 类型。它
+<a href=#34 id=34 data-nosnippet>34</a>//! 提供了和 [`Rc`] 一样的全部功能，只是它要求
+<a href=#35 id=35 data-nosnippet>35</a>//! 里面的类型 `T` 是可以共享的。此外，[`Arc&lt;T&gt;`][`Arc`] 本身
+<a href=#36 id=36 data-nosnippet>36</a>//! 可以安全地跨线程传递（sendable），而 [`Rc&lt;T&gt;`][`Rc`] 不可以。
+<a href=#37 id=37 data-nosnippet>37</a>//!
+<a href=#38 id=38 data-nosnippet>38</a>//! 这个类型允许共享访问其中的数据，它经常
+<a href=#39 id=39 data-nosnippet>39</a>//! 和同步原语（synchronization primitive，比如互斥锁 mutex 这类协调多个线程的工具）搭配使用，以便修改
+<a href=#40 id=40 data-nosnippet>40</a>//! 共享的资源。
+<a href=#41 id=41 data-nosnippet>41</a>//!
+<a href=#42 id=42 data-nosnippet>42</a>//! ## &lt;a id="collections"&gt;&lt;/a&gt;集合
+<a href=#43 id=43 data-nosnippet>43</a>//!
+<a href=#44 id=44 data-nosnippet>44</a>//! 最常见的通用数据结构的实现都
+<a href=#45 id=45 data-nosnippet>45</a>//! 定义在这个库里。它们通过
+<a href=#46 id=46 data-nosnippet>46</a>//! [标准集合库](../std/collections/index.html) 重新导出。
+<a href=#47 id=47 data-nosnippet>47</a>//!
+<a href=#48 id=48 data-nosnippet>48</a>//! ## &lt;a id="heap-interfaces"&gt;&lt;/a&gt;堆接口
+<a href=#49 id=49 data-nosnippet>49</a>//!
+<a href=#50 id=50 data-nosnippet>50</a>//! [`alloc`](alloc/index.html) 模块定义了
+<a href=#51 id=51 data-nosnippet>51</a>//! 默认全局分配器（allocator，负责申请和释放内存的部分）的底层接口。它和 libc 的分配器 API 不兼容。
+<a href=#52 id=52 data-nosnippet>52</a>//!
+<a href=#53 id=53 data-nosnippet>53</a>//! [`Arc`]: sync
+<a href=#54 id=54 data-nosnippet>54</a>//! [`Box`]: boxed
+<a href=#55 id=55 data-nosnippet>55</a>//! [`Cell`]: core::cell
+<a href=#56 id=56 data-nosnippet>56</a>//! [`Rc`]: rc
+<a href=#57 id=57 data-nosnippet>57</a>//! [`RefCell`]: core::cell
+<a href=#58 id=58 data-nosnippet>58</a>
+<a href=#59 id=59 data-nosnippet>59</a></span><span class="attr">#![allow(unused_features)]
+<a href=#60 id=60 data-nosnippet>60</a>#![allow(incomplete_features)]
+<a href=#61 id=61 data-nosnippet>61</a>#![expect(clippy::partialeq_ne_impl, reason = <span class="string">"we need to implement ne for a lot of alloc types"</span>)]
+<a href=#62 id=62 data-nosnippet>62</a>#![stable(feature = <span class="string">"alloc"</span>, since = <span class="string">"1.36.0"</span>)]
+<a href=#63 id=63 data-nosnippet>63</a>#![doc(
+<a href=#64 id=64 data-nosnippet>64</a>    html_playground_url = <span class="string">"https://play.rust-lang.org/"</span>,
+<a href=#65 id=65 data-nosnippet>65</a>    issue_tracker_base_url = <span class="string">"https://github.com/rust-lang/rust/issues/"</span>,
+<a href=#66 id=66 data-nosnippet>66</a>    test(no_crate_inject, attr(allow(unused_variables, duplicate_features), deny(warnings)))
+<a href=#67 id=67 data-nosnippet>67</a>)]
+<a href=#68 id=68 data-nosnippet>68</a>#![doc(auto_cfg(
+<a href=#69 id=69 data-nosnippet>69</a>    hide(no_global_oom_handling, no_rc, no_sync),
+<a href=#70 id=70 data-nosnippet>70</a>    hide(target_has_atomic, values(<span class="string">"ptr"</span>)),
+<a href=#71 id=71 data-nosnippet>71</a>))]
+<a href=#72 id=72 data-nosnippet>72</a>#![doc(rust_logo)]
+<a href=#73 id=73 data-nosnippet>73</a>#![feature(rustdoc_internals)]
+<a href=#74 id=74 data-nosnippet>74</a>#![no_std]
+<a href=#75 id=75 data-nosnippet>75</a>#![needs_allocator]
+<a href=#76 id=76 data-nosnippet>76</a></span><span class="comment">// Lints:
+<a href=#77 id=77 data-nosnippet>77</a></span><span class="attr">#![deny(unsafe_op_in_unsafe_fn)]
+<a href=#78 id=78 data-nosnippet>78</a>#![deny(implicit_provenance_casts)]
+<a href=#79 id=79 data-nosnippet>79</a>#![warn(deprecated_in_future)]
+<a href=#80 id=80 data-nosnippet>80</a>#![warn(missing_debug_implementations)]
+<a href=#81 id=81 data-nosnippet>81</a>#![warn(missing_docs)]
+<a href=#82 id=82 data-nosnippet>82</a>#![allow(explicit_outlives_requirements)]
+<a href=#83 id=83 data-nosnippet>83</a>#![warn(multiple_supertrait_upcastable)]
+<a href=#84 id=84 data-nosnippet>84</a>#![allow(internal_features)]
+<a href=#85 id=85 data-nosnippet>85</a>#![allow(rustdoc::redundant_explicit_links)]
+<a href=#86 id=86 data-nosnippet>86</a>#![warn(rustdoc::unescaped_backticks)]
+<a href=#87 id=87 data-nosnippet>87</a>#![deny(ffi_unwind_calls)]
+<a href=#88 id=88 data-nosnippet>88</a>#![warn(unreachable_pub)]
+<a href=#89 id=89 data-nosnippet>89</a></span><span class="comment">//
+<a href=#90 id=90 data-nosnippet>90</a>// Library features:
+<a href=#91 id=91 data-nosnippet>91</a>// tidy-alphabetical-start
+<a href=#92 id=92 data-nosnippet>92</a></span><span class="attr">#![feature(allocator_ext)]
+<a href=#93 id=93 data-nosnippet>93</a>#![feature(array_into_iter_constructors)]
+<a href=#94 id=94 data-nosnippet>94</a>#![feature(ascii_char)]
+<a href=#95 id=95 data-nosnippet>95</a>#![feature(ascii_char_variants)]
+<a href=#96 id=96 data-nosnippet>96</a>#![feature(async_fn_traits)]
+<a href=#97 id=97 data-nosnippet>97</a>#![feature(async_iterator)]
+<a href=#98 id=98 data-nosnippet>98</a>#![feature(borrowed_buf_init)]
+<a href=#99 id=99 data-nosnippet>99</a>#![feature(byte_str)]
+<a href=#100 id=100 data-nosnippet>100</a>#![feature(byte_str_internals)]
+<a href=#101 id=101 data-nosnippet>101</a>#![feature(can_vector)]
+<a href=#102 id=102 data-nosnippet>102</a>#![feature(cast_maybe_uninit)]
+<a href=#103 id=103 data-nosnippet>103</a>#![feature(cell_get_cloned)]
+<a href=#104 id=104 data-nosnippet>104</a>#![feature(char_internals)]
+<a href=#105 id=105 data-nosnippet>105</a>#![feature(clone_to_uninit)]
+<a href=#106 id=106 data-nosnippet>106</a>#![feature(coerce_unsized)]
+<a href=#107 id=107 data-nosnippet>107</a>#![feature(const_clone)]
+<a href=#108 id=108 data-nosnippet>108</a>#![feature(const_cmp)]
+<a href=#109 id=109 data-nosnippet>109</a>#![feature(const_convert)]
+<a href=#110 id=110 data-nosnippet>110</a>#![feature(const_default)]
+<a href=#111 id=111 data-nosnippet>111</a>#![feature(const_destruct)]
+<a href=#112 id=112 data-nosnippet>112</a>#![feature(const_drop_in_place)]
+<a href=#113 id=113 data-nosnippet>113</a>#![feature(const_eval_select)]
+<a href=#114 id=114 data-nosnippet>114</a>#![feature(const_heap)]
+<a href=#115 id=115 data-nosnippet>115</a>#![feature(const_index)]
+<a href=#116 id=116 data-nosnippet>116</a>#![feature(const_option_ops)]
+<a href=#117 id=117 data-nosnippet>117</a>#![feature(const_result_trait_fn)]
+<a href=#118 id=118 data-nosnippet>118</a>#![feature(const_try)]
+<a href=#119 id=119 data-nosnippet>119</a>#![feature(copied_into_inner)]
+<a href=#120 id=120 data-nosnippet>120</a>#![feature(core_intrinsics)]
+<a href=#121 id=121 data-nosnippet>121</a>#![feature(core_io)]
+<a href=#122 id=122 data-nosnippet>122</a>#![feature(core_io_borrowed_buf)]
+<a href=#123 id=123 data-nosnippet>123</a>#![feature(core_io_internals)]
+<a href=#124 id=124 data-nosnippet>124</a>#![feature(cursor_split)]
+<a href=#125 id=125 data-nosnippet>125</a>#![feature(deprecated_suggestion)]
+<a href=#126 id=126 data-nosnippet>126</a>#![feature(deref_pure_trait)]
+<a href=#127 id=127 data-nosnippet>127</a>#![feature(derive_const)]
+<a href=#128 id=128 data-nosnippet>128</a>#![feature(diagnostic_on_move)]
+<a href=#129 id=129 data-nosnippet>129</a>#![feature(dispatch_from_dyn)]
+<a href=#130 id=130 data-nosnippet>130</a>#![feature(ergonomic_clones)]
+<a href=#131 id=131 data-nosnippet>131</a>#![feature(error_generic_member_access)]
+<a href=#132 id=132 data-nosnippet>132</a>#![feature(error_type_id_internal)]
+<a href=#133 id=133 data-nosnippet>133</a>#![feature(exact_size_is_empty)]
+<a href=#134 id=134 data-nosnippet>134</a>#![feature(extend_one)]
+<a href=#135 id=135 data-nosnippet>135</a>#![feature(extend_one_unchecked)]
+<a href=#136 id=136 data-nosnippet>136</a>#![feature(fmt_arguments_from_str)]
+<a href=#137 id=137 data-nosnippet>137</a>#![feature(fmt_internals)]
+<a href=#138 id=138 data-nosnippet>138</a>#![feature(fn_traits)]
+<a href=#139 id=139 data-nosnippet>139</a>#![feature(formatting_options)]
+<a href=#140 id=140 data-nosnippet>140</a>#![feature(freeze)]
+<a href=#141 id=141 data-nosnippet>141</a>#![feature(generic_atomic)]
+<a href=#142 id=142 data-nosnippet>142</a>#![feature(hasher_prefixfree_extras)]
+<a href=#143 id=143 data-nosnippet>143</a>#![feature(inplace_iteration)]
+<a href=#144 id=144 data-nosnippet>144</a>#![feature(io_const_error)]
+<a href=#145 id=145 data-nosnippet>145</a>#![feature(io_const_error_internals)]
+<a href=#146 id=146 data-nosnippet>146</a>#![feature(io_slice_as_bytes)]
+<a href=#147 id=147 data-nosnippet>147</a>#![feature(iter_advance_by)]
+<a href=#148 id=148 data-nosnippet>148</a>#![feature(iter_next_chunk)]
+<a href=#149 id=149 data-nosnippet>149</a>#![feature(legacy_receiver_trait)]
+<a href=#150 id=150 data-nosnippet>150</a>#![feature(likely_unlikely)]
+<a href=#151 id=151 data-nosnippet>151</a>#![feature(local_waker)]
+<a href=#152 id=152 data-nosnippet>152</a>#![feature(marker_trait_attr)]
+<a href=#153 id=153 data-nosnippet>153</a>#![feature(maybe_uninit_array_assume_init)]
+<a href=#154 id=154 data-nosnippet>154</a>#![feature(maybe_uninit_fill)]
+<a href=#155 id=155 data-nosnippet>155</a>#![feature(maybe_uninit_uninit_array_transpose)]
+<a href=#156 id=156 data-nosnippet>156</a>#![feature(panic_internals)]
+<a href=#157 id=157 data-nosnippet>157</a>#![feature(pattern)]
+<a href=#158 id=158 data-nosnippet>158</a>#![feature(pin_coerce_unsized_trait)]
+<a href=#159 id=159 data-nosnippet>159</a>#![feature(ptr_alignment_type)]
+<a href=#160 id=160 data-nosnippet>160</a>#![feature(ptr_cast_array)]
+<a href=#161 id=161 data-nosnippet>161</a>#![feature(ptr_metadata)]
+<a href=#162 id=162 data-nosnippet>162</a>#![feature(random)]
+<a href=#163 id=163 data-nosnippet>163</a>#![feature(raw_os_error_ty)]
+<a href=#164 id=164 data-nosnippet>164</a>#![feature(register_tool)]
+<a href=#165 id=165 data-nosnippet>165</a>#![feature(rev_into_inner)]
+<a href=#166 id=166 data-nosnippet>166</a>#![feature(seek_stream_len)]
+<a href=#167 id=167 data-nosnippet>167</a>#![feature(set_ptr_value)]
+<a href=#168 id=168 data-nosnippet>168</a>#![feature(share_trait)]
+<a href=#169 id=169 data-nosnippet>169</a>#![feature(sized_type_properties)]
+<a href=#170 id=170 data-nosnippet>170</a>#![feature(slice_from_ptr_range)]
+<a href=#171 id=171 data-nosnippet>171</a>#![feature(slice_index_methods)]
+<a href=#172 id=172 data-nosnippet>172</a>#![feature(slice_iter_mut_as_mut_slice)]
+<a href=#173 id=173 data-nosnippet>173</a>#![feature(slice_ptr_get)]
+<a href=#174 id=174 data-nosnippet>174</a>#![feature(slice_range)]
+<a href=#175 id=175 data-nosnippet>175</a>#![feature(std_internals)]
+<a href=#176 id=176 data-nosnippet>176</a>#![feature(temporary_niche_types)]
+<a href=#177 id=177 data-nosnippet>177</a>#![feature(transmutability)]
+<a href=#178 id=178 data-nosnippet>178</a>#![feature(trivial_clone)]
+<a href=#179 id=179 data-nosnippet>179</a>#![feature(trusted_fused)]
+<a href=#180 id=180 data-nosnippet>180</a>#![feature(trusted_len)]
+<a href=#181 id=181 data-nosnippet>181</a>#![feature(trusted_random_access)]
+<a href=#182 id=182 data-nosnippet>182</a>#![feature(try_blocks)]
+<a href=#183 id=183 data-nosnippet>183</a>#![feature(try_trait_v2)]
+<a href=#184 id=184 data-nosnippet>184</a>#![feature(try_trait_v2_residual)]
+<a href=#185 id=185 data-nosnippet>185</a>#![feature(tuple_trait)]
+<a href=#186 id=186 data-nosnippet>186</a>#![feature(ub_checks)]
+<a href=#187 id=187 data-nosnippet>187</a>#![feature(unicode_internals)]
+<a href=#188 id=188 data-nosnippet>188</a>#![feature(unsize)]
+<a href=#189 id=189 data-nosnippet>189</a>#![feature(write_all_vectored)]
+<a href=#190 id=190 data-nosnippet>190</a>#![feature(wtf8_internals)]
+<a href=#191 id=191 data-nosnippet>191</a></span><span class="comment">// tidy-alphabetical-end
+<a href=#192 id=192 data-nosnippet>192</a>//
+<a href=#193 id=193 data-nosnippet>193</a>// Language features:
+<a href=#194 id=194 data-nosnippet>194</a>// tidy-alphabetical-start
+<a href=#195 id=195 data-nosnippet>195</a></span><span class="attr">#![feature(allocator_internals)]
+<a href=#196 id=196 data-nosnippet>196</a>#![feature(allow_internal_unstable)]
+<a href=#197 id=197 data-nosnippet>197</a>#![feature(cfg_sanitize)]
+<a href=#198 id=198 data-nosnippet>198</a>#![feature(const_closures)]
+<a href=#199 id=199 data-nosnippet>199</a>#![feature(const_precise_live_drops)]
+<a href=#200 id=200 data-nosnippet>200</a>#![feature(const_trait_impl)]
+<a href=#201 id=201 data-nosnippet>201</a>#![feature(coroutine_trait)]
+<a href=#202 id=202 data-nosnippet>202</a>#![feature(decl_macro)]
+<a href=#203 id=203 data-nosnippet>203</a>#![feature(dropck_eyepatch)]
+<a href=#204 id=204 data-nosnippet>204</a>#![feature(f16)]
+<a href=#205 id=205 data-nosnippet>205</a>#![feature(f128)]
+<a href=#206 id=206 data-nosnippet>206</a>#![feature(fundamental)]
+<a href=#207 id=207 data-nosnippet>207</a>#![feature(impl_restriction)]
+<a href=#208 id=208 data-nosnippet>208</a>#![feature(intrinsics)]
+<a href=#209 id=209 data-nosnippet>209</a>#![feature(lang_items)]
+<a href=#210 id=210 data-nosnippet>210</a>#![feature(min_specialization)]
+<a href=#211 id=211 data-nosnippet>211</a>#![feature(multiple_supertrait_upcastable)]
+<a href=#212 id=212 data-nosnippet>212</a>#![feature(negative_impls)]
+<a href=#213 id=213 data-nosnippet>213</a>#![feature(rustc_attrs)]
+<a href=#214 id=214 data-nosnippet>214</a>#![feature(slice_internals)]
+<a href=#215 id=215 data-nosnippet>215</a>#![feature(staged_api)]
+<a href=#216 id=216 data-nosnippet>216</a>#![feature(stmt_expr_attributes)]
+<a href=#217 id=217 data-nosnippet>217</a>#![feature(strict_provenance_lints)]
+<a href=#218 id=218 data-nosnippet>218</a>#![feature(unboxed_closures)]
+<a href=#219 id=219 data-nosnippet>219</a>#![feature(unsized_fn_params)]
+<a href=#220 id=220 data-nosnippet>220</a>#![feature(with_negative_coherence)]
+<a href=#221 id=221 data-nosnippet>221</a>#![rustc_preserve_ub_checks]
+<a href=#222 id=222 data-nosnippet>222</a></span><span class="comment">// tidy-alphabetical-end
+<a href=#223 id=223 data-nosnippet>223</a>
+<a href=#224 id=224 data-nosnippet>224</a>// tidy-alphabetical-start
+<a href=#225 id=225 data-nosnippet>225</a></span><span class="attr">#![register_tool(lint)]
+<a href=#226 id=226 data-nosnippet>226</a></span><span class="comment">// tidy-alphabetical-end
+<a href=#227 id=227 data-nosnippet>227</a>
+<a href=#228 id=228 data-nosnippet>228</a>// Rustdoc features:
+<a href=#229 id=229 data-nosnippet>229</a></span><span class="attr">#![feature(doc_cfg)]
+<a href=#230 id=230 data-nosnippet>230</a>#![feature(doc_notable_trait)]
+<a href=#231 id=231 data-nosnippet>231</a></span><span class="comment">// Technically, this is a bug in rustdoc: rustdoc sees the documentation on `#[lang = slice_alloc]`
+<a href=#232 id=232 data-nosnippet>232</a>// blocks is for `&amp;[T]`, which also has documentation using this feature in `core`, and gets mad
+<a href=#233 id=233 data-nosnippet>233</a>// that the feature-gate isn't enabled. Ideally, it wouldn't check for the feature gate for docs
+<a href=#234 id=234 data-nosnippet>234</a>// from other crates, but since this can only appear for lang items, it doesn't seem worth fixing.
+<a href=#235 id=235 data-nosnippet>235</a></span><span class="attr">#![feature(intra_doc_pointers)]
+<a href=#236 id=236 data-nosnippet>236</a>
+<a href=#237 id=237 data-nosnippet>237</a>#[cfg(not(no_rc))]
+<a href=#238 id=238 data-nosnippet>238</a>#[stable(feature = <span class="string">"rust1"</span>, since = <span class="string">"1.0.0"</span>)]
+<a href=#239 id=239 data-nosnippet>239</a></span><span class="kw">pub use </span>rcs::rc;
+<a href=#240 id=240 data-nosnippet>240</a>
+<a href=#241 id=241 data-nosnippet>241</a><span class="comment">// Module with internal macros used by other modules (needs to be included before other modules).
+<a href=#242 id=242 data-nosnippet>242</a></span><span class="attr">#[macro_use]
+<a href=#243 id=243 data-nosnippet>243</a></span><span class="kw">mod </span>macros;
+<a href=#244 id=244 data-nosnippet>244</a>
+<a href=#245 id=245 data-nosnippet>245</a><span class="kw">mod </span>raw_vec;
+<a href=#246 id=246 data-nosnippet>246</a>
+<a href=#247 id=247 data-nosnippet>247</a><span class="doccomment">/// 引用计数指针的实现。
+<a href=#248 id=248 data-nosnippet>248</a></span><span class="attr">#[cfg(not(no_rc))]
+<a href=#249 id=249 data-nosnippet>249</a></span><span class="kw">mod </span>rcs {
+<a href=#250 id=250 data-nosnippet>250</a>    <span class="kw">pub mod </span>rc;
+<a href=#251 id=251 data-nosnippet>251</a>
+<a href=#252 id=252 data-nosnippet>252</a>    <span class="attr">#[cfg(all(not(no_sync), target_has_atomic = <span class="string">"ptr"</span>))]
+<a href=#253 id=253 data-nosnippet>253</a>    </span><span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">mod </span>arc;
+<a href=#254 id=254 data-nosnippet>254</a>}
+<a href=#255 id=255 data-nosnippet>255</a>
+<a href=#256 id=256 data-nosnippet>256</a><span class="comment">// Heaps provided for low-level allocation strategies
+<a href=#257 id=257 data-nosnippet>257</a></span><span class="kw">pub mod </span>alloc;
+<a href=#258 id=258 data-nosnippet>258</a>
+<a href=#259 id=259 data-nosnippet>259</a><span class="comment">// Primitive types using the heaps above
+<a href=#260 id=260 data-nosnippet>260</a>
+<a href=#261 id=261 data-nosnippet>261</a>// Need to conditionally define the mod from `boxed.rs` to avoid
+<a href=#262 id=262 data-nosnippet>262</a>// duplicating the lang-items when building in test cfg; but also need
+<a href=#263 id=263 data-nosnippet>263</a>// to allow code to have `use boxed::Box;` declarations.
+<a href=#264 id=264 data-nosnippet>264</a></span><span class="kw">pub mod </span>borrow;
+<a href=#265 id=265 data-nosnippet>265</a><span class="kw">pub mod </span>boxed;
+<a href=#266 id=266 data-nosnippet>266</a><span class="attr">#[unstable(feature = <span class="string">"byte_str"</span>, issue = <span class="string">"134915"</span>)]
+<a href=#267 id=267 data-nosnippet>267</a></span><span class="kw">pub mod </span>byte_str;
+<a href=#268 id=268 data-nosnippet>268</a><span class="kw">pub mod </span>collections;
+<a href=#269 id=269 data-nosnippet>269</a><span class="attr">#[cfg(all(not(no_rc), not(no_sync), not(no_global_oom_handling)))]
+<a href=#270 id=270 data-nosnippet>270</a></span><span class="kw">pub mod </span>ffi;
+<a href=#271 id=271 data-nosnippet>271</a><span class="kw">pub mod </span>fmt;
+<a href=#272 id=272 data-nosnippet>272</a><span class="kw">pub mod </span>intrinsics;
+<a href=#273 id=273 data-nosnippet>273</a><span class="attr">#[unstable(feature = <span class="string">"alloc_io"</span>, issue = <span class="string">"154046"</span>)]
+<a href=#274 id=274 data-nosnippet>274</a></span><span class="kw">pub mod </span>io;
+<a href=#275 id=275 data-nosnippet>275</a><span class="kw">pub mod </span>panicking;
+<a href=#276 id=276 data-nosnippet>276</a><span class="kw">pub mod </span>slice;
+<a href=#277 id=277 data-nosnippet>277</a><span class="kw">pub mod </span>str;
+<a href=#278 id=278 data-nosnippet>278</a><span class="kw">pub mod </span>string;
+<a href=#279 id=279 data-nosnippet>279</a><span class="attr">#[cfg(all(not(no_rc), not(no_sync), target_has_atomic = <span class="string">"ptr"</span>))]
+<a href=#280 id=280 data-nosnippet>280</a></span><span class="kw">pub mod </span>sync;
+<a href=#281 id=281 data-nosnippet>281</a><span class="attr">#[cfg(all(not(no_global_oom_handling), not(no_rc), not(no_sync)))]
+<a href=#282 id=282 data-nosnippet>282</a></span><span class="kw">pub mod </span>task;
+<a href=#283 id=283 data-nosnippet>283</a><span class="kw">pub mod </span>vec;
+<a href=#284 id=284 data-nosnippet>284</a><span class="attr">#[cfg(all(not(no_rc), not(no_sync), not(no_global_oom_handling)))]
+<a href=#285 id=285 data-nosnippet>285</a></span><span class="kw">pub mod </span>wtf8;
+<a href=#286 id=286 data-nosnippet>286</a>
+<a href=#287 id=287 data-nosnippet>287</a><span class="attr">#[doc(hidden)]
+<a href=#288 id=288 data-nosnippet>288</a>#[unstable(feature = <span class="string">"liballoc_internals"</span>, issue = <span class="string">"none"</span>, reason = <span class="string">"implementation detail"</span>)]
+<a href=#289 id=289 data-nosnippet>289</a></span><span class="kw">pub mod </span>__export {
+<a href=#290 id=290 data-nosnippet>290</a>    <span class="kw">pub use </span>core::format_args;
+<a href=#291 id=291 data-nosnippet>291</a>    <span class="kw">pub use </span>core::hint::must_use;
+<a href=#292 id=292 data-nosnippet>292</a>}
+</code></pre></div></section></main></body></html>

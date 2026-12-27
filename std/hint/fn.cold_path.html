@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="向编译器（把源代码转成可运行程序的工具）提示：给定的路径是冷的（cold），也就是说，程序走到这条路径的可能性很小。编译器可能会 选择优先优化那些不冷的路径，而牺牲冷路径。"><title>cold_path in std::hint - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc fn"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">cold_path</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../std/index.html"><img class="rust-logo" src="../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">cold_<wbr>path</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#示例" title="示例">示例</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="index.html">In std::<wbr>hint</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">std</a>::<wbr><a href="index.html">hint</a></div><h1>Function <span class="fn">cold_<wbr>path</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><span class="since" title="Stable since Rust version 1.95.0, const since 1.95.0">1.95.0 (const: 1.95.0)</span> · <a class="src" href="../../src/core/hint.rs.html#784">Source</a> </span></div><pre class="rust item-decl"><code>pub const fn cold_path()</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>向编译器（把源代码转成可运行程序的工具）提示：给定的路径是冷的（cold），也就是说，程序走到这条路径的可能性很小。编译器可能会
+选择优先优化那些不冷的路径，而牺牲冷路径。</p>
+<p>注意，和所有的提示一样，它对代码生成（编译器生成机器码的步骤）的确切效果并没有保证。如果这个分支被走到的次数比预想的多，使用 <code>cold_path</code> 反而
+可能<em>降低</em>性能。建议
+做基准测试来判断这个函数到底有没有用。</p>
+<h2 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="examples"></a>示例</h2>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>core::hint::cold_path;
+
+<span class="kw">fn </span>foo(x: <span class="kw-2">&amp;</span>[i32]) {
+    <span class="kw">if let </span><span class="prelude-val">Some</span>(first) = x.get(<span class="number">0</span>) {
+        <span class="comment">// this is the fast path
+    </span>} <span class="kw">else </span>{
+        <span class="comment">// this path is unlikely
+        </span>cold_path();
+    }
+}
+
+<span class="kw">fn </span>bar(x: i32) -&gt; i32 {
+    <span class="kw">match </span>x {
+        <span class="number">1 </span>=&gt; <span class="number">10</span>,
+        <span class="number">2 </span>=&gt; <span class="number">100</span>,
+        <span class="number">3 </span>=&gt; { cold_path(); <span class="number">1000 </span>}, <span class="comment">// this branch is unlikely
+        </span><span class="kw">_ </span>=&gt; { cold_path(); <span class="number">10000 </span>}, <span class="comment">// this is also unlikely
+    </span>}
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+core::hint::cold_path;%0A++++%0A++++fn+foo(x:+%26%5Bi32%5D)+%7B%0A++++++++if+let+Some(first)+=+x.get(0)+%7B%0A++++++++++++//+this+is+the+fast+path%0A++++++++%7D+else+%7B%0A++++++++++++//+this+path+is+unlikely%0A++++++++++++cold_path();%0A++++++++%7D%0A++++%7D%0A++++%0A++++fn+bar(x:+i32)+-%3E+i32+%7B%0A++++++++match+x+%7B%0A++++++++++++1+=%3E+10,%0A++++++++++++2+=%3E+100,%0A++++++++++++3+=%3E+%7B+cold_path();+1000+%7D,+//+this+branch+is+unlikely%0A++++++++++++_+=%3E+%7B+cold_path();+10000+%7D,+//+this+is+also+unlikely%0A++++++++%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<p>它还可以用来实现 <code>likely</code> 和 <code>unlikely</code> 这两个辅助函数，这样提示的就是条件，
+而不是分支：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>core::hint::cold_path;
+
+<span class="attr">#[inline(always)]
+</span><span class="kw">pub const fn </span>likely(b: bool) -&gt; bool {
+    <span class="kw">if </span>!b {
+        cold_path();
+    }
+    b
+}
+
+<span class="attr">#[inline(always)]
+</span><span class="kw">pub const fn </span>unlikely(b: bool) -&gt; bool {
+    <span class="kw">if </span>b {
+        cold_path();
+    }
+    b
+}
+
+<span class="kw">fn </span>foo(x: i32) {
+    <span class="kw">if </span>likely(x &gt; <span class="number">0</span>) {
+        <span class="macro">println!</span>(<span class="string">"this branch is likely to be taken"</span>);
+    } <span class="kw">else </span>{
+        <span class="macro">println!</span>(<span class="string">"this branch is unlikely to be taken"</span>);
+    }
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+core::hint::cold_path;%0A++++%0A++++%23%5Binline(always)%5D%0A++++pub+const+fn+likely(b:+bool)+-%3E+bool+%7B%0A++++++++if+!b+%7B%0A++++++++++++cold_path();%0A++++++++%7D%0A++++++++b%0A++++%7D%0A++++%0A++++%23%5Binline(always)%5D%0A++++pub+const+fn+unlikely(b:+bool)+-%3E+bool+%7B%0A++++++++if+b+%7B%0A++++++++++++cold_path();%0A++++++++%7D%0A++++++++b%0A++++%7D%0A++++%0A++++fn+foo(x:+i32)+%7B%0A++++++++if+likely(x+%3E+0)+%7B%0A++++++++++++println!(%22this+branch+is+likely+to+be+taken%22);%0A++++++++%7D+else+%7B%0A++++++++++++println!(%22this+branch+is+unlikely+to+be+taken%22);%0A++++++++%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>

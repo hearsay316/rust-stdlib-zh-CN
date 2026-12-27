@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="返回一个估计值，表示程序应该使用的默认并行度。"><title>available_parallelism in std::thread - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc fn"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">available_parallelism</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../std/index.html"><img class="rust-logo" src="../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">available_<wbr>parallelism</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#限制" title="限制">限制</a></li><li><a href="#错误" title="错误">错误</a></li><li><a href="#示例" title="示例">示例</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="index.html">In std::<wbr>thread</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">std</a>::<wbr><a href="index.html">thread</a></div><h1>Function <span class="fn">available_<wbr>parallelism</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><span class="since" title="Stable since Rust version 1.59.0">1.59.0</span> · <a class="src" href="../../src/std/thread/functions.rs.html#697-699">Source</a> </span></div><pre class="rust item-decl"><code>pub fn available_parallelism() -&gt; <a class="type" href="../io/type.Result.html" title="type std::io::Result">Result</a>&lt;<a class="struct" href="../num/struct.NonZero.html" title="struct std::num::NonZero">NonZero</a>&lt;<a class="primitive" href="../primitive.usize.html">usize</a>&gt;&gt;</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>返回一个估计值，表示程序应该使用的默认并行度。</p>
+<p>并行度是一种资源。一台给定的机器提供了一定数量的
+并行度，也就是它同时能执行的计算数量的一个上限。
+这个数字通常对应于电脑拥有的 CPU 数量，
+但在各种情况下也可能和它不一样。</p>
+<p>像虚拟机或者容器编排器这样的宿主环境，可能想要
+限制提供给其中程序的并行度。这样做通常是为了
+控制（无意间）大量消耗资源的程序
+对同一台机器上其他程序可能造成的影响。</p>
+<h2 id="限制"><a class="doc-anchor" href="#%E9%99%90%E5%88%B6">§</a><a id="limitations"></a>限制</h2>
+<p>这个接口的目的是提供一种简单、可移植的方式来查询
+程序应该使用的默认并行度。除其他事项外，它
+不提供关于 NUMA 区域的信息，不考虑
+（协）处理器能力的差异或者当前的系统负载，
+也不会为了更准确地
+查询可用并行度而修改程序的全局状态。</p>
+<p>如果同时有固定的稳态限制和突发限制，就会使用稳态
+容量，以保证延迟更可预测。</p>
+<p>资源限制可以在程序运行期间被改变，因此这个值
+不会被缓存，而是每次调用这个函数时都重新计算。不应该在
+热点代码（被频繁执行的代码）里调用它。</p>
+<p>这个函数返回的值应该被看作是对任意时刻实际可用并行度的一个
+简化的近似值。想更详细或更精确地了解程序可用的
+并行度，你可能还想使用
+各平台特有的接口。下面这些和平台有关的局限，目前
+都适用于
+<code>available_parallelism</code>：</p>
+<p>在 Windows 上：</p>
+<ul>
+<li>在逻辑 CPU 多于 64 个的系统上，它可能把可用的并行度算少，
+因为它只报告某一个
+处理器组里的逻辑 CPU。在 Windows 11 和 Windows Server 2022 之前，进程默认
+被限制在单个处理器组内，所以这个数量反映的是进程
+不显式选择加入其他处理器组时能用的 CPU。从 Windows
+11 和 Windows Server 2022 开始，进程及其线程的亲和性（允许在哪些 CPU 上运行的设置）默认
+覆盖所有处理器组，所以在逻辑 CPU 多于 64 个的系统上，
+它报告的 CPU 数量可能比程序实际能用的要少。</li>
+<li>在受进程级亲和性掩码（规定进程只能用哪些 CPU）或者作业对象（job object）限制的系统上，
+它可能把可用的并行度算多。</li>
+</ul>
+<p>在 Linux 上：</p>
+<ul>
+<li>当并行度受到进程级亲和性掩码或者 cgroup 配额的限制，
+而又无法查询 <code>sched_getaffinity()</code> 或者 cgroup 文件系统时（比如因为沙箱限制），
+它可能把可用的并行度算多。</li>
+<li>如果当前线程的亲和性掩码没有反映出进程的 cpuset（进程可用的 CPU 集合），
+比如因为线程被钉在（固定在）某些 CPU 上，它可能把并行度算少。</li>
+<li>如果进程处于某个 cgroup v1 的 cpu 控制器之下，这个函数可能需要
+扫描挂载点来找到对应的 cgroup v1 控制器，
+在挂载点数量很多的系统上，这可能要花一些时间。
+（这对 cgroup v2 不适用，对不在任何
+cgroup 里的进程也不适用。）</li>
+<li>它不会尝试把 <code>ulimit</code> 考虑进去。如果对线程数量设置了上限，
+<code>available_parallelism</code> 无法知道一个 Rust 程序应该占用这个上限中的多少，
+也无法以一种可靠且没有竞争的方式知道这个上限已经被占用了多少。</li>
+</ul>
+<p>在所有目标平台上：</p>
+<ul>
+<li>在设有 CPU 用量限制的虚拟机里运行时，
+它可能把可用的并行度算多（比如宿主机超卖，分配出去的资源超过了实际拥有的）。</li>
+</ul>
+<h2 id="错误"><a class="doc-anchor" href="#%E9%94%99%E8%AF%AF">§</a><a id="errors"></a>错误</h2>
+<p>在下面这些情况下，这个函数会返回错误（但不限于这些
+情况）：</p>
+<ul>
+<li>如果目标平台的并行度（能同时跑多少个任务）是未知的。</li>
+<li>如果程序没有权限查询分配给它的并行度
+是多少。</li>
+</ul>
+<h2 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="examples"></a>示例</h2>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::thread;
+
+<span class="kw">if let </span><span class="prelude-val">Ok</span>(count) = thread::available_parallelism() {
+  <span class="macro">assert!</span>(count.get() &gt;= <span class="number">1_usize</span>);
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::thread;%0A++++%0A++++if+let+Ok(count)+=+thread::available_parallelism()+%7B%0A++++++assert!(count.get()+%3E=+1_usize);%0A++++%7D%0A%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["chown","chroot","fchown","lchown","mkfifo","symlink"],"struct":["XdgDirs"],"trait":["DirBuilderExt","DirEntryExt","DirEntryExt2","FileExt","FileTypeExt","HomeDirsExt","MediaDirsExt","MetadataExt","OpenOptionsExt","PermissionsExt"]};

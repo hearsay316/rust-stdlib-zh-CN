@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="编译期（程序还在被编译、尚未运行的阶段）常量、编译期代码块、能在编译期算出结果的函数，以及裸指针（raw pointer，编译器不做安全检查的指针）。"><title>const - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../" data-static-root-path="../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../static.files/favicon-044be391.svg"></head><body class="rustdoc keyword"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">const</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../std/index.html"><img class="rust-logo" src="../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">const</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#编译期常量" title="编译期常量">编译期常量</a></li><li><a href="#编译期代码块" title="编译期代码块">编译期代码块</a></li><li><a href="#可在编译期求值的函数" title="可在编译期求值的函数">可在编译期求值的函数</a></li><li><a href="#裸指针" title="裸指针">裸指针</a></li></ul></section><div id="rustdoc-modnav"><h2 class="in-crate"><a href="index.html">In crate std</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1>Keyword <span class="keyword">const</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../src/std/core/src/keyword_docs.rs.html#251">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>编译期（程序还在被编译、尚未运行的阶段）常量、编译期代码块、能在编译期算出结果的函数，以及裸指针（raw pointer，编译器不做安全检查的指针）。</p>
+<h3 id="编译期常量"><a class="doc-anchor" href="#%E7%BC%96%E8%AF%91%E6%9C%9F%E5%B8%B8%E9%87%8F">§</a><a id="compile-time-constants"></a>编译期常量</h3>
+<p>有时候，程序里很多地方都要用到同一个值，
+每次都把它抄一遍会很麻烦。再说，把它做成一个变量、在需要它的函数之间传来传去，
+既不总是做得到，也不一定是好办法。在这些情况下，
+<code>const</code> 关键字提供了一个方便的办法，让你不用重复写同样的代码：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">const </span>THING: u32 = <span class="number">0xABAD1DEA</span>;
+
+<span class="kw">let </span>foo = <span class="number">123 </span>+ THING;</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++const+THING:+u32+=+0xABAD1DEA;%0A++++%0A++++let+foo+=+123+%2B+THING;%0A%7D&amp;edition=2024"></a></div>
+<p>常量必须明确写出类型；和 <code>let</code> 不同，你不能省略它的类型、
+让编译器自己推断出来。任何常量值都可以定义成 <code>const</code>，而实际上，
+适合放进常量里的东西差不多都在其中（<code>const fn</code> 除外）。
+举个例子，你不能把 <a href="../std/fs/struct.File.html"><code>File</code></a> 定义成 <code>const</code>。</p>
+<p>常量里唯一允许的生命周期（引用可以使用的时间范围）是 <code>'static</code>，它涵盖了 Rust 程序里
+其他的所有生命周期。举个例子，如果你想定义一个常量字符串，写出来
+会是这个样子：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">const </span>WORDS: <span class="kw-2">&amp;</span><span class="lifetime">'static </span>str = <span class="string">"hello rust!"</span>;</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++const+WORDS:+%26'static+str+=+%22hello+rust!%22;%0A%7D&amp;edition=2024"></a></div>
+<p>多亏了静态生命周期的省略规则（不写出来编译器也会自动补上），你通常不必明确写出 <code>'static</code>：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">const </span>WORDS: <span class="kw-2">&amp;</span>str = <span class="string">"hello convenience!"</span>;</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++const+WORDS:+%26str+=+%22hello+convenience!%22;%0A%7D&amp;edition=2024"></a></div>
+<p><code>const</code> 项（item，代码里的一个单元）和 <code>static</code> 项看起来非常像，这让人有些搞不清
+什么时候该用哪一个。简单地说，常量在用到它的地方都会被内联（直接展开到使用处），
+所以用常量就等于把 <code>const</code> 的名字直接换成它的
+值。而静态变量则指向内存中的同一个位置，所有
+访问共用的都是这个位置。这意味着，和常量不同，它们不能有析构函数（销毁值时负责清理的函数），而且在
+整个代码库里都是同一个值。</p>
+<p>常量和静态变量一样，名字应该始终采用 <code>SCREAMING_SNAKE_CASE</code>（全大写的蛇形命名：字母全大写，单词之间用下划线隔开）。</p>
+<p>关于 <code>const</code> 的更多细节，请看 <a href="../book/ch03-01-variables-and-mutability.html#constants">Rust 官方教程（Rust Book）</a> 或 <a href="../reference/items/constant-items.html">Rust 参考手册</a>。</p>
+<h3 id="编译期代码块"><a class="doc-anchor" href="#%E7%BC%96%E8%AF%91%E6%9C%9F%E4%BB%A3%E7%A0%81%E5%9D%97">§</a><a id="compile-time-blocks"></a>编译期代码块</h3>
+<p><code>const</code> 关键字还可以用来定义一段在编译期（程序还没运行时）就求值的代码块。
+这很有用：它能保证某些计算在优化（编译器改进代码的过程）开始之前就算完了，同样也保证它们
+在程序运行之前算完。更多细节请看 <a href="../reference/expressions/block-expr.html#const-blocks">Rust 参考手册</a>。</p>
+<h3 id="可在编译期求值的函数"><a class="doc-anchor" href="#%E5%8F%AF%E5%9C%A8%E7%BC%96%E8%AF%91%E6%9C%9F%E6%B1%82%E5%80%BC%E7%9A%84%E5%87%BD%E6%95%B0">§</a><a id="compile-time-evaluable-functions"></a>可在编译期求值的函数</h3>
+<p><code>const</code> 关键字的另一个主要用途是在 <code>const fn</code> 里。它把一个函数标记为：
+可以在 <code>const</code> 或 <code>static</code> 项的主体里调用，也可以在数组初始化式里调用（这些场合通常叫做
+“const 上下文”）。<code>const fn</code> 能做的操作是有限制的，
+这是为了保证它们能在编译期求值。更多细节请看 <a href="../reference/const_eval.html">Rust 参考手册</a>，
+里面有更详细的说明。</p>
+<p>把一个 <code>fn</code> 改成 <code>const fn</code>，对运行时（程序实际运行的时候）使用这个函数没有任何影响。</p>
+<h3 id="裸指针"><a class="doc-anchor" href="#%E8%A3%B8%E6%8C%87%E9%92%88">§</a><a id="raw-pointers"></a>裸指针</h3>
+<p><code>const</code> 关键字还会和 <code>mut</code> 搭配，用在裸指针里，例如 <code>*const T</code> 和 <code>*mut T</code>。关于 <code>const</code> 在裸指针中的用法，可以在 Rust 文档的<a href="primitive.pointer.html" title="primitive pointer">指针原生类型</a>部分读到更多内容。</p>
+</div></details></section></div></main></body></html>

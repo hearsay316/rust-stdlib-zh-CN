@@ -1,0 +1,59 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="使用毒化机制的同步对象。"><title>std::sync::poison - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module poison</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../../std/index.html"><img class="rust-logo" src="../../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module poison</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#毒化poisoning" title="毒化（poisoning）">毒化（poisoning）</a></li><li><a href="#概述" title="概述">概述</a></li></ul><h3><a href="#structs">Module Items</a></h3><ul class="block"><li><a href="#structs" title="Structs">Structs</a></li><li><a href="#enums" title="Enums">Enums</a></li><li><a href="#types" title="Type Aliases">Type Aliases</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In std::<wbr>sync</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../index.html">std</a>::<wbr><a href="../index.html">sync</a></div><h1>Module <span>poison</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../src/std/sync/poison.rs.html#1-388">Source</a> </span></div><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>sync_poison_mod</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/134646">#134646</a>)</span></div></span><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>使用毒化机制的同步对象。</p>
+<h2 id="毒化poisoning"><a class="doc-anchor" href="#%E6%AF%92%E5%8C%96poisoning">§</a><a id="poisoning"></a>毒化（poisoning）</h2>
+<p>这个模块里的所有同步对象都实现了一种叫做
+“毒化”的策略：如果某个同步原语发现
+有线程在持有它所授予的独占访问权限时发生了 panic，
+这个原语就会变成毒化状态。然后这个信息会被传播给所有其他线程，
+用来表明这个原语所保护的数据很可能已经被污染
+（某个不变量没有被维持住）。</p>
+<p>这种“毒化”状态具体怎样影响其他线程，以及
+panic 是会被可靠地识别到还是只是尽力识别，取决于
+具体的原语。请参阅下面的<a href="#overview">概览</a>。</p>
+<p>这个模块里的同步对象有一些不使用毒化机制的替代实现，
+它们在 <a href="../nonpoison/index.html" title="mod std::sync::nonpoison"><code>std::sync::nonpoison</code></a> 模块里。</p>
+<h2 id="概述"><a class="doc-anchor" href="#%E6%A6%82%E8%BF%B0">§</a><a id="overview"></a>概述</h2>
+<p>下面列出了这个模块提供的同步对象，
+并对每个对象做了概要介绍，
+还描述了它是怎样使用“毒化”的。</p>
+<ul>
+<li>
+<p><a href="../struct.Condvar.html" title="struct std::sync::Condvar"><code>Condvar</code></a>：条件变量，提供在
+等待某个事件发生时阻塞（停下来等待）一个线程的能力。</p>
+<p>条件变量通常和
+一个布尔谓词（也就是一个条件）以及一把互斥锁关联在一起。
+这个实现与 <a href="../struct.Mutex.html" title="struct std::sync::Mutex"><code>poison::Mutex</code></a> 配套使用，
+而后者使用了毒化机制。
+因此，<a href="../struct.Condvar.html#method.wait" title="method std::sync::Condvar::wait"><code>Condvar::wait()</code></a> 会返回一个 <a href="../type.LockResult.html" title="type std::sync::LockResult"><code>LockResult</code></a>，
+就像 <a href="../struct.Mutex.html#method.lock" title="method std::sync::Mutex::lock"><code>poison::Mutex::lock()</code></a> 那样。</p>
+</li>
+<li>
+<p><a href="../struct.Mutex.html" title="struct std::sync::Mutex"><code>Mutex</code></a>：互斥机制，它保证
+同一时刻最多只有一个线程能访问某些数据。</p>
+<p>在持有锁的时候发生 panic 通常会让互斥锁被毒化，但
+并不保证在所有情况下都能检测到这种情况。
+<a href="../struct.Mutex.html#method.lock" title="method std::sync::Mutex::lock"><code>Mutex::lock()</code></a> 会返回一个 <a href="../type.LockResult.html" title="type std::sync::LockResult"><code>LockResult</code></a>，提供了一种
+处理毒化状态的办法。更多信息请参阅 <a href="../struct.Mutex.html#poisoning" title="struct std::sync::Mutex"><code>Mutex</code> 的文档</a>。</p>
+</li>
+<li>
+<p><a href="../struct.RwLock.html" title="struct std::sync::RwLock"><code>RwLock</code></a>：提供一种互斥机制，它允许
+同时有多个读者，而同一时刻只允许一个
+写者。在某些情况下，这比
+互斥锁更高效。</p>
+<p>和 <a href="../struct.Mutex.html" title="struct std::sync::Mutex"><code>Mutex</code></a> 一样，这个实现在发生 panic 时通常会被毒化。
+不过请注意，只有在 panic 是在 <code>RwLock</code>
+被独占锁定（写入模式）的时候发生，它才可能被毒化。如果任何读者发生了 panic，
+那么这把锁不会被毒化。</p>
+</li>
+</ul>
+<p>注意，<a href="../struct.Once.html" title="struct std::sync::Once"><code>Once</code></a> 类型也使用了毒化机制，但由于它有不会毒化的 <code>force</code>
+方法可用，所以没有单独的 <code>nonpoison</code> 版本和 <code>poison</code> 版本。</p>
+</div></details><h2 id="structs" class="section-header">Structs<a href="#structs" class="anchor">§</a></h2><dl class="item-table"><dt><a class="struct" href="struct.Condvar.html" title="struct std::sync::poison::Condvar">Condvar</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>条件变量</dd><dt><a class="struct" href="struct.MappedMutexGuard.html" title="struct std::sync::poison::MappedMutexGuard">Mapped<wbr>Mutex<wbr>Guard</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>这是 <a href="../struct.MutexGuard.html" title="struct std::sync::MutexGuard"><code>MutexGuard</code></a> 的 RAII 守卫，由其 <a href="../struct.MutexGuard.html#method.map" title="associated function std::sync::MutexGuard::map"><code>map</code></a> 和 <a href="../struct.MutexGuard.html#method.filter_map" title="associated function std::sync::MutexGuard::filter_map"><code>filter_map</code></a> 方法返回；它可以指向受保护数据中的
+某个子字段。当此对象被丢弃（离开作用域）时，
+锁就会解开。</dd><dt><a class="struct" href="struct.MappedRwLockReadGuard.html" title="struct std::sync::poison::MappedRwLockReadGuard">Mapped<wbr>RwLock<wbr>Read<wbr>Guard</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>一种 RAII 结构，被丢弃时用来放开一把锁的共享读取权限，
+它可以指向受保护数据的某个子字段。</dd><dt><a class="struct" href="struct.MappedRwLockWriteGuard.html" title="struct std::sync::poison::MappedRwLockWriteGuard">Mapped<wbr>RwLock<wbr>Write<wbr>Guard</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>一种 RAII 结构，被丢弃时用来放开一把锁的独占写入权限，
+它可以指向受保护数据的某个子字段。</dd><dt><a class="struct" href="struct.Mutex.html" title="struct std::sync::poison::Mutex">Mutex</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>一种互斥锁（同一时刻只允许一个线程访问），适合用来保护共享数据。</dd><dt><a class="struct" href="struct.MutexGuard.html" title="struct std::sync::poison::MutexGuard">Mutex<wbr>Guard</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>一个互斥锁的 RAII 守卫（离开作用域时自动解锁的对象）。当此对象
+被丢弃（离开作用域）时，锁就会解开。</dd><dt><a class="struct" href="struct.PoisonError.html" title="struct std::sync::poison::PoisonError">Poison<wbr>Error</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>一种在获取锁时可能被返回的错误类型。</dd><dt><a class="struct" href="struct.RwLock.html" title="struct std::sync::poison::RwLock">RwLock</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>读写锁</dd><dt><a class="struct" href="struct.RwLockReadGuard.html" title="struct std::sync::poison::RwLockReadGuard">RwLock<wbr>Read<wbr>Guard</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>一种 RAII 结构，被丢弃时
+用来放开一把锁的共享读取权限。</dd><dt><a class="struct" href="struct.RwLockWriteGuard.html" title="struct std::sync::poison::RwLockWriteGuard">RwLock<wbr>Write<wbr>Guard</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>一种 RAII 结构，被丢弃时
+用来放开一把锁的独占写入权限。</dd></dl><h2 id="enums" class="section-header">Enums<a href="#enums" class="anchor">§</a></h2><dl class="item-table"><dt><a class="enum" href="enum.TryLockError.html" title="enum std::sync::poison::TryLockError">TryLock<wbr>Error</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>一种枚举，列出尝试获取锁时可能出现的、与 <a href="../type.TryLockResult.html" title="type std::sync::TryLockResult"><code>TryLockResult</code></a> 相关的
+错误，这些错误可能来自 <a href="../struct.Mutex.html#method.try_lock" title="method std::sync::Mutex::try_lock"><code>try_lock</code></a> 方法（在
+<a href="../struct.Mutex.html" title="struct std::sync::Mutex"><code>Mutex</code></a> 上），或者 <a href="../struct.RwLock.html#method.try_read" title="method std::sync::RwLock::try_read"><code>try_read</code></a> 和 <a href="../struct.RwLock.html#method.try_write" title="method std::sync::RwLock::try_write"><code>try_write</code></a> 方法（在 <a href="../struct.RwLock.html" title="struct std::sync::RwLock"><code>RwLock</code></a> 上）。</dd></dl><h2 id="types" class="section-header">Type Aliases<a href="#types" class="anchor">§</a></h2><dl class="item-table"><dt><a class="type" href="type.LockResult.html" title="type std::sync::poison::LockResult">Lock<wbr>Result</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>一个类型别名，表示可能被毒化的加锁方法的结果。</dd><dt><a class="type" href="type.TryLockResult.html" title="type std::sync::poison::TryLockResult">TryLock<wbr>Result</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>一个类型别名，表示非阻塞加锁方法的结果。</dd></dl></section></div></main></body></html>

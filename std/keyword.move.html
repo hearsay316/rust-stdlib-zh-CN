@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="按值捕获闭包的环境（闭包里用到的那些外部变量）。"><title>move - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../" data-static-root-path="../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../static.files/favicon-044be391.svg"></head><body class="rustdoc keyword"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">move</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../std/index.html"><img class="rust-logo" src="../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><div id="rustdoc-modnav"></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1>Keyword <span class="keyword">move</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../src/std/core/src/keyword_docs.rs.html#1088">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>按值捕获<a href="../book/ch13-01-closures.html">闭包</a>的环境（闭包里用到的那些外部变量）。</p>
+<p><code>move</code> 会把那些通过引用或可变引用（也就是借用）捕获来的变量，
+都变成按值捕获（把值本身拿进来，而不是只是借来用）的变量。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">let </span>data = <span class="macro">vec!</span>[<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>];
+<span class="kw">let </span>closure = <span class="kw">move </span>|| <span class="macro">println!</span>(<span class="string">"captured {data:?} by value"</span>);
+
+<span class="comment">// data is no longer available, it is owned by the closure</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++let+data+=+vec!%5B1,+2,+3%5D;%0A++++let+closure+=+move+%7C%7C+println!(%22captured+%7Bdata:?%7D+by+value%22);%0A%7D&amp;edition=2024"></a></div>
+<p>注意：<code>move</code> 闭包仍然可能实现 <a href="ops/trait.Fn.html" title="trait std::ops::Fn"><code>Fn</code></a> 或 <a href="ops/trait.FnMut.html" title="trait std::ops::FnMut"><code>FnMut</code></a>，
+尽管它们是用 <code>move</code> 捕获变量的。这是因为一个闭包类型会实现哪些 trait，
+取决于这个闭包对捕获到的值<em>做什么</em>，
+而不是取决于它<em>怎样</em>捕获这些值：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">fn </span>create_fn() -&gt; <span class="kw">impl </span>Fn() {
+    <span class="kw">let </span>text = <span class="string">"Fn"</span>.to_owned();
+    <span class="kw">move </span>|| <span class="macro">println!</span>(<span class="string">"This is a: {text}"</span>)
+}
+
+<span class="kw">let </span>fn_plain = create_fn();
+fn_plain();</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++fn+create_fn()+-%3E+impl+Fn()+%7B%0A++++++++let+text+=+%22Fn%22.to_owned();%0A++++++++move+%7C%7C+println!(%22This+is+a:+%7Btext%7D%22)%0A++++%7D%0A++++%0A++++let+fn_plain+=+create_fn();%0A++++fn_plain();%0A%7D&amp;edition=2024"></a></div>
+<p>涉及<a href="../book/ch16-01-threads.html#using-move-closures-with-threads">线程</a>时，经常会用到 <code>move</code>。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">let </span>data = <span class="macro">vec!</span>[<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>];
+
+std::thread::spawn(<span class="kw">move </span>|| {
+    <span class="macro">println!</span>(<span class="string">"captured {data:?} by value"</span>)
+}).join().unwrap();
+
+<span class="comment">// data was moved to the spawned thread, so we cannot use it here</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++let+data+=+vec!%5B1,+2,+3%5D;%0A++++%0A++++std::thread::spawn(move+%7C%7C+%7B%0A++++++++println!(%22captured+%7Bdata:?%7D+by+value%22)%0A++++%7D).join().unwrap();%0A%7D&amp;edition=2024"></a></div>
+<p><code>move</code> 也可以写在 async 块的前面。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">let </span>capture = <span class="string">"hello"</span>.to_owned();
+<span class="kw">let </span>block = <span class="kw">async move </span>{
+    <span class="macro">println!</span>(<span class="string">"rust says {capture} from async block"</span>);
+};</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++let+capture+=+%22hello%22.to_owned();%0A++++let+block+=+async+move+%7B%0A++++++++println!(%22rust+says+%7Bcapture%7D+from+async+block%22);%0A++++%7D;%0A%7D&amp;edition=2024"></a></div>
+<p>关于 <code>move</code> 关键字的更多信息，请看 Rust 官方教程（Rust Book）里讲<a href="../book/ch13-01-closures.html">闭包</a>的那一节，
+或者讲<a href="../book/ch16-01-threads.html#using-move-closures-with-threads">线程</a>的那一节。</p>
+</div></details></section></div></main></body></html>

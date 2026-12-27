@@ -1,0 +1,111 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="阻塞（停下来等待），除非或者直到当前线程的令牌变为可用。"><title>park in std::thread - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc fn"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">park</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../std/index.html"><img class="rust-logo" src="../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">park</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#park-和-unpark" title="`park` 和 `unpark`"><code>park</code> 和 <code>unpark</code></a></li><li><a href="#内存顺序" title="内存顺序">内存顺序</a></li><li><a href="#示例" title="示例">示例</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="index.html">In std::<wbr>thread</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">std</a>::<wbr><a href="index.html">thread</a></div><h1>Function <span class="fn">park</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../src/std/thread/functions.rs.html#532-540">Source</a> </span></div><pre class="rust item-decl"><code>pub fn park()</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>阻塞（停下来等待），除非或者直到当前线程的令牌变为可用。</p>
+<p>调用 <code>park</code> 并不保证线程会一直停在那里，
+调用者应该对这种可能性有所准备。不过，
+可以保证这个函数不会 panic（程序报错并中止）（如果实现遇到了某些罕见的错误，它可能会
+让进程中止）。</p>
+<h2 id="park-和-unpark"><a class="doc-anchor" href="#park-%E5%92%8C-unpark">§</a><a id="park-and-unpark"></a><code>park</code> 和 <code>unpark</code></h2>
+<p>每个线程都自带一些基础的底层阻塞支持（让线程停下来等待），通过
+<a href="fn.park.html" title="fn std::thread::park"><code>thread::park</code></a> 函数和 <a href="struct.Thread.html#method.unpark" title="method std::thread::Thread::unpark"><code>thread::Thread::unpark</code></a>
+方法来使用。<a href="fn.park.html" title="fn std::thread::park"><code>park</code></a> 会阻塞当前线程，之后可以在
+另一个线程里对被阻塞线程的句柄调用 <a href="struct.Thread.html#method.unpark" title="method std::thread::Thread::unpark"><code>unpark</code></a> 方法，
+让它恢复运行。</p>
+<p>从概念上讲，每个 <a href="struct.Thread.html" title="struct std::thread::Thread"><code>Thread</code></a> 句柄都关联着一个令牌，一开始
+这个令牌是不存在的：</p>
+<ul>
+<li>
+<p><a href="fn.park.html" title="fn std::thread::park"><code>thread::park</code></a> 函数会阻塞当前线程，除非或者
+直到它的线程句柄的令牌变为可用，到那时它会
+以原子操作消耗掉这个令牌。它也可能<em>虚假地</em>返回，
+而不消耗令牌。<a href="fn.park_timeout.html" title="fn std::thread::park_timeout"><code>thread::park_timeout</code></a> 做的是同样的事，但允许
+指定线程被阻塞的最长时间。</p>
+</li>
+<li>
+<p><a href="struct.Thread.html" title="struct std::thread::Thread"><code>Thread</code></a> 上的 <a href="struct.Thread.html#method.unpark" title="method std::thread::Thread::unpark"><code>unpark</code></a> 方法会以原子操作让令牌变为可用，
+如果它本来还不可用。因为线程即使当前没有停在那里，也可以持有令牌，
+所以先调用 <a href="struct.Thread.html#method.unpark" title="method std::thread::Thread::unpark"><code>unpark</code></a> 再调用 <a href="fn.park.html" title="fn std::thread::park"><code>park</code></a>，第二次调用会立即返回。
+不过要注意，想依赖这个保证，你需要确保你的 <code>unpark</code> 发生在
+其他数据结构可能执行的所有 <code>park</code> 之后！</p>
+</li>
+</ul>
+<p>这个接口的典型用法是：先拿到一个指向当前线程的句柄，把它放进某个
+共享的数据结构里，让其他线程能找到它，然后在循环里反复 <code>park</code>。当某个
+期望的条件成立时，另一个线程对这个句柄调用 <a href="struct.Thread.html#method.unpark" title="method std::thread::Thread::unpark"><code>unpark</code></a>。上面最后一条要点
+保证：即使 <code>unpark</code> 发生在这个线程还没完成 <code>park</code> 之前，它
+也会被正确地唤醒。</p>
+<p>注意，通过共享数据结构进行的协调非常关键：如果你 <code>unpark</code> 一个线程，
+却没有先确认它马上就要在你的代码里执行 <code>park</code>，那么这次 <code>unpark</code> 可能
+被同一个线程里<em>另一个</em> <code>park</code> 消耗掉，从而导致死锁。这也意味着，
+在为 park 做好准备和调用 <code>park</code> 之间，你不能调用未知的代码；例如，
+如果你调用 <code>println!</code>，它自己可能就会调用 <code>park</code>，从而消耗掉你的 <code>unpark</code>，造成
+死锁。</p>
+<p>这样设计有两个原因：</p>
+<ul>
+<li>
+<p>构建新的同步原语时，不需要再分配互斥锁和条件变量；
+线程本身已经提供了基本的
+阻塞和发信号的能力。</p>
+</li>
+<li>
+<p>在许多平台上它都能实现得非常高效。</p>
+</li>
+</ul>
+<h2 id="内存顺序"><a class="doc-anchor" href="#%E5%86%85%E5%AD%98%E9%A1%BA%E5%BA%8F">§</a><a id="memory-ordering"></a>内存顺序</h2>
+<p>对 <code>unpark</code> 的调用<em>与</em>对 <code>park</code> 的调用<em>同步</em>（synchronize-with），意思是说，
+在调用 <code>unpark</code> 之前执行的内存操作，对于
+消费掉令牌并从 <code>park</code> 返回的那个线程来说是可见的。注意，针对某个线程的所有 <code>park</code> 和 <code>unpark</code>
+操作构成一个全序，并且<em>所有</em>之前的 <code>unpark</code> 操作
+都与 <code>park</code> 同步（synchronize-with）。</p>
+<p>用原子操作的顺序术语来说，<code>unpark</code> 执行的是一次 <code>Release</code> 操作，而 <code>park</code>
+执行的是与之对应的 <code>Acquire</code> 操作。对同一个线程的 <code>unpark</code> 调用
+构成一个<a href="https://en.cppreference.com/w/cpp/atomic/memory_order#Release_sequence">释放序列</a>。</p>
+<p>注意，线程被解除阻塞并不说明有人调用过 <code>unpark</code>，因为
+唤醒也可能是虚假的。举个例子，一个有效但效率低下的
+实现可以让 <code>park</code> 和 <code>unpark</code> 立刻返回、什么都不做，
+这样<em>所有</em>唤醒都会是虚假唤醒（spurious，也就是没有真正的原因就被叫醒）。</p>
+<h2 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="examples"></a>示例</h2>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::thread;
+<span class="kw">use </span>std::sync::atomic::{Ordering, AtomicBool};
+<span class="kw">use </span>std::time::Duration;
+
+<span class="kw">static </span>QUEUED: AtomicBool = AtomicBool::new(<span class="bool-val">false</span>);
+<span class="kw">static </span>FLAG: AtomicBool = AtomicBool::new(<span class="bool-val">false</span>);
+
+<span class="kw">let </span>parked_thread = thread::spawn(<span class="kw">move </span>|| {
+    <span class="macro">println!</span>(<span class="string">"Thread spawned"</span>);
+    <span class="comment">// Signal that we are going to `park`. Between this store and our `park`, there may
+    // be no other `park`, or else that `park` could consume our `unpark` token!
+    </span>QUEUED.store(<span class="bool-val">true</span>, Ordering::Release);
+    <span class="comment">// We want to wait until the flag is set. We *could* just spin, but using
+    // park/unpark is more efficient.
+    </span><span class="kw">while </span>!FLAG.load(Ordering::Acquire) {
+        <span class="comment">// We can *not* use `println!` here since that could use thread parking internally.
+        </span>thread::park();
+        <span class="comment">// We *could* get here spuriously, i.e., way before the 10ms below are over!
+        // But that is no problem, we are in a loop until the flag is set anyway.
+    </span>}
+    <span class="macro">println!</span>(<span class="string">"Flag received"</span>);
+});
+
+<span class="comment">// Let some time pass for the thread to be spawned.
+</span>thread::sleep(Duration::from_millis(<span class="number">10</span>));
+
+<span class="comment">// Ensure the thread is about to park.
+// This is crucial! It guarantees that the `unpark` below is not consumed
+// by some other code in the parked thread (e.g. inside `println!`).
+</span><span class="kw">while </span>!QUEUED.load(Ordering::Acquire) {
+    <span class="comment">// Spinning is of course inefficient; in practice, this would more likely be
+    // a dequeue where we have no work to do if there's nobody queued.
+    </span>std::hint::spin_loop();
+}
+
+<span class="comment">// Set the flag, and let the thread wake up.
+// There is no race condition here: if `unpark`
+// happens first, `park` will return immediately.
+// There is also no other `park` that could consume this token,
+// since we waited until the other thread got queued.
+// Hence there is no risk of a deadlock.
+</span>FLAG.store(<span class="bool-val">true</span>, Ordering::Release);
+<span class="macro">println!</span>(<span class="string">"Unpark the thread"</span>);
+parked_thread.thread().unpark();
+
+parked_thread.join().unwrap();</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::thread;%0A++++use+std::sync::atomic::%7BOrdering,+AtomicBool%7D;%0A++++use+std::time::Duration;%0A++++%0A++++static+QUEUED:+AtomicBool+=+AtomicBool::new(false);%0A++++static+FLAG:+AtomicBool+=+AtomicBool::new(false);%0A++++%0A++++let+parked_thread+=+thread::spawn(move+%7C%7C+%7B%0A++++++++println!(%22Thread+spawned%22);%0A++++++++//+Signal+that+we+are+going+to+%60park%60.+Between+this+store+and+our+%60park%60,+there+may%0A++++++++//+be+no+other+%60park%60,+or+else+that+%60park%60+could+consume+our+%60unpark%60+token!%0A++++++++QUEUED.store(true,+Ordering::Release);%0A++++++++//+We+want+to+wait+until+the+flag+is+set.+We+*could*+just+spin,+but+using%0A++++++++//+park/unpark+is+more+efficient.%0A++++++++while+!FLAG.load(Ordering::Acquire)+%7B%0A++++++++++++//+We+can+*not*+use+%60println!%60+here+since+that+could+use+thread+parking+internally.%0A++++++++++++thread::park();%0A++++++++++++//+We+*could*+get+here+spuriously,+i.e.,+way+before+the+10ms+below+are+over!%0A++++++++++++//+But+that+is+no+problem,+we+are+in+a+loop+until+the+flag+is+set+anyway.%0A++++++++%7D%0A++++++++println!(%22Flag+received%22);%0A++++%7D);%0A++++%0A++++//+Let+some+time+pass+for+the+thread+to+be+spawned.%0A++++thread::sleep(Duration::from_millis(10));%0A++++%0A++++//+Ensure+the+thread+is+about+to+park.%0A++++//+This+is+crucial!+It+guarantees+that+the+%60unpark%60+below+is+not+consumed%0A++++//+by+some+other+code+in+the+parked+thread+(e.g.+inside+%60println!%60).%0A++++while+!QUEUED.load(Ordering::Acquire)+%7B%0A++++++++//+Spinning+is+of+course+inefficient;+in+practice,+this+would+more+likely+be%0A++++++++//+a+dequeue+where+we+have+no+work+to+do+if+there's+nobody+queued.%0A++++++++std::hint::spin_loop();%0A++++%7D%0A++++%0A++++//+Set+the+flag,+and+let+the+thread+wake+up.%0A++++//+There+is+no+race+condition+here:+if+%60unpark%60%0A++++//+happens+first,+%60park%60+will+return+immediately.%0A++++//+There+is+also+no+other+%60park%60+that+could+consume+this+token,%0A++++//+since+we+waited+until+the+other+thread+got+queued.%0A++++//+Hence+there+is+no+risk+of+a+deadlock.%0A++++FLAG.store(true,+Ordering::Release);%0A++++println!(%22Unpark+the+thread%22);%0A++++parked_thread.thread().unpark();%0A++++%0A++++parked_thread.join().unwrap();%0A%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>

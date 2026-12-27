@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="可以共享的可变容器。"><title>std::cell - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module cell</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../std/index.html"><img class="rust-logo" src="../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module cell</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#cellt" title="`Cell&#60;T&#62;`"><code>Cell&lt;T&gt;</code></a></li><li><a href="#refcellt" title="`RefCell&#60;T&#62;`"><code>RefCell&lt;T&gt;</code></a></li><li><a href="#oncecellt" title="`OnceCell&#60;T&#62;`"><code>OnceCell&lt;T&gt;</code></a></li><li><a href="#lazycellt-f" title="`LazyCell&#60;T, F&#62;`"><code>LazyCell&lt;T, F&gt;</code></a></li><li><a href="#什么时候该选内部可变性" title="什么时候该选内部可变性">什么时候该选内部可变性</a><ul><li><a href="#在不可变的东西内部引入可变性" title="在不可变的东西“内部”引入可变性">在不可变的东西“内部”引入可变性</a></li><li><a href="#逻辑上不可变的方法的实现细节" title="逻辑上不可变的方法的实现细节">逻辑上不可变的方法的实现细节</a></li><li><a href="#会修改值的-clone-实现" title="会修改值的 `Clone` 实现">会修改值的 <code>Clone</code> 实现</a></li></ul></li></ul><h3><a href="#structs">Module Items</a></h3><ul class="block"><li><a href="#structs" title="Structs">Structs</a></li><li><a href="#traits" title="Traits">Traits</a></li></ul></section><div id="rustdoc-modnav"><h2 class="in-crate"><a href="../index.html">In crate std</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">std</a></div><h1>Module <span>cell</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../src/core/lib.rs.html#309">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>可以共享的可变容器。</p>
+<p>Rust 的内存安全建立在这条规则之上：对于一个对象 <code>T</code>，只可能
+出现下面两种情况之一：</p>
+<ul>
+<li>指向这个对象的若干个不可变引用（<code>&amp;T</code>）（也叫<strong>别名</strong>）。</li>
+<li>指向这个对象的一个可变引用（<code>&amp;mut T</code>）（也叫<strong>可变性</strong>）。</li>
+</ul>
+<p>这条规则由 Rust 编译器强制执行。然而，有些情况下这条规则不够
+灵活。有时我们需要对一个对象同时拥有多个引用，
+还能修改它。</p>
+<p>之所以需要可以共享的可变容器，是为了即使在存在别名的
+情况下，也能以受控的方式修改值。这个模块里的各种 cell（单元）类型只允许在单个
+线程中这样做（这是靠不实现 <a href="../../std/marker/trait.Sync.html"><code>Sync</code></a> 来保证的）。
+如果你需要在多个线程之间共享并修改值，每种单元类型都有一个
+对应的 <a href="../sync/index.html"><code>std::sync</code></a> 类型可以使用。另请参阅 <a href="../sync/atomic/index.html" title="mod std::sync::atomic"><code>atomic</code></a> 类型，
+它们为基本类型提供了跨线程的共享可变性。</p>
+<p>单元类型的值可以通过共享引用（也就是常见的 <code>&amp;T</code>
+类型）来修改，而大多数 Rust 类型只能通过独占的（<code>&amp;mut T</code>）引用来修改。
+我们说这些单元类型提供了“内部可变性”（通过 <code>&amp;T</code> 就能修改），与此相对，
+典型的 Rust 类型表现出的是“继承可变性”（只能通过 <code>&amp;mut T</code> 修改）。</p>
+<p>单元类型有四种：<code>Cell&lt;T&gt;</code>、<code>RefCell&lt;T&gt;</code>、<code>OnceCell&lt;T&gt;</code> 和
+<code>LazyCell&lt;T&gt;</code>。它们各自提供了不同的方式来实现安全的内部可变性。</p>
+<h3 id="cellt"><a class="doc-anchor" href="#cellt">§</a><code>Cell&lt;T&gt;</code></h3>
+<p><a href="struct.Cell.html" title="struct std::cell::Cell"><code>Cell&lt;T&gt;</code></a> 通过把值移进、移出单元来实现内部可变性。也就是说，
+永远拿不到指向内部值的 <code>&amp;T</code>，而且不先把它换成别的值，就无法直接
+取出这个值本身。这个类型提供了下面的
+方法：</p>
+<ul>
+<li>对于实现了 <a href="../marker/trait.Copy.html" title="trait std::marker::Copy"><code>Copy</code></a> 的类型，<a href="struct.Cell.html#method.get" title="method std::cell::Cell::get"><code>get</code></a> 方法通过复制一份来取出当前的
+内部值。</li>
+<li>对于实现了 <a href="../default/trait.Default.html" title="trait std::default::Default"><code>Default</code></a> 的类型，<a href="struct.Cell.html#method.take" title="method std::cell::Cell::take"><code>take</code></a> 方法会把当前的
+内部值替换成 <a href="../default/trait.Default.html#tymethod.default" title="associated function std::default::Default::default"><code>Default::default()</code></a>，并返回被替换掉的那个值。</li>
+<li>所有类型都有：
+<ul>
+<li><a href="struct.Cell.html#method.replace" title="method std::cell::Cell::replace"><code>replace</code></a>：替换当前的内部值，并返回被替换掉的
+值。</li>
+<li><a href="struct.Cell.html#method.into_inner" title="method std::cell::Cell::into_inner"><code>into_inner</code></a>：这个方法会消耗 <code>Cell&lt;T&gt;</code>，并返回
+内部值。</li>
+<li><a href="struct.Cell.html#method.set" title="method std::cell::Cell::set"><code>set</code></a>：这个方法会替换内部值，并丢弃被替换掉的值。</li>
+</ul>
+</li>
+</ul>
+<p><code>Cell&lt;T&gt;</code> 通常用于比较简单的类型，对这些类型来说，复制或移动值不会太
+耗费资源（比如数字）；只要有可能，通常应该优先选它而不是其他单元类型。
+对于比较大的、不能复制的类型，<code>RefCell</code> 更有优势。</p>
+<h3 id="refcellt"><a class="doc-anchor" href="#refcellt">§</a><code>RefCell&lt;T&gt;</code></h3>
+<p><a href="struct.RefCell.html" title="struct std::cell::RefCell"><code>RefCell&lt;T&gt;</code></a> 利用 Rust 的生命周期（引用有效的期限）来实现“动态借用”，这个过程让人可以
+临时取得对内部值的独占、可变的访问权。对 <code>RefCell&lt;T&gt;</code> 的借用是在
+<em>运行时</em> 追踪的，而 Rust 自带的引用类型则完全是在编译时
+静态追踪的。</p>
+<p>想要取得指向 <code>RefCell</code> 内部值的不可变引用（<code>&amp;T</code>），可以用
+<a href="struct.RefCell.html#method.borrow" title="method std::cell::RefCell::borrow"><code>borrow</code></a>；想要取得可变借用（<code>&amp;mut T</code>），可以用
+<a href="struct.RefCell.html#method.borrow_mut" title="method std::cell::RefCell::borrow_mut"><code>borrow_mut</code></a>。调用这些函数时，它们会先确认
+Rust 的借用规则能够得到满足：允许有任意多个不可变借用，或者
+只有一个可变借用，但两者绝不能同时存在。如果尝试进行的借用会违反
+这些规则，线程就会 panic（程序报错并中断执行）。</p>
+<p>与 <code>RefCell&lt;T&gt;</code> 对应的 <a href="../../std/marker/trait.Sync.html"><code>Sync</code></a> 版本是 <a href="../../std/sync/struct.RwLock.html"><code>RwLock&lt;T&gt;</code></a>。</p>
+<h3 id="oncecellt"><a class="doc-anchor" href="#oncecellt">§</a><code>OnceCell&lt;T&gt;</code></h3>
+<p><a href="struct.OnceCell.html" title="struct std::cell::OnceCell"><code>OnceCell&lt;T&gt;</code></a> 有点像是 <code>Cell</code> 和 <code>RefCell</code> 的混合体，它适用于那些
+通常只需要设置一次的值。这意味着可以取得引用 <code>&amp;T</code>，既不用移动或复制内部值
+（这一点不同于 <code>Cell</code>），也不用做运行时检查（这一点不同于
+<code>RefCell</code>）。不过，一旦设置好，它的值就不能再更新，除非你持有
+指向这个 <code>OnceCell</code> 的可变引用。</p>
+<p><code>OnceCell</code> 提供了以下方法：</p>
+<ul>
+<li><a href="struct.OnceCell.html#method.get" title="method std::cell::OnceCell::get"><code>get</code></a>：取得指向内部值的引用</li>
+<li><a href="struct.OnceCell.html#method.set" title="method std::cell::OnceCell::set"><code>set</code></a>：如果内部值还没有设置，就设置它（返回一个 <code>Result</code>）</li>
+<li><a href="struct.OnceCell.html#method.get_or_init" title="method std::cell::OnceCell::get_or_init"><code>get_or_init</code></a>：返回内部值，必要时先初始化</li>
+<li><a href="struct.OnceCell.html#method.get_mut" title="method std::cell::OnceCell::get_mut"><code>get_mut</code></a>：提供指向内部值的可变引用，只有当你持有
+指向这个单元本身的可变引用时才可用。</li>
+</ul>
+<p>与 <code>OnceCell&lt;T&gt;</code> 对应的 <a href="../../std/marker/trait.Sync.html"><code>Sync</code></a> 版本是 <a href="../../std/sync/struct.OnceLock.html"><code>OnceLock&lt;T&gt;</code></a>。</p>
+<h3 id="lazycellt-f"><a class="doc-anchor" href="#lazycellt-f">§</a><code>LazyCell&lt;T, F&gt;</code></h3>
+<p>使用 OnceCell 时有一种常见的写法：对于某个给定的 OnceCell，每次调用
+<a href="struct.OnceCell.html#method.get_or_init" title="method std::cell::OnceCell::get_or_init"><code>OnceCell::get_or_init</code></a> 时都用同一个函数。<a href="struct.LazyCell.html" title="struct std::cell::LazyCell"><code>LazyCell</code></a> 提供的正是这种功能：
+它把存放 <code>T</code> 的单元和 <code>F</code> 这样的函数配成一对，并且在给出 <code>&amp;T</code> 之前总会先调用 <code>F</code>。
+这一切都是隐式发生的：只要尝试对 LazyCell 解引用来取得它的内容，
+因此，在一个由常量初始化好的位置上使用它，要透明得多。</p>
+<p>不符合这种情况的更复杂的用法，可以改用 <code>OnceCell&lt;T&gt;</code> 来实现。</p>
+<p><code>LazyCell</code> 的工作方式是提供一个会调用该函数的 <code>impl Deref</code> 实现，
+所以你只要通过解引用就能使用它（例如 <code>*lazy_cell</code> 或 <code>lazy_cell.deref()</code>）。</p>
+<p>与 <code>LazyCell&lt;T, F&gt;</code> 对应的 <a href="../../std/marker/trait.Sync.html"><code>Sync</code></a> 版本是 <a href="../../std/sync/struct.LazyLock.html"><code>LazyLock&lt;T, F&gt;</code></a>。</p>
+<h2 id="什么时候该选内部可变性"><a class="doc-anchor" href="#%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E8%AF%A5%E9%80%89%E5%86%85%E9%83%A8%E5%8F%AF%E5%8F%98%E6%80%A7">§</a><a id="when-to-choose-interior-mutability"></a>什么时候该选内部可变性</h2>
+<p>更常见的继承可变性（修改值时必须独占访问）是
+让 Rust 能够对指针别名做出严密推理的关键语言特性之一，
+从而在编译阶段就静态地防止导致崩溃的错误。因此，人们更倾向于用继承可变性，
+而内部可变性多少算是不得已的办法。不过，既然单元类型让本来
+不允许的修改成为可能，那么有时使用内部可变性可能是合适的，
+甚至是<em>必须</em>的，例如：</p>
+<ul>
+<li>在不可变的东西“内部”引入可变性</li>
+<li>逻辑上不可变的方法的实现细节。</li>
+<li>会修改值的 <a href="../clone/trait.Clone.html" title="trait std::clone::Clone"><code>Clone</code></a> 实现。</li>
+</ul>
+<h3 id="在不可变的东西内部引入可变性"><a class="doc-anchor" href="#%E5%9C%A8%E4%B8%8D%E5%8F%AF%E5%8F%98%E7%9A%84%E4%B8%9C%E8%A5%BF%E5%86%85%E9%83%A8%E5%BC%95%E5%85%A5%E5%8F%AF%E5%8F%98%E6%80%A7">§</a><a id="introducing-mutability-inside-of-something-immutable"></a>在不可变的东西“内部”引入可变性</h3>
+<p>许多共享智能指针类型（包括 <a href="../../std/rc/struct.Rc.html"><code>Rc&lt;T&gt;</code></a> 和 <a href="../../std/sync/struct.Arc.html"><code>Arc&lt;T&gt;</code></a>）提供的容器可以
+被克隆，并在多方之间共享。由于其中装的值可能被多个别名指向，它们
+只能用 <code>&amp;</code> 借用，不能用 <code>&amp;mut</code> 借用。要是没有单元，就根本
+无法修改这些智能指针里面的数据。</p>
+<p>因此，一种很常见的做法是把 <code>RefCell&lt;T&gt;</code> 放进共享指针类型里，以此重新引入
+可变性：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::cell::{RefCell, RefMut};
+<span class="kw">use </span>std::collections::HashMap;
+<span class="kw">use </span>std::rc::Rc;
+
+<span class="kw">fn </span>main() {
+    <span class="kw">let </span>shared_map: Rc&lt;RefCell&lt;<span class="kw">_</span>&gt;&gt; = Rc::new(RefCell::new(HashMap::new()));
+    <span class="comment">// Create a new block to limit the scope of the dynamic borrow
+    </span>{
+        <span class="kw">let </span><span class="kw-2">mut </span>map: RefMut&lt;<span class="lifetime">'_</span>, <span class="kw">_</span>&gt; = shared_map.borrow_mut();
+        map.insert(<span class="string">"africa"</span>, <span class="number">92388</span>);
+        map.insert(<span class="string">"kyoto"</span>, <span class="number">11837</span>);
+        map.insert(<span class="string">"piccadilly"</span>, <span class="number">11826</span>);
+        map.insert(<span class="string">"marbles"</span>, <span class="number">38</span>);
+    }
+
+    <span class="comment">// Note that if we had not let the previous borrow of the cache fall out
+    // of scope then the subsequent borrow would cause a dynamic thread panic.
+    // This is the major hazard of using `RefCell`.
+    </span><span class="kw">let </span>total: i32 = shared_map.borrow().values().sum();
+    <span class="macro">println!</span>(<span class="string">"{total}"</span>);
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+std::cell::%7BRefCell,+RefMut%7D;%0Ause+std::collections::HashMap;%0Ause+std::rc::Rc;%0A%0Afn+main()+%7B%0A++++let+shared_map:+Rc%3CRefCell%3C_%3E%3E+=+Rc::new(RefCell::new(HashMap::new()));%0A++++//+Create+a+new+block+to+limit+the+scope+of+the+dynamic+borrow%0A++++%7B%0A++++++++let+mut+map:+RefMut%3C'_,+_%3E+=+shared_map.borrow_mut();%0A++++++++map.insert(%22africa%22,+92388);%0A++++++++map.insert(%22kyoto%22,+11837);%0A++++++++map.insert(%22piccadilly%22,+11826);%0A++++++++map.insert(%22marbles%22,+38);%0A++++%7D%0A%0A++++//+Note+that+if+we+had+not+let+the+previous+borrow+of+the+cache+fall+out%0A++++//+of+scope+then+the+subsequent+borrow+would+cause+a+dynamic+thread+panic.%0A++++//+This+is+the+major+hazard+of+using+%60RefCell%60.%0A++++let+total:+i32+=+shared_map.borrow().values().sum();%0A++++println!(%22%7Btotal%7D%22);%0A%7D&amp;edition=2024"></a></div>
+<p>注意，这个例子用的是 <code>Rc&lt;T&gt;</code> 而不是 <code>Arc&lt;T&gt;</code>。<code>RefCell&lt;T&gt;</code> 是给单线程
+场景用的。多线程场景下如果需要共享可变性，请考虑用 <a href="../../std/sync/struct.RwLock.html"><code>RwLock&lt;T&gt;</code></a> 或 <a href="../../std/sync/struct.Mutex.html"><code>Mutex&lt;T&gt;</code></a>
+这样的类型。</p>
+<h3 id="逻辑上不可变的方法的实现细节"><a class="doc-anchor" href="#%E9%80%BB%E8%BE%91%E4%B8%8A%E4%B8%8D%E5%8F%AF%E5%8F%98%E7%9A%84%E6%96%B9%E6%B3%95%E7%9A%84%E5%AE%9E%E7%8E%B0%E7%BB%86%E8%8A%82">§</a><a id="implementation-details-of-logically-immutable-methods"></a>逻辑上不可变的方法的实现细节</h3>
+<p>有时，我们可能不希望在 API（供程序调用的接口）中暴露出
+“幕后”其实发生了修改。这可能是因为从逻辑上讲这个操作是不可变的，但比如缓存
+迫使实现去做修改；或者因为你必须借助修改来实现
+一个原本定义为接收 <code>&amp;self</code> 的 trait（特征，用来规定一组方法的接口）方法。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::cell::OnceCell;
+
+<span class="kw">struct </span>Graph {
+    edges: Vec&lt;(i32, i32)&gt;,
+    span_tree_cache: OnceCell&lt;Vec&lt;(i32, i32)&gt;&gt;
+}
+
+<span class="kw">impl </span>Graph {
+    <span class="kw">fn </span>minimum_spanning_tree(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; Vec&lt;(i32, i32)&gt; {
+        <span class="self">self</span>.span_tree_cache
+            .get_or_init(|| <span class="self">self</span>.calc_span_tree())
+            .clone()
+    }
+
+    <span class="kw">fn </span>calc_span_tree(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; Vec&lt;(i32, i32)&gt; {
+        <span class="comment">// Expensive computation goes here
+        </span><span class="macro">vec!</span>[]
+    }
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Ballow(dead_code)%5D%0A%0Afn+main()+%7B%0A++++use+std::cell::OnceCell;%0A++++%0A++++struct+Graph+%7B%0A++++++++edges:+Vec%3C(i32,+i32)%3E,%0A++++++++span_tree_cache:+OnceCell%3CVec%3C(i32,+i32)%3E%3E%0A++++%7D%0A++++%0A++++impl+Graph+%7B%0A++++++++fn+minimum_spanning_tree(%26self)+-%3E+Vec%3C(i32,+i32)%3E+%7B%0A++++++++++++self.span_tree_cache%0A++++++++++++++++.get_or_init(%7C%7C+self.calc_span_tree())%0A++++++++++++++++.clone()%0A++++++++%7D%0A++++%0A++++++++fn+calc_span_tree(%26self)+-%3E+Vec%3C(i32,+i32)%3E+%7B%0A++++++++++++//+Expensive+computation+goes+here%0A++++++++++++vec!%5B%5D%0A++++++++%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div><h3 id="会修改值的-clone-实现"><a class="doc-anchor" href="#%E4%BC%9A%E4%BF%AE%E6%94%B9%E5%80%BC%E7%9A%84-clone-%E5%AE%9E%E7%8E%B0">§</a><a id="mutating-implementations-of-clone"></a>会修改值的 <code>Clone</code> 实现</h3>
+<p>这只是前一种情况的一个特例（不过很常见）：对那些
+看起来不可变的操作隐藏其可变性。人们期望 <a href="../clone/trait.Clone.html#tymethod.clone" title="method std::clone::Clone::clone"><code>clone</code></a> 方法
+不改变源值，所以它被声明为接收 <code>&amp;self</code>，而不是 <code>&amp;mut self</code>。因此，
+<code>clone</code> 方法中发生的任何修改都必须使用单元类型。例如，<a href="../../std/rc/struct.Rc.html"><code>Rc&lt;T&gt;</code></a> 把它的
+引用计数放在一个 <code>Cell&lt;T&gt;</code> 里来维护。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::cell::Cell;
+<span class="kw">use </span>std::ptr::NonNull;
+<span class="kw">use </span>std::process::abort;
+<span class="kw">use </span>std::marker::PhantomData;
+
+<span class="kw">struct </span>Rc&lt;T: <span class="question-mark">?</span>Sized&gt; {
+    ptr: NonNull&lt;RcInner&lt;T&gt;&gt;,
+    phantom: PhantomData&lt;RcInner&lt;T&gt;&gt;,
+}
+
+<span class="kw">struct </span>RcInner&lt;T: <span class="question-mark">?</span>Sized&gt; {
+    strong: Cell&lt;usize&gt;,
+    refcount: Cell&lt;usize&gt;,
+    value: T,
+}
+
+<span class="kw">impl</span>&lt;T: <span class="question-mark">?</span>Sized&gt; Clone <span class="kw">for </span>Rc&lt;T&gt; {
+    <span class="kw">fn </span>clone(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; Rc&lt;T&gt; {
+        <span class="self">self</span>.inc_strong();
+        Rc {
+            ptr: <span class="self">self</span>.ptr,
+            phantom: PhantomData,
+        }
+    }
+}
+
+<span class="kw">trait </span>RcInnerPtr&lt;T: <span class="question-mark">?</span>Sized&gt; {
+
+    <span class="kw">fn </span>inner(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; <span class="kw-2">&amp;</span>RcInner&lt;T&gt;;
+
+    <span class="kw">fn </span>strong(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; usize {
+        <span class="self">self</span>.inner().strong.get()
+    }
+
+    <span class="kw">fn </span>inc_strong(<span class="kw-2">&amp;</span><span class="self">self</span>) {
+        <span class="self">self</span>.inner()
+            .strong
+            .set(<span class="self">self</span>.strong()
+                     .checked_add(<span class="number">1</span>)
+                     .unwrap_or_else(|| abort() ));
+    }
+}
+
+<span class="kw">impl</span>&lt;T: <span class="question-mark">?</span>Sized&gt; RcInnerPtr&lt;T&gt; <span class="kw">for </span>Rc&lt;T&gt; {
+   <span class="kw">fn </span>inner(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; <span class="kw-2">&amp;</span>RcInner&lt;T&gt; {
+       <span class="kw">unsafe </span>{
+           <span class="self">self</span>.ptr.as_ref()
+       }
+   }
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::cell::Cell;%0A++++use+std::ptr::NonNull;%0A++++use+std::process::abort;%0A++++use+std::marker::PhantomData;%0A++++%0A++++struct+Rc%3CT:+?Sized%3E+%7B%0A++++++++ptr:+NonNull%3CRcInner%3CT%3E%3E,%0A++++++++phantom:+PhantomData%3CRcInner%3CT%3E%3E,%0A++++%7D%0A++++%0A++++struct+RcInner%3CT:+?Sized%3E+%7B%0A++++++++strong:+Cell%3Cusize%3E,%0A++++++++refcount:+Cell%3Cusize%3E,%0A++++++++value:+T,%0A++++%7D%0A++++%0A++++impl%3CT:+?Sized%3E+Clone+for+Rc%3CT%3E+%7B%0A++++++++fn+clone(%26self)+-%3E+Rc%3CT%3E+%7B%0A++++++++++++self.inc_strong();%0A++++++++++++Rc+%7B%0A++++++++++++++++ptr:+self.ptr,%0A++++++++++++++++phantom:+PhantomData,%0A++++++++++++%7D%0A++++++++%7D%0A++++%7D%0A++++%0A++++trait+RcInnerPtr%3CT:+?Sized%3E+%7B%0A++++%0A++++++++fn+inner(%26self)+-%3E+%26RcInner%3CT%3E;%0A++++%0A++++++++fn+strong(%26self)+-%3E+usize+%7B%0A++++++++++++self.inner().strong.get()%0A++++++++%7D%0A++++%0A++++++++fn+inc_strong(%26self)+%7B%0A++++++++++++self.inner()%0A++++++++++++++++.strong%0A++++++++++++++++.set(self.strong()%0A+++++++++++++++++++++++++.checked_add(1)%0A+++++++++++++++++++++++++.unwrap_or_else(%7C%7C+abort()+));%0A++++++++%7D%0A++++%7D%0A++++%0A++++impl%3CT:+?Sized%3E+RcInnerPtr%3CT%3E+for+Rc%3CT%3E+%7B%0A+++++++fn+inner(%26self)+-%3E+%26RcInner%3CT%3E+%7B%0A+++++++++++unsafe+%7B%0A+++++++++++++++self.ptr.as_ref()%0A+++++++++++%7D%0A+++++++%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div></div></details><h2 id="structs" class="section-header">Structs<a href="#structs" class="anchor">§</a></h2><dl class="item-table"><dt><a class="struct" href="struct.BorrowError.html" title="struct std::cell::BorrowError">Borrow<wbr>Error</a></dt><dd><a href="struct.RefCell.html#method.try_borrow" title="method std::cell::RefCell::try_borrow"><code>RefCell::try_borrow</code></a> 返回的一种错误。</dd><dt><a class="struct" href="struct.BorrowMutError.html" title="struct std::cell::BorrowMutError">Borrow<wbr>MutError</a></dt><dd><a href="struct.RefCell.html#method.try_borrow_mut" title="method std::cell::RefCell::try_borrow_mut"><code>RefCell::try_borrow_mut</code></a> 返回的一种错误。</dd><dt><a class="struct" href="struct.Cell.html" title="struct std::cell::Cell">Cell</a></dt><dd>一个可变的内存位置。</dd><dt><a class="struct" href="struct.LazyCell.html" title="struct std::cell::LazyCell">Lazy<wbr>Cell</a></dt><dd>这个值会在第一次访问时初始化（设置好初值）。</dd><dt><a class="struct" href="struct.OnceCell.html" title="struct std::cell::OnceCell">Once<wbr>Cell</a></dt><dd>这是一个通常只能写入一次的单元。</dd><dt><a class="struct" href="struct.Ref.html" title="struct std::cell::Ref">Ref</a></dt><dd>用来包住一个借来的引用，这个引用指向 <code>RefCell</code> 单元里的值。
+这是一个包装类型，用来包住从 <code>RefCell&lt;T&gt;</code> 不可变借用（借来只读）的值。</dd><dt><a class="struct" href="struct.RefCell.html" title="struct std::cell::RefCell">RefCell</a></dt><dd>一个可变的内存位置，它的借用规则（使用引用时必须遵守的安全规定）会在程序运行时检查</dd><dt><a class="struct" href="struct.RefMut.html" title="struct std::cell::RefMut">RefMut</a></dt><dd>这是一个包装类型，用来包住从 <code>RefCell&lt;T&gt;</code> 可变借用（借来读写）的值。</dd><dt><a class="struct" href="struct.UnsafeCell.html" title="struct std::cell::UnsafeCell">Unsafe<wbr>Cell</a></dt><dd>这是 Rust 实现内部可变性（通过共享引用也能改内部数据）的基础类型。</dd><dt><a class="struct" href="struct.CovariantUnsafeCell.html" title="struct std::cell::CovariantUnsafeCell">Covariant<wbr>Unsafe<wbr>Cell</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd><a href="struct.UnsafeCell.html" title="struct std::cell::UnsafeCell"><code>UnsafeCell</code></a> 的<strong>协</strong>变版本（类型参数能按某个方向替换时，包起来后仍能按同一方向替换）。</dd><dt><a class="struct" href="struct.SyncUnsafeCell.html" title="struct std::cell::SyncUnsafeCell">Sync<wbr>Unsafe<wbr>Cell</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>这是支持 <a href="../marker/trait.Sync.html" title="trait std::marker::Sync"><code>Sync</code></a>（表示共享引用可以安全跨线程使用）的一版 <a href="struct.UnsafeCell.html" title="struct std::cell::UnsafeCell"><code>UnsafeCell</code></a>。</dd></dl><h2 id="traits" class="section-header">Traits<a href="#traits" class="anchor">§</a></h2><dl class="item-table"><dt><a class="trait" href="trait.CloneFromCell.html" title="trait std::cell::CloneFromCell">Clone<wbr>From<wbr>Cell</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>对哪些类型来说，克隆 <code>Cell&lt;Self&gt;</code> 是健全的（健全指不会破坏 Rust 的安全保证）。</dd></dl></section></div></main></body></html>

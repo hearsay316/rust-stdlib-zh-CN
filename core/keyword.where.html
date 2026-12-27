@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="添加使用某个条目时必须满足的约束。"><title>where - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../" data-static-root-path="../static.files/" data-current-crate="core" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../static.files/favicon-044be391.svg"></head><body class="rustdoc keyword"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">where</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../core/index.html"><img class="rust-logo" src="../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../core/index.html">core</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">where</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#示例" title="示例">示例</a></li></ul></section><div id="rustdoc-modnav"><h2 class="in-crate"><a href="index.html">In crate core</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1>Keyword <span class="keyword">where</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../src/core/keyword_docs.rs.html#2510">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>添加使用某个条目时必须满足的约束。</p>
+<p><code>where</code> 让你可以对生命周期（lifetime，引用保持有效的那段时间）参数和泛型参数指定约束。
+引入 <code>where</code> 的那份 <a href="https://rust-lang.github.io/rfcs/0135-where.html">RFC</a>（提案文档，向 Rust 提出改动建议的设计文件）里，有关于这个
+关键字的详细信息。</p>
+<h2 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="examples"></a>示例</h2>
+<p><code>where</code> 可以用来写跟 trait 有关的约束：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">fn </span>new&lt;T: Default&gt;() -&gt; T {
+    T::default()
+}
+
+<span class="kw">fn </span>new_where&lt;T&gt;() -&gt; T
+<span class="kw">where
+    </span>T: Default,
+{
+    T::default()
+}
+
+<span class="macro">assert_eq!</span>(<span class="number">0.0</span>, new());
+<span class="macro">assert_eq!</span>(<span class="number">0.0</span>, new_where());
+
+<span class="macro">assert_eq!</span>(<span class="number">0</span>, new());
+<span class="macro">assert_eq!</span>(<span class="number">0</span>, new_where());</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++fn+new%3CT:+Default%3E()+-%3E+T+%7B%0A++++++++T::default()%0A++++%7D%0A++++%0A++++fn+new_where%3CT%3E()+-%3E+T%0A++++where%0A++++++++T:+Default,%0A++++%7B%0A++++++++T::default()%0A++++%7D%0A++++%0A++++assert_eq!(0.0,+new());%0A++++assert_eq!(0.0,+new_where());%0A++++%0A++++assert_eq!(0,+new());%0A++++assert_eq!(0,+new_where());%0A%7D&amp;edition=2024"></a></div>
+<p><code>where</code> 也可以用于生命周期。</p>
+<p>这样写能编译通过，是因为 <code>longer</code> 比 <code>shorter</code> 活得更久，于是约束条件
+得到了满足：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">fn </span>select&lt;<span class="lifetime">'short</span>, <span class="lifetime">'long</span>&gt;(s1: <span class="kw-2">&amp;</span><span class="lifetime">'short </span>str, s2: <span class="kw-2">&amp;</span><span class="lifetime">'long </span>str, second: bool) -&gt; <span class="kw-2">&amp;</span><span class="lifetime">'short </span>str
+<span class="kw">where
+    </span><span class="lifetime">'long</span>: <span class="lifetime">'short</span>,
+{
+    <span class="kw">if </span>second { s2 } <span class="kw">else </span>{ s1 }
+}
+
+<span class="kw">let </span>outer = String::from(<span class="string">"Long living ref"</span>);
+<span class="kw">let </span>longer = <span class="kw-2">&amp;</span>outer;
+{
+    <span class="kw">let </span>inner = String::from(<span class="string">"Short living ref"</span>);
+    <span class="kw">let </span>shorter = <span class="kw-2">&amp;</span>inner;
+
+    <span class="macro">assert_eq!</span>(select(shorter, longer, <span class="bool-val">false</span>), shorter);
+    <span class="macro">assert_eq!</span>(select(shorter, longer, <span class="bool-val">true</span>), longer);
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++fn+select%3C'short,+'long%3E(s1:+%26'short+str,+s2:+%26'long+str,+second:+bool)+-%3E+%26'short+str%0A++++where%0A++++++++'long:+'short,%0A++++%7B%0A++++++++if+second+%7B+s2+%7D+else+%7B+s1+%7D%0A++++%7D%0A++++%0A++++let+outer+=+String::from(%22Long+living+ref%22);%0A++++let+longer+=+%26outer;%0A++++%7B%0A++++++++let+inner+=+String::from(%22Short+living+ref%22);%0A++++++++let+shorter+=+%26inner;%0A++++%0A++++++++assert_eq!(select(shorter,+longer,+false),+shorter);%0A++++++++assert_eq!(select(shorter,+longer,+true),+longer);%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<p>另一方面，下面这段代码编译不过，因为它缺少 <code>where 'b: 'a</code> 这个子句：
+也就是说，并不能确定 <code>'b</code> 这个生命周期至少和 <code>'a</code> 活得一样久，
+这就意味着，这个函数没法保证它每次返回的都是有效的引用：</p>
+
+<div class="example-wrap compile_fail"><a href="#" class="tooltip" title="This example deliberately fails to compile">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="kw">fn </span>select&lt;<span class="lifetime">'a</span>, <span class="lifetime">'b</span>&gt;(s1: <span class="kw-2">&amp;</span><span class="lifetime">'a </span>str, s2: <span class="kw-2">&amp;</span><span class="lifetime">'b </span>str, second: bool) -&gt; <span class="kw-2">&amp;</span><span class="lifetime">'a </span>str
+{
+    <span class="kw">if </span>second { s2 } <span class="kw">else </span>{ s1 }
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++fn+select%3C'a,+'b%3E(s1:+%26'a+str,+s2:+%26'b+str,+second:+bool)+-%3E+%26'a+str%0A++++%7B%0A++++++++if+second+%7B+s2+%7D+else+%7B+s1+%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<p><code>where</code> 还可以用来表达更复杂的约束，这些约束没法
+用 <code>&lt;T: Trait&gt;</code> 这种写法写出来：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">fn </span>first_or_default&lt;I&gt;(<span class="kw-2">mut </span>i: I) -&gt; I::Item
+<span class="kw">where
+    </span>I: Iterator,
+    I::Item: Default,
+{
+    i.next().unwrap_or_else(I::Item::default)
+}
+
+<span class="macro">assert_eq!</span>(first_or_default([<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>].into_iter()), <span class="number">1</span>);
+<span class="macro">assert_eq!</span>(first_or_default(Vec::&lt;i32&gt;::new().into_iter()), <span class="number">0</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++fn+first_or_default%3CI%3E(mut+i:+I)+-%3E+I::Item%0A++++where%0A++++++++I:+Iterator,%0A++++++++I::Item:+Default,%0A++++%7B%0A++++++++i.next().unwrap_or_else(I::Item::default)%0A++++%7D%0A++++%0A++++assert_eq!(first_or_default(%5B1,+2,+3%5D.into_iter()),+1);%0A++++assert_eq!(first_or_default(Vec::%3Ci32%3E::new().into_iter()),+0);%0A%7D&amp;edition=2024"></a></div>
+<p>只要是能用泛型参数和生命周期参数的地方，就都能用 <code>where</code>，
+标准库里的 <a href="../std/borrow/enum.Cow.html"><code>Cow</code></a> 类型就是一个例子，
+它的定义是这样的：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">pub enum </span>Cow&lt;<span class="lifetime">'a</span>, B&gt;
+<span class="kw">where
+    </span>B: ToOwned + <span class="question-mark">?</span>Sized,
+{
+    Borrowed(<span class="kw-2">&amp;</span><span class="lifetime">'a </span>B),
+    Owned(&lt;B <span class="kw">as </span>ToOwned&gt;::Owned),
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Ballow(dead_code)%5D%0A%0Afn+main()+%7B%0A++++pub+enum+Cow%3C'a,+B%3E%0A++++where%0A++++++++B:+ToOwned+%2B+?Sized,%0A++++%7B%0A++++++++Borrowed(%26'a+B),%0A++++++++Owned(%3CB+as+ToOwned%3E::Owned),%0A++++%7D%0A%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>

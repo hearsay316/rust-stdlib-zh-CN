@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="这是一个恒等函数（传进去什么，就原样返回什么）。如果调用者没有使用给出的值，它就会触发 `unused_must_use` 警告。 这里说的“使用”，例如把值返回、存进变量、 等等。"><title>must_use in std::hint - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc fn"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">must_use</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../std/index.html"><img class="rust-logo" src="../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">must_<wbr>use</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#示例" title="示例">示例</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="index.html">In std::<wbr>hint</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">std</a>::<wbr><a href="index.html">hint</a></div><h1>Function <span class="fn">must_<wbr>use</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../src/core/hint.rs.html#613">Source</a> </span></div><pre class="rust item-decl"><code>pub const fn must_use&lt;T&gt;(value: T) -&gt; T</code></pre><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>hint_must_use</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/94745">#94745</a>)</span></div></span><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>这是一个恒等函数（传进去什么，就原样返回什么）。如果调用者没有使用给出的值，它就会触发 <code>unused_must_use</code> 警告。
+这里说的“使用”，例如把值返回、存进变量、
+等等。</p>
+<p>它主要是给宏（一种能自动生成代码的写法）生成的代码用的。在那样的代码里，
+不管是把 <a href="https://doc.rust-lang.org/reference/attributes/diagnostics.html#the-must_use-attribute"><code>#[must_use]</code> 属性</a> 加在类型上还是加在函数上，都
+不方便。</p>
+<h2 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="example"></a>示例</h2>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#![feature(hint_must_use)]
+
+</span><span class="kw">use </span>core::fmt;
+
+<span class="kw">pub struct </span>Error(<span class="comment">/* ... */</span>);
+
+<span class="attr">#[macro_export]
+</span><span class="macro">macro_rules!</span> make_error {
+    ($(<span class="macro-nonterminal">$args</span>:expr),<span class="kw-2">*</span>) =&gt; {
+        core::hint::must_use({
+            <span class="kw">let </span>error = make_error(<span class="macro">core::format_args!</span>($(<span class="macro-nonterminal">$args</span>),<span class="kw-2">*</span>));
+            error
+        })
+    };
+}
+
+<span class="comment">// Implementation detail of make_error! macro.
+</span><span class="attr">#[doc(hidden)]
+</span><span class="kw">pub fn </span>make_error(args: fmt::Arguments&lt;<span class="lifetime">'_</span>&gt;) -&gt; Error {
+    Error(<span class="comment">/* ... */</span>)
+}
+
+<span class="kw">fn </span>demo() -&gt; <span class="prelude-ty">Option</span>&lt;Error&gt; {
+    <span class="kw">if </span><span class="bool-val">true </span>{
+        <span class="comment">// Oops, meant to write `return Some(make_error!("..."));`
+        </span><span class="prelude-val">Some</span>(<span class="macro">make_error!</span>(<span class="string">"..."</span>));
+    }
+    <span class="prelude-val">None
+</span>}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(hint_must_use)%5D%0A%0A%0Ause+core::fmt;%0A%0Apub+struct+Error(/*+...+*/);%0A%0A%23%5Bmacro_export%5D%0Amacro_rules!+make_error+%7B%0A++++(%24(%24args:expr),*)+=%3E+%7B%0A++++++++core::hint::must_use(%7B%0A++++++++++++let+error+=+make_error(core::format_args!(%24(%24args),*));%0A++++++++++++error%0A++++++++%7D)%0A++++%7D;%0A%7D%0A%0A//+Implementation+detail+of+make_error!+macro.%0A%23%5Bdoc(hidden)%5D%0Apub+fn+make_error(args:+fmt::Arguments%3C'_%3E)+-%3E+Error+%7B%0A++++Error(/*+...+*/)%0A%7D%0A%0Afn+demo()+-%3E+Option%3CError%3E+%7B%0A++++if+true+%7B%0A++++++++//+Oops,+meant+to+write+%60return+Some(make_error!(%22...%22));%60%0A++++++++Some(make_error!(%22...%22));%0A++++%7D%0A++++None%0A%7D%0A%0A//+Make+rustdoc+not+wrap+the+whole+snippet+in+fn+main,+so+that+%24crate::make_error+works%0Afn+main()+%7B%7D&amp;version=nightly&amp;edition=2024"></a></div>
+<p>在上面的例子中，我们希望 <code>unused_must_use</code> 这条 lint（编译器用来检查代码、发现问题就发出警告的规则）能作用于
+由 <code>make_error!</code> 创建的值。然而，在这里把 <code>#[must_use]</code> 加在结构体上，
+或者把 <code>#[must_use]</code> 加在函数上，都不合适，所以这个宏展开出来的代码
+改用了 <code>core::hint::must_use</code>。</p>
+<ul>
+<li>
+<p>我们不想在 <code>struct Error</code> 上加 <code>#[must_use]</code>，因为那样会让下面这段本来没有问题的代码
+触发警告：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">fn </span>f(arg: <span class="kw-2">&amp;</span>str) -&gt; <span class="prelude-ty">Result</span>&lt;(), Error&gt;
+
+<span class="attr">#[test]
+</span><span class="kw">fn </span>t() {
+    <span class="comment">// Assert that `f` returns error if passed an empty string.
+    // A value of type `Error` is unused here but that's not a problem.
+    </span>f(<span class="string">""</span>).unwrap_err();
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++struct+Error;%0A++++%0A++++fn+f(arg:+%26str)+-%3E+Result%3C(),+Error%3E%0A++++%7B+Ok(())+%7D%0A++++%0A++++%23%5Btest%5D%0A++++fn+t()+%7B%0A++++++++//+Assert+that+%60f%60+returns+error+if+passed+an+empty+string.%0A++++++++//+A+value+of+type+%60Error%60+is+unused+here+but+that's+not+a+problem.%0A++++++++f(%22%22).unwrap_err();%0A++++%7D%0A%7D&amp;edition=2024"></a></div></li>
+<li>
+<p>在 <code>fn make_error</code> 上加 <code>#[must_use]</code> 也行不通，因为它的返回值
+其实<em>是</em>被用到了：它就是 <code>let</code> 语句等号右边的那部分。这条 <code>let</code>
+语句看起来没什么用，但实际上是必需的，目的是确保
+<code>format_args</code> 展开后产生的临时值（用完就丢的中间结果）不会一直存活到
+<code>Error</code> 创建之后，因为让它们活过那个时刻，可能会在异步代码中
+引发自动 trait（满足条件就会自动实现的约定）方面的问题：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">async fn </span>f() {
+    <span class="comment">// Using `let` inside the make_error expansion causes temporaries like
+    // `unsync()` to drop at the semicolon of that `let` statement, which
+    // is prior to the await point. They would otherwise stay around until
+    // the semicolon on *this* statement, which is after the await point,
+    // and the enclosing Future would not implement Send.
+    </span>log(<span class="macro">make_error!</span>(<span class="string">"look: {:p}"</span>, unsync())).<span class="kw">await</span>;
+}
+
+<span class="kw">async fn </span>log(error: Error) {<span class="comment">/* ... */</span>}
+
+<span class="comment">// Returns something without a Sync impl.
+</span><span class="kw">fn </span>unsync() -&gt; <span class="kw-2">*const </span>() {
+    <span class="number">0 </span><span class="kw">as </span><span class="kw-2">*const </span>()
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(hint_must_use)%5D%0A%0A%0Afn+main()+%7B%0A++++struct+Error;%0A++++%0A++++macro_rules!+make_error+%7B%0A++++++++(%24(%24args:expr),*)+=%3E+%7B%0A++++++++++++core::hint::must_use(%7B%0A++++++++++++++++//+If+%60let%60+isn't+used,+then+%60f()%60+produces+a+non-Send+future.%0A++++++++++++++++let+error+=+make_error(core::format_args!(%24(%24args),*));%0A++++++++++++++++error%0A++++++++++++%7D)%0A++++++++%7D;%0A++++%7D%0A++++%0A++++fn+make_error(args:+core::fmt::Arguments%3C'_%3E)+-%3E+Error+%7B%0A++++++++Error%0A++++%7D%0A++++%0A++++async+fn+f()+%7B%0A++++++++//+Using+%60let%60+inside+the+make_error+expansion+causes+temporaries+like%0A++++++++//+%60unsync()%60+to+drop+at+the+semicolon+of+that+%60let%60+statement,+which%0A++++++++//+is+prior+to+the+await+point.+They+would+otherwise+stay+around+until%0A++++++++//+the+semicolon+on+*this*+statement,+which+is+after+the+await+point,%0A++++++++//+and+the+enclosing+Future+would+not+implement+Send.%0A++++++++log(make_error!(%22look:+%7B:p%7D%22,+unsync())).await;%0A++++%7D%0A++++%0A++++async+fn+log(error:+Error)+%7B/*+...+*/%7D%0A++++%0A++++//+Returns+something+without+a+Sync+impl.%0A++++fn+unsync()+-%3E+*const+()+%7B%0A++++++++0+as+*const+()%0A++++%7D%0A++++%0A++++fn+test()+%7B%0A++++++++fn+assert_send(_:+impl+Send)+%7B%7D%0A++++++++assert_send(f());%0A++++%7D%0A%7D&amp;version=nightly&amp;edition=2024"></a></div></li>
+</ul>
+</div></details></section></div></main></body></html>

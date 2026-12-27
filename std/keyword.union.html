@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Rust 里相当于 C 风格联合体（union）的东西。"><title>union - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../" data-static-root-path="../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../static.files/favicon-044be391.svg"></head><body class="rustdoc keyword"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">union</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../std/index.html"><img class="rust-logo" src="../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">union</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#对联合体做模式匹配" title="对联合体做模式匹配">对联合体做模式匹配</a></li><li><a href="#指向联合体字段的引用" title="指向联合体字段的引用">指向联合体字段的引用</a></li></ul></section><div id="rustdoc-modnav"><h2 class="in-crate"><a href="index.html">In crate std</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1>Keyword <span class="keyword">union</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../src/std/core/src/keyword_docs.rs.html#2760">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p><a href="../reference/items/unions.html">Rust 里相当于 C 风格联合体（union）的东西</a>。</p>
+<p>从声明方式来看，<code>union</code> 长得很像 <a href="keyword.struct.html"><code>struct</code></a>，但它的所有
+字段都占着同一块内存，一个叠在一个上面。举例来说，
+如果我们想要内存里的某些二进制位，有时候把它们当作 <code>u32</code>，
+有时候又当作 <code>f32</code>，那就可以这样写：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">union </span>IntOrFloat {
+    i: u32,
+    f: f32,
+}
+
+<span class="kw">let </span><span class="kw-2">mut </span>u = IntOrFloat { f: <span class="number">1.0 </span>};
+<span class="comment">// Reading the fields of a union is always unsafe
+</span><span class="macro">assert_eq!</span>(<span class="kw">unsafe </span>{ u.i }, <span class="number">1065353216</span>);
+<span class="comment">// Updating through any of the field will modify all of them
+</span>u.i = <span class="number">1073741824</span>;
+<span class="macro">assert_eq!</span>(<span class="kw">unsafe </span>{ u.f }, <span class="number">2.0</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++union+IntOrFloat+%7B%0A++++++++i:+u32,%0A++++++++f:+f32,%0A++++%7D%0A++++%0A++++let+mut+u+=+IntOrFloat+%7B+f:+1.0+%7D;%0A++++//+Reading+the+fields+of+a+union+is+always+unsafe%0A++++assert_eq!(unsafe+%7B+u.i+%7D,+1065353216);%0A++++//+Updating+through+any+of+the+field+will+modify+all+of+them%0A++++u.i+=+1073741824;%0A++++assert_eq!(unsafe+%7B+u.f+%7D,+2.0);%0A%7D&amp;edition=2024"></a></div><h2 id="对联合体做模式匹配"><a class="doc-anchor" href="#%E5%AF%B9%E8%81%94%E5%90%88%E4%BD%93%E5%81%9A%E6%A8%A1%E5%BC%8F%E5%8C%B9%E9%85%8D">§</a><a id="matching-on-unions"></a>对联合体做模式匹配</h2>
+<p>可以对 <code>union</code> 使用模式匹配。必须只写一个字段名，
+而且它必须是这个 <code>union</code> 的某个字段的名字。
+和读取 <code>union</code> 一样，对 <code>union</code> 做模式匹配也需要 <code>unsafe</code>。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">union </span>IntOrFloat {
+    i: u32,
+    f: f32,
+}
+
+<span class="kw">let </span>u = IntOrFloat { f: <span class="number">1.0 </span>};
+
+<span class="kw">unsafe </span>{
+    <span class="kw">match </span>u {
+        IntOrFloat { i: <span class="number">10 </span>} =&gt; <span class="macro">println!</span>(<span class="string">"Found exactly ten!"</span>),
+        <span class="comment">// Matching the field `f` provides an `f32`.
+        </span>IntOrFloat { f } =&gt; <span class="macro">println!</span>(<span class="string">"Found f = {f} !"</span>),
+    }
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++union+IntOrFloat+%7B%0A++++++++i:+u32,%0A++++++++f:+f32,%0A++++%7D%0A++++%0A++++let+u+=+IntOrFloat+%7B+f:+1.0+%7D;%0A++++%0A++++unsafe+%7B%0A++++++++match+u+%7B%0A++++++++++++IntOrFloat+%7B+i:+10+%7D+=%3E+println!(%22Found+exactly+ten!%22),%0A++++++++++++//+Matching+the+field+%60f%60+provides+an+%60f32%60.%0A++++++++++++IntOrFloat+%7B+f+%7D+=%3E+println!(%22Found+f+=+%7Bf%7D+!%22),%0A++++++++%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div><h2 id="指向联合体字段的引用"><a class="doc-anchor" href="#%E6%8C%87%E5%90%91%E8%81%94%E5%90%88%E4%BD%93%E5%AD%97%E6%AE%B5%E7%9A%84%E5%BC%95%E7%94%A8">§</a><a id="references-to-union-fields"></a>指向联合体字段的引用</h2>
+<p><code>union</code> 的所有字段都在内存里的同一个位置，这意味着
+借用其中一个字段，就是借用了整个 <code>union</code>，并且生命周期相同：</p>
+
+<div class="example-wrap compile_fail"><a href="#" class="tooltip" title="This example deliberately fails to compile">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="kw">union </span>IntOrFloat {
+    i: u32,
+    f: f32,
+}
+
+<span class="kw">let </span><span class="kw-2">mut </span>u = IntOrFloat { f: <span class="number">1.0 </span>};
+
+<span class="kw">let </span>f = <span class="kw">unsafe </span>{ <span class="kw-2">&amp;</span>u.f };
+<span class="comment">// This will not compile because the field has already been borrowed, even
+// if only immutably
+</span><span class="kw">let </span>i = <span class="kw">unsafe </span>{ <span class="kw-2">&amp;mut </span>u.i };
+
+<span class="kw-2">*</span>i = <span class="number">10</span>;
+<span class="macro">println!</span>(<span class="string">"f = {f} and i = {i}"</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++union+IntOrFloat+%7B%0A++++++++i:+u32,%0A++++++++f:+f32,%0A++++%7D%0A++++%0A++++let+mut+u+=+IntOrFloat+%7B+f:+1.0+%7D;%0A++++%0A++++let+f+=+unsafe+%7B+%26u.f+%7D;%0A++++//+This+will+not+compile+because+the+field+has+already+been+borrowed,+even%0A++++//+if+only+immutably%0A++++let+i+=+unsafe+%7B+%26mut+u.i+%7D;%0A++++%0A++++*i+=+10;%0A++++println!(%22f+=+%7Bf%7D+and+i+=+%7Bi%7D%22);%0A%7D&amp;edition=2024"></a></div>
+<p>想进一步了解 <code>union</code>，请参阅<a href="../reference/items/unions.html">参考手册</a>。</p>
+</div></details></section></div></main></body></html>

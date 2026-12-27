@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="static 项是一个值，它在你的程序运行的整个期间都有效，也就是说它的生命周期 （引用可以安全使用的时间范围）是 `&#39;static`。"><title>static - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../" data-static-root-path="../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../static.files/favicon-044be391.svg"></head><body class="rustdoc keyword"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">static</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../std/index.html"><img class="rust-logo" src="../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">static</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#简单的-static" title="简单的 `static`">简单的 <code>static</code></a></li><li><a href="#可变的-static" title="可变的 `static`">可变的 <code>static</code></a></li></ul></section><div id="rustdoc-modnav"><h2 class="in-crate"><a href="index.html">In crate std</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1>Keyword <span class="keyword">static</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../src/std/core/src/keyword_docs.rs.html#1629">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>static 项是一个值，它在你的程序运行的整个期间都有效，也就是说它的生命周期
+（引用可以安全使用的时间范围）是 <code>'static</code>。</p>
+<p>从表面上看，<code>static</code> 项和 <a href="keyword.const.html"><code>const</code></a> 非常相似：两者都存放
+一个值，都要求写明类型，也都只能用
+常量函数和常量值来初始化。不过，<code>static</code> 项有一个明显不同的地方：
+它们代表的是内存中的一个位置。这意味着你可以持有
+指向 <code>static</code> 项的引用，甚至可能修改它们，这让它们
+本质上就是全局变量。</p>
+<p>static 项在程序结束时不会调用 <a href="mem/fn.drop.html" title="fn std::mem::drop"><code>drop</code></a>。</p>
+<p><code>static</code> 项有两种：声明时带上
+<a href="keyword.mut.html"><code>mut</code></a> 关键字的，和不带的。</p>
+<p>static 项不能被移动：</p>
+
+<div class="example-wrap compile_fail"><a href="#" class="tooltip" title="This example deliberately fails to compile">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="kw">static </span>VEC: Vec&lt;u32&gt; = <span class="macro">vec!</span>[];
+
+<span class="kw">fn </span>move_vec(v: Vec&lt;u32&gt;) -&gt; Vec&lt;u32&gt; {
+    v
+}
+
+<span class="comment">// This line causes an error
+</span>move_vec(VEC);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++static+VEC:+Vec%3Cu32%3E+=+vec!%5B%5D;%0A++++%0A++++fn+move_vec(v:+Vec%3Cu32%3E)+-%3E+Vec%3Cu32%3E+%7B%0A++++++++v%0A++++%7D%0A++++%0A++++//+This+line+causes+an+error%0A++++move_vec(VEC);%0A%7D&amp;edition=2024"></a></div><h2 id="简单的-static"><a class="doc-anchor" href="#%E7%AE%80%E5%8D%95%E7%9A%84-static">§</a><a id="simple-statics"></a>简单的 <code>static</code></h2>
+<p>访问不带 <a href="keyword.mut.html"><code>mut</code></a> 的 <code>static</code> 项被认为是安全的，但有一些
+限制。最值得注意的是，<code>static</code> 值的类型需要
+实现 <a href="marker/trait.Sync.html" title="trait std::marker::Sync"><code>Sync</code></a> trait，这就排除了内部可变性容器，
+比如 <a href="cell/struct.RefCell.html" title="struct std::cell::RefCell"><code>RefCell</code></a>。更多信息请看 <a href="../reference/items/static-items.html">Rust 参考手册</a>。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">static </span>FOO: [i32; <span class="number">5</span>] = [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>, <span class="number">5</span>];
+
+<span class="kw">let </span>r1 = <span class="kw-2">&amp;</span>FOO <span class="kw">as </span><span class="kw-2">*const </span><span class="kw">_</span>;
+<span class="kw">let </span>r2 = <span class="kw-2">&amp;</span>FOO <span class="kw">as </span><span class="kw-2">*const </span><span class="kw">_</span>;
+<span class="comment">// With a strictly read-only static, references will have the same address
+</span><span class="macro">assert_eq!</span>(r1, r2);
+<span class="comment">// A static item can be used just like a variable in many cases
+</span><span class="macro">println!</span>(<span class="string">"{FOO:?}"</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++static+FOO:+%5Bi32;+5%5D+=+%5B1,+2,+3,+4,+5%5D;%0A++++%0A++++let+r1+=+%26FOO+as+*const+_;%0A++++let+r2+=+%26FOO+as+*const+_;%0A++++//+With+a+strictly+read-only+static,+references+will+have+the+same+address%0A++++assert_eq!(r1,+r2);%0A++++//+A+static+item+can+be+used+just+like+a+variable+in+many+cases%0A++++println!(%22%7BFOO:?%7D%22);%0A%7D&amp;edition=2024"></a></div><h2 id="可变的-static"><a class="doc-anchor" href="#%E5%8F%AF%E5%8F%98%E7%9A%84-static">§</a><a id="mutable-statics"></a>可变的 <code>static</code></h2>
+<p>如果一个 <code>static</code> 项在声明时带上了 <a href="keyword.mut.html"><code>mut</code></a> 关键字，程序就
+可以修改它。然而，访问可变的 <code>static</code> 项可能在很多方面
+导致未定义行为（Rust 不规定会发生什么），比如在多线程环境里发生数据竞争（同时访问同一内存，至少一方在写且没有同步）。
+因此，对可变 <code>static</code> 项的每一次访问
+都需要放在 <a href="keyword.unsafe.html"><code>unsafe</code></a> 块里。</p>
+<p>如果做得到，通常更好的做法是使用一个不可变的 <code>static</code>，并把它的类型选成内部可变的类型，
+比如 <a href="../std/sync/struct.Mutex.html"><code>Mutex</code></a>、<a href="../std/sync/struct.OnceLock.html"><code>OnceLock</code></a> 或某个<a href="sync/atomic/index.html" title="mod std::sync::atomic">原子类型</a>。</p>
+<p>尽管不安全，可变的 <code>static</code> 项在很多场合下是必不可少的：
+可以用它们来表示整个程序共享的全局状态，或者用在
+<a href="keyword.extern.html"><code>extern</code></a> 块里，绑定到 C 库中的变量。</p>
+<p>在 <a href="keyword.extern.html"><code>extern</code></a> 块里：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">unsafe extern </span><span class="string">"C" </span>{
+    <span class="kw">static </span><span class="kw-2">mut </span>ERROR_MESSAGE: <span class="kw-2">*mut </span>std::os::raw::c_char;
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Ballow(dead_code)%5D%0A%0Afn+main()+%7B%0A++++unsafe+extern+%22C%22+%7B%0A++++++++static+mut+ERROR_MESSAGE:+*mut+std::os::raw::c_char;%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<p>可变的 <code>static</code> 项和普通的 <code>static</code> 项一样，也有一些
+适用于它们的限制。更多信息请看 <a href="../reference/items/static-items.html">Rust 参考手册</a>。</p>
+</div></details></section></div></main></body></html>

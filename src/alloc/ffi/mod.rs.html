@@ -1,0 +1,92 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `alloc\src\ffi\mod.rs`."><title>mod.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="alloc" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../../static.files/storage-41dd4d93.js"></script><script defer src="../../../static.files/src-script-813739b1.js"></script><script defer src="../../../src-files.js"></script><script defer src="../../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../static.files/favicon-044be391.svg"></head><body class="rustdoc src"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">alloc\ffi/</div>mod.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-2"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="doccomment">//! 与 FFI（外部函数接口，让程序能调用其他语言写的函数）绑定相关的工具。
+<a href=#2 id=2 data-nosnippet>2</a>//!
+<a href=#3 id=3 data-nosnippet>3</a>//! 这个模块提供一些工具，用来处理需要跨越非 Rust 接口的数据，比如与其他
+<a href=#4 id=4 data-nosnippet>4</a>//! 编程语言、与底层操作系统之间来往的数据。它主要用于
+<a href=#5 id=5 data-nosnippet>5</a>//! FFI（Foreign Function Interface，即外部函数接口）绑定，以及需要跟其他语言
+<a href=#6 id=6 data-nosnippet>6</a>//! 交换 C 风格字符串
+<a href=#7 id=7 data-nosnippet>7</a>//! 的那些代码。
+<a href=#8 id=8 data-nosnippet>8</a>//!
+<a href=#9 id=9 data-nosnippet>9</a>//! # &lt;a id="overview"&gt;&lt;/a&gt;概述
+<a href=#10 id=10 data-nosnippet>10</a>//!
+<a href=#11 id=11 data-nosnippet>11</a>//! Rust 用 [`String`] 类型表示自己拥有的字符串，用
+<a href=#12 id=12 data-nosnippet>12</a>//! [`str`] 原生类型（语言自带的基础类型）表示借来的字符串切片。这两者
+<a href=#13 id=13 data-nosnippet>13</a>//! 始终采用 UTF-8 编码，并且中间可以含有 NUL 字节，
+<a href=#14 id=14 data-nosnippet>14</a>//! 也就是说，如果看一下组成字符串的各个字节，其中可能
+<a href=#15 id=15 data-nosnippet>15</a>//! 有一个 `\0`。`String` 和 `str` 都明确地记着自己的长度；
+<a href=#16 id=16 data-nosnippet>16</a>//! 字符串末尾没有 NUL 终止符，
+<a href=#17 id=17 data-nosnippet>17</a>//! 这一点和 C 不一样。
+<a href=#18 id=18 data-nosnippet>18</a>//!
+<a href=#19 id=19 data-nosnippet>19</a>//! C 字符串与 Rust 字符串有这些不同：
+<a href=#20 id=20 data-nosnippet>20</a>//!
+<a href=#21 id=21 data-nosnippet>21</a>//! * **编码** - Rust 字符串是 UTF-8，但 C 字符串可能使用
+<a href=#22 id=22 data-nosnippet>22</a>//! 其他编码。如果你要用一个来自 C 的字符串，就应该
+<a href=#23 id=23 data-nosnippet>23</a>//! 明确检查它用的是哪种编码，而不是想当然地以为
+<a href=#24 id=24 data-nosnippet>24</a>//! 它是 UTF-8（在 Rust 里才可以这样想当然）。
+<a href=#25 id=25 data-nosnippet>25</a>//!
+<a href=#26 id=26 data-nosnippet>26</a>//! * **字符大小** - C 字符串可能使用 `char` 大小或 `wchar_t` 大小的
+<a href=#27 id=27 data-nosnippet>27</a>//! 字符；请**注意**，C 的 `char` 和 Rust 里的同名类型并不相同。
+<a href=#28 id=28 data-nosnippet>28</a>//! C 标准没有明确规定这些类型实际有多大，这一点可以由各家自行
+<a href=#29 id=29 data-nosnippet>29</a>//! 解释；但对于由每种字符类型组成的字符串，它分别定义了不同的 API（供程序调用的接口）。
+<a href=#30 id=30 data-nosnippet>30</a>//! Rust 字符串始终是 UTF-8，所以不同的
+<a href=#31 id=31 data-nosnippet>31</a>//! Unicode 字符各自占用的字节数并不相同，
+<a href=#32 id=32 data-nosnippet>32</a>//! 每个字符用几个字节不是固定的。Rust 的 [`char`] 类型表示一个“[Unicode scalar
+<a href=#33 id=33 data-nosnippet>33</a>//! value]”（Unicode 标量值），它与“[Unicode
+<a href=#34 id=34 data-nosnippet>34</a>//! code point]”（Unicode 码点）相似，但并不相同。
+<a href=#35 id=35 data-nosnippet>35</a>//!
+<a href=#36 id=36 data-nosnippet>36</a>//! * **NUL 终止符和隐式的字符串长度** - C 字符串通常以 NUL 结尾，
+<a href=#37 id=37 data-nosnippet>37</a>//! 也就是说，结尾有一个 `\0` 字符。字符串缓冲区的长度并不保存，
+<a href=#38 id=38 data-nosnippet>38</a>//! 而必须算出来；要算出一个字符串的长度，C 代码必须
+<a href=#39 id=39 data-nosnippet>39</a>//! 手动调用函数，比如：
+<a href=#40 id=40 data-nosnippet>40</a>//! 基于 `char` 的字符串用 `strlen()`，
+<a href=#41 id=41 data-nosnippet>41</a>//! 基于 `wchar_t` 的字符串用 `wcslen()`。这些函数返回的是
+<a href=#42 id=42 data-nosnippet>42</a>//! 字符串中的字符个数，不包括 NUL
+<a href=#43 id=43 data-nosnippet>43</a>//! 终止符，所以缓冲区的长度其实是 `len+1` 个字符。
+<a href=#44 id=44 data-nosnippet>44</a>//! Rust 字符串没有 NUL 终止符；它的长度总是
+<a href=#45 id=45 data-nosnippet>45</a>//! 保存好的，不需要计算。在 Rust 里，
+<a href=#46 id=46 data-nosnippet>46</a>//! 读取一个字符串的长度是 *O*(1) 操作（花的时间固定；因为长度是
+<a href=#47 id=47 data-nosnippet>47</a>//! 存好了的）；而在 C 里，这是 *O*(*n*) 操作（时间与字符串长度成正比），因为长度
+<a href=#48 id=48 data-nosnippet>48</a>//! 需要通过扫描整个字符串、找到 NUL
+<a href=#49 id=49 data-nosnippet>49</a>//! 终止符才能算出来。
+<a href=#50 id=50 data-nosnippet>50</a>//!
+<a href=#51 id=51 data-nosnippet>51</a>//! * **中间的 NUL 字符** - C 字符串既然用 NUL
+<a href=#52 id=52 data-nosnippet>52</a>//! 作为终止符，这通常就意味着字符串中间不能有 NUL
+<a href=#53 id=53 data-nosnippet>53</a>//! 字符——中间一旦出现 NUL 字符，字符串实际上就会在那里被截断。
+<a href=#54 id=54 data-nosnippet>54</a>//! 而 Rust 字符串的中间*可以*有 NUL 字符，
+<a href=#55 id=55 data-nosnippet>55</a>//! 因为在 Rust 里，NUL 不必用来标记
+<a href=#56 id=56 data-nosnippet>56</a>//! 字符串的结尾。
+<a href=#57 id=57 data-nosnippet>57</a>//!
+<a href=#58 id=58 data-nosnippet>58</a>//! # &lt;a id="representations-of-non-rust-strings"&gt;&lt;/a&gt;非 Rust 字符串的表示方式
+<a href=#59 id=59 data-nosnippet>59</a>//!
+<a href=#60 id=60 data-nosnippet>60</a>//! 当需要与采用 C ABI（沿用 C 语言的那套函数调用约定）的语言互传 UTF-8 字符串时，[`CString`] 和 [`CStr`]
+<a href=#61 id=61 data-nosnippet>61</a>//! 很有用，Python 就是这样的语言。
+<a href=#62 id=62 data-nosnippet>62</a>//!
+<a href=#63 id=63 data-nosnippet>63</a>//! * **从 Rust 到 C：** [`CString`] 表示一个自己拥有的、对 C 友好的
+<a href=#64 id=64 data-nosnippet>64</a>//! 字符串：它以 NUL 结尾，而且内部没有 NUL 字符。
+<a href=#65 id=65 data-nosnippet>65</a>//! Rust 代码可以用一个普通字符串创建 [`CString`]（前提是
+<a href=#66 id=66 data-nosnippet>66</a>//! 这个字符串中间没有 NUL 字符），然后
+<a href=#67 id=67 data-nosnippet>67</a>//! 用各种方法取得一个裸指针，类型是 &lt;code&gt;\*mut [u8]&lt;/code&gt;（不带普通引用那样的安全保证），它
+<a href=#68 id=68 data-nosnippet>68</a>//! 随后可以作为参数，传给那些采用 C 语言
+<a href=#69 id=69 data-nosnippet>69</a>//! 字符串约定的函数。
+<a href=#70 id=70 data-nosnippet>70</a>//!
+<a href=#71 id=71 data-nosnippet>71</a>//! * **从 C 到 Rust：** [`CStr`] 表示一个借来的 C 字符串；
+<a href=#72 id=72 data-nosnippet>72</a>//! 从 C 函数那里拿到一个裸指针 &lt;code&gt;\*const [u8]&lt;/code&gt; 时，就可以用它来包装。
+<a href=#73 id=73 data-nosnippet>73</a>//! [`CStr`] 保证是一个以 NUL 结尾的字节
+<a href=#74 id=74 data-nosnippet>74</a>//! 数组。有了 [`CStr`] 之后，你可以把它转换成 Rust 的
+<a href=#75 id=75 data-nosnippet>75</a>//! &lt;code&gt;&amp;[str]&lt;/code&gt;（前提是它是有效的 UTF-8），或者做有损转换（不保留全部原始信息），办法是加入
+<a href=#76 id=76 data-nosnippet>76</a>//! 替换字符。
+<a href=#77 id=77 data-nosnippet>77</a>//!
+<a href=#78 id=78 data-nosnippet>78</a>//! [`String`]: crate::string::String
+<a href=#79 id=79 data-nosnippet>79</a>//! [`CStr`]: core::ffi::CStr
+<a href=#80 id=80 data-nosnippet>80</a>
+<a href=#81 id=81 data-nosnippet>81</a></span><span class="attr">#![stable(feature = <span class="string">"alloc_ffi"</span>, since = <span class="string">"1.64.0"</span>)]
+<a href=#82 id=82 data-nosnippet>82</a>
+<a href=#83 id=83 data-nosnippet>83</a>#[doc(inline)]
+<a href=#84 id=84 data-nosnippet>84</a>#[stable(feature = <span class="string">"alloc_c_string"</span>, since = <span class="string">"1.64.0"</span>)]
+<a href=#85 id=85 data-nosnippet>85</a></span><span class="kw">pub use </span><span class="self">self</span>::c_str::CString;
+<a href=#86 id=86 data-nosnippet>86</a><span class="attr">#[doc(inline)]
+<a href=#87 id=87 data-nosnippet>87</a>#[stable(feature = <span class="string">"alloc_c_string"</span>, since = <span class="string">"1.64.0"</span>)]
+<a href=#88 id=88 data-nosnippet>88</a></span><span class="kw">pub use </span><span class="self">self</span>::c_str::{FromVecWithNulError, IntoStringError, NulError};
+<a href=#89 id=89 data-nosnippet>89</a>
+<a href=#90 id=90 data-nosnippet>90</a><span class="attr">#[stable(feature = <span class="string">"c_str_module"</span>, since = <span class="string">"1.88.0"</span>)]
+<a href=#91 id=91 data-nosnippet>91</a></span><span class="kw">pub mod </span>c_str;
+</code></pre></div></section></main></body></html>

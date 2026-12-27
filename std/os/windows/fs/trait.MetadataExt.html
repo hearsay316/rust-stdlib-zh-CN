@@ -1,0 +1,120 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="对 `fs::Metadata` 的 Windows 特有扩展。"><title>MetadataExt in std::os::windows::fs - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../../../" data-static-root-path="../../../../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../../../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc trait"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">MetadataExt</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../../../std/index.html"><img class="rust-logo" src="../../../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../../../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Metadata<wbr>Ext</a></h2><h3><a href="#required-methods">Required Methods</a></h3><ul class="block"><li><a href="#tymethod.change_time" title="change_time">change_time</a></li><li><a href="#tymethod.creation_time" title="creation_time">creation_time</a></li><li><a href="#tymethod.file_attributes" title="file_attributes">file_attributes</a></li><li><a href="#tymethod.file_index" title="file_index">file_index</a></li><li><a href="#tymethod.file_size" title="file_size">file_size</a></li><li><a href="#tymethod.last_access_time" title="last_access_time">last_access_time</a></li><li><a href="#tymethod.last_write_time" title="last_write_time">last_write_time</a></li><li><a href="#tymethod.number_of_links" title="number_of_links">number_of_links</a></li><li><a href="#tymethod.volume_serial_number" title="volume_serial_number">volume_serial_number</a></li></ul><h3><a href="#dyn-compatibility">Dyn Compatibility</a></h3><h3><a href="#implementors">Implementors</a></h3></section><div id="rustdoc-modnav"><h2><a href="index.html">In std::<wbr>os::<wbr>windows::<wbr>fs</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../../index.html">std</a>::<wbr><a href="../../index.html">os</a>::<wbr><a href="../index.html">windows</a>::<wbr><a href="index.html">fs</a></div><h1>Trait <span class="trait">Metadata<wbr>Ext</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><span class="since" title="Stable since Rust version 1.1.0">1.1.0</span> · <a class="src" href="../../../../src/std/os/windows/fs.rs.html#622-808">Source</a> </span></div><pre class="rust item-decl"><code>pub trait MetadataExt {
+    // Required methods
+    fn <a href="#tymethod.file_attributes" class="fn">file_attributes</a>(&amp;self) -&gt; <a class="primitive" href="../../../primitive.u32.html">u32</a>;
+<span class="item-spacer"></span>    fn <a href="#tymethod.creation_time" class="fn">creation_time</a>(&amp;self) -&gt; <a class="primitive" href="../../../primitive.u64.html">u64</a>;
+<span class="item-spacer"></span>    fn <a href="#tymethod.last_access_time" class="fn">last_access_time</a>(&amp;self) -&gt; <a class="primitive" href="../../../primitive.u64.html">u64</a>;
+<span class="item-spacer"></span>    fn <a href="#tymethod.last_write_time" class="fn">last_write_time</a>(&amp;self) -&gt; <a class="primitive" href="../../../primitive.u64.html">u64</a>;
+<span class="item-spacer"></span>    fn <a href="#tymethod.file_size" class="fn">file_size</a>(&amp;self) -&gt; <a class="primitive" href="../../../primitive.u64.html">u64</a>;
+<span class="item-spacer"></span>    fn <a href="#tymethod.volume_serial_number" class="fn">volume_serial_number</a>(&amp;self) -&gt; <a class="enum" href="../../../option/enum.Option.html" title="enum std::option::Option">Option</a>&lt;<a class="primitive" href="../../../primitive.u32.html">u32</a>&gt;;
+<span class="item-spacer"></span>    fn <a href="#tymethod.number_of_links" class="fn">number_of_links</a>(&amp;self) -&gt; <a class="enum" href="../../../option/enum.Option.html" title="enum std::option::Option">Option</a>&lt;<a class="primitive" href="../../../primitive.u32.html">u32</a>&gt;;
+<span class="item-spacer"></span>    fn <a href="#tymethod.file_index" class="fn">file_index</a>(&amp;self) -&gt; <a class="enum" href="../../../option/enum.Option.html" title="enum std::option::Option">Option</a>&lt;<a class="primitive" href="../../../primitive.u64.html">u64</a>&gt;;
+<span class="item-spacer"></span>    fn <a href="#tymethod.change_time" class="fn">change_time</a>(&amp;self) -&gt; <a class="enum" href="../../../option/enum.Option.html" title="enum std::option::Option">Option</a>&lt;<a class="primitive" href="../../../primitive.u64.html">u64</a>&gt;;
+}</code></pre><span class="item-info"><div class="stab portability">Available on <strong>Windows</strong> only.</div></span><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>对 <a href="../../../fs/struct.Metadata.html" title="struct std::fs::Metadata"><code>fs::Metadata</code></a> 的 Windows 特有扩展。</p>
+<p>这个 trait 暴露的数据成员对应于
+<a href="https://docs.microsoft.com/windows/win32/api/fileapi/ns-fileapi-by_handle_file_information"><code>BY_HANDLE_FILE_INFORMATION</code></a> 结构的成员。</p>
+</div></details><h2 id="required-methods" class="section-header">Required Methods<a href="#required-methods" class="anchor">§</a></h2><div class="methods"><details class="toggle method-toggle" open><summary><section id="tymethod.file_attributes" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.1.0">1.1.0</span> · <a class="src" href="../../../../src/std/os/windows/fs.rs.html#647">Source</a></span><h4 class="code-header">fn <a href="#tymethod.file_attributes" class="fn">file_attributes</a>(&amp;self) -&gt; <a class="primitive" href="../../../primitive.u32.html">u32</a></h4></section></summary><div class="docblock"><p>返回这个元数据的 <code>dwFileAttributes</code> 字段的值。</p>
+<p>这个字段包含一个文件或目录的文件系统属性信息。
+关于可能的值及其说明，请参阅 Windows 开发人员中心里的
+<a href="https://docs.microsoft.com/windows/win32/fileio/file-attribute-constants">文件属性常量</a>。</p>
+<h5 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::io;
+<span class="kw">use </span>std::fs;
+<span class="kw">use </span>std::os::windows::prelude::<span class="kw-2">*</span>;
+
+<span class="kw">fn </span>main() -&gt; io::Result&lt;()&gt; {
+    <span class="kw">let </span>metadata = fs::metadata(<span class="string">"foo.txt"</span>)<span class="question-mark">?</span>;
+    <span class="kw">let </span>attributes = metadata.file_attributes();
+    <span class="prelude-val">Ok</span>(())
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+std::io;%0Ause+std::fs;%0Ause+std::os::windows::prelude::*;%0A%0Afn+main()+-%3E+io::Result%3C()%3E+%7B%0A++++let+metadata+=+fs::metadata(%22foo.txt%22)?;%0A++++let+attributes+=+metadata.file_attributes();%0A++++Ok(())%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="tymethod.creation_time" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.1.0">1.1.0</span> · <a class="src" href="../../../../src/std/os/windows/fs.rs.html#677">Source</a></span><h4 class="code-header">fn <a href="#tymethod.creation_time" class="fn">creation_time</a>(&amp;self) -&gt; <a class="primitive" href="../../../primitive.u64.html">u64</a></h4></section></summary><div class="docblock"><p>返回这个元数据的 <code>ftCreationTime</code> 字段的值。</p>
+<p>返回的 64 位值相当于一个 <a href="https://docs.microsoft.com/windows/win32/api/minwinbase/ns-minwinbase-filetime"><code>FILETIME</code></a> 结构，
+它表示自 1601 年 1 月 1 日（UTC）以来经过的
+100 纳秒间隔数。这个结构会自动
+被转换成一个 <code>u64</code> 值，因为这是推荐的
+使用方式。</p>
+<p>如果底层文件系统不支持创建时间，
+返回的值就是 0。</p>
+<h5 id="示例-1"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-1">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::io;
+<span class="kw">use </span>std::fs;
+<span class="kw">use </span>std::os::windows::prelude::<span class="kw-2">*</span>;
+
+<span class="kw">fn </span>main() -&gt; io::Result&lt;()&gt; {
+    <span class="kw">let </span>metadata = fs::metadata(<span class="string">"foo.txt"</span>)<span class="question-mark">?</span>;
+    <span class="kw">let </span>creation_time = metadata.creation_time();
+    <span class="prelude-val">Ok</span>(())
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+std::io;%0Ause+std::fs;%0Ause+std::os::windows::prelude::*;%0A%0Afn+main()+-%3E+io::Result%3C()%3E+%7B%0A++++let+metadata+=+fs::metadata(%22foo.txt%22)?;%0A++++let+creation_time+=+metadata.creation_time();%0A++++Ok(())%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="tymethod.last_access_time" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.1.0">1.1.0</span> · <a class="src" href="../../../../src/std/os/windows/fs.rs.html#713">Source</a></span><h4 class="code-header">fn <a href="#tymethod.last_access_time" class="fn">last_access_time</a>(&amp;self) -&gt; <a class="primitive" href="../../../primitive.u64.html">u64</a></h4></section></summary><div class="docblock"><p>返回这个元数据的 <code>ftLastAccessTime</code> 字段的值。</p>
+<p>返回的 64 位值相当于一个 <a href="https://docs.microsoft.com/windows/win32/api/minwinbase/ns-minwinbase-filetime"><code>FILETIME</code></a> 结构，
+它表示自 1601 年 1 月 1 日（UTC）以来经过的
+100 纳秒间隔数。这个结构会自动
+被转换成一个 <code>u64</code> 值，因为这是推荐的
+使用方式。</p>
+<p>对于文件，这个值指定了文件最后一次被读取
+或写入的时间。对于目录，这个值指定了目录
+被创建的时间。对于文件和目录，
+指定的日期都是正确的，但时间部分总是被设为
+午夜。</p>
+<p>如果底层文件系统不支持最后访问时间，
+返回的值就是 0。</p>
+<h5 id="示例-2"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-2">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::io;
+<span class="kw">use </span>std::fs;
+<span class="kw">use </span>std::os::windows::prelude::<span class="kw-2">*</span>;
+
+<span class="kw">fn </span>main() -&gt; io::Result&lt;()&gt; {
+    <span class="kw">let </span>metadata = fs::metadata(<span class="string">"foo.txt"</span>)<span class="question-mark">?</span>;
+    <span class="kw">let </span>last_access_time = metadata.last_access_time();
+    <span class="prelude-val">Ok</span>(())
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+std::io;%0Ause+std::fs;%0Ause+std::os::windows::prelude::*;%0A%0Afn+main()+-%3E+io::Result%3C()%3E+%7B%0A++++let+metadata+=+fs::metadata(%22foo.txt%22)?;%0A++++let+last_access_time+=+metadata.last_access_time();%0A++++Ok(())%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="tymethod.last_write_time" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.1.0">1.1.0</span> · <a class="src" href="../../../../src/std/os/windows/fs.rs.html#747">Source</a></span><h4 class="code-header">fn <a href="#tymethod.last_write_time" class="fn">last_write_time</a>(&amp;self) -&gt; <a class="primitive" href="../../../primitive.u64.html">u64</a></h4></section></summary><div class="docblock"><p>返回这个元数据的 <code>ftLastWriteTime</code> 字段的值。</p>
+<p>返回的 64 位值相当于一个 <a href="https://docs.microsoft.com/windows/win32/api/minwinbase/ns-minwinbase-filetime"><code>FILETIME</code></a> 结构，
+它表示自 1601 年 1 月 1 日（UTC）以来经过的
+100 纳秒间隔数。这个结构会自动
+被转换成一个 <code>u64</code> 值，因为这是推荐的
+使用方式。</p>
+<p>对于文件，这个值指定了文件最后一次被写入
+的时间。对于目录，这个结构指定了目录被
+创建的时间。</p>
+<p>如果底层文件系统不支持最后写入时间，
+返回的值就是 0。</p>
+<h5 id="示例-3"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-3">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::io;
+<span class="kw">use </span>std::fs;
+<span class="kw">use </span>std::os::windows::prelude::<span class="kw-2">*</span>;
+
+<span class="kw">fn </span>main() -&gt; io::Result&lt;()&gt; {
+    <span class="kw">let </span>metadata = fs::metadata(<span class="string">"foo.txt"</span>)<span class="question-mark">?</span>;
+    <span class="kw">let </span>last_write_time = metadata.last_write_time();
+    <span class="prelude-val">Ok</span>(())
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+std::io;%0Ause+std::fs;%0Ause+std::os::windows::prelude::*;%0A%0Afn+main()+-%3E+io::Result%3C()%3E+%7B%0A++++let+metadata+=+fs::metadata(%22foo.txt%22)?;%0A++++let+last_write_time+=+metadata.last_write_time();%0A++++Ok(())%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="tymethod.file_size" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.1.0">1.1.0</span> · <a class="src" href="../../../../src/std/os/windows/fs.rs.html#769">Source</a></span><h4 class="code-header">fn <a href="#tymethod.file_size" class="fn">file_size</a>(&amp;self) -&gt; <a class="primitive" href="../../../primitive.u64.html">u64</a></h4></section></summary><div class="docblock"><p>返回这个元数据的 <code>nFileSize</code> 字段的
+值。</p>
+<p>对于目录，返回的值没有意义。</p>
+<h5 id="示例-4"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-4">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::io;
+<span class="kw">use </span>std::fs;
+<span class="kw">use </span>std::os::windows::prelude::<span class="kw-2">*</span>;
+
+<span class="kw">fn </span>main() -&gt; io::Result&lt;()&gt; {
+    <span class="kw">let </span>metadata = fs::metadata(<span class="string">"foo.txt"</span>)<span class="question-mark">?</span>;
+    <span class="kw">let </span>file_size = metadata.file_size();
+    <span class="prelude-val">Ok</span>(())
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+std::io;%0Ause+std::fs;%0Ause+std::os::windows::prelude::*;%0A%0Afn+main()+-%3E+io::Result%3C()%3E+%7B%0A++++let+metadata+=+fs::metadata(%22foo.txt%22)?;%0A++++let+file_size+=+metadata.file_size();%0A++++Ok(())%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="tymethod.volume_serial_number" class="method"><a class="src rightside" href="../../../../src/std/os/windows/fs.rs.html#778">Source</a><h4 class="code-header">fn <a href="#tymethod.volume_serial_number" class="fn">volume_serial_number</a>(&amp;self) -&gt; <a class="enum" href="../../../option/enum.Option.html" title="enum std::option::Option">Option</a>&lt;<a class="primitive" href="../../../primitive.u32.html">u32</a>&gt;</h4></section><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>windows_by_handle</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/63010">#63010</a>)</span></div></span></summary><div class="docblock"><p>返回这个元数据的 <code>dwVolumeSerialNumber</code> 字段
+的值。</p>
+<p>这会返回 <code>None</code>，如果这个 <code>Metadata</code> 实例是从
+一次 <code>DirEntry::metadata</code> 调用创建的。如果这个 <code>Metadata</code> 是用
+<code>fs::metadata</code> 或 <code>File::metadata</code> 创建的，那么这会返回 <code>Some</code>。</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="tymethod.number_of_links" class="method"><a class="src rightside" href="../../../../src/std/os/windows/fs.rs.html#787">Source</a><h4 class="code-header">fn <a href="#tymethod.number_of_links" class="fn">number_of_links</a>(&amp;self) -&gt; <a class="enum" href="../../../option/enum.Option.html" title="enum std::option::Option">Option</a>&lt;<a class="primitive" href="../../../primitive.u32.html">u32</a>&gt;</h4></section><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>windows_by_handle</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/63010">#63010</a>)</span></div></span></summary><div class="docblock"><p>返回这个元数据的 <code>nNumberOfLinks</code> 字段
+的值。</p>
+<p>这会返回 <code>None</code>，如果这个 <code>Metadata</code> 实例是从
+一次 <code>DirEntry::metadata</code> 调用创建的。如果这个 <code>Metadata</code> 是用
+<code>fs::metadata</code> 或 <code>File::metadata</code> 创建的，那么这会返回 <code>Some</code>。</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="tymethod.file_index" class="method"><a class="src rightside" href="../../../../src/std/os/windows/fs.rs.html#796">Source</a><h4 class="code-header">fn <a href="#tymethod.file_index" class="fn">file_index</a>(&amp;self) -&gt; <a class="enum" href="../../../option/enum.Option.html" title="enum std::option::Option">Option</a>&lt;<a class="primitive" href="../../../primitive.u64.html">u64</a>&gt;</h4></section><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>windows_by_handle</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/63010">#63010</a>)</span></div></span></summary><div class="docblock"><p>返回这个元数据的 <code>nFileIndex</code> 字段
+的值。</p>
+<p>这会返回 <code>None</code>，如果这个 <code>Metadata</code> 实例是从
+一次 <code>DirEntry::metadata</code> 调用创建的。如果这个 <code>Metadata</code> 是用
+<code>fs::metadata</code> 或 <code>File::metadata</code> 创建的，那么这会返回 <code>Some</code>。</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="tymethod.change_time" class="method"><a class="src rightside" href="../../../../src/std/os/windows/fs.rs.html#807">Source</a><h4 class="code-header">fn <a href="#tymethod.change_time" class="fn">change_time</a>(&amp;self) -&gt; <a class="enum" href="../../../option/enum.Option.html" title="enum std::option::Option">Option</a>&lt;<a class="primitive" href="../../../primitive.u64.html">u64</a>&gt;</h4></section><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>windows_change_time</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/121478">#121478</a>)</span></div></span></summary><div class="docblock"><p>返回这个元数据的 <code>ChangeTime</code> 字段的值。</p>
+<p><code>ChangeTime</code> 是文件元数据最后一次被改变的时间，例如
+重命名、属性等。</p>
+<p>这会返回 <code>None</code>，如果 <code>Metadata</code> 实例是从一次
+<code>DirEntry::metadata</code> 调用创建的，或者 <code>target_vendor</code> 超出了当前平台
+对这个 API 的支持范围。</p>
+</div></details></div><h2 id="dyn-compatibility" class="section-header">Dyn Compatibility<a href="#dyn-compatibility" class="anchor">§</a></h2><div class="dyn-compatibility-info"><p>This trait <b>is</b> <a href="https://doc.rust-lang.org/nightly/reference/items/traits.html#dyn-compatibility">dyn compatible</a>.</p><p><i>In older versions of Rust, dyn compatibility was called "object safety".</i></p></div><h2 id="implementors" class="section-header">Implementors<a href="#implementors" class="anchor">§</a></h2><div id="implementors-list"><div class="negative-marker"></div><section id="impl-MetadataExt-for-Metadata" class="impl"><span class="rightside"><span class="since" title="Stable since Rust version 1.1.0">1.1.0</span> · <a class="src" href="../../../../src/std/os/windows/fs.rs.html#811-848">Source</a></span><a href="#impl-MetadataExt-for-Metadata" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.MetadataExt.html" title="trait std::os::windows::fs::MetadataExt">MetadataExt</a> for <a class="struct" href="../../../fs/struct.Metadata.html" title="struct std::fs::Metadata">Metadata</a></h3></section></div><script src="../../../../trait.impl/std/os/windows/fs/trait.MetadataExt.js" async></script></section></div></main></body></html>

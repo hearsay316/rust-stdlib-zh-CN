@@ -1,0 +1,255 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `core\src\num\imp\dec2flt\mod.rs`."><title>mod.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../../../../" data-static-root-path="../../../../../static.files/" data-current-crate="core" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../../../../static.files/storage-41dd4d93.js"></script><script defer src="../../../../../static.files/src-script-813739b1.js"></script><script defer src="../../../../../src-files.js"></script><script defer src="../../../../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc src"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">core\num\imp\dec2flt/</div>mod.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-3"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="doccomment">//! 把十进制字符串转换成 IEEE 754 二进制浮点数。
+<a href=#2 id=2 data-nosnippet>2</a>//!
+<a href=#3 id=3 data-nosnippet>3</a>//! # &lt;a id="problem-statement"&gt;&lt;/a&gt;问题描述
+<a href=#4 id=4 data-nosnippet>4</a>//!
+<a href=#5 id=5 data-nosnippet>5</a>//! 给定一个十进制字符串，比如 `12.34e56`。这个字符串由整数部分（`12`）、
+<a href=#6 id=6 data-nosnippet>6</a>//! 小数部分（`34`）和指数部分（`56`）组成。所有部分都可以省略，省略时
+<a href=#7 id=7 data-nosnippet>7</a>//! 就按默认值（1 或 0）来理解。
+<a href=#8 id=8 data-nosnippet>8</a>//!
+<a href=#9 id=9 data-nosnippet>9</a>//! 我们要找的是离这个十进制
+<a href=#10 id=10 data-nosnippet>10</a>//! 字符串的精确值最近的那个 IEEE 754 浮点数。众所周知，很多十进制字符串用二进制表示时小数位写不完（没有有限表示），
+<a href=#11 id=11 data-nosnippet>11</a>//! 所以我们舍入到最末一位（last place）的 0.5 个单位以内（换句话说，已经尽可能精确了）。
+<a href=#12 id=12 data-nosnippet>12</a>//! 平局（ties，即某个十进制值正好落在两个相邻浮点数的正中间）的情况，用
+<a href=#13 id=13 data-nosnippet>13</a>//! “一半取偶”（half-to-even）策略来解决，这种策略也叫银行家舍入法（banker's rounding）。
+<a href=#14 id=14 data-nosnippet>14</a>//!
+<a href=#15 id=15 data-nosnippet>15</a>//! 不用说，这是相当难的：既难在实现的复杂度上，也难在
+<a href=#16 id=16 data-nosnippet>16</a>//! 它要花掉多少 CPU 周期上。
+<a href=#17 id=17 data-nosnippet>17</a>//!
+<a href=#18 id=18 data-nosnippet>18</a>//! # &lt;a id="implementation"&gt;&lt;/a&gt;实现
+<a href=#19 id=19 data-nosnippet>19</a>//!
+<a href=#20 id=20 data-nosnippet>20</a>//! 首先，我们不管正负号。更准确地说，我们在转换过程的
+<a href=#21 id=21 data-nosnippet>21</a>//! 一开始把它去掉，到最后再把它加回来。这在所有边界情况（edge cases，也就是那些特殊、极端的情况）下都成立，因为 IEEE
+<a href=#22 id=22 data-nosnippet>22</a>//! 浮点数关于零对称，把一个浮点数取负只是把它的第一位翻转一下。
+<a href=#23 id=23 data-nosnippet>23</a>//!
+<a href=#24 id=24 data-nosnippet>24</a>//! 然后，我们通过调整指数来去掉小数点：从概念上讲，`12.34e56` 变成
+<a href=#25 id=25 data-nosnippet>25</a>//! `1234e54`，我们用一个正整数 `f = 1234` 和一个整数 `e = 54` 来描述它。
+<a href=#26 id=26 data-nosnippet>26</a>//! 解析阶段之后的几乎所有代码用的都是 `(f, e)` 这种表示。
+<a href=#27 id=27 data-nosnippet>27</a>//!
+<a href=#28 id=28 data-nosnippet>28</a>//! 接着，我们尝试一长串特殊情况的处理办法，它们一个比一个更通用、也更花代价，用的是
+<a href=#29 id=29 data-nosnippet>29</a>//! 机器字大小的整数，以及小型的、位数固定的浮点数（先是 `f32`/`f64`，然后
+<a href=#30 id=30 data-nosnippet>30</a>//! 是一种尾数为 64 位的类型）。扩展精度算法
+<a href=#31 id=31 data-nosnippet>31</a>//! 用的是 Eisel-Lemire 算法，该算法使用 128 位（或 192 位）的
+<a href=#32 id=32 data-nosnippet>32</a>//! 表示，能又准又快地算出绝大多数
+<a href=#33 id=33 data-nosnippet>33</a>//! 浮点数。如果这些办法全都失败了，我们就只好硬着头皮，改用
+<a href=#34 id=34 data-nosnippet>34</a>//! 大十进制数表示：把数字移进合适的范围，算出
+<a href=#35 id=35 data-nosnippet>35</a>//! 高位的有效位，然后精确地舍入到最接近的表示。
+<a href=#36 id=36 data-nosnippet>36</a>//!
+<a href=#37 id=37 data-nosnippet>37</a>//! 另一个需要注意的地方是 ``RawFloat`` trait，几乎所有函数都通过它
+<a href=#38 id=38 data-nosnippet>38</a>//! 来做泛型参数化。有人可能觉得，只要先解析成 `f64`，再把结果转换成
+<a href=#39 id=39 data-nosnippet>39</a>//! `f32` 就够了。可惜现实并不是这样，而且这和是否使用
+<a href=#40 id=40 data-nosnippet>40</a>//! 二进制或者“一半取偶”舍入没有关系。
+<a href=#41 id=41 data-nosnippet>41</a>//!
+<a href=#42 id=42 data-nosnippet>42</a>//! 举个例子：设有 `d2` 和 `d4` 两种类型，分别表示保留两位小数
+<a href=#43 id=43 data-nosnippet>43</a>//! 和四位小数的十进制类型，输入取 "0.01499"。我们用 half-up 舍入（也就是通常说的四舍五入）。
+<a href=#44 id=44 data-nosnippet>44</a>//! 直接舍入到两位小数得到 `0.01`，但如果先舍入到四位小数，
+<a href=#45 id=45 data-nosnippet>45</a>//! 我们得到 `0.0150`，它再向上舍入就成了 `0.02`。同样的道理也适用于其他
+<a href=#46 id=46 data-nosnippet>46</a>//! 运算：如果你想要 0.5 ULP（最末一位的半个单位）的精度，就必须让*所有计算*都用完整精度进行，
+<a href=#47 id=47 data-nosnippet>47</a>//! 并且*恰好只舍入一次，而且在最后*，做法是把所有被截断的位一次性考虑进来。
+<a href=#48 id=48 data-nosnippet>48</a>//!
+<a href=#49 id=49 data-nosnippet>49</a>//! 这个模块和它的子模块主要实现的是下面这篇文章里描述的算法：
+<a href=#50 id=50 data-nosnippet>50</a>//! 《Number Parsing at a Gigabyte per Second》（《每秒解析 1 GB 的数字》），在网上可以读到：
+<a href=#51 id=51 data-nosnippet>51</a>//! &lt;https://arxiv.org/abs/2101.11408&gt;。
+<a href=#52 id=52 data-nosnippet>52</a>//!
+<a href=#53 id=53 data-nosnippet>53</a>//! # &lt;a id="other"&gt;&lt;/a&gt;其他
+<a href=#54 id=54 data-nosnippet>54</a>//!
+<a href=#55 id=55 data-nosnippet>55</a>//! 这个转换*永远*不应该 panic（程序出错并中断运行）。代码里有断言和显式写出的 panic，
+<a href=#56 id=56 data-nosnippet>56</a>//! 但它们永远不应该被触发，只是用作内部的合理性检查。任何 panic 都
+<a href=#57 id=57 data-nosnippet>57</a>//! 应当被当成 bug（程序缺陷）。
+<a href=#58 id=58 data-nosnippet>58</a>//!
+<a href=#59 id=59 data-nosnippet>59</a>//! 这里有单元测试，但它们在保证正确性方面少得可怜，只覆盖了
+<a href=#60 id=60 data-nosnippet>60</a>//! 一小部分可能出现的错误。范围广得多的测试放在目录
+<a href=#61 id=61 data-nosnippet>61</a>//! `src/tools/test-float-parse` 里，是一个 Rust 程序。
+<a href=#62 id=62 data-nosnippet>62</a>//!
+<a href=#63 id=63 data-nosnippet>63</a>//! 关于整数溢出的说明：这个文件的很多地方都要拿十进制
+<a href=#64 id=64 data-nosnippet>64</a>//! 指数 `e` 来做算术运算。主要是把小数点挪来挪去：挪到第一个十进制数字之前、
+<a href=#65 id=65 data-nosnippet>65</a>//! 最后一个十进制数字之后，等等。这样做的时候一不小心就可能溢出。我们依靠
+<a href=#66 id=66 data-nosnippet>66</a>//! 解析子模块只交出足够小的指数，这里说的“足够”是指
+<a href=#67 id=67 data-nosnippet>67</a>//! “指数加上或减去十进制数字的位数之后，仍然能装进一个 64 位整数”。
+<a href=#68 id=68 data-nosnippet>68</a>//! 更大的指数也会被接受，但我们不对它们做算术运算，而是立刻把它们
+<a href=#69 id=69 data-nosnippet>69</a>//! 变成 {正,负} 的 {零,无穷大} 之一。
+<a href=#70 id=70 data-nosnippet>70</a>//!
+<a href=#71 id=71 data-nosnippet>71</a>//! # &lt;a id="notation"&gt;&lt;/a&gt;记号
+<a href=#72 id=72 data-nosnippet>72</a>//!
+<a href=#73 id=73 data-nosnippet>73</a>//! 这个模块使用的记号和 Lemire 的论文一样：
+<a href=#74 id=74 data-nosnippet>74</a>//!
+<a href=#75 id=75 data-nosnippet>75</a>//! - `m`：二进制尾数；总是非负的
+<a href=#76 id=76 data-nosnippet>76</a>//! - `p`：二进制指数；有符号整数
+<a href=#77 id=77 data-nosnippet>77</a>//! - `w`：十进制尾数；总是非负的
+<a href=#78 id=78 data-nosnippet>78</a>//! - `q`：十进制指数；有符号整数
+<a href=#79 id=79 data-nosnippet>79</a>//!
+<a href=#80 id=80 data-nosnippet>80</a>//! 这样，二进制浮点数就用 `m * 2^p` 表示，而 `w * 10^q` 就是它
+<a href=#81 id=81 data-nosnippet>81</a>//! 对应的十进制等价形式。
+<a href=#82 id=82 data-nosnippet>82</a>
+<a href=#83 id=83 data-nosnippet>83</a></span><span class="attr">#![doc(hidden)]
+<a href=#84 id=84 data-nosnippet>84</a>#![unstable(
+<a href=#85 id=85 data-nosnippet>85</a>    feature = <span class="string">"dec2flt"</span>,
+<a href=#86 id=86 data-nosnippet>86</a>    reason = <span class="string">"internal routines only exposed for testing"</span>,
+<a href=#87 id=87 data-nosnippet>87</a>    issue = <span class="string">"none"
+<a href=#88 id=88 data-nosnippet>88</a></span>)]
+<a href=#89 id=89 data-nosnippet>89</a>
+<a href=#90 id=90 data-nosnippet>90</a></span><span class="kw">use </span>common::BiasedFp;
+<a href=#91 id=91 data-nosnippet>91</a><span class="kw">use </span>lemire::compute_float;
+<a href=#92 id=92 data-nosnippet>92</a><span class="kw">use </span>parse::{parse_inf_nan, parse_number};
+<a href=#93 id=93 data-nosnippet>93</a><span class="kw">use </span>slow::parse_long_mantissa;
+<a href=#94 id=94 data-nosnippet>94</a>
+<a href=#95 id=95 data-nosnippet>95</a><span class="kw">use </span><span class="kw">crate</span>::f64;
+<a href=#96 id=96 data-nosnippet>96</a><span class="kw">use </span><span class="kw">crate</span>::num::imp::FloatExt;
+<a href=#97 id=97 data-nosnippet>97</a><span class="kw">use </span><span class="kw">crate</span>::num::{FloatErrorKind, ParseFloatError};
+<a href=#98 id=98 data-nosnippet>98</a>
+<a href=#99 id=99 data-nosnippet>99</a><span class="kw">mod </span>common;
+<a href=#100 id=100 data-nosnippet>100</a><span class="kw">pub mod </span>decimal;
+<a href=#101 id=101 data-nosnippet>101</a><span class="kw">pub mod </span>decimal_seq;
+<a href=#102 id=102 data-nosnippet>102</a><span class="kw">mod </span>fpu;
+<a href=#103 id=103 data-nosnippet>103</a><span class="kw">pub mod </span>lemire;
+<a href=#104 id=104 data-nosnippet>104</a><span class="kw">pub mod </span>parse;
+<a href=#105 id=105 data-nosnippet>105</a><span class="kw">mod </span>slow;
+<a href=#106 id=106 data-nosnippet>106</a><span class="kw">mod </span>table;
+<a href=#107 id=107 data-nosnippet>107</a>
+<a href=#108 id=108 data-nosnippet>108</a><span class="doccomment">/// 对 `Float` 的扩展，是用 Lemire 方法做解析时所必需的。
+<a href=#109 id=109 data-nosnippet>109</a>///
+<a href=#110 id=110 data-nosnippet>110</a>/// 为什么需要它，请看父模块的文档注释。
+<a href=#111 id=111 data-nosnippet>111</a>///
+<a href=#112 id=112 data-nosnippet>112</a>/// 不打算在 `dec2flt` 模块之外使用。
+<a href=#113 id=113 data-nosnippet>113</a></span><span class="attr">#[doc(hidden)]
+<a href=#114 id=114 data-nosnippet>114</a></span><span class="kw">pub trait </span>Lemire: FloatExt {
+<a href=#115 id=115 data-nosnippet>115</a>    <span class="doccomment">/// 快速路径（fast path，指能一步直接算出结果的简便办法）情况下的最大指数，即 `⌊(SIG_BITS+1)/log2(5)⌋`
+<a href=#116 id=116 data-nosnippet>116</a>    </span><span class="comment">// assuming FLT_EVAL_METHOD = 0
+<a href=#117 id=117 data-nosnippet>117</a>    </span><span class="kw">const </span>MAX_EXPONENT_FAST_PATH: i64 = {
+<a href=#118 id=118 data-nosnippet>118</a>        <span class="kw">let </span>log2_5 = f64::consts::LOG2_10 - <span class="number">1.0</span>;
+<a href=#119 id=119 data-nosnippet>119</a>        (<span class="self">Self</span>::SIG_TOTAL_BITS <span class="kw">as </span>f64 / log2_5) <span class="kw">as </span>i64
+<a href=#120 id=120 data-nosnippet>120</a>    };
+<a href=#121 id=121 data-nosnippet>121</a>
+<a href=#122 id=122 data-nosnippet>122</a>    <span class="doccomment">/// 快速路径情况下的最小指数，即 `-⌊(SIG_BITS+1)/log2(5)⌋`
+<a href=#123 id=123 data-nosnippet>123</a>    </span><span class="kw">const </span>MIN_EXPONENT_FAST_PATH: i64 = -<span class="self">Self</span>::MAX_EXPONENT_FAST_PATH;
+<a href=#124 id=124 data-nosnippet>124</a>
+<a href=#125 id=125 data-nosnippet>125</a>    <span class="doccomment">/// 伪装的快速路径（disguised fast path）情况下所能表示的最大指数。
+<a href=#126 id=126 data-nosnippet>126</a>    /// 它是 `MAX_EXPONENT_FAST_PATH + ⌊(SIG_BITS+1)/log2(10)⌋`
+<a href=#127 id=127 data-nosnippet>127</a>    </span><span class="kw">const </span>MAX_EXPONENT_DISGUISED_FAST_PATH: i64 =
+<a href=#128 id=128 data-nosnippet>128</a>        <span class="self">Self</span>::MAX_EXPONENT_FAST_PATH + (<span class="self">Self</span>::SIG_TOTAL_BITS <span class="kw">as </span>f64 / f64::consts::LOG2_10) <span class="kw">as </span>i64;
+<a href=#129 id=129 data-nosnippet>129</a>
+<a href=#130 id=130 data-nosnippet>130</a>    <span class="doccomment">/// 快速路径所允许的最大尾数（对 f64 来说是 `1 &lt;&lt; 53`）。
+<a href=#131 id=131 data-nosnippet>131</a>    </span><span class="kw">const </span>MAX_MANTISSA_FAST_PATH: u64 = <span class="number">1 </span>&lt;&lt; <span class="self">Self</span>::SIG_TOTAL_BITS;
+<a href=#132 id=132 data-nosnippet>132</a>
+<a href=#133 id=133 data-nosnippet>133</a>    <span class="doccomment">/// 取一个小的 10 的幂，供快速路径做乘法时使用。
+<a href=#134 id=134 data-nosnippet>134</a>    </span><span class="kw">fn </span>pow10_fast_path(exponent: usize) -&gt; <span class="self">Self</span>;
+<a href=#135 id=135 data-nosnippet>135</a>
+<a href=#136 id=136 data-nosnippet>136</a>    <span class="doccomment">/// 通过 as 强制转换把整数变成浮点数。
+<a href=#137 id=137 data-nosnippet>137</a>    /// 它只在快速路径算法里被调用，因此
+<a href=#138 id=138 data-nosnippet>138</a>    /// 不会丢失精度，因为这个值总能
+<a href=#139 id=139 data-nosnippet>139</a>    /// 被精确表示，而这只有在值 &lt;= Self::MAX_MANTISSA_FAST_PATH 时才成立。（译注：原文这里句子不完整，这里的意思是按上下文补全的）
+<a href=#140 id=140 data-nosnippet>140</a>    </span><span class="kw">fn </span>from_u64(v: u64) -&gt; <span class="self">Self</span>;
+<a href=#141 id=141 data-nosnippet>141</a>}
+<a href=#142 id=142 data-nosnippet>142</a>
+<a href=#143 id=143 data-nosnippet>143</a><span class="attr">#[cfg(target_has_reliable_f16)]
+<a href=#144 id=144 data-nosnippet>144</a></span><span class="kw">impl </span>Lemire <span class="kw">for </span>f16 {
+<a href=#145 id=145 data-nosnippet>145</a>    <span class="kw">fn </span>pow10_fast_path(exponent: usize) -&gt; <span class="self">Self </span>{
+<a href=#146 id=146 data-nosnippet>146</a>        <span class="attr">#[allow(clippy::use_self)]
+<a href=#147 id=147 data-nosnippet>147</a>        </span><span class="kw">const </span>TABLE: [f16; <span class="number">8</span>] = [<span class="number">1e0</span>, <span class="number">1e1</span>, <span class="number">1e2</span>, <span class="number">1e3</span>, <span class="number">1e4</span>, <span class="number">0.0</span>, <span class="number">0.0</span>, <span class="number">0.</span>];
+<a href=#148 id=148 data-nosnippet>148</a>        TABLE[exponent &amp; <span class="number">7</span>]
+<a href=#149 id=149 data-nosnippet>149</a>    }
+<a href=#150 id=150 data-nosnippet>150</a>
+<a href=#151 id=151 data-nosnippet>151</a>    <span class="attr">#[inline]
+<a href=#152 id=152 data-nosnippet>152</a>    </span><span class="kw">fn </span>from_u64(v: u64) -&gt; <span class="self">Self </span>{
+<a href=#153 id=153 data-nosnippet>153</a>        <span class="macro">debug_assert!</span>(v &lt;= <span class="self">Self</span>::MAX_MANTISSA_FAST_PATH);
+<a href=#154 id=154 data-nosnippet>154</a>        v <span class="kw">as _
+<a href=#155 id=155 data-nosnippet>155</a>    </span>}
+<a href=#156 id=156 data-nosnippet>156</a>}
+<a href=#157 id=157 data-nosnippet>157</a>
+<a href=#158 id=158 data-nosnippet>158</a><span class="kw">impl </span>Lemire <span class="kw">for </span>f32 {
+<a href=#159 id=159 data-nosnippet>159</a>    <span class="kw">fn </span>pow10_fast_path(exponent: usize) -&gt; <span class="self">Self </span>{
+<a href=#160 id=160 data-nosnippet>160</a>        <span class="attr">#[allow(clippy::use_self)]
+<a href=#161 id=161 data-nosnippet>161</a>        </span><span class="kw">const </span>TABLE: [f32; <span class="number">16</span>] =
+<a href=#162 id=162 data-nosnippet>162</a>            [<span class="number">1e0</span>, <span class="number">1e1</span>, <span class="number">1e2</span>, <span class="number">1e3</span>, <span class="number">1e4</span>, <span class="number">1e5</span>, <span class="number">1e6</span>, <span class="number">1e7</span>, <span class="number">1e8</span>, <span class="number">1e9</span>, <span class="number">1e10</span>, <span class="number">0.</span>, <span class="number">0.</span>, <span class="number">0.</span>, <span class="number">0.</span>, <span class="number">0.</span>];
+<a href=#163 id=163 data-nosnippet>163</a>        TABLE[exponent &amp; <span class="number">15</span>]
+<a href=#164 id=164 data-nosnippet>164</a>    }
+<a href=#165 id=165 data-nosnippet>165</a>
+<a href=#166 id=166 data-nosnippet>166</a>    <span class="attr">#[inline]
+<a href=#167 id=167 data-nosnippet>167</a>    </span><span class="kw">fn </span>from_u64(v: u64) -&gt; <span class="self">Self </span>{
+<a href=#168 id=168 data-nosnippet>168</a>        <span class="macro">debug_assert!</span>(v &lt;= <span class="self">Self</span>::MAX_MANTISSA_FAST_PATH);
+<a href=#169 id=169 data-nosnippet>169</a>        v <span class="kw">as _
+<a href=#170 id=170 data-nosnippet>170</a>    </span>}
+<a href=#171 id=171 data-nosnippet>171</a>}
+<a href=#172 id=172 data-nosnippet>172</a>
+<a href=#173 id=173 data-nosnippet>173</a><span class="kw">impl </span>Lemire <span class="kw">for </span>f64 {
+<a href=#174 id=174 data-nosnippet>174</a>    <span class="kw">fn </span>pow10_fast_path(exponent: usize) -&gt; <span class="self">Self </span>{
+<a href=#175 id=175 data-nosnippet>175</a>        <span class="kw">const </span>TABLE: [f64; <span class="number">32</span>] = [
+<a href=#176 id=176 data-nosnippet>176</a>            <span class="number">1e0</span>, <span class="number">1e1</span>, <span class="number">1e2</span>, <span class="number">1e3</span>, <span class="number">1e4</span>, <span class="number">1e5</span>, <span class="number">1e6</span>, <span class="number">1e7</span>, <span class="number">1e8</span>, <span class="number">1e9</span>, <span class="number">1e10</span>, <span class="number">1e11</span>, <span class="number">1e12</span>, <span class="number">1e13</span>, <span class="number">1e14</span>, <span class="number">1e15</span>,
+<a href=#177 id=177 data-nosnippet>177</a>            <span class="number">1e16</span>, <span class="number">1e17</span>, <span class="number">1e18</span>, <span class="number">1e19</span>, <span class="number">1e20</span>, <span class="number">1e21</span>, <span class="number">1e22</span>, <span class="number">0.</span>, <span class="number">0.</span>, <span class="number">0.</span>, <span class="number">0.</span>, <span class="number">0.</span>, <span class="number">0.</span>, <span class="number">0.</span>, <span class="number">0.</span>, <span class="number">0.</span>,
+<a href=#178 id=178 data-nosnippet>178</a>        ];
+<a href=#179 id=179 data-nosnippet>179</a>        TABLE[exponent &amp; <span class="number">31</span>]
+<a href=#180 id=180 data-nosnippet>180</a>    }
+<a href=#181 id=181 data-nosnippet>181</a>
+<a href=#182 id=182 data-nosnippet>182</a>    <span class="attr">#[inline]
+<a href=#183 id=183 data-nosnippet>183</a>    </span><span class="kw">fn </span>from_u64(v: u64) -&gt; <span class="self">Self </span>{
+<a href=#184 id=184 data-nosnippet>184</a>        <span class="macro">debug_assert!</span>(v &lt;= <span class="self">Self</span>::MAX_MANTISSA_FAST_PATH);
+<a href=#185 id=185 data-nosnippet>185</a>        v <span class="kw">as _
+<a href=#186 id=186 data-nosnippet>186</a>    </span>}
+<a href=#187 id=187 data-nosnippet>187</a>}
+<a href=#188 id=188 data-nosnippet>188</a>
+<a href=#189 id=189 data-nosnippet>189</a><span class="attr">#[inline]
+<a href=#190 id=190 data-nosnippet>190</a></span><span class="kw">pub</span>(<span class="kw">super</span>) <span class="kw">fn </span>pfe_empty() -&gt; ParseFloatError {
+<a href=#191 id=191 data-nosnippet>191</a>    ParseFloatError { kind: FloatErrorKind::Empty }
+<a href=#192 id=192 data-nosnippet>192</a>}
+<a href=#193 id=193 data-nosnippet>193</a>
+<a href=#194 id=194 data-nosnippet>194</a><span class="comment">// Only used in unit tests, keep public.
+<a href=#195 id=195 data-nosnippet>195</a></span><span class="attr">#[inline]
+<a href=#196 id=196 data-nosnippet>196</a></span><span class="kw">pub fn </span>pfe_invalid() -&gt; ParseFloatError {
+<a href=#197 id=197 data-nosnippet>197</a>    ParseFloatError { kind: FloatErrorKind::Invalid }
+<a href=#198 id=198 data-nosnippet>198</a>}
+<a href=#199 id=199 data-nosnippet>199</a>
+<a href=#200 id=200 data-nosnippet>200</a><span class="doccomment">/// 把 `BiasedFp` 转换成最接近的机器浮点类型。
+<a href=#201 id=201 data-nosnippet>201</a></span><span class="kw">fn </span>biased_fp_to_float&lt;F: FloatExt&gt;(x: BiasedFp) -&gt; F {
+<a href=#202 id=202 data-nosnippet>202</a>    <span class="kw">let </span><span class="kw-2">mut </span>word = x.m;
+<a href=#203 id=203 data-nosnippet>203</a>    word |= (x.p_biased <span class="kw">as </span>u64) &lt;&lt; F::SIG_BITS;
+<a href=#204 id=204 data-nosnippet>204</a>    F::from_u64_bits(word)
+<a href=#205 id=205 data-nosnippet>205</a>}
+<a href=#206 id=206 data-nosnippet>206</a>
+<a href=#207 id=207 data-nosnippet>207</a><span class="doccomment">/// 把十进制字符串转换成浮点数。
+<a href=#208 id=208 data-nosnippet>208</a></span><span class="attr">#[inline(always)] </span><span class="comment">// Will be inlined into a function with `#[inline(never)]`, see above
+<a href=#209 id=209 data-nosnippet>209</a></span><span class="kw">pub fn </span>dec2flt&lt;F: Lemire&gt;(s: <span class="kw-2">&amp;</span>str) -&gt; <span class="prelude-ty">Result</span>&lt;F, ParseFloatError&gt; {
+<a href=#210 id=210 data-nosnippet>210</a>    <span class="kw">let </span><span class="kw-2">mut </span>s = s.as_bytes();
+<a href=#211 id=211 data-nosnippet>211</a>    <span class="kw">let </span><span class="prelude-val">Some</span>(<span class="kw-2">&amp;</span>c) = s.first() <span class="kw">else </span>{ <span class="kw">return </span><span class="prelude-val">Err</span>(pfe_empty()) };
+<a href=#212 id=212 data-nosnippet>212</a>    <span class="kw">let </span>negative = c == <span class="string">b'-'</span>;
+<a href=#213 id=213 data-nosnippet>213</a>    <span class="kw">if </span>c == <span class="string">b'-' </span>|| c == <span class="string">b'+' </span>{
+<a href=#214 id=214 data-nosnippet>214</a>        s = <span class="kw-2">&amp;</span>s[<span class="number">1</span>..];
+<a href=#215 id=215 data-nosnippet>215</a>    }
+<a href=#216 id=216 data-nosnippet>216</a>    <span class="kw">if </span>s.is_empty() {
+<a href=#217 id=217 data-nosnippet>217</a>        <span class="kw">return </span><span class="prelude-val">Err</span>(pfe_invalid());
+<a href=#218 id=218 data-nosnippet>218</a>    }
+<a href=#219 id=219 data-nosnippet>219</a>
+<a href=#220 id=220 data-nosnippet>220</a>    <span class="kw">let </span><span class="kw-2">mut </span>num = <span class="kw">match </span>parse_number(s) {
+<a href=#221 id=221 data-nosnippet>221</a>        <span class="prelude-val">Some</span>(r) =&gt; r,
+<a href=#222 id=222 data-nosnippet>222</a>        <span class="prelude-val">None </span><span class="kw">if let </span><span class="prelude-val">Some</span>(value) = parse_inf_nan(s, negative) =&gt; <span class="kw">return </span><span class="prelude-val">Ok</span>(value),
+<a href=#223 id=223 data-nosnippet>223</a>        <span class="prelude-val">None </span>=&gt; <span class="kw">return </span><span class="prelude-val">Err</span>(pfe_invalid()),
+<a href=#224 id=224 data-nosnippet>224</a>    };
+<a href=#225 id=225 data-nosnippet>225</a>    num.negative = negative;
+<a href=#226 id=226 data-nosnippet>226</a>    <span class="kw">if </span>!<span class="macro">cfg!</span>(feature = <span class="string">"optimize_for_size"</span>) {
+<a href=#227 id=227 data-nosnippet>227</a>        <span class="kw">if let </span><span class="prelude-val">Some</span>(value) = num.try_fast_path::&lt;F&gt;() {
+<a href=#228 id=228 data-nosnippet>228</a>            <span class="kw">return </span><span class="prelude-val">Ok</span>(value);
+<a href=#229 id=229 data-nosnippet>229</a>        }
+<a href=#230 id=230 data-nosnippet>230</a>    }
+<a href=#231 id=231 data-nosnippet>231</a>
+<a href=#232 id=232 data-nosnippet>232</a>    <span class="comment">// If significant digits were truncated, then we can have rounding error
+<a href=#233 id=233 data-nosnippet>233</a>    // only if `mantissa + 1` produces a different result. We also avoid
+<a href=#234 id=234 data-nosnippet>234</a>    // redundantly using the Eisel-Lemire algorithm if it was unable to
+<a href=#235 id=235 data-nosnippet>235</a>    // correctly round on the first pass.
+<a href=#236 id=236 data-nosnippet>236</a>    </span><span class="kw">let </span><span class="kw-2">mut </span>fp = compute_float::&lt;F&gt;(num.exponent, num.mantissa);
+<a href=#237 id=237 data-nosnippet>237</a>    <span class="kw">if </span>num.many_digits
+<a href=#238 id=238 data-nosnippet>238</a>        &amp;&amp; fp.p_biased &gt;= <span class="number">0
+<a href=#239 id=239 data-nosnippet>239</a>        </span>&amp;&amp; fp != compute_float::&lt;F&gt;(num.exponent, num.mantissa + <span class="number">1</span>)
+<a href=#240 id=240 data-nosnippet>240</a>    {
+<a href=#241 id=241 data-nosnippet>241</a>        fp.p_biased = -<span class="number">1</span>;
+<a href=#242 id=242 data-nosnippet>242</a>    }
+<a href=#243 id=243 data-nosnippet>243</a>    <span class="comment">// Unable to correctly round the float using the Eisel-Lemire algorithm.
+<a href=#244 id=244 data-nosnippet>244</a>    // Fallback to a slower, but always correct algorithm.
+<a href=#245 id=245 data-nosnippet>245</a>    </span><span class="kw">if </span>fp.p_biased &lt; <span class="number">0 </span>{
+<a href=#246 id=246 data-nosnippet>246</a>        fp = parse_long_mantissa::&lt;F&gt;(s);
+<a href=#247 id=247 data-nosnippet>247</a>    }
+<a href=#248 id=248 data-nosnippet>248</a>
+<a href=#249 id=249 data-nosnippet>249</a>    <span class="kw">let </span><span class="kw-2">mut </span>float = biased_fp_to_float::&lt;F&gt;(fp);
+<a href=#250 id=250 data-nosnippet>250</a>    <span class="kw">if </span>num.negative {
+<a href=#251 id=251 data-nosnippet>251</a>        float = -float;
+<a href=#252 id=252 data-nosnippet>252</a>    }
+<a href=#253 id=253 data-nosnippet>253</a>    <span class="prelude-val">Ok</span>(float)
+<a href=#254 id=254 data-nosnippet>254</a>}
+</code></pre></div></section></main></body></html>

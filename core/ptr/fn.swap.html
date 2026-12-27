@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="交换两个相同类型的可变位置上的值，不 把任何一个置为未初始化。"><title>swap in core::ptr - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="core" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc fn"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">swap</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../core/index.html"><img class="rust-logo" src="../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../core/index.html">core</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">swap</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#安全要求" title="安全要求">安全要求</a></li><li><a href="#示例" title="示例">示例</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="index.html">In core::<wbr>ptr</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">core</a>::<wbr><a href="index.html">ptr</a></div><h1>Function <span class="fn">swap</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><span class="since" title="Stable since Rust version 1.6.0, const since 1.85.0">1.6.0 (const: 1.85.0)</span> · <a class="src" href="../../src/core/ptr/mod.rs.html#1344-1359">Source</a> </span></div><pre class="rust item-decl"><code>pub const unsafe fn swap&lt;T&gt;(x: <a class="primitive" href="../primitive.pointer.html">*mut T</a>, y: <a class="primitive" href="../primitive.pointer.html">*mut T</a>)</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>交换两个相同类型的可变位置上的值，不
+把任何一个置为未初始化。</p>
+<p>除了下面这些例外，这个函数在语义上
+等价于 <a href="../mem/fn.swap.html" title="fn core::mem::swap"><code>mem::swap</code></a>：</p>
+<ul>
+<li>
+<p>它操作的是裸指针而不是引用。如果有
+引用可用，应该优先用 <a href="../mem/fn.swap.html" title="fn core::mem::swap"><code>mem::swap</code></a>。</p>
+</li>
+<li>
+<p>被指向的两个值可以重叠。如果这些值确实重叠，那么会
+使用 <code>x</code> 那边重叠的内存区域。下面的第二个例子
+演示了这一点。</p>
+</li>
+<li>
+<p>这个操作是“无类型的”，意思是数据可以是未初始化的，或者以其他方式违反
+<code>T</code> 的要求。初始化状态会被精确保留。</p>
+</li>
+</ul>
+<h2 id="安全要求"><a class="doc-anchor" href="#%E5%AE%89%E5%85%A8%E8%A6%81%E6%B1%82">§</a><a id="safety"></a>安全要求</h2>
+<p>如果违反了下面任何一个条件，行为就是未定义的：</p>
+<ul>
+<li>
+<p><code>x</code> 和 <code>y</code> 都必须对读取和写入<a href="index.html#safety" title="mod core::ptr">有效</a>。即使通过
+另一个指针进行了写入，它们也必须保持有效。（这意味着如果内存范围重叠，
+这两个指针之间不能存在别名限制。）</p>
+</li>
+<li>
+<p><code>x</code> 和 <code>y</code> 都必须正确对齐。</p>
+</li>
+</ul>
+<p>注意，即使 <code>T</code> 的大小是 <code>0</code>，这些指针也必须正确对齐。</p>
+<h2 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="examples"></a>示例</h2>
+<p>交换两个不重叠的区域：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::ptr;
+
+<span class="kw">let </span><span class="kw-2">mut </span>array = [<span class="number">0</span>, <span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>];
+
+<span class="kw">let </span>(x, y) = array.split_at_mut(<span class="number">2</span>);
+<span class="kw">let </span>x = x.as_mut_ptr().cast::&lt;[u32; <span class="number">2</span>]&gt;(); <span class="comment">// this is `array[0..2]`
+</span><span class="kw">let </span>y = y.as_mut_ptr().cast::&lt;[u32; <span class="number">2</span>]&gt;(); <span class="comment">// this is `array[2..4]`
+
+</span><span class="kw">unsafe </span>{
+    ptr::swap(x, y);
+    <span class="macro">assert_eq!</span>([<span class="number">2</span>, <span class="number">3</span>, <span class="number">0</span>, <span class="number">1</span>], array);
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::ptr;%0A++++%0A++++let+mut+array+=+%5B0,+1,+2,+3%5D;%0A++++%0A++++let+(x,+y)+=+array.split_at_mut(2);%0A++++let+x+=+x.as_mut_ptr().cast::%3C%5Bu32;+2%5D%3E();+//+this+is+%60array%5B0..2%5D%60%0A++++let+y+=+y.as_mut_ptr().cast::%3C%5Bu32;+2%5D%3E();+//+this+is+%60array%5B2..4%5D%60%0A++++%0A++++unsafe+%7B%0A++++++++ptr::swap(x,+y);%0A++++++++assert_eq!(%5B2,+3,+0,+1%5D,+array);%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<p>交换两个重叠的区域：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::ptr;
+
+<span class="kw">let </span><span class="kw-2">mut </span>array: [i32; <span class="number">4</span>] = [<span class="number">0</span>, <span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>];
+
+<span class="kw">let </span>array_ptr: <span class="kw-2">*mut </span>i32 = array.as_mut_ptr();
+
+<span class="kw">let </span>x = array_ptr <span class="kw">as </span><span class="kw-2">*mut </span>[i32; <span class="number">3</span>]; <span class="comment">// this is `array[0..3]`
+</span><span class="kw">let </span>y = <span class="kw">unsafe </span>{ array_ptr.add(<span class="number">1</span>) } <span class="kw">as </span><span class="kw-2">*mut </span>[i32; <span class="number">3</span>]; <span class="comment">// this is `array[1..4]`
+
+</span><span class="kw">unsafe </span>{
+    ptr::swap(x, y);
+    <span class="comment">// The indices `1..3` of the slice overlap between `x` and `y`.
+    // Reasonable results would be for to them be `[2, 3]`, so that indices `0..3` are
+    // `[1, 2, 3]` (matching `y` before the `swap`); or for them to be `[0, 1]`
+    // so that indices `1..4` are `[0, 1, 2]` (matching `x` before the `swap`).
+    // This implementation is defined to make the latter choice.
+    </span><span class="macro">assert_eq!</span>([<span class="number">1</span>, <span class="number">0</span>, <span class="number">1</span>, <span class="number">2</span>], array);
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::ptr;%0A++++%0A++++let+mut+array:+%5Bi32;+4%5D+=+%5B0,+1,+2,+3%5D;%0A++++%0A++++let+array_ptr:+*mut+i32+=+array.as_mut_ptr();%0A++++%0A++++let+x+=+array_ptr+as+*mut+%5Bi32;+3%5D;+//+this+is+%60array%5B0..3%5D%60%0A++++let+y+=+unsafe+%7B+array_ptr.add(1)+%7D+as+*mut+%5Bi32;+3%5D;+//+this+is+%60array%5B1..4%5D%60%0A++++%0A++++unsafe+%7B%0A++++++++ptr::swap(x,+y);%0A++++++++//+The+indices+%601..3%60+of+the+slice+overlap+between+%60x%60+and+%60y%60.%0A++++++++//+Reasonable+results+would+be+for+to+them+be+%60%5B2,+3%5D%60,+so+that+indices+%600..3%60+are%0A++++++++//+%60%5B1,+2,+3%5D%60+(matching+%60y%60+before+the+%60swap%60);+or+for+them+to+be+%60%5B0,+1%5D%60%0A++++++++//+so+that+indices+%601..4%60+are+%60%5B0,+1,+2%5D%60+(matching+%60x%60+before+the+%60swap%60).%0A++++++++//+This+implementation+is+defined+to+make+the+latter+choice.%0A++++++++assert_eq!(%5B1,+0,+1,+2%5D,+array);%0A++++%7D%0A%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>

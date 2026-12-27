@@ -1,0 +1,185 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `core\src\ub_checks.rs`."><title>ub_checks.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="core" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="../../static.files/src-script-813739b1.js"></script><script defer src="../../src-files.js"></script><script defer src="../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc src"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">core/</div>ub_checks.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-3"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="doccomment">//! 提供 [`assert_unsafe_precondition`] 宏，以及一些
+<a href=#2 id=2 data-nosnippet>2</a>//! 覆盖常见前置条件的工具函数。
+<a href=#3 id=3 data-nosnippet>3</a>
+<a href=#4 id=4 data-nosnippet>4</a></span><span class="kw">use </span><span class="kw">crate</span>::intrinsics::{<span class="self">self</span>, const_eval_select};
+<a href=#5 id=5 data-nosnippet>5</a>
+<a href=#6 id=6 data-nosnippet>6</a><span class="doccomment">/// 检查是否遵守了某个不安全函数的前置条件。
+<a href=#7 id=7 data-nosnippet>7</a>///
+<a href=#8 id=8 data-nosnippet>8</a>/// 如果在调用者被单态化（monomorphize，把泛型变成具体类型）时启用了调试断言，
+<a href=#9 id=9 data-nosnippet>9</a>/// 这个检查就会在运行时启用。在常量求值/Miri 中，用这个
+<a href=#10 id=10 data-nosnippet>10</a>/// 宏实现的语言 UB 检查总是会被忽略。
+<a href=#11 id=11 data-nosnippet>11</a>///
+<a href=#12 id=12 data-nosnippet>12</a>/// 这个宏应该
+<a href=#13 id=13 data-nosnippet>13</a>/// 按这样的形式调用：`assert_unsafe_precondition!(check_{library,language}_ub, "message", (ident: type = expr, ident: type = expr) =&gt; check_expr)`
+<a href=#14 id=14 data-nosnippet>14</a>/// 其中每个 `expr` 都会被求值，并作为函数参数 `ident: type` 传入。然后所有
+<a href=#15 id=15 data-nosnippet>15</a>/// 这些参数都会被传给一个函数，函数体是 `check_expr`。
+<a href=#16 id=16 data-nosnippet>16</a>/// 当这里防范的是违反语言 UB（也就是直接的 UB）时，选择 `check_language_ub`，
+<a href=#17 id=17 data-nosnippet>17</a>/// 这里的“直接”是按照 Rust 抽象机来说的。当这里防范的是违反一个有文档说明的库前置条件时，选择 `check_library_ub`，
+<a href=#18 id=18 data-nosnippet>18</a>/// 前提是它*不会立刻*导致语言 UB。
+<a href=#19 id=19 data-nosnippet>19</a>///
+<a href=#20 id=20 data-nosnippet>20</a>/// 如果用了 `check_library_ub`，但这个检查实际上防范的是语言 UB，这个检查会
+<a href=#21 id=21 data-nosnippet>21</a>/// 让常量求值/Miri 变慢，我们会得到 panic 消息，而不是解释器给出的友好的
+<a href=#22 id=22 data-nosnippet>22</a>/// 诊断信息，但我们检测 UB 的能力不变。
+<a href=#23 id=23 data-nosnippet>23</a>/// 但如果用了 `check_language_ub`，而这个检查实际上是为了库 UB，这个检查
+<a href=#24 id=24 data-nosnippet>24</a>/// 在常量求值/Miri 中会被省略，于是 UB 可能发生了却没被发现。即使我们最终执行了
+<a href=#25 id=25 data-nosnippet>25</a>/// 依赖于这个库 UB 的语言 UB，Miri 报告的回溯也可能离
+<a href=#26 id=26 data-nosnippet>26</a>/// 最初的原因很远。
+<a href=#27 id=27 data-nosnippet>27</a>///
+<a href=#28 id=28 data-nosnippet>28</a>/// 这些检查位于一个条件的后面，这个条件是在代码生成时求值的，而不是像
+<a href=#29 id=29 data-nosnippet>29</a>/// [`debug_assert`] 那样在宏展开时求值。这意味着，一个在开启优化、关闭调试
+<a href=#30 id=30 data-nosnippet>30</a>/// 断言的条件下构建的标准库，会在它的单态化版本里把这些检查优化掉，但如果
+<a href=#31 id=31 data-nosnippet>31</a>/// 标准库的某个调用者启用了调试断言，并且单态化了
+<a href=#32 id=32 data-nosnippet>32</a>/// 这个宏的一次展开，那个单态化版本就会包含这个检查。
+<a href=#33 id=33 data-nosnippet>33</a>///
+<a href=#34 id=34 data-nosnippet>34</a>/// 由于这些检查在 MIR 里无法被优化掉，所以在调用和
+<a href=#35 id=35 data-nosnippet>35</a>/// 实现两边都必须小心，以减轻它们带来的编译期开销。对这个宏的调用总是展开成
+<a href=#36 id=36 data-nosnippet>36</a>/// 这样的结构：
+<a href=#37 id=37 data-nosnippet>37</a>/// ```ignore (pseudocode)
+<a href=#38 id=38 data-nosnippet>38</a>/// if ::core::intrinsics::check_language_ub() {
+<a href=#39 id=39 data-nosnippet>39</a>///     precondition_check(args)
+<a href=#40 id=40 data-nosnippet>40</a>/// }
+<a href=#41 id=41 data-nosnippet>41</a>/// ```
+<a href=#42 id=42 data-nosnippet>42</a>/// 其中 `precondition_check` 是单态的，带有 `#[rustc_nounwind]`、`#[inline]` 和
+<a href=#43 id=43 data-nosnippet>43</a>/// `#[rustc_no_mir_inline]` 这些属性。这组属性确保实际的检查逻辑
+<a href=#44 id=44 data-nosnippet>44</a>/// 只会被编译一次，并且生成的 IR 最少，因为这个检查不能在
+<a href=#45 id=45 data-nosnippet>45</a>/// MIR 中被内联，但*可以*被代码生成后端内联并完全优化。
+<a href=#46 id=46 data-nosnippet>46</a>///
+<a href=#47 id=47 data-nosnippet>47</a>/// 调用者应该避免引入任何其他的 `let` 绑定，或者在宏之外写任何代码
+<a href=#48 id=48 data-nosnippet>48</a>/// 来调用它。由于预编译的标准库是带完整调试信息构建的，而这些
+<a href=#49 id=49 data-nosnippet>49</a>/// 变量在 MIR 里无法被优化掉，一个看起来无害的 `let` 产生的
+<a href=#50 id=50 data-nosnippet>50</a>/// 调试信息就可能多到让调试构建的编译时间受到可测量的影响。
+<a href=#51 id=51 data-nosnippet>51</a></span><span class="attr">#[macro_export]
+<a href=#52 id=52 data-nosnippet>52</a>#[unstable(feature = <span class="string">"ub_checks"</span>, issue = <span class="string">"none"</span>)]
+<a href=#53 id=53 data-nosnippet>53</a></span><span class="macro">macro_rules!</span> assert_unsafe_precondition {
+<a href=#54 id=54 data-nosnippet>54</a>    (<span class="macro-nonterminal">$kind</span>:ident, <span class="macro-nonterminal">$message</span>:expr, ($(<span class="macro-nonterminal">$name</span>:ident:<span class="macro-nonterminal">$ty</span>:ty = <span class="macro-nonterminal">$arg</span>:expr),<span class="kw-2">*</span>$(,)<span class="question-mark">?</span>) =&gt; <span class="macro-nonterminal">$e</span>:expr $(,)<span class="question-mark">?</span>) =&gt; {
+<a href=#55 id=55 data-nosnippet>55</a>        {
+<a href=#56 id=56 data-nosnippet>56</a>            <span class="comment">// This check is inlineable, but not by the MIR inliner.
+<a href=#57 id=57 data-nosnippet>57</a>            // The reason for this is that the MIR inliner is in an exceptionally bad position
+<a href=#58 id=58 data-nosnippet>58</a>            // to think about whether or not to inline this. In MIR, this call is gated behind `debug_assertions`,
+<a href=#59 id=59 data-nosnippet>59</a>            // which will codegen to `false` in release builds. Inlining the check would be wasted work in that case and
+<a href=#60 id=60 data-nosnippet>60</a>            // would be bad for compile times.
+<a href=#61 id=61 data-nosnippet>61</a>            //
+<a href=#62 id=62 data-nosnippet>62</a>            // LLVM on the other hand sees the constant branch, so if it's `false`, it can immediately delete it without
+<a href=#63 id=63 data-nosnippet>63</a>            // inlining the check. If it's `true`, it can inline it and get significantly better performance.
+<a href=#64 id=64 data-nosnippet>64</a>            </span><span class="attr">#[rustc_no_mir_inline]
+<a href=#65 id=65 data-nosnippet>65</a>            #[inline]
+<a href=#66 id=66 data-nosnippet>66</a>            #[rustc_nounwind]
+<a href=#67 id=67 data-nosnippet>67</a>            #[track_caller]
+<a href=#68 id=68 data-nosnippet>68</a>            </span><span class="kw">const fn </span>precondition_check($(<span class="macro-nonterminal">$name</span>:<span class="macro-nonterminal">$ty</span>),<span class="kw-2">*</span>) {
+<a href=#69 id=69 data-nosnippet>69</a>                <span class="kw">if </span>!<span class="macro-nonterminal">$e </span>{
+<a href=#70 id=70 data-nosnippet>70</a>                    <span class="kw">let </span>msg = <span class="macro">concat!</span>(<span class="string">"unsafe precondition(s) violated: "</span>, <span class="macro-nonterminal">$message</span>,
+<a href=#71 id=71 data-nosnippet>71</a>                        <span class="string">"\n\nThis indicates a bug in the program. \
+<a href=#72 id=72 data-nosnippet>72</a>                        This Undefined Behavior check is optional, and cannot be relied on for safety."</span>);
+<a href=#73 id=73 data-nosnippet>73</a>                    ::core::panicking::panic_nounwind_fmt(::core::fmt::Arguments::from_str(msg), <span class="bool-val">false</span>);
+<a href=#74 id=74 data-nosnippet>74</a>                }
+<a href=#75 id=75 data-nosnippet>75</a>            }
+<a href=#76 id=76 data-nosnippet>76</a>
+<a href=#77 id=77 data-nosnippet>77</a>            <span class="kw">if </span>::core::ub_checks::<span class="macro-nonterminal">$kind</span>() {
+<a href=#78 id=78 data-nosnippet>78</a>                precondition_check($(<span class="macro-nonterminal">$arg</span>,)<span class="kw-2">*</span>);
+<a href=#79 id=79 data-nosnippet>79</a>            }
+<a href=#80 id=80 data-nosnippet>80</a>        }
+<a href=#81 id=81 data-nosnippet>81</a>    };
+<a href=#82 id=82 data-nosnippet>82</a>}
+<a href=#83 id=83 data-nosnippet>83</a><span class="attr">#[unstable(feature = <span class="string">"ub_checks"</span>, issue = <span class="string">"none"</span>)]
+<a href=#84 id=84 data-nosnippet>84</a></span><span class="kw">pub use </span>assert_unsafe_precondition;
+<a href=#85 id=85 data-nosnippet>85</a><span class="doccomment">/// 在进行 UB 检查时，库 UB 的检查总是启用的
+<a href=#86 id=86 data-nosnippet>86</a>/// （而且我们用一个重新导出，这样就不会有多余的包装函数）。
+<a href=#87 id=87 data-nosnippet>87</a></span><span class="attr">#[unstable(feature = <span class="string">"ub_checks"</span>, issue = <span class="string">"none"</span>)]
+<a href=#88 id=88 data-nosnippet>88</a></span><span class="kw">pub use </span>intrinsics::ub_checks <span class="kw">as </span>check_library_ub;
+<a href=#89 id=89 data-nosnippet>89</a>
+<a href=#90 id=90 data-nosnippet>90</a><span class="doccomment">/// 判断我们是否应该检查语言 UB。
+<a href=#91 id=91 data-nosnippet>91</a>///
+<a href=#92 id=92 data-nosnippet>92</a>/// 意图是在解释器里运行时不做这个检查，因为解释器有它自己的
+<a href=#93 id=93 data-nosnippet>93</a>/// 语言 UB 检查，通常能给出更好的错误信息。
+<a href=#94 id=94 data-nosnippet>94</a></span><span class="attr">#[inline]
+<a href=#95 id=95 data-nosnippet>95</a>#[rustc_allow_const_fn_unstable(const_eval_select)]
+<a href=#96 id=96 data-nosnippet>96</a></span><span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">const fn </span>check_language_ub() -&gt; bool {
+<a href=#97 id=97 data-nosnippet>97</a>    <span class="comment">// Only used for UB checks so we may const_eval_select.
+<a href=#98 id=98 data-nosnippet>98</a>    </span><span class="macro">const_eval_select!</span>(
+<a href=#99 id=99 data-nosnippet>99</a>        @capture { } -&gt; bool:
+<a href=#100 id=100 data-nosnippet>100</a>        <span class="kw">if const </span>{
+<a href=#101 id=101 data-nosnippet>101</a>            <span class="comment">// Always disable UB checks.
+<a href=#102 id=102 data-nosnippet>102</a>            </span><span class="bool-val">false
+<a href=#103 id=103 data-nosnippet>103</a>        </span>} <span class="kw">else </span>{
+<a href=#104 id=104 data-nosnippet>104</a>            <span class="comment">// Disable UB checks in Miri.
+<a href=#105 id=105 data-nosnippet>105</a>            </span>!<span class="macro">cfg!</span>(miri) &amp;&amp; intrinsics::ub_checks()
+<a href=#106 id=106 data-nosnippet>106</a>        }
+<a href=#107 id=107 data-nosnippet>107</a>    )
+<a href=#108 id=108 data-nosnippet>108</a>}
+<a href=#109 id=109 data-nosnippet>109</a>
+<a href=#110 id=110 data-nosnippet>110</a><span class="doccomment">/// 检查 `ptr` 相对于给定的对齐是否正确对齐，并且
+<a href=#111 id=111 data-nosnippet>111</a>/// 如果 `is_zst == false`，检查 `ptr` 不为空。
+<a href=#112 id=112 data-nosnippet>112</a>///
+<a href=#113 id=113 data-nosnippet>113</a>/// 在 `const` 中，这个检查是近似的，可能虚假地失败。它主要是为
+<a href=#114 id=114 data-nosnippet>114</a>/// 带有 `check_language_ub` 的 `assert_unsafe_precondition!` 准备的，在这种情况下
+<a href=#115 id=115 data-nosnippet>115</a>/// 这个检查在 `const` 里本来就不会执行。
+<a href=#116 id=116 data-nosnippet>116</a></span><span class="attr">#[inline]
+<a href=#117 id=117 data-nosnippet>117</a>#[rustc_allow_const_fn_unstable(const_eval_select)]
+<a href=#118 id=118 data-nosnippet>118</a></span><span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">const fn </span>maybe_is_aligned_and_not_null(
+<a href=#119 id=119 data-nosnippet>119</a>    ptr: <span class="kw-2">*const </span>(),
+<a href=#120 id=120 data-nosnippet>120</a>    align: usize,
+<a href=#121 id=121 data-nosnippet>121</a>    is_zst: bool,
+<a href=#122 id=122 data-nosnippet>122</a>) -&gt; bool {
+<a href=#123 id=123 data-nosnippet>123</a>    <span class="comment">// This is just for safety checks so we can const_eval_select.
+<a href=#124 id=124 data-nosnippet>124</a>    </span>maybe_is_aligned(ptr, align) &amp;&amp; (is_zst || !ptr.is_null())
+<a href=#125 id=125 data-nosnippet>125</a>}
+<a href=#126 id=126 data-nosnippet>126</a>
+<a href=#127 id=127 data-nosnippet>127</a><span class="doccomment">/// 检查 `ptr` 相对于给定的对齐是否正确对齐。
+<a href=#128 id=128 data-nosnippet>128</a>///
+<a href=#129 id=129 data-nosnippet>129</a>/// 在 `const` 中，这个检查是近似的，可能虚假地失败。它主要是为
+<a href=#130 id=130 data-nosnippet>130</a>/// 带有 `check_language_ub` 的 `assert_unsafe_precondition!` 准备的，在这种情况下
+<a href=#131 id=131 data-nosnippet>131</a>/// 这个检查在 `const` 里本来就不会执行。
+<a href=#132 id=132 data-nosnippet>132</a></span><span class="attr">#[inline]
+<a href=#133 id=133 data-nosnippet>133</a>#[rustc_allow_const_fn_unstable(const_eval_select)]
+<a href=#134 id=134 data-nosnippet>134</a></span><span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">const fn </span>maybe_is_aligned(ptr: <span class="kw-2">*const </span>(), align: usize) -&gt; bool {
+<a href=#135 id=135 data-nosnippet>135</a>    <span class="comment">// This is just for safety checks so we can const_eval_select.
+<a href=#136 id=136 data-nosnippet>136</a>    </span><span class="macro">const_eval_select!</span>(
+<a href=#137 id=137 data-nosnippet>137</a>        @capture { ptr: <span class="kw-2">*const </span>(), align: usize } -&gt; bool:
+<a href=#138 id=138 data-nosnippet>138</a>        <span class="kw">if const </span>{
+<a href=#139 id=139 data-nosnippet>139</a>            <span class="bool-val">true
+<a href=#140 id=140 data-nosnippet>140</a>        </span>} <span class="kw">else </span>{
+<a href=#141 id=141 data-nosnippet>141</a>            ptr.is_aligned_to(align)
+<a href=#142 id=142 data-nosnippet>142</a>        }
+<a href=#143 id=143 data-nosnippet>143</a>    )
+<a href=#144 id=144 data-nosnippet>144</a>}
+<a href=#145 id=145 data-nosnippet>145</a>
+<a href=#146 id=146 data-nosnippet>146</a><span class="attr">#[inline]
+<a href=#147 id=147 data-nosnippet>147</a></span><span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">const fn </span>is_valid_allocation_size(size: usize, len: usize) -&gt; bool {
+<a href=#148 id=148 data-nosnippet>148</a>    <span class="kw">let </span>max_len = <span class="kw">if </span>size == <span class="number">0 </span>{ usize::MAX } <span class="kw">else </span>{ isize::MAX <span class="kw">as </span>usize / size };
+<a href=#149 id=149 data-nosnippet>149</a>    len &lt;= max_len
+<a href=#150 id=150 data-nosnippet>150</a>}
+<a href=#151 id=151 data-nosnippet>151</a>
+<a href=#152 id=152 data-nosnippet>152</a><span class="doccomment">/// 检查从 `src` 和 `dst` 开始、大小为
+<a href=#153 id=153 data-nosnippet>153</a>/// `count * size` 的内存区域*没有*重叠。
+<a href=#154 id=154 data-nosnippet>154</a>///
+<a href=#155 id=155 data-nosnippet>155</a>/// 注意，在常量求值中这个函数只是返回 `true`，所以必须
+<a href=#156 id=156 data-nosnippet>156</a>/// 只和 `assert_unsafe_precondition!` 一起使用，和 `is_aligned_and_not_null` 类似。
+<a href=#157 id=157 data-nosnippet>157</a></span><span class="attr">#[inline]
+<a href=#158 id=158 data-nosnippet>158</a>#[rustc_allow_const_fn_unstable(const_eval_select)]
+<a href=#159 id=159 data-nosnippet>159</a></span><span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">const fn </span>maybe_is_nonoverlapping(
+<a href=#160 id=160 data-nosnippet>160</a>    src: <span class="kw-2">*const </span>(),
+<a href=#161 id=161 data-nosnippet>161</a>    dst: <span class="kw-2">*const </span>(),
+<a href=#162 id=162 data-nosnippet>162</a>    size: usize,
+<a href=#163 id=163 data-nosnippet>163</a>    count: usize,
+<a href=#164 id=164 data-nosnippet>164</a>) -&gt; bool {
+<a href=#165 id=165 data-nosnippet>165</a>    <span class="comment">// This is just for safety checks so we can const_eval_select.
+<a href=#166 id=166 data-nosnippet>166</a>    </span><span class="macro">const_eval_select!</span>(
+<a href=#167 id=167 data-nosnippet>167</a>        @capture { src: <span class="kw-2">*const </span>(), dst: <span class="kw-2">*const </span>(), size: usize, count: usize } -&gt; bool:
+<a href=#168 id=168 data-nosnippet>168</a>        <span class="kw">if const </span>{
+<a href=#169 id=169 data-nosnippet>169</a>            <span class="bool-val">true
+<a href=#170 id=170 data-nosnippet>170</a>        </span>} <span class="kw">else </span>{
+<a href=#171 id=171 data-nosnippet>171</a>            <span class="kw">let </span>src_usize = src.addr();
+<a href=#172 id=172 data-nosnippet>172</a>            <span class="kw">let </span>dst_usize = dst.addr();
+<a href=#173 id=173 data-nosnippet>173</a>            <span class="kw">let </span><span class="prelude-val">Some</span>(size) = size.checked_mul(count) <span class="kw">else </span>{
+<a href=#174 id=174 data-nosnippet>174</a>                <span class="kw">crate</span>::panicking::panic_nounwind(
+<a href=#175 id=175 data-nosnippet>175</a>                    <span class="string">"is_nonoverlapping: `size_of::&lt;T&gt;() * count` overflows a usize"</span>,
+<a href=#176 id=176 data-nosnippet>176</a>                )
+<a href=#177 id=177 data-nosnippet>177</a>            };
+<a href=#178 id=178 data-nosnippet>178</a>            <span class="kw">let </span>diff = src_usize.abs_diff(dst_usize);
+<a href=#179 id=179 data-nosnippet>179</a>            <span class="comment">// If the absolute distance between the ptrs is at least as big as the size of the buffer,
+<a href=#180 id=180 data-nosnippet>180</a>            // they do not overlap.
+<a href=#181 id=181 data-nosnippet>181</a>            </span>diff &gt;= size
+<a href=#182 id=182 data-nosnippet>182</a>        }
+<a href=#183 id=183 data-nosnippet>183</a>    )
+<a href=#184 id=184 data-nosnippet>184</a>}
+</code></pre></div></section></main></body></html>

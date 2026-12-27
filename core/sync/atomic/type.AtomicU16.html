@@ -1,0 +1,612 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="一种能在线程之间安全共享的原子整数类型。"><title>AtomicU16 in core::sync::atomic - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="core" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../static.files/favicon-044be391.svg"></head><body class="rustdoc type"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">AtomicU16</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../../core/index.html"><img class="rust-logo" src="../../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../../core/index.html">core</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Atomic<wbr>U16</a></h2><h3><a href="#aliased-type">Aliased Type</a></h3><h3><a href="#implementations">Associated Functions</a></h3><ul class="block method"><li><a href="#method.from_mut" title="from_mut">from_mut</a></li><li><a href="#method.from_mut_slice" title="from_mut_slice">from_mut_slice</a></li><li><a href="#method.from_ptr" title="from_ptr">from_ptr</a></li><li><a href="#method.from_ptr_raw" title="from_ptr_raw">from_ptr_raw</a></li><li><a href="#method.get_mut_slice" title="get_mut_slice">get_mut_slice</a></li><li><a href="#method.new" title="new">new</a></li></ul><h3><a href="#implementations">Methods</a></h3><ul class="block method"><li><a href="#method.as_ptr" title="as_ptr">as_ptr</a></li><li><a href="#method.compare_and_swap" title="compare_and_swap">compare_and_swap</a></li><li><a href="#method.compare_exchange" title="compare_exchange">compare_exchange</a></li><li><a href="#method.compare_exchange_weak" title="compare_exchange_weak">compare_exchange_weak</a></li><li><a href="#method.fetch_add" title="fetch_add">fetch_add</a></li><li><a href="#method.fetch_and" title="fetch_and">fetch_and</a></li><li><a href="#method.fetch_max" title="fetch_max">fetch_max</a></li><li><a href="#method.fetch_min" title="fetch_min">fetch_min</a></li><li><a href="#method.fetch_nand" title="fetch_nand">fetch_nand</a></li><li><a href="#method.fetch_or" title="fetch_or">fetch_or</a></li><li><a href="#method.fetch_sub" title="fetch_sub">fetch_sub</a></li><li><a href="#method.fetch_update" title="fetch_update">fetch_update</a></li><li><a href="#method.fetch_xor" title="fetch_xor">fetch_xor</a></li><li><a href="#method.get_mut" title="get_mut">get_mut</a></li><li><a href="#method.into_inner" title="into_inner">into_inner</a></li><li><a href="#method.load" title="load">load</a></li><li><a href="#method.load_volatile" title="load_volatile">load_volatile</a></li><li><a href="#method.store" title="store">store</a></li><li><a href="#method.store_volatile" title="store_volatile">store_volatile</a></li><li><a href="#method.swap" title="swap">swap</a></li><li><a href="#method.try_update" title="try_update">try_update</a></li><li><a href="#method.update" title="update">update</a></li></ul><h3><a href="#trait-implementations">Trait Implementations</a></h3><ul class="block trait-implementation"><li><a href="#impl-Debug-for-Atomic%3Cu16%3E" title="Debug">Debug</a></li><li><a href="#impl-Default-for-Atomic%3Cu16%3E" title="Default">Default</a></li><li><a href="#impl-From%3Cu16%3E-for-Atomic%3Cu16%3E" title="From&#60;u16&#62;">From&#60;u16&#62;</a></li><li><a href="#impl-RefUnwindSafe-for-Atomic%3Cu16%3E" title="RefUnwindSafe">RefUnwindSafe</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="index.html">In core::<wbr>sync::<wbr>atomic</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../index.html">core</a>::<wbr><a href="../index.html">sync</a>::<wbr><a href="index.html">atomic</a></div><h1>Type Alias <span class="type">Atomic<wbr>U16</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><span class="since" title="Stable since Rust version 1.34.0">1.34.0</span> · <a class="src" href="../../../src/core/sync/atomic.rs.html#4090-4107">Source</a> </span></div><pre class="rust item-decl"><code>pub type AtomicU16 = <a class="struct" href="struct.Atomic.html" title="struct core::sync::atomic::Atomic">Atomic</a>&lt;<a class="primitive" href="../../primitive.u16.html">u16</a>&gt;;</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>一种能在线程之间安全共享的原子整数类型。</p>
+<p>这个类型的
+大小和位有效性
+与底层整数类型 <a href="../../primitive.u16.html" title="primitive u16"><code>u16</code></a> 相同。
+不过，这个类型的对齐值总是等于它的大小，即使在 <a href="../../primitive.u16.html" title="primitive u16"><code>u16</code></a> 的对齐值更小的目标平台上也是如此。</p>
+<p>想了解原子类型与
+非原子类型的区别，以及这个类型的可移植性（能在哪些平台上使用），
+请查看<a href="index.html" title="mod core::sync::atomic">模块文档</a>。</p>
+<p><strong>注意：</strong> 此类型只在支持以下操作的平台上可用：
+对这个底层整数类型做原子读取和写入：<a href="../../primitive.u16.html" title="primitive u16"><code>u16</code></a>。</p>
+</div></details><h2 id="aliased-type" class="section-header">Aliased Type<a href="#aliased-type" class="anchor">§</a></h2><pre class="rust item-decl"><code>pub struct AtomicU16 { <span class="comment">/* private fields */</span> }</code></pre><h2 id="implementations" class="section-header">Implementations<a href="#implementations" class="anchor">§</a></h2><div id="implementations-list"><details class="toggle implementors-toggle" open><summary><section id="impl-Atomic%3Cu16%3E" class="impl"><a class="src rightside" href="../../../src/core/sync/atomic.rs.html#4090-4107">Source</a><a href="#impl-Atomic%3Cu16%3E" class="anchor">§</a><h3 class="code-header">impl <a class="type" href="type.AtomicU16.html" title="type core::sync::atomic::AtomicU16">AtomicU16</a></h3></section></summary><div class="impl-items"><details class="toggle method-toggle" open><summary><section id="method.new" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.34.0, const since 1.34.0">1.34.0 (const: 1.34.0)</span> · <a class="src" href="../../../src/core/sync/atomic.rs.html#4090-4107">Source</a></span><h4 class="code-header">pub const fn <a href="#method.new" class="fn">new</a>(v: <a class="primitive" href="../../primitive.u16.html">u16</a>) -&gt; Self</h4></section></summary><div class="docblock"><p>创建一个新的原子整数。</p>
+<h5 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::sync::atomic::AtomicU16;
+
+<span class="kw">let </span>atomic_forty_two = AtomicU16::new(<span class="number">42</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::sync::atomic::AtomicU16;%0A++++%0A++++let+atomic_forty_two+=+AtomicU16::new(42);%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.from_ptr" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.75.0, const since 1.84.0">1.75.0 (const: 1.84.0)</span> · <a class="src" href="../../../src/core/sync/atomic.rs.html#4090-4107">Source</a></span><h4 class="code-header">pub const unsafe fn <a href="#method.from_ptr" class="fn">from_ptr</a>&lt;'a&gt;(ptr: <a class="primitive" href="../../primitive.pointer.html">*mut </a><a class="primitive" href="../../primitive.u16.html">u16</a>) -&gt; &amp;'a <a class="type" href="type.AtomicU16.html" title="type core::sync::atomic::AtomicU16">AtomicU16</a></h4></section></summary><div class="docblock"><p>从指针创建一个指向原子整数的新引用。</p>
+<h5 id="示例-1"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-1">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::sync::atomic::{<span class="self">self</span>, AtomicU16};
+
+<span class="comment">// Get a pointer to an allocated value
+</span><span class="kw">let </span>ptr: <span class="kw-2">*mut </span>u16 = Box::into_raw(Box::new(<span class="number">0</span>));
+
+<span class="macro">assert!</span>(ptr.cast::&lt;AtomicU16&gt;().is_aligned());
+
+{
+    <span class="comment">// Create an atomic view of the allocated value
+    </span><span class="kw">let </span>atomic = <span class="kw">unsafe </span>{AtomicU16::from_ptr(ptr) };
+
+    <span class="comment">// Use `atomic` for atomic operations, possibly share it with other threads
+    </span>atomic.store(<span class="number">1</span>, atomic::Ordering::Relaxed);
+}
+
+<span class="comment">// It's ok to non-atomically access the value behind `ptr`,
+// since the reference to the atomic ended its lifetime in the block above
+</span><span class="macro">assert_eq!</span>(<span class="kw">unsafe </span>{ <span class="kw-2">*</span>ptr }, <span class="number">1</span>);
+
+<span class="comment">// Deallocate the value
+</span><span class="kw">unsafe </span>{ drop(Box::from_raw(ptr)) }</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::sync::atomic::%7Bself,+AtomicU16%7D;%0A++++%0A++++//+Get+a+pointer+to+an+allocated+value%0A++++let+ptr:+*mut+u16+=+Box::into_raw(Box::new(0));%0A++++%0A++++assert!(ptr.cast::%3CAtomicU16%3E().is_aligned());%0A++++%0A++++%7B%0A++++++++//+Create+an+atomic+view+of+the+allocated+value%0A++++++++let+atomic+=+unsafe+%7BAtomicU16::from_ptr(ptr)+%7D;%0A++++%0A++++++++//+Use+%60atomic%60+for+atomic+operations,+possibly+share+it+with+other+threads%0A++++++++atomic.store(1,+atomic::Ordering::Relaxed);%0A++++%7D%0A++++%0A++++//+It's+ok+to+non-atomically+access+the+value+behind+%60ptr%60,%0A++++//+since+the+reference+to+the+atomic+ended+its+lifetime+in+the+block+above%0A++++assert_eq!(unsafe+%7B+*ptr+%7D,+1);%0A++++%0A++++//+Deallocate+the+value%0A++++unsafe+%7B+drop(Box::from_raw(ptr))+%7D%0A%7D&amp;edition=2024"></a></div><h5 id="安全要求"><a class="doc-anchor" href="#%E5%AE%89%E5%85%A8%E8%A6%81%E6%B1%82">§</a><a id="safety"></a>安全要求</h5>
+<ul>
+<li><code>ptr</code> 必须满足以下对齐要求（地址得是指定数值的整数倍）：
+<code>align_of::&lt;AtomicU16&gt;()</code>
+(注意在某些平台上这个值可能比 <code>align_of::&lt;u16&gt;()</code>).</li>
+<li>在整个生命周期 <code>'a</code>（引用可用的时段）内，<code>ptr</code> 必须对读取和写入都<a href="../../ptr/index.html#safety" title="mod core::ptr">有效</a>。</li>
+<li>必须遵守<a href="index.html#memory-model-for-atomic-accesses" title="mod core::sync::atomic">原子访问的内存模型</a>（规定内存访问如何相互作用的规则）。特别是，没有同步时，
+不得混用有冲突的原子与非原子访问，也不得混用
+大小不同的原子访问。</li>
+</ul>
+</div></details><details class="toggle method-toggle" open><summary><section id="method.from_ptr_raw" class="method"><a class="src rightside" href="../../../src/core/sync/atomic.rs.html#4090-4107">Source</a><h4 class="code-header">pub const fn <a href="#method.from_ptr_raw" class="fn">from_ptr_raw</a>(ptr: <a class="primitive" href="../../primitive.pointer.html">*mut </a><a class="primitive" href="../../primitive.u16.html">u16</a>) -&gt; <a class="primitive" href="../../primitive.pointer.html">*const </a><a class="type" href="type.AtomicU16.html" title="type core::sync::atomic::AtomicU16">AtomicU16</a></h4></section><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>atomic_volatile</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/158947">#158947</a>)</span></div></span></summary><div class="docblock"><p>从一个指针创建一个指向原子整数的新指针。</p>
+<p>如果需要做易失原子访问（不能被编译器省略的原子访问），用这个方法
+就可以不用为目标位置创建引用。</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="method.get_mut" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.34.0, const unstable">1.34.0 (const: <a href="https://github.com/rust-lang/rust/issues/160078" title="Tracking issue for const_atomic">unstable</a>)</span> · <a class="src" href="../../../src/core/sync/atomic.rs.html#4090-4107">Source</a></span><h4 class="code-header">pub fn <a href="#method.get_mut" class="fn">get_mut</a>(&amp;mut self) -&gt; &amp;mut <a class="primitive" href="../../primitive.u16.html">u16</a></h4></section></summary><div class="docblock"><p>返回底层整数的可变引用。</p>
+<p>这是安全的，因为可变引用能保证没有其他线程
+同时访问这份原子数据。</p>
+<h5 id="示例-2"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-2">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::sync::atomic::{AtomicU16, Ordering};
+
+<span class="kw">let </span><span class="kw-2">mut </span>some_var = AtomicU16::new(<span class="number">10</span>);
+<span class="macro">assert_eq!</span>(<span class="kw-2">*</span>some_var.get_mut(), <span class="number">10</span>);
+<span class="kw-2">*</span>some_var.get_mut() = <span class="number">5</span>;
+<span class="macro">assert_eq!</span>(some_var.load(Ordering::SeqCst), <span class="number">5</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::sync::atomic::%7BAtomicU16,+Ordering%7D;%0A++++%0A++++let+mut+some_var+=+AtomicU16::new(10);%0A++++assert_eq!(*some_var.get_mut(),+10);%0A++++*some_var.get_mut()+=+5;%0A++++assert_eq!(some_var.load(Ordering::SeqCst),+5);%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.from_mut" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.98.0, const unstable">1.98.0 (const: <a href="https://github.com/rust-lang/rust/issues/160078" title="Tracking issue for const_atomic">unstable</a>)</span> · <a class="src" href="../../../src/core/sync/atomic.rs.html#4090-4107">Source</a></span><h4 class="code-header">pub fn <a href="#method.from_mut" class="fn">from_mut</a>(v: &amp;mut <a class="primitive" href="../../primitive.u16.html">u16</a>) -&gt; &amp;mut Self</h4></section></summary><div class="docblock"><p>以原子方式访问一个 <code>&amp;mut u16</code>。</p>
+<p>**注意：**这个函数只在 <code>AtomicU16</code> 和 <code>u16</code> 具有相同对齐的目标平台上可用。</p>
+<h5 id="示例-3"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-3">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::sync::atomic::{AtomicU16, Ordering};
+
+<span class="kw">let </span><span class="kw-2">mut </span>some_int = <span class="number">123</span>;
+<span class="kw">let </span>a = AtomicU16::from_mut(<span class="kw-2">&amp;mut </span>some_int);
+a.store(<span class="number">100</span>, Ordering::Relaxed);
+<span class="macro">assert_eq!</span>(some_int, <span class="number">100</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::sync::atomic::%7BAtomicU16,+Ordering%7D;%0A++++%0A++++let+mut+some_int+=+123;%0A++++let+a+=+AtomicU16::from_mut(%26mut+some_int);%0A++++a.store(100,+Ordering::Relaxed);%0A++++assert_eq!(some_int,+100);%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.get_mut_slice" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.98.0, const unstable">1.98.0 (const: <a href="https://github.com/rust-lang/rust/issues/160078" title="Tracking issue for const_atomic">unstable</a>)</span> · <a class="src" href="../../../src/core/sync/atomic.rs.html#4090-4107">Source</a></span><h4 class="code-header">pub fn <a href="#method.get_mut_slice" class="fn">get_mut_slice</a>(this: &amp;mut [Self]) -&gt; &amp;mut [<a class="primitive" href="../../primitive.u16.html">u16</a>]</h4></section></summary><div class="docblock"><p>以非原子的方式访问一个 <code>&amp;mut [AtomicU16]</code> 切片</p>
+<p>这是安全的，因为可变引用能保证没有其他线程
+同时访问这份原子数据。</p>
+<h5 id="示例-4"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-4">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap ignore"><a href="#" class="tooltip" title="This example is not tested on wasm">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::sync::atomic::{AtomicU16, Ordering};
+
+<span class="kw">let </span><span class="kw-2">mut </span>some_ints = [<span class="kw">const </span>{ AtomicU16::new(<span class="number">0</span>) }; <span class="number">10</span>];
+
+<span class="kw">let </span>view: <span class="kw-2">&amp;mut </span>[u16] = AtomicU16::get_mut_slice(<span class="kw-2">&amp;mut </span>some_ints);
+<span class="macro">assert_eq!</span>(view, [<span class="number">0</span>; <span class="number">10</span>]);
+view
+    .iter_mut()
+    .enumerate()
+    .for_each(|(idx, int)| <span class="kw-2">*</span>int = idx <span class="kw">as _</span>);
+
+std::thread::scope(|s| {
+    some_ints
+        .iter()
+        .enumerate()
+        .for_each(|(idx, int)| {
+            s.spawn(<span class="kw">move </span>|| <span class="macro">assert_eq!</span>(int.load(Ordering::Relaxed), idx <span class="kw">as _</span>));
+        })
+});</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::sync::atomic::%7BAtomicU16,+Ordering%7D;%0A++++%0A++++let+mut+some_ints+=+%5Bconst+%7B+AtomicU16::new(0)+%7D;+10%5D;%0A++++%0A++++let+view:+%26mut+%5Bu16%5D+=+AtomicU16::get_mut_slice(%26mut+some_ints);%0A++++assert_eq!(view,+%5B0;+10%5D);%0A++++view%0A++++++++.iter_mut()%0A++++++++.enumerate()%0A++++++++.for_each(%7C(idx,+int)%7C+*int+=+idx+as+_);%0A++++%0A++++std::thread::scope(%7Cs%7C+%7B%0A++++++++some_ints%0A++++++++++++.iter()%0A++++++++++++.enumerate()%0A++++++++++++.for_each(%7C(idx,+int)%7C+%7B%0A++++++++++++++++s.spawn(move+%7C%7C+assert_eq!(int.load(Ordering::Relaxed),+idx+as+_));%0A++++++++++++%7D)%0A++++%7D);%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.from_mut_slice" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.98.0, const unstable">1.98.0 (const: <a href="https://github.com/rust-lang/rust/issues/160078" title="Tracking issue for const_atomic">unstable</a>)</span> · <a class="src" href="../../../src/core/sync/atomic.rs.html#4090-4107">Source</a></span><h4 class="code-header">pub fn <a href="#method.from_mut_slice" class="fn">from_mut_slice</a>(v: &amp;mut [<a class="primitive" href="../../primitive.u16.html">u16</a>]) -&gt; &amp;mut [Self]</h4></section></summary><div class="docblock"><p>以原子方式访问一个 <code>&amp;mut [u16]</code> 切片。</p>
+<p>**注意：**这个函数只在 <code>AtomicU16</code> 和 <code>u16</code> 具有相同对齐的目标平台上可用。</p>
+<h5 id="示例-5"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-5">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap ignore"><a href="#" class="tooltip" title="This example is not tested on wasm">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::sync::atomic::{AtomicU16, Ordering};
+
+<span class="kw">let </span><span class="kw-2">mut </span>some_ints = [<span class="number">0</span>; <span class="number">10</span>];
+<span class="kw">let </span>a = <span class="kw-2">&amp;*</span>AtomicU16::from_mut_slice(<span class="kw-2">&amp;mut </span>some_ints);
+std::thread::scope(|s| {
+    <span class="kw">for </span>i <span class="kw">in </span><span class="number">0</span>..a.len() {
+        s.spawn(<span class="kw">move </span>|| a[i].store(i <span class="kw">as _</span>, Ordering::Relaxed));
+    }
+});
+<span class="kw">for </span>(i, n) <span class="kw">in </span>some_ints.into_iter().enumerate() {
+    <span class="macro">assert_eq!</span>(i, n <span class="kw">as </span>usize);
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::sync::atomic::%7BAtomicU16,+Ordering%7D;%0A++++%0A++++let+mut+some_ints+=+%5B0;+10%5D;%0A++++let+a+=+%26*AtomicU16::from_mut_slice(%26mut+some_ints);%0A++++std::thread::scope(%7Cs%7C+%7B%0A++++++++for+i+in+0..a.len()+%7B%0A++++++++++++s.spawn(move+%7C%7C+a%5Bi%5D.store(i+as+_,+Ordering::Relaxed));%0A++++++++%7D%0A++++%7D);%0A++++for+(i,+n)+in+some_ints.into_iter().enumerate()+%7B%0A++++++++assert_eq!(i,+n+as+usize);%0A++++%7D%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.into_inner" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.34.0, const since 1.79.0">1.34.0 (const: 1.79.0)</span> · <a class="src" href="../../../src/core/sync/atomic.rs.html#4090-4107">Source</a></span><h4 class="code-header">pub const fn <a href="#method.into_inner" class="fn">into_inner</a>(self) -&gt; <a class="primitive" href="../../primitive.u16.html">u16</a></h4></section></summary><div class="docblock"><p>消耗这个原子值，并返回它存着的值。</p>
+<p>这是安全的，因为按值传入 <code>self</code>（把值本身交给方法）能保证没有其他线程
+同时访问这份原子数据。</p>
+<h5 id="示例-6"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-6">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::sync::atomic::AtomicU16;
+
+<span class="kw">let </span>some_var = AtomicU16::new(<span class="number">5</span>);
+<span class="macro">assert_eq!</span>(some_var.into_inner(), <span class="number">5</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::sync::atomic::AtomicU16;%0A++++%0A++++let+some_var+=+AtomicU16::new(5);%0A++++assert_eq!(some_var.into_inner(),+5);%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.load" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.34.0, const unstable">1.34.0 (const: <a href="https://github.com/rust-lang/rust/issues/160078" title="Tracking issue for const_atomic">unstable</a>)</span> · <a class="src" href="../../../src/core/sync/atomic.rs.html#4090-4107">Source</a></span><h4 class="code-header">pub fn <a href="#method.load" class="fn">load</a>(&amp;self, order: <a class="enum" href="enum.Ordering.html" title="enum core::sync::atomic::Ordering">Ordering</a>) -&gt; <a class="primitive" href="../../primitive.u16.html">u16</a></h4></section></summary><div class="docblock"><p>从原子整数读取一个值。</p>
+<p><code>load</code> 接收一个 <a href="enum.Ordering.html" title="enum core::sync::atomic::Ordering"><code>Ordering</code></a> 参数，用来指定此次操作的内存顺序。
+可用值为 <a href="enum.Ordering.html#variant.SeqCst" title="variant core::sync::atomic::Ordering::SeqCst"><code>SeqCst</code></a>、<a href="enum.Ordering.html#variant.Acquire" title="variant core::sync::atomic::Ordering::Acquire"><code>Acquire</code></a> 和 <a href="enum.Ordering.html#variant.Relaxed" title="variant core::sync::atomic::Ordering::Relaxed"><code>Relaxed</code></a>。</p>
+<h5 id="可能引发-panic-的情况"><a class="doc-anchor" href="#%E5%8F%AF%E8%83%BD%E5%BC%95%E5%8F%91-panic-%E7%9A%84%E6%83%85%E5%86%B5">§</a><a id="panics"></a>可能引发 panic 的情况</h5>
+<p>如果 <code>order</code> 是 <a href="enum.Ordering.html#variant.Release" title="variant core::sync::atomic::Ordering::Release"><code>Release</code></a> 或 <a href="enum.Ordering.html#variant.AcqRel" title="variant core::sync::atomic::Ordering::AcqRel"><code>AcqRel</code></a>，就会触发 panic（Rust 因错误中止当前操作）。</p>
+<h5 id="示例-7"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-7">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::sync::atomic::{AtomicU16, Ordering};
+
+<span class="kw">let </span>some_var = AtomicU16::new(<span class="number">5</span>);
+
+<span class="macro">assert_eq!</span>(some_var.load(Ordering::Relaxed), <span class="number">5</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::sync::atomic::%7BAtomicU16,+Ordering%7D;%0A++++%0A++++let+some_var+=+AtomicU16::new(5);%0A++++%0A++++assert_eq!(some_var.load(Ordering::Relaxed),+5);%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.load_volatile" class="method"><a class="src rightside" href="../../../src/core/sync/atomic.rs.html#4090-4107">Source</a><h4 class="code-header">pub const unsafe fn <a href="#method.load_volatile" class="fn">load_volatile</a>(self: <a class="primitive" href="../../primitive.pointer.html">*const </a>Self, order: <a class="enum" href="enum.Ordering.html" title="enum core::sync::atomic::Ordering">Ordering</a>) -&gt; <a class="primitive" href="../../primitive.u16.html">u16</a></h4></section><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>atomic_volatile</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/158947">#158947</a>)</span></div></span></summary><div class="docblock"><p>从这个原子整数执行一次 volatile 读取（volatile 的意思是“易失的”：不允许编译器把它优化掉，每次都真的去读内存）。</p>
+<p><code>load_volatile</code> 接收一个 <a href="enum.Ordering.html" title="enum core::sync::atomic::Ordering"><code>Ordering</code></a> 参数，用来描述此次操作的
+内存顺序。可能的值有 <a href="enum.Ordering.html#variant.SeqCst" title="variant core::sync::atomic::Ordering::SeqCst"><code>SeqCst</code></a>、<a href="enum.Ordering.html#variant.Acquire" title="variant core::sync::atomic::Ordering::Acquire"><code>Acquire</code></a> 和 <a href="enum.Ordering.html#variant.Relaxed" title="variant core::sync::atomic::Ordering::Relaxed"><code>Relaxed</code></a>。</p>
+<p>易变操作（volatile 操作）用于访问 I/O 内存。因此，它们被认为是外部
+可观察的事件（就像系统调用一样，只是没那么不透明），并且保证不会被省略，也
+不会被编译器调换到其他外部可观察的事件之外。记住这一点，
+需要区分两种用法：</p>
+<ul>
+<li>
+<p>当易变操作用于某次<a href="../../ptr/index.html#allocated-object" title="mod core::ptr">分配</a>内部的内存时，它的行为和
+<a href="struct.Atomic.html#method.load" title="method core::sync::atomic::Atomic::load"><code>load</code></a> 完全一样，只是多了一个保证：它不会被省略，也
+不会被调换到其他外部可观察的事件之外（见上文）。这意味着这个
+操作会真正访问内存，而不会比如被降级为复用之前一次
+读取的数据。除此之外，通常的内存访问规则都适用（包括
+来源信息）。</p>
+</li>
+<li>
+<p>不过，易变操作也可以用来访问任何 Rust 分配_之外_的内存。
+在这种用法中，这个指针<em>不</em>需要对读取<a href="../../ptr/index.html#safety" title="mod core::ptr">有效</a>。这
+通常用于必须通过 I/O 内存映射来访问的 CPU 寄存器和外设寄存器，
+最常见的是位于硬件保留的固定地址上。它们往往有和其操作相关联的特殊
+语义，不能用作通用内存。在这里，任何地址
+值都是可能的，包括 0 和 <a href="../../primitive.usize.html#associatedconstant.MAX" title="associated constant usize::MAX"><code>usize::MAX</code></a>，只要这种读取的
+语义被目标硬件明确定义。这个指针的来源信息是无关紧要的，它可以用
+<a href="../../ptr/fn.without_provenance.html" title="fn core::ptr::without_provenance"><code>without_provenance</code></a> 创建。这个访问可以
+触发陷阱（trap），这时必须立即中止进程。它也可能导致其他副作用，但这些
+副作用绝不能以任何方式影响 Rust 分配的内存。</p>
+</li>
+</ul>
+<p>在这两种情况下，这个访问还会按照给定的 <code>order</code> 被认为是原子的。这样就可以
+和与本程序共享内存的其他线程或设备同步。</p>
+<p>在 const 求值期间调用时，它的行为就像一次普通的原子读取。特别是，
+这种读取必须总是属于上面两种情况中的第一种。</p>
+<h5 id="安全要求-1"><a class="doc-anchor" href="#%E5%AE%89%E5%85%A8%E8%A6%81%E6%B1%82-1">§</a><a id="safety"></a>安全要求</h5>
+<p>如果违反了下面任何一个条件，行为就是未定义的：</p>
+<ul>
+<li>
+<p><code>self</code> 必须对读取<a href="../../ptr/index.html#safety" title="mod core::ptr">有效</a>，或者 <code>self</code> 必须指向
+所有 Rust 分配之外的内存，并且从这块内存读取必须：</p>
+<ul>
+<li>不会触发陷阱（trap），并且</li>
+<li>不会导致任何 Rust 分配内部的内存被修改。</li>
+</ul>
+</li>
+<li>
+<p><code>self</code> 必须对齐到
+<code>align_of::&lt;AtomicU16&gt;()</code>
+(注意在某些平台上这个值可能比 <code>align_of::&lt;u16&gt;()</code>).</p>
+</li>
+<li>
+<p>从 <code>self</code> 读取必须得到底层
+整数类型的一个正确初始化的值。</p>
+</li>
+</ul>
+<h5 id="可能引发-panic-的情况-1"><a class="doc-anchor" href="#%E5%8F%AF%E8%83%BD%E5%BC%95%E5%8F%91-panic-%E7%9A%84%E6%83%85%E5%86%B5-1">§</a><a id="panics"></a>可能引发 panic 的情况</h5>
+<p>如果 <code>order</code> 是 <a href="enum.Ordering.html#variant.Release" title="variant core::sync::atomic::Ordering::Release"><code>Release</code></a> 或 <a href="enum.Ordering.html#variant.AcqRel" title="variant core::sync::atomic::Ordering::AcqRel"><code>AcqRel</code></a>，就会触发 panic。</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="method.store" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.34.0, const unstable">1.34.0 (const: <a href="https://github.com/rust-lang/rust/issues/160078" title="Tracking issue for const_atomic">unstable</a>)</span> · <a class="src" href="../../../src/core/sync/atomic.rs.html#4090-4107">Source</a></span><h4 class="code-header">pub fn <a href="#method.store" class="fn">store</a>(&amp;self, val: <a class="primitive" href="../../primitive.u16.html">u16</a>, order: <a class="enum" href="enum.Ordering.html" title="enum core::sync::atomic::Ordering">Ordering</a>)</h4></section></summary><div class="docblock"><p>把一个值存入这个原子整数。</p>
+<p><code>store</code> 接收一个 <a href="enum.Ordering.html" title="enum core::sync::atomic::Ordering"><code>Ordering</code></a> 参数，用来指定此次操作的内存顺序。
+可能的值有 <a href="enum.Ordering.html#variant.SeqCst" title="variant core::sync::atomic::Ordering::SeqCst"><code>SeqCst</code></a>、<a href="enum.Ordering.html#variant.Release" title="variant core::sync::atomic::Ordering::Release"><code>Release</code></a> 和 <a href="enum.Ordering.html#variant.Relaxed" title="variant core::sync::atomic::Ordering::Relaxed"><code>Relaxed</code></a>。</p>
+<h5 id="可能引发-panic-的情况-2"><a class="doc-anchor" href="#%E5%8F%AF%E8%83%BD%E5%BC%95%E5%8F%91-panic-%E7%9A%84%E6%83%85%E5%86%B5-2">§</a><a id="panics"></a>可能引发 panic 的情况</h5>
+<p>如果 <code>order</code> 是 <a href="enum.Ordering.html#variant.Acquire" title="variant core::sync::atomic::Ordering::Acquire"><code>Acquire</code></a> 或 <a href="enum.Ordering.html#variant.AcqRel" title="variant core::sync::atomic::Ordering::AcqRel"><code>AcqRel</code></a>，就会触发 panic。</p>
+<h5 id="示例-8"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-8">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::sync::atomic::{AtomicU16, Ordering};
+
+<span class="kw">let </span>some_var = AtomicU16::new(<span class="number">5</span>);
+
+some_var.store(<span class="number">10</span>, Ordering::Relaxed);
+<span class="macro">assert_eq!</span>(some_var.load(Ordering::Relaxed), <span class="number">10</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::sync::atomic::%7BAtomicU16,+Ordering%7D;%0A++++%0A++++let+some_var+=+AtomicU16::new(5);%0A++++%0A++++some_var.store(10,+Ordering::Relaxed);%0A++++assert_eq!(some_var.load(Ordering::Relaxed),+10);%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.store_volatile" class="method"><a class="src rightside" href="../../../src/core/sync/atomic.rs.html#4090-4107">Source</a><h4 class="code-header">pub const unsafe fn <a href="#method.store_volatile" class="fn">store_volatile</a>(self: <a class="primitive" href="../../primitive.pointer.html">*const </a>Self, val: <a class="primitive" href="../../primitive.u16.html">u16</a>, order: <a class="enum" href="enum.Ordering.html" title="enum core::sync::atomic::Ordering">Ordering</a>)</h4></section><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>atomic_volatile</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/158947">#158947</a>)</span></div></span></summary><div class="docblock"><p>向这个原子整数执行一次 volatile 写入（同样不允许编译器优化掉，每次都真的去写内存）。</p>
+<p><code>store_volatile</code> 接收一个 <a href="enum.Ordering.html" title="enum core::sync::atomic::Ordering"><code>Ordering</code></a> 参数，用来描述此次操作的
+内存顺序。可能的值有 <a href="enum.Ordering.html#variant.SeqCst" title="variant core::sync::atomic::Ordering::SeqCst"><code>SeqCst</code></a>、<a href="enum.Ordering.html#variant.Release" title="variant core::sync::atomic::Ordering::Release"><code>Release</code></a> 和 <a href="enum.Ordering.html#variant.Relaxed" title="variant core::sync::atomic::Ordering::Relaxed"><code>Relaxed</code></a>。</p>
+<p>易变操作（volatile 操作）用于访问 I/O 内存。因此，它们被认为是外部
+可观察的事件（就像系统调用一样），并且保证不会被编译器省略，也
+不会被编译器调换到其他外部可观察的事件之外。记住这一点，需要区分两种
+用法：</p>
+<ul>
+<li>
+<p>当易变操作用于某次<a href="../../ptr/index.html#allocated-object" title="mod core::ptr">分配</a>内部的内存时，它的行为和
+<a href="struct.Atomic.html#method.store" title="method core::sync::atomic::Atomic::store"><code>store</code></a> 完全一样，只是多了一个保证：它不会被省略，也不会被调换到
+其他外部可观察的事件之外（见上文）。这意味着这个操作会
+真正访问内存，而不会比如被降级为一次寄存器访问。除此之外，所有
+通常的内存访问规则都适用（包括来源信息）。</p>
+</li>
+<li>
+<p>不过，易变操作也可以用来访问任何 Rust 分配_之外_的内存。
+在这种用法中，这个指针<em>不</em>需要对写入<a href="../../ptr/index.html#safety" title="mod core::ptr">有效</a>。这
+通常用于必须通过 I/O 内存映射来访问的 CPU 寄存器和外设寄存器，
+最常见的是位于硬件保留的固定地址上。它们往往有和其操作相关联的特殊
+语义，不能用作通用内存。在这里，任何地址
+值都是可能的，包括 0 和 <a href="../../primitive.usize.html#associatedconstant.MAX" title="associated constant usize::MAX"><code>usize::MAX</code></a>，只要这种写入的
+语义被目标硬件明确定义。这个指针的来源信息是无关紧要的，它可以用
+<a href="../../ptr/fn.without_provenance_mut.html" title="fn core::ptr::without_provenance_mut"><code>without_provenance_mut</code></a> 创建。这个访问可以
+触发陷阱（trap），这时必须立即中止进程。它也可能导致其他副作用，但这些
+副作用绝不能以任何方式影响 Rust 分配的内存。</p>
+</li>
+</ul>
+<p>在这两种情况下，这个访问还会按照给定的 <code>order</code> 被认为是原子的。这样就可以
+和与本程序共享内存的其他线程或设备同步。</p>
+<p>在 const 求值期间调用时，它的行为就像一次普通的原子写入。特别是，
+这种读取必须总是属于上面两种情况中的第一种。</p>
+<h5 id="安全要求-2"><a class="doc-anchor" href="#%E5%AE%89%E5%85%A8%E8%A6%81%E6%B1%82-2">§</a><a id="safety"></a>安全要求</h5>
+<p>如果违反了下面任何一个条件，行为就是未定义的：</p>
+<ul>
+<li>
+<p><code>self</code> 必须对写入<a href="../../ptr/index.html#safety" title="mod core::ptr">有效</a>，或者 <code>self</code> 必须指向
+所有 Rust 分配之外的内存，并且向这块内存写入必须：</p>
+<ul>
+<li>不会触发陷阱（trap），并且</li>
+<li>不会导致任何 Rust 分配内部的内存被修改。</li>
+</ul>
+</li>
+<li>
+<p><code>self</code> 必须对齐到
+<code>align_of::&lt;AtomicU16&gt;()</code>
+(注意在某些平台上这个值可能比 <code>align_of::&lt;u16&gt;()</code>).</p>
+</li>
+</ul>
+<h5 id="可能引发-panic-的情况-3"><a class="doc-anchor" href="#%E5%8F%AF%E8%83%BD%E5%BC%95%E5%8F%91-panic-%E7%9A%84%E6%83%85%E5%86%B5-3">§</a><a id="panics"></a>可能引发 panic 的情况</h5>
+<p>如果 <code>order</code> 是 <a href="enum.Ordering.html#variant.Acquire" title="variant core::sync::atomic::Ordering::Acquire"><code>Acquire</code></a> 或 <a href="enum.Ordering.html#variant.AcqRel" title="variant core::sync::atomic::Ordering::AcqRel"><code>AcqRel</code></a>，就会触发 panic。</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="method.swap" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.34.0, const unstable">1.34.0 (const: <a href="https://github.com/rust-lang/rust/issues/160078" title="Tracking issue for const_atomic">unstable</a>)</span> · <a class="src" href="../../../src/core/sync/atomic.rs.html#4090-4107">Source</a></span><h4 class="code-header">pub fn <a href="#method.swap" class="fn">swap</a>(&amp;self, val: <a class="primitive" href="../../primitive.u16.html">u16</a>, order: <a class="enum" href="enum.Ordering.html" title="enum core::sync::atomic::Ordering">Ordering</a>) -&gt; <a class="primitive" href="../../primitive.u16.html">u16</a></h4></section></summary><div class="docblock"><p>把一个值存入这个原子整数，并返回之前的值。</p>
+<p><code>swap</code> 接收一个 <a href="enum.Ordering.html" title="enum core::sync::atomic::Ordering"><code>Ordering</code></a> 参数，用来描述此次操作的
+内存顺序。所有顺序模式都可以用。注意，使用
+<a href="enum.Ordering.html#variant.Acquire" title="variant core::sync::atomic::Ordering::Acquire"><code>Acquire</code></a> 会让这次操作的写入部分采用 <a href="enum.Ordering.html#variant.Relaxed" title="variant core::sync::atomic::Ordering::Relaxed"><code>Relaxed</code></a>，
+而使用 <a href="enum.Ordering.html#variant.Release" title="variant core::sync::atomic::Ordering::Release"><code>Release</code></a> 会让读取部分采用 <a href="enum.Ordering.html#variant.Relaxed" title="variant core::sync::atomic::Ordering::Relaxed"><code>Relaxed</code></a>。</p>
+<p><strong>注意</strong>：只有支持对下列类型进行原子操作的平台才提供此方法：
+<a href="../../primitive.u16.html" title="primitive u16"><code>u16</code></a>.</p>
+<h5 id="示例-9"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-9">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::sync::atomic::{AtomicU16, Ordering};
+
+<span class="kw">let </span>some_var = AtomicU16::new(<span class="number">5</span>);
+
+<span class="macro">assert_eq!</span>(some_var.swap(<span class="number">10</span>, Ordering::Relaxed), <span class="number">5</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::sync::atomic::%7BAtomicU16,+Ordering%7D;%0A++++%0A++++let+some_var+=+AtomicU16::new(5);%0A++++%0A++++assert_eq!(some_var.swap(10,+Ordering::Relaxed),+5);%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle deprecated" open><summary><section id="method.compare_and_swap" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.34.0, const unstable">1.34.0 (const: <a href="https://github.com/rust-lang/rust/issues/160078" title="Tracking issue for const_atomic">unstable</a>)</span> · <a class="src" href="../../../src/core/sync/atomic.rs.html#4090-4107">Source</a></span><h4 class="code-header">pub fn <a href="#method.compare_and_swap" class="fn">compare_and_swap</a>(&amp;self, current: <a class="primitive" href="../../primitive.u16.html">u16</a>, new: <a class="primitive" href="../../primitive.u16.html">u16</a>, order: <a class="enum" href="enum.Ordering.html" title="enum core::sync::atomic::Ordering">Ordering</a>) -&gt; <a class="primitive" href="../../primitive.u16.html">u16</a></h4></section><span class="item-info"><div class="stab deprecated"><span class="emoji">👎</span><span>Deprecated since 1.50.0: <p>Use <code>compare_exchange</code> or <code>compare_exchange_weak</code> instead</p>
+</span></div></span></summary><div class="docblock"><p>如果当前值和
+<code>current</code> 值相同，就把一个值存入这个原子整数。</p>
+<p>返回值总是之前的值。如果它等于 <code>current</code>，那么
+值就已经被更新了。</p>
+<p><code>compare_and_swap</code> 也接收一个 <a href="enum.Ordering.html" title="enum core::sync::atomic::Ordering"><code>Ordering</code></a> 参数，用来描述此次操作的
+内存顺序。注意，即使使用的是 <a href="enum.Ordering.html#variant.AcqRel" title="variant core::sync::atomic::Ordering::AcqRel"><code>AcqRel</code></a>，这次操作
+也可能失败，于是只执行一次 <code>Acquire</code> 读取，而不具有 <code>Release</code> 语义。
+如果发生了更新，使用 <a href="enum.Ordering.html#variant.Acquire" title="variant core::sync::atomic::Ordering::Acquire"><code>Acquire</code></a> 会让这次操作的写入部分采用 <a href="enum.Ordering.html#variant.Relaxed" title="variant core::sync::atomic::Ordering::Relaxed"><code>Relaxed</code></a>，
+而使用 <a href="enum.Ordering.html#variant.Release" title="variant core::sync::atomic::Ordering::Release"><code>Release</code></a> 会让读取部分采用 <a href="enum.Ordering.html#variant.Relaxed" title="variant core::sync::atomic::Ordering::Relaxed"><code>Relaxed</code></a>。</p>
+<p><strong>注意</strong>：只有支持对下列类型进行原子操作的平台才提供此方法：
+<a href="../../primitive.u16.html" title="primitive u16"><code>u16</code></a>.</p>
+<h5 id="迁移到-compare_exchange-和-compare_exchange_weak"><a class="doc-anchor" href="#%E8%BF%81%E7%A7%BB%E5%88%B0-compare_exchange-%E5%92%8C-compare_exchange_weak">§</a><a id="migrating-to-compare_exchange-and-compare_exchange_weak"></a>迁移到 <code>compare_exchange</code> 和 <code>compare_exchange_weak</code></h5>
+<p><code>compare_and_swap</code> 等价于 <code>compare_exchange</code>，只是内存顺序
+要按下面的方式映射：</p>
+<div class="table"><table><thead><tr><th>原来的顺序</th><th>成功时</th><th>失败时</th></tr></thead><tbody>
+<tr><td>Relaxed</td><td>Relaxed</td><td>Relaxed</td></tr>
+<tr><td>Acquire</td><td>Acquire</td><td>Acquire</td></tr>
+<tr><td>Release</td><td>Release</td><td>Relaxed</td></tr>
+<tr><td>AcqRel</td><td>AcqRel</td><td>Acquire</td></tr>
+<tr><td>SeqCst</td><td>SeqCst</td><td>SeqCst</td></tr>
+</tbody></table>
+</div>
+<p><code>compare_and_swap</code> 和 <code>compare_exchange</code> 的返回类型也不同。你可以用
+<code>compare_exchange(...).unwrap_or_else(|x| x)</code> 来还原 <code>compare_and_swap</code> 的行为，
+但在大多数情况下，更地道的做法是检查返回值是 <code>Ok</code> 还是 <code>Err</code>，
+而不是根据读到的值来推断成功还是失败。</p>
+<p>迁移时，请考虑改用 <code>compare_exchange_weak</code> 是否更合适。
+即使比较成功，<code>compare_exchange_weak</code> 也允许虚假地失败，
+这让编译器在“比较并交换”被用于循环中时
+能生成更好的汇编代码。</p>
+<h5 id="示例-10"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-10">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::sync::atomic::{AtomicU16, Ordering};
+
+<span class="kw">let </span>some_var = AtomicU16::new(<span class="number">5</span>);
+
+<span class="macro">assert_eq!</span>(some_var.compare_and_swap(<span class="number">5</span>, <span class="number">10</span>, Ordering::Relaxed), <span class="number">5</span>);
+<span class="macro">assert_eq!</span>(some_var.load(Ordering::Relaxed), <span class="number">10</span>);
+
+<span class="macro">assert_eq!</span>(some_var.compare_and_swap(<span class="number">6</span>, <span class="number">12</span>, Ordering::Relaxed), <span class="number">10</span>);
+<span class="macro">assert_eq!</span>(some_var.load(Ordering::Relaxed), <span class="number">10</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::sync::atomic::%7BAtomicU16,+Ordering%7D;%0A++++%0A++++let+some_var+=+AtomicU16::new(5);%0A++++%0A++++assert_eq!(some_var.compare_and_swap(5,+10,+Ordering::Relaxed),+5);%0A++++assert_eq!(some_var.load(Ordering::Relaxed),+10);%0A++++%0A++++assert_eq!(some_var.compare_and_swap(6,+12,+Ordering::Relaxed),+10);%0A++++assert_eq!(some_var.load(Ordering::Relaxed),+10);%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.compare_exchange" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.34.0, const unstable">1.34.0 (const: <a href="https://github.com/rust-lang/rust/issues/160078" title="Tracking issue for const_atomic">unstable</a>)</span> · <a class="src" href="../../../src/core/sync/atomic.rs.html#4090-4107">Source</a></span><h4 class="code-header">pub fn <a href="#method.compare_exchange" class="fn">compare_exchange</a>(
+    &amp;self,
+    current: <a class="primitive" href="../../primitive.u16.html">u16</a>,
+    new: <a class="primitive" href="../../primitive.u16.html">u16</a>,
+    success: <a class="enum" href="enum.Ordering.html" title="enum core::sync::atomic::Ordering">Ordering</a>,
+    failure: <a class="enum" href="enum.Ordering.html" title="enum core::sync::atomic::Ordering">Ordering</a>,
+) -&gt; <a class="enum" href="../../result/enum.Result.html" title="enum core::result::Result">Result</a>&lt;<a class="primitive" href="../../primitive.u16.html">u16</a>, <a class="primitive" href="../../primitive.u16.html">u16</a>&gt;</h4></section></summary><div class="docblock"><p>如果当前值和
+<code>current</code> 值相同，就把一个值存入这个原子整数。</p>
+<p>返回值是一个结果，它表明新值是否已经写入，并
+包含之前的值。成功时，这个值保证等于
+<code>current</code>。</p>
+<p><code>compare_exchange</code> 接收两个 <a href="enum.Ordering.html" title="enum core::sync::atomic::Ordering"><code>Ordering</code></a> 参数，用来描述此次操作的
+内存顺序。<code>success</code> 描述的是在比较成功时
+所执行的“读取-修改-写入”操作要求的顺序，这里说的比较是和 <code>current</code> 进行比较。
+<code>failure</code> 描述的是比较失败时
+所执行的读取操作要求的顺序。使用 <a href="enum.Ordering.html#variant.Acquire" title="variant core::sync::atomic::Ordering::Acquire"><code>Acquire</code></a> 作为成功时的顺序，会让这次操作的写入部分
+采用 <a href="enum.Ordering.html#variant.Relaxed" title="variant core::sync::atomic::Ordering::Relaxed"><code>Relaxed</code></a>，而使用 <a href="enum.Ordering.html#variant.Release" title="variant core::sync::atomic::Ordering::Release"><code>Release</code></a> 会让成功时的读取
+采用 <a href="enum.Ordering.html#variant.Relaxed" title="variant core::sync::atomic::Ordering::Relaxed"><code>Relaxed</code></a>。失败时的顺序只能是 <a href="enum.Ordering.html#variant.SeqCst" title="variant core::sync::atomic::Ordering::SeqCst"><code>SeqCst</code></a>、<a href="enum.Ordering.html#variant.Acquire" title="variant core::sync::atomic::Ordering::Acquire"><code>Acquire</code></a> 或 <a href="enum.Ordering.html#variant.Relaxed" title="variant core::sync::atomic::Ordering::Relaxed"><code>Relaxed</code></a>。</p>
+<p><strong>注意</strong>：只有支持对下列类型进行原子操作的平台才提供此方法：
+<a href="../../primitive.u16.html" title="primitive u16"><code>u16</code></a>.</p>
+<h5 id="示例-11"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-11">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::sync::atomic::{AtomicU16, Ordering};
+
+<span class="kw">let </span>some_var = AtomicU16::new(<span class="number">5</span>);
+
+<span class="macro">assert_eq!</span>(some_var.compare_exchange(<span class="number">5</span>, <span class="number">10</span>,
+                                     Ordering::Acquire,
+                                     Ordering::Relaxed),
+           <span class="prelude-val">Ok</span>(<span class="number">5</span>));
+<span class="macro">assert_eq!</span>(some_var.load(Ordering::Relaxed), <span class="number">10</span>);
+
+<span class="macro">assert_eq!</span>(some_var.compare_exchange(<span class="number">6</span>, <span class="number">12</span>,
+                                     Ordering::SeqCst,
+                                     Ordering::Acquire),
+           <span class="prelude-val">Err</span>(<span class="number">10</span>));
+<span class="macro">assert_eq!</span>(some_var.load(Ordering::Relaxed), <span class="number">10</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::sync::atomic::%7BAtomicU16,+Ordering%7D;%0A++++%0A++++let+some_var+=+AtomicU16::new(5);%0A++++%0A++++assert_eq!(some_var.compare_exchange(5,+10,%0A+++++++++++++++++++++++++++++++++++++++++Ordering::Acquire,%0A+++++++++++++++++++++++++++++++++++++++++Ordering::Relaxed),%0A+++++++++++++++Ok(5));%0A++++assert_eq!(some_var.load(Ordering::Relaxed),+10);%0A++++%0A++++assert_eq!(some_var.compare_exchange(6,+12,%0A+++++++++++++++++++++++++++++++++++++++++Ordering::SeqCst,%0A+++++++++++++++++++++++++++++++++++++++++Ordering::Acquire),%0A+++++++++++++++Err(10));%0A++++assert_eq!(some_var.load(Ordering::Relaxed),+10);%0A%7D&amp;edition=2024"></a></div><h5 id="注意事项"><a class="doc-anchor" href="#%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9">§</a><a id="considerations"></a>注意事项</h5>
+<p><code>compare_exchange</code> 是一种<a href="https://en.wikipedia.org/wiki/Compare-and-swap">比较并交换操作</a>，因此有 CAS 操作
+常见的缺点。尤其是，先读取这个值，再进行一次成功的
+用 <code>compare_exchange</code> 配合之前的那次读取，<em>并不能确保</em>其他线程没有
+在这期间改变过这个值！通常重要的是，当<em>相等</em>检查
+被用在 <code>compare_exchange</code> 里来检查某个值的<em>同一性</em>时，但相等
+并不一定意味着同一。对指针来说这是特别常见的情况，因为
+一个指针持有相同的地址，并不意味着那个地址上存在同一个对象！
+在这种情况下，<code>compare_exchange</code> 可能导致 <a href="https://en.wikipedia.org/wiki/ABA_problem">ABA 问题</a>。</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="method.compare_exchange_weak" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.34.0, const unstable">1.34.0 (const: <a href="https://github.com/rust-lang/rust/issues/160078" title="Tracking issue for const_atomic">unstable</a>)</span> · <a class="src" href="../../../src/core/sync/atomic.rs.html#4090-4107">Source</a></span><h4 class="code-header">pub fn <a href="#method.compare_exchange_weak" class="fn">compare_exchange_weak</a>(
+    &amp;self,
+    current: <a class="primitive" href="../../primitive.u16.html">u16</a>,
+    new: <a class="primitive" href="../../primitive.u16.html">u16</a>,
+    success: <a class="enum" href="enum.Ordering.html" title="enum core::sync::atomic::Ordering">Ordering</a>,
+    failure: <a class="enum" href="enum.Ordering.html" title="enum core::sync::atomic::Ordering">Ordering</a>,
+) -&gt; <a class="enum" href="../../result/enum.Result.html" title="enum core::result::Result">Result</a>&lt;<a class="primitive" href="../../primitive.u16.html">u16</a>, <a class="primitive" href="../../primitive.u16.html">u16</a>&gt;</h4></section></summary><div class="docblock"><p>如果当前值和
+<code>current</code> 值相同，就把一个值存入这个原子整数。</p>
+<p>和 <a href="struct.Atomic.html#method.compare_exchange" title="method core::sync::atomic::Atomic::compare_exchange"><code>AtomicU16::compare_exchange</code></a> 不同，
+这个函数允许虚假地失败，即使
+比较成功了也是如此，这能让某些
+平台上生成更高效的代码。返回值是一个结果，它表明新值是否
+已经写入，并包含之前的值。</p>
+<p><code>compare_exchange_weak</code> 接收两个 <a href="enum.Ordering.html" title="enum core::sync::atomic::Ordering"><code>Ordering</code></a> 参数，用来描述此次操作的
+内存顺序。<code>success</code> 描述的是在比较成功时
+所执行的“读取-修改-写入”操作要求的顺序，这里说的比较是和 <code>current</code> 进行比较。
+<code>failure</code> 描述的是比较失败时
+所执行的读取操作要求的顺序。使用 <a href="enum.Ordering.html#variant.Acquire" title="variant core::sync::atomic::Ordering::Acquire"><code>Acquire</code></a> 作为成功时的顺序，会让这次操作的写入部分
+采用 <a href="enum.Ordering.html#variant.Relaxed" title="variant core::sync::atomic::Ordering::Relaxed"><code>Relaxed</code></a>，而使用 <a href="enum.Ordering.html#variant.Release" title="variant core::sync::atomic::Ordering::Release"><code>Release</code></a> 会让成功时的读取
+采用 <a href="enum.Ordering.html#variant.Relaxed" title="variant core::sync::atomic::Ordering::Relaxed"><code>Relaxed</code></a>。失败时的顺序只能是 <a href="enum.Ordering.html#variant.SeqCst" title="variant core::sync::atomic::Ordering::SeqCst"><code>SeqCst</code></a>、<a href="enum.Ordering.html#variant.Acquire" title="variant core::sync::atomic::Ordering::Acquire"><code>Acquire</code></a> 或 <a href="enum.Ordering.html#variant.Relaxed" title="variant core::sync::atomic::Ordering::Relaxed"><code>Relaxed</code></a>。</p>
+<p><strong>注意</strong>：只有支持对下列类型进行原子操作的平台才提供此方法：
+<a href="../../primitive.u16.html" title="primitive u16"><code>u16</code></a>.</p>
+<h5 id="示例-12"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-12">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::sync::atomic::{AtomicU16, Ordering};
+
+<span class="kw">let </span>val = AtomicU16::new(<span class="number">4</span>);
+
+<span class="kw">let </span><span class="kw-2">mut </span>old = val.load(Ordering::Relaxed);
+<span class="kw">loop </span>{
+    <span class="kw">let </span>new = old * <span class="number">2</span>;
+    <span class="kw">match </span>val.compare_exchange_weak(old, new, Ordering::SeqCst, Ordering::Relaxed) {
+        <span class="prelude-val">Ok</span>(<span class="kw">_</span>) =&gt; <span class="kw">break</span>,
+        <span class="prelude-val">Err</span>(x) =&gt; old = x,
+    }
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::sync::atomic::%7BAtomicU16,+Ordering%7D;%0A++++%0A++++let+val+=+AtomicU16::new(4);%0A++++%0A++++let+mut+old+=+val.load(Ordering::Relaxed);%0A++++loop+%7B%0A++++++++let+new+=+old+*+2;%0A++++++++match+val.compare_exchange_weak(old,+new,+Ordering::SeqCst,+Ordering::Relaxed)+%7B%0A++++++++++++Ok(_)+=%3E+break,%0A++++++++++++Err(x)+=%3E+old+=+x,%0A++++++++%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div><h5 id="注意事项-1"><a class="doc-anchor" href="#%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9-1">§</a><a id="considerations"></a>注意事项</h5>
+<p><code>compare_exchange</code> 是一种<a href="https://en.wikipedia.org/wiki/Compare-and-swap">比较并交换操作</a>，因此有 CAS 操作
+常见的缺点。尤其是，先读取这个值，再进行一次成功的
+<code>compare_exchange</code> 配合之前的那次读取，<em>并不能确保</em>其他线程没有
+在这期间改变过这个值！通常重要的是，当<em>相等</em>检查
+被用在 <code>compare_exchange</code> 里来检查某个值的<em>同一性</em>时，但相等
+并不一定意味着同一。对指针来说这是特别常见的情况，因为
+一个指针持有相同的地址，并不意味着那个地址上存在同一个对象！
+在这种情况下，<code>compare_exchange</code> 可能导致 <a href="https://en.wikipedia.org/wiki/ABA_problem">ABA 问题</a>。</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="method.fetch_add" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.34.0, const unstable">1.34.0 (const: <a href="https://github.com/rust-lang/rust/issues/160078" title="Tracking issue for const_atomic">unstable</a>)</span> · <a class="src" href="../../../src/core/sync/atomic.rs.html#4090-4107">Source</a></span><h4 class="code-header">pub fn <a href="#method.fetch_add" class="fn">fetch_add</a>(&amp;self, val: <a class="primitive" href="../../primitive.u16.html">u16</a>, order: <a class="enum" href="enum.Ordering.html" title="enum core::sync::atomic::Ordering">Ordering</a>) -&gt; <a class="primitive" href="../../primitive.u16.html">u16</a></h4></section></summary><div class="docblock"><p>给当前值加上一个值，并返回之前的值。</p>
+<p>这个操作在溢出时会回绕（wrap around，也就是从头再来）。</p>
+<p><code>fetch_add</code> 接收一个 <a href="enum.Ordering.html" title="enum core::sync::atomic::Ordering"><code>Ordering</code></a> 参数，用来描述此次操作的
+内存顺序。所有顺序模式都可以用。注意，使用
+<a href="enum.Ordering.html#variant.Acquire" title="variant core::sync::atomic::Ordering::Acquire"><code>Acquire</code></a> 会让这次操作的写入部分采用 <a href="enum.Ordering.html#variant.Relaxed" title="variant core::sync::atomic::Ordering::Relaxed"><code>Relaxed</code></a>，
+而使用 <a href="enum.Ordering.html#variant.Release" title="variant core::sync::atomic::Ordering::Release"><code>Release</code></a> 会让读取部分采用 <a href="enum.Ordering.html#variant.Relaxed" title="variant core::sync::atomic::Ordering::Relaxed"><code>Relaxed</code></a>。</p>
+<p><strong>注意</strong>：只有支持对下列类型进行原子操作的平台才提供此方法：
+<a href="../../primitive.u16.html" title="primitive u16"><code>u16</code></a>.</p>
+<h5 id="示例-13"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-13">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::sync::atomic::{AtomicU16, Ordering};
+
+<span class="kw">let </span>foo = AtomicU16::new(<span class="number">0</span>);
+<span class="macro">assert_eq!</span>(foo.fetch_add(<span class="number">10</span>, Ordering::SeqCst), <span class="number">0</span>);
+<span class="macro">assert_eq!</span>(foo.load(Ordering::SeqCst), <span class="number">10</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::sync::atomic::%7BAtomicU16,+Ordering%7D;%0A++++%0A++++let+foo+=+AtomicU16::new(0);%0A++++assert_eq!(foo.fetch_add(10,+Ordering::SeqCst),+0);%0A++++assert_eq!(foo.load(Ordering::SeqCst),+10);%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.fetch_sub" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.34.0, const unstable">1.34.0 (const: <a href="https://github.com/rust-lang/rust/issues/160078" title="Tracking issue for const_atomic">unstable</a>)</span> · <a class="src" href="../../../src/core/sync/atomic.rs.html#4090-4107">Source</a></span><h4 class="code-header">pub fn <a href="#method.fetch_sub" class="fn">fetch_sub</a>(&amp;self, val: <a class="primitive" href="../../primitive.u16.html">u16</a>, order: <a class="enum" href="enum.Ordering.html" title="enum core::sync::atomic::Ordering">Ordering</a>) -&gt; <a class="primitive" href="../../primitive.u16.html">u16</a></h4></section></summary><div class="docblock"><p>从当前值减去一个值，并返回之前的值。</p>
+<p>这个操作在溢出时会回绕（wrap around，也就是从头再来）。</p>
+<p><code>fetch_sub</code> 接收一个 <a href="enum.Ordering.html" title="enum core::sync::atomic::Ordering"><code>Ordering</code></a> 参数，用来描述此次操作的
+内存顺序。所有顺序模式都可以用。注意，使用
+<a href="enum.Ordering.html#variant.Acquire" title="variant core::sync::atomic::Ordering::Acquire"><code>Acquire</code></a> 会让这次操作的写入部分采用 <a href="enum.Ordering.html#variant.Relaxed" title="variant core::sync::atomic::Ordering::Relaxed"><code>Relaxed</code></a>，
+而使用 <a href="enum.Ordering.html#variant.Release" title="variant core::sync::atomic::Ordering::Release"><code>Release</code></a> 会让读取部分采用 <a href="enum.Ordering.html#variant.Relaxed" title="variant core::sync::atomic::Ordering::Relaxed"><code>Relaxed</code></a>。</p>
+<p><strong>注意</strong>：只有支持对下列类型进行原子操作的平台才提供此方法：
+<a href="../../primitive.u16.html" title="primitive u16"><code>u16</code></a>.</p>
+<h5 id="示例-14"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-14">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::sync::atomic::{AtomicU16, Ordering};
+
+<span class="kw">let </span>foo = AtomicU16::new(<span class="number">20</span>);
+<span class="macro">assert_eq!</span>(foo.fetch_sub(<span class="number">10</span>, Ordering::SeqCst), <span class="number">20</span>);
+<span class="macro">assert_eq!</span>(foo.load(Ordering::SeqCst), <span class="number">10</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::sync::atomic::%7BAtomicU16,+Ordering%7D;%0A++++%0A++++let+foo+=+AtomicU16::new(20);%0A++++assert_eq!(foo.fetch_sub(10,+Ordering::SeqCst),+20);%0A++++assert_eq!(foo.load(Ordering::SeqCst),+10);%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.fetch_and" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.34.0, const unstable">1.34.0 (const: <a href="https://github.com/rust-lang/rust/issues/160078" title="Tracking issue for const_atomic">unstable</a>)</span> · <a class="src" href="../../../src/core/sync/atomic.rs.html#4090-4107">Source</a></span><h4 class="code-header">pub fn <a href="#method.fetch_and" class="fn">fetch_and</a>(&amp;self, val: <a class="primitive" href="../../primitive.u16.html">u16</a>, order: <a class="enum" href="enum.Ordering.html" title="enum core::sync::atomic::Ordering">Ordering</a>) -&gt; <a class="primitive" href="../../primitive.u16.html">u16</a></h4></section></summary><div class="docblock"><p>和当前值进行按位“与”（and）运算。</p>
+<p>对当前值和参数 <code>val</code> 进行按位“与”运算，并
+把新值设置成运算的结果。</p>
+<p>返回之前的值。</p>
+<p><code>fetch_and</code> 接收一个 <a href="enum.Ordering.html" title="enum core::sync::atomic::Ordering"><code>Ordering</code></a> 参数，用来描述此次操作的
+内存顺序。所有顺序模式都可以用。注意，使用
+<a href="enum.Ordering.html#variant.Acquire" title="variant core::sync::atomic::Ordering::Acquire"><code>Acquire</code></a> 会让这次操作的写入部分采用 <a href="enum.Ordering.html#variant.Relaxed" title="variant core::sync::atomic::Ordering::Relaxed"><code>Relaxed</code></a>，
+而使用 <a href="enum.Ordering.html#variant.Release" title="variant core::sync::atomic::Ordering::Release"><code>Release</code></a> 会让读取部分采用 <a href="enum.Ordering.html#variant.Relaxed" title="variant core::sync::atomic::Ordering::Relaxed"><code>Relaxed</code></a>。</p>
+<p><strong>注意</strong>：只有支持对下列类型进行原子操作的平台才提供此方法：
+<a href="../../primitive.u16.html" title="primitive u16"><code>u16</code></a>.</p>
+<h5 id="示例-15"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-15">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::sync::atomic::{AtomicU16, Ordering};
+
+<span class="kw">let </span>foo = AtomicU16::new(<span class="number">0b101101</span>);
+<span class="macro">assert_eq!</span>(foo.fetch_and(<span class="number">0b110011</span>, Ordering::SeqCst), <span class="number">0b101101</span>);
+<span class="macro">assert_eq!</span>(foo.load(Ordering::SeqCst), <span class="number">0b100001</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::sync::atomic::%7BAtomicU16,+Ordering%7D;%0A++++%0A++++let+foo+=+AtomicU16::new(0b101101);%0A++++assert_eq!(foo.fetch_and(0b110011,+Ordering::SeqCst),+0b101101);%0A++++assert_eq!(foo.load(Ordering::SeqCst),+0b100001);%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.fetch_nand" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.34.0, const unstable">1.34.0 (const: <a href="https://github.com/rust-lang/rust/issues/160078" title="Tracking issue for const_atomic">unstable</a>)</span> · <a class="src" href="../../../src/core/sync/atomic.rs.html#4090-4107">Source</a></span><h4 class="code-header">pub fn <a href="#method.fetch_nand" class="fn">fetch_nand</a>(&amp;self, val: <a class="primitive" href="../../primitive.u16.html">u16</a>, order: <a class="enum" href="enum.Ordering.html" title="enum core::sync::atomic::Ordering">Ordering</a>) -&gt; <a class="primitive" href="../../primitive.u16.html">u16</a></h4></section></summary><div class="docblock"><p>和当前值进行按位“与非”（nand）运算。</p>
+<p>对当前值和参数 <code>val</code> 进行按位“与非”运算，并
+把新值设置成运算的结果。</p>
+<p>返回之前的值。</p>
+<p><code>fetch_nand</code> 接收一个 <a href="enum.Ordering.html" title="enum core::sync::atomic::Ordering"><code>Ordering</code></a> 参数，用来描述此次操作的
+内存顺序。所有顺序模式都可以用。注意，使用
+<a href="enum.Ordering.html#variant.Acquire" title="variant core::sync::atomic::Ordering::Acquire"><code>Acquire</code></a> 会让这次操作的写入部分采用 <a href="enum.Ordering.html#variant.Relaxed" title="variant core::sync::atomic::Ordering::Relaxed"><code>Relaxed</code></a>，
+而使用 <a href="enum.Ordering.html#variant.Release" title="variant core::sync::atomic::Ordering::Release"><code>Release</code></a> 会让读取部分采用 <a href="enum.Ordering.html#variant.Relaxed" title="variant core::sync::atomic::Ordering::Relaxed"><code>Relaxed</code></a>。</p>
+<p><strong>注意</strong>：只有支持对下列类型进行原子操作的平台才提供此方法：
+<a href="../../primitive.u16.html" title="primitive u16"><code>u16</code></a>.</p>
+<h5 id="示例-16"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-16">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::sync::atomic::{AtomicU16, Ordering};
+
+<span class="kw">let </span>foo = AtomicU16::new(<span class="number">0x13</span>);
+<span class="macro">assert_eq!</span>(foo.fetch_nand(<span class="number">0x31</span>, Ordering::SeqCst), <span class="number">0x13</span>);
+<span class="macro">assert_eq!</span>(foo.load(Ordering::SeqCst), !(<span class="number">0x13 </span>&amp; <span class="number">0x31</span>));</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::sync::atomic::%7BAtomicU16,+Ordering%7D;%0A++++%0A++++let+foo+=+AtomicU16::new(0x13);%0A++++assert_eq!(foo.fetch_nand(0x31,+Ordering::SeqCst),+0x13);%0A++++assert_eq!(foo.load(Ordering::SeqCst),+!(0x13+%26+0x31));%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.fetch_or" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.34.0, const unstable">1.34.0 (const: <a href="https://github.com/rust-lang/rust/issues/160078" title="Tracking issue for const_atomic">unstable</a>)</span> · <a class="src" href="../../../src/core/sync/atomic.rs.html#4090-4107">Source</a></span><h4 class="code-header">pub fn <a href="#method.fetch_or" class="fn">fetch_or</a>(&amp;self, val: <a class="primitive" href="../../primitive.u16.html">u16</a>, order: <a class="enum" href="enum.Ordering.html" title="enum core::sync::atomic::Ordering">Ordering</a>) -&gt; <a class="primitive" href="../../primitive.u16.html">u16</a></h4></section></summary><div class="docblock"><p>和当前值进行按位“或”（or）运算。</p>
+<p>对当前值和参数 <code>val</code> 进行按位“或”运算，并
+把新值设置成运算的结果。</p>
+<p>返回之前的值。</p>
+<p><code>fetch_or</code> 接收一个 <a href="enum.Ordering.html" title="enum core::sync::atomic::Ordering"><code>Ordering</code></a> 参数，用来描述此次操作的
+内存顺序。所有顺序模式都可以用。注意，使用
+<a href="enum.Ordering.html#variant.Acquire" title="variant core::sync::atomic::Ordering::Acquire"><code>Acquire</code></a> 会让这次操作的写入部分采用 <a href="enum.Ordering.html#variant.Relaxed" title="variant core::sync::atomic::Ordering::Relaxed"><code>Relaxed</code></a>，
+而使用 <a href="enum.Ordering.html#variant.Release" title="variant core::sync::atomic::Ordering::Release"><code>Release</code></a> 会让读取部分采用 <a href="enum.Ordering.html#variant.Relaxed" title="variant core::sync::atomic::Ordering::Relaxed"><code>Relaxed</code></a>。</p>
+<p><strong>注意</strong>：只有支持对下列类型进行原子操作的平台才提供此方法：
+<a href="../../primitive.u16.html" title="primitive u16"><code>u16</code></a>.</p>
+<h5 id="示例-17"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-17">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::sync::atomic::{AtomicU16, Ordering};
+
+<span class="kw">let </span>foo = AtomicU16::new(<span class="number">0b101101</span>);
+<span class="macro">assert_eq!</span>(foo.fetch_or(<span class="number">0b110011</span>, Ordering::SeqCst), <span class="number">0b101101</span>);
+<span class="macro">assert_eq!</span>(foo.load(Ordering::SeqCst), <span class="number">0b111111</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::sync::atomic::%7BAtomicU16,+Ordering%7D;%0A++++%0A++++let+foo+=+AtomicU16::new(0b101101);%0A++++assert_eq!(foo.fetch_or(0b110011,+Ordering::SeqCst),+0b101101);%0A++++assert_eq!(foo.load(Ordering::SeqCst),+0b111111);%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.fetch_xor" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.34.0, const unstable">1.34.0 (const: <a href="https://github.com/rust-lang/rust/issues/160078" title="Tracking issue for const_atomic">unstable</a>)</span> · <a class="src" href="../../../src/core/sync/atomic.rs.html#4090-4107">Source</a></span><h4 class="code-header">pub fn <a href="#method.fetch_xor" class="fn">fetch_xor</a>(&amp;self, val: <a class="primitive" href="../../primitive.u16.html">u16</a>, order: <a class="enum" href="enum.Ordering.html" title="enum core::sync::atomic::Ordering">Ordering</a>) -&gt; <a class="primitive" href="../../primitive.u16.html">u16</a></h4></section></summary><div class="docblock"><p>和当前值进行按位“异或”（xor）运算。</p>
+<p>对当前值和参数 <code>val</code> 进行按位“异或”运算，并
+把新值设置成运算的结果。</p>
+<p>返回之前的值。</p>
+<p><code>fetch_xor</code> 接收一个 <a href="enum.Ordering.html" title="enum core::sync::atomic::Ordering"><code>Ordering</code></a> 参数，用来描述此次操作的
+内存顺序。所有顺序模式都可以用。注意，使用
+<a href="enum.Ordering.html#variant.Acquire" title="variant core::sync::atomic::Ordering::Acquire"><code>Acquire</code></a> 会让这次操作的写入部分采用 <a href="enum.Ordering.html#variant.Relaxed" title="variant core::sync::atomic::Ordering::Relaxed"><code>Relaxed</code></a>，
+而使用 <a href="enum.Ordering.html#variant.Release" title="variant core::sync::atomic::Ordering::Release"><code>Release</code></a> 会让读取部分采用 <a href="enum.Ordering.html#variant.Relaxed" title="variant core::sync::atomic::Ordering::Relaxed"><code>Relaxed</code></a>。</p>
+<p><strong>注意</strong>：只有支持对下列类型进行原子操作的平台才提供此方法：
+<a href="../../primitive.u16.html" title="primitive u16"><code>u16</code></a>.</p>
+<h5 id="示例-18"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-18">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::sync::atomic::{AtomicU16, Ordering};
+
+<span class="kw">let </span>foo = AtomicU16::new(<span class="number">0b101101</span>);
+<span class="macro">assert_eq!</span>(foo.fetch_xor(<span class="number">0b110011</span>, Ordering::SeqCst), <span class="number">0b101101</span>);
+<span class="macro">assert_eq!</span>(foo.load(Ordering::SeqCst), <span class="number">0b011110</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::sync::atomic::%7BAtomicU16,+Ordering%7D;%0A++++%0A++++let+foo+=+AtomicU16::new(0b101101);%0A++++assert_eq!(foo.fetch_xor(0b110011,+Ordering::SeqCst),+0b101101);%0A++++assert_eq!(foo.load(Ordering::SeqCst),+0b011110);%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle deprecated" open><summary><section id="method.fetch_update" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.45.0">1.45.0</span> · <a class="src" href="../../../src/core/sync/atomic.rs.html#4090-4107">Source</a></span><h4 class="code-header">pub fn <a href="#method.fetch_update" class="fn">fetch_update</a>&lt;F&gt;(
+    &amp;self,
+    set_order: <a class="enum" href="enum.Ordering.html" title="enum core::sync::atomic::Ordering">Ordering</a>,
+    fetch_order: <a class="enum" href="enum.Ordering.html" title="enum core::sync::atomic::Ordering">Ordering</a>,
+    f: F,
+) -&gt; <a class="enum" href="../../result/enum.Result.html" title="enum core::result::Result">Result</a>&lt;<a class="primitive" href="../../primitive.u16.html">u16</a>, <a class="primitive" href="../../primitive.u16.html">u16</a>&gt;<div class="where">where
+    F: <a class="trait" href="../../ops/trait.FnMut.html" title="trait core::ops::FnMut">FnMut</a>(<a class="primitive" href="../../primitive.u16.html">u16</a>) -&gt; <a class="enum" href="../../option/enum.Option.html" title="enum core::option::Option">Option</a>&lt;<a class="primitive" href="../../primitive.u16.html">u16</a>&gt;,</div></h4></section><span class="item-info"><div class="stab deprecated"><span class="emoji">👎</span><span>Deprecated since 1.99.0: <p>renamed to <code>try_update</code> for consistency</p>
+</span></div></span></summary><div class="docblock"><p>它是下面这个方法的别名：
+<a href="struct.Atomic.html#method.try_update" title="method core::sync::atomic::Atomic::try_update"><code>AtomicU16::try_update</code></a>
+两个名字指的是同一个方法。</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="method.try_update" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.95.0">1.95.0</span> · <a class="src" href="../../../src/core/sync/atomic.rs.html#4090-4107">Source</a></span><h4 class="code-header">pub fn <a href="#method.try_update" class="fn">try_update</a>(
+    &amp;self,
+    set_order: <a class="enum" href="enum.Ordering.html" title="enum core::sync::atomic::Ordering">Ordering</a>,
+    fetch_order: <a class="enum" href="enum.Ordering.html" title="enum core::sync::atomic::Ordering">Ordering</a>,
+    f: impl <a class="trait" href="../../ops/trait.FnMut.html" title="trait core::ops::FnMut">FnMut</a>(<a class="primitive" href="../../primitive.u16.html">u16</a>) -&gt; <a class="enum" href="../../option/enum.Option.html" title="enum core::option::Option">Option</a>&lt;<a class="primitive" href="../../primitive.u16.html">u16</a>&gt;,
+) -&gt; <a class="enum" href="../../result/enum.Result.html" title="enum core::result::Result">Result</a>&lt;<a class="primitive" href="../../primitive.u16.html">u16</a>, <a class="primitive" href="../../primitive.u16.html">u16</a>&gt;</h4></section></summary><div class="docblock"><p>取出当前的值，并对它应用一个会返回可选新值的
+函数。如果函数返回了 <code>Some(_)</code>，就返回一个 <code>Ok(previous_value)</code> 的 <code>Result</code>，否则
+返回 <code>Err(previous_value)</code>。</p>
+<p>另请参见：<a href="struct.Atomic.html#method.update" title="method core::sync::atomic::Atomic::update"><code>update</code></a>。</p>
+<p>注意：如果在此期间这个值被其他线程改过了，这个函数可能会被调用多次，
+只要函数仍然返回 <code>Some(_)</code>；但对存储的值来说，这个函数只会被应用
+一次。</p>
+<p><code>try_update</code> 接收两个 <a href="enum.Ordering.html" title="enum core::sync::atomic::Ordering"><code>Ordering</code></a> 参数，用来描述此次操作的内存顺序。
+第一个描述的是这次操作最终成功时所要求的顺序，而第二个
+描述的是读取操作所要求的顺序。它们分别对应
+<a href="struct.Atomic.html#method.compare_exchange" title="method core::sync::atomic::Atomic::compare_exchange"><code>AtomicU16::compare_exchange</code></a>
+的成功顺序和失败顺序。</p>
+<p>使用 <a href="enum.Ordering.html#variant.Acquire" title="variant core::sync::atomic::Ordering::Acquire"><code>Acquire</code></a> 作为成功时的顺序，会让这次操作的写入部分
+采用 <a href="enum.Ordering.html#variant.Relaxed" title="variant core::sync::atomic::Ordering::Relaxed"><code>Relaxed</code></a>，而使用 <a href="enum.Ordering.html#variant.Release" title="variant core::sync::atomic::Ordering::Release"><code>Release</code></a> 会让最终成功时的读取
+采用 <a href="enum.Ordering.html#variant.Relaxed" title="variant core::sync::atomic::Ordering::Relaxed"><code>Relaxed</code></a>。（失败的）读取顺序只能是 <a href="enum.Ordering.html#variant.SeqCst" title="variant core::sync::atomic::Ordering::SeqCst"><code>SeqCst</code></a>、<a href="enum.Ordering.html#variant.Acquire" title="variant core::sync::atomic::Ordering::Acquire"><code>Acquire</code></a> 或 <a href="enum.Ordering.html#variant.Relaxed" title="variant core::sync::atomic::Ordering::Relaxed"><code>Relaxed</code></a>。</p>
+<p><strong>注意</strong>：只有支持对下列类型进行原子操作的平台才提供此方法：
+<a href="../../primitive.u16.html" title="primitive u16"><code>u16</code></a>.</p>
+<h5 id="注意事项-2"><a class="doc-anchor" href="#%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9-2">§</a><a id="considerations"></a>注意事项</h5>
+<p>这个方法不是魔法；它不是由硬件提供的，它的行为也不像
+临界区或互斥锁。</p>
+<p>它是在原子的<a href="https://en.wikipedia.org/wiki/Compare-and-swap">比较并交换操作</a>之上实现的，因此
+CAS 操作常见的缺点。尤其是，要小心 <a href="https://en.wikipedia.org/wiki/ABA_problem">ABA 问题</a>，
+如果这个原子整数是一个索引，或者更一般地说，如果仅仅知道它的<em>位值</em>（bitwise value）
+本身并不足以确保任何所需的前置条件。</p>
+<h5 id="示例-19"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-19">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::sync::atomic::{AtomicU16, Ordering};
+
+<span class="kw">let </span>x = AtomicU16::new(<span class="number">7</span>);
+<span class="macro">assert_eq!</span>(x.try_update(Ordering::SeqCst, Ordering::SeqCst, |<span class="kw">_</span>| <span class="prelude-val">None</span>), <span class="prelude-val">Err</span>(<span class="number">7</span>));
+<span class="macro">assert_eq!</span>(x.try_update(Ordering::SeqCst, Ordering::SeqCst, |x| <span class="prelude-val">Some</span>(x + <span class="number">1</span>)), <span class="prelude-val">Ok</span>(<span class="number">7</span>));
+<span class="macro">assert_eq!</span>(x.try_update(Ordering::SeqCst, Ordering::SeqCst, |x| <span class="prelude-val">Some</span>(x + <span class="number">1</span>)), <span class="prelude-val">Ok</span>(<span class="number">8</span>));
+<span class="macro">assert_eq!</span>(x.load(Ordering::SeqCst), <span class="number">9</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::sync::atomic::%7BAtomicU16,+Ordering%7D;%0A++++%0A++++let+x+=+AtomicU16::new(7);%0A++++assert_eq!(x.try_update(Ordering::SeqCst,+Ordering::SeqCst,+%7C_%7C+None),+Err(7));%0A++++assert_eq!(x.try_update(Ordering::SeqCst,+Ordering::SeqCst,+%7Cx%7C+Some(x+%2B+1)),+Ok(7));%0A++++assert_eq!(x.try_update(Ordering::SeqCst,+Ordering::SeqCst,+%7Cx%7C+Some(x+%2B+1)),+Ok(8));%0A++++assert_eq!(x.load(Ordering::SeqCst),+9);%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.update" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.95.0">1.95.0</span> · <a class="src" href="../../../src/core/sync/atomic.rs.html#4090-4107">Source</a></span><h4 class="code-header">pub fn <a href="#method.update" class="fn">update</a>(
+    &amp;self,
+    set_order: <a class="enum" href="enum.Ordering.html" title="enum core::sync::atomic::Ordering">Ordering</a>,
+    fetch_order: <a class="enum" href="enum.Ordering.html" title="enum core::sync::atomic::Ordering">Ordering</a>,
+    f: impl <a class="trait" href="../../ops/trait.FnMut.html" title="trait core::ops::FnMut">FnMut</a>(<a class="primitive" href="../../primitive.u16.html">u16</a>) -&gt; <a class="primitive" href="../../primitive.u16.html">u16</a>,
+) -&gt; <a class="primitive" href="../../primitive.u16.html">u16</a></h4></section></summary><div class="docblock"><p>取出当前的值，并对它应用一个会返回新值的函数。
+新值会被存储起来，旧值会被返回。</p>
+<p>See also: <a href="struct.Atomic.html#method.try_update" title="method core::sync::atomic::Atomic::try_update"><code>try_update</code></a>.</p>
+<p>注意：如果在此期间这个值被其他线程改过了，这个函数可能会被调用多次，
+但对存储的值来说，这个函数只会被应用一次。</p>
+<p><code>update</code> 接收两个 <a href="enum.Ordering.html" title="enum core::sync::atomic::Ordering"><code>Ordering</code></a> 参数，用来描述此次操作的内存顺序。
+第一个描述的是这次操作最终成功时所要求的顺序，而第二个
+描述的是读取操作所要求的顺序。它们分别对应
+<a href="struct.Atomic.html#method.compare_exchange" title="method core::sync::atomic::Atomic::compare_exchange"><code>AtomicU16::compare_exchange</code></a>
+的成功顺序和失败顺序。</p>
+<p>使用 <a href="enum.Ordering.html#variant.Acquire" title="variant core::sync::atomic::Ordering::Acquire"><code>Acquire</code></a> 作为成功时的顺序，会让这次操作的写入部分
+采用 <a href="enum.Ordering.html#variant.Relaxed" title="variant core::sync::atomic::Ordering::Relaxed"><code>Relaxed</code></a>，而使用 <a href="enum.Ordering.html#variant.Release" title="variant core::sync::atomic::Ordering::Release"><code>Release</code></a> 会让最终成功时的读取
+采用 <a href="enum.Ordering.html#variant.Relaxed" title="variant core::sync::atomic::Ordering::Relaxed"><code>Relaxed</code></a>。（失败的）读取顺序只能是 <a href="enum.Ordering.html#variant.SeqCst" title="variant core::sync::atomic::Ordering::SeqCst"><code>SeqCst</code></a>、<a href="enum.Ordering.html#variant.Acquire" title="variant core::sync::atomic::Ordering::Acquire"><code>Acquire</code></a> 或 <a href="enum.Ordering.html#variant.Relaxed" title="variant core::sync::atomic::Ordering::Relaxed"><code>Relaxed</code></a>。</p>
+<p><strong>注意</strong>：只有支持对下列类型进行原子操作的平台才提供此方法：
+<a href="../../primitive.u16.html" title="primitive u16"><code>u16</code></a>.</p>
+<h5 id="注意事项-3"><a class="doc-anchor" href="#%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9-3">§</a><a id="considerations"></a>注意事项</h5>
+<p>这个方法不是魔法；它不是由硬件提供的，它的行为也不像
+临界区或互斥锁。</p>
+<p>它是在原子的<a href="https://en.wikipedia.org/wiki/Compare-and-swap">比较并交换操作</a>之上实现的，因此
+有 CAS 操作常见的缺点。尤其是，要小心 <a href="https://en.wikipedia.org/wiki/ABA_problem">ABA 问题</a>，
+如果这个原子整数是一个索引，或者更一般地说，如果仅仅知道它的<em>位值</em>（bitwise value）
+本身并不足以确保任何所需的前置条件。</p>
+<h5 id="示例-20"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-20">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::sync::atomic::{AtomicU16, Ordering};
+
+<span class="kw">let </span>x = AtomicU16::new(<span class="number">7</span>);
+<span class="macro">assert_eq!</span>(x.update(Ordering::SeqCst, Ordering::SeqCst, |x| x + <span class="number">1</span>), <span class="number">7</span>);
+<span class="macro">assert_eq!</span>(x.update(Ordering::SeqCst, Ordering::SeqCst, |x| x + <span class="number">1</span>), <span class="number">8</span>);
+<span class="macro">assert_eq!</span>(x.load(Ordering::SeqCst), <span class="number">9</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::sync::atomic::%7BAtomicU16,+Ordering%7D;%0A++++%0A++++let+x+=+AtomicU16::new(7);%0A++++assert_eq!(x.update(Ordering::SeqCst,+Ordering::SeqCst,+%7Cx%7C+x+%2B+1),+7);%0A++++assert_eq!(x.update(Ordering::SeqCst,+Ordering::SeqCst,+%7Cx%7C+x+%2B+1),+8);%0A++++assert_eq!(x.load(Ordering::SeqCst),+9);%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.fetch_max" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.45.0, const unstable">1.45.0 (const: <a href="https://github.com/rust-lang/rust/issues/160078" title="Tracking issue for const_atomic">unstable</a>)</span> · <a class="src" href="../../../src/core/sync/atomic.rs.html#4090-4107">Source</a></span><h4 class="code-header">pub fn <a href="#method.fetch_max" class="fn">fetch_max</a>(&amp;self, val: <a class="primitive" href="../../primitive.u16.html">u16</a>, order: <a class="enum" href="enum.Ordering.html" title="enum core::sync::atomic::Ordering">Ordering</a>) -&gt; <a class="primitive" href="../../primitive.u16.html">u16</a></h4></section></summary><div class="docblock"><p>和当前值取最大值。</p>
+<p>求出当前值和参数 <code>val</code> 中的最大值，并
+把新值设置成这个结果。</p>
+<p>返回之前的值。</p>
+<p><code>fetch_max</code> 接收一个 <a href="enum.Ordering.html" title="enum core::sync::atomic::Ordering"><code>Ordering</code></a> 参数，用来描述此次操作的
+内存顺序。所有顺序模式都可以用。注意，使用
+<a href="enum.Ordering.html#variant.Acquire" title="variant core::sync::atomic::Ordering::Acquire"><code>Acquire</code></a> 会让这次操作的写入部分采用 <a href="enum.Ordering.html#variant.Relaxed" title="variant core::sync::atomic::Ordering::Relaxed"><code>Relaxed</code></a>，
+而使用 <a href="enum.Ordering.html#variant.Release" title="variant core::sync::atomic::Ordering::Release"><code>Release</code></a> 会让读取部分采用 <a href="enum.Ordering.html#variant.Relaxed" title="variant core::sync::atomic::Ordering::Relaxed"><code>Relaxed</code></a>。</p>
+<p><strong>注意</strong>：只有支持对下列类型进行原子操作的平台才提供此方法：
+<a href="../../primitive.u16.html" title="primitive u16"><code>u16</code></a>.</p>
+<h5 id="示例-21"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-21">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::sync::atomic::{AtomicU16, Ordering};
+
+<span class="kw">let </span>foo = AtomicU16::new(<span class="number">23</span>);
+<span class="macro">assert_eq!</span>(foo.fetch_max(<span class="number">42</span>, Ordering::SeqCst), <span class="number">23</span>);
+<span class="macro">assert_eq!</span>(foo.load(Ordering::SeqCst), <span class="number">42</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::sync::atomic::%7BAtomicU16,+Ordering%7D;%0A++++%0A++++let+foo+=+AtomicU16::new(23);%0A++++assert_eq!(foo.fetch_max(42,+Ordering::SeqCst),+23);%0A++++assert_eq!(foo.load(Ordering::SeqCst),+42);%0A%7D&amp;edition=2024"></a></div>
+<p>如果你想一步就得到最大值，可以这样写：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::sync::atomic::{AtomicU16, Ordering};
+
+<span class="kw">let </span>foo = AtomicU16::new(<span class="number">23</span>);
+<span class="kw">let </span>bar = <span class="number">42</span>;
+<span class="kw">let </span>max_foo = foo.fetch_max(bar, Ordering::SeqCst).max(bar);
+<span class="macro">assert!</span>(max_foo == <span class="number">42</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::sync::atomic::%7BAtomicU16,+Ordering%7D;%0A++++%0A++++let+foo+=+AtomicU16::new(23);%0A++++let+bar+=+42;%0A++++let+max_foo+=+foo.fetch_max(bar,+Ordering::SeqCst).max(bar);%0A++++assert!(max_foo+==+42);%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.fetch_min" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.45.0, const unstable">1.45.0 (const: <a href="https://github.com/rust-lang/rust/issues/160078" title="Tracking issue for const_atomic">unstable</a>)</span> · <a class="src" href="../../../src/core/sync/atomic.rs.html#4090-4107">Source</a></span><h4 class="code-header">pub fn <a href="#method.fetch_min" class="fn">fetch_min</a>(&amp;self, val: <a class="primitive" href="../../primitive.u16.html">u16</a>, order: <a class="enum" href="enum.Ordering.html" title="enum core::sync::atomic::Ordering">Ordering</a>) -&gt; <a class="primitive" href="../../primitive.u16.html">u16</a></h4></section></summary><div class="docblock"><p>和当前值取最小值。</p>
+<p>求出当前值和参数 <code>val</code> 中的最小值，并
+把新值设置成这个结果。</p>
+<p>返回之前的值。</p>
+<p><code>fetch_min</code> 接收一个 <a href="enum.Ordering.html" title="enum core::sync::atomic::Ordering"><code>Ordering</code></a> 参数，用来描述此次操作的
+内存顺序。所有顺序模式都可以用。注意，使用
+<a href="enum.Ordering.html#variant.Acquire" title="variant core::sync::atomic::Ordering::Acquire"><code>Acquire</code></a> 会让这次操作的写入部分采用 <a href="enum.Ordering.html#variant.Relaxed" title="variant core::sync::atomic::Ordering::Relaxed"><code>Relaxed</code></a>，
+而使用 <a href="enum.Ordering.html#variant.Release" title="variant core::sync::atomic::Ordering::Release"><code>Release</code></a> 会让读取部分采用 <a href="enum.Ordering.html#variant.Relaxed" title="variant core::sync::atomic::Ordering::Relaxed"><code>Relaxed</code></a>。</p>
+<p><strong>注意</strong>：只有支持对下列类型进行原子操作的平台才提供此方法：
+<a href="../../primitive.u16.html" title="primitive u16"><code>u16</code></a>.</p>
+<h5 id="示例-22"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-22">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::sync::atomic::{AtomicU16, Ordering};
+
+<span class="kw">let </span>foo = AtomicU16::new(<span class="number">23</span>);
+<span class="macro">assert_eq!</span>(foo.fetch_min(<span class="number">42</span>, Ordering::Relaxed), <span class="number">23</span>);
+<span class="macro">assert_eq!</span>(foo.load(Ordering::Relaxed), <span class="number">23</span>);
+<span class="macro">assert_eq!</span>(foo.fetch_min(<span class="number">22</span>, Ordering::Relaxed), <span class="number">23</span>);
+<span class="macro">assert_eq!</span>(foo.load(Ordering::Relaxed), <span class="number">22</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::sync::atomic::%7BAtomicU16,+Ordering%7D;%0A++++%0A++++let+foo+=+AtomicU16::new(23);%0A++++assert_eq!(foo.fetch_min(42,+Ordering::Relaxed),+23);%0A++++assert_eq!(foo.load(Ordering::Relaxed),+23);%0A++++assert_eq!(foo.fetch_min(22,+Ordering::Relaxed),+23);%0A++++assert_eq!(foo.load(Ordering::Relaxed),+22);%0A%7D&amp;edition=2024"></a></div>
+<p>如果你想一步就得到最小值，可以这样写：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::sync::atomic::{AtomicU16, Ordering};
+
+<span class="kw">let </span>foo = AtomicU16::new(<span class="number">23</span>);
+<span class="kw">let </span>bar = <span class="number">12</span>;
+<span class="kw">let </span>min_foo = foo.fetch_min(bar, Ordering::SeqCst).min(bar);
+<span class="macro">assert_eq!</span>(min_foo, <span class="number">12</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::sync::atomic::%7BAtomicU16,+Ordering%7D;%0A++++%0A++++let+foo+=+AtomicU16::new(23);%0A++++let+bar+=+12;%0A++++let+min_foo+=+foo.fetch_min(bar,+Ordering::SeqCst).min(bar);%0A++++assert_eq!(min_foo,+12);%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.as_ptr" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.70.0, const since 1.70.0">1.70.0 (const: 1.70.0)</span> · <a class="src" href="../../../src/core/sync/atomic.rs.html#4090-4107">Source</a></span><h4 class="code-header">pub const fn <a href="#method.as_ptr" class="fn">as_ptr</a>(&amp;self) -&gt; <a class="primitive" href="../../primitive.pointer.html">*mut </a><a class="primitive" href="../../primitive.u16.html">u16</a></h4></section></summary><div class="docblock"><p>返回一个指向底层整数的可变指针。</p>
+<p>对得到的整数进行非原子的读写可能导致数据竞争。
+这个方法主要用于 FFI（和外部代码交互），那里的函数签名可能会用到
+<code>*mut u16</code> 而不是 <code>&amp;AtomicU16</code>。</p>
+<p>从这个原子类型的共享引用返回一个 <code>*mut</code> 指针是安全的，因为
+原子类型是靠内部可变性（interior mutability，也就是通过共享引用也能修改）工作的。对原子类型的所有修改都是
+通过共享引用来改变它的值，只要使用的是原子操作，就可以安全地这样做。
+任何对返回的裸指针的使用都需要一个 <code>unsafe</code> 块，并且仍然必须遵守
+<a href="index.html#memory-model-for-atomic-accesses" title="mod core::sync::atomic">内存模型</a>的要求。</p>
+<h5 id="示例-23"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-23">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap ignore"><a href="#" class="tooltip" title="This example is not tested">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::sync::atomic::AtomicU16;
+
+<span class="kw">extern </span><span class="string">"C" </span>{
+    <span class="kw">fn </span>my_atomic_op(arg: <span class="kw-2">*mut </span>u16);
+}
+
+<span class="kw">let </span>atomic = AtomicU16::new(<span class="number">1</span>);
+
+<span class="comment">// SAFETY: Safe as long as `my_atomic_op` is atomic.
+</span><span class="kw">unsafe </span>{
+    my_atomic_op(atomic.as_ptr());
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0Ause+std::sync::atomic::AtomicU16;%0A%0Aextern+%22C%22+%7B%0A++++fn+my_atomic_op(arg:+*mut+u16);%0A%7D%0A%0Alet+atomic+=+AtomicU16::new(1);%0A%0A//+SAFETY:+Safe+as+long+as+%60my_atomic_op%60+is+atomic.%0Aunsafe+%7B%0A++++my_atomic_op(atomic.as_ptr());%0A%7D%0A%7D&amp;edition=2024"></a></div></div></details></div></details></div><h2 id="trait-implementations" class="section-header">Trait Implementations<a href="#trait-implementations" class="anchor">§</a></h2><div id="trait-implementations-list"><details class="toggle implementors-toggle" open><summary><section id="impl-Debug-for-Atomic%3Cu16%3E" class="impl"><span class="rightside"><span class="since" title="Stable since Rust version 1.34.0">1.34.0</span> · <a class="src" href="../../../src/core/sync/atomic.rs.html#4090-4107">Source</a></span><a href="#impl-Debug-for-Atomic%3Cu16%3E" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="../../fmt/trait.Debug.html" title="trait core::fmt::Debug">Debug</a> for <a class="type" href="type.AtomicU16.html" title="type core::sync::atomic::AtomicU16">AtomicU16</a></h3></section></summary><div class="impl-items"><details class="toggle method-toggle" open><summary><section id="method.fmt" class="method trait-impl"><a class="src rightside" href="../../../src/core/sync/atomic.rs.html#4090-4107">Source</a><a href="#method.fmt" class="anchor">§</a><h4 class="code-header">fn <a href="../../fmt/trait.Debug.html#tymethod.fmt" class="fn">fmt</a>(&amp;self, f: &amp;mut <a class="struct" href="../../fmt/struct.Formatter.html" title="struct core::fmt::Formatter">Formatter</a>&lt;'_&gt;) -&gt; <a class="type" href="../../fmt/type.Result.html" title="type core::fmt::Result">Result</a></h4></section></summary><div class='docblock'>使用给定的格式化器（formatter）来格式化这个值。 <a href="../../fmt/trait.Debug.html#tymethod.fmt">Read more</a></div></details></div></details><details class="toggle implementors-toggle" open><summary><section id="impl-Default-for-Atomic%3Cu16%3E" class="impl"><span class="rightside"><span class="since" title="Stable since Rust version 1.34.0">1.34.0</span> · <a class="src" href="../../../src/core/sync/atomic.rs.html#4090-4107">Source</a></span><a href="#impl-Default-for-Atomic%3Cu16%3E" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="../../default/trait.Default.html" title="trait core::default::Default">Default</a> for <a class="type" href="type.AtomicU16.html" title="type core::sync::atomic::AtomicU16">AtomicU16</a></h3></section></summary><div class="impl-items"><details class="toggle method-toggle" open><summary><section id="method.default" class="method trait-impl"><a class="src rightside" href="../../../src/core/sync/atomic.rs.html#4090-4107">Source</a><a href="#method.default" class="anchor">§</a><h4 class="code-header">fn <a href="../../default/trait.Default.html#tymethod.default" class="fn">default</a>() -&gt; Self</h4></section></summary><div class='docblock'>返回一个类型的“默认值”。 <a href="../../default/trait.Default.html#tymethod.default">Read more</a></div></details></div></details><details class="toggle implementors-toggle" open><summary><section id="impl-From%3Cu16%3E-for-Atomic%3Cu16%3E" class="impl"><span class="rightside"><span class="since" title="Stable since Rust version 1.34.0, const unstable">1.34.0 (const: <a href="https://github.com/rust-lang/rust/issues/143773" title="Tracking issue for const_convert">unstable</a>)</span> · <a class="src" href="../../../src/core/sync/atomic.rs.html#4090-4107">Source</a></span><a href="#impl-From%3Cu16%3E-for-Atomic%3Cu16%3E" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="../../convert/trait.From.html" title="trait core::convert::From">From</a>&lt;<a class="primitive" href="../../primitive.u16.html">u16</a>&gt; for <a class="type" href="type.AtomicU16.html" title="type core::sync::atomic::AtomicU16">AtomicU16</a></h3></section></summary><div class="impl-items"><details class="toggle method-toggle" open><summary><section id="method.from" class="method trait-impl"><a class="src rightside" href="../../../src/core/sync/atomic.rs.html#4090-4107">Source</a><a href="#method.from" class="anchor">§</a><h4 class="code-header">fn <a href="../../convert/trait.From.html#tymethod.from" class="fn">from</a>(v: <a class="primitive" href="../../primitive.u16.html">u16</a>) -&gt; Self</h4></section></summary><div class="docblock"><p>把一个 <code>u16</code> 转换成 <code>AtomicU16</code>。</p>
+</div></details></div></details><section id="impl-RefUnwindSafe-for-Atomic%3Cu16%3E" class="impl"><span class="rightside"><span class="since" title="Stable since Rust version 1.34.0">1.34.0</span> · <a class="src" href="../../../src/core/panic/unwind_safe.rs.html#229">Source</a></span><a href="#impl-RefUnwindSafe-for-Atomic%3Cu16%3E" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="../../panic/trait.RefUnwindSafe.html" title="trait core::panic::RefUnwindSafe">RefUnwindSafe</a> for <a class="type" href="type.AtomicU16.html" title="type core::sync::atomic::AtomicU16">AtomicU16</a></h3></section></div><script src="../../../type.impl/core/sync/atomic/struct.Atomic.js" data-self-path="core::sync::atomic::AtomicU16" async></script></section></div></main></body></html>

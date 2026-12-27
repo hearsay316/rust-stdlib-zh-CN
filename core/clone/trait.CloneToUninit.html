@@ -1,0 +1,145 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="把 `Clone` 的做法推广到存放在任意容器（用来存放一批值的类型）里的动态大小类型（dynamically sized type，大小要到运行时才知道的类型）。"><title>CloneToUninit in core::clone - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="core" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc trait"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">CloneToUninit</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../core/index.html"><img class="rust-logo" src="../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../core/index.html">core</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Clone<wbr>ToUninit</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#安全要求" title="安全要求">安全要求</a></li><li><a href="#示例" title="示例">示例</a></li><li><a href="#另请参阅" title="另请参阅">另请参阅</a></li></ul><h3><a href="#required-methods">Required Methods</a></h3><ul class="block"><li><a href="#tymethod.clone_to_uninit" title="clone_to_uninit">clone_to_uninit</a></li></ul><h3><a href="#dyn-compatibility">Dyn Compatibility</a></h3><h3><a href="#implementors">Implementors</a></h3></section><div id="rustdoc-modnav"><h2><a href="index.html">In core::<wbr>clone</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">core</a>::<wbr><a href="index.html">clone</a></div><h1>Trait <span class="trait">Clone<wbr>ToUninit</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../src/core/clone.rs.html#608-645">Source</a> </span></div><pre class="rust item-decl"><code>pub unsafe trait CloneToUninit {
+    // Required method
+    unsafe fn <a href="#tymethod.clone_to_uninit" class="fn">clone_to_uninit</a>(&amp;self, dest: <a class="primitive" href="../primitive.pointer.html">*mut </a><a class="primitive" href="../primitive.u8.html">u8</a>);
+}</code></pre><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>clone_to_uninit</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/126799">#126799</a>)</span></div></span><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>把 <a href="trait.Clone.html" title="trait core::clone::Clone"><code>Clone</code></a> 的做法推广到存放在任意容器（用来存放一批值的类型）里的<a href="https://doc.rust-lang.org/reference/dynamically-sized-types.html">动态大小类型</a>（dynamically sized type，大小要到运行时才知道的类型）。</p>
+<p>所有实现了 <a href="trait.Clone.html" title="trait core::clone::Clone"><code>Clone</code></a> 的类型，以及由这些类型构成的<a href="../primitive.slice.html" title="primitive slice">切片</a>，
+还有标准库里的其他动态大小类型，都实现了这个 trait。
+你也可以实现这个 trait，让自己定制的 DST（动态大小类型）能够被克隆
+（也就是含有动态大小字段的结构体）；或者把它用作父 trait（supertrait，要实现某个 trait 就必须先实现的那种 trait），让
+<a href="https://doc.rust-lang.org/reference/types/trait-object.html">trait 对象</a>可以被克隆。</p>
+<p>这个 trait 通常是通过支持 DST 的容器类型上的操作来使用的，
+所以一般你不需要显式调用 <code>.clone_to_uninit()</code>，除非
+你正在实现这样的容器，或者在以其他方式显式地管理某块已分配的内存，
+或者正在实现 <code>CloneToUninit</code> 本身。</p>
+<h2 id="安全要求"><a class="doc-anchor" href="#%E5%AE%89%E5%85%A8%E8%A6%81%E6%B1%82">§</a><a id="safety"></a>安全要求</h2>
+<p>各个实现必须保证：当 <code>.clone_to_uninit(dest)</code> 正常返回、而不是
+引发 panic（程序因出错而中止正常流程）时，<code>*dest</code> 总是被留在一个已初始化的状态，里面是一个类型为 <code>Self</code> 的有效值。</p>
+<h2 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="examples"></a>示例</h2>
+<p>如果你在定义一个 trait，可以把 <code>CloneToUninit</code> 加为父 trait（supertrait，要实现某个 trait 就必须先实现的那种 trait），这样
+你的 trait 的 <code>dyn</code> 值就可以被克隆了：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#![feature(clone_to_uninit)]
+</span><span class="kw">use </span>std::rc::Rc;
+
+<span class="kw">trait </span>Foo: std::fmt::Debug + std::clone::CloneToUninit {
+    <span class="kw">fn </span>modify(<span class="kw-2">&amp;mut </span><span class="self">self</span>);
+    <span class="kw">fn </span>value(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; i32;
+}
+
+<span class="kw">impl </span>Foo <span class="kw">for </span>i32 {
+    <span class="kw">fn </span>modify(<span class="kw-2">&amp;mut </span><span class="self">self</span>) {
+        <span class="kw-2">*</span><span class="self">self </span><span class="kw-2">*</span>= <span class="number">10</span>;
+    }
+    <span class="kw">fn </span>value(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; i32 {
+        <span class="kw-2">*</span><span class="self">self
+    </span>}
+}
+
+<span class="kw">let </span>first: Rc&lt;<span class="kw">dyn </span>Foo&gt; = Rc::new(<span class="number">1234</span>);
+
+<span class="kw">let </span><span class="kw-2">mut </span>second = first.clone();
+Rc::make_mut(<span class="kw-2">&amp;mut </span>second).modify(); <span class="comment">// make_mut() will call clone_to_uninit()
+
+</span><span class="macro">assert_eq!</span>(first.value(), <span class="number">1234</span>);
+<span class="macro">assert_eq!</span>(second.value(), <span class="number">12340</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(clone_to_uninit)%5D%0A%0Afn+main()+%7B%0A++++use+std::rc::Rc;%0A++++%0A++++trait+Foo:+std::fmt::Debug+%2B+std::clone::CloneToUninit+%7B%0A++++++++fn+modify(%26mut+self);%0A++++++++fn+value(%26self)+-%3E+i32;%0A++++%7D%0A++++%0A++++impl+Foo+for+i32+%7B%0A++++++++fn+modify(%26mut+self)+%7B%0A++++++++++++*self+*=+10;%0A++++++++%7D%0A++++++++fn+value(%26self)+-%3E+i32+%7B%0A++++++++++++*self%0A++++++++%7D%0A++++%7D%0A++++%0A++++let+first:+Rc%3Cdyn+Foo%3E+=+Rc::new(1234);%0A++++%0A++++let+mut+second+=+first.clone();%0A++++Rc::make_mut(%26mut+second).modify();+//+make_mut()+will+call+clone_to_uninit()%0A++++%0A++++assert_eq!(first.value(),+1234);%0A++++assert_eq!(second.value(),+12340);%0A%7D&amp;version=nightly&amp;edition=2024"></a></div>
+<p>下面是一个为自定义 DST（动态大小类型）实现 <code>CloneToUninit</code> 的例子。
+（它本质上是一种简化版，模拟了 <code>derive(CloneToUninit)</code> 会做的事，
+如果真有这样的派生宏的话。）</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#![feature(clone_to_uninit)]
+</span><span class="kw">use </span>std::clone::CloneToUninit;
+<span class="kw">use </span>std::mem::offset_of;
+<span class="kw">use </span>std::rc::Rc;
+
+<span class="attr">#[derive(PartialEq)]
+</span><span class="kw">struct </span>MyDst&lt;T: <span class="question-mark">?</span>Sized&gt; {
+    label: String,
+    contents: T,
+}
+
+<span class="kw">unsafe impl</span>&lt;T: <span class="question-mark">?</span>Sized + CloneToUninit&gt; CloneToUninit <span class="kw">for </span>MyDst&lt;T&gt; {
+    <span class="kw">unsafe fn </span>clone_to_uninit(<span class="kw-2">&amp;</span><span class="self">self</span>, dest: <span class="kw-2">*mut </span>u8) {
+        <span class="comment">// The offset of `self.contents` is dynamic because it depends on the alignment of T
+        // which can be dynamic (if `T = dyn SomeTrait`). Therefore, we have to obtain it
+        // dynamically by examining `self`, rather than using `offset_of!`.
+        //
+        // SAFETY: `self` by definition points somewhere before `&amp;self.contents` in the same
+        // allocation.
+        </span><span class="kw">let </span>offset_of_contents = <span class="kw">unsafe </span>{
+            (<span class="kw-2">&amp;</span><span class="kw">raw const </span><span class="self">self</span>.contents).byte_offset_from_unsigned(<span class="self">self</span>)
+        };
+
+        <span class="comment">// Clone the *sized* fields of `self` (just one, in this example).
+        // (By cloning this first and storing it temporarily in a local variable, we avoid
+        // leaking it in case of any panic, using the ordinary automatic cleanup of local
+        // variables. Such a leak would be sound, but undesirable.)
+        </span><span class="kw">let </span>label = <span class="self">self</span>.label.clone();
+
+        <span class="comment">// SAFETY: The caller must provide a `dest` such that these field offsets are valid
+        // to write to.
+        </span><span class="kw">unsafe </span>{
+            <span class="comment">// Clone the unsized field directly from `self` to `dest`.
+            </span><span class="self">self</span>.contents.clone_to_uninit(dest.add(offset_of_contents));
+
+            <span class="comment">// Now write all the sized fields.
+            //
+            // Note that we only do this once all of the clone() and clone_to_uninit() calls
+            // have completed, and therefore we know that there are no more possible panics;
+            // this ensures no memory leaks in case of panic.
+            </span>dest.add(<span class="macro">offset_of!</span>(<span class="self">Self</span>, label)).cast::&lt;String&gt;().write(label);
+        }
+        <span class="comment">// All fields of the struct have been initialized; therefore, the struct is initialized,
+        // and we have satisfied our `unsafe impl CloneToUninit` obligations.
+    </span>}
+}
+
+<span class="kw">fn </span>main() {
+    <span class="comment">// Construct MyDst&lt;[u8; 4]&gt;, then coerce to MyDst&lt;[u8]&gt;.
+    </span><span class="kw">let </span>first: Rc&lt;MyDst&lt;[u8]&gt;&gt; = Rc::new(MyDst {
+        label: String::from(<span class="string">"hello"</span>),
+        contents: [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>],
+    });
+
+    <span class="kw">let </span><span class="kw-2">mut </span>second = first.clone();
+    <span class="comment">// make_mut() will call clone_to_uninit().
+    </span><span class="kw">for </span>elem <span class="kw">in </span>Rc::make_mut(<span class="kw-2">&amp;mut </span>second).contents.iter_mut() {
+        <span class="kw-2">*</span>elem <span class="kw-2">*</span>= <span class="number">10</span>;
+    }
+
+    <span class="macro">assert_eq!</span>(first.contents, [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>]);
+    <span class="macro">assert_eq!</span>(second.contents, [<span class="number">10</span>, <span class="number">20</span>, <span class="number">30</span>, <span class="number">40</span>]);
+    <span class="macro">assert_eq!</span>(second.label, <span class="string">"hello"</span>);
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(clone_to_uninit)%5D%0A%0Ause+std::clone::CloneToUninit;%0Ause+std::mem::offset_of;%0Ause+std::rc::Rc;%0A%0A%23%5Bderive(PartialEq)%5D%0Astruct+MyDst%3CT:+?Sized%3E+%7B%0A++++label:+String,%0A++++contents:+T,%0A%7D%0A%0Aunsafe+impl%3CT:+?Sized+%2B+CloneToUninit%3E+CloneToUninit+for+MyDst%3CT%3E+%7B%0A++++unsafe+fn+clone_to_uninit(%26self,+dest:+*mut+u8)+%7B%0A++++++++//+The+offset+of+%60self.contents%60+is+dynamic+because+it+depends+on+the+alignment+of+T%0A++++++++//+which+can+be+dynamic+(if+%60T+=+dyn+SomeTrait%60).+Therefore,+we+have+to+obtain+it%0A++++++++//+dynamically+by+examining+%60self%60,+rather+than+using+%60offset_of!%60.%0A++++++++//%0A++++++++//+SAFETY:+%60self%60+by+definition+points+somewhere+before+%60%26self.contents%60+in+the+same%0A++++++++//+allocation.%0A++++++++let+offset_of_contents+=+unsafe+%7B%0A++++++++++++(%26raw+const+self.contents).byte_offset_from_unsigned(self)%0A++++++++%7D;%0A%0A++++++++//+Clone+the+*sized*+fields+of+%60self%60+(just+one,+in+this+example).%0A++++++++//+(By+cloning+this+first+and+storing+it+temporarily+in+a+local+variable,+we+avoid%0A++++++++//+leaking+it+in+case+of+any+panic,+using+the+ordinary+automatic+cleanup+of+local%0A++++++++//+variables.+Such+a+leak+would+be+sound,+but+undesirable.)%0A++++++++let+label+=+self.label.clone();%0A%0A++++++++//+SAFETY:+The+caller+must+provide+a+%60dest%60+such+that+these+field+offsets+are+valid%0A++++++++//+to+write+to.%0A++++++++unsafe+%7B%0A++++++++++++//+Clone+the+unsized+field+directly+from+%60self%60+to+%60dest%60.%0A++++++++++++self.contents.clone_to_uninit(dest.add(offset_of_contents));%0A%0A++++++++++++//+Now+write+all+the+sized+fields.%0A++++++++++++//%0A++++++++++++//+Note+that+we+only+do+this+once+all+of+the+clone()+and+clone_to_uninit()+calls%0A++++++++++++//+have+completed,+and+therefore+we+know+that+there+are+no+more+possible+panics;%0A++++++++++++//+this+ensures+no+memory+leaks+in+case+of+panic.%0A++++++++++++dest.add(offset_of!(Self,+label)).cast::%3CString%3E().write(label);%0A++++++++%7D%0A++++++++//+All+fields+of+the+struct+have+been+initialized;+therefore,+the+struct+is+initialized,%0A++++++++//+and+we+have+satisfied+our+%60unsafe+impl+CloneToUninit%60+obligations.%0A++++%7D%0A%7D%0A%0Afn+main()+%7B%0A++++//+Construct+MyDst%3C%5Bu8;+4%5D%3E,+then+coerce+to+MyDst%3C%5Bu8%5D%3E.%0A++++let+first:+Rc%3CMyDst%3C%5Bu8%5D%3E%3E+=+Rc::new(MyDst+%7B%0A++++++++label:+String::from(%22hello%22),%0A++++++++contents:+%5B1,+2,+3,+4%5D,%0A++++%7D);%0A%0A++++let+mut+second+=+first.clone();%0A++++//+make_mut()+will+call+clone_to_uninit().%0A++++for+elem+in+Rc::make_mut(%26mut+second).contents.iter_mut()+%7B%0A++++++++*elem+*=+10;%0A++++%7D%0A%0A++++assert_eq!(first.contents,+%5B1,+2,+3,+4%5D);%0A++++assert_eq!(second.contents,+%5B10,+20,+30,+40%5D);%0A++++assert_eq!(second.label,+%22hello%22);%0A%7D&amp;version=nightly&amp;edition=2024"></a></div><h2 id="另请参阅"><a class="doc-anchor" href="#%E5%8F%A6%E8%AF%B7%E5%8F%82%E9%98%85">§</a><a id="see-also"></a>另请参阅</h2>
+<ul>
+<li><a href="trait.Clone.html#method.clone_from" title="method core::clone::Clone::clone_from"><code>Clone::clone_from</code></a> 是一个安全的函数，当 <a href="../marker/trait.Sized.html" title="trait core::marker::Sized"><code>Self: Sized</code></a>
+且目标位置已经初始化时，可以用它来代替；它也许能复用
+目标位置已经拥有的内存分配，而 <code>clone_to_uninit</code> 做不到，因为它的目标位置被假定是
+未初始化的。</li>
+<li><a href="../../std/borrow/trait.ToOwned.html"><code>ToOwned</code></a>，它会分配一个新的目标容器。</li>
+</ul>
+</div></details><h2 id="required-methods" class="section-header">Required Methods<a href="#required-methods" class="anchor">§</a></h2><div class="methods"><details class="toggle method-toggle" open><summary><section id="tymethod.clone_to_uninit" class="method"><a class="src rightside" href="../../src/core/clone.rs.html#644">Source</a><h4 class="code-header">unsafe fn <a href="#tymethod.clone_to_uninit" class="fn">clone_to_uninit</a>(&amp;self, dest: <a class="primitive" href="../primitive.pointer.html">*mut </a><a class="primitive" href="../primitive.u8.html">u8</a>)</h4></section><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>clone_to_uninit</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/126799">#126799</a>)</span></div></span></summary><div class="docblock"><p>执行从 <code>self</code> 到 <code>dest</code> 的复制赋值（copy-assignment，把一个值复制过来，赋给目标）。</p>
+<p>这类似于 <code>std::ptr::write(dest.cast(), self.clone())</code>，
+区别在于 <code>Self</code> 可以是动态大小类型（<a href="../marker/trait.Sized.html" title="trait core::marker::Sized"><code>!Sized</code></a>）。</p>
+<p>在调用这个函数之前，<code>dest</code> 可以指向未初始化（还不能当作有效值来读）的内存。
+调用这个函数之后，<code>dest</code> 将指向已初始化的内存；此时
+用这个指针再配上<a href="../ptr/fn.metadata.html" title="fn core::ptr::metadata">指针元数据</a>（pointer metadata，胖指针里除了地址以外附带的信息）来创建一个 <code>&amp;Self</code> 引用，是健全的（不会造成未定义行为），这些元数据取自
+<code>self</code>。</p>
+<h5 id="安全要求-1"><a class="doc-anchor" href="#%E5%AE%89%E5%85%A8%E8%A6%81%E6%B1%82-1">§</a><a id="safety"></a>安全要求</h5>
+<p>如果违反了下面任何一个条件，行为就是未定义的：</p>
+<ul>
+<li><code>dest</code> 必须对写入<a href="../ptr/index.html#safety" title="mod core::ptr">有效</a>，范围是 <code>size_of_val(self)</code> 个字节。</li>
+<li><code>dest</code> 必须按 <code>align_of_val(self)</code> 正确对齐。</li>
+</ul>
+<h5 id="可能引发-panic-的情况"><a class="doc-anchor" href="#%E5%8F%AF%E8%83%BD%E5%BC%95%E5%8F%91-panic-%E7%9A%84%E6%83%85%E5%86%B5">§</a><a id="panics"></a>可能引发 panic 的情况</h5>
+<p>这个函数可能引发 panic。（例如，为克隆
+<code>self</code> 所拥有的某个值而分配内存时失败了，就可能引发 panic。）
+如果这次调用引发了 panic，那么 <code>*dest</code> 应当被当作未初始化的内存来对待；一定不能
+读取或丢弃（drop，销毁并清理）它，因为即使它之前是有效的，也可能已经被部分
+覆盖了。</p>
+<p>调用者最好留意去释放 <code>dest</code> 所指向的那块已分配的内存，
+如果适用的话，以避免内存泄漏（该归还的内存没归还）；但这并不是一项必须满足的要求。</p>
+<p>实现者应当避免泄漏值：在栈展开（发生 panic 后逐层退出函数并清理）时，要把所有
+可能已经创建出来的组成部分的值都丢弃掉。（例如，假设正在克隆一个长度为 3 的 <code>[Foo]</code>，
+三次 <code>Foo::clone()</code> 调用中的第二次引发了栈展开，那么第一个被克隆出来的 <code>Foo</code>
+就应该被丢弃。）</p>
+</div></details></div><h2 id="dyn-compatibility" class="section-header">Dyn Compatibility<a href="#dyn-compatibility" class="anchor">§</a></h2><div class="dyn-compatibility-info"><p>This trait <b>is</b> <a href="https://doc.rust-lang.org/nightly/reference/items/traits.html#dyn-compatibility">dyn compatible</a>.</p><p><i>In older versions of Rust, dyn compatibility was called "object safety".</i></p></div><h2 id="implementors" class="section-header">Implementors<a href="#implementors" class="anchor">§</a></h2><div id="implementors-list"><div class="negative-marker"></div><section id="impl-CloneToUninit-for-ByteStr" class="impl"><a class="src rightside" href="../../src/core/clone.rs.html#690-697">Source</a><a href="#impl-CloneToUninit-for-ByteStr" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.CloneToUninit.html" title="trait core::clone::CloneToUninit">CloneToUninit</a> for <a class="struct" href="../byte_str/struct.ByteStr.html" title="struct core::byte_str::ByteStr">ByteStr</a></h3></section><section id="impl-CloneToUninit-for-CStr" class="impl"><a class="src rightside" href="../../src/core/clone.rs.html#678-687">Source</a><a href="#impl-CloneToUninit-for-CStr" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.CloneToUninit.html" title="trait core::clone::CloneToUninit">CloneToUninit</a> for <a class="struct" href="../ffi/struct.CStr.html" title="struct core::ffi::CStr">CStr</a></h3></section><section id="impl-CloneToUninit-for-str" class="impl"><a class="src rightside" href="../../src/core/clone.rs.html#668-675">Source</a><a href="#impl-CloneToUninit-for-str" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.CloneToUninit.html" title="trait core::clone::CloneToUninit">CloneToUninit</a> for <a class="primitive" href="../primitive.str.html">str</a></h3></section><section id="impl-CloneToUninit-for-T" class="impl"><a class="src rightside" href="../../src/core/clone.rs.html#648-654">Source</a><a href="#impl-CloneToUninit-for-T" class="anchor">§</a><h3 class="code-header">impl&lt;T: <a class="trait" href="trait.Clone.html" title="trait core::clone::Clone">Clone</a>&gt; <a class="trait" href="trait.CloneToUninit.html" title="trait core::clone::CloneToUninit">CloneToUninit</a> for T</h3></section><section id="impl-CloneToUninit-for-%5BT%5D" class="impl"><a class="src rightside" href="../../src/core/clone.rs.html#657-665">Source</a><a href="#impl-CloneToUninit-for-%5BT%5D" class="anchor">§</a><h3 class="code-header">impl&lt;T: <a class="trait" href="trait.Clone.html" title="trait core::clone::Clone">Clone</a>&gt; <a class="trait" href="trait.CloneToUninit.html" title="trait core::clone::CloneToUninit">CloneToUninit</a> for <a class="primitive" href="../primitive.slice.html">[T]</a></h3></section></div><script src="../../trait.impl/core/clone/trait.CloneToUninit.js" async></script></section></div></main></body></html>

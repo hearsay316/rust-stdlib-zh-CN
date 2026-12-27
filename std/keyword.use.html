@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="从其他 crate（Rust 代码包）或模块导入条目，或者给条目改名，按更顺手的克隆规则来使用值， 或者用 `use&#60;..&#62;` 指定精确捕获。"><title>use - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../" data-static-root-path="../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../static.files/favicon-044be391.svg"></head><body class="rustdoc keyword"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">use</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../std/index.html"><img class="rust-logo" src="../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">use</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#导入条目" title="导入条目">导入条目</a></li><li><a href="#精确捕获" title="精确捕获">精确捕获</a></li><li><a href="#更顺手的克隆" title="更顺手的克隆">更顺手的克隆</a></li></ul></section><div id="rustdoc-modnav"><h2 class="in-crate"><a href="index.html">In crate std</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1>Keyword <span class="keyword">use</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../src/std/core/src/keyword_docs.rs.html#2410">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>从其他 crate（Rust 代码包）或模块导入条目，或者给条目改名，按更顺手的克隆规则来使用值，
+或者用 <code>use&lt;..&gt;</code> 指定精确捕获。</p>
+<h3 id="导入条目"><a class="doc-anchor" href="#%E5%AF%BC%E5%85%A5%E6%9D%A1%E7%9B%AE">§</a><a id="importing-items"></a>导入条目</h3>
+<p><code>use</code> 关键字用来缩短路径，让你引用模块里的某个条目时少写一些。
+这个关键字可以出现在模块里、代码块里，甚至函数里，通常写在最上面。</p>
+<p>这个关键字最基本的用法是 <code>use path::to::item;</code>，
+不过它还支持不少方便的简写：</p>
+<ul>
+<li>一次性绑定（binding，给条目起个名字，之后用这个名字来指它）一串有共同前缀的路径，
+用的是类似通配符（glob）的花括号写法 <code>use a::b::{c, d, e::f, g::h::i};</code></li>
+<li>一次性绑定一串有共同前缀的路径，连同它们共同的父模块，
+用的是 <a href="keyword.self.html"><code>self</code></a> 关键字，比如 <code>use a::b::{self, c, d::e};</code></li>
+<li>把目标名字重新绑定成一个新的本地名字，写法是 <code>use p::q::r as x;</code>。
+它还可以和上面两种写法合用：<code>use a::b::{self as ab, c as abc}</code>。</li>
+<li>绑定匹配某个给定前缀的所有路径，
+用的是星号通配符写法 <code>use a::b::*;</code>。</li>
+<li>把前面这些写法成组地嵌套多层，
+比如 <code>use a::b::{self as ab, c, d::{*, e::f}};</code></li>
+<li>配合可见性修饰符（visibility modifier，控制谁能看到这个条目的标记）来重新导出（原样转手拿出来），比如 <code>pub use a::b;</code></li>
+<li>用 <code>_</code> 来导入，这样只导入某个 trait 的方法，而不把它绑定到一个名字上
+（比如是为了避免名字冲突）：<code>use ::std::io::Read as _;</code>。</li>
+</ul>
+<p>支持使用 <a href="keyword.crate.html"><code>crate</code></a>、<a href="keyword.super.html"><code>super</code></a> 或 <a href="keyword.self.html"><code>self</code></a> 这样的路径限定词：<code>use crate::a::b;</code>。</p>
+<p>注意，对某个类型使用通配符 <code>*</code> 时，并不会导入它的方法（不过
+对于 <code>enum</code>，它导入的是各个变体（variant，枚举里的每个选项），就像下面的例子那样）。</p>
+
+<div class="example-wrap compile_fail"><a href="#" class="tooltip" title="This example deliberately fails to compile">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="kw">enum </span>ExampleEnum {
+    VariantA,
+    VariantB,
+}
+
+<span class="kw">impl </span>ExampleEnum {
+    <span class="kw">fn </span>new() -&gt; <span class="self">Self </span>{
+        <span class="self">Self</span>::VariantA
+    }
+}
+
+<span class="kw">use </span>ExampleEnum::<span class="kw-2">*</span>;
+
+<span class="comment">// Compiles.
+</span><span class="kw">let _ </span>= VariantA;
+
+<span class="comment">// Does not compile!
+</span><span class="kw">let </span>n = new();</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++enum+ExampleEnum+%7B%0A++++++++VariantA,%0A++++++++VariantB,%0A++++%7D%0A++++%0A++++impl+ExampleEnum+%7B%0A++++++++fn+new()+-%3E+Self+%7B%0A++++++++++++Self::VariantA%0A++++++++%7D%0A++++%7D%0A++++%0A++++use+ExampleEnum::*;%0A++++%0A++++//+Compiles.%0A++++let+_+=+VariantA;%0A++++%0A++++//+Does+not+compile!%0A++++let+n+=+new();%0A%7D&amp;edition=2018"></a></div>
+<p>关于 <code>use</code> 以及路径的更多信息，请看<a href="../reference/items/use-declarations.html">参考手册</a>。</p>
+<p>2015 版次（edition，Rust 按年份划分的语言规则版本）和 2018 版次在路径和 <code>use</code> 关键字上的差异，
+也可以在<a href="../reference/items/use-declarations.html">参考手册</a>里找到。</p>
+<h3 id="精确捕获"><a class="doc-anchor" href="#%E7%B2%BE%E7%A1%AE%E6%8D%95%E8%8E%B7">§</a><a id="precise-capturing"></a>精确捕获</h3>
+<p><code>use&lt;..&gt;</code> 这种写法用在某些 <code>impl Trait</code> 约束（bound，对类型提出的限制）里，用来控制哪些泛型
+参数会被捕获。这一点对位于返回位置的 <code>impl Trait</code>（RPIT）类型很重要，
+因为它通过控制哪些泛型参数可以用在
+隐藏类型里，来影响借用检查（borrow check，编译器检查引用用得是否合法的步骤）。</p>
+<p>比如，下面这个函数演示了不做精确捕获时会出的错误，这是在
+Rust 2021 及更早的版次里的情况：</p>
+
+<div class="example-wrap compile_fail"><a href="#" class="tooltip" title="This example deliberately fails to compile">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="kw">fn </span>f(x: <span class="kw-2">&amp;</span>()) -&gt; <span class="kw">impl </span>Sized { x }</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++fn+f(x:+%26())+-%3E+impl+Sized+%7B+x+%7D%0A%7D&amp;edition=2021"></a></div>
+<p>用 <code>use&lt;'_&gt;</code> 来做精确捕获，就能解决这个问题：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">fn </span>f(x: <span class="kw-2">&amp;</span>()) -&gt; <span class="kw">impl </span>Sized + <span class="kw">use</span>&lt;<span class="lifetime">'_</span>&gt; { x }</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++fn+f(x:+%26())+-%3E+impl+Sized+%2B+use%3C'_%3E+%7B+x+%7D%0A%7D&amp;edition=2024"></a></div>
+<p>这种写法指定了要捕获那个被省略的生命周期（lifetime，引用保持有效的那段时间），这样它就可以
+在隐藏类型里使用。</p>
+<p>在 Rust 2024 里，不透明类型（opaque type，只告诉你它实现了哪些 trait、不告诉你具体是什么类型）会自动捕获作用域内的所有生命周期参数。
+<code>use&lt;..&gt;</code> 这种写法是退出这个默认行为的一种重要方式。</p>
+<p>关于精确捕获的更多细节，请看<a href="../reference/types/impl-trait.html">参考手册</a>。</p>
+<h3 id="更顺手的克隆"><a class="doc-anchor" href="#%E6%9B%B4%E9%A1%BA%E6%89%8B%E7%9A%84%E5%85%8B%E9%9A%86">§</a><a id="ergonomic-clones"></a>更顺手的克隆</h3>
+<p>使用一个值：如果这个值实现了 <code>Copy</code>，就复制它的内容；如果这个值
+实现了 <code>UseCloned</code>，就克隆它的内容；否则就把它移动过去。</p>
+</div></details></section></div></main></body></html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="以一种反常的方式终止进程。"><title>abort in std::process - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc fn"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">abort</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../std/index.html"><img class="rust-logo" src="../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">abort</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#示例" title="示例">示例</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="index.html">In std::<wbr>process</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">std</a>::<wbr><a href="index.html">process</a></div><h1>Function <span class="fn">abort</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><span class="since" title="Stable since Rust version 1.17.0, const unstable">1.17.0 (const: <a href="https://github.com/rust-lang/rust/issues/166193" title="Tracking issue for const_abort">unstable</a>)</span> · <a class="src" href="../../src/std/process.rs.html#2680-2685">Source</a> </span></div><pre class="rust item-decl"><code>pub fn abort() -&gt; <a class="primitive" href="../primitive.never.html">!</a></code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>以一种反常的方式终止进程。</p>
+<p>这个函数永远不会返回，它会立即以一种平台特有的“反常”方式终止当前
+进程。因此，
+当前栈或者任何其他线程的栈上的析构函数
+都不会运行，Rust 的 I/O 缓冲区（例如来自 <code>BufWriter</code> 的）不会被刷新，
+C 的 stdio 缓冲区（在大多数平台上）也不会被刷新。</p>
+<p>这和 <a href="../macro.panic.html" title="macro std::panic"><code>panic!</code></a> 的默认行为不同，后者会展开
+当前线程的栈，并调用所有的析构函数。
+当设置了 <code>panic="abort"</code> 时（无论是作为 <code>rustc</code> 的参数，还是在
+crate 的 Cargo.toml 中），<a href="../macro.panic.html" title="macro std::panic"><code>panic!</code></a> 和 <code>abort</code> 是类似的。不过，
+<a href="../macro.panic.html" title="macro std::panic"><code>panic!</code></a> 仍然会调用 <a href="../panic/fn.set_hook.html" title="fn std::panic::set_hook">panic 钩子</a>，而 <code>abort</code> 不会。</p>
+<p>如果需要干净地关闭，建议只在一个
+已知的、不再有析构函数需要运行的点调用
+这个函数。</p>
+<p>进程的终止方式和 C 的 <code>abort()</code> 函数
+类似。在 Unix 上，进程会以信号 <code>SIGABRT</code> 终止，这
+通常意味着 shell 会打印“Aborted”。</p>
+<h2 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="examples"></a>示例</h2>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::process;
+
+<span class="kw">fn </span>main() {
+    <span class="macro">println!</span>(<span class="string">"aborting"</span>);
+
+    process::abort();
+
+    <span class="comment">// execution never gets here
+</span>}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+std::process;%0A%0Afn+main()+%7B%0A++++println!(%22aborting%22);%0A%0A++++process::abort();%0A%0A++++//+execution+never+gets+here%0A%7D&amp;edition=2024"></a></div>
+<p><code>abort</code> 函数会终止进程，所以在下面的例子中，析构函数不会
+被运行：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::process;
+
+<span class="kw">struct </span>HasDrop;
+
+<span class="kw">impl </span>Drop <span class="kw">for </span>HasDrop {
+    <span class="kw">fn </span>drop(<span class="kw-2">&amp;mut </span><span class="self">self</span>) {
+        <span class="macro">println!</span>(<span class="string">"This will never be printed!"</span>);
+    }
+}
+
+<span class="kw">fn </span>main() {
+    <span class="kw">let </span>_x = HasDrop;
+    process::abort();
+    <span class="comment">// the destructor implemented for HasDrop will never get run
+</span>}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+std::process;%0A%0Astruct+HasDrop;%0A%0Aimpl+Drop+for+HasDrop+%7B%0A++++fn+drop(%26mut+self)+%7B%0A++++++++println!(%22This+will+never+be+printed!%22);%0A++++%7D%0A%7D%0A%0Afn+main()+%7B%0A++++let+_x+=+HasDrop;%0A++++process::abort();%0A++++//+the+destructor+implemented+for+HasDrop+will+never+get+run%0A%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>

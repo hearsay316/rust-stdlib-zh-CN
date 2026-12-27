@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="无限循环。"><title>loop - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../" data-static-root-path="../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../static.files/favicon-044be391.svg"></head><body class="rustdoc keyword"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">loop</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../std/index.html"><img class="rust-logo" src="../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><div id="rustdoc-modnav"></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1>Keyword <span class="keyword">loop</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../src/std/core/src/keyword_docs.rs.html#952">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>无限循环。</p>
+<p><code>loop</code> 用来定义 Rust 中最简单的一种循环。它会一直运行里面的代码，
+直到代码执行到 <code>break</code> 或者程序退出为止。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">loop </span>{
+    <span class="macro">println!</span>(<span class="string">"hello world forever!"</span>);
+}
+
+<span class="kw">let </span><span class="kw-2">mut </span>i = <span class="number">1</span>;
+<span class="kw">loop </span>{
+    <span class="macro">println!</span>(<span class="string">"i is {i}"</span>);
+    <span class="kw">if </span>i &gt; <span class="number">100 </span>{
+        <span class="kw">break</span>;
+    }
+    i <span class="kw-2">*</span>= <span class="number">2</span>;
+}
+<span class="macro">assert_eq!</span>(i, <span class="number">128</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++loop+%7B%0A++++++++println!(%22hello+world+forever!%22);%0A++++break;%0A++++%7D%0A++++%0A++++let+mut+i+=+1;%0A++++loop+%7B%0A++++++++println!(%22i+is+%7Bi%7D%22);%0A++++++++if+i+%3E+100+%7B%0A++++++++++++break;%0A++++++++%7D%0A++++++++i+*=+2;%0A++++%7D%0A++++assert_eq!(i,+128);%0A%7D&amp;edition=2024"></a></div>
+<p>和 Rust 里其他几种循环（<code>while</code>、<code>while let</code>、<code>for</code>）不同，用 loop 写的循环可以当作
+通过 <code>break</code> 返回值的表达式来使用。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">let </span><span class="kw-2">mut </span>i = <span class="number">1</span>;
+<span class="kw">let </span>something = <span class="kw">loop </span>{
+    i <span class="kw-2">*</span>= <span class="number">2</span>;
+    <span class="kw">if </span>i &gt; <span class="number">100 </span>{
+        <span class="kw">break </span>i;
+    }
+};
+<span class="macro">assert_eq!</span>(something, <span class="number">128</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++let+mut+i+=+1;%0A++++let+something+=+loop+%7B%0A++++++++i+*=+2;%0A++++++++if+i+%3E+100+%7B%0A++++++++++++break+i;%0A++++++++%7D%0A++++%7D;%0A++++assert_eq!(something,+128);%0A%7D&amp;edition=2024"></a></div>
+<p>同一个循环里的每个 <code>break</code> 都必须是同一种类型。如果没有明确给出值，
+<code>break;</code> 就返回 <code>()</code>。</p>
+<p>关于 <code>loop</code> 以及一般意义上的循环的更多信息，请看 <a href="../reference/expressions/loop-expr.html">Rust 参考手册</a>。</p>
+<p>另请参阅 <a href="keyword.for.html"><code>for</code></a>、<a href="keyword.while.html"><code>while</code></a>。</p>
+</div></details></section></div></main></body></html>

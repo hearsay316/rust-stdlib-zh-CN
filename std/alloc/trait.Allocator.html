@@ -1,0 +1,456 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="实现 `Allocator` trait（规定类型需提供哪些能力的约定）的类型，可以分配、扩大、缩小和释放任意大小的 数据块，这些数据块由 `Layout` 描述。"><title>Allocator in std::alloc - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc trait"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Allocator</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../std/index.html"><img class="rust-logo" src="../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Allocator</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#示例" title="示例">示例</a><ul><li><a href="#实现要求" title="实现要求">实现要求</a></li></ul></li><li><a href="#安全要求" title="安全要求">安全要求</a></li></ul><h3><a href="#required-methods">Required Methods</a></h3><ul class="block"><li><a href="#tymethod.allocate" title="allocate">allocate</a></li><li><a href="#tymethod.deallocate" title="deallocate">deallocate</a></li></ul><h3><a href="#provided-methods">Provided Methods</a></h3><ul class="block"><li><a href="#method.allocate_zeroed" title="allocate_zeroed">allocate_zeroed</a></li><li><a href="#method.grow" title="grow">grow</a></li><li><a href="#method.grow_zeroed" title="grow_zeroed">grow_zeroed</a></li><li><a href="#method.shrink" title="shrink">shrink</a></li></ul><h3><a href="#dyn-compatibility">Dyn Compatibility</a></h3><h3><a href="#implementors">Implementors</a></h3></section><div id="rustdoc-modnav"><h2><a href="index.html">In std::<wbr>alloc</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">std</a>::<wbr><a href="index.html">alloc</a></div><h1>Trait <span class="trait">Allocator</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><span class="since" title="Stable since Rust version 1.100.0, const unstable">1.100.0 (const: <a href="https://github.com/rust-lang/rust/issues/79597" title="Tracking issue for const_heap">unstable</a>)</span> · <a class="src" href="../../src/core/alloc/mod.rs.html#276">Source</a> </span></div><pre class="rust item-decl"><code>pub unsafe trait Allocator {
+    // Required methods
+    fn <a href="#tymethod.allocate" class="fn">allocate</a>(&amp;self, layout: <a class="struct" href="struct.Layout.html" title="struct std::alloc::Layout">Layout</a>) -&gt; <a class="enum" href="../result/enum.Result.html" title="enum std::result::Result">Result</a>&lt;<a class="struct" href="../ptr/struct.NonNull.html" title="struct std::ptr::NonNull">NonNull</a>&lt;[<a class="primitive" href="../primitive.u8.html">u8</a>]&gt;, <a class="struct" href="struct.AllocError.html" title="struct std::alloc::AllocError">AllocError</a>&gt;;
+<span class="item-spacer"></span>    unsafe fn <a href="#tymethod.deallocate" class="fn">deallocate</a>(&amp;self, ptr: <a class="struct" href="../ptr/struct.NonNull.html" title="struct std::ptr::NonNull">NonNull</a>&lt;<a class="primitive" href="../primitive.u8.html">u8</a>&gt;, layout: <a class="struct" href="struct.Layout.html" title="struct std::alloc::Layout">Layout</a>);
+
+    // Provided methods
+    fn <a href="#method.allocate_zeroed" class="fn">allocate_zeroed</a>(
+        &amp;self,
+        layout: <a class="struct" href="struct.Layout.html" title="struct std::alloc::Layout">Layout</a>,
+    ) -&gt; <a class="enum" href="../result/enum.Result.html" title="enum std::result::Result">Result</a>&lt;<a class="struct" href="../ptr/struct.NonNull.html" title="struct std::ptr::NonNull">NonNull</a>&lt;[<a class="primitive" href="../primitive.u8.html">u8</a>]&gt;, <a class="struct" href="struct.AllocError.html" title="struct std::alloc::AllocError">AllocError</a>&gt; { ... }
+<span class="item-spacer"></span>    unsafe fn <a href="#method.grow" class="fn">grow</a>(
+        &amp;self,
+        ptr: <a class="struct" href="../ptr/struct.NonNull.html" title="struct std::ptr::NonNull">NonNull</a>&lt;<a class="primitive" href="../primitive.u8.html">u8</a>&gt;,
+        old_layout: <a class="struct" href="struct.Layout.html" title="struct std::alloc::Layout">Layout</a>,
+        new_layout: <a class="struct" href="struct.Layout.html" title="struct std::alloc::Layout">Layout</a>,
+    ) -&gt; <a class="enum" href="../result/enum.Result.html" title="enum std::result::Result">Result</a>&lt;<a class="struct" href="../ptr/struct.NonNull.html" title="struct std::ptr::NonNull">NonNull</a>&lt;[<a class="primitive" href="../primitive.u8.html">u8</a>]&gt;, <a class="struct" href="struct.AllocError.html" title="struct std::alloc::AllocError">AllocError</a>&gt; { ... }
+<span class="item-spacer"></span>    unsafe fn <a href="#method.grow_zeroed" class="fn">grow_zeroed</a>(
+        &amp;self,
+        ptr: <a class="struct" href="../ptr/struct.NonNull.html" title="struct std::ptr::NonNull">NonNull</a>&lt;<a class="primitive" href="../primitive.u8.html">u8</a>&gt;,
+        old_layout: <a class="struct" href="struct.Layout.html" title="struct std::alloc::Layout">Layout</a>,
+        new_layout: <a class="struct" href="struct.Layout.html" title="struct std::alloc::Layout">Layout</a>,
+    ) -&gt; <a class="enum" href="../result/enum.Result.html" title="enum std::result::Result">Result</a>&lt;<a class="struct" href="../ptr/struct.NonNull.html" title="struct std::ptr::NonNull">NonNull</a>&lt;[<a class="primitive" href="../primitive.u8.html">u8</a>]&gt;, <a class="struct" href="struct.AllocError.html" title="struct std::alloc::AllocError">AllocError</a>&gt; { ... }
+<span class="item-spacer"></span>    unsafe fn <a href="#method.shrink" class="fn">shrink</a>(
+        &amp;self,
+        ptr: <a class="struct" href="../ptr/struct.NonNull.html" title="struct std::ptr::NonNull">NonNull</a>&lt;<a class="primitive" href="../primitive.u8.html">u8</a>&gt;,
+        old_layout: <a class="struct" href="struct.Layout.html" title="struct std::alloc::Layout">Layout</a>,
+        new_layout: <a class="struct" href="struct.Layout.html" title="struct std::alloc::Layout">Layout</a>,
+    ) -&gt; <a class="enum" href="../result/enum.Result.html" title="enum std::result::Result">Result</a>&lt;<a class="struct" href="../ptr/struct.NonNull.html" title="struct std::ptr::NonNull">NonNull</a>&lt;[<a class="primitive" href="../primitive.u8.html">u8</a>]&gt;, <a class="struct" href="struct.AllocError.html" title="struct std::alloc::AllocError">AllocError</a>&gt; { ... }
+}</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>实现 <code>Allocator</code> trait（规定类型需提供哪些能力的约定）的类型，可以分配、扩大、缩小和释放任意大小的
+数据块，这些数据块由 <a href="struct.Layout.html" title="struct std::alloc::Layout"><code>Layout</code></a> 描述。</p>
+<p><code>Allocator</code> 主要设计用来实现在 ZST（零大小类型，即不占内存的类型）、引用或智能指针（带额外功能的指针）上，
+但也可以直接实现在真正拥有内存的那种底层类型上，只要它
+能守住必要的保证。一般来说，<code>MyAlloc([u8; N])</code> 这种类型的分配器，
+必须先被固定（pin，让它一直留在内存里的同一个位置），或者用别的办法让它不可移动，否则就
+无法安全地创建出来，也就谈不上正确。</p>
+<p>和 <a href="trait.GlobalAlloc.html" title="trait std::alloc::GlobalAlloc"><code>GlobalAlloc</code></a> 不同，<code>Allocator</code> 允许分配大小为零的内存。如果底层
+分配器不支持这种分配（比如 jemalloc），或者对此返回空指针（值是空地址的指针）
+（比如 <code>libc::malloc</code>），实现就必须发现并处理好这种情况。</p>
+<h2 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="examples"></a>示例</h2>
+<p>下面这个例子会记录当前存在（还没释放）的分配数量：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::alloc::{AllocError, Allocator, Layout, System};
+<span class="kw">use </span>std::ptr::NonNull;
+<span class="kw">use </span>std::sync::atomic::{AtomicUsize, Ordering};
+
+<span class="kw">static </span>LIVE_ALLOCATIONS: AtomicUsize = AtomicUsize::new(<span class="number">0</span>);
+
+<span class="kw">struct </span>CountingAllocator;
+
+<span class="kw">unsafe impl </span>Allocator <span class="kw">for </span>CountingAllocator {
+    <span class="kw">fn </span>allocate(<span class="kw-2">&amp;</span><span class="self">self</span>, layout: Layout) -&gt; <span class="prelude-ty">Result</span>&lt;NonNull&lt;[u8]&gt;, AllocError&gt; {
+        <span class="kw">let </span>ptr = System.allocate(layout)<span class="question-mark">?</span>;
+        LIVE_ALLOCATIONS.fetch_add(<span class="number">1</span>, Ordering::Relaxed);
+        <span class="prelude-val">Ok</span>(ptr)
+    }
+
+    <span class="kw">unsafe fn </span>deallocate(<span class="kw-2">&amp;</span><span class="self">self</span>, ptr: NonNull&lt;u8&gt;, layout: Layout) {
+        <span class="comment">// SAFETY: the caller guarantees `ptr` was allocated by this allocator with `layout`,
+        // and every block from this allocator was allocated by `System` with the same layout.
+        </span><span class="kw">unsafe </span>{ System.deallocate(ptr, layout) };
+        LIVE_ALLOCATIONS.fetch_sub(<span class="number">1</span>, Ordering::Relaxed);
+    }
+}
+
+<span class="comment">// The Box allocates through our allocator.
+</span><span class="kw">let </span>new_box = Box::new_in(<span class="number">10</span>, CountingAllocator);
+<span class="macro">assert_eq!</span>(LIVE_ALLOCATIONS.load(Ordering::Relaxed), <span class="number">1</span>);
+drop(new_box);
+<span class="macro">assert_eq!</span>(LIVE_ALLOCATIONS.load(Ordering::Relaxed), <span class="number">0</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::alloc::%7BAllocError,+Allocator,+Layout,+System%7D;%0A++++use+std::ptr::NonNull;%0A++++use+std::sync::atomic::%7BAtomicUsize,+Ordering%7D;%0A++++%0A++++static+LIVE_ALLOCATIONS:+AtomicUsize+=+AtomicUsize::new(0);%0A++++%0A++++struct+CountingAllocator;%0A++++%0A++++unsafe+impl+Allocator+for+CountingAllocator+%7B%0A++++++++fn+allocate(%26self,+layout:+Layout)+-%3E+Result%3CNonNull%3C%5Bu8%5D%3E,+AllocError%3E+%7B%0A++++++++++++let+ptr+=+System.allocate(layout)?;%0A++++++++++++LIVE_ALLOCATIONS.fetch_add(1,+Ordering::Relaxed);%0A++++++++++++Ok(ptr)%0A++++++++%7D%0A++++%0A++++++++unsafe+fn+deallocate(%26self,+ptr:+NonNull%3Cu8%3E,+layout:+Layout)+%7B%0A++++++++++++//+SAFETY:+the+caller+guarantees+%60ptr%60+was+allocated+by+this+allocator+with+%60layout%60,%0A++++++++++++//+and+every+block+from+this+allocator+was+allocated+by+%60System%60+with+the+same+layout.%0A++++++++++++unsafe+%7B+System.deallocate(ptr,+layout)+%7D;%0A++++++++++++LIVE_ALLOCATIONS.fetch_sub(1,+Ordering::Relaxed);%0A++++++++%7D%0A++++%7D%0A++++%0A++++//+The+Box+allocates+through+our+allocator.%0A++++let+new_box+=+Box::new_in(10,+CountingAllocator);%0A++++assert_eq!(LIVE_ALLOCATIONS.load(Ordering::Relaxed),+1);%0A++++drop(new_box);%0A++++assert_eq!(LIVE_ALLOCATIONS.load(Ordering::Relaxed),+0);%0A%7D&amp;edition=2024"></a></div><h3 id="实现要求"><a class="doc-anchor" href="#%E5%AE%9E%E7%8E%B0%E8%A6%81%E6%B1%82">§</a><a id="implementation-requirements"></a>实现要求</h3>
+<p>为了让这个 trait 既能灵活使用，又不破坏内存安全，实现者
+必须遵守下文详细说明的语义（各种情况下具体该怎么做的规定）；为此，先给出下面这些术语，
+作为讨论分配器安全性和实现要求时的统一用词：</p>
+<h4 id="等价的分配器"><a class="doc-anchor" href="#%E7%AD%89%E4%BB%B7%E7%9A%84%E5%88%86%E9%85%8D%E5%99%A8">§</a><a id="equivalent-allocators"></a>等价的分配器</h4>
+<p>多个分配器的值有时可以互相替换着用。
+如果是这样，我们就说这些分配器彼此
+<em>等价</em>。</p>
+<p>使用分配器的人可以假定，等价的分配器满足下面这些规则，
+而实现者必须保证这些规则成立：</p>
+<ul>
+<li>一个分配器与它自己等价。（等价关系是自反的。）</li>
+<li>如果一个分配器与第二个分配器等价，那么
+第二个分配器也与第一个分配器等价。（等价关系是对称的。）</li>
+<li>如果一个分配器与第二个分配器等价，并且
+第二个分配器与第三个分配器等价，那么
+第一个分配器也与第三个分配器等价。
+（等价关系是传递的。）</li>
+<li>移动分配器、做子类型转换（subtyping，把一个类型当作与它兼容的另一个类型来用）、转成大小不确定的类型（unsize coercion，比如把数组转成切片），或者做 trait 向上转型（trait upcasting，把子 trait 的对象当作父 trait 的对象），都不会改变
+这个分配器与哪些分配器等价。</li>
+<li>复制或克隆一个分配器，会得到一个与它等价的分配器，前提是实现
+了 <a href="trait.AllocatorClone.html" title="trait std::alloc::AllocatorClone"><code>AllocatorClone</code></a> trait。</li>
+</ul>
+<p>此外，<code>Allocator</code> 的实现者还可以规定额外的等价关系，
+也就是指定哪些分配器彼此等价。这些实现者有责任保证
+等价的分配器拥有“兼容”的 <code>Allocator</code> 实现。
+具体来说，标准库规定了下面这些等价关系：</p>
+<ul>
+<li>指向分配器的引用（<code>&amp;</code> 或 <code>&amp;mut</code> 都行）与
+它所指向的那个分配器等价。</li>
+<li>装着分配器的 <code>Box</code>、<code>Rc</code> 或 <code>Arc</code> 与
+里面的那个分配器等价。</li>
+<li>所有 <code>Global</code> 分配器的实例（这种类型的具体值）都彼此等价。</li>
+<li>所有 <code>System</code> 分配器的实例（这种类型的具体值）都彼此等价。</li>
+</ul>
+<h4 id="内存所有权"><a class="doc-anchor" href="#%E5%86%85%E5%AD%98%E6%89%80%E6%9C%89%E6%9D%83">§</a><a id="memory-ownership"></a>内存所有权</h4>
+<p>分配器要想交出一块内存，就必须先拥有这块内存的<em>所有权</em>（负责管理它的资格）。
+从某个分配方法把指向这块内存的指针返回出去，这个动作
+会把这块内存的所有权转移给调用者。</p>
+<p>所有权是独占的。对于分配器已经交出所有权的内存块，去读取、写入、让它失效（使它不能再合法使用），
+或者把它再返回出去，都属于未定义行为（Rust 不规定会发生什么），直到分配器重新拿回所有权为止。
+这块内存归调用者所有；分配器不能碰它，也不能重用它。</p>
+<p>出现下面任何一种情况时，分配器就重新拿回了一块内存的所有权：</p>
+<ul>
+<li>这块内存被释放了。具体发生在：这块内存
+被当作参数传给了 <a href="trait.Allocator.html#tymethod.deallocate" title="method std::alloc::Allocator::deallocate"><code>deallocate</code></a> 调用，或者被当作参数
+传给了返回 <code>Ok</code> 的 <a href="trait.Allocator.html#method.grow" title="method std::alloc::Allocator::grow"><code>grow</code></a>、<a href="trait.Allocator.html#method.grow_zeroed" title="method std::alloc::Allocator::grow_zeroed"><code>grow_zeroed</code></a> 或 <a href="trait.Allocator.html#method.shrink" title="method std::alloc::Allocator::shrink"><code>shrink</code></a> 调用。</li>
+<li>对于这个分配器的所有等价实例，下面几件事中至少发生了一件：
+<ul>
+<li>分配器的析构函数（销毁值时负责清理的函数）运行了。</li>
+<li>分配器通过某个接收 <code>&amp;mut</code> 访问的公开 API（或者别的不可信的 API）被修改了。</li>
+<li>分配器类型中，借用检查器（检查引用使用是否合法的编译器部分）管理的某个生命周期（引用允许使用的时间范围）到期了。</li>
+</ul>
+</li>
+</ul>
+<p>所有权只能交还给当初提供这块内存的那个分配器（或者
+与它等价的分配器）。如果这个分配器的内存是从某个内层分配器那里拿来的，你就不能
+“跳过”它，直接用内层的那个分配器来释放内存。</p>
+<p>分配器重新拿回一块内存的所有权之后，使用方就不能再使用这块内存了；只有
+分配器可以碰它。</p>
+<p>注意，在某些情况下，有些分配器可能会选择不收回内存块。
+这时，分配器可以在文档里写明：所有权仍归使用方。
+例如，<code>Arc&lt;Global&gt;</code> 是一个带析构函数的分配器，但这个析构函数
+并没有做任何与 <code>Allocator</code> API 相关的事情，因为 <code>Global</code> 没有析构函数；
+所以，当这个分配器自己离开作用域时，不会有任何内存被收回。</p>
+<h5 id="集合"><a class="doc-anchor" href="#%E9%9B%86%E5%90%88">§</a><a id="collections"></a>集合</h5>
+<p>由<a href="#memory-ownership"><em>所有权</em></a>一节中收回所有权的条件可知，集合（collection，用来装多个值的数据结构）可以按照下面的做法，把一块内存用作
+存储空间：</p>
+<ul>
+<li>不释放这块内存，</li>
+<li>拥有当初提供这块内存的那个分配器（或者一个等价的分配器），并且</li>
+<li>不公开提供对该分配器的 <code>&amp;mut</code> 访问。</li>
+</ul>
+<p>注意，只是拿着一个指向这块内存的指针，一般是不够的，因为
+当分配器被单独修改或丢弃（drop，不再使用时被清理）时，集合可能会失去所有权。</p>
+<p>即使还存在其他确定仍然活着的等价分配器，集合也仍然
+不应该公开提供对自己分配器的 <code>&amp;mut</code> 访问，因为这样的 API 可以被用来替换
+分配器，而一旦内存块被用错误的
+分配器释放，就会导致未定义行为。</p>
+<p>另一方面，集合可以安全地把自己分配器的 <code>&amp;</code> 访问公开给不可信的代码。
+这是因为，一个分配器在只拿到
+<code>&amp;</code> 访问时，它的安全公开 API 不能用来释放内存，也不能把
+内存块的所有权交给分配器。此外，分配器的 unsafe（不安全）公开 API 如果只拿到
+<code>&amp;</code> 访问，就必须在文档里说明它对所有权、以及对受影响内存的有效性有什么影响
+（例如，从 <a href="../../alloc/alloc/struct.Global.html"><code>Global</code></a> 分配来的内存，可以用独立的 <a href="../../alloc/alloc/fn.dealloc.html"><code>dealloc</code></a>
+函数来释放）。</p>
+<p>注意，如果你把一个分配器移动到它自己分配出来的一块内存里，那么
+你就不能释放这块内存，也不能丢弃这个分配器（如果它的析构函数会收回这块内存），
+直到你把它从这块内存里移出来为止。
+如果这样做，分配器 API 的 <code>&amp;(mut) self</code> 参数就会是从指向这块内存的
+指针派生出来的；这不算是对这块内存的独占所有权，
+而且，如果分配器让某些内存失效，而某个
+<code>&amp;(mut) self</code> 参数仍然指向这些内存，就可能立即导致未定义行为。
+一般来说，释放其他内存块仍然是可以的；此外，也可以用一个等价的分配器
+（前提是它不会把事情转交给内存块里的那个分配器）来释放它。</p>
+<h5 id="包装型分配器"><a class="doc-anchor" href="#%E5%8C%85%E8%A3%85%E5%9E%8B%E5%88%86%E9%85%8D%E5%99%A8">§</a><a id="wrapping-allocators"></a>包装型分配器</h5>
+<p>让一个分配器从另一个分配器那里获取内存，这种做法有时是说得通的。
+这类分配器常常可以写成一个包装器，包住某个泛型分配器类型。</p>
+<p>任何这类想要把从另一个分配器拿来的内存再分出去的分配器，都应该遵循
+和集合一样的<a href="#collections">步骤</a>，来保证内存有效。
+否则，它可能无法控制内层分配器的最后一个实例何时
+被修改，因此也就无法向它的调用者保证足够的<a href="#memory-ownership"><em>所有权</em></a>。</p>
+<p>这样自然就形成了一条所有权链：分配器可以包装其他分配器，并按需要
+把从内层分配器那里拿到的内存的一部分的所有权传下去。</p>
+<p>注意，在一串包装型分配器中，有可能形成环。例如，某个
+分配器 <code>A</code> 到头来可能包着分配器 <code>B</code>，而后者又包着 <code>&amp;A</code>。这会让 <code>A</code> 从自己那里拿
+出内存来分配；在 <code>B</code> 看来，这可能像是 <code>A</code> 把指向同一块
+内存的指针交出了两次。这是允许的，因为 <code>A</code> 也把这块内存的所有权转给了它自己。</p>
+<p>因此，一般来说，假定来自一个分配器的内存块
+互不重叠是不正确的，除非这两块内存当前都归你所有。</p>
+<h4 id="内存适配"><a class="doc-anchor" href="#%E5%86%85%E5%AD%98%E9%80%82%E9%85%8D">§</a><a id="memory-fitting"></a>内存适配</h4>
+<p>有些方法要求某个 <code>layout</code>（布局）<em>适配</em>一块内存，或者反过来。这
+意味着下面这些条件必须成立：</p>
+<ul>
+<li>这块内存是从某个分配方法那里得到的，</li>
+<li><a href="struct.Layout.html#method.align" title="method std::alloc::Layout::align"><code>layout.align()</code></a> 必须与分配这块内存时所用的布局的对齐要求相同，并且</li>
+<li><a href="struct.Layout.html#method.size" title="method std::alloc::Layout::size"><code>layout.size()</code></a> 必须落在 <code>min ..= max</code> 这个范围内，其中：
+<ul>
+<li><code>min</code> 是分配这块内存时所用的布局的大小，并且</li>
+<li><code>max</code> 是 <a href="trait.Allocator.html#tymethod.allocate" title="method std::alloc::Allocator::allocate"><code>allocate</code></a>、<a href="trait.Allocator.html#method.allocate_zeroed" title="method std::alloc::Allocator::allocate_zeroed"><code>allocate_zeroed</code></a>、
+<a href="trait.Allocator.html#method.grow" title="method std::alloc::Allocator::grow"><code>grow</code></a>、<a href="trait.Allocator.html#method.grow_zeroed" title="method std::alloc::Allocator::grow_zeroed"><code>grow_zeroed</code></a> 或 <a href="trait.Allocator.html#method.shrink" title="method std::alloc::Allocator::shrink"><code>shrink</code></a> 实际返回的大小。</li>
+</ul>
+</li>
+</ul>
+<h2 id="安全要求"><a class="doc-anchor" href="#%E5%AE%89%E5%85%A8%E8%A6%81%E6%B1%82">§</a><a id="safety"></a>安全要求</h2>
+<p><code>Allocator</code> 的实现者必须保证，它们
+从某个分配方法返回的每一块内存都指向有效的内存，
+直到实现者收回这块内存的<a href="#memory-ownership"><em>所有权</em></a>为止。注意，调整内存大小的
+方法（比如 <a href="trait.Allocator.html#method.grow" title="method std::alloc::Allocator::grow"><code>grow</code></a>）只是暂时拿走这块内存的所有权，
+这种情况只在调整大小失败时出现；此时这块内存必须仍然有效。</p>
+<p>实现者还必须保证，不通过分配器等价关系来破坏 <code>Allocator</code> 的任何
+不变量（任何时候都必须成立的规则），只要这些等价关系是实现者自己能控制的。</p>
+<p>此外，分配器返回的任何内存块都必须
+满足 <code>core::ptr</code> 中描述的分配不变量（分配出的内存必须满足的条件）。
+具体来说，如果某个内存块的起始地址是 <code>p</code>、大小是 <code>n</code>，
+那么必须满足 <code>p as usize + n &lt;= usize::MAX</code>。
+这样才能保证在内存块内部做指针运算（比如 <code>ptr.add(len)</code>）时不会
+超出地址空间（所有可用地址的范围）。</p>
+<p>所有分配方法和释放方法都不允许发生栈展开（unwind，发生 panic 后逐层退出函数并清理）。这个限制
+将来可能会取消，办法是保证从分配函数里向外展开时总是
+直接中止程序。如果 <code>Allocator</code> 的实现者还带有 drop 胶水（drop glue，销毁值时自动生成的清理代码），或者直接实现了 <code>Drop</code>，
+那么丢弃这个分配器也不能引发栈展开。
+不过要注意，使用 <code>Allocator</code> API 的一方如果用
+<a href="../../std/alloc/fn.handle_alloc_error.html"><code>handle_alloc_error</code></a> 来处理错误，将来仍然可能发生栈展开。</p>
+<p>这个 trait 上的方法必须是<em>正确的</em>；具体来说，所有权和有效性
+必须按文档说的方式处理，必须遵守所请求的布局，如果文档有要求，调用时必须把
+内存清零；重新分配内存的方法如果返回 <code>AllocError</code>，
+就必须保证把所有权交还给调用者；而释放/重新分配的
+调用必须接受各自文档所定义范围内的布局。</p>
+<p>实现者还必须遵守前面几节所描述的 <code>Allocator</code> 总体
+约定（contract，双方都要遵守的规则）。</p>
+</div></details><h2 id="required-methods" class="section-header">Required Methods<a href="#required-methods" class="anchor">§</a></h2><div class="methods"><details class="toggle method-toggle" open><summary><section id="tymethod.allocate" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.100.0, const unstable">1.100.0 (const: <a href="https://github.com/rust-lang/rust/issues/79597" title="Tracking issue for const_heap">unstable</a>)</span> · <a class="src" href="../../src/core/alloc/mod.rs.html#330">Source</a></span><h4 class="code-header">fn <a href="#tymethod.allocate" class="fn">allocate</a>(&amp;self, layout: <a class="struct" href="struct.Layout.html" title="struct std::alloc::Layout">Layout</a>) -&gt; <a class="enum" href="../result/enum.Result.html" title="enum std::result::Result">Result</a>&lt;<a class="struct" href="../ptr/struct.NonNull.html" title="struct std::ptr::NonNull">NonNull</a>&lt;[<a class="primitive" href="../primitive.u8.html">u8</a>]&gt;, <a class="struct" href="struct.AllocError.html" title="struct std::alloc::AllocError">AllocError</a>&gt;</h4></section></summary><div class="docblock"><p>尝试分配一块内存。</p>
+<p>成功时，返回一个 <a href="../ptr/struct.NonNull.html" title="struct std::ptr::NonNull"><code>NonNull&lt;[u8]&gt;</code></a>，它满足大小和
+对齐方面的保证，这些保证由 <code>layout</code> 给出。返回的内存块，其大小可能大于
+<code>layout.size()</code> 指定的大小；里面的内容可能已经初始化，也可能没有。
+如果需要把内存初始化为零，请用 <a href="trait.Allocator.html#method.allocate_zeroed" title="method std::alloc::Allocator::allocate_zeroed"><code>allocate_zeroed</code></a>。</p>
+<p>建议只在代价很小时，才像上面说的那样超额分配（给的空间比申请的多）；
+因为并不能保证调用者能够利用
+多返回的那部分空间。实现者完全可以另外提供一个方法来查询
+可用的多余空间，如果这样做代价很高、应该留给调用者自己去做的话。</p>
+<p>调用者获得返回的内存块的<a href="#memory-ownership"><em>所有权</em></a>，分配器
+保证会尊重这一点。</p>
+<h5 id="错误"><a class="doc-anchor" href="#%E9%94%99%E8%AF%AF">§</a><a id="errors"></a>错误</h5>
+<p>返回 <code>Err</code> 表示要么内存已经耗尽，要么 <code>layout</code> 不满足
+分配器对大小或对齐的约束。</p>
+<p>我们鼓励实现在内存耗尽时返回 <code>Err</code>，而不是
+中止程序，但这并不是硬性要求。（具体来说，在一个底层原生内存分配库的基础上实现这个 trait 是<em>合法</em>的，这种库直接跟操作系统打交道，
+即使它在内存耗尽时会中止程序。）</p>
+<p>想在遇到分配错误时停止运行的调用方，建议
+调用 <a href="../../alloc/alloc/fn.handle_alloc_error.html"><code>handle_alloc_error</code></a> 函数，而不要直接调用 <code>panic!</code> 或类似的东西。</p>
+<h5 id="示例-1"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-1">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::alloc::{Allocator, Layout, System};
+
+<span class="kw">let </span>s = <span class="string">"Hello, world!"</span>;
+<span class="kw">let </span>layout = Layout::array::&lt;u8&gt;(s.len()).unwrap();
+<span class="kw">let </span>ptr = System.allocate(layout).expect(<span class="string">"allocation failed"</span>).cast::&lt;u8&gt;();
+
+<span class="comment">// SAFETY: the block is at least `s.len()` bytes long and was just allocated,
+// so it cannot overlap `s`.
+</span><span class="kw">unsafe </span>{ ptr.as_ptr().copy_from_nonoverlapping(s.as_ptr(), s.len()) };
+
+<span class="comment">// SAFETY: the first `s.len()` bytes were initialized by the copy above.
+</span><span class="kw">let </span>bytes = <span class="kw">unsafe </span>{ std::slice::from_raw_parts(ptr.as_ptr(), s.len()) };
+<span class="macro">assert_eq!</span>(bytes, s.as_bytes());
+
+<span class="comment">// SAFETY: `ptr` was allocated by `System` with `layout`.
+</span><span class="kw">unsafe </span>{ System.deallocate(ptr, layout) };</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::alloc::%7BAllocator,+Layout,+System%7D;%0A++++%0A++++let+s+=+%22Hello,+world!%22;%0A++++let+layout+=+Layout::array::%3Cu8%3E(s.len()).unwrap();%0A++++let+ptr+=+System.allocate(layout).expect(%22allocation+failed%22).cast::%3Cu8%3E();%0A++++%0A++++//+SAFETY:+the+block+is+at+least+%60s.len()%60+bytes+long+and+was+just+allocated,%0A++++//+so+it+cannot+overlap+%60s%60.%0A++++unsafe+%7B+ptr.as_ptr().copy_from_nonoverlapping(s.as_ptr(),+s.len())+%7D;%0A++++%0A++++//+SAFETY:+the+first+%60s.len()%60+bytes+were+initialized+by+the+copy+above.%0A++++let+bytes+=+unsafe+%7B+std::slice::from_raw_parts(ptr.as_ptr(),+s.len())+%7D;%0A++++assert_eq!(bytes,+s.as_bytes());%0A++++%0A++++//+SAFETY:+%60ptr%60+was+allocated+by+%60System%60+with+%60layout%60.%0A++++unsafe+%7B+System.deallocate(ptr,+layout)+%7D;%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="tymethod.deallocate" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.100.0, const unstable">1.100.0 (const: <a href="https://github.com/rust-lang/rust/issues/79597" title="Tracking issue for const_heap">unstable</a>)</span> · <a class="src" href="../../src/core/alloc/mod.rs.html#390">Source</a></span><h4 class="code-header">unsafe fn <a href="#tymethod.deallocate" class="fn">deallocate</a>(&amp;self, ptr: <a class="struct" href="../ptr/struct.NonNull.html" title="struct std::ptr::NonNull">NonNull</a>&lt;<a class="primitive" href="../primitive.u8.html">u8</a>&gt;, layout: <a class="struct" href="struct.Layout.html" title="struct std::alloc::Layout">Layout</a>)</h4></section></summary><div class="docblock"><p>释放 <code>ptr</code> 所指向的内存块。</p>
+<p>这会把这块内存的<a href="#memory-ownership"><em>所有权</em></a>交还给分配器。</p>
+<h5 id="安全要求-1"><a class="doc-anchor" href="#%E5%AE%89%E5%85%A8%E8%A6%81%E6%B1%82-1">§</a><a id="safety"></a>安全要求</h5>
+<ul>
+<li><code>ptr</code> 必须指向从这个分配器（或一个等价的分配器）那里得到的一块内存，</li>
+<li><code>layout</code> 必须<a href="#memory-fitting"><em>适配</em></a>那块内存，并且</li>
+<li>必须遵守分配器的所有权约定。</li>
+</ul>
+</div></details></div><h2 id="provided-methods" class="section-header">Provided Methods<a href="#provided-methods" class="anchor">§</a></h2><div class="methods"><details class="toggle method-toggle" open><summary><section id="method.allocate_zeroed" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.100.0, const unstable">1.100.0 (const: <a href="https://github.com/rust-lang/rust/issues/79597" title="Tracking issue for const_heap">unstable</a>)</span> · <a class="src" href="../../src/core/alloc/mod.rs.html#370">Source</a></span><h4 class="code-header">fn <a href="#method.allocate_zeroed" class="fn">allocate_zeroed</a>(&amp;self, layout: <a class="struct" href="struct.Layout.html" title="struct std::alloc::Layout">Layout</a>) -&gt; <a class="enum" href="../result/enum.Result.html" title="enum std::result::Result">Result</a>&lt;<a class="struct" href="../ptr/struct.NonNull.html" title="struct std::ptr::NonNull">NonNull</a>&lt;[<a class="primitive" href="../primitive.u8.html">u8</a>]&gt;, <a class="struct" href="struct.AllocError.html" title="struct std::alloc::AllocError">AllocError</a>&gt;</h4></section></summary><div class="docblock"><p>尝试分配一块清零的内存（里面的字节全部初始化为零）。</p>
+<p>这个方法的约定和 <a href="trait.Allocator.html#tymethod.allocate" title="method std::alloc::Allocator::allocate"><code>allocate</code></a> 相同，只是多了一点：返回的
+内存保证已经清零，在返回的全部长度上都是零。</p>
+<h5 id="错误-1"><a class="doc-anchor" href="#%E9%94%99%E8%AF%AF-1">§</a><a id="errors"></a>错误</h5>
+<p>返回 <code>Err</code> 表示要么内存已经耗尽，要么 <code>layout</code> 不满足
+分配器对大小或对齐的约束。</p>
+<p>我们鼓励实现在内存耗尽时返回 <code>Err</code>，而不是
+中止程序，但这并不是硬性要求。（具体来说，在一个底层原生内存分配库的基础上实现这个 trait 是<em>合法</em>的，这种库直接跟操作系统打交道，
+即使它在内存耗尽时会中止程序。）</p>
+<p>想在遇到分配错误时停止运行的调用方，建议
+调用 <a href="../../alloc/alloc/fn.handle_alloc_error.html"><code>handle_alloc_error</code></a> 函数，而不要直接调用 <code>panic!</code> 或类似的东西。</p>
+<h5 id="示例-2"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-2">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::alloc::{Allocator, Layout, System};
+
+<span class="kw">let </span>layout = Layout::new::&lt;u64&gt;();
+<span class="kw">let </span>ptr = System.allocate_zeroed(layout).expect(<span class="string">"allocation failed"</span>);
+
+<span class="comment">// N.B. the below would be unsound with `allocate` rather than `allocate_zeroed`.
+// SAFETY: `allocate_zeroed` returns a valid, initialized block.
+</span><span class="kw">let </span>bytes = <span class="kw">unsafe </span>{ ptr.as_ref() };
+<span class="macro">assert!</span>(bytes.iter().all(|<span class="kw-2">&amp;</span>b| b == <span class="number">0</span>));
+
+<span class="comment">// SAFETY: `ptr` was allocated by `System` with `layout`.
+</span><span class="kw">unsafe </span>{ System.deallocate(ptr.cast(), layout) };</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::alloc::%7BAllocator,+Layout,+System%7D;%0A++++%0A++++let+layout+=+Layout::new::%3Cu64%3E();%0A++++let+ptr+=+System.allocate_zeroed(layout).expect(%22allocation+failed%22);%0A++++%0A++++//+N.B.+the+below+would+be+unsound+with+%60allocate%60+rather+than+%60allocate_zeroed%60.%0A++++//+SAFETY:+%60allocate_zeroed%60+returns+a+valid,+initialized+block.%0A++++let+bytes+=+unsafe+%7B+ptr.as_ref()+%7D;%0A++++assert!(bytes.iter().all(%7C%26b%7C+b+==+0));%0A++++%0A++++//+SAFETY:+%60ptr%60+was+allocated+by+%60System%60+with+%60layout%60.%0A++++unsafe+%7B+System.deallocate(ptr.cast(),+layout)+%7D;%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.grow" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.100.0, const unstable">1.100.0 (const: <a href="https://github.com/rust-lang/rust/issues/79597" title="Tracking issue for const_heap">unstable</a>)</span> · <a class="src" href="../../src/core/alloc/mod.rs.html#479-484">Source</a></span><h4 class="code-header">unsafe fn <a href="#method.grow" class="fn">grow</a>(
+    &amp;self,
+    ptr: <a class="struct" href="../ptr/struct.NonNull.html" title="struct std::ptr::NonNull">NonNull</a>&lt;<a class="primitive" href="../primitive.u8.html">u8</a>&gt;,
+    old_layout: <a class="struct" href="struct.Layout.html" title="struct std::alloc::Layout">Layout</a>,
+    new_layout: <a class="struct" href="struct.Layout.html" title="struct std::alloc::Layout">Layout</a>,
+) -&gt; <a class="enum" href="../result/enum.Result.html" title="enum std::result::Result">Result</a>&lt;<a class="struct" href="../ptr/struct.NonNull.html" title="struct std::ptr::NonNull">NonNull</a>&lt;[<a class="primitive" href="../primitive.u8.html">u8</a>]&gt;, <a class="struct" href="struct.AllocError.html" title="struct std::alloc::AllocError">AllocError</a>&gt;</h4></section></summary><div class="docblock"><p>尝试扩大一块内存。</p>
+<p>调用这个方法时，这块内存的<a href="#memory-ownership"><em>所有权</em></a>会交还给分配器。</p>
+<p>返回一个新的 <a href="../ptr/struct.NonNull.html" title="struct std::ptr::NonNull"><code>NonNull&lt;[u8]&gt;</code></a>，里面包含一个指针，以及实际分配的
+内存的大小。这个指针适合用来存放 <code>new_layout</code> 所描述的数据。为了做到
+这一点，分配器可以扩展 <code>ptr</code> 所指向的内存块，让它适配新的布局。</p>
+<p>如果返回的是 <code>Ok</code>，那么 <code>ptr</code> 所指向的内存块的所有权仍然留在分配器手里，
+（返回的内存块里与之重叠的部分除外，如果有的话）。
+不能再用旧的 <code>ptr</code> 来访问这块内存，即使内存块是在原地扩大的。
+现在，新返回的指针是唯一可以用来访问这块内存的有效指针；所有权（负责管理这块内存的资格）
+也经由它转交，并且对应的是更新后的布局（记录内存块大小和对齐要求的信息）。</p>
+<p>旧内存块开头 <code>old_layout.size()</code> 个字节里的内容会被搬进新的内存块，
+这项搬运由分配器（负责分配和释放内存的部件）完成。超出这个范围的那部分内存，内容是不确定的，应当
+当作尚未初始化（里面还没有写入有用的数据）；想把新增的字节全部清零，请用 <a href="trait.Allocator.html#method.grow_zeroed" title="method std::alloc::Allocator::grow_zeroed"><code>grow_zeroed</code></a>。</p>
+<p>如果这个方法返回 <code>Err</code>，调用方（调用这个方法的代码）会重新取得整块内存的所有权。
+内存里的内容保持原样，<code>ptr</code> 仍然可以用来对这块内存进行读取和写入。</p>
+<h5 id="安全要求-2"><a class="doc-anchor" href="#%E5%AE%89%E5%85%A8%E8%A6%81%E6%B1%82-2">§</a><a id="safety"></a>安全要求</h5>
+<ul>
+<li><code>ptr</code> 必须指向一块从当前这个分配器（或者一个等价的分配器）那里取得的内存，</li>
+<li><code>old_layout</code> 必须<a href="#memory-fitting"><em>适合</em></a>这块内存（<code>new_layout</code> 这个参数不需要适合它），</li>
+<li><code>new_layout.size()</code> 必须大于或等于 <code>old_layout.size()</code>，并且</li>
+<li>必须遵守分配器关于所有权的约定。</li>
+</ul>
+<p>注意，<code>new_layout.align()</code> 可以和 <code>old_layout.align()</code> 不一样。</p>
+<h5 id="错误-2"><a class="doc-anchor" href="#%E9%94%99%E8%AF%AF-2">§</a><a id="errors"></a>错误</h5>
+<p>在下面的情况下返回 <code>Err</code>：新布局不满足分配器对大小和
+对齐（要求内存地址是某个数的倍数）的限制，或者扩大内存块因为别的原因失败了。</p>
+<p>建议各个实现在内存耗尽时返回 <code>Err</code>，而不是
+中止程序，但这并不是硬性要求。（具体来说，<em>允许</em>基于
+一个底层的原生分配库（系统或运行环境自带的那一层分配库）来实现这个 trait（规定类型需要提供哪些能力的约定），即使那个库在内存耗尽时会中止程序。）</p>
+<p>如果调用方想在遇到分配错误时停止后续的计算，建议
+调用 <a href="../../alloc/alloc/fn.handle_alloc_error.html"><code>handle_alloc_error</code></a> 函数，而不是直接调用 <code>panic!</code> 或类似的东西。</p>
+<h5 id="示例-3"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-3">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::alloc::{Allocator, Layout, System};
+
+<span class="kw">let </span>s1 = <span class="string">"Hello"</span>;
+<span class="kw">let </span>s2 = <span class="string">", world!"</span>;
+
+<span class="kw">let </span>old_layout = Layout::array::&lt;u8&gt;(s1.len()).unwrap();
+<span class="kw">let </span>ptr = System.allocate(old_layout).expect(<span class="string">"allocation failed"</span>).cast::&lt;u8&gt;();
+
+<span class="comment">// SAFETY: the block is at least `s1.len()` bytes long and was just allocated,
+// so it cannot overlap `s1`.
+</span><span class="kw">unsafe </span>{ ptr.as_ptr().copy_from_nonoverlapping(s1.as_ptr(), s1.len()) };
+
+<span class="kw">let </span>new_layout = Layout::array::&lt;u8&gt;(s1.len() + s2.len()).unwrap();
+
+<span class="comment">// N.B. the original `ptr` is invalidated by this operation
+// SAFETY: `ptr` was allocated in `System` with `old_layout`,
+// and `new_layout` is at least as large as `old_layout`.
+</span><span class="kw">let </span>ptr = <span class="kw">unsafe </span>{ System.grow(ptr, old_layout, new_layout) }
+    .expect(<span class="string">"grow failed"</span>).cast::&lt;u8&gt;();
+
+<span class="comment">// SAFETY: the block is at least `s1.len() + s2.len()` bytes long, so writing
+// `s2.len()` bytes at offset `s1.len()` stays in bounds; it cannot overlap `s2`.
+</span><span class="kw">unsafe </span>{
+    ptr.as_ptr().add(s1.len()).copy_from_nonoverlapping(s2.as_ptr(), s2.len());
+}
+
+<span class="comment">// SAFETY: all bytes within `new_layout.size()` are now initialized.
+</span><span class="kw">let </span>bytes = <span class="kw">unsafe </span>{ std::slice::from_raw_parts(ptr.as_ptr(), new_layout.size()) };
+<span class="macro">assert_eq!</span>(bytes, <span class="string">b"Hello, world!"</span>);
+
+<span class="comment">// SAFETY: `ptr` was allocated in `System` with `new_layout`.
+</span><span class="kw">unsafe </span>{ System.deallocate(ptr, new_layout) };</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::alloc::%7BAllocator,+Layout,+System%7D;%0A++++%0A++++let+s1+=+%22Hello%22;%0A++++let+s2+=+%22,+world!%22;%0A++++%0A++++let+old_layout+=+Layout::array::%3Cu8%3E(s1.len()).unwrap();%0A++++let+ptr+=+System.allocate(old_layout).expect(%22allocation+failed%22).cast::%3Cu8%3E();%0A++++%0A++++//+SAFETY:+the+block+is+at+least+%60s1.len()%60+bytes+long+and+was+just+allocated,%0A++++//+so+it+cannot+overlap+%60s1%60.%0A++++unsafe+%7B+ptr.as_ptr().copy_from_nonoverlapping(s1.as_ptr(),+s1.len())+%7D;%0A++++%0A++++let+new_layout+=+Layout::array::%3Cu8%3E(s1.len()+%2B+s2.len()).unwrap();%0A++++%0A++++//+N.B.+the+original+%60ptr%60+is+invalidated+by+this+operation%0A++++//+SAFETY:+%60ptr%60+was+allocated+in+%60System%60+with+%60old_layout%60,%0A++++//+and+%60new_layout%60+is+at+least+as+large+as+%60old_layout%60.%0A++++let+ptr+=+unsafe+%7B+System.grow(ptr,+old_layout,+new_layout)+%7D%0A++++++++.expect(%22grow+failed%22).cast::%3Cu8%3E();%0A++++%0A++++//+SAFETY:+the+block+is+at+least+%60s1.len()+%2B+s2.len()%60+bytes+long,+so+writing%0A++++//+%60s2.len()%60+bytes+at+offset+%60s1.len()%60+stays+in+bounds;+it+cannot+overlap+%60s2%60.%0A++++unsafe+%7B%0A++++++++ptr.as_ptr().add(s1.len()).copy_from_nonoverlapping(s2.as_ptr(),+s2.len());%0A++++%7D%0A++++%0A++++//+SAFETY:+all+bytes+within+%60new_layout.size()%60+are+now+initialized.%0A++++let+bytes+=+unsafe+%7B+std::slice::from_raw_parts(ptr.as_ptr(),+new_layout.size())+%7D;%0A++++assert_eq!(bytes,+b%22Hello,+world!%22);%0A++++%0A++++//+SAFETY:+%60ptr%60+was+allocated+in+%60System%60+with+%60new_layout%60.%0A++++unsafe+%7B+System.deallocate(ptr,+new_layout)+%7D;%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.grow_zeroed" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.100.0, const unstable">1.100.0 (const: <a href="https://github.com/rust-lang/rust/issues/79597" title="Tracking issue for const_heap">unstable</a>)</span> · <a class="src" href="../../src/core/alloc/mod.rs.html#537-542">Source</a></span><h4 class="code-header">unsafe fn <a href="#method.grow_zeroed" class="fn">grow_zeroed</a>(
+    &amp;self,
+    ptr: <a class="struct" href="../ptr/struct.NonNull.html" title="struct std::ptr::NonNull">NonNull</a>&lt;<a class="primitive" href="../primitive.u8.html">u8</a>&gt;,
+    old_layout: <a class="struct" href="struct.Layout.html" title="struct std::alloc::Layout">Layout</a>,
+    new_layout: <a class="struct" href="struct.Layout.html" title="struct std::alloc::Layout">Layout</a>,
+) -&gt; <a class="enum" href="../result/enum.Result.html" title="enum std::result::Result">Result</a>&lt;<a class="struct" href="../ptr/struct.NonNull.html" title="struct std::ptr::NonNull">NonNull</a>&lt;[<a class="primitive" href="../primitive.u8.html">u8</a>]&gt;, <a class="struct" href="struct.AllocError.html" title="struct std::alloc::AllocError">AllocError</a>&gt;</h4></section></summary><div class="docblock"><p>行为和 <a href="trait.Allocator.html#method.grow" title="method std::alloc::Allocator::grow"><code>grow</code></a> 一样，但它还会保证新增的内容在
+返回之前都被设成零。</p>
+<p>这个方法和 <a href="trait.Allocator.html#method.grow" title="method std::alloc::Allocator::grow"><code>grow</code></a> 有相同的约定，另外还多了下面几点：</p>
+<p>在成功调用
+<code>grow_zeroed</code> 之后，内存块里会包含下面这些内容：</p>
+<ul>
+<li><code>0..old_layout.size()</code> 范围内的字节是从原来的内存块里搬过来的。</li>
+<li><code>old_layout.size()..new_size</code> 范围内的字节都是零。<code>new_size</code> 指的是
+调用 <code>grow_zeroed</code> 之后返回的那块内存的大小，它可能比
+<code>new_layout.size()</code> 更大。</li>
+</ul>
+<h5 id="安全要求-3"><a class="doc-anchor" href="#%E5%AE%89%E5%85%A8%E8%A6%81%E6%B1%82-3">§</a><a id="safety"></a>安全要求</h5>
+<p>和 <a href="trait.Allocator.html#method.grow" title="method std::alloc::Allocator::grow"><code>grow</code></a> 相同。</p>
+<h5 id="错误-3"><a class="doc-anchor" href="#%E9%94%99%E8%AF%AF-3">§</a><a id="errors"></a>错误</h5>
+<p>在下面的情况下返回 <code>Err</code>：新布局（记录内存块大小和对齐要求的信息）不满足分配器对大小和
+对齐（要求内存地址是某个数的倍数）的限制，或者扩大内存块因为别的原因失败了。</p>
+<p>建议各个实现在内存耗尽时返回 <code>Err</code>，而不是
+中止程序，但这并不是硬性要求。（具体来说，<em>允许</em>基于
+一个底层的原生分配库（系统或运行环境自带的那一层分配库）来实现这个 trait（规定类型需要提供哪些能力的约定），即使那个库在内存耗尽时会中止程序。）</p>
+<p>如果调用方想在遇到分配错误时停止后续的计算，建议
+调用 <a href="../../alloc/alloc/fn.handle_alloc_error.html"><code>handle_alloc_error</code></a> 函数，而不是直接调用 <code>panic!</code> 或类似的东西。</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="method.shrink" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.100.0, const unstable">1.100.0 (const: <a href="https://github.com/rust-lang/rust/issues/79597" title="Tracking issue for const_heap">unstable</a>)</span> · <a class="src" href="../../src/core/alloc/mod.rs.html#641-646">Source</a></span><h4 class="code-header">unsafe fn <a href="#method.shrink" class="fn">shrink</a>(
+    &amp;self,
+    ptr: <a class="struct" href="../ptr/struct.NonNull.html" title="struct std::ptr::NonNull">NonNull</a>&lt;<a class="primitive" href="../primitive.u8.html">u8</a>&gt;,
+    old_layout: <a class="struct" href="struct.Layout.html" title="struct std::alloc::Layout">Layout</a>,
+    new_layout: <a class="struct" href="struct.Layout.html" title="struct std::alloc::Layout">Layout</a>,
+) -&gt; <a class="enum" href="../result/enum.Result.html" title="enum std::result::Result">Result</a>&lt;<a class="struct" href="../ptr/struct.NonNull.html" title="struct std::ptr::NonNull">NonNull</a>&lt;[<a class="primitive" href="../primitive.u8.html">u8</a>]&gt;, <a class="struct" href="struct.AllocError.html" title="struct std::alloc::AllocError">AllocError</a>&gt;</h4></section></summary><div class="docblock"><p>尝试缩小一块内存。</p>
+<p>返回一个新的 <a href="../ptr/struct.NonNull.html" title="struct std::ptr::NonNull"><code>NonNull&lt;[u8]&gt;</code></a>，里面是一个指针，以及实际分配到的
+内存的大小。这个指针适合用来存放 <code>new_layout</code> 所描述的数据。为了做到
+这一点，分配器可以把 <code>ptr</code> 所指向的内存块缩小，让它符合新的布局。</p>
+<p>调用这个方法时，内存的<a href="#memory-ownership"><em>所有权</em></a>会交还给分配器。</p>
+<p>如果返回 <code>Ok</code>，那么 <code>ptr</code> 所指向的那块内存仍然归分配器所有
+（如果返回的新内存块和它有重叠的部分，那么重叠的部分除外）。
+不能再通过旧的 <code>ptr</code> 访问这块内存，即使内存块是在原地（位置没有变）改了大小也不行。
+现在，新返回的指针是唯一可以用来访问这块内存的有效指针；所有权
+经由它转交，并且对应的是更新后的布局。</p>
+<p>注意，这个方法返回的大小可以任意大，所以它可能并没有真正
+缩小内存块。这个方法的主要作用是：之后调用分配器时，
+可以用更小的布局（记录内存块大小和对齐要求的信息），即使分配器返回的内存块并没有变小。
+旧内存块开头 <code>new_layout.size()</code> 个字节（这个数可能小于返回的大小）里的内容，
+会被分配器搬到新内存块的开头。</p>
+<p>即使内存块是在原地缩小的，超出返回大小的那部分也不可以访问。
+调用方并不拥有那部分内存；拿新指针去访问超出新大小的范围，甚至可能是无效的。</p>
+<p>如果这个方法返回 <code>Err</code>，调用方（调用这个方法的代码）会重新取得整块内存的所有权。
+内存里的内容保持原样，<code>ptr</code> 仍然可以用来对这块内存进行读取和写入。</p>
+<h5 id="安全要求-4"><a class="doc-anchor" href="#%E5%AE%89%E5%85%A8%E8%A6%81%E6%B1%82-4">§</a><a id="safety"></a>安全要求</h5>
+<ul>
+<li><code>ptr</code> 必须指向一块从当前这个分配器（或者一个等价的分配器）那里取得的内存，</li>
+<li><code>old_layout</code> 必须<a href="#memory-fitting"><em>适合</em></a>这块内存（<code>new_layout</code> 这个参数不需要适合它），</li>
+<li><code>new_layout.size()</code> 必须小于或等于 <code>old_layout.size()</code>，并且</li>
+<li>必须遵守分配器关于所有权的约定。</li>
+</ul>
+<p>注意，<code>new_layout.align()</code> 可以和 <code>old_layout.align()</code> 不一样。</p>
+<h5 id="错误-4"><a class="doc-anchor" href="#%E9%94%99%E8%AF%AF-4">§</a><a id="errors"></a>错误</h5>
+<p>在下面的情况下返回 <code>Err</code>：新布局不满足分配器对大小和
+对齐（要求内存地址是某个数的倍数）的限制，或者缩小内存块因为别的原因失败了。</p>
+<p>建议各个实现在内存耗尽时返回 <code>Err</code>，而不是
+中止程序，但这并不是硬性要求。（具体来说，<em>允许</em>基于
+一个底层的原生分配库（系统或运行环境自带的那一层分配库）来实现这个 trait（规定类型需要提供哪些能力的约定），即使那个库在内存耗尽时会中止程序。）</p>
+<p>如果调用方想在遇到分配错误时停止后续的计算，建议
+调用 <a href="../../alloc/alloc/fn.handle_alloc_error.html"><code>handle_alloc_error</code></a> 函数，而不是直接调用 <code>panic!</code> 或类似的东西。</p>
+<h5 id="示例-4"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-4">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::alloc::{Allocator, Layout, System};
+
+<span class="kw">let </span>old_layout = Layout::array::&lt;u32&gt;(<span class="number">4</span>).unwrap();
+<span class="kw">let </span>ptr = System.allocate(old_layout).expect(<span class="string">"allocation failed"</span>);
+
+<span class="comment">// SAFETY: the block holds at least 4 `u32`s and is aligned for `u32`.
+</span><span class="kw">unsafe </span>{ ptr.cast::&lt;[u32; <span class="number">4</span>]&gt;().write([<span class="number">7</span>, <span class="number">8</span>, <span class="number">9</span>, <span class="number">10</span>]) };
+
+<span class="kw">let </span>new_layout = Layout::array::&lt;u32&gt;(<span class="number">2</span>).unwrap();
+
+<span class="comment">// N.B. the original `ptr` is invalidated by this operation
+// SAFETY: `ptr` was allocated in `System` with `old_layout`,
+// and `new_layout` is no larger than `old_layout`.
+</span><span class="kw">let </span>ptr = <span class="kw">unsafe </span>{ System.shrink(ptr.cast(), old_layout, new_layout) }
+    .expect(<span class="string">"shrink failed"</span>);
+
+<span class="comment">// The contents that fit in the new layout are preserved.
+// SAFETY: the first two `u32`s were written above and `shrink` kept them.
+</span><span class="macro">assert_eq!</span>(<span class="kw">unsafe </span>{ ptr.cast::&lt;[u32; <span class="number">2</span>]&gt;().read() }, [<span class="number">7</span>, <span class="number">8</span>]);
+
+<span class="comment">// SAFETY: `ptr` was allocated in `System` with `new_layout`.
+</span><span class="kw">unsafe </span>{ System.deallocate(ptr.cast(), new_layout) };</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::alloc::%7BAllocator,+Layout,+System%7D;%0A++++%0A++++let+old_layout+=+Layout::array::%3Cu32%3E(4).unwrap();%0A++++let+ptr+=+System.allocate(old_layout).expect(%22allocation+failed%22);%0A++++%0A++++//+SAFETY:+the+block+holds+at+least+4+%60u32%60s+and+is+aligned+for+%60u32%60.%0A++++unsafe+%7B+ptr.cast::%3C%5Bu32;+4%5D%3E().write(%5B7,+8,+9,+10%5D)+%7D;%0A++++%0A++++let+new_layout+=+Layout::array::%3Cu32%3E(2).unwrap();%0A++++%0A++++//+N.B.+the+original+%60ptr%60+is+invalidated+by+this+operation%0A++++//+SAFETY:+%60ptr%60+was+allocated+in+%60System%60+with+%60old_layout%60,%0A++++//+and+%60new_layout%60+is+no+larger+than+%60old_layout%60.%0A++++let+ptr+=+unsafe+%7B+System.shrink(ptr.cast(),+old_layout,+new_layout)+%7D%0A++++++++.expect(%22shrink+failed%22);%0A++++%0A++++//+The+contents+that+fit+in+the+new+layout+are+preserved.%0A++++//+SAFETY:+the+first+two+%60u32%60s+were+written+above+and+%60shrink%60+kept+them.%0A++++assert_eq!(unsafe+%7B+ptr.cast::%3C%5Bu32;+2%5D%3E().read()+%7D,+%5B7,+8%5D);%0A++++%0A++++//+SAFETY:+%60ptr%60+was+allocated+in+%60System%60+with+%60new_layout%60.%0A++++unsafe+%7B+System.deallocate(ptr.cast(),+new_layout)+%7D;%0A%7D&amp;edition=2024"></a></div></div></details></div><h2 id="dyn-compatibility" class="section-header">Dyn Compatibility<a href="#dyn-compatibility" class="anchor">§</a></h2><div class="dyn-compatibility-info"><p>This trait <b>is</b> <a href="https://doc.rust-lang.org/nightly/reference/items/traits.html#dyn-compatibility">dyn compatible</a>.</p><p><i>In older versions of Rust, dyn compatibility was called "object safety".</i></p></div><h2 id="implementors" class="section-header">Implementors<a href="#implementors" class="anchor">§</a></h2><div id="implementors-list"><div class="negative-marker"></div><section id="impl-Allocator-for-Global" class="impl"><span class="rightside"><span class="since" title="Stable since Rust version 1.100.0, const unstable">1.100.0 (const: <a href="https://github.com/rust-lang/rust/issues/79597" title="Tracking issue for const_heap">unstable</a>)</span> · <a class="src" href="../../src/alloc/alloc.rs.html#573">Source</a></span><a href="#impl-Allocator-for-Global" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.Allocator.html" title="trait std::alloc::Allocator">Allocator</a> for <a class="struct" href="struct.Global.html" title="struct std::alloc::Global">Global</a></h3></section><section id="impl-Allocator-for-System" class="impl"><span class="rightside"><span class="since" title="Stable since Rust version 1.100.0">1.100.0</span> · <a class="src" href="../../src/std/alloc.rs.html#228-312">Source</a></span><a href="#impl-Allocator-for-System" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.Allocator.html" title="trait std::alloc::Allocator">Allocator</a> for <a class="struct" href="struct.System.html" title="struct std::alloc::System">System</a></h3></section><section id="impl-Allocator-for-%26A" class="impl"><span class="rightside"><span class="since" title="Stable since Rust version 1.100.0, const unstable">1.100.0 (const: <a href="https://github.com/rust-lang/rust/issues/79597" title="Tracking issue for const_heap">unstable</a>)</span> · <a class="src" href="../../src/core/alloc/mod.rs.html#788-790">Source</a></span><a href="#impl-Allocator-for-%26A" class="anchor">§</a><h3 class="code-header">impl&lt;A&gt; <a class="trait" href="trait.Allocator.html" title="trait std::alloc::Allocator">Allocator</a> for <a class="primitive" href="../primitive.reference.html">&amp;A</a><div class="where">where
+    A: <a class="trait" href="trait.Allocator.html" title="trait std::alloc::Allocator">Allocator</a> + ?<a class="trait" href="../marker/trait.Sized.html" title="trait std::marker::Sized">Sized</a>,</div></h3></section><section id="impl-Allocator-for-%26mut+A" class="impl"><span class="rightside"><span class="since" title="Stable since Rust version 1.100.0, const unstable">1.100.0 (const: <a href="https://github.com/rust-lang/rust/issues/79597" title="Tracking issue for const_heap">unstable</a>)</span> · <a class="src" href="../../src/core/alloc/mod.rs.html#844-846">Source</a></span><a href="#impl-Allocator-for-%26mut+A" class="anchor">§</a><h3 class="code-header">impl&lt;A&gt; <a class="trait" href="trait.Allocator.html" title="trait std::alloc::Allocator">Allocator</a> for <a class="primitive" href="../primitive.reference.html">&amp;mut A</a><div class="where">where
+    A: <a class="trait" href="trait.Allocator.html" title="trait std::alloc::Allocator">Allocator</a> + ?<a class="trait" href="../marker/trait.Sized.html" title="trait std::marker::Sized">Sized</a>,</div></h3></section><details class="toggle implementors-toggle"><summary><section id="impl-Allocator-for-Pin%3CP%3E" class="impl"><a class="src rightside" href="../../src/core/alloc/mod.rs.html#910-912">Source</a><a href="#impl-Allocator-for-Pin%3CP%3E" class="anchor">§</a><h3 class="code-header">impl&lt;P&gt; <a class="trait" href="trait.Allocator.html" title="trait std::alloc::Allocator">Allocator</a> for <a class="struct" href="../pin/struct.Pin.html" title="struct std::pin::Pin">Pin</a>&lt;P&gt;<div class="where">where
+    P: <a class="trait" href="../ops/trait.Deref.html" title="trait std::ops::Deref">Deref</a> + <a class="trait" href="../pin/trait.PinSafePointer.html" title="trait std::pin::PinSafePointer">PinSafePointer</a>,
+    &lt;P as <a class="trait" href="../ops/trait.Deref.html" title="trait std::ops::Deref">Deref</a>&gt;::<a class="associatedtype" href="../ops/trait.Deref.html#associatedtype.Target" title="type std::ops::Deref::Target">Target</a>: <a class="trait" href="trait.Allocator.html" title="trait std::alloc::Allocator">Allocator</a>,</div></h3><div class="docblock"><p>把工作直接交给被固定的分配器去做。要求
+<a href="../pin/struct.Pin.html" title="struct std::pin::Pin"><code>Pin</code></a> 里面的智能指针（能访问数据，还能处理额外任务的指针）是行为正常的。</p>
+</div></section></summary><div class="docblock"><p>这个 trait（规定类型需要提供哪些能力的约定）的实现还不稳定，只能在 nightly（每日构建的开发版）上配合 <code>feature(allocator_ext)</code> 使用。
+将来它可能会被修改或删除。</p>
+</div></details><section id="impl-Allocator-for-Arc%3CT,+A%3E" class="impl"><span class="rightside"><span class="since" title="Stable since Rust version 1.100.0">1.100.0</span> · <a class="src" href="../../src/alloc/rcs/arc.rs.html#5168">Source</a></span><a href="#impl-Allocator-for-Arc%3CT,+A%3E" class="anchor">§</a><h3 class="code-header">impl&lt;T, A&gt; <a class="trait" href="trait.Allocator.html" title="trait std::alloc::Allocator">Allocator</a> for <a class="struct" href="../sync/struct.Arc.html" title="struct std::sync::Arc">Arc</a>&lt;T, A&gt;<div class="where">where
+    T: <a class="trait" href="trait.Allocator.html" title="trait std::alloc::Allocator">Allocator</a> + ?<a class="trait" href="../marker/trait.Sized.html" title="trait std::marker::Sized">Sized</a>,
+    A: <a class="trait" href="trait.Allocator.html" title="trait std::alloc::Allocator">Allocator</a>,</div></h3></section><section id="impl-Allocator-for-Box%3CT,+A%3E" class="impl"><span class="rightside"><span class="since" title="Stable since Rust version 1.100.0">1.100.0</span> · <a class="src" href="../../src/alloc/boxed.rs.html#2661">Source</a></span><a href="#impl-Allocator-for-Box%3CT,+A%3E" class="anchor">§</a><h3 class="code-header">impl&lt;T, A&gt; <a class="trait" href="trait.Allocator.html" title="trait std::alloc::Allocator">Allocator</a> for <a class="struct" href="../boxed/struct.Box.html" title="struct std::boxed::Box">Box</a>&lt;T, A&gt;<div class="where">where
+    T: <a class="trait" href="trait.Allocator.html" title="trait std::alloc::Allocator">Allocator</a> + ?<a class="trait" href="../marker/trait.Sized.html" title="trait std::marker::Sized">Sized</a>,
+    A: <a class="trait" href="trait.Allocator.html" title="trait std::alloc::Allocator">Allocator</a>,</div></h3></section><section id="impl-Allocator-for-Rc%3CT,+A%3E" class="impl"><span class="rightside"><span class="since" title="Stable since Rust version 1.100.0">1.100.0</span> · <a class="src" href="../../src/alloc/rcs/rc.rs.html#4807">Source</a></span><a href="#impl-Allocator-for-Rc%3CT,+A%3E" class="anchor">§</a><h3 class="code-header">impl&lt;T, A&gt; <a class="trait" href="trait.Allocator.html" title="trait std::alloc::Allocator">Allocator</a> for <a class="struct" href="../rc/struct.Rc.html" title="struct std::rc::Rc">Rc</a>&lt;T, A&gt;<div class="where">where
+    T: <a class="trait" href="trait.Allocator.html" title="trait std::alloc::Allocator">Allocator</a> + ?<a class="trait" href="../marker/trait.Sized.html" title="trait std::marker::Sized">Sized</a>,
+    A: <a class="trait" href="trait.Allocator.html" title="trait std::alloc::Allocator">Allocator</a>,</div></h3></section></div><script src="../../trait.impl/core/alloc/trait.Allocator.js" data-ignore-extern-crates="core,alloc" async></script></section></div></main></body></html>

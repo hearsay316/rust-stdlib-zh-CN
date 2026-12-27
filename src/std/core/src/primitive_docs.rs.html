@@ -1,0 +1,1954 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `std\src\../../core/src/primitive_docs.rs`."><title>primitive_docs.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../../../" data-static-root-path="../../../../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../../../static.files/storage-41dd4d93.js"></script><script defer src="../../../../static.files/src-script-813739b1.js"></script><script defer src="../../../../src-files.js"></script><script defer src="../../../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc src"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">std\core\src/</div>primitive_docs.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-4"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="attr">#[rustc_doc_primitive = <span class="string">"bool"</span>]
+<a href=#2 id=2 data-nosnippet>2</a>#[doc(alias = <span class="string">"true"</span>)]
+<a href=#3 id=3 data-nosnippet>3</a>#[doc(alias = <span class="string">"false"</span>)]
+<a href=#4 id=4 data-nosnippet>4</a></span><span class="doccomment">/// 布尔类型。
+<a href=#5 id=5 data-nosnippet>5</a>///
+<a href=#6 id=6 data-nosnippet>6</a>/// `bool` 表示一个值，它只能是 [`true`] 或 [`false`]。如果你把
+<a href=#7 id=7 data-nosnippet>7</a>/// `bool` 转换为整数，[`true`] 会是 1，[`false`] 会是 0。
+<a href=#8 id=8 data-nosnippet>8</a>///
+<a href=#9 id=9 data-nosnippet>9</a>/// # &lt;a id="basic-usage"&gt;&lt;/a&gt;基本用法
+<a href=#10 id=10 data-nosnippet>10</a>///
+<a href=#11 id=11 data-nosnippet>11</a>/// `bool` 实现了各种 trait，例如 [`BitAnd`]、[`BitOr`]、[`Not`] 等，
+<a href=#12 id=12 data-nosnippet>12</a>/// 它们让我们能用 `&amp;`、`|` 和 `!` 进行布尔运算。
+<a href=#13 id=13 data-nosnippet>13</a>///
+<a href=#14 id=14 data-nosnippet>14</a>/// [`if`] 需要一个 `bool` 值作为它的条件。[`assert!`] 是
+<a href=#15 id=15 data-nosnippet>15</a>/// 测试中一个重要的宏，它检查一个表达式是否为 [`true`]，如果不是
+<a href=#16 id=16 data-nosnippet>16</a>/// 就 panic。
+<a href=#17 id=17 data-nosnippet>17</a>///
+<a href=#18 id=18 data-nosnippet>18</a>/// ```
+<a href=#19 id=19 data-nosnippet>19</a>/// let bool_val = true &amp; false | false;
+<a href=#20 id=20 data-nosnippet>20</a>/// assert!(!bool_val);
+<a href=#21 id=21 data-nosnippet>21</a>/// ```
+<a href=#22 id=22 data-nosnippet>22</a>///
+<a href=#23 id=23 data-nosnippet>23</a>/// [`true`]: ../std/keyword.true.html
+<a href=#24 id=24 data-nosnippet>24</a>/// [`false`]: ../std/keyword.false.html
+<a href=#25 id=25 data-nosnippet>25</a>/// [`BitAnd`]: ops::BitAnd
+<a href=#26 id=26 data-nosnippet>26</a>/// [`BitOr`]: ops::BitOr
+<a href=#27 id=27 data-nosnippet>27</a>/// [`Not`]: ops::Not
+<a href=#28 id=28 data-nosnippet>28</a>/// [`if`]: ../std/keyword.if.html
+<a href=#29 id=29 data-nosnippet>29</a>///
+<a href=#30 id=30 data-nosnippet>30</a>/// # &lt;a id="examples"&gt;&lt;/a&gt;示例
+<a href=#31 id=31 data-nosnippet>31</a>///
+<a href=#32 id=32 data-nosnippet>32</a>/// 一个使用 `bool` 的简单例子：
+<a href=#33 id=33 data-nosnippet>33</a>///
+<a href=#34 id=34 data-nosnippet>34</a>/// ```
+<a href=#35 id=35 data-nosnippet>35</a>/// let praise_the_borrow_checker = true;
+<a href=#36 id=36 data-nosnippet>36</a>///
+<a href=#37 id=37 data-nosnippet>37</a>/// // using the `if` conditional
+<a href=#38 id=38 data-nosnippet>38</a>/// if praise_the_borrow_checker {
+<a href=#39 id=39 data-nosnippet>39</a>///     println!("oh, yeah!");
+<a href=#40 id=40 data-nosnippet>40</a>/// } else {
+<a href=#41 id=41 data-nosnippet>41</a>///     println!("what?!!");
+<a href=#42 id=42 data-nosnippet>42</a>/// }
+<a href=#43 id=43 data-nosnippet>43</a>///
+<a href=#44 id=44 data-nosnippet>44</a>/// // ... or, a match pattern
+<a href=#45 id=45 data-nosnippet>45</a>/// match praise_the_borrow_checker {
+<a href=#46 id=46 data-nosnippet>46</a>///     true =&gt; println!("keep praising!"),
+<a href=#47 id=47 data-nosnippet>47</a>///     false =&gt; println!("you should praise!"),
+<a href=#48 id=48 data-nosnippet>48</a>/// }
+<a href=#49 id=49 data-nosnippet>49</a>/// ```
+<a href=#50 id=50 data-nosnippet>50</a>///
+<a href=#51 id=51 data-nosnippet>51</a>/// 另外，由于 `bool` 实现了 [`Copy`] trait，我们
+<a href=#52 id=52 data-nosnippet>52</a>/// 不用担心移动语义（就像整数和浮点数原始类型一样）。
+<a href=#53 id=53 data-nosnippet>53</a>///
+<a href=#54 id=54 data-nosnippet>54</a>/// 现在是一个把 `bool` 转换为整数类型的例子：
+<a href=#55 id=55 data-nosnippet>55</a>///
+<a href=#56 id=56 data-nosnippet>56</a>/// ```
+<a href=#57 id=57 data-nosnippet>57</a>/// assert_eq!(true as i32, 1);
+<a href=#58 id=58 data-nosnippet>58</a>/// assert_eq!(false as i32, 0);
+<a href=#59 id=59 data-nosnippet>59</a>/// ```
+<a href=#60 id=60 data-nosnippet>60</a></span><span class="attr">#[stable(feature = <span class="string">"rust1"</span>, since = <span class="string">"1.0.0"</span>)]
+<a href=#61 id=61 data-nosnippet>61</a></span><span class="kw">const _</span>: () = ();
+<a href=#62 id=62 data-nosnippet>62</a>
+<a href=#63 id=63 data-nosnippet>63</a><span class="attr">#[rustc_doc_primitive = <span class="string">"never"</span>]
+<a href=#64 id=64 data-nosnippet>64</a>#[doc(alias = <span class="string">"!"</span>)]
+<a href=#65 id=65 data-nosnippet>65</a></span><span class="doccomment">/// `!` 类型，也叫“never”（永不）。
+<a href=#66 id=66 data-nosnippet>66</a>///
+<a href=#67 id=67 data-nosnippet>67</a>/// `!` 是典型的无值类型（uninhabited）。`!` 表示永不返回的计算的类型——
+<a href=#68 id=68 data-nosnippet>68</a>/// 也就是永远不会得到任何值的计算。
+<a href=#69 id=69 data-nosnippet>69</a>///
+<a href=#70 id=70 data-nosnippet>70</a>/// 另一种角度看，由于 `!` 没有任何值（因为它是无值类型），它是
+<a href=#71 id=71 data-nosnippet>71</a>/// 不可达代码的标记。
+<a href=#72 id=72 data-nosnippet>72</a>///
+<a href=#73 id=73 data-nosnippet>73</a>/// 例如，exit 函数被定义为返回 `!`，表示它不会正常
+<a href=#74 id=74 data-nosnippet>74</a>/// 返回（因为它会退出进程）。因此，调用 [`exit`] 之后的任何代码都
+<a href=#75 id=75 data-nosnippet>75</a>/// 是不可达的。（[`panic!`] 的原理相同。）
+<a href=#76 id=76 data-nosnippet>76</a>///
+<a href=#77 id=77 data-nosnippet>77</a>/// 类似地，[`return`]、[`break`]、[`continue`]、[`become`] 和无限 [`loop`] 表达式
+<a href=#78 id=78 data-nosnippet>78</a>/// 的类型都是 `!`，因为它们后面的代码是不可达的。
+<a href=#79 id=79 data-nosnippet>79</a>///
+<a href=#80 id=80 data-nosnippet>80</a>/// ```
+<a href=#81 id=81 data-nosnippet>81</a>/// fn meow() -&gt; u32 {
+<a href=#82 id=82 data-nosnippet>82</a>///     let _: ! = return 123;
+<a href=#83 id=83 data-nosnippet>83</a>///     // code following the `return` is unreachable...
+<a href=#84 id=84 data-nosnippet>84</a>///     // since it returns from the function
+<a href=#85 id=85 data-nosnippet>85</a>/// }
+<a href=#86 id=86 data-nosnippet>86</a>/// ```
+<a href=#87 id=87 data-nosnippet>87</a>///
+<a href=#88 id=88 data-nosnippet>88</a>/// 上面的 `let` 绑定没有意义，但它表明 `return` 表达式的类型是 `!`。
+<a href=#89 id=89 data-nosnippet>89</a>///
+<a href=#90 id=90 data-nosnippet>90</a>/// [`return`]: ../std/keyword.return.html
+<a href=#91 id=91 data-nosnippet>91</a>/// [`break`]: ../std/keyword.break.html
+<a href=#92 id=92 data-nosnippet>92</a>/// [`continue`]: ../std/keyword.loop.html
+<a href=#93 id=93 data-nosnippet>93</a>/// [`become`]: ../std/keyword.become.html
+<a href=#94 id=94 data-nosnippet>94</a>/// [`loop`]: ../std/keyword.loop.html
+<a href=#95 id=95 data-nosnippet>95</a>/// [`exit`]: ../std/process/fn.exit.html
+<a href=#96 id=96 data-nosnippet>96</a>///
+<a href=#97 id=97 data-nosnippet>97</a>/// # &lt;a id="never-to-any-coercion"&gt;&lt;/a&gt;never 到任何类型的强制转换
+<a href=#98 id=98 data-nosnippet>98</a>///
+<a href=#99 id=99 data-nosnippet>99</a>/// never 类型可以强制转换为任何类型：
+<a href=#100 id=100 data-nosnippet>100</a>///
+<a href=#101 id=101 data-nosnippet>101</a>/// ```
+<a href=#102 id=102 data-nosnippet>102</a>/// fn nyaa&lt;T&gt;(x: !) -&gt; T {
+<a href=#103 id=103 data-nosnippet>103</a>///     x // there is an implicit ! -&gt; T coercion here
+<a href=#104 id=104 data-nosnippet>104</a>/// }
+<a href=#105 id=105 data-nosnippet>105</a>/// ```
+<a href=#106 id=106 data-nosnippet>106</a>///
+<a href=#107 id=107 data-nosnippet>107</a>/// 这是健全的，因为 `!` 类型的值永远不可能存在，对这样一个值的任何强制转换
+<a href=#108 id=108 data-nosnippet>108</a>/// 永远不会真正执行。
+<a href=#109 id=109 data-nosnippet>109</a>///
+<a href=#110 id=110 data-nosnippet>110</a>/// 这在 `if` 分支或 `match` 分支提前返回（或者 panic，或者陷入
+<a href=#111 id=111 data-nosnippet>111</a>/// 无限循环等）时很有用。
+<a href=#112 id=112 data-nosnippet>112</a>///
+<a href=#113 id=113 data-nosnippet>113</a>/// ```
+<a href=#114 id=114 data-nosnippet>114</a>/// fn mrrrow(option: Option&lt;u32&gt;) {
+<a href=#115 id=115 data-nosnippet>115</a>///     let value = match option {
+<a href=#116 id=116 data-nosnippet>116</a>///         // `x` has type `u32`
+<a href=#117 id=117 data-nosnippet>117</a>///         Some(x) =&gt; x,
+<a href=#118 id=118 data-nosnippet>118</a>///         // `return` has type `!`, which is then coerced to `u32`,
+<a href=#119 id=119 data-nosnippet>119</a>///         // allowing the `match` to pass type checking.
+<a href=#120 id=120 data-nosnippet>120</a>///         None =&gt; return,
+<a href=#121 id=121 data-nosnippet>121</a>///     };
+<a href=#122 id=122 data-nosnippet>122</a>///     // ...
+<a href=#123 id=123 data-nosnippet>123</a>/// #   _ = value;
+<a href=#124 id=124 data-nosnippet>124</a>/// }
+<a href=#125 id=125 data-nosnippet>125</a>///
+<a href=#126 id=126 data-nosnippet>126</a>/// fn miau(fallible: impl Fn() -&gt; Result&lt;i64, u32&gt;) -&gt; i64 {
+<a href=#127 id=127 data-nosnippet>127</a>///     loop {
+<a href=#128 id=128 data-nosnippet>128</a>///         let err = match fallible() {
+<a href=#129 id=129 data-nosnippet>129</a>///              Ok(res) =&gt; break res,
+<a href=#130 id=130 data-nosnippet>130</a>///              Err(err) =&gt; err,
+<a href=#131 id=131 data-nosnippet>131</a>///         };
+<a href=#132 id=132 data-nosnippet>132</a>///         // retry logic...
+<a href=#133 id=133 data-nosnippet>133</a>/// #       _ = err;
+<a href=#134 id=134 data-nosnippet>134</a>///     }
+<a href=#135 id=135 data-nosnippet>135</a>/// }
+<a href=#136 id=136 data-nosnippet>136</a>/// ```
+<a href=#137 id=137 data-nosnippet>137</a>///
+<a href=#138 id=138 data-nosnippet>138</a>/// # &lt;a id="infallible-errors--disabling-enum-variants"&gt;&lt;/a&gt;不会失败的错误和禁用枚举变体
+<a href=#139 id=139 data-nosnippet>139</a>///
+<a href=#140 id=140 data-nosnippet>140</a>/// never 类型还可以用来把操作标记为不会失败的。
+<a href=#141 id=141 data-nosnippet>141</a>///
+<a href=#142 id=142 data-nosnippet>142</a>/// 考虑 [`FromStr`] trait：
+<a href=#143 id=143 data-nosnippet>143</a>///
+<a href=#144 id=144 data-nosnippet>144</a>/// ```
+<a href=#145 id=145 data-nosnippet>145</a>/// trait FromStr: Sized {
+<a href=#146 id=146 data-nosnippet>146</a>///     type Err;
+<a href=#147 id=147 data-nosnippet>147</a>///     fn from_str(s: &amp;str) -&gt; Result&lt;Self, Self::Err&gt;;
+<a href=#148 id=148 data-nosnippet>148</a>/// }
+<a href=#149 id=149 data-nosnippet>149</a>/// ```
+<a href=#150 id=150 data-nosnippet>150</a>///
+<a href=#151 id=151 data-nosnippet>151</a>/// 为 [`String`] 实现这个 trait 时，我们需要为
+<a href=#152 id=152 data-nosnippet>152</a>/// [`Err`][str::FromStr::Err] 选一个类型。而由于把字符串转换成字符串永远不会产生
+<a href=#153 id=153 data-nosnippet>153</a>/// 错误，我们想向调用者保证永远不会返回 [`Err(_)`][Err]。
+<a href=#154 id=154 data-nosnippet>154</a>///
+<a href=#155 id=155 data-nosnippet>155</a>/// 一种做法是把错误类型设为 `!`。由于 never 类型没有任何值，
+<a href=#156 id=156 data-nosnippet>156</a>/// [`Result&lt;T, !&gt;`] 的 [`Err`] 变体也无法被构造。而且，编译器
+<a href=#157 id=157 data-nosnippet>157</a>/// 能认出这个事实，不要求你处理 [`Err`] 的情况：
+<a href=#158 id=158 data-nosnippet>158</a>///
+<a href=#159 id=159 data-nosnippet>159</a>/// ```
+<a href=#160 id=160 data-nosnippet>160</a>/// # use std::str::FromStr;
+<a href=#161 id=161 data-nosnippet>161</a>/// // we can exhaustively pattern match with just `Ok`
+<a href=#162 id=162 data-nosnippet>162</a>/// let Ok(s) = String::from_str("hello");
+<a href=#163 id=163 data-nosnippet>163</a>/// ```
+<a href=#164 id=164 data-nosnippet>164</a>///
+<a href=#165 id=165 data-nosnippet>165</a>/// 同样的做法对任何枚举都有效，不只是 [`Result`]，对任何无值类型也都有效，不只是
+<a href=#166 id=166 data-nosnippet>166</a>/// `!`：
+<a href=#167 id=167 data-nosnippet>167</a>///
+<a href=#168 id=168 data-nosnippet>168</a>/// ```
+<a href=#169 id=169 data-nosnippet>169</a>/// // An enum with no variants is an example of an uninhabited type
+<a href=#170 id=170 data-nosnippet>170</a>/// enum Void {}
+<a href=#171 id=171 data-nosnippet>171</a>///
+<a href=#172 id=172 data-nosnippet>172</a>/// enum Onomatopoeias {
+<a href=#173 id=173 data-nosnippet>173</a>///     // This variant can't be created and thus doesn't have to be matched
+<a href=#174 id=174 data-nosnippet>174</a>///     Miu(!),
+<a href=#175 id=175 data-nosnippet>175</a>///     // It doesn't matter if there are other fields,
+<a href=#176 id=176 data-nosnippet>176</a>///     // as long as at least one of them is uninhabited
+<a href=#177 id=177 data-nosnippet>177</a>///     Nya(u32, !),
+<a href=#178 id=178 data-nosnippet>178</a>///     // Other uninhabited types have the same effect as the never type
+<a href=#179 id=179 data-nosnippet>179</a>///     Mjau(Void),
+<a href=#180 id=180 data-nosnippet>180</a>///
+<a href=#181 id=181 data-nosnippet>181</a>///     // Variants without uninhabited fields have to be handled as usual of course
+<a href=#182 id=182 data-nosnippet>182</a>///     Miaow,
+<a href=#183 id=183 data-nosnippet>183</a>///     // Even though `!` is uninhabited, `Option&lt;!&gt;` is inhabited by the `None` variant
+<a href=#184 id=184 data-nosnippet>184</a>///     Myaaoo(Option&lt;!&gt;)
+<a href=#185 id=185 data-nosnippet>185</a>/// }
+<a href=#186 id=186 data-nosnippet>186</a>///
+<a href=#187 id=187 data-nosnippet>187</a>/// use Onomatopoeias::*;
+<a href=#188 id=188 data-nosnippet>188</a>///
+<a href=#189 id=189 data-nosnippet>189</a>/// _ = |x: Onomatopoeias| match x {
+<a href=#190 id=190 data-nosnippet>190</a>///     Miaow =&gt; 0,
+<a href=#191 id=191 data-nosnippet>191</a>///     Myaaoo(None) =&gt; 1,
+<a href=#192 id=192 data-nosnippet>192</a>/// };
+<a href=#193 id=193 data-nosnippet>193</a>/// ```
+<a href=#194 id=194 data-nosnippet>194</a>///
+<a href=#195 id=195 data-nosnippet>195</a>/// [`FromStr`]: str::FromStr
+<a href=#196 id=196 data-nosnippet>196</a>/// [`String`]: ../std/string/struct.String.html
+<a href=#197 id=197 data-nosnippet>197</a>/// [`Ok(_)`]: Ok
+<a href=#198 id=198 data-nosnippet>198</a>///
+<a href=#199 id=199 data-nosnippet>199</a>/// # &lt;a id="implementing-traits-for-"&gt;&lt;/a&gt;为 `!` 实现 trait
+<a href=#200 id=200 data-nosnippet>200</a>///
+<a href=#201 id=201 data-nosnippet>201</a>/// 乍一看，没有理由为 `!` 实现任何 trait。很多 trait 方法
+<a href=#202 id=202 data-nosnippet>202</a>/// 接受 `self` 作为参数，所以不可能在 `!` 上调用它们。
+<a href=#203 id=203 data-nosnippet>203</a>///
+<a href=#204 id=204 data-nosnippet>204</a>/// 不过，当 `!` 被用作泛型参数时，它仍然必须满足施加在
+<a href=#205 id=205 data-nosnippet>205</a>/// 它身上的任何 trait 约束。例如，如果 `T` 和 `E` 都实现了 [`Clone`]，`Result&lt;T, E&gt;` 就实现它。
+<a href=#206 id=206 data-nosnippet>206</a>/// 为了让 `Result&lt;T, !&gt;` 实现 `Clone`，`!` 也必须实现它。
+<a href=#207 id=207 data-nosnippet>207</a>///
+<a href=#208 id=208 data-nosnippet>208</a>/// 一般来说，如果一个 trait 只有接受 `self` 参数（或 `&amp;self`，或
+<a href=#209 id=209 data-nosnippet>209</a>/// `Self` 类型的参数等）的方法，请考虑为 `!` 实现它。在这种情况下，实现是
+<a href=#210 id=210 data-nosnippet>210</a>/// 平凡的，多亏了 never 到任何类型的强制转换。例如，拿 [`Debug`] trait 来说：
+<a href=#211 id=211 data-nosnippet>211</a>///
+<a href=#212 id=212 data-nosnippet>212</a>/// ```
+<a href=#213 id=213 data-nosnippet>213</a>/// # use std::fmt;
+<a href=#214 id=214 data-nosnippet>214</a>/// # trait Debug {
+<a href=#215 id=215 data-nosnippet>215</a>/// #     fn fmt(&amp;self, formatter: &amp;mut fmt::Formatter&lt;'_&gt;) -&gt; fmt::Result;
+<a href=#216 id=216 data-nosnippet>216</a>/// # }
+<a href=#217 id=217 data-nosnippet>217</a>/// impl Debug for ! {
+<a href=#218 id=218 data-nosnippet>218</a>///     fn fmt(&amp;self, _: &amp;mut fmt::Formatter&lt;'_&gt;) -&gt; fmt::Result {
+<a href=#219 id=219 data-nosnippet>219</a>///         // we can dereference `self` (which has type `&amp;!`) to get `!`,
+<a href=#220 id=220 data-nosnippet>220</a>///         // which then coerces to `fmt::Result`
+<a href=#221 id=221 data-nosnippet>221</a>///         *self
+<a href=#222 id=222 data-nosnippet>222</a>///     }
+<a href=#223 id=223 data-nosnippet>223</a>/// }
+<a href=#224 id=224 data-nosnippet>224</a>/// ```
+<a href=#225 id=225 data-nosnippet>225</a>///
+<a href=#226 id=226 data-nosnippet>226</a>/// 另一方面，一个不适合为 `!` 实现的 trait 是 [`Default`]：
+<a href=#227 id=227 data-nosnippet>227</a>///
+<a href=#228 id=228 data-nosnippet>228</a>/// ```
+<a href=#229 id=229 data-nosnippet>229</a>/// trait Default {
+<a href=#230 id=230 data-nosnippet>230</a>///     fn default() -&gt; Self;
+<a href=#231 id=231 data-nosnippet>231</a>/// }
+<a href=#232 id=232 data-nosnippet>232</a>/// ```
+<a href=#233 id=233 data-nosnippet>233</a>///
+<a href=#234 id=234 data-nosnippet>234</a>/// 由于 `!` 没有任何值，它也没有默认值。没有有意义的
+<a href=#235 id=235 data-nosnippet>235</a>/// `default` 实现，因为它必须返回 `!`——换句话说，它需要永不返回。
+<a href=#236 id=236 data-nosnippet>236</a>/// 虽然*可以*用 `panic!` 或无限循环之类的
+<a href=#237 id=237 data-nosnippet>237</a>/// 东西写一个实现，但那没有什么用。
+<a href=#238 id=238 data-nosnippet>238</a>///
+<a href=#239 id=239 data-nosnippet>239</a>/// [`Debug`]: fmt::Debug
+<a href=#240 id=240 data-nosnippet>240</a>/// [`default()`]: Default::default
+<a href=#241 id=241 data-nosnippet>241</a>///
+<a href=#242 id=242 data-nosnippet>242</a>/// # &lt;a id="-as-impl-trait"&gt;&lt;/a&gt;把 `!` 用作 `impl Trait`
+<a href=#243 id=243 data-nosnippet>243</a>///
+<a href=#244 id=244 data-nosnippet>244</a>/// 在给函数做原型时，可以用 [`todo!`]（它的类型是 `!`）让不完整的
+<a href=#245 id=245 data-nosnippet>245</a>/// 代码通过类型检查：
+<a href=#246 id=246 data-nosnippet>246</a>///
+<a href=#247 id=247 data-nosnippet>247</a>/// ```
+<a href=#248 id=248 data-nosnippet>248</a>/// fn mrnjau() -&gt; u32 {
+<a href=#249 id=249 data-nosnippet>249</a>///     todo!() // `!` coerces to `u32`
+<a href=#250 id=250 data-nosnippet>250</a>/// }
+<a href=#251 id=251 data-nosnippet>251</a>/// ```
+<a href=#252 id=252 data-nosnippet>252</a>///
+<a href=#253 id=253 data-nosnippet>253</a>/// 不过，即使 `!` 可以强制转换为任何类型，这对返回
+<a href=#254 id=254 data-nosnippet>254</a>/// `impl Trait` 的函数并不总是有效：
+<a href=#255 id=255 data-nosnippet>255</a>///
+<a href=#256 id=256 data-nosnippet>256</a>/// ```compile_fail,E0277
+<a href=#257 id=257 data-nosnippet>257</a>/// fn mjav() -&gt; impl Iterator&lt;Item = f32&gt; {
+<a href=#258 id=258 data-nosnippet>258</a>///     todo!()
+<a href=#259 id=259 data-nosnippet>259</a>/// }
+<a href=#260 id=260 data-nosnippet>260</a>/// ```
+<a href=#261 id=261 data-nosnippet>261</a>/// ```text
+<a href=#262 id=262 data-nosnippet>262</a>/// error[E0277]: `!` is not an iterator
+<a href=#263 id=263 data-nosnippet>263</a>///  --&gt; src/lib.rs:1:14
+<a href=#264 id=264 data-nosnippet>264</a>///   |
+<a href=#265 id=265 data-nosnippet>265</a>/// 1 | fn mjav() -&gt; impl Iterator&lt;Item = f32&gt; {
+<a href=#266 id=266 data-nosnippet>266</a>///   |              ^^^^^^^^^^^^^^^^^^^^^^^^^ `!` is not an iterator
+<a href=#267 id=267 data-nosnippet>267</a>/// 2 |     todo!()
+<a href=#268 id=268 data-nosnippet>268</a>///   |     ------- return type was inferred to be `!` here
+<a href=#269 id=269 data-nosnippet>269</a>///   |
+<a href=#270 id=270 data-nosnippet>270</a>///   = help: the trait `Iterator` is not implemented for `!`
+<a href=#271 id=271 data-nosnippet>271</a>/// ```
+<a href=#272 id=272 data-nosnippet>272</a>///
+<a href=#273 id=273 data-nosnippet>273</a>/// 这是因为 `impl Trait` 不是一个具体类型，而是一种告诉编译器
+<a href=#274 id=274 data-nosnippet>274</a>/// 函数的返回类型被隐藏起来的方式，而关于这个被隐藏的
+<a href=#275 id=275 data-nosnippet>275</a>/// 类型，唯一可以假定的是它实现了 `Trait`。
+<a href=#276 id=276 data-nosnippet>276</a>///
+<a href=#277 id=277 data-nosnippet>277</a>/// 在这个例子中，被隐藏的返回类型被推断为 `!`，它没有实现
+<a href=#278 id=278 data-nosnippet>278</a>/// `Iterator`。一种修复方法是显式地把 `!` 转换为一个实现了这个 trait 的类型：
+<a href=#279 id=279 data-nosnippet>279</a>///
+<a href=#280 id=280 data-nosnippet>280</a>/// ```
+<a href=#281 id=281 data-nosnippet>281</a>/// fn mjav() -&gt; impl Iterator&lt;Item = f32&gt; {
+<a href=#282 id=282 data-nosnippet>282</a>///     todo!() as std::iter::Empty&lt;_&gt;
+<a href=#283 id=283 data-nosnippet>283</a>/// }
+<a href=#284 id=284 data-nosnippet>284</a>/// ```
+<a href=#285 id=285 data-nosnippet>285</a></span><span class="attr">#[stable(feature = <span class="string">"never_type"</span>, since = <span class="string">"1.100.0"</span>)]
+<a href=#286 id=286 data-nosnippet>286</a></span><span class="kw">const _</span>: () = ();
+<a href=#287 id=287 data-nosnippet>287</a>
+<a href=#288 id=288 data-nosnippet>288</a><span class="comment">// Required to make auto trait impls render.
+<a href=#289 id=289 data-nosnippet>289</a>// See src/librustdoc/passes/collect_trait_impls.rs:collect_trait_impls
+<a href=#290 id=290 data-nosnippet>290</a></span><span class="attr">#[doc(hidden)]
+<a href=#291 id=291 data-nosnippet>291</a></span><span class="kw">impl </span>! {}
+<a href=#292 id=292 data-nosnippet>292</a>
+<a href=#293 id=293 data-nosnippet>293</a><span class="attr">#[rustc_doc_primitive = <span class="string">"char"</span>]
+<a href=#294 id=294 data-nosnippet>294</a>#[allow(rustdoc::invalid_rust_codeblocks)]
+<a href=#295 id=295 data-nosnippet>295</a></span><span class="doccomment">/// 字符类型。
+<a href=#296 id=296 data-nosnippet>296</a>///
+<a href=#297 id=297 data-nosnippet>297</a>/// `char` 类型表示单个字符。更准确地说，由于
+<a href=#298 id=298 data-nosnippet>298</a>/// “字符”在 Unicode 中不是一个定义良好的概念，`char` 是一个'[Unicode
+<a href=#299 id=299 data-nosnippet>299</a>/// 标量值][Unicode scalar value]'。
+<a href=#300 id=300 data-nosnippet>300</a>///
+<a href=#301 id=301 data-nosnippet>301</a>/// 本文档描述了一些方法和 trait 实现，它们在
+<a href=#302 id=302 data-nosnippet>302</a>/// `char` 类型上。由于技术原因，还有额外的、单独的
+<a href=#303 id=303 data-nosnippet>303</a>/// 文档在 [`std::char` 模块](char/index.html)中。
+<a href=#304 id=304 data-nosnippet>304</a>///
+<a href=#305 id=305 data-nosnippet>305</a>/// # &lt;a id="validity-and-layout"&gt;&lt;/a&gt;有效性和布局
+<a href=#306 id=306 data-nosnippet>306</a>///
+<a href=#307 id=307 data-nosnippet>307</a>/// `char` 是一个'[Unicode 标量值][Unicode scalar value]'，也就是任何不是
+<a href=#308 id=308 data-nosnippet>308</a>/// [代理码点][surrogate code point]的'[Unicode 码点][Unicode code point]'。这有一个固定的数值定义：
+<a href=#309 id=309 data-nosnippet>309</a>/// 码点在 0 到 0x10FFFF 的范围内，含两端。
+<a href=#310 id=310 data-nosnippet>310</a>/// UTF-16 使用的代理码点在 0xD800 到 0xDFFF 的范围内。
+<a href=#311 id=311 data-nosnippet>311</a>///
+<a href=#312 id=312 data-nosnippet>312</a>/// 不能构造任何不是 Unicode 标量值的 `char`，
+<a href=#313 id=313 data-nosnippet>313</a>/// 无论是作为字面量还是在运行时。违反这条规则会导致未定义行为。
+<a href=#314 id=314 data-nosnippet>314</a>///
+<a href=#315 id=315 data-nosnippet>315</a>/// ```compile_fail
+<a href=#316 id=316 data-nosnippet>316</a>/// // Each of these is a compiler error
+<a href=#317 id=317 data-nosnippet>317</a>/// ['\u{D800}', '\u{DFFF}', '\u{110000}'];
+<a href=#318 id=318 data-nosnippet>318</a>/// ```
+<a href=#319 id=319 data-nosnippet>319</a>///
+<a href=#320 id=320 data-nosnippet>320</a>/// ```should_panic
+<a href=#321 id=321 data-nosnippet>321</a>/// // Panics; from_u32 returns None.
+<a href=#322 id=322 data-nosnippet>322</a>/// char::from_u32(0xDE01).unwrap();
+<a href=#323 id=323 data-nosnippet>323</a>/// ```
+<a href=#324 id=324 data-nosnippet>324</a>///
+<a href=#325 id=325 data-nosnippet>325</a>/// ```no_run
+<a href=#326 id=326 data-nosnippet>326</a>/// // Undefined behavior
+<a href=#327 id=327 data-nosnippet>327</a>/// let _ = unsafe { char::from_u32_unchecked(0x110000) };
+<a href=#328 id=328 data-nosnippet>328</a>/// ```
+<a href=#329 id=329 data-nosnippet>329</a>///
+<a href=#330 id=330 data-nosnippet>330</a>/// Unicode 标量值也正好是可以用 UTF-8 编码的那组值。因为
+<a href=#331 id=331 data-nosnippet>331</a>/// `char` 的值是 Unicode 标量值，并且函数可以假定[传入的 `str` 值是
+<a href=#332 id=332 data-nosnippet>332</a>/// 有效的 UTF-8](primitive.str.html#invariant)，所以把任何 `char` 存进一个 `str`，或者
+<a href=#333 id=333 data-nosnippet>333</a>/// 从 `str` 中读出任何字符作为 `char`，都是安全的。
+<a href=#334 id=334 data-nosnippet>334</a>///
+<a href=#335 id=335 data-nosnippet>335</a>/// 编译器理解有效 `char` 值中间的空隙，所以在
+<a href=#336 id=336 data-nosnippet>336</a>/// 下面的例子中，这两个范围被理解为覆盖了
+<a href=#337 id=337 data-nosnippet>337</a>/// 所有可能的 `char` 值，[非穷尽的匹配][non-exhaustive match]不会产生错误。
+<a href=#338 id=338 data-nosnippet>338</a>///
+<a href=#339 id=339 data-nosnippet>339</a>/// ```
+<a href=#340 id=340 data-nosnippet>340</a>/// let c: char = 'a';
+<a href=#341 id=341 data-nosnippet>341</a>/// match c {
+<a href=#342 id=342 data-nosnippet>342</a>///     '\0' ..= '\u{D7FF}' =&gt; false,
+<a href=#343 id=343 data-nosnippet>343</a>///     '\u{E000}' ..= '\u{10FFFF}' =&gt; true,
+<a href=#344 id=344 data-nosnippet>344</a>/// };
+<a href=#345 id=345 data-nosnippet>345</a>/// ```
+<a href=#346 id=346 data-nosnippet>346</a>///
+<a href=#347 id=347 data-nosnippet>347</a>/// 所有的 Unicode 标量值都是有效的 `char` 值，但并非所有标量值都代表一个真正的
+<a href=#348 id=348 data-nosnippet>348</a>/// 字符。许多 Unicode 标量值目前没有分配给任何字符，但将来可能会
+<a href=#349 id=349 data-nosnippet>349</a>/// （“保留的”）；有些永远不会是字符（“非字符”）；有些可能被
+<a href=#350 id=350 data-nosnippet>350</a>/// 不同的用户赋予不同的含义（“私用”）。
+<a href=#351 id=351 data-nosnippet>351</a>///
+<a href=#352 id=352 data-nosnippet>352</a>/// 保证在所有平台上，`char` 和 `u32` 有相同的大小、对齐和函数调用
+<a href=#353 id=353 data-nosnippet>353</a>/// ABI。
+<a href=#354 id=354 data-nosnippet>354</a>/// ```
+<a href=#355 id=355 data-nosnippet>355</a>/// use std::alloc::Layout;
+<a href=#356 id=356 data-nosnippet>356</a>/// assert_eq!(Layout::new::&lt;char&gt;(), Layout::new::&lt;u32&gt;());
+<a href=#357 id=357 data-nosnippet>357</a>/// ```
+<a href=#358 id=358 data-nosnippet>358</a>///
+<a href=#359 id=359 data-nosnippet>359</a>/// [Unicode code point]: https://www.unicode.org/glossary/#code_point
+<a href=#360 id=360 data-nosnippet>360</a>/// [Unicode scalar value]: https://www.unicode.org/glossary/#unicode_scalar_value
+<a href=#361 id=361 data-nosnippet>361</a>/// [non-exhaustive match]: ../book/ch06-02-match.html#matches-are-exhaustive
+<a href=#362 id=362 data-nosnippet>362</a>/// [surrogate code point]: https://www.unicode.org/glossary/#surrogate_code_point
+<a href=#363 id=363 data-nosnippet>363</a>///
+<a href=#364 id=364 data-nosnippet>364</a>/// # &lt;a id="representation"&gt;&lt;/a&gt;表示方式
+<a href=#365 id=365 data-nosnippet>365</a>///
+<a href=#366 id=366 data-nosnippet>366</a>/// `char` 的大小总是四个字节。这和
+<a href=#367 id=367 data-nosnippet>367</a>/// 一个给定的字符作为 [`String`] 的一部分时的表示是不同的。例如：
+<a href=#368 id=368 data-nosnippet>368</a>///
+<a href=#369 id=369 data-nosnippet>369</a>/// ```
+<a href=#370 id=370 data-nosnippet>370</a>/// let v = vec!['h', 'e', 'l', 'l', 'o'];
+<a href=#371 id=371 data-nosnippet>371</a>///
+<a href=#372 id=372 data-nosnippet>372</a>/// // five elements times four bytes for each element
+<a href=#373 id=373 data-nosnippet>373</a>/// assert_eq!(20, v.len() * size_of::&lt;char&gt;());
+<a href=#374 id=374 data-nosnippet>374</a>///
+<a href=#375 id=375 data-nosnippet>375</a>/// let s = String::from("hello");
+<a href=#376 id=376 data-nosnippet>376</a>///
+<a href=#377 id=377 data-nosnippet>377</a>/// // five elements times one byte per element
+<a href=#378 id=378 data-nosnippet>378</a>/// assert_eq!(5, s.len() * size_of::&lt;u8&gt;());
+<a href=#379 id=379 data-nosnippet>379</a>/// ```
+<a href=#380 id=380 data-nosnippet>380</a>///
+<a href=#381 id=381 data-nosnippet>381</a>/// [`String`]: ../std/string/struct.String.html
+<a href=#382 id=382 data-nosnippet>382</a>///
+<a href=#383 id=383 data-nosnippet>383</a>/// 和往常一样，记住人类对“字符”的直觉可能和
+<a href=#384 id=384 data-nosnippet>384</a>/// Unicode 的定义不一致。例如，尽管看起来相似，'é'
+<a href=#385 id=385 data-nosnippet>385</a>/// 字符是一个 Unicode 码点，而 'é' 是两个 Unicode 码点：
+<a href=#386 id=386 data-nosnippet>386</a>///
+<a href=#387 id=387 data-nosnippet>387</a>/// ```
+<a href=#388 id=388 data-nosnippet>388</a>/// let mut chars = "é".chars();
+<a href=#389 id=389 data-nosnippet>389</a>/// // U+00e9: 'latin small letter e with acute'
+<a href=#390 id=390 data-nosnippet>390</a>/// assert_eq!(Some('\u{00e9}'), chars.next());
+<a href=#391 id=391 data-nosnippet>391</a>/// assert_eq!(None, chars.next());
+<a href=#392 id=392 data-nosnippet>392</a>///
+<a href=#393 id=393 data-nosnippet>393</a>/// let mut chars = "é".chars();
+<a href=#394 id=394 data-nosnippet>394</a>/// // U+0065: 'latin small letter e'
+<a href=#395 id=395 data-nosnippet>395</a>/// assert_eq!(Some('\u{0065}'), chars.next());
+<a href=#396 id=396 data-nosnippet>396</a>/// // U+0301: 'combining acute accent'
+<a href=#397 id=397 data-nosnippet>397</a>/// assert_eq!(Some('\u{0301}'), chars.next());
+<a href=#398 id=398 data-nosnippet>398</a>/// assert_eq!(None, chars.next());
+<a href=#399 id=399 data-nosnippet>399</a>/// ```
+<a href=#400 id=400 data-nosnippet>400</a>///
+<a href=#401 id=401 data-nosnippet>401</a>/// 这意味着上面第一个字符串的内容*能*放进一个
+<a href=#402 id=402 data-nosnippet>402</a>/// `char`，而第二个字符串的内容*不能*。试图用
+<a href=#403 id=403 data-nosnippet>403</a>/// 第二个字符串的内容创建一个 `char` 字面量会得到一个错误：
+<a href=#404 id=404 data-nosnippet>404</a>///
+<a href=#405 id=405 data-nosnippet>405</a>/// ```text
+<a href=#406 id=406 data-nosnippet>406</a>/// error: character literal may only contain one codepoint: 'é'
+<a href=#407 id=407 data-nosnippet>407</a>/// let c = 'é';
+<a href=#408 id=408 data-nosnippet>408</a>///         ^^^
+<a href=#409 id=409 data-nosnippet>409</a>/// ```
+<a href=#410 id=410 data-nosnippet>410</a>///
+<a href=#411 id=411 data-nosnippet>411</a>/// `char` 固定 4 字节大小的另一个含义是，
+<a href=#412 id=412 data-nosnippet>412</a>/// 按 `char` 处理最终可能会用多得多的内存：
+<a href=#413 id=413 data-nosnippet>413</a>///
+<a href=#414 id=414 data-nosnippet>414</a>/// ```
+<a href=#415 id=415 data-nosnippet>415</a>/// let s = String::from("love: ❤️");
+<a href=#416 id=416 data-nosnippet>416</a>/// let v: Vec&lt;char&gt; = s.chars().collect();
+<a href=#417 id=417 data-nosnippet>417</a>///
+<a href=#418 id=418 data-nosnippet>418</a>/// assert_eq!(12, size_of_val(&amp;s[..]));
+<a href=#419 id=419 data-nosnippet>419</a>/// assert_eq!(32, size_of_val(&amp;v[..]));
+<a href=#420 id=420 data-nosnippet>420</a>/// ```
+<a href=#421 id=421 data-nosnippet>421</a></span><span class="attr">#[stable(feature = <span class="string">"rust1"</span>, since = <span class="string">"1.0.0"</span>)]
+<a href=#422 id=422 data-nosnippet>422</a></span><span class="kw">const _</span>: () = ();
+<a href=#423 id=423 data-nosnippet>423</a>
+<a href=#424 id=424 data-nosnippet>424</a><span class="attr">#[rustc_doc_primitive = <span class="string">"unit"</span>]
+<a href=#425 id=425 data-nosnippet>425</a>#[doc(alias = <span class="string">"("</span>)]
+<a href=#426 id=426 data-nosnippet>426</a>#[doc(alias = <span class="string">")"</span>)]
+<a href=#427 id=427 data-nosnippet>427</a>#[doc(alias = <span class="string">"()"</span>)]
+<a href=#428 id=428 data-nosnippet>428</a></span><span class="comment">//
+<a href=#429 id=429 data-nosnippet>429</a></span><span class="doccomment">/// `()` 类型，也叫“单元”（unit）。
+<a href=#430 id=430 data-nosnippet>430</a>///
+<a href=#431 id=431 data-nosnippet>431</a>/// `()` 类型恰好有一个值 `()`，在没有
+<a href=#432 id=432 data-nosnippet>432</a>/// 其他有意义的值可以返回时使用。`()` 最
+<a href=#433 id=433 data-nosnippet>433</a>/// 常见的是隐式出现的：没有 `-&gt; ...` 的函数隐式
+<a href=#434 id=434 data-nosnippet>434</a>/// 具有返回类型 `()`，也就是说，下面这些是等价的：
+<a href=#435 id=435 data-nosnippet>435</a>///
+<a href=#436 id=436 data-nosnippet>436</a>/// ```rust
+<a href=#437 id=437 data-nosnippet>437</a>/// fn long() -&gt; () {}
+<a href=#438 id=438 data-nosnippet>438</a>///
+<a href=#439 id=439 data-nosnippet>439</a>/// fn short() {}
+<a href=#440 id=440 data-nosnippet>440</a>/// ```
+<a href=#441 id=441 data-nosnippet>441</a>///
+<a href=#442 id=442 data-nosnippet>442</a>/// 分号 `;` 可以用来丢弃一个
+<a href=#443 id=443 data-nosnippet>443</a>/// 表达式在块末尾的结果，使得这个表达式（以及
+<a href=#444 id=444 data-nosnippet>444</a>/// 整个块）的值为 `()`。例如，
+<a href=#445 id=445 data-nosnippet>445</a>///
+<a href=#446 id=446 data-nosnippet>446</a>/// ```rust
+<a href=#447 id=447 data-nosnippet>447</a>/// fn returns_i64() -&gt; i64 {
+<a href=#448 id=448 data-nosnippet>448</a>///     1i64
+<a href=#449 id=449 data-nosnippet>449</a>/// }
+<a href=#450 id=450 data-nosnippet>450</a>/// fn returns_unit() {
+<a href=#451 id=451 data-nosnippet>451</a>///     1i64;
+<a href=#452 id=452 data-nosnippet>452</a>/// }
+<a href=#453 id=453 data-nosnippet>453</a>///
+<a href=#454 id=454 data-nosnippet>454</a>/// let is_i64 = {
+<a href=#455 id=455 data-nosnippet>455</a>///     returns_i64()
+<a href=#456 id=456 data-nosnippet>456</a>/// };
+<a href=#457 id=457 data-nosnippet>457</a>/// let is_unit = {
+<a href=#458 id=458 data-nosnippet>458</a>///     returns_i64();
+<a href=#459 id=459 data-nosnippet>459</a>/// };
+<a href=#460 id=460 data-nosnippet>460</a>/// ```
+<a href=#461 id=461 data-nosnippet>461</a>///
+<a href=#462 id=462 data-nosnippet>462</a></span><span class="attr">#[stable(feature = <span class="string">"rust1"</span>, since = <span class="string">"1.0.0"</span>)]
+<a href=#463 id=463 data-nosnippet>463</a></span><span class="kw">const _</span>: () = ();
+<a href=#464 id=464 data-nosnippet>464</a>
+<a href=#465 id=465 data-nosnippet>465</a><span class="comment">// Required to make auto trait impls render.
+<a href=#466 id=466 data-nosnippet>466</a>// See src/librustdoc/passes/collect_trait_impls.rs:collect_trait_impls
+<a href=#467 id=467 data-nosnippet>467</a></span><span class="attr">#[doc(hidden)]
+<a href=#468 id=468 data-nosnippet>468</a></span><span class="kw">impl </span>() {}
+<a href=#469 id=469 data-nosnippet>469</a>
+<a href=#470 id=470 data-nosnippet>470</a><span class="attr">#[rustc_doc_primitive = <span class="string">"pointer"</span>]
+<a href=#471 id=471 data-nosnippet>471</a>#[doc(alias = <span class="string">"ptr"</span>)]
+<a href=#472 id=472 data-nosnippet>472</a>#[doc(alias = <span class="string">"*"</span>)]
+<a href=#473 id=473 data-nosnippet>473</a>#[doc(alias = <span class="string">"*const"</span>)]
+<a href=#474 id=474 data-nosnippet>474</a>#[doc(alias = <span class="string">"*mut"</span>)]
+<a href=#475 id=475 data-nosnippet>475</a></span><span class="comment">//
+<a href=#476 id=476 data-nosnippet>476</a></span><span class="doccomment">/// 裸的、不安全的指针，`*const T` 和 `*mut T`。
+<a href=#477 id=477 data-nosnippet>477</a>///
+<a href=#478 id=478 data-nosnippet>478</a>/// *[另请参阅 `std::ptr` 模块](ptr)。*
+<a href=#479 id=479 data-nosnippet>479</a>///
+<a href=#480 id=480 data-nosnippet>480</a>/// 在 Rust 中使用裸指针并不常见，通常只限于少数几种模式。裸指针
+<a href=#481 id=481 data-nosnippet>481</a>/// 可以是越界的、未对齐的，或者[`null`]。不过，从裸
+<a href=#482 id=482 data-nosnippet>482</a>/// 指针加载或向它存储时，它必须对给定的访问[有效][valid]并且对齐。当在裸指针上使用字段表达式、
+<a href=#483 id=483 data-nosnippet>483</a>/// 元组索引表达式或数组/切片索引表达式时，它遵循
+<a href=#484 id=484 data-nosnippet>484</a>/// [边界内指针算术][`offset`]的规则。
+<a href=#485 id=485 data-nosnippet>485</a>///
+<a href=#486 id=486 data-nosnippet>486</a>/// 用 `*ptr = data` 通过裸指针存储会对旧值调用 `drop`，所以
+<a href=#487 id=487 data-nosnippet>487</a>/// 如果类型有丢弃胶水（drop glue）并且内存还没有被初始化，就必须用 [`write`]——
+<a href=#488 id=488 data-nosnippet>488</a>/// 否则会对未初始化的内存调用 `drop`。
+<a href=#489 id=489 data-nosnippet>489</a>///
+<a href=#490 id=490 data-nosnippet>490</a>/// 用 [`null`] 和 [`null_mut`] 函数创建空指针，用
+<a href=#491 id=491 data-nosnippet>491</a>/// `*const T` 和 `*mut T` 类型的 [`is_null`] 方法检查是否为空。
+<a href=#492 id=492 data-nosnippet>492</a>/// `*const T` 和 `*mut T` 类型还定义了 [`offset`] 方法，用于
+<a href=#493 id=493 data-nosnippet>493</a>/// 指针运算。
+<a href=#494 id=494 data-nosnippet>494</a>///
+<a href=#495 id=495 data-nosnippet>495</a>/// # &lt;a id="common-ways-to-create-raw-pointers"&gt;&lt;/a&gt;创建裸指针的常见方式
+<a href=#496 id=496 data-nosnippet>496</a>///
+<a href=#497 id=497 data-nosnippet>497</a>/// ## &lt;a id="1-coerce-a-reference-t-or-mutable-reference-mut-t"&gt;&lt;/a&gt;1. 把引用（`&amp;T`）或可变引用（`&amp;mut T`）强制转换。
+<a href=#498 id=498 data-nosnippet>498</a>///
+<a href=#499 id=499 data-nosnippet>499</a>/// ```
+<a href=#500 id=500 data-nosnippet>500</a>/// let my_num: i32 = 10;
+<a href=#501 id=501 data-nosnippet>501</a>/// let my_num_ptr: *const i32 = &amp;my_num;
+<a href=#502 id=502 data-nosnippet>502</a>/// let mut my_speed: i32 = 88;
+<a href=#503 id=503 data-nosnippet>503</a>/// let my_speed_ptr: *mut i32 = &amp;mut my_speed;
+<a href=#504 id=504 data-nosnippet>504</a>/// ```
+<a href=#505 id=505 data-nosnippet>505</a>///
+<a href=#506 id=506 data-nosnippet>506</a>/// 要得到一个指向装箱值的指针，解引用这个 box：
+<a href=#507 id=507 data-nosnippet>507</a>///
+<a href=#508 id=508 data-nosnippet>508</a>/// ```
+<a href=#509 id=509 data-nosnippet>509</a>/// let my_num: Box&lt;i32&gt; = Box::new(10);
+<a href=#510 id=510 data-nosnippet>510</a>/// let my_num_ptr: *const i32 = &amp;*my_num;
+<a href=#511 id=511 data-nosnippet>511</a>/// let mut my_speed: Box&lt;i32&gt; = Box::new(88);
+<a href=#512 id=512 data-nosnippet>512</a>/// let my_speed_ptr: *mut i32 = &amp;mut *my_speed;
+<a href=#513 id=513 data-nosnippet>513</a>/// ```
+<a href=#514 id=514 data-nosnippet>514</a>///
+<a href=#515 id=515 data-nosnippet>515</a>/// 这不会取得原来那次分配的所有权，
+<a href=#516 id=516 data-nosnippet>516</a>/// 之后也不需要管理资源，
+<a href=#517 id=517 data-nosnippet>517</a>/// 但在这个指针的生命周期结束后你不能再用它。
+<a href=#518 id=518 data-nosnippet>518</a>///
+<a href=#519 id=519 data-nosnippet>519</a>/// ## &lt;a id="2-consume-a-box-boxt"&gt;&lt;/a&gt;2. 消费一个 box（`Box&lt;T&gt;`）。
+<a href=#520 id=520 data-nosnippet>520</a>///
+<a href=#521 id=521 data-nosnippet>521</a>/// [`into_raw`] 函数消费一个 box 并返回
+<a href=#522 id=522 data-nosnippet>522</a>/// 裸指针。它不会销毁 `T`，也不会释放任何内存。
+<a href=#523 id=523 data-nosnippet>523</a>///
+<a href=#524 id=524 data-nosnippet>524</a>/// ```
+<a href=#525 id=525 data-nosnippet>525</a>/// let my_speed: Box&lt;i32&gt; = Box::new(88);
+<a href=#526 id=526 data-nosnippet>526</a>/// let my_speed: *mut i32 = Box::into_raw(my_speed);
+<a href=#527 id=527 data-nosnippet>527</a>///
+<a href=#528 id=528 data-nosnippet>528</a>/// // By taking ownership of the original `Box&lt;T&gt;` though
+<a href=#529 id=529 data-nosnippet>529</a>/// // we are obligated to put it together later to be destroyed.
+<a href=#530 id=530 data-nosnippet>530</a>/// unsafe {
+<a href=#531 id=531 data-nosnippet>531</a>///     drop(Box::from_raw(my_speed));
+<a href=#532 id=532 data-nosnippet>532</a>/// }
+<a href=#533 id=533 data-nosnippet>533</a>/// ```
+<a href=#534 id=534 data-nosnippet>534</a>///
+<a href=#535 id=535 data-nosnippet>535</a>/// 注意这里调用 [`drop`] 是为了清楚起见——它表明
+<a href=#536 id=536 data-nosnippet>536</a>/// 我们已经用完了这个值，它应该被销毁。
+<a href=#537 id=537 data-nosnippet>537</a>///
+<a href=#538 id=538 data-nosnippet>538</a>/// ## &lt;a id="3-create-it-using-raw"&gt;&lt;/a&gt;3. 用 `&amp;raw` 创建它
+<a href=#539 id=539 data-nosnippet>539</a>///
+<a href=#540 id=540 data-nosnippet>540</a>/// 除了把引用强制转换为裸指针，你还可以使用裸借用
+<a href=#541 id=541 data-nosnippet>541</a>/// 运算符 `&amp;raw const`（用于 `*const T`）和 `&amp;raw mut`（用于 `*mut T`）。
+<a href=#542 id=542 data-nosnippet>542</a>/// 这些运算符让你能创建指向某些字段的裸指针，这些字段你无法
+<a href=#543 id=543 data-nosnippet>543</a>/// 为其创建引用（而不导致未定义行为），例如
+<a href=#544 id=544 data-nosnippet>544</a>/// 未对齐的字段。如果涉及 packed 结构体或未初始化的
+<a href=#545 id=545 data-nosnippet>545</a>/// 内存，这可能是必要的。
+<a href=#546 id=546 data-nosnippet>546</a>///
+<a href=#547 id=547 data-nosnippet>547</a>/// ```
+<a href=#548 id=548 data-nosnippet>548</a>/// #[derive(Debug, Default, Copy, Clone)]
+<a href=#549 id=549 data-nosnippet>549</a>/// #[repr(C, packed)]
+<a href=#550 id=550 data-nosnippet>550</a>/// struct S {
+<a href=#551 id=551 data-nosnippet>551</a>///     aligned: u8,
+<a href=#552 id=552 data-nosnippet>552</a>///     unaligned: u32,
+<a href=#553 id=553 data-nosnippet>553</a>/// }
+<a href=#554 id=554 data-nosnippet>554</a>/// let s = S::default();
+<a href=#555 id=555 data-nosnippet>555</a>/// let p = &amp;raw const s.unaligned; // not allowed with coercion
+<a href=#556 id=556 data-nosnippet>556</a>/// ```
+<a href=#557 id=557 data-nosnippet>557</a>///
+<a href=#558 id=558 data-nosnippet>558</a>/// ## &lt;a id="4-get-it-from-c"&gt;&lt;/a&gt;4. 从 C 得到它。
+<a href=#559 id=559 data-nosnippet>559</a>///
+<a href=#560 id=560 data-nosnippet>560</a>/// ```
+<a href=#561 id=561 data-nosnippet>561</a>/// # mod libc {
+<a href=#562 id=562 data-nosnippet>562</a>/// # pub unsafe fn malloc(_size: usize) -&gt; *mut core::ffi::c_void { core::ptr::NonNull::dangling().as_ptr() }
+<a href=#563 id=563 data-nosnippet>563</a>/// # pub unsafe fn free(_ptr: *mut core::ffi::c_void) {}
+<a href=#564 id=564 data-nosnippet>564</a>/// # }
+<a href=#565 id=565 data-nosnippet>565</a>/// # #[cfg(false)]
+<a href=#566 id=566 data-nosnippet>566</a>/// #[allow(unused_extern_crates)]
+<a href=#567 id=567 data-nosnippet>567</a>/// extern crate libc;
+<a href=#568 id=568 data-nosnippet>568</a>///
+<a href=#569 id=569 data-nosnippet>569</a>/// unsafe {
+<a href=#570 id=570 data-nosnippet>570</a>///     let my_num: *mut i32 = libc::malloc(size_of::&lt;i32&gt;()) as *mut i32;
+<a href=#571 id=571 data-nosnippet>571</a>///     if my_num.is_null() {
+<a href=#572 id=572 data-nosnippet>572</a>///         panic!("failed to allocate memory");
+<a href=#573 id=573 data-nosnippet>573</a>///     }
+<a href=#574 id=574 data-nosnippet>574</a>///     libc::free(my_num as *mut core::ffi::c_void);
+<a href=#575 id=575 data-nosnippet>575</a>/// }
+<a href=#576 id=576 data-nosnippet>576</a>/// ```
+<a href=#577 id=577 data-nosnippet>577</a>///
+<a href=#578 id=578 data-nosnippet>578</a>/// 通常你不会真的在 Rust 中使用 `malloc` 和 `free`，
+<a href=#579 id=579 data-nosnippet>579</a>/// 但 C API 一般会给出很多指针，所以是 Rust 中裸指针的一个
+<a href=#580 id=580 data-nosnippet>580</a>/// 常见来源。
+<a href=#581 id=581 data-nosnippet>581</a>///
+<a href=#582 id=582 data-nosnippet>582</a>/// [`null`]: ptr::null
+<a href=#583 id=583 data-nosnippet>583</a>/// [`null_mut`]: ptr::null_mut
+<a href=#584 id=584 data-nosnippet>584</a>/// [`is_null`]: pointer::is_null
+<a href=#585 id=585 data-nosnippet>585</a>/// [`offset`]: pointer::offset
+<a href=#586 id=586 data-nosnippet>586</a>/// [`into_raw`]: ../std/boxed/struct.Box.html#method.into_raw
+<a href=#587 id=587 data-nosnippet>587</a>/// [`write`]: ptr::write
+<a href=#588 id=588 data-nosnippet>588</a>/// [valid]: ptr#safety
+<a href=#589 id=589 data-nosnippet>589</a></span><span class="attr">#[stable(feature = <span class="string">"rust1"</span>, since = <span class="string">"1.0.0"</span>)]
+<a href=#590 id=590 data-nosnippet>590</a></span><span class="kw">const _</span>: () = ();
+<a href=#591 id=591 data-nosnippet>591</a>
+<a href=#592 id=592 data-nosnippet>592</a><span class="attr">#[rustc_doc_primitive = <span class="string">"array"</span>]
+<a href=#593 id=593 data-nosnippet>593</a>#[doc(alias = <span class="string">"[]"</span>)]
+<a href=#594 id=594 data-nosnippet>594</a>#[doc(alias = <span class="string">"[T;N]"</span>)] </span><span class="comment">// unfortunately, rustdoc doesn't have fuzzy search for aliases
+<a href=#595 id=595 data-nosnippet>595</a></span><span class="attr">#[doc(alias = <span class="string">"[T; N]"</span>)]
+<a href=#596 id=596 data-nosnippet>596</a></span><span class="doccomment">/// 一个固定大小的数组，记作 `[T; N]`，对应元素类型 `T`，以及
+<a href=#597 id=597 data-nosnippet>597</a>/// 非负的编译期常量大小 `N`。
+<a href=#598 id=598 data-nosnippet>598</a>///
+<a href=#599 id=599 data-nosnippet>599</a>/// 创建数组有两种语法形式：
+<a href=#600 id=600 data-nosnippet>600</a>///
+<a href=#601 id=601 data-nosnippet>601</a>/// * 一个列出每个元素的列表，即 `[x, y, z]`。
+<a href=#602 id=602 data-nosnippet>602</a>/// * 一个重复表达式 `[expr; N]`，其中 `N` 是 `expr` 在数组中重复的次数。`expr` 必须是：
+<a href=#603 id=603 data-nosnippet>603</a>///
+<a href=#604 id=604 data-nosnippet>604</a>///   * 一个实现了 [`Copy`] trait 的类型的值
+<a href=#605 id=605 data-nosnippet>605</a>///   * 一个 `const` 值
+<a href=#606 id=606 data-nosnippet>606</a>///
+<a href=#607 id=607 data-nosnippet>607</a>/// 注意，`[expr; 0]` 是允许的，它产生一个空数组。
+<a href=#608 id=608 data-nosnippet>608</a>/// 不过，这仍会求值 `expr`，并立刻丢弃得到的值，所以
+<a href=#609 id=609 data-nosnippet>609</a>/// 要注意副作用。
+<a href=#610 id=610 data-nosnippet>610</a>///
+<a href=#611 id=611 data-nosnippet>611</a>/// *任意*大小的数组都实现下面的 trait，前提是元素类型允许：
+<a href=#612 id=612 data-nosnippet>612</a>///
+<a href=#613 id=613 data-nosnippet>613</a>/// - [`Copy`]
+<a href=#614 id=614 data-nosnippet>614</a>/// - [`Clone`]
+<a href=#615 id=615 data-nosnippet>615</a>/// - [`Debug`]
+<a href=#616 id=616 data-nosnippet>616</a>/// - [`IntoIterator`]（为 `[T; N]`、`&amp;[T; N]` 和 `&amp;mut [T; N]` 实现）
+<a href=#617 id=617 data-nosnippet>617</a>/// - [`PartialEq`], [`PartialOrd`], [`Eq`], [`Ord`]
+<a href=#618 id=618 data-nosnippet>618</a>/// - [`Hash`]
+<a href=#619 id=619 data-nosnippet>619</a>/// - [`AsRef`], [`AsMut`]
+<a href=#620 id=620 data-nosnippet>620</a>/// - [`Borrow`], [`BorrowMut`]
+<a href=#621 id=621 data-nosnippet>621</a>///
+<a href=#622 id=622 data-nosnippet>622</a>/// 大小从 0 到 32（含）的数组实现 [`Default`] trait，
+<a href=#623 id=623 data-nosnippet>623</a>/// 前提是元素类型允许。作为一种权宜之计，trait 实现是
+<a href=#624 id=624 data-nosnippet>624</a>/// 静态生成的，最多到大小 32。
+<a href=#625 id=625 data-nosnippet>625</a>///
+<a href=#626 id=626 data-nosnippet>626</a>/// 大小从 1 到 12（含）的数组实现 [`From&lt;Tuple&gt;`]，其中 `Tuple`
+<a href=#627 id=627 data-nosnippet>627</a>/// 是长度合适的同构[元组][prim@tuple]。
+<a href=#628 id=628 data-nosnippet>628</a>///
+<a href=#629 id=629 data-nosnippet>629</a>/// 数组会强制转换为[切片（`[T]`）][slice]，所以切片方法可以在
+<a href=#630 id=630 data-nosnippet>630</a>/// 数组上调用。实际上，这提供了处理数组的大部分 API。
+<a href=#631 id=631 data-nosnippet>631</a>///
+<a href=#632 id=632 data-nosnippet>632</a>/// 切片有动态大小，不会强制转换为数组。请改用
+<a href=#633 id=633 data-nosnippet>633</a>/// `slice.try_into().unwrap()` 或 `&lt;ArrayType&gt;::try_from(slice).unwrap()`。
+<a href=#634 id=634 data-nosnippet>634</a>///
+<a href=#635 id=635 data-nosnippet>635</a>/// 数组的 `try_from(slice)` 实现（以及对应的 `slice.try_into()`
+<a href=#636 id=636 data-nosnippet>636</a>/// 数组实现）在输入切片长度和结果
+<a href=#637 id=637 data-nosnippet>637</a>/// 数组长度相同时成功。当优化器能容易地确定
+<a href=#638 id=638 data-nosnippet>638</a>/// 切片长度时，它们的优化效果特别好，例如 `&lt;[u8; 4]&gt;::try_from(&amp;slice[4..8]).unwrap()`。数组实现了
+<a href=#639 id=639 data-nosnippet>639</a>/// [TryFrom](crate::convert::TryFrom)，返回：
+<a href=#640 id=640 data-nosnippet>640</a>///
+<a href=#641 id=641 data-nosnippet>641</a>/// - `[T; N]` 从切片的元素复制
+<a href=#642 id=642 data-nosnippet>642</a>/// - `&amp;[T; N]` 引用原来切片的元素
+<a href=#643 id=643 data-nosnippet>643</a>/// - `&amp;mut [T; N]` 引用原来切片的元素
+<a href=#644 id=644 data-nosnippet>644</a>///
+<a href=#645 id=645 data-nosnippet>645</a>/// 你可以用[切片模式][slice pattern]把元素移出数组。如果你只想要
+<a href=#646 id=646 data-nosnippet>646</a>/// 一个元素，请看 [`mem::replace`]。
+<a href=#647 id=647 data-nosnippet>647</a>///
+<a href=#648 id=648 data-nosnippet>648</a>/// # &lt;a id="examples"&gt;&lt;/a&gt;示例
+<a href=#649 id=649 data-nosnippet>649</a>///
+<a href=#650 id=650 data-nosnippet>650</a>/// ```
+<a href=#651 id=651 data-nosnippet>651</a>/// let mut array: [i32; 3] = [0; 3];
+<a href=#652 id=652 data-nosnippet>652</a>///
+<a href=#653 id=653 data-nosnippet>653</a>/// array[1] = 1;
+<a href=#654 id=654 data-nosnippet>654</a>/// array[2] = 2;
+<a href=#655 id=655 data-nosnippet>655</a>///
+<a href=#656 id=656 data-nosnippet>656</a>/// assert_eq!([1, 2], &amp;array[1..]);
+<a href=#657 id=657 data-nosnippet>657</a>///
+<a href=#658 id=658 data-nosnippet>658</a>/// // This loop prints: 0 1 2
+<a href=#659 id=659 data-nosnippet>659</a>/// for x in array {
+<a href=#660 id=660 data-nosnippet>660</a>///     print!("{x} ");
+<a href=#661 id=661 data-nosnippet>661</a>/// }
+<a href=#662 id=662 data-nosnippet>662</a>/// ```
+<a href=#663 id=663 data-nosnippet>663</a>///
+<a href=#664 id=664 data-nosnippet>664</a>/// 你也可以遍历对数组元素的引用：
+<a href=#665 id=665 data-nosnippet>665</a>///
+<a href=#666 id=666 data-nosnippet>666</a>/// ```
+<a href=#667 id=667 data-nosnippet>667</a>/// let array: [i32; 3] = [0; 3];
+<a href=#668 id=668 data-nosnippet>668</a>///
+<a href=#669 id=669 data-nosnippet>669</a>/// for x in &amp;array { }
+<a href=#670 id=670 data-nosnippet>670</a>/// ```
+<a href=#671 id=671 data-nosnippet>671</a>///
+<a href=#672 id=672 data-nosnippet>672</a>/// 你可以用 `&lt;ArrayType&gt;::try_from(slice)` 或 `slice.try_into()` 从切片
+<a href=#673 id=673 data-nosnippet>673</a>/// 得到一个数组：
+<a href=#674 id=674 data-nosnippet>674</a>///
+<a href=#675 id=675 data-nosnippet>675</a>/// ```
+<a href=#676 id=676 data-nosnippet>676</a>/// let bytes: [u8; 3] = [1, 0, 2];
+<a href=#677 id=677 data-nosnippet>677</a>/// assert_eq!(1, u16::from_le_bytes(&lt;[u8; 2]&gt;::try_from(&amp;bytes[0..2]).unwrap()));
+<a href=#678 id=678 data-nosnippet>678</a>/// assert_eq!(512, u16::from_le_bytes(bytes[1..3].try_into().unwrap()));
+<a href=#679 id=679 data-nosnippet>679</a>/// ```
+<a href=#680 id=680 data-nosnippet>680</a>///
+<a href=#681 id=681 data-nosnippet>681</a>/// 你可以用[切片模式][slice pattern]把元素移出数组：
+<a href=#682 id=682 data-nosnippet>682</a>///
+<a href=#683 id=683 data-nosnippet>683</a>/// ```
+<a href=#684 id=684 data-nosnippet>684</a>/// fn move_away(_: String) { /* Do interesting things. */ }
+<a href=#685 id=685 data-nosnippet>685</a>///
+<a href=#686 id=686 data-nosnippet>686</a>/// let [john, roa] = ["John".to_string(), "Roa".to_string()];
+<a href=#687 id=687 data-nosnippet>687</a>/// move_away(john);
+<a href=#688 id=688 data-nosnippet>688</a>/// move_away(roa);
+<a href=#689 id=689 data-nosnippet>689</a>/// ```
+<a href=#690 id=690 data-nosnippet>690</a>///
+<a href=#691 id=691 data-nosnippet>691</a>/// 数组可以从长度合适的同构元组创建：
+<a href=#692 id=692 data-nosnippet>692</a>///
+<a href=#693 id=693 data-nosnippet>693</a>/// ```
+<a href=#694 id=694 data-nosnippet>694</a>/// let tuple: (u32, u32, u32) = (1, 2, 3);
+<a href=#695 id=695 data-nosnippet>695</a>/// let array: [u32; 3] = tuple.into();
+<a href=#696 id=696 data-nosnippet>696</a>/// ```
+<a href=#697 id=697 data-nosnippet>697</a>///
+<a href=#698 id=698 data-nosnippet>698</a>/// # &lt;a id="editions"&gt;&lt;/a&gt;Edition
+<a href=#699 id=699 data-nosnippet>699</a>///
+<a href=#700 id=700 data-nosnippet>700</a>/// 在 Rust 1.53 之前，数组没有按值实现 [`IntoIterator`]，所以方法调用
+<a href=#701 id=701 data-nosnippet>701</a>/// `array.into_iter()` 会自动引用成一个[切片迭代器](slice::iter)。目前，旧的
+<a href=#702 id=702 data-nosnippet>702</a>/// 行为在 Rust 的 2015 和 2018 edition 中为了兼容性被保留了下来，忽略了
+<a href=#703 id=703 data-nosnippet>703</a>/// 按值的 [`IntoIterator`]。将来，2015 和 2018 edition 上的行为
+<a href=#704 id=704 data-nosnippet>704</a>/// 可能会被改成和后来的 edition 的行为一致。
+<a href=#705 id=705 data-nosnippet>705</a>///
+<a href=#706 id=706 data-nosnippet>706</a>/// ```rust,edition2018
+<a href=#707 id=707 data-nosnippet>707</a>/// // Rust 2015 and 2018:
+<a href=#708 id=708 data-nosnippet>708</a>///
+<a href=#709 id=709 data-nosnippet>709</a>/// # #![allow(array_into_iter)] // override our `deny(warnings)`
+<a href=#710 id=710 data-nosnippet>710</a>/// let array: [i32; 3] = [0; 3];
+<a href=#711 id=711 data-nosnippet>711</a>///
+<a href=#712 id=712 data-nosnippet>712</a>/// // This creates a slice iterator, producing references to each value.
+<a href=#713 id=713 data-nosnippet>713</a>/// for item in array.into_iter().enumerate() {
+<a href=#714 id=714 data-nosnippet>714</a>///     let (i, x): (usize, &amp;i32) = item;
+<a href=#715 id=715 data-nosnippet>715</a>///     println!("array[{i}] = {x}");
+<a href=#716 id=716 data-nosnippet>716</a>/// }
+<a href=#717 id=717 data-nosnippet>717</a>///
+<a href=#718 id=718 data-nosnippet>718</a>/// // The `array_into_iter` lint suggests this change for future compatibility:
+<a href=#719 id=719 data-nosnippet>719</a>/// for item in array.iter().enumerate() {
+<a href=#720 id=720 data-nosnippet>720</a>///     let (i, x): (usize, &amp;i32) = item;
+<a href=#721 id=721 data-nosnippet>721</a>///     println!("array[{i}] = {x}");
+<a href=#722 id=722 data-nosnippet>722</a>/// }
+<a href=#723 id=723 data-nosnippet>723</a>///
+<a href=#724 id=724 data-nosnippet>724</a>/// // You can explicitly iterate an array by value using `IntoIterator::into_iter`
+<a href=#725 id=725 data-nosnippet>725</a>/// for item in IntoIterator::into_iter(array).enumerate() {
+<a href=#726 id=726 data-nosnippet>726</a>///     let (i, x): (usize, i32) = item;
+<a href=#727 id=727 data-nosnippet>727</a>///     println!("array[{i}] = {x}");
+<a href=#728 id=728 data-nosnippet>728</a>/// }
+<a href=#729 id=729 data-nosnippet>729</a>/// ```
+<a href=#730 id=730 data-nosnippet>730</a>///
+<a href=#731 id=731 data-nosnippet>731</a>/// 从 2021 edition 开始，`array.into_iter()` 正常使用 `IntoIterator` 按值
+<a href=#732 id=732 data-nosnippet>732</a>/// 迭代，而按引用迭代应该像之前的 edition 那样使用 `iter()`。
+<a href=#733 id=733 data-nosnippet>733</a>///
+<a href=#734 id=734 data-nosnippet>734</a>/// ```rust,edition2021
+<a href=#735 id=735 data-nosnippet>735</a>/// // Rust 2021:
+<a href=#736 id=736 data-nosnippet>736</a>///
+<a href=#737 id=737 data-nosnippet>737</a>/// let array: [i32; 3] = [0; 3];
+<a href=#738 id=738 data-nosnippet>738</a>///
+<a href=#739 id=739 data-nosnippet>739</a>/// // This iterates by reference:
+<a href=#740 id=740 data-nosnippet>740</a>/// for item in array.iter().enumerate() {
+<a href=#741 id=741 data-nosnippet>741</a>///     let (i, x): (usize, &amp;i32) = item;
+<a href=#742 id=742 data-nosnippet>742</a>///     println!("array[{i}] = {x}");
+<a href=#743 id=743 data-nosnippet>743</a>/// }
+<a href=#744 id=744 data-nosnippet>744</a>///
+<a href=#745 id=745 data-nosnippet>745</a>/// // This iterates by value:
+<a href=#746 id=746 data-nosnippet>746</a>/// for item in array.into_iter().enumerate() {
+<a href=#747 id=747 data-nosnippet>747</a>///     let (i, x): (usize, i32) = item;
+<a href=#748 id=748 data-nosnippet>748</a>///     println!("array[{i}] = {x}");
+<a href=#749 id=749 data-nosnippet>749</a>/// }
+<a href=#750 id=750 data-nosnippet>750</a>/// ```
+<a href=#751 id=751 data-nosnippet>751</a>///
+<a href=#752 id=752 data-nosnippet>752</a>/// 将来的语言版本可能会开始把 2015 和 2018 edition 上的 `array.into_iter()`
+<a href=#753 id=753 data-nosnippet>753</a>/// 语法当作和 2021 edition 上一样来处理。所以使用
+<a href=#754 id=754 data-nosnippet>754</a>/// 这些较旧 edition 的代码在编写时仍应考虑到这个变化，以
+<a href=#755 id=755 data-nosnippet>755</a>/// 防止将来被破坏。要做到这一点，最安全的方式是
+<a href=#756 id=756 data-nosnippet>756</a>/// 避免在这些 edition 上使用 `into_iter` 语法。如果更新 edition 不可行/
+<a href=#757 id=757 data-nosnippet>757</a>/// 不想要，还有多种替代方案：
+<a href=#758 id=758 data-nosnippet>758</a>/// * 使用 `iter`，等价于旧的行为，创建引用
+<a href=#759 id=759 data-nosnippet>759</a>/// * 使用 [`IntoIterator::into_iter`]，等价于 2021 之后的行为（Rust 1.53+）
+<a href=#760 id=760 data-nosnippet>760</a>/// * 把 `for ... in array.into_iter() {` 替换为 `for ... in array {`，
+<a href=#761 id=761 data-nosnippet>761</a>///   等价于 2021 之后的行为（Rust 1.53+）
+<a href=#762 id=762 data-nosnippet>762</a>///
+<a href=#763 id=763 data-nosnippet>763</a>/// ```rust,edition2018
+<a href=#764 id=764 data-nosnippet>764</a>/// // Rust 2015 and 2018:
+<a href=#765 id=765 data-nosnippet>765</a>///
+<a href=#766 id=766 data-nosnippet>766</a>/// let array: [i32; 3] = [0; 3];
+<a href=#767 id=767 data-nosnippet>767</a>///
+<a href=#768 id=768 data-nosnippet>768</a>/// // This iterates by reference:
+<a href=#769 id=769 data-nosnippet>769</a>/// for item in array.iter() {
+<a href=#770 id=770 data-nosnippet>770</a>///     let x: &amp;i32 = item;
+<a href=#771 id=771 data-nosnippet>771</a>///     println!("{x}");
+<a href=#772 id=772 data-nosnippet>772</a>/// }
+<a href=#773 id=773 data-nosnippet>773</a>///
+<a href=#774 id=774 data-nosnippet>774</a>/// // This iterates by value:
+<a href=#775 id=775 data-nosnippet>775</a>/// for item in IntoIterator::into_iter(array) {
+<a href=#776 id=776 data-nosnippet>776</a>///     let x: i32 = item;
+<a href=#777 id=777 data-nosnippet>777</a>///     println!("{x}");
+<a href=#778 id=778 data-nosnippet>778</a>/// }
+<a href=#779 id=779 data-nosnippet>779</a>///
+<a href=#780 id=780 data-nosnippet>780</a>/// // This iterates by value:
+<a href=#781 id=781 data-nosnippet>781</a>/// for item in array {
+<a href=#782 id=782 data-nosnippet>782</a>///     let x: i32 = item;
+<a href=#783 id=783 data-nosnippet>783</a>///     println!("{x}");
+<a href=#784 id=784 data-nosnippet>784</a>/// }
+<a href=#785 id=785 data-nosnippet>785</a>///
+<a href=#786 id=786 data-nosnippet>786</a>/// // IntoIter can also start a chain.
+<a href=#787 id=787 data-nosnippet>787</a>/// // This iterates by value:
+<a href=#788 id=788 data-nosnippet>788</a>/// for item in IntoIterator::into_iter(array).enumerate() {
+<a href=#789 id=789 data-nosnippet>789</a>///     let (i, x): (usize, i32) = item;
+<a href=#790 id=790 data-nosnippet>790</a>///     println!("array[{i}] = {x}");
+<a href=#791 id=791 data-nosnippet>791</a>/// }
+<a href=#792 id=792 data-nosnippet>792</a>/// ```
+<a href=#793 id=793 data-nosnippet>793</a>///
+<a href=#794 id=794 data-nosnippet>794</a>/// [slice]: prim@slice
+<a href=#795 id=795 data-nosnippet>795</a>/// [`Debug`]: fmt::Debug
+<a href=#796 id=796 data-nosnippet>796</a>/// [`Hash`]: hash::Hash
+<a href=#797 id=797 data-nosnippet>797</a>/// [`Borrow`]: borrow::Borrow
+<a href=#798 id=798 data-nosnippet>798</a>/// [`BorrowMut`]: borrow::BorrowMut
+<a href=#799 id=799 data-nosnippet>799</a>/// [slice pattern]: ../reference/patterns.html#slice-patterns
+<a href=#800 id=800 data-nosnippet>800</a>/// [`From&lt;Tuple&gt;`]: convert::From
+<a href=#801 id=801 data-nosnippet>801</a></span><span class="attr">#[stable(feature = <span class="string">"rust1"</span>, since = <span class="string">"1.0.0"</span>)]
+<a href=#802 id=802 data-nosnippet>802</a></span><span class="kw">const _</span>: () = ();
+<a href=#803 id=803 data-nosnippet>803</a>
+<a href=#804 id=804 data-nosnippet>804</a><span class="attr">#[rustc_doc_primitive = <span class="string">"slice"</span>]
+<a href=#805 id=805 data-nosnippet>805</a>#[doc(alias = <span class="string">"["</span>)]
+<a href=#806 id=806 data-nosnippet>806</a>#[doc(alias = <span class="string">"]"</span>)]
+<a href=#807 id=807 data-nosnippet>807</a>#[doc(alias = <span class="string">"[]"</span>)]
+<a href=#808 id=808 data-nosnippet>808</a></span><span class="doccomment">/// 对连续序列 `[T]` 的一个动态大小的视图。
+<a href=#809 id=809 data-nosnippet>809</a>///
+<a href=#810 id=810 data-nosnippet>810</a>/// 这里的“连续”意思是元素的排列方式使得每个元素与相邻元素的
+<a href=#811 id=811 data-nosnippet>811</a>/// 距离都相同。
+<a href=#812 id=812 data-nosnippet>812</a>///
+<a href=#813 id=813 data-nosnippet>813</a>/// *[另请参阅 `std::slice` 模块](crate::slice)。*
+<a href=#814 id=814 data-nosnippet>814</a>///
+<a href=#815 id=815 data-nosnippet>815</a>/// 切片是对一块内存的视图，由一个指针和一个
+<a href=#816 id=816 data-nosnippet>816</a>/// 长度表示。
+<a href=#817 id=817 data-nosnippet>817</a>///
+<a href=#818 id=818 data-nosnippet>818</a>/// ```
+<a href=#819 id=819 data-nosnippet>819</a>/// // slicing a Vec
+<a href=#820 id=820 data-nosnippet>820</a>/// let vec = vec![1, 2, 3];
+<a href=#821 id=821 data-nosnippet>821</a>/// let int_slice = &amp;vec[..];
+<a href=#822 id=822 data-nosnippet>822</a>/// // coercing an array to a slice
+<a href=#823 id=823 data-nosnippet>823</a>/// let str_slice: &amp;[&amp;str] = &amp;["one", "two", "three"];
+<a href=#824 id=824 data-nosnippet>824</a>/// ```
+<a href=#825 id=825 data-nosnippet>825</a>///
+<a href=#826 id=826 data-nosnippet>826</a>/// 切片要么是可变的，要么是共享的。共享切片的类型是 `&amp;[T]`，
+<a href=#827 id=827 data-nosnippet>827</a>/// 而可变切片的类型是 `&amp;mut [T]`，其中 `T` 表示元素
+<a href=#828 id=828 data-nosnippet>828</a>/// 类型。例如，你可以修改可变切片所指向的那块
+<a href=#829 id=829 data-nosnippet>829</a>/// 内存：
+<a href=#830 id=830 data-nosnippet>830</a>///
+<a href=#831 id=831 data-nosnippet>831</a>/// ```
+<a href=#832 id=832 data-nosnippet>832</a>/// let mut x = [1, 2, 3];
+<a href=#833 id=833 data-nosnippet>833</a>/// let x = &amp;mut x[..]; // Take a full slice of `x`.
+<a href=#834 id=834 data-nosnippet>834</a>/// x[1] = 7;
+<a href=#835 id=835 data-nosnippet>835</a>/// assert_eq!(x, &amp;[1, 7, 3]);
+<a href=#836 id=836 data-nosnippet>836</a>/// ```
+<a href=#837 id=837 data-nosnippet>837</a>///
+<a href=#838 id=838 data-nosnippet>838</a>/// 可以用空的范围（包括 `slice.len()..slice.len()`）来切出切片的空子范围：
+<a href=#839 id=839 data-nosnippet>839</a>/// ```
+<a href=#840 id=840 data-nosnippet>840</a>/// let x = [1, 2, 3];
+<a href=#841 id=841 data-nosnippet>841</a>/// let empty = &amp;x[0..0];   // subslice before the first element
+<a href=#842 id=842 data-nosnippet>842</a>/// assert_eq!(empty, &amp;[]);
+<a href=#843 id=843 data-nosnippet>843</a>/// let empty = &amp;x[..0];    // same as &amp;x[0..0]
+<a href=#844 id=844 data-nosnippet>844</a>/// assert_eq!(empty, &amp;[]);
+<a href=#845 id=845 data-nosnippet>845</a>/// let empty = &amp;x[1..1];   // empty subslice in the middle
+<a href=#846 id=846 data-nosnippet>846</a>/// assert_eq!(empty, &amp;[]);
+<a href=#847 id=847 data-nosnippet>847</a>/// let empty = &amp;x[3..3];   // subslice after the last element
+<a href=#848 id=848 data-nosnippet>848</a>/// assert_eq!(empty, &amp;[]);
+<a href=#849 id=849 data-nosnippet>849</a>/// let empty = &amp;x[3..];    // same as &amp;x[3..3]
+<a href=#850 id=850 data-nosnippet>850</a>/// assert_eq!(empty, &amp;[]);
+<a href=#851 id=851 data-nosnippet>851</a>/// ```
+<a href=#852 id=852 data-nosnippet>852</a>///
+<a href=#853 id=853 data-nosnippet>853</a>/// 不允许使用下界大于 `slice.len()` 的子范围：
+<a href=#854 id=854 data-nosnippet>854</a>/// ```should_panic
+<a href=#855 id=855 data-nosnippet>855</a>/// let x = vec![1, 2, 3];
+<a href=#856 id=856 data-nosnippet>856</a>/// let _ = &amp;x[4..4];
+<a href=#857 id=857 data-nosnippet>857</a>/// ```
+<a href=#858 id=858 data-nosnippet>858</a>///
+<a href=#859 id=859 data-nosnippet>859</a>/// 由于切片存储了它们所引用序列的长度，所以它们的大小是指向
+<a href=#860 id=860 data-nosnippet>860</a>/// [`Sized`](marker/trait.Sized.html) 类型的指针的两倍。
+<a href=#861 id=861 data-nosnippet>861</a>/// 另请参阅 reference 中关于
+<a href=#862 id=862 data-nosnippet>862</a>/// [动态大小类型](../reference/dynamically-sized-types.html)的部分。
+<a href=#863 id=863 data-nosnippet>863</a>///
+<a href=#864 id=864 data-nosnippet>864</a>/// ```
+<a href=#865 id=865 data-nosnippet>865</a>/// # use std::rc::Rc;
+<a href=#866 id=866 data-nosnippet>866</a>/// let pointer_size = size_of::&lt;&amp;u8&gt;();
+<a href=#867 id=867 data-nosnippet>867</a>/// assert_eq!(2 * pointer_size, size_of::&lt;&amp;[u8]&gt;());
+<a href=#868 id=868 data-nosnippet>868</a>/// assert_eq!(2 * pointer_size, size_of::&lt;*const [u8]&gt;());
+<a href=#869 id=869 data-nosnippet>869</a>/// assert_eq!(2 * pointer_size, size_of::&lt;Box&lt;[u8]&gt;&gt;());
+<a href=#870 id=870 data-nosnippet>870</a>/// assert_eq!(2 * pointer_size, size_of::&lt;Rc&lt;[u8]&gt;&gt;());
+<a href=#871 id=871 data-nosnippet>871</a>/// ```
+<a href=#872 id=872 data-nosnippet>872</a>///
+<a href=#873 id=873 data-nosnippet>873</a>/// ## &lt;a id="trait-implementations-1"&gt;&lt;/a&gt;trait 实现
+<a href=#874 id=874 data-nosnippet>874</a>///
+<a href=#875 id=875 data-nosnippet>875</a>/// 如果元素类型实现了某个 trait，一些 trait 就会为切片实现
+<a href=#876 id=876 data-nosnippet>876</a>/// 该 trait。这包括 [`Eq`]、[`Hash`] 和 [`Ord`]。
+<a href=#877 id=877 data-nosnippet>877</a>///
+<a href=#878 id=878 data-nosnippet>878</a>/// ## &lt;a id="iteration"&gt;&lt;/a&gt;迭代
+<a href=#879 id=879 data-nosnippet>879</a>///
+<a href=#880 id=880 data-nosnippet>880</a>/// 切片实现了 `IntoIterator`。迭代器产出指向切片
+<a href=#881 id=881 data-nosnippet>881</a>/// 元素的引用。
+<a href=#882 id=882 data-nosnippet>882</a>///
+<a href=#883 id=883 data-nosnippet>883</a>/// ```
+<a href=#884 id=884 data-nosnippet>884</a>/// let numbers: &amp;[i32] = &amp;[0, 1, 2];
+<a href=#885 id=885 data-nosnippet>885</a>/// for n in numbers {
+<a href=#886 id=886 data-nosnippet>886</a>///     println!("{n} is a number!");
+<a href=#887 id=887 data-nosnippet>887</a>/// }
+<a href=#888 id=888 data-nosnippet>888</a>/// ```
+<a href=#889 id=889 data-nosnippet>889</a>///
+<a href=#890 id=890 data-nosnippet>890</a>/// 可变切片产出指向元素的可变引用：
+<a href=#891 id=891 data-nosnippet>891</a>///
+<a href=#892 id=892 data-nosnippet>892</a>/// ```
+<a href=#893 id=893 data-nosnippet>893</a>/// let mut scores: &amp;mut [i32] = &amp;mut [7, 8, 9];
+<a href=#894 id=894 data-nosnippet>894</a>/// for score in scores {
+<a href=#895 id=895 data-nosnippet>895</a>///     *score += 1;
+<a href=#896 id=896 data-nosnippet>896</a>/// }
+<a href=#897 id=897 data-nosnippet>897</a>/// ```
+<a href=#898 id=898 data-nosnippet>898</a>///
+<a href=#899 id=899 data-nosnippet>899</a>/// 这个迭代器产出指向切片元素的可变引用，所以虽然
+<a href=#900 id=900 data-nosnippet>900</a>/// 切片的元素类型是 `i32`，但迭代器的元素类型是
+<a href=#901 id=901 data-nosnippet>901</a>/// `&amp;mut i32`。
+<a href=#902 id=902 data-nosnippet>902</a>///
+<a href=#903 id=903 data-nosnippet>903</a>/// * [`.iter`] 和 [`.iter_mut`] 是返回默认
+<a href=#904 id=904 data-nosnippet>904</a>///   迭代器的显式方法。
+<a href=#905 id=905 data-nosnippet>905</a>/// * 其他返回迭代器的方法有 [`.split`]、[`.splitn`]、
+<a href=#906 id=906 data-nosnippet>906</a>///   [`.chunks`]、[`.windows`] 等。
+<a href=#907 id=907 data-nosnippet>907</a>///
+<a href=#908 id=908 data-nosnippet>908</a>/// [`Hash`]: core::hash::Hash
+<a href=#909 id=909 data-nosnippet>909</a>/// [`.iter`]: slice::iter
+<a href=#910 id=910 data-nosnippet>910</a>/// [`.iter_mut`]: slice::iter_mut
+<a href=#911 id=911 data-nosnippet>911</a>/// [`.split`]: slice::split
+<a href=#912 id=912 data-nosnippet>912</a>/// [`.splitn`]: slice::splitn
+<a href=#913 id=913 data-nosnippet>913</a>/// [`.chunks`]: slice::chunks
+<a href=#914 id=914 data-nosnippet>914</a>/// [`.windows`]: slice::windows
+<a href=#915 id=915 data-nosnippet>915</a></span><span class="attr">#[stable(feature = <span class="string">"rust1"</span>, since = <span class="string">"1.0.0"</span>)]
+<a href=#916 id=916 data-nosnippet>916</a></span><span class="kw">const _</span>: () = ();
+<a href=#917 id=917 data-nosnippet>917</a>
+<a href=#918 id=918 data-nosnippet>918</a><span class="attr">#[rustc_doc_primitive = <span class="string">"str"</span>]
+<a href=#919 id=919 data-nosnippet>919</a></span><span class="doccomment">/// 字符串切片。
+<a href=#920 id=920 data-nosnippet>920</a>///
+<a href=#921 id=921 data-nosnippet>921</a>/// *[另请参阅 `std::str` 模块](crate::str)。*
+<a href=#922 id=922 data-nosnippet>922</a>///
+<a href=#923 id=923 data-nosnippet>923</a>/// `str` 类型，也叫“字符串切片”，是最原始的字符串
+<a href=#924 id=924 data-nosnippet>924</a>/// 类型。它通常以借用的形式 `&amp;str` 出现。它也是字符串字面量
+<a href=#925 id=925 data-nosnippet>925</a>/// 的类型，即 `&amp;'static str`。
+<a href=#926 id=926 data-nosnippet>926</a>///
+<a href=#927 id=927 data-nosnippet>927</a>/// # &lt;a id="basic-usage"&gt;&lt;/a&gt;基本用法
+<a href=#928 id=928 data-nosnippet>928</a>///
+<a href=#929 id=929 data-nosnippet>929</a>/// 字符串字面量是字符串切片：
+<a href=#930 id=930 data-nosnippet>930</a>///
+<a href=#931 id=931 data-nosnippet>931</a>/// ```
+<a href=#932 id=932 data-nosnippet>932</a>/// let hello_world = "Hello, World!";
+<a href=#933 id=933 data-nosnippet>933</a>/// ```
+<a href=#934 id=934 data-nosnippet>934</a>///
+<a href=#935 id=935 data-nosnippet>935</a>/// 这里我们声明了一个用字符串字面量初始化的字符串切片。
+<a href=#936 id=936 data-nosnippet>936</a>/// 字符串字面量具有静态生命周期，这意味着字符串 `hello_world`
+<a href=#937 id=937 data-nosnippet>937</a>/// 保证在整个程序运行期间都有效。
+<a href=#938 id=938 data-nosnippet>938</a>/// 我们也可以显式地指定 `hello_world` 的生命周期：
+<a href=#939 id=939 data-nosnippet>939</a>///
+<a href=#940 id=940 data-nosnippet>940</a>/// ```
+<a href=#941 id=941 data-nosnippet>941</a>/// let hello_world: &amp;'static str = "Hello, world!";
+<a href=#942 id=942 data-nosnippet>942</a>/// ```
+<a href=#943 id=943 data-nosnippet>943</a>///
+<a href=#944 id=944 data-nosnippet>944</a>/// # &lt;a id="representation"&gt;&lt;/a&gt;表示方式
+<a href=#945 id=945 data-nosnippet>945</a>///
+<a href=#946 id=946 data-nosnippet>946</a>/// `&amp;str` 由两个部分组成：一个指向某些字节的指针，以及一个
+<a href=#947 id=947 data-nosnippet>947</a>/// 长度。你可以用 [`as_ptr`] 和 [`len`] 方法查看它们：
+<a href=#948 id=948 data-nosnippet>948</a>///
+<a href=#949 id=949 data-nosnippet>949</a>/// ```
+<a href=#950 id=950 data-nosnippet>950</a>/// use std::slice;
+<a href=#951 id=951 data-nosnippet>951</a>/// use std::str;
+<a href=#952 id=952 data-nosnippet>952</a>///
+<a href=#953 id=953 data-nosnippet>953</a>/// let story = "Once upon a time...";
+<a href=#954 id=954 data-nosnippet>954</a>///
+<a href=#955 id=955 data-nosnippet>955</a>/// let ptr = story.as_ptr();
+<a href=#956 id=956 data-nosnippet>956</a>/// let len = story.len();
+<a href=#957 id=957 data-nosnippet>957</a>///
+<a href=#958 id=958 data-nosnippet>958</a>/// // story has nineteen bytes
+<a href=#959 id=959 data-nosnippet>959</a>/// assert_eq!(19, len);
+<a href=#960 id=960 data-nosnippet>960</a>///
+<a href=#961 id=961 data-nosnippet>961</a>/// // We can re-build a str out of ptr and len. This is all unsafe because
+<a href=#962 id=962 data-nosnippet>962</a>/// // we are responsible for making sure the two components are valid:
+<a href=#963 id=963 data-nosnippet>963</a>/// let s = unsafe {
+<a href=#964 id=964 data-nosnippet>964</a>///     // First, we build a &amp;[u8]...
+<a href=#965 id=965 data-nosnippet>965</a>///     let slice = slice::from_raw_parts(ptr, len);
+<a href=#966 id=966 data-nosnippet>966</a>///
+<a href=#967 id=967 data-nosnippet>967</a>///     // ... and then convert that slice into a string slice
+<a href=#968 id=968 data-nosnippet>968</a>///     str::from_utf8(slice)
+<a href=#969 id=969 data-nosnippet>969</a>/// };
+<a href=#970 id=970 data-nosnippet>970</a>///
+<a href=#971 id=971 data-nosnippet>971</a>/// assert_eq!(s, Ok(story));
+<a href=#972 id=972 data-nosnippet>972</a>/// ```
+<a href=#973 id=973 data-nosnippet>973</a>///
+<a href=#974 id=974 data-nosnippet>974</a>/// [`as_ptr`]: str::as_ptr
+<a href=#975 id=975 data-nosnippet>975</a>/// [`len`]: str::len
+<a href=#976 id=976 data-nosnippet>976</a>///
+<a href=#977 id=977 data-nosnippet>977</a>/// 注意：这个例子展示了 `&amp;str` 的内部情况。`unsafe` 不应该
+<a href=#978 id=978 data-nosnippet>978</a>/// 在正常情况下被用来获取字符串切片。请改用 `as_str`
+<a href=#979 id=979 data-nosnippet>979</a>/// 来代替。
+<a href=#980 id=980 data-nosnippet>980</a>///
+<a href=#981 id=981 data-nosnippet>981</a>/// # &lt;a id="invariant"&gt;&lt;/a&gt;不变量
+<a href=#982 id=982 data-nosnippet>982</a>///
+<a href=#983 id=983 data-nosnippet>983</a>/// Rust 库可以假定字符串切片总是有效的 UTF-8。
+<a href=#984 id=984 data-nosnippet>984</a>///
+<a href=#985 id=985 data-nosnippet>985</a>/// 构造一个非 UTF-8 的字符串切片不会立即导致未定义行为，但任何
+<a href=#986 id=986 data-nosnippet>986</a>/// 在字符串切片上调用的函数都可以假定它是有效的 UTF-8，这意味着非 UTF-8 字符串
+<a href=#987 id=987 data-nosnippet>987</a>/// 切片可能在以后导致未定义行为。
+<a href=#988 id=988 data-nosnippet>988</a></span><span class="attr">#[stable(feature = <span class="string">"rust1"</span>, since = <span class="string">"1.0.0"</span>)]
+<a href=#989 id=989 data-nosnippet>989</a></span><span class="kw">const _</span>: () = ();
+<a href=#990 id=990 data-nosnippet>990</a>
+<a href=#991 id=991 data-nosnippet>991</a><span class="attr">#[rustc_doc_primitive = <span class="string">"tuple"</span>]
+<a href=#992 id=992 data-nosnippet>992</a>#[doc(alias = <span class="string">"("</span>)]
+<a href=#993 id=993 data-nosnippet>993</a>#[doc(alias = <span class="string">")"</span>)]
+<a href=#994 id=994 data-nosnippet>994</a>#[doc(alias = <span class="string">"()"</span>)]
+<a href=#995 id=995 data-nosnippet>995</a></span><span class="comment">//
+<a href=#996 id=996 data-nosnippet>996</a></span><span class="doccomment">/// 一个有限的异构序列，`(T, U, ..)`。
+<a href=#997 id=997 data-nosnippet>997</a>///
+<a href=#998 id=998 data-nosnippet>998</a>/// 让我们依次介绍这两个特点：
+<a href=#999 id=999 data-nosnippet>999</a>///
+<a href=#1000 id=1000 data-nosnippet>1000</a>/// 元组是*有限的*。换句话说，元组有长度。下面是一个长度
+<a href=#1001 id=1001 data-nosnippet>1001</a>/// 为 `3` 的元组：
+<a href=#1002 id=1002 data-nosnippet>1002</a>///
+<a href=#1003 id=1003 data-nosnippet>1003</a>/// ```
+<a href=#1004 id=1004 data-nosnippet>1004</a>/// ("hello", 5, 'c');
+<a href=#1005 id=1005 data-nosnippet>1005</a>/// ```
+<a href=#1006 id=1006 data-nosnippet>1006</a>///
+<a href=#1007 id=1007 data-nosnippet>1007</a>/// “长度”在这里有时也叫“元数”（arity）；每个长度
+<a href=#1008 id=1008 data-nosnippet>1008</a>/// 不同的元组都是不同的、独立的类型。
+<a href=#1009 id=1009 data-nosnippet>1009</a>///
+<a href=#1010 id=1010 data-nosnippet>1010</a>/// 元组是*异构的*。这意味着元组的每个元素都可以
+<a href=#1011 id=1011 data-nosnippet>1011</a>/// 有不同的类型。上面那个元组的类型是：
+<a href=#1012 id=1012 data-nosnippet>1012</a>///
+<a href=#1013 id=1013 data-nosnippet>1013</a>/// ```
+<a href=#1014 id=1014 data-nosnippet>1014</a>/// # let _:
+<a href=#1015 id=1015 data-nosnippet>1015</a>/// (&amp;'static str, i32, char)
+<a href=#1016 id=1016 data-nosnippet>1016</a>/// # = ("hello", 5, 'c');
+<a href=#1017 id=1017 data-nosnippet>1017</a>/// ```
+<a href=#1018 id=1018 data-nosnippet>1018</a>///
+<a href=#1019 id=1019 data-nosnippet>1019</a>/// 元组是一个*序列*。这意味着可以通过位置来访问它们；
+<a href=#1020 id=1020 data-nosnippet>1020</a>/// 这叫作“元组索引”，它看起来像这样：
+<a href=#1021 id=1021 data-nosnippet>1021</a>///
+<a href=#1022 id=1022 data-nosnippet>1022</a>/// ```rust
+<a href=#1023 id=1023 data-nosnippet>1023</a>/// let tuple = ("hello", 5, 'c');
+<a href=#1024 id=1024 data-nosnippet>1024</a>///
+<a href=#1025 id=1025 data-nosnippet>1025</a>/// assert_eq!(tuple.0, "hello");
+<a href=#1026 id=1026 data-nosnippet>1026</a>/// assert_eq!(tuple.1, 5);
+<a href=#1027 id=1027 data-nosnippet>1027</a>/// assert_eq!(tuple.2, 'c');
+<a href=#1028 id=1028 data-nosnippet>1028</a>/// ```
+<a href=#1029 id=1029 data-nosnippet>1029</a>///
+<a href=#1030 id=1030 data-nosnippet>1030</a>/// 元组的顺序性质也适用于它对各种
+<a href=#1031 id=1031 data-nosnippet>1031</a>/// trait 的实现。例如，在 [`PartialOrd`] 和 [`Ord`] 中，元素会被
+<a href=#1032 id=1032 data-nosnippet>1032</a>/// 按顺序比较，直到找到第一对不相等的元素。
+<a href=#1033 id=1033 data-nosnippet>1033</a>///
+<a href=#1034 id=1034 data-nosnippet>1034</a>/// 关于元组的更多内容，请看[书](../book/ch03-02-data-types.html#the-tuple-type)。
+<a href=#1035 id=1035 data-nosnippet>1035</a>///
+<a href=#1036 id=1036 data-nosnippet>1036</a></span><span class="comment">// Hardcoded anchor in src/librustdoc/html/format.rs
+<a href=#1037 id=1037 data-nosnippet>1037</a>// linked to as `#trait-implementations-1`
+<a href=#1038 id=1038 data-nosnippet>1038</a></span><span class="doccomment">/// # &lt;a id="trait-implementations-1"&gt;&lt;/a&gt;trait 实现
+<a href=#1039 id=1039 data-nosnippet>1039</a>///
+<a href=#1040 id=1040 data-nosnippet>1040</a>/// 在这篇文档中，简写 `(T₁, T₂, …, Tₙ)` 用来表示长度各异的
+<a href=#1041 id=1041 data-nosnippet>1041</a>/// 元组。使用这个简写时，对 `T` 表达的任何 trait 约束都独立地适用于
+<a href=#1042 id=1042 data-nosnippet>1042</a>/// 元组的每个元素。注意这只是一种方便的记法，用来避免重复的
+<a href=#1043 id=1043 data-nosnippet>1043</a>/// 文档，并不是合法的 Rust 语法。
+<a href=#1044 id=1044 data-nosnippet>1044</a>///
+<a href=#1045 id=1045 data-nosnippet>1045</a>/// 由于 Rust 类型系统的一个临时限制，下面的 trait 只在
+<a href=#1046 id=1046 data-nosnippet>1046</a>/// 元数为 12 或更少的元组上实现。将来这可能改变：
+<a href=#1047 id=1047 data-nosnippet>1047</a>///
+<a href=#1048 id=1048 data-nosnippet>1048</a>/// * [`PartialEq`]
+<a href=#1049 id=1049 data-nosnippet>1049</a>/// * [`Eq`]
+<a href=#1050 id=1050 data-nosnippet>1050</a>/// * [`PartialOrd`]
+<a href=#1051 id=1051 data-nosnippet>1051</a>/// * [`Ord`]
+<a href=#1052 id=1052 data-nosnippet>1052</a>/// * [`Debug`]
+<a href=#1053 id=1053 data-nosnippet>1053</a>/// * [`Default`]
+<a href=#1054 id=1054 data-nosnippet>1054</a>/// * [`Hash`]
+<a href=#1055 id=1055 data-nosnippet>1055</a>/// * [`From&lt;[T; N]&gt;`][from]
+<a href=#1056 id=1056 data-nosnippet>1056</a>///
+<a href=#1057 id=1057 data-nosnippet>1057</a>/// [from]: convert::From
+<a href=#1058 id=1058 data-nosnippet>1058</a>/// [`Debug`]: fmt::Debug
+<a href=#1059 id=1059 data-nosnippet>1059</a>/// [`Hash`]: hash::Hash
+<a href=#1060 id=1060 data-nosnippet>1060</a>///
+<a href=#1061 id=1061 data-nosnippet>1061</a>/// 下面的 trait 为任意长度的元组实现。这些 trait 的
+<a href=#1062 id=1062 data-nosnippet>1062</a>/// 实现是由编译器自动生成的，所以不受
+<a href=#1063 id=1063 data-nosnippet>1063</a>/// 缺失的语言特性限制。
+<a href=#1064 id=1064 data-nosnippet>1064</a>///
+<a href=#1065 id=1065 data-nosnippet>1065</a>/// * [`Clone`]
+<a href=#1066 id=1066 data-nosnippet>1066</a>/// * [`Copy`]
+<a href=#1067 id=1067 data-nosnippet>1067</a>/// * [`Send`]
+<a href=#1068 id=1068 data-nosnippet>1068</a>/// * [`Sync`]
+<a href=#1069 id=1069 data-nosnippet>1069</a>/// * [`Unpin`]
+<a href=#1070 id=1070 data-nosnippet>1070</a>/// * [`UnwindSafe`]
+<a href=#1071 id=1071 data-nosnippet>1071</a>/// * [`RefUnwindSafe`]
+<a href=#1072 id=1072 data-nosnippet>1072</a>///
+<a href=#1073 id=1073 data-nosnippet>1073</a>/// [`UnwindSafe`]: panic::UnwindSafe
+<a href=#1074 id=1074 data-nosnippet>1074</a>/// [`RefUnwindSafe`]: panic::RefUnwindSafe
+<a href=#1075 id=1075 data-nosnippet>1075</a>///
+<a href=#1076 id=1076 data-nosnippet>1076</a>/// # &lt;a id="examples"&gt;&lt;/a&gt;示例
+<a href=#1077 id=1077 data-nosnippet>1077</a>///
+<a href=#1078 id=1078 data-nosnippet>1078</a>/// 基本用法：
+<a href=#1079 id=1079 data-nosnippet>1079</a>///
+<a href=#1080 id=1080 data-nosnippet>1080</a>/// ```
+<a href=#1081 id=1081 data-nosnippet>1081</a>/// let tuple = ("hello", 5, 'c');
+<a href=#1082 id=1082 data-nosnippet>1082</a>///
+<a href=#1083 id=1083 data-nosnippet>1083</a>/// assert_eq!(tuple.0, "hello");
+<a href=#1084 id=1084 data-nosnippet>1084</a>/// ```
+<a href=#1085 id=1085 data-nosnippet>1085</a>///
+<a href=#1086 id=1086 data-nosnippet>1086</a>/// 当你想返回不止
+<a href=#1087 id=1087 data-nosnippet>1087</a>/// 一个值时，元组经常被用作返回类型：
+<a href=#1088 id=1088 data-nosnippet>1088</a>///
+<a href=#1089 id=1089 data-nosnippet>1089</a>/// ```
+<a href=#1090 id=1090 data-nosnippet>1090</a>/// fn calculate_point() -&gt; (i32, i32) {
+<a href=#1091 id=1091 data-nosnippet>1091</a>///     // Don't do a calculation, that's not the point of the example
+<a href=#1092 id=1092 data-nosnippet>1092</a>///     (4, 5)
+<a href=#1093 id=1093 data-nosnippet>1093</a>/// }
+<a href=#1094 id=1094 data-nosnippet>1094</a>///
+<a href=#1095 id=1095 data-nosnippet>1095</a>/// let point = calculate_point();
+<a href=#1096 id=1096 data-nosnippet>1096</a>///
+<a href=#1097 id=1097 data-nosnippet>1097</a>/// assert_eq!(point.0, 4);
+<a href=#1098 id=1098 data-nosnippet>1098</a>/// assert_eq!(point.1, 5);
+<a href=#1099 id=1099 data-nosnippet>1099</a>///
+<a href=#1100 id=1100 data-nosnippet>1100</a>/// // Combining this with patterns can be nicer.
+<a href=#1101 id=1101 data-nosnippet>1101</a>///
+<a href=#1102 id=1102 data-nosnippet>1102</a>/// let (x, y) = calculate_point();
+<a href=#1103 id=1103 data-nosnippet>1103</a>///
+<a href=#1104 id=1104 data-nosnippet>1104</a>/// assert_eq!(x, 4);
+<a href=#1105 id=1105 data-nosnippet>1105</a>/// assert_eq!(y, 5);
+<a href=#1106 id=1106 data-nosnippet>1106</a>/// ```
+<a href=#1107 id=1107 data-nosnippet>1107</a>///
+<a href=#1108 id=1108 data-nosnippet>1108</a>/// 同构元组可以从长度合适的数组创建：
+<a href=#1109 id=1109 data-nosnippet>1109</a>///
+<a href=#1110 id=1110 data-nosnippet>1110</a>/// ```
+<a href=#1111 id=1111 data-nosnippet>1111</a>/// let array: [u32; 3] = [1, 2, 3];
+<a href=#1112 id=1112 data-nosnippet>1112</a>/// let tuple: (u32, u32, u32) = array.into();
+<a href=#1113 id=1113 data-nosnippet>1113</a>/// ```
+<a href=#1114 id=1114 data-nosnippet>1114</a>///
+<a href=#1115 id=1115 data-nosnippet>1115</a></span><span class="attr">#[stable(feature = <span class="string">"rust1"</span>, since = <span class="string">"1.0.0"</span>)]
+<a href=#1116 id=1116 data-nosnippet>1116</a></span><span class="kw">const _</span>: () = ();
+<a href=#1117 id=1117 data-nosnippet>1117</a>
+<a href=#1118 id=1118 data-nosnippet>1118</a><span class="comment">// Required to make auto trait impls render.
+<a href=#1119 id=1119 data-nosnippet>1119</a>// See src/librustdoc/passes/collect_trait_impls.rs:collect_trait_impls
+<a href=#1120 id=1120 data-nosnippet>1120</a></span><span class="attr">#[doc(hidden)]
+<a href=#1121 id=1121 data-nosnippet>1121</a></span><span class="kw">impl</span>&lt;T&gt; (T,) {}
+<a href=#1122 id=1122 data-nosnippet>1122</a>
+<a href=#1123 id=1123 data-nosnippet>1123</a><span class="attr">#[rustc_doc_primitive = <span class="string">"f16"</span>]
+<a href=#1124 id=1124 data-nosnippet>1124</a>#[doc(alias = <span class="string">"half"</span>)]
+<a href=#1125 id=1125 data-nosnippet>1125</a></span><span class="doccomment">/// 16 位浮点类型（具体来说，是 IEEE 754-2008 中定义的“binary16”类型）。
+<a href=#1126 id=1126 data-nosnippet>1126</a>///
+<a href=#1127 id=1127 data-nosnippet>1127</a>/// 这个类型和 [`prim@f32`] 非常相似，但精度较低，因为它使用的位数只有它的
+<a href=#1128 id=1128 data-nosnippet>1128</a>/// 一半。更多信息请看[`f32` 的文档](prim@f32)或[维基百科上关于半精度
+<a href=#1129 id=1129 data-nosnippet>1129</a>/// 值的文章][wikipedia]了解更多信息。
+<a href=#1130 id=1130 data-nosnippet>1130</a>///
+<a href=#1131 id=1131 data-nosnippet>1131</a>/// 注意，如果不启用额外的目标平台特性，大多数常见的平台都不会在硬件上支持 `f16`，
+<a href=#1132 id=1132 data-nosnippet>1132</a>/// 一个显著的例外是 Apple Silicon（也叫 M1、M2 等）处理器。
+<a href=#1133 id=1133 data-nosnippet>1133</a>/// 在 x86/x86-64 上的硬件支持需要 avx512fp16 或 avx10.1 特性，而 RISC-V 需要
+<a href=#1134 id=1134 data-nosnippet>1134</a>/// Zfh，Arm/AArch64 需要 FEAT_FP16。通常，后备实现会使用 `f32`
+<a href=#1135 id=1135 data-nosnippet>1135</a>/// 硬件（如果存在），并在进行数学运算时在 `f16` 和 `f32` 之间转换。
+<a href=#1136 id=1136 data-nosnippet>1136</a>///
+<a href=#1137 id=1137 data-nosnippet>1137</a>/// *[另请参阅 `std::f16::consts` 模块](crate::f16::consts)。*
+<a href=#1138 id=1138 data-nosnippet>1138</a>///
+<a href=#1139 id=1139 data-nosnippet>1139</a>/// [wikipedia]: https://en.wikipedia.org/wiki/Half-precision_floating-point_format
+<a href=#1140 id=1140 data-nosnippet>1140</a></span><span class="attr">#[unstable(feature = <span class="string">"f16"</span>, issue = <span class="string">"116909"</span>)]
+<a href=#1141 id=1141 data-nosnippet>1141</a></span><span class="kw">const _</span>: () = ();
+<a href=#1142 id=1142 data-nosnippet>1142</a>
+<a href=#1143 id=1143 data-nosnippet>1143</a><span class="attr">#[rustc_doc_primitive = <span class="string">"f32"</span>]
+<a href=#1144 id=1144 data-nosnippet>1144</a>#[doc(alias = <span class="string">"single"</span>)]
+<a href=#1145 id=1145 data-nosnippet>1145</a></span><span class="doccomment">/// 32 位浮点类型（具体来说，是 IEEE 754-2008 中定义的“binary32”类型）。
+<a href=#1146 id=1146 data-nosnippet>1146</a>///
+<a href=#1147 id=1147 data-nosnippet>1147</a>/// 这个类型可以表示范围很广的十进制数，例如 `3.5`、`27`、
+<a href=#1148 id=1148 data-nosnippet>1148</a>/// `-113.75`、`0.0078125`、`34359738368`、`0`、`-1`。所以和整数类型
+<a href=#1149 id=1149 data-nosnippet>1149</a>/// （例如 `i32`）不同，浮点类型也可以表示非整数
+<a href=#1150 id=1150 data-nosnippet>1150</a>/// 的数。
+<a href=#1151 id=1151 data-nosnippet>1151</a>///
+<a href=#1152 id=1152 data-nosnippet>1152</a>/// 不过，能够表示这么广范围的数是以
+<a href=#1153 id=1153 data-nosnippet>1153</a>/// 精度为代价的：浮点数只能表示一部分实数，
+<a href=#1154 id=1154 data-nosnippet>1154</a>/// 用浮点数进行的计算会舍入到附近的一个可表示数。例如，
+<a href=#1155 id=1155 data-nosnippet>1155</a>/// `5.0` 和 `1.0` 可以精确地表示为 `f32`，但 `1.0 / 5.0` 的结果是
+<a href=#1156 id=1156 data-nosnippet>1156</a>/// `0.20000000298023223876953125`，因为 `0.2` 不能精确地表示
+<a href=#1157 id=1157 data-nosnippet>1157</a>/// 为 `f32`。不过注意，用 `println` 及其同类函数打印浮点数
+<a href=#1158 id=1158 data-nosnippet>1158</a>/// 通常会丢弃无意义的数字：`println!("{}", 1.0f32 / 5.0f32)` 会
+<a href=#1159 id=1159 data-nosnippet>1159</a>/// 打印 `0.2`。
+<a href=#1160 id=1160 data-nosnippet>1160</a>///
+<a href=#1161 id=1161 data-nosnippet>1161</a>/// 此外，`f32` 可以表示一些特殊的值：
+<a href=#1162 id=1162 data-nosnippet>1162</a>///
+<a href=#1163 id=1163 data-nosnippet>1163</a>/// - −0.0：IEEE 754 浮点数有一个指示符号的位，所以 −0.0 是一个
+<a href=#1164 id=1164 data-nosnippet>1164</a>///   可能的值。在比较时 −0.0 = +0.0，但浮点运算可以
+<a href=#1165 id=1165 data-nosnippet>1165</a>///   把符号位带过算术运算。这意味着 −0.0 × +0.0 得到 −0.0，并且
+<a href=#1166 id=1166 data-nosnippet>1166</a>///   一个负数舍入到比浮点数能表示的值更小的值时也会得到 −0.0。
+<a href=#1167 id=1167 data-nosnippet>1167</a>/// - [∞](#associatedconstant.INFINITY) 和
+<a href=#1168 id=1168 data-nosnippet>1168</a>///   [−∞](#associatedconstant.NEG_INFINITY)：这些值来自像
+<a href=#1169 id=1169 data-nosnippet>1169</a>///   `1.0 / 0.0` 这样的计算。
+<a href=#1170 id=1170 data-nosnippet>1170</a>/// - [NaN（not a number，非数字）](#associatedconstant.NAN)：这个值来自
+<a href=#1171 id=1171 data-nosnippet>1171</a>///   像 `(-1.0).sqrt()` 这样的计算。NaN 有一些可能出乎意料的
+<a href=#1172 id=1172 data-nosnippet>1172</a>///   行为：
+<a href=#1173 id=1173 data-nosnippet>1173</a>///   - 它不等于任何浮点数，包括它自己！这就是 `f32`
+<a href=#1174 id=1174 data-nosnippet>1174</a>///     不实现 `Eq` trait 的原因。
+<a href=#1175 id=1175 data-nosnippet>1175</a>///   - 它也不小于也不大于任何浮点数，这使得
+<a href=#1176 id=1176 data-nosnippet>1176</a>///     无法用默认的比较操作进行排序，这就是
+<a href=#1177 id=1177 data-nosnippet>1177</a>///     `f32` 不实现 `Ord` trait 的原因。
+<a href=#1178 id=1178 data-nosnippet>1178</a>///   - 它还被认为具有*传染性*，因为几乎所有有一个
+<a href=#1179 id=1179 data-nosnippet>1179</a>///     操作数是 NaN 的计算也会得到 NaN。本
+<a href=#1180 id=1180 data-nosnippet>1180</a>///     页的说明只有在偏离了这个默认
+<a href=#1181 id=1181 data-nosnippet>1181</a>///     行为时才会明确记录对 NaN 操作数的行为。
+<a href=#1182 id=1182 data-nosnippet>1182</a>///   - 最后，有多种位模式被认为是 NaN。
+<a href=#1183 id=1183 data-nosnippet>1183</a>///     Rust 目前不保证 NaN 的位模式在算术运算中
+<a href=#1184 id=1184 data-nosnippet>1184</a>///     被保留，也不保证它们是
+<a href=#1185 id=1185 data-nosnippet>1185</a>///     可移植的，甚至不保证是完全确定的！这意味着在检查位模式时可能有一些
+<a href=#1186 id=1186 data-nosnippet>1186</a>///     出人意料的结果，
+<a href=#1187 id=1187 data-nosnippet>1187</a>///     因为相同的计算可能产生位模式不同的 NaN。
+<a href=#1188 id=1188 data-nosnippet>1188</a>///     这也影响 NaN 的符号：对 NaN 检查 `is_sign_positive` 或 `is_sign_negative`
+<a href=#1189 id=1189 data-nosnippet>1189</a>///     是遇到这些出人意料结果的最常见方式。
+<a href=#1190 id=1190 data-nosnippet>1190</a>///     （检查 `x &gt;= 0.0` 或 `x &lt;= 0.0` 可以避免这些意外，但也要注意负零/正零
+<a href=#1191 id=1191 data-nosnippet>1191</a>///     是如何被处理的。）
+<a href=#1192 id=1192 data-nosnippet>1192</a>///     关于 NaN 的位模式到底保证了什么，请看下面的一节。
+<a href=#1193 id=1193 data-nosnippet>1193</a>///
+<a href=#1194 id=1194 data-nosnippet>1194</a>/// 当对这个类型执行基本运算（加法、减法、乘法、
+<a href=#1195 id=1195 data-nosnippet>1195</a>/// 除法或平方根）时，结果会按照
+<a href=#1196 id=1196 data-nosnippet>1196</a>/// IEEE 754-2008 中定义的 roundTiesToEven（就近舍入，平局取偶）方向舍入。这意味着：
+<a href=#1197 id=1197 data-nosnippet>1197</a>///
+<a href=#1198 id=1198 data-nosnippet>1198</a>/// - 如果存在唯一一个最接近真实值的可表示值，
+<a href=#1199 id=1199 data-nosnippet>1199</a>///   结果就是它。这包括[次正规][subnormal]数；
+<a href=#1200 id=1200 data-nosnippet>1200</a>///   它们不会被冲刷成零（flushed to zero）。
+<a href=#1201 id=1201 data-nosnippet>1201</a>/// - 如果真实值正好在两个可表示值的正中间，
+<a href=#1202 id=1202 data-nosnippet>1202</a>///   结果是二进制最低位为偶数的那个。
+<a href=#1203 id=1203 data-nosnippet>1203</a>/// - 如果真实值的大小 ≥ `f32::MAX` + 2&lt;sup&gt;(`f32::MAX_EXP` −
+<a href=#1204 id=1204 data-nosnippet>1204</a>///   `f32::MANTISSA_DIGITS` − 1)&lt;/sup&gt;，结果是 ∞ 或 −∞（保留
+<a href=#1205 id=1205 data-nosnippet>1205</a>///   真实值的符号）。
+<a href=#1206 id=1206 data-nosnippet>1206</a>/// - 如果和的结果正好等于零，结果是 +0.0，除非
+<a href=#1207 id=1207 data-nosnippet>1207</a>///   两个参数都是负数，那么结果是 -0.0。减法 `a - b`
+<a href=#1208 id=1208 data-nosnippet>1208</a>///   被看作和 `a + (-b)`。
+<a href=#1209 id=1209 data-nosnippet>1209</a>///
+<a href=#1210 id=1210 data-nosnippet>1210</a>/// 注意，Rust 不支持 IEEE 状态标志（例如 inexact、underflow、overflow）。
+<a href=#1211 id=1211 data-nosnippet>1211</a>/// 没有办法从 Rust 代码中读取这些标志，而使用内联汇编
+<a href=#1212 id=1212 data-nosnippet>1212</a>/// 或外来语言代码直接从硬件读取它们会产生未指定的结果。
+<a href=#1213 id=1213 data-nosnippet>1213</a>///
+<a href=#1214 id=1214 data-nosnippet>1214</a>/// 关于浮点数的更多信息，请看 [Wikipedia][wikipedia]。
+<a href=#1215 id=1215 data-nosnippet>1215</a>///
+<a href=#1216 id=1216 data-nosnippet>1216</a>/// [subnormal]: https://en.wikipedia.org/wiki/Subnormal_number
+<a href=#1217 id=1217 data-nosnippet>1217</a>///
+<a href=#1218 id=1218 data-nosnippet>1218</a>/// *[另请参阅 `std::f32::consts` 模块](crate::f32::consts)。*
+<a href=#1219 id=1219 data-nosnippet>1219</a>///
+<a href=#1220 id=1220 data-nosnippet>1220</a>/// [wikipedia]: https://en.wikipedia.org/wiki/Single-precision_floating-point_format
+<a href=#1221 id=1221 data-nosnippet>1221</a>///
+<a href=#1222 id=1222 data-nosnippet>1222</a>/// # &lt;a id="nan-bit-patterns"&gt;&lt;/a&gt;NaN 位模式
+<a href=#1223 id=1223 data-nosnippet>1223</a>///
+<a href=#1224 id=1224 data-nosnippet>1224</a>/// 本节定义浮点运算可能返回的 NaN 位模式。
+<a href=#1225 id=1225 data-nosnippet>1225</a>///
+<a href=#1226 id=1226 data-nosnippet>1226</a>/// 一个浮点 NaN 值的位模式由以下部分定义：
+<a href=#1227 id=1227 data-nosnippet>1227</a>/// - 一个符号位。
+<a href=#1228 id=1228 data-nosnippet>1228</a>/// - 一个 quiet/signaling（安静/信号）位。Rust 假定 quiet/signaling 位为 `1` 表示
+<a href=#1229 id=1229 data-nosnippet>1229</a>///   静默 NaN（quiet NaN，QNaN），值为 `0` 表示信号 NaN（signaling NaN，SNaN）。
+<a href=#1230 id=1230 data-nosnippet>1230</a>///   在下文中我们就把它叫作“quiet 位”。
+<a href=#1231 id=1231 data-nosnippet>1231</a>/// - 一个载荷（payload），它构成了有效数字（significand，也就是尾数 mantissa）中除
+<a href=#1232 id=1232 data-nosnippet>1232</a>///   quiet 位以外的其余部分。
+<a href=#1233 id=1233 data-nosnippet>1233</a>///
+<a href=#1234 id=1234 data-nosnippet>1234</a>/// NaN 值的规则在*算术*运算和*非算术*（或“按位”）
+<a href=#1235 id=1235 data-nosnippet>1235</a>/// 运算之间是不同的。非算术运算有一元 `-`、`abs`、`copysign`、`signum`、
+<a href=#1236 id=1236 data-nosnippet>1236</a>/// `{to,from}_bits`、`{to,from}_{be,le,ne}_bytes` 和 `is_sign_{positive,negative}`。这些
+<a href=#1237 id=1237 data-nosnippet>1237</a>/// 运算保证精确保留输入的位模式，只是可能会
+<a href=#1238 id=1238 data-nosnippet>1238</a>/// 改变符号位。
+<a href=#1239 id=1239 data-nosnippet>1239</a>///
+<a href=#1240 id=1240 data-nosnippet>1240</a>/// 当算术运算返回 NaN 值时，适用以下规则：
+<a href=#1241 id=1241 data-nosnippet>1241</a>/// - 结果的符号是不确定的（non-deterministic）。
+<a href=#1242 id=1242 data-nosnippet>1242</a>/// - quiet 位和载荷从下面的选项集合中
+<a href=#1243 id=1243 data-nosnippet>1243</a>///   不确定地选取：
+<a href=#1244 id=1244 data-nosnippet>1244</a>///
+<a href=#1245 id=1245 data-nosnippet>1245</a>///   - **首选 NaN**：quiet 位被置为 1，载荷全为零。
+<a href=#1246 id=1246 data-nosnippet>1246</a>///   - **安静化 NaN 传播**：quiet 位被置为 1，载荷从任何
+<a href=#1247 id=1247 data-nosnippet>1247</a>///     是 NaN 的输入操作数复制而来。如果输入和输出的载荷大小不同（也就是对于
+<a href=#1248 id=1248 data-nosnippet>1248</a>///     `as` 转换），那么
+<a href=#1249 id=1249 data-nosnippet>1249</a>///     - 如果输出比输入小，载荷的低位会被丢弃。
+<a href=#1250 id=1250 data-nosnippet>1250</a>///     - 如果输出比输入大，载荷的低位
+<a href=#1251 id=1251 data-nosnippet>1251</a>///       会用 0 填充。
+<a href=#1252 id=1252 data-nosnippet>1252</a>///   - **不变 NaN 传播**：quiet 位和载荷从任何
+<a href=#1253 id=1253 data-nosnippet>1253</a>///     是 NaN 的输入操作数复制而来。如果输入和输出的大小不同（也就是对于 `as` 转换），
+<a href=#1254 id=1254 data-nosnippet>1254</a>///     适用和“安静化 NaN 传播”相同的规则，但有一点需要注意：如果输出比
+<a href=#1255 id=1255 data-nosnippet>1255</a>///     输入小，丢弃低位可能导致载荷为 0；载荷为 0 对于
+<a href=#1256 id=1256 data-nosnippet>1256</a>///     信号 NaN 来说是不可能的（全 0 的有效数字编码的是无穷大），所以对某些输入
+<a href=#1257 id=1257 data-nosnippet>1257</a>///     不可能发生不变 NaN 传播。
+<a href=#1258 id=1258 data-nosnippet>1258</a>///   - **目标平台特有的 NaN**：quiet 位被置为 1，载荷从一个目标平台特有的
+<a href=#1259 id=1259 data-nosnippet>1259</a>///     “额外”可能 NaN 载荷集合中选取。这个集合可能取决于输入操作数的值。
+<a href=#1260 id=1260 data-nosnippet>1260</a>///     关于这个集合在各种目标平台上包含的具体 NaN，请看下面的表。
+<a href=#1261 id=1261 data-nosnippet>1261</a>///
+<a href=#1262 id=1262 data-nosnippet>1262</a>/// 特别是，如果所有输入 NaN 都是安静的（或者没有输入 NaN），那么输出 NaN
+<a href=#1263 id=1263 data-nosnippet>1263</a>/// 肯定是安静的。信号 NaN 输出只可能在它作为输入
+<a href=#1264 id=1264 data-nosnippet>1264</a>/// 值提供时出现。同样，如果所有输入 NaN 都是首选的（或者没有输入 NaN）并且目标平台
+<a href=#1265 id=1265 data-nosnippet>1265</a>/// 没有任何“额外”NaN 载荷，那么输出 NaN 保证是首选的。
+<a href=#1266 id=1266 data-nosnippet>1266</a>///
+<a href=#1267 id=1267 data-nosnippet>1267</a>/// 这个不确定的选择发生在运算执行的时候；也就是说，产生
+<a href=#1268 id=1268 data-nosnippet>1268</a>/// NaN 的浮点运算的结果是一个稳定的位模式（多次查看这些位
+<a href=#1269 id=1269 data-nosnippet>1269</a>/// 会得到一致的结果），但用相同的输入运行同一个运算两次
+<a href=#1270 id=1270 data-nosnippet>1270</a>/// 可能产生不同的结果。
+<a href=#1271 id=1271 data-nosnippet>1271</a>///
+<a href=#1272 id=1272 data-nosnippet>1272</a>/// 这些保证和 IEEE 754 的保证相比既不强也不弱：IEEE 754 保证
+<a href=#1273 id=1273 data-nosnippet>1273</a>/// 运算永远不会返回信号 NaN，而像
+<a href=#1274 id=1274 data-nosnippet>1274</a>/// `SNAN * 1.0` 这样的运算在 Rust 中可能返回信号 NaN。反过来，IEEE 754 完全没有
+<a href=#1275 id=1275 data-nosnippet>1275</a>/// 说明会返回哪个静默 NaN，而 Rust 把可能结果的集合限制为
+<a href=#1276 id=1276 data-nosnippet>1276</a>/// 上面列出的那些。
+<a href=#1277 id=1277 data-nosnippet>1277</a>///
+<a href=#1278 id=1278 data-nosnippet>1278</a>/// 除非另有说明，同样的规则也适用于其他库函数
+<a href=#1279 id=1279 data-nosnippet>1279</a>/// （例如 `min`、`minimum`、`max`、`maximum`）返回的 NaN；它们语义的其他方面以及它们对应哪个 IEEE 754
+<a href=#1280 id=1280 data-nosnippet>1280</a>/// 运算，都在各个函数的文档中说明。
+<a href=#1281 id=1281 data-nosnippet>1281</a>///
+<a href=#1282 id=1282 data-nosnippet>1282</a>/// 当在 `const` 上下文中执行算术浮点运算时，同样的规则
+<a href=#1283 id=1283 data-nosnippet>1283</a>/// 适用：对于会返回上面描述的哪种 NaN 位模式，没有任何
+<a href=#1284 id=1284 data-nosnippet>1284</a>/// 保证。结果不必和在运行时执行相同代码时
+<a href=#1285 id=1285 data-nosnippet>1285</a>/// 发生的情况一致，并且结果可能随编译器版本和标志等因素而变化。
+<a href=#1286 id=1286 data-nosnippet>1286</a>///
+<a href=#1287 id=1287 data-nosnippet>1287</a>/// ### &lt;a id="target-specific-extra-nan-values"&gt;&lt;/a&gt;目标平台特有的“额外”NaN 值
+<a href=#1288 id=1288 data-nosnippet>1288</a></span><span class="comment">// FIXME: Is there a better place to put this?
+<a href=#1289 id=1289 data-nosnippet>1289</a></span><span class="doccomment">///
+<a href=#1290 id=1290 data-nosnippet>1290</a>/// | `target_arch` | 这个平台上可能的额外载荷 |
+<a href=#1291 id=1291 data-nosnippet>1291</a>/// |---------------|------------------------------------------|
+<a href=#1292 id=1292 data-nosnippet>1292</a></span><span class="comment">// Sorted alphabetically
+<a href=#1293 id=1293 data-nosnippet>1293</a></span><span class="doccomment">/// | `aarch64`, `arm`, `arm64ec`, `loongarch64`, `powerpc`（除了当 `target_abi = "spe"` 时）, `powerpc64`, `riscv32`, `riscv64`, `s390x`, `x86`, `x86_64` | 无 |
+<a href=#1294 id=1294 data-nosnippet>1294</a>/// | `nvptx64` | 所有载荷 |
+<a href=#1295 id=1295 data-nosnippet>1295</a>/// | `sparc`, `sparc64` | 全 1 载荷 |
+<a href=#1296 id=1296 data-nosnippet>1296</a>/// | `wasm32`, `wasm64` | 如果所有输入 NaN 都是全零载荷的静默 NaN：无。&lt;br&gt; 否则：所有载荷。 |
+<a href=#1297 id=1297 data-nosnippet>1297</a>///
+<a href=#1298 id=1298 data-nosnippet>1298</a>/// 对于不在此表中的目标平台，所有载荷都是可能的。
+<a href=#1299 id=1299 data-nosnippet>1299</a>///
+<a href=#1300 id=1300 data-nosnippet>1300</a>/// # &lt;a id="algebraic-operators"&gt;&lt;/a&gt;代数运算符
+<a href=#1301 id=1301 data-nosnippet>1301</a>///
+<a href=#1302 id=1302 data-nosnippet>1302</a>/// `a.algebraic_*(b)` 形式的代数运算符允许编译器
+<a href=#1303 id=1303 data-nosnippet>1303</a>/// 使用实数的所有通常的代数性质来优化浮点运算——
+<a href=#1304 id=1304 data-nosnippet>1304</a>/// 尽管这些性质*不*适用于浮点数。
+<a href=#1305 id=1305 data-nosnippet>1305</a>/// 这可以带来很大的性能提升，因为它可能解锁向量化。
+<a href=#1306 id=1306 data-nosnippet>1306</a>///
+<a href=#1307 id=1307 data-nosnippet>1307</a>/// 确切的优化集合未指定，但通常允许合并运算、
+<a href=#1308 id=1308 data-nosnippet>1308</a>/// 根据数学性质重新排列一系列运算、在除法和
+<a href=#1309 id=1309 data-nosnippet>1309</a>/// 倒数乘法之间转换，以及忽略零的符号。这意味着
+<a href=#1310 id=1310 data-nosnippet>1310</a>/// 基本运算的结果可能有未定义的精度，而“非数学”值
+<a href=#1311 id=1311 data-nosnippet>1311</a>/// （例如 NaN、+/-Inf 或 -0.0）可能以意外的方式表现，但这些运算
+<a href=#1312 id=1312 data-nosnippet>1312</a>/// 永远不会导致未定义行为。
+<a href=#1313 id=1313 data-nosnippet>1313</a>///
+<a href=#1314 id=1314 data-nosnippet>1314</a>/// 代数运算是不确定的。这意味着即使在一次程序运行中，用相同输入
+<a href=#1315 id=1315 data-nosnippet>1315</a>/// 调用两次这样的运算也可能产生不同的结果。对于
+<a href=#1316 id=1316 data-nosnippet>1316</a>/// 单个运算的结果没有任何保证，只保证它们产生*某个*
+<a href=#1317 id=1317 data-nosnippet>1317</a>/// 有效的浮点值。**不安全代码绝不能为了健全性而依赖返回值的任何
+<a href=#1318 id=1318 data-nosnippet>1318</a>/// 性质。**不过，实现通常会尽最大努力在
+<a href=#1319 id=1319 data-nosnippet>1319</a>/// 性能和结果精度之间选择一个合理的折中。
+<a href=#1320 id=1320 data-nosnippet>1320</a>///
+<a href=#1321 id=1321 data-nosnippet>1321</a>/// 例如：
+<a href=#1322 id=1322 data-nosnippet>1322</a>///
+<a href=#1323 id=1323 data-nosnippet>1323</a>/// ```
+<a href=#1324 id=1324 data-nosnippet>1324</a>/// # #![allow(unused_assignments)]
+<a href=#1325 id=1325 data-nosnippet>1325</a>/// # let mut x: f32 = 0.0;
+<a href=#1326 id=1326 data-nosnippet>1326</a>/// # let a: f32 = 1.0;
+<a href=#1327 id=1327 data-nosnippet>1327</a>/// # let b: f32 = 2.0;
+<a href=#1328 id=1328 data-nosnippet>1328</a>/// # let c: f32 = 3.0;
+<a href=#1329 id=1329 data-nosnippet>1329</a>/// # let d: f32 = 4.0;
+<a href=#1330 id=1330 data-nosnippet>1330</a>/// x = a.algebraic_add(b).algebraic_add(c).algebraic_add(d);
+<a href=#1331 id=1331 data-nosnippet>1331</a>/// ```
+<a href=#1332 id=1332 data-nosnippet>1332</a>///
+<a href=#1333 id=1333 data-nosnippet>1333</a>/// 可能被改写为：
+<a href=#1334 id=1334 data-nosnippet>1334</a>///
+<a href=#1335 id=1335 data-nosnippet>1335</a>/// ```
+<a href=#1336 id=1336 data-nosnippet>1336</a>/// # #![allow(unused_assignments)]
+<a href=#1337 id=1337 data-nosnippet>1337</a>/// # let mut x: f32 = 0.0;
+<a href=#1338 id=1338 data-nosnippet>1338</a>/// # let a: f32 = 1.0;
+<a href=#1339 id=1339 data-nosnippet>1339</a>/// # let b: f32 = 2.0;
+<a href=#1340 id=1340 data-nosnippet>1340</a>/// # let c: f32 = 3.0;
+<a href=#1341 id=1341 data-nosnippet>1341</a>/// # let d: f32 = 4.0;
+<a href=#1342 id=1342 data-nosnippet>1342</a>/// x = ((a + b) + c) + d; // As written
+<a href=#1343 id=1343 data-nosnippet>1343</a>/// x = (a + c) + (b + d); // Reordered to shorten critical path and enable vectorization
+<a href=#1344 id=1344 data-nosnippet>1344</a>/// ```
+<a href=#1345 id=1345 data-nosnippet>1345</a>///
+<a href=#1346 id=1346 data-nosnippet>1346</a>/// 下面的例子演示了这种不确定性：
+<a href=#1347 id=1347 data-nosnippet>1347</a>///
+<a href=#1348 id=1348 data-nosnippet>1348</a>/// ```
+<a href=#1349 id=1349 data-nosnippet>1349</a>/// # #![allow(unused_assignments)]
+<a href=#1350 id=1350 data-nosnippet>1350</a>/// # let a: f32 = 1.0;
+<a href=#1351 id=1351 data-nosnippet>1351</a>/// # let b: f32 = 2.0;
+<a href=#1352 id=1352 data-nosnippet>1352</a>/// let x1 = a.algebraic_add(b);
+<a href=#1353 id=1353 data-nosnippet>1353</a>/// let x2 = a.algebraic_add(b);
+<a href=#1354 id=1354 data-nosnippet>1354</a>/// assert_eq!(x1.to_bits(), x1.to_bits()); // this is guaranteed
+<a href=#1355 id=1355 data-nosnippet>1355</a>/// # if false {
+<a href=#1356 id=1356 data-nosnippet>1356</a>/// assert_eq!(x1.to_bits(), x2.to_bits()); // but this may fail
+<a href=#1357 id=1357 data-nosnippet>1357</a>/// assert!(!x2.is_nan()); // this may also fail, even if there was no NaN input
+<a href=#1358 id=1358 data-nosnippet>1358</a>/// # }
+<a href=#1359 id=1359 data-nosnippet>1359</a>/// ```
+<a href=#1360 id=1360 data-nosnippet>1360</a></span><span class="attr">#[stable(feature = <span class="string">"rust1"</span>, since = <span class="string">"1.0.0"</span>)]
+<a href=#1361 id=1361 data-nosnippet>1361</a></span><span class="kw">const _</span>: () = ();
+<a href=#1362 id=1362 data-nosnippet>1362</a>
+<a href=#1363 id=1363 data-nosnippet>1363</a><span class="attr">#[rustc_doc_primitive = <span class="string">"f64"</span>]
+<a href=#1364 id=1364 data-nosnippet>1364</a>#[doc(alias = <span class="string">"double"</span>)]
+<a href=#1365 id=1365 data-nosnippet>1365</a></span><span class="doccomment">/// 64 位浮点类型（具体来说，是 IEEE 754-2008 中定义的“binary64”类型）。
+<a href=#1366 id=1366 data-nosnippet>1366</a>///
+<a href=#1367 id=1367 data-nosnippet>1367</a>/// 这个类型和 [`prim@f32`] 非常相似，但精度更高，因为它使用的位数是它的两倍。
+<a href=#1368 id=1368 data-nosnippet>1368</a>/// 更多信息请看[`f32` 的文档](prim@f32)或[维基百科上关于双精度
+<a href=#1369 id=1369 data-nosnippet>1369</a>/// 值的文章][wikipedia]。
+<a href=#1370 id=1370 data-nosnippet>1370</a>///
+<a href=#1371 id=1371 data-nosnippet>1371</a>/// *[另请参阅 `std::f64::consts` 模块](crate::f64::consts)。*
+<a href=#1372 id=1372 data-nosnippet>1372</a>///
+<a href=#1373 id=1373 data-nosnippet>1373</a>/// [wikipedia]: https://en.wikipedia.org/wiki/Double-precision_floating-point_format
+<a href=#1374 id=1374 data-nosnippet>1374</a></span><span class="attr">#[stable(feature = <span class="string">"rust1"</span>, since = <span class="string">"1.0.0"</span>)]
+<a href=#1375 id=1375 data-nosnippet>1375</a></span><span class="kw">const _</span>: () = ();
+<a href=#1376 id=1376 data-nosnippet>1376</a>
+<a href=#1377 id=1377 data-nosnippet>1377</a><span class="attr">#[rustc_doc_primitive = <span class="string">"f128"</span>]
+<a href=#1378 id=1378 data-nosnippet>1378</a>#[doc(alias = <span class="string">"quad"</span>)]
+<a href=#1379 id=1379 data-nosnippet>1379</a></span><span class="doccomment">/// 128 位浮点类型（具体来说，是 IEEE 754-2008 中定义的“binary128”类型）。
+<a href=#1380 id=1380 data-nosnippet>1380</a>///
+<a href=#1381 id=1381 data-nosnippet>1381</a>/// 这个类型和 [`prim@f32`] 与 [`prim@f64`] 非常相似，但精度更高，因为它使用的
+<a href=#1382 id=1382 data-nosnippet>1382</a>/// 位数是 `f64` 的两倍。更多信息请看[`f32` 的文档](prim@f32)或[维基百科上关于
+<a href=#1383 id=1383 data-nosnippet>1383</a>/// 四精度值的文章][wikipedia]。
+<a href=#1384 id=1384 data-nosnippet>1384</a>///
+<a href=#1385 id=1385 data-nosnippet>1385</a>/// 注意，如果不启用目标平台特有的特性，没有任何平台有 `f128` 的硬件支持，
+<a href=#1386 id=1386 data-nosnippet>1386</a>/// 因为对于所有指令集架构，`f128` 都被认为是可选特性。只有 Power ISA
+<a href=#1387 id=1387 data-nosnippet>1387</a>/// （“PowerPC”）和 RISC-V（通过 Q 扩展）指定了它，并且只有某些微架构
+<a href=#1388 id=1388 data-nosnippet>1388</a>/// 真正实现了它。对于 x86-64 和 AArch64，ISA 支持甚至没有被指定，所以它永远
+<a href=#1389 id=1389 data-nosnippet>1389</a>/// 是一个显著慢于 `f64` 的软件实现。
+<a href=#1390 id=1390 data-nosnippet>1390</a>///
+<a href=#1391 id=1391 data-nosnippet>1391</a>/// _注意：`f128` 的支持是不完整的。许多平台将无法链接数学函数。特别地，在
+<a href=#1392 id=1392 data-nosnippet>1392</a>/// x86 上，这些函数确实能链接，但它们的结果总是不正确的。_
+<a href=#1393 id=1393 data-nosnippet>1393</a>///
+<a href=#1394 id=1394 data-nosnippet>1394</a>/// *[另请参阅 `std::f128::consts` 模块](crate::f128::consts)。*
+<a href=#1395 id=1395 data-nosnippet>1395</a>///
+<a href=#1396 id=1396 data-nosnippet>1396</a>/// [wikipedia]: https://en.wikipedia.org/wiki/Quadruple-precision_floating-point_format
+<a href=#1397 id=1397 data-nosnippet>1397</a></span><span class="attr">#[unstable(feature = <span class="string">"f128"</span>, issue = <span class="string">"116909"</span>)]
+<a href=#1398 id=1398 data-nosnippet>1398</a></span><span class="kw">const _</span>: () = ();
+<a href=#1399 id=1399 data-nosnippet>1399</a>
+<a href=#1400 id=1400 data-nosnippet>1400</a><span class="attr">#[rustc_doc_primitive = <span class="string">"i8"</span>]
+<a href=#1401 id=1401 data-nosnippet>1401</a></span><span class="comment">//
+<a href=#1402 id=1402 data-nosnippet>1402</a></span><span class="doccomment">/// 8 位有符号整数类型。
+<a href=#1403 id=1403 data-nosnippet>1403</a></span><span class="attr">#[stable(feature = <span class="string">"rust1"</span>, since = <span class="string">"1.0.0"</span>)]
+<a href=#1404 id=1404 data-nosnippet>1404</a></span><span class="kw">const _</span>: () = ();
+<a href=#1405 id=1405 data-nosnippet>1405</a>
+<a href=#1406 id=1406 data-nosnippet>1406</a><span class="attr">#[rustc_doc_primitive = <span class="string">"i16"</span>]
+<a href=#1407 id=1407 data-nosnippet>1407</a></span><span class="comment">//
+<a href=#1408 id=1408 data-nosnippet>1408</a></span><span class="doccomment">/// 16 位有符号整数类型。
+<a href=#1409 id=1409 data-nosnippet>1409</a></span><span class="attr">#[stable(feature = <span class="string">"rust1"</span>, since = <span class="string">"1.0.0"</span>)]
+<a href=#1410 id=1410 data-nosnippet>1410</a></span><span class="kw">const _</span>: () = ();
+<a href=#1411 id=1411 data-nosnippet>1411</a>
+<a href=#1412 id=1412 data-nosnippet>1412</a><span class="attr">#[rustc_doc_primitive = <span class="string">"i32"</span>]
+<a href=#1413 id=1413 data-nosnippet>1413</a></span><span class="comment">//
+<a href=#1414 id=1414 data-nosnippet>1414</a></span><span class="doccomment">/// 32 位有符号整数类型。
+<a href=#1415 id=1415 data-nosnippet>1415</a></span><span class="attr">#[stable(feature = <span class="string">"rust1"</span>, since = <span class="string">"1.0.0"</span>)]
+<a href=#1416 id=1416 data-nosnippet>1416</a></span><span class="kw">const _</span>: () = ();
+<a href=#1417 id=1417 data-nosnippet>1417</a>
+<a href=#1418 id=1418 data-nosnippet>1418</a><span class="attr">#[rustc_doc_primitive = <span class="string">"i64"</span>]
+<a href=#1419 id=1419 data-nosnippet>1419</a></span><span class="comment">//
+<a href=#1420 id=1420 data-nosnippet>1420</a></span><span class="doccomment">/// 64 位有符号整数类型。
+<a href=#1421 id=1421 data-nosnippet>1421</a></span><span class="attr">#[stable(feature = <span class="string">"rust1"</span>, since = <span class="string">"1.0.0"</span>)]
+<a href=#1422 id=1422 data-nosnippet>1422</a></span><span class="kw">const _</span>: () = ();
+<a href=#1423 id=1423 data-nosnippet>1423</a>
+<a href=#1424 id=1424 data-nosnippet>1424</a><span class="attr">#[rustc_doc_primitive = <span class="string">"i128"</span>]
+<a href=#1425 id=1425 data-nosnippet>1425</a></span><span class="comment">//
+<a href=#1426 id=1426 data-nosnippet>1426</a></span><span class="doccomment">/// 128 位有符号整数类型。
+<a href=#1427 id=1427 data-nosnippet>1427</a>///
+<a href=#1428 id=1428 data-nosnippet>1428</a>/// # &lt;a id="abi-compatibility"&gt;&lt;/a&gt;ABI 兼容性
+<a href=#1429 id=1429 data-nosnippet>1429</a>///
+<a href=#1430 id=1430 data-nosnippet>1430</a>/// Rust 的 `i128` 预期在类型可用的平台上和 C 的 `__int128` ABI 兼容，
+<a href=#1431 id=1431 data-nosnippet>1431</a>/// 这包括大多数 64 位架构。如果有任何未指定
+<a href=#1432 id=1432 data-nosnippet>1432</a>/// `__int128` 的平台被更新以引入它，那么相关目标平台上 Rust `i128` 的 ABI 将被改变
+<a href=#1433 id=1433 data-nosnippet>1433</a>/// 以匹配。
+<a href=#1434 id=1434 data-nosnippet>1434</a>///
+<a href=#1435 id=1435 data-nosnippet>1435</a>/// 重要的是要注意，在 C 中，`__int128` *不*等同于 `_BitInt(128)`，并且这两种
+<a href=#1436 id=1436 data-nosnippet>1436</a>/// 类型允许有不同的 ABI。特别地，在 x86 上，`__int128` 和 `_BitInt(128)`
+<a href=#1437 id=1437 data-nosnippet>1437</a>/// 不使用相同的对齐。`i128` 的意图是始终匹配 `__int128`，而不会
+<a href=#1438 id=1438 data-nosnippet>1438</a>/// 试图在没有 `__int128` 的平台上匹配 `_BitInt(128)`。
+<a href=#1439 id=1439 data-nosnippet>1439</a></span><span class="attr">#[stable(feature = <span class="string">"i128"</span>, since = <span class="string">"1.26.0"</span>)]
+<a href=#1440 id=1440 data-nosnippet>1440</a></span><span class="kw">const _</span>: () = ();
+<a href=#1441 id=1441 data-nosnippet>1441</a>
+<a href=#1442 id=1442 data-nosnippet>1442</a><span class="attr">#[rustc_doc_primitive = <span class="string">"u8"</span>]
+<a href=#1443 id=1443 data-nosnippet>1443</a></span><span class="comment">//
+<a href=#1444 id=1444 data-nosnippet>1444</a></span><span class="doccomment">/// 8 位无符号整数类型。
+<a href=#1445 id=1445 data-nosnippet>1445</a></span><span class="attr">#[stable(feature = <span class="string">"rust1"</span>, since = <span class="string">"1.0.0"</span>)]
+<a href=#1446 id=1446 data-nosnippet>1446</a></span><span class="kw">const _</span>: () = ();
+<a href=#1447 id=1447 data-nosnippet>1447</a>
+<a href=#1448 id=1448 data-nosnippet>1448</a><span class="attr">#[rustc_doc_primitive = <span class="string">"u16"</span>]
+<a href=#1449 id=1449 data-nosnippet>1449</a></span><span class="comment">//
+<a href=#1450 id=1450 data-nosnippet>1450</a></span><span class="doccomment">/// 16 位无符号整数类型。
+<a href=#1451 id=1451 data-nosnippet>1451</a></span><span class="attr">#[stable(feature = <span class="string">"rust1"</span>, since = <span class="string">"1.0.0"</span>)]
+<a href=#1452 id=1452 data-nosnippet>1452</a></span><span class="kw">const _</span>: () = ();
+<a href=#1453 id=1453 data-nosnippet>1453</a>
+<a href=#1454 id=1454 data-nosnippet>1454</a><span class="attr">#[rustc_doc_primitive = <span class="string">"u32"</span>]
+<a href=#1455 id=1455 data-nosnippet>1455</a></span><span class="comment">//
+<a href=#1456 id=1456 data-nosnippet>1456</a></span><span class="doccomment">/// 32 位无符号整数类型。
+<a href=#1457 id=1457 data-nosnippet>1457</a></span><span class="attr">#[stable(feature = <span class="string">"rust1"</span>, since = <span class="string">"1.0.0"</span>)]
+<a href=#1458 id=1458 data-nosnippet>1458</a></span><span class="kw">const _</span>: () = ();
+<a href=#1459 id=1459 data-nosnippet>1459</a>
+<a href=#1460 id=1460 data-nosnippet>1460</a><span class="attr">#[rustc_doc_primitive = <span class="string">"u64"</span>]
+<a href=#1461 id=1461 data-nosnippet>1461</a></span><span class="comment">//
+<a href=#1462 id=1462 data-nosnippet>1462</a></span><span class="doccomment">/// 64 位无符号整数类型。
+<a href=#1463 id=1463 data-nosnippet>1463</a></span><span class="attr">#[stable(feature = <span class="string">"rust1"</span>, since = <span class="string">"1.0.0"</span>)]
+<a href=#1464 id=1464 data-nosnippet>1464</a></span><span class="kw">const _</span>: () = ();
+<a href=#1465 id=1465 data-nosnippet>1465</a>
+<a href=#1466 id=1466 data-nosnippet>1466</a><span class="attr">#[rustc_doc_primitive = <span class="string">"u128"</span>]
+<a href=#1467 id=1467 data-nosnippet>1467</a></span><span class="comment">//
+<a href=#1468 id=1468 data-nosnippet>1468</a></span><span class="doccomment">/// 128 位无符号整数类型。
+<a href=#1469 id=1469 data-nosnippet>1469</a>///
+<a href=#1470 id=1470 data-nosnippet>1470</a>/// 关于 ABI 兼容性的信息，请看[`i128` 的文档](prim@i128)。
+<a href=#1471 id=1471 data-nosnippet>1471</a></span><span class="attr">#[stable(feature = <span class="string">"i128"</span>, since = <span class="string">"1.26.0"</span>)]
+<a href=#1472 id=1472 data-nosnippet>1472</a></span><span class="kw">const _</span>: () = ();
+<a href=#1473 id=1473 data-nosnippet>1473</a>
+<a href=#1474 id=1474 data-nosnippet>1474</a><span class="attr">#[rustc_doc_primitive = <span class="string">"isize"</span>]
+<a href=#1475 id=1475 data-nosnippet>1475</a></span><span class="comment">//
+<a href=#1476 id=1476 data-nosnippet>1476</a></span><span class="doccomment">/// 指针大小的有符号整数类型。
+<a href=#1477 id=1477 data-nosnippet>1477</a>///
+<a href=#1478 id=1478 data-nosnippet>1478</a>/// 这个原始类型的大小是引用内存中任意
+<a href=#1479 id=1479 data-nosnippet>1479</a>/// 位置所需的字节数。例如，在 32 位目标平台上，这是 4 字节，
+<a href=#1480 id=1480 data-nosnippet>1480</a>/// 在 64 位目标平台上，这是 8 字节。
+<a href=#1481 id=1481 data-nosnippet>1481</a></span><span class="attr">#[stable(feature = <span class="string">"rust1"</span>, since = <span class="string">"1.0.0"</span>)]
+<a href=#1482 id=1482 data-nosnippet>1482</a></span><span class="kw">const _</span>: () = ();
+<a href=#1483 id=1483 data-nosnippet>1483</a>
+<a href=#1484 id=1484 data-nosnippet>1484</a><span class="attr">#[rustc_doc_primitive = <span class="string">"usize"</span>]
+<a href=#1485 id=1485 data-nosnippet>1485</a></span><span class="comment">//
+<a href=#1486 id=1486 data-nosnippet>1486</a></span><span class="doccomment">/// 指针大小的无符号整数类型。
+<a href=#1487 id=1487 data-nosnippet>1487</a>///
+<a href=#1488 id=1488 data-nosnippet>1488</a>/// 这个原始类型的大小是引用内存中任意
+<a href=#1489 id=1489 data-nosnippet>1489</a>/// 位置所需的字节数。例如，在 32 位目标平台上，这是 4 字节，
+<a href=#1490 id=1490 data-nosnippet>1490</a>/// 在 64 位目标平台上，这是 8 字节。
+<a href=#1491 id=1491 data-nosnippet>1491</a></span><span class="attr">#[stable(feature = <span class="string">"rust1"</span>, since = <span class="string">"1.0.0"</span>)]
+<a href=#1492 id=1492 data-nosnippet>1492</a></span><span class="kw">const _</span>: () = ();
+<a href=#1493 id=1493 data-nosnippet>1493</a>
+<a href=#1494 id=1494 data-nosnippet>1494</a><span class="attr">#[rustc_doc_primitive = <span class="string">"reference"</span>]
+<a href=#1495 id=1495 data-nosnippet>1495</a>#[doc(alias = <span class="string">"&amp;"</span>)]
+<a href=#1496 id=1496 data-nosnippet>1496</a>#[doc(alias = <span class="string">"&amp;mut"</span>)]
+<a href=#1497 id=1497 data-nosnippet>1497</a></span><span class="comment">//
+<a href=#1498 id=1498 data-nosnippet>1498</a></span><span class="doccomment">/// 引用，`&amp;T` 和 `&amp;mut T`。
+<a href=#1499 id=1499 data-nosnippet>1499</a>///
+<a href=#1500 id=1500 data-nosnippet>1500</a>/// 引用表示对某个拥有的值的借用。你可以通过对一个值使用 `&amp;` 或 `&amp;mut`
+<a href=#1501 id=1501 data-nosnippet>1501</a>/// 运算符来得到一个引用，或者使用 [`ref`](../std/keyword.ref.html) 或
+<a href=#1502 id=1502 data-nosnippet>1502</a>/// &lt;code&gt;[ref](../std/keyword.ref.html) [mut](../std/keyword.mut.html)&lt;/code&gt; 模式。
+<a href=#1503 id=1503 data-nosnippet>1503</a>///
+<a href=#1504 id=1504 data-nosnippet>1504</a>/// 对于熟悉指针的人来说，引用只是一个被假定
+<a href=#1505 id=1505 data-nosnippet>1505</a>/// 对齐、非空、并且指向包含 `T` 的有效值的内存的指针——例如，
+<a href=#1506 id=1506 data-nosnippet>1506</a>/// &lt;code&gt;&amp;[bool]&lt;/code&gt; 只能指向包含整数值 `1`
+<a href=#1507 id=1507 data-nosnippet>1507</a>/// （[`true`](../std/keyword.true.html)）或 `0`（[`false`](../std/keyword.false.html)）的分配，但
+<a href=#1508 id=1508 data-nosnippet>1508</a>/// 创建一个 &lt;code&gt;&amp;[bool]&lt;/code&gt;，它指向一个包含
+<a href=#1509 id=1509 data-nosnippet>1509</a>/// 值 `3` 的分配，这会导致未定义行为。
+<a href=#1510 id=1510 data-nosnippet>1510</a>/// 事实上，&lt;code&gt;[Option]\&lt;&amp;T&gt;&lt;/code&gt; 和一个
+<a href=#1511 id=1511 data-nosnippet>1511</a>/// 可空但对齐的指针有相同的内存表示，并且可以这样跨 FFI 边界传递。
+<a href=#1512 id=1512 data-nosnippet>1512</a>///
+<a href=#1513 id=1513 data-nosnippet>1513</a>/// 在大多数情况下，引用可以像原来的值一样使用。字段访问、方法
+<a href=#1514 id=1514 data-nosnippet>1514</a>/// 调用和索引的工作方式相同（当然，可变性规则除外）。此外，
+<a href=#1515 id=1515 data-nosnippet>1515</a>/// 比较运算符会透明地交给被引用的值的实现，这使得引用
+<a href=#1516 id=1516 data-nosnippet>1516</a>/// 可以和拥有的值一样进行比较。
+<a href=#1517 id=1517 data-nosnippet>1517</a>///
+<a href=#1518 id=1518 data-nosnippet>1518</a>/// 引用带有一个生命周期，它表示这个借用的
+<a href=#1519 id=1519 data-nosnippet>1519</a>/// 有效范围。如果一个生命周期所代表的范围和另一个一样长或
+<a href=#1520 id=1520 data-nosnippet>1520</a>/// 更长，就说它“比另一个活得久”。`'static` 生命周期是最长的生命周期，它代表
+<a href=#1521 id=1521 data-nosnippet>1521</a>/// 程序的整个生命期。例如，字符串字面量具有 `'static` 生命周期，因为
+<a href=#1522 id=1522 data-nosnippet>1522</a>/// 文本数据被嵌入到了程序的二进制文件中，而不是在一个需要
+<a href=#1523 id=1523 data-nosnippet>1523</a>/// 动态管理的分配中。
+<a href=#1524 id=1524 data-nosnippet>1524</a>///
+<a href=#1525 id=1525 data-nosnippet>1525</a>/// `&amp;mut T` 引用可以自由地强制转换为被引用类型相同的 `&amp;T` 引用，
+<a href=#1526 id=1526 data-nosnippet>1526</a>/// 生命周期更长的引用可以自由地强制转换为生命周期更短的引用。
+<a href=#1527 id=1527 data-nosnippet>1527</a>///
+<a href=#1528 id=1528 data-nosnippet>1528</a>/// [`PartialEq`] 会比较被引用的值。可以比较引用的地址，
+<a href=#1529 id=1529 data-nosnippet>1529</a>/// 方法是使用引用到指针的强制转换以及通过 [`ptr::eq`] 进行的裸指针相等比较。
+<a href=#1530 id=1530 data-nosnippet>1530</a>///
+<a href=#1531 id=1531 data-nosnippet>1531</a>/// ```
+<a href=#1532 id=1532 data-nosnippet>1532</a>/// use std::ptr;
+<a href=#1533 id=1533 data-nosnippet>1533</a>///
+<a href=#1534 id=1534 data-nosnippet>1534</a>/// let five = 5;
+<a href=#1535 id=1535 data-nosnippet>1535</a>/// let other_five = 5;
+<a href=#1536 id=1536 data-nosnippet>1536</a>/// let five_ref = &amp;five;
+<a href=#1537 id=1537 data-nosnippet>1537</a>/// let same_five_ref = &amp;five;
+<a href=#1538 id=1538 data-nosnippet>1538</a>/// let other_five_ref = &amp;other_five;
+<a href=#1539 id=1539 data-nosnippet>1539</a>///
+<a href=#1540 id=1540 data-nosnippet>1540</a>/// assert!(five_ref == same_five_ref);
+<a href=#1541 id=1541 data-nosnippet>1541</a>/// assert!(five_ref == other_five_ref);
+<a href=#1542 id=1542 data-nosnippet>1542</a>///
+<a href=#1543 id=1543 data-nosnippet>1543</a>/// assert!(ptr::eq(five_ref, same_five_ref));
+<a href=#1544 id=1544 data-nosnippet>1544</a>/// assert!(!ptr::eq(five_ref, other_five_ref));
+<a href=#1545 id=1545 data-nosnippet>1545</a>/// ```
+<a href=#1546 id=1546 data-nosnippet>1546</a>///
+<a href=#1547 id=1547 data-nosnippet>1547</a>/// 关于如何使用引用的更多信息，请看[书中关于“引用与
+<a href=#1548 id=1548 data-nosnippet>1548</a>/// 借用”的一节][book-refs]。
+<a href=#1549 id=1549 data-nosnippet>1549</a>///
+<a href=#1550 id=1550 data-nosnippet>1550</a>/// [book-refs]: ../book/ch04-02-references-and-borrowing.html
+<a href=#1551 id=1551 data-nosnippet>1551</a>///
+<a href=#1552 id=1552 data-nosnippet>1552</a>/// # &lt;a id="trait-implementations-1"&gt;&lt;/a&gt;trait 实现
+<a href=#1553 id=1553 data-nosnippet>1553</a>///
+<a href=#1554 id=1554 data-nosnippet>1554</a>/// 下面的 trait 为所有 `&amp;T` 实现，不管它被引用的类型是什么：
+<a href=#1555 id=1555 data-nosnippet>1555</a>///
+<a href=#1556 id=1556 data-nosnippet>1556</a>/// * [`Copy`]
+<a href=#1557 id=1557 data-nosnippet>1557</a>/// * [`Clone`] \(注意，即使 `T` 的 `Clone` 实现存在，这也不会交给它！\)
+<a href=#1558 id=1558 data-nosnippet>1558</a>/// * [`Deref`]
+<a href=#1559 id=1559 data-nosnippet>1559</a>/// * [`Borrow`]
+<a href=#1560 id=1560 data-nosnippet>1560</a>/// * [`fmt::Pointer`]
+<a href=#1561 id=1561 data-nosnippet>1561</a>///
+<a href=#1562 id=1562 data-nosnippet>1562</a>/// [`Deref`]: ops::Deref
+<a href=#1563 id=1563 data-nosnippet>1563</a>/// [`Borrow`]: borrow::Borrow
+<a href=#1564 id=1564 data-nosnippet>1564</a>///
+<a href=#1565 id=1565 data-nosnippet>1565</a>/// `&amp;mut T` 引用拥有上面所有的 trait，除了 `Copy` 和 `Clone`（为了防止创建
+<a href=#1566 id=1566 data-nosnippet>1566</a>/// 多个同时存在的可变借用），再加上下面的，不管它被引用的
+<a href=#1567 id=1567 data-nosnippet>1567</a>/// 类型是什么：
+<a href=#1568 id=1568 data-nosnippet>1568</a>///
+<a href=#1569 id=1569 data-nosnippet>1569</a>/// * [`DerefMut`]
+<a href=#1570 id=1570 data-nosnippet>1570</a>/// * [`BorrowMut`]
+<a href=#1571 id=1571 data-nosnippet>1571</a>///
+<a href=#1572 id=1572 data-nosnippet>1572</a>/// [`DerefMut`]: ops::DerefMut
+<a href=#1573 id=1573 data-nosnippet>1573</a>/// [`BorrowMut`]: borrow::BorrowMut
+<a href=#1574 id=1574 data-nosnippet>1574</a>/// [bool]: prim@bool
+<a href=#1575 id=1575 data-nosnippet>1575</a>///
+<a href=#1576 id=1576 data-nosnippet>1576</a>/// 如果底层的 `T` 也实现了某个 trait，那么下面的 trait 就为 `&amp;T` 引用
+<a href=#1577 id=1577 data-nosnippet>1577</a>/// 实现该 trait：
+<a href=#1578 id=1578 data-nosnippet>1578</a>///
+<a href=#1579 id=1579 data-nosnippet>1579</a>/// * [`std::fmt`] 中的所有 trait，除了 [`fmt::Pointer`]（无论被引用的类型是什么它都会实现）和 [`fmt::Write`]
+<a href=#1580 id=1580 data-nosnippet>1580</a>/// * [`PartialOrd`]
+<a href=#1581 id=1581 data-nosnippet>1581</a>/// * [`Ord`]
+<a href=#1582 id=1582 data-nosnippet>1582</a>/// * [`PartialEq`]
+<a href=#1583 id=1583 data-nosnippet>1583</a>/// * [`Eq`]
+<a href=#1584 id=1584 data-nosnippet>1584</a>/// * [`AsRef`]
+<a href=#1585 id=1585 data-nosnippet>1585</a>/// * [`Fn`] \(另外，`&amp;T` 引用在 `T: Fn` 时还得到 [`FnMut`] 和 [`FnOnce`]\)
+<a href=#1586 id=1586 data-nosnippet>1586</a>/// * [`Hash`]
+<a href=#1587 id=1587 data-nosnippet>1587</a>/// * [`ToSocketAddrs`]
+<a href=#1588 id=1588 data-nosnippet>1588</a>/// * [`Sync`]
+<a href=#1589 id=1589 data-nosnippet>1589</a>///
+<a href=#1590 id=1590 data-nosnippet>1590</a>/// [`std::fmt`]: fmt
+<a href=#1591 id=1591 data-nosnippet>1591</a>/// [`Hash`]: hash::Hash
+<a href=#1592 id=1592 data-nosnippet>1592</a>/// [`ToSocketAddrs`]: ../std/net/trait.ToSocketAddrs.html
+<a href=#1593 id=1593 data-nosnippet>1593</a>///
+<a href=#1594 id=1594 data-nosnippet>1594</a>/// `&amp;mut T` 引用拥有上面所有的 trait，除了 `ToSocketAddrs`，再加上下面的，如果 `T`
+<a href=#1595 id=1595 data-nosnippet>1595</a>/// 实现该 trait：
+<a href=#1596 id=1596 data-nosnippet>1596</a>///
+<a href=#1597 id=1597 data-nosnippet>1597</a>/// * [`AsMut`]
+<a href=#1598 id=1598 data-nosnippet>1598</a>/// * [`FnMut`] \(另外，`&amp;mut T` 引用在 `T: FnMut` 时还得到 [`FnOnce`]\)
+<a href=#1599 id=1599 data-nosnippet>1599</a>/// * [`fmt::Write`]
+<a href=#1600 id=1600 data-nosnippet>1600</a>/// * [`Iterator`]
+<a href=#1601 id=1601 data-nosnippet>1601</a>/// * [`DoubleEndedIterator`]
+<a href=#1602 id=1602 data-nosnippet>1602</a>/// * [`ExactSizeIterator`]
+<a href=#1603 id=1603 data-nosnippet>1603</a>/// * [`FusedIterator`]
+<a href=#1604 id=1604 data-nosnippet>1604</a>/// * [`TrustedLen`]
+<a href=#1605 id=1605 data-nosnippet>1605</a>/// * [`Send`]
+<a href=#1606 id=1606 data-nosnippet>1606</a>/// * [`io::Write`]
+<a href=#1607 id=1607 data-nosnippet>1607</a>/// * [`Read`]
+<a href=#1608 id=1608 data-nosnippet>1608</a>/// * [`Seek`]
+<a href=#1609 id=1609 data-nosnippet>1609</a>/// * [`BufRead`]
+<a href=#1610 id=1610 data-nosnippet>1610</a>///
+<a href=#1611 id=1611 data-nosnippet>1611</a>/// [`FusedIterator`]: iter::FusedIterator
+<a href=#1612 id=1612 data-nosnippet>1612</a>/// [`TrustedLen`]: iter::TrustedLen
+<a href=#1613 id=1613 data-nosnippet>1613</a>/// [`Seek`]: ../std/io/trait.Seek.html
+<a href=#1614 id=1614 data-nosnippet>1614</a>/// [`BufRead`]: ../std/io/trait.BufRead.html
+<a href=#1615 id=1615 data-nosnippet>1615</a>/// [`Read`]: ../std/io/trait.Read.html
+<a href=#1616 id=1616 data-nosnippet>1616</a>/// [`io::Write`]: ../std/io/trait.Write.html
+<a href=#1617 id=1617 data-nosnippet>1617</a>///
+<a href=#1618 id=1618 data-nosnippet>1618</a>/// 此外，`&amp;T` 引用实现 [`Send`] 当且仅当 `T` 实现 [`Sync`]。
+<a href=#1619 id=1619 data-nosnippet>1619</a>///
+<a href=#1620 id=1620 data-nosnippet>1620</a>/// 注意，由于方法调用的解引用强制转换，直接调用一个 trait 方法，效果就像它
+<a href=#1621 id=1621 data-nosnippet>1621</a>/// 既能用于引用也能用于拥有的值一样！这里描述的实现
+<a href=#1622 id=1622 data-nosnippet>1622</a>/// 是为泛型上下文准备的，在那里最终类型 `T` 是一个类型参数，或者在
+<a href=#1623 id=1623 data-nosnippet>1623</a>/// 局部是未知的。
+<a href=#1624 id=1624 data-nosnippet>1624</a>///
+<a href=#1625 id=1625 data-nosnippet>1625</a>/// # &lt;a id="safety"&gt;&lt;/a&gt;安全要求
+<a href=#1626 id=1626 data-nosnippet>1626</a>///
+<a href=#1627 id=1627 data-nosnippet>1627</a>/// 对于所有类型 `T: ?Sized`，以及所有 `t: &amp;T` 或 `t: &amp;mut T`，当这样的值跨越 API
+<a href=#1628 id=1628 data-nosnippet>1628</a>/// 边界时，通常必须维持以下不变量：
+<a href=#1629 id=1629 data-nosnippet>1629</a>///
+<a href=#1630 id=1630 data-nosnippet>1630</a>/// * `t` 非空
+<a href=#1631 id=1631 data-nosnippet>1631</a>/// * `t` 对齐到 `align_of_val(t)`
+<a href=#1632 id=1632 data-nosnippet>1632</a>/// * 如果 `size_of_val(t) &gt; 0`，那么 `t` 对 `size_of_val(t)` 个字节是可解引用的
+<a href=#1633 id=1633 data-nosnippet>1633</a>///
+<a href=#1634 id=1634 data-nosnippet>1634</a>/// 如果 `t` 指向地址 `a`，那么对 N 个字节“可解引用”意思是内存范围
+<a href=#1635 id=1635 data-nosnippet>1635</a>/// `[a, a + N)` 全部包含在单次[分配][allocation]之内。
+<a href=#1636 id=1636 data-nosnippet>1636</a>///
+<a href=#1637 id=1637 data-nosnippet>1637</a>/// 例如，这意味着安全函数中的不安全代码可以假定这些不变量对于
+<a href=#1638 id=1638 data-nosnippet>1638</a>/// 调用者传入的参数是确保的，并且可以假定这些不变量对于
+<a href=#1639 id=1639 data-nosnippet>1639</a>/// 它调用的任何安全函数的返回值也是确保的。
+<a href=#1640 id=1640 data-nosnippet>1640</a>///
+<a href=#1641 id=1641 data-nosnippet>1641</a>/// 反过来，事情就更复杂了：当不安全代码向安全函数传递参数
+<a href=#1642 id=1642 data-nosnippet>1642</a>/// 或者从安全函数返回值时，它们通常必须*至少*
+<a href=#1643 id=1643 data-nosnippet>1643</a>/// 不违反这些不变量。完整的要求更强，因为引用通常
+<a href=#1644 id=1644 data-nosnippet>1644</a>/// 必须指向可以安全地当作类型 `T` 使用的数据。
+<a href=#1645 id=1645 data-nosnippet>1645</a>///
+<a href=#1646 id=1646 data-nosnippet>1646</a>/// 不安全代码是否可以在内部数据上暂时违反这些不变量，目前还没有决定。
+<a href=#1647 id=1647 data-nosnippet>1647</a>/// 因此，在内部数据上暂时违反这些不变量的不安全代码
+<a href=#1648 id=1648 data-nosnippet>1648</a>/// 可能是不健全的，或者在未来版本的 Rust 中变得不健全，取决于这个问题如何
+<a href=#1649 id=1649 data-nosnippet>1649</a>/// 被决定。
+<a href=#1650 id=1650 data-nosnippet>1650</a>///
+<a href=#1651 id=1651 data-nosnippet>1651</a>/// [allocation]: ptr#allocation
+<a href=#1652 id=1652 data-nosnippet>1652</a></span><span class="attr">#[stable(feature = <span class="string">"rust1"</span>, since = <span class="string">"1.0.0"</span>)]
+<a href=#1653 id=1653 data-nosnippet>1653</a></span><span class="kw">const _</span>: () = ();
+<a href=#1654 id=1654 data-nosnippet>1654</a>
+<a href=#1655 id=1655 data-nosnippet>1655</a><span class="attr">#[rustc_doc_primitive = <span class="string">"fn"</span>]
+<a href=#1656 id=1656 data-nosnippet>1656</a></span><span class="comment">//
+<a href=#1657 id=1657 data-nosnippet>1657</a></span><span class="doccomment">/// 函数指针，例如 `fn(usize) -&gt; bool`。
+<a href=#1658 id=1658 data-nosnippet>1658</a>///
+<a href=#1659 id=1659 data-nosnippet>1659</a>/// *另请参阅 [`Fn`]、[`FnMut`] 和 [`FnOnce`] 这几个 trait。*
+<a href=#1660 id=1660 data-nosnippet>1660</a>///
+<a href=#1661 id=1661 data-nosnippet>1661</a>/// 函数指针是指向*代码*而不是数据的指针。它们可以
+<a href=#1662 id=1662 data-nosnippet>1662</a>/// 像函数一样被调用。和引用一样，函数指针被假定（除了别的以外）
+<a href=#1663 id=1663 data-nosnippet>1663</a>/// 不为空，所以如果你想通过 FFI 传递一个函数指针，并且要能容纳空
+<a href=#1664 id=1664 data-nosnippet>1664</a>/// 指针，请把你的类型设为 [`Option&lt;fn()&gt;`](core::option#options-and-pointers-nullable-pointers)，
+<a href=#1665 id=1665 data-nosnippet>1665</a>/// 并带上你需要的签名。
+<a href=#1666 id=1666 data-nosnippet>1666</a>///
+<a href=#1667 id=1667 data-nosnippet>1667</a>/// 注意，FFI 需要格外小心，以确保调用双方的 ABI 匹配。
+<a href=#1668 id=1668 data-nosnippet>1668</a>/// 确切的要求目前没有文档。
+<a href=#1669 id=1669 data-nosnippet>1669</a>///
+<a href=#1670 id=1670 data-nosnippet>1670</a>/// ### &lt;a id="safety"&gt;&lt;/a&gt;安全要求
+<a href=#1671 id=1671 data-nosnippet>1671</a>///
+<a href=#1672 id=1672 data-nosnippet>1672</a>/// 普通的函数指针可以通过转换普通函数，或者不
+<a href=#1673 id=1673 data-nosnippet>1673</a>/// 捕获环境的闭包来得到：
+<a href=#1674 id=1674 data-nosnippet>1674</a>///
+<a href=#1675 id=1675 data-nosnippet>1675</a>/// ```
+<a href=#1676 id=1676 data-nosnippet>1676</a>/// fn add_one(x: usize) -&gt; usize {
+<a href=#1677 id=1677 data-nosnippet>1677</a>///     x + 1
+<a href=#1678 id=1678 data-nosnippet>1678</a>/// }
+<a href=#1679 id=1679 data-nosnippet>1679</a>///
+<a href=#1680 id=1680 data-nosnippet>1680</a>/// let ptr: fn(usize) -&gt; usize = add_one;
+<a href=#1681 id=1681 data-nosnippet>1681</a>/// assert_eq!(ptr(5), 6);
+<a href=#1682 id=1682 data-nosnippet>1682</a>///
+<a href=#1683 id=1683 data-nosnippet>1683</a>/// let clos: fn(usize) -&gt; usize = |x| x + 5;
+<a href=#1684 id=1684 data-nosnippet>1684</a>/// assert_eq!(clos(5), 10);
+<a href=#1685 id=1685 data-nosnippet>1685</a>/// ```
+<a href=#1686 id=1686 data-nosnippet>1686</a>///
+<a href=#1687 id=1687 data-nosnippet>1687</a>/// 除了签名不同之外，函数指针还有两种口味：安全
+<a href=#1688 id=1688 data-nosnippet>1688</a>/// 的和不安全的。普通的 `fn()` 函数指针只能指向安全的函数，
+<a href=#1689 id=1689 data-nosnippet>1689</a>/// 而 `unsafe fn()` 函数指针可以指向安全的或不安全的函数。
+<a href=#1690 id=1690 data-nosnippet>1690</a>///
+<a href=#1691 id=1691 data-nosnippet>1691</a>/// ```
+<a href=#1692 id=1692 data-nosnippet>1692</a>/// fn add_one(x: usize) -&gt; usize {
+<a href=#1693 id=1693 data-nosnippet>1693</a>///     x + 1
+<a href=#1694 id=1694 data-nosnippet>1694</a>/// }
+<a href=#1695 id=1695 data-nosnippet>1695</a>///
+<a href=#1696 id=1696 data-nosnippet>1696</a>/// unsafe fn add_one_unsafely(x: usize) -&gt; usize {
+<a href=#1697 id=1697 data-nosnippet>1697</a>///     x + 1
+<a href=#1698 id=1698 data-nosnippet>1698</a>/// }
+<a href=#1699 id=1699 data-nosnippet>1699</a>///
+<a href=#1700 id=1700 data-nosnippet>1700</a>/// let safe_ptr: fn(usize) -&gt; usize = add_one;
+<a href=#1701 id=1701 data-nosnippet>1701</a>///
+<a href=#1702 id=1702 data-nosnippet>1702</a>/// //ERROR: mismatched types: expected normal fn, found unsafe fn
+<a href=#1703 id=1703 data-nosnippet>1703</a>/// //let bad_ptr: fn(usize) -&gt; usize = add_one_unsafely;
+<a href=#1704 id=1704 data-nosnippet>1704</a>///
+<a href=#1705 id=1705 data-nosnippet>1705</a>/// let unsafe_ptr: unsafe fn(usize) -&gt; usize = add_one_unsafely;
+<a href=#1706 id=1706 data-nosnippet>1706</a>/// let really_safe_ptr: unsafe fn(usize) -&gt; usize = add_one;
+<a href=#1707 id=1707 data-nosnippet>1707</a>/// ```
+<a href=#1708 id=1708 data-nosnippet>1708</a>///
+<a href=#1709 id=1709 data-nosnippet>1709</a>/// ### ABI
+<a href=#1710 id=1710 data-nosnippet>1710</a>///
+<a href=#1711 id=1711 data-nosnippet>1711</a>/// 除此之外，函数指针还可以根据它们使用的 ABI 而不同。这是
+<a href=#1712 id=1712 data-nosnippet>1712</a>/// 通过在类型前加上 `extern` 关键字，后面跟上
+<a href=#1713 id=1713 data-nosnippet>1713</a>/// 相应的 ABI 来实现的。默认的 ABI 是 "Rust"，也就是说，`fn()` 和
+<a href=#1714 id=1714 data-nosnippet>1714</a>/// `extern "Rust" fn()` 是完全相同的类型。指向 C ABI 函数的指针的类型
+<a href=#1715 id=1715 data-nosnippet>1715</a>/// 是 `extern "C" fn()`。
+<a href=#1716 id=1716 data-nosnippet>1716</a>///
+<a href=#1717 id=1717 data-nosnippet>1717</a>/// `extern "ABI" { ... }` 块声明带有 ABI "ABI" 的函数。这里的默认
+<a href=#1718 id=1718 data-nosnippet>1718</a>/// 值是 "C"，也就是说，在 `extern {...}` 块中声明的函数具有 "C"
+<a href=#1719 id=1719 data-nosnippet>1719</a>/// ABI。
+<a href=#1720 id=1720 data-nosnippet>1720</a>///
+<a href=#1721 id=1721 data-nosnippet>1721</a>/// 更多信息和支持的 ABI 列表，请看[nomicon 中关于
+<a href=#1722 id=1722 data-nosnippet>1722</a>/// 外部调用约定的一节][nomicon-abi]。
+<a href=#1723 id=1723 data-nosnippet>1723</a>///
+<a href=#1724 id=1724 data-nosnippet>1724</a>/// [nomicon-abi]: ../nomicon/ffi.html#foreign-calling-conventions
+<a href=#1725 id=1725 data-nosnippet>1725</a>///
+<a href=#1726 id=1726 data-nosnippet>1726</a>/// ### &lt;a id="variadic-functions"&gt;&lt;/a&gt;可变参数函数
+<a href=#1727 id=1727 data-nosnippet>1727</a>///
+<a href=#1728 id=1728 data-nosnippet>1728</a>/// 带有 "C" 或 "cdecl" ABI 的 extern 函数声明也可以是*可变参数的*，这允许
+<a href=#1729 id=1729 data-nosnippet>1729</a>/// 用数量可变的参数调用它们。普通的 Rust 函数，即使是带有
+<a href=#1730 id=1730 data-nosnippet>1730</a>/// `extern "ABI"`，不能是可变参数的。更多信息请看[nomicon 中关于
+<a href=#1731 id=1731 data-nosnippet>1731</a>/// 可变参数函数][nomicon-variadic]的一节。
+<a href=#1732 id=1732 data-nosnippet>1732</a>///
+<a href=#1733 id=1733 data-nosnippet>1733</a>/// [nomicon-variadic]: ../nomicon/ffi.html#variadic-functions
+<a href=#1734 id=1734 data-nosnippet>1734</a>///
+<a href=#1735 id=1735 data-nosnippet>1735</a>/// ### &lt;a id="creating-function-pointers"&gt;&lt;/a&gt;创建函数指针
+<a href=#1736 id=1736 data-nosnippet>1736</a>///
+<a href=#1737 id=1737 data-nosnippet>1737</a>/// 当 `bar` 是一个函数的名字时，表达式 `bar` *不是*
+<a href=#1738 id=1738 data-nosnippet>1738</a>/// 函数指针。相反，它表示一个无法命名的类型的值，这个类型
+<a href=#1739 id=1739 data-nosnippet>1739</a>/// 唯一地标识函数 `bar`。这个值是零大小的，因为这个
+<a href=#1740 id=1740 data-nosnippet>1740</a>/// 类型已经标识了这个函数。这样做的优点是“调用”
+<a href=#1741 id=1741 data-nosnippet>1741</a>/// 这个值（它实现了 `Fn*` trait）不需要动态
+<a href=#1742 id=1742 data-nosnippet>1742</a>/// 分派。
+<a href=#1743 id=1743 data-nosnippet>1743</a>///
+<a href=#1744 id=1744 data-nosnippet>1744</a>/// 这个零大小类型会*强制转换*为普通的函数指针。例如：
+<a href=#1745 id=1745 data-nosnippet>1745</a>///
+<a href=#1746 id=1746 data-nosnippet>1746</a>/// ```rust
+<a href=#1747 id=1747 data-nosnippet>1747</a>/// fn bar(x: i32) {}
+<a href=#1748 id=1748 data-nosnippet>1748</a>///
+<a href=#1749 id=1749 data-nosnippet>1749</a>/// let not_bar_ptr = bar; // `not_bar_ptr` is zero-sized, uniquely identifying `bar`
+<a href=#1750 id=1750 data-nosnippet>1750</a>/// assert_eq!(size_of_val(&amp;not_bar_ptr), 0);
+<a href=#1751 id=1751 data-nosnippet>1751</a>///
+<a href=#1752 id=1752 data-nosnippet>1752</a>/// let bar_ptr: fn(i32) = not_bar_ptr; // force coercion to function pointer
+<a href=#1753 id=1753 data-nosnippet>1753</a>/// assert_eq!(size_of_val(&amp;bar_ptr), size_of::&lt;usize&gt;());
+<a href=#1754 id=1754 data-nosnippet>1754</a>///
+<a href=#1755 id=1755 data-nosnippet>1755</a>/// let footgun = &amp;bar; // this is a shared reference to the zero-sized type identifying `bar`
+<a href=#1756 id=1756 data-nosnippet>1756</a>/// ```
+<a href=#1757 id=1757 data-nosnippet>1757</a>///
+<a href=#1758 id=1758 data-nosnippet>1758</a>/// 最后一行表明 `&amp;bar` 也不是函数指针。相反，它
+<a href=#1759 id=1759 data-nosnippet>1759</a>/// 是一个指向该函数特有的 ZST 的引用。`&amp;bar` 基本上从来不是你
+<a href=#1760 id=1760 data-nosnippet>1760</a>/// 想要的东西，当 `bar` 是一个函数时。
+<a href=#1761 id=1761 data-nosnippet>1761</a>///
+<a href=#1762 id=1762 data-nosnippet>1762</a>/// ### &lt;a id="casting-to-and-from-integers"&gt;&lt;/a&gt;和整数之间的转换
+<a href=#1763 id=1763 data-nosnippet>1763</a>///
+<a href=#1764 id=1764 data-nosnippet>1764</a>/// 你可以把函数指针直接转换为整数：
+<a href=#1765 id=1765 data-nosnippet>1765</a>///
+<a href=#1766 id=1766 data-nosnippet>1766</a>/// ```rust
+<a href=#1767 id=1767 data-nosnippet>1767</a>/// let fnptr: fn(i32) -&gt; i32 = |x| x+2;
+<a href=#1768 id=1768 data-nosnippet>1768</a>/// let fnptr_addr = fnptr as usize;
+<a href=#1769 id=1769 data-nosnippet>1769</a>/// ```
+<a href=#1770 id=1770 data-nosnippet>1770</a>///
+<a href=#1771 id=1771 data-nosnippet>1771</a>/// 不过，不能直接转换回去。你需要用 `transmute`：
+<a href=#1772 id=1772 data-nosnippet>1772</a>///
+<a href=#1773 id=1773 data-nosnippet>1773</a>/// ```rust
+<a href=#1774 id=1774 data-nosnippet>1774</a>/// # #[cfg(not(miri))] { // disabled because it fails with -Zmiri-strict-provenance
+<a href=#1775 id=1775 data-nosnippet>1775</a>/// # let fnptr: fn(i32) -&gt; i32 = |x| x+2;
+<a href=#1776 id=1776 data-nosnippet>1776</a>/// # let fnptr_addr = fnptr as usize;
+<a href=#1777 id=1777 data-nosnippet>1777</a>/// let fnptr = fnptr_addr as *const ();
+<a href=#1778 id=1778 data-nosnippet>1778</a>/// let fnptr: fn(i32) -&gt; i32 = unsafe { std::mem::transmute(fnptr) };
+<a href=#1779 id=1779 data-nosnippet>1779</a>/// assert_eq!(fnptr(40), 42);
+<a href=#1780 id=1780 data-nosnippet>1780</a>/// # }
+<a href=#1781 id=1781 data-nosnippet>1781</a>/// ```
+<a href=#1782 id=1782 data-nosnippet>1782</a>///
+<a href=#1783 id=1783 data-nosnippet>1783</a>/// 关键是，在 `transmute` 成函数指针之前，我们先 `as` 转换成裸指针。
+<a href=#1784 id=1784 data-nosnippet>1784</a>/// 这避免了整数到指针的 `transmute`，那可能有问题。
+<a href=#1785 id=1785 data-nosnippet>1785</a>/// 在裸指针和函数指针之间（也就是两种指针类型之间）transmute 是没问题的。
+<a href=#1786 id=1786 data-nosnippet>1786</a>///
+<a href=#1787 id=1787 data-nosnippet>1787</a>/// 注意，在函数指针和数据指针
+<a href=#1788 id=1788 data-nosnippet>1788</a>/// 大小不同的平台上，这一切都不可移植。
+<a href=#1789 id=1789 data-nosnippet>1789</a>///
+<a href=#1790 id=1790 data-nosnippet>1790</a>/// ### &lt;a id="abi-compatibility"&gt;&lt;/a&gt;ABI 兼容性
+<a href=#1791 id=1791 data-nosnippet>1791</a>/// [ABI compatibility]: #abi-compatibility
+<a href=#1792 id=1792 data-nosnippet>1792</a>///
+<a href=#1793 id=1793 data-nosnippet>1793</a>/// 一般来说，当一个函数用一种签名声明，而通过一个具有
+<a href=#1794 id=1794 data-nosnippet>1794</a>/// 不同签名的函数指针调用时，这两个签名必须*ABI 兼容*，否则通过
+<a href=#1795 id=1795 data-nosnippet>1795</a>/// 那个函数指针调用这个函数就是未定义行为。ABI 兼容比仅仅
+<a href=#1796 id=1796 data-nosnippet>1796</a>/// 有相同的内存布局要严格得多；例如，即使 `i32` 和 `f32` 有相同的大小和
+<a href=#1797 id=1797 data-nosnippet>1797</a>/// 对齐，它们也可能被传到不同的寄存器中，因而不 ABI 兼容。
+<a href=#1798 id=1798 data-nosnippet>1798</a>///
+<a href=#1799 id=1799 data-nosnippet>1799</a>/// ABI 兼容性问题只出现在改变函数指针类型的代码中，
+<a href=#1800 id=1800 data-nosnippet>1800</a>/// 以及通过 `extern` 块导入函数的代码中。改变函数指针的类型是
+<a href=#1801 id=1801 data-nosnippet>1801</a>/// 极其不安全的（也就是说，比 [`transmute_copy`][mem::transmute_copy] 还要不安全得多），
+<a href=#1802 id=1802 data-nosnippet>1802</a>/// 只应该在最特殊的情况下发生。大多数 Rust 代码只是通过
+<a href=#1803 id=1803 data-nosnippet>1803</a>/// `use` 导入函数。所以，你很可能不需要担心 ABI 兼容性。
+<a href=#1804 id=1804 data-nosnippet>1804</a>///
+<a href=#1805 id=1805 data-nosnippet>1805</a>/// 但假设出现了这种情况，规则是什么呢？在本节中，我们只考虑
+<a href=#1806 id=1806 data-nosnippet>1806</a>/// 直接的 Rust 到 Rust 调用（定义和调用点都对
+<a href=#1807 id=1807 data-nosnippet>1807</a>/// Rust 编译器可见）的 ABI，而不是一般的链接——一旦函数通过 `extern` 块导入，就
+<a href=#1808 id=1808 data-nosnippet>1808</a>/// 有更多需要考虑的事情，我们在这里不深入讨论。注意这也适用于
+<a href=#1809 id=1809 data-nosnippet>1809</a>/// 通过函数指针跨语言边界传递/调用函数。
+<a href=#1810 id=1810 data-nosnippet>1810</a>///
+<a href=#1811 id=1811 data-nosnippet>1811</a>/// **本节中的任何内容都不应被当作对非 Rust 到 Rust 调用的保证，即使使用了
+<a href=#1812 id=1812 data-nosnippet>1812</a>/// `core::ffi` 或 `libc` 中的类型**。
+<a href=#1813 id=1813 data-nosnippet>1813</a>///
+<a href=#1814 id=1814 data-nosnippet>1814</a>/// 要认为两个签名*ABI 兼容*，它们必须使用兼容的 ABI 字符串，
+<a href=#1815 id=1815 data-nosnippet>1815</a>/// 必须接受相同数量的参数，并且各个参数类型和返回类型
+<a href=#1816 id=1816 data-nosnippet>1816</a>/// 必须 ABI 兼容。ABI 字符串通过 `extern "ABI" fn(...) -&gt; ...` 声明；注意
+<a href=#1817 id=1817 data-nosnippet>1817</a>/// `fn name(...) -&gt; ...` 隐式使用 `"Rust"` ABI 字符串，而 `extern fn name(...) -&gt; ...`
+<a href=#1818 id=1818 data-nosnippet>1818</a>/// 隐式使用 `"C"` ABI 字符串。
+<a href=#1819 id=1819 data-nosnippet>1819</a>///
+<a href=#1820 id=1820 data-nosnippet>1820</a>/// 如果两个 ABI 字符串相同，或者其中一个是
+<a href=#1821 id=1821 data-nosnippet>1821</a>/// `$X-unwind` 而另一个是 `$X`，那么保证它们是兼容的，其中 `$X` 是下列之一："C"、"aapcs"、
+<a href=#1822 id=1822 data-nosnippet>1822</a>/// "fastcall"、"stdcall"、"system"、"sysv64"、"thiscall"、"vectorcall"、"win64"。（注意，[函数展开是
+<a href=#1823 id=1823 data-nosnippet>1823</a>/// 未定义行为][unwind-ub]，除非*调用者和被调用者双方*都使用
+<a href=#1824 id=1824 data-nosnippet>1824</a>/// 允许展开的签名，例如 "C-unwind"。Rust 保证用
+<a href=#1825 id=1825 data-nosnippet>1825</a>/// 像 "C" 这样的非展开 ABI 定义的函数永远不会因为 panic 而展开，所以未定义行为只可能
+<a href=#1826 id=1826 data-nosnippet>1826</a>/// 在被调用者的 ABI 是 `$X-unwind` 而调用者的 ABI 是 `$X` 时，或者在发生非 Rust 展开时
+<a href=#1827 id=1827 data-nosnippet>1827</a>/// 出现。）
+<a href=#1828 id=1828 data-nosnippet>1828</a>///
+<a href=#1829 id=1829 data-nosnippet>1829</a>/// 下面的类型保证是 ABI 兼容的：
+<a href=#1830 id=1830 data-nosnippet>1830</a>///
+<a href=#1831 id=1831 data-nosnippet>1831</a>/// - `*const T`、`*mut T`、`&amp;T`、`&amp;mut T`、`Box&lt;T&gt;`（具体来说，只有 `Box&lt;T, Global&gt;`）和
+<a href=#1832 id=1832 data-nosnippet>1832</a>///   `NonNull&lt;T&gt;` 对所有的 `T` 都彼此 ABI 兼容。
+<a href=#1833 id=1833 data-nosnippet>1833</a>///   对于*不同的* `T`，如果它们有相同的元数据类型（`&lt;T as
+<a href=#1834 id=1834 data-nosnippet>1834</a>///   Pointee&gt;::Metadata`），它们也彼此 ABI 兼容。不过，注意事项请看[控制流完整性][cfi-docs]的文档。
+<a href=#1835 id=1835 data-nosnippet>1835</a>/// - `usize` 和相同大小的 `uN` 整数类型 ABI 兼容，同样，`isize`
+<a href=#1836 id=1836 data-nosnippet>1836</a>///   和相同大小的 `iN` 整数类型 ABI 兼容。
+<a href=#1837 id=1837 data-nosnippet>1837</a>/// - `char` 和 `u32` ABI 兼容。
+<a href=#1838 id=1838 data-nosnippet>1838</a>/// - 任意两个 `fn`（函数指针）类型，如果它们有相同的
+<a href=#1839 id=1839 data-nosnippet>1839</a>///   ABI 字符串，或者 ABI 字符串只是末尾的 `-unwind` 不同，那么它们就彼此 ABI 兼容，和
+<a href=#1840 id=1840 data-nosnippet>1840</a>///   它们签名的其余部分无关。（这意味着你可以把 `fn()` 传给一个期望 `fn(i32)` 的函数，并且
+<a href=#1841 id=1841 data-nosnippet>1841</a>///   这次调用在 ABI 上是合法的。被调用者收到的是把函数指针
+<a href=#1842 id=1842 data-nosnippet>1842</a>///   从 `fn()` transmute 成 `fn(i32)` 的结果；这个 transmute 本身是一个定义良好的操作，只是
+<a href=#1843 id=1843 data-nosnippet>1843</a>///   之后调用那个函数指针几乎肯定是未定义行为（UB）。）
+<a href=#1844 id=1844 data-nosnippet>1844</a>/// - 任意两个具有“平凡 ABI”的类型 ABI 兼容。
+<a href=#1845 id=1845 data-nosnippet>1845</a>///   如果一个类型满足以下所有条件，它就是平凡 ABI：
+<a href=#1846 id=1846 data-nosnippet>1846</a>///   - 它的大小是 0。
+<a href=#1847 id=1847 data-nosnippet>1847</a>///   - 它的对齐是 1。
+<a href=#1848 id=1848 data-nosnippet>1848</a>///   - 满足以下之一：
+<a href=#1849 id=1849 data-nosnippet>1849</a>///     - 它是一个 `repr(Rust)` 的 `struct`、`enum` 或 `union`（不管它的字段是什么，
+<a href=#1850 id=1850 data-nosnippet>1850</a>///       不管 `repr(Rust)` 是显式指定的还是通过隐式默认使用的，
+<a href=#1851 id=1851 data-nosnippet>1851</a>///       并且可能带有额外的 `repr` 修饰符，例如 `packed`）。
+<a href=#1852 id=1852 data-nosnippet>1852</a>///     - 它是一个[元组][prim@tuple]（不管它的字段是什么，也包括[`()`][prim@unit]）。
+<a href=#1853 id=1853 data-nosnippet>1853</a>///     - 它是一个 `repr(transparent)` 的 `struct`、`enum` 或 `union`，并且所有字段都是平凡 ABI。
+<a href=#1854 id=1854 data-nosnippet>1854</a>///     - 它是一个数组，并且它的元素类型是平凡 ABI。（这个要求甚至适用于长度为 0 的数组。）
+<a href=#1855 id=1855 data-nosnippet>1855</a>///     - 它是[never 类型 `!`][never]。
+<a href=#1856 id=1856 data-nosnippet>1856</a></span><span class="comment">//     - It is a pattern type or an unsafe binder type, and the inner type has trivial ABI.
+<a href=#1857 id=1857 data-nosnippet>1857</a>//       (These are still unstable so intentionally not included in the user-visible doc comment, as their rules may change.)
+<a href=#1858 id=1858 data-nosnippet>1858</a></span><span class="doccomment">///     - 它是函数项类型或闭包类型。
+<a href=#1859 id=1859 data-nosnippet>1859</a>/// - 一个 `repr(transparent)` 类型和它唯一的非平凡 ABI
+<a href=#1860 id=1860 data-nosnippet>1860</a>///   （按上面的定义）的字段 ABI 兼容，如果这样的字段存在的话。（注意如果不存在这样的字段，那么这个 `repr(transparent)` 类型本身就是平凡 ABI，所以适用上面的情况。）
+<a href=#1861 id=1861 data-nosnippet>1861</a>/// - `i32` 和 `NonZero&lt;i32&gt;` ABI 兼容，其他所有整数类型也类似。
+<a href=#1862 id=1862 data-nosnippet>1862</a>/// - 如果 `T` 保证适用[空指针
+<a href=#1863 id=1863 data-nosnippet>1863</a>///   优化](option/index.html#representation)，并且 `E` 是一个满足以下
+<a href=#1864 id=1864 data-nosnippet>1864</a>///   要求的枚举，那么 `T` 和 `E` ABI 兼容。这样的枚举 `E` 被称为“类 option”的。
+<a href=#1865 id=1865 data-nosnippet>1865</a>///   - 枚举 `E` 使用 [`Rust` 表示][`Rust` representation]，并且没有被 `align` 或
+<a href=#1866 id=1866 data-nosnippet>1866</a>///     `packed` 表示修饰符修改。
+<a href=#1867 id=1867 data-nosnippet>1867</a>///   - 枚举 `E` 恰好有两个变体。
+<a href=#1868 id=1868 data-nosnippet>1868</a>///   - 一个变体恰好有一个字段，类型为 `T`。
+<a href=#1869 id=1869 data-nosnippet>1869</a>///   - 另一个变体的所有字段都是零大小的，并且对齐为 1 字节。
+<a href=#1870 id=1870 data-nosnippet>1870</a>///
+<a href=#1871 id=1871 data-nosnippet>1871</a>/// 此外，ABI 兼容性满足以下一般性质：
+<a href=#1872 id=1872 data-nosnippet>1872</a>///
+<a href=#1873 id=1873 data-nosnippet>1873</a>/// - 每个类型都和它自己 ABI 兼容。
+<a href=#1874 id=1874 data-nosnippet>1874</a>/// - 如果 `T1` 和 `T2` ABI 兼容，并且 `T2` 和 `T3` ABI 兼容，那么 `T1` 和
+<a href=#1875 id=1875 data-nosnippet>1875</a>///   `T3` 也 ABI 兼容（也就是说，ABI 兼容性是传递的）。
+<a href=#1876 id=1876 data-nosnippet>1876</a>/// - 如果 `T1` 和 `T2` ABI 兼容，那么 `T2` 和 `T1` 也 ABI 兼容（也就是说，ABI 兼容性是
+<a href=#1877 id=1877 data-nosnippet>1877</a>///   对称的）。
+<a href=#1878 id=1878 data-nosnippet>1878</a>///
+<a href=#1879 id=1879 data-nosnippet>1879</a>/// 在特定目标平台上，可能有更多签名是 ABI 兼容的，但不应依赖这一点，
+<a href=#1880 id=1880 data-nosnippet>1880</a>/// 因为它不可移植，也不是一个稳定的保证。
+<a href=#1881 id=1881 data-nosnippet>1881</a>///
+<a href=#1882 id=1882 data-nosnippet>1882</a>/// 值得注意的、通常*不* ABI 兼容的类型例子有：
+<a href=#1883 id=1883 data-nosnippet>1883</a>/// * `bool` 对 `u8`、`i32` 对 `u32`、`char` 对 `i32`：在一些目标平台上，它们的调用约定
+<a href=#1884 id=1884 data-nosnippet>1884</a>///   有所不同：对于寄存器中未被值使用的剩余
+<a href=#1885 id=1885 data-nosnippet>1885</a>///   比特位，这些类型所保证的东西不一样。
+<a href=#1886 id=1886 data-nosnippet>1886</a>/// * `i32` 和 `f32` 也不兼容，上面已经提到过。
+<a href=#1887 id=1887 data-nosnippet>1887</a>/// * `struct Foo(u32)` 和 `u32` 不兼容（没有 `repr(transparent)` 时），因为结构体是
+<a href=#1888 id=1888 data-nosnippet>1888</a>///   聚合类型，传递方式常常和 `i32` 这样的基本类型不同。
+<a href=#1889 id=1889 data-nosnippet>1889</a>///
+<a href=#1890 id=1890 data-nosnippet>1890</a>/// 注意，这些规则描述的是两个完全已知的类型何时 ABI 兼容。在
+<a href=#1891 id=1891 data-nosnippet>1891</a>/// 考虑在另一个 crate（包括标准
+<a href=#1892 id=1892 data-nosnippet>1892</a>/// 库）中声明的类型的 ABI 兼容性时，要考虑到任何有私有字段或带有 `#[non_exhaustive]` 属性的类型
+<a href=#1893 id=1893 data-nosnippet>1893</a>/// 都可能在非破坏性更新中改变布局，除非文档另有说明——所以例如，
+<a href=#1894 id=1894 data-nosnippet>1894</a>/// 即使这样一个类型现在是 1-ZST 或 `repr(transparent)`，这也可能随任何
+<a href=#1895 id=1895 data-nosnippet>1895</a>/// 库版本升级而改变。
+<a href=#1896 id=1896 data-nosnippet>1896</a>///
+<a href=#1897 id=1897 data-nosnippet>1897</a>/// 如果声明的签名和函数指针的签名是 ABI 兼容的，那么
+<a href=#1898 id=1898 data-nosnippet>1898</a>/// 函数调用的行为就像每个参数都从函数指针中的类型[`transmute`][mem::transmute]
+<a href=#1899 id=1899 data-nosnippet>1899</a>/// 成了函数声明处的类型，而返回值
+<a href=#1900 id=1900 data-nosnippet>1900</a>/// 从声明中的类型[`transmute`][mem::transmute]成了
+<a href=#1901 id=1901 data-nosnippet>1901</a>/// 指针中的类型。所有关于 transmute 的常见注意事项和担忧都适用；例如，如果
+<a href=#1902 id=1902 data-nosnippet>1902</a>/// 函数期望一个 `NonZero&lt;i32&gt;`，而函数指针使用的是 ABI 兼容的类型
+<a href=#1903 id=1903 data-nosnippet>1903</a>/// `Option&lt;NonZero&lt;i32&gt;&gt;`，并且用于该参数的值是 `None`，那么这个调用就是未定义
+<a href=#1904 id=1904 data-nosnippet>1904</a>/// 行为，因为把 `None::&lt;NonZero&lt;i32&gt;&gt;` transmute 成 `NonZero&lt;i32&gt;` 违反了非零
+<a href=#1905 id=1905 data-nosnippet>1905</a>/// 要求。
+<a href=#1906 id=1906 data-nosnippet>1906</a>///
+<a href=#1907 id=1907 data-nosnippet>1907</a>/// [unwind-ub]: ../reference/behavior-considered-undefined.html#r-undefined.call
+<a href=#1908 id=1908 data-nosnippet>1908</a>/// [cfi-docs]: ../unstable-book/compiler-flags/sanitizer.html#controlflowintegrity
+<a href=#1909 id=1909 data-nosnippet>1909</a>///
+<a href=#1910 id=1910 data-nosnippet>1910</a>/// ### &lt;a id="trait-implementations-1"&gt;&lt;/a&gt;trait 实现
+<a href=#1911 id=1911 data-nosnippet>1911</a>///
+<a href=#1912 id=1912 data-nosnippet>1912</a>/// 在这篇文档中，简写 `fn(T₁, T₂, …, Tₙ)` 用来表示非可变参数（non-variadic）的
+<a href=#1913 id=1913 data-nosnippet>1913</a>/// 不同长度的函数指针。注意这只是一种方便的记法，用来避免
+<a href=#1914 id=1914 data-nosnippet>1914</a>/// 重复的文档，并不是合法的 Rust 语法。
+<a href=#1915 id=1915 data-nosnippet>1915</a>///
+<a href=#1916 id=1916 data-nosnippet>1916</a>/// 下面的 trait 为任意参数个数和
+<a href=#1917 id=1917 data-nosnippet>1917</a>/// 任意 ABI 的函数指针实现。
+<a href=#1918 id=1918 data-nosnippet>1918</a>///
+<a href=#1919 id=1919 data-nosnippet>1919</a>/// * [`PartialEq`]
+<a href=#1920 id=1920 data-nosnippet>1920</a>/// * [`Eq`]
+<a href=#1921 id=1921 data-nosnippet>1921</a>/// * [`PartialOrd`]
+<a href=#1922 id=1922 data-nosnippet>1922</a>/// * [`Ord`]
+<a href=#1923 id=1923 data-nosnippet>1923</a>/// * [`Hash`]
+<a href=#1924 id=1924 data-nosnippet>1924</a>/// * [`Pointer`]
+<a href=#1925 id=1925 data-nosnippet>1925</a>/// * [`Debug`]
+<a href=#1926 id=1926 data-nosnippet>1926</a>/// * [`Clone`]
+<a href=#1927 id=1927 data-nosnippet>1927</a>/// * [`Copy`]
+<a href=#1928 id=1928 data-nosnippet>1928</a>/// * [`Send`]
+<a href=#1929 id=1929 data-nosnippet>1929</a>/// * [`Sync`]
+<a href=#1930 id=1930 data-nosnippet>1930</a>/// * [`Unpin`]
+<a href=#1931 id=1931 data-nosnippet>1931</a>/// * [`UnwindSafe`]
+<a href=#1932 id=1932 data-nosnippet>1932</a>/// * [`RefUnwindSafe`]
+<a href=#1933 id=1933 data-nosnippet>1933</a>///
+<a href=#1934 id=1934 data-nosnippet>1934</a>/// 注意，虽然这个类型实现了 `PartialEq`，但比较函数指针是不可靠的：
+<a href=#1935 id=1935 data-nosnippet>1935</a>/// 指向同一个函数的指针可能比较出不相等（因为函数会在多个
+<a href=#1936 id=1936 data-nosnippet>1936</a>/// 代码生成单元中重复出现），而指向*不同*函数的指针可能比较出相等（因为相同的
+<a href=#1937 id=1937 data-nosnippet>1937</a>/// 函数可以在一个代码生成单元内被去重）。
+<a href=#1938 id=1938 data-nosnippet>1938</a>///
+<a href=#1939 id=1939 data-nosnippet>1939</a>/// [`Hash`]: hash::Hash
+<a href=#1940 id=1940 data-nosnippet>1940</a>/// [`Pointer`]: fmt::Pointer
+<a href=#1941 id=1941 data-nosnippet>1941</a>/// [`UnwindSafe`]: panic::UnwindSafe
+<a href=#1942 id=1942 data-nosnippet>1942</a>/// [`RefUnwindSafe`]: panic::RefUnwindSafe
+<a href=#1943 id=1943 data-nosnippet>1943</a>/// [`Rust` representation]: &lt;https://doc.rust-lang.org/reference/type-layout.html#the-rust-representation&gt;
+<a href=#1944 id=1944 data-nosnippet>1944</a>///
+<a href=#1945 id=1945 data-nosnippet>1945</a>/// 此外，所有*安全*函数指针都实现了 [`Fn`]、[`FnMut`] 和 [`FnOnce`]，因为
+<a href=#1946 id=1946 data-nosnippet>1946</a>/// 编译器特别了解这些 trait。
+<a href=#1947 id=1947 data-nosnippet>1947</a></span><span class="attr">#[stable(feature = <span class="string">"rust1"</span>, since = <span class="string">"1.0.0"</span>)]
+<a href=#1948 id=1948 data-nosnippet>1948</a></span><span class="kw">const _</span>: () = ();
+<a href=#1949 id=1949 data-nosnippet>1949</a>
+<a href=#1950 id=1950 data-nosnippet>1950</a><span class="comment">// Required to make auto trait impls render.
+<a href=#1951 id=1951 data-nosnippet>1951</a>// See src/librustdoc/passes/collect_trait_impls.rs:collect_trait_impls
+<a href=#1952 id=1952 data-nosnippet>1952</a></span><span class="attr">#[doc(hidden)]
+<a href=#1953 id=1953 data-nosnippet>1953</a></span><span class="kw">impl</span>&lt;Ret, T&gt; <span class="kw">fn</span>(T) -&gt; Ret {}
+</code></pre></div></section></main></body></html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="多生产者、多消费者的 FIFO（先进先出）队列通信原语。"><title>std::sync::mpmc - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module mpmc</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../../std/index.html"><img class="rust-logo" src="../../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module mpmc</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#断开连接" title="断开连接">断开连接</a></li><li><a href="#示例" title="示例">示例</a></li></ul><h3><a href="#reexports">Module Items</a></h3><ul class="block"><li><a href="#reexports" title="Re-exports">Re-exports</a></li><li><a href="#structs" title="Structs">Structs</a></li><li><a href="#enums" title="Enums">Enums</a></li><li><a href="#functions" title="Functions">Functions</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In std::<wbr>sync</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../index.html">std</a>::<wbr><a href="../index.html">sync</a></div><h1>Module <span>mpmc</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../src/std/sync/mpmc/mod.rs.html#1-1455">Source</a> </span></div><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>mpmc_channel</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/126840">#126840</a>)</span></div></span><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>多生产者、多消费者的 FIFO（先进先出）队列通信原语。</p>
+<p>这个模块通过通道提供基于消息的通信，具体
+由两个类型定义：</p>
+<ul>
+<li><a href="struct.Sender.html" title="struct std::sync::mpmc::Sender"><code>Sender</code></a></li>
+<li><a href="struct.Receiver.html" title="struct std::sync::mpmc::Receiver"><code>Receiver</code></a></li>
+</ul>
+<p><a href="struct.Sender.html" title="struct std::sync::mpmc::Sender"><code>Sender</code></a> 用来向一组 <a href="struct.Receiver.html" title="struct std::sync::mpmc::Receiver"><code>Receiver</code></a> 发送数据，发送的每个
+数据项只会被投递给（最多）一个接收者。发送者和接收者都是
+可克隆的（多生产者），这样许多线程可以同时
+向接收者发送数据（多消费者）。</p>
+<p>这些通道有两种变体：</p>
+<ol>
+<li>
+<p>异步的、无限缓冲的通道。<a href="fn.channel.html" title="fn std::sync::mpmc::channel"><code>channel</code></a> 函数
+会返回一个 <code>(Sender, Receiver)</code> 元组，其中所有的发送都是
+<strong>异步的</strong>（它们永远不会为了等待空间可用而阻塞；
+关于阻塞的精确保证，请参阅 <a href="../index.html#blocking-guarantees"><code>std::sync</code></a>。）这个通道
+在概念上有一个无限的缓冲区。</p>
+</li>
+<li>
+<p>同步的、有界的通道。<a href="fn.sync_channel.html" title="fn std::sync::mpmc::sync_channel"><code>sync_channel</code></a> 函数
+会返回一个 <code>(Sender, Receiver)</code> 元组，其中存放
+待处理消息的存储是一个固定大小的预分配缓冲区。所有的发送都是
+<strong>同步的</strong>，会阻塞直到有缓冲区空间可用。注意
+上界为 0 是允许的，这会让通道变成一个“会合”
+（rendezvous）通道，每个发送者把一条消息原子地交给一个接收者。</p>
+</li>
+</ol>
+<h3 id="断开连接"><a class="doc-anchor" href="#%E6%96%AD%E5%BC%80%E8%BF%9E%E6%8E%A5">§</a><a id="disconnection"></a>断开连接</h3>
+<p>通道上的发送和接收操作都会返回一个 <a href="../../result/enum.Result.html" title="enum std::result::Result"><code>Result</code></a>，
+表明操作是否成功。一次不成功的操作
+通常意味着通道的另一半已经“挂断”了，
+也就是在它所在的线程里被 drop 了。</p>
+<p>一旦通道的一半被释放了，大多数操作就不能
+再继续取得进展，所以会返回 <a href="../../result/enum.Result.html#variant.Err" title="variant std::result::Result::Err"><code>Err</code></a>。许多
+应用程序会继续 <a href="../../result/enum.Result.html#method.unwrap" title="method std::result::Result::unwrap"><code>unwrap</code></a> 这个模块返回的结果，
+这样如果一个线程意外死掉，失败就会在线程之间传播。</p>
+<h2 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="examples"></a>示例</h2>
+<p>简单用法：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#![feature(mpmc_channel)]
+
+</span><span class="kw">use </span>std::thread;
+<span class="kw">use </span>std::sync::mpmc::channel;
+
+<span class="comment">// Create a simple streaming channel
+</span><span class="kw">let </span>(tx, rx) = channel();
+thread::spawn(<span class="kw">move </span>|| {
+    tx.send(<span class="number">10</span>).unwrap();
+});
+<span class="macro">assert_eq!</span>(rx.recv().unwrap(), <span class="number">10</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(mpmc_channel)%5D%0A%0A%0Afn+main()+%7B%0A++++use+std::thread;%0A++++use+std::sync::mpmc::channel;%0A++++%0A++++//+Create+a+simple+streaming+channel%0A++++let+(tx,+rx)+=+channel();%0A++++thread::spawn(move+%7C%7C+%7B%0A++++++++tx.send(10).unwrap();%0A++++%7D);%0A++++assert_eq!(rx.recv().unwrap(),+10);%0A%7D&amp;version=nightly&amp;edition=2024"></a></div>
+<p>共享用法：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#![feature(mpmc_channel)]
+
+</span><span class="kw">use </span>std::thread;
+<span class="kw">use </span>std::sync::mpmc::channel;
+
+thread::scope(|s| {
+    <span class="comment">// Create a shared channel that can be sent along from many threads
+    // where tx is the sending half (tx for transmission), and rx is the receiving
+    // half (rx for receiving).
+    </span><span class="kw">let </span>(tx, rx) = channel();
+    <span class="kw">for </span>i <span class="kw">in </span><span class="number">0</span>..<span class="number">10 </span>{
+        <span class="kw">let </span>tx = tx.clone();
+        s.spawn(<span class="kw">move </span>|| {
+            tx.send(i).unwrap();
+        });
+    }
+
+    <span class="kw">for _ in </span><span class="number">0</span>..<span class="number">5 </span>{
+        <span class="kw">let </span>rx1 = rx.clone();
+        <span class="kw">let </span>rx2 = rx.clone();
+        s.spawn(<span class="kw">move </span>|| {
+            <span class="kw">let </span>j = rx1.recv().unwrap();
+            <span class="macro">assert!</span>(<span class="number">0 </span>&lt;= j &amp;&amp; j &lt; <span class="number">10</span>);
+        });
+        s.spawn(<span class="kw">move </span>|| {
+            <span class="kw">let </span>j = rx2.recv().unwrap();
+            <span class="macro">assert!</span>(<span class="number">0 </span>&lt;= j &amp;&amp; j &lt; <span class="number">10</span>);
+        });
+    }
+})</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(mpmc_channel)%5D%0A%0A%0Afn+main()+%7B%0A++++use+std::thread;%0A++++use+std::sync::mpmc::channel;%0A++++%0A++++thread::scope(%7Cs%7C+%7B%0A++++++++//+Create+a+shared+channel+that+can+be+sent+along+from+many+threads%0A++++++++//+where+tx+is+the+sending+half+(tx+for+transmission),+and+rx+is+the+receiving%0A++++++++//+half+(rx+for+receiving).%0A++++++++let+(tx,+rx)+=+channel();%0A++++++++for+i+in+0..10+%7B%0A++++++++++++let+tx+=+tx.clone();%0A++++++++++++s.spawn(move+%7C%7C+%7B%0A++++++++++++++++tx.send(i).unwrap();%0A++++++++++++%7D);%0A++++++++%7D%0A++++%0A++++++++for+_+in+0..5+%7B%0A++++++++++++let+rx1+=+rx.clone();%0A++++++++++++let+rx2+=+rx.clone();%0A++++++++++++s.spawn(move+%7C%7C+%7B%0A++++++++++++++++let+j+=+rx1.recv().unwrap();%0A++++++++++++++++assert!(0+%3C=+j+%26%26+j+%3C+10);%0A++++++++++++%7D);%0A++++++++++++s.spawn(move+%7C%7C+%7B%0A++++++++++++++++let+j+=+rx2.recv().unwrap();%0A++++++++++++++++assert!(0+%3C=+j+%26%26+j+%3C+10);%0A++++++++++++%7D);%0A++++++++%7D%0A++++%7D)%0A%7D&amp;version=nightly&amp;edition=2024"></a></div>
+<p>传播 panic：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#![feature(mpmc_channel)]
+
+</span><span class="kw">use </span>std::sync::mpmc::channel;
+
+<span class="comment">// The call to recv() will return an error because the channel has already
+// hung up (or been deallocated)
+</span><span class="kw">let </span>(tx, rx) = channel::&lt;i32&gt;();
+drop(tx);
+<span class="macro">assert!</span>(rx.recv().is_err());</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(mpmc_channel)%5D%0A%0A%0Afn+main()+%7B%0A++++use+std::sync::mpmc::channel;%0A++++%0A++++//+The+call+to+recv()+will+return+an+error+because+the+channel+has+already%0A++++//+hung+up+(or+been+deallocated)%0A++++let+(tx,+rx)+=+channel::%3Ci32%3E();%0A++++drop(tx);%0A++++assert!(rx.recv().is_err());%0A%7D&amp;version=nightly&amp;edition=2024"></a></div></div></details><h2 id="reexports" class="section-header">Re-exports<a href="#reexports" class="anchor">§</a></h2><dl class="item-table reexports"><dt id="reexport.RecvError"><code>pub use crate::sync::mpsc::<a class="struct" href="../mpsc/struct.RecvError.html" title="struct std::sync::mpsc::RecvError">RecvError</a>;</code></dt><dt id="reexport.RecvTimeoutError"><code>pub use crate::sync::mpsc::<a class="enum" href="../mpsc/enum.RecvTimeoutError.html" title="enum std::sync::mpsc::RecvTimeoutError">RecvTimeoutError</a>;</code></dt><dt id="reexport.SendError"><code>pub use crate::sync::mpsc::<a class="struct" href="../mpsc/struct.SendError.html" title="struct std::sync::mpsc::SendError">SendError</a>;</code></dt><dt id="reexport.TryRecvError"><code>pub use crate::sync::mpsc::<a class="enum" href="../mpsc/enum.TryRecvError.html" title="enum std::sync::mpsc::TryRecvError">TryRecvError</a>;</code></dt><dt id="reexport.TrySendError"><code>pub use crate::sync::mpsc::<a class="enum" href="../mpsc/enum.TrySendError.html" title="enum std::sync::mpsc::TrySendError">TrySendError</a>;</code></dt></dl><h2 id="structs" class="section-header">Structs<a href="#structs" class="anchor">§</a></h2><dl class="item-table"><dt><a class="struct" href="struct.IntoIter.html" title="struct std::sync::mpmc::IntoIter">Into<wbr>Iter</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>一个对 <a href="struct.Receiver.html" title="struct std::sync::mpmc::Receiver"><code>Receiver</code></a> 上的消息进行迭代的拥有型迭代器，
+由 <a href="struct.Receiver.html#method.into_iter" title="method std::sync::mpmc::Receiver::into_iter"><code>into_iter</code></a> 创建。</dd><dt><a class="struct" href="struct.Iter.html" title="struct std::sync::mpmc::Iter">Iter</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>一个对 <a href="struct.Receiver.html" title="struct std::sync::mpmc::Receiver"><code>Receiver</code></a> 上的消息进行迭代的迭代器，由 <a href="struct.Receiver.html#method.iter" title="method std::sync::mpmc::Receiver::iter"><code>iter</code></a> 创建。</dd><dt><a class="struct" href="struct.Receiver.html" title="struct std::sync::mpmc::Receiver">Receiver</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>Rust 的 <a href="fn.channel.html" title="fn std::sync::mpmc::channel"><code>channel</code></a>（或 <a href="fn.sync_channel.html" title="fn std::sync::mpmc::sync_channel"><code>sync_channel</code></a>）类型的接收端那一半。
+不同的线程可以通过克隆这个 <a href="struct.Receiver.html" title="struct std::sync::mpmc::Receiver"><code>Receiver</code></a> 来共享它。</dd><dt><a class="struct" href="struct.Sender.html" title="struct std::sync::mpmc::Sender">Sender</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>Rust 同步 <a href="fn.channel.html" title="fn std::sync::mpmc::channel"><code>channel</code></a> 类型的发送端。</dd><dt><a class="struct" href="struct.TryIter.html" title="struct std::sync::mpmc::TryIter">TryIter</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>一个尝试给出某个 <a href="struct.Receiver.html" title="struct std::sync::mpmc::Receiver"><code>Receiver</code></a> 所有待处理值的迭代器，
+由 <a href="struct.Receiver.html#method.try_iter" title="method std::sync::mpmc::Receiver::try_iter"><code>try_iter</code></a> 创建。</dd></dl><h2 id="enums" class="section-header">Enums<a href="#enums" class="anchor">§</a></h2><dl class="item-table"><dt><a class="enum" href="enum.SendTimeoutError.html" title="enum std::sync::mpmc::SendTimeoutError">Send<wbr>Timeout<wbr>Error</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd><a href="struct.Sender.html#method.send_timeout" title="method std::sync::mpmc::Sender::send_timeout"><code>send_timeout</code></a> 方法返回的错误。</dd></dl><h2 id="functions" class="section-header">Functions<a href="#functions" class="anchor">§</a></h2><dl class="item-table"><dt><a class="fn" href="fn.channel.html" title="fn std::sync::mpmc::channel">channel</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>创建一个新的异步通道，返回发送者/接收者两半。</dd><dt><a class="fn" href="fn.sync_channel.html" title="fn std::sync::mpmc::sync_channel">sync_<wbr>channel</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>创建一个新的同步的有界通道。</dd></dl></section></div></main></body></html>

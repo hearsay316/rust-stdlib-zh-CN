@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="一种 `Allocator`，可以通过 `#[global_allocator]` 属性（贴在代码上的标记）把它注册为标准库默认使用的分配器。"><title>GlobalAllocator in std::alloc - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc trait"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">GlobalAllocator</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../std/index.html"><img class="rust-logo" src="../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Global<wbr>Allocator</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#给实现者的说明" title="给实现者的说明">给实现者的说明</a></li><li><a href="#安全要求" title="安全要求">安全要求</a></li></ul><h3><a href="#dyn-compatibility">Dyn Compatibility</a></h3><h3><a href="#implementors">Implementors</a></h3></section><div id="rustdoc-modnav"><h2><a href="index.html">In std::<wbr>alloc</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">std</a>::<wbr><a href="index.html">alloc</a></div><h1>Trait <span class="trait">Global<wbr>Allocator</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../src/core/alloc/mod.rs.html#726">Source</a> </span></div><pre class="rust item-decl"><code>pub unsafe trait GlobalAllocator:
+    <a class="trait" href="trait.StaticAllocator.html" title="trait std::alloc::StaticAllocator">StaticAllocator</a>
+    + <a class="trait" href="../marker/trait.Sync.html" title="trait std::marker::Sync">Sync</a>
+    + 'static { }</code></pre><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>allocator_ext</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/163177">#163177</a>)</span></div></span><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>一种 <a href="trait.Allocator.html" title="trait std::alloc::Allocator"><code>Allocator</code></a>，可以通过
+<code>#[global_allocator]</code> 属性（贴在代码上的标记）把它注册为标准库默认使用的分配器。</p>
+<p>实现了这个 trait（规定类型需要提供哪些能力的约定）的类型，可以作为默认分配器，
+负责 <code>Box</code>、<code>Vec</code> 以及各种集合类型背后的内存分配。
+例如，<code>System</code> 分配器就实现了这个 trait，因此可以像下面这样
+明确地把它设为默认分配器：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::alloc::System;
+
+<span class="attr">#[global_allocator]
+</span><span class="kw">static </span>ALLOCATOR: System = System;</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::alloc::System;%0A++++%0A++++%23%5Bglobal_allocator%5D%0A++++static+ALLOCATOR:+System+=+System;%0A%7D&amp;edition=2024"></a></div>
+<p><code>Global</code> 分配器会把所有内存分配请求都转发给
+用 <code>#[global_allocator]</code> 标注的那个 <code>static</code>（整个程序运行期间都存在的固定变量）。因此，<code>Global</code> 自己并不
+实现 <code>GlobalAllocator</code>，因为那样会导致无限递归（函数一层层不停地调用自己，永远停不下来）。</p>
+<h2 id="给实现者的说明"><a class="doc-anchor" href="#%E7%BB%99%E5%AE%9E%E7%8E%B0%E8%80%85%E7%9A%84%E8%AF%B4%E6%98%8E">§</a><a id="note-to-implementors"></a>给实现者的说明</h2>
+<p>这个 trait 的作用，是防止出现无限递归：如果默认分配器
+试图通过 <code>Global</code> 来分配内存
+（也就是向它自己要内存），就会出现这种无限递归。</p>
+<p>什么时候应该实现这个 trait：</p>
+<ul>
+<li>自定义的全局分配器（为整个程序分配和释放内存的部件），并且它只使用系统提供的内存分配
+服务。</li>
+<li>包装了另一个分配器的分配器，而且被包装的那个分配器实现了 <code>GlobalAllocator</code>。</li>
+</ul>
+<p>什么时候<strong>不应该</strong>实现这个 trait：</p>
+<ul>
+<li>包装任意分配器的包装器（被包装的有可能正好是 <code>Global</code>，
+那样就会导致无限递归）。</li>
+</ul>
+<h2 id="安全要求"><a class="doc-anchor" href="#%E5%AE%89%E5%85%A8%E8%A6%81%E6%B1%82">§</a><a id="safety"></a>安全要求</h2>
+<p>实现全局分配器时，必须小心，不要一不小心写出无限
+递归的实现，因为 Rust 标准库里的许多功能在内部可能会分配内存。
+例如，在某些平台上，<a href="../../std/sync/struct.Mutex.html"><code>std::sync::Mutex</code></a> 可能会分配内存，
+所以在全局分配器里使用它会带来很大的问题。</p>
+<p>因此，一般来说，应该只使用
+<a href="../../core/index.html" title="mod core"><code>core</code></a> 提供的标准库功能，避免在全局分配器里使用 <a href="../../std/index.html"><code>std</code></a>。<a href="../../std/index.html"><code>std</code></a> 里有少数几个功能
+保证不会用 <code>#[global_allocator]</code> 来分配内存：</p>
+<ul>
+<li><a href="../../std/macro.thread_local.html"><code>std::thread_local</code></a>，</li>
+<li><a href="../../std/thread/fn.current.html"><code>std::thread::current</code></a>，</li>
+<li><a href="../../std/thread/fn.park.html"><code>std::thread::park</code></a>，以及 <a href="../../std/thread/struct.Thread.html"><code>std::thread::Thread</code></a> 的 <a href="../../std/thread/struct.Thread.html#method.unpark"><code>unpark</code></a> 方法和
+它的 <a href="../clone/trait.Clone.html" title="trait std::clone::Clone"><code>Clone</code></a> 实现。</li>
+</ul>
+</div></details><h2 id="dyn-compatibility" class="section-header">Dyn Compatibility<a href="#dyn-compatibility" class="anchor">§</a></h2><div class="dyn-compatibility-info"><p>This trait <b>is</b> <a href="https://doc.rust-lang.org/nightly/reference/items/traits.html#dyn-compatibility">dyn compatible</a>.</p><p><i>In older versions of Rust, dyn compatibility was called "object safety".</i></p></div><h2 id="implementors" class="section-header">Implementors<a href="#implementors" class="anchor">§</a></h2><div id="implementors-list"><div class="negative-marker"></div><section id="impl-GlobalAllocator-for-System" class="impl"><a class="src rightside" href="../../src/std/alloc.rs.html#315">Source</a><a href="#impl-GlobalAllocator-for-System" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.GlobalAllocator.html" title="trait std::alloc::GlobalAllocator">GlobalAllocator</a> for <a class="struct" href="struct.System.html" title="struct std::alloc::System">System</a></h3></section></div><script src="../../trait.impl/core/alloc/trait.GlobalAllocator.js" async></script></section></div></main></body></html>

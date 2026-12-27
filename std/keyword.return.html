@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="从函数返回一个值。"><title>return - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../" data-static-root-path="../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../static.files/favicon-044be391.svg"></head><body class="rustdoc keyword"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">return</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../std/index.html"><img class="rust-logo" src="../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><div id="rustdoc-modnav"></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1>Keyword <span class="keyword">return</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../src/std/core/src/keyword_docs.rs.html#1275">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>从函数返回一个值。</p>
+<p><code>return</code> 标记着函数里一条执行路径（程序可能走的一条路线）的终点：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">fn </span>foo() -&gt; i32 {
+    <span class="kw">return </span><span class="number">3</span>;
+}
+<span class="macro">assert_eq!</span>(foo(), <span class="number">3</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++fn+foo()+-%3E+i32+%7B%0A++++++++return+3;%0A++++%7D%0A++++assert_eq!(foo(),+3);%0A%7D&amp;edition=2024"></a></div>
+<p>当要返回的值就是函数里的最后一个表达式时，不需要 <code>return</code>。
+在这种情况下，<code>;</code> 要省略：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">fn </span>foo() -&gt; i32 {
+    <span class="number">3
+</span>}
+<span class="macro">assert_eq!</span>(foo(), <span class="number">3</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++fn+foo()+-%3E+i32+%7B%0A++++++++3%0A++++%7D%0A++++assert_eq!(foo(),+3);%0A%7D&amp;edition=2024"></a></div>
+<p><code>return</code> 会立即从函数返回（这叫“提前返回”）：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">fn </span>main() -&gt; <span class="prelude-ty">Result</span>&lt;(), <span class="kw-2">&amp;</span><span class="lifetime">'static </span>str&gt; {
+   <span class="kw">let </span>contents = <span class="string">"Hello, world!"</span>;
+
+   <span class="kw">if </span>contents.contains(<span class="string">"impossible!"</span>) {
+       <span class="kw">return </span><span class="prelude-val">Err</span>(<span class="string">"oh no!"</span>);
+   }
+
+   <span class="kw">if </span>contents.len() &gt; <span class="number">9000 </span>{
+       <span class="kw">return </span><span class="prelude-val">Err</span>(<span class="string">"over 9000!"</span>);
+   }
+
+   <span class="prelude-val">Ok</span>(())
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+-%3E+Result%3C(),+%26'static+str%3E+%7B%0A+++let+contents+=+%22Hello,+world!%22;%0A%0A+++if+contents.contains(%22impossible!%22)+%7B%0A+++++++return+Err(%22oh+no!%22);%0A+++%7D%0A%0A+++if+contents.len()+%3E+9000+%7B%0A+++++++return+Err(%22over+9000!%22);%0A+++%7D%0A%0A+++Ok(())%0A%7D&amp;edition=2024"></a></div>
+<p>在<a href="../book/ch13-01-closures.html">闭包</a>和 <a href="../std/keyword.async.html"><code>async</code></a> 块里，<code>return</code> 是从闭包或者
+<code>async</code> 块的内部返回一个值，而不是从外面的函数返回：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">fn </span>foo() -&gt; i32 {
+    <span class="kw">let </span>closure = || {
+        <span class="kw">return </span><span class="number">5</span>;
+    };
+
+    <span class="kw">let </span>future = <span class="kw">async </span>{
+        <span class="kw">return </span><span class="number">10</span>;
+    };
+
+    <span class="kw">return </span><span class="number">15</span>;
+}
+
+<span class="macro">assert_eq!</span>(foo(), <span class="number">15</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++fn+foo()+-%3E+i32+%7B%0A++++++++let+closure+=+%7C%7C+%7B%0A++++++++++++return+5;%0A++++++++%7D;%0A++++%0A++++++++let+future+=+async+%7B%0A++++++++++++return+10;%0A++++++++%7D;%0A++++%0A++++++++return+15;%0A++++%7D%0A++++%0A++++assert_eq!(foo(),+15);%0A%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>

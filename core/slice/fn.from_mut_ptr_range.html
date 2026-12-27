@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="用一个指针范围构成一个可变切片。"><title>from_mut_ptr_range in core::slice - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="core" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc fn"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">from_mut_ptr_range</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../core/index.html"><img class="rust-logo" src="../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../core/index.html">core</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">from_<wbr>mut_<wbr>ptr_<wbr>range</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#安全要求" title="安全要求">安全要求</a></li><li><a href="#可能引发-panic-的情况" title="可能引发 panic 的情况">可能引发 panic 的情况</a></li><li><a href="#注意事项" title="注意事项">注意事项</a></li><li><a href="#示例" title="示例">示例</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="index.html">In core::<wbr>slice</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">core</a>::<wbr><a href="index.html">slice</a></div><h1>Function <span class="fn">from_<wbr>mut_<wbr>ptr_<wbr>range</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../src/core/slice/raw.rs.html#347-350">Source</a> </span></div><pre class="rust item-decl"><code>pub const unsafe fn from_mut_ptr_range&lt;'a, T&gt;(
+    range: <a class="struct" href="../ops/struct.Range.html" title="struct core::ops::Range">Range</a>&lt;<a class="primitive" href="../primitive.pointer.html">*mut T</a>&gt;,
+) -&gt; &amp;'a mut <a class="primitive" href="../primitive.slice.html">[T]</a></code></pre><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>slice_from_ptr_range</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/89792">#89792</a>)</span></div></span><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>用一个指针范围构成一个可变切片。</p>
+<p>这和 <a href="fn.from_ptr_range.html" title="fn core::slice::from_ptr_range"><code>from_ptr_range</code></a> 的功能相同，只不过返回的是
+一个可变切片。</p>
+<p>这个函数对于和外部接口打交道很有用，那些接口
+用两个指针来表示内存中的一个元素范围，
+这在 C++ 中很常见。</p>
+<h2 id="安全要求"><a class="doc-anchor" href="#%E5%AE%89%E5%85%A8%E8%A6%81%E6%B1%82">§</a><a id="safety"></a>安全要求</h2>
+<p>如果违反了下面任何一个条件，行为就是未定义的：</p>
+<ul>
+<li>
+<p>这个范围的 <code>start</code> 指针必须是一个非空、<a href="../ptr/index.html#safety" title="mod core::ptr">有效</a>且正确对齐的指针，
+指向一个切片的第一个元素。</p>
+</li>
+<li>
+<p><code>end</code> 指针必须是一个<a href="../ptr/index.html#safety" title="mod core::ptr">有效</a>且正确对齐的指针，指向最后一个元素的<em>后面一个位置</em>
+的位置，使得从 end 指针到 start 指针的偏移量
+就是这个切片的长度。</p>
+</li>
+<li>
+<p>这个切片的整个内存范围必须包含在单次分配之内！
+切片永远不能跨越多次分配。</p>
+</li>
+<li>
+<p>这个范围必须包含 <code>N</code> 个连续的、类型为 <code>T</code> 的正确初始化的值。</p>
+</li>
+<li>
+<p>返回的切片所引用的内存，不能通过任何其他指针
+（不是从返回值派生出来的）来访问，在整个生命周期 <code>'a</code> 期间。
+禁止读访问和写访问。</p>
+</li>
+<li>
+<p>这个范围的总长度不能大于 <code>isize::MAX</code>，
+并且把这个大小加到 <code>start</code> 上不能在地址空间里“绕回”。
+请参阅 <a href="../primitive.pointer.html#method.offset" title="method pointer::offset"><code>pointer::offset</code></a> 的安全文档。</p>
+</li>
+</ul>
+<p>注意，用 <a href="../primitive.slice.html#method.as_mut_ptr_range" title="method slice::as_mut_ptr_range"><code>slice::as_mut_ptr_range</code></a> 创建的范围满足这些要求。</p>
+<h2 id="可能引发-panic-的情况"><a class="doc-anchor" href="#%E5%8F%AF%E8%83%BD%E5%BC%95%E5%8F%91-panic-%E7%9A%84%E6%83%85%E5%86%B5">§</a><a id="panics"></a>可能引发 panic 的情况</h2>
+<p>如果 <code>T</code> 是零大小类型（“ZST”），这个函数会 panic。</p>
+<h2 id="注意事项"><a class="doc-anchor" href="#%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9">§</a><a id="caveat"></a>注意事项</h2>
+<p>返回的切片的生命周期是从它的用法推断出来的。为了
+防止意外误用，建议把生命周期绑定到在当前上下文中
+安全的任何一个来源生命周期上，比如提供一个
+辅助函数，让它接受宿主值的生命周期作为切片的生命周期的来源，或者通过显式
+标注。</p>
+<h2 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="examples"></a>示例</h2>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#![feature(slice_from_ptr_range)]
+
+</span><span class="kw">use </span>core::slice;
+
+<span class="kw">let </span><span class="kw-2">mut </span>x = [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>];
+<span class="kw">let </span>range = x.as_mut_ptr_range();
+
+<span class="kw">unsafe </span>{
+    <span class="macro">assert_eq!</span>(slice::from_mut_ptr_range(range), <span class="kw-2">&amp;mut </span>[<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>]);
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(slice_from_ptr_range)%5D%0A%0A%0A%23%5Ballow(unused_extern_crates)%5D%0Aextern+crate+r%23core;%0Afn+main()+%7B%0A++++use+core::slice;%0A++++%0A++++let+mut+x+=+%5B1,+2,+3%5D;%0A++++let+range+=+x.as_mut_ptr_range();%0A++++%0A++++unsafe+%7B%0A++++++++assert_eq!(slice::from_mut_ptr_range(range),+%26mut+%5B1,+2,+3%5D);%0A++++%7D%0A%7D&amp;version=nightly&amp;edition=2024"></a></div></div></details></section></div></main></body></html>

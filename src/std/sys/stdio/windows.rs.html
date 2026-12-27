@@ -1,0 +1,509 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `std\src\sys\stdio\windows.rs`."><title>windows.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../../../" data-static-root-path="../../../../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../../../static.files/storage-41dd4d93.js"></script><script defer src="../../../../static.files/src-script-813739b1.js"></script><script defer src="../../../../src-files.js"></script><script defer src="../../../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc src"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">std\sys\stdio/</div>windows.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-3"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="attr">#![unstable(issue = <span class="string">"none"</span>, feature = <span class="string">"windows_stdio"</span>)]
+<a href=#2 id=2 data-nosnippet>2</a>
+<a href=#3 id=3 data-nosnippet>3</a></span><span class="kw">use </span>core::str::utf8_char_width;
+<a href=#4 id=4 data-nosnippet>4</a>
+<a href=#5 id=5 data-nosnippet>5</a><span class="attr">#[cfg(not(target_vendor = <span class="string">"win7"</span>))]
+<a href=#6 id=6 data-nosnippet>6</a></span><span class="kw">use </span><span class="kw">crate</span>::alloc::System;
+<a href=#7 id=7 data-nosnippet>7</a><span class="kw">use </span><span class="kw">crate</span>::mem::MaybeUninit;
+<a href=#8 id=8 data-nosnippet>8</a><span class="kw">use </span><span class="kw">crate</span>::os::windows::io::{FromRawHandle, IntoRawHandle};
+<a href=#9 id=9 data-nosnippet>9</a><span class="kw">use </span><span class="kw">crate</span>::sys::handle::Handle;
+<a href=#10 id=10 data-nosnippet>10</a><span class="kw">use </span><span class="kw">crate</span>::sys::pal::api::{<span class="self">self</span>, WinError};
+<a href=#11 id=11 data-nosnippet>11</a><span class="kw">use </span><span class="kw">crate</span>::sys::{c, cvt};
+<a href=#12 id=12 data-nosnippet>12</a><span class="kw">use crate</span>::{cmp, io, ptr};
+<a href=#13 id=13 data-nosnippet>13</a>
+<a href=#14 id=14 data-nosnippet>14</a><span class="attr">#[cfg(test)]
+<a href=#15 id=15 data-nosnippet>15</a></span><span class="kw">mod </span>tests;
+<a href=#16 id=16 data-nosnippet>16</a>
+<a href=#17 id=17 data-nosnippet>17</a><span class="comment">// Don't cache handles but get them fresh for every read/write. This allows us to track changes to
+<a href=#18 id=18 data-nosnippet>18</a>// the value over time (such as if a process calls `SetStdHandle` while it's running). See #40490.
+<a href=#19 id=19 data-nosnippet>19</a></span><span class="kw">pub struct </span>Stdin {
+<a href=#20 id=20 data-nosnippet>20</a>    surrogate: u16,
+<a href=#21 id=21 data-nosnippet>21</a>    incomplete_utf8: IncompleteUtf8,
+<a href=#22 id=22 data-nosnippet>22</a>}
+<a href=#23 id=23 data-nosnippet>23</a>
+<a href=#24 id=24 data-nosnippet>24</a><span class="kw">pub struct </span>Stdout {
+<a href=#25 id=25 data-nosnippet>25</a>    incomplete_utf8: IncompleteUtf8,
+<a href=#26 id=26 data-nosnippet>26</a>}
+<a href=#27 id=27 data-nosnippet>27</a>
+<a href=#28 id=28 data-nosnippet>28</a><span class="kw">pub struct </span>Stderr {
+<a href=#29 id=29 data-nosnippet>29</a>    incomplete_utf8: IncompleteUtf8,
+<a href=#30 id=30 data-nosnippet>30</a>}
+<a href=#31 id=31 data-nosnippet>31</a>
+<a href=#32 id=32 data-nosnippet>32</a><span class="kw">struct </span>IncompleteUtf8 {
+<a href=#33 id=33 data-nosnippet>33</a>    bytes: [u8; <span class="number">4</span>],
+<a href=#34 id=34 data-nosnippet>34</a>    len: u8,
+<a href=#35 id=35 data-nosnippet>35</a>}
+<a href=#36 id=36 data-nosnippet>36</a>
+<a href=#37 id=37 data-nosnippet>37</a><span class="kw">impl </span>IncompleteUtf8 {
+<a href=#38 id=38 data-nosnippet>38</a>    <span class="comment">// Implemented for use in Stdin::read.
+<a href=#39 id=39 data-nosnippet>39</a>    </span><span class="kw">fn </span>read(<span class="kw-2">&amp;mut </span><span class="self">self</span>, buf: <span class="kw-2">&amp;mut </span>[u8]) -&gt; usize {
+<a href=#40 id=40 data-nosnippet>40</a>        <span class="comment">// Write to buffer until the buffer is full or we run out of bytes.
+<a href=#41 id=41 data-nosnippet>41</a>        </span><span class="kw">let </span>to_write = cmp::min(buf.len(), <span class="self">self</span>.len <span class="kw">as </span>usize);
+<a href=#42 id=42 data-nosnippet>42</a>        buf[..to_write].copy_from_slice(<span class="kw-2">&amp;</span><span class="self">self</span>.bytes[..to_write]);
+<a href=#43 id=43 data-nosnippet>43</a>
+<a href=#44 id=44 data-nosnippet>44</a>        <span class="comment">// Rotate the remaining bytes if not enough remaining space in buffer.
+<a href=#45 id=45 data-nosnippet>45</a>        </span><span class="kw">if </span>usize::from(<span class="self">self</span>.len) &gt; buf.len() {
+<a href=#46 id=46 data-nosnippet>46</a>            <span class="self">self</span>.bytes.copy_within(to_write.., <span class="number">0</span>);
+<a href=#47 id=47 data-nosnippet>47</a>            <span class="self">self</span>.len -= to_write <span class="kw">as </span>u8;
+<a href=#48 id=48 data-nosnippet>48</a>        } <span class="kw">else </span>{
+<a href=#49 id=49 data-nosnippet>49</a>            <span class="self">self</span>.len = <span class="number">0</span>;
+<a href=#50 id=50 data-nosnippet>50</a>        }
+<a href=#51 id=51 data-nosnippet>51</a>
+<a href=#52 id=52 data-nosnippet>52</a>        to_write
+<a href=#53 id=53 data-nosnippet>53</a>    }
+<a href=#54 id=54 data-nosnippet>54</a>}
+<a href=#55 id=55 data-nosnippet>55</a>
+<a href=#56 id=56 data-nosnippet>56</a><span class="comment">// The way the console used to work up to Windows 8 is that the "LPC"s carried
+<a href=#57 id=57 data-nosnippet>57</a>// a small scratch space for reads/writes. If the client exceeded it, the server
+<a href=#58 id=58 data-nosnippet>58</a>// allocated a larger buffer from a fixed size section object. Its size was
+<a href=#59 id=59 data-nosnippet>59</a>// `CONSOLE_PORT_MEMORY_SIZE`, aka 64KiB. This meant any IO larger than that failed.
+<a href=#60 id=60 data-nosnippet>60</a>// If the Windows 7 source code ever leaks: The relevant function is `ConsoleAllocateCaptureBuffer`.
+<a href=#61 id=61 data-nosnippet>61</a>//
+<a href=#62 id=62 data-nosnippet>62</a>// It remains a good size for a stack allocated buffer, however.
+<a href=#63 id=63 data-nosnippet>63</a></span><span class="kw">const </span>MAX_BUFFER_SIZE: usize = <span class="number">8192</span>;
+<a href=#64 id=64 data-nosnippet>64</a>
+<a href=#65 id=65 data-nosnippet>65</a><span class="comment">// The standard buffer size of BufReader for Stdin should be able to hold 3x more bytes than there
+<a href=#66 id=66 data-nosnippet>66</a>// are `u16`'s in MAX_BUFFER_SIZE. This ensures the read data can always be completely decoded from
+<a href=#67 id=67 data-nosnippet>67</a>// UTF-16 to UTF-8.
+<a href=#68 id=68 data-nosnippet>68</a></span><span class="kw">pub const </span>STDIN_BUF_SIZE: usize = MAX_BUFFER_SIZE / <span class="number">2 </span>* <span class="number">3</span>;
+<a href=#69 id=69 data-nosnippet>69</a>
+<a href=#70 id=70 data-nosnippet>70</a><span class="attr">#[cfg(not(target_vendor = <span class="string">"win7"</span>))]
+<a href=#71 id=71 data-nosnippet>71</a></span><span class="kw">const </span>MAX_WRITE_HEAP_LEN: usize = <span class="number">64 </span>* <span class="number">1024</span>; <span class="comment">// In u16 -&gt; 128KiB
+<a href=#72 id=72 data-nosnippet>72</a>
+<a href=#73 id=73 data-nosnippet>73</a></span><span class="kw">pub fn </span>get_handle(handle_id: u32) -&gt; <span class="prelude-ty">Option</span>&lt;c::HANDLE&gt; {
+<a href=#74 id=74 data-nosnippet>74</a>    <span class="kw">let </span>handle = <span class="kw">unsafe </span>{ c::GetStdHandle(handle_id) };
+<a href=#75 id=75 data-nosnippet>75</a>    <span class="kw">if </span>handle.is_null() || handle == c::INVALID_HANDLE_VALUE { <span class="prelude-val">None </span>} <span class="kw">else </span>{ <span class="prelude-val">Some</span>(handle) }
+<a href=#76 id=76 data-nosnippet>76</a>}
+<a href=#77 id=77 data-nosnippet>77</a>
+<a href=#78 id=78 data-nosnippet>78</a><span class="doccomment">/// 如果 `handle` 指的是一个真正的控制台（也叫 conhost），就返回 true。
+<a href=#79 id=79 data-nosnippet>79</a></span><span class="kw">fn </span>is_console(handle: c::HANDLE) -&gt; bool {
+<a href=#80 id=80 data-nosnippet>80</a>    <span class="macro">cfg_select!</span> {
+<a href=#81 id=81 data-nosnippet>81</a>        target_vendor = <span class="string">"win7" </span>=&gt; {
+<a href=#82 id=82 data-nosnippet>82</a>            <span class="comment">// `GetConsoleMode` will return false (0) if this is a pipe (we don't care about the reported
+<a href=#83 id=83 data-nosnippet>83</a>            // mode). This will only detect Windows Console, not other terminals connected to a pipe like
+<a href=#84 id=84 data-nosnippet>84</a>            // MSYS. Which is exactly what we need, as only Windows Console needs a conversion to UTF-16.
+<a href=#85 id=85 data-nosnippet>85</a>            </span><span class="kw">let </span><span class="kw-2">mut </span>mode = <span class="number">0</span>;
+<a href=#86 id=86 data-nosnippet>86</a>            <span class="kw">unsafe </span>{ c::GetConsoleMode(handle, <span class="kw-2">&amp;mut </span>mode) != <span class="number">0 </span>}
+<a href=#87 id=87 data-nosnippet>87</a>        }
+<a href=#88 id=88 data-nosnippet>88</a>        <span class="kw">_ </span>=&gt; <span class="kw">unsafe </span>{
+<a href=#89 id=89 data-nosnippet>89</a>            <span class="comment">// `GetConsoleMode` incurs a remote RPC round-trip (= bad), so it's best avoided.
+<a href=#90 id=90 data-nosnippet>90</a>            // `NtQueryVolumeInformationFile` lets us test the handle directly.
+<a href=#91 id=91 data-nosnippet>91</a>            // The required `FILE_DEVICE_CONSOLE` type was introduced in Windows 8.
+<a href=#92 id=92 data-nosnippet>92</a>            // Fun fact: `GetFileType` uses `NtQueryVolumeInformationFile` internally.
+<a href=#93 id=93 data-nosnippet>93</a>            </span><span class="kw">let </span><span class="kw-2">mut </span>io_status = MaybeUninit::&lt;c::IO_STATUS_BLOCK&gt;::uninit();
+<a href=#94 id=94 data-nosnippet>94</a>            <span class="kw">let </span><span class="kw-2">mut </span>device_info = MaybeUninit::&lt;c::FILE_FS_DEVICE_INFORMATION&gt;::uninit();
+<a href=#95 id=95 data-nosnippet>95</a>            <span class="kw">let </span>status = c::NtQueryVolumeInformationFile(
+<a href=#96 id=96 data-nosnippet>96</a>                handle,
+<a href=#97 id=97 data-nosnippet>97</a>                io_status.as_mut_ptr(),
+<a href=#98 id=98 data-nosnippet>98</a>                device_info.as_mut_ptr().cast(),
+<a href=#99 id=99 data-nosnippet>99</a>                size_of_val(<span class="kw-2">&amp;</span>device_info) <span class="kw">as </span>u32,
+<a href=#100 id=100 data-nosnippet>100</a>                c::FileFsDeviceInformation,
+<a href=#101 id=101 data-nosnippet>101</a>            );
+<a href=#102 id=102 data-nosnippet>102</a>            status &gt;= <span class="number">0 </span>&amp;&amp; device_info.assume_init_ref().DeviceType == c::FILE_DEVICE_CONSOLE
+<a href=#103 id=103 data-nosnippet>103</a>        },
+<a href=#104 id=104 data-nosnippet>104</a>    }
+<a href=#105 id=105 data-nosnippet>105</a>}
+<a href=#106 id=106 data-nosnippet>106</a>
+<a href=#107 id=107 data-nosnippet>107</a><span class="kw">fn </span>write(handle_id: u32, data: <span class="kw-2">&amp;</span>[u8], incomplete_utf8: <span class="kw-2">&amp;mut </span>IncompleteUtf8) -&gt; io::Result&lt;usize&gt; {
+<a href=#108 id=108 data-nosnippet>108</a>    <span class="kw">if </span>data.is_empty() {
+<a href=#109 id=109 data-nosnippet>109</a>        <span class="kw">return </span><span class="prelude-val">Ok</span>(<span class="number">0</span>);
+<a href=#110 id=110 data-nosnippet>110</a>    }
+<a href=#111 id=111 data-nosnippet>111</a>
+<a href=#112 id=112 data-nosnippet>112</a>    <span class="comment">// If no handle is available, treat it like writing to NUL
+<a href=#113 id=113 data-nosnippet>113</a>    </span><span class="kw">let </span><span class="prelude-val">Some</span>(handle) = get_handle(handle_id) <span class="kw">else </span>{ <span class="kw">return </span><span class="prelude-val">Ok</span>(data.len()) };
+<a href=#114 id=114 data-nosnippet>114</a>
+<a href=#115 id=115 data-nosnippet>115</a>    <span class="comment">// At the time of writing, console IO on Windows is high latency:
+<a href=#116 id=116 data-nosnippet>116</a>    // Windows has no TTY buffers, making every call a fully synchronous RPC.
+<a href=#117 id=117 data-nosnippet>117</a>    // So, while always deferring to `write_console_utf16` wastes valuable heap for
+<a href=#118 id=118 data-nosnippet>118</a>    // our UTF16 conversion, it handily beats doing 2 (or more) costly RPC round-trips.
+<a href=#119 id=119 data-nosnippet>119</a>    </span><span class="kw">if </span>!is_console(handle) {
+<a href=#120 id=120 data-nosnippet>120</a>        <span class="kw">unsafe </span>{
+<a href=#121 id=121 data-nosnippet>121</a>            <span class="kw">let </span>handle = Handle::from_raw_handle(handle);
+<a href=#122 id=122 data-nosnippet>122</a>            <span class="kw">let </span>ret = handle.write(data);
+<a href=#123 id=123 data-nosnippet>123</a>            <span class="kw">let _ </span>= handle.into_raw_handle(); <span class="comment">// Don't close the handle
+<a href=#124 id=124 data-nosnippet>124</a>            </span>ret
+<a href=#125 id=125 data-nosnippet>125</a>        }
+<a href=#126 id=126 data-nosnippet>126</a>    } <span class="kw">else </span>{
+<a href=#127 id=127 data-nosnippet>127</a>        write_console_utf16(data, incomplete_utf8, handle)
+<a href=#128 id=128 data-nosnippet>128</a>    }
+<a href=#129 id=129 data-nosnippet>129</a>}
+<a href=#130 id=130 data-nosnippet>130</a>
+<a href=#131 id=131 data-nosnippet>131</a><span class="kw">fn </span>write_console_utf16(
+<a href=#132 id=132 data-nosnippet>132</a>    data: <span class="kw-2">&amp;</span>[u8],
+<a href=#133 id=133 data-nosnippet>133</a>    incomplete_utf8: <span class="kw-2">&amp;mut </span>IncompleteUtf8,
+<a href=#134 id=134 data-nosnippet>134</a>    handle: c::HANDLE,
+<a href=#135 id=135 data-nosnippet>135</a>) -&gt; io::Result&lt;usize&gt; {
+<a href=#136 id=136 data-nosnippet>136</a>    <span class="comment">// As stated for `MAX_BUFFER_SIZE`, Windows 7 does not support large writes at all.
+<a href=#137 id=137 data-nosnippet>137</a>    // --&gt; Fall back to the small-writes stack-alloc path.
+<a href=#138 id=138 data-nosnippet>138</a>    </span><span class="attr">#[cfg(not(target_vendor = <span class="string">"win7"</span>))]
+<a href=#139 id=139 data-nosnippet>139</a>    </span><span class="kw">if </span>data.len() &gt; MAX_BUFFER_SIZE
+<a href=#140 id=140 data-nosnippet>140</a>        &amp;&amp; <span class="kw">let </span>capacity = data.len().min(MAX_WRITE_HEAP_LEN)
+<a href=#141 id=141 data-nosnippet>141</a>        &amp;&amp; <span class="kw">let </span><span class="prelude-val">Ok</span>(<span class="kw-2">mut </span>utf16) = Box::&lt;[u16], <span class="kw">_</span>&gt;::try_new_uninit_slice_in(capacity, System)
+<a href=#142 id=142 data-nosnippet>142</a>    {
+<a href=#143 id=143 data-nosnippet>143</a>        <span class="kw">return </span>write_console_with_buffer(data, incomplete_utf8, <span class="kw-2">&amp;mut </span>utf16, handle);
+<a href=#144 id=144 data-nosnippet>144</a>    }
+<a href=#145 id=145 data-nosnippet>145</a>
+<a href=#146 id=146 data-nosnippet>146</a>    write_console_stack(data, incomplete_utf8, handle)
+<a href=#147 id=147 data-nosnippet>147</a>}
+<a href=#148 id=148 data-nosnippet>148</a>
+<a href=#149 id=149 data-nosnippet>149</a><span class="attr">#[cfg_attr(not(target_vendor = <span class="string">"win7"</span>), inline(never))] </span><span class="comment">// Avoid stack allocations unless called
+<a href=#150 id=150 data-nosnippet>150</a></span><span class="kw">fn </span>write_console_stack(
+<a href=#151 id=151 data-nosnippet>151</a>    data: <span class="kw-2">&amp;</span>[u8],
+<a href=#152 id=152 data-nosnippet>152</a>    incomplete_utf8: <span class="kw-2">&amp;mut </span>IncompleteUtf8,
+<a href=#153 id=153 data-nosnippet>153</a>    handle: c::HANDLE,
+<a href=#154 id=154 data-nosnippet>154</a>) -&gt; io::Result&lt;usize&gt; {
+<a href=#155 id=155 data-nosnippet>155</a>    <span class="kw">let </span><span class="kw-2">mut </span>utf16 = [<span class="kw">const </span>{ MaybeUninit::uninit() }; MAX_BUFFER_SIZE];
+<a href=#156 id=156 data-nosnippet>156</a>    write_console_with_buffer(data, incomplete_utf8, <span class="kw-2">&amp;mut </span>utf16, handle)
+<a href=#157 id=157 data-nosnippet>157</a>}
+<a href=#158 id=158 data-nosnippet>158</a>
+<a href=#159 id=159 data-nosnippet>159</a><span class="kw">fn </span>write_console_with_buffer(
+<a href=#160 id=160 data-nosnippet>160</a>    data: <span class="kw-2">&amp;</span>[u8],
+<a href=#161 id=161 data-nosnippet>161</a>    incomplete_utf8: <span class="kw-2">&amp;mut </span>IncompleteUtf8,
+<a href=#162 id=162 data-nosnippet>162</a>    utf16: <span class="kw-2">&amp;mut </span>[MaybeUninit&lt;u16&gt;],
+<a href=#163 id=163 data-nosnippet>163</a>    handle: c::HANDLE,
+<a href=#164 id=164 data-nosnippet>164</a>) -&gt; io::Result&lt;usize&gt; {
+<a href=#165 id=165 data-nosnippet>165</a>    <span class="kw">let </span><span class="kw-2">mut </span>written = <span class="number">0</span>;
+<a href=#166 id=166 data-nosnippet>166</a>    <span class="kw">while </span>written &lt; data.len() {
+<a href=#167 id=167 data-nosnippet>167</a>        <span class="kw">match </span>write_console_chunk(<span class="kw-2">&amp;</span>data[written..], incomplete_utf8, utf16, handle) {
+<a href=#168 id=168 data-nosnippet>168</a>            <span class="prelude-val">Ok</span>(<span class="number">0</span>) =&gt; <span class="kw">break</span>,
+<a href=#169 id=169 data-nosnippet>169</a>            <span class="prelude-val">Ok</span>(consumed) =&gt; written += consumed,
+<a href=#170 id=170 data-nosnippet>170</a>            <span class="prelude-val">Err</span>(error) <span class="kw">if </span>written == <span class="number">0 </span>=&gt; <span class="kw">return </span><span class="prelude-val">Err</span>(error),
+<a href=#171 id=171 data-nosnippet>171</a>            <span class="prelude-val">Err</span>(<span class="kw">_</span>) =&gt; <span class="kw">break</span>,
+<a href=#172 id=172 data-nosnippet>172</a>        }
+<a href=#173 id=173 data-nosnippet>173</a>    }
+<a href=#174 id=174 data-nosnippet>174</a>    <span class="prelude-val">Ok</span>(written)
+<a href=#175 id=175 data-nosnippet>175</a>}
+<a href=#176 id=176 data-nosnippet>176</a>
+<a href=#177 id=177 data-nosnippet>177</a><span class="kw">fn </span>write_console_chunk(
+<a href=#178 id=178 data-nosnippet>178</a>    data: <span class="kw-2">&amp;</span>[u8],
+<a href=#179 id=179 data-nosnippet>179</a>    incomplete_utf8: <span class="kw-2">&amp;mut </span>IncompleteUtf8,
+<a href=#180 id=180 data-nosnippet>180</a>    utf16: <span class="kw-2">&amp;mut </span>[MaybeUninit&lt;u16&gt;],
+<a href=#181 id=181 data-nosnippet>181</a>    handle: c::HANDLE,
+<a href=#182 id=182 data-nosnippet>182</a>) -&gt; io::Result&lt;usize&gt; {
+<a href=#183 id=183 data-nosnippet>183</a>    <span class="macro">debug_assert!</span>(utf16.len() &gt;= <span class="number">2</span>, <span class="string">"not enough space for a full codepoint"</span>);
+<a href=#184 id=184 data-nosnippet>184</a>    <span class="macro">debug_assert!</span>(utf16.len() &gt;= <span class="number">1024</span>, <span class="string">"unreasonably small buffer"</span>);
+<a href=#185 id=185 data-nosnippet>185</a>
+<a href=#186 id=186 data-nosnippet>186</a>    <span class="kw">let </span><span class="kw-2">mut </span>chunk_len = data.len().min(utf16.len() - incomplete_utf8.len <span class="kw">as </span>usize);
+<a href=#187 id=187 data-nosnippet>187</a>    <span class="kw">if </span>chunk_len &lt; data.len() {
+<a href=#188 id=188 data-nosnippet>188</a>        chunk_len = incomplete_utf8_suffix_start(<span class="kw-2">&amp;</span>data[..chunk_len]);
+<a href=#189 id=189 data-nosnippet>189</a>    }
+<a href=#190 id=190 data-nosnippet>190</a>    <span class="kw">let </span>data = <span class="kw-2">&amp;</span>data[..chunk_len];
+<a href=#191 id=191 data-nosnippet>191</a>    <span class="kw">let </span><span class="kw-2">mut </span>utf16_len = <span class="number">0</span>;
+<a href=#192 id=192 data-nosnippet>192</a>    <span class="kw">let </span><span class="kw-2">mut </span>remaining = data;
+<a href=#193 id=193 data-nosnippet>193</a>
+<a href=#194 id=194 data-nosnippet>194</a>    <span class="comment">// Join the incomplete sequence with the new data.
+<a href=#195 id=195 data-nosnippet>195</a>    </span><span class="kw">if </span>incomplete_utf8.len &gt; <span class="number">0 </span>{
+<a href=#196 id=196 data-nosnippet>196</a>        <span class="kw">let </span><span class="kw-2">mut </span>len = incomplete_utf8.len <span class="kw">as </span>usize;
+<a href=#197 id=197 data-nosnippet>197</a>        <span class="kw">let </span>width = utf8_char_width(incomplete_utf8.bytes[<span class="number">0</span>]);
+<a href=#198 id=198 data-nosnippet>198</a>
+<a href=#199 id=199 data-nosnippet>199</a>        <span class="comment">// Accumulate until we have a complete sequence,
+<a href=#200 id=200 data-nosnippet>200</a>        // or something recognizable as a invalid sequence.
+<a href=#201 id=201 data-nosnippet>201</a>        </span><span class="kw">while </span>len &lt; width
+<a href=#202 id=202 data-nosnippet>202</a>            &amp;&amp; <span class="kw">let </span><span class="prelude-val">Some</span>((<span class="kw-2">&amp;</span>b, rest)) = remaining.split_first()
+<a href=#203 id=203 data-nosnippet>203</a>            &amp;&amp; b &amp; <span class="number">0xc0 </span>== <span class="number">0x80
+<a href=#204 id=204 data-nosnippet>204</a>        </span>{
+<a href=#205 id=205 data-nosnippet>205</a>            incomplete_utf8.bytes[len] = b;
+<a href=#206 id=206 data-nosnippet>206</a>            len += <span class="number">1</span>;
+<a href=#207 id=207 data-nosnippet>207</a>            remaining = rest;
+<a href=#208 id=208 data-nosnippet>208</a>        }
+<a href=#209 id=209 data-nosnippet>209</a>
+<a href=#210 id=210 data-nosnippet>210</a>        <span class="comment">// If we consumed all of `data` without completing the sequence we're done.
+<a href=#211 id=211 data-nosnippet>211</a>        </span><span class="kw">if </span>len &lt; width &amp;&amp; remaining.is_empty() {
+<a href=#212 id=212 data-nosnippet>212</a>            incomplete_utf8.len = len <span class="kw">as </span>u8;
+<a href=#213 id=213 data-nosnippet>213</a>            <span class="kw">return </span><span class="prelude-val">Ok</span>(data.len());
+<a href=#214 id=214 data-nosnippet>214</a>        }
+<a href=#215 id=215 data-nosnippet>215</a>
+<a href=#216 id=216 data-nosnippet>216</a>        utf16_len = utf8_to_utf16(<span class="kw-2">&amp;</span>incomplete_utf8.bytes[..len], utf16)<span class="question-mark">?</span>;
+<a href=#217 id=217 data-nosnippet>217</a>    }
+<a href=#218 id=218 data-nosnippet>218</a>
+<a href=#219 id=219 data-nosnippet>219</a>    <span class="comment">// Strip off any incomplete, trailing UTF8 sequence.
+<a href=#220 id=220 data-nosnippet>220</a>    </span><span class="kw">let </span>(remaining, trailing) = remaining.split_at(incomplete_utf8_suffix_start(remaining));
+<a href=#221 id=221 data-nosnippet>221</a>
+<a href=#222 id=222 data-nosnippet>222</a>    <span class="comment">// Convert the bulk of the data to UTF16.
+<a href=#223 id=223 data-nosnippet>223</a>    </span><span class="kw">if </span>!remaining.is_empty() {
+<a href=#224 id=224 data-nosnippet>224</a>        utf16_len += utf8_to_utf16(remaining, <span class="kw-2">&amp;mut </span>utf16[utf16_len..])<span class="question-mark">?</span>;
+<a href=#225 id=225 data-nosnippet>225</a>    }
+<a href=#226 id=226 data-nosnippet>226</a>
+<a href=#227 id=227 data-nosnippet>227</a>    <span class="kw">if </span>utf16_len != <span class="number">0 </span>{
+<a href=#228 id=228 data-nosnippet>228</a>        <span class="comment">// NOTE: WriteConsoleW does not result in short writes.
+<a href=#229 id=229 data-nosnippet>229</a>        </span><span class="kw">let </span><span class="kw-2">mut </span>written = <span class="number">0</span>;
+<a href=#230 id=230 data-nosnippet>230</a>        cvt(<span class="kw">unsafe </span>{
+<a href=#231 id=231 data-nosnippet>231</a>            c::WriteConsoleW(
+<a href=#232 id=232 data-nosnippet>232</a>                handle,
+<a href=#233 id=233 data-nosnippet>233</a>                utf16.as_ptr().cast(),
+<a href=#234 id=234 data-nosnippet>234</a>                utf16_len <span class="kw">as </span>u32,
+<a href=#235 id=235 data-nosnippet>235</a>                <span class="kw-2">&amp;mut </span>written,
+<a href=#236 id=236 data-nosnippet>236</a>                ptr::null_mut(),
+<a href=#237 id=237 data-nosnippet>237</a>            )
+<a href=#238 id=238 data-nosnippet>238</a>        })<span class="question-mark">?</span>;
+<a href=#239 id=239 data-nosnippet>239</a>    }
+<a href=#240 id=240 data-nosnippet>240</a>
+<a href=#241 id=241 data-nosnippet>241</a>    incomplete_utf8.bytes[..trailing.len()].copy_from_slice(trailing);
+<a href=#242 id=242 data-nosnippet>242</a>    incomplete_utf8.len = trailing.len() <span class="kw">as </span>u8;
+<a href=#243 id=243 data-nosnippet>243</a>    <span class="prelude-val">Ok</span>(data.len())
+<a href=#244 id=244 data-nosnippet>244</a>}
+<a href=#245 id=245 data-nosnippet>245</a>
+<a href=#246 id=246 data-nosnippet>246</a><span class="kw">fn </span>incomplete_utf8_suffix_start(bytes: <span class="kw-2">&amp;</span>[u8]) -&gt; usize {
+<a href=#247 id=247 data-nosnippet>247</a>    <span class="kw">for </span>length <span class="kw">in </span><span class="number">1</span>..=<span class="number">3</span>.min(bytes.len()) {
+<a href=#248 id=248 data-nosnippet>248</a>        <span class="kw">let </span>start = bytes.len() - length;
+<a href=#249 id=249 data-nosnippet>249</a>        <span class="kw">let </span>byte = bytes[start];
+<a href=#250 id=250 data-nosnippet>250</a>        <span class="kw">if </span>byte &amp; <span class="number">0xc0 </span>!= <span class="number">0x80 </span>{
+<a href=#251 id=251 data-nosnippet>251</a>            <span class="kw">return if </span>utf8_char_width(byte) &gt; length { start } <span class="kw">else </span>{ bytes.len() };
+<a href=#252 id=252 data-nosnippet>252</a>        }
+<a href=#253 id=253 data-nosnippet>253</a>    }
+<a href=#254 id=254 data-nosnippet>254</a>    bytes.len()
+<a href=#255 id=255 data-nosnippet>255</a>}
+<a href=#256 id=256 data-nosnippet>256</a>
+<a href=#257 id=257 data-nosnippet>257</a><span class="kw">impl </span>Stdin {
+<a href=#258 id=258 data-nosnippet>258</a>    <span class="kw">pub const fn </span>new() -&gt; Stdin {
+<a href=#259 id=259 data-nosnippet>259</a>        Stdin { surrogate: <span class="number">0</span>, incomplete_utf8: IncompleteUtf8::new() }
+<a href=#260 id=260 data-nosnippet>260</a>    }
+<a href=#261 id=261 data-nosnippet>261</a>}
+<a href=#262 id=262 data-nosnippet>262</a>
+<a href=#263 id=263 data-nosnippet>263</a><span class="kw">impl </span>io::Read <span class="kw">for </span>Stdin {
+<a href=#264 id=264 data-nosnippet>264</a>    <span class="kw">fn </span>read(<span class="kw-2">&amp;mut </span><span class="self">self</span>, buf: <span class="kw-2">&amp;mut </span>[u8]) -&gt; io::Result&lt;usize&gt; {
+<a href=#265 id=265 data-nosnippet>265</a>        <span class="comment">// If no handle is available then treat it as if reading from NUL
+<a href=#266 id=266 data-nosnippet>266</a>        </span><span class="kw">let </span><span class="prelude-val">Some</span>(handle) = get_handle(c::STD_INPUT_HANDLE) <span class="kw">else </span>{ <span class="kw">return </span><span class="prelude-val">Ok</span>(<span class="number">0</span>) };
+<a href=#267 id=267 data-nosnippet>267</a>        <span class="kw">if </span>!is_console(handle) {
+<a href=#268 id=268 data-nosnippet>268</a>            <span class="kw">unsafe </span>{
+<a href=#269 id=269 data-nosnippet>269</a>                <span class="kw">let </span>handle = Handle::from_raw_handle(handle);
+<a href=#270 id=270 data-nosnippet>270</a>                <span class="kw">let </span>ret = handle.read(buf);
+<a href=#271 id=271 data-nosnippet>271</a>                <span class="kw">let _ </span>= handle.into_raw_handle(); <span class="comment">// Don't close the handle
+<a href=#272 id=272 data-nosnippet>272</a>                </span><span class="kw">return </span>ret;
+<a href=#273 id=273 data-nosnippet>273</a>            }
+<a href=#274 id=274 data-nosnippet>274</a>        }
+<a href=#275 id=275 data-nosnippet>275</a>
+<a href=#276 id=276 data-nosnippet>276</a>        <span class="comment">// If there are bytes in the incomplete utf-8, start with those.
+<a href=#277 id=277 data-nosnippet>277</a>        // (No-op if there is nothing in the buffer.)
+<a href=#278 id=278 data-nosnippet>278</a>        </span><span class="kw">let </span><span class="kw-2">mut </span>bytes_copied = <span class="self">self</span>.incomplete_utf8.read(buf);
+<a href=#279 id=279 data-nosnippet>279</a>
+<a href=#280 id=280 data-nosnippet>280</a>        <span class="kw">if </span>bytes_copied == buf.len() {
+<a href=#281 id=281 data-nosnippet>281</a>            <span class="prelude-val">Ok</span>(bytes_copied)
+<a href=#282 id=282 data-nosnippet>282</a>        } <span class="kw">else if </span>buf.len() - bytes_copied &lt; <span class="number">4 </span>{
+<a href=#283 id=283 data-nosnippet>283</a>            <span class="comment">// Not enough space to get a UTF-8 byte. We will use the incomplete UTF8.
+<a href=#284 id=284 data-nosnippet>284</a>            </span><span class="kw">let </span><span class="kw-2">mut </span>utf16_buf = [MaybeUninit::new(<span class="number">0</span>); <span class="number">2</span>];
+<a href=#285 id=285 data-nosnippet>285</a>            <span class="comment">// Read one u16 character.
+<a href=#286 id=286 data-nosnippet>286</a>            </span><span class="kw">let </span>read = read_u16s_fixup_surrogates(handle, <span class="kw-2">&amp;mut </span>utf16_buf, <span class="number">1</span>, <span class="kw-2">&amp;mut </span><span class="self">self</span>.surrogate)<span class="question-mark">?</span>;
+<a href=#287 id=287 data-nosnippet>287</a>            <span class="comment">// Read bytes, using the (now-empty) self.incomplete_utf8 as extra space.
+<a href=#288 id=288 data-nosnippet>288</a>            </span><span class="kw">let </span>read_bytes = utf16_to_utf8(
+<a href=#289 id=289 data-nosnippet>289</a>                <span class="kw">unsafe </span>{ utf16_buf[..read].assume_init_ref() },
+<a href=#290 id=290 data-nosnippet>290</a>                <span class="kw-2">&amp;mut </span><span class="self">self</span>.incomplete_utf8.bytes,
+<a href=#291 id=291 data-nosnippet>291</a>            )<span class="question-mark">?</span>;
+<a href=#292 id=292 data-nosnippet>292</a>
+<a href=#293 id=293 data-nosnippet>293</a>            <span class="comment">// Read in the bytes from incomplete_utf8 until the buffer is full.
+<a href=#294 id=294 data-nosnippet>294</a>            </span><span class="self">self</span>.incomplete_utf8.len = read_bytes <span class="kw">as </span>u8;
+<a href=#295 id=295 data-nosnippet>295</a>            <span class="comment">// No-op if no bytes.
+<a href=#296 id=296 data-nosnippet>296</a>            </span>bytes_copied += <span class="self">self</span>.incomplete_utf8.read(<span class="kw-2">&amp;mut </span>buf[bytes_copied..]);
+<a href=#297 id=297 data-nosnippet>297</a>            <span class="prelude-val">Ok</span>(bytes_copied)
+<a href=#298 id=298 data-nosnippet>298</a>        } <span class="kw">else </span>{
+<a href=#299 id=299 data-nosnippet>299</a>            <span class="kw">let </span><span class="kw-2">mut </span>utf16_buf = [MaybeUninit::&lt;u16&gt;::uninit(); MAX_BUFFER_SIZE / <span class="number">2</span>];
+<a href=#300 id=300 data-nosnippet>300</a>
+<a href=#301 id=301 data-nosnippet>301</a>            <span class="comment">// In the worst case, a UTF-8 string can take 3 bytes for every `u16` of a UTF-16. So
+<a href=#302 id=302 data-nosnippet>302</a>            // we can read at most a third of `buf.len()` chars and uphold the guarantee no data gets
+<a href=#303 id=303 data-nosnippet>303</a>            // lost.
+<a href=#304 id=304 data-nosnippet>304</a>            </span><span class="kw">let </span>amount = cmp::min(buf.len() / <span class="number">3</span>, utf16_buf.len());
+<a href=#305 id=305 data-nosnippet>305</a>            <span class="kw">let </span>read =
+<a href=#306 id=306 data-nosnippet>306</a>                read_u16s_fixup_surrogates(handle, <span class="kw-2">&amp;mut </span>utf16_buf, amount, <span class="kw-2">&amp;mut </span><span class="self">self</span>.surrogate)<span class="question-mark">?</span>;
+<a href=#307 id=307 data-nosnippet>307</a>            <span class="comment">// Safety `read_u16s_fixup_surrogates` returns the number of items
+<a href=#308 id=308 data-nosnippet>308</a>            // initialized.
+<a href=#309 id=309 data-nosnippet>309</a>            </span><span class="kw">let </span>utf16s = <span class="kw">unsafe </span>{ utf16_buf[..read].assume_init_ref() };
+<a href=#310 id=310 data-nosnippet>310</a>            <span class="kw">match </span>utf16_to_utf8(utf16s, buf) {
+<a href=#311 id=311 data-nosnippet>311</a>                <span class="prelude-val">Ok</span>(value) =&gt; <span class="prelude-val">Ok</span>(bytes_copied + value),
+<a href=#312 id=312 data-nosnippet>312</a>                <span class="prelude-val">Err</span>(e) =&gt; <span class="prelude-val">Err</span>(e),
+<a href=#313 id=313 data-nosnippet>313</a>            }
+<a href=#314 id=314 data-nosnippet>314</a>        }
+<a href=#315 id=315 data-nosnippet>315</a>    }
+<a href=#316 id=316 data-nosnippet>316</a>}
+<a href=#317 id=317 data-nosnippet>317</a>
+<a href=#318 id=318 data-nosnippet>318</a><span class="comment">// We assume that if the last `u16` is an unpaired surrogate they got sliced apart by our
+<a href=#319 id=319 data-nosnippet>319</a>// buffer size, and keep it around for the next read hoping to put them together.
+<a href=#320 id=320 data-nosnippet>320</a>// This is a best effort, and might not work if we are not the only reader on Stdin.
+<a href=#321 id=321 data-nosnippet>321</a></span><span class="kw">fn </span>read_u16s_fixup_surrogates(
+<a href=#322 id=322 data-nosnippet>322</a>    handle: c::HANDLE,
+<a href=#323 id=323 data-nosnippet>323</a>    buf: <span class="kw-2">&amp;mut </span>[MaybeUninit&lt;u16&gt;],
+<a href=#324 id=324 data-nosnippet>324</a>    <span class="kw-2">mut </span>amount: usize,
+<a href=#325 id=325 data-nosnippet>325</a>    surrogate: <span class="kw-2">&amp;mut </span>u16,
+<a href=#326 id=326 data-nosnippet>326</a>) -&gt; io::Result&lt;usize&gt; {
+<a href=#327 id=327 data-nosnippet>327</a>    <span class="comment">// Insert possibly remaining unpaired surrogate from last read.
+<a href=#328 id=328 data-nosnippet>328</a>    </span><span class="kw">let </span><span class="kw-2">mut </span>start = <span class="number">0</span>;
+<a href=#329 id=329 data-nosnippet>329</a>    <span class="kw">if </span><span class="kw-2">*</span>surrogate != <span class="number">0 </span>{
+<a href=#330 id=330 data-nosnippet>330</a>        buf[<span class="number">0</span>] = MaybeUninit::new(<span class="kw-2">*</span>surrogate);
+<a href=#331 id=331 data-nosnippet>331</a>        <span class="kw-2">*</span>surrogate = <span class="number">0</span>;
+<a href=#332 id=332 data-nosnippet>332</a>        start = <span class="number">1</span>;
+<a href=#333 id=333 data-nosnippet>333</a>        <span class="kw">if </span>amount == <span class="number">1 </span>{
+<a href=#334 id=334 data-nosnippet>334</a>            <span class="comment">// Special case: `Stdin::read` guarantees we can always read at least one new `u16`
+<a href=#335 id=335 data-nosnippet>335</a>            // and combine it with an unpaired surrogate, because the UTF-8 buffer is at least
+<a href=#336 id=336 data-nosnippet>336</a>            // 4 bytes.
+<a href=#337 id=337 data-nosnippet>337</a>            </span>amount = <span class="number">2</span>;
+<a href=#338 id=338 data-nosnippet>338</a>        }
+<a href=#339 id=339 data-nosnippet>339</a>    }
+<a href=#340 id=340 data-nosnippet>340</a>    <span class="kw">let </span><span class="kw-2">mut </span>amount = read_u16s(handle, <span class="kw-2">&amp;mut </span>buf[start..amount])<span class="question-mark">? </span>+ start;
+<a href=#341 id=341 data-nosnippet>341</a>
+<a href=#342 id=342 data-nosnippet>342</a>    <span class="kw">if </span>amount &gt; <span class="number">0 </span>{
+<a href=#343 id=343 data-nosnippet>343</a>        <span class="comment">// Safety: The returned `amount` is the number of values initialized,
+<a href=#344 id=344 data-nosnippet>344</a>        // and it is not 0, so we know that `buf[amount - 1]` have been
+<a href=#345 id=345 data-nosnippet>345</a>        // initialized.
+<a href=#346 id=346 data-nosnippet>346</a>        </span><span class="kw">let </span>last_char = <span class="kw">unsafe </span>{ buf[amount - <span class="number">1</span>].assume_init() };
+<a href=#347 id=347 data-nosnippet>347</a>        <span class="kw">if </span><span class="macro">matches!</span>(last_char, <span class="number">0xD800</span>..=<span class="number">0xDBFF</span>) {
+<a href=#348 id=348 data-nosnippet>348</a>            <span class="comment">// high surrogate
+<a href=#349 id=349 data-nosnippet>349</a>            </span><span class="kw-2">*</span>surrogate = last_char;
+<a href=#350 id=350 data-nosnippet>350</a>            amount -= <span class="number">1</span>;
+<a href=#351 id=351 data-nosnippet>351</a>        }
+<a href=#352 id=352 data-nosnippet>352</a>    }
+<a href=#353 id=353 data-nosnippet>353</a>    <span class="prelude-val">Ok</span>(amount)
+<a href=#354 id=354 data-nosnippet>354</a>}
+<a href=#355 id=355 data-nosnippet>355</a>
+<a href=#356 id=356 data-nosnippet>356</a><span class="comment">// Returns `Ok(n)` if it initialized `n` values in `buf`.
+<a href=#357 id=357 data-nosnippet>357</a></span><span class="kw">fn </span>read_u16s(handle: c::HANDLE, buf: <span class="kw-2">&amp;mut </span>[MaybeUninit&lt;u16&gt;]) -&gt; io::Result&lt;usize&gt; {
+<a href=#358 id=358 data-nosnippet>358</a>    <span class="comment">// Configure the `pInputControl` parameter to not only return on `\r\n` but also Ctrl-Z, the
+<a href=#359 id=359 data-nosnippet>359</a>    // traditional DOS method to indicate end of character stream / user input (SUB).
+<a href=#360 id=360 data-nosnippet>360</a>    // See #38274 and https://stackoverflow.com/questions/43836040/win-api-readconsole.
+<a href=#361 id=361 data-nosnippet>361</a>    </span><span class="kw">const </span>CTRL_Z: u16 = <span class="number">0x1A</span>;
+<a href=#362 id=362 data-nosnippet>362</a>    <span class="kw">const </span>CTRL_Z_MASK: u32 = <span class="number">1 </span>&lt;&lt; CTRL_Z;
+<a href=#363 id=363 data-nosnippet>363</a>    <span class="kw">let </span>input_control = c::CONSOLE_READCONSOLE_CONTROL {
+<a href=#364 id=364 data-nosnippet>364</a>        nLength: size_of::&lt;c::CONSOLE_READCONSOLE_CONTROL&gt;() <span class="kw">as </span>u32,
+<a href=#365 id=365 data-nosnippet>365</a>        nInitialChars: <span class="number">0</span>,
+<a href=#366 id=366 data-nosnippet>366</a>        dwCtrlWakeupMask: CTRL_Z_MASK,
+<a href=#367 id=367 data-nosnippet>367</a>        dwControlKeyState: <span class="number">0</span>,
+<a href=#368 id=368 data-nosnippet>368</a>    };
+<a href=#369 id=369 data-nosnippet>369</a>
+<a href=#370 id=370 data-nosnippet>370</a>    <span class="kw">let </span><span class="kw-2">mut </span>amount = <span class="number">0</span>;
+<a href=#371 id=371 data-nosnippet>371</a>    <span class="kw">loop </span>{
+<a href=#372 id=372 data-nosnippet>372</a>        cvt(<span class="kw">unsafe </span>{
+<a href=#373 id=373 data-nosnippet>373</a>            c::SetLastError(<span class="number">0</span>);
+<a href=#374 id=374 data-nosnippet>374</a>            c::ReadConsoleW(
+<a href=#375 id=375 data-nosnippet>375</a>                handle,
+<a href=#376 id=376 data-nosnippet>376</a>                buf.as_mut_ptr() <span class="kw">as </span><span class="kw-2">*mut </span>core::ffi::c_void,
+<a href=#377 id=377 data-nosnippet>377</a>                buf.len() <span class="kw">as </span>u32,
+<a href=#378 id=378 data-nosnippet>378</a>                <span class="kw-2">&amp;mut </span>amount,
+<a href=#379 id=379 data-nosnippet>379</a>                <span class="kw-2">&amp;</span>input_control,
+<a href=#380 id=380 data-nosnippet>380</a>            )
+<a href=#381 id=381 data-nosnippet>381</a>        })<span class="question-mark">?</span>;
+<a href=#382 id=382 data-nosnippet>382</a>
+<a href=#383 id=383 data-nosnippet>383</a>        <span class="comment">// ReadConsoleW returns success with ERROR_OPERATION_ABORTED for Ctrl-C or Ctrl-Break.
+<a href=#384 id=384 data-nosnippet>384</a>        // Explicitly check for that case here and try again.
+<a href=#385 id=385 data-nosnippet>385</a>        </span><span class="kw">if </span>amount == <span class="number">0 </span>&amp;&amp; api::get_last_error() == WinError::OPERATION_ABORTED {
+<a href=#386 id=386 data-nosnippet>386</a>            <span class="kw">continue</span>;
+<a href=#387 id=387 data-nosnippet>387</a>        }
+<a href=#388 id=388 data-nosnippet>388</a>        <span class="kw">break</span>;
+<a href=#389 id=389 data-nosnippet>389</a>    }
+<a href=#390 id=390 data-nosnippet>390</a>    <span class="comment">// Safety: if `amount &gt; 0`, then that many bytes were written, so
+<a href=#391 id=391 data-nosnippet>391</a>    // `buf[amount as usize - 1]` has been initialized.
+<a href=#392 id=392 data-nosnippet>392</a>    </span><span class="kw">if </span>amount &gt; <span class="number">0 </span>&amp;&amp; <span class="kw">unsafe </span>{ buf[amount <span class="kw">as </span>usize - <span class="number">1</span>].assume_init() } == CTRL_Z {
+<a href=#393 id=393 data-nosnippet>393</a>        amount -= <span class="number">1</span>;
+<a href=#394 id=394 data-nosnippet>394</a>    }
+<a href=#395 id=395 data-nosnippet>395</a>    <span class="prelude-val">Ok</span>(amount <span class="kw">as </span>usize)
+<a href=#396 id=396 data-nosnippet>396</a>}
+<a href=#397 id=397 data-nosnippet>397</a>
+<a href=#398 id=398 data-nosnippet>398</a><span class="kw">fn </span>utf16_to_utf8(utf16: <span class="kw-2">&amp;</span>[u16], utf8: <span class="kw-2">&amp;mut </span>[u8]) -&gt; io::Result&lt;usize&gt; {
+<a href=#399 id=399 data-nosnippet>399</a>    <span class="macro">debug_assert!</span>(utf16.len() &lt;= i32::MAX <span class="kw">as </span>usize);
+<a href=#400 id=400 data-nosnippet>400</a>    <span class="macro">debug_assert!</span>(utf8.len() &lt;= i32::MAX <span class="kw">as </span>usize);
+<a href=#401 id=401 data-nosnippet>401</a>
+<a href=#402 id=402 data-nosnippet>402</a>    <span class="kw">if </span>utf16.is_empty() {
+<a href=#403 id=403 data-nosnippet>403</a>        <span class="kw">return </span><span class="prelude-val">Ok</span>(<span class="number">0</span>);
+<a href=#404 id=404 data-nosnippet>404</a>    }
+<a href=#405 id=405 data-nosnippet>405</a>
+<a href=#406 id=406 data-nosnippet>406</a>    <span class="kw">let </span>result = <span class="kw">unsafe </span>{
+<a href=#407 id=407 data-nosnippet>407</a>        c::WideCharToMultiByte(
+<a href=#408 id=408 data-nosnippet>408</a>            c::CP_UTF8,         <span class="comment">// CodePage
+<a href=#409 id=409 data-nosnippet>409</a>            </span><span class="number">0</span>,                  <span class="comment">// dwFlags
+<a href=#410 id=410 data-nosnippet>410</a>            </span>utf16.as_ptr(),     <span class="comment">// lpWideCharStr
+<a href=#411 id=411 data-nosnippet>411</a>            </span>utf16.len() <span class="kw">as </span>i32, <span class="comment">// cchWideChar
+<a href=#412 id=412 data-nosnippet>412</a>            </span>utf8.as_mut_ptr(),  <span class="comment">// lpMultiByteStr
+<a href=#413 id=413 data-nosnippet>413</a>            </span>utf8.len() <span class="kw">as </span>i32,  <span class="comment">// cbMultiByte
+<a href=#414 id=414 data-nosnippet>414</a>            </span>ptr::null(),        <span class="comment">// lpDefaultChar
+<a href=#415 id=415 data-nosnippet>415</a>            </span>ptr::null_mut(),    <span class="comment">// lpUsedDefaultChar
+<a href=#416 id=416 data-nosnippet>416</a>        </span>)
+<a href=#417 id=417 data-nosnippet>417</a>    };
+<a href=#418 id=418 data-nosnippet>418</a>    <span class="kw">if </span>result == <span class="number">0 </span>{
+<a href=#419 id=419 data-nosnippet>419</a>        <span class="kw">return </span><span class="prelude-val">Err</span>(io::Error::last_os_error());
+<a href=#420 id=420 data-nosnippet>420</a>    } <span class="kw">else </span>{
+<a href=#421 id=421 data-nosnippet>421</a>        <span class="prelude-val">Ok</span>(result <span class="kw">as </span>usize)
+<a href=#422 id=422 data-nosnippet>422</a>    }
+<a href=#423 id=423 data-nosnippet>423</a>}
+<a href=#424 id=424 data-nosnippet>424</a>
+<a href=#425 id=425 data-nosnippet>425</a><span class="kw">fn </span>utf8_to_utf16(data: <span class="kw-2">&amp;</span>[u8], utf16: <span class="kw-2">&amp;mut </span>[MaybeUninit&lt;u16&gt;]) -&gt; io::Result&lt;usize&gt; {
+<a href=#426 id=426 data-nosnippet>426</a>    <span class="macro">debug_assert!</span>(!data.is_empty());
+<a href=#427 id=427 data-nosnippet>427</a>
+<a href=#428 id=428 data-nosnippet>428</a>    <span class="kw">if </span>utf16.is_empty() {
+<a href=#429 id=429 data-nosnippet>429</a>        <span class="kw">return </span><span class="prelude-val">Ok</span>(<span class="number">0</span>);
+<a href=#430 id=430 data-nosnippet>430</a>    }
+<a href=#431 id=431 data-nosnippet>431</a>
+<a href=#432 id=432 data-nosnippet>432</a>    <span class="comment">// Fun fact: As is often the case, Windows' algorithm predates Unicode's recommendation.
+<a href=#433 id=433 data-nosnippet>433</a>    // The current behavior was implemented for Windows Vista (2007) and Unicode's recommendation
+<a href=#434 id=434 data-nosnippet>434</a>    // for "Best Practices for Using U+FFFD" came with Unicode 5.2 (2009) [^1]. So, now if a
+<a href=#435 id=435 data-nosnippet>435</a>    // continuation byte violates a boundary limit, it should restore it [^2], but this consumes it.
+<a href=#436 id=436 data-nosnippet>436</a>    // For instance, `ED A0 80` produces two U+FFFD with this API, while it should be three.
+<a href=#437 id=437 data-nosnippet>437</a>    // In practice this difference bears no meaning for console output.
+<a href=#438 id=438 data-nosnippet>438</a>    //
+<a href=#439 id=439 data-nosnippet>439</a>    // NOTE: However, it means we have to be careful about the treatment of `incomplete_utf8`,
+<a href=#440 id=440 data-nosnippet>440</a>    // because the behavior of `MultiByteToWideChar` could theoretically change in the future.
+<a href=#441 id=441 data-nosnippet>441</a>    //
+<a href=#442 id=442 data-nosnippet>442</a>    // `MultiByteToWideChar` is technically a fancy wrapper around `RtlUTF8ToUnicodeN`,
+<a href=#443 id=443 data-nosnippet>443</a>    // whose MSDN is a bit more enlightening about the behavior of the conversion.
+<a href=#444 id=444 data-nosnippet>444</a>    // Despite its name, it's not a syscall, but a simple function inside ntdll.dll.
+<a href=#445 id=445 data-nosnippet>445</a>    //
+<a href=#446 id=446 data-nosnippet>446</a>    // [^1]: https://www.unicode.org/review/pr-121.html
+<a href=#447 id=447 data-nosnippet>447</a>    // [^2]: https://encoding.spec.whatwg.org/#utf-8-decoder
+<a href=#448 id=448 data-nosnippet>448</a>    </span><span class="kw">let </span>len = <span class="kw">unsafe </span>{
+<a href=#449 id=449 data-nosnippet>449</a>        c::MultiByteToWideChar(
+<a href=#450 id=450 data-nosnippet>450</a>            c::CP_UTF8,
+<a href=#451 id=451 data-nosnippet>451</a>            <span class="number">0</span>,
+<a href=#452 id=452 data-nosnippet>452</a>            data.as_ptr().cast(),
+<a href=#453 id=453 data-nosnippet>453</a>            data.len() <span class="kw">as </span>i32,
+<a href=#454 id=454 data-nosnippet>454</a>            utf16.as_mut_ptr().cast(),
+<a href=#455 id=455 data-nosnippet>455</a>            utf16.len() <span class="kw">as </span>i32,
+<a href=#456 id=456 data-nosnippet>456</a>        )
+<a href=#457 id=457 data-nosnippet>457</a>    };
+<a href=#458 id=458 data-nosnippet>458</a>    <span class="kw">if </span>len &lt;= <span class="number">0 </span>{
+<a href=#459 id=459 data-nosnippet>459</a>        <span class="kw">return </span><span class="prelude-val">Err</span>(io::Error::last_os_error());
+<a href=#460 id=460 data-nosnippet>460</a>    }
+<a href=#461 id=461 data-nosnippet>461</a>    <span class="prelude-val">Ok</span>(len <span class="kw">as </span>usize)
+<a href=#462 id=462 data-nosnippet>462</a>}
+<a href=#463 id=463 data-nosnippet>463</a>
+<a href=#464 id=464 data-nosnippet>464</a><span class="kw">impl </span>IncompleteUtf8 {
+<a href=#465 id=465 data-nosnippet>465</a>    <span class="kw">pub const fn </span>new() -&gt; IncompleteUtf8 {
+<a href=#466 id=466 data-nosnippet>466</a>        IncompleteUtf8 { bytes: [<span class="number">0</span>; char::MAX_LEN_UTF8], len: <span class="number">0 </span>}
+<a href=#467 id=467 data-nosnippet>467</a>    }
+<a href=#468 id=468 data-nosnippet>468</a>}
+<a href=#469 id=469 data-nosnippet>469</a>
+<a href=#470 id=470 data-nosnippet>470</a><span class="kw">impl </span>Stdout {
+<a href=#471 id=471 data-nosnippet>471</a>    <span class="kw">pub const fn </span>new() -&gt; Stdout {
+<a href=#472 id=472 data-nosnippet>472</a>        Stdout { incomplete_utf8: IncompleteUtf8::new() }
+<a href=#473 id=473 data-nosnippet>473</a>    }
+<a href=#474 id=474 data-nosnippet>474</a>}
+<a href=#475 id=475 data-nosnippet>475</a>
+<a href=#476 id=476 data-nosnippet>476</a><span class="kw">impl </span>io::Write <span class="kw">for </span>Stdout {
+<a href=#477 id=477 data-nosnippet>477</a>    <span class="kw">fn </span>write(<span class="kw-2">&amp;mut </span><span class="self">self</span>, buf: <span class="kw-2">&amp;</span>[u8]) -&gt; io::Result&lt;usize&gt; {
+<a href=#478 id=478 data-nosnippet>478</a>        write(c::STD_OUTPUT_HANDLE, buf, <span class="kw-2">&amp;mut </span><span class="self">self</span>.incomplete_utf8)
+<a href=#479 id=479 data-nosnippet>479</a>    }
+<a href=#480 id=480 data-nosnippet>480</a>
+<a href=#481 id=481 data-nosnippet>481</a>    <span class="kw">fn </span>flush(<span class="kw-2">&amp;mut </span><span class="self">self</span>) -&gt; io::Result&lt;()&gt; {
+<a href=#482 id=482 data-nosnippet>482</a>        <span class="prelude-val">Ok</span>(())
+<a href=#483 id=483 data-nosnippet>483</a>    }
+<a href=#484 id=484 data-nosnippet>484</a>}
+<a href=#485 id=485 data-nosnippet>485</a>
+<a href=#486 id=486 data-nosnippet>486</a><span class="kw">impl </span>Stderr {
+<a href=#487 id=487 data-nosnippet>487</a>    <span class="kw">pub const fn </span>new() -&gt; Stderr {
+<a href=#488 id=488 data-nosnippet>488</a>        Stderr { incomplete_utf8: IncompleteUtf8::new() }
+<a href=#489 id=489 data-nosnippet>489</a>    }
+<a href=#490 id=490 data-nosnippet>490</a>}
+<a href=#491 id=491 data-nosnippet>491</a>
+<a href=#492 id=492 data-nosnippet>492</a><span class="kw">impl </span>io::Write <span class="kw">for </span>Stderr {
+<a href=#493 id=493 data-nosnippet>493</a>    <span class="kw">fn </span>write(<span class="kw-2">&amp;mut </span><span class="self">self</span>, buf: <span class="kw-2">&amp;</span>[u8]) -&gt; io::Result&lt;usize&gt; {
+<a href=#494 id=494 data-nosnippet>494</a>        write(c::STD_ERROR_HANDLE, buf, <span class="kw-2">&amp;mut </span><span class="self">self</span>.incomplete_utf8)
+<a href=#495 id=495 data-nosnippet>495</a>    }
+<a href=#496 id=496 data-nosnippet>496</a>
+<a href=#497 id=497 data-nosnippet>497</a>    <span class="kw">fn </span>flush(<span class="kw-2">&amp;mut </span><span class="self">self</span>) -&gt; io::Result&lt;()&gt; {
+<a href=#498 id=498 data-nosnippet>498</a>        <span class="prelude-val">Ok</span>(())
+<a href=#499 id=499 data-nosnippet>499</a>    }
+<a href=#500 id=500 data-nosnippet>500</a>}
+<a href=#501 id=501 data-nosnippet>501</a>
+<a href=#502 id=502 data-nosnippet>502</a><span class="kw">pub fn </span>is_ebadf(err: <span class="kw-2">&amp;</span>io::Error) -&gt; bool {
+<a href=#503 id=503 data-nosnippet>503</a>    err.raw_os_error() == <span class="prelude-val">Some</span>(c::ERROR_INVALID_HANDLE <span class="kw">as </span>i32)
+<a href=#504 id=504 data-nosnippet>504</a>}
+<a href=#505 id=505 data-nosnippet>505</a>
+<a href=#506 id=506 data-nosnippet>506</a><span class="kw">pub fn </span>panic_output() -&gt; <span class="prelude-ty">Option</span>&lt;<span class="kw">impl </span>io::Write&gt; {
+<a href=#507 id=507 data-nosnippet>507</a>    <span class="prelude-val">Some</span>(Stderr::new())
+<a href=#508 id=508 data-nosnippet>508</a>}
+</code></pre></div></section></main></body></html>

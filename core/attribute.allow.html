@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="`allow` 属性（贴在代码上的标记）可以压掉某些 lint（编译器用来检查代码、发现可疑之处就报告的规则）的诊断信息，不让它们变成 警告或错误。它可以用在任何一条 lint 或一个 lint 组上（除了 被设为 `forbid` 的那些）。"><title>allow - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../" data-static-root-path="../static.files/" data-current-crate="core" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../static.files/favicon-044be391.svg"></head><body class="rustdoc attribute"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">allow</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../core/index.html"><img class="rust-logo" src="../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../core/index.html">core</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><div id="rustdoc-modnav"></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1>Attribute <span class="attribute">allow</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../src/core/attribute_docs.rs.html#147">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p><code>allow</code> 属性（贴在代码上的标记）可以压掉某些 lint（编译器用来检查代码、发现可疑之处就报告的规则）的诊断信息，不让它们变成
+警告或错误。它可以用在任何一条 lint 或一个 lint 组上（除了
+被设为 <a href="./attribute.forbid.html"><code>forbid</code></a> 的那些）。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#[allow(dead_code)]
+</span><span class="kw">fn </span>unused_function() {
+    <span class="comment">// ...
+</span>}
+
+<span class="kw">fn </span>main() {
+  <span class="comment">// `unused_function` does not generate a compiler warning.
+</span>}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23%5Ballow(dead_code)%5D%0Afn+unused_function()+%7B%0A++++//+...%0A%7D%0A%0Afn+main()+%7B%0A++//+%60unused_function%60+does+not+generate+a+compiler+warning.%0A%7D&amp;edition=2024"></a></div>
+<p>如果没有 <code>#[allow(dead_code)]</code>，上面这个例子就会输出：</p>
+<div class="example-wrap"><pre class="language-text"><code>warning: function `unused_function` is never used
+ --&gt; main.rs:1:4
+  |
+1 | fn unused_function() {
+  |    ^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+  warning: 1 warning emitted</code></pre></div>
+<p>用逗号分隔，可以一次把多条 lint 设为 <code>allow</code>：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#[allow(unused_variables, unused_mut)]
+</span><span class="kw">fn </span>main() {
+    <span class="kw">let </span><span class="kw-2">mut </span>x: u32 = <span class="number">42</span>;
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23%5Ballow(unused_variables,+unused_mut)%5D%0Afn+main()+%7B%0A++++let+mut+x:+u32+=+42;%0A%7D&amp;edition=2024"></a></div>
+<p>这主要用在代码还处在开发阶段的时候，用来避免出现 lint 警告或错误。</p>
+<p>它不能覆盖已经设为 <a href="./attribute.forbid.html"><code>forbid</code></a> 的 lint。</p>
+<p>另外还要注意，滥用 <code>allow</code> 可能让代码更难维护，
+甚至可能把问题藏起来。为了减轻这个问题，更推荐使用 <code>expect</code> 属性。</p>
+<p><code>allow</code> 可以被 <a href="./attribute.warn.html"><code>warn</code></a>、<a href="./attribute.deny.html"><code>deny</code></a> 和 <a href="./attribute.forbid.html"><code>forbid</code></a> 覆盖。</p>
+<p>rustc（Rust 编译器）支持哪些 lint 检查，以及它们的默认设置，都可以用 <code>rustc -W help</code> 查到，
+这些检查也都写进了 <a href="../rustc/lints/listing/index.html"><code>rustc</code> 手册</a>。</p>
+<p>更多信息请看 Rust 参考手册（Reference）里关于 <a href="../reference/attributes/diagnostics.html#lint-check-attributes"><code>allow</code> 属性</a> 的说明。</p>
+</div></details></section></div></main></body></html>

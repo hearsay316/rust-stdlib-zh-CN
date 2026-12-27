@@ -1,0 +1,176 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="对 `fs::File` 的 Windows 特有扩展。"><title>FileExt in std::os::windows::fs - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../../../" data-static-root-path="../../../../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../../../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc trait"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">FileExt</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../../../std/index.html"><img class="rust-logo" src="../../../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../../../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">FileExt</a></h2><h3><a href="#required-methods">Required Methods</a></h3><ul class="block"><li><a href="#tymethod.seek_read" title="seek_read">seek_read</a></li><li><a href="#tymethod.seek_write" title="seek_write">seek_write</a></li></ul><h3><a href="#provided-methods">Provided Methods</a></h3><ul class="block"><li><a href="#method.seek_read_buf" title="seek_read_buf">seek_read_buf</a></li><li><a href="#method.seek_read_buf_exact" title="seek_read_buf_exact">seek_read_buf_exact</a></li><li><a href="#method.seek_read_exact" title="seek_read_exact">seek_read_exact</a></li><li><a href="#method.seek_write_all" title="seek_write_all">seek_write_all</a></li></ul><h3><a href="#dyn-compatibility">Dyn Compatibility</a></h3><h3><a href="#implementors">Implementors</a></h3></section><div id="rustdoc-modnav"><h2><a href="index.html">In std::<wbr>os::<wbr>windows::<wbr>fs</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../../index.html">std</a>::<wbr><a href="../../index.html">os</a>::<wbr><a href="../index.html">windows</a>::<wbr><a href="index.html">fs</a></div><h1>Trait <span class="trait">FileExt</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><span class="since" title="Stable since Rust version 1.15.0">1.15.0</span> · <a class="src" href="../../../../src/std/os/windows/fs.rs.html#24-304">Source</a> </span></div><pre class="rust item-decl"><code>pub trait FileExt {
+    // Required methods
+    fn <a href="#tymethod.seek_read" class="fn">seek_read</a>(&amp;self, buf: &amp;mut [<a class="primitive" href="../../../primitive.u8.html">u8</a>], offset: <a class="primitive" href="../../../primitive.u64.html">u64</a>) -&gt; <a class="type" href="../../../io/type.Result.html" title="type std::io::Result">Result</a>&lt;<a class="primitive" href="../../../primitive.usize.html">usize</a>&gt;;
+<span class="item-spacer"></span>    fn <a href="#tymethod.seek_write" class="fn">seek_write</a>(&amp;self, buf: &amp;[<a class="primitive" href="../../../primitive.u8.html">u8</a>], offset: <a class="primitive" href="../../../primitive.u64.html">u64</a>) -&gt; <a class="type" href="../../../io/type.Result.html" title="type std::io::Result">Result</a>&lt;<a class="primitive" href="../../../primitive.usize.html">usize</a>&gt;;
+
+    // Provided methods
+    fn <a href="#method.seek_read_exact" class="fn">seek_read_exact</a>(&amp;self, buf: &amp;mut [<a class="primitive" href="../../../primitive.u8.html">u8</a>], offset: <a class="primitive" href="../../../primitive.u64.html">u64</a>) -&gt; <a class="type" href="../../../io/type.Result.html" title="type std::io::Result">Result</a>&lt;<a class="primitive" href="../../../primitive.unit.html">()</a>&gt; { ... }
+<span class="item-spacer"></span>    fn <a href="#method.seek_read_buf" class="fn">seek_read_buf</a>(
+        &amp;self,
+        buf: <a class="struct" href="../../../io/struct.BorrowedCursor.html" title="struct std::io::BorrowedCursor">BorrowedCursor</a>&lt;'_, <a class="primitive" href="../../../primitive.u8.html">u8</a>&gt;,
+        offset: <a class="primitive" href="../../../primitive.u64.html">u64</a>,
+    ) -&gt; <a class="type" href="../../../io/type.Result.html" title="type std::io::Result">Result</a>&lt;<a class="primitive" href="../../../primitive.unit.html">()</a>&gt; { ... }
+<span class="item-spacer"></span>    fn <a href="#method.seek_read_buf_exact" class="fn">seek_read_buf_exact</a>(
+        &amp;self,
+        buf: <a class="struct" href="../../../io/struct.BorrowedCursor.html" title="struct std::io::BorrowedCursor">BorrowedCursor</a>&lt;'_, <a class="primitive" href="../../../primitive.u8.html">u8</a>&gt;,
+        offset: <a class="primitive" href="../../../primitive.u64.html">u64</a>,
+    ) -&gt; <a class="type" href="../../../io/type.Result.html" title="type std::io::Result">Result</a>&lt;<a class="primitive" href="../../../primitive.unit.html">()</a>&gt; { ... }
+<span class="item-spacer"></span>    fn <a href="#method.seek_write_all" class="fn">seek_write_all</a>(&amp;self, buf: &amp;[<a class="primitive" href="../../../primitive.u8.html">u8</a>], offset: <a class="primitive" href="../../../primitive.u64.html">u64</a>) -&gt; <a class="type" href="../../../io/type.Result.html" title="type std::io::Result">Result</a>&lt;<a class="primitive" href="../../../primitive.unit.html">()</a>&gt; { ... }
+}</code></pre><span class="item-info"><div class="stab portability">Available on <strong>Windows</strong> only.</div></span><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>对 <a href="../../../fs/struct.File.html" title="struct std::fs::File"><code>fs::File</code></a> 的 Windows 特有扩展。</p>
+</div></details><h2 id="required-methods" class="section-header">Required Methods<a href="#required-methods" class="anchor">§</a></h2><div class="methods"><details class="toggle method-toggle" open><summary><section id="tymethod.seek_read" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.15.0">1.15.0</span> · <a class="src" href="../../../../src/std/os/windows/fs.rs.html#59">Source</a></span><h4 class="code-header">fn <a href="#tymethod.seek_read" class="fn">seek_read</a>(&amp;self, buf: &amp;mut [<a class="primitive" href="../../../primitive.u8.html">u8</a>], offset: <a class="primitive" href="../../../primitive.u64.html">u64</a>) -&gt; <a class="type" href="../../../io/type.Result.html" title="type std::io::Result">Result</a>&lt;<a class="primitive" href="../../../primitive.usize.html">usize</a>&gt;</h4></section></summary><div class="docblock"><p>定位到给定的位置并读取一些字节。</p>
+<p>返回读取的字节数。</p>
+<p>这个偏移量是相对于文件开头的，因此
+和当前光标无关。当前的光标<strong>会</strong>受这个
+函数影响，它会被设到读取的末尾。</p>
+<p>读取超出文件末尾的位置时，总是返回长度
+0.</p>
+<p>注意，和 <code>File::read</code> 类似，返回的
+字节比要求的少并不算错误。从这样一次较短的读取返回时，文件指针
+仍然会被更新。</p>
+<h5 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::io;
+<span class="kw">use </span>std::fs::File;
+<span class="kw">use </span>std::os::windows::prelude::<span class="kw-2">*</span>;
+
+<span class="kw">fn </span>main() -&gt; io::Result&lt;()&gt; {
+    <span class="kw">let </span><span class="kw-2">mut </span>file = File::open(<span class="string">"foo.txt"</span>)<span class="question-mark">?</span>;
+    <span class="kw">let </span><span class="kw-2">mut </span>buffer = [<span class="number">0</span>; <span class="number">10</span>];
+
+    <span class="comment">// Read 10 bytes, starting 72 bytes from the
+    // start of the file.
+    </span>file.seek_read(<span class="kw-2">&amp;mut </span>buffer[..], <span class="number">72</span>)<span class="question-mark">?</span>;
+    <span class="prelude-val">Ok</span>(())
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+std::io;%0Ause+std::fs::File;%0Ause+std::os::windows::prelude::*;%0A%0Afn+main()+-%3E+io::Result%3C()%3E+%7B%0A++++let+mut+file+=+File::open(%22foo.txt%22)?;%0A++++let+mut+buffer+=+%5B0;+10%5D;%0A%0A++++//+Read+10+bytes,+starting+72+bytes+from+the%0A++++//+start+of+the+file.%0A++++file.seek_read(%26mut+buffer%5B..%5D,+72)?;%0A++++Ok(())%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="tymethod.seek_write" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.15.0">1.15.0</span> · <a class="src" href="../../../../src/std/os/windows/fs.rs.html#249">Source</a></span><h4 class="code-header">fn <a href="#tymethod.seek_write" class="fn">seek_write</a>(&amp;self, buf: &amp;[<a class="primitive" href="../../../primitive.u8.html">u8</a>], offset: <a class="primitive" href="../../../primitive.u64.html">u64</a>) -&gt; <a class="type" href="../../../io/type.Result.html" title="type std::io::Result">Result</a>&lt;<a class="primitive" href="../../../primitive.usize.html">usize</a>&gt;</h4></section></summary><div class="docblock"><p>定位到给定的位置并写入一些字节。</p>
+<p>返回写入的字节数。</p>
+<p>这个偏移量是相对于文件开头的，因此
+和当前光标无关。当前的光标<strong>会</strong>受这个
+函数影响，它会被设到写入的末尾。</p>
+<p>如果文件是以追加模式打开的（通过 <a href="../../../fs/struct.OpenOptions.html#method.append" title="method std::fs::OpenOptions::append"><code>OpenOptions::append</code></a>），这就相当于
+<code>write</code>：<code>offset</code> 会被忽略，<code>buf</code> 会被追加到文件末尾。</p>
+<p>当写入的位置超出了文件末尾时，文件会被相应地
+扩展，中间的那些字节会被设为零。</p>
+<p>注意，和 <code>File::write</code> 类似，返回的
+字节比要求的少并不算错误。从这样一次较短的写入返回时，文件指针
+仍然会被更新。</p>
+<h5 id="示例-1"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-1">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::fs::File;
+<span class="kw">use </span>std::os::windows::prelude::<span class="kw-2">*</span>;
+
+<span class="kw">fn </span>main() -&gt; std::io::Result&lt;()&gt; {
+    <span class="kw">let </span><span class="kw-2">mut </span>buffer = File::create(<span class="string">"foo.txt"</span>)<span class="question-mark">?</span>;
+
+    <span class="comment">// Write a byte string starting 72 bytes from
+    // the start of the file.
+    </span>buffer.seek_write(<span class="string">b"some bytes"</span>, <span class="number">72</span>)<span class="question-mark">?</span>;
+    <span class="prelude-val">Ok</span>(())
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+std::fs::File;%0Ause+std::os::windows::prelude::*;%0A%0Afn+main()+-%3E+std::io::Result%3C()%3E+%7B%0A++++let+mut+buffer+=+File::create(%22foo.txt%22)?;%0A%0A++++//+Write+a+byte+string+starting+72+bytes+from%0A++++//+the+start+of+the+file.%0A++++buffer.seek_write(b%22some+bytes%22,+72)?;%0A++++Ok(())%0A%7D&amp;edition=2024"></a></div></div></details></div><h2 id="provided-methods" class="section-header">Provided Methods<a href="#provided-methods" class="anchor">§</a></h2><div class="methods"><details class="toggle method-toggle" open><summary><section id="method.seek_read_exact" class="method"><a class="src rightside" href="../../../../src/std/os/windows/fs.rs.html#106-118">Source</a><h4 class="code-header">fn <a href="#method.seek_read_exact" class="fn">seek_read_exact</a>(&amp;self, buf: &amp;mut [<a class="primitive" href="../../../primitive.u8.html">u8</a>], offset: <a class="primitive" href="../../../primitive.u64.html">u64</a>) -&gt; <a class="type" href="../../../io/type.Result.html" title="type std::io::Result">Result</a>&lt;<a class="primitive" href="../../../primitive.unit.html">()</a>&gt;</h4></section><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>seek_read_exact_seek_write_all</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/162868">#162868</a>)</span></div></span></summary><div class="docblock"><p>定位到给定的位置，读取填满 <code>buf</code> 所需要的确切字节数。</p>
+<p>这个偏移量是相对于文件开头的，因此
+和当前光标无关。当前的光标<strong>会</strong>受这个
+函数影响，它会被设到读取的末尾。</p>
+<p>和 <a href="../../../io/trait.Read.html#method.read_exact" title="method std::io::Read::read_exact"><code>io::Read::read_exact</code></a> 类似，但用的是 <a href="trait.FileExt.html#tymethod.seek_read" title="method std::os::windows::fs::FileExt::seek_read"><code>seek_read</code></a> 而不是 <code>read</code>。</p>
+<h5 id="错误"><a class="doc-anchor" href="#%E9%94%99%E8%AF%AF">§</a><a id="errors"></a>错误</h5>
+<p>如果这个函数在完全填满
+缓冲区之前遇到了“文件结束”（end of file），它会返回一个 <a href="../../../io/enum.ErrorKind.html#variant.UnexpectedEof" title="variant std::io::ErrorKind::UnexpectedEof"><code>io::ErrorKind::UnexpectedEof</code></a> 类型的错误。
+在这种情况下，<code>buf</code> 的内容是未指定的。</p>
+<p>如果遇到了任何其他的读取错误，这个函数会立即
+返回。在这种情况下，<code>buf</code> 的内容是未指定的。</p>
+<p>如果这个函数返回一个错误，那么它已经读了多少字节是
+未指定的，但它读取的字节数永远不会超过
+完全填满缓冲区所需要的。</p>
+<h5 id="示例-2"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-2">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#![feature(seek_read_exact_seek_write_all)]
+
+</span><span class="kw">use </span>std::io;
+<span class="kw">use </span>std::fs::File;
+<span class="kw">use </span>std::os::windows::prelude::<span class="kw-2">*</span>;
+
+<span class="kw">fn </span>main() -&gt; io::Result&lt;()&gt; {
+    <span class="kw">let </span><span class="kw-2">mut </span>file = File::open(<span class="string">"foo.txt"</span>)<span class="question-mark">?</span>;
+    <span class="kw">let </span><span class="kw-2">mut </span>buffer = [<span class="number">0</span>; <span class="number">10</span>];
+
+    <span class="comment">// Read 10 bytes, starting 72 bytes from the
+    // start of the file.
+    </span>file.seek_read_exact(<span class="kw-2">&amp;mut </span>buffer[..], <span class="number">72</span>)<span class="question-mark">?</span>;
+    <span class="prelude-val">Ok</span>(())
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(seek_read_exact_seek_write_all)%5D%0A%0A%0Ause+std::io;%0Ause+std::fs::File;%0Ause+std::os::windows::prelude::*;%0A%0Afn+main()+-%3E+io::Result%3C()%3E+%7B%0A++++let+mut+file+=+File::open(%22foo.txt%22)?;%0A++++let+mut+buffer+=+%5B0;+10%5D;%0A%0A++++//+Read+10+bytes,+starting+72+bytes+from+the%0A++++//+start+of+the+file.%0A++++file.seek_read_exact(%26mut+buffer%5B..%5D,+72)?;%0A++++Ok(())%0A%7D&amp;version=nightly&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.seek_read_buf" class="method"><a class="src rightside" href="../../../../src/std/os/windows/fs.rs.html#155-157">Source</a><h4 class="code-header">fn <a href="#method.seek_read_buf" class="fn">seek_read_buf</a>(&amp;self, buf: <a class="struct" href="../../../io/struct.BorrowedCursor.html" title="struct std::io::BorrowedCursor">BorrowedCursor</a>&lt;'_, <a class="primitive" href="../../../primitive.u8.html">u8</a>&gt;, offset: <a class="primitive" href="../../../primitive.u64.html">u64</a>) -&gt; <a class="type" href="../../../io/type.Result.html" title="type std::io::Result">Result</a>&lt;<a class="primitive" href="../../../primitive.unit.html">()</a>&gt;</h4></section><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>read_buf_at</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/140771">#140771</a>)</span></div></span></summary><div class="docblock"><p>定位到给定的位置，读取一些字节到缓冲区里。</p>
+<p>这相当于 <a href="trait.FileExt.html#tymethod.seek_read" title="method std::os::windows::fs::FileExt::seek_read"><code>seek_read</code></a> 方法，只是传给它的
+是一个 <a href="../../../io/struct.BorrowedCursor.html" title="struct std::io::BorrowedCursor"><code>BorrowedCursor</code></a> 而不是 <code>&amp;mut [u8]</code>，以便能和未初始化的缓冲区一起使用。新的
+数据会被追加到 <code>buf</code> 已有的内容后面。</p>
+<p>读取超出文件末尾的位置时，总是会成功，不读取任何字节。</p>
+<h5 id="示例-3"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-3">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#![feature(core_io_borrowed_buf)]
+#![feature(read_buf_at)]
+
+</span><span class="kw">use </span>std::io;
+<span class="kw">use </span>std::io::BorrowedBuf;
+<span class="kw">use </span>std::fs::File;
+<span class="kw">use </span>std::mem::MaybeUninit;
+<span class="kw">use </span>std::os::windows::prelude::<span class="kw-2">*</span>;
+
+<span class="kw">fn </span>main() -&gt; io::Result&lt;()&gt; {
+    <span class="kw">let </span><span class="kw-2">mut </span>file = File::open(<span class="string">"pi.txt"</span>)<span class="question-mark">?</span>;
+
+    <span class="comment">// Read some bytes starting from offset 2
+    </span><span class="kw">let </span><span class="kw-2">mut </span>buf: [MaybeUninit&lt;u8&gt;; <span class="number">10</span>] = [MaybeUninit::uninit(); <span class="number">10</span>];
+    <span class="kw">let </span><span class="kw-2">mut </span>buf = BorrowedBuf::from(buf.as_mut_slice());
+    file.seek_read_buf(buf.unfilled(), <span class="number">2</span>)<span class="question-mark">?</span>;
+
+    <span class="macro">assert!</span>(buf.filled().starts_with(<span class="string">b"1"</span>));
+
+    <span class="prelude-val">Ok</span>(())
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(core_io_borrowed_buf)%5D%0A%23!%5Bfeature(read_buf_at)%5D%0A%0A%0Ause+std::io;%0Ause+std::io::BorrowedBuf;%0Ause+std::fs::File;%0Ause+std::mem::MaybeUninit;%0Ause+std::os::windows::prelude::*;%0A%0Afn+main()+-%3E+io::Result%3C()%3E+%7B%0A++++let+mut+file+=+File::open(%22pi.txt%22)?;%0A%0A++++//+Read+some+bytes+starting+from+offset+2%0A++++let+mut+buf:+%5BMaybeUninit%3Cu8%3E;+10%5D+=+%5BMaybeUninit::uninit();+10%5D;%0A++++let+mut+buf+=+BorrowedBuf::from(buf.as_mut_slice());%0A++++file.seek_read_buf(buf.unfilled(),+2)?;%0A%0A++++assert!(buf.filled().starts_with(b%221%22));%0A%0A++++Ok(())%0A%7D&amp;version=nightly&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.seek_read_buf_exact" class="method"><a class="src rightside" href="../../../../src/std/os/windows/fs.rs.html#194-212">Source</a><h4 class="code-header">fn <a href="#method.seek_read_buf_exact" class="fn">seek_read_buf_exact</a>(
+    &amp;self,
+    buf: <a class="struct" href="../../../io/struct.BorrowedCursor.html" title="struct std::io::BorrowedCursor">BorrowedCursor</a>&lt;'_, <a class="primitive" href="../../../primitive.u8.html">u8</a>&gt;,
+    offset: <a class="primitive" href="../../../primitive.u64.html">u64</a>,
+) -&gt; <a class="type" href="../../../io/type.Result.html" title="type std::io::Result">Result</a>&lt;<a class="primitive" href="../../../primitive.unit.html">()</a>&gt;</h4></section><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>seek_read_exact_seek_write_all</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/162868">#162868</a>)</span></div></span></summary><div class="docblock"><p>定位到给定的位置，读取填满 <code>buf</code> 所需要的确切字节数。</p>
+<p>这相当于 <a href="trait.FileExt.html#method.seek_read_exact" title="method std::os::windows::fs::FileExt::seek_read_exact"><code>seek_read_exact</code></a> 方法，只是
+传给它的是一个 <a href="../../../io/struct.BorrowedCursor.html" title="struct std::io::BorrowedCursor"><code>BorrowedCursor</code></a> 而不是 <code>&amp;mut [u8]</code>，以便能和
+未初始化的缓冲区一起使用。新的数据会被追加到 <code>buf</code> 已有的内容后面。</p>
+<p>读取超出文件末尾的位置时，总是会成功，不读取任何字节。</p>
+<h5 id="示例-4"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-4">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#![feature(core_io_borrowed_buf)]
+#![feature(seek_read_exact_seek_write_all)]
+
+</span><span class="kw">use </span>std::io;
+<span class="kw">use </span>std::io::BorrowedBuf;
+<span class="kw">use </span>std::fs::File;
+<span class="kw">use </span>std::mem::MaybeUninit;
+<span class="kw">use </span>std::os::windows::prelude::<span class="kw-2">*</span>;
+
+<span class="kw">fn </span>main() -&gt; io::Result&lt;()&gt; {
+    <span class="kw">let </span><span class="kw-2">mut </span>file = File::open(<span class="string">"pi.txt"</span>)<span class="question-mark">?</span>;
+
+    <span class="comment">// Read some bytes starting from offset 2
+    </span><span class="kw">let </span><span class="kw-2">mut </span>buf: [MaybeUninit&lt;u8&gt;; <span class="number">10</span>] = [MaybeUninit::uninit(); <span class="number">10</span>];
+    <span class="kw">let </span><span class="kw-2">mut </span>buf = BorrowedBuf::from(buf.as_mut_slice());
+    file.seek_read_buf_exact(buf.unfilled(), <span class="number">2</span>)<span class="question-mark">?</span>;
+
+    <span class="macro">assert!</span>(buf.filled().starts_with(<span class="string">b"1"</span>));
+
+    <span class="prelude-val">Ok</span>(())
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(core_io_borrowed_buf)%5D%0A%23!%5Bfeature(seek_read_exact_seek_write_all)%5D%0A%0A%0Ause+std::io;%0Ause+std::io::BorrowedBuf;%0Ause+std::fs::File;%0Ause+std::mem::MaybeUninit;%0Ause+std::os::windows::prelude::*;%0A%0Afn+main()+-%3E+io::Result%3C()%3E+%7B%0A++++let+mut+file+=+File::open(%22pi.txt%22)?;%0A%0A++++//+Read+some+bytes+starting+from+offset+2%0A++++let+mut+buf:+%5BMaybeUninit%3Cu8%3E;+10%5D+=+%5BMaybeUninit::uninit();+10%5D;%0A++++let+mut+buf+=+BorrowedBuf::from(buf.as_mut_slice());%0A++++file.seek_read_buf_exact(buf.unfilled(),+2)?;%0A%0A++++assert!(buf.filled().starts_with(b%221%22));%0A%0A++++Ok(())%0A%7D&amp;version=nightly&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.seek_write_all" class="method"><a class="src rightside" href="../../../../src/std/os/windows/fs.rs.html#289-303">Source</a><h4 class="code-header">fn <a href="#method.seek_write_all" class="fn">seek_write_all</a>(&amp;self, buf: &amp;[<a class="primitive" href="../../../primitive.u8.html">u8</a>], offset: <a class="primitive" href="../../../primitive.u64.html">u64</a>) -&gt; <a class="type" href="../../../io/type.Result.html" title="type std::io::Result">Result</a>&lt;<a class="primitive" href="../../../primitive.unit.html">()</a>&gt;</h4></section><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>seek_read_exact_seek_write_all</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/162868">#162868</a>)</span></div></span></summary><div class="docblock"><p>定位到给定的位置，尝试写入整个缓冲区。</p>
+<p>这个偏移量是相对于文件开头的，因此
+和当前光标无关。当前的光标<strong>会</strong>受这个
+函数影响，它会被设到写入的末尾。</p>
+<p>这个方法会不断地调用 <a href="trait.FileExt.html#tymethod.seek_write" title="method std::os::windows::fs::FileExt::seek_write"><code>seek_write</code></a>，直到没有更多
+数据可写，或者返回了一个非 <a href="../../../io/enum.ErrorKind.html#variant.Interrupted" title="variant std::io::ErrorKind::Interrupted"><code>io::ErrorKind::Interrupted</code></a> 类型的
+错误。在整个缓冲区被成功写入或者发生这样的错误之前，这个方法不会
+返回。这个方法产生的第一个
+非 <a href="../../../io/enum.ErrorKind.html#variant.Interrupted" title="variant std::io::ErrorKind::Interrupted"><code>io::ErrorKind::Interrupted</code></a> 类型的错误会被
+返回。</p>
+<h5 id="错误-1"><a class="doc-anchor" href="#%E9%94%99%E8%AF%AF-1">§</a><a id="errors"></a>错误</h5>
+<p>这个函数会返回 <a href="trait.FileExt.html#tymethod.seek_write" title="method std::os::windows::fs::FileExt::seek_write"><code>seek_write</code></a> 返回的第一个错误。</p>
+<h5 id="示例-5"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-5">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#![feature(seek_read_exact_seek_write_all)]
+
+</span><span class="kw">use </span>std::fs::File;
+<span class="kw">use </span>std::os::windows::prelude::<span class="kw-2">*</span>;
+
+<span class="kw">fn </span>main() -&gt; std::io::Result&lt;()&gt; {
+    <span class="kw">let </span><span class="kw-2">mut </span>buffer = File::create(<span class="string">"foo.txt"</span>)<span class="question-mark">?</span>;
+
+    <span class="comment">// Write a byte string starting 72 bytes from
+    // the start of the file.
+    </span>buffer.seek_write_all(<span class="string">b"some bytes"</span>, <span class="number">72</span>)<span class="question-mark">?</span>;
+    <span class="prelude-val">Ok</span>(())
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(seek_read_exact_seek_write_all)%5D%0A%0A%0Ause+std::fs::File;%0Ause+std::os::windows::prelude::*;%0A%0Afn+main()+-%3E+std::io::Result%3C()%3E+%7B%0A++++let+mut+buffer+=+File::create(%22foo.txt%22)?;%0A%0A++++//+Write+a+byte+string+starting+72+bytes+from%0A++++//+the+start+of+the+file.%0A++++buffer.seek_write_all(b%22some+bytes%22,+72)?;%0A++++Ok(())%0A%7D&amp;version=nightly&amp;edition=2024"></a></div></div></details></div><h2 id="dyn-compatibility" class="section-header">Dyn Compatibility<a href="#dyn-compatibility" class="anchor">§</a></h2><div class="dyn-compatibility-info"><p>This trait <b>is</b> <a href="https://doc.rust-lang.org/nightly/reference/items/traits.html#dyn-compatibility">dyn compatible</a>.</p><p><i>In older versions of Rust, dyn compatibility was called "object safety".</i></p></div><h2 id="implementors" class="section-header">Implementors<a href="#implementors" class="anchor">§</a></h2><div id="implementors-list"><div class="negative-marker"></div><section id="impl-FileExt-for-File" class="impl"><span class="rightside"><span class="since" title="Stable since Rust version 1.15.0">1.15.0</span> · <a class="src" href="../../../../src/std/os/windows/fs.rs.html#307-319">Source</a></span><a href="#impl-FileExt-for-File" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.FileExt.html" title="trait std::os::windows::fs::FileExt">FileExt</a> for <a class="struct" href="../../../fs/struct.File.html" title="struct std::fs::File">File</a></h3></section></div><script src="../../../../trait.impl/std/os/windows/fs/trait.FileExt.js" async></script></section></div></main></body></html>

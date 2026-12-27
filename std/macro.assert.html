@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="在运行时断言某个布尔表达式为 `true`。"><title>assert in std - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../" data-static-root-path="../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../static.files/favicon-044be391.svg"></head><body class="rustdoc macro"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">assert</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../std/index.html"><img class="rust-logo" src="../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">assert</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#用途" title="用途">用途</a></li><li><a href="#自定义消息" title="自定义消息">自定义消息</a></li><li><a href="#示例" title="示例">示例</a></li></ul></section><div id="rustdoc-modnav"><h2 class="in-crate"><a href="index.html">In crate std</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="index.html">std</a></div><h1>Macro <span class="macro">assert</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><span class="since" title="Stable since Rust version 1.38.0">1.38.0</span> · <a class="src" href="../src/core/macros/mod.rs.html#1740">Source</a> </span></div><pre class="rust item-decl"><code>macro_rules! assert {
+    ($cond:expr $(,)?) =&gt; { ... };
+    ($cond:expr, $($arg:tt)+) =&gt; { ... };
+}</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>在运行时断言某个布尔表达式为 <code>true</code>。</p>
+<p>此宏会调用 <a href="../core/macro.panic.html" title="macro core::panic"><code>panic!</code></a> 宏（也就是让程序 panic：报错并中止），条件是给定的表达式在运行时无法
+计算为 <code>true</code>。</p>
+<h2 id="用途"><a class="doc-anchor" href="#%E7%94%A8%E9%80%94">§</a><a id="uses"></a>用途</h2>
+<p>无论是调试构建还是发布构建，都会检查断言，而且不能
+关闭。请参见 <a href="macro.debug_assert.html" title="macro std::debug_assert"><code>debug_assert!</code></a>，了解那些默认在
+发布构建中不启用的断言。</p>
+<p>不安全代码可能依靠 <code>assert!</code> 来强制维持运行时的不变量（任何时候都必须成立的规则）；如果
+不变量被破坏，就可能导致不安全性。</p>
+<p><code>assert!</code> 的其他用途包括测试，以及在安全代码中强制维持
+运行时的不变量（即使不变量被破坏，也不会导致不安全性）。</p>
+<h2 id="自定义消息"><a class="doc-anchor" href="#%E8%87%AA%E5%AE%9A%E4%B9%89%E6%B6%88%E6%81%AF">§</a><a id="custom-messages"></a>自定义消息</h2>
+<p>此宏还有第二种形式，可以提供自定义的 panic 消息，
+提供时可以带格式化参数，也可以不带。关于这种形式的语法，请参见 <a href="../std/fmt/index.html"><code>std::fmt</code></a>。
+用作格式化参数的表达式，只会在
+断言失败时才会被求值。</p>
+<h2 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="examples"></a>示例</h2>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// the panic message for these assertions is the stringified value of the
+// expression given.
+</span><span class="macro">assert!</span>(<span class="bool-val">true</span>);
+
+<span class="kw">fn </span>some_computation() -&gt; bool {
+    <span class="comment">// Some expensive computation here
+    </span><span class="bool-val">true
+</span>}
+
+<span class="macro">assert!</span>(some_computation());
+
+<span class="comment">// assert with a custom message
+</span><span class="kw">let </span>x = <span class="bool-val">true</span>;
+<span class="macro">assert!</span>(x, <span class="string">"x wasn't true!"</span>);
+
+<span class="kw">let </span>a = <span class="number">3</span>; <span class="kw">let </span>b = <span class="number">27</span>;
+<span class="macro">assert!</span>(a + b == <span class="number">30</span>, <span class="string">"a = {}, b = {}"</span>, a, b);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++//+the+panic+message+for+these+assertions+is+the+stringified+value+of+the%0A++++//+expression+given.%0A++++assert!(true);%0A++++%0A++++fn+some_computation()+-%3E+bool+%7B%0A++++++++//+Some+expensive+computation+here%0A++++++++true%0A++++%7D%0A++++%0A++++assert!(some_computation());%0A++++%0A++++//+assert+with+a+custom+message%0A++++let+x+=+true;%0A++++assert!(x,+%22x+wasn't+true!%22);%0A++++%0A++++let+a+=+3;+let+b+=+27;%0A++++assert!(a+%2B+b+==+30,+%22a+=+%7B%7D,+b+=+%7B%7D%22,+a,+b);%0A%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>

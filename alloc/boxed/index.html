@@ -1,0 +1,139 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="用于在堆（程序可按需申请空间的内存区域）上分配空间的 `Box&#60;T&#62;` 类型。"><title>alloc::boxed - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="alloc" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module boxed</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../alloc/index.html"><img class="rust-logo" src="../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../alloc/index.html">alloc</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module boxed</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#示例" title="示例">示例</a></li><li><a href="#内存布局" title="内存布局">内存布局</a></li><li><a href="#不安全代码的注意事项" title="不安全代码的注意事项">不安全代码的注意事项</a></li><li><a href="#版次可选用的-rust-语言规则" title="版次（可选用的 Rust 语言规则）">版次（可选用的 Rust 语言规则）</a></li></ul><h3><a href="#structs">Module Items</a></h3><ul class="block"><li><a href="#structs" title="Structs">Structs</a></li></ul></section><div id="rustdoc-modnav"><h2 class="in-crate"><a href="../index.html">In crate alloc</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">alloc</a></div><h1>Module <span>boxed</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><span class="since" title="Stable since Rust version 1.36.0">1.36.0</span> · <a class="src" href="../../src/alloc/boxed.rs.html#1-2727">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>用于在堆（程序可按需申请空间的内存区域）上分配空间的 <code>Box&lt;T&gt;</code> 类型。</p>
+<p>在 Rust 里，<a href="struct.Box.html" title="struct alloc::boxed::Box"><code>Box&lt;T&gt;</code></a>（常简称为“盒子”）提供了最简单的
+堆分配方式。盒子拥有这块内存，也就是由它负责管理。
+盒子离开作用域（它在代码中可用的范围）时，里面的值会被销毁。盒子还保证，
+分配的空间绝不会超过 <code>isize::MAX</code> 字节。</p>
+<h2 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="examples"></a>示例</h2>
+<p>创建一个 <a href="struct.Box.html" title="struct alloc::boxed::Box"><code>Box</code></a>，把一个值从栈（函数运行时用来存放临时数据的空间）移到堆上：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">let </span>val: u8 = <span class="number">5</span>;
+<span class="kw">let </span>boxed: Box&lt;u8&gt; = Box::new(val);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++let+val:+u8+=+5;%0A++++let+boxed:+Box%3Cu8%3E+=+Box::new(val);%0A%7D&amp;edition=2024"></a></div>
+<p>通过<a href="../../core/ops/deref/trait.Deref.html" title="trait core::ops::deref::Deref">解引用</a>（用指针取到它所指的值），把一个值从 <a href="struct.Box.html" title="struct alloc::boxed::Box"><code>Box</code></a> 移回栈上：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">let </span>boxed: Box&lt;u8&gt; = Box::new(<span class="number">5</span>);
+<span class="kw">let </span>val: u8 = <span class="kw-2">*</span>boxed;</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++let+boxed:+Box%3Cu8%3E+=+Box::new(5);%0A++++let+val:+u8+=+*boxed;%0A%7D&amp;edition=2024"></a></div>
+<p>创建一个递归数据结构（能一层一层套用自身类型的结构）：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#[derive(Debug)]
+</span><span class="kw">enum </span>List&lt;T&gt; {
+    Cons(T, Box&lt;List&lt;T&gt;&gt;),
+    Nil,
+}
+
+<span class="kw">let </span>list: List&lt;i32&gt; = List::Cons(<span class="number">1</span>, Box::new(List::Cons(<span class="number">2</span>, Box::new(List::Nil))));
+<span class="macro">println!</span>(<span class="string">"{list:?}"</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++%23%5Ballow(dead_code)%5D%0A++++%23%5Bderive(Debug)%5D%0A++++enum+List%3CT%3E+%7B%0A++++++++Cons(T,+Box%3CList%3CT%3E%3E),%0A++++++++Nil,%0A++++%7D%0A++++%0A++++let+list:+List%3Ci32%3E+=+List::Cons(1,+Box::new(List::Cons(2,+Box::new(List::Nil))));%0A++++println!(%22%7Blist:?%7D%22);%0A%7D&amp;edition=2024"></a></div>
+<p>这会打印 <code>Cons(1, Cons(2, Nil))</code>。</p>
+<p>递归结构必须借助盒子存放内部的递归部分。比如，如果 <code>Cons</code>
+按下面的样子定义：</p>
+
+<div class="example-wrap compile_fail"><a href="#" class="tooltip" title="This example deliberately fails to compile">ⓘ</a><pre class="rust rust-example-rendered"><code>Cons(T, List&lt;T&gt;),</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++enum+List%3CT%3E+%7B%0A++++Cons(T,+List%3CT%3E),%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<p>这样写行不通。因为 <code>List</code> 的大小取决于
+列表里的元素个数，所以没法预先知道要给
+<code>Cons</code> 分配多少内存。换用大小固定的 <a href="struct.Box.html" title="struct alloc::boxed::Box"><code>Box&lt;T&gt;</code></a>，就能确定
+一个 <code>Cons</code> 需要多大的空间。</p>
+<h2 id="内存布局"><a class="doc-anchor" href="#%E5%86%85%E5%AD%98%E5%B8%83%E5%B1%80">§</a><a id="memory-layout"></a>内存布局</h2>
+<p>下面介绍内存布局（数据在内存里的摆放方式）。对于大小不为零的值，<a href="struct.Box.html" title="struct alloc::boxed::Box"><code>Box&lt;T, A&gt;</code></a> 会用自己的 <code>A</code> 类型分配器（申请和归还内存的部件）来分配内存。
+在 <code>Box</code> 和用 <code>A</code> 分配出的裸指针（没有引用那样的安全保证的指针）之间，可以双向转换，但要满足以下条件：</p>
+<ul>
+<li>按 <a href="../../core/mem/fn.size_of_val.html" title="fn core::mem::size_of_val"><code>size_of_val</code></a> 的结果，指针所指的值大小不为零；</li>
+<li>所指值的 <a href="../alloc/struct.Layout.html#method.for_value" title="associated function alloc::alloc::Layout::for_value"><code>Layout::for_value</code></a> <a href="../alloc/trait.Allocator.html#memory-fitting" title="trait alloc::alloc::Allocator"><em>适合</em></a> 这块内存；</li>
+<li>按指针的元数据（地址之外的补充信息），所指的内容是一个有效的 <code>T</code> 值。</li>
+</ul>
+<p>对于大小为零的值，<a href="struct.Box.html" title="struct alloc::boxed::Box"><code>Box&lt;T, A&gt;</code></a> 可以使用任何满足对齐要求（地址必须是指定数的倍数）的非空指针（不是空地址的指针）。
+把 <code>A</code> 分配的零大小内存转成 <code>Box</code>，只要
+它对应的是一个有效的 <code>T</code> 值，这种转换就在内存安全上没有问题。不过，这样做可能造成内存泄漏（该归还的内存没归还），因为
+<a href="struct.Box.html" title="struct alloc::boxed::Box"><code>Box</code></a> 的析构函数（销毁值时负责清理的函数）不会调用 <a href="../alloc/trait.Allocator.html#tymethod.deallocate" title="method alloc::alloc::Allocator::deallocate"><code>deallocate</code></a>
+来释放为大小为零的值分配的内存。建议改用 <a href="../../core/ptr/fn.dangling.html" title="fn core::ptr::dangling"><code>ptr::dangling</code></a>。</p>
+<p>同样，从 <code>Box</code> 拿到裸指针后，若要手动释放它指向的内存，
+所指的值必须大小不为零。因为大小为零的值用的指针，
+可能根本不是这个分配器给的。建议
+把 <a href="struct.Box.html#method.into_raw_with_allocator" title="associated function alloc::boxed::Box::into_raw_with_allocator"><code>Box::into_raw_with_allocator</code></a> 和 <a href="struct.Box.html#method.from_raw_in" title="associated function alloc::boxed::Box::from_raw_in"><code>Box::from_raw_in</code></a> 配对使用，而不是
+自己手动释放。</p>
+<p>注意，即使是 <a href="../alloc/struct.Global.html" title="struct alloc::alloc::Global"><code>Global</code></a> 分配器，也不一定会用悬空指针（不指向可用内存的指针）来表示
+大小为零的分配，虽然<em>大多数</em>实现确实会这么做。</p>
+<p>只要 <code>T: Sized</code>（T 的大小在编译时就已知），<code>Box&lt;T&gt;</code> 就保证
+只用一个指针表示，而且和 C 指针的 ABI（编译后的代码如何表示和传递数据的约定）兼容
+（也就是和 C 的 <code>T*</code> 类型兼容）。因此，如果有用 extern “C” 声明的
+Rust 函数要供 C 代码调用，就可以
+在这些 Rust 函数里使用 <code>Box&lt;T&gt;</code> 类型，而在 C 那边用 <code>T*</code> 作为
+对应的类型。比如，下面这个 C 头文件（供其他代码查看声明的文件）
+声明了两个函数，分别用来创建和销毁一个 <code>Foo</code> 类型的
+值：</p>
+<div class="example-wrap"><pre class="language-c"><code>/* C header */
+
+/* Returns ownership to the caller */
+struct Foo* foo_new(void);
+
+/* Takes ownership from the caller; no-op when invoked with null */
+void foo_delete(struct Foo*);</code></pre></div>
+<p>这两个函数可以用下面的 Rust 代码来实现。在这里，
+C 中的 <code>struct Foo*</code> 类型在 Rust 里写成 <code>Box&lt;Foo&gt;</code>，
+这样就能表达由谁负责管理这个值。还要注意，有一个参数允许传入空指针：
+它是 <code>foo_delete</code> 的参数，在 Rust 里写成 <code>Option&lt;Box&lt;Foo&gt;&gt;</code>（可以有值，也可以没有值），因为 <code>Box&lt;Foo&gt;</code>
+不能是空指针。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#[repr(C)]
+</span><span class="kw">pub struct </span>Foo;
+
+<span class="attr">#[<span class="kw">unsafe</span>(no_mangle)]
+</span><span class="kw">pub extern </span><span class="string">"C" </span><span class="kw">fn </span>foo_new() -&gt; Box&lt;Foo&gt; {
+    Box::new(Foo)
+}
+
+<span class="attr">#[<span class="kw">unsafe</span>(no_mangle)]
+</span><span class="kw">pub extern </span><span class="string">"C" </span><span class="kw">fn </span>foo_delete(<span class="kw">_</span>: <span class="prelude-ty">Option</span>&lt;Box&lt;Foo&gt;&gt;) {}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++%23%5Brepr(C)%5D%0A++++pub+struct+Foo;%0A++++%0A++++%23%5Bunsafe(no_mangle)%5D%0A++++pub+extern+%22C%22+fn+foo_new()+-%3E+Box%3CFoo%3E+%7B%0A++++++++Box::new(Foo)%0A++++%7D%0A++++%0A++++%23%5Bunsafe(no_mangle)%5D%0A++++pub+extern+%22C%22+fn+foo_delete(_:+Option%3CBox%3CFoo%3E%3E)+%7B%7D%0A%7D&amp;edition=2024"></a></div>
+<p>虽然 <code>Box&lt;T&gt;</code> 和 C 指针的表示方式及 C ABI 都相同，
+但这不代表可以随便把一个 <code>T*</code> 转成 <code>Box&lt;T&gt;</code>，
+并指望它正常工作。<code>Box&lt;T&gt;</code> 值一定是完全满足对齐要求的
+非空指针。此外，<code>Box&lt;T&gt;</code> 的析构函数会尝试
+用全局分配器（为整个程序分配和释放内存的部件）释放这个值。通常最好的做法是，
+只在指针符合下面这个条件时才用 <code>Box&lt;T&gt;</code>：
+它来自全局分配器。</p>
+<p><strong>重要。</strong> 至少现在，应该避免在下面这种情况下使用
+<code>Box&lt;T&gt;</code>：函数是在 C 里定义的，却是
+从 Rust 调用的。这种情况下，Rust 的类型要照着 C 的类型写。
+两边的类型应尽量一致。如果用 <code>Box&lt;T&gt;</code> 这样的类型去配 C 中定义的
+普通 <code>T*</code>，可能导致未定义行为（Rust 不规定会发生什么）。
+详见 <a href="https://github.com/rust-lang/unsafe-code-guidelines/issues/198">rust-lang/unsafe-code-guidelines#198</a>。</p>
+<h2 id="不安全代码的注意事项"><a class="doc-anchor" href="#%E4%B8%8D%E5%AE%89%E5%85%A8%E4%BB%A3%E7%A0%81%E7%9A%84%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9">§</a><a id="considerations-for-unsafe-code"></a>不安全代码的注意事项</h2>
+<p><strong>提醒：下面是不安全代码（有些安全条件要由程序员自己保证的代码）的注意事项，不是正式规范。内容还可能改变。
+今后也可能放宽这些限制！这里只是简单概括了
+编译器（把源代码转成可运行程序的工具）目前采用的规则。</strong></p>
+<p><code>Box&lt;T&gt;</code> 和 <code>&amp;mut T</code> 的别名规则（能否通过不同的指针或引用访问同一份数据）相同。<code>Box&lt;T&gt;</code>
+要求能独占访问盒子里的数据。从盒子派生出的裸指针，
+一旦盒子被用来修改里面的值、被移走，或被借用为 <code>&amp;mut T</code>，
+就不能再用。想了解在不安全代码里怎样使用盒子，可以看
+<a href="https://github.com/rust-lang/unsafe-code-guidelines/issues/326">rust-lang/unsafe-code-guidelines#326</a>。</p>
+<h2 id="版次可选用的-rust-语言规则"><a class="doc-anchor" href="#%E7%89%88%E6%AC%A1%E5%8F%AF%E9%80%89%E7%94%A8%E7%9A%84-rust-%E8%AF%AD%E8%A8%80%E8%A7%84%E5%88%99">§</a><a id="editions"></a>版次（可选用的 Rust 语言规则）</h2>
+<p>Rust 2021 版次里，数组（长度固定的一组同类型值）的 <code>IntoIterator</code>（让数据能被逐项取出的约定）实现有一项特殊处理。
+具体做法见<a href="../../core/primitive.array.html" title="primitive array">这里</a>。后来才发现，类似的
+临时办法也得用在盒装切片（装在盒子里的一段连续数据）上。Rust 2024 版次加上了这项处理。</p>
+<p>具体来说，所有版次都给 <code>Box&lt;[T]&gt;</code> 实现了 <code>IntoIterator</code>。
+但在早期版次里，某些对盒装切片的 <code>into_iter()</code> 调用会改用切片本身的实现。这里的“早期”指的是
+Rust 2024 之前的版次：</p>
+
+<div class="example-wrap edition"><a href="#" class="tooltip" title="This example runs with edition 2021">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="comment">// Rust 2015, 2018, and 2021:
+
+</span><span class="kw">let </span>boxed_slice: Box&lt;[i32]&gt; = <span class="macro">vec!</span>[<span class="number">0</span>; <span class="number">3</span>].into_boxed_slice();
+
+<span class="comment">// This creates a slice iterator, producing references to each value.
+</span><span class="kw">for </span>item <span class="kw">in </span>boxed_slice.into_iter().enumerate() {
+    <span class="kw">let </span>(i, x): (usize, <span class="kw-2">&amp;</span>i32) = item;
+    <span class="macro">println!</span>(<span class="string">"boxed_slice[{i}] = {x}"</span>);
+}
+
+<span class="comment">// The `boxed_slice_into_iter` lint suggests this change for future compatibility:
+</span><span class="kw">for </span>item <span class="kw">in </span>boxed_slice.iter().enumerate() {
+    <span class="kw">let </span>(i, x): (usize, <span class="kw-2">&amp;</span>i32) = item;
+    <span class="macro">println!</span>(<span class="string">"boxed_slice[{i}] = {x}"</span>);
+}
+
+<span class="comment">// You can explicitly iterate a boxed slice by value using `IntoIterator::into_iter`
+</span><span class="kw">for </span>item <span class="kw">in </span>IntoIterator::into_iter(boxed_slice).enumerate() {
+    <span class="kw">let </span>(i, x): (usize, i32) = item;
+    <span class="macro">println!</span>(<span class="string">"boxed_slice[{i}] = {x}"</span>);
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A//+Rust+2015,+2018,+and+2021:%0A%0A%23!%5Ballow(boxed_slice_into_iter)%5D%0A+//+override+our+%60deny(warnings)%60%0Afn+main()+%7B%0A++++let+boxed_slice:+Box%3C%5Bi32%5D%3E+=+vec!%5B0;+3%5D.into_boxed_slice();%0A++++%0A++++//+This+creates+a+slice+iterator,+producing+references+to+each+value.%0A++++for+item+in+boxed_slice.into_iter().enumerate()+%7B%0A++++++++let+(i,+x):+(usize,+%26i32)+=+item;%0A++++++++println!(%22boxed_slice%5B%7Bi%7D%5D+=+%7Bx%7D%22);%0A++++%7D%0A++++%0A++++//+The+%60boxed_slice_into_iter%60+lint+suggests+this+change+for+future+compatibility:%0A++++for+item+in+boxed_slice.iter().enumerate()+%7B%0A++++++++let+(i,+x):+(usize,+%26i32)+=+item;%0A++++++++println!(%22boxed_slice%5B%7Bi%7D%5D+=+%7Bx%7D%22);%0A++++%7D%0A++++%0A++++//+You+can+explicitly+iterate+a+boxed+slice+by+value+using+%60IntoIterator::into_iter%60%0A++++for+item+in+IntoIterator::into_iter(boxed_slice).enumerate()+%7B%0A++++++++let+(i,+x):+(usize,+i32)+=+item;%0A++++++++println!(%22boxed_slice%5B%7Bi%7D%5D+=+%7Bx%7D%22);%0A++++%7D%0A%7D&amp;edition=2021"></a></div>
+<p>和数组的实现一样，这里以后也可能取消这项特殊处理。
+为了让代码保持兼容，最好别依赖这项随版次变化的行为，
+以免换用将来的编译器版本时受这个差异影响。</p>
+</div></details><h2 id="structs" class="section-header">Structs<a href="#structs" class="anchor">§</a></h2><dl class="item-table"><dt><a class="struct" href="struct.Box.html" title="struct alloc::boxed::Box">Box</a></dt><dd>一种指针类型。它独自拥有堆（按需申请内存的区域）上那块存放 <code>T</code> 值的内存。</dd><dt><a class="struct" href="struct.BoxedArrayIntoIter.html" title="struct alloc::boxed::BoxedArrayIntoIter">Boxed<wbr>Array<wbr>Into<wbr>Iter</a></dt><dd>一个按值逐项取出 <code>Box&lt;[T; N]&gt;</code> 中元素的迭代器（逐个提供元素的工具）。</dd><dt><a class="struct" href="struct.ThinBox.html" title="struct alloc::boxed::ThinBox">ThinBox</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>ThinBox。</dd></dl></section></div></main></body></html>

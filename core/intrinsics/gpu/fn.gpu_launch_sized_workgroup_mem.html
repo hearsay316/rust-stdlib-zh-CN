@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="返回指向工作组内存的指针，这块内存在 GPU 上启动（launch）时分配。"><title>gpu_launch_sized_workgroup_mem in core::intrinsics::gpu - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="core" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../static.files/favicon-044be391.svg"></head><body class="rustdoc fn"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">gpu_launch_sized_workgroup_mem</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../../core/index.html"><img class="rust-logo" src="../../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../../core/index.html">core</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">gpu_<wbr>launch_<wbr>sized_<wbr>workgroup_<wbr>mem</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#安全要求" title="安全要求">安全要求</a></li><li><a href="#其他-api" title="其他 API">其他 API</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="index.html">In core::<wbr>intrinsics::<wbr>gpu</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../index.html">core</a>::<wbr><a href="../index.html">intrinsics</a>::<wbr><a href="index.html">gpu</a></div><h1>Function <span class="fn">gpu_<wbr>launch_<wbr>sized_<wbr>workgroup_<wbr>mem</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../src/core/intrinsics/gpu.rs.html#50">Source</a> </span></div><pre class="rust item-decl"><code>pub fn gpu_launch_sized_workgroup_mem&lt;T&gt;() -&gt; <a class="primitive" href="../../primitive.pointer.html">*mut T</a></code></pre><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>gpu_intrinsics</code>)</span></div><div class="stab portability">Available on <strong>AMD GPU or NVidia GPU</strong> only.</div></span><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>返回指向工作组内存的指针，这块内存在 GPU 上启动（launch）时分配。</p>
+<p>工作组内存（workgroup memory）是一块内存区域，由同一个工作组（workgroup，也就是一起执行的一组线程）里的
+所有线程（程序里独立运行的一条执行流程）共享。访问它比访问其他内存更快，但这些指针在
+获取它的那个工作组之外就不管用了。
+工作组内存可以静态分配（在编译时就定好），也可以在编译之后分配，也就是在
+启动 GPU 核函数（gpu-kernel，在 GPU 上运行的函数）的时候。<code>gpu_launch_sized_workgroup_mem</code> 返回的指针指向
+启动时分配的那块内存。
+这块内存的大小在每次启动 GPU 核函数时都可以不同，取决于
+启动时指定了什么。
+不过，对齐要求（地址必须是某个数的倍数）是由核函数本身在编译时固定下来的。</p>
+<p>返回的指针是工作组内存区域的起点，这块区域是
+在启动时分配的。
+在同一个工作组里，对 <code>gpu_launch_sized_workgroup_mem</code> 的所有调用，不管
+使用的泛型类型是什么，返回的都是同一个地址，因此它们互为别名，指向的是同一块内存。
+返回的指针至少按照 <code>T</code> 的对齐要求来对齐。</p>
+<p>如果用多个不同的类型多次调用 <code>gpu_launch_sized_workgroup_mem</code>，而这些类型的
+对齐要求又各不相同，那么对于得到的指针，
+你只能在调用过 <code>gpu_launch_sized_workgroup_mem::&lt;T&gt;</code> 之后，才依赖它具有 <code>T</code> 的对齐，
+而且这次调用必须发生在当前这次程序运行当中。</p>
+<h2 id="安全要求"><a class="doc-anchor" href="#%E5%AE%89%E5%85%A8%E8%A6%81%E6%B1%82">§</a><a id="safety"></a>安全要求</h2>
+<p>从起点（也就是返回的那个指针）开始，一直到
+启动当前 GPU 核函数时指定的工作组内存大小为止，这段范围内的指针都可以安全地解引用（顺着指针去访问数据）。
+这个分配出来的大小和 <code>T</code> 没有任何关系。</p>
+<p>用户必须负责同步（协调好各个线程的访问顺序）同一工作组内
+各线程对工作组内存的访问。通常的数据竞争（同时访问同一内存，至少一方在写且没有同步）规则在这里同样适用。</p>
+<h2 id="其他-api"><a class="doc-anchor" href="#%E5%85%B6%E4%BB%96-api">§</a><a id="other-apis"></a>其他 API</h2>
+<p>CUDA 和 HIP 把它叫做动态共享内存（dynamic shared memory），由一个块（block）内的线程共享。
+OpenCL 和 SYCL 把它叫做局部内存（local memory），由一个工作组（work-group）内的线程共享。
+GLSL 把它叫做共享内存（shared memory），由一个工作组（work group）内的各个调用（invocation，类似线程的一次执行）共享。
+DirectX 把它叫做组共享内存（groupshared memory），由一个线程组（thread-group）内的线程共享。</p>
+</div></details></section></div></main></body></html>

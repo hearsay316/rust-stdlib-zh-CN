@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="返回一个 `Future`，而不是让当前线程阻塞（停在原地干等）。"><title>async - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../" data-static-root-path="../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../static.files/favicon-044be391.svg"></head><body class="rustdoc keyword"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">async</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../std/index.html"><img class="rust-logo" src="../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">async</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#控制流" title="控制流">控制流</a></li><li><a href="#版本" title="版本">版本</a></li></ul></section><div id="rustdoc-modnav"><h2 class="in-crate"><a href="index.html">In crate std</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1>Keyword <span class="keyword">async</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../src/std/core/src/keyword_docs.rs.html#2630">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>返回一个 <a href="future/trait.Future.html" title="trait std::future::Future"><code>Future</code></a>，而不是让当前线程阻塞（停在原地干等）。</p>
+<p>把 <code>async</code> 写在 <code>fn</code>、<code>closure</code>（闭包）或 <code>block</code>（代码块）前面，就能把被标记的代码变成一个 <code>Future</code>。
+因此，这段代码不会立刻运行，只有等到返回的
+future 被<a href="../std/keyword.await.html"><code>.await</code></a>了，它才会被执行。</p>
+<p>我们写了一本<a href="https://rust-lang.github.io/async-book/">异步书</a>，详细介绍了 <code>async</code>/<code>await</code>，以及与使用线程相比各有什么利弊。</p>
+<h3 id="控制流"><a class="doc-anchor" href="#%E6%8E%A7%E5%88%B6%E6%B5%81">§</a><a id="control-flow"></a>控制流</h3>
+<p><code>async</code> 块里的 <a href="../std/keyword.return.html"><code>return</code></a> 语句和 <a href="../reference/expressions/operator-expr.html#r-expr.try"><code>?</code></a> 运算符并不会
+让外层函数返回；相反，它们会让这个块返回的 <code>Future</code>
+带着那个值返回。</p>
+<p>例如，下面这个 Rust 函数会返回 <code>5</code>，于是 <code>x</code> 的类型就成了 <a href="../reference/types/never.html"><code>!</code> 类型</a>：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#[expect(unused_variables)]
+</span><span class="kw">fn </span>example() -&gt; i32 {
+    <span class="kw">let </span>x = {
+        <span class="kw">return </span><span class="number">5</span>;
+    };
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++%23%5Bexpect(unused_variables)%5D%0A++++fn+example()+-%3E+i32+%7B%0A++++++++let+x+=+%7B%0A++++++++++++return+5;%0A++++++++%7D;%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<p>对比一下，下面这个异步函数会把一个 <code>Future&lt;Output = i32&gt;</code> 赋值给 <code>x</code>，
+而且只有在对 <code>x</code> 使用 <code>.await</code> 之后，它才会返回 <code>5</code>：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">async fn </span>example() -&gt; i32 {
+    <span class="kw">let </span>x = <span class="kw">async </span>{
+        <span class="kw">return </span><span class="number">5</span>;
+    };
+
+    x.<span class="kw">await
+</span>}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++async+fn+example()+-%3E+i32+%7B%0A++++++++let+x+=+async+%7B%0A++++++++++++return+5;%0A++++++++%7D;%0A++++%0A++++++++x.await%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<p>使用 <code>?</code> 的代码也是类似的道理：它会让 <code>async</code> 块返回一个 <a href="result/enum.Result.html" title="enum std::result::Result"><code>Result</code></a>，但
+不会影响外层函数。</p>
+<p>注意，你不能在 <code>async</code> 块里用 <code>break</code> 或 <code>continue</code> 来影响
+外层函数里循环的控制流（代码执行的走向）。</p>
+<p>关于 <code>async</code> 块里的控制流，<a href="https://rust-lang.github.io/async-book/part-guide/more-async-await.html#async-blocks">异步书</a> 里有更详细的说明。</p>
+<h3 id="版本"><a class="doc-anchor" href="#%E7%89%88%E6%9C%AC">§</a><a id="editions"></a>版本</h3>
+<p>从 2018 版（edition）开始，<code>async</code> 就是一个关键字。</p>
+<p>从 1.39 版本开始，它可以在稳定版 Rust 中使用。</p>
+</div></details></section></div></main></body></html>

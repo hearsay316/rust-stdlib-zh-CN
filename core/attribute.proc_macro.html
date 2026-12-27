@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="定义一个函数式过程宏（用函数代码写出来的宏，用起来像函数调用）。"><title>proc_macro - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../" data-static-root-path="../static.files/" data-current-crate="core" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../static.files/favicon-044be391.svg"></head><body class="rustdoc attribute"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">proc_macro</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../core/index.html"><img class="rust-logo" src="../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../core/index.html">core</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><div id="rustdoc-modnav"></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1>Attribute <span class="attribute">proc_<wbr>macro</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../src/core/attribute_docs.rs.html#755">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>定义一个函数式过程宏（用函数代码写出来的宏，用起来像函数调用）。</p>
+<p>把它标在过程宏 crate（proc-macro crate，专门用来放过程宏的代码包）顶层的一个 <code>pub</code> 函数上，<code>proc_macro</code> 就让这个函数能当作宏来用，调用它的写法是
+<code>foo!(...)</code>，供其他 crate 使用。这个函数会收到调用时写在括号里的那些词法单元（token，代码切分出来的小单位），它们装在一个 <a href="../proc_macro/struct.TokenStream.html"><code>TokenStream</code></a>（词法单元流）里；函数再返回
+用来替换这次调用的那个 <a href="../proc_macro/struct.TokenStream.html"><code>TokenStream</code></a>：</p>
+
+<div class="example-wrap ignore"><a href="#" class="tooltip" title="This example is not tested">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="kw">use </span>proc_macro::TokenStream;
+
+<span class="attr">#[proc_macro]
+</span><span class="kw">pub fn </span>foo(input: TokenStream) -&gt; TokenStream {
+   <span class="string">"fn answer() -&gt; u32 { 67 }"</span>.parse().unwrap()
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Aextern+crate+proc_macro;%0Afn+main()+%7B%0A++++use+proc_macro::TokenStream;%0A++++%0A++++%23%5Bproc_macro%5D%0A++++pub+fn+foo(input:+TokenStream)+-%3E+TokenStream+%7B%0A+++++++%22fn+answer()+-%3E+u32+%7B+67+%7D%22.parse().unwrap()%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<p>这个宏只能从其他 crate 里调用，不能在定义它的那个 crate 里调用：</p>
+
+<div class="example-wrap ignore"><a href="#" class="tooltip" title="This example is not tested">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="kw">use </span>my_macro_crate::foo;
+
+<span class="comment">// Expands to `fn answer() -&gt; u32 { 67 }`.
+</span><span class="macro">foo!</span>();
+
+<span class="kw">fn </span>main() {
+   <span class="macro">println!</span>(<span class="string">"{}"</span>, answer()); <span class="comment">// Prints 67
+</span>}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+my_macro_crate::foo;%0A%0A//+Expands+to+%60fn+answer()+-%3E+u32+%7B+67+%7D%60.%0Afoo!();%0A%0Afn+main()+%7B%0A+++println!(%22%7B%7D%22,+answer());+//+Prints+67%0A%7D&amp;edition=2024"></a></div>
+<p>这个属性只能用在 crate 类型为 <code>proc-macro</code> 的 crate 上。这个类型是在 crate 的 <code>Cargo.toml</code>
+里的 <code>[lib]</code> 部分用 <code>proc-macro = true</code> 设置的。在别的地方使用它会导致编译错误：</p>
+<div class="example-wrap"><pre class="language-text"><code>error: the `#[proc_macro]` attribute is only usable with crates of the `proc-macro` crate type
+--&gt; src/lib.rs:4:1
+ |
+4| #[proc_macro]
+ | ^^^^^^^^^^^^</code></pre></div>
+<p>更多信息请看 Rust 参考手册（Reference）里的<a href="../reference/procedural-macros.html#the-proc_macro-attribute">函数式过程宏</a>，以及 <a href="../proc_macro/index.html"><code>proc_macro</code></a> crate 的文档。</p>
+</div></details></section></div></main></body></html>

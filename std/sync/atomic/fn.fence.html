@@ -1,0 +1,142 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="一个原子栅栏（fence）。"><title>fence in std::sync::atomic - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../static.files/favicon-044be391.svg"></head><body class="rustdoc fn"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">fence</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../../std/index.html"><img class="rust-logo" src="../../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">fence</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#原子操作---栅栏" title="原子操作 - 栅栏">原子操作 - 栅栏</a></li><li><a href="#栅栏---原子操作" title="栅栏 - 原子操作">栅栏 - 原子操作</a></li><li><a href="#栅栏---栅栏" title="栅栏 - 栅栏">栅栏 - 栅栏</a></li><li><a href="#必须使用原子操作" title="必须使用原子操作">必须使用原子操作</a></li><li><a href="#内存顺序" title="内存顺序">内存顺序</a></li><li><a href="#可能引发-panic-的情况" title="可能引发 panic 的情况">可能引发 panic 的情况</a></li><li><a href="#示例" title="示例">示例</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="index.html">In std::<wbr>sync::<wbr>atomic</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../index.html">std</a>::<wbr><a href="../index.html">sync</a>::<wbr><a href="index.html">atomic</a></div><h1>Function <span class="fn">fence</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><span class="since" title="Stable since Rust version 1.0.0, const unstable">1.0.0 (const: <a href="https://github.com/rust-lang/rust/issues/160078" title="Tracking issue for const_atomic">unstable</a>)</span> · <a class="src" href="../../../src/core/sync/atomic.rs.html#4826">Source</a> </span></div><pre class="rust item-decl"><code>pub fn fence(order: <a class="enum" href="enum.Ordering.html" title="enum std::sync::atomic::Ordering">Ordering</a>)</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>一个原子栅栏（fence）。</p>
+<p>栅栏会在它自己和别的线程中的原子操作或栅栏之间建立同步关系。
+把栅栏想成是阻止编译器和 CPU 围绕它重新排列某些类型的内存操作，会有助于理解，
+但这只是一个简化的模型，
+它没能体现出一些细微之处。</p>
+<p>使用原子栅栏有 3 种不同的方式：</p>
+<ul>
+<li>原子操作 - 栅栏同步：一个具有（至少）<a href="enum.Ordering.html#variant.Release" title="variant std::sync::atomic::Ordering::Release"><code>Release</code></a> 顺序语义的原子操作
+和一个具有（至少）<a href="enum.Ordering.html#variant.Acquire" title="variant std::sync::atomic::Ordering::Acquire"><code>Acquire</code></a> 顺序语义的栅栏同步。</li>
+<li>栅栏 - 原子操作同步：一个具有（至少）<a href="enum.Ordering.html#variant.Release" title="variant std::sync::atomic::Ordering::Release"><code>Release</code></a> 顺序语义的栅栏
+和一个具有（至少）<a href="enum.Ordering.html#variant.Acquire" title="variant std::sync::atomic::Ordering::Acquire"><code>Acquire</code></a> 顺序语义的原子操作同步。</li>
+<li>栅栏 - 栅栏同步：一个具有（至少）<a href="enum.Ordering.html#variant.Release" title="variant std::sync::atomic::Ordering::Release"><code>Release</code></a> 顺序语义的栅栏
+和一个具有（至少）<a href="enum.Ordering.html#variant.Acquire" title="variant std::sync::atomic::Ordering::Acquire"><code>Acquire</code></a> 顺序语义的栅栏同步。</li>
+</ul>
+<p>这 3 种方式是对常规的、不用栅栏的“原子操作 - 原子操作”同步的补充。</p>
+<h3 id="原子操作---栅栏"><a class="doc-anchor" href="#%E5%8E%9F%E5%AD%90%E6%93%8D%E4%BD%9C---%E6%A0%85%E6%A0%8F">§</a><a id="atomic---fence"></a>原子操作 - 栅栏</h3>
+<p>在下面的情况下，一个线程上的原子操作会和另一个线程上的栅栏同步：</p>
+<ul>
+<li>
+<p>在线程 1 上：</p>
+<ul>
+<li>一个具有（至少）<a href="enum.Ordering.html#variant.Release" title="variant std::sync::atomic::Ordering::Release"><code>Release</code></a> 顺序语义的原子操作 ‘X’，它在某个原子
+对象 ‘m’ 上进行，</li>
+</ul>
+</li>
+<li>
+<p>在线程 2 上和下面这些配对：</p>
+<ul>
+<li>在 ‘m’ 上进行的一个任意顺序的原子读取 ‘Y’，</li>
+<li>后面跟着一个具有（至少）<a href="enum.Ordering.html#variant.Acquire" title="variant std::sync::atomic::Ordering::Acquire"><code>Acquire</code></a> 顺序语义的栅栏 ‘B’。</li>
+</ul>
+</li>
+</ul>
+<p>这样就在 X 和 B 之间建立了“先发生于”（happens-before）关系。</p>
+<div class="example-wrap"><pre class="language-text"><code>    Thread 1                                          Thread 2
+
+m.store(3, Release); X ---------
+                               |
+                               |
+                               -------------&gt; Y  if m.load(Relaxed) == 3 {
+                                              B      fence(Acquire);
+                                                     ...
+                                                 }</code></pre></div><h3 id="栅栏---原子操作"><a class="doc-anchor" href="#%E6%A0%85%E6%A0%8F---%E5%8E%9F%E5%AD%90%E6%93%8D%E4%BD%9C">§</a><a id="fence---atomic"></a>栅栏 - 原子操作</h3>
+<p>在下面的情况下，一个线程上的栅栏会和另一个线程上的原子操作同步：</p>
+<ul>
+<li>
+<p>在某个线程上：</p>
+<ul>
+<li>一个具有（至少）<a href="enum.Ordering.html#variant.Release" title="variant std::sync::atomic::Ordering::Release"><code>Release</code></a> 顺序语义的栅栏 ‘A’，</li>
+<li>后面跟着一个在某个原子对象 ‘m’ 上进行的任意顺序的原子写入 ‘X’，</li>
+</ul>
+</li>
+<li>
+<p>在线程 2 上和下面这些配对：</p>
+<ul>
+<li>一个具有（至少）<a href="enum.Ordering.html#variant.Acquire" title="variant std::sync::atomic::Ordering::Acquire"><code>Acquire</code></a> 顺序语义的原子操作 ‘Y’。</li>
+</ul>
+</li>
+</ul>
+<p>这样就在 A 和 Y 之间建立了“先发生于”（happens-before）关系。</p>
+<div class="example-wrap"><pre class="language-text"><code>    Thread 1                                          Thread 2
+
+fence(Release);      A
+m.store(3, Relaxed); X ---------
+                               |
+                               |
+                               -------------&gt; Y  if m.load(Acquire) == 3 {
+                                                     ...
+                                                 }</code></pre></div><h3 id="栅栏---栅栏"><a class="doc-anchor" href="#%E6%A0%85%E6%A0%8F---%E6%A0%85%E6%A0%8F">§</a><a id="fence---fence"></a>栅栏 - 栅栏</h3>
+<p>在下面的情况下，一个线程上的栅栏会和另一个线程上的栅栏同步：</p>
+<ul>
+<li>
+<p>在线程 1 上：</p>
+<ul>
+<li>一个具有（至少）<a href="enum.Ordering.html#variant.Release" title="variant std::sync::atomic::Ordering::Release"><code>Release</code></a> 顺序语义的栅栏 ‘A’，</li>
+<li>后面跟着一个在某个原子对象 ‘m’ 上进行的任意顺序的原子写入 ‘X’，</li>
+</ul>
+</li>
+<li>
+<p>在线程 2 上和下面这些配对：</p>
+<ul>
+<li>在 ‘m’ 上进行的一个任意顺序的原子读取 ‘Y’，</li>
+<li>后面跟着一个具有（至少）<a href="enum.Ordering.html#variant.Acquire" title="variant std::sync::atomic::Ordering::Acquire"><code>Acquire</code></a> 顺序语义的栅栏 ‘B’。</li>
+</ul>
+</li>
+</ul>
+<p>这样就在 A 和 B 之间建立了“先发生于”（happens-before）关系。</p>
+<div class="example-wrap"><pre class="language-text"><code>    Thread 1                                          Thread 2
+
+fence(Release);      A --------------
+m.store(3, Relaxed); X ---------    |
+                               |    |
+                               |    |
+                               -------------&gt; Y  if m.load(Relaxed) == 3 {
+                                    |-------&gt; B      fence(Acquire);
+                                                     ...
+                                                 }</code></pre></div><h3 id="必须使用原子操作"><a class="doc-anchor" href="#%E5%BF%85%E9%A1%BB%E4%BD%BF%E7%94%A8%E5%8E%9F%E5%AD%90%E6%93%8D%E4%BD%9C">§</a><a id="mandatory-atomic"></a>必须使用原子操作</h3>
+<p>注意，在上面的例子中，关键是对 <code>m</code> 的访问必须是原子的。栅栏不能
+用来在不同线程的非原子访问之间建立同步。不过，
+多亏了“先发生于”关系，任何先发生于下面这种原子操作或栅栏的非原子访问，
+即具有（至少）<a href="enum.Ordering.html#variant.Release" title="variant std::sync::atomic::Ordering::Release"><code>Release</code></a> 顺序语义的原子操作或栅栏，现在也都正确地
+和任何后发生于下面这种原子操作或栅栏的非原子访问
+（即具有（至少）<a href="enum.Ordering.html#variant.Acquire" title="variant std::sync::atomic::Ordering::Acquire"><code>Acquire</code></a> 顺序语义的）同步了。</p>
+<h3 id="内存顺序"><a class="doc-anchor" href="#%E5%86%85%E5%AD%98%E9%A1%BA%E5%BA%8F">§</a><a id="memory-ordering"></a>内存顺序</h3>
+<p>一个具有 <a href="enum.Ordering.html#variant.SeqCst" title="variant std::sync::atomic::Ordering::SeqCst"><code>SeqCst</code></a> 顺序的栅栏，除了同时具有 <a href="enum.Ordering.html#variant.Acquire" title="variant std::sync::atomic::Ordering::Acquire"><code>Acquire</code></a> 和 <a href="enum.Ordering.html#variant.Release" title="variant std::sync::atomic::Ordering::Release"><code>Release</code></a>
+语义之外，还参与其他 <a href="enum.Ordering.html#variant.SeqCst" title="variant std::sync::atomic::Ordering::SeqCst"><code>SeqCst</code></a> 操作和/或
+栅栏的全局程序顺序。</p>
+<p>接受 <a href="enum.Ordering.html#variant.Acquire" title="variant std::sync::atomic::Ordering::Acquire"><code>Acquire</code></a>、<a href="enum.Ordering.html#variant.Release" title="variant std::sync::atomic::Ordering::Release"><code>Release</code></a>、<a href="enum.Ordering.html#variant.AcqRel" title="variant std::sync::atomic::Ordering::AcqRel"><code>AcqRel</code></a> 和 <a href="enum.Ordering.html#variant.SeqCst" title="variant std::sync::atomic::Ordering::SeqCst"><code>SeqCst</code></a> 这几种顺序。</p>
+<h2 id="可能引发-panic-的情况"><a class="doc-anchor" href="#%E5%8F%AF%E8%83%BD%E5%BC%95%E5%8F%91-panic-%E7%9A%84%E6%83%85%E5%86%B5">§</a><a id="panics"></a>可能引发 panic 的情况</h2>
+<p>如果 <code>order</code> 是 <a href="enum.Ordering.html#variant.Relaxed" title="variant std::sync::atomic::Ordering::Relaxed"><code>Relaxed</code></a>，就会触发 panic。</p>
+<h2 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="examples"></a>示例</h2>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::sync::atomic::AtomicBool;
+<span class="kw">use </span>std::sync::atomic::fence;
+<span class="kw">use </span>std::sync::atomic::Ordering;
+
+<span class="comment">// A mutual exclusion primitive based on spinlock.
+</span><span class="kw">pub struct </span>Mutex {
+    flag: AtomicBool,
+}
+
+<span class="kw">impl </span>Mutex {
+    <span class="kw">pub fn </span>new() -&gt; Mutex {
+        Mutex {
+            flag: AtomicBool::new(<span class="bool-val">false</span>),
+        }
+    }
+
+    <span class="kw">pub fn </span>lock(<span class="kw-2">&amp;</span><span class="self">self</span>) {
+        <span class="comment">// Wait until the old value is `false`.
+        </span><span class="kw">while </span><span class="self">self
+            </span>.flag
+            .compare_exchange_weak(<span class="bool-val">false</span>, <span class="bool-val">true</span>, Ordering::Relaxed, Ordering::Relaxed)
+            .is_err()
+        {}
+        <span class="comment">// This fence synchronizes-with store in `unlock`.
+        </span>fence(Ordering::Acquire);
+    }
+
+    <span class="kw">pub fn </span>unlock(<span class="kw-2">&amp;</span><span class="self">self</span>) {
+        <span class="self">self</span>.flag.store(<span class="bool-val">false</span>, Ordering::Release);
+    }
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::sync::atomic::AtomicBool;%0A++++use+std::sync::atomic::fence;%0A++++use+std::sync::atomic::Ordering;%0A++++%0A++++//+A+mutual+exclusion+primitive+based+on+spinlock.%0A++++pub+struct+Mutex+%7B%0A++++++++flag:+AtomicBool,%0A++++%7D%0A++++%0A++++impl+Mutex+%7B%0A++++++++pub+fn+new()+-%3E+Mutex+%7B%0A++++++++++++Mutex+%7B%0A++++++++++++++++flag:+AtomicBool::new(false),%0A++++++++++++%7D%0A++++++++%7D%0A++++%0A++++++++pub+fn+lock(%26self)+%7B%0A++++++++++++//+Wait+until+the+old+value+is+%60false%60.%0A++++++++++++while+self%0A++++++++++++++++.flag%0A++++++++++++++++.compare_exchange_weak(false,+true,+Ordering::Relaxed,+Ordering::Relaxed)%0A++++++++++++++++.is_err()%0A++++++++++++%7B%7D%0A++++++++++++//+This+fence+synchronizes-with+store+in+%60unlock%60.%0A++++++++++++fence(Ordering::Acquire);%0A++++++++%7D%0A++++%0A++++++++pub+fn+unlock(%26self)+%7B%0A++++++++++++self.flag.store(false,+Ordering::Release);%0A++++++++%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>

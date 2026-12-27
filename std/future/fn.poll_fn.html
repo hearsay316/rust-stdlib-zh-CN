@@ -1,0 +1,88 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="创建一个 future，它包装了一个返回 `Poll` 的函数。"><title>poll_fn in std::future - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc fn"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">poll_fn</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../std/index.html"><img class="rust-logo" src="../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">poll_fn</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#示例" title="示例">示例</a><ul><li><a href="#捕获被固定的状态" title="捕获被固定的状态">捕获被固定的状态</a></li></ul></li></ul></section><div id="rustdoc-modnav"><h2><a href="index.html">In std::<wbr>future</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">std</a>::<wbr><a href="index.html">future</a></div><h1>Function <span class="fn">poll_fn</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><span class="since" title="Stable since Rust version 1.64.0">1.64.0</span> · <a class="src" href="../../src/core/future/poll_fn.rs.html#115-117">Source</a> </span></div><pre class="rust item-decl"><code>pub fn poll_fn&lt;T, F&gt;(f: F) -&gt; <a class="struct" href="struct.PollFn.html" title="struct std::future::PollFn">PollFn</a>&lt;F&gt; <span tabindex=0 class="tooltip" data-notable-ty="PollFn&lt;F&gt;">ⓘ</span><div class="where">where
+    F: <a class="trait" href="../ops/trait.FnMut.html" title="trait std::ops::FnMut">FnMut</a>(&amp;mut <a class="struct" href="../task/struct.Context.html" title="struct std::task::Context">Context</a>&lt;'_&gt;) -&gt; <a class="enum" href="../task/enum.Poll.html" title="enum std::task::Poll">Poll</a>&lt;T&gt;,</div></code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>创建一个 future，它包装了一个返回 <a href="../task/enum.Poll.html" title="enum std::task::Poll"><code>Poll</code></a> 的函数。</p>
+<p>对这个 future 进行轮询时，实际干活的是被包装的那个函数。如果返回的 future 被固定（pin，固定后不再在内存中移动），那么
+被包装的函数所捕获（从外面带进来用）的环境也会就地固定；所以，只要这个闭包（closure，能使用外部变量的匿名函数）
+不把它捕获的内容移走，它就可以安全地为这些内容创建固定引用。</p>
+<h2 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="examples"></a>示例</h2>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>core::future::poll_fn;
+<span class="kw">use </span>std::task::{Context, Poll};
+
+<span class="kw">fn </span>read_line(_cx: <span class="kw-2">&amp;mut </span>Context&lt;<span class="lifetime">'_</span>&gt;) -&gt; Poll&lt;String&gt; {
+    Poll::Ready(<span class="string">"Hello, World!"</span>.into())
+}
+
+<span class="kw">let </span>read_future = poll_fn(read_line);
+<span class="macro">assert_eq!</span>(read_future.<span class="kw">await</span>, <span class="string">"Hello, World!"</span>.to_owned());</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++async+fn+run()+%7B%0A++++use+core::future::poll_fn;%0A++++use+std::task::%7BContext,+Poll%7D;%0A++++%0A++++fn+read_line(_cx:+%26mut+Context%3C'_%3E)+-%3E+Poll%3CString%3E+%7B%0A++++++++Poll::Ready(%22Hello,+World!%22.into())%0A++++%7D%0A++++%0A++++let+read_future+=+poll_fn(read_line);%0A++++assert_eq!(read_future.await,+%22Hello,+World!%22.to_owned());%0A++++%7D%0A%7D&amp;edition=2024"></a></div><h3 id="捕获被固定的状态"><a class="doc-anchor" href="#%E6%8D%95%E8%8E%B7%E8%A2%AB%E5%9B%BA%E5%AE%9A%E7%9A%84%E7%8A%B6%E6%80%81">§</a><a id="capturing-a-pinned-state"></a>捕获被固定的状态</h3>
+<p>一个用闭包包装内部 future 的例子：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>core::future::{<span class="self">self</span>, Future};
+<span class="kw">use </span>core::task::Poll;
+
+<span class="doccomment">/// Resolves to the first future that completes. In the event of a tie, `a` wins.
+</span><span class="kw">fn </span>naive_select&lt;T&gt;(
+    a: <span class="kw">impl </span>Future&lt;Output = T&gt;,
+    b: <span class="kw">impl </span>Future&lt;Output = T&gt;,
+) -&gt; <span class="kw">impl </span>Future&lt;Output = T&gt;
+{
+    <span class="kw">let </span>(<span class="kw-2">mut </span>a, <span class="kw-2">mut </span>b) = (Box::pin(a), Box::pin(b));
+    future::poll_fn(<span class="kw">move </span>|cx| {
+        <span class="kw">if let </span>Poll::Ready(r) = a.as_mut().poll(cx) {
+            Poll::Ready(r)
+        } <span class="kw">else if let </span>Poll::Ready(r) = b.as_mut().poll(cx) {
+            Poll::Ready(r)
+        } <span class="kw">else </span>{
+            Poll::Pending
+        }
+    })
+}
+
+<span class="kw">let </span>a = <span class="kw">async </span>{ <span class="number">42 </span>};
+<span class="kw">let </span>b = future::pending();
+<span class="kw">let </span>v = naive_select(a, b).<span class="kw">await</span>;
+<span class="macro">assert_eq!</span>(v, <span class="number">42</span>);
+
+<span class="kw">let </span>a = future::pending();
+<span class="kw">let </span>b = <span class="kw">async </span>{ <span class="number">27 </span>};
+<span class="kw">let </span>v = naive_select(a, b).<span class="kw">await</span>;
+<span class="macro">assert_eq!</span>(v, <span class="number">27</span>);
+
+<span class="kw">let </span>a = <span class="kw">async </span>{ <span class="number">42 </span>};
+<span class="kw">let </span>b = <span class="kw">async </span>{ <span class="number">27 </span>};
+<span class="kw">let </span>v = naive_select(a, b).<span class="kw">await</span>;
+<span class="macro">assert_eq!</span>(v, <span class="number">42</span>); <span class="comment">// biased towards `a` in case of tie!</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++async+fn+run()+%7B%0A++++use+core::future::%7Bself,+Future%7D;%0A++++use+core::task::Poll;%0A++++%0A++++///+Resolves+to+the+first+future+that+completes.+In+the+event+of+a+tie,+%60a%60+wins.%0A++++fn+naive_select%3CT%3E(%0A++++++++a:+impl+Future%3COutput+=+T%3E,%0A++++++++b:+impl+Future%3COutput+=+T%3E,%0A++++)+-%3E+impl+Future%3COutput+=+T%3E%0A++++%7B%0A++++++++let+(mut+a,+mut+b)+=+(Box::pin(a),+Box::pin(b));%0A++++++++future::poll_fn(move+%7Ccx%7C+%7B%0A++++++++++++if+let+Poll::Ready(r)+=+a.as_mut().poll(cx)+%7B%0A++++++++++++++++Poll::Ready(r)%0A++++++++++++%7D+else+if+let+Poll::Ready(r)+=+b.as_mut().poll(cx)+%7B%0A++++++++++++++++Poll::Ready(r)%0A++++++++++++%7D+else+%7B%0A++++++++++++++++Poll::Pending%0A++++++++++++%7D%0A++++++++%7D)%0A++++%7D%0A++++%0A++++let+a+=+async+%7B+42+%7D;%0A++++let+b+=+future::pending();%0A++++let+v+=+naive_select(a,+b).await;%0A++++assert_eq!(v,+42);%0A++++%0A++++let+a+=+future::pending();%0A++++let+b+=+async+%7B+27+%7D;%0A++++let+v+=+naive_select(a,+b).await;%0A++++assert_eq!(v,+27);%0A++++%0A++++let+a+=+async+%7B+42+%7D;%0A++++let+b+=+async+%7B+27+%7D;%0A++++let+v+=+naive_select(a,+b).await;%0A++++assert_eq!(v,+42);+//+biased+towards+%60a%60+in+case+of+tie!%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<p>这一次不使用 <a href="../../std/boxed/struct.Box.html#method.pin"><code>Box::pin</code></a>：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>core::future::{<span class="self">self</span>, Future};
+<span class="kw">use </span>core::pin::pin;
+<span class="kw">use </span>core::task::Poll;
+
+<span class="doccomment">/// Resolves to the first future that completes. In the event of a tie, `a` wins.
+</span><span class="kw">fn </span>naive_select&lt;T&gt;(
+    a: <span class="kw">impl </span>Future&lt;Output = T&gt;,
+    b: <span class="kw">impl </span>Future&lt;Output = T&gt;,
+) -&gt; <span class="kw">impl </span>Future&lt;Output = T&gt;
+{
+    <span class="kw">async </span>{
+        <span class="kw">let </span>(<span class="kw-2">mut </span>a, <span class="kw-2">mut </span>b) = (<span class="macro">pin!</span>(a), <span class="macro">pin!</span>(b));
+        future::poll_fn(<span class="kw">move </span>|cx| {
+            <span class="kw">if let </span>Poll::Ready(r) = a.as_mut().poll(cx) {
+                Poll::Ready(r)
+            } <span class="kw">else if let </span>Poll::Ready(r) = b.as_mut().poll(cx) {
+                Poll::Ready(r)
+            } <span class="kw">else </span>{
+                Poll::Pending
+            }
+        }).<span class="kw">await
+    </span>}
+}
+
+<span class="kw">let </span>a = <span class="kw">async </span>{ <span class="number">42 </span>};
+<span class="kw">let </span>b = future::pending();
+<span class="kw">let </span>v = naive_select(a, b).<span class="kw">await</span>;
+<span class="macro">assert_eq!</span>(v, <span class="number">42</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++async+fn+run()+%7B%0A++++use+core::future::%7Bself,+Future%7D;%0A++++use+core::pin::pin;%0A++++use+core::task::Poll;%0A++++%0A++++///+Resolves+to+the+first+future+that+completes.+In+the+event+of+a+tie,+%60a%60+wins.%0A++++fn+naive_select%3CT%3E(%0A++++++++a:+impl+Future%3COutput+=+T%3E,%0A++++++++b:+impl+Future%3COutput+=+T%3E,%0A++++)+-%3E+impl+Future%3COutput+=+T%3E%0A++++%7B%0A++++++++async+%7B%0A++++++++++++let+(mut+a,+mut+b)+=+(pin!(a),+pin!(b));%0A++++++++++++future::poll_fn(move+%7Ccx%7C+%7B%0A++++++++++++++++if+let+Poll::Ready(r)+=+a.as_mut().poll(cx)+%7B%0A++++++++++++++++++++Poll::Ready(r)%0A++++++++++++++++%7D+else+if+let+Poll::Ready(r)+=+b.as_mut().poll(cx)+%7B%0A++++++++++++++++++++Poll::Ready(r)%0A++++++++++++++++%7D+else+%7B%0A++++++++++++++++++++Poll::Pending%0A++++++++++++++++%7D%0A++++++++++++%7D).await%0A++++++++%7D%0A++++%7D%0A++++%0A++++let+a+=+async+%7B+42+%7D;%0A++++let+b+=+future::pending();%0A++++let+v+=+naive_select(a,+b).await;%0A++++assert_eq!(v,+42);%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<ul>
+<li>注意，由于处在 <code>async</code> 上下文里，我们得以让 <a href="../pin/macro.pin.html" title="macro std::pin::pin"><code>pin!</code></a>
+宏正常工作，从而完全不需要那个 <code>unsafe</code> 的
+<code><a href="../pin/struct.Pin.html#method.new_unchecked" title="associated function std::pin::Pin::new_unchecked">Pin::new_unchecked</a>(&amp;mut fut)</code> 构造函数（constructor）。</li>
+</ul>
+</div></details><script type="text/json" id="notable-traits-data">{"PollFn<F>":"<h3>Notable traits for <code><a class=\"struct\" href=\"struct.PollFn.html\" title=\"struct std::future::PollFn\">PollFn</a>&lt;F&gt;</code></h3><pre><code><div class=\"where\">impl&lt;T, F&gt; <a class=\"trait\" href=\"trait.Future.html\" title=\"trait std::future::Future\">Future</a> for <a class=\"struct\" href=\"struct.PollFn.html\" title=\"struct std::future::PollFn\">PollFn</a>&lt;F&gt;<div class=\"where\">where\n    F: <a class=\"trait\" href=\"../ops/trait.FnMut.html\" title=\"trait std::ops::FnMut\">FnMut</a>(&amp;mut <a class=\"struct\" href=\"../task/struct.Context.html\" title=\"struct std::task::Context\">Context</a>&lt;'_&gt;) -&gt; <a class=\"enum\" href=\"../task/enum.Poll.html\" title=\"enum std::task::Poll\">Poll</a>&lt;T&gt;,</div></div><div class=\"where\">    type <a href=\"trait.Future.html#associatedtype.Output\" class=\"associatedtype\">Output</a> = T;</div></code></pre>"}</script></section></div></main></body></html>

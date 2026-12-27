@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="这个 trait（规定类型需提供哪些能力的约定）适用于这样的类型：对它们执行 `Clone` 操作，得到的是指向同一个 逻辑资源或共享状态的另一个别名（alias，指向同一个东西的另一个入口）。"><title>Share in std::clone - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc trait"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Share</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../std/index.html"><img class="rust-logo" src="../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Share</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#示例" title="示例">示例</a></li></ul><h3><a href="#provided-methods">Provided Methods</a></h3><ul class="block"><li><a href="#method.share" title="share">share</a></li></ul><h3><a href="#dyn-compatibility">Dyn Compatibility</a></h3><h3><a href="#implementors">Implementors</a></h3></section><div id="rustdoc-modnav"><h2><a href="index.html">In std::<wbr>clone</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">std</a>::<wbr><a href="index.html">clone</a></div><h1>Trait <span class="trait">Share</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../src/core/clone.rs.html#382">Source</a> </span></div><pre class="rust item-decl"><code>pub trait Share: <a class="trait" href="trait.Clone.html" title="trait std::clone::Clone">Clone</a> {
+    // Provided method
+    final fn <a href="#method.share" class="fn">share</a>(&amp;self) -&gt; Self { ... }
+}</code></pre><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>share_trait</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/156756">#156756</a>)</span></div></span><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>这个 trait（规定类型需提供哪些能力的约定）适用于这样的类型：对它们执行 <a href="trait.Clone.html" title="trait std::clone::Clone"><code>Clone</code></a> 操作，得到的是指向同一个
+逻辑资源或共享状态的另一个别名（alias，指向同一个东西的另一个入口）。</p>
+<p><code>Share</code> 细化了 <a href="trait.Clone.html" title="trait std::clone::Clone"><code>Clone</code></a> 的含义，针对的是这样的类型：克隆它的一个值时，
+得到的是指向同一个逻辑资源或
+共享状态的另一个句柄、引用或别名，而不是一个独立的自有值。这个区别是
+含义层面的，而不是运行方式层面的：<code>Share</code> 并不只是表示克隆
+很便宜、耗时恒定、不用分配内存，或者很方便。</p>
+<p><code>Share</code> 是理解“再创建一个可用的值”这件事的第三种方式：</p>
+<ul>
+<li><a href="../marker/trait.Copy.html" title="trait std::marker::Copy"><code>Copy</code></a> 可能隐式地复制出一个值。</li>
+<li><a href="trait.Clone.html" title="trait std::clone::Clone"><code>Clone</code></a> 显式地创建另一个值。</li>
+<li><code>Share</code> 显式地创建另一个值，它是同一份底层
+逻辑资源或共享状态的别名。</li>
+</ul>
+<p><code>Share</code> 不能替代 <a href="../marker/trait.Copy.html" title="trait std::marker::Copy"><code>Copy</code></a> 或 <a href="trait.Clone.html" title="trait std::clone::Clone"><code>Clone</code></a>，这两个 trait 中的任何一个也
+都不意味着实现了它。例如，整数是 <a href="../marker/trait.Copy.html" title="trait std::marker::Copy"><code>Copy</code></a> 但不是 <code>Share</code>，因为
+复制一个整数会得到一个独立的值。同样，并不是每一个开销很小的
+<a href="trait.Clone.html" title="trait std::clone::Clone"><code>Clone</code></a> 实现都是 <code>Share</code>。</p>
+<p>共享引用（只能读取数据的引用）、<code>Rc&lt;T&gt;</code>、<code>Arc&lt;T&gt;</code>、<code>Sender&lt;T&gt;</code> 和 <code>SyncSender&lt;T&gt;</code> 是
+可以用这种方式共享的类型的例子。而像 <code>Vec&lt;T&gt;</code>、
+<code>String</code>、<code>Box&lt;T&gt;</code>、自有的集合（collections，用来装多个值的数据结构）以及类似的自有值，则不是
+<code>Share</code>，尽管它们实现了 <a href="trait.Clone.html" title="trait std::clone::Clone"><code>Clone</code></a>，因为克隆它们会创建
+独立的自有存储空间或独立的值所有权。可变引用（<code>&amp;mut T</code>）
+既不是 <code>Clone</code> 也不是 <code>Share</code>，因为同一时间不能有两个同时有效的可变引用。</p>
+<p>对实现者来说，调用 <a href="trait.Share.html#method.share" title="method std::clone::Share::share"><code>share</code></a> 和调用 <a href="trait.Clone.html#tymethod.clone" title="method std::clone::Clone::clone"><code>clone</code></a> 等效，
+但它表达的意思是：得到的值是同一个
+底层资源的别名。<code>share</code> 方法是 final（定死的，不能重写）的，所以实现者应该
+通过 <a href="trait.Clone.html#tymethod.clone" title="method std::clone::Clone::clone"><code>Clone::clone</code></a> 来定义这个操作，而且只在下述情况下才实现 <code>Share</code>：
+这种克隆的语义本来就是“克隆即得到别名”的语义。</p>
+<h2 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="examples"></a>示例</h2>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#![feature(share_trait)]
+
+</span><span class="kw">use </span>std::cell::Cell;
+<span class="kw">use </span>std::clone::Share;
+<span class="kw">use </span>std::rc::Rc;
+<span class="kw">use </span>std::sync::{
+    Arc,
+    atomic::{AtomicUsize, Ordering},
+};
+
+<span class="kw">let </span>value = <span class="number">1</span>;
+<span class="kw">let </span>reference = <span class="kw-2">&amp;</span>value;
+<span class="macro">assert!</span>(std::ptr::eq(reference, reference.share()));
+
+<span class="kw">let </span>rc = Rc::new(Cell::new(<span class="number">2</span>));
+<span class="kw">let </span>shared_rc = rc.share();
+<span class="macro">assert!</span>(Rc::ptr_eq(<span class="kw-2">&amp;</span>rc, <span class="kw-2">&amp;</span>shared_rc));
+shared_rc.set(<span class="number">3</span>);
+<span class="macro">assert_eq!</span>(rc.get(), <span class="number">3</span>);
+
+<span class="kw">let </span>arc = Arc::new(AtomicUsize::new(<span class="number">4</span>));
+<span class="kw">let </span>shared_arc = arc.share();
+<span class="macro">assert!</span>(Arc::ptr_eq(<span class="kw-2">&amp;</span>arc, <span class="kw-2">&amp;</span>shared_arc));
+shared_arc.store(<span class="number">5</span>, Ordering::Relaxed);
+<span class="macro">assert_eq!</span>(arc.load(Ordering::Relaxed), <span class="number">5</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(share_trait)%5D%0A%0A%0Afn+main()+%7B%0A++++use+std::cell::Cell;%0A++++use+std::clone::Share;%0A++++use+std::rc::Rc;%0A++++use+std::sync::%7B%0A++++++++Arc,%0A++++++++atomic::%7BAtomicUsize,+Ordering%7D,%0A++++%7D;%0A++++%0A++++let+value+=+1;%0A++++let+reference+=+%26value;%0A++++assert!(std::ptr::eq(reference,+reference.share()));%0A++++%0A++++let+rc+=+Rc::new(Cell::new(2));%0A++++let+shared_rc+=+rc.share();%0A++++assert!(Rc::ptr_eq(%26rc,+%26shared_rc));%0A++++shared_rc.set(3);%0A++++assert_eq!(rc.get(),+3);%0A++++%0A++++let+arc+=+Arc::new(AtomicUsize::new(4));%0A++++let+shared_arc+=+arc.share();%0A++++assert!(Arc::ptr_eq(%26arc,+%26shared_arc));%0A++++shared_arc.store(5,+Ordering::Relaxed);%0A++++assert_eq!(arc.load(Ordering::Relaxed),+5);%0A%7D&amp;version=nightly&amp;edition=2024"></a></div>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#![feature(share_trait)]
+
+</span><span class="kw">use </span>std::clone::Share;
+<span class="kw">use </span>std::sync::mpsc::{channel, sync_channel};
+
+<span class="kw">let </span>(sender, receiver) = channel();
+<span class="kw">let </span>shared_sender = sender.share();
+sender.send(<span class="number">1</span>).unwrap();
+shared_sender.send(<span class="number">2</span>).unwrap();
+
+<span class="kw">let </span><span class="kw-2">mut </span>received = [receiver.recv().unwrap(), receiver.recv().unwrap()];
+received.sort();
+<span class="macro">assert_eq!</span>(received, [<span class="number">1</span>, <span class="number">2</span>]);
+
+<span class="kw">let </span>(sync_sender, sync_receiver) = sync_channel(<span class="number">2</span>);
+<span class="kw">let </span>shared_sync_sender = sync_sender.share();
+sync_sender.send(<span class="number">3</span>).unwrap();
+shared_sync_sender.send(<span class="number">4</span>).unwrap();
+
+<span class="kw">let </span><span class="kw-2">mut </span>received = [sync_receiver.recv().unwrap(), sync_receiver.recv().unwrap()];
+received.sort();
+<span class="macro">assert_eq!</span>(received, [<span class="number">3</span>, <span class="number">4</span>]);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(share_trait)%5D%0A%0A%0Afn+main()+%7B%0A++++use+std::clone::Share;%0A++++use+std::sync::mpsc::%7Bchannel,+sync_channel%7D;%0A++++%0A++++let+(sender,+receiver)+=+channel();%0A++++let+shared_sender+=+sender.share();%0A++++sender.send(1).unwrap();%0A++++shared_sender.send(2).unwrap();%0A++++%0A++++let+mut+received+=+%5Breceiver.recv().unwrap(),+receiver.recv().unwrap()%5D;%0A++++received.sort();%0A++++assert_eq!(received,+%5B1,+2%5D);%0A++++%0A++++let+(sync_sender,+sync_receiver)+=+sync_channel(2);%0A++++let+shared_sync_sender+=+sync_sender.share();%0A++++sync_sender.send(3).unwrap();%0A++++shared_sync_sender.send(4).unwrap();%0A++++%0A++++let+mut+received+=+%5Bsync_receiver.recv().unwrap(),+sync_receiver.recv().unwrap()%5D;%0A++++received.sort();%0A++++assert_eq!(received,+%5B3,+4%5D);%0A%7D&amp;version=nightly&amp;edition=2024"></a></div></div></details><h2 id="provided-methods" class="section-header">Provided Methods<a href="#provided-methods" class="anchor">§</a></h2><div class="methods"><details class="toggle method-toggle" open><summary><section id="method.share" class="method"><a class="src rightside" href="../../src/core/clone.rs.html#389">Source</a><h4 class="code-header">final fn <a href="#method.share" class="fn">share</a>(&amp;self) -&gt; Self</h4></section><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>share_trait</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/156756">#156756</a>)</span></div></span></summary><div class="docblock"><p>创建指向同一个底层资源或共享状态的另一个别名。</p>
+<p>这和调用 <a href="trait.Clone.html#tymethod.clone" title="method std::clone::Clone::clone"><code>Clone::clone</code></a> 是等效的。在调用的地方使用 <code>share</code>，
+是为了把“要的是别名”这个意图明确写出来；实现者应该
+通过 <a href="trait.Clone.html#tymethod.clone" title="method std::clone::Clone::clone"><code>Clone::clone</code></a> 来定义这个操作，而不是通过重写这个方法。</p>
+</div></details></div><h2 id="dyn-compatibility" class="section-header">Dyn Compatibility<a href="#dyn-compatibility" class="anchor">§</a></h2><div class="dyn-compatibility-info"><p>This trait is <b>not</b> <a href="https://doc.rust-lang.org/nightly/reference/items/traits.html#dyn-compatibility">dyn compatible</a>.</p><p><i>In older versions of Rust, dyn compatibility was called "object safety".</i></p></div><h2 id="implementors" class="section-header">Implementors<a href="#implementors" class="anchor">§</a></h2><div id="implementors-list"><div class="negative-marker"></div><section id="impl-Share-for-Arc%3CT,+A%3E" class="impl"><a class="src rightside" href="../../src/alloc/rcs/arc.rs.html#2558">Source</a><a href="#impl-Share-for-Arc%3CT,+A%3E" class="anchor">§</a><h3 class="code-header">impl&lt;T, A&gt; <a class="trait" href="trait.Share.html" title="trait std::clone::Share">Share</a> for <a class="struct" href="../sync/struct.Arc.html" title="struct std::sync::Arc">Arc</a>&lt;T, A&gt;<div class="where">where
+    A: <a class="trait" href="../alloc/trait.AllocatorClone.html" title="trait std::alloc::AllocatorClone">AllocatorClone</a>,
+    T: ?<a class="trait" href="../marker/trait.Sized.html" title="trait std::marker::Sized">Sized</a>,</div></h3></section><section id="impl-Share-for-Rc%3CT,+A%3E" class="impl"><a class="src rightside" href="../../src/alloc/rcs/rc.rs.html#2697">Source</a><a href="#impl-Share-for-Rc%3CT,+A%3E" class="anchor">§</a><h3 class="code-header">impl&lt;T, A&gt; <a class="trait" href="trait.Share.html" title="trait std::clone::Share">Share</a> for <a class="struct" href="../rc/struct.Rc.html" title="struct std::rc::Rc">Rc</a>&lt;T, A&gt;<div class="where">where
+    A: <a class="trait" href="../alloc/trait.AllocatorClone.html" title="trait std::alloc::AllocatorClone">AllocatorClone</a>,
+    T: ?<a class="trait" href="../marker/trait.Sized.html" title="trait std::marker::Sized">Sized</a>,</div></h3></section><section id="impl-Share-for-%26T" class="impl"><a class="src rightside" href="../../src/core/clone.rs.html#794">Source</a><a href="#impl-Share-for-%26T" class="anchor">§</a><h3 class="code-header">impl&lt;T&gt; <a class="trait" href="trait.Share.html" title="trait std::clone::Share">Share</a> for <a class="primitive" href="../primitive.reference.html">&amp;T</a><div class="where">where
+    T: ?<a class="trait" href="../marker/trait.Sized.html" title="trait std::marker::Sized">Sized</a>,</div></h3></section><section id="impl-Share-for-Sender%3CT%3E" class="impl"><a class="src rightside" href="../../src/std/sync/mpsc.rs.html#742">Source</a><a href="#impl-Share-for-Sender%3CT%3E" class="anchor">§</a><h3 class="code-header">impl&lt;T&gt; <a class="trait" href="trait.Share.html" title="trait std::clone::Share">Share</a> for <a class="struct" href="../sync/mpsc/struct.Sender.html" title="struct std::sync::mpsc::Sender">Sender</a>&lt;T&gt;</h3></section><section id="impl-Share-for-SyncSender%3CT%3E" class="impl"><a class="src rightside" href="../../src/std/sync/mpsc.rs.html#933">Source</a><a href="#impl-Share-for-SyncSender%3CT%3E" class="anchor">§</a><h3 class="code-header">impl&lt;T&gt; <a class="trait" href="trait.Share.html" title="trait std::clone::Share">Share</a> for <a class="struct" href="../sync/mpsc/struct.SyncSender.html" title="struct std::sync::mpsc::SyncSender">SyncSender</a>&lt;T&gt;</h3></section></div><script src="../../trait.impl/core/clone/trait.Share.js" data-ignore-extern-crates="alloc" async></script></section></div></main></body></html>

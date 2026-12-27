@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="一个函数或函数指针。"><title>fn - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../" data-static-root-path="../static.files/" data-current-crate="core" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../static.files/favicon-044be391.svg"></head><body class="rustdoc keyword"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">fn</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../core/index.html"><img class="rust-logo" src="../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../core/index.html">core</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><div id="rustdoc-modnav"></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1>Keyword <span class="keyword">fn</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../src/core/keyword_docs.rs.html#561">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>一个函数或函数指针。</p>
+<p>在 Rust 中，函数是执行代码的主要方式。函数块通常就直接叫做函数，它们可以定义在很多不同的地方，
+并且可以被加上许多不同的
+属性（贴在代码上的标记）和修饰符。</p>
+<p>只放在模块里、不依附于其他任何东西的独立函数很常见，
+但大多数函数最终都会放在 <a href="keyword.impl.html"><code>impl</code></a> 块里面：要么属于另一个类型本身，
+要么是针对那个类型实现某个 trait（规定类型需提供哪些能力的约定）。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">fn </span>standalone_function() {
+    <span class="comment">// code
+</span>}
+
+<span class="kw">pub fn </span>public_thing(argument: bool) -&gt; String {
+    <span class="comment">// code
+</span>}
+
+<span class="kw">struct </span>Thing {
+    foo: i32,
+}
+
+<span class="kw">impl </span>Thing {
+    <span class="kw">pub fn </span>new() -&gt; <span class="self">Self </span>{
+        <span class="self">Self </span>{
+            foo: <span class="number">42</span>,
+        }
+    }
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++fn+standalone_function()+%7B%0A++++++++//+code%0A++++%7D%0A++++%0A++++pub+fn+public_thing(argument:+bool)+-%3E+String+%7B%0A++++++++//+code%0A++++%22%22.to_string()%0A++++%7D%0A++++%0A++++struct+Thing+%7B%0A++++++++foo:+i32,%0A++++%7D%0A++++%0A++++impl+Thing+%7B%0A++++++++pub+fn+new()+-%3E+Self+%7B%0A++++++++++++Self+%7B%0A++++++++++++++++foo:+42,%0A++++++++++++%7D%0A++++++++%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<p>除了用 <code>fn name(arg: type, ..) -&gt; return_type</code> 这种形式写出固定的类型，
+函数还可以声明一列类型参数（可以代入不同类型的占位符），以及这些参数必须满足的
+trait 约束（要求传入的类型必须具备某种能力）。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">fn </span>generic_function&lt;T: Clone&gt;(x: T) -&gt; (T, T, T) {
+    (x.clone(), x.clone(), x.clone())
+}
+
+<span class="kw">fn </span>generic_where&lt;T&gt;(x: T) -&gt; T
+    <span class="kw">where </span>T: std::ops::Add&lt;Output = T&gt; + Copy
+{
+    x + x + x
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++fn+generic_function%3CT:+Clone%3E(x:+T)+-%3E+(T,+T,+T)+%7B%0A++++++++(x.clone(),+x.clone(),+x.clone())%0A++++%7D%0A++++%0A++++fn+generic_where%3CT%3E(x:+T)+-%3E+T%0A++++++++where+T:+std::ops::Add%3COutput+=+T%3E+%2B+Copy%0A++++%7B%0A++++++++x+%2B+x+%2B+x%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<p>在尖括号里声明 trait 约束，和使用 <code>where</code> 子句
+在功能上完全一样。每种情况下哪种更好，由程序员自己决定，不过 <code>where</code>
+在内容长到超过一行时通常更合适。</p>
+<p>除了可以用 <code>pub</code> 设为公开之外，<code>fn</code> 还可以加上 <a href="keyword.extern.html"><code>extern</code></a>，以便用在
+FFI 中。</p>
+<p>关于各种类型的函数以及它们的用法，更多信息请看 <a href="../book/ch03-03-how-functions-work.html">Rust 官方教程（Rust Book）</a> 或 <a href="../reference/items/functions.html">Rust 参考手册</a>。</p>
+</div></details></section></div></main></body></html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="返回当前正在运行的可执行文件的完整文件系统路径。"><title>current_exe in std::env - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc fn"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">current_exe</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../std/index.html"><img class="rust-logo" src="../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">current_<wbr>exe</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#平台特有的行为" title="平台特有的行为">平台特有的行为</a></li><li><a href="#错误" title="错误">错误</a></li><li><a href="#安全性" title="安全性">安全性</a></li><li><a href="#示例" title="示例">示例</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="index.html">In std::<wbr>env</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">std</a>::<wbr><a href="index.html">env</a></div><h1>Function <span class="fn">current_<wbr>exe</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../src/std/env.rs.html#816-818">Source</a> </span></div><pre class="rust item-decl"><code>pub fn current_exe() -&gt; <a class="type" href="../io/type.Result.html" title="type std::io::Result">Result</a>&lt;<a class="struct" href="../path/struct.PathBuf.html" title="struct std::path::PathBuf">PathBuf</a>&gt;</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>返回当前正在运行的可执行文件的完整文件系统路径。</p>
+<h2 id="平台特有的行为"><a class="doc-anchor" href="#%E5%B9%B3%E5%8F%B0%E7%89%B9%E6%9C%89%E7%9A%84%E8%A1%8C%E4%B8%BA">§</a><a id="platform-specific-behavior"></a>平台特有的行为</h2>
+<p>如果这个可执行文件是通过一个符号链接被调用的，有些平台会
+返回这个符号链接的路径，另一些平台会返回
+这个符号链接所指向的目标的路径。</p>
+<p>如果这个可执行文件在运行期间被重命名了，各平台可能返回
+它被加载时的路径，而不是新的路径。</p>
+<p>在 Linux 上，如果这个可执行文件在运行期间被删除了，这个函数
+可能返回追加了字符串 <code>" (deleted)"</code> 的路径。</p>
+<p>注意，这些平台特有的行为<a href="../io/index.html#platform-specific-behavior" title="mod std::io">将来可能会变</a>。</p>
+<h2 id="错误"><a class="doc-anchor" href="#%E9%94%99%E8%AF%AF">§</a><a id="errors"></a>错误</h2>
+<p>获取当前可执行文件的路径是一个平台特有的操作，
+它可能因为很多原因而失败。一些错误可能包括（但不限于）
+文件系统操作失败或者一般的系统调用失败。</p>
+<h2 id="安全性"><a class="doc-anchor" href="#%E5%AE%89%E5%85%A8%E6%80%A7">§</a><a id="security"></a>安全性</h2>
+<p>这个函数的输出必须小心对待，以避免安全
+漏洞，在以高于用户的权限运行的进程中尤其如此，
+比如 setuid 或 setgid 程序。</p>
+<p>例如，在一些 Unix 平台上，这个结果是
+通过在 <code>$PATH</code> 中搜索一个和 <code>argv[0]</code> 匹配的可执行文件来算出的，但
+环境和参数都可以被调用这个程序的用户
+任意设置。</p>
+<p>在 Linux 上，如果没有设置 <code>fs.secure_hardlinks</code>，一个能
+为这个可执行文件创建硬链接的攻击者也许能让这个函数
+返回一个由攻击者控制的路径，之后他们再把它替换成
+另一个程序。</p>
+<p>这些示例性的攻击并不全面。</p>
+<h2 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="examples"></a>示例</h2>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::env;
+
+<span class="kw">match </span>env::current_exe() {
+    <span class="prelude-val">Ok</span>(exe_path) =&gt; <span class="macro">println!</span>(<span class="string">"Path of this executable is: {}"</span>,
+                             exe_path.display()),
+    <span class="prelude-val">Err</span>(e) =&gt; <span class="macro">println!</span>(<span class="string">"failed to get current exe path: {e}"</span>),
+};</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::env;%0A++++%0A++++match+env::current_exe()+%7B%0A++++++++Ok(exe_path)+=%3E+println!(%22Path+of+this+executable+is:+%7B%7D%22,%0A+++++++++++++++++++++++++++++++++exe_path.display()),%0A++++++++Err(e)+=%3E+println!(%22failed+to+get+current+exe+path:+%7Be%7D%22),%0A++++%7D;%0A%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>

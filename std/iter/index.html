@@ -1,0 +1,271 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="可组合（可以把多个处理步骤拼接起来）的外部迭代（由使用者主动逐个索取元素）。"><title>std::iter - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module iter</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../std/index.html"><img class="rust-logo" src="../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module iter</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#模块结构" title="模块结构">模块结构</a></li><li><a href="#迭代器" title="迭代器">迭代器</a></li><li><a href="#迭代的三种形式" title="迭代的三种形式">迭代的三种形式</a></li><li><a href="#实现迭代器" title="实现迭代器">实现迭代器</a></li><li><a href="#for-循环与-intoiterator" title="`for` 循环与 `IntoIterator`"><code>for</code> 循环与 <code>IntoIterator</code></a></li><li><a href="#按引用迭代" title="按引用迭代">按引用迭代</a></li><li><a href="#适配器" title="适配器">适配器</a></li><li><a href="#惰性" title="惰性">惰性</a></li><li><a href="#无限" title="无限">无限</a></li></ul><h3><a href="#macros">Module Items</a></h3><ul class="block"><li><a href="#macros" title="Macros">Macros</a></li><li><a href="#structs" title="Structs">Structs</a></li><li><a href="#traits" title="Traits">Traits</a></li><li><a href="#functions" title="Functions">Functions</a></li></ul></section><div id="rustdoc-modnav"><h2 class="in-crate"><a href="../index.html">In crate std</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">std</a></div><h1>Module <span>iter</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../src/core/lib.rs.html#314">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>可组合（可以把多个处理步骤拼接起来）的外部迭代（由使用者主动逐个索取元素）。</p>
+<p>如果你手上有了某种集合，并且需要
+对这个集合里的元素做某种操作，那你很快就会
+碰到“迭代器”（iterator，能让你一个接一个取出元素的对象）。迭代器在地道的 Rust 代码里用得非常多，所以
+值得花时间去熟悉它们。</p>
+<p>在进一步解释之前，先说说这个模块是怎么组织的：</p>
+<h2 id="模块结构"><a class="doc-anchor" href="#%E6%A8%A1%E5%9D%97%E7%BB%93%E6%9E%84">§</a><a id="organization"></a>模块结构</h2>
+<p>这个模块大体上是按类型来组织的：</p>
+<ul>
+<li><a href="#traits">Traits</a>（trait，规定类型需要提供哪些能力的约定）是核心部分：这些 trait 定义了有哪些种类的迭代器，
+以及可以用它们做什么。这些 trait 的方法值得
+多花一些时间深入学习。</li>
+<li><a href="#functions">函数</a> 提供了一些实用的方法，可以用来创建一些基础的迭代器。</li>
+<li><a href="#structs">结构体</a>（struct，把若干数据打包在一起的自定义类型）经常是这个
+模块里各个 trait 的方法所返回的类型。你通常应该去看创建
+那个 <code>struct</code> 的方法，而不是去看 <code>struct</code> 本身。想详细了解原因，
+请看“<a href="#implementing-iterator">实现迭代器</a>”。</li>
+</ul>
+<p>就是这些！下面我们来深入了解迭代器。</p>
+<h2 id="迭代器"><a class="doc-anchor" href="#%E8%BF%AD%E4%BB%A3%E5%99%A8">§</a><a id="iterator"></a>迭代器</h2>
+<p>这个模块的核心与灵魂就是 <a href="trait.Iterator.html" title="trait std::iter::Iterator"><code>Iterator</code></a> trait。
+<a href="trait.Iterator.html" title="trait std::iter::Iterator"><code>Iterator</code></a> 的核心部分看起来是这样的：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">trait </span>Iterator {
+    <span class="kw">type </span>Item;
+    <span class="kw">fn </span>next(<span class="kw-2">&amp;mut </span><span class="self">self</span>) -&gt; <span class="prelude-ty">Option</span>&lt;<span class="self">Self</span>::Item&gt;;
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++trait+Iterator+%7B%0A++++++++type+Item;%0A++++++++fn+next(%26mut+self)+-%3E+Option%3CSelf::Item%3E;%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<p>迭代器有一个方法 <a href="trait.Iterator.html#tymethod.next" title="method std::iter::Iterator::next"><code>next</code></a>（意思是“取下一个”），调用它会返回一个
+<code><a href="../option/enum.Option.html" title="enum std::option::Option">Option</a>&lt;Item&gt;</code>（也就是“要么有一个元素，要么没有”）。只要还有元素，调用 <a href="trait.Iterator.html#tymethod.next" title="method std::iter::Iterator::next"><code>next</code></a> 就会返回 <a href="../option/enum.Option.html#variant.Some" title="variant std::option::Option::Some"><code>Some(Item)</code></a>；
+等所有元素都取完，它就会返回 <code>None</code>，
+用来表示迭代已经结束。各个迭代器可以自己选择
+要不要恢复迭代，因此之后再次调用 <a href="trait.Iterator.html#tymethod.next" title="method std::iter::Iterator::next"><code>next</code></a> 时，最后可能
+会在某个时刻重新开始返回 <a href="../option/enum.Option.html#variant.Some" title="variant std::option::Option::Some"><code>Some(Item)</code></a>，也可能不会（例如，参见 <a href="../../std/sync/mpsc/struct.TryIter.html"><code>TryIter</code></a>）。</p>
+<p><a href="trait.Iterator.html" title="trait std::iter::Iterator"><code>Iterator</code></a> 的完整定义里还包括不少其他方法，
+不过它们都是默认方法（不用自己写就自带的方法），是在 <a href="trait.Iterator.html#tymethod.next" title="method std::iter::Iterator::next"><code>next</code></a> 的基础上实现的，所以你
+不用额外做什么就能直接用上它们。</p>
+<p>迭代器还可以组合使用，把一个个迭代器串接起来完成
+更复杂的处理是很常见的做法。更多细节请看下面的<a href="#adapters">适配器</a>一节，
+那里有详细说明。</p>
+<h2 id="迭代的三种形式"><a class="doc-anchor" href="#%E8%BF%AD%E4%BB%A3%E7%9A%84%E4%B8%89%E7%A7%8D%E5%BD%A2%E5%BC%8F">§</a><a id="the-three-forms-of-iteration"></a>迭代的三种形式</h2>
+<p>有三个常见的方法可以用一个集合创建迭代器：</p>
+<ul>
+<li><code>iter()</code>，遍历的是 <code>&amp;T</code>。</li>
+<li><code>iter_mut()</code>，遍历的是 <code>&amp;mut T</code>。</li>
+<li><code>into_iter()</code>，遍历的是 <code>T</code>。</li>
+</ul>
+<p>标准库里的各种类型，只要合适，就可能会实现这三种方法中的
+一种或多种。</p>
+<h2 id="实现迭代器"><a class="doc-anchor" href="#%E5%AE%9E%E7%8E%B0%E8%BF%AD%E4%BB%A3%E5%99%A8">§</a><a id="implementing-iterator"></a>实现迭代器</h2>
+<p>创建你自己的迭代器需要两步：先创建一个 <code>struct</code>，
+用它保存迭代器的状态；然后再为这个 <code>struct</code> 实现 <a href="trait.Iterator.html" title="trait std::iter::Iterator"><code>Iterator</code></a>。
+这个模块里有这么多 <code>struct</code>，原因就在这里：每个
+迭代器和迭代器适配器（把一个迭代器变成另一个迭代器的类型）都各自对应着一个。</p>
+<p>我们来做一个名为 <code>Counter</code> 的迭代器，让它从 <code>1</code> 数到 <code>5</code>：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// First, the struct:
+
+</span><span class="doccomment">/// An iterator which counts from one to five
+</span><span class="kw">struct </span>Counter {
+    count: usize,
+}
+
+<span class="comment">// we want our count to start at one, so let's add a new() method to help.
+// This isn't strictly necessary, but is convenient. Note that we start
+// `count` at zero, we'll see why in `next()`'s implementation below.
+</span><span class="kw">impl </span>Counter {
+    <span class="kw">fn </span>new() -&gt; Counter {
+        Counter { count: <span class="number">0 </span>}
+    }
+}
+
+<span class="comment">// Then, we implement `Iterator` for our `Counter`:
+
+</span><span class="kw">impl </span>Iterator <span class="kw">for </span>Counter {
+    <span class="comment">// we will be counting with usize
+    </span><span class="kw">type </span>Item = usize;
+
+    <span class="comment">// next() is the only required method
+    </span><span class="kw">fn </span>next(<span class="kw-2">&amp;mut </span><span class="self">self</span>) -&gt; <span class="prelude-ty">Option</span>&lt;<span class="self">Self</span>::Item&gt; {
+        <span class="comment">// Increment our count. This is why we started at zero.
+        </span><span class="self">self</span>.count += <span class="number">1</span>;
+
+        <span class="comment">// Check to see if we've finished counting or not.
+        </span><span class="kw">if </span><span class="self">self</span>.count &lt; <span class="number">6 </span>{
+            <span class="prelude-val">Some</span>(<span class="self">self</span>.count)
+        } <span class="kw">else </span>{
+            <span class="prelude-val">None
+        </span>}
+    }
+}
+
+<span class="comment">// And now we can use it!
+
+</span><span class="kw">let </span><span class="kw-2">mut </span>counter = Counter::new();
+
+<span class="macro">assert_eq!</span>(counter.next(), <span class="prelude-val">Some</span>(<span class="number">1</span>));
+<span class="macro">assert_eq!</span>(counter.next(), <span class="prelude-val">Some</span>(<span class="number">2</span>));
+<span class="macro">assert_eq!</span>(counter.next(), <span class="prelude-val">Some</span>(<span class="number">3</span>));
+<span class="macro">assert_eq!</span>(counter.next(), <span class="prelude-val">Some</span>(<span class="number">4</span>));
+<span class="macro">assert_eq!</span>(counter.next(), <span class="prelude-val">Some</span>(<span class="number">5</span>));
+<span class="macro">assert_eq!</span>(counter.next(), <span class="prelude-val">None</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++//+First,+the+struct:%0A++++%0A++++///+An+iterator+which+counts+from+one+to+five%0A++++struct+Counter+%7B%0A++++++++count:+usize,%0A++++%7D%0A++++%0A++++//+we+want+our+count+to+start+at+one,+so+let's+add+a+new()+method+to+help.%0A++++//+This+isn't+strictly+necessary,+but+is+convenient.+Note+that+we+start%0A++++//+%60count%60+at+zero,+we'll+see+why+in+%60next()%60's+implementation+below.%0A++++impl+Counter+%7B%0A++++++++fn+new()+-%3E+Counter+%7B%0A++++++++++++Counter+%7B+count:+0+%7D%0A++++++++%7D%0A++++%7D%0A++++%0A++++//+Then,+we+implement+%60Iterator%60+for+our+%60Counter%60:%0A++++%0A++++impl+Iterator+for+Counter+%7B%0A++++++++//+we+will+be+counting+with+usize%0A++++++++type+Item+=+usize;%0A++++%0A++++++++//+next()+is+the+only+required+method%0A++++++++fn+next(%26mut+self)+-%3E+Option%3CSelf::Item%3E+%7B%0A++++++++++++//+Increment+our+count.+This+is+why+we+started+at+zero.%0A++++++++++++self.count+%2B=+1;%0A++++%0A++++++++++++//+Check+to+see+if+we've+finished+counting+or+not.%0A++++++++++++if+self.count+%3C+6+%7B%0A++++++++++++++++Some(self.count)%0A++++++++++++%7D+else+%7B%0A++++++++++++++++None%0A++++++++++++%7D%0A++++++++%7D%0A++++%7D%0A++++%0A++++//+And+now+we+can+use+it!%0A++++%0A++++let+mut+counter+=+Counter::new();%0A++++%0A++++assert_eq!(counter.next(),+Some(1));%0A++++assert_eq!(counter.next(),+Some(2));%0A++++assert_eq!(counter.next(),+Some(3));%0A++++assert_eq!(counter.next(),+Some(4));%0A++++assert_eq!(counter.next(),+Some(5));%0A++++assert_eq!(counter.next(),+None);%0A%7D&amp;edition=2024"></a></div>
+<p>像这样调用 <a href="trait.Iterator.html#tymethod.next" title="method std::iter::Iterator::next"><code>next</code></a> 实在很重复。Rust 有一种语法结构，可以
+替你对你的迭代器调用 <a href="trait.Iterator.html#tymethod.next" title="method std::iter::Iterator::next"><code>next</code></a>，直到它得到 <code>None</code>。接下来
+我们就来讲讲它。</p>
+<p>另外要注意，<code>Iterator</code> 为 <code>nth</code> 和 <code>fold</code> 这样的方法提供了默认实现，
+这些默认实现在内部会调用 <code>next</code>。不过，如果某个迭代器能够更高效地算出
+<code>nth</code> 和 <code>fold</code> 这类方法的结果，而不需要调用
+<code>next</code>，那么也可以为它们编写自定义的实现。</p>
+<h2 id="for-循环与-intoiterator"><a class="doc-anchor" href="#for-%E5%BE%AA%E7%8E%AF%E4%B8%8E-intoiterator">§</a><a id="for-loops-and-intoiterator"></a><code>for</code> 循环与 <code>IntoIterator</code></h2>
+<p>Rust 的 <code>for</code> 循环语法其实是迭代器的语法糖（一种更简洁的写法，背后用的还是迭代器）。下面是
+一个 <code>for</code> 的简单例子：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">let </span>values = <span class="macro">vec!</span>[<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>, <span class="number">5</span>];
+
+<span class="kw">for </span>x <span class="kw">in </span>values {
+    <span class="macro">println!</span>(<span class="string">"{x}"</span>);
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++let+values+=+vec!%5B1,+2,+3,+4,+5%5D;%0A++++%0A++++for+x+in+values+%7B%0A++++++++println!(%22%7Bx%7D%22);%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<p>这段代码会打印 1 到 5 这几个数字，每个数字单独占一行。不过
+你会注意到一点：我们并没有对向量（vector，可以变长的数组）调用任何方法来
+得到迭代器。这是为什么呢？</p>
+<p>标准库里有一个 trait，专门用来把某种东西转换成
+迭代器：它就是 <a href="trait.IntoIterator.html" title="trait std::iter::IntoIterator"><code>IntoIterator</code></a>。这个 trait 只有一个方法 <a href="trait.IntoIterator.html#tymethod.into_iter" title="method std::iter::IntoIterator::into_iter"><code>into_iter</code></a>，
+它把实现了 <a href="trait.IntoIterator.html" title="trait std::iter::IntoIterator"><code>IntoIterator</code></a> 的那个东西转换成迭代器。
+我们再来看一下那个 <code>for</code> 循环，以及编译器把它转换
+成了什么：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">let </span>values = <span class="macro">vec!</span>[<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>, <span class="number">5</span>];
+
+<span class="kw">for </span>x <span class="kw">in </span>values {
+    <span class="macro">println!</span>(<span class="string">"{x}"</span>);
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++let+values+=+vec!%5B1,+2,+3,+4,+5%5D;%0A++++%0A++++for+x+in+values+%7B%0A++++++++println!(%22%7Bx%7D%22);%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<p>Rust 把这段语法糖展开之后是：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">let </span>values = <span class="macro">vec!</span>[<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>, <span class="number">5</span>];
+{
+    <span class="kw">let </span>result = <span class="kw">match </span>IntoIterator::into_iter(values) {
+        <span class="kw-2">mut </span>iter =&gt; <span class="kw">loop </span>{
+            <span class="kw">let </span>next;
+            <span class="kw">match </span>iter.next() {
+                <span class="prelude-val">Some</span>(val) =&gt; next = val,
+                <span class="prelude-val">None </span>=&gt; <span class="kw">break</span>,
+            };
+            <span class="kw">let </span>x = next;
+            <span class="kw">let </span>() = { <span class="macro">println!</span>(<span class="string">"{x}"</span>); };
+        },
+    };
+    result
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++let+values+=+vec!%5B1,+2,+3,+4,+5%5D;%0A++++%7B%0A++++++++let+result+=+match+IntoIterator::into_iter(values)+%7B%0A++++++++++++mut+iter+=%3E+loop+%7B%0A++++++++++++++++let+next;%0A++++++++++++++++match+iter.next()+%7B%0A++++++++++++++++++++Some(val)+=%3E+next+=+val,%0A++++++++++++++++++++None+=%3E+break,%0A++++++++++++++++%7D;%0A++++++++++++++++let+x+=+next;%0A++++++++++++++++let+()+=+%7B+println!(%22%7Bx%7D%22);+%7D;%0A++++++++++++%7D,%0A++++++++%7D;%0A++++++++result%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<p>首先，我们对这个值调用 <code>into_iter()</code>。然后，对它返回的迭代器做 match（按情况分支判断），
+一次又一次地调用 <a href="trait.Iterator.html#tymethod.next" title="method std::iter::Iterator::next"><code>next</code></a>，直到看到 <code>None</code>。到
+那时候，我们就用 <code>break</code> 跳出循环，迭代就完成了。</p>
+<p>这里还有一个细微的地方：标准库里有一个
+很有意思的 <a href="trait.IntoIterator.html" title="trait std::iter::IntoIterator"><code>IntoIterator</code></a> 实现：</p>
+
+<div class="example-wrap ignore"><a href="#" class="tooltip" title="This example is not tested">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="kw">impl</span>&lt;I: Iterator&gt; IntoIterator <span class="kw">for </span>I</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=impl%3CI:+Iterator%3E+IntoIterator+for+I&amp;edition=2024"></a></div>
+<p>换句话说，所有的 <a href="trait.Iterator.html" title="trait std::iter::Iterator"><code>Iterator</code></a> 都实现了 <a href="trait.IntoIterator.html" title="trait std::iter::IntoIterator"><code>IntoIterator</code></a>，实现方式就是
+直接返回它们自己。这意味着两件事：</p>
+<ol>
+<li>如果你在写一个 <a href="trait.Iterator.html" title="trait std::iter::Iterator"><code>Iterator</code></a>，就可以把它用在 <code>for</code> 循环里。</li>
+<li>如果你在创建一种集合，为它实现 <a href="trait.IntoIterator.html" title="trait std::iter::IntoIterator"><code>IntoIterator</code></a>
+就能让你的集合用在 <code>for</code> 循环里。</li>
+</ol>
+<h2 id="按引用迭代"><a class="doc-anchor" href="#%E6%8C%89%E5%BC%95%E7%94%A8%E8%BF%AD%E4%BB%A3">§</a><a id="iterating-by-reference"></a>按引用迭代</h2>
+<p>由于 <a href="trait.IntoIterator.html#tymethod.into_iter" title="method std::iter::IntoIterator::into_iter"><code>into_iter()</code></a> 是按值取得 <code>self</code> 的，所以用 <code>for</code> 循环
+遍历一个集合，就会消耗掉这个集合（用过之后就不能再用了）。很多时候，你可能想
+在不消耗集合的情况下遍历它。很多集合都提供了
+基于引用的迭代器，按照惯例，这些方法分别叫作 <code>iter()</code> 和
+<code>iter_mut()</code>：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">let </span><span class="kw-2">mut </span>values = <span class="macro">vec!</span>[<span class="number">41</span>];
+<span class="kw">for </span>x <span class="kw">in </span>values.iter_mut() {
+    <span class="kw-2">*</span>x += <span class="number">1</span>;
+}
+<span class="kw">for </span>x <span class="kw">in </span>values.iter() {
+    <span class="macro">assert_eq!</span>(<span class="kw-2">*</span>x, <span class="number">42</span>);
+}
+<span class="macro">assert_eq!</span>(values.len(), <span class="number">1</span>); <span class="comment">// `values` is still owned by this function.</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++let+mut+values+=+vec!%5B41%5D;%0A++++for+x+in+values.iter_mut()+%7B%0A++++++++*x+%2B=+1;%0A++++%7D%0A++++for+x+in+values.iter()+%7B%0A++++++++assert_eq!(*x,+42);%0A++++%7D%0A++++assert_eq!(values.len(),+1);%0A%7D&amp;edition=2024"></a></div>
+<p>如果一个集合类型 <code>C</code> 提供了 <code>iter()</code>，那么它通常也会
+为 <code>&amp;C</code> 实现 <code>IntoIterator</code>，实现方式就是直接调用 <code>iter()</code>。
+同样，提供了 <code>iter_mut()</code> 的集合 <code>C</code> 一般也会
+为 <code>&amp;mut C</code> 实现 <code>IntoIterator</code>，做法是转交给 <code>iter_mut()</code> 去处理。这样就能用
+一种方便的简写：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">let </span><span class="kw-2">mut </span>values = <span class="macro">vec!</span>[<span class="number">41</span>];
+<span class="kw">for </span>x <span class="kw">in </span><span class="kw-2">&amp;mut </span>values {
+    <span class="comment">//   ^ same as `values.iter_mut()`
+    </span><span class="kw-2">*</span>x += <span class="number">1</span>;
+}
+<span class="kw">for </span>x <span class="kw">in </span><span class="kw-2">&amp;</span>values {
+    <span class="comment">//   ^ same as `values.iter()`
+    </span><span class="macro">assert_eq!</span>(<span class="kw-2">*</span>x, <span class="number">42</span>);
+}
+<span class="macro">assert_eq!</span>(values.len(), <span class="number">1</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++let+mut+values+=+vec!%5B41%5D;%0A++++for+x+in+%26mut+values+%7B%0A++++++++//+++%5E+same+as+%60values.iter_mut()%60%0A++++++++*x+%2B=+1;%0A++++%7D%0A++++for+x+in+%26values+%7B%0A++++++++//+++%5E+same+as+%60values.iter()%60%0A++++++++assert_eq!(*x,+42);%0A++++%7D%0A++++assert_eq!(values.len(),+1);%0A%7D&amp;edition=2024"></a></div>
+<p>虽然很多集合都提供 <code>iter()</code>，但并不是所有集合都提供 <code>iter_mut()</code>。比如，
+如果修改 <a href="../../std/collections/struct.HashSet.html"><code>HashSet&lt;T&gt;</code></a> 的键时键的哈希值（hash，由键算出来、用来快速查找的数值）跟着变了，
+就可能让这个集合进入不一致的状态，所以这种集合
+只提供 <code>iter()</code>。</p>
+<h2 id="适配器"><a class="doc-anchor" href="#%E9%80%82%E9%85%8D%E5%99%A8">§</a><a id="adapters"></a>适配器</h2>
+<p>接收一个 <a href="trait.Iterator.html" title="trait std::iter::Iterator"><code>Iterator</code></a> 并返回另一个 <a href="trait.Iterator.html" title="trait std::iter::Iterator"><code>Iterator</code></a> 的函数，
+通常叫作“迭代器适配器”，因为它们是“适配器
+模式”（adapter pattern）的一种。</p>
+<p>常见的迭代器适配器有 <a href="trait.Iterator.html#method.map" title="method std::iter::Iterator::map"><code>map</code></a>、<a href="trait.Iterator.html#method.take" title="method std::iter::Iterator::take"><code>take</code></a> 和 <a href="trait.Iterator.html#method.filter" title="method std::iter::Iterator::filter"><code>filter</code></a>。
+想了解更多，请看它们的文档。</p>
+<p>如果迭代器适配器引发了 panic（程序出错并中止当前操作），迭代器就会处于一种没有明确规定的（但
+内存安全的）状态。而且不保证这个状态在
+不同版本的 Rust 之间保持一致，所以你应该避免依赖
+引发过 panic 的迭代器返回的具体值。</p>
+<h2 id="惰性"><a class="doc-anchor" href="#%E6%83%B0%E6%80%A7">§</a><a id="laziness"></a>惰性</h2>
+<p>迭代器（以及迭代器<a href="#adapters">适配器</a>）是<em>惰性</em>的（lazy，不催就不动）。这意味着
+仅仅创建一个迭代器，<em>并不会真的做什么</em>。在你
+调用 <a href="trait.Iterator.html#tymethod.next" title="method std::iter::Iterator::next"><code>next</code></a> 之前，什么事都不会真正发生。如果你创建
+迭代器只是为了利用它的副作用（除了给出元素之外顺带造成的其他影响），这一点有时就会让人困惑。例如，<a href="trait.Iterator.html#method.map" title="method std::iter::Iterator::map"><code>map</code></a>
+方法会对它遍历到的每个元素调用一个闭包（closure，可以当作值传来传去的小函数）：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">let </span>v = <span class="macro">vec!</span>[<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>, <span class="number">5</span>];
+v.iter().map(|x| <span class="macro">println!</span>(<span class="string">"{x}"</span>));</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Ballow(unused_must_use)%5D%0A%23!%5Ballow(map_unit_fn)%5D%0A%0Afn+main()+%7B%0A++++let+v+=+vec!%5B1,+2,+3,+4,+5%5D;%0A++++v.iter().map(%7Cx%7C+println!(%22%7Bx%7D%22));%0A%7D&amp;edition=2024"></a></div>
+<p>这段代码不会打印任何值，因为我们只是创建了一个迭代器，并没有
+使用它。编译器会对这种行为发出警告：</p>
+<div class="example-wrap"><pre class="language-text"><code>warning: unused result that must be used: iterators are lazy and
+do nothing unless consumed</code></pre></div>
+<p>如果写 <a href="trait.Iterator.html#method.map" title="method std::iter::Iterator::map"><code>map</code></a> 是为了它的副作用，那么地道的写法是用
+<code>for</code> 循环，或者调用 <a href="trait.Iterator.html#method.for_each" title="method std::iter::Iterator::for_each"><code>for_each</code></a> 方法：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">let </span>v = <span class="macro">vec!</span>[<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>, <span class="number">5</span>];
+
+v.iter().for_each(|x| <span class="macro">println!</span>(<span class="string">"{x}"</span>));
+<span class="comment">// or
+</span><span class="kw">for </span>x <span class="kw">in </span><span class="kw-2">&amp;</span>v {
+    <span class="macro">println!</span>(<span class="string">"{x}"</span>);
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++let+v+=+vec!%5B1,+2,+3,+4,+5%5D;%0A++++%0A++++v.iter().for_each(%7Cx%7C+println!(%22%7Bx%7D%22));%0A++++//+or%0A++++for+x+in+%26v+%7B%0A++++++++println!(%22%7Bx%7D%22);%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<p>另一种常见的对迭代器求值（让它真正开始计算）的方法是使用 <a href="trait.Iterator.html#method.collect" title="method std::iter::Iterator::collect"><code>collect</code></a>
+方法来生成一个新的集合。</p>
+<h2 id="无限"><a class="doc-anchor" href="#%E6%97%A0%E9%99%90">§</a><a id="infinity"></a>无限</h2>
+<p>迭代器不一定是有限的。举个例子，一个没有尽头的区间（range）就是一个
+无限迭代器：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">let </span>numbers = <span class="number">0</span>..;</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++let+numbers+=+0..;%0A%7D&amp;edition=2024"></a></div>
+<p>通常会用 <a href="trait.Iterator.html#method.take" title="method std::iter::Iterator::take"><code>take</code></a> 迭代器适配器把一个无限
+迭代器变成有限的：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">let </span>numbers = <span class="number">0</span>..;
+<span class="kw">let </span>five_numbers = numbers.take(<span class="number">5</span>);
+
+<span class="kw">for </span>number <span class="kw">in </span>five_numbers {
+    <span class="macro">println!</span>(<span class="string">"{number}"</span>);
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++let+numbers+=+0..;%0A++++let+five_numbers+=+numbers.take(5);%0A++++%0A++++for+number+in+five_numbers+%7B%0A++++++++println!(%22%7Bnumber%7D%22);%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<p>这段代码会打印 <code>0</code> 到 <code>4</code> 这些数字，每个数字单独占一行。</p>
+<p>请记住，对无限迭代器调用方法时，即使某个方法的结果
+在数学上可以在有限时间内算出来，它也可能一直运行、永不结束。
+具体来说，像 <a href="trait.Iterator.html#method.min" title="method std::iter::Iterator::min"><code>min</code></a> 这样的方法，一般情况下需要
+遍历迭代器里的每一个元素，所以对任何无限迭代器，它们
+都很可能无法成功地返回。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">let </span>ones = std::iter::repeat(<span class="number">1</span>);
+<span class="kw">let </span>least = ones.min().unwrap(); <span class="comment">// Oh no! An infinite loop!
+// `ones.min()` causes an infinite loop, so we won't reach this point!
+</span><span class="macro">println!</span>(<span class="string">"The smallest number one is {least}."</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++let+ones+=+std::iter::repeat(1);%0A++++let+least+=+ones.min().unwrap();+//+Oh+no!+An+infinite+loop!%0A++++//+%60ones.min()%60+causes+an+infinite+loop,+so+we+won't+reach+this+point!%0A++++println!(%22The+smallest+number+one+is+%7Bleast%7D.%22);%0A%7D&amp;edition=2024"></a></div></div></details><h2 id="macros" class="section-header">Macros<a href="#macros" class="anchor">§</a></h2><dl class="item-table"><dt><a class="macro" href="macro.iter.html" title="macro std::iter::iter">iter</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>创建一个新的闭包（可以当作值传来传去的函数），它返回一个迭代器（逐个提供元素的工具）；每次迭代都会让给定的
+生成器（generator，一种可以在中途暂停、之后再从暂停处继续执行的函数）前进到下一条 <code>yield</code> 语句。</dd></dl><h2 id="structs" class="section-header">Structs<a href="#structs" class="anchor">§</a></h2><dl class="item-table"><dt><a class="struct" href="struct.Chain.html" title="struct std::iter::Chain">Chain</a></dt><dd>一个迭代器（逐个提供元素的工具），它把两个迭代器连成一条链。</dd><dt><a class="struct" href="struct.Cloned.html" title="struct std::iter::Cloned">Cloned</a></dt><dd>一个迭代器（逐个提供元素的工具），它克隆（复制一份）底层迭代器的元素。</dd><dt><a class="struct" href="struct.Copied.html" title="struct std::iter::Copied">Copied</a></dt><dd>一个迭代器（逐个提供元素的工具），它把底层迭代器的元素复制出来。</dd><dt><a class="struct" href="struct.Cycle.html" title="struct std::iter::Cycle">Cycle</a></dt><dd>一个迭代器（逐个提供元素的工具），它会不停地重复。</dd><dt><a class="struct" href="struct.Empty.html" title="struct std::iter::Empty">Empty</a></dt><dd>一个不给出任何元素的迭代器。</dd><dt><a class="struct" href="struct.Enumerate.html" title="struct std::iter::Enumerate">Enumerate</a></dt><dd>一个迭代器（逐个提供元素的工具），它在迭代过程中同时给出当前的计数和元素。</dd><dt><a class="struct" href="struct.Filter.html" title="struct std::iter::Filter">Filter</a></dt><dd>一个迭代器（逐个提供元素的工具），它用 <code>predicate</code>（判断条件）筛选 <code>iter</code> 里的元素。</dd><dt><a class="struct" href="struct.FilterMap.html" title="struct std::iter::FilterMap">Filter<wbr>Map</a></dt><dd>一个迭代器（逐个提供元素的工具），它用 <code>f</code> 同时对 <code>iter</code> 里的元素做筛选和映射（把每个元素变成另一个值）。</dd><dt><a class="struct" href="struct.FlatMap.html" title="struct std::iter::FlatMap">FlatMap</a></dt><dd>一个迭代器（逐个提供元素的工具），它把每个元素映射（变成另一个值）成一个迭代器，
+并给出所产生的各个迭代器里的元素。</dd><dt><a class="struct" href="struct.Flatten.html" title="struct std::iter::Flatten">Flatten</a></dt><dd>一个迭代器（逐个提供元素的工具），它把迭代器中的一层嵌套摊平，这个迭代器的元素
+都是可以变成迭代器的东西。</dd><dt><a class="struct" href="struct.FromFn.html" title="struct std::iter::FromFn">FromFn</a></dt><dd>一个迭代器（逐个提供元素的工具），每次迭代都会调用给定的闭包 <code>F: FnMut() -&gt; Option&lt;T&gt;</code>。</dd><dt><a class="struct" href="struct.Fuse.html" title="struct std::iter::Fuse">Fuse</a></dt><dd>一个迭代器（逐个提供元素的工具），一旦底层迭代器给出过一次 <code>None</code>，
+它之后就永远给出 <code>None</code>。</dd><dt><a class="struct" href="struct.Inspect.html" title="struct std::iter::Inspect">Inspect</a></dt><dd>一个迭代器（逐个提供元素的工具），它在给出每个元素之前，
+会先拿着指向这个元素的引用去调用一个函数。</dd><dt><a class="struct" href="struct.Map.html" title="struct std::iter::Map">Map</a></dt><dd>用 <code>f</code> 对 <code>iter</code> 给出的值做映射（用函数把原值换成结果）的迭代器（逐个提供元素的工具）。</dd><dt><a class="struct" href="struct.MapWhile.html" title="struct std::iter::MapWhile">MapWhile</a></dt><dd>一个迭代器，只在 <code>predicate</code> 返回 <code>Some(_)</code> 的时候才接受元素。</dd><dt><a class="struct" href="struct.Once.html" title="struct std::iter::Once">Once</a></dt><dd>一个迭代器（逐个提供元素的工具），它恰好给出一个元素，只此一次。</dd><dt><a class="struct" href="struct.OnceWith.html" title="struct std::iter::OnceWith">Once<wbr>With</a></dt><dd>一个迭代器（逐个提供元素的工具），它通过调用给定的闭包，给出一个类型为 <code>A</code> 的
+元素；这个闭包的类型是 <code>F: FnOnce() -&gt; A</code>。</dd><dt><a class="struct" href="struct.Peekable.html" title="struct std::iter::Peekable">Peekable</a></dt><dd>一个带 <code>peek()</code> 方法的迭代器（逐个提供元素的工具），这个方法返回一个可选的引用，指向下一个
+元素。</dd><dt><a class="struct" href="struct.Repeat.html" title="struct std::iter::Repeat">Repeat</a></dt><dd>一个迭代器（逐个提供元素的工具），它无穷无尽地重复同一个元素。</dd><dt><a class="struct" href="struct.RepeatN.html" title="struct std::iter::RepeatN">RepeatN</a></dt><dd>一个迭代器（逐个提供元素的工具），它把一个元素重复精确的次数。</dd><dt><a class="struct" href="struct.RepeatWith.html" title="struct std::iter::RepeatWith">Repeat<wbr>With</a></dt><dd>一个迭代器（逐个提供元素的工具），它通过调用给定的闭包，无穷无尽地重复类型为 <code>A</code> 的
+元素；这个闭包的类型是 <code>F: FnMut() -&gt; A</code>。</dd><dt><a class="struct" href="struct.Rev.html" title="struct std::iter::Rev">Rev</a></dt><dd>一个方向被反过来（从后往前）的双端迭代器（两头都能取元素的迭代器）。</dd><dt><a class="struct" href="struct.Scan.html" title="struct std::iter::Scan">Scan</a></dt><dd>一种迭代器，在遍历另一个迭代器的同时维护（记住并更新）一些状态。</dd><dt><a class="struct" href="struct.Skip.html" title="struct std::iter::Skip">Skip</a></dt><dd>一种迭代器，会跳过 <code>iter</code> 的前 <code>n</code> 个元素。</dd><dt><a class="struct" href="struct.SkipWhile.html" title="struct std::iter::SkipWhile">Skip<wbr>While</a></dt><dd>一种迭代器，只要 <code>predicate</code> 返回 <code>true</code>，它就拒绝（跳过）元素。</dd><dt><a class="struct" href="struct.StepBy.html" title="struct std::iter::StepBy">StepBy</a></dt><dd>一种迭代器，用来让迭代器按自定义的步长（每次跳过的数量）往前走。</dd><dt><a class="struct" href="struct.Successors.html" title="struct std::iter::Successors">Successors</a></dt><dd>一个迭代器（逐个提供元素的工具），它从一个初始元素出发，
+由前一个元素算出后一个元素。</dd><dt><a class="struct" href="struct.Take.html" title="struct std::iter::Take">Take</a></dt><dd>一种迭代器，只对 <code>iter</code> 的前 <code>n</code> 次迭代进行遍历。</dd><dt><a class="struct" href="struct.TakeWhile.html" title="struct std::iter::TakeWhile">Take<wbr>While</a></dt><dd>一种迭代器，只在 <code>predicate</code> 返回 <code>true</code> 的时候才接受元素。</dd><dt><a class="struct" href="struct.Zip.html" title="struct std::iter::Zip">Zip</a></dt><dd>一种迭代器，同时遍历另外两个迭代器。</dd><dt><a class="struct" href="struct.ArrayChunks.html" title="struct std::iter::ArrayChunks">Array<wbr>Chunks</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>一个迭代器（逐个提供元素的工具），每次给出原迭代器的 <code>N</code> 个元素。</dd><dt><a class="struct" href="struct.ByRefSized.html" title="struct std::iter::ByRefSized">ByRef<wbr>Sized</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>和 <code>Iterator::by_ref</code> 类似，但要求 <code>Sized</code>（大小已知的类型），这样它才能把泛型参数继续传下去。</dd><dt><a class="struct" href="struct.FromCoroutine.html" title="struct std::iter::FromCoroutine">From<wbr>Coroutine</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>一个迭代器，它逐个给出底层协程（coroutine，可以暂停、之后再继续执行的函数）产出的各个值。</dd><dt><a class="struct" href="struct.Intersperse.html" title="struct std::iter::Intersperse">Intersperse</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>一种迭代器适配器（adapter，套在别的迭代器外面、改变它行为的类型），它在所有元素之间放一个分隔符。</dd><dt><a class="struct" href="struct.IntersperseWith.html" title="struct std::iter::IntersperseWith">Intersperse<wbr>With</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>一种迭代器适配器（adapter，套在别的迭代器外面、改变它行为的类型），它在所有元素之间放一个分隔符。</dd><dt><a class="struct" href="struct.MapWindows.html" title="struct std::iter::MapWindows">MapWindows</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>一个迭代器，它给出另一个迭代器的各个窗口（连续的一小段元素）经过映射（用函数处理）后的结果。</dd></dl><h2 id="traits" class="section-header">Traits<a href="#traits" class="anchor">§</a></h2><dl class="item-table"><dt><a class="trait" href="trait.DoubleEndedIterator.html" title="trait std::iter::DoubleEndedIterator">Double<wbr>Ended<wbr>Iterator</a></dt><dd>一种能从两头给出元素的迭代器（逐个提供元素的工具）。</dd><dt><a class="trait" href="trait.ExactSizeIterator.html" title="trait std::iter::ExactSizeIterator">Exact<wbr>Size<wbr>Iterator</a></dt><dd>一种知道自己确切长度的迭代器（逐个提供元素的工具）。</dd><dt><a class="trait" href="trait.Extend.html" title="trait std::iter::Extend">Extend</a></dt><dd>用一个迭代器里的内容来扩充集合。</dd><dt><a class="trait" href="trait.FromIterator.html" title="trait std::iter::FromIterator">From<wbr>Iterator</a></dt><dd>从 <a href="trait.Iterator.html" title="trait std::iter::Iterator"><code>Iterator</code></a> 转换而来。</dd><dt><a class="trait" href="trait.FusedIterator.html" title="trait std::iter::FusedIterator">Fused<wbr>Iterator</a></dt><dd>一种迭代器，它在元素用完之后会一直给出 <code>None</code>。</dd><dt><a class="trait" href="trait.IntoIterator.html" title="trait std::iter::IntoIterator">Into<wbr>Iterator</a></dt><dd>转换成 <a href="trait.Iterator.html" title="trait std::iter::Iterator"><code>Iterator</code></a>。</dd><dt><a class="trait" href="trait.Iterator.html" title="trait std::iter::Iterator">Iterator</a></dt><dd>一个用来处理迭代器（逐个提供元素的工具）的 trait（规定类型需提供哪些能力的约定）。</dd><dt><a class="trait" href="trait.Product.html" title="trait std::iter::Product">Product</a></dt><dd>一类可以由迭代器（逐个提供元素的工具）中各个元素相乘得到的类型，由这个
+trait（规定类型需提供哪些能力的约定）来表示。</dd><dt><a class="trait" href="trait.Sum.html" title="trait std::iter::Sum">Sum</a></dt><dd>一类可以由迭代器（逐个提供元素的工具）中所有元素的总和创建出来的类型，由这个 trait（规定类型需提供哪些能力的约定）来表示。</dd><dt><a class="trait" href="trait.Step.html" title="trait std::iter::Step">Step</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>具有<em>后继</em>（successor）和<em>前驱</em>（predecessor）操作的对象。</dd><dt><a class="trait" href="trait.TrustedLen.html" title="trait std::iter::TrustedLen">Trusted<wbr>Len</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>一种迭代器，它用 size_hint 报告的长度是准确的。</dd><dt><a class="trait" href="trait.TrustedStep.html" title="trait std::iter::TrustedStep">Trusted<wbr>Step</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>一种遵守了 <a href="trait.Step.html" title="trait std::iter::Step"><code>Step</code></a> 的所有不变量（始终必须成立的规则）的类型。</dd></dl><h2 id="functions" class="section-header">Functions<a href="#functions" class="anchor">§</a></h2><dl class="item-table"><dt><a class="fn" href="fn.chain.html" title="fn std::iter::chain">chain</a></dt><dd>把参数转换成迭代器，并把它们连成一条链。</dd><dt><a class="fn" href="fn.empty.html" title="fn std::iter::empty">empty</a></dt><dd>创建一个迭代器（逐个提供元素的工具），它不给出任何元素。</dd><dt><a class="fn" href="fn.from_fn.html" title="fn std::iter::from_fn">from_fn</a></dt><dd>创建一个迭代器（逐个提供元素的工具），它把给定的闭包（可以当作值传来传去的函数）
+<code>F: FnMut() -&gt; Option&lt;T&gt;</code> 当作自己的 <a href="trait.Iterator.html#tymethod.next" title="method std::iter::Iterator::next"><code>next</code></a> 方法。</dd><dt><a class="fn" href="fn.once.html" title="fn std::iter::once">once</a></dt><dd>创建一个迭代器（逐个提供元素的工具），它恰好给出一个元素，只此一次。</dd><dt><a class="fn" href="fn.once_with.html" title="fn std::iter::once_with">once_<wbr>with</a></dt><dd>创建一个迭代器（逐个提供元素的工具），它惰性（等到真正需要时才做）地生成一个值，只此一次；生成的方式是调用
+给定的闭包（可以当作值传来传去的函数）。</dd><dt><a class="fn" href="fn.repeat.html" title="fn std::iter::repeat">repeat</a></dt><dd>创建一个新的迭代器（逐个提供元素的工具），它无穷无尽地重复同一个元素。</dd><dt><a class="fn" href="fn.repeat_n.html" title="fn std::iter::repeat_n">repeat_<wbr>n</a></dt><dd>创建一个新的迭代器（逐个提供元素的工具），它把单个元素重复给定的次数。</dd><dt><a class="fn" href="fn.repeat_with.html" title="fn std::iter::repeat_with">repeat_<wbr>with</a></dt><dd>创建一个新的迭代器（逐个提供元素的工具），它通过调用给定的闭包，无穷无尽地重复类型为 <code>A</code> 的
+元素；这个闭包叫做“重复器”（repeater），类型是 <code>F: FnMut() -&gt; A</code>。</dd><dt><a class="fn" href="fn.successors.html" title="fn std::iter::successors">successors</a></dt><dd>创建一个迭代器（逐个提供元素的工具），它从一个初始元素出发，
+由前一个元素算出后一个元素。</dd><dt><a class="fn" href="fn.zip.html" title="fn std::iter::zip">zip</a></dt><dd>把参数转换成迭代器，然后把它们像拉链一样一一配对（zip）。</dd><dt><a class="fn" href="fn.from_coroutine.html" title="fn std::iter::from_coroutine">from_<wbr>coroutine</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>创建一个新的迭代器（逐个提供元素的工具），它每次迭代都会调用给定的协程（coroutine，可以暂停、之后再继续执行的函数）。</dd></dl></section></div></main></body></html>

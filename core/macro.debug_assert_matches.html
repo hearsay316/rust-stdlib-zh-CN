@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="断言一个表达式是否符合给定的模式。"><title>debug_assert_matches in core - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../" data-static-root-path="../static.files/" data-current-crate="core" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../static.files/favicon-044be391.svg"></head><body class="rustdoc macro"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">debug_assert_matches</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../core/index.html"><img class="rust-logo" src="../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../core/index.html">core</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">debug_<wbr>assert_<wbr>matches</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#示例" title="示例">示例</a></li></ul></section><div id="rustdoc-modnav"><h2 class="in-crate"><a href="index.html">In crate core</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="index.html">core</a></div><h1>Macro <span class="macro">debug_<wbr>assert_<wbr>matches</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><span class="since" title="Stable since Rust version 1.96.0">1.96.0</span> · <a class="src" href="../src/core/macros/mod.rs.html#403-407">Source</a> </span></div><pre class="rust item-decl"><code>pub macro debug_assert_matches($($arg:tt)*) {
+    ...
+}</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>断言一个表达式是否符合给定的模式。</p>
+<p>与 <code>debug_assert!(matches!(value, pattern))</code> 相比，通常更适合用此宏，因为它能
+打印实际值的调试格式，让你看出它的形状为何不符合预期。相比之下，
+使用 <a href="macro.debug_assert.html" title="macro core::debug_assert"><code>debug_assert!</code></a> 只会显示结果不符合预期，却不会说明原因。</p>
+<p>模式语法与 match 分支和 <code>matches!</code> 宏中的完全相同。
+还可以使用可选的 if 守卫（额外条件），要求匹配到的值同时满足其他条件；
+否则此宏会触发 panic。</p>
+<p>如果发生 panic，此宏会打印表达式的值及其调试格式。</p>
+<p>和 <a href="macro.assert.html" title="macro core::assert"><code>assert!</code></a> 一样，此宏还有另一种写法，可以提供自定义的 panic 消息。</p>
+<p>与 <a href="macro.assert_matches.html" title="macro core::assert_matches"><code>assert_matches!</code></a> 不同，默认情况下，<code>debug_assert_matches!</code> 语句只在未优化的
+构建中启用。优化后的构建不会运行 <code>debug_assert_matches!</code> 语句，除非
+把 <code>-C debug-assertions</code> 传给编译器。这样，<code>debug_assert_matches!</code> 就适合用来做一些检查：
+它们放在发布构建里太耗费资源，但在开发时可能有帮助。
+<code>debug_assert_matches!</code> 展开后的结果始终会进行类型检查。</p>
+<h2 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="examples"></a>示例</h2>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::debug_assert_matches;
+
+<span class="kw">let </span>a = <span class="prelude-val">Some</span>(<span class="number">345</span>);
+<span class="kw">let </span>b = <span class="prelude-val">Some</span>(<span class="number">56</span>);
+<span class="macro">debug_assert_matches!</span>(a, <span class="prelude-val">Some</span>(<span class="kw">_</span>));
+<span class="macro">debug_assert_matches!</span>(b, <span class="prelude-val">Some</span>(<span class="kw">_</span>));
+
+<span class="macro">debug_assert_matches!</span>(a, <span class="prelude-val">Some</span>(<span class="number">345</span>));
+<span class="macro">debug_assert_matches!</span>(a, <span class="prelude-val">Some</span>(<span class="number">345</span>) | <span class="prelude-val">None</span>);
+
+<span class="comment">// debug_assert_matches!(a, None); // panics
+// debug_assert_matches!(b, Some(345)); // panics
+// debug_assert_matches!(b, Some(345) | None); // panics
+
+</span><span class="macro">debug_assert_matches!</span>(a, <span class="prelude-val">Some</span>(x) <span class="kw">if </span>x &gt; <span class="number">100</span>);
+<span class="comment">// debug_assert_matches!(a, Some(x) if x &lt; 100); // panics</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::debug_assert_matches;%0A++++%0A++++let+a+=+Some(345);%0A++++let+b+=+Some(56);%0A++++debug_assert_matches!(a,+Some(_));%0A++++debug_assert_matches!(b,+Some(_));%0A++++%0A++++debug_assert_matches!(a,+Some(345));%0A++++debug_assert_matches!(a,+Some(345)+%7C+None);%0A++++%0A++++//+debug_assert_matches!(a,+None);+//+panics%0A++++//+debug_assert_matches!(b,+Some(345));+//+panics%0A++++//+debug_assert_matches!(b,+Some(345)+%7C+None);+//+panics%0A++++%0A++++debug_assert_matches!(a,+Some(x)+if+x+%3E+100);%0A%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>

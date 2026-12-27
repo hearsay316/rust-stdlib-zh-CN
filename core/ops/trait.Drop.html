@@ -1,0 +1,194 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="析构函数中的自定义代码。"><title>Drop in core::ops - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="core" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc trait"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Drop</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../core/index.html"><img class="rust-logo" src="../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../core/index.html">core</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Drop</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#示例" title="示例">示例</a></li><li><a href="#你不能自己调用-dropdrop" title="你不能自己调用 `Drop::drop`">你不能自己调用 <code>Drop::drop</code></a></li><li><a href="#丢弃顺序" title="丢弃顺序">丢弃顺序</a></li><li><a href="#copy-和-drop-是互斥的" title="`Copy` 和 `Drop` 是互斥的"><code>Copy</code> 和 <code>Drop</code> 是互斥的</a></li><li><a href="#drop-check" title="Drop check">Drop check</a></li></ul><h3><a href="#provided-methods">Provided Methods</a></h3><ul class="block"><li><a href="#method.drop" title="drop">drop</a></li><li><a href="#method.pin_drop" title="pin_drop">pin_drop</a></li></ul><h3><a href="#dyn-compatibility">Dyn Compatibility</a></h3><h3><a href="#implementors">Implementors</a></h3></section><div id="rustdoc-modnav"><h2><a href="index.html">In core::<wbr>ops</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">core</a>::<wbr><a href="index.html">ops</a></div><h1>Trait <span class="trait">Drop</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><span class="since" title="Stable since Rust version 1.6.0, const unstable">1.6.0 (const: <a href="https://github.com/rust-lang/rust/issues/133214" title="Tracking issue for const_destruct">unstable</a>)</span> · <a class="src" href="../../src/core/ops/drop.rs.html#209-268">Source</a> </span></div><pre class="rust item-decl"><code>pub trait Drop {
+    // Provided methods
+    fn <a href="#method.drop" class="fn">drop</a>(&amp;mut self) { ... }
+<span class="item-spacer"></span>    fn <a href="#method.pin_drop" class="fn">pin_drop</a>(self: <a class="struct" href="../pin/struct.Pin.html" title="struct core::pin::Pin">Pin</a>&lt;&amp;mut Self&gt;) { ... }
+}</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>析构函数中的自定义代码。</p>
+<p>当一个值不再需要时，Rust 会对它运行一个“析构函数”。
+一个值不再需要的最常见方式是它离开
+作用域。析构函数也可能在其他情况下运行，但我们在
+这里的例子中只关注作用域。要了解其中一些其他情况，
+请看 <a href="https://doc.rust-lang.org/reference/destructors.html">reference</a> 中关于析构函数的部分。</p>
+<p>这个析构函数由两个部分组成：</p>
+<ul>
+<li>为那个值调用 <code>Drop::drop</code>，如果这个特殊的 <code>Drop</code> trait 为它的类型实现了。</li>
+<li>自动生成的“丢弃胶水”，它递归调用
+这个值所有字段的析构函数。</li>
+</ul>
+<p>由于 Rust 自动调用所有包含字段的析构函数，
+在大多数情况下你不必实现 <code>Drop</code>。但在有些情况下
+它是有用的，例如对于直接管理某种资源的类型。
+那种资源可能是内存，可能是文件描述符，可能是网络套接字。
+一旦这个类型的一个值不再被使用，它应该通过释放内存或
+关闭文件或套接字来“清理”它的资源。这是
+析构函数的工作，因此也是 <code>Drop::drop</code> 的工作。</p>
+<h3 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="examples"></a>示例</h3>
+<p>要看看析构函数的实际作用，让我们看看下面的程序：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">struct </span>HasDrop;
+
+<span class="kw">impl </span>Drop <span class="kw">for </span>HasDrop {
+    <span class="kw">fn </span>drop(<span class="kw-2">&amp;mut </span><span class="self">self</span>) {
+        <span class="macro">println!</span>(<span class="string">"Dropping HasDrop!"</span>);
+    }
+}
+
+<span class="kw">struct </span>HasTwoDrops {
+    one: HasDrop,
+    two: HasDrop,
+}
+
+<span class="kw">impl </span>Drop <span class="kw">for </span>HasTwoDrops {
+    <span class="kw">fn </span>drop(<span class="kw-2">&amp;mut </span><span class="self">self</span>) {
+        <span class="macro">println!</span>(<span class="string">"Dropping HasTwoDrops!"</span>);
+    }
+}
+
+<span class="kw">fn </span>main() {
+    <span class="kw">let </span>_x = HasTwoDrops { one: HasDrop, two: HasDrop };
+    <span class="macro">println!</span>(<span class="string">"Running!"</span>);
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Astruct+HasDrop;%0A%0Aimpl+Drop+for+HasDrop+%7B%0A++++fn+drop(%26mut+self)+%7B%0A++++++++println!(%22Dropping+HasDrop!%22);%0A++++%7D%0A%7D%0A%0Astruct+HasTwoDrops+%7B%0A++++one:+HasDrop,%0A++++two:+HasDrop,%0A%7D%0A%0Aimpl+Drop+for+HasTwoDrops+%7B%0A++++fn+drop(%26mut+self)+%7B%0A++++++++println!(%22Dropping+HasTwoDrops!%22);%0A++++%7D%0A%7D%0A%0Afn+main()+%7B%0A++++let+_x+=+HasTwoDrops+%7B+one:+HasDrop,+two:+HasDrop+%7D;%0A++++println!(%22Running!%22);%0A%7D&amp;edition=2024"></a></div>
+<p>Rust 会先为 <code>_x</code> 调用 <code>Drop::drop</code>，然后为 <code>_x.one</code> 和 <code>_x.two</code> 都调用，
+这意味着运行它会打印</p>
+<div class="example-wrap"><pre class="language-text"><code>Running!
+Dropping HasTwoDrops!
+Dropping HasDrop!
+Dropping HasDrop!</code></pre></div>
+<p>即使我们移除 <code>HasTwoDrop</code> 的 <code>Drop</code> 实现，它的字段的析构函数仍然会被调用。
+这会得到</p>
+<div class="example-wrap"><pre class="language-test"><code>Running!
+Dropping HasDrop!
+Dropping HasDrop!</code></pre></div><h3 id="你不能自己调用-dropdrop"><a class="doc-anchor" href="#%E4%BD%A0%E4%B8%8D%E8%83%BD%E8%87%AA%E5%B7%B1%E8%B0%83%E7%94%A8-dropdrop">§</a><a id="you-cannot-call-dropdrop-yourself"></a>你不能自己调用 <code>Drop::drop</code></h3>
+<p>因为 <code>Drop::drop</code> 是用来清理一个值的，在这个方法被调用
+之后使用这个值可能是危险的。由于 <code>Drop::drop</code> 不取得它的输入的所有权，
+Rust 通过不允许你直接调用 <code>Drop::drop</code> 来防止误用。</p>
+<p>换句话说，如果你试图在上面的例子中显式调用 <code>Drop::drop</code>，你会得到一个编译器错误。</p>
+<p>如果你想显式调用一个值的析构函数，可以改用 <a href="../mem/fn.drop.html" title="fn core::mem::drop"><code>mem::drop</code></a>。</p>
+<h3 id="丢弃顺序"><a class="doc-anchor" href="#%E4%B8%A2%E5%BC%83%E9%A1%BA%E5%BA%8F">§</a><a id="drop-order"></a>丢弃顺序</h3>
+<p>不过，我们的两个 <code>HasDrop</code> 中哪个先被丢弃？对于结构体，这和
+它们声明的顺序相同：先是 <code>one</code>，然后是 <code>two</code>。如果你想自己
+试试，可以把上面的 <code>HasDrop</code> 改成包含一些数据，例如一个
+整数，然后在 <code>Drop</code> 内部的 <code>println!</code> 中使用它。这个行为是由
+语言保证的。</p>
+<p>和结构体不同，局部变量按相反的顺序被丢弃：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">struct </span>Foo;
+
+<span class="kw">impl </span>Drop <span class="kw">for </span>Foo {
+    <span class="kw">fn </span>drop(<span class="kw-2">&amp;mut </span><span class="self">self</span>) {
+        <span class="macro">println!</span>(<span class="string">"Dropping Foo!"</span>)
+    }
+}
+
+<span class="kw">struct </span>Bar;
+
+<span class="kw">impl </span>Drop <span class="kw">for </span>Bar {
+    <span class="kw">fn </span>drop(<span class="kw-2">&amp;mut </span><span class="self">self</span>) {
+        <span class="macro">println!</span>(<span class="string">"Dropping Bar!"</span>)
+    }
+}
+
+<span class="kw">fn </span>main() {
+    <span class="kw">let </span>_foo = Foo;
+    <span class="kw">let </span>_bar = Bar;
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Astruct+Foo;%0A%0Aimpl+Drop+for+Foo+%7B%0A++++fn+drop(%26mut+self)+%7B%0A++++++++println!(%22Dropping+Foo!%22)%0A++++%7D%0A%7D%0A%0Astruct+Bar;%0A%0Aimpl+Drop+for+Bar+%7B%0A++++fn+drop(%26mut+self)+%7B%0A++++++++println!(%22Dropping+Bar!%22)%0A++++%7D%0A%7D%0A%0Afn+main()+%7B%0A++++let+_foo+=+Foo;%0A++++let+_bar+=+Bar;%0A%7D&amp;edition=2024"></a></div>
+<p>这会打印</p>
+<div class="example-wrap"><pre class="language-text"><code>Dropping Bar!
+Dropping Foo!</code></pre></div>
+<p>完整的规则请看<a href="https://doc.rust-lang.org/reference/destructors.html">reference</a>。</p>
+<h3 id="copy-和-drop-是互斥的"><a class="doc-anchor" href="#copy-%E5%92%8C-drop-%E6%98%AF%E4%BA%92%E6%96%A5%E7%9A%84">§</a><a id="copy-and-drop-are-exclusive"></a><code>Copy</code> 和 <code>Drop</code> 是互斥的</h3>
+<p>你不能在同一个类型上同时实现 <a href="../marker/trait.Copy.html" title="trait core::marker::Copy"><code>Copy</code></a> 和 <code>Drop</code>。是
+<code>Copy</code> 的类型会被编译器隐式复制，使得很
+难预测析构函数何时以及多频繁地被执行。因此，
+这些类型不能有析构函数。</p>
+<h3 id="drop-check"><a class="doc-anchor" href="#drop-check">§</a>Drop check</h3>
+<p>丢弃和借用检查器有一些微妙的交互：当一个类型 <code>T</code> 的某个变量离开作用域而被隐式
+丢弃时，借用检查器需要确保
+此刻调用 <code>T</code> 的析构函数是安全的。特别是，递归丢弃
+<code>T</code> 的所有字段也必须是安全的。例如，像下面这样的代码
+被拒绝是至关重要的：</p>
+
+<div class="example-wrap compile_fail"><a href="#" class="tooltip" title="This example deliberately fails to compile">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::cell::Cell;
+
+<span class="kw">struct </span>S&lt;<span class="lifetime">'a</span>&gt;(Cell&lt;<span class="prelude-ty">Option</span>&lt;<span class="kw-2">&amp;</span><span class="lifetime">'a </span>S&lt;<span class="lifetime">'a</span>&gt;&gt;&gt;, Box&lt;i32&gt;);
+<span class="kw">impl </span>Drop <span class="kw">for </span>S&lt;<span class="lifetime">'_</span>&gt; {
+    <span class="kw">fn </span>drop(<span class="kw-2">&amp;mut </span><span class="self">self</span>) {
+        <span class="kw">if let </span><span class="prelude-val">Some</span>(r) = <span class="self">self</span>.<span class="number">0</span>.get() {
+            <span class="comment">// Print the contents of the `Box` in `r`.
+            </span><span class="macro">println!</span>(<span class="string">"{}"</span>, r.<span class="number">1</span>);
+        }
+    }
+}
+
+<span class="kw">fn </span>main() {
+    <span class="comment">// Set up two `S` that point to each other.
+    </span><span class="kw">let </span>s1 = S(Cell::new(<span class="prelude-val">None</span>), Box::new(<span class="number">42</span>));
+    <span class="kw">let </span>s2 = S(Cell::new(<span class="prelude-val">Some</span>(<span class="kw-2">&amp;</span>s1)), Box::new(<span class="number">42</span>));
+    s1.<span class="number">0</span>.set(<span class="prelude-val">Some</span>(<span class="kw-2">&amp;</span>s2));
+    <span class="comment">// Now they both get dropped. But whichever is the 2nd one
+    // to be dropped will access the `Box` in the first one,
+    // which is a use-after-free!
+</span>}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+std::cell::Cell;%0A%0Astruct+S%3C'a%3E(Cell%3COption%3C%26'a+S%3C'a%3E%3E%3E,+Box%3Ci32%3E);%0Aimpl+Drop+for+S%3C'_%3E+%7B%0A++++fn+drop(%26mut+self)+%7B%0A++++++++if+let+Some(r)+=+self.0.get()+%7B%0A++++++++++++//+Print+the+contents+of+the+%60Box%60+in+%60r%60.%0A++++++++++++println!(%22%7B%7D%22,+r.1);%0A++++++++%7D%0A++++%7D%0A%7D%0A%0Afn+main()+%7B%0A++++//+Set+up+two+%60S%60+that+point+to+each+other.%0A++++let+s1+=+S(Cell::new(None),+Box::new(42));%0A++++let+s2+=+S(Cell::new(Some(%26s1)),+Box::new(42));%0A++++s1.0.set(Some(%26s2));%0A++++//+Now+they+both+get+dropped.+But+whichever+is+the+2nd+one%0A++++//+to+be+dropped+will+access+the+%60Box%60+in+the+first+one,%0A++++//+which+is+a+use-after-free!%0A%7D&amp;edition=2024"></a></div>
+<p>Nomicon 更详细地讨论了 <a href="../../nomicon/dropck.html">drop check 的必要性</a>。</p>
+<p>为了拒绝这样的代码，“drop check”分析确定哪些类型和生命周期需要
+在 <code>T</code> 被丢弃时仍然是活的。这个分析的确切细节还没有
+被稳定地保证，并且<strong>可能改变</strong>。目前，这个分析的工作方式如下：</p>
+<ul>
+<li>如果 <code>T</code> 没有丢弃胶水，那么平凡地，不要求任何东西是活的。如果
+<code>T</code> 和它的任何（递归的）字段都没有析构函数（<code>impl Drop</code>），就是这种情况。<a href="../marker/struct.PhantomData.html" title="struct core::marker::PhantomData"><code>PhantomData</code></a>、
+长度为 0 的数组和 <a href="../mem/struct.ManuallyDrop.html" title="struct core::mem::ManuallyDrop"><code>ManuallyDrop</code></a> 被认为永远没有析构函数，无论
+它们的字段类型是什么。</li>
+<li>如果 <code>T</code> 有丢弃胶水，那么对于被 <code>T</code> 的任何字段<em>拥有</em>的所有类型 <code>U</code>，
+递归地添加 <code>U</code> 被丢弃时需要是活的的类型和生命周期。
+拥有的类型集合是通过递归遍历 <code>T</code> 来确定的：
+<ul>
+<li>递归下降穿过 <code>PhantomData</code>、<code>Box</code>、元组和数组（不包括长度为
+0 的数组）。</li>
+<li>在引用和裸指针类型以及函数指针和函数项处停下；
+它们不拥有任何东西。</li>
+<li>在非复合类型处停下（在当前语境中仍是泛型的类型参数，以及
+像整数和 <code>bool</code> 这样的基本类型）；这些类型是被拥有的。</li>
+<li>当遇到一个带有 <code>impl Drop</code> 的 ADT 时，在那里停下；这个类型是被拥有的。</li>
+<li>当遇到一个没有 <code>impl Drop</code> 的 ADT 时，递归下降到它的字段。（对于 <code>enum</code>，
+考虑所有变体的所有字段。）</li>
+</ul>
+</li>
+<li>此外，如果 <code>T</code> 实现了 <code>Drop</code>，那么 <code>T</code> 的所有泛型（生命周期和类型）参数都
+必须是活的。</li>
+</ul>
+<p>在上面的例子中，最后一条意味着当 <code>S&lt;'a&gt;</code> 被丢弃时 <code>'a</code> 必须是活的，
+因此这个例子被拒绝。如果我们移除 <code>impl Drop</code>，这个存活要求
+就消失了，这个例子就被接受。</p>
+<p>有一种不稳定的方式可以让一个类型退出最后一条；这叫作“drop
+check eyepatch”或者 <code>may_dangle</code>。关于这个仅限 nightly 的特性的更多细节，请看
+<a href="../../nomicon/phantom-data.html#an-exception-the-special-case-of-the-standard-library-and-its-unstable-may_dangle">Nomicon 中的讨论</a>。</p>
+</div></details><h2 id="provided-methods" class="section-header">Provided Methods<a href="#provided-methods" class="anchor">§</a></h2><div class="methods"><details class="toggle method-toggle" open><summary><section id="method.drop" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.0.0, const unstable">1.0.0 (const: <a href="https://github.com/rust-lang/rust/issues/133214" title="Tracking issue for const_destruct">unstable</a>)</span> · <a class="src" href="../../src/core/ops/drop.rs.html#243-246">Source</a></span><h4 class="code-header">fn <a href="#method.drop" class="fn">drop</a>(&amp;mut self)</h4></section></summary><div class="docblock"><p>为这个类型执行析构函数。</p>
+<p>当这个值离开作用域时，这个方法会被隐式调用，
+并且不能被显式调用（这是编译器错误 <a href="../../error_codes/E0040.html">E0040</a>）。
+不过，prelude 中的 <a href="../mem/fn.drop.html" title="fn core::mem::drop"><code>mem::drop</code></a> 函数可以
+用来调用参数的 <code>Drop</code> 实现。</p>
+<p>当这个方法被调用时，<code>self</code> 还没有被释放。
+那只会在这个方法结束之后发生。
+如果不是这样，<code>self</code> 就会是一个悬垂引用。</p>
+<h5 id="可能引发-panic-的情况"><a class="doc-anchor" href="#%E5%8F%AF%E8%83%BD%E5%BC%95%E5%8F%91-panic-%E7%9A%84%E6%83%85%E5%86%B5">§</a><a id="panics"></a>可能引发 panic 的情况</h5>
+<p>实现通常应该避免 <a href="../macro.panic.html" title="macro core::panic"><code>panic!</code></a>，因为 <code>drop()</code> 本身可能
+在由于 panic 而展开的过程中被调用，如果 <code>drop()</code> 在这种情况下 panic（“双重
+panic”），这很可能会中止程序。可以先检查 <a href="../../std/thread/fn.panicking.html"><code>panicking()</code></a>，
+对于一个正在报告“你在它被丢弃之前还没有用完它”这类 bug 的 <code>Drop</code> 实现来说，
+这可能是可取的；但大多数类型应该只是清理
+它们拥有的分配或其他资源，并从 <code>drop()</code> 正常返回，无论
+它们处于什么状态。</p>
+<p>注意，即使它 panic 了，这个值也被认为是已丢弃的；
+你不能让 <code>drop</code> 再次被调用。这通常由
+编译器自动处理，但在使用不安全代码时，有时会
+无意中发生，特别是在使用 <a href="../ptr/fn.drop_in_place.html" title="fn core::ptr::drop_in_place"><code>ptr::drop_in_place</code></a> 时。</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="method.pin_drop" class="method"><a class="src rightside" href="../../src/core/ops/drop.rs.html#267">Source</a><h4 class="code-header">fn <a href="#method.pin_drop" class="fn">pin_drop</a>(self: <a class="struct" href="../pin/struct.Pin.html" title="struct core::pin::Pin">Pin</a>&lt;&amp;mut Self&gt;)</h4></section><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>pin_ergonomics</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/130494">#130494</a>)</span></div></span></summary><div class="docblock"><p>为这个类型执行析构函数，但和 <a href="trait.Drop.html#method.drop" title="method core::ops::Drop::drop"><code>Drop::drop</code></a> 不同，它要求 <code>self</code>
+是被固定的。</p>
+<p>通过实现这个方法而不是 <a href="trait.Drop.html#method.drop" title="method core::ops::Drop::drop"><code>Drop::drop</code></a>，接收者类型 <a href="../pin/struct.Pin.html" title="struct core::pin::Pin"><code>Pin&lt;&amp;mut Self&gt;</code></a>
+确保这个值在被释放之前一直是固定的（更多细节请看 <a href="../pin/index.html" title="mod core::pin"><code>std::pin</code> 模块文档</a>），
+这让我们能安全地支持 <code>Self</code> 类型的字段投影。</p>
+<p>对于支持固定投影的类型（也就是标有 <code>#[pin_v2]</code> 的类型），必须使用这个方法。</p>
+<p>对于任何类型，<a href="trait.Drop.html#method.drop" title="method core::ops::Drop::drop"><code>Drop::drop</code></a> 和 <a href="trait.Drop.html#method.pin_drop" title="method core::ops::Drop::pin_drop"><code>Drop::pin_drop</code></a> 中至少且至多应该实现
+其中一个。</p>
+<p>更多细节另请参阅 <a href="trait.Drop.html#method.drop" title="method core::ops::Drop::drop"><code>Drop::drop</code></a>。</p>
+</div></details></div><h2 id="dyn-compatibility" class="section-header">Dyn Compatibility<a href="#dyn-compatibility" class="anchor">§</a></h2><div class="dyn-compatibility-info"><p>This trait <b>is</b> <a href="https://doc.rust-lang.org/nightly/reference/items/traits.html#dyn-compatibility">dyn compatible</a>.</p><p><i>In older versions of Rust, dyn compatibility was called "object safety".</i></p></div><h2 id="implementors" class="section-header">Implementors<a href="#implementors" class="anchor">§</a></h2><div id="implementors-list"><div class="negative-marker"></div><section id="impl-Drop-for-LocalWaker" class="impl"><a class="src rightside" href="../../src/core/task/wake.rs.html#963-971">Source</a><a href="#impl-Drop-for-LocalWaker" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.Drop.html" title="trait core::ops::Drop">Drop</a> for <a class="struct" href="../task/struct.LocalWaker.html" title="struct core::task::LocalWaker">LocalWaker</a></h3></section><section id="impl-Drop-for-Waker" class="impl"><span class="rightside"><span class="since" title="Stable since Rust version 1.36.0">1.36.0</span> · <a class="src" href="../../src/core/task/wake.rs.html#673-681">Source</a></span><a href="#impl-Drop-for-Waker" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.Drop.html" title="trait core::ops::Drop">Drop</a> for <a class="struct" href="../task/struct.Waker.html" title="struct core::task::Waker">Waker</a></h3></section><section id="impl-Drop-for-VaList%3C'f%3E" class="impl"><span class="rightside"><span class="since" title="Stable since Rust version 1.99.0, const unstable">1.99.0 (const: <a href="https://github.com/rust-lang/rust/issues/151787" title="Tracking issue for const_c_variadic">unstable</a>)</span> · <a class="src" href="../../src/core/ffi/va_list.rs.html#266-278">Source</a></span><a href="#impl-Drop-for-VaList%3C'f%3E" class="anchor">§</a><h3 class="code-header">impl&lt;'f&gt; <a class="trait" href="trait.Drop.html" title="trait core::ops::Drop">Drop</a> for <a class="struct" href="../ffi/struct.VaList.html" title="struct core::ffi::VaList">VaList</a>&lt;'f&gt;</h3></section><section id="impl-Drop-for-DropGuard%3CT,+F%3E" class="impl"><span class="rightside"><span class="since" title="Stable since Rust version 1.100.0, const unstable">1.100.0 (const: unstable)</span> · <a class="src" href="../../src/core/mem/drop_guard.rs.html#132-145">Source</a></span><a href="#impl-Drop-for-DropGuard%3CT,+F%3E" class="anchor">§</a><h3 class="code-header">impl&lt;T, F&gt; <a class="trait" href="trait.Drop.html" title="trait core::ops::Drop">Drop</a> for <a class="struct" href="../mem/struct.DropGuard.html" title="struct core::mem::DropGuard">DropGuard</a>&lt;T, F&gt;<div class="where">where
+    F: <a class="trait" href="trait.FnOnce.html" title="trait core::ops::FnOnce">FnOnce</a>(T),</div></h3></section><section id="impl-Drop-for-IntoIter%3CT,+N%3E" class="impl"><span class="rightside"><span class="since" title="Stable since Rust version 1.40.0">1.40.0</span> · <a class="src" href="../../src/core/array/iter.rs.html#336-344">Source</a></span><a href="#impl-Drop-for-IntoIter%3CT,+N%3E" class="anchor">§</a><h3 class="code-header">impl&lt;T, const N: <a class="primitive" href="../primitive.usize.html">usize</a>&gt; <a class="trait" href="trait.Drop.html" title="trait core::ops::Drop">Drop</a> for <a class="struct" href="../array/struct.IntoIter.html" title="struct core::array::IntoIter">IntoIter</a>&lt;T, N&gt;</h3></section></div><script src="../../trait.impl/core/ops/drop/trait.Drop.js" async></script></section></div></main></body></html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="注册一个函数，每当有线程被新创建出来时都会运行它。"><title>add_spawn_hook in std::thread - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc fn"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">add_spawn_hook</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../std/index.html"><img class="rust-logo" src="../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">add_<wbr>spawn_<wbr>hook</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#用法" title="用法">用法</a></li><li><a href="#示例" title="示例">示例</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="index.html">In std::<wbr>thread</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">std</a>::<wbr><a href="index.html">thread</a></div><h1>Function <span class="fn">add_<wbr>spawn_<wbr>hook</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../src/std/thread/spawnhook.rs.html#96-112">Source</a> </span></div><pre class="rust item-decl"><code>pub fn add_spawn_hook&lt;F, G&gt;(hook: F)<div class="where">where
+    F: 'static + <a class="trait" href="../marker/trait.Send.html" title="trait std::marker::Send">Send</a> + <a class="trait" href="../marker/trait.Sync.html" title="trait std::marker::Sync">Sync</a> + <a class="trait" href="../ops/trait.Fn.html" title="trait std::ops::Fn">Fn</a>(&amp;<a class="struct" href="struct.Thread.html" title="struct std::thread::Thread">Thread</a>) -&gt; G,
+    G: 'static + <a class="trait" href="../marker/trait.Send.html" title="trait std::marker::Send">Send</a> + <a class="trait" href="../ops/trait.FnOnce.html" title="trait std::ops::FnOnce">FnOnce</a>(),</div></code></pre><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>thread_spawn_hook</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/132951">#132951</a>)</span></div></span><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>注册一个函数，每当有线程被新创建出来时都会运行它。</p>
+<p>这个钩子（hook，在某个事件发生时自动调用的函数）在父线程里执行，并返回一个函数，
+返回的这个函数将在新线程里执行。</p>
+<p>调用这个钩子时，会把新线程的 <code>Thread</code> 句柄传给它。</p>
+<p>钩子只会添加给当前线程，并由它创建出来的线程继承。
+换句话说，添加钩子不会影响已经在运行的线程（当前
+线程除外），也不会影响这些线程将来可能创建出来的线程。</p>
+<p>这些钩子会按相反的顺序运行，从最近添加的那个开始。</p>
+<p>钩子只能添加，不能移除。
+注意，这<em>并不</em>意味着保证它们一定会运行。请看 <a href="struct.Builder.html#method.no_hooks" title="method std::thread::Builder::no_hooks"><code>Builder::no_hooks</code></a>。
+你不能把“某个钩子会运行”当作前提来保证内存安全（soundness）。</p>
+<h2 id="用法"><a class="doc-anchor" href="#%E7%94%A8%E6%B3%95">§</a><a id="usage"></a>用法</h2>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#![feature(thread_spawn_hook)]
+
+</span>std::thread::add_spawn_hook(|<span class="kw">_</span>| {
+    ..; <span class="comment">// This will run in the parent (spawning) thread.
+    </span><span class="kw">move </span>|| {
+        ..; <span class="comment">// This will run it the child (spawned) thread.
+    </span>}
+});</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(thread_spawn_hook)%5D%0A%0A%0Afn+main()+%7B%0A++++std::thread::add_spawn_hook(%7C_%7C+%7B%0A++++++++..;+//+This+will+run+in+the+parent+(spawning)+thread.%0A++++++++move+%7C%7C+%7B%0A++++++++++++..;+//+This+will+run+it+the+child+(spawned)+thread.%0A++++++++%7D%0A++++%7D);%0A%7D&amp;version=nightly&amp;edition=2024"></a></div><h2 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="example"></a>示例</h2>
+<p>spawn 钩子可以用来从父线程那里“继承”一个线程本地变量：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#![feature(thread_spawn_hook)]
+
+</span><span class="kw">use </span>std::cell::Cell;
+
+<span class="macro">thread_local!</span> {
+    <span class="kw">static </span>X: Cell&lt;u32&gt; = Cell::new(<span class="number">0</span>);
+}
+
+<span class="comment">// This needs to be done once in the main thread before spawning any threads.
+</span>std::thread::add_spawn_hook(|<span class="kw">_</span>| {
+    <span class="comment">// Get the value of X in the spawning thread.
+    </span><span class="kw">let </span>value = X.get();
+    <span class="comment">// Set the value of X in the newly spawned thread.
+    </span><span class="kw">move </span>|| X.set(value)
+});
+
+X.set(<span class="number">123</span>);
+
+std::thread::spawn(|| {
+    <span class="macro">assert_eq!</span>(X.get(), <span class="number">123</span>);
+}).join().unwrap();</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(thread_spawn_hook)%5D%0A%0A%0Afn+main()+%7B%0A++++use+std::cell::Cell;%0A++++%0A++++thread_local!+%7B%0A++++++++static+X:+Cell%3Cu32%3E+=+Cell::new(0);%0A++++%7D%0A++++%0A++++//+This+needs+to+be+done+once+in+the+main+thread+before+spawning+any+threads.%0A++++std::thread::add_spawn_hook(%7C_%7C+%7B%0A++++++++//+Get+the+value+of+X+in+the+spawning+thread.%0A++++++++let+value+=+X.get();%0A++++++++//+Set+the+value+of+X+in+the+newly+spawned+thread.%0A++++++++move+%7C%7C+X.set(value)%0A++++%7D);%0A++++%0A++++X.set(123);%0A++++%0A++++std::thread::spawn(%7C%7C+%7B%0A++++++++assert_eq!(X.get(),+123);%0A++++%7D).join().unwrap();%0A%7D&amp;version=nightly&amp;edition=2024"></a></div></div></details></section></div></main></body></html>

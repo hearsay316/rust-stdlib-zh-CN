@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="如果知道当前用户的主目录，就返回它的路径。"><title>home_dir in std::env - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc fn"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">home_dir</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../std/index.html"><img class="rust-logo" src="../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">home_<wbr>dir</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#unix" title="Unix">Unix</a></li><li><a href="#windows" title="Windows">Windows</a></li><li><a href="#示例" title="示例">示例</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="index.html">In std::<wbr>env</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">std</a>::<wbr><a href="index.html">env</a></div><h1>Function <span class="fn">home_<wbr>dir</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../src/std/env.rs.html#698-700">Source</a> </span></div><pre class="rust item-decl"><code>pub fn home_dir() -&gt; <a class="enum" href="../option/enum.Option.html" title="enum std::option::Option">Option</a>&lt;<a class="struct" href="../path/struct.PathBuf.html" title="struct std::path::PathBuf">PathBuf</a>&gt;</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>如果知道当前用户的主目录，就返回它的路径。</p>
+<p>如果获取这个目录失败，或者这个平台没有用户主目录，它可能返回 <code>None</code>。</p>
+<p>对于存储用户数据和配置，通常更好的做法是使用更具体的目录。
+例如，Unix 上的 <a href="https://specifications.freedesktop.org/basedir-spec/latest/">XDG 基础目录</a>，或者 Windows 上的 <code>LOCALAPPDATA</code> 和 <code>APPDATA</code> 环境变量。</p>
+<h2 id="unix"><a class="doc-anchor" href="#unix">§</a>Unix</h2>
+<ul>
+<li>如果 ‘HOME’ 环境变量已经设置
+（并且不是空字符串），就返回它的值。</li>
+<li>否则，它会尝试调用 <code>getpwuid_r</code> 函数来确定主目录，
+用的是当前用户的 UID。从
+<code>getpwuid_r</code> 函数返回的空主目录字段会被视为一个有效的值。</li>
+<li>如果当前用户在 /etc/passwd 文件里没有条目，就返回 <code>None</code>。</li>
+</ul>
+<h2 id="windows"><a class="doc-anchor" href="#windows">§</a>Windows</h2>
+<ul>
+<li>如果 ‘USERPROFILE’ 环境变量已经设置，并且不是空字符串，就返回它的值。</li>
+<li>否则，会用 <a href="https://docs.microsoft.com/en-us/windows/win32/api/userenv/nf-userenv-getuserprofiledirectorya"><code>GetUserProfileDirectory</code></a> 来返回路径。这一点将来可能会变。</li>
+</ul>
+<p>在 UWP（通用 Windows 平台）目标上，这个函数没有实现，总是返回 <code>None</code>。</p>
+<p>在 Rust 1.85.0 之前，这个函数在 Windows 上
+返回的是 ‘HOME’ 环境变量的值，在 Cygwin 或 Mingw 环境中，它可能返回像 <code>/home/you</code>
+这样的非标准路径，而不是 <code>C:\Users\you</code>。</p>
+<h2 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="examples"></a>示例</h2>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::env;
+
+<span class="kw">match </span>env::home_dir() {
+    <span class="prelude-val">Some</span>(path) =&gt; <span class="macro">println!</span>(<span class="string">"Your home directory, probably: {}"</span>, path.display()),
+    <span class="prelude-val">None </span>=&gt; <span class="macro">println!</span>(<span class="string">"Impossible to get your home dir!"</span>),
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::env;%0A++++%0A++++match+env::home_dir()+%7B%0A++++++++Some(path)+=%3E+println!(%22Your+home+directory,+probably:+%7B%7D%22,+path.display()),%0A++++++++None+=%3E+println!(%22Impossible+to+get+your+home+dir!%22),%0A++++%7D%0A%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>

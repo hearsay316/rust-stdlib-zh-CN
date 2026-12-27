@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="对捕获操作系统线程的栈回溯（stack backtrace）的支持"><title>std::backtrace - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module backtrace</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../std/index.html"><img class="rust-logo" src="../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module backtrace</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#准确性" title="准确性">准确性</a></li><li><a href="#平台支持" title="平台支持">平台支持</a></li><li><a href="#环境变量" title="环境变量">环境变量</a></li></ul><h3><a href="#structs">Module Items</a></h3><ul class="block"><li><a href="#structs" title="Structs">Structs</a></li><li><a href="#enums" title="Enums">Enums</a></li></ul></section><div id="rustdoc-modnav"><h2 class="in-crate"><a href="../index.html">In crate std</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">std</a></div><h1>Module <span>backtrace</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><span class="since" title="Stable since Rust version 1.65.0">1.65.0</span> · <a class="src" href="../../src/std/backtrace.rs.html#1-516">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>对捕获操作系统线程的栈回溯（stack backtrace）的支持</p>
+<p>这个模块包含了必要的支持，用来从操作系统线程自身捕获它的栈回溯。
+<a href="struct.Backtrace.html" title="struct std::backtrace::Backtrace"><code>Backtrace</code></a> 类型支持捕获栈跟踪，方式是使用
+<a href="struct.Backtrace.html#method.capture" title="associated function std::backtrace::Backtrace::capture"><code>Backtrace::capture</code></a> 和
+<a href="struct.Backtrace.html#method.force_capture" title="associated function std::backtrace::Backtrace::force_capture"><code>Backtrace::force_capture</code></a> 函数。</p>
+<p>回溯通常很适合附加到错误上（例如实现了
+<a href="../error/trait.Error.html" title="trait std::error::Error"><code>std::error::Error</code></a> 的类型），用来得到错误
+产生地点的因果链。</p>
+<h3 id="准确性"><a class="doc-anchor" href="#%E5%87%86%E7%A1%AE%E6%80%A7">§</a><a id="accuracy"></a>准确性</h3>
+<p>回溯会尽量做到准确，但不保证
+回溯完全准确。指令指针、
+符号名、文件名、行号等在被报告时都可能是错的。
+准确性是尽力而为的，不过，欢迎随时提交 bug
+报告，指出可以改进的地方！</p>
+<p>在大多数平台上，要得到带文件名/行号的回溯，要求
+程序编译时带有调试信息。没有调试信息，
+就不会报告文件名/行号。</p>
+<h3 id="平台支持"><a class="doc-anchor" href="#%E5%B9%B3%E5%8F%B0%E6%94%AF%E6%8C%81">§</a><a id="platform-support"></a>平台支持</h3>
+<p>并非 std 能编译运行的所有平台都支持捕获回溯。有些
+平台在捕获回溯时只是什么都不做。要检查某个
+平台是否支持捕获回溯，你可以查看
+<a href="struct.Backtrace.html#method.status" title="method std::backtrace::Backtrace::status"><code>Backtrace::status</code></a> 返回的 <a href="enum.BacktraceStatus.html" title="enum std::backtrace::BacktraceStatus"><code>BacktraceStatus</code></a> 枚举。</p>
+<p>和上面说的准确性一样，平台支持也是尽力而为的。
+有时某些库在运行时可能不可用，或者出了
+某些问题，导致回溯没有被捕获。不过，对于
+无法捕获回溯的平台，欢迎随时报告问题！</p>
+<h3 id="环境变量"><a class="doc-anchor" href="#%E7%8E%AF%E5%A2%83%E5%8F%98%E9%87%8F">§</a><a id="environment-variables"></a>环境变量</h3>
+<p><a href="struct.Backtrace.html#method.capture" title="associated function std::backtrace::Backtrace::capture"><code>Backtrace::capture</code></a> 函数在默认情况下可能并不会真的捕获回溯。
+它的行为由两个环境变量控制：</p>
+<ul>
+<li>
+<p><code>RUST_LIB_BACKTRACE</code> - 如果把它设为 <code>0</code>，那么 <a href="struct.Backtrace.html#method.capture" title="associated function std::backtrace::Backtrace::capture"><code>Backtrace::capture</code></a>
+永远不会捕获回溯。设置成其他任何值都会启用
+<a href="struct.Backtrace.html#method.capture" title="associated function std::backtrace::Backtrace::capture"><code>Backtrace::capture</code></a>。</p>
+</li>
+<li>
+<p><code>RUST_BACKTRACE</code> - 如果没有设置 <code>RUST_LIB_BACKTRACE</code>，那么就会
+按照和 <code>RUST_LIB_BACKTRACE</code> 相同的规则来查看这个变量。</p>
+</li>
+<li>
+<p>如果上面两个环境变量都没有设置，那么 <a href="struct.Backtrace.html#method.capture" title="associated function std::backtrace::Backtrace::capture"><code>Backtrace::capture</code></a> 就
+会被禁用。</p>
+</li>
+</ul>
+<p>捕获回溯可能是一个相当昂贵的运行时操作，所以
+这些环境变量让你可以强制关掉这个运行时
+性能损失，或者只在某些程序里选择性地启用它。</p>
+<p>注意，<a href="struct.Backtrace.html#method.force_capture" title="associated function std::backtrace::Backtrace::force_capture"><code>Backtrace::force_capture</code></a> 函数可以用来忽略
+这些环境变量。还要注意，环境变量的状态
+会在第一次调用 <a href="struct.Backtrace.html#method.capture" title="associated function std::backtrace::Backtrace::capture"><code>Backtrace::capture</code></a> 时被缓存，所以在那之后修改
+<code>RUST_LIB_BACKTRACE</code> 或 <code>RUST_BACKTRACE</code> 并不会改变
+捕获回溯的方式。</p>
+</div></details><h2 id="structs" class="section-header">Structs<a href="#structs" class="anchor">§</a></h2><dl class="item-table"><dt><a class="struct" href="struct.Backtrace.html" title="struct std::backtrace::Backtrace">Backtrace</a></dt><dd>一个捕获到的操作系统线程栈回溯。</dd><dt><a class="struct" href="struct.BacktraceFrame.html" title="struct std::backtrace::BacktraceFrame">Backtrace<wbr>Frame</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>回溯中的单个栈帧。</dd></dl><h2 id="enums" class="section-header">Enums<a href="#enums" class="anchor">§</a></h2><dl class="item-table"><dt><a class="enum" href="enum.BacktraceStatus.html" title="enum std::backtrace::BacktraceStatus">Backtrace<wbr>Status</a></dt><dd>回溯的当前状态，表明它是被捕获了，还是
+因为别的原因而是空的。</dd></dl></section></div></main></body></html>

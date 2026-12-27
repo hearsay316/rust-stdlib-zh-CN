@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="链接或导入外部代码。"><title>extern - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../" data-static-root-path="../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../static.files/favicon-044be391.svg"></head><body class="rustdoc keyword"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">extern</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../std/index.html"><img class="rust-logo" src="../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><div id="rustdoc-modnav"></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1>Keyword <span class="keyword">extern</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../src/std/core/src/keyword_docs.rs.html#483">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>链接或导入外部代码。</p>
+<p><code>extern</code> 关键字在 Rust 中用在两个地方。一是和 <a href="keyword.crate.html"><code>crate</code></a>
+关键字搭配使用，让你的 Rust 代码知道项目里还有哪些其他的 Rust crate，也就是 <code>extern crate lazy_static;</code>。另一种用途是在外部函数接口（FFI，让 Rust 调用其他语言写的函数）中。</p>
+<p>在 FFI 中，<code>extern</code> 用在两种不同的场合。第一种是外部（extern）块的形式，
+用来声明函数接口，让 Rust 代码可以借此调用外部代码。这种
+用法的 <code>extern</code> 是不安全的（unsafe），因为我们是在向编译器保证：这些函数声明
+都是正确的。如果它们不正确，使用这些项（item，代码里的一个单元）可能导致未定义行为（Rust 不规定会发生什么）。</p>
+
+<div class="example-wrap ignore"><a href="#" class="tooltip" title="This example is not tested">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="comment">// SAFETY: The function declarations given below are in
+// line with the header files of `my_c_library`.
+</span><span class="attr">#[link(name = <span class="string">"my_c_library"</span>)]
+</span><span class="kw">unsafe extern </span><span class="string">"C" </span>{
+    <span class="kw">fn </span>my_c_function(x: i32) -&gt; bool;
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++//+SAFETY:+The+function+declarations+given+below+are+in%0A++++//+line+with+the+header+files+of+%60my_c_library%60.%0A++++%23%5Blink(name+=+%22my_c_library%22)%5D%0A++++unsafe+extern+%22C%22+%7B%0A++++++++fn+my_c_function(x:+i32)+-%3E+bool;%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<p>这段代码在运行时会尝试链接（link，把要用到的外部库接进程序里）<code>libmy_c_library.so</code>（在类 Unix 系统上）和
+<code>my_c_library.dll</code>（在 Windows 上），如果找不到可以链接的东西，就会 panic（程序报错并中止）。Rust
+代码随后就能像使用其他任何 unsafe 的 Rust 函数一样使用 <code>my_c_function</code>。和非 Rust 语言打交道、使用 FFI，
+本质上是不安全的，所以人们通常会围绕 C 语言的 API 做一层封装。</p>
+<p>反过来使用 FFI 的场景，也是通过 <code>extern</code> 关键字来实现的：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#[<span class="kw">unsafe</span>(no_mangle)]
+</span><span class="kw">pub extern </span><span class="string">"C" </span><span class="kw">fn </span>callable_from_c(x: i32) -&gt; bool {
+    x % <span class="number">3 </span>== <span class="number">0
+</span>}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++%23%5Bunsafe(no_mangle)%5D%0A++++pub+extern+%22C%22+fn+callable_from_c(x:+i32)+-%3E+bool+%7B%0A++++++++x+%25+3+==+0%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<p>如果把它编译成 dylib（动态库），得到的 .so 文件就可以被 C 语言写的库链接，并且这个
+函数可以像来自其他任何库的函数一样使用。</p>
+<p>关于 FFI 的更多信息，请看 <a href="../book/ch19-01-unsafe-rust.html#using-extern-functions-to-call-external-code">Rust 官方教程（Rust Book）</a> 或 <a href="../reference/items/external-blocks.html">Rust 参考手册</a>。</p>
+</div></details></section></div></main></body></html>

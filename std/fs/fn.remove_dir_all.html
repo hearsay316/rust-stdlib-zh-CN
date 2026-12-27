@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="删除这个路径下的一个目录，在此之前会先删除它的所有内容。请 小心使用！"><title>remove_dir_all in std::fs - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc fn"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">remove_dir_all</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../std/index.html"><img class="rust-logo" src="../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">remove_<wbr>dir_<wbr>all</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#平台特有的行为" title="平台特有的行为">平台特有的行为</a><ul><li><a href="#检查时间到使用时间toctou竞态条件" title="检查时间到使用时间（TOCTOU）竞态条件">检查时间到使用时间（TOCTOU）竞态条件</a></li></ul></li><li><a href="#错误" title="错误">错误</a></li><li><a href="#示例" title="示例">示例</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="index.html">In std::fs</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">std</a>::<wbr><a href="index.html">fs</a></div><h1>Function <span class="fn">remove_<wbr>dir_<wbr>all</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../src/std/fs.rs.html#3687-3689">Source</a> </span></div><pre class="rust item-decl"><code>pub fn remove_dir_all&lt;P: <a class="trait" href="../convert/trait.AsRef.html" title="trait std::convert::AsRef">AsRef</a>&lt;<a class="struct" href="../path/struct.Path.html" title="struct std::path::Path">Path</a>&gt;&gt;(path: P) -&gt; <a class="type" href="../io/type.Result.html" title="type std::io::Result">Result</a>&lt;<a class="primitive" href="../primitive.unit.html">()</a>&gt;</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>删除这个路径下的一个目录，在此之前会先删除它的所有内容。请
+小心使用！</p>
+<p>这个函数<strong>不会</strong>跟随符号链接，它会直接删除
+符号链接本身。如果 <code>path</code> 本身是一个指向目录的符号链接，它会被
+删除。如果它是一个指向文件的符号链接，行为取决于平台：
+目前，在类 Unix 系统上它会被删除，但在 Windows 上不会。</p>
+<h2 id="平台特有的行为"><a class="doc-anchor" href="#%E5%B9%B3%E5%8F%B0%E7%89%B9%E6%9C%89%E7%9A%84%E8%A1%8C%E4%B8%BA">§</a><a id="platform-specific-behavior"></a>平台特有的行为</h2>
+<p>这些实现细节<a href="../io/index.html#platform-specific-behavior" title="mod std::io">将来可能会变</a>。</p>
+<ul>
+<li>“类 Unix”：默认情况下，这个函数目前对应于
+<code>openat</code>、<code>fdopendir</code>、<code>unlinkat</code> 和 <code>lstat</code>，
+用在 Unix 系列平台上，除非另有说明。</li>
+<li>“Windows”：这个函数目前对应于 <code>CreateFileW</code>、
+<code>GetFileInformationByHandleEx</code>、<code>SetFileInformationByHandle</code> 和 <code>NtCreateFile</code>。</li>
+</ul>
+<h3 id="检查时间到使用时间toctou竞态条件"><a class="doc-anchor" href="#%E6%A3%80%E6%9F%A5%E6%97%B6%E9%97%B4%E5%88%B0%E4%BD%BF%E7%94%A8%E6%97%B6%E9%97%B4toctou%E7%AB%9E%E6%80%81%E6%9D%A1%E4%BB%B6">§</a><a id="time-of-check-to-time-of-use-toctou-race-conditions"></a>检查时间到使用时间（TOCTOU）竞态条件</h3>
+<p>请参阅<a href="index.html#time-of-check-to-time-of-use-toctou" title="mod std::fs">模块级的 TOCTOU 说明</a>。</p>
+<p>在大多数平台上，<code>fs::remove_dir_all</code> 默认会防止符号链接的 TOCTOU 竞态。
+不过，在以下平台上，不提供这种保护，因此不应该
+在对安全敏感的场景中使用这个函数：</p>
+<ul>
+<li><strong>Miri</strong>：即使在模拟那些底层实现会防止
+TOCTOU 竞态的目标时，Miri 也不会这样做。</li>
+<li><strong>ESP-IDF</strong>、<strong>Horizon</strong>、<strong>PS Vita</strong>、<strong>QNX</strong>、<strong>Redox OS</strong>、<strong>VxWorks</strong>：这个函数
+不会防止 TOCTOU 竞态，因为底层平台没有实现
+所需的平台支持。</li>
+</ul>
+<h2 id="错误"><a class="doc-anchor" href="#%E9%94%99%E8%AF%AF">§</a><a id="errors"></a>错误</h2>
+<p>请参阅 <a href="fn.remove_file.html" title="fn std::fs::remove_file"><code>fs::remove_file</code></a> 和 <a href="fn.remove_dir.html" title="fn std::fs::remove_dir"><code>fs::remove_dir</code></a>。</p>
+<p>如果在<em>任何一个</em>组成路径上，<a href="fn.remove_dir_all.html" title="fn std::fs::remove_dir_all"><code>remove_dir_all</code></a> 调用 <a href="fn.remove_dir.html" title="fn std::fs::remove_dir"><code>remove_dir</code></a> 或 <a href="fn.remove_file.html" title="fn std::fs::remove_file"><code>remove_file</code></a> 失败了，
+（<em>包括</em>根 <code>path</code>），它就会失败。因此，</p>
+<ul>
+<li>你要删除的目录<em>必须</em>存在，这意味着这个函数<em>不是幂等的</em>。</li>
+<li>如果 <code>path</code> <em>不是</em>一个目录，<a href="fn.remove_dir_all.html" title="fn std::fs::remove_dir_all"><code>remove_dir_all</code></a> 就会失败。</li>
+</ul>
+<p>如果你的使用场景不需要确认删除成功，可以考虑忽略这个错误。</p>
+<p>如果有别的代码并发地往这个目录里写入，这个函数可能会返回 <a href="../io/enum.ErrorKind.html#variant.DirectoryNotEmpty" title="variant std::io::ErrorKind::DirectoryNotEmpty"><code>io::ErrorKind::DirectoryNotEmpty</code></a>，
+这通常表示有一些内容被删除了，但没有全部删除。
+只有在没有发生任何删除时，才会返回 <a href="../io/enum.ErrorKind.html#variant.NotFound" title="variant std::io::ErrorKind::NotFound"><code>io::ErrorKind::NotFound</code></a>。</p>
+<h2 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="examples"></a>示例</h2>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::fs;
+
+<span class="kw">fn </span>main() -&gt; std::io::Result&lt;()&gt; {
+    fs::remove_dir_all(<span class="string">"/some/dir"</span>)<span class="question-mark">?</span>;
+    <span class="prelude-val">Ok</span>(())
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+std::fs;%0A%0Afn+main()+-%3E+std::io::Result%3C()%3E+%7B%0A++++fs::remove_dir_all(%22/some/dir%22)?;%0A++++Ok(())%0A%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>

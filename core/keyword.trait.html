@@ -1,0 +1,127 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="一组类型共用的接口（interface，约定这些类型都要能做哪些事）。"><title>trait - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../" data-static-root-path="../static.files/" data-current-crate="core" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../static.files/favicon-044be391.svg"></head><body class="rustdoc keyword"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">trait</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../core/index.html"><img class="rust-logo" src="../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../core/index.html">core</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">trait</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#示例" title="示例">示例</a></li><li><a href="#trait-对象" title="trait 对象">trait 对象</a></li><li><a href="#unsafe-trait" title="unsafe trait">unsafe trait</a></li><li><a href="#2015-版次和-2018-版次的差异" title="2015 版次和 2018 版次的差异">2015 版次和 2018 版次的差异</a></li></ul></section><div id="rustdoc-modnav"><h2 class="in-crate"><a href="index.html">In crate core</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1>Keyword <span class="keyword">trait</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../src/core/keyword_docs.rs.html#1948">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>一组类型共用的接口（interface，约定这些类型都要能做哪些事）。</p>
+<p><code>trait</code> 就像一种接口，数据类型可以去实现它。当一个类型
+实现了某个 trait，就可以不再把它当成具体的类型，而是把它当成那个 trait 来用，办法是用泛型（不写死具体类型、能适用于多种类型的写法），
+或者用 trait 对象。</p>
+<p>trait 可以由三种关联项（associated items，定义在 trait 里的成员）组成：</p>
+<ul>
+<li>函数和方法</li>
+<li>类型</li>
+<li>常量</li>
+</ul>
+<p>trait 还可以带有额外的类型参数。这些类型参数
+以及 trait 本身，都可以用别的 trait 来加以约束。</p>
+<p>trait 可以只起标记的作用（只是给类型贴个标签），或者带有一层别的逻辑含义，
+而这层含义并不通过它的条目表现出来。当一个类型实现了这样的
+trait，它就是在承诺会遵守这个 trait 的约定（contract，双方都同意遵守的规则）。<a href="marker/trait.Send.html" title="trait core::marker::Send"><code>Send</code></a> 和 <a href="marker/trait.Sync.html" title="trait core::marker::Sync"><code>Sync</code></a> 是
+标准库里两个这样的标记 trait。</p>
+<p>关于 trait 的更多资料，请看<a href="../reference/items/traits.html">参考手册</a>。</p>
+<h2 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="examples"></a>示例</h2>
+<p>trait 要用 <code>trait</code> 关键字来声明。类型可以实现它们，
+写法是用 <a href="keyword.impl.html"><code>impl</code></a> <code>Trait</code> <a href="keyword.for.html"><code>for</code></a> <code>Type</code>：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">trait </span>Zero {
+    <span class="kw">const </span>ZERO: <span class="self">Self</span>;
+    <span class="kw">fn </span>is_zero(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; bool;
+}
+
+<span class="kw">impl </span>Zero <span class="kw">for </span>i32 {
+    <span class="kw">const </span>ZERO: <span class="self">Self </span>= <span class="number">0</span>;
+
+    <span class="kw">fn </span>is_zero(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; bool {
+        <span class="kw-2">*</span><span class="self">self </span>== <span class="self">Self</span>::ZERO
+    }
+}
+
+<span class="macro">assert_eq!</span>(i32::ZERO, <span class="number">0</span>);
+<span class="macro">assert!</span>(i32::ZERO.is_zero());
+<span class="macro">assert!</span>(!<span class="number">4</span>.is_zero());</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++trait+Zero+%7B%0A++++++++const+ZERO:+Self;%0A++++++++fn+is_zero(%26self)+-%3E+bool;%0A++++%7D%0A++++%0A++++impl+Zero+for+i32+%7B%0A++++++++const+ZERO:+Self+=+0;%0A++++%0A++++++++fn+is_zero(%26self)+-%3E+bool+%7B%0A++++++++++++*self+==+Self::ZERO%0A++++++++%7D%0A++++%7D%0A++++%0A++++assert_eq!(i32::ZERO,+0);%0A++++assert!(i32::ZERO.is_zero());%0A++++assert!(!4.is_zero());%0A%7D&amp;edition=2024"></a></div>
+<p>带一个关联类型（associated type，由实现 trait 的类型来指定是什么类型）：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">trait </span>Builder {
+    <span class="kw">type </span>Built;
+
+    <span class="kw">fn </span>build(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; <span class="self">Self</span>::Built;
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++trait+Builder+%7B%0A++++++++type+Built;%0A++++%0A++++++++fn+build(%26self)+-%3E+Self::Built;%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<p>trait 可以是泛型的，可以带约束，也可以不带：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">trait </span>MaybeFrom&lt;T&gt; {
+    <span class="kw">fn </span>maybe_from(value: T) -&gt; <span class="prelude-ty">Option</span>&lt;<span class="self">Self</span>&gt;
+    <span class="kw">where
+        </span><span class="self">Self</span>: Sized;
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++trait+MaybeFrom%3CT%3E+%7B%0A++++++++fn+maybe_from(value:+T)+-%3E+Option%3CSelf%3E%0A++++++++where%0A++++++++++++Self:+Sized;%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<p>trait 可以建立在别的 trait 的要求之上。在下面
+的例子里，<code>Iterator</code> 是<strong>父 trait</strong>（supertrait，要实现后者就必须先实现它），<code>ThreeIterator</code> 是<strong>子 trait</strong>（subtrait）：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">trait </span>ThreeIterator: Iterator {
+    <span class="kw">fn </span>next_three(<span class="kw-2">&amp;mut </span><span class="self">self</span>) -&gt; <span class="prelude-ty">Option</span>&lt;[<span class="self">Self</span>::Item; <span class="number">3</span>]&gt;;
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++trait+ThreeIterator:+Iterator+%7B%0A++++++++fn+next_three(%26mut+self)+-%3E+Option%3C%5BSelf::Item;+3%5D%3E;%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<p>trait 可以用在函数里，作为参数的类型：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">fn </span>debug_iter&lt;I: Iterator&gt;(it: I) <span class="kw">where </span>I::Item: std::fmt::Debug {
+    <span class="kw">for </span>elem <span class="kw">in </span>it {
+        <span class="macro">println!</span>(<span class="string">"{elem:#?}"</span>);
+    }
+}
+
+<span class="comment">// u8_len_1, u8_len_2 and u8_len_3 are equivalent
+
+</span><span class="kw">fn </span>u8_len_1(val: <span class="kw">impl </span>Into&lt;Vec&lt;u8&gt;&gt;) -&gt; usize {
+    val.into().len()
+}
+
+<span class="kw">fn </span>u8_len_2&lt;T: Into&lt;Vec&lt;u8&gt;&gt;&gt;(val: T) -&gt; usize {
+    val.into().len()
+}
+
+<span class="kw">fn </span>u8_len_3&lt;T&gt;(val: T) -&gt; usize
+<span class="kw">where
+    </span>T: Into&lt;Vec&lt;u8&gt;&gt;,
+{
+    val.into().len()
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Ballow(dead_code)%5D%0A%0Afn+main()+%7B%0A++++fn+debug_iter%3CI:+Iterator%3E(it:+I)+where+I::Item:+std::fmt::Debug+%7B%0A++++++++for+elem+in+it+%7B%0A++++++++++++println!(%22%7Belem:%23?%7D%22);%0A++++++++%7D%0A++++%7D%0A++++%0A++++//+u8_len_1,+u8_len_2+and+u8_len_3+are+equivalent%0A++++%0A++++fn+u8_len_1(val:+impl+Into%3CVec%3Cu8%3E%3E)+-%3E+usize+%7B%0A++++++++val.into().len()%0A++++%7D%0A++++%0A++++fn+u8_len_2%3CT:+Into%3CVec%3Cu8%3E%3E%3E(val:+T)+-%3E+usize+%7B%0A++++++++val.into().len()%0A++++%7D%0A++++%0A++++fn+u8_len_3%3CT%3E(val:+T)+-%3E+usize%0A++++where%0A++++++++T:+Into%3CVec%3Cu8%3E%3E,%0A++++%7B%0A++++++++val.into().len()%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<p>也可以用作返回类型：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">fn </span>from_zero_to(v: u8) -&gt; <span class="kw">impl </span>Iterator&lt;Item = u8&gt; {
+    (<span class="number">0</span>..v).into_iter()
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Ballow(dead_code)%5D%0A%0Afn+main()+%7B%0A++++fn+from_zero_to(v:+u8)+-%3E+impl+Iterator%3CItem+=+u8%3E+%7B%0A++++++++(0..v).into_iter()%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<p>在这个位置使用 <a href="keyword.impl.html"><code>impl</code></a> 关键字，写函数的人
+就可以把具体是什么类型藏起来，只当作一个实现细节；这个细节以后可以改，
+也不会弄坏使用者的代码。</p>
+<h2 id="trait-对象"><a class="doc-anchor" href="#trait-%E5%AF%B9%E8%B1%A1">§</a><a id="trait-objects"></a>trait 对象</h2>
+<p><em>trait 对象</em>是一个不透明（看不到内部实现）的值，它属于另一个类型，那个类型实现了一组
+trait。trait 对象会实现指定的全部 trait，还会实现它们的
+父 trait（如果有的话）。</p>
+<p>写法如下：<code>dyn BaseTrait + AutoTrait1 + ... AutoTraitN</code>。
+只能使用一个 <code>BaseTrait</code>，所以下面这样写无法通过编译：</p>
+
+<div class="example-wrap compile_fail"><a href="#" class="tooltip" title="This example deliberately fails to compile">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="kw">trait </span>A {}
+<span class="kw">trait </span>B {}
+
+<span class="kw">let _</span>: Box&lt;<span class="kw">dyn </span>A + B&gt;;</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++trait+A+%7B%7D%0A++++trait+B+%7B%7D%0A++++%0A++++let+_:+Box%3Cdyn+A+%2B+B%3E;%0A%7D&amp;edition=2024"></a></div>
+<p>下面这样也不行，它是一个语法错误：</p>
+
+<div class="example-wrap compile_fail"><a href="#" class="tooltip" title="This example deliberately fails to compile">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="kw">trait </span>A {}
+<span class="kw">trait </span>B {}
+
+<span class="kw">let _</span>: Box&lt;<span class="kw">dyn </span>A + <span class="kw">dyn </span>B&gt;;</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++trait+A+%7B%7D%0A++++trait+B+%7B%7D%0A++++%0A++++let+_:+Box%3Cdyn+A+%2B+dyn+B%3E;%0A%7D&amp;edition=2024"></a></div>
+<p>而下面这样是对的：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">trait </span>A {}
+
+<span class="kw">let _</span>: Box&lt;<span class="kw">dyn </span>A + Send + Sync&gt;;</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++trait+A+%7B%7D%0A++++%0A++++let+_:+Box%3Cdyn+A+%2B+Send+%2B+Sync%3E;%0A%7D&amp;edition=2024"></a></div>
+<p><a href="../reference/types/trait-object.html">参考手册</a>里有关于 trait 对象的更多信息，
+包括它们的限制，以及不同版次（edition，Rust 按年份划分的语言规则版本）之间的差异。</p>
+<h2 id="unsafe-trait"><a class="doc-anchor" href="#unsafe-trait">§</a><a id="unsafe-traits"></a>unsafe trait</h2>
+<p>有些 trait 实现起来可能不安全。在 trait 的声明前面加上 <a href="keyword.unsafe.html"><code>unsafe</code></a> 关键字，
+就是用来标出这种情况的：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">unsafe trait </span>UnsafeTrait {}
+
+<span class="kw">unsafe impl </span>UnsafeTrait <span class="kw">for </span>i32 {}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++unsafe+trait+UnsafeTrait+%7B%7D%0A++++%0A++++unsafe+impl+UnsafeTrait+for+i32+%7B%7D%0A%7D&amp;edition=2024"></a></div><h2 id="2015-版次和-2018-版次的差异"><a class="doc-anchor" href="#2015-%E7%89%88%E6%AC%A1%E5%92%8C-2018-%E7%89%88%E6%AC%A1%E7%9A%84%E5%B7%AE%E5%BC%82">§</a><a id="differences-between-the-2015-and-2018-editions"></a>2015 版次和 2018 版次的差异</h2>
+<p>在 2015 版次里，trait 方法的参数可以不写模式（pattern，也就是参数名那一部分）：</p>
+
+<div class="example-wrap edition"><a href="#" class="tooltip" title="This example runs with edition 2015">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="kw">trait </span>Tr {
+    <span class="kw">fn </span>f(i32);
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Ballow(anonymous_parameters)%5D%0A%0Afn+main()+%7B%0A++++trait+Tr+%7B%0A++++++++fn+f(i32);%0A++++%7D%0A%7D&amp;edition=2015"></a></div>
+<p>这种写法在 2018 版次里不再合法。</p>
+</div></details></section></div></main></body></html>

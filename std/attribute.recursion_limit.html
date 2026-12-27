@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="给编译时的递归（自己调用自己，一层套一层）操作设置最大深度。"><title>recursion_limit - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../" data-static-root-path="../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../static.files/favicon-044be391.svg"></head><body class="rustdoc attribute"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">recursion_limit</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../std/index.html"><img class="rust-logo" src="../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><div id="rustdoc-modnav"></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1>Attribute <span class="attribute">recursion_<wbr>limit</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../src/std/core/src/attribute_docs.rs.html#1047">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>给编译时的递归（自己调用自己，一层套一层）操作设置最大深度。</p>
+<p>编译器在执行一些操作时会限制自己递归的深度，因为这些操作如果不限制
+就会无限展开下去，比如宏展开和自动解引用（自动穿过引用去找它指向的值）。
+<code>recursion_limit</code> 属性可以调高这个上限。它作用于整个 crate，要写在
+crate 根（crate 的最顶层）：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#![recursion_limit = <span class="string">"256"</span>]
+
+</span><span class="comment">// Macros may now expand up to 256 levels deep.</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Brecursion_limit+=+%22256%22%5D%0Afn+main()+%7B%0A%0A%7D&amp;edition=2024"></a></div>
+<p>它的值是一个字符串，里面写着新的上限。默认值是 128。</p>
+<p>这个上限只影响编译时的递归。它不会改变
+递归代码在运行时能递归到多深。</p>
+<p>当某个编译时操作递归得比上限还深时，编译就会失败。例如，
+下面这个宏会不停地展开自己，所以它总会碰到上限：</p>
+
+<div class="example-wrap compile_fail"><a href="#" class="tooltip" title="This example deliberately fails to compile">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="macro">macro_rules!</span> a {
+    () =&gt; { <span class="macro">a!</span>(); };
+}
+
+<span class="macro">a!</span>();</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++macro_rules!+a+%7B%0A++++++++()+=%3E+%7B+a!();+%7D;%0A++++%7D%0A++++%0A++++a!();%0A%7D&amp;edition=2024"></a></div>
+<p>这会产生一个错误，它的帮助信息会提示怎样调高上限：</p>
+<div class="example-wrap"><pre class="language-text"><code>error: recursion limit reached while expanding `a!`
+ --&gt; src/main.rs:2:13
+  |
+2 |     () =&gt; { a!(); };
+  |             ^^^^
+...
+5 | a!();
+  | ---- in this macro invocation
+  |
+  = help: consider increasing the recursion limit by adding a `#![recursion_limit = &quot;256&quot;]`
+          attribute to your crate</code></pre></div>
+<p>自动解引用也受到同样的限制：</p>
+
+<div class="example-wrap compile_fail"><a href="#" class="tooltip" title="This example deliberately fails to compile">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="attr">#![recursion_limit = <span class="string">"1"</span>]
+
+</span><span class="comment">// Error: two recursive steps are needed to auto-dereference `&amp;&amp;&amp;1` to `&amp;u8`.
+</span><span class="kw">let </span>f = |<span class="kw">_</span>: <span class="kw-2">&amp;</span>u8| {};
+f(&amp;&amp;<span class="kw-2">&amp;</span><span class="number">1</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Brecursion_limit+=+%221%22%5D%0A%0A%0A//+Error:+two+recursive+steps+are+needed+to+auto-dereference+%60%26%26%261%60+to+%60%26u8%60.%0Afn+main()+%7B%0A++++let+f+=+%7C_:+%26u8%7C+%7B%7D;%0A++++f(%26%26%261);%0A%7D&amp;edition=2024"></a></div>
+<p>最容易碰到上限的，是嵌套了很多层宏的代码，比如
+由 <code>derive</code> 宏展开出来的代码，或者嵌套得很深的 <code>async</code> 代码。调高上限是安全的，但
+数值太大会让编译器花更多时间和内存，而且嵌套很深的代码仍然可能
+让编译器自己的栈溢出。调高上限时要一小步一小步地加，而不是
+一下子跳到一个很大的数。如果碰到了上限，却找不到明显的原因，
+那可能是代码递归得比你原本打算的更深。</p>
+<p>更多信息请看 Rust 参考手册（Reference）里关于 <a href="../reference/attributes/limits.html#the-recursion_limit-attribute"><code>recursion_limit</code> 属性</a> 的说明。</p>
+</div></details></section></div></main></body></html>

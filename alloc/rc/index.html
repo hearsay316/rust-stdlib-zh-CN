@@ -1,0 +1,205 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="单线程的引用计数指针。“Rc”代表“Reference Counted”（引用计数）。"><title>alloc::rc - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="alloc" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module rc</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../alloc/index.html"><img class="rust-logo" src="../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../alloc/index.html">alloc</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module rc</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#克隆引用" title="克隆引用">克隆引用</a></li><li><a href="#示例" title="示例">示例</a></li></ul><h3><a href="#structs">Module Items</a></h3><ul class="block"><li><a href="#structs" title="Structs">Structs</a></li></ul></section><div id="rustdoc-modnav"><h2 class="in-crate"><a href="../index.html">In crate alloc</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">alloc</a></div><h1>Module <span>rc</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><span class="since" title="Stable since Rust version 1.36.0">1.36.0</span> · <a class="src" href="../../src/alloc/rcs/rc.rs.html#1-4864">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>单线程的引用计数指针。“Rc”代表“Reference Counted”（引用计数）。</p>
+<p><a href="struct.Rc.html" title="struct alloc::rc::Rc"><code>Rc&lt;T&gt;</code></a> 类型提供对 <code>T</code> 类型值的共享所有权（多个指针共同拥有同一个值），
+这个值分配在堆（按需申请内存的区域）上。对 <a href="struct.Rc.html" title="struct alloc::rc::Rc"><code>Rc</code></a> 调用 <a href="../../core/clone/trait.Clone.html#tymethod.clone" title="method core::clone::Clone::clone"><code>clone</code></a> 会产生一个新的
+指针，它指向堆上的同一块已分配内存。当指向某块已分配内存的最后一个 <a href="struct.Rc.html" title="struct alloc::rc::Rc"><code>Rc</code></a> 指针
+被销毁时，存放在那块内存里的值（通常
+叫做“内部值”）也会被丢弃。</p>
+<p>在 Rust 中，共享引用默认不允许修改，<a href="struct.Rc.html" title="struct alloc::rc::Rc"><code>Rc</code></a>
+也不例外：一般来说，你无法获得指向
+<a href="struct.Rc.html" title="struct alloc::rc::Rc"><code>Rc</code></a> 里面某个东西的可变引用。如果你需要可变性（能修改内容），可以把一个 <a href="../../core/cell/struct.Cell.html" title="struct core::cell::Cell"><code>Cell</code></a>
+或 <a href="../../core/cell/struct.RefCell.html" title="struct core::cell::RefCell"><code>RefCell</code></a> 放进这个 <a href="struct.Rc.html" title="struct alloc::rc::Rc"><code>Rc</code></a> 里面；可以看看<a href="../../core/cell/index.html#introducing-mutability-inside-of-something-immutable" title="mod core::cell">这个例子，它在
+一个 <code>Rc</code> 里面实现了可变性</a>。</p>
+<p><a href="struct.Rc.html" title="struct alloc::rc::Rc"><code>Rc</code></a> 使用非原子的引用计数（计数的增减不是线程安全的）。这意味着开销非常
+低，但是 <a href="struct.Rc.html" title="struct alloc::rc::Rc"><code>Rc</code></a> 不能在线程之间传递，因此 <a href="struct.Rc.html" title="struct alloc::rc::Rc"><code>Rc</code></a>
+没有实现 <a href="../../core/marker/trait.Send.html" title="trait core::marker::Send"><code>Send</code></a>。所以，Rust 编译器
+会在<em>编译时</em>检查，确保你没有在线程之间传递 <a href="struct.Rc.html" title="struct alloc::rc::Rc"><code>Rc</code></a>，
+如果你需要多线程可用的原子引用计数，请使用
+<a href="../sync/struct.Arc.html" title="struct alloc::sync::Arc"><code>sync::Arc</code></a>。</p>
+<p><a href="struct.Rc.html#method.downgrade" title="associated function alloc::rc::Rc::downgrade"><code>downgrade</code></a> 方法可以用来创建一个不拥有所有权的
+<a href="struct.Weak.html" title="struct alloc::rc::Weak"><code>Weak</code></a> 指针。<a href="struct.Weak.html" title="struct alloc::rc::Weak"><code>Weak</code></a> 指针可以被<a href="struct.Weak.html#method.upgrade" title="method alloc::rc::Weak::upgrade"><code>upgrade</code></a>（升级）
+成一个 <a href="struct.Rc.html" title="struct alloc::rc::Rc"><code>Rc</code></a>，但如果那块已分配内存里存放的值已经被丢弃，这次调用会返回 <a href="../../core/option/enum.Option.html#variant.None" title="variant core::option::Option::None"><code>None</code></a>。
+换句话说，<code>Weak</code> 指针不会让那块内存里的值
+一直存活；不过，它们<em>确实</em>会让那块已分配的内存
+（也就是存放内部值的那块后备存储空间）一直存活。</p>
+<p>由 <a href="struct.Rc.html" title="struct alloc::rc::Rc"><code>Rc</code></a> 指针构成的环（循环引用）永远不会被释放。因此，
+人们用 <a href="struct.Weak.html" title="struct alloc::rc::Weak"><code>Weak</code></a> 来打破环。举个例子，一棵树可以用强
+<a href="struct.Rc.html" title="struct alloc::rc::Rc"><code>Rc</code></a> 指针从父节点指向子节点，同时用 <a href="struct.Weak.html" title="struct alloc::rc::Weak"><code>Weak</code></a> 指针从
+子节点指回它们的父节点。</p>
+<p><code>Rc&lt;T&gt;</code> 会自动解引用（自动转到它所指向的值）为 <code>T</code>（这是通过 <a href="../../core/ops/deref/trait.Deref.html" title="trait core::ops::deref::Deref"><code>Deref</code></a> trait 实现的），
+所以你可以在 <a href="struct.Rc.html" title="struct alloc::rc::Rc"><code>Rc&lt;T&gt;</code></a> 类型的值上调用 <code>T</code> 的方法。为了避免
+和 <code>T</code> 的方法重名，<a href="struct.Rc.html" title="struct alloc::rc::Rc"><code>Rc&lt;T&gt;</code></a> 自己的方法都是关联
+函数（通过类型名调用的函数），调用时要用<a href="https://doc.rust-lang.org/book/ch19-03-advanced-traits.html#fully-qualified-syntax-for-disambiguation-calling-methods-with-the-same-name">完全限定语法</a>：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::rc::Rc;
+
+<span class="kw">let </span>my_rc = Rc::new(());
+<span class="kw">let </span>my_weak = Rc::downgrade(<span class="kw-2">&amp;</span>my_rc);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::rc::Rc;%0A++++%0A++++let+my_rc+=+Rc::new(());%0A++++let+my_weak+=+Rc::downgrade(%26my_rc);%0A%7D&amp;edition=2024"></a></div>
+<p><code>Rc&lt;T&gt;</code> 对 <code>Clone</code> 这类 trait 的实现也可以用
+完全限定语法来调用。有些人更喜欢用完全限定语法，
+另一些人则更喜欢用方法调用的写法。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::rc::Rc;
+
+<span class="kw">let </span>rc = Rc::new(());
+<span class="comment">// Method-call syntax
+</span><span class="kw">let </span>rc2 = rc.clone();
+<span class="comment">// Fully qualified syntax
+</span><span class="kw">let </span>rc3 = Rc::clone(<span class="kw-2">&amp;</span>rc);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::rc::Rc;%0A++++%0A++++let+rc+=+Rc::new(());%0A++++//+Method-call+syntax%0A++++let+rc2+=+rc.clone();%0A++++//+Fully+qualified+syntax%0A++++let+rc3+=+Rc::clone(%26rc);%0A%7D&amp;edition=2024"></a></div>
+<p><a href="struct.Weak.html" title="struct alloc::rc::Weak"><code>Weak&lt;T&gt;</code></a> 不会自动解引用为 <code>T</code>，因为里面的值可能
+已经被丢弃了。</p>
+<h2 id="克隆引用"><a class="doc-anchor" href="#%E5%85%8B%E9%9A%86%E5%BC%95%E7%94%A8">§</a><a id="cloning-references"></a>克隆引用</h2>
+<p>要新建一个引用，让它和已有的引用计数指针指向同一块已分配内存，
+需要使用为 <a href="struct.Rc.html" title="struct alloc::rc::Rc"><code>Rc&lt;T&gt;</code></a> 和 <a href="struct.Weak.html" title="struct alloc::rc::Weak"><code>Weak&lt;T&gt;</code></a> 实现的 <code>Clone</code> trait。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::rc::Rc;
+
+<span class="kw">let </span>foo = Rc::new(<span class="macro">vec!</span>[<span class="number">1.0</span>, <span class="number">2.0</span>, <span class="number">3.0</span>]);
+<span class="comment">// The two syntaxes below are equivalent.
+</span><span class="kw">let </span>a = foo.clone();
+<span class="kw">let </span>b = Rc::clone(<span class="kw-2">&amp;</span>foo);
+<span class="comment">// a and b both point to the same memory location as foo.</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::rc::Rc;%0A++++%0A++++let+foo+=+Rc::new(vec!%5B1.0,+2.0,+3.0%5D);%0A++++//+The+two+syntaxes+below+are+equivalent.%0A++++let+a+=+foo.clone();%0A++++let+b+=+Rc::clone(%26foo);%0A%7D&amp;edition=2024"></a></div>
+<p><code>Rc::clone(&amp;from)</code> 这种写法是最地道的（最符合 Rust 习惯），因为它更明确地表达了
+代码的含义。在上面的例子中，这种写法让人更容易看出：
+这段代码是在创建一个新的引用，而不是把 foo 的整个内容复制一遍。</p>
+<h2 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="examples"></a>示例</h2>
+<p>设想这样一个场景：有一组 <code>Gadget</code>（小工具），它们都归某个 <code>Owner</code>（所有者）拥有。
+我们希望这些 <code>Gadget</code> 能指向它们的 <code>Owner</code>。用
+独占所有权是做不到的，因为同一个
+<code>Owner</code> 可能拥有不止一个小工具。<a href="struct.Rc.html" title="struct alloc::rc::Rc"><code>Rc</code></a> 让我们能在多个 <code>Gadget</code> 之间共享同一个 <code>Owner</code>，
+并且只要还有任何 <code>Gadget</code> 指向 <code>Owner</code>，它占用的内存就一直不会被释放。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::rc::Rc;
+
+<span class="kw">struct </span>Owner {
+    name: String,
+    <span class="comment">// ...other fields
+</span>}
+
+<span class="kw">struct </span>Gadget {
+    id: i32,
+    owner: Rc&lt;Owner&gt;,
+    <span class="comment">// ...other fields
+</span>}
+
+<span class="kw">fn </span>main() {
+    <span class="comment">// Create a reference-counted `Owner`.
+    </span><span class="kw">let </span>gadget_owner: Rc&lt;Owner&gt; = Rc::new(
+        Owner {
+            name: <span class="string">"Gadget Man"</span>.to_string(),
+        }
+    );
+
+    <span class="comment">// Create `Gadget`s belonging to `gadget_owner`. Cloning the `Rc&lt;Owner&gt;`
+    // gives us a new pointer to the same `Owner` allocation, incrementing
+    // the reference count in the process.
+    </span><span class="kw">let </span>gadget1 = Gadget {
+        id: <span class="number">1</span>,
+        owner: Rc::clone(<span class="kw-2">&amp;</span>gadget_owner),
+    };
+    <span class="kw">let </span>gadget2 = Gadget {
+        id: <span class="number">2</span>,
+        owner: Rc::clone(<span class="kw-2">&amp;</span>gadget_owner),
+    };
+
+    <span class="comment">// Dispose of our local variable `gadget_owner`.
+    </span>drop(gadget_owner);
+
+    <span class="comment">// Despite dropping `gadget_owner`, we're still able to print out the name
+    // of the `Owner` of the `Gadget`s. This is because we've only dropped a
+    // single `Rc&lt;Owner&gt;`, not the `Owner` it points to. As long as there are
+    // other `Rc&lt;Owner&gt;` pointing at the same `Owner` allocation, it will remain
+    // live. The field projection `gadget1.owner.name` works because
+    // `Rc&lt;Owner&gt;` automatically dereferences to `Owner`.
+    </span><span class="macro">println!</span>(<span class="string">"Gadget {} owned by {}"</span>, gadget1.id, gadget1.owner.name);
+    <span class="macro">println!</span>(<span class="string">"Gadget {} owned by {}"</span>, gadget2.id, gadget2.owner.name);
+
+    <span class="comment">// At the end of the function, `gadget1` and `gadget2` are destroyed, and
+    // with them the last counted references to our `Owner`. Gadget Man now
+    // gets destroyed as well.
+</span>}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23%5Ballow(unused_extern_crates)%5D%0Aextern+crate+r%23alloc;%0Ause+std::rc::Rc;%0A%0Astruct+Owner+%7B%0A++++name:+String,%0A++++//+...other+fields%0A%7D%0A%0Astruct+Gadget+%7B%0A++++id:+i32,%0A++++owner:+Rc%3COwner%3E,%0A++++//+...other+fields%0A%7D%0A%0Afn+main()+%7B%0A++++//+Create+a+reference-counted+%60Owner%60.%0A++++let+gadget_owner:+Rc%3COwner%3E+=+Rc::new(%0A++++++++Owner+%7B%0A++++++++++++name:+%22Gadget+Man%22.to_string(),%0A++++++++%7D%0A++++);%0A%0A++++//+Create+%60Gadget%60s+belonging+to+%60gadget_owner%60.+Cloning+the+%60Rc%3COwner%3E%60%0A++++//+gives+us+a+new+pointer+to+the+same+%60Owner%60+allocation,+incrementing%0A++++//+the+reference+count+in+the+process.%0A++++let+gadget1+=+Gadget+%7B%0A++++++++id:+1,%0A++++++++owner:+Rc::clone(%26gadget_owner),%0A++++%7D;%0A++++let+gadget2+=+Gadget+%7B%0A++++++++id:+2,%0A++++++++owner:+Rc::clone(%26gadget_owner),%0A++++%7D;%0A%0A++++//+Dispose+of+our+local+variable+%60gadget_owner%60.%0A++++drop(gadget_owner);%0A%0A++++//+Despite+dropping+%60gadget_owner%60,+we're+still+able+to+print+out+the+name%0A++++//+of+the+%60Owner%60+of+the+%60Gadget%60s.+This+is+because+we've+only+dropped+a%0A++++//+single+%60Rc%3COwner%3E%60,+not+the+%60Owner%60+it+points+to.+As+long+as+there+are%0A++++//+other+%60Rc%3COwner%3E%60+pointing+at+the+same+%60Owner%60+allocation,+it+will+remain%0A++++//+live.+The+field+projection+%60gadget1.owner.name%60+works+because%0A++++//+%60Rc%3COwner%3E%60+automatically+dereferences+to+%60Owner%60.%0A++++println!(%22Gadget+%7B%7D+owned+by+%7B%7D%22,+gadget1.id,+gadget1.owner.name);%0A++++println!(%22Gadget+%7B%7D+owned+by+%7B%7D%22,+gadget2.id,+gadget2.owner.name);%0A%0A++++//+At+the+end+of+the+function,+%60gadget1%60+and+%60gadget2%60+are+destroyed,+and%0A++++//+with+them+the+last+counted+references+to+our+%60Owner%60.+Gadget+Man+now%0A++++//+gets+destroyed+as+well.%0A%7D&amp;edition=2024"></a></div>
+<p>如果我们的需求变了，还需要能从
+<code>Owner</code> 走到 <code>Gadget</code>，就会出问题。用 <a href="struct.Rc.html" title="struct alloc::rc::Rc"><code>Rc</code></a> 指针从 <code>Owner</code>
+指向 <code>Gadget</code>，就形成了循环引用（指针绕成一圈，互相指向）。这意味着它们的
+引用计数永远到不了 0，分配出来的那块内存也就永远不会被销毁：
+这就是内存泄漏（该归还的内存一直没归还）。为了绕开这个问题，我们可以用 <a href="struct.Weak.html" title="struct alloc::rc::Weak"><code>Weak</code></a>
+指针。</p>
+<p>实际上，Rust 本身就让这种循环很难在一开始
+就被造出来。要想让两个值互相指向，它们当中必须有一个
+是可以修改的。这很难做到，因为 <a href="struct.Rc.html" title="struct alloc::rc::Rc"><code>Rc</code></a> 要保证
+内存安全，所以只会交出指向它所包裹的值的共享引用（只读、可以同时有多个的引用），
+而这种引用不允许直接修改。我们需要把值里面
+想修改的那部分包在 <a href="../../core/cell/struct.RefCell.html" title="struct core::cell::RefCell"><code>RefCell</code></a> 里，它提供了<em>内部
+可变性</em>：也就是一种通过共享引用来修改数据的方法。
+<a href="../../core/cell/struct.RefCell.html" title="struct core::cell::RefCell"><code>RefCell</code></a> 会在程序运行时强制执行 Rust 的借用规则（使用引用时必须遵守的安全规定）。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::rc::Rc;
+<span class="kw">use </span>std::rc::Weak;
+<span class="kw">use </span>std::cell::RefCell;
+
+<span class="kw">struct </span>Owner {
+    name: String,
+    gadgets: RefCell&lt;Vec&lt;Weak&lt;Gadget&gt;&gt;&gt;,
+    <span class="comment">// ...other fields
+</span>}
+
+<span class="kw">struct </span>Gadget {
+    id: i32,
+    owner: Rc&lt;Owner&gt;,
+    <span class="comment">// ...other fields
+</span>}
+
+<span class="kw">fn </span>main() {
+    <span class="comment">// Create a reference-counted `Owner`. Note that we've put the `Owner`'s
+    // vector of `Gadget`s inside a `RefCell` so that we can mutate it through
+    // a shared reference.
+    </span><span class="kw">let </span>gadget_owner: Rc&lt;Owner&gt; = Rc::new(
+        Owner {
+            name: <span class="string">"Gadget Man"</span>.to_string(),
+            gadgets: RefCell::new(<span class="macro">vec!</span>[]),
+        }
+    );
+
+    <span class="comment">// Create `Gadget`s belonging to `gadget_owner`, as before.
+    </span><span class="kw">let </span>gadget1 = Rc::new(
+        Gadget {
+            id: <span class="number">1</span>,
+            owner: Rc::clone(<span class="kw-2">&amp;</span>gadget_owner),
+        }
+    );
+    <span class="kw">let </span>gadget2 = Rc::new(
+        Gadget {
+            id: <span class="number">2</span>,
+            owner: Rc::clone(<span class="kw-2">&amp;</span>gadget_owner),
+        }
+    );
+
+    <span class="comment">// Add the `Gadget`s to their `Owner`.
+    </span>{
+        <span class="kw">let </span><span class="kw-2">mut </span>gadgets = gadget_owner.gadgets.borrow_mut();
+        gadgets.push(Rc::downgrade(<span class="kw-2">&amp;</span>gadget1));
+        gadgets.push(Rc::downgrade(<span class="kw-2">&amp;</span>gadget2));
+
+        <span class="comment">// `RefCell` dynamic borrow ends here.
+    </span>}
+
+    <span class="comment">// Iterate over our `Gadget`s, printing their details out.
+    </span><span class="kw">for </span>gadget_weak <span class="kw">in </span>gadget_owner.gadgets.borrow().iter() {
+
+        <span class="comment">// `gadget_weak` is a `Weak&lt;Gadget&gt;`. Since `Weak` pointers can't
+        // guarantee the allocation still exists, we need to call
+        // `upgrade`, which returns an `Option&lt;Rc&lt;Gadget&gt;&gt;`.
+        //
+        // In this case we know the allocation still exists, so we simply
+        // `unwrap` the `Option`. In a more complicated program, you might
+        // need graceful error handling for a `None` result.
+
+        </span><span class="kw">let </span>gadget = gadget_weak.upgrade().unwrap();
+        <span class="macro">println!</span>(<span class="string">"Gadget {} owned by {}"</span>, gadget.id, gadget.owner.name);
+    }
+
+    <span class="comment">// At the end of the function, `gadget_owner`, `gadget1`, and `gadget2`
+    // are destroyed. There are now no strong (`Rc`) pointers to the
+    // gadgets, so they are destroyed. This zeroes the reference count on
+    // Gadget Man, so he gets destroyed as well.
+</span>}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23%5Ballow(unused_extern_crates)%5D%0Aextern+crate+r%23alloc;%0Ause+std::rc::Rc;%0Ause+std::rc::Weak;%0Ause+std::cell::RefCell;%0A%0Astruct+Owner+%7B%0A++++name:+String,%0A++++gadgets:+RefCell%3CVec%3CWeak%3CGadget%3E%3E%3E,%0A++++//+...other+fields%0A%7D%0A%0Astruct+Gadget+%7B%0A++++id:+i32,%0A++++owner:+Rc%3COwner%3E,%0A++++//+...other+fields%0A%7D%0A%0Afn+main()+%7B%0A++++//+Create+a+reference-counted+%60Owner%60.+Note+that+we've+put+the+%60Owner%60's%0A++++//+vector+of+%60Gadget%60s+inside+a+%60RefCell%60+so+that+we+can+mutate+it+through%0A++++//+a+shared+reference.%0A++++let+gadget_owner:+Rc%3COwner%3E+=+Rc::new(%0A++++++++Owner+%7B%0A++++++++++++name:+%22Gadget+Man%22.to_string(),%0A++++++++++++gadgets:+RefCell::new(vec!%5B%5D),%0A++++++++%7D%0A++++);%0A%0A++++//+Create+%60Gadget%60s+belonging+to+%60gadget_owner%60,+as+before.%0A++++let+gadget1+=+Rc::new(%0A++++++++Gadget+%7B%0A++++++++++++id:+1,%0A++++++++++++owner:+Rc::clone(%26gadget_owner),%0A++++++++%7D%0A++++);%0A++++let+gadget2+=+Rc::new(%0A++++++++Gadget+%7B%0A++++++++++++id:+2,%0A++++++++++++owner:+Rc::clone(%26gadget_owner),%0A++++++++%7D%0A++++);%0A%0A++++//+Add+the+%60Gadget%60s+to+their+%60Owner%60.%0A++++%7B%0A++++++++let+mut+gadgets+=+gadget_owner.gadgets.borrow_mut();%0A++++++++gadgets.push(Rc::downgrade(%26gadget1));%0A++++++++gadgets.push(Rc::downgrade(%26gadget2));%0A%0A++++++++//+%60RefCell%60+dynamic+borrow+ends+here.%0A++++%7D%0A%0A++++//+Iterate+over+our+%60Gadget%60s,+printing+their+details+out.%0A++++for+gadget_weak+in+gadget_owner.gadgets.borrow().iter()+%7B%0A%0A++++++++//+%60gadget_weak%60+is+a+%60Weak%3CGadget%3E%60.+Since+%60Weak%60+pointers+can't%0A++++++++//+guarantee+the+allocation+still+exists,+we+need+to+call%0A++++++++//+%60upgrade%60,+which+returns+an+%60Option%3CRc%3CGadget%3E%3E%60.%0A++++++++//%0A++++++++//+In+this+case+we+know+the+allocation+still+exists,+so+we+simply%0A++++++++//+%60unwrap%60+the+%60Option%60.+In+a+more+complicated+program,+you+might%0A++++++++//+need+graceful+error+handling+for+a+%60None%60+result.%0A%0A++++++++let+gadget+=+gadget_weak.upgrade().unwrap();%0A++++++++println!(%22Gadget+%7B%7D+owned+by+%7B%7D%22,+gadget.id,+gadget.owner.name);%0A++++%7D%0A%0A++++//+At+the+end+of+the+function,+%60gadget_owner%60,+%60gadget1%60,+and+%60gadget2%60%0A++++//+are+destroyed.+There+are+now+no+strong+(%60Rc%60)+pointers+to+the%0A++++//+gadgets,+so+they+are+destroyed.+This+zeroes+the+reference+count+on%0A++++//+Gadget+Man,+so+he+gets+destroyed+as+well.%0A%7D&amp;edition=2024"></a></div></div></details><h2 id="structs" class="section-header">Structs<a href="#structs" class="anchor">§</a></h2><dl class="item-table"><dt><a class="struct" href="struct.Rc.html" title="struct alloc::rc::Rc">Rc</a></dt><dd>一种单线程的引用计数（记录有多少个指针指向同一个值）指针。“Rc”是“Reference Counted”（引用计数）的缩写。</dd><dt><a class="struct" href="struct.Weak.html" title="struct alloc::rc::Weak">Weak</a></dt><dd><code>Weak</code> 是 <a href="struct.Rc.html" title="struct alloc::rc::Rc"><code>Rc</code></a> 的一个版本，它持有的是一个不拥有数据的引用，指向
+被管理的那块分配的内存。</dd><dt><a class="struct" href="struct.UniqueRc.html" title="struct alloc::rc::UniqueRc">Unique<wbr>Rc</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>一个被独自拥有的 <a href="struct.Rc.html" title="struct alloc::rc::Rc"><code>Rc</code></a>。</dd></dl></section></div></main></body></html>

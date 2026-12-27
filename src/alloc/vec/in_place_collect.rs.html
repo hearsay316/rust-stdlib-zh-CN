@@ -1,0 +1,435 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `alloc\src\vec\in_place_collect.rs`."><title>in_place_collect.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="alloc" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../../static.files/storage-41dd4d93.js"></script><script defer src="../../../static.files/src-script-813739b1.js"></script><script defer src="../../../src-files.js"></script><script defer src="../../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../static.files/favicon-044be391.svg"></head><body class="rustdoc src"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">alloc\vec/</div>in_place_collect.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-3"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="doccomment">//! 针对 `Vec` 的“原地迭代并收集”特化（specialization，针对特定类型专门写的实现）
+<a href=#2 id=2 data-nosnippet>2</a>//!
+<a href=#3 id=3 data-nosnippet>3</a>//! 注意：这里讲的是 Vec 的内部细节。下面有一些小节解释的是实现
+<a href=#4 id=4 data-nosnippet>4</a>//! 细节，最好对照这个模块的源代码一起读。
+<a href=#5 id=5 data-nosnippet>5</a>//!
+<a href=#6 id=6 data-nosnippet>6</a>//! 这个模块里的特化适用于如下形式的迭代器：
+<a href=#7 id=7 data-nosnippet>7</a>//! `source.adapter().adapter().adapter().collect::&lt;Vec&lt;U&gt;&gt;()`，
+<a href=#8 id=8 data-nosnippet>8</a>//! 其中 `source` 是一个拥有数据的迭代器，它来自 [`Vec&lt;T&gt;`]、[`Box&lt;[T]&gt;`][box]（先转换成 `Vec`）
+<a href=#9 id=9 data-nosnippet>9</a>//! 或 [`BinaryHeap&lt;T&gt;`]；这些适配器（adapter，套在迭代器外面、改变它行为的工具）保证每一步都消耗足够多的元素，腾出空间
+<a href=#10 id=10 data-nosnippet>10</a>//! 来存放结果（这一点由 [`InPlaceIterable`] 表示），并且能穿过它们一路访问到 `source`
+<a href=#11 id=11 data-nosnippet>11</a>//! （通过 [`SourceIter`]），从而也能访问到底层分配的那块内存。
+<a href=#12 id=12 data-nosnippet>12</a>//! 最后，还要考虑对齐要求（数据在内存里的起始位置必须是某个数的倍数）和大小方面的限制；目前这是靠
+<a href=#13 id=13 data-nosnippet>13</a>//! const eval（编译期求值，在编译时就算出结果）来保证的，而不是在特化的 [`SpecFromIter`] 实现里用 trait（规定类型需要提供哪些能力的约定）约束来保证。
+<a href=#14 id=14 data-nosnippet>14</a>//!
+<a href=#15 id=15 data-nosnippet>15</a>//! [`BinaryHeap&lt;T&gt;`]: crate::collections::BinaryHeap
+<a href=#16 id=16 data-nosnippet>16</a>//! [box]: crate::boxed::Box
+<a href=#17 id=17 data-nosnippet>17</a>//!
+<a href=#18 id=18 data-nosnippet>18</a>//! 由此，还有一些别的集合（用来装多个值的数据结构）也能从中受益，它们在内部使用了 `collect::&lt;Vec&lt;_&gt;&gt;()`，
+<a href=#19 id=19 data-nosnippet>19</a>//! 具体是在它们的 `FromIterator` 实现里。
+<a href=#20 id=20 data-nosnippet>20</a>//!
+<a href=#21 id=21 data-nosnippet>21</a>//! 要访问底层的源迭代器，还得再经过一层间接的转手，也就是通过一个私有的
+<a href=#22 id=22 data-nosnippet>22</a>//! trait [`AsVecIntoIter`]，目的是隐藏一个实现细节：别的集合在内部可能会用
+<a href=#23 id=23 data-nosnippet>23</a>//! `vec::IntoIter`。
+<a href=#24 id=24 data-nosnippet>24</a>//!
+<a href=#25 id=25 data-nosnippet>25</a>//! 原地迭代依赖于好几个 unsafe（不安全）trait 之间的相互配合，还依赖于
+<a href=#26 id=26 data-nosnippet>26</a>//! 迭代器流水线（pipeline，数据依次经过的一连串处理步骤）中多个部分的实现细节，而且常常要把
+<a href=#27 id=27 data-nosnippet>27</a>//! 多个结构体放在一起整体推理。这是因为迭代器是各个部分相互配合着执行的，
+<a href=#28 id=28 data-nosnippet>28</a>//! 而不是由一个中央的求值器/访问者结构体来执行所有的迭代器部件。
+<a href=#29 id=29 data-nosnippet>29</a>//!
+<a href=#30 id=30 data-nosnippet>30</a>//! # &lt;a id="reading-from-and-writing-to-the-same-allocation"&gt;&lt;/a&gt;在同一块已分配的内存上读写
+<a href=#31 id=31 data-nosnippet>31</a>//!
+<a href=#32 id=32 data-nosnippet>32</a>//! 原地收集天生就意味着，迭代器的读取一方和写入一方
+<a href=#33 id=33 data-nosnippet>33</a>//! 用的是同一块已分配的内存。由于 `try_fold()`（[`SpecInPlaceCollect`] 里用到了它）在整个迭代期间都持有迭代器的一个引用，
+<a href=#34 id=34 data-nosnippet>34</a>//! 这就意味着，我们不能把下面这两步交错进行：
+<a href=#35 id=35 data-nosnippet>35</a>//! 读出一个值，以及取得一个用来写入的引用。所以，读取一方和写入一方都必须
+<a href=#36 id=36 data-nosnippet>36</a>//! 使用裸指针（raw pointer，不受安全检查约束的指针）。
+<a href=#37 id=37 data-nosnippet>37</a>//!
+<a href=#38 id=38 data-nosnippet>38</a>//! “写入永远不会覆盖还没读到的元素”这一点，是由 [`InPlaceIterable`] 的各项要求保证的。
+<a href=#39 id=39 data-nosnippet>39</a>//!
+<a href=#40 id=40 data-nosnippet>40</a>//! # &lt;a id="layout-constraints"&gt;&lt;/a&gt;布局约束
+<a href=#41 id=41 data-nosnippet>41</a>//!
+<a href=#42 id=42 data-nosnippet>42</a>//! 在不同的类型之间复用一块已分配的内存时，我们必须遵守 [`Allocator`] 的约定，
+<a href=#43 id=43 data-nosnippet>43</a>//! 也就是说，输入和输出的布局（Layout，数据在内存里的大小和排列方式）必须“对得上”。
+<a href=#44 id=44 data-nosnippet>44</a>//!
+<a href=#45 id=45 data-nosnippet>45</a>//! 让事情更复杂的是，`InPlaceIterable` 还支持把元素拆成更小的，或者合并成
+<a href=#46 id=46 data-nosnippet>46</a>//! 更大的，以便能够把数组拆散或合并。
+<a href=#47 id=47 data-nosnippet>47</a>//!
+<a href=#48 id=48 data-nosnippet>48</a>//! 归根结底，迭代器的每一步都必须在源数据里释放出足够多的*字节*，来腾出空间
+<a href=#49 id=49 data-nosnippet>49</a>//! 存放下一个要输出的元素。
+<a href=#50 id=50 data-nosnippet>50</a>//! 如果 `T` 和 `U` 大小相同，就不需要做任何修正。
+<a href=#51 id=51 data-nosnippet>51</a>//! 如果 `T` 的大小是 `U` 的整数倍，我们可以相应地把容量乘上一个数来补足。
+<a href=#52 id=52 data-nosnippet>52</a>//! 否则，以字节计算的输入容量（也就是布局）可能没法用输出的
+<a href=#53 id=53 data-nosnippet>53</a>//! `Vec&lt;U&gt;` 来表示。在这种情况下，会用 `alloc.shrink()` 来更新这块内存的布局。
+<a href=#54 id=54 data-nosnippet>54</a>//!
+<a href=#55 id=55 data-nosnippet>55</a>//! `T` 的对齐要求必须不小于 `U` 的对齐要求。由于对齐要求总是 2 的幂，
+<a href=#56 id=56 data-nosnippet>56</a>//! 所以 _更大_ 就意味着 _是它的整数倍_。
+<a href=#57 id=57 data-nosnippet>57</a>//!
+<a href=#58 id=58 data-nosnippet>58</a>//! 当前的具体条件请看 `in_place_collectible()`。
+<a href=#59 id=59 data-nosnippet>59</a>//!
+<a href=#60 id=60 data-nosnippet>60</a>//! 此外，这个特化对 ZST（零大小类型，也就是不占任何字节的类型）来说没有意义：没有什么重新分配内存的操作需要
+<a href=#61 id=61 data-nosnippet>61</a>//! 避免，而且它还会让指针运算变得更麻烦。
+<a href=#62 id=62 data-nosnippet>62</a>//!
+<a href=#63 id=63 data-nosnippet>63</a>//! [`Allocator`]: core::alloc::Allocator
+<a href=#64 id=64 data-nosnippet>64</a>//!
+<a href=#65 id=65 data-nosnippet>65</a>//! # &lt;a id="drop--and-panic-safety"&gt;&lt;/a&gt;丢弃（Drop）安全和 panic 安全
+<a href=#66 id=66 data-nosnippet>66</a>//!
+<a href=#67 id=67 data-nosnippet>67</a>//! 迭代过程可能发生 panic（程序报错并中止正常的执行流程），这就需要丢弃（drop，销毁并清理）已经写入的那部分，同时也要丢弃
+<a href=#68 id=68 data-nosnippet>68</a>//! 源数据里剩下的部分。迭代还可能留下一些没被消耗的源元素，这些元素也必须被丢弃。
+<a href=#69 id=69 data-nosnippet>69</a>//! 而所有这些丢弃操作本身又可能发生 panic，碰到这种情况，只能让这块内存泄漏掉，或者让程序中止，以免
+<a href=#70 id=70 data-nosnippet>70</a>//! 发生重复丢弃（double-drop，同一个值被清理两次）。
+<a href=#71 id=71 data-nosnippet>71</a>//!
+<a href=#72 id=72 data-nosnippet>72</a>//! 对于目标端（sink）的元素（`U`），这件事由 [`InPlaceDrop`] 守卫来处理；
+<a href=#73 id=73 data-nosnippet>73</a>//! 对于源数据里剩下的元素（`T`），则由 [`vec::IntoIter::forget_allocation_drop_remaining()`] 来处理。
+<a href=#74 id=74 data-nosnippet>74</a>//!
+<a href=#75 id=75 data-nosnippet>75</a>//! 如果丢弃任何一个剩下的源元素（`T`）时发生了 panic，那么 [`InPlaceDstDataSrcBufDrop`] 会负责丢弃
+<a href=#76 id=76 data-nosnippet>76</a>//! 已经收集好的目标端元素（`U`），并释放那块内存。
+<a href=#77 id=77 data-nosnippet>77</a>//!
+<a href=#78 id=78 data-nosnippet>78</a>//! [`vec::IntoIter::forget_allocation_drop_remaining()`]: super::IntoIter::forget_allocation_drop_remaining()
+<a href=#79 id=79 data-nosnippet>79</a>//!
+<a href=#80 id=80 data-nosnippet>80</a>//! # &lt;a id="o1-collect"&gt;&lt;/a&gt;O(1) 收集
+<a href=#81 id=81 data-nosnippet>81</a>//!
+<a href=#82 id=82 data-nosnippet>82</a>//! 主迭代本身还会得到进一步的特化，条件是迭代器实现了
+<a href=#83 id=83 data-nosnippet>83</a>//! [`TrustedRandomAccessNoCoerce`]，这样优化器（编译器里负责让代码跑得更快的部分）就能看出这是一个计数循环，而且只带有单个
+<a href=#84 id=84 data-nosnippet>84</a>//! [induction variable]（归纳变量）。这能把某些迭代器变成空操作（noop，什么都不用做），也就是把它们从 O(n) 降低到
+<a href=#85 id=85 data-nosnippet>85</a>//! O(1)。这项优化不太稳定，并不总能奏效，见 [#79308]
+<a href=#86 id=86 data-nosnippet>86</a>//!
+<a href=#87 id=87 data-nosnippet>87</a>//! [#79308]: https://github.com/rust-lang/rust/issues/79308
+<a href=#88 id=88 data-nosnippet>88</a>//! [induction variable]: https://en.wikipedia.org/wiki/Induction_variable
+<a href=#89 id=89 data-nosnippet>89</a>//!
+<a href=#90 id=90 data-nosnippet>90</a>//! 由于通过这个 trait 进行的无检查访问（unchecked，跳过安全检查）不会推进 `IntoIter` 的读指针，
+<a href=#91 id=91 data-nosnippet>91</a>//! 这会和上面讲的“丢弃尾部”的要求发生不健全（unsound，可能破坏内存安全规则）的相互作用。
+<a href=#92 id=92 data-nosnippet>92</a>//! 不过，由于 `IntoIter` 通常的 `Drop` 实现也会有同样的问题，
+<a href=#93 id=93 data-nosnippet>93</a>//! 所以只有当元素没有析构函数时，实现 `TrustedRandomAccessNoCoerce` 才是正确的。
+<a href=#94 id=94 data-nosnippet>94</a>//! 因此，这个隐含的要求也让这个特化可以安全地用于
+<a href=#95 id=95 data-nosnippet>95</a>//! 原地收集。
+<a href=#96 id=96 data-nosnippet>96</a>//! 注意，这里说的安全性问题，关系到 `impl Drop for IntoIter` 写得对不对，
+<a href=#97 id=97 data-nosnippet>97</a>//! 而不是关系到 `InPlaceIterable` 所给出的保证。
+<a href=#98 id=98 data-nosnippet>98</a>//!
+<a href=#99 id=99 data-nosnippet>99</a>//! # &lt;a id="adapter-implementations"&gt;&lt;/a&gt;适配器的实现
+<a href=#100 id=100 data-nosnippet>100</a>//!
+<a href=#101 id=101 data-nosnippet>101</a>//! 适配器必须满足的不变量（正常情况下始终要成立的规则）在 [`SourceIter`] 和 [`InPlaceIterable`] 里有文档说明，
+<a href=#102 id=102 data-nosnippet>102</a>//! 但要把它们弄对可能相当微妙，原因有好几个，而且其中有些并不是局部的原因（出在别处的代码上）。
+<a href=#103 id=103 data-nosnippet>103</a>//! 举例来说，为 [`Peekable`] 实现 `InPlaceIterable` 本来是行得通的，
+<a href=#104 id=104 data-nosnippet>104</a>//! 只不过它是有状态的，而且可以克隆；`IntoIter` 的克隆实现会缩短底层的那块已分配内存，
+<a href=#105 id=105 data-nosnippet>105</a>//! 这意味着，如果先窥探（peek）过这个迭代器，然后又克隆了它，可用的空间就
+<a href=#106 id=106 data-nosnippet>106</a>//! 不够了，这样就破坏了一条不变量（[#85322]）。
+<a href=#107 id=107 data-nosnippet>107</a>//!
+<a href=#108 id=108 data-nosnippet>108</a>//! [#85322]: https://github.com/rust-lang/rust/issues/85322
+<a href=#109 id=109 data-nosnippet>109</a>//! [`Peekable`]: core::iter::Peekable
+<a href=#110 id=110 data-nosnippet>110</a>//!
+<a href=#111 id=111 data-nosnippet>111</a>//!
+<a href=#112 id=112 data-nosnippet>112</a>//! # &lt;a id="examples"&gt;&lt;/a&gt;示例
+<a href=#113 id=113 data-nosnippet>113</a>//!
+<a href=#114 id=114 data-nosnippet>114</a>//! 下面是一些会被这个特化优化的情况，更多例子可以在 `Vec` 的
+<a href=#115 id=115 data-nosnippet>115</a>//! 基准测试（benchmark，用来测量速度的测试）里找到：
+<a href=#116 id=116 data-nosnippet>116</a>//!
+<a href=#117 id=117 data-nosnippet>117</a>//! ```rust
+<a href=#118 id=118 data-nosnippet>118</a>//! # #[allow(dead_code)]
+<a href=#119 id=119 data-nosnippet>119</a>//! /// Converts a usize vec into an isize one.
+<a href=#120 id=120 data-nosnippet>120</a>//! pub fn cast(vec: Vec&lt;usize&gt;) -&gt; Vec&lt;isize&gt; {
+<a href=#121 id=121 data-nosnippet>121</a>//!   // Does not allocate, free or panic. On optlevel&gt;=2 it does not loop.
+<a href=#122 id=122 data-nosnippet>122</a>//!   // Of course this particular case could and should be written with `into_raw_parts` and
+<a href=#123 id=123 data-nosnippet>123</a>//!   // `from_raw_parts` instead.
+<a href=#124 id=124 data-nosnippet>124</a>//!   vec.into_iter().map(|u| u as isize).collect()
+<a href=#125 id=125 data-nosnippet>125</a>//! }
+<a href=#126 id=126 data-nosnippet>126</a>//! ```
+<a href=#127 id=127 data-nosnippet>127</a>//!
+<a href=#128 id=128 data-nosnippet>128</a>//! ```rust
+<a href=#129 id=129 data-nosnippet>129</a>//! # #[allow(dead_code)]
+<a href=#130 id=130 data-nosnippet>130</a>//! /// Drops remaining items in `src` and if the layouts of `T` and `U` match it
+<a href=#131 id=131 data-nosnippet>131</a>//! /// returns an empty Vec backed by the original allocation. Otherwise it returns a new
+<a href=#132 id=132 data-nosnippet>132</a>//! /// empty vec.
+<a href=#133 id=133 data-nosnippet>133</a>//! pub fn recycle_allocation&lt;T, U&gt;(src: Vec&lt;T&gt;) -&gt; Vec&lt;U&gt; {
+<a href=#134 id=134 data-nosnippet>134</a>//!   src.into_iter().filter_map(|_| None).collect()
+<a href=#135 id=135 data-nosnippet>135</a>//! }
+<a href=#136 id=136 data-nosnippet>136</a>//! ```
+<a href=#137 id=137 data-nosnippet>137</a>//!
+<a href=#138 id=138 data-nosnippet>138</a>//! ```rust
+<a href=#139 id=139 data-nosnippet>139</a>//! let vec = vec![13usize; 1024];
+<a href=#140 id=140 data-nosnippet>140</a>//! let _ = vec.into_iter()
+<a href=#141 id=141 data-nosnippet>141</a>//!   .enumerate()
+<a href=#142 id=142 data-nosnippet>142</a>//!   .filter_map(|(idx, val)| if idx % 2 == 0 { Some(val+idx) } else {None})
+<a href=#143 id=143 data-nosnippet>143</a>//!   .collect::&lt;Vec&lt;_&gt;&gt;();
+<a href=#144 id=144 data-nosnippet>144</a>//!
+<a href=#145 id=145 data-nosnippet>145</a>//! // is equivalent to the following, but doesn't require bounds checks
+<a href=#146 id=146 data-nosnippet>146</a>//!
+<a href=#147 id=147 data-nosnippet>147</a>//! let mut vec = vec![13usize; 1024];
+<a href=#148 id=148 data-nosnippet>148</a>//! let mut write_idx = 0;
+<a href=#149 id=149 data-nosnippet>149</a>//! for idx in 0..vec.len() {
+<a href=#150 id=150 data-nosnippet>150</a>//!    if idx % 2 == 0 {
+<a href=#151 id=151 data-nosnippet>151</a>//!       vec[write_idx] = vec[idx] + idx;
+<a href=#152 id=152 data-nosnippet>152</a>//!       write_idx += 1;
+<a href=#153 id=153 data-nosnippet>153</a>//!    }
+<a href=#154 id=154 data-nosnippet>154</a>//! }
+<a href=#155 id=155 data-nosnippet>155</a>//! vec.truncate(write_idx);
+<a href=#156 id=156 data-nosnippet>156</a>//! ```
+<a href=#157 id=157 data-nosnippet>157</a>
+<a href=#158 id=158 data-nosnippet>158</a></span><span class="kw">use </span>core::alloc::{Allocator, Layout};
+<a href=#159 id=159 data-nosnippet>159</a><span class="kw">use </span>core::iter::{InPlaceIterable, SourceIter, TrustedRandomAccessNoCoerce};
+<a href=#160 id=160 data-nosnippet>160</a><span class="kw">use </span>core::marker::PhantomData;
+<a href=#161 id=161 data-nosnippet>161</a><span class="kw">use </span>core::mem::{<span class="self">self</span>, ManuallyDrop, SizedTypeProperties};
+<a href=#162 id=162 data-nosnippet>162</a><span class="kw">use </span>core::num::NonZero;
+<a href=#163 id=163 data-nosnippet>163</a><span class="kw">use </span>core::ptr;
+<a href=#164 id=164 data-nosnippet>164</a>
+<a href=#165 id=165 data-nosnippet>165</a><span class="kw">use super</span>::{InPlaceDrop, InPlaceDstDataSrcBufDrop, SpecFromIter, SpecFromIterNested, Vec};
+<a href=#166 id=166 data-nosnippet>166</a><span class="kw">use </span><span class="kw">crate</span>::alloc::{Global, handle_alloc_error};
+<a href=#167 id=167 data-nosnippet>167</a>
+<a href=#168 id=168 data-nosnippet>168</a><span class="kw">const fn </span>in_place_collectible&lt;DEST, SRC&gt;(
+<a href=#169 id=169 data-nosnippet>169</a>    step_merge: <span class="prelude-ty">Option</span>&lt;NonZero&lt;usize&gt;&gt;,
+<a href=#170 id=170 data-nosnippet>170</a>    step_expand: <span class="prelude-ty">Option</span>&lt;NonZero&lt;usize&gt;&gt;,
+<a href=#171 id=171 data-nosnippet>171</a>) -&gt; bool {
+<a href=#172 id=172 data-nosnippet>172</a>    <span class="comment">// Require matching alignments because an alignment-changing realloc is inefficient on many
+<a href=#173 id=173 data-nosnippet>173</a>    // system allocators and better implementations would require the unstable Allocator trait.
+<a href=#174 id=174 data-nosnippet>174</a>    </span><span class="kw">if const </span>{ SRC::IS_ZST || DEST::IS_ZST || align_of::&lt;SRC&gt;() != align_of::&lt;DEST&gt;() } {
+<a href=#175 id=175 data-nosnippet>175</a>        <span class="kw">return </span><span class="bool-val">false</span>;
+<a href=#176 id=176 data-nosnippet>176</a>    }
+<a href=#177 id=177 data-nosnippet>177</a>
+<a href=#178 id=178 data-nosnippet>178</a>    <span class="kw">match </span>(step_merge, step_expand) {
+<a href=#179 id=179 data-nosnippet>179</a>        (<span class="prelude-val">Some</span>(step_merge), <span class="prelude-val">Some</span>(step_expand)) =&gt; {
+<a href=#180 id=180 data-nosnippet>180</a>            <span class="comment">// At least N merged source items -&gt; at most M expanded destination items
+<a href=#181 id=181 data-nosnippet>181</a>            // e.g.
+<a href=#182 id=182 data-nosnippet>182</a>            // - 1 x [u8; 4] -&gt; 4x u8, via flatten
+<a href=#183 id=183 data-nosnippet>183</a>            // - 4 x u8 -&gt; 1x [u8; 4], via array_chunks
+<a href=#184 id=184 data-nosnippet>184</a>            </span>size_of::&lt;SRC&gt;() * step_merge.get() &gt;= size_of::&lt;DEST&gt;() * step_expand.get()
+<a href=#185 id=185 data-nosnippet>185</a>        }
+<a href=#186 id=186 data-nosnippet>186</a>        <span class="comment">// Fall back to other from_iter impls if an overflow occurred in the step merge/expansion
+<a href=#187 id=187 data-nosnippet>187</a>        // tracking.
+<a href=#188 id=188 data-nosnippet>188</a>        </span><span class="kw">_ </span>=&gt; <span class="bool-val">false</span>,
+<a href=#189 id=189 data-nosnippet>189</a>    }
+<a href=#190 id=190 data-nosnippet>190</a>}
+<a href=#191 id=191 data-nosnippet>191</a>
+<a href=#192 id=192 data-nosnippet>192</a><span class="kw">const fn </span>needs_realloc&lt;SRC, DEST&gt;(src_cap: usize, dst_cap: usize) -&gt; bool {
+<a href=#193 id=193 data-nosnippet>193</a>    <span class="kw">if const </span>{ align_of::&lt;SRC&gt;() != align_of::&lt;DEST&gt;() } {
+<a href=#194 id=194 data-nosnippet>194</a>        <span class="comment">// FIXME(const-hack): use unreachable! once that works in const
+<a href=#195 id=195 data-nosnippet>195</a>        </span><span class="macro">panic!</span>(<span class="string">"in_place_collectible() prevents this"</span>);
+<a href=#196 id=196 data-nosnippet>196</a>    }
+<a href=#197 id=197 data-nosnippet>197</a>
+<a href=#198 id=198 data-nosnippet>198</a>    <span class="comment">// If src type size is an integer multiple of the destination type size then
+<a href=#199 id=199 data-nosnippet>199</a>    // the caller will have calculated a `dst_cap` that is an integer multiple of
+<a href=#200 id=200 data-nosnippet>200</a>    // `src_cap` without remainder.
+<a href=#201 id=201 data-nosnippet>201</a>    </span><span class="kw">if const </span>{
+<a href=#202 id=202 data-nosnippet>202</a>        <span class="kw">let </span>src_sz = size_of::&lt;SRC&gt;();
+<a href=#203 id=203 data-nosnippet>203</a>        <span class="kw">let </span>dest_sz = size_of::&lt;DEST&gt;();
+<a href=#204 id=204 data-nosnippet>204</a>        dest_sz != <span class="number">0 </span>&amp;&amp; src_sz % dest_sz == <span class="number">0
+<a href=#205 id=205 data-nosnippet>205</a>    </span>} {
+<a href=#206 id=206 data-nosnippet>206</a>        <span class="kw">return </span><span class="bool-val">false</span>;
+<a href=#207 id=207 data-nosnippet>207</a>    }
+<a href=#208 id=208 data-nosnippet>208</a>
+<a href=#209 id=209 data-nosnippet>209</a>    <span class="comment">// type layouts don't guarantee a fit, so do a runtime check to see if
+<a href=#210 id=210 data-nosnippet>210</a>    // the allocations happen to match
+<a href=#211 id=211 data-nosnippet>211</a>    </span>src_cap &gt; <span class="number">0 </span>&amp;&amp; src_cap * size_of::&lt;SRC&gt;() != dst_cap * size_of::&lt;DEST&gt;()
+<a href=#212 id=212 data-nosnippet>212</a>}
+<a href=#213 id=213 data-nosnippet>213</a>
+<a href=#214 id=214 data-nosnippet>214</a><span class="doccomment">/// 它给源类型提供了一个简写，因为 Rust 里没有局部类型别名（type alias，给类型起的另一个名字）这种东西。
+<a href=#215 id=215 data-nosnippet>215</a></span><span class="attr">#[rustc_specialization_trait]
+<a href=#216 id=216 data-nosnippet>216</a></span><span class="kw">trait </span>InPlaceCollect: SourceIter&lt;Source: AsVecIntoIter&gt; + InPlaceIterable {
+<a href=#217 id=217 data-nosnippet>217</a>    <span class="kw">type </span>Src;
+<a href=#218 id=218 data-nosnippet>218</a>}
+<a href=#219 id=219 data-nosnippet>219</a>
+<a href=#220 id=220 data-nosnippet>220</a><span class="kw">impl</span>&lt;T&gt; InPlaceCollect <span class="kw">for </span>T
+<a href=#221 id=221 data-nosnippet>221</a><span class="kw">where
+<a href=#222 id=222 data-nosnippet>222</a>    </span>T: SourceIter&lt;Source: AsVecIntoIter&gt; + InPlaceIterable,
+<a href=#223 id=223 data-nosnippet>223</a>{
+<a href=#224 id=224 data-nosnippet>224</a>    <span class="kw">type </span>Src = &lt;&lt;T <span class="kw">as </span>SourceIter&gt;::Source <span class="kw">as </span>AsVecIntoIter&gt;::Item;
+<a href=#225 id=225 data-nosnippet>225</a>}
+<a href=#226 id=226 data-nosnippet>226</a>
+<a href=#227 id=227 data-nosnippet>227</a><span class="kw">impl</span>&lt;T, I&gt; SpecFromIter&lt;T, I&gt; <span class="kw">for </span>Vec&lt;T&gt;
+<a href=#228 id=228 data-nosnippet>228</a><span class="kw">where
+<a href=#229 id=229 data-nosnippet>229</a>    </span>I: Iterator&lt;Item = T&gt; + InPlaceCollect,
+<a href=#230 id=230 data-nosnippet>230</a>    &lt;I <span class="kw">as </span>SourceIter&gt;::Source: AsVecIntoIter,
+<a href=#231 id=231 data-nosnippet>231</a>{
+<a href=#232 id=232 data-nosnippet>232</a>    default <span class="kw">fn </span>from_iter(iterator: I) -&gt; <span class="self">Self </span>{
+<a href=#233 id=233 data-nosnippet>233</a>        <span class="comment">// Select the implementation in const eval to avoid codegen of the dead branch to improve compile times.
+<a href=#234 id=234 data-nosnippet>234</a>        </span><span class="kw">let </span>fun: <span class="kw">fn</span>(I) -&gt; Vec&lt;T&gt; = <span class="kw">const </span>{
+<a href=#235 id=235 data-nosnippet>235</a>            <span class="comment">// See "Layout constraints" section in the module documentation. We use const conditions here
+<a href=#236 id=236 data-nosnippet>236</a>            // since these conditions currently cannot be expressed as trait bounds
+<a href=#237 id=237 data-nosnippet>237</a>            </span><span class="kw">if </span>in_place_collectible::&lt;T, I::Src&gt;(I::MERGE_BY, I::EXPAND_BY) {
+<a href=#238 id=238 data-nosnippet>238</a>                from_iter_in_place
+<a href=#239 id=239 data-nosnippet>239</a>            } <span class="kw">else </span>{
+<a href=#240 id=240 data-nosnippet>240</a>                <span class="comment">// fallback
+<a href=#241 id=241 data-nosnippet>241</a>                </span>SpecFromIterNested::&lt;T, I&gt;::from_iter
+<a href=#242 id=242 data-nosnippet>242</a>            }
+<a href=#243 id=243 data-nosnippet>243</a>        };
+<a href=#244 id=244 data-nosnippet>244</a>
+<a href=#245 id=245 data-nosnippet>245</a>        fun(iterator)
+<a href=#246 id=246 data-nosnippet>246</a>    }
+<a href=#247 id=247 data-nosnippet>247</a>}
+<a href=#248 id=248 data-nosnippet>248</a>
+<a href=#249 id=249 data-nosnippet>249</a><span class="kw">fn </span>from_iter_in_place&lt;I, T&gt;(<span class="kw-2">mut </span>iterator: I) -&gt; Vec&lt;T&gt;
+<a href=#250 id=250 data-nosnippet>250</a><span class="kw">where
+<a href=#251 id=251 data-nosnippet>251</a>    </span>I: Iterator&lt;Item = T&gt; + InPlaceCollect,
+<a href=#252 id=252 data-nosnippet>252</a>    &lt;I <span class="kw">as </span>SourceIter&gt;::Source: AsVecIntoIter,
+<a href=#253 id=253 data-nosnippet>253</a>{
+<a href=#254 id=254 data-nosnippet>254</a>    <span class="comment">// ignore-tidy-undocumented-unsafe
+<a href=#255 id=255 data-nosnippet>255</a>    </span><span class="kw">let </span>(src_buf, src_ptr, src_cap, <span class="kw-2">mut </span>dst_buf, dst_end, dst_cap) = <span class="kw">unsafe </span>{
+<a href=#256 id=256 data-nosnippet>256</a>        <span class="kw">let </span>inner = iterator.as_inner().as_into_iter();
+<a href=#257 id=257 data-nosnippet>257</a>        (
+<a href=#258 id=258 data-nosnippet>258</a>            inner.buf,
+<a href=#259 id=259 data-nosnippet>259</a>            inner.ptr,
+<a href=#260 id=260 data-nosnippet>260</a>            inner.cap,
+<a href=#261 id=261 data-nosnippet>261</a>            inner.buf.cast::&lt;T&gt;(),
+<a href=#262 id=262 data-nosnippet>262</a>            inner.end <span class="kw">as </span><span class="kw-2">*const </span>T,
+<a href=#263 id=263 data-nosnippet>263</a>            <span class="comment">// SAFETY: the multiplication can not overflow, since `inner.cap * size_of::&lt;I::SRC&gt;()` is the size of the allocation.
+<a href=#264 id=264 data-nosnippet>264</a>            </span>inner.cap.unchecked_mul(size_of::&lt;I::Src&gt;()) / size_of::&lt;T&gt;(),
+<a href=#265 id=265 data-nosnippet>265</a>        )
+<a href=#266 id=266 data-nosnippet>266</a>    };
+<a href=#267 id=267 data-nosnippet>267</a>
+<a href=#268 id=268 data-nosnippet>268</a>    <span class="comment">// SAFETY: `dst_buf` and `dst_end` are the start and end of the buffer.
+<a href=#269 id=269 data-nosnippet>269</a>    </span><span class="kw">let </span>len = <span class="kw">unsafe </span>{
+<a href=#270 id=270 data-nosnippet>270</a>        SpecInPlaceCollect::collect_in_place(<span class="kw-2">&amp;mut </span>iterator, dst_buf.as_ptr() <span class="kw">as </span><span class="kw-2">*mut </span>T, dst_end)
+<a href=#271 id=271 data-nosnippet>271</a>    };
+<a href=#272 id=272 data-nosnippet>272</a>
+<a href=#273 id=273 data-nosnippet>273</a>    <span class="comment">// ignore-tidy-undocumented-unsafe
+<a href=#274 id=274 data-nosnippet>274</a>    </span><span class="kw">let </span>src = <span class="kw">unsafe </span>{ iterator.as_inner().as_into_iter() };
+<a href=#275 id=275 data-nosnippet>275</a>    <span class="comment">// check if SourceIter contract was upheld
+<a href=#276 id=276 data-nosnippet>276</a>    // caveat: if they weren't we might not even make it to this point
+<a href=#277 id=277 data-nosnippet>277</a>    </span><span class="macro">debug_assert_eq!</span>(src_buf, src.buf);
+<a href=#278 id=278 data-nosnippet>278</a>    <span class="comment">// check InPlaceIterable contract. This is only possible if the iterator advanced the
+<a href=#279 id=279 data-nosnippet>279</a>    // source pointer at all. If it uses unchecked access via TrustedRandomAccess
+<a href=#280 id=280 data-nosnippet>280</a>    // then the source pointer will stay in its initial position and we can't use it as reference
+<a href=#281 id=281 data-nosnippet>281</a>    </span><span class="kw">if </span>src.ptr != src_ptr {
+<a href=#282 id=282 data-nosnippet>282</a>        <span class="macro">debug_assert!</span>(
+<a href=#283 id=283 data-nosnippet>283</a>            <span class="comment">// ignore-tidy-undocumented-unsafe
+<a href=#284 id=284 data-nosnippet>284</a>            </span><span class="kw">unsafe </span>{ dst_buf.add(len).cast() } &lt;= src.ptr,
+<a href=#285 id=285 data-nosnippet>285</a>            <span class="string">"InPlaceIterable contract violation, write pointer advanced beyond read pointer"
+<a href=#286 id=286 data-nosnippet>286</a>        </span>);
+<a href=#287 id=287 data-nosnippet>287</a>    }
+<a href=#288 id=288 data-nosnippet>288</a>
+<a href=#289 id=289 data-nosnippet>289</a>    <span class="comment">// The ownership of the source allocation and the new `T` values is temporarily moved into `dst_guard`.
+<a href=#290 id=290 data-nosnippet>290</a>    // This is safe because
+<a href=#291 id=291 data-nosnippet>291</a>    // * `forget_allocation_drop_remaining` immediately forgets the allocation
+<a href=#292 id=292 data-nosnippet>292</a>    // before any panic can occur in order to avoid any double free, and then proceeds to drop
+<a href=#293 id=293 data-nosnippet>293</a>    // any remaining values at the tail of the source.
+<a href=#294 id=294 data-nosnippet>294</a>    // * the shrink either panics without invalidating the allocation, aborts or
+<a href=#295 id=295 data-nosnippet>295</a>    //   succeeds. In the last case we disarm the guard.
+<a href=#296 id=296 data-nosnippet>296</a>    //
+<a href=#297 id=297 data-nosnippet>297</a>    // Note: This access to the source wouldn't be allowed by the TrustedRandomIteratorNoCoerce
+<a href=#298 id=298 data-nosnippet>298</a>    // contract (used by SpecInPlaceCollect below). But see the "O(1) collect" section in the
+<a href=#299 id=299 data-nosnippet>299</a>    // module documentation why this is ok anyway.
+<a href=#300 id=300 data-nosnippet>300</a>    </span><span class="kw">let </span>dst_guard =
+<a href=#301 id=301 data-nosnippet>301</a>        InPlaceDstDataSrcBufDrop { ptr: dst_buf, len, src_cap, src: PhantomData::&lt;I::Src&gt; };
+<a href=#302 id=302 data-nosnippet>302</a>    src.forget_allocation_drop_remaining();
+<a href=#303 id=303 data-nosnippet>303</a>
+<a href=#304 id=304 data-nosnippet>304</a>    <span class="comment">// Adjust the allocation if the source had a capacity in bytes that wasn't a multiple
+<a href=#305 id=305 data-nosnippet>305</a>    // of the destination type size.
+<a href=#306 id=306 data-nosnippet>306</a>    // Since the discrepancy should generally be small this should only result in some
+<a href=#307 id=307 data-nosnippet>307</a>    // bookkeeping updates and no memmove.
+<a href=#308 id=308 data-nosnippet>308</a>    </span><span class="kw">if </span>needs_realloc::&lt;I::Src, T&gt;(src_cap, dst_cap) {
+<a href=#309 id=309 data-nosnippet>309</a>        <span class="kw">let </span>alloc = Global;
+<a href=#310 id=310 data-nosnippet>310</a>        <span class="macro">debug_assert_ne!</span>(src_cap, <span class="number">0</span>);
+<a href=#311 id=311 data-nosnippet>311</a>        <span class="macro">debug_assert_ne!</span>(dst_cap, <span class="number">0</span>);
+<a href=#312 id=312 data-nosnippet>312</a>        <span class="comment">// ignore-tidy-undocumented-unsafe
+<a href=#313 id=313 data-nosnippet>313</a>        </span><span class="kw">unsafe </span>{
+<a href=#314 id=314 data-nosnippet>314</a>            <span class="comment">// The old allocation exists, therefore it must have a valid layout.
+<a href=#315 id=315 data-nosnippet>315</a>            </span><span class="kw">let </span>src_align = align_of::&lt;I::Src&gt;();
+<a href=#316 id=316 data-nosnippet>316</a>            <span class="kw">let </span>src_size = size_of::&lt;I::Src&gt;().unchecked_mul(src_cap);
+<a href=#317 id=317 data-nosnippet>317</a>            <span class="kw">let </span>old_layout = Layout::from_size_align_unchecked(src_size, src_align);
+<a href=#318 id=318 data-nosnippet>318</a>
+<a href=#319 id=319 data-nosnippet>319</a>            <span class="comment">// The allocation must be equal or smaller for in-place iteration to be possible
+<a href=#320 id=320 data-nosnippet>320</a>            // therefore the new layout must be ≤ the old one and therefore valid.
+<a href=#321 id=321 data-nosnippet>321</a>            </span><span class="kw">let </span>dst_align = align_of::&lt;T&gt;();
+<a href=#322 id=322 data-nosnippet>322</a>            <span class="kw">let </span>dst_size = size_of::&lt;T&gt;().unchecked_mul(dst_cap);
+<a href=#323 id=323 data-nosnippet>323</a>            <span class="kw">let </span>new_layout = Layout::from_size_align_unchecked(dst_size, dst_align);
+<a href=#324 id=324 data-nosnippet>324</a>
+<a href=#325 id=325 data-nosnippet>325</a>            <span class="kw">let </span>result = alloc.shrink(dst_buf.cast(), old_layout, new_layout);
+<a href=#326 id=326 data-nosnippet>326</a>            <span class="kw">let </span><span class="prelude-val">Ok</span>(reallocated) = result <span class="kw">else </span>{ handle_alloc_error(new_layout) };
+<a href=#327 id=327 data-nosnippet>327</a>            dst_buf = reallocated.cast::&lt;T&gt;();
+<a href=#328 id=328 data-nosnippet>328</a>        }
+<a href=#329 id=329 data-nosnippet>329</a>    } <span class="kw">else </span>{
+<a href=#330 id=330 data-nosnippet>330</a>        <span class="macro">debug_assert_eq!</span>(src_cap * size_of::&lt;I::Src&gt;(), dst_cap * size_of::&lt;T&gt;());
+<a href=#331 id=331 data-nosnippet>331</a>    }
+<a href=#332 id=332 data-nosnippet>332</a>
+<a href=#333 id=333 data-nosnippet>333</a>    mem::forget(dst_guard);
+<a href=#334 id=334 data-nosnippet>334</a>
+<a href=#335 id=335 data-nosnippet>335</a>    <span class="comment">// ignore-tidy-undocumented-unsafe
+<a href=#336 id=336 data-nosnippet>336</a>    </span><span class="kw">unsafe </span>{ Vec::from_parts(dst_buf, len, dst_cap) }
+<a href=#337 id=337 data-nosnippet>337</a>}
+<a href=#338 id=338 data-nosnippet>338</a>
+<a href=#339 id=339 data-nosnippet>339</a><span class="kw">fn </span>write_in_place_with_drop&lt;T&gt;(
+<a href=#340 id=340 data-nosnippet>340</a>    src_end: <span class="kw-2">*const </span>T,
+<a href=#341 id=341 data-nosnippet>341</a>) -&gt; <span class="kw">impl </span>FnMut(InPlaceDrop&lt;T&gt;, T) -&gt; <span class="prelude-ty">Result</span>&lt;InPlaceDrop&lt;T&gt;, !&gt; {
+<a href=#342 id=342 data-nosnippet>342</a>    <span class="kw">move </span>|<span class="kw-2">mut </span>sink, item| {
+<a href=#343 id=343 data-nosnippet>343</a>        <span class="comment">// the InPlaceIterable contract cannot be verified precisely here since
+<a href=#344 id=344 data-nosnippet>344</a>        // try_fold has an exclusive reference to the source pointer
+<a href=#345 id=345 data-nosnippet>345</a>        // all we can do is check if it's still in range
+<a href=#346 id=346 data-nosnippet>346</a>        </span><span class="macro">debug_assert!</span>(sink.dst <span class="kw">as </span><span class="kw-2">*const </span><span class="kw">_ </span>&lt;= src_end, <span class="string">"InPlaceIterable contract violation"</span>);
+<a href=#347 id=347 data-nosnippet>347</a>        <span class="comment">// ignore-tidy-undocumented-unsafe
+<a href=#348 id=348 data-nosnippet>348</a>        </span><span class="kw">unsafe </span>{
+<a href=#349 id=349 data-nosnippet>349</a>            ptr::write(sink.dst, item);
+<a href=#350 id=350 data-nosnippet>350</a>            <span class="comment">// Since this executes user code which can panic we have to bump the pointer
+<a href=#351 id=351 data-nosnippet>351</a>            // after each step.
+<a href=#352 id=352 data-nosnippet>352</a>            </span>sink.dst = sink.dst.add(<span class="number">1</span>);
+<a href=#353 id=353 data-nosnippet>353</a>        }
+<a href=#354 id=354 data-nosnippet>354</a>        <span class="prelude-val">Ok</span>(sink)
+<a href=#355 id=355 data-nosnippet>355</a>    }
+<a href=#356 id=356 data-nosnippet>356</a>}
+<a href=#357 id=357 data-nosnippet>357</a>
+<a href=#358 id=358 data-nosnippet>358</a><span class="doccomment">/// 一个辅助 trait，用来存放“原地迭代并收集”循环的各个特化实现
+<a href=#359 id=359 data-nosnippet>359</a></span><span class="kw">trait </span>SpecInPlaceCollect&lt;T, I&gt;: Iterator&lt;Item = T&gt; {
+<a href=#360 id=360 data-nosnippet>360</a>    <span class="doccomment">/// 把迭代器（`self`）收集到目标缓冲区（`dst`）里，并返回收集到的元素
+<a href=#361 id=361 data-nosnippet>361</a>    /// 个数。`end` 是这块已分配内存里最后一个可写入的元素，用来做边界检查。
+<a href=#362 id=362 data-nosnippet>362</a>    ///
+<a href=#363 id=363 data-nosnippet>363</a>    /// 这个方法是经过特化的，它的其中一个实现会调用
+<a href=#364 id=364 data-nosnippet>364</a>    /// `Iterator::__iterator_get_unchecked`，并且给它加上了 `TrustedRandomAccessNoCoerce` 这个约束，
+<a href=#365 id=365 data-nosnippet>365</a>    /// 约束的对象是 `I`。这意味着，调用这个方法的人必须把
+<a href=#366 id=366 data-nosnippet>366</a>    /// 那个 trait 的安全条件考虑进去。
+<a href=#367 id=367 data-nosnippet>367</a>    </span><span class="kw">unsafe fn </span>collect_in_place(<span class="kw-2">&amp;mut </span><span class="self">self</span>, dst: <span class="kw-2">*mut </span>T, end: <span class="kw-2">*const </span>T) -&gt; usize;
+<a href=#368 id=368 data-nosnippet>368</a>}
+<a href=#369 id=369 data-nosnippet>369</a>
+<a href=#370 id=370 data-nosnippet>370</a><span class="kw">impl</span>&lt;T, I&gt; SpecInPlaceCollect&lt;T, I&gt; <span class="kw">for </span>I
+<a href=#371 id=371 data-nosnippet>371</a><span class="kw">where
+<a href=#372 id=372 data-nosnippet>372</a>    </span>I: Iterator&lt;Item = T&gt;,
+<a href=#373 id=373 data-nosnippet>373</a>{
+<a href=#374 id=374 data-nosnippet>374</a>    <span class="attr">#[inline]
+<a href=#375 id=375 data-nosnippet>375</a>    </span>default <span class="kw">unsafe fn </span>collect_in_place(<span class="kw-2">&amp;mut </span><span class="self">self</span>, dst_buf: <span class="kw-2">*mut </span>T, end: <span class="kw-2">*const </span>T) -&gt; usize {
+<a href=#376 id=376 data-nosnippet>376</a>        <span class="comment">// use try-fold since
+<a href=#377 id=377 data-nosnippet>377</a>        // - it vectorizes better for some iterator adapters
+<a href=#378 id=378 data-nosnippet>378</a>        // - unlike most internal iteration methods, it only takes a &amp;mut self
+<a href=#379 id=379 data-nosnippet>379</a>        // - it lets us thread the write pointer through its innards and get it back in the end
+<a href=#380 id=380 data-nosnippet>380</a>        </span><span class="kw">let </span>sink = InPlaceDrop { inner: dst_buf, dst: dst_buf };
+<a href=#381 id=381 data-nosnippet>381</a>        <span class="kw">let </span>sink =
+<a href=#382 id=382 data-nosnippet>382</a>            <span class="self">self</span>.try_fold::&lt;<span class="kw">_</span>, <span class="kw">_</span>, <span class="prelude-ty">Result</span>&lt;<span class="kw">_</span>, !&gt;&gt;(sink, write_in_place_with_drop(end)).into_ok();
+<a href=#383 id=383 data-nosnippet>383</a>        <span class="comment">// iteration succeeded, don't drop head
+<a href=#384 id=384 data-nosnippet>384</a>        // ignore-tidy-undocumented-unsafe
+<a href=#385 id=385 data-nosnippet>385</a>        </span><span class="kw">unsafe </span>{ ManuallyDrop::new(sink).dst.offset_from_unsigned(dst_buf) }
+<a href=#386 id=386 data-nosnippet>386</a>    }
+<a href=#387 id=387 data-nosnippet>387</a>}
+<a href=#388 id=388 data-nosnippet>388</a>
+<a href=#389 id=389 data-nosnippet>389</a><span class="kw">impl</span>&lt;T, I&gt; SpecInPlaceCollect&lt;T, I&gt; <span class="kw">for </span>I
+<a href=#390 id=390 data-nosnippet>390</a><span class="kw">where
+<a href=#391 id=391 data-nosnippet>391</a>    </span>I: Iterator&lt;Item = T&gt; + TrustedRandomAccessNoCoerce,
+<a href=#392 id=392 data-nosnippet>392</a>{
+<a href=#393 id=393 data-nosnippet>393</a>    <span class="attr">#[inline]
+<a href=#394 id=394 data-nosnippet>394</a>    </span><span class="kw">unsafe fn </span>collect_in_place(<span class="kw-2">&amp;mut </span><span class="self">self</span>, dst_buf: <span class="kw-2">*mut </span>T, end: <span class="kw-2">*const </span>T) -&gt; usize {
+<a href=#395 id=395 data-nosnippet>395</a>        <span class="kw">let </span>len = <span class="self">self</span>.size();
+<a href=#396 id=396 data-nosnippet>396</a>        <span class="kw">let </span><span class="kw-2">mut </span>drop_guard = InPlaceDrop { inner: dst_buf, dst: dst_buf };
+<a href=#397 id=397 data-nosnippet>397</a>        <span class="kw">for </span>i <span class="kw">in </span><span class="number">0</span>..len {
+<a href=#398 id=398 data-nosnippet>398</a>            <span class="comment">// SAFETY: InplaceIterable contract guarantees that for every element we read
+<a href=#399 id=399 data-nosnippet>399</a>            // one slot in the underlying storage will have been freed up and we can immediately
+<a href=#400 id=400 data-nosnippet>400</a>            // write back the result.
+<a href=#401 id=401 data-nosnippet>401</a>            </span><span class="kw">unsafe </span>{
+<a href=#402 id=402 data-nosnippet>402</a>                <span class="kw">let </span>dst = dst_buf.add(i);
+<a href=#403 id=403 data-nosnippet>403</a>                <span class="macro">debug_assert!</span>(dst <span class="kw">as </span><span class="kw-2">*const </span><span class="kw">_ </span>&lt;= end, <span class="string">"InPlaceIterable contract violation"</span>);
+<a href=#404 id=404 data-nosnippet>404</a>                ptr::write(dst, <span class="self">self</span>.__iterator_get_unchecked(i));
+<a href=#405 id=405 data-nosnippet>405</a>                <span class="comment">// Since this executes user code which can panic we have to bump the pointer
+<a href=#406 id=406 data-nosnippet>406</a>                // after each step.
+<a href=#407 id=407 data-nosnippet>407</a>                </span>drop_guard.dst = dst.add(<span class="number">1</span>);
+<a href=#408 id=408 data-nosnippet>408</a>            }
+<a href=#409 id=409 data-nosnippet>409</a>        }
+<a href=#410 id=410 data-nosnippet>410</a>        mem::forget(drop_guard);
+<a href=#411 id=411 data-nosnippet>411</a>        len
+<a href=#412 id=412 data-nosnippet>412</a>    }
+<a href=#413 id=413 data-nosnippet>413</a>}
+<a href=#414 id=414 data-nosnippet>414</a>
+<a href=#415 id=415 data-nosnippet>415</a><span class="doccomment">/// 为原地迭代特化服务的内部辅助 trait。
+<a href=#416 id=416 data-nosnippet>416</a>///
+<a href=#417 id=417 data-nosnippet>417</a>/// 目前只有 [`vec::IntoIter`]（它返回一个指向自己的引用）和
+<a href=#418 id=418 data-nosnippet>418</a>/// [`binary_heap::IntoIter`]（它返回一个指向自己内部表示的引用）实现了这个 trait。
+<a href=#419 id=419 data-nosnippet>419</a>///
+<a href=#420 id=420 data-nosnippet>420</a>/// 由于这是一个内部 trait，它能隐藏一个实现细节：`binary_heap::IntoIter`
+<a href=#421 id=421 data-nosnippet>421</a>/// 在内部使用的是 `vec::IntoIter`。
+<a href=#422 id=422 data-nosnippet>422</a>///
+<a href=#423 id=423 data-nosnippet>423</a>/// [`vec::IntoIter`]: super::IntoIter
+<a href=#424 id=424 data-nosnippet>424</a>/// [`binary_heap::IntoIter`]: crate::collections::binary_heap::IntoIter
+<a href=#425 id=425 data-nosnippet>425</a>///
+<a href=#426 id=426 data-nosnippet>426</a>/// # &lt;a id="safety"&gt;&lt;/a&gt;安全要求
+<a href=#427 id=427 data-nosnippet>427</a>///
+<a href=#428 id=428 data-nosnippet>428</a>/// 原地迭代（直接在原来的那块内存上一边读一边写）依赖 `vec::IntoIter` 的一些实现细节，其中最要紧的是：
+<a href=#429 id=429 data-nosnippet>429</a>/// 它在迭代过程中不会创建指向整块已分配内存的引用，只会用到裸指针（不带普通引用的安全保证的指针）
+<a href=#430 id=430 data-nosnippet>430</a></span><span class="attr">#[rustc_specialization_trait]
+<a href=#431 id=431 data-nosnippet>431</a></span><span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">unsafe trait </span>AsVecIntoIter {
+<a href=#432 id=432 data-nosnippet>432</a>    <span class="kw">type </span>Item;
+<a href=#433 id=433 data-nosnippet>433</a>    <span class="kw">fn </span>as_into_iter(<span class="kw-2">&amp;mut </span><span class="self">self</span>) -&gt; <span class="kw-2">&amp;mut </span><span class="kw">super</span>::IntoIter&lt;<span class="self">Self</span>::Item&gt;;
+<a href=#434 id=434 data-nosnippet>434</a>}
+</code></pre></div></section></main></body></html>

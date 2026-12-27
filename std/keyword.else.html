@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="当 `if` 的条件算出 `false` 时，要计算哪个表达式。"><title>else - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../" data-static-root-path="../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../static.files/favicon-044be391.svg"></head><body class="rustdoc keyword"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">else</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../std/index.html"><img class="rust-logo" src="../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><div id="rustdoc-modnav"></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1>Keyword <span class="keyword">else</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../src/std/core/src/keyword_docs.rs.html#381">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>当 <a href="keyword.if.html"><code>if</code></a> 的条件算出 <a href="keyword.false.html"><code>false</code></a> 时，要计算哪个表达式。</p>
+<p><code>else</code> 表达式是可以省略的。如果没有提供 else 表达式，就认为它的结果是
+单元类型 <code>()</code>。</p>
+<p><code>else</code> 代码块算出来的类型，必须和 <code>if</code> 代码块算出来的类型
+相容。</p>
+<p>从下面的例子可以看出，<code>else</code> 后面必须跟着这几样之一：<code>if</code>、<code>if let</code> 或者一个代码块 <code>{}</code>，并且它会
+返回那个表达式的值。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">let </span>result = <span class="kw">if </span><span class="bool-val">true </span>== <span class="bool-val">false </span>{
+    <span class="string">"oh no"
+</span>} <span class="kw">else if </span><span class="string">"something" </span>== <span class="string">"other thing" </span>{
+    <span class="string">"oh dear"
+</span>} <span class="kw">else if let </span><span class="prelude-val">Some</span>(<span class="number">200</span>) = <span class="string">"blarg"</span>.parse::&lt;i32&gt;().ok() {
+    <span class="string">"uh oh"
+</span>} <span class="kw">else </span>{
+    <span class="macro">println!</span>(<span class="string">"Sneaky side effect."</span>);
+    <span class="string">"phew, nothing's broken"
+</span>};</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++let+result+=+if+true+==+false+%7B%0A++++++++%22oh+no%22%0A++++%7D+else+if+%22something%22+==+%22other+thing%22+%7B%0A++++++++%22oh+dear%22%0A++++%7D+else+if+let+Some(200)+=+%22blarg%22.parse::%3Ci32%3E().ok()+%7B%0A++++++++%22uh+oh%22%0A++++%7D+else+%7B%0A++++++++println!(%22Sneaky+side+effect.%22);%0A++++++++%22phew,+nothing's+broken%22%0A++++%7D;%0A%7D&amp;edition=2024"></a></div>
+<p>下面是另一个例子，不过这里我们并不打算返回一个表达式：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">if </span><span class="bool-val">true </span>== <span class="bool-val">false </span>{
+    <span class="macro">println!</span>(<span class="string">"oh no"</span>);
+} <span class="kw">else if </span><span class="string">"something" </span>== <span class="string">"other thing" </span>{
+    <span class="macro">println!</span>(<span class="string">"oh dear"</span>);
+} <span class="kw">else if let </span><span class="prelude-val">Some</span>(<span class="number">200</span>) = <span class="string">"blarg"</span>.parse::&lt;i32&gt;().ok() {
+    <span class="macro">println!</span>(<span class="string">"uh oh"</span>);
+} <span class="kw">else </span>{
+    <span class="macro">println!</span>(<span class="string">"phew, nothing's broken"</span>);
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++if+true+==+false+%7B%0A++++++++println!(%22oh+no%22);%0A++++%7D+else+if+%22something%22+==+%22other+thing%22+%7B%0A++++++++println!(%22oh+dear%22);%0A++++%7D+else+if+let+Some(200)+=+%22blarg%22.parse::%3Ci32%3E().ok()+%7B%0A++++++++println!(%22uh+oh%22);%0A++++%7D+else+%7B%0A++++++++println!(%22phew,+nothing's+broken%22);%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<p>上面这段代码 <em>仍然</em> 是一个表达式，只是它算出来的永远是 <code>()</code>。</p>
+<p>一个 <code>if</code> 表达式后面可以跟的 <code>else</code> 代码块数量，可能没有上限，
+不过如果已经有好几个了，那么改用 <a href="keyword.match.html"><code>match</code></a> 表达式也许更好。</p>
+<p>关于控制流（程序按什么顺序执行代码）的更多内容，请看 <a href="../book/ch03-05-control-flow.html#handling-multiple-conditions-with-else-if">Rust 官方教程（Rust Book）</a>。</p>
+</div></details></section></div></main></body></html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="表示代码尚未完成。"><title>todo in core - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../" data-static-root-path="../static.files/" data-current-crate="core" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../static.files/favicon-044be391.svg"></head><body class="rustdoc macro"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">todo</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../core/index.html"><img class="rust-logo" src="../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../core/index.html">core</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">todo</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#可能引发-panic-的情况" title="可能引发 panic 的情况">可能引发 panic 的情况</a></li><li><a href="#示例" title="示例">示例</a></li></ul></section><div id="rustdoc-modnav"><h2 class="in-crate"><a href="index.html">In crate core</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="index.html">core</a></div><h1>Macro <span class="macro">todo</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><span class="since" title="Stable since Rust version 1.40.0">1.40.0</span> · <a class="src" href="../src/core/macros/mod.rs.html#886-893">Source</a> </span></div><pre class="rust item-decl"><code>macro_rules! todo {
+    () =&gt; { ... };
+    ($($arg:tt)+) =&gt; { ... };
+}</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>表示代码尚未完成。</p>
+<p>如果你正在制作原型，并且只
+想用一个占位内容让代码通过类型检查，这个宏会很有用。</p>
+<p><a href="macro.unimplemented.html" title="macro core::unimplemented"><code>unimplemented!</code></a> 和 <code>todo!</code> 的区别是：<code>todo!</code> 表示
+以后会实现该功能，并显示“尚未
+实现”；而 <code>unimplemented!</code> 不作这样的承诺，它显示“未实现”。</p>
+<p>此外，有些 IDE 会标出 <code>todo!</code>。</p>
+<h2 id="可能引发-panic-的情况"><a class="doc-anchor" href="#%E5%8F%AF%E8%83%BD%E5%BC%95%E5%8F%91-panic-%E7%9A%84%E6%83%85%E5%86%B5">§</a><a id="panics"></a>可能引发 panic 的情况</h2>
+<p>此宏一定会触发 <a href="macro.panic.html" title="macro core::panic"><code>panic!</code></a>，因为 <code>todo!</code> 只是 <code>panic!</code> 的简写，
+用的是一条固定的特定消息。</p>
+<p>和 <code>panic!</code> 一样，此宏还有另一种写法，可以显示自定义值。</p>
+<h2 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="examples"></a>示例</h2>
+<p>下面用一段尚未完成的代码作例子。我们有一个 trait <code>Foo</code>：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">trait </span>Foo {
+    <span class="kw">fn </span>bar(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; u8;
+    <span class="kw">fn </span>baz(<span class="kw-2">&amp;</span><span class="self">self</span>);
+    <span class="kw">fn </span>qux(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; <span class="prelude-ty">Result</span>&lt;u64, ()&gt;;
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++trait+Foo+%7B%0A++++++++fn+bar(%26self)+-%3E+u8;%0A++++++++fn+baz(%26self);%0A++++++++fn+qux(%26self)+-%3E+Result%3Cu64,+()%3E;%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<p>我们想让自己的某个类型实现 <code>Foo</code>，但想先只处理
+<code>bar()</code>。为了让代码编译通过，我们还需要实现
+<code>baz()</code> 和 <code>qux()</code>，所以可以使用 <code>todo!</code>：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">struct </span>MyStruct;
+
+<span class="kw">impl </span>Foo <span class="kw">for </span>MyStruct {
+    <span class="kw">fn </span>bar(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; u8 {
+        <span class="number">1 </span>+ <span class="number">1
+    </span>}
+
+    <span class="kw">fn </span>baz(<span class="kw-2">&amp;</span><span class="self">self</span>) {
+        <span class="comment">// Let's not worry about implementing baz() for now
+        </span><span class="macro">todo!</span>();
+    }
+
+    <span class="kw">fn </span>qux(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; <span class="prelude-ty">Result</span>&lt;u64, ()&gt; {
+        <span class="comment">// We can add a message to todo! to display our omission.
+        // This will display:
+        // "thread 'main' panicked at 'not yet implemented: MyStruct is not yet quxable'".
+        </span><span class="macro">todo!</span>(<span class="string">"MyStruct is not yet quxable"</span>);
+    }
+}
+
+<span class="kw">fn </span>main() {
+    <span class="kw">let </span>s = MyStruct;
+    s.bar();
+
+    <span class="comment">// We aren't even using baz() or qux(), so this is fine.
+</span>}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Atrait+Foo+%7B%0A++++fn+bar(%26self)+-%3E+u8;%0A++++fn+baz(%26self);%0A++++fn+qux(%26self)+-%3E+Result%3Cu64,+()%3E;%0A%7D%0Astruct+MyStruct;%0A%0Aimpl+Foo+for+MyStruct+%7B%0A++++fn+bar(%26self)+-%3E+u8+%7B%0A++++++++1+%2B+1%0A++++%7D%0A%0A++++fn+baz(%26self)+%7B%0A++++++++//+Let's+not+worry+about+implementing+baz()+for+now%0A++++++++todo!();%0A++++%7D%0A%0A++++fn+qux(%26self)+-%3E+Result%3Cu64,+()%3E+%7B%0A++++++++//+We+can+add+a+message+to+todo!+to+display+our+omission.%0A++++++++//+This+will+display:%0A++++++++//+%22thread+'main'+panicked+at+'not+yet+implemented:+MyStruct+is+not+yet+quxable'%22.%0A++++++++todo!(%22MyStruct+is+not+yet+quxable%22);%0A++++%7D%0A%7D%0A%0Afn+main()+%7B%0A++++let+s+=+MyStruct;%0A++++s.bar();%0A%0A++++//+We+aren't+even+using+baz()+or+qux(),+so+this+is+fine.%0A%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>

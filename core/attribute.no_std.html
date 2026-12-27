@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="阻止自动链接（linking，把编译结果和用到的库拼到一起）标准库。"><title>no_std - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../" data-static-root-path="../static.files/" data-current-crate="core" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../static.files/favicon-044be391.svg"></head><body class="rustdoc attribute"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">no_std</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../core/index.html"><img class="rust-logo" src="../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../core/index.html">core</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><div id="rustdoc-modnav"></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1>Attribute <span class="attribute">no_std</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../src/core/attribute_docs.rs.html#507">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>阻止自动链接（linking，把编译结果和用到的库拼到一起）标准库。</p>
+<p><code>no_std</code> 属性（贴在代码上的标记）要写成内部属性（inner attribute，写在文件或模块开头、也就是写成 #! 再加上一对方括号），放在 crate 根（crate 最外层的模块）的顶部，它的作用是阻止
+编译器把 <a href="../std/index.html"><code>std</code></a> 链接进这个 crate，只链接 <a href="../core/index.html"><code>core</code></a>。</p>
+<p>这个属性还会替换自动插入的 prelude（预备部分，不用写导入语句就能直接使用的一批东西）：由 <a href="../core/index.html"><code>core</code></a> 的 prelude
+取代 <a href="../std/index.html"><code>std</code></a> 的 prelude。像 <a href="option/enum.Option.html" title="enum core::option::Option"><code>Option</code></a>、<a href="result/enum.Result.html" title="enum core::result::Result"><code>Result</code></a> 这样的项，以及各个基本类型（primitive types，比如整数、浮点数），
+仍然可以从 <a href="../core/index.html"><code>core</code></a> 里直接使用，不需要任何导入：</p>
+
+<div class="example-wrap ignore"><a href="#" class="tooltip" title="This example is not tested">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="attr">#![no_std]
+
+</span><span class="kw">fn </span>halve(x: u32) -&gt; <span class="prelude-ty">Option</span>&lt;u32&gt; {
+    <span class="kw">if </span>x % <span class="number">2 </span>== <span class="number">0 </span>{ <span class="prelude-val">Some</span>(x / <span class="number">2</span>) } <span class="kw">else </span>{ <span class="prelude-val">None </span>}
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bno_std%5D%0A%0A%0Afn+halve(x:+u32)+-%3E+Option%3Cu32%3E+%7B%0A++++if+x+%25+2+==+0+%7B+Some(x+/+2)+%7D+else+%7B+None+%7D%0A%7D&amp;edition=2024"></a></div>
+<p>任何需要堆内存分配（heap allocation，程序运行时临时申请内存）的东西都不属于 <a href="../core/index.html"><code>core</code></a>。显式链接 <a href="../alloc/index.html"><code>alloc</code></a>
+这个 crate，就可以把这些类型包含进来：</p>
+
+<div class="example-wrap ignore"><a href="#" class="tooltip" title="This example is not tested">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="attr">#![no_std]
+
+</span><span class="kw">extern crate </span>alloc;
+
+<span class="kw">use </span>alloc::vec::Vec;</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bno_std%5D%0A%0A%0Aextern+crate+alloc;%0A%0Ause+alloc::vec::Vec;&amp;edition=2024"></a></div>
+<p><code>no_std</code> 二进制程序（binary，编译出来的可执行文件）还会去掉启动例程（startup routine，程序开头负责初始化的那段代码），以及 <code>std</code>
+通常提供的默认 panic（程序出错并中止运行）处理函数。它必须自己定义 <code>#[panic_handler]</code>，通常还要
+额外使用 <code>#![no_main]</code> 来定义自己的入口点：</p>
+
+<div class="example-wrap ignore"><a href="#" class="tooltip" title="This example is not tested">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="attr">#![no_std]
+#![no_main]
+
+</span><span class="kw">use </span>core::panic::PanicInfo;
+
+<span class="attr">#[panic_handler]
+</span><span class="kw">fn </span>on_panic(_info: <span class="kw-2">&amp;</span>PanicInfo) -&gt; ! {
+    <span class="kw">loop </span>{}
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bno_std%5D%0A%23!%5Bno_main%5D%0A%0A%0A%23%5Ballow(unused_extern_crates)%5D%0Aextern+crate+r%23core;%0Ause+core::panic::PanicInfo;%0A%0A%23%5Bpanic_handler%5D%0Afn+on_panic(_info:+%26PanicInfo)+-%3E+!+%7B%0A++++loop+%7B%7D%0A%7D&amp;edition=2024"></a></div>
+<p>更多信息请看 Rust 参考手册（Reference）里关于 <a href="../reference/names/preludes.html#the-no_std-attribute"><code>no_std</code> 属性</a> 的说明。</p>
+</div></details></section></div></main></body></html>

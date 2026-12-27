@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="由其他类型组合而成的类型。"><title>struct - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../" data-static-root-path="../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../static.files/favicon-044be391.svg"></head><body class="rustdoc keyword"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">struct</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../std/index.html"><img class="rust-logo" src="../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">struct</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#实例化" title="实例化">实例化</a></li><li><a href="#风格约定" title="风格约定">风格约定</a></li></ul></section><div id="rustdoc-modnav"><h2 class="in-crate"><a href="index.html">In crate std</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1>Keyword <span class="keyword">struct</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../src/std/core/src/keyword_docs.rs.html#1737">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>由其他类型组合而成的类型。</p>
+<p>Rust 中的结构体有三种：字段有名字的结构体、元组结构体，以及
+单元结构体。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">struct </span>Regular {
+    field1: f32,
+    field2: String,
+    <span class="kw">pub </span>field3: bool
+}
+
+<span class="kw">struct </span>Tuple(u32, String);
+
+<span class="kw">struct </span>Unit;</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++struct+Regular+%7B%0A++++++++field1:+f32,%0A++++++++field2:+String,%0A++++++++pub+field3:+bool%0A++++%7D%0A++++%0A++++struct+Tuple(u32,+String);%0A++++%0A++++struct+Unit;%0A%7D&amp;edition=2024"></a></div>
+<p>普通结构体是最常用的。在它里面定义的每个字段都有一个名字和
+一个类型，定义好之后就可以用 <code>example_struct.field</code> 这种写法来访问。结构体的
+各个字段共用结构体的可变性，所以 <code>foo.bar = 2;</code> 只有在 <code>foo</code> 可变时才成立。给
+字段加上 <code>pub</code>，能让其他模块里的代码看到它，
+也让它可以被直接访问和修改。</p>
+<p>元组结构体和普通结构体类似，但它的字段没有名字。它们用起来像
+元组，可以通过 <code>let TupleStruct(x, y) = foo;</code> 这种写法来解构（把里面的值拆出来）。要访问
+单个字段，用的是和普通元组一样的写法，也就是 <code>foo.0</code>、<code>foo.1</code>，
+依此类推，从零开始。</p>
+<p>单元结构体最常用作标记。它们的大小是零字节，但和空枚举不同的是，它们可以被
+实例化，这让它们和单元类型 <code>()</code> 同构（本质上是一一对应的）。单元结构体在
+你需要给某个东西实现 trait、却不需要在里面存放任何数据时
+很有用。</p>
+<h2 id="实例化"><a class="doc-anchor" href="#%E5%AE%9E%E4%BE%8B%E5%8C%96">§</a><a id="instantiation"></a>实例化</h2>
+<p>实例化（创建出结构体的值）有好几种方式，它们都可以
+按需要混着用。新建一个结构体最常见的方式是通过构造方法（专门用来创建值的函数），比如
+<code>new()</code>；但如果它不可用（或者你正在自己写这个构造方法），就要用
+结构体字面量语法：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">let </span>example = Foo {
+    field1: <span class="number">42.0</span>,
+    field2: <span class="string">"blah"</span>.to_string(),
+    etc: <span class="bool-val">true</span>,
+};</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++struct+Foo+%7B+field1:+f32,+field2:+String,+etc:+bool+%7D%0A++++let+example+=+Foo+%7B%0A++++++++field1:+42.0,%0A++++++++field2:+%22blah%22.to_string(),%0A++++++++etc:+true,%0A++++%7D;%0A%7D&amp;edition=2024"></a></div>
+<p>只有当结构体的所有字段对你都可见时，
+才能用结构体字面量语法直接实例化它。</p>
+<p>为了让写构造方法更方便，Rust 提供了几种简写方式，
+其中最常用的是字段初始化简写（Field Init shorthand）。当有一个变量和某个字段
+同名时，就可以把 <code>field: field</code> 简写成 <code>field</code>。下面这个
+假想的构造方法例子演示了这一点：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">struct </span>User {
+    name: String,
+    admin: bool,
+}
+
+<span class="kw">impl </span>User {
+    <span class="kw">pub fn </span>new(name: String) -&gt; <span class="self">Self </span>{
+        <span class="self">Self </span>{
+            name,
+            admin: <span class="bool-val">false</span>,
+        }
+    }
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++struct+User+%7B%0A++++++++name:+String,%0A++++++++admin:+bool,%0A++++%7D%0A++++%0A++++impl+User+%7B%0A++++++++pub+fn+new(name:+String)+-%3E+Self+%7B%0A++++++++++++Self+%7B%0A++++++++++++++++name,%0A++++++++++++++++admin:+false,%0A++++++++++++%7D%0A++++++++%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<p>创建结构体时还有另一种简写方式，用在你想新建一个结构体，
+而它的大部分值都和同类型的一个已有结构体相同的情况，这种方式叫作
+结构体更新语法（struct update syntax）：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">let </span>updated_thing = Foo {
+    field1: <span class="string">"a new value"</span>.to_string(),
+    ..thing
+};</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++struct+Foo+%7B+field1:+String,+field2:+()+%7D%0A++++let+thing+=+Foo+%7B+field1:+%22%22.to_string(),+field2:+()+%7D;%0A++++let+updated_thing+=+Foo+%7B%0A++++++++field1:+%22a+new+value%22.to_string(),%0A++++++++..thing%0A++++%7D;%0A%7D&amp;edition=2024"></a></div>
+<p>元组结构体的实例化方式和元组本身一样，只是要在前面
+加上结构体的名字作为前缀：<code>Foo(123, false, 0.1)</code>。</p>
+<p>空结构体只需要写它的名字就能实例化，不需要别的东西。<code>let thing = EmptyStruct;</code></p>
+<h2 id="风格约定"><a class="doc-anchor" href="#%E9%A3%8E%E6%A0%BC%E7%BA%A6%E5%AE%9A">§</a><a id="style-conventions"></a>风格约定</h2>
+<p>结构体总是用 UpperCamelCase（大驼峰式，每个单词的首字母都大写）来命名，几乎没有例外。虽然
+结构体字段列表末尾的逗号可以省略，但通常会保留它，这样以后
+增删字段会更方便。</p>
+<p>关于结构体的更多信息，请看 <a href="../book/ch05-01-defining-structs.html">Rust 官方教程（Rust Book）</a> 或
+<a href="../reference/items/structs.html">Rust 参考手册</a>。</p>
+</div></details></section></div></main></body></html>

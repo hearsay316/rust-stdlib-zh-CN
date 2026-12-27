@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="销毁一个值。"><title>drop in std::mem - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc fn"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">drop</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../std/index.html"><img class="rust-logo" src="../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">drop</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#示例" title="示例">示例</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="index.html">In std::<wbr>mem</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">std</a>::<wbr><a href="index.html">mem</a></div><h1>Function <span class="fn">drop</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><span class="since" title="Stable since Rust version 1.0.0, const unstable">1.0.0 (const: <a href="https://github.com/rust-lang/rust/issues/133214" title="Tracking issue for const_destruct">unstable</a>)</span> · <a class="src" href="../../src/core/mem/mod.rs.html#1048-1050">Source</a> </span></div><pre class="rust item-decl"><code>pub fn drop&lt;T&gt;(_x: T)</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>销毁一个值。</p>
+<p>对于实现了 <code>Copy</code> 的类型，这个函数实际上什么也不做，例如
+整数。这样的值是先被复制，<em>然后</em>才移进函数里的，所以
+调用这个函数之后，值依然存在。</p>
+<p>这个函数没有什么魔法，它实际上就是这样定义的：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">pub fn </span>drop&lt;T&gt;(_x: T) {}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++pub+fn+drop%3CT%3E(_x:+T)+%7B%7D%0A%7D&amp;edition=2024"></a></div>
+<p>因为 <code>_x</code> 被移动进了函数里，所以它会被自动<a href="../ops/trait.Drop.html" title="trait std::ops::Drop">销毁</a>，而且是在
+函数返回之前。</p>
+<h2 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="examples"></a>示例</h2>
+<p>基本用法：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">let </span>v = <span class="macro">vec!</span>[<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>];
+
+drop(v); <span class="comment">// explicitly drop the vector</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++let+v+=+vec!%5B1,+2,+3%5D;%0A++++%0A++++drop(v);%0A%7D&amp;edition=2024"></a></div>
+<p>由于 <a href="../cell/struct.RefCell.html" title="struct std::cell::RefCell"><code>RefCell</code></a> 是在程序运行时才检查借用规则的，所以 <code>drop</code> 可以
+用来提前释放对 <a href="../cell/struct.RefCell.html" title="struct std::cell::RefCell"><code>RefCell</code></a> 的借用（暂时借用其中值的访问权）：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::cell::RefCell;
+
+<span class="kw">let </span>x = RefCell::new(<span class="number">1</span>);
+
+<span class="kw">let </span><span class="kw-2">mut </span>mutable_borrow = x.borrow_mut();
+<span class="kw-2">*</span>mutable_borrow = <span class="number">1</span>;
+
+drop(mutable_borrow); <span class="comment">// relinquish the mutable borrow on this slot
+
+</span><span class="kw">let </span>borrow = x.borrow();
+<span class="macro">println!</span>(<span class="string">"{}"</span>, <span class="kw-2">*</span>borrow);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::cell::RefCell;%0A++++%0A++++let+x+=+RefCell::new(1);%0A++++%0A++++let+mut+mutable_borrow+=+x.borrow_mut();%0A++++*mutable_borrow+=+1;%0A++++%0A++++drop(mutable_borrow);+//+relinquish+the+mutable+borrow+on+this+slot%0A++++%0A++++let+borrow+=+x.borrow();%0A++++println!(%22%7B%7D%22,+*borrow);%0A%7D&amp;edition=2024"></a></div>
+<p>整数以及其他实现了 <a href="../marker/trait.Copy.html" title="trait std::marker::Copy"><code>Copy</code></a> 的类型不受 <code>drop</code> 影响。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#[derive(Copy, Clone)]
+</span><span class="kw">struct </span>Foo(u8);
+
+<span class="kw">let </span>x = <span class="number">1</span>;
+<span class="kw">let </span>y = Foo(<span class="number">2</span>);
+drop(x); <span class="comment">// a copy of `x` is moved and dropped
+</span>drop(y); <span class="comment">// a copy of `y` is moved and dropped
+
+</span><span class="macro">println!</span>(<span class="string">"x: {}, y: {}"</span>, x, y.<span class="number">0</span>); <span class="comment">// still available</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Ballow(dropping_copy_types)%5D%0A%0Afn+main()+%7B%0A++++%23%5Bderive(Copy,+Clone)%5D%0A++++struct+Foo(u8);%0A++++%0A++++let+x+=+1;%0A++++let+y+=+Foo(2);%0A++++drop(x);+//+a+copy+of+%60x%60+is+moved+and+dropped%0A++++drop(y);+//+a+copy+of+%60y%60+is+moved+and+dropped%0A++++%0A++++println!(%22x:+%7B%7D,+y:+%7B%7D%22,+x,+y.0);%0A%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>

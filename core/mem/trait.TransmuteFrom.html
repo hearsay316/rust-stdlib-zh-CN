@@ -1,0 +1,93 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="标明 `Src` 可以 transmute（按位重新解释，也就是把内存里同样的比特当作另一种类型来读）成 `Self`。"><title>TransmuteFrom in core::mem - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="core" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc trait"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">TransmuteFrom</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../core/index.html"><img class="rust-logo" src="../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../core/index.html">core</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Transmute<wbr>From</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#实现" title="实现">实现</a></li><li><a href="#安全要求" title="安全要求">安全要求</a></li><li><a href="#注意事项" title="注意事项">注意事项</a><ul><li><a href="#可移植性" title="可移植性">可移植性</a></li><li><a href="#稳定性" title="稳定性">稳定性</a></li></ul></li></ul><h3><a href="#provided-methods">Provided Methods</a></h3><ul class="block"><li><a href="#method.transmute" title="transmute">transmute</a></li></ul><h3><a href="#dyn-compatibility">Dyn Compatibility</a></h3><h3><a href="#implementors">Implementors</a></h3></section><div id="rustdoc-modnav"><h2><a href="index.html">In core::<wbr>mem</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">core</a>::<wbr><a href="index.html">mem</a></div><h1>Trait <span class="trait">Transmute<wbr>From</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../src/core/mem/transmutability.rs.html#91-142">Source</a> </span></div><pre class="rust item-decl"><code>pub unsafe trait TransmuteFrom&lt;Src, const ASSUME: <a class="struct" href="struct.Assume.html" title="struct core::mem::Assume">Assume</a> = { Assume::NOTHING }&gt;<div class="where">where
+    Src: ?<a class="trait" href="../marker/trait.Sized.html" title="trait core::marker::Sized">Sized</a>,</div>{
+    // Provided method
+    unsafe fn <a href="#method.transmute" class="fn">transmute</a>(src: Src) -&gt; Self
+       <span class="where">where Src: <a class="trait" href="../marker/trait.Sized.html" title="trait core::marker::Sized">Sized</a>,
+             Self: <a class="trait" href="../marker/trait.Sized.html" title="trait core::marker::Sized">Sized</a></span> { ... }
+}</code></pre><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>transmutability</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/99571">#99571</a>)</span></div></span><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>标明 <code>Src</code> 可以 transmute（按位重新解释，也就是把内存里同样的比特当作另一种类型来读）成 <code>Self</code>。</p>
+<h2 id="实现"><a class="doc-anchor" href="#%E5%AE%9E%E7%8E%B0">§</a><a id="implementation"></a>实现</h2>
+<p>这个 trait（特征，有点像“接口”）没法手动实现。编译器会当场（on-the-fly）为所有满足下列条件的类型实现它，条件是：
+对于类型 <code>Src</code> 和 <code>Self</code>，在给定一组由程序员承担的安全
+义务（见 <a href="struct.Assume.html" title="struct core::mem::Assume"><code>Assume</code></a>）之后，编译器已经证明
+<code>Src</code> 类型的值的比特可以被健全地（soundly，不会破坏安全保证）重新解释为 <code>Self</code>。</p>
+<h2 id="安全要求"><a class="doc-anchor" href="#%E5%AE%89%E5%85%A8%E8%A6%81%E6%B1%82">§</a><a id="safety"></a>安全要求</h2>
+<p>如果 <code>Dst: TransmuteFrom&lt;Src, ASSUMPTIONS&gt;</code>，编译器保证：
+<code>Src</code> 可以健全地<em>联合 transmute</em>（union-transmute）成 <code>Dst</code> 类型的值，前提是
+程序员已经保证：给定的 <a href="struct.Assume.html" title="struct core::mem::Assume"><code>ASSUMPTIONS</code></a>
+都得到了满足。</p>
+<p>联合 transmute 指的是任何下面这种形式的按位重新解释（bit-reinterpretation）转换：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">pub unsafe fn </span>transmute_via_union&lt;Src, Dst&gt;(src: Src) -&gt; Dst {
+    <span class="kw">use </span>core::mem::ManuallyDrop;
+
+    <span class="attr">#[repr(C)]
+    </span><span class="kw">union </span>Transmute&lt;Src, Dst&gt; {
+        src: ManuallyDrop&lt;Src&gt;,
+        dst: ManuallyDrop&lt;Dst&gt;,
+    }
+
+    <span class="kw">let </span>transmute = Transmute {
+        src: ManuallyDrop::new(src),
+    };
+
+    <span class="kw">let </span>dst = <span class="kw">unsafe </span>{ transmute.dst };
+
+    ManuallyDrop::into_inner(dst)
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23%5Ballow(unused_extern_crates)%5D%0Aextern+crate+r%23core;%0Afn+main()+%7B%0A++++pub+unsafe+fn+transmute_via_union%3CSrc,+Dst%3E(src:+Src)+-%3E+Dst+%7B%0A++++++++use+core::mem::ManuallyDrop;%0A++++%0A++++++++%23%5Brepr(C)%5D%0A++++++++union+Transmute%3CSrc,+Dst%3E+%7B%0A++++++++++++src:+ManuallyDrop%3CSrc%3E,%0A++++++++++++dst:+ManuallyDrop%3CDst%3E,%0A++++++++%7D%0A++++%0A++++++++let+transmute+=+Transmute+%7B%0A++++++++++++src:+ManuallyDrop::new(src),%0A++++++++%7D;%0A++++%0A++++++++let+dst+=+unsafe+%7B+transmute.dst+%7D;%0A++++%0A++++++++ManuallyDrop::into_inner(dst)%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<p>注意，这种写法比
+<a href="fn.transmute_copy.html" title="fn core::mem::transmute_copy"><code>mem::transmute_copy</code></a> 更宽松；联合 transmute 允许
+这样的转换：在 <code>Src</code> 的比特后面接上填充（padding，不存放有效数据的字节），用来填满
+<code>Self</code> 末尾那些未初始化的字节；例如：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#![feature(transmutability)]
+
+</span><span class="kw">use </span>core::mem::{Assume, TransmuteFrom};
+
+<span class="kw">let </span>src = <span class="number">42u8</span>; <span class="comment">// size = 1
+
+</span><span class="attr">#[repr(C, align(<span class="number">2</span>))]
+</span><span class="kw">struct </span>Dst(u8); <span class="comment">// size = 2
+</span><span class="kw">let _ </span>= <span class="kw">unsafe </span>{
+    &lt;Dst <span class="kw">as </span>TransmuteFrom&lt;u8, { Assume::SAFETY }&gt;&gt;::transmute(src)
+};</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(transmutability)%5D%0A%0A%0A%23%5Ballow(unused_extern_crates)%5D%0Aextern+crate+r%23core;%0Afn+main()+%7B%0A++++use+core::mem::%7BAssume,+TransmuteFrom%7D;%0A++++%0A++++let+src+=+42u8;+//+size+=+1%0A++++%0A++++%23%5Brepr(C,+align(2))%5D%0A++++struct+Dst(u8);+//+size+=+2%0A++++let+_+=+unsafe+%7B%0A++++++++%3CDst+as+TransmuteFrom%3Cu8,+%7B+Assume::SAFETY+%7D%3E%3E::transmute(src)%0A++++%7D;%0A%7D&amp;version=nightly&amp;edition=2024"></a></div><h2 id="注意事项"><a class="doc-anchor" href="#%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9">§</a><a id="caveats"></a>注意事项</h2><h3 id="可移植性"><a class="doc-anchor" href="#%E5%8F%AF%E7%A7%BB%E6%A4%8D%E6%80%A7">§</a><a id="portability"></a>可移植性</h3>
+<p>这个 trait 的实现不提供任何可移植性（portability，指换一套环境后结果保持不变）方面的保证，
+无论是换一套工具链（toolchain，编译用的整套工具）、换个目标平台，还是重新编译一次。
+对于 <code>Src</code>、<code>Self</code> 和 <code>ASSUME</code> 的某些组合，这个 trait 可能只在
+某些工具链、目标平台或某几次编译里有实现，在另一些里则没有。例如，如果
+<code>Src</code> 或 <code>Self</code> 的布局（layout，即数据在内存里怎么排列）是非确定的（non-deterministic，每次编译的结果可能不同），那么这个 trait 到底有没有
+实现，也可能是不确定的。即使 <code>Src</code>
+和 <code>Self</code> 的布局是确定的（deterministic，每次编译都一样；例如它们是 <code>repr(C)</code> 结构体），
+Rust 并没有规定它的基本整数类型（primitive integer type，内建的整数类型）的对齐（alignment，对内存地址的倍数要求），而且
+凡是包含这些类型的布局，都可能随着工具链、目标平台或者
+不同次的编译而变化。</p>
+<h3 id="稳定性"><a class="doc-anchor" href="#%E7%A8%B3%E5%AE%9A%E6%80%A7">§</a><a id="stability"></a>稳定性</h3>
+<p>这个 trait 的实现不提供任何 SemVer（语义化版本号，版本号的变化用来表明兼容性有没有被破坏）
+稳定性保证：定义 <code>Src</code> 和 <code>Self</code> 类型的 crate（代码包）换了版本之后，不能指望实现保持不变。
+如果 SemVer 稳定性对你的程序至关重要，你必须去查
+定义 <code>Src</code> 和 <code>Self</code> 的那些 crate 的文档。注意，仅仅写了
+<code>repr(C)</code>，并不代表它带有“SemVer 稳定”这条安全不变量。
+此外，稳定并不等于可移植。例如，
+<code>usize</code> 的大小是稳定的，但不可移植。</p>
+</div></details><h2 id="provided-methods" class="section-header">Provided Methods<a href="#provided-methods" class="anchor">§</a></h2><div class="methods"><details class="toggle method-toggle" open><summary><section id="method.transmute" class="method"><a class="src rightside" href="../../src/core/mem/transmutability.rs.html#116-141">Source</a><h4 class="code-header">unsafe fn <a href="#method.transmute" class="fn">transmute</a>(src: Src) -&gt; Self<div class="where">where
+    Src: <a class="trait" href="../marker/trait.Sized.html" title="trait core::marker::Sized">Sized</a>,
+    Self: <a class="trait" href="../marker/trait.Sized.html" title="trait core::marker::Sized">Sized</a>,</div></h4></section><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>transmutability</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/99571">#99571</a>)</span></div></span></summary><div class="docblock"><p>把一个 <code>Src</code> 类型的值 transmute（按位重新解释）成 <code>Self</code>。</p>
+<h5 id="安全要求-1"><a class="doc-anchor" href="#%E5%AE%89%E5%85%A8%E8%A6%81%E6%B1%82-1">§</a><a id="safety"></a>安全要求</h5>
+<p>调用者要承担哪些安全义务，取决于 <code>ASSUME</code> 的值：</p>
+<ul>
+<li>如果设置了 <a href="struct.Assume.html#structfield.alignment" title="field core::mem::Assume::alignment"><code>ASSUME.alignment</code></a>，调用者必须保证：
+返回的 <code>Self</code> 里各个引用（reference，安全地指向另一个值的访问方式）的地址，都满足
+它们所指向类型的对齐要求。</li>
+<li>如果设置了 <a href="struct.Assume.html#structfield.lifetimes" title="field core::mem::Assume::lifetimes"><code>ASSUME.lifetimes</code></a>，调用者必须保证：
+返回的 <code>Self</code> 里的引用不会比
+它们所指向的值活得更久。</li>
+<li>如果设置了 <a href="struct.Assume.html#structfield.safety" title="field core::mem::Assume::safety"><code>ASSUME.safety</code></a>，返回的值可能不
+满足 <code>Self</code> 的库级安全不变量（library safety invariant，由写这个库的人规定的安全规则），所以调用者必须
+保证：在使用
+返回的值时不会出现未定义行为（undefined behavior，Rust 不保证程序会怎样运行）。</li>
+<li>如果设置了 <a href="struct.Assume.html#structfield.validity" title="field core::mem::Assume::validity"><code>ASSUME.validity</code></a>，调用者必须保证：
+<code>src</code> 是一个比特层面合法（bit-valid）的 <code>Self</code> 实例。</li>
+</ul>
+<p>在履行上述义务（如果有的话）时，调用者<em>不能</em>
+认为这个 trait 本身对布局的
+<a href="#portability">可移植性</a>或<a href="#stability">稳定性</a>提供了任何保证。</p>
+</div></details></div><h2 id="dyn-compatibility" class="section-header">Dyn Compatibility<a href="#dyn-compatibility" class="anchor">§</a></h2><div class="dyn-compatibility-info"><p>This trait is <b>not</b> <a href="https://doc.rust-lang.org/nightly/reference/items/traits.html#dyn-compatibility">dyn compatible</a>.</p><p><i>In older versions of Rust, dyn compatibility was called "object safety".</i></p></div><h2 id="implementors" class="section-header">Implementors<a href="#implementors" class="anchor">§</a></h2><div id="implementors-list"></div><script src="../../trait.impl/core/mem/transmutability/trait.TransmuteFrom.js" async></script></section></div></main></body></html>

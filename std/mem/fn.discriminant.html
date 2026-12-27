@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="返回一个值，它能唯一地标识 `v` 所在的枚举变体（variant，枚举的一种可能取值）。"><title>discriminant in std::mem - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc fn"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">discriminant</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../std/index.html"><img class="rust-logo" src="../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">discriminant</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#稳定性" title="稳定性">稳定性</a></li><li><a href="#示例" title="示例">示例</a><ul><li><a href="#获取判别值的数值" title="获取判别值的数值">获取判别值的数值</a></li></ul></li></ul></section><div id="rustdoc-modnav"><h2><a href="index.html">In std::<wbr>mem</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">std</a>::<wbr><a href="index.html">mem</a></div><h1>Function <span class="fn">discriminant</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><span class="since" title="Stable since Rust version 1.21.0, const since 1.75.0">1.21.0 (const: 1.75.0)</span> · <a class="src" href="../../src/core/mem/mod.rs.html#1551">Source</a> </span></div><pre class="rust item-decl"><code>pub const fn discriminant&lt;T&gt;(v: <a class="primitive" href="../primitive.reference.html">&amp;T</a>) -&gt; <a class="struct" href="struct.Discriminant.html" title="struct std::mem::Discriminant">Discriminant</a>&lt;T&gt;</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>返回一个值，它能唯一地标识 <code>v</code> 所在的枚举变体（variant，枚举的一种可能取值）。</p>
+<p>如果 <code>T</code> 不是枚举，调用这个函数不会导致未定义行为（UB，Rust 不规定会发生什么），但
+返回值是未指定的。</p>
+<h2 id="稳定性"><a class="doc-anchor" href="#%E7%A8%B3%E5%AE%9A%E6%80%A7">§</a><a id="stability"></a>稳定性</h2>
+<p>如果枚举的定义变了，枚举变体的判别值也可能跟着变。不过，只要用的是同一个编译器，某个变体的判别值
+在多次编译之间是不会变的。更多细节请看 <a href="../../reference/items/enumerations.html#custom-discriminant-values-for-fieldless-enumerations">Rust 参考手册</a>，
+那里有进一步的说明。</p>
+<p><a href="struct.Discriminant.html" title="struct std::mem::Discriminant"><code>Discriminant&lt;T&gt;</code></a> 的值和 <code>T</code> 中的任何<em>自由生命周期</em>（free lifetime，像普通参数那样直接写出来的生命周期）都没有关系。因此，
+把 <code>Discriminant&lt;Foo&lt;'a&gt;&gt;</code> 当作 <code>Discriminant&lt;Foo&lt;'b&gt;&gt;</code> 来读或写（无论是通过
+<a href="fn.transmute.html" title="fn std::mem::transmute"><code>transmute</code></a> 还是别的办法），永远是健全的（不会造成未定义行为）。但请注意，这一点对其他种类的
+泛型参数，以及对高阶生命周期（higher-ranked lifetime，意思是“对任意生命周期都成立”）来说，<strong>并不</strong>成立；<code>Discriminant&lt;Foo&lt;A&gt;&gt;</code> 和
+<code>Discriminant&lt;Foo&lt;B&gt;&gt;</code>，以及 <code>Discriminant&lt;Bar&lt;dyn for&lt;'a&gt; Trait&lt;'a&gt;&gt;&gt;</code> 和
+<code>Discriminant&lt;Bar&lt;dyn Trait&lt;'static&gt;&gt;&gt;</code>，可能互不兼容。</p>
+<h2 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="examples"></a>示例</h2>
+<p>可以用它来比较带有数据的枚举，同时不管
+数据具体是什么：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::mem;
+
+<span class="kw">enum </span>Foo { A(<span class="kw-2">&amp;</span><span class="lifetime">'static </span>str), B(i32), C(i32) }
+
+<span class="macro">assert_eq!</span>(mem::discriminant(<span class="kw-2">&amp;</span>Foo::A(<span class="string">"bar"</span>)), mem::discriminant(<span class="kw-2">&amp;</span>Foo::A(<span class="string">"baz"</span>)));
+<span class="macro">assert_eq!</span>(mem::discriminant(<span class="kw-2">&amp;</span>Foo::B(<span class="number">1</span>)), mem::discriminant(<span class="kw-2">&amp;</span>Foo::B(<span class="number">2</span>)));
+<span class="macro">assert_ne!</span>(mem::discriminant(<span class="kw-2">&amp;</span>Foo::B(<span class="number">3</span>)), mem::discriminant(<span class="kw-2">&amp;</span>Foo::C(<span class="number">3</span>)));</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::mem;%0A++++%0A++++enum+Foo+%7B+A(%26'static+str),+B(i32),+C(i32)+%7D%0A++++%0A++++assert_eq!(mem::discriminant(%26Foo::A(%22bar%22)),+mem::discriminant(%26Foo::A(%22baz%22)));%0A++++assert_eq!(mem::discriminant(%26Foo::B(1)),+mem::discriminant(%26Foo::B(2)));%0A++++assert_ne!(mem::discriminant(%26Foo::B(3)),+mem::discriminant(%26Foo::C(3)));%0A%7D&amp;edition=2024"></a></div><h3 id="获取判别值的数值"><a class="doc-anchor" href="#%E8%8E%B7%E5%8F%96%E5%88%A4%E5%88%AB%E5%80%BC%E7%9A%84%E6%95%B0%E5%80%BC">§</a><a id="accessing-the-numeric-value-of-the-discriminant"></a>获取判别值的数值</h3>
+<p>注意，用 <a href="fn.transmute.html" title="fn std::mem::transmute"><code>transmute</code></a> 把 <a href="struct.Discriminant.html" title="struct std::mem::Discriminant"><code>Discriminant</code></a> 转换成基本类型（primitive，像整数这样的简单类型）是<em>未定义行为</em>！</p>
+<p>如果一个枚举只有单元变体（不带任何数据的变体），那么可以通过
+<a href="../../std/keyword.as.html"><code>as</code></a> 强制转换来获取判别值的数值：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">enum </span>Enum {
+    Foo,
+    Bar,
+    Baz,
+}
+
+<span class="macro">assert_eq!</span>(<span class="number">0</span>, Enum::Foo <span class="kw">as </span>isize);
+<span class="macro">assert_eq!</span>(<span class="number">1</span>, Enum::Bar <span class="kw">as </span>isize);
+<span class="macro">assert_eq!</span>(<span class="number">2</span>, Enum::Baz <span class="kw">as </span>isize);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++enum+Enum+%7B%0A++++++++Foo,%0A++++++++Bar,%0A++++++++Baz,%0A++++%7D%0A++++%0A++++assert_eq!(0,+Enum::Foo+as+isize);%0A++++assert_eq!(1,+Enum::Bar+as+isize);%0A++++assert_eq!(2,+Enum::Baz+as+isize);%0A%7D&amp;edition=2024"></a></div>
+<p>如果一个枚举明确选用了<a href="../../reference/type-layout.html#primitive-representations">原始表示形式</a>来存放它的判别值，
+那么就可以用指针去读取存放判别值的那块内存位置。
+但是，对于使用<a href="../../reference/type-layout.html#the-default-representation">默认表示形式</a>的枚举，<strong>不能</strong>这样做，因为
+判别值采用什么样的布局（layout，数据在内存里怎样排列）、存放在哪里，都是没有定义的——它甚至可能
+根本没有被存储！</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#[repr(u8)]
+</span><span class="kw">enum </span>Enum {
+    Unit,
+    Tuple(bool),
+    Struct { a: bool },
+}
+
+<span class="kw">impl </span>Enum {
+    <span class="kw">fn </span>discriminant(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; u8 {
+        <span class="comment">// SAFETY: Because `Self` is marked `repr(u8)`, its layout is a `repr(C)` `union`
+        // between `repr(C)` structs, each of which has the `u8` discriminant as its first
+        // field, so we can read the discriminant without offsetting the pointer.
+        </span><span class="kw">unsafe </span>{ <span class="kw-2">*</span>&lt;<span class="kw-2">*const </span><span class="kw">_</span>&gt;::from(<span class="self">self</span>).cast::&lt;u8&gt;() }
+    }
+}
+
+<span class="kw">let </span>unit_like = Enum::Unit;
+<span class="kw">let </span>tuple_like = Enum::Tuple(<span class="bool-val">true</span>);
+<span class="kw">let </span>struct_like = Enum::Struct { a: <span class="bool-val">false </span>};
+<span class="macro">assert_eq!</span>(<span class="number">0</span>, unit_like.discriminant());
+<span class="macro">assert_eq!</span>(<span class="number">1</span>, tuple_like.discriminant());
+<span class="macro">assert_eq!</span>(<span class="number">2</span>, struct_like.discriminant());
+
+<span class="comment">// ⚠️ This is undefined behavior. Don't do this. ⚠️
+// assert_eq!(0, unsafe { std::mem::transmute::&lt;_, u8&gt;(std::mem::discriminant(&amp;unit_like)) });</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++%23%5Brepr(u8)%5D%0A++++enum+Enum+%7B%0A++++++++Unit,%0A++++++++Tuple(bool),%0A++++++++Struct+%7B+a:+bool+%7D,%0A++++%7D%0A++++%0A++++impl+Enum+%7B%0A++++++++fn+discriminant(%26self)+-%3E+u8+%7B%0A++++++++++++//+SAFETY:+Because+%60Self%60+is+marked+%60repr(u8)%60,+its+layout+is+a+%60repr(C)%60+%60union%60%0A++++++++++++//+between+%60repr(C)%60+structs,+each+of+which+has+the+%60u8%60+discriminant+as+its+first%0A++++++++++++//+field,+so+we+can+read+the+discriminant+without+offsetting+the+pointer.%0A++++++++++++unsafe+%7B+*%3C*const+_%3E::from(self).cast::%3Cu8%3E()+%7D%0A++++++++%7D%0A++++%7D%0A++++%0A++++let+unit_like+=+Enum::Unit;%0A++++let+tuple_like+=+Enum::Tuple(true);%0A++++let+struct_like+=+Enum::Struct+%7B+a:+false+%7D;%0A++++assert_eq!(0,+unit_like.discriminant());%0A++++assert_eq!(1,+tuple_like.discriminant());%0A++++assert_eq!(2,+struct_like.discriminant());%0A%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="在类型之间转换、给导入的项改名，或者给指向关联项的路径加上限定。"><title>as - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../" data-static-root-path="../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../static.files/favicon-044be391.svg"></head><body class="rustdoc keyword"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">as</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../std/index.html"><img class="rust-logo" src="../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">as</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#类型转换" title="类型转换">类型转换</a></li><li><a href="#给导入的项改名" title="给导入的项改名">给导入的项改名</a></li><li><a href="#给路径加限定" title="给路径加限定">给路径加限定</a></li><li><a href="#延伸阅读" title="延伸阅读">延伸阅读</a></li></ul></section><div id="rustdoc-modnav"><h2 class="in-crate"><a href="index.html">In crate std</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1>Keyword <span class="keyword">as</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../src/std/core/src/keyword_docs.rs.html#76">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>在类型之间转换、给导入的项改名，或者给指向关联项的路径加上限定。</p>
+<h2 id="类型转换"><a class="doc-anchor" href="#%E7%B1%BB%E5%9E%8B%E8%BD%AC%E6%8D%A2">§</a><a id="type-casting"></a>类型转换</h2>
+<p><code>as</code> 最常见的用途是把基本类型（primitive types，像整数、布尔值这样的内置类型）转换成别的基本类型，但它还有
+其他用途，包括把指针（pointer，记着某个内存位置的东西）转换成地址（address，内存位置的编号）、把地址转换成指针，以及把指针转换成
+别的指针。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">let </span>thing1: u8 = <span class="number">89.0 </span><span class="kw">as </span>u8;
+<span class="macro">assert_eq!</span>(<span class="string">'B' </span><span class="kw">as </span>u32, <span class="number">66</span>);
+<span class="macro">assert_eq!</span>(thing1 <span class="kw">as </span>char, <span class="string">'Y'</span>);
+<span class="kw">let </span>thing2: f32 = thing1 <span class="kw">as </span>f32 + <span class="number">10.5</span>;
+<span class="macro">assert_eq!</span>(<span class="bool-val">true </span><span class="kw">as </span>u8 + thing2 <span class="kw">as </span>u8, <span class="number">100</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++let+thing1:+u8+=+89.0+as+u8;%0A++++assert_eq!('B'+as+u32,+66);%0A++++assert_eq!(thing1+as+char,+'Y');%0A++++let+thing2:+f32+=+thing1+as+f32+%2B+10.5;%0A++++assert_eq!(true+as+u8+%2B+thing2+as+u8,+100);%0A%7D&amp;edition=2024"></a></div>
+<p>一般来说，凡是可以通过标注类型来完成的转换，也都可以用 <code>as</code> 来完成，
+所以你可以不写 <code>let x: u32 = 123</code>，而写 <code>let x = 123 as u32</code>（不过注意：那种情况下，写 <code>let x: u32 = 123</code> 会更好）。但是反过来就不成立了；
+显式地使用 <code>as</code> 可以多做几种隐式情况下不允许的强制转换（coercion，编译器自动帮你做的类型转换），比如
+改变裸指针（raw pointer，不受编译器安全检查保护的指针）的类型，或者把闭包（可以当作值传来传去的函数）转换成裸指针。</p>
+<p>可以把 <code>as</code> 看作 <code>From</code> 和 <code>Into</code> 的基础：<code>as</code> 只能用于基本类型
+（<code>u8</code>、<code>bool</code>、<code>str</code>、指针等），而 <code>From</code> 和 <code>Into</code> 还能用于像
+<code>String</code> 或 <code>Vec</code> 这样的类型。</p>
+<p>当目标类型可以被推断出来时，<code>as</code> 还可以和占位符 <code>_</code> 一起使用。注意，
+这样做可能导致类型推断出问题，所以这种代码通常应该写明具体的类型，这样既清楚又稳定。
+这种写法在转换指针时最有用，也就是写成 <code>as *const _</code> 或
+<code>as *mut _</code>。不过，更推荐用 <a href="primitive.pointer.html#method.cast" title="method pointer::cast"><code>cast</code></a> 方法来代替 <code>as *const _</code>；
+对于 <code>as *mut _</code> 也是<a href="primitive.pointer.html#method.cast-1">如此</a>：这些方法能让意图更清楚。</p>
+<h2 id="给导入的项改名"><a class="doc-anchor" href="#%E7%BB%99%E5%AF%BC%E5%85%A5%E7%9A%84%E9%A1%B9%E6%94%B9%E5%90%8D">§</a><a id="renaming-imports"></a>给导入的项改名</h2>
+<p><code>as</code> 也用来在 <a href="keyword.use.html"><code>use</code></a> 语句和 <a href="keyword.crate.html"><code>extern crate</code></a> 语句里给导入的项改名：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::{mem <span class="kw">as </span>memory, net <span class="kw">as </span>network};
+<span class="comment">// Now you can use the names `memory` and `network` to refer to `std::mem` and `std::net`.</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++%23%5Ballow(unused_imports)%5D%0A++++use+std::%7Bmem+as+memory,+net+as+network%7D;%0A%7D&amp;edition=2024"></a></div><h2 id="给路径加限定"><a class="doc-anchor" href="#%E7%BB%99%E8%B7%AF%E5%BE%84%E5%8A%A0%E9%99%90%E5%AE%9A">§</a><a id="qualifying-paths"></a>给路径加限定</h2>
+<p>你还会发现，对于 <code>From</code> 和 <code>Into</code>，其实对于所有的 trait（特征）来说，都可以用 <code>as</code> 来写出
+<em>完全限定路径</em>（fully qualified path），这是一种用来区分关联项（也就是函数、
+常量和类型）的手段。例如，如果你有一个类型，它实现了两个 trait，而这两个 trait 带有名字相同的
+方法（例如 <code>Into::&lt;u32&gt;::into</code> 和 <code>Into::&lt;u64&gt;::into</code>），你就可以写清楚自己要用的是哪一个方法，
+写法是 <code>&lt;MyThing as Into&lt;u32&gt;&gt;::into(my_thing)</code><sup id="fnref1"><a href="#fn1">1</a></sup>。这样写相当啰嗦，
+不过好在 Rust 的类型推断通常能让你不必这样写，尽管偶尔还是
+需要它，尤其是对于返回泛型类型（如 <code>Into::into</code>）的方法，或者
+不接收 <code>self</code> 的方法。它更常出现在宏（macro）里，在那里它能提供必要的
+卫生性（hygiene，指宏里用到的名字不会和宏外面同名的东西混在一起）。</p>
+<h2 id="延伸阅读"><a class="doc-anchor" href="#%E5%BB%B6%E4%BC%B8%E9%98%85%E8%AF%BB">§</a><a id="further-reading"></a>延伸阅读</h2>
+<p>想进一步了解 <code>as</code> 能做什么，请看 Reference（Rust 语言参考手册）里关于<a href="../reference/expressions/operator-expr.html#type-cast-expressions">类型转换表达式</a>、
+<a href="https://doc.rust-lang.org/reference/items/use-declarations.html#as-renames">给导入的项改名</a>和<a href="https://doc.rust-lang.org/reference/items/extern-crates.html#r-items.extern-crate.as">给 <code>extern</code> crate 改名</a>
+以及<a href="../reference/paths.html#qualified-paths">限定路径</a>的内容。</p>
+<div class="footnotes"><hr><ol><li id="fn1"><p>你大概永远都不该对 <code>Into</code> 使用这种写法，而应该写
+<code>T::from(my_thing)</code>。只不过碰巧没有什么能很好展示这种写法的例子，在
+标准库里也没有。另外，在写这段文档的时候，编译器往往会建议用完全限定的
+路径来修复有歧义的 <code>Into::into</code> 调用，所以希望这个例子你看着会觉得眼熟。&nbsp;<a href="#fnref1">↩</a></p></li></ol></div></div></details></section></div></main></body></html>

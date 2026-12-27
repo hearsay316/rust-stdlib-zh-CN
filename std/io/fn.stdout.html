@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="创建一个新的句柄，指向当前进程的标准输出。"><title>stdout in std::io - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc fn"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">stdout</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../std/index.html"><img class="rust-logo" src="../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">stdout</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#注意windows-上的可移植性考虑" title="注意：Windows 上的可移植性考虑">注意：Windows 上的可移植性考虑</a></li><li><a href="#示例" title="示例">示例</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="index.html">In std::io</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">std</a>::<wbr><a href="index.html">io</a></div><h1>Function <span class="fn">stdout</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../src/std/io/stdio.rs.html#707-712">Source</a> </span></div><pre class="rust item-decl"><code>pub fn stdout() -&gt; <a class="struct" href="struct.Stdout.html" title="struct std::io::Stdout">Stdout</a> <span tabindex=0 class="tooltip" data-notable-ty="Stdout">ⓘ</span></code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>创建一个新的句柄，指向当前进程的标准输出。</p>
+<p>返回的每个句柄都是一个共享的全局缓冲区的引用，
+对它的访问通过一个互斥锁来同步。如果你需要更明确地
+控制加锁，请参阅 <a href="struct.Stdout.html#method.lock" title="method std::io::Stdout::lock"><code>Stdout::lock</code></a> 方法。</p>
+<p>默认情况下，当这个句柄连接到终端时，它是按行缓冲的，这
+意味着遇到换行符（<code>\n</code>）时它会自动刷新。要立即
+输出，你可以手动调用 <a href="trait.Write.html#tymethod.flush" title="method std::io::Write::flush"><code>flush</code></a> 方法。当这个句柄离开
+作用域时，缓冲区会被自动刷新。</p>
+<h4 id="注意windows-上的可移植性考虑"><a class="doc-anchor" href="#%E6%B3%A8%E6%84%8Fwindows-%E4%B8%8A%E7%9A%84%E5%8F%AF%E7%A7%BB%E6%A4%8D%E6%80%A7%E8%80%83%E8%99%91">§</a><a id="note-windows-portability-considerations"></a>注意：Windows 上的可移植性考虑</h4>
+<p>在控制台中运行时，这个流的 Windows 实现会把字节
+解码为 UTF-8，并把格式错误的序列替换成 Unicode 替换字符（U+FFFD）。</p>
+<p>在一个没有附加控制台的进程中（例如使用了
+<code>#![windows_subsystem = "windows"]</code> 的进程），或者在由这样的进程派生的子进程中，
+所包含的句柄会是 null。在这种情况下，标准库的 <code>Read</code> 和
+<code>Write</code> 什么也不做，并悄悄地成功。所有其他的 I/O 操作，无论是通过
+标准库还是通过直接的 Windows API 调用，都会失败。</p>
+<h2 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="examples"></a>示例</h2>
+<p>使用隐式同步：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::io::{<span class="self">self</span>, Write};
+
+<span class="kw">fn </span>main() -&gt; io::Result&lt;()&gt; {
+    io::stdout().write_all(<span class="string">b"hello world"</span>)<span class="question-mark">?</span>;
+
+    <span class="prelude-val">Ok</span>(())
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+std::io::%7Bself,+Write%7D;%0A%0Afn+main()+-%3E+io::Result%3C()%3E+%7B%0A++++io::stdout().write_all(b%22hello+world%22)?;%0A%0A++++Ok(())%0A%7D&amp;edition=2024"></a></div>
+<p>使用显式同步：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::io::{<span class="self">self</span>, Write};
+
+<span class="kw">fn </span>main() -&gt; io::Result&lt;()&gt; {
+    <span class="kw">let </span>stdout = io::stdout();
+    <span class="kw">let </span><span class="kw-2">mut </span>handle = stdout.lock();
+
+    handle.write_all(<span class="string">b"hello world"</span>)<span class="question-mark">?</span>;
+
+    <span class="prelude-val">Ok</span>(())
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+std::io::%7Bself,+Write%7D;%0A%0Afn+main()+-%3E+io::Result%3C()%3E+%7B%0A++++let+stdout+=+io::stdout();%0A++++let+mut+handle+=+stdout.lock();%0A%0A++++handle.write_all(b%22hello+world%22)?;%0A%0A++++Ok(())%0A%7D&amp;edition=2024"></a></div>
+<p>确保输出被立即刷新：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::io::{<span class="self">self</span>, Write};
+
+<span class="kw">fn </span>main() -&gt; io::Result&lt;()&gt; {
+    <span class="kw">let </span><span class="kw-2">mut </span>stdout = io::stdout();
+    stdout.write_all(<span class="string">b"hello, "</span>)<span class="question-mark">?</span>;
+    stdout.flush()<span class="question-mark">?</span>;                <span class="comment">// Manual flush
+    </span>stdout.write_all(<span class="string">b"world!\n"</span>)<span class="question-mark">?</span>; <span class="comment">// Automatically flushed
+    </span><span class="prelude-val">Ok</span>(())
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+std::io::%7Bself,+Write%7D;%0A%0Afn+main()+-%3E+io::Result%3C()%3E+%7B%0A++++let+mut+stdout+=+io::stdout();%0A++++stdout.write_all(b%22hello,+%22)?;%0A++++stdout.flush()?;++++++++++++++++//+Manual+flush%0A++++stdout.write_all(b%22world!%5Cn%22)?;+//+Automatically+flushed%0A++++Ok(())%0A%7D&amp;edition=2024"></a></div></div></details><script type="text/json" id="notable-traits-data">{"Stdout":"<h3>Notable traits for <code><a class=\"struct\" href=\"struct.Stdout.html\" title=\"struct std::io::Stdout\">Stdout</a></code></h3><pre><code><div class=\"where\">impl <a class=\"trait\" href=\"trait.Write.html\" title=\"trait std::io::Write\">Write</a> for <a class=\"struct\" href=\"struct.Stdout.html\" title=\"struct std::io::Stdout\">Stdout</a></div><div class=\"where\">impl <a class=\"trait\" href=\"trait.Write.html\" title=\"trait std::io::Write\">Write</a> for &amp;<a class=\"struct\" href=\"struct.Stdout.html\" title=\"struct std::io::Stdout\">Stdout</a></div></code></pre>"}</script></section></div></main></body></html>

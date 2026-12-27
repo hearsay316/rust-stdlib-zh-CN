@@ -1,0 +1,375 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="用 `Result` 类型进行错误处理。"><title>std::result - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module result</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../std/index.html"><img class="rust-logo" src="../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module result</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#result-必须被使用" title="Result 必须被使用">Result 必须被使用</a></li><li><a href="#问号运算符-" title="问号运算符 `?`">问号运算符 <code>?</code></a></li><li><a href="#表示方式" title="表示方式">表示方式</a></li><li><a href="#方法概览" title="方法概览">方法概览</a><ul><li><a href="#查询变体" title="查询变体">查询变体</a></li><li><a href="#处理引用的适配器" title="处理引用的适配器">处理引用的适配器</a></li><li><a href="#提取包含的值" title="提取包含的值">提取包含的值</a></li><li><a href="#转换包含的值" title="转换包含的值">转换包含的值</a></li><li><a href="#布尔运算符" title="布尔运算符">布尔运算符</a></li><li><a href="#比较运算符" title="比较运算符">比较运算符</a></li><li><a href="#迭代-result" title="迭代 `Result`">迭代 <code>Result</code></a></li><li><a href="#收集到-result-中" title="收集到 `Result` 中">收集到 <code>Result</code> 中</a></li></ul></li></ul><h3><a href="#structs">Module Items</a></h3><ul class="block"><li><a href="#structs" title="Structs">Structs</a></li><li><a href="#enums" title="Enums">Enums</a></li></ul></section><div id="rustdoc-modnav"><h2 class="in-crate"><a href="../index.html">In crate std</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">std</a></div><h1>Module <span>result</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../src/core/lib.rs.html#329">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>用 <code>Result</code> 类型进行错误处理。</p>
+<p><a href="enum.Result.html" title="enum std::result::Result"><code>Result&lt;T, E&gt;</code></a> 是用来返回和传播
+错误的类型。它是一个枚举，有两个变体：<a href="enum.Result.html#variant.Ok" title="variant std::result::Result::Ok"><code>Ok(T)</code></a>，表示
+成功并包含一个值；以及 <a href="enum.Result.html#variant.Err" title="variant std::result::Result::Err"><code>Err(E)</code></a>，表示错误
+并包含一个错误值。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">enum </span><span class="prelude-ty">Result</span>&lt;T, E&gt; {
+   <span class="prelude-val">Ok</span>(T),
+   <span class="prelude-val">Err</span>(E),
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++%23%5Ballow(dead_code)%5D%0A++++enum+Result%3CT,+E%3E+%7B%0A+++++++Ok(T),%0A+++++++Err(E),%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<p>函数在错误是预期中的、并且错误是可恢复的时候返回 <a href="enum.Result.html" title="enum std::result::Result"><code>Result</code></a>。
+在 <code>std</code> crate 中，<a href="enum.Result.html" title="enum std::result::Result"><code>Result</code></a> 最常用于
+<a href="../../std/io/index.html">I/O</a>。</p>
+<p>一个返回 <a href="enum.Result.html" title="enum std::result::Result"><code>Result</code></a> 的简单函数可以像这样
+定义和使用：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#[derive(Debug)]
+</span><span class="kw">enum </span>Version { Version1, Version2 }
+
+<span class="kw">fn </span>parse_version(header: <span class="kw-2">&amp;</span>[u8]) -&gt; <span class="prelude-ty">Result</span>&lt;Version, <span class="kw-2">&amp;</span><span class="lifetime">'static </span>str&gt; {
+    <span class="kw">match </span>header.get(<span class="number">0</span>) {
+        <span class="prelude-val">None </span>=&gt; <span class="prelude-val">Err</span>(<span class="string">"invalid header length"</span>),
+        <span class="prelude-val">Some</span>(<span class="kw-2">&amp;</span><span class="number">1</span>) =&gt; <span class="prelude-val">Ok</span>(Version::Version1),
+        <span class="prelude-val">Some</span>(<span class="kw-2">&amp;</span><span class="number">2</span>) =&gt; <span class="prelude-val">Ok</span>(Version::Version2),
+        <span class="prelude-val">Some</span>(<span class="kw">_</span>) =&gt; <span class="prelude-val">Err</span>(<span class="string">"invalid version"</span>),
+    }
+}
+
+<span class="kw">let </span>version = parse_version(<span class="kw-2">&amp;</span>[<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>]);
+<span class="kw">match </span>version {
+    <span class="prelude-val">Ok</span>(v) =&gt; <span class="macro">println!</span>(<span class="string">"working with version: {v:?}"</span>),
+    <span class="prelude-val">Err</span>(e) =&gt; <span class="macro">println!</span>(<span class="string">"error parsing header: {e:?}"</span>),
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++%23%5Bderive(Debug)%5D%0A++++enum+Version+%7B+Version1,+Version2+%7D%0A++++%0A++++fn+parse_version(header:+%26%5Bu8%5D)+-%3E+Result%3CVersion,+%26'static+str%3E+%7B%0A++++++++match+header.get(0)+%7B%0A++++++++++++None+=%3E+Err(%22invalid+header+length%22),%0A++++++++++++Some(%261)+=%3E+Ok(Version::Version1),%0A++++++++++++Some(%262)+=%3E+Ok(Version::Version2),%0A++++++++++++Some(_)+=%3E+Err(%22invalid+version%22),%0A++++++++%7D%0A++++%7D%0A++++%0A++++let+version+=+parse_version(%26%5B1,+2,+3,+4%5D);%0A++++match+version+%7B%0A++++++++Ok(v)+=%3E+println!(%22working+with+version:+%7Bv:?%7D%22),%0A++++++++Err(e)+=%3E+println!(%22error+parsing+header:+%7Be:?%7D%22),%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<p>对于简单的情况，对 <a href="enum.Result.html" title="enum std::result::Result"><code>Result</code></a> 使用模式匹配既清晰又直接，
+但 <a href="enum.Result.html" title="enum std::result::Result"><code>Result</code></a> 也附带了一些方便的方法，
+让处理它变得更简洁。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// The `is_ok` and `is_err` methods do what they say.
+</span><span class="kw">let </span>good_result: <span class="prelude-ty">Result</span>&lt;i32, i32&gt; = <span class="prelude-val">Ok</span>(<span class="number">10</span>);
+<span class="kw">let </span>bad_result: <span class="prelude-ty">Result</span>&lt;i32, i32&gt; = <span class="prelude-val">Err</span>(<span class="number">10</span>);
+<span class="macro">assert!</span>(good_result.is_ok() &amp;&amp; !good_result.is_err());
+<span class="macro">assert!</span>(bad_result.is_err() &amp;&amp; !bad_result.is_ok());
+
+<span class="comment">// `map` and `map_err` consume the `Result` and produce another.
+</span><span class="kw">let </span>good_result: <span class="prelude-ty">Result</span>&lt;i32, i32&gt; = good_result.map(|i| i + <span class="number">1</span>);
+<span class="kw">let </span>bad_result: <span class="prelude-ty">Result</span>&lt;i32, i32&gt; = bad_result.map_err(|i| i - <span class="number">1</span>);
+<span class="macro">assert_eq!</span>(good_result, <span class="prelude-val">Ok</span>(<span class="number">11</span>));
+<span class="macro">assert_eq!</span>(bad_result, <span class="prelude-val">Err</span>(<span class="number">9</span>));
+
+<span class="comment">// Use `and_then` to continue the computation.
+</span><span class="kw">let </span>good_result: <span class="prelude-ty">Result</span>&lt;bool, i32&gt; = good_result.and_then(|i| <span class="prelude-val">Ok</span>(i == <span class="number">11</span>));
+<span class="macro">assert_eq!</span>(good_result, <span class="prelude-val">Ok</span>(<span class="bool-val">true</span>));
+
+<span class="comment">// Use `or_else` to handle the error.
+</span><span class="kw">let </span>bad_result: <span class="prelude-ty">Result</span>&lt;i32, i32&gt; = bad_result.or_else(|i| <span class="prelude-val">Ok</span>(i + <span class="number">20</span>));
+<span class="macro">assert_eq!</span>(bad_result, <span class="prelude-val">Ok</span>(<span class="number">29</span>));
+
+<span class="comment">// Consume the result and return the contents with `unwrap`.
+</span><span class="kw">let </span>final_awesome_result = good_result.unwrap();
+<span class="macro">assert!</span>(final_awesome_result)</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++//+The+%60is_ok%60+and+%60is_err%60+methods+do+what+they+say.%0A++++let+good_result:+Result%3Ci32,+i32%3E+=+Ok(10);%0A++++let+bad_result:+Result%3Ci32,+i32%3E+=+Err(10);%0A++++assert!(good_result.is_ok()+%26%26+!good_result.is_err());%0A++++assert!(bad_result.is_err()+%26%26+!bad_result.is_ok());%0A++++%0A++++//+%60map%60+and+%60map_err%60+consume+the+%60Result%60+and+produce+another.%0A++++let+good_result:+Result%3Ci32,+i32%3E+=+good_result.map(%7Ci%7C+i+%2B+1);%0A++++let+bad_result:+Result%3Ci32,+i32%3E+=+bad_result.map_err(%7Ci%7C+i+-+1);%0A++++assert_eq!(good_result,+Ok(11));%0A++++assert_eq!(bad_result,+Err(9));%0A++++%0A++++//+Use+%60and_then%60+to+continue+the+computation.%0A++++let+good_result:+Result%3Cbool,+i32%3E+=+good_result.and_then(%7Ci%7C+Ok(i+==+11));%0A++++assert_eq!(good_result,+Ok(true));%0A++++%0A++++//+Use+%60or_else%60+to+handle+the+error.%0A++++let+bad_result:+Result%3Ci32,+i32%3E+=+bad_result.or_else(%7Ci%7C+Ok(i+%2B+20));%0A++++assert_eq!(bad_result,+Ok(29));%0A++++%0A++++//+Consume+the+result+and+return+the+contents+with+%60unwrap%60.%0A++++let+final_awesome_result+=+good_result.unwrap();%0A++++assert!(final_awesome_result)%0A%7D&amp;edition=2024"></a></div><h2 id="result-必须被使用"><a class="doc-anchor" href="#result-%E5%BF%85%E9%A1%BB%E8%A2%AB%E4%BD%BF%E7%94%A8">§</a><a id="results-must-be-used"></a>Result 必须被使用</h2>
+<p>用返回值来表示错误的一个常见问题是，
+很容易忽略返回值，从而没有处理
+错误。<a href="enum.Result.html" title="enum std::result::Result"><code>Result</code></a> 标注了 <code>#[must_use]</code> 属性，
+当一个 Result 值被忽略时，这会让编译器
+发出一条警告。这使得 <a href="enum.Result.html" title="enum std::result::Result"><code>Result</code></a> 对于那些
+可能遇到错误、但除此之外并不返回
+有用值的函数特别有用。</p>
+<p>考虑为 I/O 类型定义的 <a href="../../std/io/trait.Write.html#method.write_all" title="io::Write::write_all"><code>write_all</code></a> 方法，
+它由 <a href="../../std/io/trait.Write.html" title="io::Write"><code>Write</code></a> trait 定义：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::io;
+
+<span class="kw">trait </span>Write {
+    <span class="kw">fn </span>write_all(<span class="kw-2">&amp;mut </span><span class="self">self</span>, bytes: <span class="kw-2">&amp;</span>[u8]) -&gt; <span class="prelude-ty">Result</span>&lt;(), io::Error&gt;;
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::io;%0A++++%0A++++trait+Write+%7B%0A++++++++fn+write_all(%26mut+self,+bytes:+%26%5Bu8%5D)+-%3E+Result%3C(),+io::Error%3E;%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<p><em>注意：<a href="../../std/io/trait.Write.html" title="io::Write"><code>Write</code></a> 的实际定义使用的是 <a href="../../std/io/type.Result.html" title="io::Result"><code>io::Result</code></a>，它
+只是 <code><a href="enum.Result.html" title="enum std::result::Result">Result</a>&lt;T, <a href="../../std/io/struct.Error.html" title="io::Error">io::Error</a>&gt;</code> 的一个别名。</em></p>
+<p>这个方法不产生任何值，但写入可能
+失败。处理错误的情况是至关重要的，<em>不要</em>写
+成下面这样：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::fs::File;
+<span class="kw">use </span>std::io::prelude::<span class="kw-2">*</span>;
+
+<span class="kw">let </span><span class="kw-2">mut </span>file = File::create(<span class="string">"valuable_data.txt"</span>).unwrap();
+<span class="comment">// If `write_all` errors, then we'll never know, because the return
+// value is ignored.
+</span>file.write_all(<span class="string">b"important message"</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Ballow(unused_must_use)%5D%0A+//+%5Co/%0Afn+main()+%7B%0A++++use+std::fs::File;%0A++++use+std::io::prelude::*;%0A++++%0A++++let+mut+file+=+File::create(%22valuable_data.txt%22).unwrap();%0A++++//+If+%60write_all%60+errors,+then+we'll+never+know,+because+the+return%0A++++//+value+is+ignored.%0A++++file.write_all(b%22important+message%22);%0A%7D&amp;edition=2024"></a></div>
+<p>如果你<em>真的</em>在 Rust 中这样写了，编译器会给你一条
+警告（默认如此，由 <code>unused_must_use</code> lint 控制）。</p>
+<p>另一种做法是，如果你不想处理错误，就简单地
+用 <a href="enum.Result.html#method.expect" title="method std::result::Result::expect"><code>expect</code></a> 断言成功。如果写入
+失败，这就会 panic，并给出一条消息，解释为什么预期写入
+会成功：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::fs::File;
+<span class="kw">use </span>std::io::prelude::<span class="kw-2">*</span>;
+
+<span class="kw">let </span><span class="kw-2">mut </span>file = File::create(<span class="string">"valuable_data.txt"</span>).unwrap();
+file.write_all(<span class="string">b"important message"</span>).expect(<span class="string">"writing to the file should succeed"</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::fs::File;%0A++++use+std::io::prelude::*;%0A++++%0A++++let+mut+file+=+File::create(%22valuable_data.txt%22).unwrap();%0A++++file.write_all(b%22important+message%22).expect(%22writing+to+the+file+should+succeed%22);%0A%7D&amp;edition=2024"></a></div>
+<p>你也可以简单地断言成功：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="macro">assert!</span>(file.write_all(<span class="string">b"important message"</span>).is_ok());</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::fs::File;%0A++++use+std::io::prelude::*;%0A++++let+mut+file+=+File::create(%22valuable_data.txt%22).unwrap();%0A++++assert!(file.write_all(b%22important+message%22).is_ok());%0A%7D&amp;edition=2024"></a></div>
+<p>或者用 <a href="../ops/trait.Try.html" title="trait std::ops::Try"><code>?</code></a> 把错误沿调用栈向上传播：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">fn </span>write_message() -&gt; io::Result&lt;()&gt; {
+    <span class="kw">let </span><span class="kw-2">mut </span>file = File::create(<span class="string">"valuable_data.txt"</span>)<span class="question-mark">?</span>;
+    file.write_all(<span class="string">b"important message"</span>)<span class="question-mark">?</span>;
+    <span class="prelude-val">Ok</span>(())
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::fs::File;%0A++++use+std::io::prelude::*;%0A++++use+std::io;%0A++++%23%5Ballow(dead_code)%5D%0A++++fn+write_message()+-%3E+io::Result%3C()%3E+%7B%0A++++++++let+mut+file+=+File::create(%22valuable_data.txt%22)?;%0A++++++++file.write_all(b%22important+message%22)?;%0A++++++++Ok(())%0A++++%7D%0A%7D&amp;edition=2024"></a></div><h2 id="问号运算符-"><a class="doc-anchor" href="#%E9%97%AE%E5%8F%B7%E8%BF%90%E7%AE%97%E7%AC%A6-">§</a><a id="the-question-mark-operator-"></a>问号运算符 <code>?</code></h2>
+<p>在编写调用许多返回
+<a href="enum.Result.html" title="enum std::result::Result"><code>Result</code></a> 类型的函数的代码时，错误处理可能会很繁琐。问号
+运算符 <a href="../ops/trait.Try.html" title="trait std::ops::Try"><code>?</code></a> 隐藏了沿调用栈向上传播错误的
+一些样板代码。</p>
+<p>它把下面这种写法：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::fs::File;
+<span class="kw">use </span>std::io::prelude::<span class="kw-2">*</span>;
+<span class="kw">use </span>std::io;
+
+<span class="kw">struct </span>Info {
+    name: String,
+    age: i32,
+    rating: i32,
+}
+
+<span class="kw">fn </span>write_info(info: <span class="kw-2">&amp;</span>Info) -&gt; io::Result&lt;()&gt; {
+    <span class="comment">// Early return on error
+    </span><span class="kw">let </span><span class="kw-2">mut </span>file = <span class="kw">match </span>File::create(<span class="string">"my_best_friends.txt"</span>) {
+           <span class="prelude-val">Err</span>(e) =&gt; <span class="kw">return </span><span class="prelude-val">Err</span>(e),
+           <span class="prelude-val">Ok</span>(f) =&gt; f,
+    };
+    <span class="kw">if let </span><span class="prelude-val">Err</span>(e) = file.write_all(<span class="macro">format!</span>(<span class="string">"name: {}\n"</span>, info.name).as_bytes()) {
+        <span class="kw">return </span><span class="prelude-val">Err</span>(e)
+    }
+    <span class="kw">if let </span><span class="prelude-val">Err</span>(e) = file.write_all(<span class="macro">format!</span>(<span class="string">"age: {}\n"</span>, info.age).as_bytes()) {
+        <span class="kw">return </span><span class="prelude-val">Err</span>(e)
+    }
+    <span class="kw">if let </span><span class="prelude-val">Err</span>(e) = file.write_all(<span class="macro">format!</span>(<span class="string">"rating: {}\n"</span>, info.rating).as_bytes()) {
+        <span class="kw">return </span><span class="prelude-val">Err</span>(e)
+    }
+    <span class="prelude-val">Ok</span>(())
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Ballow(dead_code)%5D%0A%0Afn+main()+%7B%0A++++use+std::fs::File;%0A++++use+std::io::prelude::*;%0A++++use+std::io;%0A++++%0A++++struct+Info+%7B%0A++++++++name:+String,%0A++++++++age:+i32,%0A++++++++rating:+i32,%0A++++%7D%0A++++%0A++++fn+write_info(info:+%26Info)+-%3E+io::Result%3C()%3E+%7B%0A++++++++//+Early+return+on+error%0A++++++++let+mut+file+=+match+File::create(%22my_best_friends.txt%22)+%7B%0A+++++++++++++++Err(e)+=%3E+return+Err(e),%0A+++++++++++++++Ok(f)+=%3E+f,%0A++++++++%7D;%0A++++++++if+let+Err(e)+=+file.write_all(format!(%22name:+%7B%7D%5Cn%22,+info.name).as_bytes())+%7B%0A++++++++++++return+Err(e)%0A++++++++%7D%0A++++++++if+let+Err(e)+=+file.write_all(format!(%22age:+%7B%7D%5Cn%22,+info.age).as_bytes())+%7B%0A++++++++++++return+Err(e)%0A++++++++%7D%0A++++++++if+let+Err(e)+=+file.write_all(format!(%22rating:+%7B%7D%5Cn%22,+info.rating).as_bytes())+%7B%0A++++++++++++return+Err(e)%0A++++++++%7D%0A++++++++Ok(())%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<p>替换为这种写法：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::fs::File;
+<span class="kw">use </span>std::io::prelude::<span class="kw-2">*</span>;
+<span class="kw">use </span>std::io;
+
+<span class="kw">struct </span>Info {
+    name: String,
+    age: i32,
+    rating: i32,
+}
+
+<span class="kw">fn </span>write_info(info: <span class="kw-2">&amp;</span>Info) -&gt; io::Result&lt;()&gt; {
+    <span class="kw">let </span><span class="kw-2">mut </span>file = File::create(<span class="string">"my_best_friends.txt"</span>)<span class="question-mark">?</span>;
+    <span class="comment">// Early return on error
+    </span>file.write_all(<span class="macro">format!</span>(<span class="string">"name: {}\n"</span>, info.name).as_bytes())<span class="question-mark">?</span>;
+    file.write_all(<span class="macro">format!</span>(<span class="string">"age: {}\n"</span>, info.age).as_bytes())<span class="question-mark">?</span>;
+    file.write_all(<span class="macro">format!</span>(<span class="string">"rating: {}\n"</span>, info.rating).as_bytes())<span class="question-mark">?</span>;
+    <span class="prelude-val">Ok</span>(())
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Ballow(dead_code)%5D%0A%0Afn+main()+%7B%0A++++use+std::fs::File;%0A++++use+std::io::prelude::*;%0A++++use+std::io;%0A++++%0A++++struct+Info+%7B%0A++++++++name:+String,%0A++++++++age:+i32,%0A++++++++rating:+i32,%0A++++%7D%0A++++%0A++++fn+write_info(info:+%26Info)+-%3E+io::Result%3C()%3E+%7B%0A++++++++let+mut+file+=+File::create(%22my_best_friends.txt%22)?;%0A++++++++//+Early+return+on+error%0A++++++++file.write_all(format!(%22name:+%7B%7D%5Cn%22,+info.name).as_bytes())?;%0A++++++++file.write_all(format!(%22age:+%7B%7D%5Cn%22,+info.age).as_bytes())?;%0A++++++++file.write_all(format!(%22rating:+%7B%7D%5Cn%22,+info.rating).as_bytes())?;%0A++++++++Ok(())%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<p><em>这样好多了！</em></p>
+<p>在表达式末尾加上 <a href="../ops/trait.Try.html" title="trait std::ops::Try"><code>?</code></a>，得到的就是 <a href="enum.Result.html#variant.Ok" title="variant std::result::Result::Ok"><code>Ok</code></a> 解包出来的值，除非结果
+是 <a href="enum.Result.html#variant.Err" title="variant std::result::Result::Err"><code>Err</code></a>，在这种情况下，<a href="enum.Result.html#variant.Err" title="variant std::result::Result::Err"><code>Err</code></a> 会从外层的函数提前返回。</p>
+<p><a href="../ops/trait.Try.html" title="trait std::ops::Try"><code>?</code></a> 可以用在返回 <a href="enum.Result.html" title="enum std::result::Result"><code>Result</code></a> 的函数中，因为它提供了
+<a href="enum.Result.html#variant.Err" title="variant std::result::Result::Err"><code>Err</code></a> 的提前返回。</p>
+<h2 id="表示方式"><a class="doc-anchor" href="#%E8%A1%A8%E7%A4%BA%E6%96%B9%E5%BC%8F">§</a><a id="representation"></a>表示方式</h2>
+<p>在某些情况下，<a href="enum.Result.html" title="enum std::result::Result"><code>Result&lt;T, E&gt;</code></a> 带有大小、对齐和 ABI
+方面的保证。具体来说，<code>T</code> 或 <code>E</code> 这两个类型中必须有一个
+符合 <code>Option</code> 的<a href="../option/index.html#representation" title="Option Representation">表示保证</a>（我们
+把这个类型称为 <code>I</code>），而<em>另一个</em>类型是一个对齐为
+1 的零大小类型（“1-ZST”）。</p>
+<p>如果是这样，那么 <code>Result&lt;T, E&gt;</code> 的大小、对齐和
+<a href="../primitive.fn.html#abi-compatibility">函数调用 ABI</a> 就和 <code>I</code> 相同（因此也和 <code>Option&lt;I&gt;</code> 相同）。如果 <code>I</code> 是 <code>T</code>，
+那么把一个类型为 <code>I</code> 的值 <code>t</code> 转换（transmute）为类型
+<code>Result&lt;T, E&gt;</code>（得到值 <code>Ok(t)</code>），以及把一个类型为
+<code>Result&lt;T, E&gt;</code> 的值 <code>Ok(t)</code> 转换为类型 <code>I</code>（得到值 <code>t</code>），就都是合理的。如果 <code>I</code>
+是 <code>E</code>，同样的道理也适用，只需把 <code>Ok</code> 换成 <code>Err</code>。</p>
+<p>例如，<code>NonZeroI32</code> 符合 <code>Option</code> 的表示
+保证，而 <code>()</code> 是一个对齐为 1 的零大小类型。这意味着
+<code>Result&lt;NonZeroI32, ()&gt;</code> 和 <code>Result&lt;(), NonZeroI32&gt;</code> 的大小、对齐和 ABI 都与
+的大小、对齐和 ABI 与 <code>NonZeroI32</code>（以及 <code>Option&lt;NonZeroI32&gt;</code>）相同。它们之间
+唯一的区别在于隐含的语义：</p>
+<ul>
+<li><code>Option&lt;NonZeroI32&gt;</code> 的意思是“可能存在一个非零的 i32”</li>
+<li><code>Result&lt;NonZeroI32, ()&gt;</code> 的意思是“一个非零 i32 的成功结果，如果有的话”</li>
+<li><code>Result&lt;(), NonZeroI32&gt;</code> 的意思是“一个非零 i32 的错误结果，如果有的话”</li>
+</ul>
+<h2 id="方法概览"><a class="doc-anchor" href="#%E6%96%B9%E6%B3%95%E6%A6%82%E8%A7%88">§</a><a id="method-overview"></a>方法概览</h2>
+<p>除了可以用模式匹配来处理之外，<a href="enum.Result.html" title="enum std::result::Result"><code>Result</code></a> 还提供了
+各种各样不同的方法。</p>
+<h3 id="查询变体"><a class="doc-anchor" href="#%E6%9F%A5%E8%AF%A2%E5%8F%98%E4%BD%93">§</a><a id="querying-the-variant"></a>查询变体</h3>
+<p><a href="enum.Result.html#method.is_ok" title="method std::result::Result::is_ok"><code>is_ok</code></a> 和 <a href="enum.Result.html#method.is_err" title="method std::result::Result::is_err"><code>is_err</code></a> 方法返回 <a href="../primitive.bool.html" title="primitive bool"><code>true</code></a>，前提是 <a href="enum.Result.html" title="enum std::result::Result"><code>Result</code></a>
+分别是 <a href="enum.Result.html#variant.Ok" title="variant std::result::Result::Ok"><code>Ok</code></a> 或 <a href="enum.Result.html#variant.Err" title="variant std::result::Result::Err"><code>Err</code></a>。</p>
+<p><a href="enum.Result.html#method.is_ok_and" title="method std::result::Result::is_ok_and"><code>is_ok_and</code></a> 和 <a href="enum.Result.html#method.is_err_and" title="method std::result::Result::is_err_and"><code>is_err_and</code></a> 方法把提供的函数应用
+到 <a href="enum.Result.html" title="enum std::result::Result"><code>Result</code></a> 的内容上，以产生一个布尔值。如果 <a href="enum.Result.html" title="enum std::result::Result"><code>Result</code></a> 不是预期的变体，
+那么就返回 <a href="../primitive.bool.html" title="primitive bool"><code>false</code></a>，而不执行这个函数。</p>
+<h3 id="处理引用的适配器"><a class="doc-anchor" href="#%E5%A4%84%E7%90%86%E5%BC%95%E7%94%A8%E7%9A%84%E9%80%82%E9%85%8D%E5%99%A8">§</a><a id="adapters-for-working-with-references"></a>处理引用的适配器</h3>
+<ul>
+<li><a href="enum.Result.html#method.as_ref" title="method std::result::Result::as_ref"><code>as_ref</code></a> 把 <code>&amp;Result&lt;T, E&gt;</code> 转换为 <code>Result&lt;&amp;T, &amp;E&gt;</code></li>
+<li><a href="enum.Result.html#method.as_mut" title="method std::result::Result::as_mut"><code>as_mut</code></a> 把 <code>&amp;mut Result&lt;T, E&gt;</code> 转换为 <code>Result&lt;&amp;mut T, &amp;mut E&gt;</code></li>
+<li><a href="enum.Result.html#method.as_deref" title="method std::result::Result::as_deref"><code>as_deref</code></a> 把 <code>&amp;Result&lt;T, E&gt;</code> 转换为 <code>Result&lt;&amp;T::Target, &amp;E&gt;</code></li>
+<li><a href="enum.Result.html#method.as_deref_mut" title="method std::result::Result::as_deref_mut"><code>as_deref_mut</code></a> 把 <code>&amp;mut Result&lt;T, E&gt;</code> 转换为
+<code>Result&lt;&amp;mut T::Target, &amp;mut E&gt;</code></li>
+</ul>
+<h3 id="提取包含的值"><a class="doc-anchor" href="#%E6%8F%90%E5%8F%96%E5%8C%85%E5%90%AB%E7%9A%84%E5%80%BC">§</a><a id="extracting-contained-values"></a>提取包含的值</h3>
+<p>这些方法在 <a href="enum.Result.html" title="enum std::result::Result"><code>Result&lt;T, E&gt;</code></a> 是
+<a href="enum.Result.html#variant.Ok" title="variant std::result::Result::Ok"><code>Ok</code></a> 变体时提取它包含的值。如果 <a href="enum.Result.html" title="enum std::result::Result"><code>Result</code></a> 是 <a href="enum.Result.html#variant.Err" title="variant std::result::Result::Err"><code>Err</code></a>：</p>
+<ul>
+<li><a href="enum.Result.html#method.expect" title="method std::result::Result::expect"><code>expect</code></a> 会 panic，并给出一条提供的自定义消息</li>
+<li><a href="enum.Result.html#method.unwrap" title="method std::result::Result::unwrap"><code>unwrap</code></a> 会 panic，并给出一条通用的消息</li>
+<li><a href="enum.Result.html#method.unwrap_or" title="method std::result::Result::unwrap_or"><code>unwrap_or</code></a> 返回提供的默认值</li>
+<li><a href="enum.Result.html#method.unwrap_or_default" title="method std::result::Result::unwrap_or_default"><code>unwrap_or_default</code></a> 返回类型 <code>T</code> 的默认值
+（这个类型必须实现 <a href="../default/trait.Default.html" title="trait std::default::Default"><code>Default</code></a> trait）</li>
+<li><a href="enum.Result.html#method.unwrap_or_else" title="method std::result::Result::unwrap_or_else"><code>unwrap_or_else</code></a> 返回对提供的函数
+求值的结果</li>
+<li><a href="enum.Result.html#method.unwrap_unchecked" title="method std::result::Result::unwrap_unchecked"><code>unwrap_unchecked</code></a> 会产生*<a href="https://doc.rust-lang.org/reference/behavior-considered-undefined.html">未定义行为</a>*</li>
+</ul>
+<p>会 panic 的方法 <a href="enum.Result.html#method.expect" title="method std::result::Result::expect"><code>expect</code></a> 和 <a href="enum.Result.html#method.unwrap" title="method std::result::Result::unwrap"><code>unwrap</code></a> 要求 <code>E</code>
+实现 <a href="../fmt/trait.Debug.html" title="trait std::fmt::Debug"><code>Debug</code></a> trait。</p>
+<p>这些方法在 <a href="enum.Result.html" title="enum std::result::Result"><code>Result&lt;T, E&gt;</code></a> 是
+<a href="enum.Result.html#variant.Err" title="variant std::result::Result::Err"><code>Err</code></a> 变体时提取它包含的值。它们要求 <code>T</code> 实现 <a href="../fmt/trait.Debug.html" title="trait std::fmt::Debug"><code>Debug</code></a>
+trait。如果 <a href="enum.Result.html" title="enum std::result::Result"><code>Result</code></a> 是 <a href="enum.Result.html#variant.Ok" title="variant std::result::Result::Ok"><code>Ok</code></a>：</p>
+<ul>
+<li><a href="enum.Result.html#method.expect_err" title="method std::result::Result::expect_err"><code>expect_err</code></a> 会 panic，并给出一条提供的自定义消息</li>
+<li><a href="enum.Result.html#method.unwrap_err" title="method std::result::Result::unwrap_err"><code>unwrap_err</code></a> 会 panic，并给出一条通用的消息</li>
+<li><a href="enum.Result.html#method.unwrap_err_unchecked" title="method std::result::Result::unwrap_err_unchecked"><code>unwrap_err_unchecked</code></a> 会产生*<a href="https://doc.rust-lang.org/reference/behavior-considered-undefined.html">未定义行为</a>*</li>
+</ul>
+<h3 id="转换包含的值"><a class="doc-anchor" href="#%E8%BD%AC%E6%8D%A2%E5%8C%85%E5%90%AB%E7%9A%84%E5%80%BC">§</a><a id="transforming-contained-values"></a>转换包含的值</h3>
+<p>这些方法把 <a href="enum.Result.html" title="enum std::result::Result"><code>Result</code></a> 转换为 <a href="../option/enum.Option.html" title="enum std::option::Option"><code>Option</code></a>：</p>
+<ul>
+<li><a href="enum.Result.html#method.err" title="method std::result::Result::err"><code>err</code></a> 把 <a href="enum.Result.html" title="enum std::result::Result"><code>Result&lt;T, E&gt;</code></a> 转换为 <a href="../option/enum.Option.html" title="enum std::option::Option"><code>Option&lt;E&gt;</code></a>，
+把 <a href="enum.Result.html#variant.Err" title="variant std::result::Result::Err"><code>Err(e)</code></a> 映射为 <a href="../option/enum.Option.html#variant.Some" title="variant std::option::Option::Some"><code>Some(e)</code></a>，把 <a href="enum.Result.html#variant.Ok" title="variant std::result::Result::Ok"><code>Ok(v)</code></a> 映射为 <a href="../option/enum.Option.html#variant.None" title="variant std::option::Option::None"><code>None</code></a></li>
+<li><a href="enum.Result.html#method.ok" title="method std::result::Result::ok"><code>ok</code></a> 把 <a href="enum.Result.html" title="enum std::result::Result"><code>Result&lt;T, E&gt;</code></a> 转换为 <a href="../option/enum.Option.html" title="enum std::option::Option"><code>Option&lt;T&gt;</code></a>，
+把 <a href="enum.Result.html#variant.Ok" title="variant std::result::Result::Ok"><code>Ok(v)</code></a> 映射为 <a href="../option/enum.Option.html#variant.Some" title="variant std::option::Option::Some"><code>Some(v)</code></a>，把 <a href="enum.Result.html#variant.Err" title="variant std::result::Result::Err"><code>Err(e)</code></a> 映射为 <a href="../option/enum.Option.html#variant.None" title="variant std::option::Option::None"><code>None</code></a></li>
+<li><a href="enum.Result.html#method.transpose" title="method std::result::Result::transpose"><code>transpose</code></a> 把一个 <a href="../option/enum.Option.html" title="enum std::option::Option"><code>Option</code></a> 的 <a href="enum.Result.html" title="enum std::result::Result"><code>Result</code></a> 转置为一个
+<a href="enum.Result.html" title="enum std::result::Result"><code>Result</code></a> 的 <a href="../option/enum.Option.html" title="enum std::option::Option"><code>Option</code></a></li>
+</ul>
+<p>这些方法转换 <a href="enum.Result.html#variant.Ok" title="variant std::result::Result::Ok"><code>Ok</code></a> 变体包含的值：</p>
+<ul>
+<li><a href="enum.Result.html#method.map" title="method std::result::Result::map"><code>map</code></a> 把 <a href="enum.Result.html" title="enum std::result::Result"><code>Result&lt;T, E&gt;</code></a> 转换为 <a href="enum.Result.html" title="enum std::result::Result"><code>Result&lt;U, E&gt;</code></a>，做法是对
+<a href="enum.Result.html#variant.Ok" title="variant std::result::Result::Ok"><code>Ok</code></a> 包含的值应用提供的函数，并让
+<a href="enum.Result.html#variant.Err" title="variant std::result::Result::Err"><code>Err</code></a> 值保持不变</li>
+<li><a href="enum.Result.html#method.inspect" title="method std::result::Result::inspect"><code>inspect</code></a> 取得 <a href="enum.Result.html" title="enum std::result::Result"><code>Result</code></a> 的所有权，
+通过引用对包含的值应用提供的函数，
+然后返回这个 <a href="enum.Result.html" title="enum std::result::Result"><code>Result</code></a></li>
+</ul>
+<p>这些方法转换 <a href="enum.Result.html#variant.Err" title="variant std::result::Result::Err"><code>Err</code></a> 变体包含的值：</p>
+<ul>
+<li><a href="enum.Result.html#method.map_err" title="method std::result::Result::map_err"><code>map_err</code></a> 把 <a href="enum.Result.html" title="enum std::result::Result"><code>Result&lt;T, E&gt;</code></a> 转换为 <a href="enum.Result.html" title="enum std::result::Result"><code>Result&lt;T, F&gt;</code></a>，做法是
+对 <a href="enum.Result.html#variant.Err" title="variant std::result::Result::Err"><code>Err</code></a> 包含的值应用提供的函数，并让
+<a href="enum.Result.html#variant.Ok" title="variant std::result::Result::Ok"><code>Ok</code></a> 值保持不变</li>
+<li><a href="enum.Result.html#method.inspect_err" title="method std::result::Result::inspect_err"><code>inspect_err</code></a> 取得 <a href="enum.Result.html" title="enum std::result::Result"><code>Result</code></a> 的所有权，
+通过引用对 <a href="enum.Result.html#variant.Err" title="variant std::result::Result::Err"><code>Err</code></a> 包含的值应用提供的函数，
+然后返回这个 <a href="enum.Result.html" title="enum std::result::Result"><code>Result</code></a></li>
+</ul>
+<p>这些方法把 <a href="enum.Result.html" title="enum std::result::Result"><code>Result&lt;T, E&gt;</code></a> 转换为一个可能是
+不同类型 <code>U</code> 的值：</p>
+<ul>
+<li><a href="enum.Result.html#method.map_or" title="method std::result::Result::map_or"><code>map_or</code></a> 对包含的值应用提供的函数（当它是
+<a href="enum.Result.html#variant.Ok" title="variant std::result::Result::Ok"><code>Ok</code></a> 时），或者如果 <a href="enum.Result.html" title="enum std::result::Result"><code>Result</code></a> 是
+<a href="enum.Result.html#variant.Err" title="variant std::result::Result::Err"><code>Err</code></a>，就返回提供的默认值</li>
+<li><a href="enum.Result.html#method.map_or_else" title="method std::result::Result::map_or_else"><code>map_or_else</code></a> 对包含的值应用提供的函数（当它是
+<a href="enum.Result.html#variant.Ok" title="variant std::result::Result::Ok"><code>Ok</code></a> 时），或者对包含的值应用提供的默认后备函数（当它是
+<a href="enum.Result.html#variant.Err" title="variant std::result::Result::Err"><code>Err</code></a> 时）</li>
+</ul>
+<h3 id="布尔运算符"><a class="doc-anchor" href="#%E5%B8%83%E5%B0%94%E8%BF%90%E7%AE%97%E7%AC%A6">§</a><a id="boolean-operators"></a>布尔运算符</h3>
+<p>这些方法把 <a href="enum.Result.html" title="enum std::result::Result"><code>Result</code></a> 当作一个布尔值来处理，其中 <a href="enum.Result.html#variant.Ok" title="variant std::result::Result::Ok"><code>Ok</code></a>
+的作用像 <a href="../primitive.bool.html" title="primitive bool"><code>true</code></a>，<a href="enum.Result.html#variant.Err" title="variant std::result::Result::Err"><code>Err</code></a> 的作用像 <a href="../primitive.bool.html" title="primitive bool"><code>false</code></a>。这些方法有两
+类：一类接受一个 <a href="enum.Result.html" title="enum std::result::Result"><code>Result</code></a> 作为输入，
+另一类接受一个函数作为输入（会被惰性求值）。</p>
+<p><a href="enum.Result.html#method.and" title="method std::result::Result::and"><code>and</code></a> 和 <a href="enum.Result.html#method.or" title="method std::result::Result::or"><code>or</code></a> 方法接受另一个 <a href="enum.Result.html" title="enum std::result::Result"><code>Result</code></a> 作为输入，并
+产生一个 <a href="enum.Result.html" title="enum std::result::Result"><code>Result</code></a> 作为输出。<a href="enum.Result.html#method.and" title="method std::result::Result::and"><code>and</code></a> 方法可以产生一个
+内部类型 <code>U</code> 不同的 <a href="enum.Result.html" title="enum std::result::Result"><code>Result&lt;U, E&gt;</code></a> 值，不同于
+<a href="enum.Result.html" title="enum std::result::Result"><code>Result&lt;T, E&gt;</code></a>。<a href="enum.Result.html#method.or" title="method std::result::Result::or"><code>or</code></a> 方法可以产生一个 <a href="enum.Result.html" title="enum std::result::Result"><code>Result&lt;T, F&gt;</code></a>
+值，它的错误类型 <code>F</code> 不同于 <a href="enum.Result.html" title="enum std::result::Result"><code>Result&lt;T, E&gt;</code></a>。</p>
+<div class="table"><table><thead><tr><th>方法</th><th>self</th><th>输入</th><th>输出</th></tr></thead><tbody>
+<tr><td><a href="enum.Result.html#method.and" title="method std::result::Result::and"><code>and</code></a></td><td><code>Err(e)</code></td><td>（忽略）</td><td><code>Err(e)</code></td></tr>
+<tr><td><a href="enum.Result.html#method.and" title="method std::result::Result::and"><code>and</code></a></td><td><code>Ok(x)</code></td><td><code>Err(d)</code></td><td><code>Err(d)</code></td></tr>
+<tr><td><a href="enum.Result.html#method.and" title="method std::result::Result::and"><code>and</code></a></td><td><code>Ok(x)</code></td><td><code>Ok(y)</code></td><td><code>Ok(y)</code></td></tr>
+<tr><td><a href="enum.Result.html#method.or" title="method std::result::Result::or"><code>or</code></a></td><td><code>Err(e)</code></td><td><code>Err(d)</code></td><td><code>Err(d)</code></td></tr>
+<tr><td><a href="enum.Result.html#method.or" title="method std::result::Result::or"><code>or</code></a></td><td><code>Err(e)</code></td><td><code>Ok(y)</code></td><td><code>Ok(y)</code></td></tr>
+<tr><td><a href="enum.Result.html#method.or" title="method std::result::Result::or"><code>or</code></a></td><td><code>Ok(x)</code></td><td>（忽略）</td><td><code>Ok(x)</code></td></tr>
+</tbody></table>
+</div>
+<p><a href="enum.Result.html#method.and_then" title="method std::result::Result::and_then"><code>and_then</code></a> 和 <a href="enum.Result.html#method.or_else" title="method std::result::Result::or_else"><code>or_else</code></a> 方法接受一个函数作为输入，并且
+只在需要产生一个新值时才求值这个函数。
+<a href="enum.Result.html#method.and_then" title="method std::result::Result::and_then"><code>and_then</code></a> 方法可以产生一个 <a href="enum.Result.html" title="enum std::result::Result"><code>Result&lt;U, E&gt;</code></a> 值，它的
+内部类型 <code>U</code> 不同于 <a href="enum.Result.html" title="enum std::result::Result"><code>Result&lt;T, E&gt;</code></a>。<a href="enum.Result.html#method.or_else" title="method std::result::Result::or_else"><code>or_else</code></a> 方法
+可以产生一个 <a href="enum.Result.html" title="enum std::result::Result"><code>Result&lt;T, F&gt;</code></a> 值，它的错误类型 <code>F</code>
+不同于 <a href="enum.Result.html" title="enum std::result::Result"><code>Result&lt;T, E&gt;</code></a>。</p>
+<div class="table"><table><thead><tr><th>方法</th><th>self</th><th>函数输入</th><th>函数结果</th><th>输出</th></tr></thead><tbody>
+<tr><td><a href="enum.Result.html#method.and_then" title="method std::result::Result::and_then"><code>and_then</code></a></td><td><code>Err(e)</code></td><td>（未提供）</td><td>（未求值）</td><td><code>Err(e)</code></td></tr>
+<tr><td><a href="enum.Result.html#method.and_then" title="method std::result::Result::and_then"><code>and_then</code></a></td><td><code>Ok(x)</code></td><td><code>x</code></td><td><code>Err(d)</code></td><td><code>Err(d)</code></td></tr>
+<tr><td><a href="enum.Result.html#method.and_then" title="method std::result::Result::and_then"><code>and_then</code></a></td><td><code>Ok(x)</code></td><td><code>x</code></td><td><code>Ok(y)</code></td><td><code>Ok(y)</code></td></tr>
+<tr><td><a href="enum.Result.html#method.or_else" title="method std::result::Result::or_else"><code>or_else</code></a></td><td><code>Err(e)</code></td><td><code>e</code></td><td><code>Err(d)</code></td><td><code>Err(d)</code></td></tr>
+<tr><td><a href="enum.Result.html#method.or_else" title="method std::result::Result::or_else"><code>or_else</code></a></td><td><code>Err(e)</code></td><td><code>e</code></td><td><code>Ok(y)</code></td><td><code>Ok(y)</code></td></tr>
+<tr><td><a href="enum.Result.html#method.or_else" title="method std::result::Result::or_else"><code>or_else</code></a></td><td><code>Ok(x)</code></td><td>（未提供）</td><td>（未求值）</td><td><code>Ok(x)</code></td></tr>
+</tbody></table>
+</div><h3 id="比较运算符"><a class="doc-anchor" href="#%E6%AF%94%E8%BE%83%E8%BF%90%E7%AE%97%E7%AC%A6">§</a><a id="comparison-operators"></a>比较运算符</h3>
+<p>如果 <code>T</code> 和 <code>E</code> 都实现了 <a href="../cmp/trait.PartialOrd.html" title="trait std::cmp::PartialOrd"><code>PartialOrd</code></a>，那么 <a href="enum.Result.html" title="enum std::result::Result"><code>Result&lt;T, E&gt;</code></a> 会
+派生它的 <a href="../cmp/trait.PartialOrd.html" title="trait std::cmp::PartialOrd"><code>PartialOrd</code></a> 实现。按照这个顺序，一个 <a href="enum.Result.html#variant.Ok" title="variant std::result::Result::Ok"><code>Ok</code></a>
+小于任何 <a href="enum.Result.html#variant.Err" title="variant std::result::Result::Err"><code>Err</code></a>，而两个 <a href="enum.Result.html#variant.Ok" title="variant std::result::Result::Ok"><code>Ok</code></a> 或两个 <a href="enum.Result.html#variant.Err" title="variant std::result::Result::Err"><code>Err</code></a>
+的比较结果分别和它们包含的值在 <code>T</code> 或 <code>E</code> 中的比较结果一样。如果 <code>T</code>
+和 <code>E</code> 还都实现了 <a href="../cmp/trait.Ord.html" title="trait std::cmp::Ord"><code>Ord</code></a>，那么 <a href="enum.Result.html" title="enum std::result::Result"><code>Result&lt;T, E&gt;</code></a> 也会实现它。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="macro">assert!</span>(<span class="prelude-val">Ok</span>(<span class="number">1</span>) &lt; <span class="prelude-val">Err</span>(<span class="number">0</span>));
+<span class="kw">let </span>x: <span class="prelude-ty">Result</span>&lt;i32, ()&gt; = <span class="prelude-val">Ok</span>(<span class="number">0</span>);
+<span class="kw">let </span>y = <span class="prelude-val">Ok</span>(<span class="number">1</span>);
+<span class="macro">assert!</span>(x &lt; y);
+<span class="kw">let </span>x: <span class="prelude-ty">Result</span>&lt;(), i32&gt; = <span class="prelude-val">Err</span>(<span class="number">0</span>);
+<span class="kw">let </span>y = <span class="prelude-val">Err</span>(<span class="number">1</span>);
+<span class="macro">assert!</span>(x &lt; y);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++assert!(Ok(1)+%3C+Err(0));%0A++++let+x:+Result%3Ci32,+()%3E+=+Ok(0);%0A++++let+y+=+Ok(1);%0A++++assert!(x+%3C+y);%0A++++let+x:+Result%3C(),+i32%3E+=+Err(0);%0A++++let+y+=+Err(1);%0A++++assert!(x+%3C+y);%0A%7D&amp;edition=2024"></a></div><h3 id="迭代-result"><a class="doc-anchor" href="#%E8%BF%AD%E4%BB%A3-result">§</a><a id="iterating-over-result"></a>迭代 <code>Result</code></h3>
+<p><a href="enum.Result.html" title="enum std::result::Result"><code>Result</code></a> 可以被迭代。如果你需要一个
+有条件为空的迭代器，这会很有用。这个迭代器要么产出
+一个值（当 <a href="enum.Result.html" title="enum std::result::Result"><code>Result</code></a> 是 <a href="enum.Result.html#variant.Ok" title="variant std::result::Result::Ok"><code>Ok</code></a> 时），要么不产出任何值
+（当 <a href="enum.Result.html" title="enum std::result::Result"><code>Result</code></a> 是 <a href="enum.Result.html#variant.Err" title="variant std::result::Result::Err"><code>Err</code></a> 时）。例如，<a href="enum.Result.html#method.into_iter" title="method std::result::Result::into_iter"><code>into_iter</code></a> 的行为就像
+<a href="../iter/fn.once.html" title="fn std::iter::once"><code>once(v)</code></a>（如果 <a href="enum.Result.html" title="enum std::result::Result"><code>Result</code></a> 是 <a href="enum.Result.html#variant.Ok" title="variant std::result::Result::Ok"><code>Ok(v)</code></a>），又像 <a href="../iter/fn.empty.html" title="fn std::iter::empty"><code>empty()</code></a>（如果
+<a href="enum.Result.html" title="enum std::result::Result"><code>Result</code></a> 是 <a href="enum.Result.html#variant.Err" title="variant std::result::Result::Err"><code>Err</code></a>）。</p>
+<p>遍历 <a href="enum.Result.html" title="enum std::result::Result"><code>Result&lt;T, E&gt;</code></a> 的迭代器有三种：</p>
+<ul>
+<li><a href="enum.Result.html#method.into_iter" title="method std::result::Result::into_iter"><code>into_iter</code></a> 消费 <a href="enum.Result.html" title="enum std::result::Result"><code>Result</code></a> 并产出它包含的
+值</li>
+<li><a href="enum.Result.html#method.iter" title="method std::result::Result::iter"><code>iter</code></a> 产出一个 <code>&amp;T</code> 类型的不可变引用，指向
+包含的值</li>
+<li><a href="enum.Result.html#method.iter_mut" title="method std::result::Result::iter_mut"><code>iter_mut</code></a> 产出一个 <code>&amp;mut T</code> 类型的可变引用，指向
+包含的值</li>
+</ul>
+<p>关于这有什么用处的一些例子，请参阅<a href="../option/index.html#iterating-over-option" title="mod std::option">迭代 <code>Option</code></a>。</p>
+<p>你可能想用一条迭代器链来多次执行一个
+可能失败的操作，但希望忽略失败，同时
+继续处理成功的结果。在这个例子中，我们利用
+<a href="enum.Result.html" title="enum std::result::Result"><code>Result</code></a> 可迭代的特点，只选出
+<a href="enum.Result.html#variant.Ok" title="variant std::result::Result::Ok"><code>Ok</code></a> 值，用的是 <a href="../iter/trait.Iterator.html#method.flatten" title="method std::iter::Iterator::flatten"><code>flatten</code></a>。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">let </span><span class="kw-2">mut </span>results = <span class="macro">vec!</span>[];
+<span class="kw">let </span><span class="kw-2">mut </span>errs = <span class="macro">vec!</span>[];
+<span class="kw">let </span>nums: Vec&lt;<span class="kw">_</span>&gt; = [<span class="string">"17"</span>, <span class="string">"not a number"</span>, <span class="string">"99"</span>, <span class="string">"-27"</span>, <span class="string">"768"</span>]
+   .into_iter()
+   .map(u8::from_str)
+   <span class="comment">// Save clones of the raw `Result` values to inspect
+   </span>.inspect(|x| results.push(x.clone()))
+   <span class="comment">// Challenge: explain how this captures only the `Err` values
+   </span>.inspect(|x| errs.extend(x.clone().err()))
+   .flatten()
+   .collect();
+<span class="macro">assert_eq!</span>(errs.len(), <span class="number">3</span>);
+<span class="macro">assert_eq!</span>(nums, [<span class="number">17</span>, <span class="number">99</span>]);
+<span class="macro">println!</span>(<span class="string">"results {results:?}"</span>);
+<span class="macro">println!</span>(<span class="string">"errs {errs:?}"</span>);
+<span class="macro">println!</span>(<span class="string">"nums {nums:?}"</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::str::FromStr;%0A++++let+mut+results+=+vec!%5B%5D;%0A++++let+mut+errs+=+vec!%5B%5D;%0A++++let+nums:+Vec%3C_%3E+=+%5B%2217%22,+%22not+a+number%22,+%2299%22,+%22-27%22,+%22768%22%5D%0A+++++++.into_iter()%0A+++++++.map(u8::from_str)%0A+++++++//+Save+clones+of+the+raw+%60Result%60+values+to+inspect%0A+++++++.inspect(%7Cx%7C+results.push(x.clone()))%0A+++++++//+Challenge:+explain+how+this+captures+only+the+%60Err%60+values%0A+++++++.inspect(%7Cx%7C+errs.extend(x.clone().err()))%0A+++++++.flatten()%0A+++++++.collect();%0A++++assert_eq!(errs.len(),+3);%0A++++assert_eq!(nums,+%5B17,+99%5D);%0A++++println!(%22results+%7Bresults:?%7D%22);%0A++++println!(%22errs+%7Berrs:?%7D%22);%0A++++println!(%22nums+%7Bnums:?%7D%22);%0A%7D&amp;edition=2024"></a></div><h3 id="收集到-result-中"><a class="doc-anchor" href="#%E6%94%B6%E9%9B%86%E5%88%B0-result-%E4%B8%AD">§</a><a id="collecting-into-result"></a>收集到 <code>Result</code> 中</h3>
+<p><a href="enum.Result.html" title="enum std::result::Result"><code>Result</code></a> 实现了 <a href="enum.Result.html#impl-FromIterator%3CResult%3CT,+E%3E%3E-for-Result%3CV,+E%3E" title="enum std::result::Result"><code>FromIterator</code></a> trait，
+这使得一个遍历 <a href="enum.Result.html" title="enum std::result::Result"><code>Result</code></a> 值的迭代器可以被收集成一个
+<a href="enum.Result.html" title="enum std::result::Result"><code>Result</code></a>，其中是一个集合，包含原来的各个
+<a href="enum.Result.html" title="enum std::result::Result"><code>Result</code></a> 值所包含的值；如果任何一个元素是 <a href="enum.Result.html#variant.Err" title="variant std::result::Result::Err"><code>Err</code></a>，它就是 <a href="enum.Result.html#variant.Err" title="variant std::result::Result::Err"><code>Err</code></a>。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">let </span>v = [<span class="prelude-val">Ok</span>(<span class="number">2</span>), <span class="prelude-val">Ok</span>(<span class="number">4</span>), <span class="prelude-val">Err</span>(<span class="string">"err!"</span>), <span class="prelude-val">Ok</span>(<span class="number">8</span>)];
+<span class="kw">let </span>res: <span class="prelude-ty">Result</span>&lt;Vec&lt;<span class="kw">_</span>&gt;, <span class="kw-2">&amp;</span>str&gt; = v.into_iter().collect();
+<span class="macro">assert_eq!</span>(res, <span class="prelude-val">Err</span>(<span class="string">"err!"</span>));
+<span class="kw">let </span>v = [<span class="prelude-val">Ok</span>(<span class="number">2</span>), <span class="prelude-val">Ok</span>(<span class="number">4</span>), <span class="prelude-val">Ok</span>(<span class="number">8</span>)];
+<span class="kw">let </span>res: <span class="prelude-ty">Result</span>&lt;Vec&lt;<span class="kw">_</span>&gt;, <span class="kw-2">&amp;</span>str&gt; = v.into_iter().collect();
+<span class="macro">assert_eq!</span>(res, <span class="prelude-val">Ok</span>(<span class="macro">vec!</span>[<span class="number">2</span>, <span class="number">4</span>, <span class="number">8</span>]));</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++let+v+=+%5BOk(2),+Ok(4),+Err(%22err!%22),+Ok(8)%5D;%0A++++let+res:+Result%3CVec%3C_%3E,+%26str%3E+=+v.into_iter().collect();%0A++++assert_eq!(res,+Err(%22err!%22));%0A++++let+v+=+%5BOk(2),+Ok(4),+Ok(8)%5D;%0A++++let+res:+Result%3CVec%3C_%3E,+%26str%3E+=+v.into_iter().collect();%0A++++assert_eq!(res,+Ok(vec!%5B2,+4,+8%5D));%0A%7D&amp;edition=2024"></a></div>
+<p><a href="enum.Result.html" title="enum std::result::Result"><code>Result</code></a> 还实现了 <a href="enum.Result.html#impl-Product%3CResult%3CU,+E%3E%3E-for-Result%3CT,+E%3E" title="enum std::result::Result"><code>Product</code></a> 和
+<a href="enum.Result.html#impl-Sum%3CResult%3CU,+E%3E%3E-for-Result%3CT,+E%3E" title="enum std::result::Result"><code>Sum</code></a> trait，这使得一个遍历 <a href="enum.Result.html" title="enum std::result::Result"><code>Result</code></a> 值的迭代器
+可以提供 <a href="../iter/trait.Iterator.html#method.product" title="method std::iter::Iterator::product"><code>product</code></a> 和
+<a href="../iter/trait.Iterator.html#method.sum" title="method std::iter::Iterator::sum"><code>sum</code></a> 方法。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">let </span>v = [<span class="prelude-val">Err</span>(<span class="string">"error!"</span>), <span class="prelude-val">Ok</span>(<span class="number">1</span>), <span class="prelude-val">Ok</span>(<span class="number">2</span>), <span class="prelude-val">Ok</span>(<span class="number">3</span>), <span class="prelude-val">Err</span>(<span class="string">"foo"</span>)];
+<span class="kw">let </span>res: <span class="prelude-ty">Result</span>&lt;i32, <span class="kw-2">&amp;</span>str&gt; = v.into_iter().sum();
+<span class="macro">assert_eq!</span>(res, <span class="prelude-val">Err</span>(<span class="string">"error!"</span>));
+<span class="kw">let </span>v = [<span class="prelude-val">Ok</span>(<span class="number">1</span>), <span class="prelude-val">Ok</span>(<span class="number">2</span>), <span class="prelude-val">Ok</span>(<span class="number">21</span>)];
+<span class="kw">let </span>res: <span class="prelude-ty">Result</span>&lt;i32, <span class="kw-2">&amp;</span>str&gt; = v.into_iter().product();
+<span class="macro">assert_eq!</span>(res, <span class="prelude-val">Ok</span>(<span class="number">42</span>));</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++let+v+=+%5BErr(%22error!%22),+Ok(1),+Ok(2),+Ok(3),+Err(%22foo%22)%5D;%0A++++let+res:+Result%3Ci32,+%26str%3E+=+v.into_iter().sum();%0A++++assert_eq!(res,+Err(%22error!%22));%0A++++let+v+=+%5BOk(1),+Ok(2),+Ok(21)%5D;%0A++++let+res:+Result%3Ci32,+%26str%3E+=+v.into_iter().product();%0A++++assert_eq!(res,+Ok(42));%0A%7D&amp;edition=2024"></a></div></div></details><h2 id="structs" class="section-header">Structs<a href="#structs" class="anchor">§</a></h2><dl class="item-table"><dt><a class="struct" href="struct.IntoIter.html" title="struct std::result::IntoIter">Into<wbr>Iter</a></dt><dd>一个遍历 <a href="enum.Result.html" title="enum std::result::Result"><code>Result</code></a> 的 <a href="enum.Result.html#variant.Ok" title="variant std::result::Result::Ok"><code>Ok</code></a> 变体中的值的迭代器。</dd><dt><a class="struct" href="struct.Iter.html" title="struct std::result::Iter">Iter</a></dt><dd>一个遍历对 <a href="enum.Result.html" title="enum std::result::Result"><code>Result</code></a> 的 <a href="enum.Result.html#variant.Ok" title="variant std::result::Result::Ok"><code>Ok</code></a> 变体的引用的迭代器。</dd><dt><a class="struct" href="struct.IterMut.html" title="struct std::result::IterMut">IterMut</a></dt><dd>一个遍历对 <a href="enum.Result.html" title="enum std::result::Result"><code>Result</code></a> 的 <a href="enum.Result.html#variant.Ok" title="variant std::result::Result::Ok"><code>Ok</code></a> 变体的可变引用的迭代器。</dd></dl><h2 id="enums" class="section-header">Enums<a href="#enums" class="anchor">§</a></h2><dl class="item-table"><dt><a class="enum" href="enum.Result.html" title="enum std::result::Result">Result</a></dt><dd><code>Result</code> 是一个类型，它表示成功（<a href="enum.Result.html#variant.Ok" title="variant std::result::Result::Ok"><code>Ok</code></a>）或失败（<a href="enum.Result.html#variant.Err" title="variant std::result::Result::Err"><code>Err</code></a>）。</dd></dl></section></div></main></body></html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="创建一个新线程，并返回它的 `JoinHandle`。"><title>spawn in std::thread - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc fn"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">spawn</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../std/index.html"><img class="rust-logo" src="../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">spawn</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#可能引发-panic-的情况" title="可能引发 panic 的情况">可能引发 panic 的情况</a></li><li><a href="#示例" title="示例">示例</a></li><li><a href="#注意" title="注意">注意</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="index.html">In std::<wbr>thread</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">std</a>::<wbr><a href="index.html">thread</a></div><h1>Function <span class="fn">spawn</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../src/std/thread/functions.rs.html#125-132">Source</a> </span></div><pre class="rust item-decl"><code>pub fn spawn&lt;F, T&gt;(f: F) -&gt; <a class="struct" href="struct.JoinHandle.html" title="struct std::thread::JoinHandle">JoinHandle</a>&lt;T&gt;<div class="where">where
+    F: <a class="trait" href="../ops/trait.FnOnce.html" title="trait std::ops::FnOnce">FnOnce</a>() -&gt; T + <a class="trait" href="../marker/trait.Send.html" title="trait std::marker::Send">Send</a> + 'static,
+    T: <a class="trait" href="../marker/trait.Send.html" title="trait std::marker::Send">Send</a> + 'static,</div></code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>创建一个新线程，并返回它的 <a href="struct.JoinHandle.html" title="struct std::thread::JoinHandle"><code>JoinHandle</code></a>。</p>
+<p>join 句柄提供了一个 <a href="struct.JoinHandle.html#method.join" title="method std::thread::JoinHandle::join"><code>join</code></a> 方法，可以用来等待被创建出来的
+线程结束。如果被创建出来的线程 panic（程序报错并中止）了，<a href="struct.JoinHandle.html#method.join" title="method std::thread::JoinHandle::join"><code>join</code></a> 会返回一个 <a href="../result/enum.Result.html#variant.Err" title="variant std::result::Result::Err"><code>Err</code></a>，
+里面装着传给 <a href="../macro.panic.html" title="macro std::panic"><code>panic!</code></a> 的参数。</p>
+<p>如果 join 句柄被丢弃（drop），被创建出来的线程就会被隐式地<em>分离</em>。
+在这种情况下，就不能再 join（等待结束）这个被创建出来的线程了。
+（程序有责任对自己创建的线程要么最终 join 它们，要么把它们分离；
+否则就会造成资源泄漏。）</p>
+<p>这个函数用 <a href="struct.Builder.html" title="struct std::thread::Builder"><code>Builder</code></a> 的默认参数创建线程。
+想指定新线程的栈大小或者名字，请用 <a href="struct.Builder.html#method.spawn" title="method std::thread::Builder::spawn"><code>Builder::spawn</code></a>。</p>
+<p>从 <code>spawn</code> 的签名可以看出，
+传给 <code>spawn</code> 的闭包和它的返回值都受到两个约束，下面来解释一下：</p>
+<ul>
+<li>
+<p><code>'static</code> 约束的意思是，这个闭包和它的返回值
+的生命周期必须是整个程序运行期间。这样做的原因是
+线程可以比创建它时所在的作用域活得更久。</p>
+<p>确实，如果这个线程（以及随之而来的它的返回值）可能比
+调用者活得更久，我们就需要确保它们在那之后仍然有效；而由于我们
+<em>无法</em>知道它什么时候返回，就需要让它们尽可能长时间地保持有效，
+也就是直到程序结束，所以才有 <code>'static</code>
+这个生命周期约束。</p>
+</li>
+<li>
+<p><a href="../marker/trait.Send.html" title="trait std::marker::Send"><code>Send</code></a> 约束是因为需要把这个闭包
+<em>按值</em>（连同所有权一起，而不是借用）从创建它的线程传给新线程。它的
+返回值也需要从新线程传给
+对它执行 <code>join</code> 的那个线程。
+提醒一下，<a href="../marker/trait.Send.html" title="trait std::marker::Send"><code>Send</code></a> 标记 trait 表达的是：把它从一个线程
+传给另一个线程是安全的。<a href="../marker/trait.Sync.html" title="trait std::marker::Sync"><code>Sync</code></a> 表达的是：把指向它的
+引用从一个线程传给另一个线程是安全的。</p>
+</li>
+</ul>
+<h2 id="可能引发-panic-的情况"><a class="doc-anchor" href="#%E5%8F%AF%E8%83%BD%E5%BC%95%E5%8F%91-panic-%E7%9A%84%E6%83%85%E5%86%B5">§</a><a id="panics"></a>可能引发 panic 的情况</h2>
+<p>如果操作系统创建线程失败，就会 panic（程序报错并中止）；请改用 <a href="struct.Builder.html#method.spawn" title="method std::thread::Builder::spawn"><code>Builder::spawn</code></a>，
+它能让你从这类错误中恢复。</p>
+<h2 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="examples"></a>示例</h2>
+<p>创建一个线程。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::thread;
+
+<span class="kw">let </span>handler = thread::spawn(|| {
+    <span class="comment">// thread code
+</span>});
+
+handler.join().unwrap();</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::thread;%0A++++%0A++++let+handler+=+thread::spawn(%7C%7C+%7B%0A++++++++//+thread+code%0A++++%7D);%0A++++%0A++++handler.join().unwrap();%0A%7D&amp;edition=2024"></a></div>
+<p>正如模块文档里提到的，线程之间通常被设计成
+用 <a href="../sync/mpsc/index.html" title="mod std::sync::mpsc"><code>channels</code></a>（通道）来通信，下面是它通常的样子。</p>
+<p>这个例子还展示了怎样用 <code>move</code> 来把值的所有权
+交给一个线程。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::thread;
+<span class="kw">use </span>std::sync::mpsc::channel;
+
+<span class="kw">let </span>(tx, rx) = channel();
+
+<span class="kw">let </span>sender = thread::spawn(<span class="kw">move </span>|| {
+    tx.send(<span class="string">"Hello, thread"</span>.to_owned())
+        .expect(<span class="string">"Unable to send on channel"</span>);
+});
+
+<span class="kw">let </span>receiver = thread::spawn(<span class="kw">move </span>|| {
+    <span class="kw">let </span>value = rx.recv().expect(<span class="string">"Unable to receive from channel"</span>);
+    <span class="macro">println!</span>(<span class="string">"{value}"</span>);
+});
+
+sender.join().expect(<span class="string">"The sender thread has panicked"</span>);
+receiver.join().expect(<span class="string">"The receiver thread has panicked"</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::thread;%0A++++use+std::sync::mpsc::channel;%0A++++%0A++++let+(tx,+rx)+=+channel();%0A++++%0A++++let+sender+=+thread::spawn(move+%7C%7C+%7B%0A++++++++tx.send(%22Hello,+thread%22.to_owned())%0A++++++++++++.expect(%22Unable+to+send+on+channel%22);%0A++++%7D);%0A++++%0A++++let+receiver+=+thread::spawn(move+%7C%7C+%7B%0A++++++++let+value+=+rx.recv().expect(%22Unable+to+receive+from+channel%22);%0A++++++++println!(%22%7Bvalue%7D%22);%0A++++%7D);%0A++++%0A++++sender.join().expect(%22The+sender+thread+has+panicked%22);%0A++++receiver.join().expect(%22The+receiver+thread+has+panicked%22);%0A%7D&amp;edition=2024"></a></div>
+<p>线程还可以通过它的 <a href="struct.JoinHandle.html" title="struct std::thread::JoinHandle"><code>JoinHandle</code></a> 返回一个值，你可以
+利用这一点来做异步计算（不过用 future 可能更
+合适）。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::thread;
+
+<span class="kw">let </span>computation = thread::spawn(|| {
+    <span class="comment">// Some expensive computation.
+    </span><span class="number">42
+</span>});
+
+<span class="kw">let </span>result = computation.join().unwrap();
+<span class="macro">println!</span>(<span class="string">"{result}"</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::thread;%0A++++%0A++++let+computation+=+thread::spawn(%7C%7C+%7B%0A++++++++//+Some+expensive+computation.%0A++++++++42%0A++++%7D);%0A++++%0A++++let+result+=+computation.join().unwrap();%0A++++println!(%22%7Bresult%7D%22);%0A%7D&amp;edition=2024"></a></div><h2 id="注意"><a class="doc-anchor" href="#%E6%B3%A8%E6%84%8F">§</a><a id="notes"></a>注意</h2>
+<p>对于“外来的”栈回退展开操作（比如 C++ 代码抛出的异常，
+或者用不同的运行时编译或链接的 Rust 代码里的 <code>panic!</code>），
+这个函数和 <a href="../../std/panic/fn.catch_unwind.html"><code>catch_unwind</code></a> 一样只提供最低限度的保证；也就是说，如果用 <code>thread::spawn</code> 创建的线程
+因为这样的异常一路展开到根部，可能出现两种行为之一，
+而具体出现哪一种是没有规定的：</p>
+<ul>
+<li>进程中止。</li>
+<li>进程不中止，并且 <a href="struct.JoinHandle.html#method.join" title="method std::thread::JoinHandle::join"><code>join</code></a> 会返回一个 <code>Result::Err</code>，
+里面装着一个不透明（看不到内部实现）的类型。</li>
+</ul>
+</div></details></section></div></main></body></html>

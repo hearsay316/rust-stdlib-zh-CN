@@ -1,0 +1,136 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="和 FFI 绑定有关的工具。"><title>std::ffi - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module ffi</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../std/index.html"><img class="rust-logo" src="../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module ffi</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#概述" title="概述">概述</a></li><li><a href="#非-rust-字符串的表示" title="非 Rust 字符串的表示">非 Rust 字符串的表示</a></li><li><a href="#转换" title="转换">转换</a><ul><li><a href="#在-unix-上" title="在 Unix 上">在 Unix 上</a></li><li><a href="#在-windows-上" title="在 Windows 上">在 Windows 上</a></li><li><a href="#其他平台" title="其他平台">其他平台</a></li><li><a href="#在所有平台上" title="在所有平台上">在所有平台上</a></li></ul></li></ul><h3><a href="#modules">Module Items</a></h3><ul class="block"><li><a href="#modules" title="Modules">Modules</a></li><li><a href="#structs" title="Structs">Structs</a></li><li><a href="#enums" title="Enums">Enums</a></li><li><a href="#traits" title="Traits">Traits</a></li><li><a href="#types" title="Type Aliases">Type Aliases</a></li></ul></section><div id="rustdoc-modnav"><h2 class="in-crate"><a href="../index.html">In crate std</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">std</a></div><h1>Module <span>ffi</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../src/std/ffi/mod.rs.html#1-204">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>和 FFI 绑定有关的工具。</p>
+<p>这个模块提供一些工具，用来处理跨越非 Rust 接口的
+数据，比如和其他编程语言以及底层
+操作系统之间。它主要用于 FFI（外部函数接口，
+Foreign Function Interface）绑定，以及需要和其他语言
+交换类 C 字符串的代码。</p>
+<h2 id="概述"><a class="doc-anchor" href="#%E6%A6%82%E8%BF%B0">§</a><a id="overview"></a>概述</h2>
+<p>Rust 用 <a href="../string/struct.String.html" title="struct std::string::String"><code>String</code></a> 类型表示拥有所有权的字符串，
+用 <a href="../primitive.str.html" title="primitive str"><code>str</code></a> 原始类型表示借来的字符串切片。两者
+总是 UTF-8 编码的，并且中间可能含有 nul 字节，
+也就是说，如果你看一下组成这个字符串的那些字节，其中可能有
+一个 <code>\0</code>。<code>String</code> 和 <code>str</code> 都显式地存储了
+它们的长度；字符串末尾没有
+像 C 里那样的 nul 终止符。</p>
+<p>C 字符串和 Rust 字符串不同：</p>
+<ul>
+<li>
+<p><strong>编码</strong> - Rust 字符串是 UTF-8 的，但 C 字符串可能使用
+其他编码。如果你在使用一个来自 C 的字符串，就应该
+显式检查它的编码，而不是直接假定
+它是 UTF-8 的，像在 Rust 里可以做到的那样。</p>
+</li>
+<li>
+<p><strong>字符大小</strong> - C 字符串可能使用 <code>char</code> 或 <code>wchar_t</code> 大小的
+字符；请<strong>注意</strong> C 的 <code>char</code> 和 Rust 的不同。
+C 标准没有明确规定这些类型的实际大小，
+但为由每种字符类型组成的字符串定义了不同的
+API。Rust 字符串总是 UTF-8 的，所以不同的
+Unicode 字符各自会被编码成数量不定的字节。
+Rust 的 <a href="../primitive.char.html" title="primitive char"><code>char</code></a> 类型表示一个“<a href="https://www.unicode.org/glossary/#unicode_scalar_value">Unicode 标量值</a>”，它和“<a href="https://www.unicode.org/glossary/#code_point">Unicode 码点</a>”相似，但不完全相同。</p>
+</li>
+<li>
+<p><strong>Nul 终止符和隐式的字符串长度</strong> - C 字符串通常
+是以 nul 结尾的，也就是说，它们末尾有一个 <code>\0</code> 字符。
+字符串缓冲区的长度不会被存储，而必须
+被计算出来；要计算一个字符串的长度，C 代码必须
+手动调用一个像 <code>strlen()</code> 这样的函数（对于基于 <code>char</code> 的字符串），
+或者对基于 <code>wchar_t</code> 的字符串调用 <code>wcslen()</code>。这些函数返回的是
+字符串中的字符数，不包括 nul
+终止符，所以缓冲区的长度实际上是 <code>len+1</code> 个字符。
+Rust 字符串没有 nul 终止符；它们的长度总是
+被存储着的，不需要计算。在 Rust
+中，访问字符串的长度是一个 <em>O</em>(1) 操作（因为
+长度被存储了）；而在 C 中，它是一个 <em>O</em>(<em>n</em>) 操作，因为
+长度需要通过在字符串中扫描 nul
+终止符来计算。</p>
+</li>
+<li>
+<p><strong>内部的 nul 字符</strong> - 当 C 字符串有 nul
+终止符时，这通常意味着它们中间不能有 nul
+字符——一个 nul 字符实际上会
+把字符串截断。Rust 字符串中间<em>可以</em>有 nul 字符，
+因为在 Rust 里 nul 不必标记字符串的
+结尾。</p>
+</li>
+</ul>
+<h2 id="非-rust-字符串的表示"><a class="doc-anchor" href="#%E9%9D%9E-rust-%E5%AD%97%E7%AC%A6%E4%B8%B2%E7%9A%84%E8%A1%A8%E7%A4%BA">§</a><a id="representations-of-non-rust-strings"></a>非 Rust 字符串的表示</h2>
+<p>当你需要和采用 C ABI 的语言（比如 Python）互相传递 UTF-8 字符串时，<a href="struct.CString.html" title="struct std::ffi::CString"><code>CString</code></a> 和 <a href="struct.CStr.html" title="struct std::ffi::CStr"><code>CStr</code></a>
+很有用。</p>
+<ul>
+<li>
+<p><strong>从 Rust 到 C：</strong> <a href="struct.CString.html" title="struct std::ffi::CString"><code>CString</code></a> 表示一个拥有所有权的、对 C 友好的
+字符串：它以 nul 结尾，并且内部没有 nul 字符。
+Rust 代码可以用一个普通字符串创建一个 <a href="struct.CString.html" title="struct std::ffi::CString"><code>CString</code></a>（前提是
+这个字符串中间没有 nul 字符），
+然后用各种方法得到一个原始的 <code>*mut <a href="../primitive.u8.html" title="primitive u8">u8</a></code>，
+再把它作为参数传给那些使用 C
+字符串约定的函数。</p>
+</li>
+<li>
+<p><strong>从 C 到 Rust：</strong> <a href="struct.CStr.html" title="struct std::ffi::CStr"><code>CStr</code></a> 表示一个借来的 C 字符串；它
+就是你会用来包装一个从 C 函数得到的原始 <code>*const <a href="../primitive.u8.html" title="primitive u8">u8</a></code> 的东西。
+一个 <a href="struct.CStr.html" title="struct std::ffi::CStr"><code>CStr</code></a> 保证是一个以 nul 结尾的字节
+数组。一旦你有了一个 <a href="struct.CStr.html" title="struct std::ffi::CStr"><code>CStr</code></a>，就可以把它转换成一个 Rust
+<code>&amp;<a href="../primitive.str.html" title="primitive str">str</a></code>（如果它是有效的 UTF-8），或者通过添加
+替换字符来有损地转换它。</p>
+</li>
+</ul>
+<p><a href="struct.OsString.html" title="struct std::ffi::OsString"><code>OsString</code></a> 和 <a href="struct.OsStr.html" title="struct std::ffi::OsStr"><code>OsStr</code></a> 在你需要传递
+字符串给操作系统本身或从它那里传回来，或者在捕获
+外部命令的输出时很有用。<a href="struct.OsString.html" title="struct std::ffi::OsString"><code>OsString</code></a>、
+<a href="struct.OsStr.html" title="struct std::ffi::OsStr"><code>OsStr</code></a> 和 Rust 字符串之间的转换，和 <a href="struct.CString.html" title="struct std::ffi::CString"><code>CString</code></a>
+和 <a href="struct.CStr.html" title="struct std::ffi::CStr"><code>CStr</code></a> 之间的转换类似。</p>
+<ul>
+<li>
+<p><a href="struct.OsString.html" title="struct std::ffi::OsString"><code>OsString</code></a> 无损地表示一个拥有所有权的平台字符串。不过，这个
+表示不一定是该平台原生的形式。
+在 Rust 标准库中，各种在操作系统和程序之间传递字符串的
+API 都使用 <a href="struct.OsString.html" title="struct std::ffi::OsString"><code>OsString</code></a> 而不是普通字符串。例如，
+<a href="../env/fn.var_os.html" title="env::var_os"><code>env::var_os()</code></a> 用来查询环境变量；它
+返回一个 <code><a href="../option/enum.Option.html" title="enum std::option::Option">Option</a>&lt;<a href="struct.OsString.html" title="struct std::ffi::OsString">OsString</a>&gt;</code>。如果这个环境变量
+存在，你就会得到一个 <code><a href="../option/enum.Option.html#variant.Some" title="variant std::option::Option::Some">Some</a>(os_string)</code>，你可以
+<em>然后</em>再尝试把它转换成一个 Rust 字符串。这会得到一个 <a href="../result/enum.Result.html" title="enum std::result::Result"><code>Result</code></a>，这样
+你的代码就能检测到错误，以防这个环境变量实际上
+并不包含有效的 Unicode 数据。</p>
+</li>
+<li>
+<p><a href="struct.OsStr.html" title="struct std::ffi::OsStr"><code>OsStr</code></a> 无损地表示对一个平台字符串的借用引用。
+不过，这个表示不一定是该平台原生的形式。
+它可以转换成一个 UTF-8 的 Rust 字符串切片，方式类似于
+转换 <a href="struct.OsString.html" title="struct std::ffi::OsString"><code>OsString</code></a> 的方式。</p>
+</li>
+</ul>
+<h2 id="转换"><a class="doc-anchor" href="#%E8%BD%AC%E6%8D%A2">§</a><a id="conversions"></a>转换</h2><h3 id="在-unix-上"><a class="doc-anchor" href="#%E5%9C%A8-unix-%E4%B8%8A">§</a><a id="on-unix"></a>在 Unix 上</h3>
+<p>在 Unix 上，<a href="struct.OsStr.html" title="struct std::ffi::OsStr"><code>OsStr</code></a> 实现了
+<code>std::os::unix::ffi::<a href="../os/unix/ffi/trait.OsStrExt.html" title="os::unix::ffi::OsStrExt">OsStrExt</a></code> trait，它
+为它增加了两个方法：<a href="../os/unix/ffi/trait.OsStrExt.html#tymethod.from_bytes" title="os::unix::ffi::OsStrExt::from_bytes"><code>from_bytes</code></a> 和 <a href="../os/unix/ffi/trait.OsStrExt.html#tymethod.as_bytes" title="os::unix::ffi::OsStrExt::as_bytes"><code>as_bytes</code></a>。
+这些方法在字节切片之间来回转换，开销很小。</p>
+<p>此外，在 Unix 上，<a href="struct.OsString.html" title="struct std::ffi::OsString"><code>OsString</code></a> 实现了
+<code>std::os::unix::ffi::<a href="../os/unix/ffi/trait.OsStringExt.html" title="os::unix::ffi::OsStringExt">OsStringExt</a></code> trait，
+它提供了 <a href="../os/unix/ffi/trait.OsStringExt.html#tymethod.from_vec" title="os::unix::ffi::OsStringExt::from_vec"><code>from_vec</code></a> 和 <a href="../os/unix/ffi/trait.OsStringExt.html#tymethod.into_vec" title="os::unix::ffi::OsStringExt::into_vec"><code>into_vec</code></a> 方法，这两个方法会消费
+它们的参数，接受或产出由 <a href="../primitive.u8.html" title="primitive u8"><code>u8</code></a> 组成的向量。</p>
+<h3 id="在-windows-上"><a class="doc-anchor" href="#%E5%9C%A8-windows-%E4%B8%8A">§</a><a id="on-windows"></a>在 Windows 上</h3>
+<p>一个 <a href="struct.OsStr.html" title="struct std::ffi::OsStr"><code>OsStr</code></a> 可以无损地转换成一个原生的 Windows 字符串。而
+一个原生的 Windows 字符串也可以无损地转换成一个 <a href="struct.OsString.html" title="struct std::ffi::OsString"><code>OsString</code></a>。</p>
+<p>在 Windows 上，<a href="struct.OsStr.html" title="struct std::ffi::OsStr"><code>OsStr</code></a> 实现了
+<code>std::os::windows::ffi::<a href="../os/windows/ffi/trait.OsStrExt.html" title="os::windows::ffi::OsStrExt">OsStrExt</a></code> trait，
+它提供了一个 <a href="../os/windows/ffi/trait.OsStrExt.html#tymethod.encode_wide" title="os::windows::ffi::OsStrExt::encode_wide"><code>encode_wide</code></a> 方法。它提供一个
+迭代器，可以被 <a href="../iter/trait.Iterator.html#method.collect" title="iter::Iterator::collect"><code>collect</code></a> 成一个由 <a href="../primitive.u16.html" title="primitive u16"><code>u16</code></a> 组成的向量。在追加一个 nul
+字符之后，这就和一个原生的 Windows 字符串一样了。</p>
+<p>此外，在 Windows 上，<a href="struct.OsString.html" title="struct std::ffi::OsString"><code>OsString</code></a> 实现了
+<code>std::os::windows:ffi::<a href="../os/windows/ffi/trait.OsStringExt.html" title="os::windows::ffi::OsStringExt">OsStringExt</a></code>
+trait，它提供了一个 <a href="../os/windows/ffi/trait.OsStringExt.html#tymethod.from_wide" title="os::windows::ffi::OsStringExt::from_wide"><code>from_wide</code></a> 方法，用来把一个原生的 Windows
+字符串（不带结尾的 nul 字符）转换成一个 <a href="struct.OsString.html" title="struct std::ffi::OsString"><code>OsString</code></a>。</p>
+<h3 id="其他平台"><a class="doc-anchor" href="#%E5%85%B6%E4%BB%96%E5%B9%B3%E5%8F%B0">§</a><a id="other-platforms"></a>其他平台</h3>
+<p>很多其他平台在它们的
+<code>std::os::*::ffi</code> 模块里提供了自己的扩展 trait。</p>
+<h3 id="在所有平台上"><a class="doc-anchor" href="#%E5%9C%A8%E6%89%80%E6%9C%89%E5%B9%B3%E5%8F%B0%E4%B8%8A">§</a><a id="on-all-platforms"></a>在所有平台上</h3>
+<p>在所有平台上，<a href="struct.OsStr.html" title="struct std::ffi::OsStr"><code>OsStr</code></a> 由一个字节序列组成，这个序列编码为 UTF-8 的超集；
+关于它在不同平台上的编码，更多细节请参阅 <a href="struct.OsString.html" title="struct std::ffi::OsString"><code>OsString</code></a>。</p>
+<p>对于和字节之间有限的、开销很小的转换，请参阅 <a href="struct.OsStr.html#method.as_encoded_bytes" title="method std::ffi::OsStr::as_encoded_bytes"><code>OsStr::as_encoded_bytes</code></a> 和
+<a href="struct.OsStr.html#method.from_encoded_bytes_unchecked" title="associated function std::ffi::OsStr::from_encoded_bytes_unchecked"><code>OsStr::from_encoded_bytes_unchecked</code></a>。</p>
+<p>对于基本的字符串处理，请参阅 <a href="struct.OsStr.html#method.slice_encoded_bytes" title="method std::ffi::OsStr::slice_encoded_bytes"><code>OsStr::slice_encoded_bytes</code></a>。</p>
+</div></details><h2 id="modules" class="section-header">Modules<a href="#modules" class="anchor">§</a></h2><dl class="item-table"><dt><a class="mod" href="c_str/index.html" title="mod std::ffi::c_str">c_str</a></dt><dd><a href="struct.CStr.html" title="struct std::ffi::CStr"><code>CStr</code></a>、<a href="struct.CString.html" title="struct std::ffi::CString"><code>CString</code></a> 以及相关的类型。</dd><dt><a class="mod" href="os_str/index.html" title="mod std::ffi::os_str">os_str</a></dt><dd><a href="struct.OsStr.html" title="struct std::ffi::OsStr"><code>OsStr</code></a> 和 <a href="struct.OsString.html" title="struct std::ffi::OsString"><code>OsString</code></a> 类型以及相关的工具。</dd></dl><h2 id="structs" class="section-header">Structs<a href="#structs" class="anchor">§</a></h2><dl class="item-table"><dt><a class="struct" href="struct.CStr.html" title="struct std::ffi::CStr">CStr</a></dt><dd>C 字符串的一种动态大小（大小在编译时不确定）的视图。</dd><dt><a class="struct" href="struct.CString.html" title="struct std::ffi::CString">CString</a></dt><dd>一种类型，表示一个自己拥有的、与 C 兼容的字符串。它以 nul 字节（值为 0 的字节）结尾，中间
+没有 nul 字节。</dd><dt><a class="struct" href="struct.FromBytesUntilNulError.html" title="struct std::ffi::FromBytesUntilNulError">From<wbr>Bytes<wbr>Until<wbr>NulError</a></dt><dd>一种错误，表示没有 NUL 字节。</dd><dt><a class="struct" href="struct.FromVecWithNulError.html" title="struct std::ffi::FromVecWithNulError">From<wbr>VecWith<wbr>NulError</a></dt><dd>一种错误，表示 nul 字节没有处在预期的位置。</dd><dt><a class="struct" href="struct.IntoStringError.html" title="struct std::ffi::IntoStringError">Into<wbr>String<wbr>Error</a></dt><dd>一种错误，表示把 <a href="struct.CString.html" title="struct std::ffi::CString"><code>CString</code></a> 转换成 <a href="../string/struct.String.html" title="struct std::string::String"><code>String</code></a> 时遇到了无效的 UTF-8。</dd><dt><a class="struct" href="struct.NulError.html" title="struct std::ffi::NulError">NulError</a></dt><dd>一种错误，表示在字符串中间发现了 nul 字节。</dd><dt><a class="struct" href="struct.OsStr.html" title="struct std::ffi::OsStr">OsStr</a></dt><dd>对一个 OS 字符串的借用引用（见 <a href="struct.OsString.html" title="struct std::ffi::OsString"><code>OsString</code></a>）。</dd><dt><a class="struct" href="struct.OsString.html" title="struct std::ffi::OsString">OsString</a></dt><dd>一个能表示拥有所有权的、可变的平台原生字符串的类型，但
+它和 Rust 字符串之间的转换很廉价。</dd><dt><a class="struct" href="struct.VaList.html" title="struct std::ffi::VaList">VaList</a></dt><dd>这是一个可变参数列表，在 ABI（应用二进制接口，规定编译后的程序怎样传参等）上与 C 的 <code>va_list</code> 兼容。</dd></dl><h2 id="enums" class="section-header">Enums<a href="#enums" class="anchor">§</a></h2><dl class="item-table"><dt><a class="enum" href="enum.FromBytesWithNulError.html" title="enum std::ffi::FromBytesWithNulError">From<wbr>Bytes<wbr>With<wbr>NulError</a></dt><dd>一种错误，表示 NUL 字节不在预期的位置上。</dd><dt><a class="enum" href="enum.c_void.html" title="enum std::ffi::c_void">c_void</a></dt><dd>当用作<a href="../primitive.pointer.html" title="primitive pointer">指针</a>时，等价于 C 语言的 <code>void</code> 类型。</dd></dl><h2 id="traits" class="section-header">Traits<a href="#traits" class="anchor">§</a></h2><dl class="item-table"><dt><a class="trait" href="trait.VaArgSafe.html" title="trait std::ffi::VaArgSafe">VaArg<wbr>Safe</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>可以用 <a href="struct.VaList.html#method.next_arg" title="method std::ffi::VaList::next_arg"><code>VaList::next_arg</code></a> 读取的类型。</dd></dl><h2 id="types" class="section-header">Type Aliases<a href="#types" class="anchor">§</a></h2><dl class="item-table"><dt><a class="type" href="type.c_char.html" title="type std::ffi::c_char">c_char</a></dt><dd>等价于 C 语言的 <code>char</code> 类型。</dd><dt><a class="type" href="type.c_double.html" title="type std::ffi::c_double">c_<wbr>double</a></dt><dd>等价于 C 语言的 <code>double</code> 类型。</dd><dt><a class="type" href="type.c_float.html" title="type std::ffi::c_float">c_float</a></dt><dd>等价于 C 语言的 <code>float</code> 类型。</dd><dt><a class="type" href="type.c_int.html" title="type std::ffi::c_int">c_int</a></dt><dd>等价于 C 语言的 <code>signed int</code>（<code>int</code>）类型。</dd><dt><a class="type" href="type.c_long.html" title="type std::ffi::c_long">c_long</a></dt><dd>等价于 C 语言的 <code>signed long</code>（<code>long</code>）类型。</dd><dt><a class="type" href="type.c_longlong.html" title="type std::ffi::c_longlong">c_<wbr>longlong</a></dt><dd>等价于 C 语言的 <code>signed long long</code>（<code>long long</code>）类型。</dd><dt><a class="type" href="type.c_schar.html" title="type std::ffi::c_schar">c_schar</a></dt><dd>等价于 C 语言的 <code>signed char</code> 类型。</dd><dt><a class="type" href="type.c_short.html" title="type std::ffi::c_short">c_short</a></dt><dd>等价于 C 语言的 <code>signed short</code>（<code>short</code>）类型。</dd><dt><a class="type" href="type.c_uchar.html" title="type std::ffi::c_uchar">c_uchar</a></dt><dd>等价于 C 语言的 <code>unsigned char</code> 类型。</dd><dt><a class="type" href="type.c_uint.html" title="type std::ffi::c_uint">c_uint</a></dt><dd>等价于 C 语言的 <code>unsigned int</code> 类型。</dd><dt><a class="type" href="type.c_ulong.html" title="type std::ffi::c_ulong">c_ulong</a></dt><dd>等价于 C 语言的 <code>unsigned long</code> 类型。</dd><dt><a class="type" href="type.c_ulonglong.html" title="type std::ffi::c_ulonglong">c_<wbr>ulonglong</a></dt><dd>等价于 C 语言的 <code>unsigned long long</code> 类型。</dd><dt><a class="type" href="type.c_ushort.html" title="type std::ffi::c_ushort">c_<wbr>ushort</a></dt><dd>等价于 C 语言的 <code>unsigned short</code> 类型。</dd><dt><a class="type" href="type.c_ptrdiff_t.html" title="type std::ffi::c_ptrdiff_t">c_<wbr>ptrdiff_<wbr>t</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>等同于 C 的 <code>ptrdiff_t</code> 类型，来自 <code>stddef.h</code>（C++ 中来自 <code>cstddef</code>）。</dd><dt><a class="type" href="type.c_size_t.html" title="type std::ffi::c_size_t">c_<wbr>size_<wbr>t</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>等同于 C 的 <code>size_t</code> 类型，来自 <code>stddef.h</code>（C++ 中来自 <code>cstddef</code>）。</dd><dt><a class="type" href="type.c_ssize_t.html" title="type std::ffi::c_ssize_t">c_<wbr>ssize_<wbr>t</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>等同于 C 在 POSIX 上的 <code>ssize_t</code> 类型，或在 Windows 上的 <code>SSIZE_T</code> 类型。</dd></dl></section></div></main></body></html>

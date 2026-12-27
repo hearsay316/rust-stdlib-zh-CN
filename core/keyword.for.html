@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="用 `in` 进行迭代（逐个取出元素），用 `impl` 实现 trait（规定类型需提供哪些能力的约定），或者使用高阶 trait 约束 （`for&#60;&#39;a&#62;`）。"><title>for - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../" data-static-root-path="../static.files/" data-current-crate="core" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../static.files/favicon-044be391.svg"></head><body class="rustdoc keyword"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">for</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../core/index.html"><img class="rust-logo" src="../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../core/index.html">core</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><div id="rustdoc-modnav"></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1>Keyword <span class="keyword">for</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../src/core/keyword_docs.rs.html#643">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>用 <a href="keyword.in.html"><code>in</code></a> 进行迭代（逐个取出元素），用 <a href="keyword.impl.html"><code>impl</code></a> 实现 trait（规定类型需提供哪些能力的约定），或者使用<a href="../reference/trait-bounds.html#higher-ranked-trait-bounds">高阶 trait 约束</a>
+（<code>for&lt;'a&gt;</code>）。</p>
+<p><code>for</code> 关键字会出现在许多语法位置上：</p>
+<ul>
+<li><code>for</code> 用在 for-in 循环中（见下文）。</li>
+<li><code>for</code> 在实现 trait 时使用，例如 <code>impl Trait for Type</code>（更多说明见 <a href="keyword.impl.html"><code>impl</code></a>，
+那里有相关介绍）。</li>
+<li><code>for</code> 也用于<a href="../reference/trait-bounds.html#higher-ranked-trait-bounds">高阶 trait 约束</a>，例如 <code>for&lt;'a&gt; &amp;'a T: PartialEq&lt;i32&gt;</code>。</li>
+</ul>
+<p>for-in 循环，说得更准确些是迭代器（iterator，用来逐个取出元素的东西）循环，只是一层简单的语法糖（意思相同、写起来更简短的写法），它包装了 Rust 中一种常见的
+做法：遍历任何实现了 <a href="iter/trait.IntoIterator.html" title="trait core::iter::IntoIterator"><code>IntoIterator</code></a> 的东西，直到
+<code>.into_iter()</code> 返回的迭代器返回 <code>None</code> 为止（或者循环体里执行了 <code>break</code>）。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">for </span>i <span class="kw">in </span><span class="number">0</span>..<span class="number">5 </span>{
+    <span class="macro">println!</span>(<span class="string">"{}"</span>, i * <span class="number">2</span>);
+}
+
+<span class="kw">for </span>i <span class="kw">in </span>std::iter::repeat(<span class="number">5</span>) {
+    <span class="macro">println!</span>(<span class="string">"turns out {i} never stops being 5"</span>);
+    <span class="kw">break</span>; <span class="comment">// would loop forever otherwise
+</span>}
+
+<span class="lifetime">'outer</span>: <span class="kw">for </span>x <span class="kw">in </span><span class="number">5</span>..<span class="number">50 </span>{
+    <span class="kw">for </span>y <span class="kw">in </span><span class="number">0</span>..<span class="number">10 </span>{
+        <span class="kw">if </span>x == y {
+            <span class="kw">break </span><span class="lifetime">'outer</span>;
+        }
+    }
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++for+i+in+0..5+%7B%0A++++++++println!(%22%7B%7D%22,+i+*+2);%0A++++%7D%0A++++%0A++++for+i+in+std::iter::repeat(5)+%7B%0A++++++++println!(%22turns+out+%7Bi%7D+never+stops+being+5%22);%0A++++++++break;+//+would+loop+forever+otherwise%0A++++%7D%0A++++%0A++++'outer:+for+x+in+5..50+%7B%0A++++++++for+y+in+0..10+%7B%0A++++++++++++if+x+==+y+%7B%0A++++++++++++++++break+'outer;%0A++++++++++++%7D%0A++++++++%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<p>就像上面的例子所示，<code>for</code> 循环（以及其他所有循环）都可以被打上标签，用的是
+和生命周期（引用能使用的时间范围）相似的写法（只是看起来像，实际上完全是两回事）。如果给
+<code>break</code> 加上相同的标签，就能跳出带这个标签的循环，这在处理内层循环时很有用。它绝对
+不是 goto。</p>
+<p><code>for</code> 循环会展开成下面这样：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">for </span>loop_variable <span class="kw">in </span>iterator {
+    code()
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++fn+code()+%7B+%7D%0A++++let+iterator+=+0..2;%0A++++for+loop_variable+in+iterator+%7B%0A++++++++code()%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code>{
+    <span class="kw">let </span>result = <span class="kw">match </span>IntoIterator::into_iter(iterator) {
+        <span class="kw-2">mut </span>iter =&gt; <span class="kw">loop </span>{
+            <span class="kw">match </span>iter.next() {
+                <span class="prelude-val">None </span>=&gt; <span class="kw">break</span>,
+                <span class="prelude-val">Some</span>(loop_variable) =&gt; { code(); },
+            };
+        },
+    };
+    result
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++fn+code()+%7B+%7D%0A++++let+iterator+=+0..2;%0A++++%7B%0A++++++++let+result+=+match+IntoIterator::into_iter(iterator)+%7B%0A++++++++++++mut+iter+=%3E+loop+%7B%0A++++++++++++++++match+iter.next()+%7B%0A++++++++++++++++++++None+=%3E+break,%0A++++++++++++++++++++Some(loop_variable)+=%3E+%7B+code();+%7D,%0A++++++++++++++++%7D;%0A++++++++++++%7D,%0A++++++++%7D;%0A++++++++result%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<p>这里展示的功能的更多细节，可以看 <a href="iter/trait.IntoIterator.html" title="trait core::iter::IntoIterator"><code>IntoIterator</code></a> 的文档。</p>
+<p>关于 for 循环的更多信息，请看 <a href="../book/ch03-05-control-flow.html#looping-through-a-collection-with-for">Rust 官方教程（Rust Book）</a> 或 <a href="../reference/expressions/loop-expr.html#iterator-loops">Rust 参考手册</a>。</p>
+<p>另请参阅 <a href="keyword.loop.html"><code>loop</code></a>、<a href="keyword.while.html"><code>while</code></a>。</p>
+</div></details></section></div></main></body></html>

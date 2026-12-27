@@ -1,0 +1,454 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="用来格式化（按指定样式写出）和打印 `String` 的工具。"><title>alloc::fmt - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="alloc" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module fmt</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../alloc/index.html"><img class="rust-logo" src="../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../alloc/index.html">alloc</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module fmt</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#用法" title="用法">用法</a><ul><li><a href="#位置参数" title="位置参数">位置参数</a></li><li><a href="#命名参数" title="命名参数">命名参数</a></li></ul></li><li><a href="#格式化参数" title="格式化参数">格式化参数</a><ul><li><a href="#宽度" title="宽度">宽度</a></li><li><a href="#填充对齐" title="填充/对齐">填充/对齐</a></li><li><a href="#正负号0" title="正负号/`#`/`0`">正负号/<code>#</code>/<code>0</code></a></li><li><a href="#精度" title="精度">精度</a></li><li><a href="#本地化" title="本地化">本地化</a></li></ul></li><li><a href="#转义" title="转义">转义</a></li><li><a href="#语法" title="语法">语法</a></li><li><a href="#格式化-trait" title="格式化 trait">格式化 trait</a><ul><li><a href="#fmtdisplay-与-fmtdebug" title="`fmt::Display` 与 `fmt::Debug`"><code>fmt::Display</code> 与 <code>fmt::Debug</code></a></li></ul></li><li><a href="#相关的宏" title="相关的宏">相关的宏</a><ul><li><a href="#write" title="`write!`"><code>write!</code></a></li><li><a href="#print" title="`print!`"><code>print!</code></a></li><li><a href="#eprint" title="`eprint!`"><code>eprint!</code></a></li><li><a href="#format_args" title="`format_args!`"><code>format_args!</code></a></li></ul></li></ul><h3><a href="#structs">Module Items</a></h3><ul class="block"><li><a href="#structs" title="Structs">Structs</a></li><li><a href="#enums" title="Enums">Enums</a></li><li><a href="#traits" title="Traits">Traits</a></li><li><a href="#functions" title="Functions">Functions</a></li><li><a href="#types" title="Type Aliases">Type Aliases</a></li><li><a href="#derives" title="Derive Macros">Derive Macros</a></li></ul></section><div id="rustdoc-modnav"><h2 class="in-crate"><a href="../index.html">In crate alloc</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">alloc</a></div><h1>Module <span>fmt</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><span class="since" title="Stable since Rust version 1.36.0">1.36.0</span> · <a class="src" href="../../src/alloc/fmt.rs.html#1-663">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>用来格式化（按指定样式写出）和打印 <code>String</code> 的工具。</p>
+<p>这个模块为 <a href="../macro.format.html" title="macro alloc::format"><code>format!</code></a> 这项语法扩展提供运行时支持（程序运行时才用到的功能）。
+这个宏由编译器实现，它会生成对这个模块的调用，
+好在程序运行时把参数格式化成字符串。</p>
+<h2 id="用法"><a class="doc-anchor" href="#%E7%94%A8%E6%B3%95">§</a><a id="usage"></a>用法</h2>
+<p><a href="../macro.format.html" title="macro alloc::format"><code>format!</code></a> 宏的设计目的是：让那些用过 C 的
+<code>printf</code>/<code>fprintf</code> 函数或 Python 的 <code>str.format</code> 函数的人也觉得熟悉。</p>
+<p>下面是 <a href="../macro.format.html" title="macro alloc::format"><code>format!</code></a> 扩展的几个例子：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="macro">format!</span>(<span class="string">"Hello"</span>);                 <span class="comment">// =&gt; "Hello"
+</span><span class="macro">format!</span>(<span class="string">"Hello, {}!"</span>, <span class="string">"world"</span>);   <span class="comment">// =&gt; "Hello, world!"
+</span><span class="macro">format!</span>(<span class="string">"The number is {}"</span>, <span class="number">1</span>);   <span class="comment">// =&gt; "The number is 1"
+</span><span class="macro">format!</span>(<span class="string">"{:?}"</span>, (<span class="number">3</span>, <span class="number">4</span>));          <span class="comment">// =&gt; "(3, 4)"
+</span><span class="macro">format!</span>(<span class="string">"{value}"</span>, value=<span class="number">4</span>);      <span class="comment">// =&gt; "4"
+</span><span class="kw">let </span>people = <span class="string">"Rustaceans"</span>;
+<span class="macro">format!</span>(<span class="string">"Hello {people}!"</span>);       <span class="comment">// =&gt; "Hello Rustaceans!"
+</span><span class="macro">format!</span>(<span class="string">"{} {}"</span>, <span class="number">1</span>, <span class="number">2</span>);           <span class="comment">// =&gt; "1 2"
+</span><span class="macro">format!</span>(<span class="string">"{:04}"</span>, <span class="number">42</span>);             <span class="comment">// =&gt; "0042" with leading zeros
+</span><span class="macro">format!</span>(<span class="string">"{:#?}"</span>, (<span class="number">100</span>, <span class="number">200</span>));     <span class="comment">// =&gt; "(
+                                  //       100,
+                                  //       200,
+                                  //     )"</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Ballow(unused_must_use)%5D%0A%0Afn+main()+%7B%0A++++format!(%22Hello%22);+++++++++++++++++//+=%3E+%22Hello%22%0A++++format!(%22Hello,+%7B%7D!%22,+%22world%22);+++//+=%3E+%22Hello,+world!%22%0A++++format!(%22The+number+is+%7B%7D%22,+1);+++//+=%3E+%22The+number+is+1%22%0A++++format!(%22%7B:?%7D%22,+(3,+4));++++++++++//+=%3E+%22(3,+4)%22%0A++++format!(%22%7Bvalue%7D%22,+value=4);++++++//+=%3E+%224%22%0A++++let+people+=+%22Rustaceans%22;%0A++++format!(%22Hello+%7Bpeople%7D!%22);+++++++//+=%3E+%22Hello+Rustaceans!%22%0A++++format!(%22%7B%7D+%7B%7D%22,+1,+2);+++++++++++//+=%3E+%221+2%22%0A++++format!(%22%7B:04%7D%22,+42);+++++++++++++//+=%3E+%220042%22+with+leading+zeros%0A++++format!(%22%7B:%23?%7D%22,+(100,+200));%0A%7D&amp;edition=2024"></a></div>
+<p>从这些例子可以看出，第一个参数是格式字符串。编译器要求它
+必须是字符串字面量（代码里直接写出的字符串），不能是传进来的
+变量（这样才能做有效性检查）。编译器
+随后会解析这个格式字符串，判断所提供的参数列表
+是否适合传给这个格式字符串。</p>
+<p>要把单个值转换成字符串，请用 <a href="../string/trait.ToString.html#tymethod.to_string" title="ToString::to_string"><code>to_string</code></a> 方法。它
+会使用 <a href="trait.Display.html" title="trait alloc::fmt::Display"><code>Display</code></a> 这个用于格式化的 trait（接口）。</p>
+<h3 id="位置参数"><a class="doc-anchor" href="#%E4%BD%8D%E7%BD%AE%E5%8F%82%E6%95%B0">§</a><a id="positional-parameters"></a>位置参数</h3>
+<p>每个格式化参数都可以指定自己引用的是哪一个值参数；
+如果省略不指定，就默认它是“下一个参数”。比如，
+格式字符串 <code>{} {} {}</code> 要接收三个参数，它们会
+按给出的先后顺序被格式化。而格式字符串
+<code>{2} {1} {0}</code> 则会按相反的顺序格式化参数。</p>
+<p>一旦开始把两类位置说明符（格式字符串里指明该用哪个参数的写法）混在一起用，事情就会有点绕。
+“下一个参数”说明符可以看成是一个遍历参数的
+迭代器（逐个取出元素的工具）。每遇到一个“下一个参数”说明符，
+迭代器就往前走一步。于是就会出现这样的行为：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="macro">format!</span>(<span class="string">"{1} {} {0} {}"</span>, <span class="number">1</span>, <span class="number">2</span>); <span class="comment">// =&gt; "2 1 1 2"</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Ballow(unused_must_use)%5D%0A%0Afn+main()+%7B%0A++++format!(%22%7B1%7D+%7B%7D+%7B0%7D+%7B%7D%22,+1,+2);%0A%7D&amp;edition=2024"></a></div>
+<p>遍历参数的内部迭代器在遇到第一个
+<code>{}</code> 之前还没有往前走，所以它打印的是第一个参数。等到遇到
+第二个 <code>{}</code> 时，迭代器已经前进到了第二个参数。
+本质上，就位置说明符而言，明确指定了自己所用参数的格式化参数，不会影响
+没有指定所用参数的格式化参数。</p>
+<p>格式字符串必须用上它的所有参数，否则就会出现
+编译时错误（编译阶段报的错）。同一个参数可以在
+格式字符串里被引用多次。</p>
+<h3 id="命名参数"><a class="doc-anchor" href="#%E5%91%BD%E5%90%8D%E5%8F%82%E6%95%B0">§</a><a id="named-parameters"></a>命名参数</h3>
+<p>Rust 本身没有 Python 那样的函数命名参数，
+但 <a href="../macro.format.html" title="macro alloc::format"><code>format!</code></a> 宏是一项语法扩展，让这门语言也能
+用上命名参数。命名参数写在
+参数列表的末尾，写法如下：</p>
+<div class="example-wrap"><pre class="language-text"><code>identifier &#39;=&#39; expression</code></pre></div>
+<p>例如，下面这些 <a href="../macro.format.html" title="macro alloc::format"><code>format!</code></a> 表达式都用到了命名参数：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="macro">format!</span>(<span class="string">"{argument}"</span>, argument = <span class="string">"test"</span>);   <span class="comment">// =&gt; "test"
+</span><span class="macro">format!</span>(<span class="string">"{name} {}"</span>, <span class="number">1</span>, name = <span class="number">2</span>);          <span class="comment">// =&gt; "2 1"
+</span><span class="macro">format!</span>(<span class="string">"{a} {c} {b}"</span>, a=<span class="string">"a"</span>, b=<span class="string">'b'</span>, c=<span class="number">3</span>);  <span class="comment">// =&gt; "a 3 b"</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Ballow(unused_must_use)%5D%0A%0Afn+main()+%7B%0A++++format!(%22%7Bargument%7D%22,+argument+=+%22test%22);+++//+=%3E+%22test%22%0A++++format!(%22%7Bname%7D+%7B%7D%22,+1,+name+=+2);++++++++++//+=%3E+%222+1%22%0A++++format!(%22%7Ba%7D+%7Bc%7D+%7Bb%7D%22,+a=%22a%22,+b='b',+c=3);%0A%7D&amp;edition=2024"></a></div>
+<p>如果某个命名参数没有出现在参数列表里，<code>format!</code> 会
+去引用当前作用域（当前这段代码里能看到的变量范围）中同名的变量。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">let </span>argument = <span class="number">2 </span>+ <span class="number">2</span>;
+<span class="macro">format!</span>(<span class="string">"{argument}"</span>);   <span class="comment">// =&gt; "4"
+
+</span><span class="kw">fn </span>make_string(a: u32, b: <span class="kw-2">&amp;</span>str) -&gt; String {
+    <span class="macro">format!</span>(<span class="string">"{b} {a}"</span>)
+}
+make_string(<span class="number">927</span>, <span class="string">"label"</span>); <span class="comment">// =&gt; "label 927"</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Ballow(unused_must_use)%5D%0A%0Afn+main()+%7B%0A++++let+argument+=+2+%2B+2;%0A++++format!(%22%7Bargument%7D%22);+++//+=%3E+%224%22%0A++++%0A++++fn+make_string(a:+u32,+b:+%26str)+-%3E+String+%7B%0A++++++++format!(%22%7Bb%7D+%7Ba%7D%22)%0A++++%7D%0A++++make_string(927,+%22label%22);%0A%7D&amp;edition=2024"></a></div>
+<p>把位置参数（没有名字的那些）放在有名字的
+参数后面是不合法的。和位置参数一样，提供了
+格式字符串没有用到的命名参数，也是不合法的。</p>
+<h2 id="格式化参数"><a class="doc-anchor" href="#%E6%A0%BC%E5%BC%8F%E5%8C%96%E5%8F%82%E6%95%B0">§</a><a id="formatting-parameters"></a>格式化参数</h2>
+<p>每个被格式化的参数都可以被一系列格式化
+参数改变样子（这些参数对应<a href="#syntax">语法</a>中的 <code>format_spec</code>）。这些
+参数会影响被格式化内容最终显示成什么样的字符串。</p>
+<p>在格式语法中，冒号 <code>:</code> 用来分隔输入数据的标识符（指明要格式化的是哪个数据）和
+格式化选项。冒号本身不改变任何东西，只是
+引出后面的选项。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">let </span>a = <span class="number">5</span>;
+<span class="kw">let </span>b = <span class="kw-2">&amp;</span>a;
+<span class="macro">println!</span>(<span class="string">"{a:e} {b:p}"</span>); <span class="comment">// =&gt; 5e0 0x7ffe37b7273c</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++let+a+=+5;%0A++++let+b+=+%26a;%0A++++println!(%22%7Ba:e%7D+%7Bb:p%7D%22);%0A%7D&amp;edition=2024"></a></div><h3 id="宽度"><a class="doc-anchor" href="#%E5%AE%BD%E5%BA%A6">§</a><a id="width"></a>宽度</h3>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// All of these print "Hello x    !"
+</span><span class="macro">println!</span>(<span class="string">"Hello {:5}!"</span>, <span class="string">"x"</span>);
+<span class="macro">println!</span>(<span class="string">"Hello {:1$}!"</span>, <span class="string">"x"</span>, <span class="number">5</span>);
+<span class="macro">println!</span>(<span class="string">"Hello {1:0$}!"</span>, <span class="number">5</span>, <span class="string">"x"</span>);
+<span class="macro">println!</span>(<span class="string">"Hello {:width$}!"</span>, <span class="string">"x"</span>, width = <span class="number">5</span>);
+<span class="kw">let </span>width = <span class="number">5</span>;
+<span class="macro">println!</span>(<span class="string">"Hello {:width$}!"</span>, <span class="string">"x"</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++//+All+of+these+print+%22Hello+x++++!%22%0A++++println!(%22Hello+%7B:5%7D!%22,+%22x%22);%0A++++println!(%22Hello+%7B:1%24%7D!%22,+%22x%22,+5);%0A++++println!(%22Hello+%7B1:0%24%7D!%22,+5,+%22x%22);%0A++++println!(%22Hello+%7B:width%24%7D!%22,+%22x%22,+width+=+5);%0A++++let+width+=+5;%0A++++println!(%22Hello+%7B:width%24%7D!%22,+%22x%22);%0A%7D&amp;edition=2024"></a></div>
+<p>这个参数指定“最小宽度”，也就是格式化结果至少要占多宽。
+如果这个值的字符串没有占满这么多字符，就会用
+填充/对齐方式指定的填充内容来占满所需的
+空间（见下文）。</p>
+<p>宽度也可以动态地给出，办法是引用另一个参数，写法是加上
+<code>$</code> 后缀。用 <code>{:N$}</code> 引用第 N 个位置参数
+（N 是一个整数），或者用 <code>{:name$}</code> 引用一个命名参数。被
+引用的参数必须是 <a href="../../core/primitive.usize.html" title="primitive usize"><code>usize</code></a> 类型。目前，如果宽度超过
+<a href="../../core/primitive.u16.html#associatedconstant.MAX" title="associated constant u16::MAX"><code>u16::MAX</code></a>，格式化就会触发 panic（程序因出错而中止当前操作）。</p>
+<p>用美元符号语法引用参数，不会影响“下一个
+参数”计数器，所以通常更好的做法是按位置引用参数，
+或者使用命名参数。</p>
+<h3 id="填充对齐"><a class="doc-anchor" href="#%E5%A1%AB%E5%85%85%E5%AF%B9%E9%BD%90">§</a><a id="fillalignment"></a>填充/对齐</h3>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="macro">assert_eq!</span>(<span class="macro">format!</span>(<span class="string">"Hello {:&lt;5}!"</span>, <span class="string">"x"</span>),  <span class="string">"Hello x    !"</span>);
+<span class="macro">assert_eq!</span>(<span class="macro">format!</span>(<span class="string">"Hello {:-&lt;5}!"</span>, <span class="string">"x"</span>), <span class="string">"Hello x----!"</span>);
+<span class="macro">assert_eq!</span>(<span class="macro">format!</span>(<span class="string">"Hello {:^5}!"</span>, <span class="string">"x"</span>),  <span class="string">"Hello   x  !"</span>);
+<span class="macro">assert_eq!</span>(<span class="macro">format!</span>(<span class="string">"Hello {:&gt;5}!"</span>, <span class="string">"x"</span>),  <span class="string">"Hello     x!"</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++assert_eq!(format!(%22Hello+%7B:%3C5%7D!%22,+%22x%22),++%22Hello+x++++!%22);%0A++++assert_eq!(format!(%22Hello+%7B:-%3C5%7D!%22,+%22x%22),+%22Hello+x----!%22);%0A++++assert_eq!(format!(%22Hello+%7B:%5E5%7D!%22,+%22x%22),++%22Hello+++x++!%22);%0A++++assert_eq!(format!(%22Hello+%7B:%3E5%7D!%22,+%22x%22),++%22Hello+++++x!%22);%0A%7D&amp;edition=2024"></a></div>
+<p>可选的填充字符和对齐方式，通常要和
+<a href="#width"><code>width</code></a>（宽度）参数一起给出。它必须写在 <code>width</code> 之前，紧跟在 <code>:</code> 之后。
+这表示：如果被格式化的值比
+<code>width</code> 窄，就会在它周围多打印一些字符。
+对于不同的对齐方式，填充有下面这几种写法：</p>
+<ul>
+<li><code>[fill]&lt;</code> - 参数在 <code>width</code> 列内左对齐</li>
+<li><code>[fill]^</code> - 参数在 <code>width</code> 列内居中对齐</li>
+<li><code>[fill]&gt;</code> - 参数在 <code>width</code> 列内右对齐</li>
+</ul>
+<p>对非数值类型，默认的<a href="#fillalignment">填充/对齐</a>是空格填充、
+左对齐。数值类型的
+格式化器默认也用空格字符填充，但是右对齐。如果
+给数值指定了 <code>0</code> 标志（见下文），那么默认的填充字符就是
+<code>0</code>。</p>
+<p>注意，有些类型可能没有实现对齐（让内容靠左、居中或靠右显示）。尤其是，
+<code>Debug</code> trait（规定怎样打印调试信息的接口）一般没有实现它。要确保一定
+补上填充（用指定字符把内容补够宽度），一个好办法是先把你的输入格式化，再给得到的字符串
+补上填充，从而得到输出：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="macro">println!</span>(<span class="string">"Hello {:^15}!"</span>, <span class="macro">format!</span>(<span class="string">"{:?}"</span>, <span class="prelude-val">Some</span>(<span class="string">"hi"</span>))); <span class="comment">// =&gt; "Hello   Some("hi")   !"</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++println!(%22Hello+%7B:%5E15%7D!%22,+format!(%22%7B:?%7D%22,+Some(%22hi%22)));%0A%7D&amp;edition=2024"></a></div><h3 id="正负号0"><a class="doc-anchor" href="#%E6%AD%A3%E8%B4%9F%E5%8F%B70">§</a><a id="sign0"></a>正负号/<code>#</code>/<code>0</code></h3>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="macro">assert_eq!</span>(<span class="macro">format!</span>(<span class="string">"Hello {:+}!"</span>, <span class="number">5</span>), <span class="string">"Hello +5!"</span>);
+<span class="macro">assert_eq!</span>(<span class="macro">format!</span>(<span class="string">"{:#x}!"</span>, <span class="number">27</span>), <span class="string">"0x1b!"</span>);
+<span class="macro">assert_eq!</span>(<span class="macro">format!</span>(<span class="string">"Hello {:05}!"</span>, <span class="number">5</span>),  <span class="string">"Hello 00005!"</span>);
+<span class="macro">assert_eq!</span>(<span class="macro">format!</span>(<span class="string">"Hello {:05}!"</span>, -<span class="number">5</span>), <span class="string">"Hello -0005!"</span>);
+<span class="macro">assert_eq!</span>(<span class="macro">format!</span>(<span class="string">"{:#010x}!"</span>, <span class="number">27</span>), <span class="string">"0x0000001b!"</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++assert_eq!(format!(%22Hello+%7B:%2B%7D!%22,+5),+%22Hello+%2B5!%22);%0A++++assert_eq!(format!(%22%7B:%23x%7D!%22,+27),+%220x1b!%22);%0A++++assert_eq!(format!(%22Hello+%7B:05%7D!%22,+5),++%22Hello+00005!%22);%0A++++assert_eq!(format!(%22Hello+%7B:05%7D!%22,+-5),+%22Hello+-0005!%22);%0A++++assert_eq!(format!(%22%7B:%23010x%7D!%22,+27),+%220x0000001b!%22);%0A%7D&amp;edition=2024"></a></div>
+<p>这些都是用来改变格式化器（负责把值转成文字的部分）行为的标志。</p>
+<ul>
+<li>
+<p><code>+</code> - 这是给数值类型用的，表示符号
+总要打印出来。默认情况下，只有带符号值（能表示正数和负数的类型）的负号
+会被打印，正数和无符号值（只表示非负数的类型）的符号则省略。
+这个标志表示正确的符号（<code>+</code> 或 <code>-</code>）总要打印出来。</p>
+</li>
+<li>
+<p><code>-</code> - 目前没有用到</p>
+</li>
+<li>
+<p><code>#</code> - 这个标志表示打印时应该使用“备用”形式（alternate，也就是换一种写法）。
+备用形式包括：</p>
+<ul>
+<li><code>#?</code> - 美化打印（pretty-print）<a href="trait.Debug.html" title="trait alloc::fmt::Debug"><code>Debug</code></a> 格式（会加上换行和缩进）</li>
+<li><code>#x</code> - 在参数前面加上 <code>0x</code></li>
+<li><code>#X</code> - 在参数前面加上 <code>0x</code></li>
+<li><code>#b</code> - 在参数前面加上 <code>0b</code></li>
+<li><code>#o</code> - 在参数前面加上 <code>0o</code></li>
+</ul>
+<p>请看<a href="#formatting-traits">格式化 trait</a>，了解 <code>?</code>、<code>x</code>、<code>X</code>、
+<code>b</code> 和 <code>o</code> 这些标志各自的作用。</p>
+</li>
+<li>
+<p><code>0</code> - 这是给整数格式用的，表示补到 <code>width</code>（宽度）的填充
+既要用 <code>0</code> 字符来做，又要考虑正负号的位置。像
+<code>{:08}</code> 这样的格式，用于整数 <code>1</code> 会得到 <code>00000001</code>，而
+同样的格式用于整数 <code>-1</code> 会得到 <code>-0000001</code>。注意，
+负数版本比正数版本少一个 0。
+注意，用来填充的 0 总是放在符号（如果有的话）之后、
+数字之前。和 <code>#</code> 标志一起使用时，也有类似的
+规则：填充的 0 插在前缀之后、
+数字之前。前缀算在总宽度之内。
+这个标志会覆盖<a href="#fillalignment">填充字符和对齐标志</a>。</p>
+</li>
+</ul>
+<h3 id="精度"><a class="doc-anchor" href="#%E7%B2%BE%E5%BA%A6">§</a><a id="precision"></a>精度</h3>
+<p>对非数值类型，可以把精度看作“最大宽度”。如果得到的字符串
+比这个宽度还长，就会被截断（只保留前面一部分），只留下这么多字符；截断后的值，
+如果设置了 <code>fill</code>（填充字符）、<code>alignment</code>（对齐方式）和 <code>width</code>（宽度），就会按它们来输出。</p>
+<p>对整数类型，精度会被忽略。</p>
+<p>对浮点数类型（带小数点的数），精度表示小数点后面要打印
+多少位数字。</p>
+<p>想指定 <code>precision</code>（精度），有三种写法：</p>
+<ol>
+<li>
+<p>一个整数 <code>.N</code>：</p>
+<p>整数 <code>N</code> 本身就是精度。</p>
+</li>
+<li>
+<p>一个整数或名字，后面跟美元符号 <code>.N$</code>：</p>
+<p>把格式化<em>参数</em> <code>N</code> 的值（它必须是 <code>usize</code>）当作精度。
+整数指的是位置参数（按顺序编号的参数），名字指的是具名参数（取了名字的参数）。</p>
+</li>
+<li>
+<p>一个星号 <code>.*</code>：</p>
+<p><code>.*</code> 表示这个 <code>{...}</code> 对应的是<em>两个</em>格式化输入，而不是一个：</p>
+<ul>
+<li>如果用的是 <code>{:&lt;spec&gt;.*}</code> 这种形式的格式化字符串，那么第一个输入存放
+<code>usize</code> 类型的精度，第二个输入存放要打印的值。</li>
+<li>如果用的是 <code>{&lt;arg&gt;:&lt;spec&gt;.*}</code> 这种形式的格式化字符串，那么 <code>&lt;arg&gt;</code> 部分
+指的是要打印的值，而 <code>precision</code> 的取法，就像指定它时用的是
+省略了编号的位置参数（写成 <code>{}</code>，而不是 <code>{&lt;arg&gt;:}</code>）。</li>
+</ul>
+</li>
+</ol>
+<p>例如，下面这些调用打印的都是同样的内容 <code>Hello x is 0.01000</code>：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// Hello {arg 0 ("x")} is {arg 1 (0.01) with precision specified inline (5)}
+</span><span class="macro">println!</span>(<span class="string">"Hello {0} is {1:.5}"</span>, <span class="string">"x"</span>, <span class="number">0.01</span>);
+
+<span class="comment">// Hello {arg 1 ("x")} is {arg 2 (0.01) with precision specified in arg 0 (5)}
+</span><span class="macro">println!</span>(<span class="string">"Hello {1} is {2:.0$}"</span>, <span class="number">5</span>, <span class="string">"x"</span>, <span class="number">0.01</span>);
+
+<span class="comment">// Hello {arg 0 ("x")} is {arg 2 (0.01) with precision specified in arg 1 (5)}
+</span><span class="macro">println!</span>(<span class="string">"Hello {0} is {2:.1$}"</span>, <span class="string">"x"</span>, <span class="number">5</span>, <span class="number">0.01</span>);
+
+<span class="comment">// Hello {next arg -&gt; arg 0 ("x")} is {second of next two args -&gt; arg 2 (0.01) with precision
+//                          specified in first of next two args -&gt; arg 1 (5)}
+</span><span class="macro">println!</span>(<span class="string">"Hello {} is {:.*}"</span>,    <span class="string">"x"</span>, <span class="number">5</span>, <span class="number">0.01</span>);
+
+<span class="comment">// Hello {arg 1 ("x")} is {arg 2 (0.01) with precision
+//                          specified in next arg -&gt; arg 0 (5)}
+</span><span class="macro">println!</span>(<span class="string">"Hello {1} is {2:.*}"</span>,  <span class="number">5</span>, <span class="string">"x"</span>, <span class="number">0.01</span>);
+
+<span class="comment">// Hello {next arg -&gt; arg 0 ("x")} is {arg 2 (0.01) with precision
+//                          specified in next arg -&gt; arg 1 (5)}
+</span><span class="macro">println!</span>(<span class="string">"Hello {} is {2:.*}"</span>,   <span class="string">"x"</span>, <span class="number">5</span>, <span class="number">0.01</span>);
+
+<span class="comment">// Hello {next arg -&gt; arg 0 ("x")} is {arg "number" (0.01) with precision specified
+//                          in arg "prec" (5)}
+</span><span class="macro">println!</span>(<span class="string">"Hello {} is {number:.prec$}"</span>, <span class="string">"x"</span>, prec = <span class="number">5</span>, number = <span class="number">0.01</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++//+Hello+%7Barg+0+(%22x%22)%7D+is+%7Barg+1+(0.01)+with+precision+specified+inline+(5)%7D%0A++++println!(%22Hello+%7B0%7D+is+%7B1:.5%7D%22,+%22x%22,+0.01);%0A++++%0A++++//+Hello+%7Barg+1+(%22x%22)%7D+is+%7Barg+2+(0.01)+with+precision+specified+in+arg+0+(5)%7D%0A++++println!(%22Hello+%7B1%7D+is+%7B2:.0%24%7D%22,+5,+%22x%22,+0.01);%0A++++%0A++++//+Hello+%7Barg+0+(%22x%22)%7D+is+%7Barg+2+(0.01)+with+precision+specified+in+arg+1+(5)%7D%0A++++println!(%22Hello+%7B0%7D+is+%7B2:.1%24%7D%22,+%22x%22,+5,+0.01);%0A++++%0A++++//+Hello+%7Bnext+arg+-%3E+arg+0+(%22x%22)%7D+is+%7Bsecond+of+next+two+args+-%3E+arg+2+(0.01)+with+precision%0A++++//++++++++++++++++++++++++++specified+in+first+of+next+two+args+-%3E+arg+1+(5)%7D%0A++++println!(%22Hello+%7B%7D+is+%7B:.*%7D%22,++++%22x%22,+5,+0.01);%0A++++%0A++++//+Hello+%7Barg+1+(%22x%22)%7D+is+%7Barg+2+(0.01)+with+precision%0A++++//++++++++++++++++++++++++++specified+in+next+arg+-%3E+arg+0+(5)%7D%0A++++println!(%22Hello+%7B1%7D+is+%7B2:.*%7D%22,++5,+%22x%22,+0.01);%0A++++%0A++++//+Hello+%7Bnext+arg+-%3E+arg+0+(%22x%22)%7D+is+%7Barg+2+(0.01)+with+precision%0A++++//++++++++++++++++++++++++++specified+in+next+arg+-%3E+arg+1+(5)%7D%0A++++println!(%22Hello+%7B%7D+is+%7B2:.*%7D%22,+++%22x%22,+5,+0.01);%0A++++%0A++++//+Hello+%7Bnext+arg+-%3E+arg+0+(%22x%22)%7D+is+%7Barg+%22number%22+(0.01)+with+precision+specified%0A++++//++++++++++++++++++++++++++in+arg+%22prec%22+(5)%7D%0A++++println!(%22Hello+%7B%7D+is+%7Bnumber:.prec%24%7D%22,+%22x%22,+prec+=+5,+number+=+0.01);%0A%7D&amp;edition=2024"></a></div>
+<p>而下面这些：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="macro">println!</span>(<span class="string">"{}, `{name:.*}` has 3 fractional digits"</span>, <span class="string">"Hello"</span>, <span class="number">3</span>, name=<span class="number">1234.56</span>);
+<span class="macro">println!</span>(<span class="string">"{}, `{name:.*}` has 3 characters"</span>, <span class="string">"Hello"</span>, <span class="number">3</span>, name=<span class="string">"1234.56"</span>);
+<span class="macro">println!</span>(<span class="string">"{}, `{name:&gt;8.*}` has 3 right-aligned characters"</span>, <span class="string">"Hello"</span>, <span class="number">3</span>, name=<span class="string">"1234.56"</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++println!(%22%7B%7D,+%60%7Bname:.*%7D%60+has+3+fractional+digits%22,+%22Hello%22,+3,+name=1234.56);%0A++++println!(%22%7B%7D,+%60%7Bname:.*%7D%60+has+3+characters%22,+%22Hello%22,+3,+name=%221234.56%22);%0A++++println!(%22%7B%7D,+%60%7Bname:%3E8.*%7D%60+has+3+right-aligned+characters%22,+%22Hello%22,+3,+name=%221234.56%22);%0A%7D&amp;edition=2024"></a></div>
+<p>打印出的三个结果却大不相同：</p>
+<div class="example-wrap"><pre class="language-text"><code>Hello, `1234.560` has 3 fractional digits
+Hello, `123` has 3 characters
+Hello, `     123` has 3 right-aligned characters</code></pre></div>
+<p>截断这些值时，Rust 采用<a href="https://en.wikipedia.org/wiki/Rounding#Rounding_half_to_even">舍入到偶数</a>, 即 round half-to-even（正好卡在中间时，取偶数那一侧），
+这是 IEEE 754（一种浮点数标准）中默认的舍入方式。
+例如，</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="macro">print!</span>(<span class="string">"{0:.1$e}"</span>, <span class="number">12345</span>, <span class="number">3</span>);
+<span class="macro">print!</span>(<span class="string">"{0:.1$e}"</span>, <span class="number">12355</span>, <span class="number">3</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++print!(%22%7B0:.1%24e%7D%22,+12345,+3);%0A++++print!(%22%7B0:.1%24e%7D%22,+12355,+3);%0A%7D&amp;edition=2024"></a></div>
+<p>会得到：</p>
+<div class="example-wrap"><pre class="language-text"><code>1.234e4
+1.236e4</code></pre></div><h3 id="本地化"><a class="doc-anchor" href="#%E6%9C%AC%E5%9C%B0%E5%8C%96">§</a><a id="localization"></a>本地化</h3>
+<p>在有些编程语言里，字符串格式化函数的行为
+取决于操作系统的区域设置。而 Rust 标准库提供的格式化函数
+完全没有区域设置这个概念，
+不管用户怎么
+配置，在所有系统上都会得到相同的结果。</p>
+<p>例如，下面这段代码总是会打印 <code>1.5</code>，即使系统的
+区域设置（locale）使用的小数分隔符不是句点。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="macro">println!</span>(<span class="string">"The value is {}"</span>, <span class="number">1.5</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++println!(%22The+value+is+%7B%7D%22,+1.5);%0A%7D&amp;edition=2024"></a></div><h2 id="转义"><a class="doc-anchor" href="#%E8%BD%AC%E4%B9%89">§</a><a id="escaping"></a>转义</h2>
+<p>要在字符串里写出 <code>{</code> 和 <code>}</code> 这两个字符本身，可以在它们前面
+再加一个同样的字符。例如，要转义 <code>{</code> 字符，就写成
+<code>{{</code>；要转义 <code>}</code> 字符，就写成 <code>}}</code>。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="macro">assert_eq!</span>(<span class="macro">format!</span>(<span class="string">"Hello {{}}"</span>), <span class="string">"Hello {}"</span>);
+<span class="macro">assert_eq!</span>(<span class="macro">format!</span>(<span class="string">"{{ Hello"</span>), <span class="string">"{ Hello"</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++assert_eq!(format!(%22Hello+%7B%7B%7D%7D%22),+%22Hello+%7B%7D%22);%0A++++assert_eq!(format!(%22%7B%7B+Hello%22),+%22%7B+Hello%22);%0A%7D&amp;edition=2024"></a></div><h2 id="语法"><a class="doc-anchor" href="#%E8%AF%AD%E6%B3%95">§</a><a id="syntax"></a>语法</h2>
+<p>下面总结一下：这里是格式化字符串的完整语法规则。
+这里用的格式化语言，语法借鉴自其他语言，
+所以应该不会太陌生。参数的写法类似 Python：
+参数用 <code>{}</code> 括起来，而不是像 C 语言那样
+用 <code>%</code>。格式化语法的实际语法规则是：</p>
+<div class="example-wrap"><pre class="language-text"><code>format_string := text [ maybe_format text ] *
+maybe_format := &#39;{&#39; &#39;{&#39; | &#39;}&#39; &#39;}&#39; | format
+format := &#39;{&#39; [ argument ] [ &#39;:&#39; format_spec ] [ ws ] * &#39;}&#39;
+argument := integer | identifier
+
+format_spec := [[fill]align][sign][&#39;#&#39;][&#39;0&#39;][width][&#39;.&#39; precision][type]
+fill := character
+align := &#39;&lt;&#39; | &#39;^&#39; | &#39;&gt;&#39;
+sign := &#39;+&#39; | &#39;-&#39;
+width := count
+precision := count | &#39;*&#39;
+type := &#39;?&#39; | &#39;x?&#39; | &#39;X?&#39; | &#39;o&#39; | &#39;x&#39; | &#39;X&#39; | &#39;p&#39; | &#39;b&#39; | &#39;e&#39; | &#39;E&#39;
+count := parameter | integer
+parameter := argument &#39;$&#39;</code></pre></div>
+<p>在上面的语法规则中，</p>
+<ul>
+<li><code>text</code> 不能包含 <code>'{'</code> 或 <code>'}'</code> 字符，</li>
+<li><code>ws</code> 是任何让 <a href="../../core/primitive.char.html#method.is_whitespace" title="method char::is_whitespace"><code>char::is_whitespace</code></a> 返回 <code>true</code> 的字符，它没有任何
+含义，而且完全可以省略，</li>
+<li><code>integer</code> 是一个十进制整数，可以带前导零，必须能放进 <code>usize</code> 里，并且</li>
+<li><code>identifier</code> 是一个 <code>IDENTIFIER_OR_KEYWORD</code>（不是 <code>IDENTIFIER</code>），其定义见
+<a href="https://doc.rust-lang.org/reference/identifiers.html">Rust 语言
+参考</a>, 但
+单独一个 <code>_</code> 除外。</li>
+</ul>
+<h2 id="格式化-trait"><a class="doc-anchor" href="#%E6%A0%BC%E5%BC%8F%E5%8C%96-trait">§</a><a id="formatting-traits"></a>格式化 trait</h2>
+<p>当你要求用某个特定类型来格式化一个参数时，你
+实际上是在要求这个参数实现某个特定的 trait（接口，规定了一组共同的行为）。
+这样一来，多种实际的类型都可以通过 <code>{:x}</code> 来格式化（比如 <a href="../../core/primitive.i8.html" title="primitive i8"><code>i8</code></a>，
+还有 <a href="../../core/primitive.isize.html" title="primitive isize"><code>isize</code></a>）。目前类型到 trait 的对应关系是：</p>
+<ul>
+<li><em>什么也不写</em> ⇒ <a href="trait.Display.html" title="trait alloc::fmt::Display"><code>Display</code></a></li>
+<li><code>?</code> ⇒ <a href="trait.Debug.html" title="trait alloc::fmt::Debug"><code>Debug</code></a></li>
+<li><code>x?</code> ⇒ <a href="trait.Debug.html" title="trait alloc::fmt::Debug"><code>Debug</code></a>，整数用小写的十六进制（用 0-9 和 a-f 表示的记数法）</li>
+<li><code>X?</code> ⇒ <a href="trait.Debug.html" title="trait alloc::fmt::Debug"><code>Debug</code></a>，整数用大写的十六进制</li>
+<li><code>o</code> ⇒ <a href="trait.Octal.html" title="trait alloc::fmt::Octal"><code>Octal</code></a></li>
+<li><code>x</code> ⇒ <a href="trait.LowerHex.html" title="trait alloc::fmt::LowerHex"><code>LowerHex</code></a></li>
+<li><code>X</code> ⇒ <a href="trait.UpperHex.html" title="trait alloc::fmt::UpperHex"><code>UpperHex</code></a></li>
+<li><code>p</code> ⇒ <a href="trait.Pointer.html" title="trait alloc::fmt::Pointer"><code>Pointer</code></a></li>
+<li><code>b</code> ⇒ <a href="trait.Binary.html" title="trait alloc::fmt::Binary"><code>Binary</code></a></li>
+<li><code>e</code> ⇒ <a href="trait.LowerExp.html" title="trait alloc::fmt::LowerExp"><code>LowerExp</code></a></li>
+<li><code>E</code> ⇒ <a href="trait.UpperExp.html" title="trait alloc::fmt::UpperExp"><code>UpperExp</code></a></li>
+</ul>
+<p>这意味着，任何实现了
+<a href="trait.Binary.html" title="trait alloc::fmt::Binary"><code>fmt::Binary</code></a> trait 的参数类型，都可以用 <code>{:b}</code> 来格式化。此外，
+标准库也为许多基本类型（语言自带的最基础的类型）提供了这些 trait 的实现。
+如果没有指定格式（比如 <code>{}</code> 或 <code>{:6}</code>），
+那么用的格式化 trait 就是 <a href="trait.Display.html" title="trait alloc::fmt::Display"><code>Display</code></a> trait。</p>
+<p>给你自己的类型实现格式化 trait 时，你必须
+实现一个具有下面这个签名（方法的参数和返回类型的写法）的方法：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">fn </span>fmt(<span class="kw-2">&amp;</span><span class="self">self</span>, f: <span class="kw-2">&amp;mut </span>fmt::Formatter&lt;<span class="lifetime">'_</span>&gt;) -&gt; fmt::Result {</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Ballow(dead_code)%5D%0A%0Afn+main()+%7B%0A++++use+std::fmt;%0A++++struct+Foo;+//+our+custom+type%0A++++impl+fmt::Display+for+Foo+%7B%0A++++fn+fmt(%26self,+f:+%26mut+fmt::Formatter%3C'_%3E)+-%3E+fmt::Result+%7B%0A++++write!(f,+%22testing,+testing%22)%0A++++%7D+%7D%0A%7D&amp;edition=2024"></a></div>
+<p>你的类型会通过引用作为 <code>self</code> 传进来，然后这个函数
+应该把输出写到实现了 <code>fmt::Write</code> 的 Formatter（格式化器）<code>f</code> 里。至于是否
+正确遵守所要求的格式化参数，就要靠每个格式化 trait 的实现了。
+这些参数的值可以通过
+<a href="struct.Formatter.html" title="struct alloc::fmt::Formatter"><code>Formatter</code></a> 结构体的方法来访问。为了帮助做到这一点，<a href="struct.Formatter.html" title="struct alloc::fmt::Formatter"><code>Formatter</code></a> 结构体还
+提供了一些辅助方法。</p>
+<p>另外，这个函数的返回值是 <a href="type.Result.html" title="fmt::Result"><code>fmt::Result</code></a>，它是
+<code><a href="../../core/result/enum.Result.html" title="std::result::Result">Result</a>&lt;(), <a href="struct.Error.html" title="fmt::Error">std::fmt::Error</a>&gt;</code> 的类型别名（给已有类型另起的另一个名字）。格式化的实现
+应该确保把来自 <a href="struct.Formatter.html" title="struct alloc::fmt::Formatter"><code>Formatter</code></a> 的错误传递出去（例如，在
+调用 <a href="../../core/macro.write.html" title="macro core::write"><code>write!</code></a> 时）。不过，它们绝不应该无缘无故地返回错误。也就是说，
+格式化的实现必须、且只有在
+传入的 <a href="struct.Formatter.html" title="struct alloc::fmt::Formatter"><code>Formatter</code></a> 返回错误时，才返回错误。这是因为，与函数签名可能给人的印象相反，
+字符串格式化其实是一种不会失败的操作。这个函数返回
+<a href="type.Result.html" title="type alloc::fmt::Result"><code>Result</code></a>，只是因为写入底层数据流可能失败，它必须提供一种方式，把
+“发生了错误”这件事沿着调用栈（一层层调用上来的那些函数）
+往回传。</p>
+<p>实现这些格式化 trait 的例子看起来会
+像下面这样：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::fmt;
+
+<span class="attr">#[derive(Debug)]
+</span><span class="kw">struct </span>Vector2D {
+    x: isize,
+    y: isize,
+}
+
+<span class="kw">impl </span>fmt::Display <span class="kw">for </span>Vector2D {
+    <span class="kw">fn </span>fmt(<span class="kw-2">&amp;</span><span class="self">self</span>, f: <span class="kw-2">&amp;mut </span>fmt::Formatter&lt;<span class="lifetime">'_</span>&gt;) -&gt; fmt::Result {
+        <span class="comment">// The `f` value implements the `Write` trait, which is what the
+        // write! macro is expecting. Note that this formatting ignores the
+        // various flags provided to format strings.
+        </span><span class="macro">write!</span>(f, <span class="string">"({}, {})"</span>, <span class="self">self</span>.x, <span class="self">self</span>.y)
+    }
+}
+
+<span class="comment">// Different traits allow different forms of output of a type. The meaning
+// of this format is to print the magnitude of a vector.
+</span><span class="kw">impl </span>fmt::Binary <span class="kw">for </span>Vector2D {
+    <span class="kw">fn </span>fmt(<span class="kw-2">&amp;</span><span class="self">self</span>, f: <span class="kw-2">&amp;mut </span>fmt::Formatter&lt;<span class="lifetime">'_</span>&gt;) -&gt; fmt::Result {
+        <span class="kw">let </span>magnitude = (<span class="self">self</span>.x * <span class="self">self</span>.x + <span class="self">self</span>.y * <span class="self">self</span>.y) <span class="kw">as </span>f64;
+        <span class="kw">let </span>magnitude = magnitude.sqrt();
+
+        <span class="comment">// Respect the formatting flags by using the helper method
+        // `pad_integral` on the Formatter object. See the method
+        // documentation for details, and the function `pad` can be used
+        // to pad strings.
+        </span><span class="kw">let </span>decimals = f.precision().unwrap_or(<span class="number">3</span>);
+        <span class="kw">let </span>string = <span class="macro">format!</span>(<span class="string">"{magnitude:.decimals$}"</span>);
+        f.pad_integral(<span class="bool-val">true</span>, <span class="string">""</span>, <span class="kw-2">&amp;</span>string)
+    }
+}
+
+<span class="kw">fn </span>main() {
+    <span class="kw">let </span>myvector = Vector2D { x: <span class="number">3</span>, y: <span class="number">4 </span>};
+
+    <span class="macro">println!</span>(<span class="string">"{myvector}"</span>);       <span class="comment">// =&gt; "(3, 4)"
+    </span><span class="macro">println!</span>(<span class="string">"{myvector:?}"</span>);     <span class="comment">// =&gt; "Vector2D {x: 3, y:4}"
+    </span><span class="macro">println!</span>(<span class="string">"{myvector:10.3b}"</span>); <span class="comment">// =&gt; "     5.000"
+</span>}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+std::fmt;%0A%0A%23%5Bderive(Debug)%5D%0Astruct+Vector2D+%7B%0A++++x:+isize,%0A++++y:+isize,%0A%7D%0A%0Aimpl+fmt::Display+for+Vector2D+%7B%0A++++fn+fmt(%26self,+f:+%26mut+fmt::Formatter%3C'_%3E)+-%3E+fmt::Result+%7B%0A++++++++//+The+%60f%60+value+implements+the+%60Write%60+trait,+which+is+what+the%0A++++++++//+write!+macro+is+expecting.+Note+that+this+formatting+ignores+the%0A++++++++//+various+flags+provided+to+format+strings.%0A++++++++write!(f,+%22(%7B%7D,+%7B%7D)%22,+self.x,+self.y)%0A++++%7D%0A%7D%0A%0A//+Different+traits+allow+different+forms+of+output+of+a+type.+The+meaning%0A//+of+this+format+is+to+print+the+magnitude+of+a+vector.%0Aimpl+fmt::Binary+for+Vector2D+%7B%0A++++fn+fmt(%26self,+f:+%26mut+fmt::Formatter%3C'_%3E)+-%3E+fmt::Result+%7B%0A++++++++let+magnitude+=+(self.x+*+self.x+%2B+self.y+*+self.y)+as+f64;%0A++++++++let+magnitude+=+magnitude.sqrt();%0A%0A++++++++//+Respect+the+formatting+flags+by+using+the+helper+method%0A++++++++//+%60pad_integral%60+on+the+Formatter+object.+See+the+method%0A++++++++//+documentation+for+details,+and+the+function+%60pad%60+can+be+used%0A++++++++//+to+pad+strings.%0A++++++++let+decimals+=+f.precision().unwrap_or(3);%0A++++++++let+string+=+format!(%22%7Bmagnitude:.decimals%24%7D%22);%0A++++++++f.pad_integral(true,+%22%22,+%26string)%0A++++%7D%0A%7D%0A%0Afn+main()+%7B%0A++++let+myvector+=+Vector2D+%7B+x:+3,+y:+4+%7D;%0A%0A++++println!(%22%7Bmyvector%7D%22);+++++++//+=%3E+%22(3,+4)%22%0A++++println!(%22%7Bmyvector:?%7D%22);+++++//+=%3E+%22Vector2D+%7Bx:+3,+y:4%7D%22%0A++++println!(%22%7Bmyvector:10.3b%7D%22);+//+=%3E+%22+++++5.000%22%0A%7D&amp;edition=2024"></a></div><h4 id="fmtdisplay-与-fmtdebug"><a class="doc-anchor" href="#fmtdisplay-%E4%B8%8E-fmtdebug">§</a><a id="fmtdisplay-vs-fmtdebug"></a><code>fmt::Display</code> 与 <code>fmt::Debug</code></h4>
+<p>这两个格式化 trait 各有各的用途：</p>
+<ul>
+<li>实现 <a href="trait.Display.html" title="trait alloc::fmt::Display"><code>fmt::Display</code></a>，意味着承诺这个类型在任何时候都能
+被忠实地表示成一个 UTF-8 字符串。<strong>并不</strong>指望
+所有类型都实现 <a href="trait.Display.html" title="trait alloc::fmt::Display"><code>Display</code></a> trait。</li>
+<li><strong>所有</strong>公开类型都应该实现 <a href="trait.Debug.html" title="trait alloc::fmt::Debug"><code>fmt::Debug</code></a>。
+它的输出通常会尽可能忠实地反映内部状态。
+<a href="trait.Debug.html" title="trait alloc::fmt::Debug"><code>Debug</code></a> trait 的目的是方便调试 Rust 代码。在
+大多数情况下，用 <code>#[derive(Debug)]</code> 就足够了，也推荐这样做。</li>
+</ul>
+<p>下面是这两个 trait 的输出的一些例子：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="macro">assert_eq!</span>(<span class="macro">format!</span>(<span class="string">"{} {:?}"</span>, <span class="number">3</span>, <span class="number">4</span>), <span class="string">"3 4"</span>);
+<span class="macro">assert_eq!</span>(<span class="macro">format!</span>(<span class="string">"{} {:?}"</span>, <span class="string">'a'</span>, <span class="string">'b'</span>), <span class="string">"a 'b'"</span>);
+<span class="macro">assert_eq!</span>(<span class="macro">format!</span>(<span class="string">"{} {:?}"</span>, <span class="string">"foo\n"</span>, <span class="string">"bar\n"</span>), <span class="string">"foo\n \"bar\\n\""</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++assert_eq!(format!(%22%7B%7D+%7B:?%7D%22,+3,+4),+%223+4%22);%0A++++assert_eq!(format!(%22%7B%7D+%7B:?%7D%22,+'a',+'b'),+%22a+'b'%22);%0A++++assert_eq!(format!(%22%7B%7D+%7B:?%7D%22,+%22foo%5Cn%22,+%22bar%5Cn%22),+%22foo%5Cn+%5C%22bar%5C%5Cn%5C%22%22);%0A%7D&amp;edition=2024"></a></div><h2 id="相关的宏"><a class="doc-anchor" href="#%E7%9B%B8%E5%85%B3%E7%9A%84%E5%AE%8F">§</a><a id="related-macros"></a>相关的宏</h2>
+<p><a href="../macro.format.html" title="macro alloc::format"><code>format!</code></a> 家族里有一些相关的宏（macro，一种能自动生成代码的写法）。目前
+已经实现的有：</p>
+
+<div class="example-wrap ignore"><a href="#" class="tooltip" title="This example is not tested">ⓘ</a><pre class="rust rust-example-rendered"><code>format!      <span class="comment">// described above
+</span>write!       <span class="comment">// first argument is either a &amp;mut io::Write or a &amp;mut fmt::Write, the destination
+</span>writeln!     <span class="comment">// same as write but appends a newline
+</span>print!       <span class="comment">// the format string is printed to the standard output
+</span>println!     <span class="comment">// same as print but appends a newline
+</span>eprint!      <span class="comment">// the format string is printed to the standard error
+</span>eprintln!    <span class="comment">// same as eprint but appends a newline
+</span>format_args! <span class="comment">// described below.</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=format!++++++//+described+above%0Awrite!+++++++//+first+argument+is+either+a+%26mut+io::Write+or+a+%26mut+fmt::Write,+the+destination%0Awriteln!+++++//+same+as+write+but+appends+a+newline%0Aprint!+++++++//+the+format+string+is+printed+to+the+standard+output%0Aprintln!+++++//+same+as+print+but+appends+a+newline%0Aeprint!++++++//+the+format+string+is+printed+to+the+standard+error%0Aeprintln!++++//+same+as+eprint+but+appends+a+newline%0Aformat_args!+//+described+below.&amp;edition=2024"></a></div><h4 id="write"><a class="doc-anchor" href="#write">§</a><code>write!</code></h4>
+<p><a href="../../core/macro.write.html" title="macro core::write"><code>write!</code></a> 和 <a href="../../core/macro.writeln.html" title="macro core::writeln"><code>writeln!</code></a> 是两个宏，用来把格式化字符串
+输出到指定的流（stream，可以连续写入数据的地方）。这样做是为了避免为
+格式化字符串做中间的内存分配，而是直接写出输出。在内部，这个
+函数实际上调用的是 <a href="../../std/io/trait.Write.html#method.write_fmt"><code>write_fmt</code></a> 函数，它定义在
+<a href="../../std/io/trait.Write.html"><code>std::io::Write</code></a> 和 <a href="../../std/fmt/trait.Write.html"><code>std::fmt::Write</code></a> trait 上。用法示例如下：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::io::Write;
+<span class="kw">let </span><span class="kw-2">mut </span>w = Vec::new();
+<span class="macro">write!</span>(<span class="kw-2">&amp;mut </span>w, <span class="string">"Hello {}!"</span>, <span class="string">"world"</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Ballow(unused_must_use)%5D%0A%0Afn+main()+%7B%0A++++use+std::io::Write;%0A++++let+mut+w+=+Vec::new();%0A++++write!(%26mut+w,+%22Hello+%7B%7D!%22,+%22world%22);%0A%7D&amp;edition=2024"></a></div><h4 id="print"><a class="doc-anchor" href="#print">§</a><code>print!</code></h4>
+<p>这个宏和 <a href="../../std/macro.println.html" title="println!"><code>println!</code></a> 把输出写到标准输出（stdout）。和 <a href="../../core/macro.write.html" title="macro core::write"><code>write!</code></a>
+宏一样，这些宏的目标是避免在
+打印输出时做中间的内存分配。用法示例如下：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="macro">print!</span>(<span class="string">"Hello {}!"</span>, <span class="string">"world"</span>);
+<span class="macro">println!</span>(<span class="string">"I have a newline {}"</span>, <span class="string">"character at the end"</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++print!(%22Hello+%7B%7D!%22,+%22world%22);%0A++++println!(%22I+have+a+newline+%7B%7D%22,+%22character+at+the+end%22);%0A%7D&amp;edition=2024"></a></div><h4 id="eprint"><a class="doc-anchor" href="#eprint">§</a><code>eprint!</code></h4>
+<p><a href="../../std/macro.eprint.html" title="eprint!"><code>eprint!</code></a> 和 <a href="../../std/macro.eprintln.html" title="eprintln!"><code>eprintln!</code></a> 这两个宏分别与
+<a href="../../std/macro.print.html" title="print!"><code>print!</code></a> 和 <a href="../../std/macro.println.html" title="println!"><code>println!</code></a> 完全相同，只是它们把
+输出写到标准错误（stderr）。</p>
+<h4 id="format_args"><a class="doc-anchor" href="#format_args">§</a><code>format_args!</code></h4>
+<p><a href="../../std/macro.format_args.html" title="format_args!"><code>format_args!</code></a> 是一个有点特别的宏，用来安全地传递
+一个描述格式化字符串的不透明（看不到内部实现）对象。这个对象
+创建时不需要任何堆分配（在运行时向系统申请内存），它只
+引用栈上（函数调用时临时使用的内存）的信息。在内部，所有的
+相关宏都是基于它实现的。首先
+来看一些用法的例子：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::fmt;
+<span class="kw">use </span>std::io::{<span class="self">self</span>, Write};
+
+<span class="kw">let </span><span class="kw-2">mut </span>some_writer = io::stdout();
+<span class="macro">write!</span>(<span class="kw-2">&amp;mut </span>some_writer, <span class="string">"{}"</span>, <span class="macro">format_args!</span>(<span class="string">"print with a {}"</span>, <span class="string">"macro"</span>));
+
+<span class="kw">fn </span>my_fmt_fn(args: fmt::Arguments&lt;<span class="lifetime">'_</span>&gt;) {
+    <span class="macro">write!</span>(<span class="kw-2">&amp;mut </span>io::stdout(), <span class="string">"{args}"</span>);
+}
+my_fmt_fn(<span class="macro">format_args!</span>(<span class="string">", or a {} too"</span>, <span class="string">"function"</span>));</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Ballow(unused_must_use)%5D%0A%0Afn+main()+%7B%0A++++use+std::fmt;%0A++++use+std::io::%7Bself,+Write%7D;%0A++++%0A++++let+mut+some_writer+=+io::stdout();%0A++++write!(%26mut+some_writer,+%22%7B%7D%22,+format_args!(%22print+with+a+%7B%7D%22,+%22macro%22));%0A++++%0A++++fn+my_fmt_fn(args:+fmt::Arguments%3C'_%3E)+%7B%0A++++++++write!(%26mut+io::stdout(),+%22%7Bargs%7D%22);%0A++++%7D%0A++++my_fmt_fn(format_args!(%22,+or+a+%7B%7D+too%22,+%22function%22));%0A%7D&amp;edition=2024"></a></div>
+<p><a href="../../std/macro.format_args.html" title="format_args!"><code>format_args!</code></a> 宏的结果是一个 <a href="struct.Arguments.html" title="fmt::Arguments"><code>fmt::Arguments</code></a> 类型的值。
+然后可以把这个结构体传给本模块中的 <a href="fn.write.html" title="fmt::write"><code>write</code></a> 和 <a href="fn.format.html" title="fmt::format"><code>format</code></a> 函数，
+以便处理格式化字符串。
+这个宏的目标是更进一步地避免中间的内存分配，具体来说是在
+处理格式化字符串的时候。</p>
+<p>例如，一个日志库可以使用标准的格式化语法，但
+它在内部会一直传递这个结构体，直到确定了
+输出应该写到哪里为止。</p>
+</div></details><h2 id="structs" class="section-header">Structs<a href="#structs" class="anchor">§</a></h2><dl class="item-table"><dt><a class="struct" href="struct.Arguments.html" title="struct alloc::fmt::Arguments">Arguments</a></dt><dd>这个结构体表示把格式字符串（规定输出长什么样的字符串）和它的各个参数
+安全地预编译（提前编译好）之后得到的版本。它无法在程序运行时生成，因为这样做
+无法保证安全，所以不提供构造函数（创建实例的方法），字段也都是私有的（外面访问不到），
+以防止被修改。</dd><dt><a class="struct" href="struct.DebugList.html" title="struct alloc::fmt::DebugList">Debug<wbr>List</a></dt><dd>帮助实现 <a href="trait.Debug.html" title="trait alloc::fmt::Debug"><code>fmt::Debug</code></a> 的结构体。</dd><dt><a class="struct" href="struct.DebugMap.html" title="struct alloc::fmt::DebugMap">Debug<wbr>Map</a></dt><dd>帮助实现 <a href="trait.Debug.html" title="trait alloc::fmt::Debug"><code>fmt::Debug</code></a> 的结构体。</dd><dt><a class="struct" href="struct.DebugSet.html" title="struct alloc::fmt::DebugSet">Debug<wbr>Set</a></dt><dd>帮助实现 <a href="trait.Debug.html" title="trait alloc::fmt::Debug"><code>fmt::Debug</code></a> 的结构体。</dd><dt><a class="struct" href="struct.DebugStruct.html" title="struct alloc::fmt::DebugStruct">Debug<wbr>Struct</a></dt><dd>帮助实现 <a href="trait.Debug.html" title="trait alloc::fmt::Debug"><code>fmt::Debug</code></a> 的结构体。</dd><dt><a class="struct" href="struct.DebugTuple.html" title="struct alloc::fmt::DebugTuple">Debug<wbr>Tuple</a></dt><dd>帮助实现 <a href="trait.Debug.html" title="trait alloc::fmt::Debug"><code>fmt::Debug</code></a> 的结构体。</dd><dt><a class="struct" href="struct.Error.html" title="struct alloc::fmt::Error">Error</a></dt><dd>把消息格式化并写入流（一段接一段接收数据的目标）时返回的错误类型。</dd><dt><a class="struct" href="struct.Formatter.html" title="struct alloc::fmt::Formatter">Formatter</a></dt><dd>格式化配置。</dd><dt><a class="struct" href="struct.FromFn.html" title="struct alloc::fmt::FromFn">FromFn</a></dt><dd>通过传入的闭包实现 <a href="trait.Debug.html" title="trait alloc::fmt::Debug"><code>fmt::Debug</code></a> 和 <a href="trait.Display.html" title="trait alloc::fmt::Display"><code>fmt::Display</code></a>。</dd><dt><a class="struct" href="struct.NumBuffer.html" title="struct alloc::fmt::NumBuffer">NumBuffer</a></dt><dd>一块内存，用来配合 <a href="../../core/primitive.u8.html#method.format_into" title="method u8::format_into"><code>T::format_into()</code></a> 把数字格式化（转成文字）。</dd><dt><a class="struct" href="struct.FormattingOptions.html" title="struct alloc::fmt::FormattingOptions">Formatting<wbr>Options</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>格式化选项。</dd></dl><h2 id="enums" class="section-header">Enums<a href="#enums" class="anchor">§</a></h2><dl class="item-table"><dt><a class="enum" href="enum.Alignment.html" title="enum alloc::fmt::Alignment">Alignment</a></dt><dd><code>Formatter::align</code> 可能返回的对齐方式。</dd><dt><a class="enum" href="enum.DebugAsHex.html" title="enum alloc::fmt::DebugAsHex">Debug<wbr>AsHex</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>指定 <a href="trait.Debug.html" title="trait alloc::fmt::Debug"><code>Debug</code></a> trait 应该使用小写或大写的
+十六进制（逢 16 进 1），还是普通整数格式。</dd><dt><a class="enum" href="enum.Sign.html" title="enum alloc::fmt::Sign">Sign</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd><a href="struct.Formatter.html" title="struct alloc::fmt::Formatter"><code>Formatter</code></a>（或 <a href="struct.FormattingOptions.html" title="struct alloc::fmt::FormattingOptions"><code>FormattingOptions</code></a>）对正负号的设置。</dd></dl><h2 id="traits" class="section-header">Traits<a href="#traits" class="anchor">§</a></h2><dl class="item-table"><dt><a class="trait" href="trait.Binary.html" title="trait alloc::fmt::Binary">Binary</a></dt><dd><code>b</code> 格式化。</dd><dt><a class="trait" href="trait.Debug.html" title="trait alloc::fmt::Debug">Debug</a></dt><dd><code>?</code> 格式化。</dd><dt><a class="trait" href="trait.Display.html" title="trait alloc::fmt::Display">Display</a></dt><dd>用于空格式说明符 <code>{}</code> 的格式化 trait。</dd><dt><a class="trait" href="trait.LowerExp.html" title="trait alloc::fmt::LowerExp">Lower<wbr>Exp</a></dt><dd><code>e</code> 格式化。</dd><dt><a class="trait" href="trait.LowerHex.html" title="trait alloc::fmt::LowerHex">Lower<wbr>Hex</a></dt><dd><code>x</code> 格式化。</dd><dt><a class="trait" href="trait.Octal.html" title="trait alloc::fmt::Octal">Octal</a></dt><dd><code>o</code> 格式化。</dd><dt><a class="trait" href="trait.Pointer.html" title="trait alloc::fmt::Pointer">Pointer</a></dt><dd><code>p</code> 格式化。</dd><dt><a class="trait" href="trait.UpperExp.html" title="trait alloc::fmt::UpperExp">Upper<wbr>Exp</a></dt><dd><code>E</code> 格式化。</dd><dt><a class="trait" href="trait.UpperHex.html" title="trait alloc::fmt::UpperHex">Upper<wbr>Hex</a></dt><dd><code>X</code> 格式化。</dd><dt><a class="trait" href="trait.Write.html" title="trait alloc::fmt::Write">Write</a></dt><dd>用于写入或格式化到支持 Unicode 的缓冲区或流的 trait（规定类型要提供哪些操作）。</dd></dl><h2 id="functions" class="section-header">Functions<a href="#functions" class="anchor">§</a></h2><dl class="item-table"><dt><a class="fn" href="fn.format.html" title="fn alloc::fmt::format">format</a></dt><dd>接收一个 <a href="struct.Arguments.html" title="struct alloc::fmt::Arguments"><code>Arguments</code></a> 结构体，返回格式化后得到的字符串。</dd><dt><a class="fn" href="fn.from_fn.html" title="fn alloc::fmt::from_fn">from_fn</a></dt><dd>创建一个类型。它对 <a href="trait.Debug.html" title="trait alloc::fmt::Debug"><code>fmt::Debug</code></a> 和 <a href="trait.Display.html" title="trait alloc::fmt::Display"><code>fmt::Display</code></a> 的实现
+都把格式化工作交给传入的闭包（一段可捕获外部值的函数式代码）。</dd><dt><a class="fn" href="fn.write.html" title="fn alloc::fmt::write">write</a></dt><dd>接收一个输出流（用来接收输出数据的地方）和一个 <code>Arguments</code> 结构体，这个结构体可以用
+<code>format_args!</code> 宏预先编译好（在编译阶段就准备好）。</dd></dl><h2 id="types" class="section-header">Type Aliases<a href="#types" class="anchor">§</a></h2><dl class="item-table"><dt><a class="type" href="type.Result.html" title="type alloc::fmt::Result">Result</a></dt><dd>格式化器（按指定格式输出值的工具）的方法所返回的类型。</dd></dl><h2 id="derives" class="section-header">Derive Macros<a href="#derives" class="anchor">§</a></h2><dl class="item-table"><dt><a class="derive" href="derive.Debug.html" title="derive alloc::fmt::Debug">Debug</a></dt><dd>派生宏（自动生成实现的宏），用于生成 <code>Debug</code> trait 的实现。</dd></dl></section></div></main></body></html>

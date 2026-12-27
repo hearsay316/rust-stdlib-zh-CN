@@ -1,0 +1,338 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="用来模拟动态类型（程序运行时才处理值的类型）的 trait（规定类型需要提供哪些能力的约定）。"><title>Any in std::any - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc trait"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Any</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../std/index.html"><img class="rust-logo" src="../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Any</a></h2><h3><a href="#required-methods">Required Methods</a></h3><ul class="block"><li><a href="#tymethod.type_id" title="type_id">type_id</a></li></ul><h3><a href="#implementations">Methods</a></h3><ul class="block method"><li><a href="#method.downcast-1" title="downcast (Box&#60;dyn Any + Send, A&#62;)">downcast (Box&#60;dyn Any + Send, A&#62;)</a></li><li><a href="#method.downcast-2" title="downcast (Box&#60;dyn Any + Sync + Send, A&#62;)">downcast (Box&#60;dyn Any + Sync + Send, A&#62;)</a></li><li><a href="#method.downcast" title="downcast (Box&#60;dyn Any, A&#62;)">downcast (Box&#60;dyn Any, A&#62;)</a></li><li><a href="#method.downcast_mut-1" title="downcast_mut (dyn Any + Send)">downcast_mut (dyn Any + Send)</a></li><li><a href="#method.downcast_mut-2" title="downcast_mut (dyn Any + Sync + Send)">downcast_mut (dyn Any + Sync + Send)</a></li><li><a href="#method.downcast_mut" title="downcast_mut (dyn Any)">downcast_mut (dyn Any)</a></li><li><a href="#method.downcast_ref-1" title="downcast_ref (dyn Any + Send)">downcast_ref (dyn Any + Send)</a></li><li><a href="#method.downcast_ref-2" title="downcast_ref (dyn Any + Sync + Send)">downcast_ref (dyn Any + Sync + Send)</a></li><li><a href="#method.downcast_ref" title="downcast_ref (dyn Any)">downcast_ref (dyn Any)</a></li><li><a href="#method.downcast_unchecked-1" title="downcast_unchecked (Box&#60;dyn Any + Send, A&#62;)">downcast_unchecked (Box&#60;dyn Any + Send, A&#62;)</a></li><li><a href="#method.downcast_unchecked-2" title="downcast_unchecked (Box&#60;dyn Any + Sync + Send, A&#62;)">downcast_unchecked (Box&#60;dyn Any + Sync + Send, A&#62;)</a></li><li><a href="#method.downcast_unchecked" title="downcast_unchecked (Box&#60;dyn Any, A&#62;)">downcast_unchecked (Box&#60;dyn Any, A&#62;)</a></li><li><a href="#method.downcast_unchecked_mut-1" title="downcast_unchecked_mut (dyn Any + Send)">downcast_unchecked_mut (dyn Any + Send)</a></li><li><a href="#method.downcast_unchecked_mut-2" title="downcast_unchecked_mut (dyn Any + Sync + Send)">downcast_unchecked_mut (dyn Any + Sync + Send)</a></li><li><a href="#method.downcast_unchecked_mut" title="downcast_unchecked_mut (dyn Any)">downcast_unchecked_mut (dyn Any)</a></li><li><a href="#method.downcast_unchecked_ref-1" title="downcast_unchecked_ref (dyn Any + Send)">downcast_unchecked_ref (dyn Any + Send)</a></li><li><a href="#method.downcast_unchecked_ref-2" title="downcast_unchecked_ref (dyn Any + Sync + Send)">downcast_unchecked_ref (dyn Any + Sync + Send)</a></li><li><a href="#method.downcast_unchecked_ref" title="downcast_unchecked_ref (dyn Any)">downcast_unchecked_ref (dyn Any)</a></li><li><a href="#method.is-1" title="is (dyn Any + Send)">is (dyn Any + Send)</a></li><li><a href="#method.is-2" title="is (dyn Any + Sync + Send)">is (dyn Any + Sync + Send)</a></li><li><a href="#method.is" title="is (dyn Any)">is (dyn Any)</a></li></ul><h3><a href="#trait-implementations">Trait Implementations</a></h3><ul class="block trait-implementation"><li><a href="#impl-Debug-for-dyn+Any" title="Debug">Debug</a></li><li><a href="#impl-Debug-for-dyn+Any+%2B+Send" title="Debug">Debug</a></li><li><a href="#impl-Debug-for-dyn+Any+%2B+Send+%2B+Sync" title="Debug">Debug</a></li></ul><h3><a href="#dyn-compatibility">Dyn Compatibility</a></h3><h3><a href="#implementors">Implementors</a></h3></section><div id="rustdoc-modnav"><h2><a href="index.html">In std::<wbr>any</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">std</a>::<wbr><a href="index.html">any</a></div><h1>Trait <span class="trait">Any</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../src/core/any.rs.html#117">Source</a> </span></div><pre class="rust item-decl"><code>pub trait Any: 'static {
+    // Required method
+    fn <a href="#tymethod.type_id" class="fn">type_id</a>(&amp;self) -&gt; <a class="struct" href="struct.TypeId.html" title="struct std::any::TypeId">TypeId</a>;
+}</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>用来模拟动态类型（程序运行时才处理值的类型）的 trait（规定类型需要提供哪些能力的约定）。</p>
+<p>大多数类型都实现了 <code>Any</code>。不过，凡是含有非 <code>'static</code>（不能在整个程序运行期间一直存在）引用的类型，都不实现它。
+更多细节请看<a href="index.html" title="mod std::any">模块文档</a>。</p>
+</div></details><h2 id="required-methods" class="section-header">Required Methods<a href="#required-methods" class="anchor">§</a></h2><div class="methods"><details class="toggle method-toggle" open><summary><section id="tymethod.type_id" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.34.0">1.34.0</span> · <a class="src" href="../../src/core/any.rs.html#138">Source</a></span><h4 class="code-header">fn <a href="#tymethod.type_id" class="fn">type_id</a>(&amp;self) -&gt; <a class="struct" href="struct.TypeId.html" title="struct std::any::TypeId">TypeId</a></h4></section></summary><div class="docblock"><p>获取 <code>self</code> 的 <code>TypeId</code>。</p>
+<p>如果在 <code>dyn Any</code> trait 对象
+（或者 <code>Any</code> 的某个子 trait 的 trait 对象）上调用，
+返回的是里面那个具体类型（确切知道的那个类型）的 <code>TypeId</code>，
+而不是 <code>dyn Any</code> 自己的。</p>
+<h5 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::any::{Any, TypeId};
+
+<span class="kw">fn </span>is_string(s: <span class="kw-2">&amp;</span><span class="kw">dyn </span>Any) -&gt; bool {
+    TypeId::of::&lt;String&gt;() == s.type_id()
+}
+
+<span class="macro">assert_eq!</span>(is_string(<span class="kw-2">&amp;</span><span class="number">0</span>), <span class="bool-val">false</span>);
+<span class="macro">assert_eq!</span>(is_string(<span class="kw-2">&amp;</span><span class="string">"cookie monster"</span>.to_string()), <span class="bool-val">true</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::any::%7BAny,+TypeId%7D;%0A++++%0A++++fn+is_string(s:+%26dyn+Any)+-%3E+bool+%7B%0A++++++++TypeId::of::%3CString%3E()+==+s.type_id()%0A++++%7D%0A++++%0A++++assert_eq!(is_string(%260),+false);%0A++++assert_eq!(is_string(%26%22cookie+monster%22.to_string()),+true);%0A%7D&amp;edition=2024"></a></div></div></details></div><h2 id="implementations" class="section-header">Implementations<a href="#implementations" class="anchor">§</a></h2><div id="implementations-list"><details class="toggle implementors-toggle" open><summary><section id="impl-dyn+Any" class="impl"><a class="src rightside" href="../../src/core/any.rs.html#176">Source</a><a href="#impl-dyn+Any" class="anchor">§</a><h3 class="code-header">impl dyn <a class="trait" href="trait.Any.html" title="trait std::any::Any">Any</a></h3></section></summary><div class="impl-items"><details class="toggle method-toggle" open><summary><section id="method.is" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../src/core/any.rs.html#197">Source</a></span><h4 class="code-header">pub fn <a href="#method.is" class="fn">is</a>&lt;T&gt;(&amp;self) -&gt; <a class="primitive" href="../primitive.bool.html">bool</a><div class="where">where
+    T: <a class="trait" href="trait.Any.html" title="trait std::any::Any">Any</a>,</div></h4></section></summary><div class="docblock"><p>如果里面装的值的类型和 <code>T</code> 相同，就返回 <code>true</code>。</p>
+<h5 id="示例-1"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-1">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::any::Any;
+
+<span class="kw">fn </span>is_string(s: <span class="kw-2">&amp;</span><span class="kw">dyn </span>Any) {
+    <span class="kw">if </span>s.is::&lt;String&gt;() {
+        <span class="macro">println!</span>(<span class="string">"It's a string!"</span>);
+    } <span class="kw">else </span>{
+        <span class="macro">println!</span>(<span class="string">"Not a string..."</span>);
+    }
+}
+
+is_string(<span class="kw-2">&amp;</span><span class="number">0</span>);
+is_string(<span class="kw-2">&amp;</span><span class="string">"cookie monster"</span>.to_string());</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::any::Any;%0A++++%0A++++fn+is_string(s:+%26dyn+Any)+%7B%0A++++++++if+s.is::%3CString%3E()+%7B%0A++++++++++++println!(%22It's+a+string!%22);%0A++++++++%7D+else+%7B%0A++++++++++++println!(%22Not+a+string...%22);%0A++++++++%7D%0A++++%7D%0A++++%0A++++is_string(%260);%0A++++is_string(%26%22cookie+monster%22.to_string());%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.downcast_ref" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../src/core/any.rs.html#229">Source</a></span><h4 class="code-header">pub fn <a href="#method.downcast_ref" class="fn">downcast_ref</a>&lt;T&gt;(&amp;self) -&gt; <a class="enum" href="../option/enum.Option.html" title="enum std::option::Option">Option</a>&lt;<a class="primitive" href="../primitive.reference.html">&amp;T</a>&gt;<div class="where">where
+    T: <a class="trait" href="trait.Any.html" title="trait std::any::Any">Any</a>,</div></h4></section></summary><div class="docblock"><p>如果里面装的值是 <code>T</code> 类型，就返回指向它的某个引用，
+否则返回 <code>None</code>。</p>
+<h5 id="示例-2"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-2">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::any::Any;
+
+<span class="kw">fn </span>print_if_string(s: <span class="kw-2">&amp;</span><span class="kw">dyn </span>Any) {
+    <span class="kw">if let </span><span class="prelude-val">Some</span>(string) = s.downcast_ref::&lt;String&gt;() {
+        <span class="macro">println!</span>(<span class="string">"It's a string({}): '{}'"</span>, string.len(), string);
+    } <span class="kw">else </span>{
+        <span class="macro">println!</span>(<span class="string">"Not a string..."</span>);
+    }
+}
+
+print_if_string(<span class="kw-2">&amp;</span><span class="number">0</span>);
+print_if_string(<span class="kw-2">&amp;</span><span class="string">"cookie monster"</span>.to_string());</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::any::Any;%0A++++%0A++++fn+print_if_string(s:+%26dyn+Any)+%7B%0A++++++++if+let+Some(string)+=+s.downcast_ref::%3CString%3E()+%7B%0A++++++++++++println!(%22It's+a+string(%7B%7D):+'%7B%7D'%22,+string.len(),+string);%0A++++++++%7D+else+%7B%0A++++++++++++println!(%22Not+a+string...%22);%0A++++++++%7D%0A++++%7D%0A++++%0A++++print_if_string(%260);%0A++++print_if_string(%26%22cookie+monster%22.to_string());%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.downcast_mut" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../src/core/any.rs.html#265">Source</a></span><h4 class="code-header">pub fn <a href="#method.downcast_mut" class="fn">downcast_mut</a>&lt;T&gt;(&amp;mut self) -&gt; <a class="enum" href="../option/enum.Option.html" title="enum std::option::Option">Option</a>&lt;<a class="primitive" href="../primitive.reference.html">&amp;mut T</a>&gt;<div class="where">where
+    T: <a class="trait" href="trait.Any.html" title="trait std::any::Any">Any</a>,</div></h4></section></summary><div class="docblock"><p>如果里面装的值是 <code>T</code> 类型，就返回指向它的某个可变引用，
+否则返回 <code>None</code>。</p>
+<h5 id="示例-3"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-3">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::any::Any;
+
+<span class="kw">fn </span>modify_if_u32(s: <span class="kw-2">&amp;mut </span><span class="kw">dyn </span>Any) {
+    <span class="kw">if let </span><span class="prelude-val">Some</span>(num) = s.downcast_mut::&lt;u32&gt;() {
+        <span class="kw-2">*</span>num = <span class="number">42</span>;
+    }
+}
+
+<span class="kw">let </span><span class="kw-2">mut </span>x = <span class="number">10u32</span>;
+<span class="kw">let </span><span class="kw-2">mut </span>s = <span class="string">"starlord"</span>.to_string();
+
+modify_if_u32(<span class="kw-2">&amp;mut </span>x);
+modify_if_u32(<span class="kw-2">&amp;mut </span>s);
+
+<span class="macro">assert_eq!</span>(x, <span class="number">42</span>);
+<span class="macro">assert_eq!</span>(<span class="kw-2">&amp;</span>s, <span class="string">"starlord"</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::any::Any;%0A++++%0A++++fn+modify_if_u32(s:+%26mut+dyn+Any)+%7B%0A++++++++if+let+Some(num)+=+s.downcast_mut::%3Cu32%3E()+%7B%0A++++++++++++*num+=+42;%0A++++++++%7D%0A++++%7D%0A++++%0A++++let+mut+x+=+10u32;%0A++++let+mut+s+=+%22starlord%22.to_string();%0A++++%0A++++modify_if_u32(%26mut+x);%0A++++modify_if_u32(%26mut+s);%0A++++%0A++++assert_eq!(x,+42);%0A++++assert_eq!(%26s,+%22starlord%22);%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.downcast_unchecked_ref" class="method"><a class="src rightside" href="../../src/core/any.rs.html#298">Source</a><h4 class="code-header">pub unsafe fn <a href="#method.downcast_unchecked_ref" class="fn">downcast_unchecked_ref</a>&lt;T&gt;(&amp;self) -&gt; <a class="primitive" href="../primitive.reference.html">&amp;T</a><div class="where">where
+    T: <a class="trait" href="trait.Any.html" title="trait std::any::Any">Any</a>,</div></h4></section><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>downcast_unchecked</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/90850">#90850</a>)</span></div></span></summary><div class="docblock"><p>返回指向里面那个值的引用，并把它的类型当作 <code>dyn T</code>。</p>
+<h5 id="示例-4"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-4">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#![feature(downcast_unchecked)]
+
+</span><span class="kw">use </span>std::any::Any;
+
+<span class="kw">let </span>x: Box&lt;<span class="kw">dyn </span>Any&gt; = Box::new(<span class="number">1_usize</span>);
+
+<span class="kw">unsafe </span>{
+    <span class="macro">assert_eq!</span>(<span class="kw-2">*</span>x.downcast_unchecked_ref::&lt;usize&gt;(), <span class="number">1</span>);
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(downcast_unchecked)%5D%0A%0A%0Afn+main()+%7B%0A++++use+std::any::Any;%0A++++%0A++++let+x:+Box%3Cdyn+Any%3E+=+Box::new(1_usize);%0A++++%0A++++unsafe+%7B%0A++++++++assert_eq!(*x.downcast_unchecked_ref::%3Cusize%3E(),+1);%0A++++%7D%0A%7D&amp;version=nightly&amp;edition=2024"></a></div><h5 id="安全要求"><a class="doc-anchor" href="#%E5%AE%89%E5%85%A8%E8%A6%81%E6%B1%82">§</a><a id="safety"></a>安全要求</h5>
+<p>里面装的值必须是 <code>T</code> 类型。用错误的类型
+调用这个方法就是<em>未定义行为</em>（Rust 不规定会发生什么）。</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="method.downcast_unchecked_mut" class="method"><a class="src rightside" href="../../src/core/any.rs.html#328">Source</a><h4 class="code-header">pub unsafe fn <a href="#method.downcast_unchecked_mut" class="fn">downcast_unchecked_mut</a>&lt;T&gt;(&amp;mut self) -&gt; <a class="primitive" href="../primitive.reference.html">&amp;mut T</a><div class="where">where
+    T: <a class="trait" href="trait.Any.html" title="trait std::any::Any">Any</a>,</div></h4></section><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>downcast_unchecked</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/90850">#90850</a>)</span></div></span></summary><div class="docblock"><p>返回指向里面那个值的可变引用，并把它的类型当作 <code>dyn T</code>。</p>
+<h5 id="示例-5"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-5">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#![feature(downcast_unchecked)]
+
+</span><span class="kw">use </span>std::any::Any;
+
+<span class="kw">let </span><span class="kw-2">mut </span>x: Box&lt;<span class="kw">dyn </span>Any&gt; = Box::new(<span class="number">1_usize</span>);
+
+<span class="kw">unsafe </span>{
+    <span class="kw-2">*</span>x.downcast_unchecked_mut::&lt;usize&gt;() += <span class="number">1</span>;
+}
+
+<span class="macro">assert_eq!</span>(<span class="kw-2">*</span>x.downcast_ref::&lt;usize&gt;().unwrap(), <span class="number">2</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(downcast_unchecked)%5D%0A%0A%0Afn+main()+%7B%0A++++use+std::any::Any;%0A++++%0A++++let+mut+x:+Box%3Cdyn+Any%3E+=+Box::new(1_usize);%0A++++%0A++++unsafe+%7B%0A++++++++*x.downcast_unchecked_mut::%3Cusize%3E()+%2B=+1;%0A++++%7D%0A++++%0A++++assert_eq!(*x.downcast_ref::%3Cusize%3E().unwrap(),+2);%0A%7D&amp;version=nightly&amp;edition=2024"></a></div><h5 id="安全要求-1"><a class="doc-anchor" href="#%E5%AE%89%E5%85%A8%E8%A6%81%E6%B1%82-1">§</a><a id="safety"></a>安全要求</h5>
+<p>里面装的值必须是 <code>T</code> 类型。用错误的类型
+调用这个方法就是<em>未定义行为</em>（Rust 不规定会发生什么）。</p>
+</div></details></div></details><details class="toggle implementors-toggle" open><summary><section id="impl-dyn+Any+%2B+Send" class="impl"><a class="src rightside" href="../../src/core/any.rs.html#335">Source</a><a href="#impl-dyn+Any+%2B+Send" class="anchor">§</a><h3 class="code-header">impl dyn <a class="trait" href="trait.Any.html" title="trait std::any::Any">Any</a> + <a class="trait" href="../marker/trait.Send.html" title="trait std::marker::Send">Send</a></h3></section></summary><div class="impl-items"><details class="toggle method-toggle" open><summary><section id="method.is-1" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../src/core/any.rs.html#356">Source</a></span><h4 class="code-header">pub fn <a href="#method.is-1" class="fn">is</a>&lt;T&gt;(&amp;self) -&gt; <a class="primitive" href="../primitive.bool.html">bool</a><div class="where">where
+    T: <a class="trait" href="trait.Any.html" title="trait std::any::Any">Any</a>,</div></h4></section></summary><div class="docblock"><p>转发给 <code>dyn Any</code> 类型上定义的方法。</p>
+<h5 id="示例-6"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-6">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::any::Any;
+
+<span class="kw">fn </span>is_string(s: <span class="kw-2">&amp;</span>(<span class="kw">dyn </span>Any + Send)) {
+    <span class="kw">if </span>s.is::&lt;String&gt;() {
+        <span class="macro">println!</span>(<span class="string">"It's a string!"</span>);
+    } <span class="kw">else </span>{
+        <span class="macro">println!</span>(<span class="string">"Not a string..."</span>);
+    }
+}
+
+is_string(<span class="kw-2">&amp;</span><span class="number">0</span>);
+is_string(<span class="kw-2">&amp;</span><span class="string">"cookie monster"</span>.to_string());</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::any::Any;%0A++++%0A++++fn+is_string(s:+%26(dyn+Any+%2B+Send))+%7B%0A++++++++if+s.is::%3CString%3E()+%7B%0A++++++++++++println!(%22It's+a+string!%22);%0A++++++++%7D+else+%7B%0A++++++++++++println!(%22Not+a+string...%22);%0A++++++++%7D%0A++++%7D%0A++++%0A++++is_string(%260);%0A++++is_string(%26%22cookie+monster%22.to_string());%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.downcast_ref-1" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../src/core/any.rs.html#380">Source</a></span><h4 class="code-header">pub fn <a href="#method.downcast_ref-1" class="fn">downcast_ref</a>&lt;T&gt;(&amp;self) -&gt; <a class="enum" href="../option/enum.Option.html" title="enum std::option::Option">Option</a>&lt;<a class="primitive" href="../primitive.reference.html">&amp;T</a>&gt;<div class="where">where
+    T: <a class="trait" href="trait.Any.html" title="trait std::any::Any">Any</a>,</div></h4></section></summary><div class="docblock"><p>转发给 <code>dyn Any</code> 类型上定义的方法。</p>
+<h5 id="示例-7"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-7">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::any::Any;
+
+<span class="kw">fn </span>print_if_string(s: <span class="kw-2">&amp;</span>(<span class="kw">dyn </span>Any + Send)) {
+    <span class="kw">if let </span><span class="prelude-val">Some</span>(string) = s.downcast_ref::&lt;String&gt;() {
+        <span class="macro">println!</span>(<span class="string">"It's a string({}): '{}'"</span>, string.len(), string);
+    } <span class="kw">else </span>{
+        <span class="macro">println!</span>(<span class="string">"Not a string..."</span>);
+    }
+}
+
+print_if_string(<span class="kw-2">&amp;</span><span class="number">0</span>);
+print_if_string(<span class="kw-2">&amp;</span><span class="string">"cookie monster"</span>.to_string());</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::any::Any;%0A++++%0A++++fn+print_if_string(s:+%26(dyn+Any+%2B+Send))+%7B%0A++++++++if+let+Some(string)+=+s.downcast_ref::%3CString%3E()+%7B%0A++++++++++++println!(%22It's+a+string(%7B%7D):+'%7B%7D'%22,+string.len(),+string);%0A++++++++%7D+else+%7B%0A++++++++++++println!(%22Not+a+string...%22);%0A++++++++%7D%0A++++%7D%0A++++%0A++++print_if_string(%260);%0A++++print_if_string(%26%22cookie+monster%22.to_string());%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.downcast_mut-1" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../src/core/any.rs.html#408">Source</a></span><h4 class="code-header">pub fn <a href="#method.downcast_mut-1" class="fn">downcast_mut</a>&lt;T&gt;(&amp;mut self) -&gt; <a class="enum" href="../option/enum.Option.html" title="enum std::option::Option">Option</a>&lt;<a class="primitive" href="../primitive.reference.html">&amp;mut T</a>&gt;<div class="where">where
+    T: <a class="trait" href="trait.Any.html" title="trait std::any::Any">Any</a>,</div></h4></section></summary><div class="docblock"><p>转发给 <code>dyn Any</code> 类型上定义的方法。</p>
+<h5 id="示例-8"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-8">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::any::Any;
+
+<span class="kw">fn </span>modify_if_u32(s: <span class="kw-2">&amp;mut </span>(<span class="kw">dyn </span>Any + Send)) {
+    <span class="kw">if let </span><span class="prelude-val">Some</span>(num) = s.downcast_mut::&lt;u32&gt;() {
+        <span class="kw-2">*</span>num = <span class="number">42</span>;
+    }
+}
+
+<span class="kw">let </span><span class="kw-2">mut </span>x = <span class="number">10u32</span>;
+<span class="kw">let </span><span class="kw-2">mut </span>s = <span class="string">"starlord"</span>.to_string();
+
+modify_if_u32(<span class="kw-2">&amp;mut </span>x);
+modify_if_u32(<span class="kw-2">&amp;mut </span>s);
+
+<span class="macro">assert_eq!</span>(x, <span class="number">42</span>);
+<span class="macro">assert_eq!</span>(<span class="kw-2">&amp;</span>s, <span class="string">"starlord"</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::any::Any;%0A++++%0A++++fn+modify_if_u32(s:+%26mut+(dyn+Any+%2B+Send))+%7B%0A++++++++if+let+Some(num)+=+s.downcast_mut::%3Cu32%3E()+%7B%0A++++++++++++*num+=+42;%0A++++++++%7D%0A++++%7D%0A++++%0A++++let+mut+x+=+10u32;%0A++++let+mut+s+=+%22starlord%22.to_string();%0A++++%0A++++modify_if_u32(%26mut+x);%0A++++modify_if_u32(%26mut+s);%0A++++%0A++++assert_eq!(x,+42);%0A++++assert_eq!(%26s,+%22starlord%22);%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.downcast_unchecked_ref-1" class="method"><a class="src rightside" href="../../src/core/any.rs.html#434">Source</a><h4 class="code-header">pub unsafe fn <a href="#method.downcast_unchecked_ref-1" class="fn">downcast_unchecked_ref</a>&lt;T&gt;(&amp;self) -&gt; <a class="primitive" href="../primitive.reference.html">&amp;T</a><div class="where">where
+    T: <a class="trait" href="trait.Any.html" title="trait std::any::Any">Any</a>,</div></h4></section><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>downcast_unchecked</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/90850">#90850</a>)</span></div></span></summary><div class="docblock"><p>转发给 <code>dyn Any</code> 类型上定义的方法。</p>
+<h5 id="示例-9"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-9">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#![feature(downcast_unchecked)]
+
+</span><span class="kw">use </span>std::any::Any;
+
+<span class="kw">let </span>x: Box&lt;<span class="kw">dyn </span>Any&gt; = Box::new(<span class="number">1_usize</span>);
+
+<span class="kw">unsafe </span>{
+    <span class="macro">assert_eq!</span>(<span class="kw-2">*</span>x.downcast_unchecked_ref::&lt;usize&gt;(), <span class="number">1</span>);
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(downcast_unchecked)%5D%0A%0A%0Afn+main()+%7B%0A++++use+std::any::Any;%0A++++%0A++++let+x:+Box%3Cdyn+Any%3E+=+Box::new(1_usize);%0A++++%0A++++unsafe+%7B%0A++++++++assert_eq!(*x.downcast_unchecked_ref::%3Cusize%3E(),+1);%0A++++%7D%0A%7D&amp;version=nightly&amp;edition=2024"></a></div><h5 id="安全要求-2"><a class="doc-anchor" href="#%E5%AE%89%E5%85%A8%E8%A6%81%E6%B1%82-2">§</a><a id="safety"></a>安全要求</h5>
+<p>里面装的值必须是 <code>T</code> 类型。用错误的类型
+调用这个方法就是<em>未定义行为</em>（Rust 不规定会发生什么）。</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="method.downcast_unchecked_mut-1" class="method"><a class="src rightside" href="../../src/core/any.rs.html#463">Source</a><h4 class="code-header">pub unsafe fn <a href="#method.downcast_unchecked_mut-1" class="fn">downcast_unchecked_mut</a>&lt;T&gt;(&amp;mut self) -&gt; <a class="primitive" href="../primitive.reference.html">&amp;mut T</a><div class="where">where
+    T: <a class="trait" href="trait.Any.html" title="trait std::any::Any">Any</a>,</div></h4></section><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>downcast_unchecked</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/90850">#90850</a>)</span></div></span></summary><div class="docblock"><p>转发给 <code>dyn Any</code> 类型上定义的方法。</p>
+<h5 id="示例-10"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-10">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#![feature(downcast_unchecked)]
+
+</span><span class="kw">use </span>std::any::Any;
+
+<span class="kw">let </span><span class="kw-2">mut </span>x: Box&lt;<span class="kw">dyn </span>Any&gt; = Box::new(<span class="number">1_usize</span>);
+
+<span class="kw">unsafe </span>{
+    <span class="kw-2">*</span>x.downcast_unchecked_mut::&lt;usize&gt;() += <span class="number">1</span>;
+}
+
+<span class="macro">assert_eq!</span>(<span class="kw-2">*</span>x.downcast_ref::&lt;usize&gt;().unwrap(), <span class="number">2</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(downcast_unchecked)%5D%0A%0A%0Afn+main()+%7B%0A++++use+std::any::Any;%0A++++%0A++++let+mut+x:+Box%3Cdyn+Any%3E+=+Box::new(1_usize);%0A++++%0A++++unsafe+%7B%0A++++++++*x.downcast_unchecked_mut::%3Cusize%3E()+%2B=+1;%0A++++%7D%0A++++%0A++++assert_eq!(*x.downcast_ref::%3Cusize%3E().unwrap(),+2);%0A%7D&amp;version=nightly&amp;edition=2024"></a></div><h5 id="安全要求-3"><a class="doc-anchor" href="#%E5%AE%89%E5%85%A8%E8%A6%81%E6%B1%82-3">§</a><a id="safety"></a>安全要求</h5>
+<p>里面装的值必须是 <code>T</code> 这个类型。如果调用这个方法时指定的
+类型不对，就是<em>未定义行为</em>（Rust 不规定会发生什么）。</p>
+</div></details></div></details><details class="toggle implementors-toggle" open><summary><section id="impl-dyn+Any+%2B+Send+%2B+Sync" class="impl"><a class="src rightside" href="../../src/core/any.rs.html#469">Source</a><a href="#impl-dyn+Any+%2B+Send+%2B+Sync" class="anchor">§</a><h3 class="code-header">impl dyn <a class="trait" href="trait.Any.html" title="trait std::any::Any">Any</a> + <a class="trait" href="../marker/trait.Sync.html" title="trait std::marker::Sync">Sync</a> + <a class="trait" href="../marker/trait.Send.html" title="trait std::marker::Send">Send</a></h3></section></summary><div class="impl-items"><details class="toggle method-toggle" open><summary><section id="method.is-2" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.28.0">1.28.0</span> · <a class="src" href="../../src/core/any.rs.html#490">Source</a></span><h4 class="code-header">pub fn <a href="#method.is-2" class="fn">is</a>&lt;T&gt;(&amp;self) -&gt; <a class="primitive" href="../primitive.bool.html">bool</a><div class="where">where
+    T: <a class="trait" href="trait.Any.html" title="trait std::any::Any">Any</a>,</div></h4></section></summary><div class="docblock"><p>转发给 <code>Any</code> 类型上定义的方法。</p>
+<h5 id="示例-11"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-11">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::any::Any;
+
+<span class="kw">fn </span>is_string(s: <span class="kw-2">&amp;</span>(<span class="kw">dyn </span>Any + Send + Sync)) {
+    <span class="kw">if </span>s.is::&lt;String&gt;() {
+        <span class="macro">println!</span>(<span class="string">"It's a string!"</span>);
+    } <span class="kw">else </span>{
+        <span class="macro">println!</span>(<span class="string">"Not a string..."</span>);
+    }
+}
+
+is_string(<span class="kw-2">&amp;</span><span class="number">0</span>);
+is_string(<span class="kw-2">&amp;</span><span class="string">"cookie monster"</span>.to_string());</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::any::Any;%0A++++%0A++++fn+is_string(s:+%26(dyn+Any+%2B+Send+%2B+Sync))+%7B%0A++++++++if+s.is::%3CString%3E()+%7B%0A++++++++++++println!(%22It's+a+string!%22);%0A++++++++%7D+else+%7B%0A++++++++++++println!(%22Not+a+string...%22);%0A++++++++%7D%0A++++%7D%0A++++%0A++++is_string(%260);%0A++++is_string(%26%22cookie+monster%22.to_string());%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.downcast_ref-2" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.28.0">1.28.0</span> · <a class="src" href="../../src/core/any.rs.html#514">Source</a></span><h4 class="code-header">pub fn <a href="#method.downcast_ref-2" class="fn">downcast_ref</a>&lt;T&gt;(&amp;self) -&gt; <a class="enum" href="../option/enum.Option.html" title="enum std::option::Option">Option</a>&lt;<a class="primitive" href="../primitive.reference.html">&amp;T</a>&gt;<div class="where">where
+    T: <a class="trait" href="trait.Any.html" title="trait std::any::Any">Any</a>,</div></h4></section></summary><div class="docblock"><p>转发给 <code>Any</code> 类型上定义的方法。</p>
+<h5 id="示例-12"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-12">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::any::Any;
+
+<span class="kw">fn </span>print_if_string(s: <span class="kw-2">&amp;</span>(<span class="kw">dyn </span>Any + Send + Sync)) {
+    <span class="kw">if let </span><span class="prelude-val">Some</span>(string) = s.downcast_ref::&lt;String&gt;() {
+        <span class="macro">println!</span>(<span class="string">"It's a string({}): '{}'"</span>, string.len(), string);
+    } <span class="kw">else </span>{
+        <span class="macro">println!</span>(<span class="string">"Not a string..."</span>);
+    }
+}
+
+print_if_string(<span class="kw-2">&amp;</span><span class="number">0</span>);
+print_if_string(<span class="kw-2">&amp;</span><span class="string">"cookie monster"</span>.to_string());</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::any::Any;%0A++++%0A++++fn+print_if_string(s:+%26(dyn+Any+%2B+Send+%2B+Sync))+%7B%0A++++++++if+let+Some(string)+=+s.downcast_ref::%3CString%3E()+%7B%0A++++++++++++println!(%22It's+a+string(%7B%7D):+'%7B%7D'%22,+string.len(),+string);%0A++++++++%7D+else+%7B%0A++++++++++++println!(%22Not+a+string...%22);%0A++++++++%7D%0A++++%7D%0A++++%0A++++print_if_string(%260);%0A++++print_if_string(%26%22cookie+monster%22.to_string());%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.downcast_mut-2" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.28.0">1.28.0</span> · <a class="src" href="../../src/core/any.rs.html#542">Source</a></span><h4 class="code-header">pub fn <a href="#method.downcast_mut-2" class="fn">downcast_mut</a>&lt;T&gt;(&amp;mut self) -&gt; <a class="enum" href="../option/enum.Option.html" title="enum std::option::Option">Option</a>&lt;<a class="primitive" href="../primitive.reference.html">&amp;mut T</a>&gt;<div class="where">where
+    T: <a class="trait" href="trait.Any.html" title="trait std::any::Any">Any</a>,</div></h4></section></summary><div class="docblock"><p>转发给 <code>Any</code> 类型上定义的方法。</p>
+<h5 id="示例-13"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-13">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::any::Any;
+
+<span class="kw">fn </span>modify_if_u32(s: <span class="kw-2">&amp;mut </span>(<span class="kw">dyn </span>Any + Send + Sync)) {
+    <span class="kw">if let </span><span class="prelude-val">Some</span>(num) = s.downcast_mut::&lt;u32&gt;() {
+        <span class="kw-2">*</span>num = <span class="number">42</span>;
+    }
+}
+
+<span class="kw">let </span><span class="kw-2">mut </span>x = <span class="number">10u32</span>;
+<span class="kw">let </span><span class="kw-2">mut </span>s = <span class="string">"starlord"</span>.to_string();
+
+modify_if_u32(<span class="kw-2">&amp;mut </span>x);
+modify_if_u32(<span class="kw-2">&amp;mut </span>s);
+
+<span class="macro">assert_eq!</span>(x, <span class="number">42</span>);
+<span class="macro">assert_eq!</span>(<span class="kw-2">&amp;</span>s, <span class="string">"starlord"</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::any::Any;%0A++++%0A++++fn+modify_if_u32(s:+%26mut+(dyn+Any+%2B+Send+%2B+Sync))+%7B%0A++++++++if+let+Some(num)+=+s.downcast_mut::%3Cu32%3E()+%7B%0A++++++++++++*num+=+42;%0A++++++++%7D%0A++++%7D%0A++++%0A++++let+mut+x+=+10u32;%0A++++let+mut+s+=+%22starlord%22.to_string();%0A++++%0A++++modify_if_u32(%26mut+x);%0A++++modify_if_u32(%26mut+s);%0A++++%0A++++assert_eq!(x,+42);%0A++++assert_eq!(%26s,+%22starlord%22);%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.downcast_unchecked_ref-2" class="method"><a class="src rightside" href="../../src/core/any.rs.html#567">Source</a><h4 class="code-header">pub unsafe fn <a href="#method.downcast_unchecked_ref-2" class="fn">downcast_unchecked_ref</a>&lt;T&gt;(&amp;self) -&gt; <a class="primitive" href="../primitive.reference.html">&amp;T</a><div class="where">where
+    T: <a class="trait" href="trait.Any.html" title="trait std::any::Any">Any</a>,</div></h4></section><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>downcast_unchecked</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/90850">#90850</a>)</span></div></span></summary><div class="docblock"><p>转发给 <code>Any</code> 类型上定义的方法。</p>
+<h5 id="示例-14"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-14">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#![feature(downcast_unchecked)]
+
+</span><span class="kw">use </span>std::any::Any;
+
+<span class="kw">let </span>x: Box&lt;<span class="kw">dyn </span>Any&gt; = Box::new(<span class="number">1_usize</span>);
+
+<span class="kw">unsafe </span>{
+    <span class="macro">assert_eq!</span>(<span class="kw-2">*</span>x.downcast_unchecked_ref::&lt;usize&gt;(), <span class="number">1</span>);
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(downcast_unchecked)%5D%0A%0A%0Afn+main()+%7B%0A++++use+std::any::Any;%0A++++%0A++++let+x:+Box%3Cdyn+Any%3E+=+Box::new(1_usize);%0A++++%0A++++unsafe+%7B%0A++++++++assert_eq!(*x.downcast_unchecked_ref::%3Cusize%3E(),+1);%0A++++%7D%0A%7D&amp;version=nightly&amp;edition=2024"></a></div><h5 id="安全要求-4"><a class="doc-anchor" href="#%E5%AE%89%E5%85%A8%E8%A6%81%E6%B1%82-4">§</a><a id="safety"></a>安全要求</h5>
+<p>里面装的值必须是 <code>T</code> 这个类型。如果调用这个方法时指定的
+类型不对，就是<em>未定义行为</em>（Rust 不规定会发生什么）。</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="method.downcast_unchecked_mut-2" class="method"><a class="src rightside" href="../../src/core/any.rs.html#595">Source</a><h4 class="code-header">pub unsafe fn <a href="#method.downcast_unchecked_mut-2" class="fn">downcast_unchecked_mut</a>&lt;T&gt;(&amp;mut self) -&gt; <a class="primitive" href="../primitive.reference.html">&amp;mut T</a><div class="where">where
+    T: <a class="trait" href="trait.Any.html" title="trait std::any::Any">Any</a>,</div></h4></section><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>downcast_unchecked</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/90850">#90850</a>)</span></div></span></summary><div class="docblock"><p>转发给 <code>Any</code> 类型上定义的方法。</p>
+<h5 id="示例-15"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-15">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#![feature(downcast_unchecked)]
+
+</span><span class="kw">use </span>std::any::Any;
+
+<span class="kw">let </span><span class="kw-2">mut </span>x: Box&lt;<span class="kw">dyn </span>Any&gt; = Box::new(<span class="number">1_usize</span>);
+
+<span class="kw">unsafe </span>{
+    <span class="kw-2">*</span>x.downcast_unchecked_mut::&lt;usize&gt;() += <span class="number">1</span>;
+}
+
+<span class="macro">assert_eq!</span>(<span class="kw-2">*</span>x.downcast_ref::&lt;usize&gt;().unwrap(), <span class="number">2</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(downcast_unchecked)%5D%0A%0A%0Afn+main()+%7B%0A++++use+std::any::Any;%0A++++%0A++++let+mut+x:+Box%3Cdyn+Any%3E+=+Box::new(1_usize);%0A++++%0A++++unsafe+%7B%0A++++++++*x.downcast_unchecked_mut::%3Cusize%3E()+%2B=+1;%0A++++%7D%0A++++%0A++++assert_eq!(*x.downcast_ref::%3Cusize%3E().unwrap(),+2);%0A%7D&amp;version=nightly&amp;edition=2024"></a></div><h5 id="安全要求-5"><a class="doc-anchor" href="#%E5%AE%89%E5%85%A8%E8%A6%81%E6%B1%82-5">§</a><a id="safety"></a>安全要求</h5>
+<p>里面装的值必须是 <code>T</code> 这个类型。如果调用这个方法时指定的
+类型不对，就是<em>未定义行为</em>（Rust 不规定会发生什么）。</p>
+</div></details></div></details><details class="toggle implementors-toggle" open><summary><section id="impl-Box%3Cdyn+Any,+A%3E" class="impl"><a class="src rightside" href="../../src/alloc/boxed/convert.rs.html#334">Source</a><a href="#impl-Box%3Cdyn+Any,+A%3E" class="anchor">§</a><h3 class="code-header">impl&lt;A&gt; <a class="struct" href="../boxed/struct.Box.html" title="struct std::boxed::Box">Box</a>&lt;dyn <a class="trait" href="trait.Any.html" title="trait std::any::Any">Any</a>, A&gt;<div class="where">where
+    A: <a class="trait" href="../alloc/trait.Allocator.html" title="trait std::alloc::Allocator">Allocator</a>,</div></h3></section></summary><div class="impl-items"><details class="toggle method-toggle" open><summary><section id="method.downcast" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../src/alloc/boxed/convert.rs.html#354">Source</a></span><h4 class="code-header">pub fn <a href="#method.downcast" class="fn">downcast</a>&lt;T&gt;(self) -&gt; <a class="enum" href="../result/enum.Result.html" title="enum std::result::Result">Result</a>&lt;<a class="struct" href="../boxed/struct.Box.html" title="struct std::boxed::Box">Box</a>&lt;T, A&gt;, <a class="struct" href="../boxed/struct.Box.html" title="struct std::boxed::Box">Box</a>&lt;dyn <a class="trait" href="trait.Any.html" title="trait std::any::Any">Any</a>, A&gt;&gt;<div class="where">where
+    T: <a class="trait" href="trait.Any.html" title="trait std::any::Any">Any</a>,</div></h4></section></summary><div class="docblock"><p>尝试把盒子里的值转换为某个具体类型（而不是只知道它满足哪些约定的动态类型）。</p>
+<h5 id="示例-16"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-16">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::any::Any;
+
+<span class="kw">fn </span>print_if_string(value: Box&lt;<span class="kw">dyn </span>Any&gt;) {
+    <span class="kw">if let </span><span class="prelude-val">Ok</span>(string) = value.downcast::&lt;String&gt;() {
+        <span class="macro">println!</span>(<span class="string">"String ({}): {}"</span>, string.len(), string);
+    }
+}
+
+<span class="kw">let </span>my_string = <span class="string">"Hello World"</span>.to_string();
+print_if_string(Box::new(my_string));
+print_if_string(Box::new(<span class="number">0i8</span>));</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::any::Any;%0A++++%0A++++fn+print_if_string(value:+Box%3Cdyn+Any%3E)+%7B%0A++++++++if+let+Ok(string)+=+value.downcast::%3CString%3E()+%7B%0A++++++++++++println!(%22String+(%7B%7D):+%7B%7D%22,+string.len(),+string);%0A++++++++%7D%0A++++%7D%0A++++%0A++++let+my_string+=+%22Hello+World%22.to_string();%0A++++print_if_string(Box::new(my_string));%0A++++print_if_string(Box::new(0i8));%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.downcast_unchecked" class="method"><a class="src rightside" href="../../src/alloc/boxed/convert.rs.html#384">Source</a><h4 class="code-header">pub unsafe fn <a href="#method.downcast_unchecked" class="fn">downcast_unchecked</a>&lt;T&gt;(self) -&gt; <a class="struct" href="../boxed/struct.Box.html" title="struct std::boxed::Box">Box</a>&lt;T, A&gt;<div class="where">where
+    T: <a class="trait" href="trait.Any.html" title="trait std::any::Any">Any</a>,</div></h4></section><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>downcast_unchecked</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/90850">#90850</a>)</span></div></span></summary><div class="docblock"><p>把盒子里的值转换为某个具体类型（而不是只知道它满足哪些约定的动态类型）。</p>
+<p>想找安全的替代方法，请看 <a href="../boxed/struct.Box.html#method.downcast" title="method std::boxed::Box::downcast"><code>downcast</code></a>（把动态类型还原成具体类型）。</p>
+<h5 id="示例-17"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-17">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#![feature(downcast_unchecked)]
+
+</span><span class="kw">use </span>std::any::Any;
+
+<span class="kw">let </span>x: Box&lt;<span class="kw">dyn </span>Any&gt; = Box::new(<span class="number">1_usize</span>);
+
+<span class="kw">unsafe </span>{
+    <span class="macro">assert_eq!</span>(<span class="kw-2">*</span>x.downcast_unchecked::&lt;usize&gt;(), <span class="number">1</span>);
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(downcast_unchecked)%5D%0A%0A%0Afn+main()+%7B%0A++++use+std::any::Any;%0A++++%0A++++let+x:+Box%3Cdyn+Any%3E+=+Box::new(1_usize);%0A++++%0A++++unsafe+%7B%0A++++++++assert_eq!(*x.downcast_unchecked::%3Cusize%3E(),+1);%0A++++%7D%0A%7D&amp;version=nightly&amp;edition=2024"></a></div><h5 id="安全要求-6"><a class="doc-anchor" href="#%E5%AE%89%E5%85%A8%E8%A6%81%E6%B1%82-6">§</a><a id="safety"></a>安全要求</h5>
+<p>里面的值必须属于 <code>T</code> 类型。用错误的类型调用这个方法
+会导致<em>未定义行为</em>（Rust 不规定会发生什么）。</p>
+</div></details></div></details><details class="toggle implementors-toggle" open><summary><section id="impl-Box%3Cdyn+Any+%2B+Send,+A%3E" class="impl"><a class="src rightside" href="../../src/alloc/boxed/convert.rs.html#391">Source</a><a href="#impl-Box%3Cdyn+Any+%2B+Send,+A%3E" class="anchor">§</a><h3 class="code-header">impl&lt;A&gt; <a class="struct" href="../boxed/struct.Box.html" title="struct std::boxed::Box">Box</a>&lt;dyn <a class="trait" href="trait.Any.html" title="trait std::any::Any">Any</a> + <a class="trait" href="../marker/trait.Send.html" title="trait std::marker::Send">Send</a>, A&gt;<div class="where">where
+    A: <a class="trait" href="../alloc/trait.Allocator.html" title="trait std::alloc::Allocator">Allocator</a>,</div></h3></section></summary><div class="impl-items"><details class="toggle method-toggle" open><summary><section id="method.downcast-1" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../src/alloc/boxed/convert.rs.html#411">Source</a></span><h4 class="code-header">pub fn <a href="#method.downcast-1" class="fn">downcast</a>&lt;T&gt;(self) -&gt; <a class="enum" href="../result/enum.Result.html" title="enum std::result::Result">Result</a>&lt;<a class="struct" href="../boxed/struct.Box.html" title="struct std::boxed::Box">Box</a>&lt;T, A&gt;, <a class="struct" href="../boxed/struct.Box.html" title="struct std::boxed::Box">Box</a>&lt;dyn <a class="trait" href="trait.Any.html" title="trait std::any::Any">Any</a> + <a class="trait" href="../marker/trait.Send.html" title="trait std::marker::Send">Send</a>, A&gt;&gt;<div class="where">where
+    T: <a class="trait" href="trait.Any.html" title="trait std::any::Any">Any</a>,</div></h4></section></summary><div class="docblock"><p>尝试把盒子里的值转换为某个具体类型（而不是只知道它满足哪些约定的动态类型）。</p>
+<h5 id="示例-18"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-18">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::any::Any;
+
+<span class="kw">fn </span>print_if_string(value: Box&lt;<span class="kw">dyn </span>Any + Send&gt;) {
+    <span class="kw">if let </span><span class="prelude-val">Ok</span>(string) = value.downcast::&lt;String&gt;() {
+        <span class="macro">println!</span>(<span class="string">"String ({}): {}"</span>, string.len(), string);
+    }
+}
+
+<span class="kw">let </span>my_string = <span class="string">"Hello World"</span>.to_string();
+print_if_string(Box::new(my_string));
+print_if_string(Box::new(<span class="number">0i8</span>));</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::any::Any;%0A++++%0A++++fn+print_if_string(value:+Box%3Cdyn+Any+%2B+Send%3E)+%7B%0A++++++++if+let+Ok(string)+=+value.downcast::%3CString%3E()+%7B%0A++++++++++++println!(%22String+(%7B%7D):+%7B%7D%22,+string.len(),+string);%0A++++++++%7D%0A++++%7D%0A++++%0A++++let+my_string+=+%22Hello+World%22.to_string();%0A++++print_if_string(Box::new(my_string));%0A++++print_if_string(Box::new(0i8));%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.downcast_unchecked-1" class="method"><a class="src rightside" href="../../src/alloc/boxed/convert.rs.html#441">Source</a><h4 class="code-header">pub unsafe fn <a href="#method.downcast_unchecked-1" class="fn">downcast_unchecked</a>&lt;T&gt;(self) -&gt; <a class="struct" href="../boxed/struct.Box.html" title="struct std::boxed::Box">Box</a>&lt;T, A&gt;<div class="where">where
+    T: <a class="trait" href="trait.Any.html" title="trait std::any::Any">Any</a>,</div></h4></section><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>downcast_unchecked</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/90850">#90850</a>)</span></div></span></summary><div class="docblock"><p>把盒子里的值转换为某个具体类型（而不是只知道它满足哪些约定的动态类型）。</p>
+<p>想找安全的替代方法，请看 <a href="../boxed/struct.Box.html#method.downcast" title="method std::boxed::Box::downcast"><code>downcast</code></a>（把动态类型还原成具体类型）。</p>
+<h5 id="示例-19"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-19">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#![feature(downcast_unchecked)]
+
+</span><span class="kw">use </span>std::any::Any;
+
+<span class="kw">let </span>x: Box&lt;<span class="kw">dyn </span>Any + Send&gt; = Box::new(<span class="number">1_usize</span>);
+
+<span class="kw">unsafe </span>{
+    <span class="macro">assert_eq!</span>(<span class="kw-2">*</span>x.downcast_unchecked::&lt;usize&gt;(), <span class="number">1</span>);
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(downcast_unchecked)%5D%0A%0A%0Afn+main()+%7B%0A++++use+std::any::Any;%0A++++%0A++++let+x:+Box%3Cdyn+Any+%2B+Send%3E+=+Box::new(1_usize);%0A++++%0A++++unsafe+%7B%0A++++++++assert_eq!(*x.downcast_unchecked::%3Cusize%3E(),+1);%0A++++%7D%0A%7D&amp;version=nightly&amp;edition=2024"></a></div><h5 id="安全要求-7"><a class="doc-anchor" href="#%E5%AE%89%E5%85%A8%E8%A6%81%E6%B1%82-7">§</a><a id="safety"></a>安全要求</h5>
+<p>里面的值必须属于 <code>T</code> 类型。用错误的类型调用这个方法
+会导致<em>未定义行为</em>（Rust 不规定会发生什么）。</p>
+</div></details></div></details><details class="toggle implementors-toggle" open><summary><section id="impl-Box%3Cdyn+Any+%2B+Send+%2B+Sync,+A%3E" class="impl"><a class="src rightside" href="../../src/alloc/boxed/convert.rs.html#448">Source</a><a href="#impl-Box%3Cdyn+Any+%2B+Send+%2B+Sync,+A%3E" class="anchor">§</a><h3 class="code-header">impl&lt;A&gt; <a class="struct" href="../boxed/struct.Box.html" title="struct std::boxed::Box">Box</a>&lt;dyn <a class="trait" href="trait.Any.html" title="trait std::any::Any">Any</a> + <a class="trait" href="../marker/trait.Sync.html" title="trait std::marker::Sync">Sync</a> + <a class="trait" href="../marker/trait.Send.html" title="trait std::marker::Send">Send</a>, A&gt;<div class="where">where
+    A: <a class="trait" href="../alloc/trait.Allocator.html" title="trait std::alloc::Allocator">Allocator</a>,</div></h3></section></summary><div class="impl-items"><details class="toggle method-toggle" open><summary><section id="method.downcast-2" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.51.0">1.51.0</span> · <a class="src" href="../../src/alloc/boxed/convert.rs.html#468">Source</a></span><h4 class="code-header">pub fn <a href="#method.downcast-2" class="fn">downcast</a>&lt;T&gt;(self) -&gt; <a class="enum" href="../result/enum.Result.html" title="enum std::result::Result">Result</a>&lt;<a class="struct" href="../boxed/struct.Box.html" title="struct std::boxed::Box">Box</a>&lt;T, A&gt;, <a class="struct" href="../boxed/struct.Box.html" title="struct std::boxed::Box">Box</a>&lt;dyn <a class="trait" href="trait.Any.html" title="trait std::any::Any">Any</a> + <a class="trait" href="../marker/trait.Sync.html" title="trait std::marker::Sync">Sync</a> + <a class="trait" href="../marker/trait.Send.html" title="trait std::marker::Send">Send</a>, A&gt;&gt;<div class="where">where
+    T: <a class="trait" href="trait.Any.html" title="trait std::any::Any">Any</a>,</div></h4></section></summary><div class="docblock"><p>尝试把盒子里的值转换为某个具体类型（而不是只知道它满足哪些约定的动态类型）。</p>
+<h5 id="示例-20"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-20">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::any::Any;
+
+<span class="kw">fn </span>print_if_string(value: Box&lt;<span class="kw">dyn </span>Any + Send + Sync&gt;) {
+    <span class="kw">if let </span><span class="prelude-val">Ok</span>(string) = value.downcast::&lt;String&gt;() {
+        <span class="macro">println!</span>(<span class="string">"String ({}): {}"</span>, string.len(), string);
+    }
+}
+
+<span class="kw">let </span>my_string = <span class="string">"Hello World"</span>.to_string();
+print_if_string(Box::new(my_string));
+print_if_string(Box::new(<span class="number">0i8</span>));</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::any::Any;%0A++++%0A++++fn+print_if_string(value:+Box%3Cdyn+Any+%2B+Send+%2B+Sync%3E)+%7B%0A++++++++if+let+Ok(string)+=+value.downcast::%3CString%3E()+%7B%0A++++++++++++println!(%22String+(%7B%7D):+%7B%7D%22,+string.len(),+string);%0A++++++++%7D%0A++++%7D%0A++++%0A++++let+my_string+=+%22Hello+World%22.to_string();%0A++++print_if_string(Box::new(my_string));%0A++++print_if_string(Box::new(0i8));%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.downcast_unchecked-2" class="method"><a class="src rightside" href="../../src/alloc/boxed/convert.rs.html#498">Source</a><h4 class="code-header">pub unsafe fn <a href="#method.downcast_unchecked-2" class="fn">downcast_unchecked</a>&lt;T&gt;(self) -&gt; <a class="struct" href="../boxed/struct.Box.html" title="struct std::boxed::Box">Box</a>&lt;T, A&gt;<div class="where">where
+    T: <a class="trait" href="trait.Any.html" title="trait std::any::Any">Any</a>,</div></h4></section><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>downcast_unchecked</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/90850">#90850</a>)</span></div></span></summary><div class="docblock"><p>把盒子里的值转换为某个具体类型（而不是只知道它满足哪些约定的动态类型）。</p>
+<p>想找安全的替代方法，请看 <a href="../boxed/struct.Box.html#method.downcast" title="method std::boxed::Box::downcast"><code>downcast</code></a>（把动态类型还原成具体类型）。</p>
+<h5 id="示例-21"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-21">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#![feature(downcast_unchecked)]
+
+</span><span class="kw">use </span>std::any::Any;
+
+<span class="kw">let </span>x: Box&lt;<span class="kw">dyn </span>Any + Send + Sync&gt; = Box::new(<span class="number">1_usize</span>);
+
+<span class="kw">unsafe </span>{
+    <span class="macro">assert_eq!</span>(<span class="kw-2">*</span>x.downcast_unchecked::&lt;usize&gt;(), <span class="number">1</span>);
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(downcast_unchecked)%5D%0A%0A%0Afn+main()+%7B%0A++++use+std::any::Any;%0A++++%0A++++let+x:+Box%3Cdyn+Any+%2B+Send+%2B+Sync%3E+=+Box::new(1_usize);%0A++++%0A++++unsafe+%7B%0A++++++++assert_eq!(*x.downcast_unchecked::%3Cusize%3E(),+1);%0A++++%7D%0A%7D&amp;version=nightly&amp;edition=2024"></a></div><h5 id="安全要求-8"><a class="doc-anchor" href="#%E5%AE%89%E5%85%A8%E8%A6%81%E6%B1%82-8">§</a><a id="safety"></a>安全要求</h5>
+<p>里面的值必须属于 <code>T</code> 类型。用错误的类型调用这个方法
+会导致<em>未定义行为</em>（Rust 不规定会发生什么）。</p>
+</div></details></div></details></div><h2 id="trait-implementations" class="section-header">Trait Implementations<a href="#trait-implementations" class="anchor">§</a></h2><div id="trait-implementations-list"><details class="toggle implementors-toggle" open><summary><section id="impl-Debug-for-dyn+Any" class="impl"><span class="rightside"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../src/core/any.rs.html#153">Source</a></span><a href="#impl-Debug-for-dyn+Any" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="../fmt/trait.Debug.html" title="trait std::fmt::Debug">Debug</a> for dyn <a class="trait" href="trait.Any.html" title="trait std::any::Any">Any</a></h3></section></summary><div class="impl-items"><details class="toggle method-toggle" open><summary><section id="method.fmt" class="method trait-impl"><a class="src rightside" href="../../src/core/any.rs.html#154">Source</a><a href="#method.fmt" class="anchor">§</a><h4 class="code-header">fn <a href="../fmt/trait.Debug.html#tymethod.fmt" class="fn">fmt</a>(&amp;self, f: &amp;mut <a class="struct" href="../fmt/struct.Formatter.html" title="struct std::fmt::Formatter">Formatter</a>&lt;'_&gt;) -&gt; <a class="enum" href="../result/enum.Result.html" title="enum std::result::Result">Result</a>&lt;<a class="primitive" href="../primitive.unit.html">()</a>, <a class="struct" href="../fmt/struct.Error.html" title="struct std::fmt::Error">Error</a>&gt;</h4></section></summary><div class='docblock'>使用给定的格式化器（formatter）来格式化这个值。 <a href="../fmt/trait.Debug.html#tymethod.fmt">Read more</a></div></details></div></details><details class="toggle implementors-toggle" open><summary><section id="impl-Debug-for-dyn+Any+%2B+Send" class="impl"><span class="rightside"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../src/core/any.rs.html#163">Source</a></span><a href="#impl-Debug-for-dyn+Any+%2B+Send" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="../fmt/trait.Debug.html" title="trait std::fmt::Debug">Debug</a> for dyn <a class="trait" href="trait.Any.html" title="trait std::any::Any">Any</a> + <a class="trait" href="../marker/trait.Send.html" title="trait std::marker::Send">Send</a></h3></section></summary><div class="impl-items"><details class="toggle method-toggle" open><summary><section id="method.fmt-1" class="method trait-impl"><a class="src rightside" href="../../src/core/any.rs.html#164">Source</a><a href="#method.fmt-1" class="anchor">§</a><h4 class="code-header">fn <a href="../fmt/trait.Debug.html#tymethod.fmt" class="fn">fmt</a>(&amp;self, f: &amp;mut <a class="struct" href="../fmt/struct.Formatter.html" title="struct std::fmt::Formatter">Formatter</a>&lt;'_&gt;) -&gt; <a class="enum" href="../result/enum.Result.html" title="enum std::result::Result">Result</a>&lt;<a class="primitive" href="../primitive.unit.html">()</a>, <a class="struct" href="../fmt/struct.Error.html" title="struct std::fmt::Error">Error</a>&gt;</h4></section></summary><div class='docblock'>使用给定的格式化器（formatter）来格式化这个值。 <a href="../fmt/trait.Debug.html#tymethod.fmt">Read more</a></div></details></div></details><details class="toggle implementors-toggle" open><summary><section id="impl-Debug-for-dyn+Any+%2B+Send+%2B+Sync" class="impl"><span class="rightside"><span class="since" title="Stable since Rust version 1.28.0">1.28.0</span> · <a class="src" href="../../src/core/any.rs.html#170">Source</a></span><a href="#impl-Debug-for-dyn+Any+%2B+Send+%2B+Sync" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="../fmt/trait.Debug.html" title="trait std::fmt::Debug">Debug</a> for dyn <a class="trait" href="trait.Any.html" title="trait std::any::Any">Any</a> + <a class="trait" href="../marker/trait.Sync.html" title="trait std::marker::Sync">Sync</a> + <a class="trait" href="../marker/trait.Send.html" title="trait std::marker::Send">Send</a></h3></section></summary><div class="impl-items"><details class="toggle method-toggle" open><summary><section id="method.fmt-2" class="method trait-impl"><a class="src rightside" href="../../src/core/any.rs.html#171">Source</a><a href="#method.fmt-2" class="anchor">§</a><h4 class="code-header">fn <a href="../fmt/trait.Debug.html#tymethod.fmt" class="fn">fmt</a>(&amp;self, f: &amp;mut <a class="struct" href="../fmt/struct.Formatter.html" title="struct std::fmt::Formatter">Formatter</a>&lt;'_&gt;) -&gt; <a class="enum" href="../result/enum.Result.html" title="enum std::result::Result">Result</a>&lt;<a class="primitive" href="../primitive.unit.html">()</a>, <a class="struct" href="../fmt/struct.Error.html" title="struct std::fmt::Error">Error</a>&gt;</h4></section></summary><div class='docblock'>使用给定的格式化器（formatter）来格式化这个值。 <a href="../fmt/trait.Debug.html#tymethod.fmt">Read more</a></div></details></div></details></div><h2 id="dyn-compatibility" class="section-header">Dyn Compatibility<a href="#dyn-compatibility" class="anchor">§</a></h2><div class="dyn-compatibility-info"><p>This trait <b>is</b> <a href="https://doc.rust-lang.org/nightly/reference/items/traits.html#dyn-compatibility">dyn compatible</a>.</p><p><i>In older versions of Rust, dyn compatibility was called "object safety".</i></p></div><h2 id="implementors" class="section-header">Implementors<a href="#implementors" class="anchor">§</a></h2><div id="implementors-list"><div class="negative-marker"></div><section id="impl-Any-for-T" class="impl"><span class="rightside"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../src/core/any.rs.html#142">Source</a></span><a href="#impl-Any-for-T" class="anchor">§</a><h3 class="code-header">impl&lt;T&gt; <a class="trait" href="trait.Any.html" title="trait std::any::Any">Any</a> for T<div class="where">where
+    T: 'static + ?<a class="trait" href="../marker/trait.Sized.html" title="trait std::marker::Sized">Sized</a>,</div></h3></section></div><script src="../../trait.impl/core/any/trait.Any.js" async></script></section></div></main></body></html>

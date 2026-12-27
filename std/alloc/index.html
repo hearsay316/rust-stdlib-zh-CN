@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="内存分配 API（让程序申请内存的接口）。"><title>std::alloc - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module alloc</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../std/index.html"><img class="rust-logo" src="../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module alloc</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#global_allocator-属性" title="`#[global_allocator]` 属性"><code>#[global_allocator]</code> 属性</a></li></ul><h3><a href="#structs">Module Items</a></h3><ul class="block"><li><a href="#structs" title="Structs">Structs</a></li><li><a href="#traits" title="Traits">Traits</a></li><li><a href="#functions" title="Functions">Functions</a></li><li><a href="#types" title="Type Aliases">Type Aliases</a></li></ul></section><div id="rustdoc-modnav"><h2 class="in-crate"><a href="../index.html">In crate std</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">std</a></div><h1>Module <span>alloc</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><span class="since" title="Stable since Rust version 1.28.0">1.28.0</span> · <a class="src" href="../../src/std/alloc.rs.html#1-531">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>内存分配 API（让程序申请内存的接口）。</p>
+<p>在一个给定的程序里，标准库有一个“全局”内存分配器，
+例如 <code>Box&lt;T&gt;</code> 和 <code>Vec&lt;T&gt;</code> 都会使用它。</p>
+<p>目前，默认的全局分配器是未指定的。不过，像
+<code>cdylib</code> 和 <code>staticlib</code> 这样的库被保证使用 <a href="struct.System.html" title="struct std::alloc::System"><code>System</code></a>，
+这是默认行为。</p>
+<h2 id="global_allocator-属性"><a class="doc-anchor" href="#global_allocator-%E5%B1%9E%E6%80%A7">§</a><a id="the-global_allocator-attribute"></a><code>#[global_allocator]</code> 属性</h2>
+<p>这个属性让你可以配置全局分配器的选择。
+你可以用它来实现一个完全自定义的全局分配器，
+把所有<sup id="fnref1"><a href="#fn1">1</a></sup>默认的分配请求都转给一个自定义的对象。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::alloc::{GlobalAlloc, System, Layout};
+
+<span class="kw">struct </span>MyAllocator;
+
+<span class="kw">unsafe impl </span>GlobalAlloc <span class="kw">for </span>MyAllocator {
+    <span class="kw">unsafe fn </span>alloc(<span class="kw-2">&amp;</span><span class="self">self</span>, layout: Layout) -&gt; <span class="kw-2">*mut </span>u8 {
+        <span class="kw">unsafe </span>{ System.alloc(layout) }
+    }
+
+    <span class="kw">unsafe fn </span>dealloc(<span class="kw-2">&amp;</span><span class="self">self</span>, ptr: <span class="kw-2">*mut </span>u8, layout: Layout) {
+        <span class="kw">unsafe </span>{ System.dealloc(ptr, layout) }
+    }
+}
+
+<span class="attr">#[global_allocator]
+</span><span class="kw">static </span>GLOBAL: MyAllocator = MyAllocator;
+
+<span class="kw">fn </span>main() {
+    <span class="comment">// This `Vec` will allocate memory through `GLOBAL` above
+    </span><span class="kw">let </span><span class="kw-2">mut </span>v = Vec::new();
+    v.push(<span class="number">1</span>);
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+std::alloc::%7BGlobalAlloc,+System,+Layout%7D;%0A%0Astruct+MyAllocator;%0A%0Aunsafe+impl+GlobalAlloc+for+MyAllocator+%7B%0A++++unsafe+fn+alloc(%26self,+layout:+Layout)+-%3E+*mut+u8+%7B%0A++++++++unsafe+%7B+System.alloc(layout)+%7D%0A++++%7D%0A%0A++++unsafe+fn+dealloc(%26self,+ptr:+*mut+u8,+layout:+Layout)+%7B%0A++++++++unsafe+%7B+System.dealloc(ptr,+layout)+%7D%0A++++%7D%0A%7D%0A%0A%23%5Bglobal_allocator%5D%0Astatic+GLOBAL:+MyAllocator+=+MyAllocator;%0A%0Afn+main()+%7B%0A++++//+This+%60Vec%60+will+allocate+memory+through+%60GLOBAL%60+above%0A++++let+mut+v+=+Vec::new();%0A++++v.push(1);%0A%7D&amp;edition=2024"></a></div>
+<p>这个属性用在一个 <code>static</code> 项上，这个项的类型实现了
+<a href="trait.GlobalAlloc.html" title="trait std::alloc::GlobalAlloc"><code>GlobalAlloc</code></a> trait。这个类型可以由外部库提供：</p>
+
+<div class="example-wrap ignore"><a href="#" class="tooltip" title="This example is not tested">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="kw">use </span>jemallocator::Jemalloc;
+
+<span class="attr">#[global_allocator]
+</span><span class="kw">static </span>GLOBAL: Jemalloc = Jemalloc;
+
+<span class="kw">fn </span>main() {}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+jemallocator::Jemalloc;%0A%0A%23%5Bglobal_allocator%5D%0Astatic+GLOBAL:+Jemalloc+=+Jemalloc;%0A%0Afn+main()+%7B%7D&amp;edition=2024"></a></div>
+<p><code>#[global_allocator]</code> 在一个 crate
+或其递归依赖中只能使用一次。</p>
+<p>全局分配器是通过这个模块里的函数来调用的
+（<a href="fn.alloc.html" title="fn std::alloc::alloc"><code>alloc</code></a>、<a href="fn.alloc_zeroed.html" title="fn std::alloc::alloc_zeroed"><code>alloc_zeroed</code></a>、<a href="fn.dealloc.html" title="fn std::alloc::dealloc"><code>dealloc</code></a>、<a href="fn.realloc.html" title="fn std::alloc::realloc"><code>realloc</code></a>）。不过要注意，
+调用这些函数<em>并不</em>等价于直接在声明的全局分配器上调用底层的方法！
+细节请参阅这些函数的文档。</p>
+<div class="footnotes"><hr><ol><li id="fn1"><p>注意，Rust 标准库的内部在必要时仍然可能
+直接调用 <a href="struct.System.html" title="struct std::alloc::System"><code>System</code></a>（例如用于实现全局分配器通常需要的运行时
+支持；关于 <a href="trait.GlobalAlloc.html" title="trait std::alloc::GlobalAlloc"><code>GlobalAlloc</code></a> 的<a href="trait.GlobalAlloc.html#re-entrance">重入</a>说明里有
+更多细节）。&nbsp;<a href="#fnref1">↩</a></p></li></ol></div></div></details><h2 id="structs" class="section-header">Structs<a href="#structs" class="anchor">§</a></h2><dl class="item-table"><dt><a class="struct" href="struct.AllocError.html" title="struct std::alloc::AllocError">Alloc<wbr>Error</a></dt><dd><code>AllocError</code> 这个错误表示内存分配失败，
+原因可能是系统资源已经耗尽，也可能是
+把给定的输入参数和这个
+分配器（负责申请和释放内存的部件）搭配使用时出了问题。</dd><dt><a class="struct" href="struct.Global.html" title="struct std::alloc::Global">Global</a></dt><dd>给全局分配器（为整个程序分配和释放内存的部件）套了一层外壳。</dd><dt><a class="struct" href="struct.Layout.html" title="struct std::alloc::Layout">Layout</a></dt><dd>一块内存的布局。</dd><dt><a class="struct" href="struct.LayoutError.html" title="struct std::alloc::LayoutError">Layout<wbr>Error</a></dt><dd><code>LayoutError</code> 会在下面的情况下返回：传给
+<code>Layout::from_size_align</code>
+或其他某个 <code>Layout</code> 构造函数（用来创建值的函数）
+的参数，不满足文档写明的约束。</dd><dt><a class="struct" href="struct.System.html" title="struct std::alloc::System">System</a></dt><dd>由操作系统提供的默认内存分配器。</dd></dl><h2 id="traits" class="section-header">Traits<a href="#traits" class="anchor">§</a></h2><dl class="item-table"><dt><a class="trait" href="trait.Allocator.html" title="trait std::alloc::Allocator">Allocator</a></dt><dd>实现 <code>Allocator</code> trait（规定类型需提供哪些能力的约定）的类型，可以分配、扩大、缩小和释放任意大小的
+数据块，这些数据块由 <a href="struct.Layout.html" title="struct std::alloc::Layout"><code>Layout</code></a> 描述。</dd><dt><a class="trait" href="trait.GlobalAlloc.html" title="trait std::alloc::GlobalAlloc">Global<wbr>Alloc</a></dt><dd>一种内存分配器（allocator，负责申请和释放内存的部件），可以通过
+<code>#[global_allocator]</code> 属性注册为标准库默认使用的分配器。</dd><dt><a class="trait" href="trait.AllocatorClone.html" title="trait std::alloc::AllocatorClone">Allocator<wbr>Clone</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>标明一个类型的 <a href="../clone/trait.Clone.html" title="trait std::clone::Clone"><code>Clone</code></a> 实现，就 <a href="trait.Allocator.html" title="trait std::alloc::Allocator"><code>Allocator</code></a> 的等价性而言是健全的（不会破坏内存安全）。
+实现者必须保证：克隆之后，得到的两个分配器是等价的
+（也就是说，用其中一个分配的内存，可以用另一个来释放）。</dd><dt><a class="trait" href="trait.AllocatorNightly.html" title="trait std::alloc::AllocatorNightly">Allocator<wbr>Nightly</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>用于分配器的标记 trait（没有任何方法，只是给类型贴个标签），在稳定版里只有 <code>Global</code> 实现了它。</dd><dt><a class="trait" href="trait.GlobalAllocator.html" title="trait std::alloc::GlobalAllocator">Global<wbr>Allocator</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>一种 <a href="trait.Allocator.html" title="trait std::alloc::Allocator"><code>Allocator</code></a>，可以通过
+<code>#[global_allocator]</code> 属性（贴在代码上的标记）把它注册为标准库默认使用的分配器。</dd><dt><a class="trait" href="trait.StaticAllocator.html" title="trait std::alloc::StaticAllocator">Static<wbr>Allocator</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>标明某个分配器以及它的父类型（它能够被当作的那些上层类型）永远不会收回内存的<a href="trait.Allocator.html#memory-ownership" title="trait std::alloc::Allocator"><em>所有权</em></a>，除非
+这块内存被明确地传给了它的某个释放或重新分配内存的方法。</dd></dl><h2 id="functions" class="section-header">Functions<a href="#functions" class="anchor">§</a></h2><dl class="item-table"><dt><a class="fn" href="fn.alloc.html" title="fn std::alloc::alloc">alloc</a><sup title="unsafe function">⚠</sup></dt><dd>用全局分配器（为整个程序分配和释放内存的部件）申请内存。</dd><dt><a class="fn" href="fn.alloc_zeroed.html" title="fn std::alloc::alloc_zeroed">alloc_<wbr>zeroed</a><sup title="unsafe function">⚠</sup></dt><dd>用全局分配器（为整个程序分配和释放内存的部件）申请内存，并把每个字节的初始值设为零。</dd><dt><a class="fn" href="fn.dealloc.html" title="fn std::alloc::dealloc">dealloc</a><sup title="unsafe function">⚠</sup></dt><dd>用全局分配器（为整个程序分配和释放内存的部件）释放内存。</dd><dt><a class="fn" href="fn.handle_alloc_error.html" title="fn std::alloc::handle_alloc_error">handle_<wbr>alloc_<wbr>error</a></dt><dd>报告内存分配错误。</dd><dt><a class="fn" href="fn.realloc.html" title="fn std::alloc::realloc">realloc</a><sup title="unsafe function">⚠</sup></dt><dd>用全局分配器（为整个程序分配和释放内存的部件）重新分配内存。</dd><dt><a class="fn" href="fn.set_alloc_error_hook.html" title="fn std::alloc::set_alloc_error_hook">set_<wbr>alloc_<wbr>error_<wbr>hook</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>注册一个自定义的分配错误钩子（hook），替换之前注册的任何钩子。</dd><dt><a class="fn" href="fn.take_alloc_error_hook.html" title="fn std::alloc::take_alloc_error_hook">take_<wbr>alloc_<wbr>error_<wbr>hook</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>注销当前的分配错误钩子，并把它返回。</dd></dl><h2 id="types" class="section-header">Type Aliases<a href="#types" class="anchor">§</a></h2><dl class="item-table"><dt class="deprecated"><a class="type" href="type.LayoutErr.html" title="type std::alloc::LayoutErr">Layout<wbr>Err</a><wbr><span class="stab deprecated" title="">Deprecated</span></dt><dd><a href="struct.LayoutError.html" title="struct std::alloc::LayoutError"><code>LayoutError</code></a> 的旧名字。</dd></dl></section></div></main></body></html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="创建一个用来创建作用域线程的作用域。"><title>scope in std::thread - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc fn"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">scope</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../std/index.html"><img class="rust-logo" src="../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">scope</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#可能引发-panic-的情况" title="可能引发 panic 的情况">可能引发 panic 的情况</a></li><li><a href="#示例" title="示例">示例</a></li><li><a href="#生命周期" title="生命周期">生命周期</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="index.html">In std::<wbr>thread</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">std</a>::<wbr><a href="index.html">thread</a></div><h1>Function <span class="fn">scope</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><span class="since" title="Stable since Rust version 1.63.0">1.63.0</span> · <a class="src" href="../../src/std/thread/scoped.rs.html#141-174">Source</a> </span></div><pre class="rust item-decl"><code>pub fn scope&lt;'env, F, T&gt;(f: F) -&gt; T<div class="where">where
+    F: for&lt;'scope&gt; <a class="trait" href="../ops/trait.FnOnce.html" title="trait std::ops::FnOnce">FnOnce</a>(&amp;'scope <a class="struct" href="struct.Scope.html" title="struct std::thread::Scope">Scope</a>&lt;'scope, 'env&gt;) -&gt; T,</div></code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>创建一个用来创建作用域线程的作用域。</p>
+<p>传给 <code>scope</code> 的函数会拿到一个 <a href="struct.Scope.html" title="struct std::thread::Scope"><code>Scope</code></a> 对象，
+通过它可以<a href="struct.Scope.html#method.spawn" title="method std::thread::Scope::spawn">创建</a>作用域线程。</p>
+<p>和非作用域线程不同，作用域线程可以借用非 <code>'static</code> 的数据，
+因为作用域保证所有线程都会在作用域结束时被 join（等待结束）。</p>
+<p>在作用域内创建出来的所有线程，只要没有被手动 join，
+都会在这个函数返回之前被自动 join。
+不过要注意，join 只会等到这些线程的主函数运行结束；即使
+这个函数已经返回，这些线程里线程本地变量的析构函数可能
+还在运行。</p>
+<h2 id="可能引发-panic-的情况"><a class="doc-anchor" href="#%E5%8F%AF%E8%83%BD%E5%BC%95%E5%8F%91-panic-%E7%9A%84%E6%83%85%E5%86%B5">§</a><a id="panics"></a>可能引发 panic 的情况</h2>
+<p>如果被自动 join 的线程里有任何一个发生过 panic（程序报错并中止），这个函数就会 panic。</p>
+<p>如果你想处理被创建出来的线程里发生的 panic，
+请先在作用域结束之前对它们调用 <a href="struct.ScopedJoinHandle.html#method.join" title="method std::thread::ScopedJoinHandle::join"><code>join</code></a>。</p>
+<h2 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="example"></a>示例</h2>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::thread;
+
+<span class="kw">let </span><span class="kw-2">mut </span>a = <span class="macro">vec!</span>[<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>];
+<span class="kw">let </span><span class="kw-2">mut </span>x = <span class="number">0</span>;
+
+thread::scope(|s| {
+    s.spawn(|| {
+        <span class="macro">println!</span>(<span class="string">"hello from the first scoped thread"</span>);
+        <span class="comment">// We can borrow `a` here.
+        </span><span class="macro">dbg!</span>(<span class="kw-2">&amp;</span>a);
+    });
+    s.spawn(|| {
+        <span class="macro">println!</span>(<span class="string">"hello from the second scoped thread"</span>);
+        <span class="comment">// We can even mutably borrow `x` here,
+        // because no other threads are using it.
+        </span>x += a[<span class="number">0</span>] + a[<span class="number">2</span>];
+    });
+    <span class="macro">println!</span>(<span class="string">"hello from the main thread"</span>);
+});
+
+<span class="comment">// After the scope, we can modify and access our variables again:
+</span>a.push(<span class="number">4</span>);
+<span class="macro">assert_eq!</span>(x, a.len());</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::thread;%0A++++%0A++++let+mut+a+=+vec!%5B1,+2,+3%5D;%0A++++let+mut+x+=+0;%0A++++%0A++++thread::scope(%7Cs%7C+%7B%0A++++++++s.spawn(%7C%7C+%7B%0A++++++++++++println!(%22hello+from+the+first+scoped+thread%22);%0A++++++++++++//+We+can+borrow+%60a%60+here.%0A++++++++++++dbg!(%26a);%0A++++++++%7D);%0A++++++++s.spawn(%7C%7C+%7B%0A++++++++++++println!(%22hello+from+the+second+scoped+thread%22);%0A++++++++++++//+We+can+even+mutably+borrow+%60x%60+here,%0A++++++++++++//+because+no+other+threads+are+using+it.%0A++++++++++++x+%2B=+a%5B0%5D+%2B+a%5B2%5D;%0A++++++++%7D);%0A++++++++println!(%22hello+from+the+main+thread%22);%0A++++%7D);%0A++++%0A++++//+After+the+scope,+we+can+modify+and+access+our+variables+again:%0A++++a.push(4);%0A++++assert_eq!(x,+a.len());%0A%7D&amp;edition=2024"></a></div><h2 id="生命周期"><a class="doc-anchor" href="#%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F">§</a><a id="lifetimes"></a>生命周期</h2>
+<p>作用域线程涉及两个生命周期：<code>'scope</code> 和 <code>'env</code>。</p>
+<p><code>'scope</code> 这个生命周期代表作用域本身存活的时间。
+也就是说：在这段时间里可以创建新的作用域线程，
+而且这些线程在这段时间里可能还在运行。
+这个生命周期一结束，所有作用域线程都已经被 join（等待结束）过了。
+这个生命周期从 <code>scope</code> 函数内部开始，在 <code>f</code>（传给 <code>scope</code> 的参数）开始执行之前。
+它在 <code>f</code> 返回、并且所有作用域线程都被 join 之后结束，但在 <code>scope</code> 返回之前。</p>
+<p><code>'env</code> 这个生命周期代表“被作用域线程借用的东西”能活多久。
+这个生命周期必须比对 <code>scope</code> 的这次调用活得更久，所以不能比 <code>'scope</code> 短。
+它可以刚好只覆盖对 <code>scope</code> 的这次调用，也就是说，任何比这次调用活得久的东西，
+比如紧挨着作用域之前定义的局部变量，都可以被作用域线程借用。</p>
+<p><code>'env: 'scope</code> 这个约束是 <code>Scope</code> 类型定义的一部分。</p>
+</div></details></section></div></main></body></html>

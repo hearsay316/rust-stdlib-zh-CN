@@ -1,0 +1,138 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `core\src\ops\unsize.rs`."><title>unsize.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="core" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../../static.files/storage-41dd4d93.js"></script><script defer src="../../../static.files/src-script-813739b1.js"></script><script defer src="../../../src-files.js"></script><script defer src="../../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../static.files/favicon-044be391.svg"></head><body class="rustdoc src"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">core\ops/</div>unsize.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-3"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="kw">use </span><span class="kw">crate</span>::marker::{PointeeSized, Unsize};
+<a href=#2 id=2 data-nosnippet>2</a>
+<a href=#3 id=3 data-nosnippet>3</a><span class="doccomment">/// 一个 trait，表明这是一个指针或指针的包装，
+<a href=#4 id=4 data-nosnippet>4</a>/// 可以对它指向的东西进行无大小化。
+<a href=#5 id=5 data-nosnippet>5</a>///
+<a href=#6 id=6 data-nosnippet>6</a>/// 更多细节请看 [DST 强制转换 RFC][dst-coerce] 和 [nomicon 中关于强制转换的条目][nomicon-coerce]，
+<a href=#7 id=7 data-nosnippet>7</a>/// 它们讲得更详细。
+<a href=#8 id=8 data-nosnippet>8</a>///
+<a href=#9 id=9 data-nosnippet>9</a>/// 对于内建的指针类型，如果 `T: Unsize&lt;U&gt;`，指向 `T` 的指针会强制转换为指向 `U` 的指针，
+<a href=#10 id=10 data-nosnippet>10</a>/// 做法是从瘦指针转换成胖指针。
+<a href=#11 id=11 data-nosnippet>11</a>///
+<a href=#12 id=12 data-nosnippet>12</a>/// 对于自定义类型，这里的强制转换是通过把 `Foo&lt;T&gt;` 强制转换为 `Foo&lt;U&gt;` 来工作的，
+<a href=#13 id=13 data-nosnippet>13</a>/// 前提是存在一个 `CoerceUnsized&lt;Foo&lt;U&gt;&gt; for Foo&lt;T&gt;` 的实现。
+<a href=#14 id=14 data-nosnippet>14</a>/// 只有当 `Foo&lt;T&gt;` 只有一个涉及
+<a href=#15 id=15 data-nosnippet>15</a>/// `T` 的非 phantomdata 字段时，才能写这样一个实现。如果那个字段的类型是 `Bar&lt;T&gt;`，就必须存在一个
+<a href=#16 id=16 data-nosnippet>16</a>/// `CoerceUnsized&lt;Bar&lt;U&gt;&gt; for Bar&lt;T&gt;` 的实现。这个强制转换的工作方式是
+<a href=#17 id=17 data-nosnippet>17</a>/// 把 `Bar&lt;T&gt;` 字段强制转换为 `Bar&lt;U&gt;`，并填充其余的字段，
+<a href=#18 id=18 data-nosnippet>18</a>/// 它们来自 `Foo&lt;T&gt;`，用来创建一个 `Foo&lt;U&gt;`。这实际上会一路深入到一个指针
+<a href=#19 id=19 data-nosnippet>19</a>/// 字段并强制转换它。
+<a href=#20 id=20 data-nosnippet>20</a>///
+<a href=#21 id=21 data-nosnippet>21</a>/// 一般来说，对于智能指针，你会实现
+<a href=#22 id=22 data-nosnippet>22</a>/// `CoerceUnsized&lt;Ptr&lt;U&gt;&gt; for Ptr&lt;T&gt; where T: Unsize&lt;U&gt;, U: ?Sized`，并在
+<a href=#23 id=23 data-nosnippet>23</a>/// `T` 本身上加一个可选的 `?Sized` 约束。对于直接嵌入 `T` 的包装类型，
+<a href=#24 id=24 data-nosnippet>24</a>/// 例如 `Cell&lt;T&gt;` 和 `RefCell&lt;T&gt;`，你
+<a href=#25 id=25 data-nosnippet>25</a>/// 可以直接实现 `CoerceUnsized&lt;Wrap&lt;U&gt;&gt; for Wrap&lt;T&gt; where T: CoerceUnsized&lt;U&gt;`。
+<a href=#26 id=26 data-nosnippet>26</a>/// 这会让像 `Cell&lt;Box&lt;T&gt;&gt;` 这样的类型的强制转换能工作。
+<a href=#27 id=27 data-nosnippet>27</a>///
+<a href=#28 id=28 data-nosnippet>28</a>/// [`Unsize`][unsize] 用来标记那些在指针后面时可以被强制转换为 DST 的类型。
+<a href=#29 id=29 data-nosnippet>29</a>/// 它由编译器自动实现。
+<a href=#30 id=30 data-nosnippet>30</a>///
+<a href=#31 id=31 data-nosnippet>31</a>/// [dst-coerce]: https://rust-lang.github.io/rfcs/0982-dst-coercion.html
+<a href=#32 id=32 data-nosnippet>32</a>/// [unsize]: crate::marker::Unsize
+<a href=#33 id=33 data-nosnippet>33</a>/// [nomicon-coerce]: ../../nomicon/coercions.html
+<a href=#34 id=34 data-nosnippet>34</a></span><span class="attr">#[unstable(feature = <span class="string">"coerce_unsized"</span>, issue = <span class="string">"18598"</span>)]
+<a href=#35 id=35 data-nosnippet>35</a>#[lang = <span class="string">"coerce_unsized"</span>]
+<a href=#36 id=36 data-nosnippet>36</a></span><span class="kw">pub trait </span>CoerceUnsized&lt;T: PointeeSized&gt;: Sized {
+<a href=#37 id=37 data-nosnippet>37</a>    <span class="comment">// Empty.
+<a href=#38 id=38 data-nosnippet>38</a></span>}
+<a href=#39 id=39 data-nosnippet>39</a>
+<a href=#40 id=40 data-nosnippet>40</a><span class="comment">// &amp;mut T -&gt; &amp;mut U
+<a href=#41 id=41 data-nosnippet>41</a></span><span class="attr">#[unstable(feature = <span class="string">"coerce_unsized"</span>, issue = <span class="string">"18598"</span>)]
+<a href=#42 id=42 data-nosnippet>42</a></span><span class="kw">impl</span>&lt;<span class="lifetime">'a</span>, <span class="lifetime">'b</span>: <span class="lifetime">'a</span>, T: PointeeSized + Unsize&lt;U&gt;, U: PointeeSized&gt; CoerceUnsized&lt;<span class="kw-2">&amp;</span><span class="lifetime">'a </span><span class="kw-2">mut </span>U&gt;
+<a href=#43 id=43 data-nosnippet>43</a>    <span class="kw">for </span><span class="kw-2">&amp;</span><span class="lifetime">'b </span><span class="kw-2">mut </span>T
+<a href=#44 id=44 data-nosnippet>44</a>{
+<a href=#45 id=45 data-nosnippet>45</a>}
+<a href=#46 id=46 data-nosnippet>46</a><span class="comment">// &amp;mut T -&gt; &amp;U
+<a href=#47 id=47 data-nosnippet>47</a></span><span class="attr">#[unstable(feature = <span class="string">"coerce_unsized"</span>, issue = <span class="string">"18598"</span>)]
+<a href=#48 id=48 data-nosnippet>48</a></span><span class="kw">impl</span>&lt;<span class="lifetime">'a</span>, <span class="lifetime">'b</span>: <span class="lifetime">'a</span>, T: PointeeSized + Unsize&lt;U&gt;, U: PointeeSized&gt; CoerceUnsized&lt;<span class="kw-2">&amp;</span><span class="lifetime">'a </span>U&gt; <span class="kw">for </span><span class="kw-2">&amp;</span><span class="lifetime">'b </span><span class="kw-2">mut </span>T {}
+<a href=#49 id=49 data-nosnippet>49</a><span class="comment">// &amp;mut T -&gt; *mut U
+<a href=#50 id=50 data-nosnippet>50</a></span><span class="attr">#[unstable(feature = <span class="string">"coerce_unsized"</span>, issue = <span class="string">"18598"</span>)]
+<a href=#51 id=51 data-nosnippet>51</a></span><span class="kw">impl</span>&lt;<span class="lifetime">'a</span>, T: PointeeSized + Unsize&lt;U&gt;, U: PointeeSized&gt; CoerceUnsized&lt;<span class="kw-2">*mut </span>U&gt; <span class="kw">for </span><span class="kw-2">&amp;</span><span class="lifetime">'a </span><span class="kw-2">mut </span>T {}
+<a href=#52 id=52 data-nosnippet>52</a><span class="comment">// &amp;mut T -&gt; *const U
+<a href=#53 id=53 data-nosnippet>53</a></span><span class="attr">#[unstable(feature = <span class="string">"coerce_unsized"</span>, issue = <span class="string">"18598"</span>)]
+<a href=#54 id=54 data-nosnippet>54</a></span><span class="kw">impl</span>&lt;<span class="lifetime">'a</span>, T: PointeeSized + Unsize&lt;U&gt;, U: PointeeSized&gt; CoerceUnsized&lt;<span class="kw-2">*const </span>U&gt; <span class="kw">for </span><span class="kw-2">&amp;</span><span class="lifetime">'a </span><span class="kw-2">mut </span>T {}
+<a href=#55 id=55 data-nosnippet>55</a>
+<a href=#56 id=56 data-nosnippet>56</a><span class="comment">// &amp;T -&gt; &amp;U
+<a href=#57 id=57 data-nosnippet>57</a></span><span class="attr">#[unstable(feature = <span class="string">"coerce_unsized"</span>, issue = <span class="string">"18598"</span>)]
+<a href=#58 id=58 data-nosnippet>58</a></span><span class="kw">impl</span>&lt;<span class="lifetime">'a</span>, <span class="lifetime">'b</span>: <span class="lifetime">'a</span>, T: PointeeSized + Unsize&lt;U&gt;, U: PointeeSized&gt; CoerceUnsized&lt;<span class="kw-2">&amp;</span><span class="lifetime">'a </span>U&gt; <span class="kw">for </span><span class="kw-2">&amp;</span><span class="lifetime">'b </span>T {}
+<a href=#59 id=59 data-nosnippet>59</a><span class="comment">// &amp;T -&gt; *const U
+<a href=#60 id=60 data-nosnippet>60</a></span><span class="attr">#[unstable(feature = <span class="string">"coerce_unsized"</span>, issue = <span class="string">"18598"</span>)]
+<a href=#61 id=61 data-nosnippet>61</a></span><span class="kw">impl</span>&lt;<span class="lifetime">'a</span>, T: PointeeSized + Unsize&lt;U&gt;, U: PointeeSized&gt; CoerceUnsized&lt;<span class="kw-2">*const </span>U&gt; <span class="kw">for </span><span class="kw-2">&amp;</span><span class="lifetime">'a </span>T {}
+<a href=#62 id=62 data-nosnippet>62</a>
+<a href=#63 id=63 data-nosnippet>63</a><span class="comment">// *mut T -&gt; *mut U
+<a href=#64 id=64 data-nosnippet>64</a></span><span class="attr">#[unstable(feature = <span class="string">"coerce_unsized"</span>, issue = <span class="string">"18598"</span>)]
+<a href=#65 id=65 data-nosnippet>65</a></span><span class="kw">impl</span>&lt;T: PointeeSized + Unsize&lt;U&gt;, U: PointeeSized&gt; CoerceUnsized&lt;<span class="kw-2">*mut </span>U&gt; <span class="kw">for </span><span class="kw-2">*mut </span>T {}
+<a href=#66 id=66 data-nosnippet>66</a><span class="comment">// *mut T -&gt; *const U
+<a href=#67 id=67 data-nosnippet>67</a></span><span class="attr">#[unstable(feature = <span class="string">"coerce_unsized"</span>, issue = <span class="string">"18598"</span>)]
+<a href=#68 id=68 data-nosnippet>68</a></span><span class="kw">impl</span>&lt;T: PointeeSized + Unsize&lt;U&gt;, U: PointeeSized&gt; CoerceUnsized&lt;<span class="kw-2">*const </span>U&gt; <span class="kw">for </span><span class="kw-2">*mut </span>T {}
+<a href=#69 id=69 data-nosnippet>69</a>
+<a href=#70 id=70 data-nosnippet>70</a><span class="comment">// *const T -&gt; *const U
+<a href=#71 id=71 data-nosnippet>71</a></span><span class="attr">#[unstable(feature = <span class="string">"coerce_unsized"</span>, issue = <span class="string">"18598"</span>)]
+<a href=#72 id=72 data-nosnippet>72</a></span><span class="kw">impl</span>&lt;T: PointeeSized + Unsize&lt;U&gt;, U: PointeeSized&gt; CoerceUnsized&lt;<span class="kw-2">*const </span>U&gt; <span class="kw">for </span><span class="kw-2">*const </span>T {}
+<a href=#73 id=73 data-nosnippet>73</a>
+<a href=#74 id=74 data-nosnippet>74</a><span class="doccomment">/// `DispatchFromDyn` 用于 dyn 兼容性[^1]检查的实现中（具体来说
+<a href=#75 id=75 data-nosnippet>75</a>/// 是允许任意的 self 类型），以保证一个方法的接收者类型可以被分派。
+<a href=#76 id=76 data-nosnippet>76</a>///
+<a href=#77 id=77 data-nosnippet>77</a>/// 注意：`DispatchFromDyn` 曾一度叫作 `CoerceSized`（并且有着略有
+<a href=#78 id=78 data-nosnippet>78</a>/// 不同的解释）。
+<a href=#79 id=79 data-nosnippet>79</a>///
+<a href=#80 id=80 data-nosnippet>80</a>/// 想象我们有一个 trait 对象 `t`，它的类型是 `&amp;dyn Tr`，其中 `Tr` 是某个 trait，它有一个方法
+<a href=#81 id=81 data-nosnippet>81</a>/// `m`，定义为 `fn m(&amp;self);`。当调用 `t.m()` 时，接收者 `t` 是一个宽指针，但
+<a href=#82 id=82 data-nosnippet>82</a>/// `m` 的实现会期望一个窄指针作为 `&amp;self`（一个指向具体
+<a href=#83 id=83 data-nosnippet>83</a>/// 类型的引用）。编译器必须生成一个从 trait 对象/宽指针到
+<a href=#84 id=84 data-nosnippet>84</a>/// 具体引用/窄指针的隐式转换。实现 `DispatchFromDyn` 表明这个
+<a href=#85 id=85 data-nosnippet>85</a>/// 转换是被允许的，因此实现 `DispatchFromDyn` 的类型可以安全地用作
+<a href=#86 id=86 data-nosnippet>86</a>/// 一个 dyn 兼容方法中的 self 类型。（在上面的例子中，编译器会要求
+<a href=#87 id=87 data-nosnippet>87</a>/// `DispatchFromDyn` 为 `&amp;'a U` 实现）。
+<a href=#88 id=88 data-nosnippet>88</a>///
+<a href=#89 id=89 data-nosnippet>89</a>/// `DispatchFromDyn` 并没有指定从宽指针到窄指针的转换；这个
+<a href=#90 id=90 data-nosnippet>90</a>/// 转换是硬编码在编译器里的。要让这个转换能工作，下面的
+<a href=#91 id=91 data-nosnippet>91</a>/// 性质必须成立（也就是说，只为具有这些性质的类型实现 `DispatchFromDyn`
+<a href=#92 id=92 data-nosnippet>92</a>/// 才是安全的，这些性质也会被编译器检查）：
+<a href=#93 id=93 data-nosnippet>93</a>///
+<a href=#94 id=94 data-nosnippet>94</a>/// * 要么 `Self` 和 `T` 要么都是引用，要么都是裸指针；无论哪种情况，都有
+<a href=#95 id=95 data-nosnippet>95</a>///   相同的可变性。
+<a href=#96 id=96 data-nosnippet>96</a>/// * 要么，下面所有条件都成立
+<a href=#97 id=97 data-nosnippet>97</a>///   - `Self` 和 `T` 必须有相同的类型构造器，并且只在一个类型参数
+<a href=#98 id=98 data-nosnippet>98</a>///     形式上不同（即*被强制转换的类型*，例如，`impl DispatchFromDyn&lt;Rc&lt;T&gt;&gt; for Rc&lt;U&gt;` 是可以的，这个
+<a href=#99 id=99 data-nosnippet>99</a>///     单一类型参数（用 `T` 或 `U` 实例化）就是被强制转换的类型，
+<a href=#100 id=100 data-nosnippet>100</a>///     `impl DispatchFromDyn&lt;Arc&lt;T&gt;&gt; for Rc&lt;U&gt;` 是不可以的）。
+<a href=#101 id=101 data-nosnippet>101</a>///   - `Self` 的定义必须是一个结构体。
+<a href=#102 id=102 data-nosnippet>102</a>///   - `Self` 的定义不能是 `#[repr(packed)]` 或 `#[repr(C)]`。
+<a href=#103 id=103 data-nosnippet>103</a>///   - 除了对齐为 1 的零大小字段外，`Self` 的定义必须恰好有一个
+<a href=#104 id=104 data-nosnippet>104</a>///     字段，并且那个字段的类型必须是被强制转换的类型。此外，`Self` 的字段类型必须
+<a href=#105 id=105 data-nosnippet>105</a>///     实现 `DispatchFromDyn&lt;F&gt;`，其中 `F` 是 `T` 的字段类型所在的类型。
+<a href=#106 id=106 data-nosnippet>106</a>///
+<a href=#107 id=107 data-nosnippet>107</a>/// 这个 trait 的一个实现例子：
+<a href=#108 id=108 data-nosnippet>108</a>///
+<a href=#109 id=109 data-nosnippet>109</a>/// ```
+<a href=#110 id=110 data-nosnippet>110</a>/// # #![feature(dispatch_from_dyn, unsize)]
+<a href=#111 id=111 data-nosnippet>111</a>/// # use std::{ops::DispatchFromDyn, marker::Unsize};
+<a href=#112 id=112 data-nosnippet>112</a>/// # struct Rc&lt;T: ?Sized&gt;(std::rc::Rc&lt;T&gt;);
+<a href=#113 id=113 data-nosnippet>113</a>/// impl&lt;T: ?Sized, U: ?Sized&gt; DispatchFromDyn&lt;Rc&lt;U&gt;&gt; for Rc&lt;T&gt;
+<a href=#114 id=114 data-nosnippet>114</a>/// where
+<a href=#115 id=115 data-nosnippet>115</a>///     T: Unsize&lt;U&gt;,
+<a href=#116 id=116 data-nosnippet>116</a>/// {}
+<a href=#117 id=117 data-nosnippet>117</a>/// ```
+<a href=#118 id=118 data-nosnippet>118</a>///
+<a href=#119 id=119 data-nosnippet>119</a>/// [^1]: 以前叫作*对象安全*（object safety）。
+<a href=#120 id=120 data-nosnippet>120</a></span><span class="attr">#[unstable(feature = <span class="string">"dispatch_from_dyn"</span>, issue = <span class="string">"none"</span>)]
+<a href=#121 id=121 data-nosnippet>121</a>#[lang = <span class="string">"dispatch_from_dyn"</span>]
+<a href=#122 id=122 data-nosnippet>122</a></span><span class="kw">pub trait </span>DispatchFromDyn&lt;T&gt;: Sized {
+<a href=#123 id=123 data-nosnippet>123</a>    <span class="comment">// Empty.
+<a href=#124 id=124 data-nosnippet>124</a></span>}
+<a href=#125 id=125 data-nosnippet>125</a>
+<a href=#126 id=126 data-nosnippet>126</a><span class="comment">// &amp;T -&gt; &amp;U
+<a href=#127 id=127 data-nosnippet>127</a></span><span class="attr">#[unstable(feature = <span class="string">"dispatch_from_dyn"</span>, issue = <span class="string">"none"</span>)]
+<a href=#128 id=128 data-nosnippet>128</a></span><span class="kw">impl</span>&lt;<span class="lifetime">'a</span>, T: PointeeSized + Unsize&lt;U&gt;, U: PointeeSized&gt; DispatchFromDyn&lt;<span class="kw-2">&amp;</span><span class="lifetime">'a </span>U&gt; <span class="kw">for </span><span class="kw-2">&amp;</span><span class="lifetime">'a </span>T {}
+<a href=#129 id=129 data-nosnippet>129</a><span class="comment">// &amp;mut T -&gt; &amp;mut U
+<a href=#130 id=130 data-nosnippet>130</a></span><span class="attr">#[unstable(feature = <span class="string">"dispatch_from_dyn"</span>, issue = <span class="string">"none"</span>)]
+<a href=#131 id=131 data-nosnippet>131</a></span><span class="kw">impl</span>&lt;<span class="lifetime">'a</span>, T: PointeeSized + Unsize&lt;U&gt;, U: PointeeSized&gt; DispatchFromDyn&lt;<span class="kw-2">&amp;</span><span class="lifetime">'a </span><span class="kw-2">mut </span>U&gt; <span class="kw">for </span><span class="kw-2">&amp;</span><span class="lifetime">'a </span><span class="kw-2">mut </span>T {}
+<a href=#132 id=132 data-nosnippet>132</a><span class="comment">// *const T -&gt; *const U
+<a href=#133 id=133 data-nosnippet>133</a></span><span class="attr">#[unstable(feature = <span class="string">"dispatch_from_dyn"</span>, issue = <span class="string">"none"</span>)]
+<a href=#134 id=134 data-nosnippet>134</a></span><span class="kw">impl</span>&lt;T: PointeeSized + Unsize&lt;U&gt;, U: PointeeSized&gt; DispatchFromDyn&lt;<span class="kw-2">*const </span>U&gt; <span class="kw">for </span><span class="kw-2">*const </span>T {}
+<a href=#135 id=135 data-nosnippet>135</a><span class="comment">// *mut T -&gt; *mut U
+<a href=#136 id=136 data-nosnippet>136</a></span><span class="attr">#[unstable(feature = <span class="string">"dispatch_from_dyn"</span>, issue = <span class="string">"none"</span>)]
+<a href=#137 id=137 data-nosnippet>137</a></span><span class="kw">impl</span>&lt;T: PointeeSized + Unsize&lt;U&gt;, U: PointeeSized&gt; DispatchFromDyn&lt;<span class="kw-2">*mut </span>U&gt; <span class="kw">for </span><span class="kw-2">*mut </span>T {}
+</code></pre></div></section></main></body></html>

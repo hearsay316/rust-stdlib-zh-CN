@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="把一个值绑定到变量上。"><title>let - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../" data-static-root-path="../static.files/" data-current-crate="core" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../static.files/favicon-044be391.svg"></head><body class="rustdoc keyword"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">let</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../core/index.html"><img class="rust-logo" src="../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../core/index.html">core</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><div id="rustdoc-modnav"></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1>Keyword <span class="keyword">let</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../src/core/keyword_docs.rs.html#902">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>把一个值绑定到变量上。</p>
+<p><code>let</code> 关键字最主要的用途是写在 <code>let</code> 语句里，这种语句按照某个模式（pattern，描述数据长什么样的写法）把一组新的
+变量引入当前作用域（变量能被使用的代码范围）。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">let </span>thing1: i32 = <span class="number">100</span>;
+<span class="kw">let </span>thing2 = <span class="number">200 </span>+ thing1;
+
+<span class="kw">let </span><span class="kw-2">mut </span>changing_thing = <span class="bool-val">true</span>;
+changing_thing = <span class="bool-val">false</span>;
+
+<span class="kw">let </span>(part1, part2) = (<span class="string">"first"</span>, <span class="string">"second"</span>);
+
+<span class="kw">struct </span>Example {
+    a: bool,
+    b: u64,
+}
+
+<span class="kw">let </span>Example { a, b: <span class="kw">_ </span>} = Example {
+    a: <span class="bool-val">true</span>,
+    b: <span class="number">10004</span>,
+};
+<span class="macro">assert!</span>(a);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Ballow(unused_assignments)%5D%0A%0Afn+main()+%7B%0A++++let+thing1:+i32+=+100;%0A++++let+thing2+=+200+%2B+thing1;%0A++++%0A++++let+mut+changing_thing+=+true;%0A++++changing_thing+=+false;%0A++++%0A++++let+(part1,+part2)+=+(%22first%22,+%22second%22);%0A++++%0A++++struct+Example+%7B%0A++++++++a:+bool,%0A++++++++b:+u64,%0A++++%7D%0A++++%0A++++let+Example+%7B+a,+b:+_+%7D+=+Example+%7B%0A++++++++a:+true,%0A++++++++b:+10004,%0A++++%7D;%0A++++assert!(a);%0A%7D&amp;edition=2024"></a></div>
+<p>模式最常见的就是单个变量，这表示不会做任何模式匹配，
+只是把给出的表达式绑定到这个变量上。除此之外，<code>let</code> 绑定里用的模式
+可以要多复杂有多复杂，只要这个模式是穷尽的（把所有可能的情况都列全了）就行。想进一步了解模式匹配，请看 <a href="../book/ch06-02-match.html">Rust
+官方教程（Rust Book）</a>。模式的类型可以选择在后面
+写出来；但如果留空，编译器会在可能的情况下自动推断出来。</p>
+<p>Rust 里的变量默认是不可变的，要让它可变，必须加上 <code>mut</code> 关键字。</p>
+<p>可以用同一个名字定义多个变量，这叫做遮蔽（shadowing，新定义的变量把同名的旧变量挡住了）。除了在遮蔽发生之后
+无法再直接访问原来的变量之外，遮蔽不会对它产生任何影响。
+它仍然留在作用域里，只有离开作用域时才会被销毁（drop）。
+被遮蔽的变量不需要和遮蔽它的变量类型相同。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">let </span>shadowing_example = <span class="bool-val">true</span>;
+<span class="kw">let </span>shadowing_example = <span class="number">123.4</span>;
+<span class="kw">let </span>shadowing_example = shadowing_example <span class="kw">as </span>u32;
+<span class="kw">let </span><span class="kw-2">mut </span>shadowing_example = <span class="macro">format!</span>(<span class="string">"cool! {shadowing_example}"</span>);
+shadowing_example += <span class="string">" something else!"</span>; <span class="comment">// not shadowing</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++let+shadowing_example+=+true;%0A++++let+shadowing_example+=+123.4;%0A++++let+shadowing_example+=+shadowing_example+as+u32;%0A++++let+mut+shadowing_example+=+format!(%22cool!+%7Bshadowing_example%7D%22);%0A++++shadowing_example+%2B=+%22+something+else!%22;%0A%7D&amp;edition=2024"></a></div>
+<p><code>let</code> 关键字还会用在别的地方，比如和 <a href="keyword.if.html"><code>if</code></a> 一起用，写成 <code>if let</code>
+表达式。如果要匹配的模式并不穷尽，这种写法就很有用，比如用在
+枚举上。还有 <code>while let</code>，它会用模式匹配到的值来运行循环，直到
+这个模式匹配不上为止。</p>
+<p>关于 <code>let</code> 关键字的更多信息，请看 <a href="../book/ch18-01-all-the-places-for-patterns.html#let-statements">Rust 官方教程</a> 或 <a href="../reference/statements.html#let-statements">Rust 参考手册</a>。</p>
+</div></details></section></div></main></body></html>

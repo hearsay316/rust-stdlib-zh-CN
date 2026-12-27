@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="对通用 I/O 基本类型的 Windows 特有扩展。"><title>std::os::windows::io - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../../../" data-static-root-path="../../../../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module io</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../../../std/index.html"><img class="rust-logo" src="../../../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../../../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module io</a></h2><h3><a href="#structs">Module Items</a></h3><ul class="block"><li><a href="#structs" title="Structs">Structs</a></li><li><a href="#traits" title="Traits">Traits</a></li><li><a href="#types" title="Type Aliases">Type Aliases</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In std::<wbr>os::<wbr>windows</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../../index.html">std</a>::<wbr><a href="../../index.html">os</a>::<wbr><a href="../index.html">windows</a></div><h1>Module <span>io</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../../../src/std/os/windows/io/mod.rs.html#1-179">Source</a> </span></div><span class="item-info"><div class="stab portability">Available on <strong>Windows</strong> only.</div></span><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>对通用 I/O 基本类型的 Windows 特有扩展。</p>
+<p>就像裸指针一样，原始的 Windows 句柄和套接字指向
+生命周期是动态的资源，如果它们比所指向的资源
+活得更久，它们就会悬空；如果它们是用无效的值创建的，就可能是伪造的。</p>
+<p>这个模块提供三种类型来表示原始句柄和套接字，
+它们有不同的所有权属性：原始的（raw）、借用的（borrowed）和拥有的（owned），
+这和用来表示指针的类型类似。这些类型反映了 Windows 上 <a href="../../../io/index.html#io-safety" title="mod std::io">I/O
+安全</a> 的概念。</p>
+<div class="table"><table><thead><tr><th>类型</th><th>类似于</th></tr></thead><tbody>
+<tr><td><a href="type.RawHandle.html" title="type std::os::windows::io::RawHandle"><code>RawHandle</code></a></td><td><code>*const _</code></td></tr>
+<tr><td><a href="type.RawSocket.html" title="type std::os::windows::io::RawSocket"><code>RawSocket</code></a></td><td><code>*const _</code></td></tr>
+<tr><td></td><td></td></tr>
+<tr><td><a href="struct.BorrowedHandle.html" title="struct std::os::windows::io::BorrowedHandle"><code>BorrowedHandle&lt;'a&gt;</code></a></td><td><code>&amp;'a _</code></td></tr>
+<tr><td><a href="struct.BorrowedSocket.html" title="struct std::os::windows::io::BorrowedSocket"><code>BorrowedSocket&lt;'a&gt;</code></a></td><td><code>&amp;'a _</code></td></tr>
+<tr><td></td><td></td></tr>
+<tr><td><a href="struct.OwnedHandle.html" title="struct std::os::windows::io::OwnedHandle"><code>OwnedHandle</code></a></td><td><code>Box&lt;_&gt;</code></td></tr>
+<tr><td><a href="struct.OwnedSocket.html" title="struct std::os::windows::io::OwnedSocket"><code>OwnedSocket</code></a></td><td><code>Box&lt;_&gt;</code></td></tr>
+</tbody></table>
+</div>
+<p>就像裸指针一样，<code>RawHandle</code> 和 <code>RawSocket</code> 值是基本类型的值。
+而在新代码中，应该认为用它们做 I/O 是不安全的（类似于
+对它们解引用）。Rust 并不是一直都有这条指导，所以
+Rust 生态系统中已有的代码常常没有把 <code>RawHandle</code> 和
+<code>RawSocket</code> 的使用标为不安全。
+我们鼓励各个库迁移，做法是给 API 加上 <code>unsafe</code>，这些 API
+会解引用 <code>RawHandle</code> 和 <code>RawSocket</code> 值，或者
+改用 <code>BorrowedHandle</code>、<code>BorrowedSocket</code>、<code>OwnedHandle</code> 或 <code>OwnedSocket</code>。</p>
+<p>就像引用一样，<code>BorrowedHandle</code> 和 <code>BorrowedSocket</code> 值和一个
+生命周期绑定，以确保它们不会比所指向的资源活得更久。
+它们可以安全地使用。<code>BorrowedHandle</code> 和 <code>BorrowedSocket</code> 值可以
+用在能够安全访问任何系统调用的 API 中，除了
+<code>CloseHandle</code>、<code>closesocket</code>，或者任何其他会结束
+资源的动态生命周期、却不结束
+句柄或套接字的生命周期的调用。</p>
+<p><code>BorrowedHandle</code> 和 <code>BorrowedSocket</code> 值可以用在
+能够安全访问 <code>DuplicateHandle</code> 和 <code>WSADuplicateSocketW</code> 以及
+相关函数的 API 中，所以实现 <code>AsHandle</code>、<code>AsSocket</code>、
+<code>From&lt;OwnedHandle&gt;</code> 或 <code>From&lt;OwnedSocket&gt;</code> 的类型不应该
+假定自己总是对底层对象拥有独占访问。</p>
+<p>就像盒子一样，<code>OwnedHandle</code> 和 <code>OwnedSocket</code> 值在概念上拥有
+它们所指向的资源，并在 drop 时释放（关闭）它。</p>
+<p>关于 I/O 安全的一般性说明，请参阅 <a href="../../../io/index.html#io-safety" title="mod std::io"><code>io</code> 模块的文档</a>。</p>
+</div></details><h2 id="structs" class="section-header">Structs<a href="#structs" class="anchor">§</a></h2><dl class="item-table"><dt><a class="struct" href="struct.BorrowedHandle.html" title="struct std::os::windows::io::BorrowedHandle">Borrowed<wbr>Handle</a></dt><dd>一个借用的句柄。</dd><dt><a class="struct" href="struct.BorrowedSocket.html" title="struct std::os::windows::io::BorrowedSocket">Borrowed<wbr>Socket</a></dt><dd>一个借用的套接字。</dd><dt><a class="struct" href="struct.HandleOrInvalid.html" title="struct std::os::windows::io::HandleOrInvalid">Handle<wbr>OrInvalid</a></dt><dd>用于返回值或输出参数中的句柄的 FFI 类型，这里用 <code>INVALID_HANDLE_VALUE</code>
+作为表示错误的哨兵值（sentry value），例如在 <code>CreateFileW</code> 的返回值中。它使用
+<code>repr(transparent)</code>，内存表示和宿主的句柄相同，这样它就可以用在这样的
+FFI 声明中。</dd><dt><a class="struct" href="struct.HandleOrNull.html" title="struct std::os::windows::io::HandleOrNull">Handle<wbr>OrNull</a></dt><dd>用于返回值或输出参数中的句柄的 FFI 类型，这里用 <code>NULL</code>
+作为表示错误的哨兵值（sentry value），例如在 <code>CreateThread</code> 的返回值中。它使用
+<code>repr(transparent)</code>，内存表示和宿主的句柄相同，这样它就可以用在这样的
+FFI 声明中。</dd><dt><a class="struct" href="struct.InvalidHandleError.html" title="struct std::os::windows::io::InvalidHandleError">Invalid<wbr>Handle<wbr>Error</a></dt><dd>这是 <a href="struct.HandleOrInvalid.html" title="struct std::os::windows::io::HandleOrInvalid"><code>HandleOrInvalid</code></a> 在尝试
+转换成一个句柄时使用的错误类型，用来表示这个值是
+<code>INVALID_HANDLE_VALUE</code>。</dd><dt><a class="struct" href="struct.NullHandleError.html" title="struct std::os::windows::io::NullHandleError">Null<wbr>Handle<wbr>Error</a></dt><dd>这是 <a href="struct.HandleOrNull.html" title="struct std::os::windows::io::HandleOrNull"><code>HandleOrNull</code></a> 在尝试转换
+成一个句柄时使用的错误类型，用来表示这个值是 null。</dd><dt><a class="struct" href="struct.OwnedHandle.html" title="struct std::os::windows::io::OwnedHandle">Owned<wbr>Handle</a></dt><dd>一个拥有的句柄。</dd><dt><a class="struct" href="struct.OwnedSocket.html" title="struct std::os::windows::io::OwnedSocket">Owned<wbr>Socket</a></dt><dd>一个拥有的套接字。</dd></dl><h2 id="traits" class="section-header">Traits<a href="#traits" class="anchor">§</a></h2><dl class="item-table"><dt><a class="trait" href="trait.AsHandle.html" title="trait std::os::windows::io::AsHandle">AsHandle</a></dt><dd>一个从底层对象借用句柄的 trait。</dd><dt><a class="trait" href="trait.AsRawHandle.html" title="trait std::os::windows::io::AsRawHandle">AsRaw<wbr>Handle</a></dt><dd>提取原始句柄。</dd><dt><a class="trait" href="trait.AsRawSocket.html" title="trait std::os::windows::io::AsRawSocket">AsRaw<wbr>Socket</a></dt><dd>提取原始套接字。</dd><dt><a class="trait" href="trait.AsSocket.html" title="trait std::os::windows::io::AsSocket">AsSocket</a></dt><dd>一个从底层对象借用套接字的 trait。</dd><dt><a class="trait" href="trait.FromRawHandle.html" title="trait std::os::windows::io::FromRawHandle">From<wbr>RawHandle</a></dt><dd>用原始句柄构造 I/O 对象。</dd><dt><a class="trait" href="trait.FromRawSocket.html" title="trait std::os::windows::io::FromRawSocket">From<wbr>RawSocket</a></dt><dd>用原始套接字创建 I/O 对象。</dd><dt><a class="trait" href="trait.IntoRawHandle.html" title="trait std::os::windows::io::IntoRawHandle">Into<wbr>RawHandle</a></dt><dd>一个 trait，表示能够消耗一个对象并获得
+它的原始 <code>HANDLE</code> 的所有权。</dd><dt><a class="trait" href="trait.IntoRawSocket.html" title="trait std::os::windows::io::IntoRawSocket">Into<wbr>RawSocket</a></dt><dd>一个 trait，用来表达一种能力：消费一个对象并获得
+它的原始 <code>SOCKET</code> 的所有权。</dd><dt><a class="trait" href="trait.StdioExt.html" title="trait std::os::windows::io::StdioExt">Stdio<wbr>Ext</a><wbr><span class="stab unstable" title="">Experimental</span></dt></dl><h2 id="types" class="section-header">Type Aliases<a href="#types" class="anchor">§</a></h2><dl class="item-table"><dt><a class="type" href="type.RawHandle.html" title="type std::os::windows::io::RawHandle">RawHandle</a></dt><dd>原始的 HANDLE（句柄）。</dd><dt><a class="type" href="type.RawSocket.html" title="type std::os::windows::io::RawSocket">RawSocket</a></dt><dd>原始的 SOCKET（套接字）。</dd></dl></section></div></main></body></html>

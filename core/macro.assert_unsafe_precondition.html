@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="检查是否遵守了某个不安全函数的前置条件。"><title>assert_unsafe_precondition in core - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../" data-static-root-path="../static.files/" data-current-crate="core" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../static.files/favicon-044be391.svg"></head><body class="rustdoc macro"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">assert_unsafe_precondition</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../core/index.html"><img class="rust-logo" src="../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../core/index.html">core</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><div id="rustdoc-modnav"></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="index.html">core</a></div><h1>Macro <span class="macro">assert_<wbr>unsafe_<wbr>precondition</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../src/core/ub_checks.rs.html#53-82">Source</a> </span></div><pre class="rust item-decl"><code>macro_rules! assert_unsafe_precondition {
+    ($kind:ident, $message:expr, ($($name:ident:$ty:ty = $arg:expr),*$(,)?) =&gt; $e:expr $(,)?) =&gt; { ... };
+}</code></pre><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>ub_checks</code>)</span></div></span><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>检查是否遵守了某个不安全函数的前置条件。</p>
+<p>如果在调用者被单态化（monomorphize，把泛型变成具体类型）时启用了调试断言，
+这个检查就会在运行时启用。在常量求值/Miri 中，用这个
+宏实现的语言 UB 检查总是会被忽略。</p>
+<p>这个宏应该
+按这样的形式调用：<code>assert_unsafe_precondition!(check_{library,language}_ub, "message", (ident: type = expr, ident: type = expr) =&gt; check_expr)</code>
+其中每个 <code>expr</code> 都会被求值，并作为函数参数 <code>ident: type</code> 传入。然后所有
+这些参数都会被传给一个函数，函数体是 <code>check_expr</code>。
+当这里防范的是违反语言 UB（也就是直接的 UB）时，选择 <code>check_language_ub</code>，
+这里的“直接”是按照 Rust 抽象机来说的。当这里防范的是违反一个有文档说明的库前置条件时，选择 <code>check_library_ub</code>，
+前提是它<em>不会立刻</em>导致语言 UB。</p>
+<p>如果用了 <code>check_library_ub</code>，但这个检查实际上防范的是语言 UB，这个检查会
+让常量求值/Miri 变慢，我们会得到 panic 消息，而不是解释器给出的友好的
+诊断信息，但我们检测 UB 的能力不变。
+但如果用了 <code>check_language_ub</code>，而这个检查实际上是为了库 UB，这个检查
+在常量求值/Miri 中会被省略，于是 UB 可能发生了却没被发现。即使我们最终执行了
+依赖于这个库 UB 的语言 UB，Miri 报告的回溯也可能离
+最初的原因很远。</p>
+<p>这些检查位于一个条件的后面，这个条件是在代码生成时求值的，而不是像
+<a href="macro.debug_assert.html" title="macro core::debug_assert"><code>debug_assert</code></a> 那样在宏展开时求值。这意味着，一个在开启优化、关闭调试
+断言的条件下构建的标准库，会在它的单态化版本里把这些检查优化掉，但如果
+标准库的某个调用者启用了调试断言，并且单态化了
+这个宏的一次展开，那个单态化版本就会包含这个检查。</p>
+<p>由于这些检查在 MIR 里无法被优化掉，所以在调用和
+实现两边都必须小心，以减轻它们带来的编译期开销。对这个宏的调用总是展开成
+这样的结构：</p>
+
+<div class="example-wrap ignore"><a href="#" class="tooltip" title="This example is not tested">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="kw">if </span>::core::intrinsics::check_language_ub() {
+    precondition_check(args)
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23%5Ballow(unused_extern_crates)%5D%0Aextern+crate+r%23core;%0Afn+main()+%7B%0A++++if+::core::intrinsics::check_language_ub()+%7B%0A++++++++precondition_check(args)%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<p>其中 <code>precondition_check</code> 是单态的，带有 <code>#[rustc_nounwind]</code>、<code>#[inline]</code> 和
+<code>#[rustc_no_mir_inline]</code> 这些属性。这组属性确保实际的检查逻辑
+只会被编译一次，并且生成的 IR 最少，因为这个检查不能在
+MIR 中被内联，但<em>可以</em>被代码生成后端内联并完全优化。</p>
+<p>调用者应该避免引入任何其他的 <code>let</code> 绑定，或者在宏之外写任何代码
+来调用它。由于预编译的标准库是带完整调试信息构建的，而这些
+变量在 MIR 里无法被优化掉，一个看起来无害的 <code>let</code> 产生的
+调试信息就可能多到让调试构建的编译时间受到可测量的影响。</p>
+</div></details></section></div></main></body></html>

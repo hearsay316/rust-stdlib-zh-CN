@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="根据上下文，把一个文件解析成表达式或项（item，函数、结构体这类代码单元）。"><title>include in core - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../" data-static-root-path="../static.files/" data-current-crate="core" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../static.files/favicon-044be391.svg"></head><body class="rustdoc macro"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">include</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../core/index.html"><img class="rust-logo" src="../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../core/index.html">core</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">include</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#用途" title="用途">用途</a></li><li><a href="#示例" title="示例">示例</a></li></ul></section><div id="rustdoc-modnav"><h2 class="in-crate"><a href="index.html">In crate core</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="index.html">core</a></div><h1>Macro <span class="macro">include</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><span class="since" title="Stable since Rust version 1.6.0">1.6.0</span> · <a class="src" href="../src/core/macros/mod.rs.html#1496-1498">Source</a> </span></div><pre class="rust item-decl"><code>macro_rules! include {
+    ($file:expr $(,)?) =&gt; { ... };
+}</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>根据上下文，把一个文件解析成表达式或项（item，函数、结构体这类代码单元）。</p>
+<p><strong>警告</strong>：对于多文件的 Rust 项目，<code>include!</code> 宏很可能不是你
+想要的东西。通常，多文件的 Rust 项目
+使用<a href="https://doc.rust-lang.org/reference/items/modules.html">模块</a>。多文件项目和模块，在 Rust-by-Example
+一书中有讲解，见
+<a href="https://doc.rust-lang.org/rust-by-example/mod/split.html">这里</a>；模块系统则在 Rust Book
+一书中有讲解，见
+<a href="https://doc.rust-lang.org/book/ch07-02-defining-modules-to-control-scope-and-privacy.html">这里</a>。</p>
+<p>被包含的文件放到周围代码里时，采用的是
+<a href="https://doc.rust-lang.org/reference/macros-by-example.html#hygiene">不卫生</a>（unhygienic）的方式，也就是说，它里面的名字和周围代码里的名字可能互相混淆。如果
+被包含的文件被解析成了一个表达式，而两个文件里有同名的变量或函数，
+那么实际得到的变量或函数，可能和被包含的
+文件原本期望的不一样。</p>
+<p>被包含的文件的位置是相对于当前文件来确定的（和查找模块的
+方式类似）。所给的路径会在编译时按当前平台特有的方式解释。所以
+举例来说，如果传入的是含有反斜杠 <code>\</code> 的 Windows 路径，在 Unix 上就无法
+正确编译。</p>
+<h2 id="用途"><a class="doc-anchor" href="#%E7%94%A8%E9%80%94">§</a><a id="uses"></a>用途</h2>
+<p><code>include!</code> 宏主要有两个用途。一是用来包含写在单独文件里的
+文档；二是用来包含<a href="https://doc.rust-lang.org/cargo/reference/build-scripts.html#outputs-of-the-build-script">构建产物（构建时生成出来的文件），通常来自
+<code>build.rs</code>
+脚本</a>。</p>
+<p>用 <code>include</code> 宏来包含成段的文档时，要记住：
+被包含的文件仍然必须是合法的 Rust 语法。你也可以
+把 <a href="macro.include_str.html" title="macro core::include_str"><code>include_str</code></a> 宏写成 <code>#![doc = include_str!("...")]</code>（用在模块层级），或者
+<code>#[doc = include_str!("...")]</code>（用在项的层级），用来从纯文本
+或 Markdown 文件里引入文档。</p>
+<h2 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="examples"></a>示例</h2>
+<p>假设同一目录下有两个文件，内容如下：</p>
+<p>文件 ‘monkeys.in’：</p>
+
+<div class="example-wrap ignore"><a href="#" class="tooltip" title="This example is not tested">ⓘ</a><pre class="rust rust-example-rendered"><code>[<span class="string">'🙈'</span>, <span class="string">'🙊'</span>, <span class="string">'🙉'</span>]
+    .iter()
+    .cycle()
+    .take(<span class="number">6</span>)
+    .collect::&lt;String&gt;()</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++%5B'%F0%9F%99%88',+'%F0%9F%99%8A',+'%F0%9F%99%89'%5D%0A++++++++.iter()%0A++++++++.cycle()%0A++++++++.take(6)%0A++++++++.collect::%3CString%3E()%0A%7D&amp;edition=2024"></a></div>
+<p>文件 ‘main.rs’：</p>
+
+<div class="example-wrap ignore"><a href="#" class="tooltip" title="This example is not tested">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="kw">fn </span>main() {
+    <span class="kw">let </span>my_string = <span class="macro">include!</span>(<span class="string">"monkeys.in"</span>);
+    <span class="macro">assert_eq!</span>(<span class="string">"🙈🙊🙉🙈🙊🙉"</span>, my_string);
+    <span class="macro">println!</span>(<span class="string">"{my_string}"</span>);
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++let+my_string+=+include!(%22monkeys.in%22);%0A++++assert_eq!(%22%F0%9F%99%88%F0%9F%99%8A%F0%9F%99%89%F0%9F%99%88%F0%9F%99%8A%F0%9F%99%89%22,+my_string);%0A++++println!(%22%7Bmy_string%7D%22);%0A%7D&amp;edition=2024"></a></div>
+<p>编译 ‘main.rs’ 并运行得到的可执行文件，会打印
+“🙈🙊🙉🙈🙊🙉”。</p>
+</div></details></section></div></main></body></html>

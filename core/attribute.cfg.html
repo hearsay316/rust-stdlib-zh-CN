@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="用于条件编译（根据条件决定某段代码要不要被编译）。"><title>cfg - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../" data-static-root-path="../static.files/" data-current-crate="core" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../static.files/favicon-044be391.svg"></head><body class="rustdoc attribute"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">cfg</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../core/index.html"><img class="rust-logo" src="../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../core/index.html">core</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><div id="rustdoc-modnav"></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1>Attribute <span class="attribute">cfg</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../src/core/attribute_docs.rs.html#195">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>用于条件编译（根据条件决定某段代码要不要被编译）。</p>
+<p><code>cfg</code> 属性（贴在代码上的标记）让一个项（item，函数、结构体这类代码单元）只在特定条件下才被编译，否则
+它会被忽略。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// Only compiles this function for Linux.
+</span><span class="attr">#[cfg(target_os = <span class="string">"linux"</span>)]
+</span><span class="kw">fn </span>platform_specific() {
+    <span class="macro">println!</span>(<span class="string">"Running on Linux"</span>);
+}
+
+<span class="comment">// Only compiles this function if not for Linux.
+</span><span class="attr">#[cfg(not(target_os = <span class="string">"linux"</span>))]
+</span><span class="kw">fn </span>platform_specific() {
+    <span class="macro">println!</span>(<span class="string">"Running on something else"</span>);
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++//+Only+compiles+this+function+for+Linux.%0A++++%23%5Bcfg(target_os+=+%22linux%22)%5D%0A++++fn+platform_specific()+%7B%0A++++++++println!(%22Running+on+Linux%22);%0A++++%7D%0A++++%0A++++//+Only+compiles+this+function+if+not+for+Linux.%0A++++%23%5Bcfg(not(target_os+=+%22linux%22))%5D%0A++++fn+platform_specific()+%7B%0A++++++++println!(%22Running+on+something+else%22);%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<p>取决于你面向的目标平台（程序要运行在哪种系统上），这两个函数中只会有一个
+在编译时被考虑到。</p>
+<p>条件还可以用 <code>all(...)</code>、<code>any(...)</code> 和 <code>not(...)</code> 组合起来：</p>
+<ul>
+<li><code>all</code>：当给出的所有判断条件（谓词）都为真时，结果为真。</li>
+<li><code>any</code>：当给出的判断条件中至少有一个为真时，结果为真。</li>
+<li><code>not</code>：判断条件为假时结果为真，判断条件为真时结果为假。</li>
+</ul>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#[cfg(all(unix, target_pointer_width = <span class="string">"64"</span>))]
+</span><span class="kw">fn </span>unix_64bit() {
+    <span class="comment">// ...
+</span>}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++%23%5Bcfg(all(unix,+target_pointer_width+=+%2264%22))%5D%0A++++fn+unix_64bit()+%7B%0A++++++++//+...%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<p>如果你想在代码里的 <a href="./keyword.if.html"><code>if</code></a> 条件中使用这套机制，
+可以使用 <a href="macro.cfg.html" title="macro core::cfg"><code>cfg!</code></a> 宏。想有条件地添加某个属性，
+请看 <a href="./attribute.cfg_attr.html"><code>cfg_attr</code></a>。</p>
+<p>更多信息请看 Rust 参考手册（Reference）里关于 <a href="../reference/conditional-compilation.html#the-cfg-attribute"><code>cfg</code> 属性</a> 的说明。</p>
+</div></details></section></div></main></body></html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="调用一个闭包，如果发生了展开式 panic，就捕获它的原因。"><title>catch_unwind in std::panic - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc fn"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">catch_unwind</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../std/index.html"><img class="rust-logo" src="../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">catch_<wbr>unwind</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#注意" title="注意">注意</a></li><li><a href="#示例" title="示例">示例</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="index.html">In std::<wbr>panic</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">std</a>::<wbr><a href="index.html">panic</a></div><h1>Function <span class="fn">catch_<wbr>unwind</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><span class="since" title="Stable since Rust version 1.9.0">1.9.0</span> · <a class="src" href="../../src/std/panic.rs.html#358-360">Source</a> </span></div><pre class="rust item-decl"><code>pub fn catch_unwind&lt;F: <a class="trait" href="../ops/trait.FnOnce.html" title="trait std::ops::FnOnce">FnOnce</a>() -&gt; R + <a class="trait" href="trait.UnwindSafe.html" title="trait std::panic::UnwindSafe">UnwindSafe</a>, R&gt;(f: F) -&gt; <a class="type" href="../thread/type.Result.html" title="type std::thread::Result">Result</a>&lt;R&gt;</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>调用一个闭包，如果发生了展开式 panic，就捕获它的原因。</p>
+<p>如果闭包没有 panic，这个函数会返回 <code>Ok</code>，里面是闭包的结果；
+如果闭包 panic 了，就返回 <code>Err(cause)</code>。返回的 <code>cause</code>
+就是最初调用 panic 时使用的那个对象。</p>
+<p>预期会被不支持展开的外部代码
+（例如用 <code>-fno-exceptions</code> 编译的 C 代码）调用的 Rust 函数，应该
+用 <code>extern "C"</code> 定义，这能确保 Rust 代码 panic 时，它
+会被自动捕获，进程被中止。如果这就是你想要的
+行为，就没有必要显式使用 <code>catch_unwind</code>。当
+需要更优雅的错误处理时，才应该使用这个函数。</p>
+<p><strong>不</strong>建议把这个函数用作通用的 try/catch
+机制。对于可能经常失败的函数，用 <a href="../thread/type.Result.html" title="type std::thread::Result"><code>Result</code></a> 类型更
+合适。另外，并不保证这个函数能捕获所有的
+panic，请参阅下面的“注意”部分。</p>
+<p>提供的闭包必须遵守 <a href="trait.UnwindSafe.html" title="trait std::panic::UnwindSafe"><code>UnwindSafe</code></a> trait，以
+确保所有被捕获的变量都可以安全地跨越这个边界。这个
+约束的目的是在类型系统中编码<a href="https://rust-lang.github.io/rfcs/1236-stabilize-catch-panic.html">异常安全</a>的概念。大多数
+对这个函数的使用都不需要担心
+这个约束，因为不含 <code>unsafe</code> 代码的程序天然就是展开安全的。如果
+它成了问题，可以用 <a href="struct.AssertUnwindSafe.html" title="struct std::panic::AssertUnwindSafe"><code>AssertUnwindSafe</code></a> 包装结构
+来快速断言这里的使用确实是展开安全的。</p>
+<h2 id="注意"><a class="doc-anchor" href="#%E6%B3%A8%E6%84%8F">§</a><a id="notes"></a>注意</h2>
+<p>这个函数<strong>可能不会捕获所有的 Rust panic</strong>。Rust panic
+并不总是通过展开来实现的，也可以通过中止
+进程来实现。这个函数<em>只</em>捕获展开式 panic，不捕获
+那些中止进程的 panic。</p>
+<p>如果设置了自定义的 panic 钩子，它会在 panic 被捕获之前
+被调用，也就是在展开之前。</p>
+<p>虽然允许把外来异常展开进 Rust 代码（例如
+从 C++ 代码抛出的异常，或者用不同运行时编译或链接的 Rust 代码中的 <code>panic!</code>），
+通过合适的 ABI（例如 <code>"C-unwind"</code>），
+但是用这个函数捕获这样的异常会有以下
+两种行为之一，而且具体是哪一种是未指定的：</p>
+<ul>
+<li>在执行完 <code>f</code> 及其调用的函数的所有析构函数之后，
+进程中止。</li>
+<li>函数返回一个 <code>Result::Err</code>，里面是一个不透明类型。</li>
+</ul>
+<p>最后，<strong>一定要小心处理这个函数返回值的 drop</strong>。如果它
+是 <code>Err</code>，它就包含 panic 载荷，而 drop 它又可能
+引发 panic！</p>
+<h2 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="examples"></a>示例</h2>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::panic;
+
+<span class="kw">let </span>result = panic::catch_unwind(|| {
+    <span class="macro">println!</span>(<span class="string">"hello!"</span>);
+});
+<span class="macro">assert!</span>(result.is_ok());
+
+<span class="kw">let </span>result = panic::catch_unwind(|| {
+    <span class="macro">panic!</span>(<span class="string">"oh no!"</span>);
+});
+<span class="macro">assert!</span>(result.is_err());</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::panic;%0A++++%0A++++let+result+=+panic::catch_unwind(%7C%7C+%7B%0A++++++++println!(%22hello!%22);%0A++++%7D);%0A++++assert!(result.is_ok());%0A++++%0A++++let+result+=+panic::catch_unwind(%7C%7C+%7B%0A++++++++panic!(%22oh+no!%22);%0A++++%7D);%0A++++assert!(result.is_err());%0A%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>

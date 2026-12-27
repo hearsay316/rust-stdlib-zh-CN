@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="运行被指向的值的析构函数（如果有的话）。"><title>drop_in_place in core::ptr - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="core" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc fn"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">drop_in_place</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../core/index.html"><img class="rust-logo" src="../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../core/index.html">core</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">drop_<wbr>in_<wbr>place</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#安全要求" title="安全要求">安全要求</a></li><li><a href="#示例" title="示例">示例</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="index.html">In core::<wbr>ptr</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">core</a>::<wbr><a href="index.html">ptr</a></div><h1>Function <span class="fn">drop_<wbr>in_<wbr>place</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><span class="since" title="Stable since Rust version 1.8.0, const unstable">1.8.0 (const: <a href="https://github.com/rust-lang/rust/issues/109342" title="Tracking issue for const_drop_in_place">unstable</a>)</span> · <a class="src" href="../../src/core/ptr/mod.rs.html#836-849">Source</a> </span></div><pre class="rust item-decl"><code>pub unsafe fn drop_in_place&lt;T: <a class="trait" href="../marker/trait.PointeeSized.html" title="trait core::marker::PointeeSized">PointeeSized</a>&gt;(to_drop: <a class="primitive" href="../primitive.pointer.html">*mut T</a>)</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>运行被指向的值的析构函数（如果有的话）。</p>
+<p>这和调用 <a href="fn.read.html" title="fn core::ptr::read"><code>ptr::read</code></a> 并丢弃
+结果几乎是相同的，但有下面这些优点：</p>
+<ul>
+<li>
+<p>必须用 <code>drop_in_place</code> 来丢弃无大小类型，例如
+trait 对象，因为它们不能被读出到栈上并
+正常丢弃。</p>
+</li>
+<li>
+<p>在丢弃手动分配的内存时，这样做比用 <a href="fn.read.html" title="fn core::ptr::read"><code>ptr::read</code></a>
+对优化器更友好（例如在以下东西的实现中：
+<code>Box</code>/<code>Rc</code>/<code>Vec</code>），因为编译器不需要证明省略这次复制
+是健全的。</p>
+</li>
+<li>
+<p>它可以用来丢弃<a href="../pin/index.html" title="mod core::pin">被固定</a>的数据，只要 <code>T</code> 不是 <code>repr(packed)</code>
+（被固定的数据在丢弃前不能被移动）。</p>
+</li>
+</ul>
+<p>未对齐的值不能就地丢弃，必须先把它们复制到一个对齐的
+位置，用的是 <a href="fn.read_unaligned.html" title="fn core::ptr::read_unaligned"><code>ptr::read_unaligned</code></a>。对于 packed 结构体，这个移动
+是由编译器自动完成的。这意味着 packed 结构体的字段
+不是就地丢弃的。</p>
+<h2 id="安全要求"><a class="doc-anchor" href="#%E5%AE%89%E5%85%A8%E8%A6%81%E6%B1%82">§</a><a id="safety"></a>安全要求</h2>
+<p>如果违反了下面任何一个条件，行为就是未定义的：</p>
+<ul>
+<li>
+<p><code>to_drop</code> 必须对读取和写入都<a href="index.html#safety" title="mod core::ptr">有效</a>。</p>
+</li>
+<li>
+<p><code>to_drop</code> 必须正确对齐，即使 <code>T</code> 的大小是 0。</p>
+</li>
+<li>
+<p><code>to_drop</code> 必须非空，即使 <code>T</code> 的大小是 0。</p>
+</li>
+<li>
+<p><code>to_drop</code> 指向的值必须是可以有效丢弃的，这可能意味着
+它必须维持额外的不变量。这些不变量取决于
+被丢弃的值的类型。例如，在丢弃一个 Box 时，这个 box 的
+指向堆的指针必须是有效的。</p>
+</li>
+<li>
+<p>在 <code>drop_in_place</code> 执行期间，访问
+<code>to_drop</code> 各部分的唯一方式是通过 <code>&amp;mut self</code> 引用，这些引用被提供给
+<code>drop_in_place</code> 调用的 <code>Drop::drop</code> 方法。</p>
+</li>
+</ul>
+<p>此外，如果 <code>T</code> 不是 <a href="../marker/trait.Copy.html" title="trait core::marker::Copy"><code>Copy</code></a>，在
+调用 <code>drop_in_place</code> 之后使用被指向的值可能导致未定义行为。注意 <code>*to_drop = foo</code> 算作使用，因为它会导致这个值再次被
+丢弃。<a href="fn.write.html" title="fn core::ptr::write"><code>write()</code></a> 可以用来覆盖数据而不丢弃
+它。</p>
+<h2 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="examples"></a>示例</h2>
+<p>手动从向量中移除最后一项：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::ptr;
+<span class="kw">use </span>std::rc::Rc;
+
+<span class="kw">let </span>last = Rc::new(<span class="number">1</span>);
+<span class="kw">let </span>weak = Rc::downgrade(<span class="kw-2">&amp;</span>last);
+
+<span class="kw">let </span><span class="kw-2">mut </span>v = <span class="macro">vec!</span>[Rc::new(<span class="number">0</span>), last];
+
+<span class="kw">unsafe </span>{
+    <span class="comment">// Get a raw pointer to the last element in `v`.
+    </span><span class="kw">let </span>ptr = <span class="kw-2">&amp;mut </span>v[<span class="number">1</span>] <span class="kw">as </span><span class="kw-2">*mut </span><span class="kw">_</span>;
+    <span class="comment">// Shorten `v` to prevent the last item from being dropped. We do that first,
+    // to prevent issues if the `drop_in_place` below panics.
+    </span>v.set_len(<span class="number">1</span>);
+    <span class="comment">// Without a call `drop_in_place`, the last item would never be dropped,
+    // and the memory it manages would be leaked.
+    </span>ptr::drop_in_place(ptr);
+}
+
+<span class="macro">assert_eq!</span>(v, <span class="kw-2">&amp;</span>[<span class="number">0</span>.into()]);
+
+<span class="comment">// Ensure that the last item was dropped.
+</span><span class="macro">assert!</span>(weak.upgrade().is_none());</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::ptr;%0A++++use+std::rc::Rc;%0A++++%0A++++let+last+=+Rc::new(1);%0A++++let+weak+=+Rc::downgrade(%26last);%0A++++%0A++++let+mut+v+=+vec!%5BRc::new(0),+last%5D;%0A++++%0A++++unsafe+%7B%0A++++++++//+Get+a+raw+pointer+to+the+last+element+in+%60v%60.%0A++++++++let+ptr+=+%26mut+v%5B1%5D+as+*mut+_;%0A++++++++//+Shorten+%60v%60+to+prevent+the+last+item+from+being+dropped.+We+do+that+first,%0A++++++++//+to+prevent+issues+if+the+%60drop_in_place%60+below+panics.%0A++++++++v.set_len(1);%0A++++++++//+Without+a+call+%60drop_in_place%60,+the+last+item+would+never+be+dropped,%0A++++++++//+and+the+memory+it+manages+would+be+leaked.%0A++++++++ptr::drop_in_place(ptr);%0A++++%7D%0A++++%0A++++assert_eq!(v,+%26%5B0.into()%5D);%0A++++%0A++++//+Ensure+that+the+last+item+was+dropped.%0A++++assert!(weak.upgrade().is_none());%0A%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>

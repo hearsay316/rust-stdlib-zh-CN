@@ -1,0 +1,486 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="`Read` trait（规定类型需提供哪些能力的约定）让你能从某个数据源读取字节。"><title>Read in std::io - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc trait"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Read</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../std/index.html"><img class="rust-logo" src="../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Read</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#示例" title="示例">示例</a></li></ul><h3><a href="#required-methods">Required Methods</a></h3><h3><a href="#provided-methods">Provided Methods</a></h3><ul class="block"><li><a href="#method.by_ref" title="by_ref">by_ref</a></li><li><a href="#method.bytes" title="bytes">bytes</a></li><li><a href="#method.chain" title="chain">chain</a></li><li><a href="#method.is_read_vectored" title="is_read_vectored">is_read_vectored</a></li><li><a href="#method.read" title="read">read</a></li><li><a href="#method.read_array" title="read_array">read_array</a></li><li><a href="#method.read_be" title="read_be">read_be</a></li><li><a href="#method.read_buf" title="read_buf">read_buf</a></li><li><a href="#method.read_buf_exact" title="read_buf_exact">read_buf_exact</a></li><li><a href="#method.read_exact" title="read_exact">read_exact</a></li><li><a href="#method.read_le" title="read_le">read_le</a></li><li><a href="#method.read_to_end" title="read_to_end">read_to_end</a></li><li><a href="#method.read_to_string" title="read_to_string">read_to_string</a></li><li><a href="#method.read_vectored" title="read_vectored">read_vectored</a></li><li><a href="#method.take" title="take">take</a></li></ul><h3><a href="#dyn-compatibility">Dyn Compatibility</a></h3><h3><a href="#implementors">Implementors</a></h3></section><div id="rustdoc-modnav"><h2><a href="index.html">In std::io</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">std</a>::<wbr><a href="index.html">io</a></div><h1>Trait <span class="trait">Read</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../src/alloc/io/read.rs.html#87">Source</a> </span></div><pre class="rust item-decl"><code>pub trait Read {
+<details class="toggle type-contents-toggle"><summary class="hideme"><span>Show 15 methods</span></summary>    // Provided methods
+    fn <a href="#method.read" class="fn">read</a>(&amp;mut self, buf: &amp;mut [<a class="primitive" href="../primitive.u8.html">u8</a>]) -&gt; <a class="enum" href="../result/enum.Result.html" title="enum std::result::Result">Result</a>&lt;<a class="primitive" href="../primitive.usize.html">usize</a>, <a class="struct" href="struct.Error.html" title="struct std::io::Error">Error</a>&gt; { ... }
+<span class="item-spacer"></span>    fn <a href="#method.read_vectored" class="fn">read_vectored</a>(
+        &amp;mut self,
+        bufs: &amp;mut [<a class="struct" href="struct.IoSliceMut.html" title="struct std::io::IoSliceMut">IoSliceMut</a>&lt;'_&gt;],
+    ) -&gt; <a class="enum" href="../result/enum.Result.html" title="enum std::result::Result">Result</a>&lt;<a class="primitive" href="../primitive.usize.html">usize</a>, <a class="struct" href="struct.Error.html" title="struct std::io::Error">Error</a>&gt; { ... }
+<span class="item-spacer"></span>    fn <a href="#method.is_read_vectored" class="fn">is_read_vectored</a>(&amp;self) -&gt; <a class="primitive" href="../primitive.bool.html">bool</a> { ... }
+<span class="item-spacer"></span>    fn <a href="#method.read_to_end" class="fn">read_to_end</a>(&amp;mut self, buf: &amp;mut <a class="struct" href="../vec/struct.Vec.html" title="struct std::vec::Vec">Vec</a>&lt;<a class="primitive" href="../primitive.u8.html">u8</a>&gt;) -&gt; <a class="enum" href="../result/enum.Result.html" title="enum std::result::Result">Result</a>&lt;<a class="primitive" href="../primitive.usize.html">usize</a>, <a class="struct" href="struct.Error.html" title="struct std::io::Error">Error</a>&gt; { ... }
+<span class="item-spacer"></span>    fn <a href="#method.read_to_string" class="fn">read_to_string</a>(&amp;mut self, buf: &amp;mut <a class="struct" href="../string/struct.String.html" title="struct std::string::String">String</a>) -&gt; <a class="enum" href="../result/enum.Result.html" title="enum std::result::Result">Result</a>&lt;<a class="primitive" href="../primitive.usize.html">usize</a>, <a class="struct" href="struct.Error.html" title="struct std::io::Error">Error</a>&gt; { ... }
+<span class="item-spacer"></span>    fn <a href="#method.read_exact" class="fn">read_exact</a>(&amp;mut self, buf: &amp;mut [<a class="primitive" href="../primitive.u8.html">u8</a>]) -&gt; <a class="enum" href="../result/enum.Result.html" title="enum std::result::Result">Result</a>&lt;<a class="primitive" href="../primitive.unit.html">()</a>, <a class="struct" href="struct.Error.html" title="struct std::io::Error">Error</a>&gt; { ... }
+<span class="item-spacer"></span>    fn <a href="#method.read_buf" class="fn">read_buf</a>(&amp;mut self, buf: <a class="struct" href="struct.BorrowedCursor.html" title="struct std::io::BorrowedCursor">BorrowedCursor</a>&lt;'_, <a class="primitive" href="../primitive.u8.html">u8</a>&gt;) -&gt; <a class="enum" href="../result/enum.Result.html" title="enum std::result::Result">Result</a>&lt;<a class="primitive" href="../primitive.unit.html">()</a>, <a class="struct" href="struct.Error.html" title="struct std::io::Error">Error</a>&gt; { ... }
+<span class="item-spacer"></span>    fn <a href="#method.read_buf_exact" class="fn">read_buf_exact</a>(
+        &amp;mut self,
+        cursor: <a class="struct" href="struct.BorrowedCursor.html" title="struct std::io::BorrowedCursor">BorrowedCursor</a>&lt;'_, <a class="primitive" href="../primitive.u8.html">u8</a>&gt;,
+    ) -&gt; <a class="enum" href="../result/enum.Result.html" title="enum std::result::Result">Result</a>&lt;<a class="primitive" href="../primitive.unit.html">()</a>, <a class="struct" href="struct.Error.html" title="struct std::io::Error">Error</a>&gt; { ... }
+<span class="item-spacer"></span>    fn <a href="#method.by_ref" class="fn">by_ref</a>(&amp;mut self) -&gt; &amp;mut Self
+       <span class="where">where Self: <a class="trait" href="../marker/trait.Sized.html" title="trait std::marker::Sized">Sized</a></span> { ... }
+<span class="item-spacer"></span>    fn <a href="#method.bytes" class="fn">bytes</a>(self) -&gt; <a class="struct" href="struct.Bytes.html" title="struct std::io::Bytes">Bytes</a>&lt;Self&gt; <span tabindex=0 class="tooltip" data-notable-ty="Bytes&lt;Self&gt;">ⓘ</span>
+       <span class="where">where Self: <a class="trait" href="../marker/trait.Sized.html" title="trait std::marker::Sized">Sized</a></span> { ... }
+<span class="item-spacer"></span>    fn <a href="#method.chain" class="fn">chain</a>&lt;R&gt;(self, next: R) -&gt; <a class="struct" href="struct.Chain.html" title="struct std::io::Chain">Chain</a>&lt;Self, R&gt; <span tabindex=0 class="tooltip" data-notable-ty="Chain&lt;Self, R&gt;">ⓘ</span>
+       <span class="where">where R: <a class="trait" href="trait.Read.html" title="trait std::io::Read">Read</a>,
+             Self: <a class="trait" href="../marker/trait.Sized.html" title="trait std::marker::Sized">Sized</a></span> { ... }
+<span class="item-spacer"></span>    fn <a href="#method.take" class="fn">take</a>(self, limit: <a class="primitive" href="../primitive.u64.html">u64</a>) -&gt; <a class="struct" href="struct.Take.html" title="struct std::io::Take">Take</a>&lt;Self&gt; <span tabindex=0 class="tooltip" data-notable-ty="Take&lt;Self&gt;">ⓘ</span>
+       <span class="where">where Self: <a class="trait" href="../marker/trait.Sized.html" title="trait std::marker::Sized">Sized</a></span> { ... }
+<span class="item-spacer"></span>    fn <a href="#method.read_array" class="fn">read_array</a>&lt;const N: <a class="primitive" href="../primitive.usize.html">usize</a>&gt;(&amp;mut self) -&gt; <a class="enum" href="../result/enum.Result.html" title="enum std::result::Result">Result</a>&lt;[<a class="primitive" href="../primitive.u8.html">u8</a>; <a class="primitive" href="../primitive.array.html">N</a>], <a class="struct" href="struct.Error.html" title="struct std::io::Error">Error</a>&gt;
+       <span class="where">where Self: <a class="trait" href="../marker/trait.Sized.html" title="trait std::marker::Sized">Sized</a></span> { ... }
+<span class="item-spacer"></span>    fn <a href="#method.read_le" class="fn">read_le</a>&lt;T&gt;(&amp;mut self) -&gt; <a class="enum" href="../result/enum.Result.html" title="enum std::result::Result">Result</a>&lt;T, <a class="struct" href="struct.Error.html" title="struct std::io::Error">Error</a>&gt;
+       <span class="where">where T: FromEndianBytes,
+             Self: <a class="trait" href="../marker/trait.Sized.html" title="trait std::marker::Sized">Sized</a></span> { ... }
+<span class="item-spacer"></span>    fn <a href="#method.read_be" class="fn">read_be</a>&lt;T&gt;(&amp;mut self) -&gt; <a class="enum" href="../result/enum.Result.html" title="enum std::result::Result">Result</a>&lt;T, <a class="struct" href="struct.Error.html" title="struct std::io::Error">Error</a>&gt;
+       <span class="where">where T: FromEndianBytes,
+             Self: <a class="trait" href="../marker/trait.Sized.html" title="trait std::marker::Sized">Sized</a></span> { ... }
+</details>}</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p><code>Read</code> trait（规定类型需提供哪些能力的约定）让你能从某个数据源读取字节。</p>
+<p>实现了 <code>Read</code> trait 的类型被称为“读取器”（reader）。</p>
+<p>读取器由一个必须实现的方法 <a href="trait.Read.html#method.read" title="method std::io::Read::read"><code>read()</code></a> 定义。每次调用 <a href="trait.Read.html#method.read" title="method std::io::Read::read"><code>read()</code></a>
+都会尝试从这个数据源取一些字节，放进提供的缓冲区（临时存放数据的内存）。
+许多其他方法都是基于 <a href="trait.Read.html#method.read" title="method std::io::Read::read"><code>read()</code></a> 实现的，这让实现者
+拥有多种读取字节的方式，而他们只需要实现
+一个方法。</p>
+<p>读取器的设计初衷是彼此可以组合使用。许多实现者
+分布在 <a href="../../alloc/io/index.html" title="mod alloc::io"><code>std::io</code></a> 各处，它们接收和提供的都是实现了 <code>Read</code>
+trait 的类型。</p>
+<p>请注意，每次调用 <a href="trait.Read.html#method.read" title="method std::io::Read::read"><code>read()</code></a> 都可能涉及一次系统调用（请操作系统帮忙做事），
+所以，使用实现了 <a href="trait.BufRead.html" title="trait std::io::BufRead"><code>BufRead</code></a> 的类型（比如
+<code>BufReader</code>）效率会更高。</p>
+<p>对读取器的多次调用使用的是同一个游标（记录当前读到哪里的位置标记），所以举例来说，
+对一个 <code>File</code> 调用两次 <code>read_to_end</code>，文件内容只会
+被返回一次。这种情况下，建议先调用 <code>rewind()</code>。</p>
+<h2 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="examples"></a>示例</h2>
+<p><code>File</code> 实现了 <code>Read</code>：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::io;
+<span class="kw">use </span>std::io::prelude::<span class="kw-2">*</span>;
+<span class="kw">use </span>std::fs::File;
+
+<span class="kw">fn </span>main() -&gt; io::Result&lt;()&gt; {
+    <span class="kw">let </span><span class="kw-2">mut </span>f = File::open(<span class="string">"foo.txt"</span>)<span class="question-mark">?</span>;
+    <span class="kw">let </span><span class="kw-2">mut </span>buffer = [<span class="number">0</span>; <span class="number">10</span>];
+
+    <span class="comment">// read up to 10 bytes
+    </span>f.read(<span class="kw-2">&amp;mut </span>buffer)<span class="question-mark">?</span>;
+
+    <span class="kw">let </span><span class="kw-2">mut </span>buffer = Vec::new();
+    <span class="comment">// read the whole file
+    </span>f.read_to_end(<span class="kw-2">&amp;mut </span>buffer)<span class="question-mark">?</span>;
+
+    <span class="comment">// read into a String, so that you don't need to do the conversion.
+    </span><span class="kw">let </span><span class="kw-2">mut </span>buffer = String::new();
+    f.read_to_string(<span class="kw-2">&amp;mut </span>buffer)<span class="question-mark">?</span>;
+
+    <span class="comment">// and more! See the other methods for more details.
+    </span><span class="prelude-val">Ok</span>(())
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+std::io;%0Ause+std::io::prelude::*;%0Ause+std::fs::File;%0A%0Afn+main()+-%3E+io::Result%3C()%3E+%7B%0A++++let+mut+f+=+File::open(%22foo.txt%22)?;%0A++++let+mut+buffer+=+%5B0;+10%5D;%0A%0A++++//+read+up+to+10+bytes%0A++++f.read(%26mut+buffer)?;%0A%0A++++let+mut+buffer+=+Vec::new();%0A++++//+read+the+whole+file%0A++++f.read_to_end(%26mut+buffer)?;%0A%0A++++//+read+into+a+String,+so+that+you+don't+need+to+do+the+conversion.%0A++++let+mut+buffer+=+String::new();%0A++++f.read_to_string(%26mut+buffer)?;%0A%0A++++//+and+more!+See+the+other+methods+for+more+details.%0A++++Ok(())%0A%7D&amp;edition=2024"></a></div>
+<p>从 <a href="../primitive.str.html" title="primitive str"><code>&amp;str</code></a> 读取，因为 <a href="../primitive.slice.html" title="primitive slice"><code>&amp;[u8]</code></a> 实现了 <code>Read</code>：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::io::prelude::<span class="kw-2">*</span>;
+
+<span class="kw">fn </span>main() -&gt; io::Result&lt;()&gt; {
+    <span class="kw">let </span><span class="kw-2">mut </span>b = <span class="string">"This string will be read"</span>.as_bytes();
+    <span class="kw">let </span><span class="kw-2">mut </span>buffer = [<span class="number">0</span>; <span class="number">10</span>];
+
+    <span class="comment">// read up to 10 bytes
+    </span>b.read(<span class="kw-2">&amp;mut </span>buffer)<span class="question-mark">?</span>;
+
+    <span class="comment">// etc... it works exactly as a File does!
+    </span><span class="prelude-val">Ok</span>(())
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+std::io;%0Ause+std::io::prelude::*;%0A%0Afn+main()+-%3E+io::Result%3C()%3E+%7B%0A++++let+mut+b+=+%22This+string+will+be+read%22.as_bytes();%0A++++let+mut+buffer+=+%5B0;+10%5D;%0A%0A++++//+read+up+to+10+bytes%0A++++b.read(%26mut+buffer)?;%0A%0A++++//+etc...+it+works+exactly+as+a+File+does!%0A++++Ok(())%0A%7D&amp;edition=2024"></a></div></div></details><h2 id="required-methods" class="section-header">Required Methods<a href="#required-methods" class="anchor">§</a></h2><div class="methods"><span class="item-info"><div class="stab must_implement">At least one of the <a href="#method.read_buf"><code>read_buf</code></a>, <a href="#method.read"><code>read</code></a> methods is required.</div></span></div><h2 id="provided-methods" class="section-header">Provided Methods<a href="#provided-methods" class="anchor">§</a></h2><div class="methods"><details class="toggle method-toggle" open><summary><section id="method.read" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../src/alloc/io/read.rs.html#167">Source</a></span><h4 class="code-header">fn <a href="#method.read" class="fn">read</a>(&amp;mut self, buf: &amp;mut [<a class="primitive" href="../primitive.u8.html">u8</a>]) -&gt; <a class="enum" href="../result/enum.Result.html" title="enum std::result::Result">Result</a>&lt;<a class="primitive" href="../primitive.usize.html">usize</a>, <a class="struct" href="struct.Error.html" title="struct std::io::Error">Error</a>&gt;</h4></section></summary><div class="docblock"><p>从这个数据源取一些字节，放进指定的缓冲区（临时存放数据的内存），并返回
+读取了多少字节。</p>
+<p>这个函数并不保证它是否会阻塞（停下来一直等到有结果）来
+等待数据；但如果某个对象需要为了读取而阻塞却做不到，
+它通常会通过返回 <a href="../result/enum.Result.html#variant.Err" title="variant std::result::Result::Err"><code>Err</code></a> 来表明这一点。</p>
+<p>如果这个方法的返回值是 <a href="../result/enum.Result.html#variant.Ok" title="variant std::result::Result::Ok"><code>Ok(n)</code></a>，那么各实现必须
+保证 <code>0 &lt;= n &lt;= buf.len()</code>。<code>n</code> 不为零表示，
+缓冲区 <code>buf</code> 里已经填入了 <code>n</code> 个字节的数据，这些数据来自这个
+数据源。如果 <code>n</code> 是 <code>0</code>，那么它可能表示以下两种情况之一：</p>
+<ol>
+<li>这个读取器已经到了“文件末尾”，很可能无法再
+产生字节了。注意，这并不表示该
+读取器 <em>永远</em> 不能再产生字节。举个例子，
+在 Linux 上，对 <code>TcpStream</code> 来说，这个方法会调用 <code>recv</code> 系统调用，
+返回零表示连接已被正常关闭。然而，对
+<code>File</code> 来说，有可能已经到了文件末尾，于是得到的结果是零，
+但如果之后又往文件里追加了数据，之后再调用 <code>read</code> 仍会返回
+更多数据。</li>
+<li>指定的缓冲区长度是 0 个字节。</li>
+</ol>
+<p>如果返回值 <code>n</code> 小于缓冲区的大小，这并不算错误，
+即使读取器还没有到达流的末尾。
+出现这种情况，可能是因为此刻实际能读到的字节更少
+（比如已经快到文件末尾），也可能是因为 read() 被信号（操作系统发给程序的通知）打断了。</p>
+<p>由于实现这个 trait 是安全操作，不安全代码里的调用者不能为了
+保证安全而依赖 <code>n &lt;= buf.len()</code>。
+用 <code>unsafe</code> 函数访问读到的字节时，要格外小心。
+调用者必须确保：即便出现
+<code>n &gt; buf.len()</code> 的情况，也不可能发生未经检查的越界访问。</p>
+<p>这个方法的 <em>实现</em> 不能对 <code>buf</code> 里原有的内容做任何假设，即使是在
+调用这个函数时也是如此。建议各实现只往 <code>buf</code> 里写入数据，
+而不要读取它原有的内容。</p>
+<p>不过，反过来，不安全代码中这个方法的 <em>调用者</em> 不能以为
+实现会怎样使用 <code>buf</code> 这件事有任何保证。这个 trait 可以安全地实现，
+所以那段本应往缓冲区里写数据的代码，也有可能从缓冲区里读数据。
+你有责任确保 <code>buf</code> 在调用
+<code>read</code> 之前已经初始化。用未初始化（还不能当作有效值来读）的 <code>buf</code> 来调用 <code>read</code>（比如
+用的是通过 <a href="../mem/union.MaybeUninit.html" title="union std::mem::MaybeUninit"><code>MaybeUninit&lt;T&gt;</code></a> 得到的那种）并不安全，可能导致未定义行为（Rust 不规定会发生什么）。</p>
+<h5 id="错误"><a class="doc-anchor" href="#%E9%94%99%E8%AF%AF">§</a><a id="errors"></a>错误</h5>
+<p>如果这个函数遇到任何形式的 I/O 错误或其他错误，就会返回
+一个代表错误的值。如果返回了错误，则必须
+保证没有读取任何字节。</p>
+<p><a href="enum.ErrorKind.html#variant.Interrupted" title="variant std::io::ErrorKind::Interrupted"><code>ErrorKind::Interrupted</code></a>（操作被打断的错误）并不是致命错误；如果没有
+其他事可做，就应该重试这次读取操作。</p>
+<h5 id="示例-1"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-1">§</a><a id="examples"></a>示例</h5>
+<p><code>File</code> 实现了 <code>Read</code>：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::io;
+<span class="kw">use </span>std::io::prelude::<span class="kw-2">*</span>;
+<span class="kw">use </span>std::fs::File;
+
+<span class="kw">fn </span>main() -&gt; io::Result&lt;()&gt; {
+    <span class="kw">let </span><span class="kw-2">mut </span>f = File::open(<span class="string">"foo.txt"</span>)<span class="question-mark">?</span>;
+    <span class="kw">let </span><span class="kw-2">mut </span>buffer = [<span class="number">0</span>; <span class="number">10</span>];
+
+    <span class="comment">// read up to 10 bytes
+    </span><span class="kw">let </span>n = f.read(<span class="kw-2">&amp;mut </span>buffer[..])<span class="question-mark">?</span>;
+
+    <span class="macro">println!</span>(<span class="string">"The bytes: {:?}"</span>, <span class="kw-2">&amp;</span>buffer[..n]);
+    <span class="prelude-val">Ok</span>(())
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+std::io;%0Ause+std::io::prelude::*;%0Ause+std::fs::File;%0A%0Afn+main()+-%3E+io::Result%3C()%3E+%7B%0A++++let+mut+f+=+File::open(%22foo.txt%22)?;%0A++++let+mut+buffer+=+%5B0;+10%5D;%0A%0A++++//+read+up+to+10+bytes%0A++++let+n+=+f.read(%26mut+buffer%5B..%5D)?;%0A%0A++++println!(%22The+bytes:+%7B:?%7D%22,+%26buffer%5B..n%5D);%0A++++Ok(())%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.read_vectored" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.36.0">1.36.0</span> · <a class="src" href="../../src/alloc/io/read.rs.html#182">Source</a></span><h4 class="code-header">fn <a href="#method.read_vectored" class="fn">read_vectored</a>(&amp;mut self, bufs: &amp;mut [<a class="struct" href="struct.IoSliceMut.html" title="struct std::io::IoSliceMut">IoSliceMut</a>&lt;'_&gt;]) -&gt; <a class="enum" href="../result/enum.Result.html" title="enum std::result::Result">Result</a>&lt;<a class="primitive" href="../primitive.usize.html">usize</a>, <a class="struct" href="struct.Error.html" title="struct std::io::Error">Error</a>&gt;</h4></section></summary><div class="docblock"><p>和 <code>read</code> 类似，只不过它是把数据读进一个由多个缓冲区组成的切片里。</p>
+<p>数据会按顺序复制过去，依次填满每个缓冲区，最后写入的那个
+缓冲区可能只被填满一部分。这个方法必须
+表现得和调用一次 <code>read</code> 完全一样，只不过用的是拼接起来的
+一组缓冲区。</p>
+<p>默认实现调用 <code>read</code> 时，传入的是所提供的第一个
+非空缓冲区；如果不存在这样的缓冲区，就传入一个空的。</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="method.is_read_vectored" class="method"><a class="src rightside" href="../../src/alloc/io/read.rs.html#195">Source</a><h4 class="code-header">fn <a href="#method.is_read_vectored" class="fn">is_read_vectored</a>(&amp;self) -&gt; <a class="primitive" href="../primitive.bool.html">bool</a></h4></section><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>can_vector</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/69941">#69941</a>)</span></div></span></summary><div class="docblock"><p>判断这个 <code>Read</code>er（读取器）是否有高效的 <code>read_vectored</code>
+实现。</p>
+<p>如果某个 <code>Read</code>er（读取器）没有覆盖默认的 <code>read_vectored</code>
+实现，使用它的代码可能希望完全避开这个方法，
+而为了获得更高的性能，把写入合并到单个缓冲区里。</p>
+<p>默认实现返回 <code>false</code>。</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="method.read_to_end" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../src/alloc/io/read.rs.html#290">Source</a></span><h4 class="code-header">fn <a href="#method.read_to_end" class="fn">read_to_end</a>(&amp;mut self, buf: &amp;mut <a class="struct" href="../vec/struct.Vec.html" title="struct std::vec::Vec">Vec</a>&lt;<a class="primitive" href="../primitive.u8.html">u8</a>&gt;) -&gt; <a class="enum" href="../result/enum.Result.html" title="enum std::result::Result">Result</a>&lt;<a class="primitive" href="../primitive.usize.html">usize</a>, <a class="struct" href="struct.Error.html" title="struct std::io::Error">Error</a>&gt;</h4></section></summary><div class="docblock"><p>读取这个数据源中直到 EOF（数据末尾）为止的所有字节，把它们放进 <code>buf</code>。</p>
+<p>从这个数据源读到的所有字节都会追加到指定的缓冲区
+<code>buf</code> 里。这个函数会不断调用 <a href="trait.Read.html#method.read" title="method std::io::Read::read"><code>read()</code></a>，把更多数据追加到
+<code>buf</code>，直到 <a href="trait.Read.html#method.read" title="method std::io::Read::read"><code>read()</code></a> 返回 <a href="../result/enum.Result.html#variant.Ok" title="variant std::result::Result::Ok"><code>Ok(0)</code></a>，或者返回一个
+<a href="enum.ErrorKind.html#variant.Interrupted" title="variant std::io::ErrorKind::Interrupted"><code>ErrorKind::Interrupted</code></a> 以外类型的错误为止。</p>
+<p>如果成功，这个函数会返回读取的总字节数。</p>
+<h5 id="错误-1"><a class="doc-anchor" href="#%E9%94%99%E8%AF%AF-1">§</a><a id="errors"></a>错误</h5>
+<p>如果这个函数遇到属于
+<a href="enum.ErrorKind.html#variant.Interrupted" title="variant std::io::ErrorKind::Interrupted"><code>ErrorKind::Interrupted</code></a> 类型的错误，就会忽略这个错误，继续
+执行这次操作。</p>
+<p>如果遇到任何其他读取错误，这个函数会立即
+返回。已经读到的所有字节都会被追加到
+<code>buf</code>。</p>
+<h5 id="示例-2"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-2">§</a><a id="examples"></a>示例</h5>
+<p><code>File</code> 实现了 <code>Read</code>：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::io;
+<span class="kw">use </span>std::io::prelude::<span class="kw-2">*</span>;
+<span class="kw">use </span>std::fs::File;
+
+<span class="kw">fn </span>main() -&gt; io::Result&lt;()&gt; {
+    <span class="kw">let </span><span class="kw-2">mut </span>f = File::open(<span class="string">"foo.txt"</span>)<span class="question-mark">?</span>;
+    <span class="kw">let </span><span class="kw-2">mut </span>buffer = Vec::new();
+
+    <span class="comment">// read the whole file
+    </span>f.read_to_end(<span class="kw-2">&amp;mut </span>buffer)<span class="question-mark">?</span>;
+    <span class="prelude-val">Ok</span>(())
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+std::io;%0Ause+std::io::prelude::*;%0Ause+std::fs::File;%0A%0Afn+main()+-%3E+io::Result%3C()%3E+%7B%0A++++let+mut+f+=+File::open(%22foo.txt%22)?;%0A++++let+mut+buffer+=+Vec::new();%0A%0A++++//+read+the+whole+file%0A++++f.read_to_end(%26mut+buffer)?;%0A++++Ok(())%0A%7D&amp;edition=2024"></a></div>
+<p>（另见便捷函数 <code>std::fs::read</code>，它用来读取
+文件。）</p>
+<h6 id="实现-read_to_end"><a class="doc-anchor" href="#%E5%AE%9E%E7%8E%B0-read_to_end">§</a><a id="implementing-read_to_end"></a>实现 <code>read_to_end</code></h6>
+<p>实现 <code>io::Read</code> trait 时，建议
+用 <a href="../vec/struct.Vec.html#method.try_reserve" title="method std::vec::Vec::try_reserve"><code>Vec::try_reserve</code></a> 来分配内存。不过，并不保证
+所有实现都会这样做，而且 <code>read_to_end</code> 未必能妥善处理内存不足
+（out-of-memory）的情况。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">fn </span>read_to_end(<span class="kw-2">&amp;mut </span><span class="self">self</span>, dest_vec: <span class="kw-2">&amp;mut </span>Vec&lt;u8&gt;) -&gt; io::Result&lt;usize&gt; {
+    <span class="kw">let </span>initial_vec_len = dest_vec.len();
+    <span class="kw">loop </span>{
+        <span class="kw">let </span>src_buf = <span class="self">self</span>.example_datasource.fill_buf()<span class="question-mark">?</span>;
+        <span class="kw">if </span>src_buf.is_empty() {
+            <span class="kw">break</span>;
+        }
+        dest_vec.try_reserve(src_buf.len())<span class="question-mark">?</span>;
+        dest_vec.extend_from_slice(src_buf);
+
+        <span class="comment">// Any irreversible side effects should happen after `try_reserve` succeeds,
+        // to avoid losing data on allocation error.
+        </span><span class="kw">let </span>read = src_buf.len();
+        <span class="self">self</span>.example_datasource.consume(read);
+    }
+    <span class="prelude-val">Ok</span>(dest_vec.len() - initial_vec_len)
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bexpect(dead_code)%5D%0A%0Afn+main()+%7B%0A++++use+std::io::%7Bself,+BufRead%7D;%0A++++struct+Example+%7B+example_datasource:+io::Empty+%7D+impl+Example+%7B%0A++++fn+get_some_data_for_the_example(%26self)+-%3E+%26'static+%5Bu8%5D+%7B+%26%5B%5D+%7D%0A++++fn+read_to_end(%26mut+self,+dest_vec:+%26mut+Vec%3Cu8%3E)+-%3E+io::Result%3Cusize%3E+%7B%0A++++++++let+initial_vec_len+=+dest_vec.len();%0A++++++++loop+%7B%0A++++++++++++let+src_buf+=+self.example_datasource.fill_buf()?;%0A++++++++++++if+src_buf.is_empty()+%7B%0A++++++++++++++++break;%0A++++++++++++%7D%0A++++++++++++dest_vec.try_reserve(src_buf.len())?;%0A++++++++++++dest_vec.extend_from_slice(src_buf);%0A++++%0A++++++++++++//+Any+irreversible+side+effects+should+happen+after+%60try_reserve%60+succeeds,%0A++++++++++++//+to+avoid+losing+data+on+allocation+error.%0A++++++++++++let+read+=+src_buf.len();%0A++++++++++++self.example_datasource.consume(read);%0A++++++++%7D%0A++++++++Ok(dest_vec.len()+-+initial_vec_len)%0A++++%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div><h5 id="用法说明"><a class="doc-anchor" href="#%E7%94%A8%E6%B3%95%E8%AF%B4%E6%98%8E">§</a><a id="usage-notes"></a>用法说明</h5>
+<p><code>read_to_end</code> 会尝试一直读取数据源，直到 EOF（数据末尾），但许多数据源是连续的流，
+它们不会发出 EOF。在这些情况下，<code>read_to_end</code> 会无限期地阻塞（一直等下去）。标准输入
+就是这样一个流：如果通过管道接入，它可能是有限的，但通常是不间断的。例如，
+<code>cat file | my-rust-program</code> 会正确地结束，因为 cat 关闭时会送来 <code>EOF</code>。
+读取用户输入，或者运行一直不关闭的程序，则永远不会有
+<code>EOF</code> 来结束这个流（例如 <code>yes | my-rust-program</code>）。</p>
+<p>在 <code>BufReader</code> 上使用 <code>.lines()</code>，或者使用 <a href="trait.Read.html#method.read" title="method std::io::Read::read"><code>read</code></a>，都可以提供更好的解决方案</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="method.read_to_string" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../src/alloc/io/read.rs.html#342">Source</a></span><h4 class="code-header">fn <a href="#method.read_to_string" class="fn">read_to_string</a>(&amp;mut self, buf: &amp;mut <a class="struct" href="../string/struct.String.html" title="struct std::string::String">String</a>) -&gt; <a class="enum" href="../result/enum.Result.html" title="enum std::result::Result">Result</a>&lt;<a class="primitive" href="../primitive.usize.html">usize</a>, <a class="struct" href="struct.Error.html" title="struct std::io::Error">Error</a>&gt;</h4></section></summary><div class="docblock"><p>读取这个数据源中直到 EOF（数据末尾）为止的所有字节，并追加到 <code>buf</code>。</p>
+<p>如果成功，这个函数会返回读取的字节数，
+这些字节已被追加到 <code>buf</code>。</p>
+<h5 id="错误-2"><a class="doc-anchor" href="#%E9%94%99%E8%AF%AF-2">§</a><a id="errors"></a>错误</h5>
+<p>如果这个流里的数据 <em>不是</em> 有效的 UTF-8，就会返回
+一个错误，而 <code>buf</code> 保持不变。</p>
+<p>其他关于错误的规则，请看 <a href="trait.Read.html#method.read_to_end" title="method std::io::Read::read_to_end"><code>read_to_end</code></a>。</p>
+<h5 id="示例-3"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-3">§</a><a id="examples"></a>示例</h5>
+<p><code>File</code> 实现了 <code>Read</code>：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::io;
+<span class="kw">use </span>std::io::prelude::<span class="kw-2">*</span>;
+<span class="kw">use </span>std::fs::File;
+
+<span class="kw">fn </span>main() -&gt; io::Result&lt;()&gt; {
+    <span class="kw">let </span><span class="kw-2">mut </span>f = File::open(<span class="string">"foo.txt"</span>)<span class="question-mark">?</span>;
+    <span class="kw">let </span><span class="kw-2">mut </span>buffer = String::new();
+
+    f.read_to_string(<span class="kw-2">&amp;mut </span>buffer)<span class="question-mark">?</span>;
+    <span class="prelude-val">Ok</span>(())
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+std::io;%0Ause+std::io::prelude::*;%0Ause+std::fs::File;%0A%0Afn+main()+-%3E+io::Result%3C()%3E+%7B%0A++++let+mut+f+=+File::open(%22foo.txt%22)?;%0A++++let+mut+buffer+=+String::new();%0A%0A++++f.read_to_string(%26mut+buffer)?;%0A++++Ok(())%0A%7D&amp;edition=2024"></a></div>
+<p>（另见便捷函数 <code>std::fs::read_to_string</code>，它用来
+读取文件。）</p>
+<h5 id="用法说明-1"><a class="doc-anchor" href="#%E7%94%A8%E6%B3%95%E8%AF%B4%E6%98%8E-1">§</a><a id="usage-notes"></a>用法说明</h5>
+<p><code>read_to_string</code> 会尝试一直读取数据源，直到 EOF（数据末尾），但许多数据源是连续的流，
+它们不会发出 EOF。在这些情况下，<code>read_to_string</code> 会无限期地阻塞（一直等下去）。标准输入
+就是这样一个流：如果通过管道接入，它可能是有限的，但通常是不间断的。例如，
+<code>cat file | my-rust-program</code> 会正确地结束，因为 cat 关闭时会送来 <code>EOF</code>。
+读取用户输入，或者运行一直不关闭的程序，则永远不会有
+<code>EOF</code> 来结束这个流（例如 <code>yes | my-rust-program</code>）。</p>
+<p>在 <code>BufReader</code> 上使用 <code>.lines()</code>，或者使用 <a href="trait.Read.html#method.read" title="method std::io::Read::read"><code>read</code></a>，都可以提供更好的解决方案</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="method.read_exact" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.6.0">1.6.0</span> · <a class="src" href="../../src/alloc/io/read.rs.html#396">Source</a></span><h4 class="code-header">fn <a href="#method.read_exact" class="fn">read_exact</a>(&amp;mut self, buf: &amp;mut [<a class="primitive" href="../primitive.u8.html">u8</a>]) -&gt; <a class="enum" href="../result/enum.Result.html" title="enum std::result::Result">Result</a>&lt;<a class="primitive" href="../primitive.unit.html">()</a>, <a class="struct" href="struct.Error.html" title="struct std::io::Error">Error</a>&gt;</h4></section></summary><div class="docblock"><p>读取恰好能填满 <code>buf</code> 的字节数。</p>
+<p>这个函数会读取足够多的字节，把
+指定的缓冲区 <code>buf</code> 完全填满。</p>
+<p>这个方法的 <em>实现</em> 不能对 <code>buf</code> 里原有的内容做任何假设，即使是在
+调用这个函数时也是如此。建议各实现只往 <code>buf</code> 里写入数据，
+而不要读取它原有的内容。关于这个话题，<a href="trait.Read.html#method.read" title="method std::io::Read::read"><code>read</code></a> 的文档里有更
+详细的解释。</p>
+<h5 id="错误-3"><a class="doc-anchor" href="#%E9%94%99%E8%AF%AF-3">§</a><a id="errors"></a>错误</h5>
+<p>如果这个函数遇到属于
+<a href="enum.ErrorKind.html#variant.Interrupted" title="variant std::io::ErrorKind::Interrupted"><code>ErrorKind::Interrupted</code></a> 类型的错误，就会忽略这个错误，继续
+执行这次操作。</p>
+<p>如果这个函数在完全填满缓冲区之前就遇到了“文件末尾”，
+它就会返回一个 <a href="enum.ErrorKind.html#variant.UnexpectedEof" title="variant std::io::ErrorKind::UnexpectedEof"><code>ErrorKind::UnexpectedEof</code></a> 类型的错误。
+在这种情况下，<code>buf</code> 里会是什么内容是不确定的。</p>
+<p>如果遇到任何其他读取错误，这个函数会立即
+返回。在这种情况下，<code>buf</code> 里会是什么内容是不确定的。</p>
+<p>如果这个函数返回了错误，那么它已经读了多少字节是不确定的，
+但它读取的字节数绝不会超过
+完全填满缓冲区所需的数量。</p>
+<h5 id="示例-4"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-4">§</a><a id="examples"></a>示例</h5>
+<p><code>File</code> 实现了 <code>Read</code>：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::io;
+<span class="kw">use </span>std::io::prelude::<span class="kw-2">*</span>;
+<span class="kw">use </span>std::fs::File;
+
+<span class="kw">fn </span>main() -&gt; io::Result&lt;()&gt; {
+    <span class="kw">let </span><span class="kw-2">mut </span>f = File::open(<span class="string">"foo.txt"</span>)<span class="question-mark">?</span>;
+    <span class="kw">let </span><span class="kw-2">mut </span>buffer = [<span class="number">0</span>; <span class="number">10</span>];
+
+    <span class="comment">// read exactly 10 bytes
+    </span>f.read_exact(<span class="kw-2">&amp;mut </span>buffer)<span class="question-mark">?</span>;
+    <span class="prelude-val">Ok</span>(())
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+std::io;%0Ause+std::io::prelude::*;%0Ause+std::fs::File;%0A%0Afn+main()+-%3E+io::Result%3C()%3E+%7B%0A++++let+mut+f+=+File::open(%22foo.txt%22)?;%0A++++let+mut+buffer+=+%5B0;+10%5D;%0A%0A++++//+read+exactly+10+bytes%0A++++f.read_exact(%26mut+buffer)?;%0A++++Ok(())%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.read_buf" class="method"><a class="src rightside" href="../../src/alloc/io/read.rs.html#409">Source</a><h4 class="code-header">fn <a href="#method.read_buf" class="fn">read_buf</a>(&amp;mut self, buf: <a class="struct" href="struct.BorrowedCursor.html" title="struct std::io::BorrowedCursor">BorrowedCursor</a>&lt;'_, <a class="primitive" href="../primitive.u8.html">u8</a>&gt;) -&gt; <a class="enum" href="../result/enum.Result.html" title="enum std::result::Result">Result</a>&lt;<a class="primitive" href="../primitive.unit.html">()</a>, <a class="struct" href="struct.Error.html" title="struct std::io::Error">Error</a>&gt;</h4></section><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>read_buf</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/78485">#78485</a>)</span></div></span></summary><div class="docblock"><p>从这个数据源取一些字节，放进指定的缓冲区。</p>
+<p>这个方法等同于 <a href="trait.Read.html#method.read" title="method std::io::Read::read"><code>read</code></a>，区别在于它收到的是一个 <a href="struct.BorrowedCursor.html" title="struct std::io::BorrowedCursor"><code>BorrowedCursor</code></a> 而不是 <code>[u8]</code>，这样就能
+配合未初始化的缓冲区使用。新数据会被追加到 <code>buf</code> 原有内容的后面。</p>
+<p>默认实现会转交给 <code>read</code> 来做。</p>
+<p>这个方法可以同时返回数据和错误，但不建议这样做。</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="method.read_buf_exact" class="method"><a class="src rightside" href="../../src/alloc/io/read.rs.html#436">Source</a><h4 class="code-header">fn <a href="#method.read_buf_exact" class="fn">read_buf_exact</a>(
+    &amp;mut self,
+    cursor: <a class="struct" href="struct.BorrowedCursor.html" title="struct std::io::BorrowedCursor">BorrowedCursor</a>&lt;'_, <a class="primitive" href="../primitive.u8.html">u8</a>&gt;,
+) -&gt; <a class="enum" href="../result/enum.Result.html" title="enum std::result::Result">Result</a>&lt;<a class="primitive" href="../primitive.unit.html">()</a>, <a class="struct" href="struct.Error.html" title="struct std::io::Error">Error</a>&gt;</h4></section><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>read_buf</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/78485">#78485</a>)</span></div></span></summary><div class="docblock"><p>读取恰好能填满 <code>cursor</code> 的字节数。</p>
+<p>这个方法类似于 <a href="trait.Read.html#method.read_exact" title="method std::io::Read::read_exact"><code>read_exact</code></a>，区别
+在于它收到的是一个 <a href="struct.BorrowedCursor.html" title="struct std::io::BorrowedCursor"><code>BorrowedCursor</code></a> 而不是 <code>[u8]</code>，这样就能
+配合未初始化的缓冲区使用。</p>
+<h5 id="错误-4"><a class="doc-anchor" href="#%E9%94%99%E8%AF%AF-4">§</a><a id="errors"></a>错误</h5>
+<p>如果这个函数遇到 <a href="enum.ErrorKind.html#variant.Interrupted" title="variant std::io::ErrorKind::Interrupted"><code>ErrorKind::Interrupted</code></a> 类型的错误，
+就会忽略这个错误，并继续执行这次操作。</p>
+<p>如果这个函数在完全填满缓冲区之前就遇到了“文件末尾”，
+它就会返回一个 <a href="enum.ErrorKind.html#variant.UnexpectedEof" title="variant std::io::ErrorKind::UnexpectedEof"><code>ErrorKind::UnexpectedEof</code></a> 类型的错误。</p>
+<p>如果遇到任何其他读取错误，这个函数会立即
+返回。</p>
+<p>如果这个函数返回了错误，读到的所有字节都会被追加到 <code>cursor</code>。</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="method.by_ref" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../src/alloc/io/read.rs.html#473-475">Source</a></span><h4 class="code-header">fn <a href="#method.by_ref" class="fn">by_ref</a>(&amp;mut self) -&gt; &amp;mut Self<div class="where">where
+    Self: <a class="trait" href="../marker/trait.Sized.html" title="trait std::marker::Sized">Sized</a>,</div></h4></section></summary><div class="docblock"><p>为这个 <code>Read</code> 实例创建一个“按引用”（by reference）使用的适配器（adapter，套在别的类型外面、改变其行为的类型）。</p>
+<p>返回的适配器同样实现了 <code>Read</code>，它只是借用（暂时使用，不拿走所有权）当前的
+读取器（reader，提供数据的一方）。</p>
+<h5 id="示例-5"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-5">§</a><a id="examples"></a>示例</h5>
+<p><code>File</code> 实现了 <code>Read</code>：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::io;
+<span class="kw">use </span>std::io::Read;
+<span class="kw">use </span>std::fs::File;
+
+<span class="kw">fn </span>main() -&gt; io::Result&lt;()&gt; {
+    <span class="kw">let </span><span class="kw-2">mut </span>f = File::open(<span class="string">"foo.txt"</span>)<span class="question-mark">?</span>;
+    <span class="kw">let </span><span class="kw-2">mut </span>buffer = Vec::new();
+    <span class="kw">let </span><span class="kw-2">mut </span>other_buffer = Vec::new();
+
+    {
+        <span class="kw">let </span>reference = f.by_ref();
+
+        <span class="comment">// read at most 5 bytes
+        </span>reference.take(<span class="number">5</span>).read_to_end(<span class="kw-2">&amp;mut </span>buffer)<span class="question-mark">?</span>;
+
+    } <span class="comment">// drop our &amp;mut reference so we can use f again
+
+    // original file still usable, read the rest
+    </span>f.read_to_end(<span class="kw-2">&amp;mut </span>other_buffer)<span class="question-mark">?</span>;
+    <span class="prelude-val">Ok</span>(())
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+std::io;%0Ause+std::io::Read;%0Ause+std::fs::File;%0A%0Afn+main()+-%3E+io::Result%3C()%3E+%7B%0A++++let+mut+f+=+File::open(%22foo.txt%22)?;%0A++++let+mut+buffer+=+Vec::new();%0A++++let+mut+other_buffer+=+Vec::new();%0A%0A++++%7B%0A++++++++let+reference+=+f.by_ref();%0A%0A++++++++//+read+at+most+5+bytes%0A++++++++reference.take(5).read_to_end(%26mut+buffer)?;%0A%0A++++%7D+//+drop+our+%26mut+reference+so+we+can+use+f+again%0A%0A++++//+original+file+still+usable,+read+the+rest%0A++++f.read_to_end(%26mut+other_buffer)?;%0A++++Ok(())%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.bytes" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../src/alloc/io/read.rs.html#523-525">Source</a></span><h4 class="code-header">fn <a href="#method.bytes" class="fn">bytes</a>(self) -&gt; <a class="struct" href="struct.Bytes.html" title="struct std::io::Bytes">Bytes</a>&lt;Self&gt; <span tabindex=0 class="tooltip" data-notable-ty="Bytes&lt;Self&gt;">ⓘ</span><div class="where">where
+    Self: <a class="trait" href="../marker/trait.Sized.html" title="trait std::marker::Sized">Sized</a>,</div></h4></section></summary><div class="docblock"><p>把这个 <code>Read</code> 实例转换成一个 <a href="../iter/trait.Iterator.html" title="trait std::iter::Iterator"><code>Iterator</code></a>（迭代器，逐个提供元素的工具），用来逐个访问它里面的字节。</p>
+<p>返回的类型实现了 <a href="../iter/trait.Iterator.html" title="trait std::iter::Iterator"><code>Iterator</code></a>，它的 <a href="../iter/trait.Iterator.html#associatedtype.Item" title="associated type std::iter::Iterator::Item"><code>Item</code></a> 是
+<code><a href="../result/enum.Result.html" title="Result">Result</a>&lt;<a href="../primitive.u8.html" title="primitive u8">u8</a>, <a href="struct.Error.html" title="io::Error">io::Error</a>&gt;</code>。
+成功读到一个字节时，给出的项是 <a href="../result/enum.Result.html#variant.Ok" title="variant std::result::Result::Ok"><code>Ok</code></a>，否则是 <a href="../result/enum.Result.html#variant.Err" title="variant std::result::Result::Err"><code>Err</code></a>。
+遇到 EOF（数据末尾，表示没有更多数据了）时，这个迭代器会返回 <a href="../option/enum.Option.html#variant.None" title="variant std::option::Option::None"><code>None</code></a>。</p>
+<p>默认实现每读一个字节都要调用一次 <code>read</code>，
+对于不在内存里的数据来说，这可能非常低效，
+比如 <code>File</code>。这种情况下，可以考虑改用 <code>BufReader</code>（带缓冲的读取器）。</p>
+<h5 id="错误-5"><a class="doc-anchor" href="#%E9%94%99%E8%AF%AF-5">§</a><a id="errors"></a>错误</h5>
+<p>当调用返回的迭代器的 <a href="../iter/trait.Iterator.html#tymethod.next" title="method std::iter::Iterator::next"><code>Iterator::next</code></a> 时，
+如果遇到的错误属于 <a href="enum.ErrorKind.html#variant.Interrupted" title="variant std::io::ErrorKind::Interrupted"><code>ErrorKind::Interrupted</code></a> 这一类，
+那么这个错误会被忽略，它会再试着读一次这个字节。</p>
+<h5 id="示例-6"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-6">§</a><a id="examples"></a>示例</h5>
+<p><code>File</code> 实现了 <code>Read</code>：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::io;
+<span class="kw">use </span>std::io::prelude::<span class="kw-2">*</span>;
+<span class="kw">use </span>std::io::BufReader;
+<span class="kw">use </span>std::fs::File;
+
+<span class="kw">fn </span>main() -&gt; io::Result&lt;()&gt; {
+    <span class="kw">let </span>f = BufReader::new(File::open(<span class="string">"foo.txt"</span>)<span class="question-mark">?</span>);
+
+    <span class="kw">for </span>byte <span class="kw">in </span>f.bytes() {
+        <span class="macro">println!</span>(<span class="string">"{}"</span>, byte<span class="question-mark">?</span>);
+    }
+    <span class="prelude-val">Ok</span>(())
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+std::io;%0Ause+std::io::prelude::*;%0Ause+std::io::BufReader;%0Ause+std::fs::File;%0A%0Afn+main()+-%3E+io::Result%3C()%3E+%7B%0A++++let+f+=+BufReader::new(File::open(%22foo.txt%22)?);%0A%0A++++for+byte+in+f.bytes()+%7B%0A++++++++println!(%22%7B%7D%22,+byte?);%0A++++%7D%0A++++Ok(())%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.chain" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../src/alloc/io/read.rs.html#559-561">Source</a></span><h4 class="code-header">fn <a href="#method.chain" class="fn">chain</a>&lt;R&gt;(self, next: R) -&gt; <a class="struct" href="struct.Chain.html" title="struct std::io::Chain">Chain</a>&lt;Self, R&gt; <span tabindex=0 class="tooltip" data-notable-ty="Chain&lt;Self, R&gt;">ⓘ</span><div class="where">where
+    R: <a class="trait" href="trait.Read.html" title="trait std::io::Read">Read</a>,
+    Self: <a class="trait" href="../marker/trait.Sized.html" title="trait std::marker::Sized">Sized</a>,</div></h4></section></summary><div class="docblock"><p>创建一个适配器（adapter，套在别的类型外面、改变其行为的类型），把当前这个流和另一个流串接起来。</p>
+<p>返回的 <code>Read</code> 实例会先读出这个对象里的全部字节，
+直到遇到 EOF（数据末尾，表示没有更多数据了）。此后，它的输出就等同于
+<code>next</code> 的输出。</p>
+<h5 id="示例-7"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-7">§</a><a id="examples"></a>示例</h5>
+<p><code>File</code> 实现了 <code>Read</code>：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::io;
+<span class="kw">use </span>std::io::prelude::<span class="kw-2">*</span>;
+<span class="kw">use </span>std::fs::File;
+
+<span class="kw">fn </span>main() -&gt; io::Result&lt;()&gt; {
+    <span class="kw">let </span>f1 = File::open(<span class="string">"foo.txt"</span>)<span class="question-mark">?</span>;
+    <span class="kw">let </span>f2 = File::open(<span class="string">"bar.txt"</span>)<span class="question-mark">?</span>;
+
+    <span class="kw">let </span><span class="kw-2">mut </span>handle = f1.chain(f2);
+    <span class="kw">let </span><span class="kw-2">mut </span>buffer = String::new();
+
+    <span class="comment">// read the value into a String. We could use any Read method here,
+    // this is just one example.
+    </span>handle.read_to_string(<span class="kw-2">&amp;mut </span>buffer)<span class="question-mark">?</span>;
+    <span class="prelude-val">Ok</span>(())
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+std::io;%0Ause+std::io::prelude::*;%0Ause+std::fs::File;%0A%0Afn+main()+-%3E+io::Result%3C()%3E+%7B%0A++++let+f1+=+File::open(%22foo.txt%22)?;%0A++++let+f2+=+File::open(%22bar.txt%22)?;%0A%0A++++let+mut+handle+=+f1.chain(f2);%0A++++let+mut+buffer+=+String::new();%0A%0A++++//+read+the+value+into+a+String.+We+could+use+any+Read+method+here,%0A++++//+this+is+just+one+example.%0A++++handle.read_to_string(%26mut+buffer)?;%0A++++Ok(())%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.take" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../src/alloc/io/read.rs.html#597-599">Source</a></span><h4 class="code-header">fn <a href="#method.take" class="fn">take</a>(self, limit: <a class="primitive" href="../primitive.u64.html">u64</a>) -&gt; <a class="struct" href="struct.Take.html" title="struct std::io::Take">Take</a>&lt;Self&gt; <span tabindex=0 class="tooltip" data-notable-ty="Take&lt;Self&gt;">ⓘ</span><div class="where">where
+    Self: <a class="trait" href="../marker/trait.Sized.html" title="trait std::marker::Sized">Sized</a>,</div></h4></section></summary><div class="docblock"><p>创建一个适配器（adapter，套在别的类型外面、改变其行为的类型），它最多从中读取 <code>limit</code> 个字节。</p>
+<p>这个函数返回一个新的 <code>Read</code> 实例，它最多读取
+<code>limit</code> 个字节，读够之后，它就一直返回 EOF（数据末尾），也就是 <a href="../result/enum.Result.html#variant.Ok" title="variant std::result::Result::Ok"><code>Ok(0)</code></a>。任何
+读取错误都不会计入已读取的字节数，之后的
+再调用 <a href="trait.Read.html#method.read" title="method std::io::Read::read"><code>read()</code></a> 也可能成功。</p>
+<h5 id="示例-8"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-8">§</a><a id="examples"></a>示例</h5>
+<p><code>File</code> 实现了 <code>Read</code>：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::io;
+<span class="kw">use </span>std::io::prelude::<span class="kw-2">*</span>;
+<span class="kw">use </span>std::fs::File;
+
+<span class="kw">fn </span>main() -&gt; io::Result&lt;()&gt; {
+    <span class="kw">let </span>f = File::open(<span class="string">"foo.txt"</span>)<span class="question-mark">?</span>;
+    <span class="kw">let </span><span class="kw-2">mut </span>buffer = [<span class="number">0</span>; <span class="number">5</span>];
+
+    <span class="comment">// read at most five bytes
+    </span><span class="kw">let </span><span class="kw-2">mut </span>handle = f.take(<span class="number">5</span>);
+
+    handle.read(<span class="kw-2">&amp;mut </span>buffer)<span class="question-mark">?</span>;
+    <span class="prelude-val">Ok</span>(())
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+std::io;%0Ause+std::io::prelude::*;%0Ause+std::fs::File;%0A%0Afn+main()+-%3E+io::Result%3C()%3E+%7B%0A++++let+f+=+File::open(%22foo.txt%22)?;%0A++++let+mut+buffer+=+%5B0;+5%5D;%0A%0A++++//+read+at+most+five+bytes%0A++++let+mut+handle+=+f.take(5);%0A%0A++++handle.read(%26mut+buffer)?;%0A++++Ok(())%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.read_array" class="method"><a class="src rightside" href="../../src/alloc/io/read.rs.html#634-636">Source</a><h4 class="code-header">fn <a href="#method.read_array" class="fn">read_array</a>&lt;const N: <a class="primitive" href="../primitive.usize.html">usize</a>&gt;(&amp;mut self) -&gt; <a class="enum" href="../result/enum.Result.html" title="enum std::result::Result">Result</a>&lt;[<a class="primitive" href="../primitive.u8.html">u8</a>; <a class="primitive" href="../primitive.array.html">N</a>], <a class="struct" href="struct.Error.html" title="struct std::io::Error">Error</a>&gt;<div class="where">where
+    Self: <a class="trait" href="../marker/trait.Sized.html" title="trait std::marker::Sized">Sized</a>,</div></h4></section><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>read_array</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/148848">#148848</a>)</span></div></span></summary><div class="docblock"><p>从这个数据源读取数据，并返回一个固定长度的字节数组。</p>
+<p>这个函数用到的数组，大小由一个编译时就知道的常量泛型（const generic，把常量当作参数用）大小决定。你
+可以用 turbofish 写法（像 <code>reader.read_array::&lt;8&gt;()</code> 这样直接写出类型参数）来指定大小，也可以让类型推断
+（type inference，由编译器自动判断类型）根据返回值的用法来决定需要多少个字节。举个例子，
+这个函数配合 <a href="../primitive.u64.html#method.from_le_bytes" title="associated function u64::from_le_bytes"><code>u64::from_le_bytes</code></a> 这类函数很好用，可以把一个字节数组
+变成同样大小的整数。</p>
+<p>和 <code>read_exact</code> 一样，如果这个函数在读满想要的字节数之前就遇到了“文件末尾”（end of file），
+它就会返回一个 <a href="enum.ErrorKind.html#variant.UnexpectedEof" title="variant std::io::ErrorKind::UnexpectedEof"><code>ErrorKind::UnexpectedEof</code></a> 类型的错误。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#![feature(read_array)]
+</span><span class="kw">use </span>std::io::Cursor;
+<span class="kw">use </span>std::io::prelude::<span class="kw-2">*</span>;
+
+<span class="kw">fn </span>main() -&gt; std::io::Result&lt;()&gt; {
+    <span class="kw">let </span><span class="kw-2">mut </span>buf = Cursor::new([<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>, <span class="number">5</span>, <span class="number">6</span>, <span class="number">7</span>, <span class="number">8</span>, <span class="number">9</span>, <span class="number">8</span>, <span class="number">7</span>, <span class="number">6</span>, <span class="number">5</span>, <span class="number">4</span>, <span class="number">3</span>, <span class="number">2</span>]);
+    <span class="kw">let </span>x = u64::from_le_bytes(buf.read_array()<span class="question-mark">?</span>);
+    <span class="kw">let </span>y = u32::from_be_bytes(buf.read_array()<span class="question-mark">?</span>);
+    <span class="kw">let </span>z = u16::from_be_bytes(buf.read_array()<span class="question-mark">?</span>);
+    <span class="macro">assert_eq!</span>(x, <span class="number">0x807060504030201</span>);
+    <span class="macro">assert_eq!</span>(y, <span class="number">0x9080706</span>);
+    <span class="macro">assert_eq!</span>(z, <span class="number">0x504</span>);
+    <span class="prelude-val">Ok</span>(())
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(read_array)%5D%0A%0Ause+std::io::Cursor;%0Ause+std::io::prelude::*;%0A%0Afn+main()+-%3E+std::io::Result%3C()%3E+%7B%0A++++let+mut+buf+=+Cursor::new(%5B1,+2,+3,+4,+5,+6,+7,+8,+9,+8,+7,+6,+5,+4,+3,+2%5D);%0A++++let+x+=+u64::from_le_bytes(buf.read_array()?);%0A++++let+y+=+u32::from_be_bytes(buf.read_array()?);%0A++++let+z+=+u16::from_be_bytes(buf.read_array()?);%0A++++assert_eq!(x,+0x807060504030201);%0A++++assert_eq!(y,+0x9080706);%0A++++assert_eq!(z,+0x504);%0A++++Ok(())%0A%7D&amp;version=nightly&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.read_le" class="method"><a class="src rightside" href="../../src/alloc/io/read.rs.html#675-677">Source</a><h4 class="code-header">fn <a href="#method.read_le" class="fn">read_le</a>&lt;T&gt;(&amp;mut self) -&gt; <a class="enum" href="../result/enum.Result.html" title="enum std::result::Result">Result</a>&lt;T, <a class="struct" href="struct.Error.html" title="struct std::io::Error">Error</a>&gt;<div class="where">where
+    T: FromEndianBytes,
+    Self: <a class="trait" href="../marker/trait.Sized.html" title="trait std::marker::Sized">Sized</a>,</div></h4></section><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>read_le</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/156984">#156984</a>)</span></div></span></summary><div class="docblock"><p>按小端字节序（little-endian，低位字节在前）读取并返回一个类型（例如整数）。</p>
+<p>你可以用 turbofish 写法（像 <code>reader.read_le::&lt;u64&gt;()</code> 这样直接写出类型参数）来指定类型，也可以让类型推断
+（type inference，由编译器自动判断类型）根据返回值的用法来决定类型。</p>
+<p>和 <code>read_exact</code> 一样，如果这个函数在读满想要的字节数之前就遇到了“文件末尾”（end of file），
+它就会返回一个 <a href="enum.ErrorKind.html#variant.UnexpectedEof" title="variant std::io::ErrorKind::UnexpectedEof"><code>ErrorKind::UnexpectedEof</code></a> 类型的错误。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#![feature(read_le)]
+</span><span class="kw">use </span>std::io::Cursor;
+<span class="kw">use </span>std::io::prelude::<span class="kw-2">*</span>;
+
+<span class="kw">fn </span>main() -&gt; std::io::Result&lt;()&gt; {
+    <span class="kw">let </span><span class="kw-2">mut </span>buf = Cursor::new([<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>, <span class="number">5</span>, <span class="number">6</span>, <span class="number">7</span>, <span class="number">8</span>, <span class="number">9</span>, <span class="number">8</span>, <span class="number">7</span>, <span class="number">6</span>, <span class="number">5</span>, <span class="number">4</span>, <span class="number">3</span>, <span class="number">2</span>]);
+    <span class="kw">let </span>x: u64 = buf.read_le()<span class="question-mark">?</span>;
+    <span class="kw">let </span>y: u32 = buf.read_le()<span class="question-mark">?</span>;
+    <span class="kw">let </span>z = buf.read_le::&lt;u16&gt;()<span class="question-mark">?</span>;
+    <span class="macro">assert_eq!</span>(x, <span class="number">0x807060504030201</span>);
+    <span class="macro">assert_eq!</span>(y, <span class="number">0x6070809</span>);
+    <span class="macro">assert_eq!</span>(z, <span class="number">0x405</span>);
+    <span class="prelude-val">Ok</span>(())
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(read_le)%5D%0A%0Ause+std::io::Cursor;%0Ause+std::io::prelude::*;%0A%0Afn+main()+-%3E+std::io::Result%3C()%3E+%7B%0A++++let+mut+buf+=+Cursor::new(%5B1,+2,+3,+4,+5,+6,+7,+8,+9,+8,+7,+6,+5,+4,+3,+2%5D);%0A++++let+x:+u64+=+buf.read_le()?;%0A++++let+y:+u32+=+buf.read_le()?;%0A++++let+z+=+buf.read_le::%3Cu16%3E()?;%0A++++assert_eq!(x,+0x807060504030201);%0A++++assert_eq!(y,+0x6070809);%0A++++assert_eq!(z,+0x405);%0A++++Ok(())%0A%7D&amp;version=nightly&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.read_be" class="method"><a class="src rightside" href="../../src/alloc/io/read.rs.html#710-712">Source</a><h4 class="code-header">fn <a href="#method.read_be" class="fn">read_be</a>&lt;T&gt;(&amp;mut self) -&gt; <a class="enum" href="../result/enum.Result.html" title="enum std::result::Result">Result</a>&lt;T, <a class="struct" href="struct.Error.html" title="struct std::io::Error">Error</a>&gt;<div class="where">where
+    T: FromEndianBytes,
+    Self: <a class="trait" href="../marker/trait.Sized.html" title="trait std::marker::Sized">Sized</a>,</div></h4></section><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>read_le</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/156984">#156984</a>)</span></div></span></summary><div class="docblock"><p>按大端字节序（big-endian，高位字节在前）读取并返回一个类型（例如整数）。</p>
+<p>你可以用 turbofish 写法（像 <code>reader.read_be::&lt;u64&gt;()</code> 这样直接写出类型参数）来指定类型，也可以让类型推断
+（type inference，由编译器自动判断类型）根据返回值的用法来决定类型。</p>
+<p>和 <code>read_exact</code> 一样，如果这个函数在读满想要的字节数之前就遇到了“文件末尾”（end of file），
+它就会返回一个 <a href="enum.ErrorKind.html#variant.UnexpectedEof" title="variant std::io::ErrorKind::UnexpectedEof"><code>ErrorKind::UnexpectedEof</code></a> 类型的错误。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#![feature(read_le)]
+</span><span class="kw">use </span>std::io::Cursor;
+<span class="kw">use </span>std::io::prelude::<span class="kw-2">*</span>;
+
+<span class="kw">fn </span>main() -&gt; std::io::Result&lt;()&gt; {
+    <span class="kw">let </span><span class="kw-2">mut </span>buf = Cursor::new([<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>, <span class="number">5</span>, <span class="number">6</span>, <span class="number">7</span>, <span class="number">8</span>, <span class="number">9</span>, <span class="number">8</span>, <span class="number">7</span>, <span class="number">6</span>, <span class="number">5</span>, <span class="number">4</span>, <span class="number">3</span>, <span class="number">2</span>]);
+    <span class="kw">let </span>x: u64 = buf.read_be()<span class="question-mark">?</span>;
+    <span class="kw">let </span>y: u32 = buf.read_be()<span class="question-mark">?</span>;
+    <span class="kw">let </span>z = buf.read_be::&lt;u16&gt;()<span class="question-mark">?</span>;
+    <span class="macro">assert_eq!</span>(x, <span class="number">0x102030405060708</span>);
+    <span class="macro">assert_eq!</span>(y, <span class="number">0x9080706</span>);
+    <span class="macro">assert_eq!</span>(z, <span class="number">0x504</span>);
+    <span class="prelude-val">Ok</span>(())
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(read_le)%5D%0A%0Ause+std::io::Cursor;%0Ause+std::io::prelude::*;%0A%0Afn+main()+-%3E+std::io::Result%3C()%3E+%7B%0A++++let+mut+buf+=+Cursor::new(%5B1,+2,+3,+4,+5,+6,+7,+8,+9,+8,+7,+6,+5,+4,+3,+2%5D);%0A++++let+x:+u64+=+buf.read_be()?;%0A++++let+y:+u32+=+buf.read_be()?;%0A++++let+z+=+buf.read_be::%3Cu16%3E()?;%0A++++assert_eq!(x,+0x102030405060708);%0A++++assert_eq!(y,+0x9080706);%0A++++assert_eq!(z,+0x504);%0A++++Ok(())%0A%7D&amp;version=nightly&amp;edition=2024"></a></div></div></details></div><h2 id="dyn-compatibility" class="section-header">Dyn Compatibility<a href="#dyn-compatibility" class="anchor">§</a></h2><div class="dyn-compatibility-info"><p>This trait <b>is</b> <a href="https://doc.rust-lang.org/nightly/reference/items/traits.html#dyn-compatibility">dyn compatible</a>.</p><p><i>In older versions of Rust, dyn compatibility was called "object safety".</i></p></div><h2 id="implementors" class="section-header">Implementors<a href="#implementors" class="anchor">§</a></h2><div id="implementors-list"><div class="negative-marker"></div><section id="impl-Read-for-%26File" class="impl"><span class="rightside"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../src/std/fs.rs.html#1332-1398">Source</a></span><a href="#impl-Read-for-%26File" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.Read.html" title="trait std::io::Read">Read</a> for &amp;<a class="struct" href="../fs/struct.File.html" title="struct std::fs::File">File</a></h3></section><section id="impl-Read-for-%26PipeReader" class="impl"><span class="rightside"><span class="since" title="Stable since Rust version 1.87.0">1.87.0</span> · <a class="src" href="../../src/std/io/pipe.rs.html#216-233">Source</a></span><a href="#impl-Read-for-%26PipeReader" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.Read.html" title="trait std::io::Read">Read</a> for &amp;<a class="struct" href="struct.PipeReader.html" title="struct std::io::PipeReader">PipeReader</a></h3></section><section id="impl-Read-for-%26Stdin" class="impl"><span class="rightside"><span class="since" title="Stable since Rust version 1.78.0">1.78.0</span> · <a class="src" href="../../src/std/io/stdio.rs.html#466-492">Source</a></span><a href="#impl-Read-for-%26Stdin" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.Read.html" title="trait std::io::Read">Read</a> for &amp;<a class="struct" href="struct.Stdin.html" title="struct std::io::Stdin">Stdin</a></h3></section><section id="impl-Read-for-%26TcpStream" class="impl"><span class="rightside"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../src/std/net/tcp.rs.html#859-876">Source</a></span><a href="#impl-Read-for-%26TcpStream" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.Read.html" title="trait std::io::Read">Read</a> for &amp;<a class="struct" href="../net/struct.TcpStream.html" title="struct std::net::TcpStream">TcpStream</a></h3></section><details class="toggle implementors-toggle"><summary><section id="impl-Read-for-%26%5Bu8%5D" class="impl"><span class="rightside"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../src/alloc/io/impls.rs.html#255">Source</a></span><a href="#impl-Read-for-%26%5Bu8%5D" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.Read.html" title="trait std::io::Read">Read</a> for &amp;[<a class="primitive" href="../primitive.u8.html">u8</a>]</h3><div class="docblock"><p>通过从切片（连续的一段数据）里复制数据，为 <code>&amp;[u8]</code> 实现了 Read。</p>
+</div></section></summary><div class="docblock"><p>注意，读取操作会让切片改为指向还没读到的部分。
+读到 EOF（数据末尾）时，切片就变空了。</p>
+</div></details><section id="impl-Read-for-ChildStderr" class="impl"><span class="rightside"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../src/std/process.rs.html#495-516">Source</a></span><a href="#impl-Read-for-ChildStderr" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.Read.html" title="trait std::io::Read">Read</a> for <a class="struct" href="../process/struct.ChildStderr.html" title="struct std::process::ChildStderr">ChildStderr</a></h3></section><section id="impl-Read-for-ChildStdout" class="impl"><span class="rightside"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../src/std/process.rs.html#425-446">Source</a></span><a href="#impl-Read-for-ChildStdout" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.Read.html" title="trait std::io::Read">Read</a> for <a class="struct" href="../process/struct.ChildStdout.html" title="struct std::process::ChildStdout">ChildStdout</a></h3></section><section id="impl-Read-for-Empty" class="impl"><span class="rightside"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../src/alloc/io/util.rs.html#12">Source</a></span><a href="#impl-Read-for-Empty" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.Read.html" title="trait std::io::Read">Read</a> for <a class="struct" href="struct.Empty.html" title="struct std::io::Empty">Empty</a></h3></section><section id="impl-Read-for-File" class="impl"><span class="rightside"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../src/std/fs.rs.html#1504-1524">Source</a></span><a href="#impl-Read-for-File" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.Read.html" title="trait std::io::Read">Read</a> for <a class="struct" href="../fs/struct.File.html" title="struct std::fs::File">File</a></h3></section><section id="impl-Read-for-PipeReader" class="impl"><span class="rightside"><span class="since" title="Stable since Rust version 1.87.0">1.87.0</span> · <a class="src" href="../../src/std/io/pipe.rs.html#236-253">Source</a></span><a href="#impl-Read-for-PipeReader" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.Read.html" title="trait std::io::Read">Read</a> for <a class="struct" href="struct.PipeReader.html" title="struct std::io::PipeReader">PipeReader</a></h3></section><section id="impl-Read-for-Repeat" class="impl"><span class="rightside"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../src/alloc/io/util.rs.html#88">Source</a></span><a href="#impl-Read-for-Repeat" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.Read.html" title="trait std::io::Read">Read</a> for <a class="struct" href="struct.Repeat.html" title="struct std::io::Repeat">Repeat</a></h3></section><section id="impl-Read-for-Stdin" class="impl"><span class="rightside"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../src/std/io/stdio.rs.html#437-463">Source</a></span><a href="#impl-Read-for-Stdin" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.Read.html" title="trait std::io::Read">Read</a> for <a class="struct" href="struct.Stdin.html" title="struct std::io::Stdin">Stdin</a></h3></section><section id="impl-Read-for-StdinLock%3C'_%3E" class="impl"><span class="rightside"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../src/std/io/stdio.rs.html#503-536">Source</a></span><a href="#impl-Read-for-StdinLock%3C'_%3E" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.Read.html" title="trait std::io::Read">Read</a> for <a class="struct" href="struct.StdinLock.html" title="struct std::io::StdinLock">StdinLock</a>&lt;'_&gt;</h3></section><section id="impl-Read-for-TcpStream" class="impl"><span class="rightside"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../src/std/net/tcp.rs.html#820-837">Source</a></span><a href="#impl-Read-for-TcpStream" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.Read.html" title="trait std::io::Read">Read</a> for <a class="struct" href="../net/struct.TcpStream.html" title="struct std::net::TcpStream">TcpStream</a></h3></section><section id="impl-Read-for-UnixStream" class="impl"><span class="rightside"><span class="since" title="Stable since Rust version 1.10.0">1.10.0</span> · <a class="src" href="../../src/std/os/unix/net/stream.rs.html#646-663">Source</a></span><a href="#impl-Read-for-UnixStream" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.Read.html" title="trait std::io::Read">Read</a> for std::os::unix::net::<a class="struct" href="../os/unix/net/struct.UnixStream.html" title="struct std::os::unix::net::UnixStream">UnixStream</a></h3><span class="item-info"><div class="stab portability">Available on <strong>Unix</strong> only.</div></span></section><section id="impl-Read-for-UnixStream-1" class="impl"><span class="rightside"><span class="since" title="Stable since Rust version 1.102.0">1.102.0</span> · <a class="src" href="../../src/std/os/windows/net/stream.rs.html#383-387">Source</a></span><a href="#impl-Read-for-UnixStream-1" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.Read.html" title="trait std::io::Read">Read</a> for std::os::windows::net::<a class="struct" href="../os/windows/net/struct.UnixStream.html" title="struct std::os::windows::net::UnixStream">UnixStream</a></h3><span class="item-info"><div class="stab portability">Available on <strong>Windows</strong> only.</div></span></section><section id="impl-Read-for-%26UnixStream" class="impl"><span class="rightside"><span class="since" title="Stable since Rust version 1.10.0">1.10.0</span> · <a class="src" href="../../src/std/os/unix/net/stream.rs.html#666-683">Source</a></span><a href="#impl-Read-for-%26UnixStream" class="anchor">§</a><h3 class="code-header">impl&lt;'a&gt; <a class="trait" href="trait.Read.html" title="trait std::io::Read">Read</a> for &amp;'a std::os::unix::net::<a class="struct" href="../os/unix/net/struct.UnixStream.html" title="struct std::os::unix::net::UnixStream">UnixStream</a></h3><span class="item-info"><div class="stab portability">Available on <strong>Unix</strong> only.</div></span></section><section id="impl-Read-for-%26UnixStream-1" class="impl"><span class="rightside"><span class="since" title="Stable since Rust version 1.102.0">1.102.0</span> · <a class="src" href="../../src/std/os/windows/net/stream.rs.html#390-394">Source</a></span><a href="#impl-Read-for-%26UnixStream-1" class="anchor">§</a><h3 class="code-header">impl&lt;'a&gt; <a class="trait" href="trait.Read.html" title="trait std::io::Read">Read</a> for &amp;'a std::os::windows::net::<a class="struct" href="../os/windows/net/struct.UnixStream.html" title="struct std::os::windows::net::UnixStream">UnixStream</a></h3><span class="item-info"><div class="stab portability">Available on <strong>Windows</strong> only.</div></span></section><section id="impl-Read-for-VecDeque%3Cu8,+A%3E" class="impl"><span class="rightside"><span class="since" title="Stable since Rust version 1.63.0">1.63.0</span> · <a class="src" href="../../src/alloc/io/impls.rs.html#453">Source</a></span><a href="#impl-Read-for-VecDeque%3Cu8,+A%3E" class="anchor">§</a><h3 class="code-header">impl&lt;A&gt; <a class="trait" href="trait.Read.html" title="trait std::io::Read">Read</a> for <a class="struct" href="../collections/struct.VecDeque.html" title="struct std::collections::VecDeque">VecDeque</a>&lt;<a class="primitive" href="../primitive.u8.html">u8</a>, A&gt;<div class="where">where
+    A: <a class="trait" href="../alloc/trait.Allocator.html" title="trait std::alloc::Allocator">Allocator</a>,</div></h3><div class="docblock"><p>通过从 <code>VecDeque</code>（双端队列，两头都能进出数据的队列）的前端取走字节，为 <code>VecDeque&lt;u8&gt;</code> 实现了 Read。</p>
+</div></section><section id="impl-Read-for-Box%3CR,+A%3E" class="impl"><span class="rightside"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../src/alloc/io/impls.rs.html#95">Source</a></span><a href="#impl-Read-for-Box%3CR,+A%3E" class="anchor">§</a><h3 class="code-header">impl&lt;R, A&gt; <a class="trait" href="trait.Read.html" title="trait std::io::Read">Read</a> for <a class="struct" href="../boxed/struct.Box.html" title="struct std::boxed::Box">Box</a>&lt;R, A&gt;<div class="where">where
+    R: <a class="trait" href="trait.Read.html" title="trait std::io::Read">Read</a> + ?<a class="trait" href="../marker/trait.Sized.html" title="trait std::marker::Sized">Sized</a>,
+    A: <a class="trait" href="../alloc/trait.Allocator.html" title="trait std::alloc::Allocator">Allocator</a>,</div></h3></section><section id="impl-Read-for-%26mut+R" class="impl"><span class="rightside"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../src/alloc/io/impls.rs.html#20">Source</a></span><a href="#impl-Read-for-%26mut+R" class="anchor">§</a><h3 class="code-header">impl&lt;R&gt; <a class="trait" href="trait.Read.html" title="trait std::io::Read">Read</a> for <a class="primitive" href="../primitive.reference.html">&amp;mut R</a><div class="where">where
+    R: <a class="trait" href="trait.Read.html" title="trait std::io::Read">Read</a> + ?<a class="trait" href="../marker/trait.Sized.html" title="trait std::marker::Sized">Sized</a>,</div></h3></section><section id="impl-Read-for-Arc%3CR%3E" class="impl"><span class="rightside"><span class="since" title="Stable since Rust version 1.73.0">1.73.0</span> · <a class="src" href="../../src/alloc/io/impls.rs.html#606-609">Source</a></span><a href="#impl-Read-for-Arc%3CR%3E" class="anchor">§</a><h3 class="code-header">impl&lt;R&gt; <a class="trait" href="trait.Read.html" title="trait std::io::Read">Read</a> for <a class="struct" href="../sync/struct.Arc.html" title="struct std::sync::Arc">Arc</a>&lt;R&gt;<div class="where">where
+    R: <a class="trait" href="trait.Read.html" title="trait std::io::Read">Read</a> + IoHandle + ?<a class="trait" href="../marker/trait.Sized.html" title="trait std::marker::Sized">Sized</a>,
+    <a class="primitive" href="../primitive.reference.html">&amp;'a R</a>: for&lt;'a&gt; <a class="trait" href="trait.Read.html" title="trait std::io::Read">Read</a>,</div></h3><span class="item-info"><div class="stab portability">Available on <strong><code>target_has_atomic=ptr</code> and non-<code>no_rc</code> and non-<code>no_sync</code></strong> only.</div></span></section><section id="impl-Read-for-BufReader%3CR%3E" class="impl"><span class="rightside"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../src/alloc/io/buffered/bufreader.rs.html#350">Source</a></span><a href="#impl-Read-for-BufReader%3CR%3E" class="anchor">§</a><h3 class="code-header">impl&lt;R&gt; <a class="trait" href="trait.Read.html" title="trait std::io::Read">Read</a> for <a class="struct" href="struct.BufReader.html" title="struct std::io::BufReader">BufReader</a>&lt;R&gt;<div class="where">where
+    R: <a class="trait" href="trait.Read.html" title="trait std::io::Read">Read</a> + ?<a class="trait" href="../marker/trait.Sized.html" title="trait std::marker::Sized">Sized</a>,</div></h3></section><section id="impl-Read-for-Chain%3CT,+U%3E" class="impl"><span class="rightside"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../src/alloc/io/util.rs.html#141">Source</a></span><a href="#impl-Read-for-Chain%3CT,+U%3E" class="anchor">§</a><h3 class="code-header">impl&lt;T, U&gt; <a class="trait" href="trait.Read.html" title="trait std::io::Read">Read</a> for <a class="struct" href="struct.Chain.html" title="struct std::io::Chain">Chain</a>&lt;T, U&gt;<div class="where">where
+    T: <a class="trait" href="trait.Read.html" title="trait std::io::Read">Read</a>,
+    U: <a class="trait" href="trait.Read.html" title="trait std::io::Read">Read</a>,</div></h3></section><section id="impl-Read-for-Cursor%3CT%3E" class="impl"><span class="rightside"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../src/alloc/io/cursor.rs.html#12-14">Source</a></span><a href="#impl-Read-for-Cursor%3CT%3E" class="anchor">§</a><h3 class="code-header">impl&lt;T&gt; <a class="trait" href="trait.Read.html" title="trait std::io::Read">Read</a> for <a class="struct" href="struct.Cursor.html" title="struct std::io::Cursor">Cursor</a>&lt;T&gt;<div class="where">where
+    T: <a class="trait" href="../convert/trait.AsRef.html" title="trait std::convert::AsRef">AsRef</a>&lt;[<a class="primitive" href="../primitive.u8.html">u8</a>]&gt;,</div></h3></section><section id="impl-Read-for-Take%3CT%3E" class="impl"><span class="rightside"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../src/alloc/io/util.rs.html#235">Source</a></span><a href="#impl-Read-for-Take%3CT%3E" class="anchor">§</a><h3 class="code-header">impl&lt;T&gt; <a class="trait" href="trait.Read.html" title="trait std::io::Read">Read</a> for <a class="struct" href="struct.Take.html" title="struct std::io::Take">Take</a>&lt;T&gt;<div class="where">where
+    T: <a class="trait" href="trait.Read.html" title="trait std::io::Read">Read</a>,</div></h3></section></div><script src="../../trait.impl/alloc/io/read/trait.Read.js" data-ignore-extern-crates="alloc,core" async></script><script type="text/json" id="notable-traits-data">{"Bytes<Self>":"<h3>Notable traits for <code><a class=\"struct\" href=\"struct.Bytes.html\" title=\"struct std::io::Bytes\">Bytes</a>&lt;R&gt;</code></h3><pre><code><div class=\"where\">impl&lt;R&gt; <a class=\"trait\" href=\"../iter/trait.Iterator.html\" title=\"trait std::iter::Iterator\">Iterator</a> for <a class=\"struct\" href=\"struct.Bytes.html\" title=\"struct std::io::Bytes\">Bytes</a>&lt;R&gt;<div class=\"where\">where\n    R: <a class=\"trait\" href=\"trait.Read.html\" title=\"trait std::io::Read\">Read</a>,</div></div><div class=\"where\">    type <a href=\"../iter/trait.Iterator.html#associatedtype.Item\" class=\"associatedtype\">Item</a> = <a class=\"enum\" href=\"../result/enum.Result.html\" title=\"enum std::result::Result\">Result</a>&lt;<a class=\"primitive\" href=\"../primitive.u8.html\">u8</a>, <a class=\"struct\" href=\"struct.Error.html\" title=\"struct std::io::Error\">Error</a>&gt;;</div></code></pre>","Chain<Self, R>":"<h3>Notable traits for <code><a class=\"struct\" href=\"struct.Chain.html\" title=\"struct std::io::Chain\">Chain</a>&lt;T, U&gt;</code></h3><pre><code><div class=\"where\">impl&lt;T, U&gt; <a class=\"trait\" href=\"trait.Read.html\" title=\"trait std::io::Read\">Read</a> for <a class=\"struct\" href=\"struct.Chain.html\" title=\"struct std::io::Chain\">Chain</a>&lt;T, U&gt;<div class=\"where\">where\n    T: <a class=\"trait\" href=\"trait.Read.html\" title=\"trait std::io::Read\">Read</a>,\n    U: <a class=\"trait\" href=\"trait.Read.html\" title=\"trait std::io::Read\">Read</a>,</div></div><div class=\"where\">impl&lt;T, U&gt; <a class=\"trait\" href=\"trait.BufRead.html\" title=\"trait std::io::BufRead\">BufRead</a> for <a class=\"struct\" href=\"struct.Chain.html\" title=\"struct std::io::Chain\">Chain</a>&lt;T, U&gt;<div class=\"where\">where\n    T: <a class=\"trait\" href=\"trait.BufRead.html\" title=\"trait std::io::BufRead\">BufRead</a>,\n    U: <a class=\"trait\" href=\"trait.BufRead.html\" title=\"trait std::io::BufRead\">BufRead</a>,</div></div></code></pre>","Take<Self>":"<h3>Notable traits for <code><a class=\"struct\" href=\"struct.Take.html\" title=\"struct std::io::Take\">Take</a>&lt;T&gt;</code></h3><pre><code><div class=\"where\">impl&lt;T&gt; <a class=\"trait\" href=\"trait.Read.html\" title=\"trait std::io::Read\">Read</a> for <a class=\"struct\" href=\"struct.Take.html\" title=\"struct std::io::Take\">Take</a>&lt;T&gt;<div class=\"where\">where\n    T: <a class=\"trait\" href=\"trait.Read.html\" title=\"trait std::io::Read\">Read</a>,</div></div><div class=\"where\">impl&lt;T&gt; <a class=\"trait\" href=\"trait.BufRead.html\" title=\"trait std::io::BufRead\">BufRead</a> for <a class=\"struct\" href=\"struct.Take.html\" title=\"struct std::io::Take\">Take</a>&lt;T&gt;<div class=\"where\">where\n    T: <a class=\"trait\" href=\"trait.BufRead.html\" title=\"trait std::io::BufRead\">BufRead</a>,</div></div></code></pre>"}</script></section></div></main></body></html>

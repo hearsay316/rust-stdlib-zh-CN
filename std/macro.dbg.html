@@ -1,0 +1,88 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="打印并返回给定表达式的值，用于快速而粗糙的 调试。"><title>dbg in std - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../" data-static-root-path="../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../static.files/favicon-044be391.svg"></head><body class="rustdoc macro"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">dbg</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../std/index.html"><img class="rust-logo" src="../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">dbg</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#稳定性" title="稳定性">稳定性</a></li><li><a href="#可能引发-panic-的情况" title="可能引发 panic 的情况">可能引发 panic 的情况</a></li><li><a href="#更多示例" title="更多示例">更多示例</a></li></ul></section><div id="rustdoc-modnav"><h2 class="in-crate"><a href="index.html">In crate std</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="index.html">std</a></div><h1>Macro <span class="macro">dbg</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><span class="since" title="Stable since Rust version 1.32.0">1.32.0</span> · <a class="src" href="../src/std/macros.rs.html#358-387">Source</a> </span></div><pre class="rust item-decl"><code>macro_rules! dbg {
+    () =&gt; { ... };
+    ($val:expr $(,)?) =&gt; { ... };
+    ($($val:expr),+ $(,)?) =&gt; { ... };
+}</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>打印并返回给定表达式的值，用于快速而粗糙的
+调试。</p>
+<p>一个例子：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">let </span>a = <span class="number">2</span>;
+<span class="kw">let </span>b = <span class="macro">dbg!</span>(a * <span class="number">2</span>) + <span class="number">1</span>;
+<span class="comment">//      ^-- prints: [src/main.rs:2:9] a * 2 = 4
+</span><span class="macro">assert_eq!</span>(b, <span class="number">5</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++let+a+=+2;%0A++++let+b+=+dbg!(a+*+2)+%2B+1;%0A++++//++++++%5E--+prints:+%5Bsrc/main.rs:2:9%5D+a+*+2+=+4%0A++++assert_eq!(b,+5);%0A%7D&amp;edition=2024"></a></div>
+<p>这个宏的工作方式是：使用给定表达式所属类型的 <code>Debug</code> 实现，
+把这个值打印到 <a href="https://en.wikipedia.org/wiki/Standard_streams#Standard_error_(stderr)">stderr</a>，同时打印
+宏调用在源码中的位置，以及这个表达式的
+源代码。</p>
+<p>在一个表达式上调用这个宏会移动它并获得它的
+所有权，然后原样返回求值后的表达式。如果
+表达式的类型没有实现 <code>Copy</code>，而你又不想
+放弃所有权，那么可以改用 <code>dbg!(&amp;expr)</code> 来
+借用某个表达式 <code>expr</code>。</p>
+<p><code>dbg!</code> 宏在发行构建（release 构建）里的工作方式完全相同。
+这在调试只在发行
+构建中出现的问题时很有用，在发行模式下调试明显更快时也很有用。</p>
+<p>注意，这个宏是当作调试工具来设计的，因此
+你应该避免让对它的使用长期留在版本控制里
+（测试及类似的地方除外）。
+生产代码里的调试输出最好用别的工具
+来做，例如 <a href="https://crates.io/crates/log"><code>log</code></a> crate 里的 <a href="https://docs.rs/log/*/log/macro.debug.html"><code>debug!</code></a> 宏。</p>
+<h2 id="稳定性"><a class="doc-anchor" href="#%E7%A8%B3%E5%AE%9A%E6%80%A7">§</a><a id="stability"></a>稳定性</h2>
+<p>不应该依赖这个宏打印的确切输出，
+它将来可能会变。</p>
+<h2 id="可能引发-panic-的情况"><a class="doc-anchor" href="#%E5%8F%AF%E8%83%BD%E5%BC%95%E5%8F%91-panic-%E7%9A%84%E6%83%85%E5%86%B5">§</a><a id="panics"></a>可能引发 panic 的情况</h2>
+<p>写入 <code>io::stderr</code> 失败时会 panic。</p>
+<h2 id="更多示例"><a class="doc-anchor" href="#%E6%9B%B4%E5%A4%9A%E7%A4%BA%E4%BE%8B">§</a><a id="further-examples"></a>更多示例</h2>
+<p>和方法调用一起用：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">fn </span>foo(n: usize) {
+    <span class="kw">if let </span><span class="prelude-val">Some</span>(<span class="kw">_</span>) = <span class="macro">dbg!</span>(n.checked_sub(<span class="number">4</span>)) {
+        <span class="comment">// ...
+    </span>}
+}
+
+foo(<span class="number">3</span>)</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++fn+foo(n:+usize)+%7B%0A++++++++if+let+Some(_)+=+dbg!(n.checked_sub(4))+%7B%0A++++++++++++//+...%0A++++++++%7D%0A++++%7D%0A++++%0A++++foo(3)%0A%7D&amp;edition=2024"></a></div>
+<p>这会打印到 <a href="https://en.wikipedia.org/wiki/Standard_streams#Standard_error_(stderr)">stderr</a>：</p>
+<div class="example-wrap"><pre class="language-text"><code>[src/main.rs:2:22] n.checked_sub(4) = None</code></pre></div>
+<p>朴素的阶乘实现：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">fn </span>factorial(n: u32) -&gt; u32 {
+    <span class="kw">if </span><span class="macro">dbg!</span>(n &lt;= <span class="number">1</span>) {
+        <span class="macro">dbg!</span>(<span class="number">1</span>)
+    } <span class="kw">else </span>{
+        <span class="macro">dbg!</span>(n * factorial(n - <span class="number">1</span>))
+    }
+}
+
+<span class="macro">dbg!</span>(factorial(<span class="number">4</span>));</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++fn+factorial(n:+u32)+-%3E+u32+%7B%0A++++++++if+dbg!(n+%3C=+1)+%7B%0A++++++++++++dbg!(1)%0A++++++++%7D+else+%7B%0A++++++++++++dbg!(n+*+factorial(n+-+1))%0A++++++++%7D%0A++++%7D%0A++++%0A++++dbg!(factorial(4));%0A%7D&amp;edition=2024"></a></div>
+<p>这会打印到 <a href="https://en.wikipedia.org/wiki/Standard_streams#Standard_error_(stderr)">stderr</a>：</p>
+<div class="example-wrap"><pre class="language-text"><code>[src/main.rs:2:8] n &lt;= 1 = false
+[src/main.rs:2:8] n &lt;= 1 = false
+[src/main.rs:2:8] n &lt;= 1 = false
+[src/main.rs:2:8] n &lt;= 1 = true
+[src/main.rs:3:9] 1 = 1
+[src/main.rs:7:9] n * factorial(n - 1) = 2
+[src/main.rs:7:9] n * factorial(n - 1) = 6
+[src/main.rs:7:9] n * factorial(n - 1) = 24
+[src/main.rs:9:1] factorial(4) = 24</code></pre></div>
+<p><code>dbg!(..)</code> 宏会移动输入：</p>
+
+<div class="example-wrap compile_fail"><a href="#" class="tooltip" title="This example deliberately fails to compile">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="doccomment">/// A wrapper around `usize` which importantly is not Copyable.
+</span><span class="attr">#[derive(Debug)]
+</span><span class="kw">struct </span>NoCopy(usize);
+
+<span class="kw">let </span>a = NoCopy(<span class="number">42</span>);
+<span class="kw">let _ </span>= <span class="macro">dbg!</span>(a); <span class="comment">// &lt;-- `a` is moved here.
+</span><span class="kw">let _ </span>= <span class="macro">dbg!</span>(a); <span class="comment">// &lt;-- `a` is moved again; error!</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++///+A+wrapper+around+%60usize%60+which+importantly+is+not+Copyable.%0A++++%23%5Bderive(Debug)%5D%0A++++struct+NoCopy(usize);%0A++++%0A++++let+a+=+NoCopy(42);%0A++++let+_+=+dbg!(a);+//+%3C--+%60a%60+is+moved+here.%0A++++let+_+=+dbg!(a);%0A%7D&amp;edition=2024"></a></div>
+<p>你也可以不带值地使用 <code>dbg!()</code>，只是
+在执行到它时打印文件和行号。</p>
+<p>最后，如果你想用 <code>dbg!(..)</code> 处理多个值，它会
+把它们当作一个元组（并且也会返回它）：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="macro">assert_eq!</span>(<span class="macro">dbg!</span>(<span class="number">1usize</span>, <span class="number">2u32</span>), (<span class="number">1</span>, <span class="number">2</span>));</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++assert_eq!(dbg!(1usize,+2u32),+(1,+2));%0A%7D&amp;edition=2024"></a></div>
+<p>不过，带尾随逗号的单个参数仍然不会被当作
+元组，这遵循了宏
+调用中忽略尾随逗号的惯例。如果你需要一个一元组（只含一个元素的元组），可以直接使用它：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="macro">assert_eq!</span>(<span class="number">1</span>, <span class="macro">dbg!</span>(<span class="number">1u32</span>,)); <span class="comment">// trailing comma ignored
+</span><span class="macro">assert_eq!</span>((<span class="number">1</span>,), <span class="macro">dbg!</span>((<span class="number">1u32</span>,))); <span class="comment">// 1-tuple</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++assert_eq!(1,+dbg!(1u32,));+//+trailing+comma+ignored%0A++++assert_eq!((1,),+dbg!((1u32,)));%0A%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>

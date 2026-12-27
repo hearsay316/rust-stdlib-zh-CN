@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="在模式匹配时按引用绑定。"><title>ref - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../" data-static-root-path="../static.files/" data-current-crate="core" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../static.files/favicon-044be391.svg"></head><body class="rustdoc keyword"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">ref</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../core/index.html"><img class="rust-logo" src="../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../core/index.html">core</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">ref</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#-和-ref-的区别" title="`&#38;` 和 `ref` 的区别"><code>&amp;</code> 和 <code>ref</code> 的区别</a></li></ul></section><div id="rustdoc-modnav"><h2 class="in-crate"><a href="index.html">In crate core</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1>Keyword <span class="keyword">ref</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../src/core/keyword_docs.rs.html#1211">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>在模式匹配时按引用绑定。</p>
+<p><code>ref</code> 用来说明模式里的绑定：让它们借用值，而不是把值移动过来。
+就匹配这件事而言，它<strong>不是</strong>模式的一部分：它不会
+影响一个值<em>是否</em>能匹配上，只会影响<em>怎样</em>匹配。</p>
+<p>默认情况下，<a href="keyword.match.html"><code>match</code></a> 语句会尽可能地把值消费掉（把值移动过来、归自己所有），这有时
+会带来问题，比如当你其实并不需要移动并拥有这个值的时候：</p>
+
+<div class="example-wrap compile_fail"><a href="#" class="tooltip" title="This example deliberately fails to compile">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="kw">let </span>maybe_name = <span class="prelude-val">Some</span>(String::from(<span class="string">"Alice"</span>));
+<span class="comment">// The variable 'maybe_name' is consumed here ...
+</span><span class="kw">match </span>maybe_name {
+    <span class="prelude-val">Some</span>(n) =&gt; <span class="macro">println!</span>(<span class="string">"Hello, {n}"</span>),
+    <span class="kw">_ </span>=&gt; <span class="macro">println!</span>(<span class="string">"Hello, world"</span>),
+}
+<span class="comment">// ... and is now unavailable.
+</span><span class="macro">println!</span>(<span class="string">"Hello again, {}"</span>, maybe_name.unwrap_or(<span class="string">"world"</span>.into()));</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++let+maybe_name+=+Some(String::from(%22Alice%22));%0A++++//+The+variable+'maybe_name'+is+consumed+here+...%0A++++match+maybe_name+%7B%0A++++++++Some(n)+=%3E+println!(%22Hello,+%7Bn%7D%22),%0A++++++++_+=%3E+println!(%22Hello,+world%22),%0A++++%7D%0A++++//+...+and+is+now+unavailable.%0A++++println!(%22Hello+again,+%7B%7D%22,+maybe_name.unwrap_or(%22world%22.into()));%0A%7D&amp;edition=2024"></a></div>
+<p>使用 <code>ref</code> 关键字时，值只会被借用，而不会被移动，
+所以在 <a href="keyword.match.html"><code>match</code></a> 语句之后仍然可以使用它：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">let </span>maybe_name = <span class="prelude-val">Some</span>(String::from(<span class="string">"Alice"</span>));
+<span class="comment">// Using `ref`, the value is borrowed, not moved ...
+</span><span class="kw">match </span>maybe_name {
+    <span class="prelude-val">Some</span>(<span class="kw-2">ref </span>n) =&gt; <span class="macro">println!</span>(<span class="string">"Hello, {n}"</span>),
+    <span class="kw">_ </span>=&gt; <span class="macro">println!</span>(<span class="string">"Hello, world"</span>),
+}
+<span class="comment">// ... so it's available here!
+</span><span class="macro">println!</span>(<span class="string">"Hello again, {}"</span>, maybe_name.unwrap_or(<span class="string">"world"</span>.into()));</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++let+maybe_name+=+Some(String::from(%22Alice%22));%0A++++//+Using+%60ref%60,+the+value+is+borrowed,+not+moved+...%0A++++match+maybe_name+%7B%0A++++++++Some(ref+n)+=%3E+println!(%22Hello,+%7Bn%7D%22),%0A++++++++_+=%3E+println!(%22Hello,+world%22),%0A++++%7D%0A++++//+...+so+it's+available+here!%0A++++println!(%22Hello+again,+%7B%7D%22,+maybe_name.unwrap_or(%22world%22.into()));%0A%7D&amp;edition=2024"></a></div><h2 id="-和-ref-的区别"><a class="doc-anchor" href="#-%E5%92%8C-ref-%E7%9A%84%E5%8C%BA%E5%88%AB">§</a><a id="-vs-ref"></a><code>&amp;</code> 和 <code>ref</code> 的区别</h2>
+<ul>
+<li>
+<p><code>&amp;</code> 表示你的模式想要匹配的是一个指向对象的引用。因此 <code>&amp;</code>
+是这个模式的一部分：<code>&amp;Foo</code> 能匹配到的对象和 <code>Foo</code> 不一样。</p>
+</li>
+<li>
+<p><code>ref</code> 表示你想要的是指向解包出来的值的一个引用。它不
+参与匹配：<code>Foo(ref foo)</code> 能匹配到的对象和 <code>Foo(foo)</code> 是一样的。</p>
+</li>
+</ul>
+<p>更多信息另请参阅 <a href="../reference/patterns.html#identifier-patterns">Rust 参考手册</a>。</p>
+</div></details></section></div></main></body></html>

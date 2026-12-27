@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="只要条件一直成立，就不断循环。"><title>while - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../" data-static-root-path="../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../static.files/favicon-044be391.svg"></head><body class="rustdoc keyword"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">while</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../std/index.html"><img class="rust-logo" src="../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><div id="rustdoc-modnav"></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1>Keyword <span class="keyword">while</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../src/std/core/src/keyword_docs.rs.html#2568">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>只要条件一直成立，就不断循环。</p>
+<p><code>while</code> 表达式用来写谓词循环（按条件的判断结果决定要不要继续的循环）。<code>while</code> 表达式会先求出条件表达式的值，
+再运行循环体：如果条件表达式的值是
+<code>true</code>，就运行循环体，否则就退出循环。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">let </span><span class="kw-2">mut </span>counter = <span class="number">0</span>;
+
+<span class="kw">while </span>counter &lt; <span class="number">10 </span>{
+    <span class="macro">println!</span>(<span class="string">"{counter}"</span>);
+    counter += <span class="number">1</span>;
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++let+mut+counter+=+0;%0A++++%0A++++while+counter+%3C+10+%7B%0A++++++++println!(%22%7Bcounter%7D%22);%0A++++++++counter+%2B=+1;%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<p>和 <a href="keyword.for.html"><code>for</code></a> 表达式一样，我们可以使用 <code>break</code> 和 <code>continue</code>。<code>while</code> 表达式
+不能带着一个值跳出循环，而且它的值永远是 <code>()</code>，这一点和 <a href="keyword.loop.html"><code>loop</code></a> 不同。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">let </span><span class="kw-2">mut </span>i = <span class="number">1</span>;
+
+<span class="kw">while </span>i &lt; <span class="number">100 </span>{
+    i <span class="kw-2">*</span>= <span class="number">2</span>;
+    <span class="kw">if </span>i == <span class="number">64 </span>{
+        <span class="kw">break</span>; <span class="comment">// Exit when `i` is 64.
+    </span>}
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++let+mut+i+=+1;%0A++++%0A++++while+i+%3C+100+%7B%0A++++++++i+*=+2;%0A++++++++if+i+==+64+%7B%0A++++++++++++break;+//+Exit+when+%60i%60+is+64.%0A++++++++%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<p>就像 <code>if</code> 表达式有一个做模式匹配（检查数据的形状是否对得上）的版本 <code>if let</code>，<code>while</code>
+表达式也有，就是 <code>while let</code>。<code>while let</code> 表达式会用模式去匹配一个
+表达式，如果模式匹配成功，就运行循环体，否则就退出循环。
+和在 <code>while</code> 里一样，我们在 <code>while let</code> 表达式里也可以用 <code>break</code> 和 <code>continue</code>。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">let </span><span class="kw-2">mut </span>counter = <span class="prelude-val">Some</span>(<span class="number">0</span>);
+
+<span class="kw">while let </span><span class="prelude-val">Some</span>(i) = counter {
+    <span class="kw">if </span>i == <span class="number">10 </span>{
+        counter = <span class="prelude-val">None</span>;
+    } <span class="kw">else </span>{
+        <span class="macro">println!</span>(<span class="string">"{i}"</span>);
+        counter = <span class="prelude-val">Some </span>(i + <span class="number">1</span>);
+    }
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++let+mut+counter+=+Some(0);%0A++++%0A++++while+let+Some(i)+=+counter+%7B%0A++++++++if+i+==+10+%7B%0A++++++++++++counter+=+None;%0A++++++++%7D+else+%7B%0A++++++++++++println!(%22%7Bi%7D%22);%0A++++++++++++counter+=+Some+(i+%2B+1);%0A++++++++%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<p>想进一步了解 <code>while</code> 以及各种循环，请参阅<a href="../reference/expressions/loop-expr.html#predicate-loops">参考文档</a>。</p>
+<p>另请参阅 <a href="keyword.for.html"><code>for</code></a>、<a href="keyword.loop.html"><code>loop</code></a>。</p>
+</div></details></section></div></main></body></html>

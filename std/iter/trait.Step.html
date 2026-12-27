@@ -1,0 +1,205 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="具有后继（successor）和前驱（predecessor）操作的对象。"><title>Step in std::iter - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc trait"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Step</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../std/index.html"><img class="rust-logo" src="../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Step</a></h2><h3><a href="#required-methods">Required Methods</a></h3><ul class="block"><li><a href="#tymethod.backward_checked" title="backward_checked">backward_checked</a></li><li><a href="#tymethod.backward_overflowing" title="backward_overflowing">backward_overflowing</a></li><li><a href="#tymethod.forward_checked" title="forward_checked">forward_checked</a></li><li><a href="#tymethod.forward_overflowing" title="forward_overflowing">forward_overflowing</a></li><li><a href="#tymethod.steps_between" title="steps_between">steps_between</a></li></ul><h3><a href="#provided-methods">Provided Methods</a></h3><ul class="block"><li><a href="#method.backward" title="backward">backward</a></li><li><a href="#method.backward_unchecked" title="backward_unchecked">backward_unchecked</a></li><li><a href="#method.forward" title="forward">forward</a></li><li><a href="#method.forward_unchecked" title="forward_unchecked">forward_unchecked</a></li></ul><h3><a href="#dyn-compatibility">Dyn Compatibility</a></h3><h3><a href="#implementors">Implementors</a></h3></section><div id="rustdoc-modnav"><h2><a href="index.html">In std::<wbr>iter</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">std</a>::<wbr><a href="index.html">iter</a></div><h1>Trait <span class="trait">Step</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../src/core/iter/range.rs.html#34">Source</a> </span></div><pre class="rust item-decl"><code>pub trait Step:
+    <a class="trait" href="../marker/trait.Sized.html" title="trait std::marker::Sized">Sized</a>
+    + <a class="trait" href="../clone/trait.Clone.html" title="trait std::clone::Clone">Clone</a>
+    + <a class="trait" href="../cmp/trait.PartialOrd.html" title="trait std::cmp::PartialOrd">PartialOrd</a> {
+    // Required methods
+    fn <a href="#tymethod.steps_between" class="fn">steps_between</a>(start: &amp;Self, end: &amp;Self) -&gt; (<a class="primitive" href="../primitive.usize.html">usize</a>, <a class="enum" href="../option/enum.Option.html" title="enum std::option::Option">Option</a>&lt;<a class="primitive" href="../primitive.usize.html">usize</a>&gt;);
+<span class="item-spacer"></span>    fn <a href="#tymethod.forward_checked" class="fn">forward_checked</a>(start: Self, count: <a class="primitive" href="../primitive.usize.html">usize</a>) -&gt; <a class="enum" href="../option/enum.Option.html" title="enum std::option::Option">Option</a>&lt;Self&gt;;
+<span class="item-spacer"></span>    fn <a href="#tymethod.forward_overflowing" class="fn">forward_overflowing</a>(start: Self, count: <a class="primitive" href="../primitive.usize.html">usize</a>) -&gt; (Self, <a class="primitive" href="../primitive.bool.html">bool</a>);
+<span class="item-spacer"></span>    fn <a href="#tymethod.backward_checked" class="fn">backward_checked</a>(start: Self, count: <a class="primitive" href="../primitive.usize.html">usize</a>) -&gt; <a class="enum" href="../option/enum.Option.html" title="enum std::option::Option">Option</a>&lt;Self&gt;;
+<span class="item-spacer"></span>    fn <a href="#tymethod.backward_overflowing" class="fn">backward_overflowing</a>(start: Self, count: <a class="primitive" href="../primitive.usize.html">usize</a>) -&gt; (Self, <a class="primitive" href="../primitive.bool.html">bool</a>);
+
+    // Provided methods
+    fn <a href="#method.forward" class="fn">forward</a>(start: Self, count: <a class="primitive" href="../primitive.usize.html">usize</a>) -&gt; Self { ... }
+<span class="item-spacer"></span>    unsafe fn <a href="#method.forward_unchecked" class="fn">forward_unchecked</a>(start: Self, count: <a class="primitive" href="../primitive.usize.html">usize</a>) -&gt; Self { ... }
+<span class="item-spacer"></span>    fn <a href="#method.backward" class="fn">backward</a>(start: Self, count: <a class="primitive" href="../primitive.usize.html">usize</a>) -&gt; Self { ... }
+<span class="item-spacer"></span>    unsafe fn <a href="#method.backward_unchecked" class="fn">backward_unchecked</a>(start: Self, count: <a class="primitive" href="../primitive.usize.html">usize</a>) -&gt; Self { ... }
+}</code></pre><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>step_trait</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/42168">#42168</a>)</span></div></span><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>具有<em>后继</em>（successor）和<em>前驱</em>（predecessor）操作的对象。</p>
+<p><em>后继</em>操作会朝着比较起来更大的值移动。
+<em>前驱</em>操作会朝着比较起来更小的值移动。</p>
+</div></details><h2 id="required-methods" class="section-header">Required Methods<a href="#required-methods" class="anchor">§</a></h2><div class="methods"><details class="toggle method-toggle" open><summary><section id="tymethod.steps_between" class="method"><a class="src rightside" href="../../src/core/iter/range.rs.html#49">Source</a><h4 class="code-header">fn <a href="#tymethod.steps_between" class="fn">steps_between</a>(start: &amp;Self, end: &amp;Self) -&gt; (<a class="primitive" href="../primitive.usize.html">usize</a>, <a class="enum" href="../option/enum.Option.html" title="enum std::option::Option">Option</a>&lt;<a class="primitive" href="../primitive.usize.html">usize</a>&gt;)</h4></section><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>step_trait</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/42168">#42168</a>)</span></div></span></summary><div class="docblock"><p>返回从 <code>start</code> 走到 <code>end</code> 所需的<em>后继</em>步数的范围（下界和上界），
+形式类似于 <a href="trait.Iterator.html#method.size_hint" title="method std::iter::Iterator::size_hint"><code>Iterator::size_hint()</code></a>。</p>
+<p>如果步数会超出 <code>usize</code> 能表示的范围（溢出），或者步数是无限的，就返回 <code>(usize::MAX, None)</code>。</p>
+<h5 id="不变量"><a class="doc-anchor" href="#%E4%B8%8D%E5%8F%98%E9%87%8F">§</a><a id="invariants"></a>不变量</h5>
+<p>对于任意的 <code>a</code>、<code>b</code> 和 <code>n</code>：</p>
+<ul>
+<li><code>steps_between(&amp;a, &amp;b) == (n, Some(n))</code> 当且仅当 <code>Step::forward_checked(&amp;a, n) == Some(b)</code></li>
+<li><code>steps_between(&amp;a, &amp;b) == (n, Some(n))</code> 当且仅当 <code>Step::backward_checked(&amp;b, n) == Some(a)</code></li>
+<li><code>steps_between(&amp;a, &amp;b) == (n, Some(n))</code> 仅当 <code>a &lt;= b</code> 时才成立
+<ul>
+<li>推论：<code>steps_between(&amp;a, &amp;b) == (0, Some(0))</code> 当且仅当 <code>a == b</code></li>
+</ul>
+</li>
+<li>如果 <code>a &gt; b</code>，那么 <code>steps_between(&amp;a, &amp;b) == (0, None)</code></li>
+</ul>
+</div></details><details class="toggle method-toggle" open><summary><section id="tymethod.forward_checked" class="method"><a class="src rightside" href="../../src/core/iter/range.rs.html#67">Source</a><h4 class="code-header">fn <a href="#tymethod.forward_checked" class="fn">forward_checked</a>(start: Self, count: <a class="primitive" href="../primitive.usize.html">usize</a>) -&gt; <a class="enum" href="../option/enum.Option.html" title="enum std::option::Option">Option</a>&lt;Self&gt;</h4></section><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>step_trait</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/42168">#42168</a>)</span></div></span></summary><div class="docblock"><p>返回把<em>后继</em>操作
+对 <code>self</code> 执行 <code>count</code> 次之后得到的值。</p>
+<p>如果这样会超出 <code>Self</code> 能表示的取值范围（溢出），就返回 <code>None</code>。</p>
+<h5 id="不变量-1"><a class="doc-anchor" href="#%E4%B8%8D%E5%8F%98%E9%87%8F-1">§</a><a id="invariants"></a>不变量</h5>
+<p>对于任意的 <code>a</code>、<code>n</code> 和 <code>m</code>：</p>
+<ul>
+<li><code>Step::forward_checked(a, n).and_then(|x| Step::forward_checked(x, m)) == Step::forward_checked(a, m).and_then(|x| Step::forward_checked(x, n))</code></li>
+<li><code>Step::forward_checked(a, n).and_then(|x| Step::forward_checked(x, m)) == try { Step::forward_checked(a, n.checked_add(m)) }</code></li>
+</ul>
+<p>对于任意的 <code>a</code> 和 <code>n</code>：</p>
+<ul>
+<li><code>Step::forward_checked(a, n) == (0..n).try_fold(a, |x, _| Step::forward_checked(&amp;x, 1))</code>
+<ul>
+<li>推论：<code>Step::forward_checked(a, 0) == Some(a)</code></li>
+</ul>
+</li>
+</ul>
+</div></details><details class="toggle method-toggle" open><summary><section id="tymethod.forward_overflowing" class="method"><a class="src rightside" href="../../src/core/iter/range.rs.html#92">Source</a><h4 class="code-header">fn <a href="#tymethod.forward_overflowing" class="fn">forward_overflowing</a>(start: Self, count: <a class="primitive" href="../primitive.usize.html">usize</a>) -&gt; (Self, <a class="primitive" href="../primitive.bool.html">bool</a>)</h4></section><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>step_trait</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/42168">#42168</a>)</span></div></span></summary><div class="docblock"><p>返回把<em>后继</em>操作
+对 <code>self</code> 执行 <code>count</code> 次之后得到的值，外加一个布尔值（只有真、假两种取值的值），用来记录有没有
+发生溢出。</p>
+<p>如果这样会超出 <code>Self</code> 能表示的取值范围（溢出），那么
+返回的值是没有明确规定的，不应该依赖它；不过，
+通常来说，采用绕回（modular arithmetic，即模运算：超出范围后从另一头接着算）是最有利于
+实现优化的做法。</p>
+<h5 id="不变量-2"><a class="doc-anchor" href="#%E4%B8%8D%E5%8F%98%E9%87%8F-2">§</a><a id="invariants"></a>不变量</h5>
+<p>对于任意的 <code>a</code>、<code>n</code> 和 <code>m</code>，在没有发生溢出的情况下：</p>
+<ul>
+<li><code>Step::forward_overflowing(Step::forward_overflowing(a, n).0, m) == Step::forward_overflowing(a, n + m)</code></li>
+</ul>
+<p>对于任意的 <code>a</code> 和 <code>n</code>，在没有发生溢出的情况下：</p>
+<ul>
+<li><code>Step::forward_overflowing(a, n) == (Step::forward_checked(a, n).unwrap(), false)</code></li>
+</ul>
+<p>对于任意的 <code>a</code> 和 <code>n</code>：</p>
+<ul>
+<li><code>Step::forward_overflowing(a, n) == (0..n).fold((a, false), |(x, y), _| { let (s, o) = Step::forward_overflowing(x, 1); (s, y || o) })</code>
+<ul>
+<li>推论：<code>Step::forward_overflowing(a, 0) == (a, false)</code></li>
+</ul>
+</li>
+</ul>
+</div></details><details class="toggle method-toggle" open><summary><section id="tymethod.backward_checked" class="method"><a class="src rightside" href="../../src/core/iter/range.rs.html#162">Source</a><h4 class="code-header">fn <a href="#tymethod.backward_checked" class="fn">backward_checked</a>(start: Self, count: <a class="primitive" href="../primitive.usize.html">usize</a>) -&gt; <a class="enum" href="../option/enum.Option.html" title="enum std::option::Option">Option</a>&lt;Self&gt;</h4></section><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>step_trait</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/42168">#42168</a>)</span></div></span></summary><div class="docblock"><p>返回把<em>前驱</em>操作
+对 <code>self</code> 执行 <code>count</code> 次之后得到的值。</p>
+<p>如果这样会超出 <code>Self</code> 能表示的取值范围（溢出），就返回 <code>None</code>。</p>
+<h5 id="不变量-3"><a class="doc-anchor" href="#%E4%B8%8D%E5%8F%98%E9%87%8F-3">§</a><a id="invariants"></a>不变量</h5>
+<p>对于任意的 <code>a</code>、<code>n</code> 和 <code>m</code>：</p>
+<ul>
+<li><code>Step::backward_checked(a, n).and_then(|x| Step::backward_checked(x, m)) == n.checked_add(m).and_then(|x| Step::backward_checked(a, x))</code></li>
+<li><code>Step::backward_checked(a, n).and_then(|x| Step::backward_checked(x, m)) == try { Step::backward_checked(a, n.checked_add(m)?) }</code></li>
+</ul>
+<p>对于任意的 <code>a</code> 和 <code>n</code>：</p>
+<ul>
+<li><code>Step::backward_checked(a, n) == (0..n).try_fold(a, |x, _| Step::backward_checked(x, 1))</code>
+<ul>
+<li>推论：<code>Step::backward_checked(a, 0) == Some(a)</code>。</li>
+</ul>
+</li>
+</ul>
+</div></details><details class="toggle method-toggle" open><summary><section id="tymethod.backward_overflowing" class="method"><a class="src rightside" href="../../src/core/iter/range.rs.html#187">Source</a><h4 class="code-header">fn <a href="#tymethod.backward_overflowing" class="fn">backward_overflowing</a>(start: Self, count: <a class="primitive" href="../primitive.usize.html">usize</a>) -&gt; (Self, <a class="primitive" href="../primitive.bool.html">bool</a>)</h4></section><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>step_trait</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/42168">#42168</a>)</span></div></span></summary><div class="docblock"><p>返回沿着 <em>后继</em>（下一个值）的方向，从
+<code>self</code> 出发走 <code>count</code> 步会得到的值，同时附带一个布尔值（只有真、假两种取值），记录是否
+发生了溢出（结果超出了这种类型能表示的范围）。</p>
+<p>如果这样做会溢出，超出 <code>Self</code> 能表示的取值范围，那么
+返回的值是没有明确规定的，不应该依赖它；不过通常来说，用回绕（按模运算，也就是超出范围后
+从另一头接着算）的方式来实现，最有利于
+优化。</p>
+<h5 id="不变量-4"><a class="doc-anchor" href="#%E4%B8%8D%E5%8F%98%E9%87%8F-4">§</a><a id="invariants"></a>不变量</h5>
+<p>对于任意的 <code>a</code>、<code>n</code> 和 <code>m</code>，在不发生溢出的前提下：</p>
+<ul>
+<li><code>Step::backward_overflowing(Step::backward_overflowing(a, n).0, m) == Step::backward_overflowing(a, n + m)</code></li>
+</ul>
+<p>对于任意的 <code>a</code> 和 <code>n</code>，在不发生溢出的前提下：</p>
+<ul>
+<li><code>Step::backward_overflowing(a, n) == (Step::backward_checked(a, n).unwrap(), false)</code></li>
+</ul>
+<p>对于任意的 <code>a</code> 和 <code>n</code>：</p>
+<ul>
+<li><code>Step::backward_overflowing(a, n) == (0..n).fold((a, false), |(x, y), _| { let (s, o) = Step::backward_overflowing(x, 1); (s, y || o) })</code>
+<ul>
+<li>推论：<code>Step::backward_overflowing(a, 0) == (a, false)</code>。</li>
+</ul>
+</li>
+</ul>
+</div></details></div><h2 id="provided-methods" class="section-header">Provided Methods<a href="#provided-methods" class="anchor">§</a></h2><div class="methods"><details class="toggle method-toggle" open><summary><section id="method.forward" class="method"><a class="src rightside" href="../../src/core/iter/range.rs.html#117">Source</a><h4 class="code-header">fn <a href="#method.forward" class="fn">forward</a>(start: Self, count: <a class="primitive" href="../primitive.usize.html">usize</a>) -&gt; Self</h4></section><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>step_trait</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/42168">#42168</a>)</span></div></span></summary><div class="docblock"><p>返回把<em>后继</em>操作
+对 <code>self</code> 执行 <code>count</code> 次之后得到的值。</p>
+<p>如果这样会超出 <code>Self</code> 能表示的取值范围（溢出），
+这个函数可以引发 panic（程序出错并中止当前操作）、绕回（超出范围后从另一头接着算），或者饱和（停在最大值或最小值上）。
+建议的做法是：在启用调试断言（debug assertions，只在调试版本里生效的检查）时引发 panic，
+在其他情况下则绕回或者饱和。</p>
+<p>不安全的（unsafe）代码不应该依赖溢出之后的行为仍然正确。</p>
+<h5 id="不变量-5"><a class="doc-anchor" href="#%E4%B8%8D%E5%8F%98%E9%87%8F-5">§</a><a id="invariants"></a>不变量</h5>
+<p>对于任意的 <code>a</code>、<code>n</code> 和 <code>m</code>，在没有发生溢出的情况下：</p>
+<ul>
+<li><code>Step::forward(Step::forward(a, n), m) == Step::forward(a, n + m)</code></li>
+</ul>
+<p>对于任意的 <code>a</code> 和 <code>n</code>，在没有发生溢出的情况下：</p>
+<ul>
+<li><code>Step::forward_checked(a, n) == Some(Step::forward(a, n))</code></li>
+<li><code>Step::forward(a, n) == (0..n).fold(a, |x, _| Step::forward(x, 1))</code>
+<ul>
+<li>推论：<code>Step::forward(a, 0) == a</code></li>
+</ul>
+</li>
+<li><code>Step::forward(a, n) &gt;= a</code></li>
+<li><code>Step::backward(Step::forward(a, n), n) == a</code></li>
+</ul>
+</div></details><details class="toggle method-toggle" open><summary><section id="method.forward_unchecked" class="method"><a class="src rightside" href="../../src/core/iter/range.rs.html#142">Source</a><h4 class="code-header">unsafe fn <a href="#method.forward_unchecked" class="fn">forward_unchecked</a>(start: Self, count: <a class="primitive" href="../primitive.usize.html">usize</a>) -&gt; Self</h4></section><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>step_trait</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/42168">#42168</a>)</span></div></span></summary><div class="docblock"><p>返回把<em>后继</em>操作
+对 <code>self</code> 执行 <code>count</code> 次之后得到的值。</p>
+<h5 id="安全要求"><a class="doc-anchor" href="#%E5%AE%89%E5%85%A8%E8%A6%81%E6%B1%82">§</a><a id="safety"></a>安全要求</h5>
+<p>如果这个操作的结果超出了
+<code>Self</code> 能表示的取值范围，就是未定义行为（undefined behavior，Rust 不规定会发生什么）。如果你不能保证它
+不会溢出，请改用 <code>forward</code> 或 <code>forward_checked</code>。</p>
+<h5 id="不变量-6"><a class="doc-anchor" href="#%E4%B8%8D%E5%8F%98%E9%87%8F-6">§</a><a id="invariants"></a>不变量</h5>
+<p>对于任意的 <code>a</code>：</p>
+<ul>
+<li>如果存在某个 <code>b</code> 满足 <code>b &gt; a</code>，那么调用 <code>Step::forward_unchecked(a, 1)</code> 是安全的</li>
+<li>如果存在 <code>b</code> 和 <code>n</code>，使得 <code>steps_between(&amp;a, &amp;b) == Some(n)</code>，
+那么对于任意 <code>m &lt;= n</code>，调用 <code>Step::forward_unchecked(a, m)</code> 都是安全的。
+<ul>
+<li>推论：调用 <code>Step::forward_unchecked(a, 0)</code> 总是安全的。</li>
+</ul>
+</li>
+</ul>
+<p>对于任意的 <code>a</code> 和 <code>n</code>，在没有发生溢出的情况下：</p>
+<ul>
+<li><code>Step::forward_unchecked(a, n)</code> 等价于 <code>Step::forward(a, n)</code></li>
+</ul>
+</div></details><details class="toggle method-toggle" open><summary><section id="method.backward" class="method"><a class="src rightside" href="../../src/core/iter/range.rs.html#212">Source</a><h4 class="code-header">fn <a href="#method.backward" class="fn">backward</a>(start: Self, count: <a class="primitive" href="../primitive.usize.html">usize</a>) -&gt; Self</h4></section><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>step_trait</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/42168">#42168</a>)</span></div></span></summary><div class="docblock"><p>返回沿着 <em>前驱</em>（上一个值）的方向，从
+<code>self</code> 出发走 <code>count</code> 步会得到的值。</p>
+<p>如果这样做会溢出（超出 <code>Self</code> 能表示的取值范围），
+那么这个函数可以引发 panic（程序报错并中止）、回绕（按模运算，超出范围后从另一头接着算），或者做饱和处理（超出范围时停在最大值或最小值）。
+建议的行为是：在启用了调试断言（debug assertion，通常只在调试版本里启用的检查）时引发 panic，
+在其他情况下回绕或做饱和处理。</p>
+<p>不安全的代码不应该依赖溢出之后的行为是正确的。</p>
+<h5 id="不变量-7"><a class="doc-anchor" href="#%E4%B8%8D%E5%8F%98%E9%87%8F-7">§</a><a id="invariants"></a>不变量</h5>
+<p>对于任意的 <code>a</code>、<code>n</code> 和 <code>m</code>，在不发生溢出的前提下：</p>
+<ul>
+<li><code>Step::backward(Step::backward(a, n), m) == Step::backward(a, n + m)</code></li>
+</ul>
+<p>对于任意的 <code>a</code> 和 <code>n</code>，在不发生溢出的前提下：</p>
+<ul>
+<li><code>Step::backward_checked(a, n) == Some(Step::backward(a, n))</code></li>
+<li><code>Step::backward(a, n) == (0..n).fold(a, |x, _| Step::backward(x, 1))</code>
+<ul>
+<li>推论：<code>Step::backward(a, 0) == a</code>。</li>
+</ul>
+</li>
+<li><code>Step::backward(a, n) &lt;= a</code></li>
+<li><code>Step::forward(Step::backward(a, n), n) == a</code></li>
+</ul>
+</div></details><details class="toggle method-toggle" open><summary><section id="method.backward_unchecked" class="method"><a class="src rightside" href="../../src/core/iter/range.rs.html#237">Source</a><h4 class="code-header">unsafe fn <a href="#method.backward_unchecked" class="fn">backward_unchecked</a>(start: Self, count: <a class="primitive" href="../primitive.usize.html">usize</a>) -&gt; Self</h4></section><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>step_trait</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/42168">#42168</a>)</span></div></span></summary><div class="docblock"><p>返回沿着 <em>前驱</em>（上一个值）的方向，从
+<code>self</code> 出发走 <code>count</code> 步会得到的值。</p>
+<h5 id="安全要求-1"><a class="doc-anchor" href="#%E5%AE%89%E5%85%A8%E8%A6%81%E6%B1%82-1">§</a><a id="safety"></a>安全要求</h5>
+<p>如果这个操作溢出，超出了
+<code>Self</code> 能表示的取值范围，就是未定义行为（Rust 不规定会发生什么）。如果你无法保证它
+不会溢出，请改用 <code>backward</code> 或 <code>backward_checked</code>。</p>
+<h5 id="不变量-8"><a class="doc-anchor" href="#%E4%B8%8D%E5%8F%98%E9%87%8F-8">§</a><a id="invariants"></a>不变量</h5>
+<p>对于任意的 <code>a</code>：</p>
+<ul>
+<li>如果存在某个 <code>b</code> 满足 <code>b &lt; a</code>，那么调用 <code>Step::backward_unchecked(a, 1)</code> 是安全的。</li>
+<li>如果存在 <code>b</code>、<code>n</code>，使得 <code>steps_between(&amp;b, &amp;a) == (n, Some(n))</code>，
+那么只要 <code>m &lt;= n</code>，调用 <code>Step::backward_unchecked(a, m)</code> 就是安全的。
+<ul>
+<li>推论：调用 <code>Step::backward_unchecked(a, 0)</code> 总是安全的。</li>
+</ul>
+</li>
+</ul>
+<p>对于任意的 <code>a</code> 和 <code>n</code>，在不发生溢出的前提下：</p>
+<ul>
+<li><code>Step::backward_unchecked(a, n)</code> 等价于 <code>Step::backward(a, n)</code>。</li>
+</ul>
+</div></details></div><h2 id="dyn-compatibility" class="section-header">Dyn Compatibility<a href="#dyn-compatibility" class="anchor">§</a></h2><div class="dyn-compatibility-info"><p>This trait is <b>not</b> <a href="https://doc.rust-lang.org/nightly/reference/items/traits.html#dyn-compatibility">dyn compatible</a>.</p><p><i>In older versions of Rust, dyn compatibility was called "object safety".</i></p></div><h2 id="implementors" class="section-header">Implementors<a href="#implementors" class="anchor">§</a></h2><div id="implementors-list"><div class="negative-marker"></div><section id="impl-Step-for-Char" class="impl"><a class="src rightside" href="../../src/core/iter/range.rs.html#823">Source</a><a href="#impl-Step-for-Char" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.Step.html" title="trait std::iter::Step">Step</a> for <a class="enum" href="../ascii/enum.Char.html" title="enum std::ascii::Char">AsciiChar</a></h3></section><section id="impl-Step-for-Ipv4Addr" class="impl"><a class="src rightside" href="../../src/core/iter/range.rs.html#884">Source</a><a href="#impl-Step-for-Ipv4Addr" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.Step.html" title="trait std::iter::Step">Step</a> for <a class="struct" href="../net/struct.Ipv4Addr.html" title="struct std::net::Ipv4Addr">Ipv4Addr</a></h3></section><section id="impl-Step-for-Ipv6Addr" class="impl"><a class="src rightside" href="../../src/core/iter/range.rs.html#929">Source</a><a href="#impl-Step-for-Ipv6Addr" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.Step.html" title="trait std::iter::Step">Step</a> for <a class="struct" href="../net/struct.Ipv6Addr.html" title="struct std::net::Ipv6Addr">Ipv6Addr</a></h3></section><section id="impl-Step-for-NonZero%3Cu8%3E" class="impl"><a class="src rightside" href="../../src/core/iter/range.rs.html#696-698">Source</a><a href="#impl-Step-for-NonZero%3Cu8%3E" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.Step.html" title="trait std::iter::Step">Step</a> for <a class="struct" href="../num/struct.NonZero.html" title="struct std::num::NonZero">NonZero</a>&lt;<a class="primitive" href="../primitive.u8.html">u8</a>&gt;</h3></section><section id="impl-Step-for-NonZero%3Cu16%3E" class="impl"><a class="src rightside" href="../../src/core/iter/range.rs.html#696-698">Source</a><a href="#impl-Step-for-NonZero%3Cu16%3E" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.Step.html" title="trait std::iter::Step">Step</a> for <a class="struct" href="../num/struct.NonZero.html" title="struct std::num::NonZero">NonZero</a>&lt;<a class="primitive" href="../primitive.u16.html">u16</a>&gt;</h3></section><section id="impl-Step-for-NonZero%3Cu32%3E" class="impl"><a class="src rightside" href="../../src/core/iter/range.rs.html#696-698">Source</a><a href="#impl-Step-for-NonZero%3Cu32%3E" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.Step.html" title="trait std::iter::Step">Step</a> for <a class="struct" href="../num/struct.NonZero.html" title="struct std::num::NonZero">NonZero</a>&lt;<a class="primitive" href="../primitive.u32.html">u32</a>&gt;</h3></section><section id="impl-Step-for-NonZero%3Cu64%3E" class="impl"><a class="src rightside" href="../../src/core/iter/range.rs.html#696-698">Source</a><a href="#impl-Step-for-NonZero%3Cu64%3E" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.Step.html" title="trait std::iter::Step">Step</a> for <a class="struct" href="../num/struct.NonZero.html" title="struct std::num::NonZero">NonZero</a>&lt;<a class="primitive" href="../primitive.u64.html">u64</a>&gt;</h3></section><section id="impl-Step-for-NonZero%3Cu128%3E" class="impl"><a class="src rightside" href="../../src/core/iter/range.rs.html#696-698">Source</a><a href="#impl-Step-for-NonZero%3Cu128%3E" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.Step.html" title="trait std::iter::Step">Step</a> for <a class="struct" href="../num/struct.NonZero.html" title="struct std::num::NonZero">NonZero</a>&lt;<a class="primitive" href="../primitive.u128.html">u128</a>&gt;</h3></section><section id="impl-Step-for-NonZero%3Cusize%3E" class="impl"><a class="src rightside" href="../../src/core/iter/range.rs.html#696-698">Source</a><a href="#impl-Step-for-NonZero%3Cusize%3E" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.Step.html" title="trait std::iter::Step">Step</a> for <a class="struct" href="../num/struct.NonZero.html" title="struct std::num::NonZero">NonZero</a>&lt;<a class="primitive" href="../primitive.usize.html">usize</a>&gt;</h3></section><section id="impl-Step-for-char" class="impl"><a class="src rightside" href="../../src/core/iter/range.rs.html#712">Source</a><a href="#impl-Step-for-char" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.Step.html" title="trait std::iter::Step">Step</a> for <a class="primitive" href="../primitive.char.html">char</a></h3></section><section id="impl-Step-for-i8" class="impl"><a class="src rightside" href="../../src/core/iter/range.rs.html#548-550">Source</a><a href="#impl-Step-for-i8" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.Step.html" title="trait std::iter::Step">Step</a> for <a class="primitive" href="../primitive.i8.html">i8</a></h3></section><section id="impl-Step-for-i16" class="impl"><a class="src rightside" href="../../src/core/iter/range.rs.html#548-550">Source</a><a href="#impl-Step-for-i16" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.Step.html" title="trait std::iter::Step">Step</a> for <a class="primitive" href="../primitive.i16.html">i16</a></h3></section><section id="impl-Step-for-i32" class="impl"><a class="src rightside" href="../../src/core/iter/range.rs.html#548-550">Source</a><a href="#impl-Step-for-i32" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.Step.html" title="trait std::iter::Step">Step</a> for <a class="primitive" href="../primitive.i32.html">i32</a></h3></section><section id="impl-Step-for-i64" class="impl"><a class="src rightside" href="../../src/core/iter/range.rs.html#548-550">Source</a><a href="#impl-Step-for-i64" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.Step.html" title="trait std::iter::Step">Step</a> for <a class="primitive" href="../primitive.i64.html">i64</a></h3></section><section id="impl-Step-for-i128" class="impl"><a class="src rightside" href="../../src/core/iter/range.rs.html#548-550">Source</a><a href="#impl-Step-for-i128" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.Step.html" title="trait std::iter::Step">Step</a> for <a class="primitive" href="../primitive.i128.html">i128</a></h3></section><section id="impl-Step-for-isize" class="impl"><a class="src rightside" href="../../src/core/iter/range.rs.html#548-550">Source</a><a href="#impl-Step-for-isize" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.Step.html" title="trait std::iter::Step">Step</a> for <a class="primitive" href="../primitive.isize.html">isize</a></h3></section><section id="impl-Step-for-u8" class="impl"><a class="src rightside" href="../../src/core/iter/range.rs.html#548-550">Source</a><a href="#impl-Step-for-u8" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.Step.html" title="trait std::iter::Step">Step</a> for <a class="primitive" href="../primitive.u8.html">u8</a></h3></section><section id="impl-Step-for-u16" class="impl"><a class="src rightside" href="../../src/core/iter/range.rs.html#548-550">Source</a><a href="#impl-Step-for-u16" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.Step.html" title="trait std::iter::Step">Step</a> for <a class="primitive" href="../primitive.u16.html">u16</a></h3></section><section id="impl-Step-for-u32" class="impl"><a class="src rightside" href="../../src/core/iter/range.rs.html#548-550">Source</a><a href="#impl-Step-for-u32" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.Step.html" title="trait std::iter::Step">Step</a> for <a class="primitive" href="../primitive.u32.html">u32</a></h3></section><section id="impl-Step-for-u64" class="impl"><a class="src rightside" href="../../src/core/iter/range.rs.html#548-550">Source</a><a href="#impl-Step-for-u64" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.Step.html" title="trait std::iter::Step">Step</a> for <a class="primitive" href="../primitive.u64.html">u64</a></h3></section><section id="impl-Step-for-u128" class="impl"><a class="src rightside" href="../../src/core/iter/range.rs.html#548-550">Source</a><a href="#impl-Step-for-u128" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.Step.html" title="trait std::iter::Step">Step</a> for <a class="primitive" href="../primitive.u128.html">u128</a></h3></section><section id="impl-Step-for-usize" class="impl"><a class="src rightside" href="../../src/core/iter/range.rs.html#548-550">Source</a><a href="#impl-Step-for-usize" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.Step.html" title="trait std::iter::Step">Step</a> for <a class="primitive" href="../primitive.usize.html">usize</a></h3></section></div><script src="../../trait.impl/core/iter/range/trait.Step.js" data-ignore-extern-crates="core" async></script></section></div></main></body></html>

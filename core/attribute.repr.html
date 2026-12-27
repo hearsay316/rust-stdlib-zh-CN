@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="指定一个类型的表示形式。"><title>repr - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../" data-static-root-path="../static.files/" data-current-crate="core" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../static.files/favicon-044be391.svg"></head><body class="rustdoc attribute"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">repr</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../core/index.html"><img class="rust-logo" src="../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../core/index.html">core</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">repr</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#示例" title="示例">示例</a></li></ul></section><div id="rustdoc-modnav"><h2 class="in-crate"><a href="index.html">In crate core</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1>Attribute <span class="attribute">repr</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../src/core/attribute_docs.rs.html#605">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>指定一个类型的<a href="../reference/type-layout.html#representations">表示形式</a>。</p>
+<p><code>repr</code> 要写成外部属性（outer attribute，写在某个项前面、也就是写在 # 后面的方括号里），标在 <code>struct</code>、<code>enum</code> 或 <code>union</code> 上，用来控制
+类型在内存中怎样排布（这就是它的布局）。把类型传过 <a href="https://en.wikipedia.org/wiki/Foreign_function_interface">FFI（外部函数接口，让 Rust 和其他语言写的代码互相调用）</a> 边界时需要它，
+或者每当你依赖某个特定的布局时，也需要它。</p>
+<p>可以选用的表示形式有：</p>
+<ul>
+<li><a href="../reference/type-layout.html#the-rust-representation"><code>Rust</code></a>（默认）：布局没有明确规定，不同次编译之间可能会变。</li>
+<li><a href="../reference/type-layout.html#the-c-representation"><code>C</code></a>：布局遵循 C 语言在目标平台上的规则。</li>
+<li><a href="../reference/type-layout.html#primitive-representations">原始表示形式</a>（<code>u8</code>、<code>i32</code>、<code>usize</code> 等）：设定枚举判别值
+（枚举里用来区分各个取值选项的那个整数）的类型。</li>
+<li><a href="../reference/type-layout.html#the-transparent-representation"><code>transparent</code></a>：这个类型的布局和 ABI（编译好的代码之间互相调用、传递数据时要遵守的约定）跟它唯一那个大小不为零的字段相同。</li>
+</ul>
+<p><code>align(N)</code> 和 <code>packed(N)</code> 这两个修饰符分别用来调高和调低类型的对齐（align，即数据在内存中的起始地址必须是多少的倍数）。
+<code>N</code> 必须是 2 的幂，并且不能大于 2<sup>29</sup>。这两个修饰符不能
+同时用在同一个类型上；另外，也不能创建指向 <code>packed</code> 类型中字段的引用，
+因为这些字段可能没有按要求对齐。</p>
+<h2 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="examples"></a>示例</h2>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#[repr(C, align(<span class="number">16</span>))]
+</span><span class="kw">struct </span>Foo {
+    first: u32,
+    second: u32,
+    third: u32,
+}
+
+<span class="macro">assert_eq!</span>(align_of::&lt;Foo&gt;(), <span class="number">16</span>);
+<span class="comment">// 12 bytes of fields, rounded up to a multiple of the alignment.
+</span><span class="macro">assert_eq!</span>(size_of::&lt;Foo&gt;(), <span class="number">16</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++%23%5Brepr(C,+align(16))%5D%0A++++struct+Foo+%7B%0A++++++++first:+u32,%0A++++++++second:+u32,%0A++++++++third:+u32,%0A++++%7D%0A++++%0A++++assert_eq!(align_of::%3CFoo%3E(),+16);%0A++++//+12+bytes+of+fields,+rounded+up+to+a+multiple+of+the+alignment.%0A++++assert_eq!(size_of::%3CFoo%3E(),+16);%0A%7D&amp;edition=2024"></a></div>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#[repr(C, packed(<span class="number">2</span>))]
+</span><span class="kw">struct </span>Foo {
+    first: u32,
+    second: u32,
+    third: u32,
+}
+
+<span class="macro">assert_eq!</span>(align_of::&lt;Foo&gt;(), <span class="number">2</span>);
+<span class="macro">assert_eq!</span>(size_of::&lt;Foo&gt;(), <span class="number">12</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++%23%5Brepr(C,+packed(2))%5D%0A++++struct+Foo+%7B%0A++++++++first:+u32,%0A++++++++second:+u32,%0A++++++++third:+u32,%0A++++%7D%0A++++%0A++++assert_eq!(align_of::%3CFoo%3E(),+2);%0A++++assert_eq!(size_of::%3CFoo%3E(),+12);%0A%7D&amp;edition=2024"></a></div>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#[repr(C)]
+</span><span class="kw">struct </span>Foo&lt;T&gt; {
+    item: T,
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++%23%5Brepr(C)%5D%0A++++struct+Foo%3CT%3E+%7B%0A++++++++item:+T,%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<p><code>Foo</code> 按 C 语言的规则布局，并且保证按 16 字节对齐。</p>
+<p>表示形式是类型定义本身的属性，所以它不取决于泛型（译注：原文这里缺了半句，这半句是按上下文补出的）
+参数：下面的 <code>Foo&lt;u8&gt;</code> 和 <code>Foo&lt;u64&gt;</code> 都使用 <code>C</code> 表示形式。它们实际的
+布局仍然不同，因为布局取决于 <code>T</code>。</p>
+</div></details></section></div></main></body></html>

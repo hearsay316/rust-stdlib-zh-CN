@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="把 `src` 解释成 `&#38;Dst` 类型，然后读取 `src`，但不移动 里面的值。"><title>transmute_copy in std::mem - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc fn"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">transmute_copy</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../std/index.html"><img class="rust-logo" src="../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">transmute_<wbr>copy</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#安全要求" title="安全要求">安全要求</a></li><li><a href="#示例" title="示例">示例</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="index.html">In std::<wbr>mem</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">std</a>::<wbr><a href="index.html">mem</a></div><h1>Function <span class="fn">transmute_<wbr>copy</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><span class="since" title="Stable since Rust version 1.0.0, const since 1.74.0">1.0.0 (const: 1.74.0)</span> · <a class="src" href="../../src/core/mem/mod.rs.html#1148">Source</a> </span></div><pre class="rust item-decl"><code>pub const unsafe fn transmute_copy&lt;Src, Dst&gt;(src: <a class="primitive" href="../primitive.reference.html">&amp;Src</a>) -&gt; Dst<div class="where">where
+    Src: ?<a class="trait" href="../marker/trait.Sized.html" title="trait std::marker::Sized">Sized</a>,</div></code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>把 <code>src</code> 解释成 <code>&amp;Dst</code> 类型，然后读取 <code>src</code>，但不移动
+里面的值。</p>
+<p>这个函数会不加检查地假定指针 <code>src</code> 指向的内存有 <a href="fn.size_of.html" title="fn std::mem::size_of"><code>size_of::&lt;Dst&gt;</code></a>
+个字节是有效的：它先把 <code>&amp;Src</code> 重新解释成 <code>&amp;Dst</code>，再读取这个 <code>&amp;Dst</code>（不过这一步的做法，
+就算 <code>&amp;Dst</code> 的对齐要求比 <code>&amp;Src</code> 更严格，也是正确的）。
+它还会不加检查地把里面的值复制一份，而不是从 <code>src</code> 里把值移动出去。</p>
+<p>如果 <code>Src</code> 和 <code>Dst</code> 的大小不一样，并不会产生编译错误，但
+我们强烈建议只在 <code>Src</code> 和 <code>Dst</code> 大小
+相同的地方调用这个函数。如果 <code>Dst</code> 更大，这个函数就会引发<a href="../../reference/behavior-considered-undefined.html">未定义行为</a>（Rust 不规定会发生什么），
+也就是说，比 <code>Src</code> 更大。</p>
+<p>如果你手里的是裸指针（raw pointer，不受 Rust 安全检查保护的指针）而不是引用，那么你可能想找的是
+<code>src.cast::&lt;Dst&gt;().</code><a href="../primitive.pointer.html#method.read_unaligned" title="primitive pointer"><code>read_unaligned()</code></a>。</p>
+<h2 id="安全要求"><a class="doc-anchor" href="#%E5%AE%89%E5%85%A8%E8%A6%81%E6%B1%82">§</a><a id="safety"></a>安全要求</h2>
+<ul>
+<li>要求 <code>size_of_val::&lt;Src&gt;(src) &gt;= size_of::&lt;Dst&gt;()</code></li>
+<li><code>src</code> 后面的前 <code>size_of::&lt;Dst&gt;()</code> 个字节必须是<em>可读的</em></li>
+<li><code>src</code> 后面的前 <code>size_of::&lt;Dst&gt;()</code> 个字节，在
+按 <code>Dst</code> 解释时必须是*<a href="../../reference/behavior-considered-undefined.html#r-undefined.validity">有效</a>*</li>
+</ul>
+<p>除此之外，请记住，大多数类型除了“在类型层面算作已初始化”之外，
+还有额外的不变量（必须始终满足的条件）。例如，一个用 <code>1</code> 初始化出来的 <a href="../../std/vec/struct.Vec.html"><code>Vec&lt;T&gt;</code></a>
+算作已初始化（按目前的实现来看是这样；但这并不构成
+稳定的保证），因为编译器对它唯一知道的要求，
+就是数据指针不能为空。创建这样一个 <code>Vec&lt;T&gt;</code> 不会
+<em>立即</em>造成未定义行为（UB，Rust 不规定会发生什么），但在执行大多数安全操作时
+（包括丢弃它）都会造成未定义行为。</p>
+<h2 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="examples"></a>示例</h2>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::mem;
+
+<span class="attr">#[repr(packed)]
+</span><span class="kw">struct </span>Foo {
+    bar: u8,
+}
+
+<span class="kw">let </span>foo_array = [<span class="number">10u8</span>];
+
+<span class="kw">unsafe </span>{
+    <span class="comment">// Copy the data from 'foo_array' and treat it as a 'Foo'
+    </span><span class="kw">let </span><span class="kw-2">mut </span>foo_struct: Foo = mem::transmute_copy(<span class="kw-2">&amp;</span>foo_array);
+    <span class="macro">assert_eq!</span>(foo_struct.bar, <span class="number">10</span>);
+
+    <span class="comment">// Modify the copied data
+    </span>foo_struct.bar = <span class="number">20</span>;
+    <span class="macro">assert_eq!</span>(foo_struct.bar, <span class="number">20</span>);
+}
+
+<span class="comment">// The contents of 'foo_array' should not have changed
+</span><span class="macro">assert_eq!</span>(foo_array, [<span class="number">10</span>]);
+
+<span class="kw">let </span>bytes: <span class="kw-2">&amp;</span>[u8] = <span class="kw-2">&amp;</span>[<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>, <span class="number">5</span>, <span class="number">6</span>, <span class="number">7</span>];
+<span class="macro">assert_eq!</span>(
+    <span class="kw">unsafe </span>{ mem::transmute_copy::&lt;[u8], u32&gt;(bytes) },
+    u32::from_ne_bytes(<span class="kw-2">*</span>bytes.first_chunk().unwrap()),
+);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::mem;%0A++++%0A++++%23%5Brepr(packed)%5D%0A++++struct+Foo+%7B%0A++++++++bar:+u8,%0A++++%7D%0A++++%0A++++let+foo_array+=+%5B10u8%5D;%0A++++%0A++++unsafe+%7B%0A++++++++//+Copy+the+data+from+'foo_array'+and+treat+it+as+a+'Foo'%0A++++++++let+mut+foo_struct:+Foo+=+mem::transmute_copy(%26foo_array);%0A++++++++assert_eq!(foo_struct.bar,+10);%0A++++%0A++++++++//+Modify+the+copied+data%0A++++++++foo_struct.bar+=+20;%0A++++++++assert_eq!(foo_struct.bar,+20);%0A++++%7D%0A++++%0A++++//+The+contents+of+'foo_array'+should+not+have+changed%0A++++assert_eq!(foo_array,+%5B10%5D);%0A++++%0A++++let+bytes:+%26%5Bu8%5D+=+%26%5B1,+2,+3,+4,+5,+6,+7%5D;%0A++++assert_eq!(%0A++++++++unsafe+%7B+mem::transmute_copy::%3C%5Bu8%5D,+u32%3E(bytes)+%7D,%0A++++++++u32::from_ne_bytes(*bytes.first_chunk().unwrap()),%0A++++);%0A%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>

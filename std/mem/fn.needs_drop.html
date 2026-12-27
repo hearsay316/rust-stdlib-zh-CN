@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="如果丢弃（drop，也就是销毁值并运行它的析构函数）类型为 `T` 的值这件事有影响，就返回 `true`。"><title>needs_drop in std::mem - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc fn"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">needs_drop</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../std/index.html"><img class="rust-logo" src="../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">needs_<wbr>drop</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#示例" title="示例">示例</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="index.html">In std::<wbr>mem</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">std</a>::<wbr><a href="index.html">mem</a></div><h1>Function <span class="fn">needs_<wbr>drop</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><span class="since" title="Stable since Rust version 1.21.0, const since 1.36.0">1.21.0 (const: 1.36.0)</span> · <a class="src" href="../../src/core/mem/mod.rs.html#707">Source</a> </span></div><pre class="rust item-decl"><code>pub const fn needs_drop&lt;T&gt;() -&gt; <a class="primitive" href="../primitive.bool.html">bool</a><div class="where">where
+    T: ?<a class="trait" href="../marker/trait.Sized.html" title="trait std::marker::Sized">Sized</a>,</div></code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>如果丢弃（drop，也就是销毁值并运行它的析构函数）类型为 <code>T</code> 的值这件事有影响，就返回 <code>true</code>。</p>
+<p>这个结果只是一个纯粹用于优化的提示，实现时可以偏保守：
+对于实际上并不需要丢弃的类型，它也可能返回 <code>true</code>。
+因此，永远返回 <code>true</code> 也可以是这个函数的一种合法实现。
+不过，如果这个函数实际上返回了 <code>false</code>，那你
+就可以肯定丢弃 <code>T</code> 不会有任何副作用。</p>
+<p>像集合（collection，用来装很多值的容器）这样的东西，其底层实现需要手动
+丢弃自己的数据，这时就应该用这个函数，免得不必要地
+在自己被销毁时去尝试丢弃全部内容。这样做也许不会
+给发布构建（release build）带来区别（因为没有副作用的循环很容易被
+发现并删除），但对调试构建（debug build）来说往往是很大的收获。</p>
+<p>注意，<a href="../ptr/fn.drop_in_place.html" title="fn std::ptr::drop_in_place"><code>drop_in_place</code></a> 自己已经会做这项检查，所以如果你的工作
+可以归结为次数不多的几次 <a href="../ptr/fn.drop_in_place.html" title="fn std::ptr::drop_in_place"><code>drop_in_place</code></a> 调用，那就没必要再用这个函数。
+特别要注意，你可以对一个切片调用 <a href="../ptr/fn.drop_in_place.html" title="fn std::ptr::drop_in_place"><code>drop_in_place</code></a>，
+这样它对所有值只做一次 needs_drop 检查。</p>
+<p>所以，像 Vec 这样的类型只是直接 <code>drop_in_place(&amp;mut self[..])</code>，并不显式使用
+<code>needs_drop</code>。而像 <a href="../../std/collections/struct.HashMap.html"><code>HashMap</code></a> 这样的类型，则必须
+一次丢弃一个值，所以应该使用这个 API。</p>
+<h2 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="examples"></a>示例</h2>
+<p>下面举例说明一个集合可以怎样使用 <code>needs_drop</code>：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::{mem, ptr};
+
+<span class="kw">pub struct </span>MyCollection&lt;T&gt; {
+    <span class="comment">/* ... */
+</span>}
+
+<span class="kw">impl</span>&lt;T&gt; Drop <span class="kw">for </span>MyCollection&lt;T&gt; {
+    <span class="kw">fn </span>drop(<span class="kw-2">&amp;mut </span><span class="self">self</span>) {
+        <span class="kw">unsafe </span>{
+            <span class="comment">// drop the data
+            </span><span class="kw">if </span>mem::needs_drop::&lt;T&gt;() {
+                <span class="kw">for </span>x <span class="kw">in </span><span class="self">self</span>.iter_mut() {
+                    ptr::drop_in_place(x);
+                }
+            }
+            <span class="self">self</span>.free_buffer();
+        }
+    }
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::%7Bmem,+ptr%7D;%0A++++%0A++++pub+struct+MyCollection%3CT%3E+%7B%0A++++++data:+%5BT;+1%5D,%0A++++++++/*+...+*/%0A++++%7D%0A++++impl%3CT%3E+MyCollection%3CT%3E+%7B%0A++++++fn+iter_mut(%26mut+self)+-%3E+%26mut+%5BT%5D+%7B+%26mut+self.data+%7D%0A++++++fn+free_buffer(%26mut+self)+%7B%7D%0A++++%7D%0A++++%0A++++impl%3CT%3E+Drop+for+MyCollection%3CT%3E+%7B%0A++++++++fn+drop(%26mut+self)+%7B%0A++++++++++++unsafe+%7B%0A++++++++++++++++//+drop+the+data%0A++++++++++++++++if+mem::needs_drop::%3CT%3E()+%7B%0A++++++++++++++++++++for+x+in+self.iter_mut()+%7B%0A++++++++++++++++++++++++ptr::drop_in_place(x);%0A++++++++++++++++++++%7D%0A++++++++++++++++%7D%0A++++++++++++++++self.free_buffer();%0A++++++++++++%7D%0A++++++++%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>

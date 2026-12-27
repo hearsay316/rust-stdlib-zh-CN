@@ -1,0 +1,1090 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `core\src\attribute_docs.rs`."><title>attribute_docs.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="core" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="../../static.files/src-script-813739b1.js"></script><script defer src="../../src-files.js"></script><script defer src="../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc src"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">core/</div>attribute_docs.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-4"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="attr">#[doc(attribute = <span class="string">"must_use"</span>)]
+<a href=#2 id=2 data-nosnippet>2</a></span><span class="comment">//
+<a href=#3 id=3 data-nosnippet>3</a></span><span class="doccomment">/// 当某个值被忽略时发出警告。
+<a href=#4 id=4 data-nosnippet>4</a>///
+<a href=#5 id=5 data-nosnippet>5</a>/// `must_use` 属性（贴在代码上的标记）用在这样的值上：只是创建或返回它们
+<a href=#6 id=6 data-nosnippet>6</a>/// 往往还不够。如果一个标了 `#[must_use]` 的值被创建出来，之后又被忽略，
+<a href=#7 id=7 data-nosnippet>7</a>/// 编译器就会通过 [`unused_must_use`] 这条 lint（编译器用来检查代码、发现问题就发出警告的规则）发出警告。
+<a href=#8 id=8 data-nosnippet>8</a>///
+<a href=#9 id=9 data-nosnippet>9</a>/// 这种属性最常出现在表示重要状态或结果的类型上。例如，
+<a href=#10 id=10 data-nosnippet>10</a>/// [`Result`] 就标了 `#[must_use]`，因为忽略一个错误值可能会让一次失败的操作被悄悄掩盖。
+<a href=#11 id=11 data-nosnippet>11</a>/// 在下面的例子里，返回的 [`Result`] 是唯一能看出“写出消息”这个操作
+<a href=#12 id=12 data-nosnippet>12</a>/// 可能失败的迹象：
+<a href=#13 id=13 data-nosnippet>13</a>///
+<a href=#14 id=14 data-nosnippet>14</a>/// ```
+<a href=#15 id=15 data-nosnippet>15</a>/// # #![allow(unused_must_use)]
+<a href=#16 id=16 data-nosnippet>16</a>/// fn write_message() -&gt; std::io::Result&lt;()&gt; {
+<a href=#17 id=17 data-nosnippet>17</a>///     // Write the message...
+<a href=#18 id=18 data-nosnippet>18</a>///     Ok(())
+<a href=#19 id=19 data-nosnippet>19</a>/// }
+<a href=#20 id=20 data-nosnippet>20</a>///
+<a href=#21 id=21 data-nosnippet>21</a>/// write_message();
+<a href=#22 id=22 data-nosnippet>22</a>/// ```
+<a href=#23 id=23 data-nosnippet>23</a>///
+<a href=#24 id=24 data-nosnippet>24</a>/// 忽略这个 [`Result`] 就会触发下面的警告：
+<a href=#25 id=25 data-nosnippet>25</a>///
+<a href=#26 id=26 data-nosnippet>26</a>/// ```text
+<a href=#27 id=27 data-nosnippet>27</a>/// warning: unused `Result` that must be used
+<a href=#28 id=28 data-nosnippet>28</a>///   = note: this `Result` may be an `Err` variant, which should be handled
+<a href=#29 id=29 data-nosnippet>29</a>///   = note: `#[warn(unused_must_use)]` (part of `#[warn(unused)]`) on by default
+<a href=#30 id=30 data-nosnippet>30</a>/// help: use `let _ = ...` to ignore the resulting value
+<a href=#31 id=31 data-nosnippet>31</a>/// ```
+<a href=#32 id=32 data-nosnippet>32</a>///
+<a href=#33 id=33 data-nosnippet>33</a>/// future（代表一次异步计算的对象，结果要等它完成后才能拿到）类型的值也标了 `#[must_use]`：创建一个 future 并不会让它开始运行，所以忽略它往往
+<a href=#34 id=34 data-nosnippet>34</a>/// 意味着原本想做的异步工作根本没有发生。
+<a href=#35 id=35 data-nosnippet>35</a>///
+<a href=#36 id=36 data-nosnippet>36</a>/// 你也可以把 `#[must_use]` 放在函数、方法或 trait（规定类型需提供哪些能力的约定）的声明上。放在函数或
+<a href=#37 id=37 data-nosnippet>37</a>/// 方法上时，如果忽略了那次调用的返回值，就会发出警告：
+<a href=#38 id=38 data-nosnippet>38</a>///
+<a href=#39 id=39 data-nosnippet>39</a>/// ```
+<a href=#40 id=40 data-nosnippet>40</a>/// # #![allow(unused_must_use)]
+<a href=#41 id=41 data-nosnippet>41</a>/// #[must_use]
+<a href=#42 id=42 data-nosnippet>42</a>/// fn make_token() -&gt; String {
+<a href=#43 id=43 data-nosnippet>43</a>///     String::from("token")
+<a href=#44 id=44 data-nosnippet>44</a>/// }
+<a href=#45 id=45 data-nosnippet>45</a>///
+<a href=#46 id=46 data-nosnippet>46</a>/// // Ignoring this call's return value triggers `unused_must_use`.
+<a href=#47 id=47 data-nosnippet>47</a>/// make_token();
+<a href=#48 id=48 data-nosnippet>48</a>/// ```
+<a href=#49 id=49 data-nosnippet>49</a>///
+<a href=#50 id=50 data-nosnippet>50</a>/// 放在 trait 上时，如果函数返回的是不透明类型（opaque type，只告诉你它实现了哪些 trait、不告诉你具体是什么类型，写作 `impl Trait`）或者 trait
+<a href=#51 id=51 data-nosnippet>51</a>/// 对象（trait object，写作 `dyn Trait`），并且它的约束（要求它必须实现哪些 trait）里包含这个 trait，就会发出警告。你创建了一个 future
+<a href=#52 id=52 data-nosnippet>52</a>/// 却从不去轮询（poll，主动问它好了没有）或 await 它时会收到警告，原因就在这里：`async fn` 返回的是一个实现了 [`Future`] 的不透明类型。
+<a href=#53 id=53 data-nosnippet>53</a>///
+<a href=#54 id=54 data-nosnippet>54</a>/// 这个属性还可以带一条消息，用来说明调用者应该怎么处理这个值：
+<a href=#55 id=55 data-nosnippet>55</a>///
+<a href=#56 id=56 data-nosnippet>56</a>/// ```
+<a href=#57 id=57 data-nosnippet>57</a>/// # #![allow(dead_code)]
+<a href=#58 id=58 data-nosnippet>58</a>/// #[must_use = "call `.finish()` to complete the operation"]
+<a href=#59 id=59 data-nosnippet>59</a>/// fn start_operation() -&gt; Operation {
+<a href=#60 id=60 data-nosnippet>60</a>///     Operation
+<a href=#61 id=61 data-nosnippet>61</a>/// }
+<a href=#62 id=62 data-nosnippet>62</a>///
+<a href=#63 id=63 data-nosnippet>63</a>/// struct Operation;
+<a href=#64 id=64 data-nosnippet>64</a>/// ```
+<a href=#65 id=65 data-nosnippet>65</a>///
+<a href=#66 id=66 data-nosnippet>66</a>/// 如果有意忽略这个值才是正确的做法，可以把它绑定到 `_`，或者调用 [`drop`]：
+<a href=#67 id=67 data-nosnippet>67</a>///
+<a href=#68 id=68 data-nosnippet>68</a>/// ```
+<a href=#69 id=69 data-nosnippet>69</a>/// # #[must_use]
+<a href=#70 id=70 data-nosnippet>70</a>/// # fn make_token() -&gt; String {
+<a href=#71 id=71 data-nosnippet>71</a>/// #     String::from("token")
+<a href=#72 id=72 data-nosnippet>72</a>/// # }
+<a href=#73 id=73 data-nosnippet>73</a>/// let _ = make_token();
+<a href=#74 id=74 data-nosnippet>74</a>/// drop(make_token());
+<a href=#75 id=75 data-nosnippet>75</a>/// ```
+<a href=#76 id=76 data-nosnippet>76</a>///
+<a href=#77 id=77 data-nosnippet>77</a>/// 这个属性只是一个发出警告的工具，并不是类型系统（编译器用来检查值和操作是否匹配的一套规则）里的规定。代码仍然可以明确地丢弃一个
+<a href=#78 id=78 data-nosnippet>78</a>/// 标有 `#[must_use]` 的值，编译器也并不要求调用者一定去检查这个值
+<a href=#79 id=79 data-nosnippet>79</a>/// 或者对它做别的处理。
+<a href=#80 id=80 data-nosnippet>80</a>///
+<a href=#81 id=81 data-nosnippet>81</a>/// 更多信息请看 Rust 参考手册（Reference）里关于 [`must_use` 属性][the `must_use` attribute] 的说明。
+<a href=#82 id=82 data-nosnippet>82</a>///
+<a href=#83 id=83 data-nosnippet>83</a>/// [`unused_must_use`]: ../rustc/lints/listing/warn-by-default.html#unused-must-use
+<a href=#84 id=84 data-nosnippet>84</a>/// [the `must_use` attribute]: ../reference/attributes/diagnostics.html#the-must_use-attribute
+<a href=#85 id=85 data-nosnippet>85</a></span><span class="kw">const _</span>: () = ();
+<a href=#86 id=86 data-nosnippet>86</a>
+<a href=#87 id=87 data-nosnippet>87</a><span class="attr">#[doc(attribute = <span class="string">"allow"</span>)]
+<a href=#88 id=88 data-nosnippet>88</a></span><span class="comment">//
+<a href=#89 id=89 data-nosnippet>89</a></span><span class="doccomment">/// `allow` 属性（贴在代码上的标记）可以压掉某些 lint（编译器用来检查代码、发现可疑之处就报告的规则）的诊断信息，不让它们变成
+<a href=#90 id=90 data-nosnippet>90</a>/// 警告或错误。它可以用在任何一条 lint 或一个 lint 组上（除了
+<a href=#91 id=91 data-nosnippet>91</a>/// 被设为 [`forbid`] 的那些）。
+<a href=#92 id=92 data-nosnippet>92</a>///
+<a href=#93 id=93 data-nosnippet>93</a>/// ```
+<a href=#94 id=94 data-nosnippet>94</a>/// #[allow(dead_code)]
+<a href=#95 id=95 data-nosnippet>95</a>/// fn unused_function() {
+<a href=#96 id=96 data-nosnippet>96</a>///     // ...
+<a href=#97 id=97 data-nosnippet>97</a>/// }
+<a href=#98 id=98 data-nosnippet>98</a>///
+<a href=#99 id=99 data-nosnippet>99</a>/// fn main() {
+<a href=#100 id=100 data-nosnippet>100</a>///   // `unused_function` does not generate a compiler warning.
+<a href=#101 id=101 data-nosnippet>101</a>/// }
+<a href=#102 id=102 data-nosnippet>102</a>/// ```
+<a href=#103 id=103 data-nosnippet>103</a>///
+<a href=#104 id=104 data-nosnippet>104</a>/// 如果没有 `#[allow(dead_code)]`，上面这个例子就会输出：
+<a href=#105 id=105 data-nosnippet>105</a>///
+<a href=#106 id=106 data-nosnippet>106</a>/// ```text
+<a href=#107 id=107 data-nosnippet>107</a>/// warning: function `unused_function` is never used
+<a href=#108 id=108 data-nosnippet>108</a>///  --&gt; main.rs:1:4
+<a href=#109 id=109 data-nosnippet>109</a>///   |
+<a href=#110 id=110 data-nosnippet>110</a>/// 1 | fn unused_function() {
+<a href=#111 id=111 data-nosnippet>111</a>///   |    ^^^^^^^^^^^^^^^
+<a href=#112 id=112 data-nosnippet>112</a>///   |
+<a href=#113 id=113 data-nosnippet>113</a>///   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+<a href=#114 id=114 data-nosnippet>114</a>///
+<a href=#115 id=115 data-nosnippet>115</a>///   warning: 1 warning emitted
+<a href=#116 id=116 data-nosnippet>116</a>/// ```
+<a href=#117 id=117 data-nosnippet>117</a>///
+<a href=#118 id=118 data-nosnippet>118</a>/// 用逗号分隔，可以一次把多条 lint 设为 `allow`：
+<a href=#119 id=119 data-nosnippet>119</a>///
+<a href=#120 id=120 data-nosnippet>120</a>/// ```
+<a href=#121 id=121 data-nosnippet>121</a>/// #[allow(unused_variables, unused_mut)]
+<a href=#122 id=122 data-nosnippet>122</a>/// fn main() {
+<a href=#123 id=123 data-nosnippet>123</a>///     let mut x: u32 = 42;
+<a href=#124 id=124 data-nosnippet>124</a>/// }
+<a href=#125 id=125 data-nosnippet>125</a>/// ```
+<a href=#126 id=126 data-nosnippet>126</a>///
+<a href=#127 id=127 data-nosnippet>127</a>/// 这主要用在代码还处在开发阶段的时候，用来避免出现 lint 警告或错误。
+<a href=#128 id=128 data-nosnippet>128</a>///
+<a href=#129 id=129 data-nosnippet>129</a>/// 它不能覆盖已经设为 [`forbid`] 的 lint。
+<a href=#130 id=130 data-nosnippet>130</a>///
+<a href=#131 id=131 data-nosnippet>131</a>/// 另外还要注意，滥用 `allow` 可能让代码更难维护，
+<a href=#132 id=132 data-nosnippet>132</a>/// 甚至可能把问题藏起来。为了减轻这个问题，更推荐使用 `expect` 属性。
+<a href=#133 id=133 data-nosnippet>133</a>///
+<a href=#134 id=134 data-nosnippet>134</a>/// `allow` 可以被 [`warn`]、[`deny`] 和 [`forbid`] 覆盖。
+<a href=#135 id=135 data-nosnippet>135</a>///
+<a href=#136 id=136 data-nosnippet>136</a>/// rustc（Rust 编译器）支持哪些 lint 检查，以及它们的默认设置，都可以用 `rustc -W help` 查到，
+<a href=#137 id=137 data-nosnippet>137</a>/// 这些检查也都写进了 [`rustc` 手册][the `rustc` book]。
+<a href=#138 id=138 data-nosnippet>138</a>///
+<a href=#139 id=139 data-nosnippet>139</a>/// [the `rustc` book]: ../rustc/lints/listing/index.html
+<a href=#140 id=140 data-nosnippet>140</a>///
+<a href=#141 id=141 data-nosnippet>141</a>/// 更多信息请看 Rust 参考手册（Reference）里关于 [`allow` 属性][the `allow` attribute] 的说明。
+<a href=#142 id=142 data-nosnippet>142</a>///
+<a href=#143 id=143 data-nosnippet>143</a>/// [the `allow` attribute]: ../reference/attributes/diagnostics.html#lint-check-attributes
+<a href=#144 id=144 data-nosnippet>144</a>/// [`forbid`]: ./attribute.forbid.html
+<a href=#145 id=145 data-nosnippet>145</a>/// [`warn`]: ./attribute.warn.html
+<a href=#146 id=146 data-nosnippet>146</a>/// [`deny`]: ./attribute.deny.html
+<a href=#147 id=147 data-nosnippet>147</a></span><span class="kw">const _</span>: () = ();
+<a href=#148 id=148 data-nosnippet>148</a>
+<a href=#149 id=149 data-nosnippet>149</a><span class="attr">#[doc(attribute = <span class="string">"cfg"</span>)]
+<a href=#150 id=150 data-nosnippet>150</a></span><span class="comment">//
+<a href=#151 id=151 data-nosnippet>151</a></span><span class="doccomment">/// 用于条件编译（根据条件决定某段代码要不要被编译）。
+<a href=#152 id=152 data-nosnippet>152</a>///
+<a href=#153 id=153 data-nosnippet>153</a>/// `cfg` 属性（贴在代码上的标记）让一个项（item，函数、结构体这类代码单元）只在特定条件下才被编译，否则
+<a href=#154 id=154 data-nosnippet>154</a>/// 它会被忽略。
+<a href=#155 id=155 data-nosnippet>155</a>///
+<a href=#156 id=156 data-nosnippet>156</a>/// ```
+<a href=#157 id=157 data-nosnippet>157</a>/// // Only compiles this function for Linux.
+<a href=#158 id=158 data-nosnippet>158</a>/// #[cfg(target_os = "linux")]
+<a href=#159 id=159 data-nosnippet>159</a>/// fn platform_specific() {
+<a href=#160 id=160 data-nosnippet>160</a>///     println!("Running on Linux");
+<a href=#161 id=161 data-nosnippet>161</a>/// }
+<a href=#162 id=162 data-nosnippet>162</a>///
+<a href=#163 id=163 data-nosnippet>163</a>/// // Only compiles this function if not for Linux.
+<a href=#164 id=164 data-nosnippet>164</a>/// #[cfg(not(target_os = "linux"))]
+<a href=#165 id=165 data-nosnippet>165</a>/// fn platform_specific() {
+<a href=#166 id=166 data-nosnippet>166</a>///     println!("Running on something else");
+<a href=#167 id=167 data-nosnippet>167</a>/// }
+<a href=#168 id=168 data-nosnippet>168</a>/// ```
+<a href=#169 id=169 data-nosnippet>169</a>///
+<a href=#170 id=170 data-nosnippet>170</a>/// 取决于你面向的目标平台（程序要运行在哪种系统上），这两个函数中只会有一个
+<a href=#171 id=171 data-nosnippet>171</a>/// 在编译时被考虑到。
+<a href=#172 id=172 data-nosnippet>172</a>///
+<a href=#173 id=173 data-nosnippet>173</a>/// 条件还可以用 `all(...)`、`any(...)` 和 `not(...)` 组合起来：
+<a href=#174 id=174 data-nosnippet>174</a>///
+<a href=#175 id=175 data-nosnippet>175</a>/// * `all`：当给出的所有判断条件（谓词）都为真时，结果为真。
+<a href=#176 id=176 data-nosnippet>176</a>/// * `any`：当给出的判断条件中至少有一个为真时，结果为真。
+<a href=#177 id=177 data-nosnippet>177</a>/// * `not`：判断条件为假时结果为真，判断条件为真时结果为假。
+<a href=#178 id=178 data-nosnippet>178</a>///
+<a href=#179 id=179 data-nosnippet>179</a>/// ```
+<a href=#180 id=180 data-nosnippet>180</a>/// #[cfg(all(unix, target_pointer_width = "64"))]
+<a href=#181 id=181 data-nosnippet>181</a>/// fn unix_64bit() {
+<a href=#182 id=182 data-nosnippet>182</a>///     // ...
+<a href=#183 id=183 data-nosnippet>183</a>/// }
+<a href=#184 id=184 data-nosnippet>184</a>/// ```
+<a href=#185 id=185 data-nosnippet>185</a>///
+<a href=#186 id=186 data-nosnippet>186</a>/// 如果你想在代码里的 [`if`] 条件中使用这套机制，
+<a href=#187 id=187 data-nosnippet>187</a>/// 可以使用 [`cfg!`] 宏。想有条件地添加某个属性，
+<a href=#188 id=188 data-nosnippet>188</a>/// 请看 [`cfg_attr`]。
+<a href=#189 id=189 data-nosnippet>189</a>///
+<a href=#190 id=190 data-nosnippet>190</a>/// 更多信息请看 Rust 参考手册（Reference）里关于 [`cfg` 属性][the `cfg` attribute] 的说明。
+<a href=#191 id=191 data-nosnippet>191</a>///
+<a href=#192 id=192 data-nosnippet>192</a>/// [`cfg_attr`]: ./attribute.cfg_attr.html
+<a href=#193 id=193 data-nosnippet>193</a>/// [the `cfg` attribute]: ../reference/conditional-compilation.html#the-cfg-attribute
+<a href=#194 id=194 data-nosnippet>194</a>/// [`if`]: ./keyword.if.html
+<a href=#195 id=195 data-nosnippet>195</a></span><span class="kw">const _</span>: () = ();
+<a href=#196 id=196 data-nosnippet>196</a>
+<a href=#197 id=197 data-nosnippet>197</a><span class="attr">#[doc(attribute = <span class="string">"crate_name"</span>)]
+<a href=#198 id=198 data-nosnippet>198</a></span><span class="comment">//
+<a href=#199 id=199 data-nosnippet>199</a></span><span class="doccomment">/// 指定 crate（Rust 的代码包）的名字。
+<a href=#200 id=200 data-nosnippet>200</a>///
+<a href=#201 id=201 data-nosnippet>201</a>/// `crate_name` 要写成内部属性（inner attribute，写在文件或模块开头、也就是写成 #! 再加上一对方括号），放在 crate 根（crate 最外层的模块）的顶部，用来
+<a href=#202 id=202 data-nosnippet>202</a>/// 指定一个 crate 的名字。
+<a href=#203 id=203 data-nosnippet>203</a>///
+<a href=#204 id=204 data-nosnippet>204</a>/// ```
+<a href=#205 id=205 data-nosnippet>205</a>/// #![crate_name = "my_crate"]
+<a href=#206 id=206 data-nosnippet>206</a>/// ```
+<a href=#207 id=207 data-nosnippet>207</a>///
+<a href=#208 id=208 data-nosnippet>208</a>/// crate 的名字不能为空，而且只能包含 [Unicode 字母和数字][Unicode alphanumeric]或者
+<a href=#209 id=209 data-nosnippet>209</a>/// `_`（U+005F）字符。
+<a href=#210 id=210 data-nosnippet>210</a>///
+<a href=#211 id=211 data-nosnippet>211</a>/// 注意，这里指定的名字必须和 `--crate-name` 标志（flag，命令行选项）给出的名字一致。
+<a href=#212 id=212 data-nosnippet>212</a>///
+<a href=#213 id=213 data-nosnippet>213</a>/// ```text
+<a href=#214 id=214 data-nosnippet>214</a>/// error: `--crate-name` and `#[crate_name]` are required to match, but `cli_name` != `attr_name`
+<a href=#215 id=215 data-nosnippet>215</a>///  --&gt; main.rs:1:17
+<a href=#216 id=216 data-nosnippet>216</a>///   |
+<a href=#217 id=217 data-nosnippet>217</a>/// 1 | #![crate_name = "attr_name"]
+<a href=#218 id=218 data-nosnippet>218</a>///   |                 ^^^^^^^^^^^
+<a href=#219 id=219 data-nosnippet>219</a>/// ```
+<a href=#220 id=220 data-nosnippet>220</a>///
+<a href=#221 id=221 data-nosnippet>221</a>/// 在 Cargo（Rust 的构建工具和包管理器）项目中，crate 的名字总是通过 `--crate-name` 传给编译器，这个名字取自 target（Cargo 要构建的东西，比如一个库或一个可执行程序）的
+<a href=#222 id=222 data-nosnippet>222</a>/// 名字：如果设置了 `[lib] name` 或 `[[bin]] name`，就用它；否则，库和主要的二进制目标（编译出来的可执行程序）用 `[package] name`，
+<a href=#223 id=223 data-nosnippet>223</a>/// 其他二进制目标则用源文件名。因此 `crate_name` 属性
+<a href=#224 id=224 data-nosnippet>224</a>/// 在这里是多余的：它起不到任何作用，而且如果写了它，它就必须和 Cargo 给出的名字一致，
+<a href=#225 id=225 data-nosnippet>225</a>/// 否则 `rustc` 会报错。
+<a href=#226 id=226 data-nosnippet>226</a>///
+<a href=#227 id=227 data-nosnippet>227</a>/// 更多信息请看 Rust 参考手册（Reference）里关于 [`crate_name` 属性][the `crate_name` attribute] 的说明。
+<a href=#228 id=228 data-nosnippet>228</a>///
+<a href=#229 id=229 data-nosnippet>229</a>/// [Unicode alphanumeric]: ../std/primitive.char.html#method.is_alphanumeric
+<a href=#230 id=230 data-nosnippet>230</a>/// [the `crate_name` attribute]: ../reference/crates-and-source-files.html#the-crate_name-attribute
+<a href=#231 id=231 data-nosnippet>231</a></span><span class="kw">const _</span>: () = ();
+<a href=#232 id=232 data-nosnippet>232</a>
+<a href=#233 id=233 data-nosnippet>233</a><span class="attr">#[doc(attribute = <span class="string">"crate_type"</span>)]
+<a href=#234 id=234 data-nosnippet>234</a></span><span class="comment">//
+<a href=#235 id=235 data-nosnippet>235</a></span><span class="doccomment">/// 指定 crate 的类型。
+<a href=#236 id=236 data-nosnippet>236</a>///
+<a href=#237 id=237 data-nosnippet>237</a>/// `crate_type` 要写成内部属性，放在 crate 根的顶部，用来
+<a href=#238 id=238 data-nosnippet>238</a>/// 指定一个 crate 的类型。
+<a href=#239 id=239 data-nosnippet>239</a>///
+<a href=#240 id=240 data-nosnippet>240</a>/// ```
+<a href=#241 id=241 data-nosnippet>241</a>/// #![crate_type = "lib"]
+<a href=#242 id=242 data-nosnippet>242</a>/// ```
+<a href=#243 id=243 data-nosnippet>243</a>///
+<a href=#244 id=244 data-nosnippet>244</a>/// 指定的 crate 类型必须是已知的 crate 类型（有效 crate 类型的列表请看 [Linkage]），
+<a href=#245 id=245 data-nosnippet>245</a>/// 否则 `rustc` 会报错：
+<a href=#246 id=246 data-nosnippet>246</a>///
+<a href=#247 id=247 data-nosnippet>247</a>/// ```text
+<a href=#248 id=248 data-nosnippet>248</a>/// error: invalid `crate_type` value
+<a href=#249 id=249 data-nosnippet>249</a>///  --&gt; typo.rs:1:17
+<a href=#250 id=250 data-nosnippet>250</a>///   |
+<a href=#251 id=251 data-nosnippet>251</a>/// 1 | #![crate_type = "dyllib"]
+<a href=#252 id=252 data-nosnippet>252</a>///   |                 ^^^^^^^^ help: did you mean: `"dylib"`
+<a href=#253 id=253 data-nosnippet>253</a>///   |
+<a href=#254 id=254 data-nosnippet>254</a>///   = note: `#[deny(unknown_crate_types)]` on by default
+<a href=#255 id=255 data-nosnippet>255</a>/// ```
+<a href=#256 id=256 data-nosnippet>256</a>///
+<a href=#257 id=257 data-nosnippet>257</a>/// 在一次编译过程中，编译器可以生成多个产物（编译出来的东西，比如库文件、可执行程序），办法是
+<a href=#258 id=258 data-nosnippet>258</a>/// 使用命令行标志，或者使用 `crate_type` 属性。注意，输出产物是可以叠加的，意思是：
+<a href=#259 id=259 data-nosnippet>259</a>/// 如果指定了多个，编译器就会把每一种形式的输出都生成出来，而且
+<a href=#260 id=260 data-nosnippet>260</a>/// 不需要重新编译。
+<a href=#261 id=261 data-nosnippet>261</a>///
+<a href=#262 id=262 data-nosnippet>262</a>/// 例如，如果一个 crate 有下面这些 `crate_type` 属性：
+<a href=#263 id=263 data-nosnippet>263</a>///
+<a href=#264 id=264 data-nosnippet>264</a>/// ```
+<a href=#265 id=265 data-nosnippet>265</a>/// #![crate_type = "staticlib"]
+<a href=#266 id=266 data-nosnippet>266</a>/// #![crate_type = "dylib"]
+<a href=#267 id=267 data-nosnippet>267</a>/// ```
+<a href=#268 id=268 data-nosnippet>268</a>///
+<a href=#269 id=269 data-nosnippet>269</a>/// 那么编译器会同时构建一个静态库和一个动态库。
+<a href=#270 id=270 data-nosnippet>270</a>///
+<a href=#271 id=271 data-nosnippet>271</a>/// 如果传入了 `--test` 标志，`crate_type` 属性就会被忽略，这个 crate 会被构建成
+<a href=#272 id=272 data-nosnippet>272</a>/// 测试框架（test harness，专门用来运行测试的程序）。
+<a href=#273 id=273 data-nosnippet>273</a>///
+<a href=#274 id=274 data-nosnippet>274</a>/// 对于 `[lib]`/`[[bin]]` 目标，Cargo 会根据目标（`[lib] crate-type`、`[[bin]]`）传入 `--crate-type`；
+<a href=#275 id=275 data-nosnippet>275</a>/// 测试（test）和基准测试（bench）目标则用 `--test` 来编译。在所有这些情况下，这个属性都会被忽略。
+<a href=#276 id=276 data-nosnippet>276</a>///
+<a href=#277 id=277 data-nosnippet>277</a>/// 注意，`bin` 类型和 `proc-macro` 类型不能和任何其他 crate 类型混用，
+<a href=#278 id=278 data-nosnippet>278</a>/// 否则 `rustc` 会报错：
+<a href=#279 id=279 data-nosnippet>279</a>///
+<a href=#280 id=280 data-nosnippet>280</a>/// ```text
+<a href=#281 id=281 data-nosnippet>281</a>/// error: cannot mix `bin` crate type with others
+<a href=#282 id=282 data-nosnippet>282</a>/// ```
+<a href=#283 id=283 data-nosnippet>283</a>///
+<a href=#284 id=284 data-nosnippet>284</a>/// ```text
+<a href=#285 id=285 data-nosnippet>285</a>/// error: cannot mix `proc-macro` crate type with others
+<a href=#286 id=286 data-nosnippet>286</a>/// ```
+<a href=#287 id=287 data-nosnippet>287</a>///
+<a href=#288 id=288 data-nosnippet>288</a>/// 一般来说，crate 类型 `bin` 和 crate 类型 `lib` 就足以满足所有的编译需要，
+<a href=#289 id=289 data-nosnippet>289</a>/// 其他选项只是备用：如果你想更细致地控制一个 crate 的输出格式，
+<a href=#290 id=290 data-nosnippet>290</a>/// 就可以用它们。
+<a href=#291 id=291 data-nosnippet>291</a>///
+<a href=#292 id=292 data-nosnippet>292</a>/// 更多信息请看 Rust 参考手册（Reference）里的 [Linkage]。
+<a href=#293 id=293 data-nosnippet>293</a>///
+<a href=#294 id=294 data-nosnippet>294</a>/// [Linkage]: ../reference/linkage.html
+<a href=#295 id=295 data-nosnippet>295</a></span><span class="kw">const _</span>: () = ();
+<a href=#296 id=296 data-nosnippet>296</a>
+<a href=#297 id=297 data-nosnippet>297</a><span class="attr">#[doc(attribute = <span class="string">"deny"</span>)]
+<a href=#298 id=298 data-nosnippet>298</a></span><span class="comment">//
+<a href=#299 id=299 data-nosnippet>299</a></span><span class="doccomment">/// 当某条 lint（编译器用来检查代码、发现可疑之处就报告的规则）检查没通过时，报出错误，让编译无法完成。
+<a href=#300 id=300 data-nosnippet>300</a>/// 这适合用来强制执行某些规则，或者防止某些写法：
+<a href=#301 id=301 data-nosnippet>301</a>///
+<a href=#302 id=302 data-nosnippet>302</a>/// ```compile_fail
+<a href=#303 id=303 data-nosnippet>303</a>/// #[deny(unused)]
+<a href=#304 id=304 data-nosnippet>304</a>/// fn foo() {
+<a href=#305 id=305 data-nosnippet>305</a>///     let x = 42; // Emits an error because x is unused.
+<a href=#306 id=306 data-nosnippet>306</a>/// }
+<a href=#307 id=307 data-nosnippet>307</a>/// ```
+<a href=#308 id=308 data-nosnippet>308</a>///
+<a href=#309 id=309 data-nosnippet>309</a>/// `deny` 可以被 [`allow`]、[`warn`] 和 [`forbid`] 覆盖：
+<a href=#310 id=310 data-nosnippet>310</a>///
+<a href=#311 id=311 data-nosnippet>311</a>/// ```
+<a href=#312 id=312 data-nosnippet>312</a>/// #![deny(unused)]
+<a href=#313 id=313 data-nosnippet>313</a>///
+<a href=#314 id=314 data-nosnippet>314</a>/// #[allow(unused)] // We override the `deny` for this function.
+<a href=#315 id=315 data-nosnippet>315</a>/// fn foo() {
+<a href=#316 id=316 data-nosnippet>316</a>///     let x = 42; // No lint emitted even though `x` is unused.
+<a href=#317 id=317 data-nosnippet>317</a>/// }
+<a href=#318 id=318 data-nosnippet>318</a>/// ```
+<a href=#319 id=319 data-nosnippet>319</a>///
+<a href=#320 id=320 data-nosnippet>320</a>/// 也可以一次把多条 lint 设为 `deny`：
+<a href=#321 id=321 data-nosnippet>321</a>///
+<a href=#322 id=322 data-nosnippet>322</a>/// ```compile_fail
+<a href=#323 id=323 data-nosnippet>323</a>/// #![deny(unused_imports, unused_variables)]
+<a href=#324 id=324 data-nosnippet>324</a>/// use std::collections::*;
+<a href=#325 id=325 data-nosnippet>325</a>///
+<a href=#326 id=326 data-nosnippet>326</a>/// fn main() {
+<a href=#327 id=327 data-nosnippet>327</a>///     let mut x = 10;
+<a href=#328 id=328 data-nosnippet>328</a>/// }
+<a href=#329 id=329 data-nosnippet>329</a>/// ```
+<a href=#330 id=330 data-nosnippet>330</a>///
+<a href=#331 id=331 data-nosnippet>331</a>/// rustc（Rust 编译器）支持哪些 lint 检查，以及它们的默认设置，都可以用 `rustc -W help` 查到，
+<a href=#332 id=332 data-nosnippet>332</a>/// 这些检查也都写进了 [`rustc` 手册][the `rustc` book]。
+<a href=#333 id=333 data-nosnippet>333</a>///
+<a href=#334 id=334 data-nosnippet>334</a>/// [the `rustc` book]: ../rustc/lints/listing/index.html
+<a href=#335 id=335 data-nosnippet>335</a>///
+<a href=#336 id=336 data-nosnippet>336</a>/// 更多信息请看 Rust 参考手册（Reference）里关于 [`deny` 属性][the `deny` attribute] 的说明。
+<a href=#337 id=337 data-nosnippet>337</a>///
+<a href=#338 id=338 data-nosnippet>338</a>/// [the `deny` attribute]: ../reference/attributes/diagnostics.html#lint-check-attributes
+<a href=#339 id=339 data-nosnippet>339</a>/// [`forbid`]: ./attribute.forbid.html
+<a href=#340 id=340 data-nosnippet>340</a>/// [`allow`]: ./attribute.allow.html
+<a href=#341 id=341 data-nosnippet>341</a>/// [`warn`]: ./attribute.warn.html
+<a href=#342 id=342 data-nosnippet>342</a>/// [`deny`]: ./attribute.deny.html
+<a href=#343 id=343 data-nosnippet>343</a></span><span class="kw">const _</span>: () = ();
+<a href=#344 id=344 data-nosnippet>344</a>
+<a href=#345 id=345 data-nosnippet>345</a><span class="attr">#[doc(attribute = <span class="string">"forbid"</span>)]
+<a href=#346 id=346 data-nosnippet>346</a></span><span class="comment">//
+<a href=#347 id=347 data-nosnippet>347</a></span><span class="doccomment">/// 当某条 lint（编译器用来检查代码、发现可疑之处就报告的规则）检查没通过时，报出错误，让编译无法完成。
+<a href=#348 id=348 data-nosnippet>348</a>///
+<a href=#349 id=349 data-nosnippet>349</a>/// 被设为 `forbid` 的 lint 不能被 [`allow`] 或 [`warn`] 覆盖。
+<a href=#350 id=350 data-nosnippet>350</a>/// 试着这样做会导致编译错误。对同一条 lint 写 `#[deny(...)]`，
+<a href=#351 id=351 data-nosnippet>351</a>/// 如果是写在一个 `forbid` 作用域内部，是允许的，但没有任何效果；这条 lint 仍然处在 `forbid` 级别。
+<a href=#352 id=352 data-nosnippet>352</a>///
+<a href=#353 id=353 data-nosnippet>353</a>/// 这适合用来强制执行一些严格的规定，让它们在整个代码库的任何地方
+<a href=#354 id=354 data-nosnippet>354</a>/// 都不会被放宽。例如：
+<a href=#355 id=355 data-nosnippet>355</a>///
+<a href=#356 id=356 data-nosnippet>356</a>/// ```
+<a href=#357 id=357 data-nosnippet>357</a>/// #![forbid(unsafe_code)]
+<a href=#358 id=358 data-nosnippet>358</a>///
+<a href=#359 id=359 data-nosnippet>359</a>/// // This would cause a compilation error if uncommented:
+<a href=#360 id=360 data-nosnippet>360</a>/// // #[allow(unsafe_code)] // error: cannot override `forbid`
+<a href=#361 id=361 data-nosnippet>361</a>/// ```
+<a href=#362 id=362 data-nosnippet>362</a>///
+<a href=#363 id=363 data-nosnippet>363</a>/// 可以一次把多条 lint 设为 `forbid`：
+<a href=#364 id=364 data-nosnippet>364</a>///
+<a href=#365 id=365 data-nosnippet>365</a>/// ```
+<a href=#366 id=366 data-nosnippet>366</a>/// #![forbid(unsafe_code, unused)]
+<a href=#367 id=367 data-nosnippet>367</a>/// ```
+<a href=#368 id=368 data-nosnippet>368</a>///
+<a href=#369 id=369 data-nosnippet>369</a>/// rustc（Rust 编译器）支持哪些 lint 检查，以及它们的默认设置，都可以用 `rustc -W help` 查到，
+<a href=#370 id=370 data-nosnippet>370</a>/// 这些检查也都写进了 [`rustc` 手册][the `rustc` book]。
+<a href=#371 id=371 data-nosnippet>371</a>///
+<a href=#372 id=372 data-nosnippet>372</a>/// [the `rustc` book]: ../rustc/lints/listing/index.html
+<a href=#373 id=373 data-nosnippet>373</a>///
+<a href=#374 id=374 data-nosnippet>374</a>/// 更多信息请看 Rust 参考手册（Reference）里关于 [`forbid` 属性][the `forbid` attribute] 的说明。
+<a href=#375 id=375 data-nosnippet>375</a>///
+<a href=#376 id=376 data-nosnippet>376</a>/// [the `forbid` attribute]: ../reference/attributes/diagnostics.html#lint-check-attributes
+<a href=#377 id=377 data-nosnippet>377</a>/// [`allow`]: ./attribute.allow.html
+<a href=#378 id=378 data-nosnippet>378</a>/// [`warn`]: ./attribute.warn.html
+<a href=#379 id=379 data-nosnippet>379</a></span><span class="kw">const _</span>: () = ();
+<a href=#380 id=380 data-nosnippet>380</a>
+<a href=#381 id=381 data-nosnippet>381</a><span class="attr">#[doc(attribute = <span class="string">"deprecated"</span>)]
+<a href=#382 id=382 data-nosnippet>382</a></span><span class="comment">//
+<a href=#383 id=383 data-nosnippet>383</a></span><span class="doccomment">/// 编译时，如果有代码用到了带这个属性的项（item，函数、结构体这类代码单元），就发出警告。
+<a href=#384 id=384 data-nosnippet>384</a>/// `since` 和 `note` 是两个可选字段，用来说明这个项为什么被弃用（deprecated，不推荐再使用）的更多细节。
+<a href=#385 id=385 data-nosnippet>385</a>///
+<a href=#386 id=386 data-nosnippet>386</a>/// * `since`：从哪个版本开始，这个项被弃用。
+<a href=#387 id=387 data-nosnippet>387</a>/// * `note`：这个项被弃用的原因。
+<a href=#388 id=388 data-nosnippet>388</a>///
+<a href=#389 id=389 data-nosnippet>389</a>/// 示例：
+<a href=#390 id=390 data-nosnippet>390</a>///
+<a href=#391 id=391 data-nosnippet>391</a>/// ```
+<a href=#392 id=392 data-nosnippet>392</a>/// #[deprecated(since = "1.0.0", note = "Use bar instead")]
+<a href=#393 id=393 data-nosnippet>393</a>/// struct Foo;
+<a href=#394 id=394 data-nosnippet>394</a>/// struct Bar;
+<a href=#395 id=395 data-nosnippet>395</a>/// ```
+<a href=#396 id=396 data-nosnippet>396</a>///
+<a href=#397 id=397 data-nosnippet>397</a>/// `deprecated` 属性（贴在代码上的标记）会在有人使用已弃用的项时发出警告，以此帮助开发者
+<a href=#398 id=398 data-nosnippet>398</a>/// 逐步不再使用旧代码。注意，在用 `Cargo`（Rust 的构建工具和包管理器）构建时，针对依赖项（你的项目所依赖的外部 crate）的警告
+<a href=#399 id=399 data-nosnippet>399</a>/// 默认会被屏蔽，所以你有可能看不到弃用警告，除非你直接构建
+<a href=#400 id=400 data-nosnippet>400</a>/// 那个依赖项本身。
+<a href=#401 id=401 data-nosnippet>401</a>///
+<a href=#402 id=402 data-nosnippet>402</a>/// 更多信息请看 Rust 参考手册（Reference）里关于 [`deprecated` 属性][the `deprecated` attribute] 的说明。
+<a href=#403 id=403 data-nosnippet>403</a>///
+<a href=#404 id=404 data-nosnippet>404</a>/// [the `deprecated` attribute]: ../reference/attributes/diagnostics.html#the-deprecated-attribute
+<a href=#405 id=405 data-nosnippet>405</a></span><span class="kw">const _</span>: () = ();
+<a href=#406 id=406 data-nosnippet>406</a>
+<a href=#407 id=407 data-nosnippet>407</a><span class="attr">#[doc(attribute = <span class="string">"warn"</span>)]
+<a href=#408 id=408 data-nosnippet>408</a></span><span class="comment">//
+<a href=#409 id=409 data-nosnippet>409</a></span><span class="doccomment">/// 当某条 lint（编译器用来检查代码、发现可疑之处就报告的规则）检查没通过时，发出一条警告。
+<a href=#410 id=410 data-nosnippet>410</a>///
+<a href=#411 id=411 data-nosnippet>411</a>/// 和 [`deny`] 或 [`forbid`] 不同，`warn` 不会产生硬性错误（会直接让编译失败的错误）：编译
+<a href=#412 id=412 data-nosnippet>412</a>/// 会继续进行，只是编译器会发出一条警告信息。`warn` 可以被 [`allow`]、
+<a href=#413 id=413 data-nosnippet>413</a>/// [`deny`] 和 [`forbid`] 覆盖。
+<a href=#414 id=414 data-nosnippet>414</a>///
+<a href=#415 id=415 data-nosnippet>415</a>/// 示例：
+<a href=#416 id=416 data-nosnippet>416</a>///
+<a href=#417 id=417 data-nosnippet>417</a>/// ```compile_fail
+<a href=#418 id=418 data-nosnippet>418</a>/// #![allow(unused)]
+<a href=#419 id=419 data-nosnippet>419</a>///
+<a href=#420 id=420 data-nosnippet>420</a>/// #[warn(unused)] // We override the allowed `unused` lint.
+<a href=#421 id=421 data-nosnippet>421</a>/// fn foo() {
+<a href=#422 id=422 data-nosnippet>422</a>///     // This lint warns by default even without #[warn(unused)] being explicitly set
+<a href=#423 id=423 data-nosnippet>423</a>///     let x = 42; // warning: unused variable `x`
+<a href=#424 id=424 data-nosnippet>424</a>/// }
+<a href=#425 id=425 data-nosnippet>425</a>/// ```
+<a href=#426 id=426 data-nosnippet>426</a>///
+<a href=#427 id=427 data-nosnippet>427</a>///
+<a href=#428 id=428 data-nosnippet>428</a>/// 很多 lint（包括 `unused`）默认就已经设成了 `warn`，所以这个属性
+<a href=#429 id=429 data-nosnippet>429</a>/// 主要对那些默认是 [`allow`] 的 lint 有用。
+<a href=#430 id=430 data-nosnippet>430</a>///
+<a href=#431 id=431 data-nosnippet>431</a>/// 可以一次把多条 lint 设为 `warn`：
+<a href=#432 id=432 data-nosnippet>432</a>///
+<a href=#433 id=433 data-nosnippet>433</a>/// ```compile_fail
+<a href=#434 id=434 data-nosnippet>434</a>/// #[warn(unused_mut, unused_variables)]
+<a href=#435 id=435 data-nosnippet>435</a>/// fn main() {
+<a href=#436 id=436 data-nosnippet>436</a>///     let mut x = 42;
+<a href=#437 id=437 data-nosnippet>437</a>/// }
+<a href=#438 id=438 data-nosnippet>438</a>/// ```
+<a href=#439 id=439 data-nosnippet>439</a>///
+<a href=#440 id=440 data-nosnippet>440</a>/// rustc（Rust 编译器）支持哪些 lint 检查，以及它们的默认设置，都可以用 `rustc -W help` 查到，
+<a href=#441 id=441 data-nosnippet>441</a>/// 这些检查也都写进了 [`rustc` 手册][the `rustc` book]。
+<a href=#442 id=442 data-nosnippet>442</a>///
+<a href=#443 id=443 data-nosnippet>443</a>/// [the `rustc` book]: ../rustc/lints/listing/index.html
+<a href=#444 id=444 data-nosnippet>444</a>///
+<a href=#445 id=445 data-nosnippet>445</a>/// 更多信息请看 Rust 参考手册（Reference）里关于 [`warn` 属性][the `warn` attribute] 的说明。
+<a href=#446 id=446 data-nosnippet>446</a>///
+<a href=#447 id=447 data-nosnippet>447</a>/// [the `warn` attribute]: ../reference/attributes/diagnostics.html#lint-check-attributes
+<a href=#448 id=448 data-nosnippet>448</a>/// [`allow`]: ./attribute.allow.html
+<a href=#449 id=449 data-nosnippet>449</a>/// [`deny`]: ./attribute.deny.html
+<a href=#450 id=450 data-nosnippet>450</a>/// [`forbid`]: ./attribute.forbid.html
+<a href=#451 id=451 data-nosnippet>451</a></span><span class="kw">const _</span>: () = ();
+<a href=#452 id=452 data-nosnippet>452</a>
+<a href=#453 id=453 data-nosnippet>453</a><span class="attr">#[doc(attribute = <span class="string">"no_std"</span>)]
+<a href=#454 id=454 data-nosnippet>454</a></span><span class="comment">//
+<a href=#455 id=455 data-nosnippet>455</a></span><span class="doccomment">/// 阻止自动链接（linking，把编译结果和用到的库拼到一起）标准库。
+<a href=#456 id=456 data-nosnippet>456</a>///
+<a href=#457 id=457 data-nosnippet>457</a>/// `no_std` 属性（贴在代码上的标记）要写成内部属性（inner attribute，写在文件或模块开头、也就是写成 #! 再加上一对方括号），放在 crate 根（crate 最外层的模块）的顶部，它的作用是阻止
+<a href=#458 id=458 data-nosnippet>458</a>/// 编译器把 [`std`] 链接进这个 crate，只链接 [`core`]。
+<a href=#459 id=459 data-nosnippet>459</a>///
+<a href=#460 id=460 data-nosnippet>460</a>/// 这个属性还会替换自动插入的 prelude（预备部分，不用写导入语句就能直接使用的一批东西）：由 [`core`] 的 prelude
+<a href=#461 id=461 data-nosnippet>461</a>/// 取代 [`std`] 的 prelude。像 [`Option`]、[`Result`] 这样的项，以及各个基本类型（primitive types，比如整数、浮点数），
+<a href=#462 id=462 data-nosnippet>462</a>/// 仍然可以从 [`core`] 里直接使用，不需要任何导入：
+<a href=#463 id=463 data-nosnippet>463</a>///
+<a href=#464 id=464 data-nosnippet>464</a>/// ```rust,ignore (no_std)
+<a href=#465 id=465 data-nosnippet>465</a>/// #![no_std]
+<a href=#466 id=466 data-nosnippet>466</a>///
+<a href=#467 id=467 data-nosnippet>467</a>/// fn halve(x: u32) -&gt; Option&lt;u32&gt; {
+<a href=#468 id=468 data-nosnippet>468</a>///     if x % 2 == 0 { Some(x / 2) } else { None }
+<a href=#469 id=469 data-nosnippet>469</a>/// }
+<a href=#470 id=470 data-nosnippet>470</a>/// ```
+<a href=#471 id=471 data-nosnippet>471</a>///
+<a href=#472 id=472 data-nosnippet>472</a>/// 任何需要堆内存分配（heap allocation，程序运行时临时申请内存）的东西都不属于 [`core`]。显式链接 [`alloc`]
+<a href=#473 id=473 data-nosnippet>473</a>/// 这个 crate，就可以把这些类型包含进来：
+<a href=#474 id=474 data-nosnippet>474</a>///
+<a href=#475 id=475 data-nosnippet>475</a>/// ```rust,ignore (no_std + needs a global allocator to link)
+<a href=#476 id=476 data-nosnippet>476</a>/// #![no_std]
+<a href=#477 id=477 data-nosnippet>477</a>///
+<a href=#478 id=478 data-nosnippet>478</a>/// extern crate alloc;
+<a href=#479 id=479 data-nosnippet>479</a>///
+<a href=#480 id=480 data-nosnippet>480</a>/// use alloc::vec::Vec;
+<a href=#481 id=481 data-nosnippet>481</a>/// ```
+<a href=#482 id=482 data-nosnippet>482</a>///
+<a href=#483 id=483 data-nosnippet>483</a>/// `no_std` 二进制程序（binary，编译出来的可执行文件）还会去掉启动例程（startup routine，程序开头负责初始化的那段代码），以及 `std`
+<a href=#484 id=484 data-nosnippet>484</a>/// 通常提供的默认 panic（程序出错并中止运行）处理函数。它必须自己定义 `#[panic_handler]`，通常还要
+<a href=#485 id=485 data-nosnippet>485</a>/// 额外使用 `#![no_main]` 来定义自己的入口点：
+<a href=#486 id=486 data-nosnippet>486</a>///
+<a href=#487 id=487 data-nosnippet>487</a>/// ```rust,ignore (no_std + needs more than no_main alone to link)
+<a href=#488 id=488 data-nosnippet>488</a>/// #![no_std]
+<a href=#489 id=489 data-nosnippet>489</a>/// #![no_main]
+<a href=#490 id=490 data-nosnippet>490</a>///
+<a href=#491 id=491 data-nosnippet>491</a>/// use core::panic::PanicInfo;
+<a href=#492 id=492 data-nosnippet>492</a>///
+<a href=#493 id=493 data-nosnippet>493</a>/// #[panic_handler]
+<a href=#494 id=494 data-nosnippet>494</a>/// fn on_panic(_info: &amp;PanicInfo) -&gt; ! {
+<a href=#495 id=495 data-nosnippet>495</a>///     loop {}
+<a href=#496 id=496 data-nosnippet>496</a>/// }
+<a href=#497 id=497 data-nosnippet>497</a>/// ```
+<a href=#498 id=498 data-nosnippet>498</a>///
+<a href=#499 id=499 data-nosnippet>499</a>/// 更多信息请看 Rust 参考手册（Reference）里关于 [`no_std` 属性][the `no_std` attribute] 的说明。
+<a href=#500 id=500 data-nosnippet>500</a>///
+<a href=#501 id=501 data-nosnippet>501</a>/// [`std`]: ../std/index.html
+<a href=#502 id=502 data-nosnippet>502</a>/// [`core`]: ../core/index.html
+<a href=#503 id=503 data-nosnippet>503</a>/// [`alloc`]: ../alloc/index.html
+<a href=#504 id=504 data-nosnippet>504</a>/// [`Option`]: option::Option
+<a href=#505 id=505 data-nosnippet>505</a>/// [`Result`]: result::Result
+<a href=#506 id=506 data-nosnippet>506</a>/// [the `no_std` attribute]: ../reference/names/preludes.html#the-no_std-attribute
+<a href=#507 id=507 data-nosnippet>507</a></span><span class="kw">const _</span>: () = ();
+<a href=#508 id=508 data-nosnippet>508</a>
+<a href=#509 id=509 data-nosnippet>509</a><span class="attr">#[doc(attribute = <span class="string">"no_main"</span>)]
+<a href=#510 id=510 data-nosnippet>510</a></span><span class="doccomment">/// 阻止生成 `main` 入口点符号（symbol，链接时用来查找代码的名字）。
+<a href=#511 id=511 data-nosnippet>511</a>///
+<a href=#512 id=512 data-nosnippet>512</a>/// `no_main` 属性（贴在代码上的标记）要写成内部属性（inner attribute，写在文件或模块开头、也就是写成 #! 再加上一对方括号），放在 crate 根（crate 最外层的模块）的顶部，它会阻止
+<a href=#513 id=513 data-nosnippet>513</a>/// 编译器生成程序标准的 Rust 入口点，把这件事留给你自己来做。
+<a href=#514 id=514 data-nosnippet>514</a>/// 当链接进程序的其他目标文件（object，编译器产出的中间文件）里已经定义了入口点时，
+<a href=#515 id=515 data-nosnippet>515</a>/// 或者当你想自己定义平台的 `main` 符号时，这个属性很有用。
+<a href=#516 id=516 data-nosnippet>516</a>///
+<a href=#517 id=517 data-nosnippet>517</a>/// 如果你定义了一个适合你的目标平台的入口点符号，那么还必须让它在导出时
+<a href=#518 id=518 data-nosnippet>518</a>/// 使用未经改编的名字（unmangled，名字保持原样，不被编译器改写），这要借助 [`no_mangle` attribute]：
+<a href=#519 id=519 data-nosnippet>519</a>///
+<a href=#520 id=520 data-nosnippet>520</a>/// ```no_run
+<a href=#521 id=521 data-nosnippet>521</a>/// #![no_main]
+<a href=#522 id=522 data-nosnippet>522</a>///
+<a href=#523 id=523 data-nosnippet>523</a>/// use std::ffi::{c_char, c_int};
+<a href=#524 id=524 data-nosnippet>524</a>///
+<a href=#525 id=525 data-nosnippet>525</a>/// #[unsafe(no_mangle)]
+<a href=#526 id=526 data-nosnippet>526</a>/// pub extern "C" fn main(_argc: c_int, _argv: *const *const c_char) -&gt; c_int {
+<a href=#527 id=527 data-nosnippet>527</a>///     println!("Hello world!");
+<a href=#528 id=528 data-nosnippet>528</a>///     0
+<a href=#529 id=529 data-nosnippet>529</a>/// }
+<a href=#530 id=530 data-nosnippet>530</a>/// ```
+<a href=#531 id=531 data-nosnippet>531</a>///
+<a href=#532 id=532 data-nosnippet>532</a>/// 和 `no_std` 不同，`no_main` 属性不会阻止编译器生成
+<a href=#533 id=533 data-nosnippet>533</a>/// 启动例程，也不会阻止它链接操作系统的可执行程序 [ABI]（应用二进制接口，程序和系统互相调用时要遵守的约定）所提供的标准库。
+<a href=#534 id=534 data-nosnippet>534</a>///
+<a href=#535 id=535 data-nosnippet>535</a>/// [ABI]: https://en.wikipedia.org/wiki/Application_binary_interface
+<a href=#536 id=536 data-nosnippet>536</a>/// [`no_mangle` attribute]: ../reference/abi.html#the-no_mangle-attribute
+<a href=#537 id=537 data-nosnippet>537</a></span><span class="kw">const _</span>: () = ();
+<a href=#538 id=538 data-nosnippet>538</a>
+<a href=#539 id=539 data-nosnippet>539</a><span class="attr">#[doc(attribute = <span class="string">"repr"</span>)]
+<a href=#540 id=540 data-nosnippet>540</a></span><span class="doccomment">/// 指定一个类型的[表示形式][representation]。
+<a href=#541 id=541 data-nosnippet>541</a>///
+<a href=#542 id=542 data-nosnippet>542</a>/// `repr` 要写成外部属性（outer attribute，写在某个项前面、也就是写在 # 后面的方括号里），标在 `struct`、`enum` 或 `union` 上，用来控制
+<a href=#543 id=543 data-nosnippet>543</a>/// 类型在内存中怎样排布（这就是它的布局）。把类型传过 [FFI（外部函数接口，让 Rust 和其他语言写的代码互相调用）][FFI] 边界时需要它，
+<a href=#544 id=544 data-nosnippet>544</a>/// 或者每当你依赖某个特定的布局时，也需要它。
+<a href=#545 id=545 data-nosnippet>545</a>///
+<a href=#546 id=546 data-nosnippet>546</a>/// 可以选用的表示形式有：
+<a href=#547 id=547 data-nosnippet>547</a>///
+<a href=#548 id=548 data-nosnippet>548</a>/// * [`Rust`]（默认）：布局没有明确规定，不同次编译之间可能会变。
+<a href=#549 id=549 data-nosnippet>549</a>/// * [`C`]：布局遵循 C 语言在目标平台上的规则。
+<a href=#550 id=550 data-nosnippet>550</a>/// * [原始表示形式][primitive representations]（`u8`、`i32`、`usize` 等）：设定枚举判别值
+<a href=#551 id=551 data-nosnippet>551</a>///   （枚举里用来区分各个取值选项的那个整数）的类型。
+<a href=#552 id=552 data-nosnippet>552</a>/// * [`transparent`]：这个类型的布局和 ABI（编译好的代码之间互相调用、传递数据时要遵守的约定）跟它唯一那个大小不为零的字段相同。
+<a href=#553 id=553 data-nosnippet>553</a>///
+<a href=#554 id=554 data-nosnippet>554</a>/// `align(N)` 和 `packed(N)` 这两个修饰符分别用来调高和调低类型的对齐（align，即数据在内存中的起始地址必须是多少的倍数）。
+<a href=#555 id=555 data-nosnippet>555</a>/// `N` 必须是 2 的幂，并且不能大于 2&lt;sup&gt;29&lt;/sup&gt;。这两个修饰符不能
+<a href=#556 id=556 data-nosnippet>556</a>/// 同时用在同一个类型上；另外，也不能创建指向 `packed` 类型中字段的引用，
+<a href=#557 id=557 data-nosnippet>557</a>/// 因为这些字段可能没有按要求对齐。
+<a href=#558 id=558 data-nosnippet>558</a>///
+<a href=#559 id=559 data-nosnippet>559</a>/// # &lt;a id="examples"&gt;&lt;/a&gt;示例
+<a href=#560 id=560 data-nosnippet>560</a>///
+<a href=#561 id=561 data-nosnippet>561</a>/// ```
+<a href=#562 id=562 data-nosnippet>562</a>/// #[repr(C, align(16))]
+<a href=#563 id=563 data-nosnippet>563</a>/// struct Foo {
+<a href=#564 id=564 data-nosnippet>564</a>///     first: u32,
+<a href=#565 id=565 data-nosnippet>565</a>///     second: u32,
+<a href=#566 id=566 data-nosnippet>566</a>///     third: u32,
+<a href=#567 id=567 data-nosnippet>567</a>/// }
+<a href=#568 id=568 data-nosnippet>568</a>///
+<a href=#569 id=569 data-nosnippet>569</a>/// assert_eq!(align_of::&lt;Foo&gt;(), 16);
+<a href=#570 id=570 data-nosnippet>570</a>/// // 12 bytes of fields, rounded up to a multiple of the alignment.
+<a href=#571 id=571 data-nosnippet>571</a>/// assert_eq!(size_of::&lt;Foo&gt;(), 16);
+<a href=#572 id=572 data-nosnippet>572</a>/// ```
+<a href=#573 id=573 data-nosnippet>573</a>///
+<a href=#574 id=574 data-nosnippet>574</a>/// ```
+<a href=#575 id=575 data-nosnippet>575</a>/// #[repr(C, packed(2))]
+<a href=#576 id=576 data-nosnippet>576</a>/// struct Foo {
+<a href=#577 id=577 data-nosnippet>577</a>///     first: u32,
+<a href=#578 id=578 data-nosnippet>578</a>///     second: u32,
+<a href=#579 id=579 data-nosnippet>579</a>///     third: u32,
+<a href=#580 id=580 data-nosnippet>580</a>/// }
+<a href=#581 id=581 data-nosnippet>581</a>///
+<a href=#582 id=582 data-nosnippet>582</a>/// assert_eq!(align_of::&lt;Foo&gt;(), 2);
+<a href=#583 id=583 data-nosnippet>583</a>/// assert_eq!(size_of::&lt;Foo&gt;(), 12);
+<a href=#584 id=584 data-nosnippet>584</a>/// ```
+<a href=#585 id=585 data-nosnippet>585</a>///
+<a href=#586 id=586 data-nosnippet>586</a>/// ```
+<a href=#587 id=587 data-nosnippet>587</a>/// #[repr(C)]
+<a href=#588 id=588 data-nosnippet>588</a>/// struct Foo&lt;T&gt; {
+<a href=#589 id=589 data-nosnippet>589</a>///     item: T,
+<a href=#590 id=590 data-nosnippet>590</a>/// }
+<a href=#591 id=591 data-nosnippet>591</a>/// ```
+<a href=#592 id=592 data-nosnippet>592</a>///
+<a href=#593 id=593 data-nosnippet>593</a>/// `Foo` 按 C 语言的规则布局，并且保证按 16 字节对齐。
+<a href=#594 id=594 data-nosnippet>594</a>///
+<a href=#595 id=595 data-nosnippet>595</a>/// 表示形式是类型定义本身的属性，所以它不取决于泛型（译注：原文这里缺了半句，这半句是按上下文补出的）
+<a href=#596 id=596 data-nosnippet>596</a>/// 参数：下面的 `Foo&lt;u8&gt;` 和 `Foo&lt;u64&gt;` 都使用 `C` 表示形式。它们实际的
+<a href=#597 id=597 data-nosnippet>597</a>/// 布局仍然不同，因为布局取决于 `T`。
+<a href=#598 id=598 data-nosnippet>598</a>///
+<a href=#599 id=599 data-nosnippet>599</a>/// [representation]: ../reference/type-layout.html#representations
+<a href=#600 id=600 data-nosnippet>600</a>/// [`Rust`]: ../reference/type-layout.html#the-rust-representation
+<a href=#601 id=601 data-nosnippet>601</a>/// [`C`]: ../reference/type-layout.html#the-c-representation
+<a href=#602 id=602 data-nosnippet>602</a>/// [primitive representations]: ../reference/type-layout.html#primitive-representations
+<a href=#603 id=603 data-nosnippet>603</a>/// [`transparent`]: ../reference/type-layout.html#the-transparent-representation
+<a href=#604 id=604 data-nosnippet>604</a>/// [FFI]: https://en.wikipedia.org/wiki/Foreign_function_interface
+<a href=#605 id=605 data-nosnippet>605</a></span><span class="kw">const _</span>: () = ();
+<a href=#606 id=606 data-nosnippet>606</a>
+<a href=#607 id=607 data-nosnippet>607</a><span class="attr">#[doc(attribute = <span class="string">"inline"</span>)]
+<a href=#608 id=608 data-nosnippet>608</a></span><span class="comment">//
+<a href=#609 id=609 data-nosnippet>609</a></span><span class="doccomment">/// 建议编译器在调用这个函数的各个地方把它内联（用函数体的副本代替这次调用）。
+<a href=#610 id=610 data-nosnippet>610</a>///
+<a href=#611 id=611 data-nosnippet>611</a>/// 内联会用被调用函数的函数体副本来替换一次调用，这样就能省掉
+<a href=#612 id=612 data-nosnippet>612</a>/// 这次调用的开销。`inline` 属性只是一个提示：编译器可能不理会它，而且
+<a href=#613 id=613 data-nosnippet>613</a>/// 只要它觉得值得，本来就会自己内联函数。哪些函数该内联选得不好，
+<a href=#614 id=614 data-nosnippet>614</a>/// 可能让程序变得更大或者更慢。
+<a href=#615 id=615 data-nosnippet>615</a>///
+<a href=#616 id=616 data-nosnippet>616</a>/// 它真正起作用的地方，是跨 crate（Rust 的代码包）边界做内联。非泛型（不带类型参数）的函数一般不会
+<a href=#617 id=617 data-nosnippet>617</a>/// 被内联到另一个 crate 里，因为调用它的那个 crate 编译时只拿得到它的
+<a href=#618 id=618 data-nosnippet>618</a>/// 签名（参数和返回值的类型）。给它标上 `#[inline]` 之后，它的函数体就对其他 crate 可用了，这些 crate 也就能
+<a href=#619 id=619 data-nosnippet>619</a>/// 把它内联：
+<a href=#620 id=620 data-nosnippet>620</a>///
+<a href=#621 id=621 data-nosnippet>621</a>/// ```rust
+<a href=#622 id=622 data-nosnippet>622</a>/// # #![allow(dead_code)]
+<a href=#623 id=623 data-nosnippet>623</a>/// #[inline]
+<a href=#624 id=624 data-nosnippet>624</a>/// pub fn square(x: i32) -&gt; i32 {
+<a href=#625 id=625 data-nosnippet>625</a>///     x * x
+<a href=#626 id=626 data-nosnippet>626</a>/// }
+<a href=#627 id=627 data-nosnippet>627</a>/// ```
+<a href=#628 id=628 data-nosnippet>628</a>///
+<a href=#629 id=629 data-nosnippet>629</a>/// 泛型函数不需要这样做。每个用到它们的 crate 都会各自实例化（按实际用到的类型参数生成一份具体代码），所以
+<a href=#630 id=630 data-nosnippet>630</a>/// 它们的函数体本来就已经可以拿来内联。
+<a href=#631 id=631 data-nosnippet>631</a>///
+<a href=#632 id=632 data-nosnippet>632</a>/// 这个属性用在函数上，有三种写法：
+<a href=#633 id=633 data-nosnippet>633</a>///
+<a href=#634 id=634 data-nosnippet>634</a>/// - `#[inline]` 建议内联这个函数。
+<a href=#635 id=635 data-nosnippet>635</a>/// - `#[inline(always)]` 建议在每一处调用它的地方都内联。
+<a href=#636 id=636 data-nosnippet>636</a>/// - `#[inline(never)]` 建议永远不内联它。
+<a href=#637 id=637 data-nosnippet>637</a>///
+<a href=#638 id=638 data-nosnippet>638</a>/// 你几乎从来都不需要 `#[inline(always)]`：最好让编译器自己决定，除非
+<a href=#639 id=639 data-nosnippet>639</a>/// 性能分析（profiling，测出程序哪里最耗时）表明，有一个小而频繁调用的“热点”函数，加上它有好处。`#[inline(never)]` 则很有用，可以把
+<a href=#640 id=640 data-nosnippet>640</a>/// 很少走到的路径挡在调用者的代码之外，比如一个只用来报告错误的函数。
+<a href=#641 id=641 data-nosnippet>641</a>///
+<a href=#642 id=642 data-nosnippet>642</a>/// 更多信息请看 Rust 参考手册（Reference）里关于 [`inline` 属性][the `inline` attribute] 的说明。
+<a href=#643 id=643 data-nosnippet>643</a>///
+<a href=#644 id=644 data-nosnippet>644</a>/// [the `inline` attribute]: ../reference/attributes/codegen.html#the-inline-attribute
+<a href=#645 id=645 data-nosnippet>645</a></span><span class="kw">const _</span>: () = ();
+<a href=#646 id=646 data-nosnippet>646</a>
+<a href=#647 id=647 data-nosnippet>647</a><span class="attr">#[doc(attribute = <span class="string">"cold"</span>)]
+<a href=#648 id=648 data-nosnippet>648</a></span><span class="comment">//
+<a href=#649 id=649 data-nosnippet>649</a></span><span class="doccomment">/// 提示编译器：某个函数很少会被调用。
+<a href=#650 id=650 data-nosnippet>650</a>///
+<a href=#651 id=651 data-nosnippet>651</a>/// 给函数标上 `#[cold]`，就是告诉编译器：对这个函数的调用很少见，所以编译器可以
+<a href=#652 id=652 data-nosnippet>652</a>/// 针对“这个函数没被调用”这种常见情况来优化。它只是一个提示：
+<a href=#653 id=653 data-nosnippet>653</a>/// 编译器可能不理会它，而且它不会改变函数的行为。
+<a href=#654 id=654 data-nosnippet>654</a>///
+<a href=#655 id=655 data-nosnippet>655</a>/// 它通常用在处理少见情况的函数上，比如出错的路径，或者 panic（程序出错并中止运行）的路径：
+<a href=#656 id=656 data-nosnippet>656</a>///
+<a href=#657 id=657 data-nosnippet>657</a>/// ```rust
+<a href=#658 id=658 data-nosnippet>658</a>/// # #![allow(dead_code)]
+<a href=#659 id=659 data-nosnippet>659</a>/// fn check(value: i32) {
+<a href=#660 id=660 data-nosnippet>660</a>///     if value &lt; 0 {
+<a href=#661 id=661 data-nosnippet>661</a>///         report_error("value must be non-negative");
+<a href=#662 id=662 data-nosnippet>662</a>///     }
+<a href=#663 id=663 data-nosnippet>663</a>///     // ... the common case continues here ...
+<a href=#664 id=664 data-nosnippet>664</a>/// }
+<a href=#665 id=665 data-nosnippet>665</a>///
+<a href=#666 id=666 data-nosnippet>666</a>/// #[cold]
+<a href=#667 id=667 data-nosnippet>667</a>/// fn report_error(message: &amp;str) {
+<a href=#668 id=668 data-nosnippet>668</a>///     eprintln!("error: {message}");
+<a href=#669 id=669 data-nosnippet>669</a>/// }
+<a href=#670 id=670 data-nosnippet>670</a>/// ```
+<a href=#671 id=671 data-nosnippet>671</a>///
+<a href=#672 id=672 data-nosnippet>672</a>/// 更多信息请看 Rust 参考手册（Reference）里关于 [`cold` 属性][the `cold` attribute] 的说明。
+<a href=#673 id=673 data-nosnippet>673</a>///
+<a href=#674 id=674 data-nosnippet>674</a>/// [the `cold` attribute]: ../reference/attributes/codegen.html#the-cold-attribute
+<a href=#675 id=675 data-nosnippet>675</a></span><span class="kw">const _</span>: () = ();
+<a href=#676 id=676 data-nosnippet>676</a>
+<a href=#677 id=677 data-nosnippet>677</a><span class="attr">#[doc(attribute = <span class="string">"track_caller"</span>)]
+<a href=#678 id=678 data-nosnippet>678</a></span><span class="comment">//
+<a href=#679 id=679 data-nosnippet>679</a></span><span class="doccomment">/// 让函数报告调用它的位置，而不是它自己内部的位置。
+<a href=#680 id=680 data-nosnippet>680</a>///
+<a href=#681 id=681 data-nosnippet>681</a>/// 函数发生 panic（程序出错并中止运行）时，panic 信息通常指向这个函数内部
+<a href=#682 id=682 data-nosnippet>682</a>/// 发生 panic 的那一行。`#[track_caller]` 改变了这一点：它让函数能知道自己是
+<a href=#683 id=683 data-nosnippet>683</a>/// 从哪个 [`Location`]（源码位置）被调用的，这样 panic（以及任何直接使用 [`Location::caller`] 的地方）
+<a href=#684 id=684 data-nosnippet>684</a>/// 都会改为指向调用处。标准库在一些方法上用了它，例如
+<a href=#685 id=685 data-nosnippet>685</a>/// [`Option::unwrap`]：所以 `unwrap` 失败时，报错指向的是调用它的那一行，而不是标准库里
+<a href=#686 id=686 data-nosnippet>686</a>/// 的某一行。
+<a href=#687 id=687 data-nosnippet>687</a>///
+<a href=#688 id=688 data-nosnippet>688</a>/// ```rust,should_panic
+<a href=#689 id=689 data-nosnippet>689</a>/// #[track_caller]
+<a href=#690 id=690 data-nosnippet>690</a>/// fn assert_even(n: i32) {
+<a href=#691 id=691 data-nosnippet>691</a>///     assert!(n % 2 == 0, "{n} is not even");
+<a href=#692 id=692 data-nosnippet>692</a>/// }
+<a href=#693 id=693 data-nosnippet>693</a>///
+<a href=#694 id=694 data-nosnippet>694</a>/// // The panic blames this line, not the `assert!` inside `assert_even`.
+<a href=#695 id=695 data-nosnippet>695</a>/// assert_even(3);
+<a href=#696 id=696 data-nosnippet>696</a>/// ```
+<a href=#697 id=697 data-nosnippet>697</a>///
+<a href=#698 id=698 data-nosnippet>698</a>/// 这个属性适用于使用默认 `"Rust"` ABI（函数之间相互调用时要遵守的约定）的函数，但不包括 `fn main`。
+<a href=#699 id=699 data-nosnippet>699</a>///
+<a href=#700 id=700 data-nosnippet>700</a>/// 更多信息请看 Rust 参考手册（Reference）里关于 [`track_caller` 属性][the `track_caller` attribute] 的说明。
+<a href=#701 id=701 data-nosnippet>701</a>///
+<a href=#702 id=702 data-nosnippet>702</a>/// [`Location`]: panic::Location
+<a href=#703 id=703 data-nosnippet>703</a>/// [`Location::caller`]: panic::Location::caller
+<a href=#704 id=704 data-nosnippet>704</a>/// [`Option::unwrap`]: Option::unwrap
+<a href=#705 id=705 data-nosnippet>705</a>/// [the `track_caller` attribute]: ../reference/attributes/codegen.html#the-track_caller-attribute
+<a href=#706 id=706 data-nosnippet>706</a></span><span class="kw">const _</span>: () = ();
+<a href=#707 id=707 data-nosnippet>707</a>
+<a href=#708 id=708 data-nosnippet>708</a><span class="attr">#[doc(attribute = <span class="string">"proc_macro"</span>)]
+<a href=#709 id=709 data-nosnippet>709</a></span><span class="comment">//
+<a href=#710 id=710 data-nosnippet>710</a></span><span class="doccomment">/// 定义一个函数式过程宏（用函数代码写出来的宏，用起来像函数调用）。
+<a href=#711 id=711 data-nosnippet>711</a>///
+<a href=#712 id=712 data-nosnippet>712</a>/// 把它标在过程宏 crate（proc-macro crate，专门用来放过程宏的代码包）顶层的一个 `pub` 函数上，`proc_macro` 就让这个函数能当作宏来用，调用它的写法是
+<a href=#713 id=713 data-nosnippet>713</a>/// `foo!(...)`，供其他 crate 使用。这个函数会收到调用时写在括号里的那些词法单元（token，代码切分出来的小单位），它们装在一个 [`TokenStream`]（词法单元流）里；函数再返回
+<a href=#714 id=714 data-nosnippet>714</a>/// 用来替换这次调用的那个 [`TokenStream`]：
+<a href=#715 id=715 data-nosnippet>715</a>///
+<a href=#716 id=716 data-nosnippet>716</a>/// ```rust, ignore (requires depending on the proc-macro crate)
+<a href=#717 id=717 data-nosnippet>717</a>/// # extern crate proc_macro;
+<a href=#718 id=718 data-nosnippet>718</a>/// use proc_macro::TokenStream;
+<a href=#719 id=719 data-nosnippet>719</a>///
+<a href=#720 id=720 data-nosnippet>720</a>/// #[proc_macro]
+<a href=#721 id=721 data-nosnippet>721</a>/// pub fn foo(input: TokenStream) -&gt; TokenStream {
+<a href=#722 id=722 data-nosnippet>722</a>///    "fn answer() -&gt; u32 { 67 }".parse().unwrap()
+<a href=#723 id=723 data-nosnippet>723</a>/// }
+<a href=#724 id=724 data-nosnippet>724</a>/// ```
+<a href=#725 id=725 data-nosnippet>725</a>///
+<a href=#726 id=726 data-nosnippet>726</a>/// 这个宏只能从其他 crate 里调用，不能在定义它的那个 crate 里调用：
+<a href=#727 id=727 data-nosnippet>727</a>///
+<a href=#728 id=728 data-nosnippet>728</a>/// ```rust,ignore (requires depending on the proc-macro crate)
+<a href=#729 id=729 data-nosnippet>729</a>/// use my_macro_crate::foo;
+<a href=#730 id=730 data-nosnippet>730</a>///
+<a href=#731 id=731 data-nosnippet>731</a>/// // Expands to `fn answer() -&gt; u32 { 67 }`.
+<a href=#732 id=732 data-nosnippet>732</a>/// foo!();
+<a href=#733 id=733 data-nosnippet>733</a>///
+<a href=#734 id=734 data-nosnippet>734</a>/// fn main() {
+<a href=#735 id=735 data-nosnippet>735</a>///    println!("{}", answer()); // Prints 67
+<a href=#736 id=736 data-nosnippet>736</a>/// }
+<a href=#737 id=737 data-nosnippet>737</a>/// ```
+<a href=#738 id=738 data-nosnippet>738</a>///
+<a href=#739 id=739 data-nosnippet>739</a>/// 这个属性只能用在 crate 类型为 `proc-macro` 的 crate 上。这个类型是在 crate 的 `Cargo.toml`
+<a href=#740 id=740 data-nosnippet>740</a>/// 里的 `[lib]` 部分用 `proc-macro = true` 设置的。在别的地方使用它会导致编译错误：
+<a href=#741 id=741 data-nosnippet>741</a>///
+<a href=#742 id=742 data-nosnippet>742</a>/// ```text
+<a href=#743 id=743 data-nosnippet>743</a>///error: the `#[proc_macro]` attribute is only usable with crates of the `proc-macro` crate type
+<a href=#744 id=744 data-nosnippet>744</a>/// --&gt; src/lib.rs:4:1
+<a href=#745 id=745 data-nosnippet>745</a>///  |
+<a href=#746 id=746 data-nosnippet>746</a>/// 4| #[proc_macro]
+<a href=#747 id=747 data-nosnippet>747</a>///  | ^^^^^^^^^^^^
+<a href=#748 id=748 data-nosnippet>748</a>/// ```
+<a href=#749 id=749 data-nosnippet>749</a>///
+<a href=#750 id=750 data-nosnippet>750</a>/// 更多信息请看 Rust 参考手册（Reference）里的[函数式过程宏][function-like procedural macros]，以及 [`proc_macro`] crate 的文档。
+<a href=#751 id=751 data-nosnippet>751</a>///
+<a href=#752 id=752 data-nosnippet>752</a>/// [`TokenStream`]: ../proc_macro/struct.TokenStream.html
+<a href=#753 id=753 data-nosnippet>753</a>/// [function-like procedural macros]: ../reference/procedural-macros.html#the-proc_macro-attribute
+<a href=#754 id=754 data-nosnippet>754</a>/// [`proc_macro`]: ../proc_macro/index.html
+<a href=#755 id=755 data-nosnippet>755</a></span><span class="kw">const _</span>: () = ();
+<a href=#756 id=756 data-nosnippet>756</a>
+<a href=#757 id=757 data-nosnippet>757</a><span class="attr">#[doc(attribute = <span class="string">"link_section"</span>)]
+<a href=#758 id=758 data-nosnippet>758</a></span><span class="comment">//
+<a href=#759 id=759 data-nosnippet>759</a></span><span class="doccomment">/// 把函数或静态变量（static）放到目标文件的指定节（section）里。
+<a href=#760 id=760 data-nosnippet>760</a>///
+<a href=#761 id=761 data-nosnippet>761</a>/// `link_section` 属性指定：生成的目标文件（编译器产出的中间文件）里的哪个节
+<a href=#762 id=762 data-nosnippet>762</a>/// 用来存放函数或静态变量。节的名称和含义都取决于目标平台。
+<a href=#763 id=763 data-nosnippet>763</a>///
+<a href=#764 id=764 data-nosnippet>764</a>/// ```rust,no_run
+<a href=#765 id=765 data-nosnippet>765</a>/// # #[cfg(target_os = "linux")] {
+<a href=#766 id=766 data-nosnippet>766</a>/// #[unsafe(link_section = ".example_section")]
+<a href=#767 id=767 data-nosnippet>767</a>/// pub static VALUE: u32 = 42;
+<a href=#768 id=768 data-nosnippet>768</a>/// # }
+<a href=#769 id=769 data-nosnippet>769</a>/// ```
+<a href=#770 id=770 data-nosnippet>770</a>///
+<a href=#771 id=771 data-nosnippet>771</a>/// 把代码或数据放错了节，可能违反目标平台、
+<a href=#772 id=772 data-nosnippet>772</a>/// 链接器（linker，把编译结果拼成最终程序的工具）或运行时（runtime）提出的要求。例如，把可修改的数据放进只读节，可能导致
+<a href=#773 id=773 data-nosnippet>773</a>/// 未定义行为（Rust 不规定会发生什么）。因此，`link_section` 是一个 unsafe（不安全）属性。
+<a href=#774 id=774 data-nosnippet>774</a>///
+<a href=#775 id=775 data-nosnippet>775</a>/// 从 2024 版次开始，这个属性必须写成 `unsafe(...)` 这种写法。
+<a href=#776 id=776 data-nosnippet>776</a>/// 更早的版次也允许写成 `#[link_section = "..."]`。
+<a href=#777 id=777 data-nosnippet>777</a>///
+<a href=#778 id=778 data-nosnippet>778</a>/// 更多信息请看 Rust 参考手册（Reference）里关于 [`link_section` 属性][the `link_section` attribute] 的说明。
+<a href=#779 id=779 data-nosnippet>779</a>///
+<a href=#780 id=780 data-nosnippet>780</a>/// [the `link_section` attribute]: ../reference/abi.html#the-link_section-attribute
+<a href=#781 id=781 data-nosnippet>781</a></span><span class="kw">const _</span>: () = ();
+<a href=#782 id=782 data-nosnippet>782</a>
+<a href=#783 id=783 data-nosnippet>783</a><span class="attr">#[doc(attribute = <span class="string">"non_exhaustive"</span>)]
+<a href=#784 id=784 data-nosnippet>784</a></span><span class="comment">//
+<a href=#785 id=785 data-nosnippet>785</a></span><span class="doccomment">/// 表明一个类型将来可能会再添加字段，或者添加新的变体（enum 的各个取值选项）。
+<a href=#786 id=786 data-nosnippet>786</a>///
+<a href=#787 id=787 data-nosnippet>787</a>/// 在结构体或枚举上标 `#[non_exhaustive]`，是告诉其他 crate 里的代码：不要以为
+<a href=#788 id=788 data-nosnippet>788</a>/// 这个定义已经完整。这样，库就能在不弄坏
+<a href=#789 id=789 data-nosnippet>789</a>/// 已有代码的前提下添加新字段或新变体。
+<a href=#790 id=790 data-nosnippet>790</a>///
+<a href=#791 id=791 data-nosnippet>791</a>/// 对于枚举，在定义它的 crate 之外，代码做匹配时必须带一个通配分支（匹配其余所有情况的那种分支）：
+<a href=#792 id=792 data-nosnippet>792</a>///
+<a href=#793 id=793 data-nosnippet>793</a>/// ```rust,ignore (cross-crate effect only)
+<a href=#794 id=794 data-nosnippet>794</a>/// // in crate `errors`:
+<a href=#795 id=795 data-nosnippet>795</a>/// #[non_exhaustive]
+<a href=#796 id=796 data-nosnippet>796</a>/// pub enum ConnectionError {
+<a href=#797 id=797 data-nosnippet>797</a>///     Refused,
+<a href=#798 id=798 data-nosnippet>798</a>///     Timeout,
+<a href=#799 id=799 data-nosnippet>799</a>/// }
+<a href=#800 id=800 data-nosnippet>800</a>///
+<a href=#801 id=801 data-nosnippet>801</a>/// // in another crate:
+<a href=#802 id=802 data-nosnippet>802</a>/// use errors::ConnectionError;
+<a href=#803 id=803 data-nosnippet>803</a>///
+<a href=#804 id=804 data-nosnippet>804</a>/// match error {
+<a href=#805 id=805 data-nosnippet>805</a>///     ConnectionError::Refused =&gt; println!("connection refused"),
+<a href=#806 id=806 data-nosnippet>806</a>///     ConnectionError::Timeout =&gt; println!("timed out"),
+<a href=#807 id=807 data-nosnippet>807</a>///     _ =&gt; println!("other error"), // required because of #[non_exhaustive]
+<a href=#808 id=808 data-nosnippet>808</a>/// }
+<a href=#809 id=809 data-nosnippet>809</a>/// ```
+<a href=#810 id=810 data-nosnippet>810</a>///
+<a href=#811 id=811 data-nosnippet>811</a>/// 对于结构体，在定义它的 crate 之外，代码不能用结构体字面量
+<a href=#812 id=812 data-nosnippet>812</a>/// 语法（直接写出各个字段来创建一个值的写法）创建实例：
+<a href=#813 id=813 data-nosnippet>813</a>///
+<a href=#814 id=814 data-nosnippet>814</a>/// ```rust,ignore (cross-crate effect only)
+<a href=#815 id=815 data-nosnippet>815</a>/// // in crate `config`:
+<a href=#816 id=816 data-nosnippet>816</a>/// #[non_exhaustive]
+<a href=#817 id=817 data-nosnippet>817</a>/// pub struct Config {
+<a href=#818 id=818 data-nosnippet>818</a>///     pub width: u32,
+<a href=#819 id=819 data-nosnippet>819</a>///     pub height: u32,
+<a href=#820 id=820 data-nosnippet>820</a>/// }
+<a href=#821 id=821 data-nosnippet>821</a>///
+<a href=#822 id=822 data-nosnippet>822</a>/// // in another crate:
+<a href=#823 id=823 data-nosnippet>823</a>/// use config::Config;
+<a href=#824 id=824 data-nosnippet>824</a>///
+<a href=#825 id=825 data-nosnippet>825</a>/// let c = Config { width: 800, height: 600 }; // ERROR: cannot construct
+<a href=#826 id=826 data-nosnippet>826</a>/// ```
+<a href=#827 id=827 data-nosnippet>827</a>///
+<a href=#828 id=828 data-nosnippet>828</a>/// 在定义它的 crate 内部，仍然允许穷尽匹配（列出所有变体，不带通配分支）和直接构造。
+<a href=#829 id=829 data-nosnippet>829</a>///
+<a href=#830 id=830 data-nosnippet>830</a>/// 更多信息请看 Rust 参考手册（Reference）里关于 [`non_exhaustive` 属性][the `non_exhaustive` attribute] 的说明。
+<a href=#831 id=831 data-nosnippet>831</a>///
+<a href=#832 id=832 data-nosnippet>832</a>/// [the `non_exhaustive` attribute]: ../reference/attributes/type_system.html#the-non_exhaustive-attribute
+<a href=#833 id=833 data-nosnippet>833</a></span><span class="kw">const _</span>: () = ();
+<a href=#834 id=834 data-nosnippet>834</a>
+<a href=#835 id=835 data-nosnippet>835</a><span class="attr">#[doc(attribute = <span class="string">"automatically_derived"</span>)]
+<a href=#836 id=836 data-nosnippet>836</a></span><span class="comment">//
+<a href=#837 id=837 data-nosnippet>837</a></span><span class="doccomment">/// `automatically_derived` 属性用来表明某个 `impl` 块是
+<a href=#838 id=838 data-nosnippet>838</a>/// 由[派生宏][derive macro]（derive macro）自动生成的。它没有直接作用，不过工具和
+<a href=#839 id=839 data-nosnippet>839</a>/// 诊断 lint（编译器和工具做的代码检查，例如 [Clippy]）可以用它来识别这些自动生成的实现。
+<a href=#840 id=840 data-nosnippet>840</a>///
+<a href=#841 id=841 data-nosnippet>841</a>/// 示例：
+<a href=#842 id=842 data-nosnippet>842</a>///
+<a href=#843 id=843 data-nosnippet>843</a>/// ```rust
+<a href=#844 id=844 data-nosnippet>844</a>/// // Given #[derive(Clone)] on struct Example, the derive macro may produce:
+<a href=#845 id=845 data-nosnippet>845</a>/// #[automatically_derived]
+<a href=#846 id=846 data-nosnippet>846</a>/// impl ::core::clone::Clone for Example {
+<a href=#847 id=847 data-nosnippet>847</a>///     fn clone(&amp;self) -&gt; Self { Example }
+<a href=#848 id=848 data-nosnippet>848</a>/// }
+<a href=#849 id=849 data-nosnippet>849</a>/// # struct Example;
+<a href=#850 id=850 data-nosnippet>850</a>/// ```
+<a href=#851 id=851 data-nosnippet>851</a>///
+<a href=#852 id=852 data-nosnippet>852</a>/// 这个属性只能标在 `impl` 块上。
+<a href=#853 id=853 data-nosnippet>853</a>///
+<a href=#854 id=854 data-nosnippet>854</a>/// 因为宏生成的代码会成为调用这个宏的 crate 的源代码的一部分，
+<a href=#855 id=855 data-nosnippet>855</a>/// 所以针对展开后的宏代码的诊断 lint，会在调用方的
+<a href=#856 id=856 data-nosnippet>856</a>/// 工作区（workspace）里报出来（而编译不在本地工作区里的依赖时产生的警告，
+<a href=#857 id=857 data-nosnippet>857</a>/// 会被 Cargo 压掉不显示）。这可能不是想要的结果，所以宏的作者可以用
+<a href=#858 id=858 data-nosnippet>858</a>/// `automatically_derived` 属性来提示工具：这些生成的代码不是
+<a href=#859 id=859 data-nosnippet>859</a>/// 调用方写的（工具也就不该为它显示警告）。
+<a href=#860 id=860 data-nosnippet>860</a>///
+<a href=#861 id=861 data-nosnippet>861</a>/// 例如，下面这个 `impl` 块没有加 `#[automatically_derived]`：
+<a href=#862 id=862 data-nosnippet>862</a>///
+<a href=#863 id=863 data-nosnippet>863</a>/// ```rust
+<a href=#864 id=864 data-nosnippet>864</a>/// // Suppose this impl block is the output of a derive macro
+<a href=#865 id=865 data-nosnippet>865</a>/// impl ::core::cmp::PartialEq for Example {
+<a href=#866 id=866 data-nosnippet>866</a>///     fn eq(&amp;self, other: &amp;Self) -&gt; bool { true }
+<a href=#867 id=867 data-nosnippet>867</a>///     fn ne(&amp;self, other: &amp;Self) -&gt; bool { !(self == other) }
+<a href=#868 id=868 data-nosnippet>868</a>/// }
+<a href=#869 id=869 data-nosnippet>869</a>/// # struct Example;
+<a href=#870 id=870 data-nosnippet>870</a>/// ```
+<a href=#871 id=871 data-nosnippet>871</a>///
+<a href=#872 id=872 data-nosnippet>872</a>/// 在上面的例子中，Clippy 会给出下面这样的警告：
+<a href=#873 id=873 data-nosnippet>873</a>///
+<a href=#874 id=874 data-nosnippet>874</a>/// ```text
+<a href=#875 id=875 data-nosnippet>875</a>/// warning: re-implementing `PartialEq::ne` is unnecessary
+<a href=#876 id=876 data-nosnippet>876</a>///  --&gt; src/lib.rs:7:9
+<a href=#877 id=877 data-nosnippet>877</a>///   |
+<a href=#878 id=878 data-nosnippet>878</a>/// 4 |         fn ne(&amp;self, other: &amp;Self) -&gt; bool { !(self == other) }
+<a href=#879 id=879 data-nosnippet>879</a>///   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<a href=#880 id=880 data-nosnippet>880</a>///   |
+<a href=#881 id=881 data-nosnippet>881</a>///   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.98.0/index.html#partialeq_ne_impl
+<a href=#882 id=882 data-nosnippet>882</a>///   = note: `#[warn(clippy::partialeq_ne_impl)]` on by default
+<a href=#883 id=883 data-nosnippet>883</a>/// ```
+<a href=#884 id=884 data-nosnippet>884</a>///
+<a href=#885 id=885 data-nosnippet>885</a>/// 不过，如果把派生宏写成下面这样，让它把 `#[automatically_derived]` 输出到
+<a href=#886 id=886 data-nosnippet>886</a>/// `impl` 块上，那么 Clippy 就不会给出上面那个 `partialeq_ne_impl` lint：
+<a href=#887 id=887 data-nosnippet>887</a>///
+<a href=#888 id=888 data-nosnippet>888</a>/// ```rust
+<a href=#889 id=889 data-nosnippet>889</a>/// // Suppose this impl block is the output of a derive macro
+<a href=#890 id=890 data-nosnippet>890</a>/// #[automatically_derived]
+<a href=#891 id=891 data-nosnippet>891</a>/// impl ::core::cmp::PartialEq for Example {
+<a href=#892 id=892 data-nosnippet>892</a>///     fn eq(&amp;self, other: &amp;Self) -&gt; bool { true }
+<a href=#893 id=893 data-nosnippet>893</a>///     fn ne(&amp;self, other: &amp;Self) -&gt; bool { !(self == other) }
+<a href=#894 id=894 data-nosnippet>894</a>/// }
+<a href=#895 id=895 data-nosnippet>895</a>/// # struct Example;
+<a href=#896 id=896 data-nosnippet>896</a>/// ```
+<a href=#897 id=897 data-nosnippet>897</a>///
+<a href=#898 id=898 data-nosnippet>898</a>/// 相比 [`allow`] 属性，更应该优先使用 `automatically_derived` 属性，
+<a href=#899 id=899 data-nosnippet>899</a>/// 来压掉自动生成的代码里那些不该让用户看到的诊断信息。
+<a href=#900 id=900 data-nosnippet>900</a>///
+<a href=#901 id=901 data-nosnippet>901</a>/// 更多信息请看 Rust 参考手册（Reference）里关于 [`automatically_derived` 属性][the `automatically_derived` attribute] 的说明。
+<a href=#902 id=902 data-nosnippet>902</a>///
+<a href=#903 id=903 data-nosnippet>903</a>/// [`allow`]: ./attribute.allow.html
+<a href=#904 id=904 data-nosnippet>904</a>/// [derive macro]: ./attr.derive.html
+<a href=#905 id=905 data-nosnippet>905</a>/// [Clippy]: https://github.com/rust-lang/rust-clippy
+<a href=#906 id=906 data-nosnippet>906</a>/// [the `automatically_derived` attribute]: ../reference/attributes/derive.html#the-automatically_derived-attribute
+<a href=#907 id=907 data-nosnippet>907</a></span><span class="kw">const _</span>: () = ();
+<a href=#908 id=908 data-nosnippet>908</a>
+<a href=#909 id=909 data-nosnippet>909</a><span class="attr">#[doc(attribute = <span class="string">"cfg_attr"</span>)]
+<a href=#910 id=910 data-nosnippet>910</a></span><span class="comment">//
+<a href=#911 id=911 data-nosnippet>911</a></span><span class="doccomment">/// `cfg_attr` 属性用来有条件地（条件成立时才）给一个项（item，比如函数、结构体这类定义）加上一个或多个属性。
+<a href=#912 id=912 data-nosnippet>912</a>///
+<a href=#913 id=913 data-nosnippet>913</a>/// 示例：
+<a href=#914 id=914 data-nosnippet>914</a>///
+<a href=#915 id=915 data-nosnippet>915</a>/// ```rust
+<a href=#916 id=916 data-nosnippet>916</a>/// // The struct derives `Debug` when the `debug_impls` feature is enabled.
+<a href=#917 id=917 data-nosnippet>917</a>/// #[cfg_attr(feature = "debug_impls", derive(Debug))]
+<a href=#918 id=918 data-nosnippet>918</a>/// struct X;
+<a href=#919 id=919 data-nosnippet>919</a>/// ```
+<a href=#920 id=920 data-nosnippet>920</a>///
+<a href=#921 id=921 data-nosnippet>921</a>/// 想一次加上多个属性，用逗号把它们隔开就行：
+<a href=#922 id=922 data-nosnippet>922</a>///
+<a href=#923 id=923 data-nosnippet>923</a>/// ```rust
+<a href=#924 id=924 data-nosnippet>924</a>/// #[cfg_attr(feature = "nightly", allow(dead_code), deny(unused_variables))]
+<a href=#925 id=925 data-nosnippet>925</a>/// // This function only gets the `allow(dead_code)` and `deny(unused_variables)` attributes when
+<a href=#926 id=926 data-nosnippet>926</a>/// // `feature = "nightly"` is active.
+<a href=#927 id=927 data-nosnippet>927</a>/// fn nightly_only_function() {
+<a href=#928 id=928 data-nosnippet>928</a>///     let x = 42;
+<a href=#929 id=929 data-nosnippet>929</a>/// }
+<a href=#930 id=930 data-nosnippet>930</a>/// ```
+<a href=#931 id=931 data-nosnippet>931</a>///
+<a href=#932 id=932 data-nosnippet>932</a>/// 条件比较复杂时，可以把 `all(...)`、`any(...)` 和 `not(...)` 组合起来用。
+<a href=#933 id=933 data-nosnippet>933</a>///
+<a href=#934 id=934 data-nosnippet>934</a>/// * `all`：给定的条件全部为真（true）时，结果才为真。
+<a href=#935 id=935 data-nosnippet>935</a>/// * `any`：给定的条件中至少有一个为真时，结果为真。
+<a href=#936 id=936 data-nosnippet>936</a>/// * `not`：给定的条件为假时，结果为真。
+<a href=#937 id=937 data-nosnippet>937</a>///
+<a href=#938 id=938 data-nosnippet>938</a>/// ```rust
+<a href=#939 id=939 data-nosnippet>939</a>/// #[cfg_attr(
+<a href=#940 id=940 data-nosnippet>940</a>///     all(feature = "system", feature = "disk"),
+<a href=#941 id=941 data-nosnippet>941</a>///     doc = "These docs only show up if both `system`, and `disk` are enabled.",
+<a href=#942 id=942 data-nosnippet>942</a>/// )]
+<a href=#943 id=943 data-nosnippet>943</a>/// mod my_module {
+<a href=#944 id=944 data-nosnippet>944</a>///     // ...
+<a href=#945 id=945 data-nosnippet>945</a>/// }
+<a href=#946 id=946 data-nosnippet>946</a>/// ```
+<a href=#947 id=947 data-nosnippet>947</a>///
+<a href=#948 id=948 data-nosnippet>948</a>/// 更多信息请看 Rust 参考手册（Reference）里关于 [`cfg_attr` 属性][the `cfg_attr` attribute] 的说明。
+<a href=#949 id=949 data-nosnippet>949</a>///
+<a href=#950 id=950 data-nosnippet>950</a>/// [`cfg`]: ./attribute.cfg.html
+<a href=#951 id=951 data-nosnippet>951</a>/// [the `cfg_attr` attribute]: ../reference/conditional-compilation.html#the-cfg_attr-attribute
+<a href=#952 id=952 data-nosnippet>952</a></span><span class="kw">const _</span>: () = ();
+<a href=#953 id=953 data-nosnippet>953</a>
+<a href=#954 id=954 data-nosnippet>954</a><span class="attr">#[doc(attribute = <span class="string">"windows_subsystem"</span>)]
+<a href=#955 id=955 data-nosnippet>955</a></span><span class="comment">//
+<a href=#956 id=956 data-nosnippet>956</a></span><span class="doccomment">/// `windows_subsystem` 属性用来指定一个 Windows 应用程序使用哪个子系统。
+<a href=#957 id=957 data-nosnippet>957</a>///
+<a href=#958 id=958 data-nosnippet>958</a>/// 示例：
+<a href=#959 id=959 data-nosnippet>959</a>///
+<a href=#960 id=960 data-nosnippet>960</a>/// ```rust
+<a href=#961 id=961 data-nosnippet>961</a>/// #![windows_subsystem = "windows"]
+<a href=#962 id=962 data-nosnippet>962</a>///
+<a href=#963 id=963 data-nosnippet>963</a>/// fn main() {}
+<a href=#964 id=964 data-nosnippet>964</a>/// ```
+<a href=#965 id=965 data-nosnippet>965</a>///
+<a href=#966 id=966 data-nosnippet>966</a>/// 可以接受的值是 "console"（默认）和 "windows"。
+<a href=#967 id=967 data-nosnippet>967</a>///
+<a href=#968 id=968 data-nosnippet>968</a>/// `windows_subsystem` 属性只能用在 crate 根上（也就是 crate 的最顶层）。
+<a href=#969 id=969 data-nosnippet>969</a>///
+<a href=#970 id=970 data-nosnippet>970</a>/// 只有第一次写 `windows_subsystem` 才有效。
+<a href=#971 id=971 data-nosnippet>971</a>///
+<a href=#972 id=972 data-nosnippet>972</a>/// 在非 Windows 的目标平台上，以及非 bin（可执行程序）类型的 crate 上，`windows_subsystem` 属性会被忽略。
+<a href=#973 id=973 data-nosnippet>973</a>/// 如果一个 "console" 进程是从某个已经打开的控制台里启动的，它就会接到那个控制台上；
+<a href=#974 id=974 data-nosnippet>974</a>/// 否则，系统会为它新开一个控制台。
+<a href=#975 id=975 data-nosnippet>975</a>/// 而 "windows" 子系统运行时不会连到任何已有的 "console" 上。
+<a href=#976 id=976 data-nosnippet>976</a>///
+<a href=#977 id=977 data-nosnippet>977</a>/// [Rust 参考手册（Reference）](../reference/runtime.html#the-windows_subsystem-attribute)
+<a href=#978 id=978 data-nosnippet>978</a></span><span class="kw">const _</span>: () = ();
+<a href=#979 id=979 data-nosnippet>979</a>
+<a href=#980 id=980 data-nosnippet>980</a><span class="attr">#[doc(attribute = <span class="string">"recursion_limit"</span>)]
+<a href=#981 id=981 data-nosnippet>981</a></span><span class="comment">//
+<a href=#982 id=982 data-nosnippet>982</a></span><span class="doccomment">/// 给编译时的递归（自己调用自己，一层套一层）操作设置最大深度。
+<a href=#983 id=983 data-nosnippet>983</a>///
+<a href=#984 id=984 data-nosnippet>984</a>/// 编译器在执行一些操作时会限制自己递归的深度，因为这些操作如果不限制
+<a href=#985 id=985 data-nosnippet>985</a>/// 就会无限展开下去，比如宏展开和自动解引用（自动穿过引用去找它指向的值）。
+<a href=#986 id=986 data-nosnippet>986</a>/// `recursion_limit` 属性可以调高这个上限。它作用于整个 crate，要写在
+<a href=#987 id=987 data-nosnippet>987</a>/// crate 根（crate 的最顶层）：
+<a href=#988 id=988 data-nosnippet>988</a>///
+<a href=#989 id=989 data-nosnippet>989</a>/// ```
+<a href=#990 id=990 data-nosnippet>990</a>/// #![recursion_limit = "256"]
+<a href=#991 id=991 data-nosnippet>991</a>///
+<a href=#992 id=992 data-nosnippet>992</a>/// // Macros may now expand up to 256 levels deep.
+<a href=#993 id=993 data-nosnippet>993</a>/// ```
+<a href=#994 id=994 data-nosnippet>994</a>///
+<a href=#995 id=995 data-nosnippet>995</a>/// 它的值是一个字符串，里面写着新的上限。默认值是 128。
+<a href=#996 id=996 data-nosnippet>996</a>///
+<a href=#997 id=997 data-nosnippet>997</a>/// 这个上限只影响编译时的递归。它不会改变
+<a href=#998 id=998 data-nosnippet>998</a>/// 递归代码在运行时能递归到多深。
+<a href=#999 id=999 data-nosnippet>999</a>///
+<a href=#1000 id=1000 data-nosnippet>1000</a>/// 当某个编译时操作递归得比上限还深时，编译就会失败。例如，
+<a href=#1001 id=1001 data-nosnippet>1001</a>/// 下面这个宏会不停地展开自己，所以它总会碰到上限：
+<a href=#1002 id=1002 data-nosnippet>1002</a>///
+<a href=#1003 id=1003 data-nosnippet>1003</a>/// ```compile_fail
+<a href=#1004 id=1004 data-nosnippet>1004</a>/// macro_rules! a {
+<a href=#1005 id=1005 data-nosnippet>1005</a>///     () =&gt; { a!(); };
+<a href=#1006 id=1006 data-nosnippet>1006</a>/// }
+<a href=#1007 id=1007 data-nosnippet>1007</a>///
+<a href=#1008 id=1008 data-nosnippet>1008</a>/// a!();
+<a href=#1009 id=1009 data-nosnippet>1009</a>/// ```
+<a href=#1010 id=1010 data-nosnippet>1010</a>///
+<a href=#1011 id=1011 data-nosnippet>1011</a>/// 这会产生一个错误，它的帮助信息会提示怎样调高上限：
+<a href=#1012 id=1012 data-nosnippet>1012</a>///
+<a href=#1013 id=1013 data-nosnippet>1013</a>/// ```text
+<a href=#1014 id=1014 data-nosnippet>1014</a>/// error: recursion limit reached while expanding `a!`
+<a href=#1015 id=1015 data-nosnippet>1015</a>///  --&gt; src/main.rs:2:13
+<a href=#1016 id=1016 data-nosnippet>1016</a>///   |
+<a href=#1017 id=1017 data-nosnippet>1017</a>/// 2 |     () =&gt; { a!(); };
+<a href=#1018 id=1018 data-nosnippet>1018</a>///   |             ^^^^
+<a href=#1019 id=1019 data-nosnippet>1019</a>/// ...
+<a href=#1020 id=1020 data-nosnippet>1020</a>/// 5 | a!();
+<a href=#1021 id=1021 data-nosnippet>1021</a>///   | ---- in this macro invocation
+<a href=#1022 id=1022 data-nosnippet>1022</a>///   |
+<a href=#1023 id=1023 data-nosnippet>1023</a>///   = help: consider increasing the recursion limit by adding a `#![recursion_limit = "256"]`
+<a href=#1024 id=1024 data-nosnippet>1024</a>///           attribute to your crate
+<a href=#1025 id=1025 data-nosnippet>1025</a>/// ```
+<a href=#1026 id=1026 data-nosnippet>1026</a>///
+<a href=#1027 id=1027 data-nosnippet>1027</a>/// 自动解引用也受到同样的限制：
+<a href=#1028 id=1028 data-nosnippet>1028</a>///
+<a href=#1029 id=1029 data-nosnippet>1029</a>/// ```compile_fail
+<a href=#1030 id=1030 data-nosnippet>1030</a>/// #![recursion_limit = "1"]
+<a href=#1031 id=1031 data-nosnippet>1031</a>///
+<a href=#1032 id=1032 data-nosnippet>1032</a>/// // Error: two recursive steps are needed to auto-dereference `&amp;&amp;&amp;1` to `&amp;u8`.
+<a href=#1033 id=1033 data-nosnippet>1033</a>/// let f = |_: &amp;u8| {};
+<a href=#1034 id=1034 data-nosnippet>1034</a>/// f(&amp;&amp;&amp;1);
+<a href=#1035 id=1035 data-nosnippet>1035</a>/// ```
+<a href=#1036 id=1036 data-nosnippet>1036</a>///
+<a href=#1037 id=1037 data-nosnippet>1037</a>/// 最容易碰到上限的，是嵌套了很多层宏的代码，比如
+<a href=#1038 id=1038 data-nosnippet>1038</a>/// 由 `derive` 宏展开出来的代码，或者嵌套得很深的 `async` 代码。调高上限是安全的，但
+<a href=#1039 id=1039 data-nosnippet>1039</a>/// 数值太大会让编译器花更多时间和内存，而且嵌套很深的代码仍然可能
+<a href=#1040 id=1040 data-nosnippet>1040</a>/// 让编译器自己的栈溢出。调高上限时要一小步一小步地加，而不是
+<a href=#1041 id=1041 data-nosnippet>1041</a>/// 一下子跳到一个很大的数。如果碰到了上限，却找不到明显的原因，
+<a href=#1042 id=1042 data-nosnippet>1042</a>/// 那可能是代码递归得比你原本打算的更深。
+<a href=#1043 id=1043 data-nosnippet>1043</a>///
+<a href=#1044 id=1044 data-nosnippet>1044</a>/// 更多信息请看 Rust 参考手册（Reference）里关于 [`recursion_limit` 属性][the `recursion_limit` attribute] 的说明。
+<a href=#1045 id=1045 data-nosnippet>1045</a>///
+<a href=#1046 id=1046 data-nosnippet>1046</a>/// [the `recursion_limit` attribute]: ../reference/attributes/limits.html#the-recursion_limit-attribute
+<a href=#1047 id=1047 data-nosnippet>1047</a></span><span class="kw">const _</span>: () = ();
+<a href=#1048 id=1048 data-nosnippet>1048</a>
+<a href=#1049 id=1049 data-nosnippet>1049</a><span class="attr">#[doc(attribute = <span class="string">"collapse_debuginfo"</span>)]
+<a href=#1050 id=1050 data-nosnippet>1050</a></span><span class="comment">//
+<a href=#1051 id=1051 data-nosnippet>1051</a></span><span class="doccomment">/// 控制在调试信息（debug info，编译器额外生成的、供调试器使用的位置等信息）里，来自宏定义的代码位置是否
+<a href=#1052 id=1052 data-nosnippet>1052</a>/// 合并成调用处的位置。
+<a href=#1053 id=1053 data-nosnippet>1053</a>///
+<a href=#1054 id=1054 data-nosnippet>1054</a>/// ```
+<a href=#1055 id=1055 data-nosnippet>1055</a>/// #[collapse_debuginfo(yes)]
+<a href=#1056 id=1056 data-nosnippet>1056</a>/// macro_rules! say_hello {
+<a href=#1057 id=1057 data-nosnippet>1057</a>///     () =&gt; {
+<a href=#1058 id=1058 data-nosnippet>1058</a>///         println!("hello!");
+<a href=#1059 id=1059 data-nosnippet>1059</a>///     }
+<a href=#1060 id=1060 data-nosnippet>1060</a>/// }
+<a href=#1061 id=1061 data-nosnippet>1061</a>///
+<a href=#1062 id=1062 data-nosnippet>1062</a>/// fn main() {
+<a href=#1063 id=1063 data-nosnippet>1063</a>///     say_hello!();
+<a href=#1064 id=1064 data-nosnippet>1064</a>/// }
+<a href=#1065 id=1065 data-nosnippet>1065</a>/// ```
+<a href=#1066 id=1066 data-nosnippet>1066</a>///
+<a href=#1067 id=1067 data-nosnippet>1067</a>/// 使用调试器时，当你单步走到 `say_hello!()` 宏这里，
+<a href=#1068 id=1068 data-nosnippet>1068</a>/// 调试信息里只会看到这次宏调用，而看不到展开后的代码。
+<a href=#1069 id=1069 data-nosnippet>1069</a>///
+<a href=#1070 id=1070 data-nosnippet>1070</a>/// `#[collapse_debuginfo]` 接受三个选项：
+<a href=#1071 id=1071 data-nosnippet>1071</a>/// - `#[collapse_debuginfo(yes)]` — 在调试信息里合并代码位置。
+<a href=#1072 id=1072 data-nosnippet>1072</a>/// - `#[collapse_debuginfo(no)]` — 不在调试信息里合并代码位置。
+<a href=#1073 id=1073 data-nosnippet>1073</a>/// - `#[collapse_debuginfo(external)]` — 如果宏来自
+<a href=#1074 id=1074 data-nosnippet>1074</a>///   另一个 crate，就在调试信息里合并代码位置。
+<a href=#1075 id=1075 data-nosnippet>1075</a>///
+<a href=#1076 id=1076 data-nosnippet>1076</a>/// `#[collapse_debuginfo]` 只能用在 `macro_rules!` 上，而且只能用一次。
+<a href=#1077 id=1077 data-nosnippet>1077</a>///
+<a href=#1078 id=1078 data-nosnippet>1078</a>/// 默认行为：
+<a href=#1079 id=1079 data-nosnippet>1079</a>/// - 对于用户自己定义的宏，默认是 `external`。
+<a href=#1080 id=1080 data-nosnippet>1080</a>/// - 对内置宏，默认是 `yes`。
+<a href=#1081 id=1081 data-nosnippet>1081</a>///
+<a href=#1082 id=1082 data-nosnippet>1082</a>/// 注意：可以用 [`-C collapse-macro-debuginfo`] 这个命令行选项，同时覆盖
+<a href=#1083 id=1083 data-nosnippet>1083</a>/// 默认行为，以及任何 `#[collapse_debuginfo]` 属性所设置的值。
+<a href=#1084 id=1084 data-nosnippet>1084</a>///
+<a href=#1085 id=1085 data-nosnippet>1085</a>/// 更多信息请看 Rust 参考手册（Reference）里关于 [`collapse_debuginfo` 属性][the `collapse_debuginfo` attribute] 的说明。
+<a href=#1086 id=1086 data-nosnippet>1086</a>///
+<a href=#1087 id=1087 data-nosnippet>1087</a>/// [`-C collapse-macro-debuginfo`]: ../rustc/codegen-options/index.html#collapse-macro-debuginfo
+<a href=#1088 id=1088 data-nosnippet>1088</a>/// [the `collapse_debuginfo` attribute]: ../reference/attributes/debugger.html#the-collapse_debuginfo-attribute
+<a href=#1089 id=1089 data-nosnippet>1089</a></span><span class="kw">const _</span>: () = ();
+</code></pre></div></section></main></body></html>

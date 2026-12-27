@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="当前进程的标准错误流的文件描述符。"><title>STDERR in std::os::fd - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../static.files/favicon-044be391.svg"></head><body class="rustdoc constant"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">STDERR</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../../std/index.html"><img class="rust-logo" src="../../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">STDERR</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#io-安全" title="I/O 安全">I/O 安全</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="index.html">In std::<wbr>os::<wbr>fd</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../index.html">std</a>::<wbr><a href="../index.html">os</a>::<wbr><a href="index.html">fd</a></div><h1>Constant <span class="constant">STDERR</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../src/std/os/fd/stdio.rs.html#53">Source</a> </span></div><pre class="rust item-decl"><code>pub const STDERR: <a class="struct" href="struct.BorrowedFd.html" title="struct std::os::fd::BorrowedFd">BorrowedFd</a>&lt;'static&gt;;</code></pre><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>stdio_fd_consts</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/150836">#150836</a>)</span></div><div class="stab portability">Available on <strong>Hermit or Motor OS or Trusty or Unix or WASI or Web</strong> only.</div></span><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>当前进程的标准错误流的文件描述符。</p>
+<p>更高层的句柄请参阅 <a href="../../io/fn.stderr.html" title="fn std::io::stderr"><code>io::stderr()</code></a>，只要可能就应该优先使用它。
+不过，在某些情况下，触碰 <code>std::io</code> 的句柄（或者标准库的
+大部分其他部分）会有死锁或其他隐蔽 bug 的风险。例如：</p>
+<ul>
+<li>全局分配器必须小心地<a href="../../../std/alloc/trait.GlobalAlloc.html#re-entrance">避免重入</a>，而
+<code>std::io</code> 的句柄在（某些）访问时可能会分配内存。</li>
+<li>信号处理函数必须是<em>异步信号安全</em>的，这就排除了 panic、获取锁（可能
+会死锁，如果信号处理函数打断了一个正持有那把锁的线程）、分配内存，或者
+任何其他没有被明确声明为异步信号安全的东西。</li>
+<li><code>CommandExt::pre_exec</code> 回调可以安全地 panic（有一些限制），但在其他方面必须
+遵守和信号处理函数类似的限制。特别是，当这些回调
+运行时，标准 I/O 的文件描述符已经被替换了，但是保护
+<code>std::io</code> 的句柄可能会被永久锁住，如果 <code>fork()</code> 时另一个线程正持有那把锁。</li>
+</ul>
+<p>在这些以及类似的情况下，可能会需要直接访问文件描述符。不过，在
+大多数情况下，更好的做法是使用 <code>std::io</code> 的句柄，并通过 <code>AsFd</code>
+实现来访问文件描述符，因为这样就能和标准库的加锁和
+缓冲配合。</p>
+<h2 id="io-安全"><a class="doc-anchor" href="#io-%E5%AE%89%E5%85%A8">§</a><a id="io-safety"></a>I/O 安全</h2>
+<p>这是一个 <code>BorrowedFd&lt;'static&gt;</code>，因为标准输入/输出/错误流是
+共享的资源，在进程的整个生命周期内都必须保持可用。这只在
+链接 <code>std</code> 时才成立，对于<a href="../../../std/index.html#use-before-and-after-main">在 <code>main()</code> 之前运行的代码</a>或
+<code>no_std</code> 环境则不一定成立。关闭这些文件描述符是<a href="../../../std/io/index.html#io-safety">不健全的</a>。
+在 Unix 上，可以通过 <code>StdioExt</code> 扩展
+trait 得到修改这些文件描述符的安全写法。</p>
+</div></details></section></div></main></body></html>

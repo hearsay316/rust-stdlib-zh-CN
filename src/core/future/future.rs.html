@@ -1,0 +1,136 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `core\src\future\future.rs`."><title>future.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="core" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../../static.files/storage-41dd4d93.js"></script><script defer src="../../../static.files/src-script-813739b1.js"></script><script defer src="../../../src-files.js"></script><script defer src="../../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../static.files/favicon-044be391.svg"></head><body class="rustdoc src"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">core\future/</div>future.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-3"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="attr">#![stable(feature = <span class="string">"futures_api"</span>, since = <span class="string">"1.36.0"</span>)]
+<a href=#2 id=2 data-nosnippet>2</a>
+<a href=#3 id=3 data-nosnippet>3</a></span><span class="kw">use </span><span class="kw">crate</span>::ops;
+<a href=#4 id=4 data-nosnippet>4</a><span class="kw">use </span><span class="kw">crate</span>::pin::Pin;
+<a href=#5 id=5 data-nosnippet>5</a><span class="kw">use </span><span class="kw">crate</span>::task::{Context, Poll};
+<a href=#6 id=6 data-nosnippet>6</a>
+<a href=#7 id=7 data-nosnippet>7</a><span class="doccomment">/// future 代表一次异步计算（等待结果时不必停住整个程序，可以先去做别的事），通常通过
+<a href=#8 id=8 data-nosnippet>8</a>/// [`async`] 来创建。
+<a href=#9 id=9 data-nosnippet>9</a>///
+<a href=#10 id=10 data-nosnippet>10</a>/// future 是一种可能还没算完的值。
+<a href=#11 id=11 data-nosnippet>11</a>/// 这种“异步值”让线程可以一边等待这个值准备好，
+<a href=#12 id=12 data-nosnippet>12</a>/// 一边继续做有用的工作。
+<a href=#13 id=13 data-nosnippet>13</a>///
+<a href=#14 id=14 data-nosnippet>14</a>/// # &lt;a id="the-poll-method"&gt;&lt;/a&gt;`poll` 方法
+<a href=#15 id=15 data-nosnippet>15</a>///
+<a href=#16 id=16 data-nosnippet>16</a>/// future 的核心方法 `poll`（轮询，也就是主动去问一句“算好了没”）会*尝试*求得这个 future 的最终值。
+<a href=#17 id=17 data-nosnippet>17</a>/// 如果值还没准备好，这个方法不会阻塞（停在那里干等）。相反，
+<a href=#18 id=18 data-nosnippet>18</a>/// 当前任务会先被登记下来，安排好以后再唤醒：
+<a href=#19 id=19 data-nosnippet>19</a>/// 等到有可能通过再次 `poll` 取得进一步进展时就唤醒它。传给 `poll` 方法的 `context`
+<a href=#20 id=20 data-nosnippet>20</a>/// 可以提供一个 [`Waker`]，它是一个句柄（相当于一个“把手”），
+<a href=#21 id=21 data-nosnippet>21</a>/// 用来唤醒当前任务。
+<a href=#22 id=22 data-nosnippet>22</a>///
+<a href=#23 id=23 data-nosnippet>23</a>/// 使用 future 时，你一般不会直接调用 `poll`，
+<a href=#24 id=24 data-nosnippet>24</a>/// 而是对这个值使用 `.await`。
+<a href=#25 id=25 data-nosnippet>25</a>///
+<a href=#26 id=26 data-nosnippet>26</a>/// [`async`]: ../../std/keyword.async.html
+<a href=#27 id=27 data-nosnippet>27</a>/// [`Waker`]: crate::task::Waker
+<a href=#28 id=28 data-nosnippet>28</a></span><span class="attr">#[doc(notable_trait(color = <span class="string">"transparent"</span>))]
+<a href=#29 id=29 data-nosnippet>29</a>#[doc(search_unbox)]
+<a href=#30 id=30 data-nosnippet>30</a>#[must_use = <span class="string">"futures do nothing unless you `.await` or poll them"</span>]
+<a href=#31 id=31 data-nosnippet>31</a>#[stable(feature = <span class="string">"futures_api"</span>, since = <span class="string">"1.36.0"</span>)]
+<a href=#32 id=32 data-nosnippet>32</a>#[lang = <span class="string">"future_trait"</span>]
+<a href=#33 id=33 data-nosnippet>33</a>#[diagnostic::on_unimplemented(
+<a href=#34 id=34 data-nosnippet>34</a>    label = <span class="string">"`{Self}` is not a future"</span>,
+<a href=#35 id=35 data-nosnippet>35</a>    message = <span class="string">"`{Self}` is not a future"
+<a href=#36 id=36 data-nosnippet>36</a></span>)]
+<a href=#37 id=37 data-nosnippet>37</a></span><span class="kw">pub trait </span>Future {
+<a href=#38 id=38 data-nosnippet>38</a>    <span class="doccomment">/// 完成时产出的值的类型。
+<a href=#39 id=39 data-nosnippet>39</a>    </span><span class="attr">#[stable(feature = <span class="string">"futures_api"</span>, since = <span class="string">"1.36.0"</span>)]
+<a href=#40 id=40 data-nosnippet>40</a>    #[lang = <span class="string">"future_output"</span>]
+<a href=#41 id=41 data-nosnippet>41</a>    </span><span class="kw">type </span>Output;
+<a href=#42 id=42 data-nosnippet>42</a>
+<a href=#43 id=43 data-nosnippet>43</a>    <span class="doccomment">/// 尝试把 future 求解成最终值；如果值还没准备好，
+<a href=#44 id=44 data-nosnippet>44</a>    /// 就把当前任务登记上，以便之后唤醒它。
+<a href=#45 id=45 data-nosnippet>45</a>    ///
+<a href=#46 id=46 data-nosnippet>46</a>    /// # &lt;a id="return-value"&gt;&lt;/a&gt;返回值
+<a href=#47 id=47 data-nosnippet>47</a>    ///
+<a href=#48 id=48 data-nosnippet>48</a>    /// 这个函数返回：
+<a href=#49 id=49 data-nosnippet>49</a>    ///
+<a href=#50 id=50 data-nosnippet>50</a>    /// - 如果 future 还没准备好，返回 [`Poll::Pending`]
+<a href=#51 id=51 data-nosnippet>51</a>    /// - [`Poll::Ready(val)`]，其中带有这个 future 的结果 `val`；这一项的条件是：
+<a href=#52 id=52 data-nosnippet>52</a>    ///   这个 future 已经成功完成。
+<a href=#53 id=53 data-nosnippet>53</a>    ///
+<a href=#54 id=54 data-nosnippet>54</a>    /// future 一旦完成，使用方就不应该再对它调用 `poll`（轮询）了。
+<a href=#55 id=55 data-nosnippet>55</a>    ///
+<a href=#56 id=56 data-nosnippet>56</a>    /// 当 future 还没准备好时，`poll` 会返回 `Poll::Pending`，
+<a href=#57 id=57 data-nosnippet>57</a>    /// 并存下从当前 [`Context`] 里取得的 [`Waker`] 的一个克隆（副本）。
+<a href=#58 id=58 data-nosnippet>58</a>    /// 一旦 future 可以取得进展，就会唤醒这个 [`Waker`]。
+<a href=#59 id=59 data-nosnippet>59</a>    /// 举个例子，如果有一个 future 正在等待某个套接字（socket，网络连接的一端）变得可读，
+<a href=#60 id=60 data-nosnippet>60</a>    /// 它就会对 [`Waker`] 调用 `.clone()`，并把克隆出来的那份存起来。
+<a href=#61 id=61 data-nosnippet>61</a>    /// 当别处传来一个信号，表明这个套接字已经可读时，
+<a href=#62 id=62 data-nosnippet>62</a>    /// 就会调用 [`Waker::wake`]，于是这个套接字 future 所在的任务被唤醒。
+<a href=#63 id=63 data-nosnippet>63</a>    /// 任务被唤醒之后，应该再尝试对 future 调用一次 `poll`；
+<a href=#64 id=64 data-nosnippet>64</a>    /// 这次调用可能得出最终值，也可能还得不到。
+<a href=#65 id=65 data-nosnippet>65</a>    ///
+<a href=#66 id=66 data-nosnippet>66</a>    /// 注意，多次调用 `poll` 时，只有那个 [`Waker`]，
+<a href=#67 id=67 data-nosnippet>67</a>    /// 也就是最近一次调用时传入的 [`Context`] 所提供的那个，才应该被安排
+<a href=#68 id=68 data-nosnippet>68</a>    /// 去接收唤醒。
+<a href=#69 id=69 data-nosnippet>69</a>    ///
+<a href=#70 id=70 data-nosnippet>70</a>    /// # &lt;a id="runtime-characteristics"&gt;&lt;/a&gt;运行时特性
+<a href=#71 id=71 data-nosnippet>71</a>    ///
+<a href=#72 id=72 data-nosnippet>72</a>    /// future 本身是*惰性*的（自己不会动）；必须*主动*对它进行 `poll`（轮询），
+<a href=#73 id=73 data-nosnippet>73</a>    /// 底层的计算才能往前推进。
+<a href=#74 id=74 data-nosnippet>74</a>    /// 这意味着，每当当前任务被唤醒，它都应该主动地重新 `poll` 自己仍然关心的
+<a href=#75 id=75 data-nosnippet>75</a>    /// 那些尚未完成的 future。
+<a href=#76 id=76 data-nosnippet>76</a>    ///
+<a href=#77 id=77 data-nosnippet>77</a>    /// 话虽如此，有些 future 代表的值，可能是由另一个任务在计算的。
+<a href=#78 id=78 data-nosnippet>78</a>    /// 在这种情况下，future 底层的计算只是一条“管道”，
+<a href=#79 id=79 data-nosnippet>79</a>    /// 用来传递另一个任务正在计算的值；
+<a href=#80 id=80 data-nosnippet>80</a>    /// 而那个任务会独立于这个 future 继续进行。
+<a href=#81 id=81 data-nosnippet>81</a>    /// 这类 future 通常是在把一个新任务派生（spawn，也就是启动）到异步运行时里的时候得到的；
+<a href=#82 id=82 data-nosnippet>82</a>    /// 异步运行时（async runtime）指的是负责调度、执行异步任务的那部分程序。
+<a href=#83 id=83 data-nosnippet>83</a>    ///
+<a href=#84 id=84 data-nosnippet>84</a>    /// 不应该在紧密的循环里一遍又一遍地调用 `poll` 函数——
+<a href=#85 id=85 data-nosnippet>85</a>    /// 相反，只应该在 future 表示自己已经可以继续推进时才调用它
+<a href=#86 id=86 data-nosnippet>86</a>    /// （它是通过调用 `wake()` 来表示这一点的）。如果你熟悉 Unix 上的系统调用（syscall，程序请操作系统办事的接口）
+<a href=#87 id=87 data-nosnippet>87</a>    /// `poll(2)` 或 `select(2)`，那么值得注意：future 通常
+<a href=#88 id=88 data-nosnippet>88</a>    /// *不会*有“每次唤醒都得把所有事件查一遍”这样的麻烦；
+<a href=#89 id=89 data-nosnippet>89</a>    /// 它们更像 `epoll(4)`。
+<a href=#90 id=90 data-nosnippet>90</a>    ///
+<a href=#91 id=91 data-nosnippet>91</a>    /// 实现 `poll` 时应该尽量很快返回，而且不应该阻塞。
+<a href=#92 id=92 data-nosnippet>92</a>    /// 很快返回可以避免不必要地把线程或事件循环（event loop，反复等待并处理事件的那个循环）堵住。
+<a href=#93 id=93 data-nosnippet>93</a>    /// 如果事先就知道，
+<a href=#94 id=94 data-nosnippet>94</a>    /// 某次 `poll` 调用可能要花不少时间，就应该把这项工作交给线程池（thread pool，一组随时可以干活的线程）或类似的东西去做，
+<a href=#95 id=95 data-nosnippet>95</a>    /// 好让 `poll`
+<a href=#96 id=96 data-nosnippet>96</a>    /// 能够很快返回。
+<a href=#97 id=97 data-nosnippet>97</a>    ///
+<a href=#98 id=98 data-nosnippet>98</a>    /// # &lt;a id="panics"&gt;&lt;/a&gt;可能引发 panic 的情况
+<a href=#99 id=99 data-nosnippet>99</a>    ///
+<a href=#100 id=100 data-nosnippet>100</a>    /// future 一旦完成（也就是 `poll` 返回了 `Ready`），
+<a href=#101 id=101 data-nosnippet>101</a>    /// 再调用它的 `poll` 方法就可能 panic（程序出错并中止当前执行）、永远阻塞下去，
+<a href=#102 id=102 data-nosnippet>102</a>    /// 或者造成别的问题；对于这种调用会产生什么影响，`Future` trait 没有任何要求。
+<a href=#103 id=103 data-nosnippet>103</a>    /// 不过，由于 `poll` 方法没有标成 `unsafe`，
+<a href=#104 id=104 data-nosnippet>104</a>    /// Rust 的常规规则仍然适用：调用绝不能导致未定义行为（Rust 不规定会发生什么），
+<a href=#105 id=105 data-nosnippet>105</a>    /// 比如内存损坏、错误地使用 `unsafe` 函数之类，
+<a href=#106 id=106 data-nosnippet>106</a>    /// 不管 future 处于什么状态。
+<a href=#107 id=107 data-nosnippet>107</a>    ///
+<a href=#108 id=108 data-nosnippet>108</a>    /// [`Poll::Ready(val)`]: Poll::Ready
+<a href=#109 id=109 data-nosnippet>109</a>    /// [`Waker`]: crate::task::Waker
+<a href=#110 id=110 data-nosnippet>110</a>    /// [`Waker::wake`]: crate::task::Waker::wake
+<a href=#111 id=111 data-nosnippet>111</a>    </span><span class="attr">#[lang = <span class="string">"poll"</span>]
+<a href=#112 id=112 data-nosnippet>112</a>    #[stable(feature = <span class="string">"futures_api"</span>, since = <span class="string">"1.36.0"</span>)]
+<a href=#113 id=113 data-nosnippet>113</a>    </span><span class="kw">fn </span>poll(<span class="self">self</span>: Pin&lt;<span class="kw-2">&amp;mut </span><span class="self">Self</span>&gt;, cx: <span class="kw-2">&amp;mut </span>Context&lt;<span class="lifetime">'_</span>&gt;) -&gt; Poll&lt;<span class="self">Self</span>::Output&gt;;
+<a href=#114 id=114 data-nosnippet>114</a>}
+<a href=#115 id=115 data-nosnippet>115</a>
+<a href=#116 id=116 data-nosnippet>116</a><span class="attr">#[stable(feature = <span class="string">"futures_api"</span>, since = <span class="string">"1.36.0"</span>)]
+<a href=#117 id=117 data-nosnippet>117</a></span><span class="kw">impl</span>&lt;F: <span class="question-mark">?</span>Sized + Future + Unpin&gt; Future <span class="kw">for </span><span class="kw-2">&amp;mut </span>F {
+<a href=#118 id=118 data-nosnippet>118</a>    <span class="kw">type </span>Output = F::Output;
+<a href=#119 id=119 data-nosnippet>119</a>
+<a href=#120 id=120 data-nosnippet>120</a>    <span class="kw">fn </span>poll(<span class="kw-2">mut </span><span class="self">self</span>: Pin&lt;<span class="kw-2">&amp;mut </span><span class="self">Self</span>&gt;, cx: <span class="kw-2">&amp;mut </span>Context&lt;<span class="lifetime">'_</span>&gt;) -&gt; Poll&lt;<span class="self">Self</span>::Output&gt; {
+<a href=#121 id=121 data-nosnippet>121</a>        F::poll(Pin::new(<span class="kw-2">&amp;mut **</span><span class="self">self</span>), cx)
+<a href=#122 id=122 data-nosnippet>122</a>    }
+<a href=#123 id=123 data-nosnippet>123</a>}
+<a href=#124 id=124 data-nosnippet>124</a>
+<a href=#125 id=125 data-nosnippet>125</a><span class="attr">#[stable(feature = <span class="string">"futures_api"</span>, since = <span class="string">"1.36.0"</span>)]
+<a href=#126 id=126 data-nosnippet>126</a></span><span class="kw">impl</span>&lt;P&gt; Future <span class="kw">for </span>Pin&lt;P&gt;
+<a href=#127 id=127 data-nosnippet>127</a><span class="kw">where
+<a href=#128 id=128 data-nosnippet>128</a>    </span>P: ops::DerefMut&lt;Target: Future&gt;,
+<a href=#129 id=129 data-nosnippet>129</a>{
+<a href=#130 id=130 data-nosnippet>130</a>    <span class="kw">type </span>Output = &lt;&lt;P <span class="kw">as </span>ops::Deref&gt;::Target <span class="kw">as </span>Future&gt;::Output;
+<a href=#131 id=131 data-nosnippet>131</a>
+<a href=#132 id=132 data-nosnippet>132</a>    <span class="kw">fn </span>poll(<span class="self">self</span>: Pin&lt;<span class="kw-2">&amp;mut </span><span class="self">Self</span>&gt;, cx: <span class="kw-2">&amp;mut </span>Context&lt;<span class="lifetime">'_</span>&gt;) -&gt; Poll&lt;<span class="self">Self</span>::Output&gt; {
+<a href=#133 id=133 data-nosnippet>133</a>        &lt;P::Target <span class="kw">as </span>Future&gt;::poll(<span class="self">self</span>.as_deref_mut(), cx)
+<a href=#134 id=134 data-nosnippet>134</a>    }
+<a href=#135 id=135 data-nosnippet>135</a>}
+</code></pre></div></section></main></body></html>

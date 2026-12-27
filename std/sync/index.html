@@ -1,0 +1,175 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="有用的同步原语。"><title>std::sync - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module sync</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../std/index.html"><img class="rust-logo" src="../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module sync</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#为什么需要同步" title="为什么需要同步">为什么需要同步</a></li><li><a href="#乱序执行" title="乱序执行">乱序执行</a></li><li><a href="#更高层的同步对象" title="更高层的同步对象">更高层的同步对象</a></li><li><a href="#阻塞保证" title="阻塞保证">阻塞保证</a></li></ul><h3><a href="#modules">Module Items</a></h3><ul class="block"><li><a href="#modules" title="Modules">Modules</a></li><li><a href="#structs" title="Structs">Structs</a></li><li><a href="#enums" title="Enums">Enums</a></li><li><a href="#constants" title="Constants">Constants</a></li><li><a href="#types" title="Type Aliases">Type Aliases</a></li></ul></section><div id="rustdoc-modnav"><h2 class="in-crate"><a href="../index.html">In crate std</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">std</a></div><h1>Module <span>sync</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../src/std/sync/mod.rs.html#1-315">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>有用的同步原语。</p>
+<h3 id="为什么需要同步"><a class="doc-anchor" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81%E5%90%8C%E6%AD%A5">§</a><a id="the-need-for-synchronization"></a>为什么需要同步</h3>
+<p>从概念上讲，一个 Rust 程序是一系列将在
+计算机上执行的操作。程序中
+发生的事件的时间线和代码中操作的顺序是一致的。</p>
+<p>考虑下面这段对一些全局 static 变量进行操作的代码：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// FIXME(static_mut_refs): use raw pointers instead of references
+</span><span class="attr">#![allow(static_mut_refs)]
+
+</span><span class="kw">static </span><span class="kw-2">mut </span>A: u32 = <span class="number">0</span>;
+<span class="kw">static </span><span class="kw-2">mut </span>B: u32 = <span class="number">0</span>;
+<span class="kw">static </span><span class="kw-2">mut </span>C: u32 = <span class="number">0</span>;
+
+<span class="kw">fn </span>main() {
+    <span class="kw">unsafe </span>{
+        A = <span class="number">3</span>;
+        B = <span class="number">4</span>;
+        A = A + B;
+        C = B;
+        <span class="macro">println!</span>(<span class="string">"{A} {B} {C}"</span>);
+        C = A;
+    }
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A//+FIXME(static_mut_refs):+use+raw+pointers+instead+of+references%0A%23!%5Ballow(static_mut_refs)%5D%0A%0A%0Astatic+mut+A:+u32+=+0;%0Astatic+mut+B:+u32+=+0;%0Astatic+mut+C:+u32+=+0;%0A%0Afn+main()+%7B%0A++++unsafe+%7B%0A++++++++A+=+3;%0A++++++++B+=+4;%0A++++++++A+=+A+%2B+B;%0A++++++++C+=+B;%0A++++++++println!(%22%7BA%7D+%7BB%7D+%7BC%7D%22);%0A++++++++C+=+A;%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<p>看起来就像内存里存的一些变量被改变了，做了一次
+加法，结果被存进了 <code>A</code>，而变量 <code>C</code> 被
+修改了两次。</p>
+<p>当只涉及单个线程时，结果和预期的一样：
+会打印 <code>7 4 4</code> 这一行。</p>
+<p>至于幕后发生了什么，当启用优化时，
+最终生成的机器代码可能和这段代码看起来非常不同：</p>
+<ul>
+<li>
+<p>对 <code>C</code> 的第一次存储可能被移到对 <code>A</code> 或 <code>B</code> 的存储之前，
+<em>就好像</em>我们写的是 <code>C = 4; A = 3; B = 4</code>。</p>
+</li>
+<li>
+<p>把 <code>A + B</code> 赋值给 <code>A</code> 可能被去掉，因为这个和可以
+存在一个临时位置里，直到它被打印出来，而全局变量
+从来不会被更新。</p>
+</li>
+<li>
+<p>最终的结果可以只通过在编译时
+看代码就确定下来，所以<a href="https://en.wikipedia.org/wiki/Constant_folding">常量折叠</a>可能把整个
+代码块变成一句简单的 <code>println!("7 4 4")</code>。</p>
+</li>
+</ul>
+<p>编译器被允许执行这些
+优化的任意组合，只要最终优化后的代码执行时
+产生的结果和未优化的代码相同。</p>
+<p>由于现代计算机中涉及的<a href="https://en.wikipedia.org/wiki/Concurrency_(computer_science)">并发</a>，
+关于程序执行顺序的假设往往是错的。访问
+全局变量可能导致不确定的结果，<strong>即使</strong>
+禁用了编译器优化，也<strong>仍然有可能</strong>
+引入同步 bug。</p>
+<p>注意，多亏了 Rust 的安全保证，访问全局（static）
+变量需要 <code>unsafe</code> 代码，前提是我们不使用
+这个模块里的任何同步原语。</p>
+<h3 id="乱序执行"><a class="doc-anchor" href="#%E4%B9%B1%E5%BA%8F%E6%89%A7%E8%A1%8C">§</a><a id="out-of-order-execution"></a>乱序执行</h3>
+<p>指令可能以不同于我们定义的顺序执行，
+原因有很多：</p>
+<ul>
+<li>
+<p><strong>编译器</strong>重排指令：如果编译器能在
+更早的点发出一条指令，它就会尽量这样做。例如，它
+可能把内存读取提升到代码块的开头，让 CPU 可以
+开始从内存<a href="https://en.wikipedia.org/wiki/Cache_prefetching">预取</a>这些值。</p>
+<p>在单线程场景中，这会在编写
+信号处理函数或某些种类的底层代码时引起问题。
+使用<a href="atomic/fn.compiler_fence.html" title="fn std::sync::atomic::compiler_fence">编译器栅栏</a>来阻止这种重排。</p>
+</li>
+<li>
+<p><strong>单个处理器</strong><a href="https://en.wikipedia.org/wiki/Out-of-order_execution">乱序</a>执行指令：
+现代 CPU 能够进行<a href="https://en.wikipedia.org/wiki/Superscalar_processor">超标量</a>执行，
+也就是说，多条指令可能同时执行，
+尽管机器代码描述的是一个顺序过程。</p>
+<p>这种重排由 CPU 透明地处理。</p>
+</li>
+<li>
+<p><strong>多处理器</strong>系统同时执行多个硬件线程：
+在多线程场景中，你可以使用两种
+原语来处理同步：</p>
+<ul>
+<li><a href="atomic/fn.fence.html" title="fn std::sync::atomic::fence">内存栅栏</a>确保内存访问对
+其他 CPU 是可见的，并且顺序正确。</li>
+<li><a href="atomic/index.html" title="mod std::sync::atomic">原子操作</a>确保对同一个
+内存位置的同时访问不会导致未定义行为。</li>
+</ul>
+</li>
+</ul>
+<h3 id="更高层的同步对象"><a class="doc-anchor" href="#%E6%9B%B4%E9%AB%98%E5%B1%82%E7%9A%84%E5%90%8C%E6%AD%A5%E5%AF%B9%E8%B1%A1">§</a><a id="higher-level-synchronization-objects"></a>更高层的同步对象</h3>
+<p>大多数底层同步原语都很容易出错，
+用起来也不方便，这就是为什么标准库还暴露了一些
+更高层的同步对象。</p>
+<p>这些抽象可以用更底层的原语构建出来。
+为了效率，标准库里的同步对象通常
+是在操作系统内核的帮助下实现的，内核
+能够在线程阻塞于获取
+锁的时候重新调度它们。</p>
+<p>下面是可用的同步
+对象的一个概览：</p>
+<ul>
+<li>
+<p><a href="struct.Arc.html" title="struct std::sync::Arc"><code>Arc</code></a>：原子引用计数指针，可以用在
+多线程环境中，延长一些
+数据的生命期，直到所有线程都用完它。</p>
+</li>
+<li>
+<p><a href="struct.Barrier.html" title="struct std::sync::Barrier"><code>Barrier</code></a>：确保多个线程会互相等待，
+直到都到达程序中的某个点，然后所有线程
+一起继续执行。</p>
+</li>
+<li>
+<p><a href="struct.Condvar.html" title="struct std::sync::Condvar"><code>Condvar</code></a>：条件变量，提供了在等待某个事件发生时阻塞
+一个线程的能力。</p>
+</li>
+<li>
+<p><a href="mpsc/index.html" title="mod std::sync::mpsc"><code>mpsc</code></a>：多生产者、单消费者队列，用于
+基于消息的通信。可以提供一种轻量的
+线程间同步机制，代价是一些
+额外的内存。</p>
+</li>
+<li>
+<p><a href="mpmc/index.html" title="mod std::sync::mpmc"><code>mpmc</code></a>：多生产者、多消费者队列，用于
+基于消息的通信。可以提供一种轻量的
+线程间同步机制，代价是一些
+额外的内存。</p>
+</li>
+<li>
+<p><a href="struct.Mutex.html" title="struct std::sync::Mutex"><code>Mutex</code></a>：互斥机制，确保
+同一时刻最多只有一个线程能访问某些数据。</p>
+</li>
+<li>
+<p><a href="struct.Once.html" title="struct std::sync::Once"><code>Once</code></a>：用于线程安全的一次性全局初始化过程。
+主要用于实现像 <a href="struct.OnceLock.html" title="struct std::sync::OnceLock"><code>OnceLock</code></a> 这样的其他类型。</p>
+</li>
+<li>
+<p><a href="struct.OnceLock.html" title="struct std::sync::OnceLock"><code>OnceLock</code></a>：用于线程安全的一次性初始化
+一个变量，初始化器可能根据调用者而不同。</p>
+</li>
+<li>
+<p><a href="struct.LazyLock.html" title="struct std::sync::LazyLock"><code>LazyLock</code></a>：用于线程安全的一次性初始化
+一个变量，使用创建时提供的一个无参初始化函数。</p>
+</li>
+<li>
+<p><a href="struct.RwLock.html" title="struct std::sync::RwLock"><code>RwLock</code></a>：提供一种互斥机制，
+允许多个读者同时访问，但同时只允许
+一个写者。在某些情况下，这可能比
+互斥锁更高效。</p>
+</li>
+</ul>
+<h3 id="阻塞保证"><a class="doc-anchor" href="#%E9%98%BB%E5%A1%9E%E4%BF%9D%E8%AF%81">§</a><a id="blocking-guarantees"></a>阻塞保证</h3>
+<p>文档说明不会阻塞的方法永远不会阻塞无限长的时间。
+也就是说，它们内部可能通过平台原语阻塞，但仍然“表现得”像非阻塞一样。这个区别对大多数程序来说是不可见的。</p>
+<p>这只对那些不允许阻塞的平台有意义，例如主线程上的多线程 WebAssembly。
+在这方面，<code>std::sync</code> 里的实现都不保证是（或保持）非阻塞的。</p>
+</div></details><h2 id="modules" class="section-header">Modules<a href="#modules" class="anchor">§</a></h2><dl class="item-table"><dt><a class="mod" href="atomic/index.html" title="mod std::sync::atomic">atomic</a></dt><dd>原子类型</dd><dt><a class="mod" href="mpsc/index.html" title="mod std::sync::mpsc">mpsc</a></dt><dd>多生产者、单消费者的 FIFO（先进先出）队列通信原语。</dd><dt><a class="mod" href="mpmc/index.html" title="mod std::sync::mpmc">mpmc</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>多生产者、多消费者的 FIFO（先进先出）队列通信原语。</dd><dt><a class="mod" href="nonpoison/index.html" title="mod std::sync::nonpoison">nonpoison</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>不会毒化的同步锁。</dd><dt><a class="mod" href="oneshot/index.html" title="mod std::sync::oneshot">oneshot</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>一种单生产者、单消费者的（oneshot，一次性）通道。</dd><dt><a class="mod" href="poison/index.html" title="mod std::sync::poison">poison</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>使用毒化机制的同步对象。</dd></dl><h2 id="structs" class="section-header">Structs<a href="#structs" class="anchor">§</a></h2><dl class="item-table"><dt><a class="struct" href="struct.Arc.html" title="struct std::sync::Arc">Arc</a></dt><dd>一种线程安全（多个线程同时使用也符合安全规则）的引用计数指针。“Arc”代表“Atomically
+Reference Counted”（原子引用计数：用不可被其他线程打断的原子操作，统计有多少个指针指向同一个值）。</dd><dt><a class="struct" href="struct.Barrier.html" title="struct std::sync::Barrier">Barrier</a></dt><dd>屏障（barrier）让多个线程可以同步某个
+计算的开始。</dd><dt><a class="struct" href="struct.BarrierWaitResult.html" title="struct std::sync::BarrierWaitResult">Barrier<wbr>Wait<wbr>Result</a></dt><dd><a href="struct.Barrier.html#method.wait" title="method std::sync::Barrier::wait"><code>Barrier::wait()</code></a> 会返回一个 <code>BarrierWaitResult</code>，当所有线程
+都在 <a href="struct.Barrier.html" title="struct std::sync::Barrier"><code>Barrier</code></a> 中会合了的时候。</dd><dt><a class="struct" href="struct.Condvar.html" title="struct std::sync::Condvar">Condvar</a></dt><dd>条件变量</dd><dt><a class="struct" href="struct.LazyLock.html" title="struct std::sync::LazyLock">Lazy<wbr>Lock</a></dt><dd>一个在第一次访问时才初始化的值。</dd><dt><a class="struct" href="struct.Mutex.html" title="struct std::sync::Mutex">Mutex</a></dt><dd>一种互斥锁（同一时刻只允许一个线程访问），适合用来保护共享数据。</dd><dt><a class="struct" href="struct.MutexGuard.html" title="struct std::sync::MutexGuard">Mutex<wbr>Guard</a></dt><dd>一个互斥锁的 RAII 守卫（离开作用域时自动解锁的对象）。当此对象
+被丢弃（离开作用域）时，锁就会解开。</dd><dt><a class="struct" href="struct.Once.html" title="struct std::sync::Once">Once</a></dt><dd>一种低层的同步原语，用于全局只执行一次。</dd><dt><a class="struct" href="struct.OnceLock.html" title="struct std::sync::OnceLock">Once<wbr>Lock</a></dt><dd>一种同步原语，名义上只能被写入一次。</dd><dt><a class="struct" href="struct.OnceState.html" title="struct std::sync::OnceState">Once<wbr>State</a></dt><dd>传给 <a href="struct.Once.html#method.call_once_force" title="method std::sync::Once::call_once_force"><code>Once::call_once_force()</code></a> 的闭包参数的状态。这个状态
+可以用来查询这个 <a href="struct.Once.html" title="struct std::sync::Once"><code>Once</code></a> 的毒化状态。</dd><dt><a class="struct" href="struct.PoisonError.html" title="struct std::sync::PoisonError">Poison<wbr>Error</a></dt><dd>一种在获取锁时可能被返回的错误类型。</dd><dt><a class="struct" href="struct.RwLock.html" title="struct std::sync::RwLock">RwLock</a></dt><dd>读写锁</dd><dt><a class="struct" href="struct.RwLockReadGuard.html" title="struct std::sync::RwLockReadGuard">RwLock<wbr>Read<wbr>Guard</a></dt><dd>一种 RAII 结构，被丢弃时
+用来放开一把锁的共享读取权限。</dd><dt><a class="struct" href="struct.RwLockWriteGuard.html" title="struct std::sync::RwLockWriteGuard">RwLock<wbr>Write<wbr>Guard</a></dt><dd>一种 RAII 结构，被丢弃时
+用来放开一把锁的独占写入权限。</dd><dt><a class="struct" href="struct.SyncView.html" title="struct std::sync::SyncView">Sync<wbr>View</a></dt><dd><code>SyncView</code> 提供对底层值的<em>可变</em>访问，也叫<em>独占</em>
+访问。不过，只有当底层值满足下面的条件时，它才允许对底层值进行<em>不可变</em>访问，或者叫<em>共享</em>
+访问：这个值必须实现 <a href="../marker/trait.Sync.html" title="trait std::marker::Sync"><code>Sync</code></a>。</dd><dt><a class="struct" href="struct.WaitTimeoutResult.html" title="struct std::sync::WaitTimeoutResult">Wait<wbr>Timeout<wbr>Result</a></dt><dd>一个类型，表明对条件变量的定时等待
+是不是因为超时而返回的。</dd><dt><a class="struct" href="struct.Weak.html" title="struct std::sync::Weak">Weak</a></dt><dd><code>Weak</code> 是 <a href="struct.Arc.html" title="struct std::sync::Arc"><code>Arc</code></a> 的一种版本，它对所管理的那块内存
+只持有非拥有引用（只引用它，不算它的所有者）。</dd><dt><a class="struct" href="struct.MappedMutexGuard.html" title="struct std::sync::MappedMutexGuard">Mapped<wbr>Mutex<wbr>Guard</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>这是 <a href="struct.MutexGuard.html" title="struct std::sync::MutexGuard"><code>MutexGuard</code></a> 的 RAII 守卫，由其 <a href="struct.MutexGuard.html#method.map" title="associated function std::sync::MutexGuard::map"><code>map</code></a> 和 <a href="struct.MutexGuard.html#method.filter_map" title="associated function std::sync::MutexGuard::filter_map"><code>filter_map</code></a> 方法返回；它可以指向受保护数据中的
+某个子字段。当此对象被丢弃（离开作用域）时，
+锁就会解开。</dd><dt><a class="struct" href="struct.MappedRwLockReadGuard.html" title="struct std::sync::MappedRwLockReadGuard">Mapped<wbr>RwLock<wbr>Read<wbr>Guard</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>一种 RAII 结构，被丢弃时用来放开一把锁的共享读取权限，
+它可以指向受保护数据的某个子字段。</dd><dt><a class="struct" href="struct.MappedRwLockWriteGuard.html" title="struct std::sync::MappedRwLockWriteGuard">Mapped<wbr>RwLock<wbr>Write<wbr>Guard</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>一种 RAII 结构，被丢弃时用来放开一把锁的独占写入权限，
+它可以指向受保护数据的某个子字段。</dd><dt><a class="struct" href="struct.ReentrantLock.html" title="struct std::sync::ReentrantLock">Reentrant<wbr>Lock</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>一种可重入的互斥锁</dd><dt><a class="struct" href="struct.ReentrantLockGuard.html" title="struct std::sync::ReentrantLockGuard">Reentrant<wbr>Lock<wbr>Guard</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>对可重入锁的“作用域锁”的一种 RAII 实现。当这个
+结构被丢弃（离开作用域）时，锁会被解开。</dd><dt><a class="struct" href="struct.UniqueArc.html" title="struct std::sync::UniqueArc">Unique<wbr>Arc</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>一个被独占持有的 <a href="struct.Arc.html" title="struct std::sync::Arc"><code>Arc</code></a>。</dd></dl><h2 id="enums" class="section-header">Enums<a href="#enums" class="anchor">§</a></h2><dl class="item-table"><dt><a class="enum" href="enum.TryLockError.html" title="enum std::sync::TryLockError">TryLock<wbr>Error</a></dt><dd>一种枚举，列出尝试获取锁时可能出现的、与 <a href="type.TryLockResult.html" title="type std::sync::TryLockResult"><code>TryLockResult</code></a> 相关的
+错误，这些错误可能来自 <a href="struct.Mutex.html#method.try_lock" title="method std::sync::Mutex::try_lock"><code>try_lock</code></a> 方法（在
+<a href="struct.Mutex.html" title="struct std::sync::Mutex"><code>Mutex</code></a> 上），或者 <a href="struct.RwLock.html#method.try_read" title="method std::sync::RwLock::try_read"><code>try_read</code></a> 和 <a href="struct.RwLock.html#method.try_write" title="method std::sync::RwLock::try_write"><code>try_write</code></a> 方法（在 <a href="struct.RwLock.html" title="struct std::sync::RwLock"><code>RwLock</code></a> 上）。</dd></dl><h2 id="constants" class="section-header">Constants<a href="#constants" class="anchor">§</a></h2><dl class="item-table"><dt class="deprecated"><a class="constant" href="constant.ONCE_INIT.html" title="constant std::sync::ONCE_INIT">ONCE_<wbr>INIT</a><wbr><span class="stab deprecated" title="">Deprecated</span></dt><dd>用于静态 <a href="struct.Once.html" title="struct std::sync::Once"><code>Once</code></a> 值的初始值。</dd></dl><h2 id="types" class="section-header">Type Aliases<a href="#types" class="anchor">§</a></h2><dl class="item-table"><dt><a class="type" href="type.LockResult.html" title="type std::sync::LockResult">Lock<wbr>Result</a></dt><dd>一个类型别名，表示可能被毒化的加锁方法的结果。</dd><dt><a class="type" href="type.TryLockResult.html" title="type std::sync::TryLockResult">TryLock<wbr>Result</a></dt><dd>一个类型别名，表示非阻塞加锁方法的结果。</dd></dl></section></div></main></body></html>

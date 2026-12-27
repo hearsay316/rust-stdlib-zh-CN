@@ -1,0 +1,59 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="让当前线程一直睡到指定的截止时刻过去为止。"><title>sleep_until in std::thread - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc fn"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">sleep_until</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../std/index.html"><img class="rust-logo" src="../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">sleep_<wbr>until</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#平台特有的行为" title="平台特有的行为">平台特有的行为</a></li><li><a href="#底层使用的系统调用" title="底层使用的系统调用">底层使用的系统调用</a></li><li><a href="#示例" title="示例">示例</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="index.html">In std::<wbr>thread</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">std</a>::<wbr><a href="index.html">thread</a></div><h1>Function <span class="fn">sleep_<wbr>until</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../src/std/thread/functions.rs.html#394-396">Source</a> </span></div><pre class="rust item-decl"><code>pub fn sleep_until(deadline: <a class="struct" href="../time/struct.Instant.html" title="struct std::time::Instant">Instant</a>)</code></pre><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>thread_sleep_until</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/113752">#113752</a>)</span></div></span><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>让当前线程一直睡到指定的截止时刻过去为止。</p>
+<p>如果调用这个函数时截止时刻已经过去了，它会
+立即返回。注意，过了指定的截止时刻之后，线程可能还在睡，这是由于调度
+方面的细节或者平台相关的
+功能。它永远不会在那之前唤醒。</p>
+<p>这个函数是阻塞的（会停下来等待），不应该在 <code>async</code> 函数里使用。</p>
+<h2 id="平台特有的行为"><a class="doc-anchor" href="#%E5%B9%B3%E5%8F%B0%E7%89%B9%E6%9C%89%E7%9A%84%E8%A1%8C%E4%B8%BA">§</a><a id="platform-specific-behavior"></a>平台特有的行为</h2>
+<p>在大多数情况下，这个函数会调用一个操作系统特有的函数。在
+不支持这种函数的地方，会改用 <a href="fn.sleep.html" title="fn std::thread::sleep"><code>sleep</code></a>。这些平台在
+下面的表格里被称为“其他”。</p>
+<h2 id="底层使用的系统调用"><a class="doc-anchor" href="#%E5%BA%95%E5%B1%82%E4%BD%BF%E7%94%A8%E7%9A%84%E7%B3%BB%E7%BB%9F%E8%B0%83%E7%94%A8">§</a><a id="underlying-system-calls"></a>底层使用的系统调用</h2>
+<p><a href="../io/index.html#platform-specific-behavior" title="mod std::io">目前</a>使用的是下面这些系统调用：</p>
+<div class="table"><table><thead><tr><th>平台</th><th>系统调用</th></tr></thead><tbody>
+<tr><td>Linux</td><td><a href="https://linux.die.net/man/3/clock_nanosleep"><code>clock_nanosleep</code></a>（单调时钟）</td></tr>
+<tr><td>除 OpenBSD 以外的 BSD</td><td><a href="https://linux.die.net/man/3/clock_nanosleep"><code>clock_nanosleep</code></a>（单调时钟）</td></tr>
+<tr><td>Android</td><td><a href="https://linux.die.net/man/3/clock_nanosleep"><code>clock_nanosleep</code></a>（单调时钟）</td></tr>
+<tr><td>Solaris</td><td><a href="https://linux.die.net/man/3/clock_nanosleep"><code>clock_nanosleep</code></a>（单调时钟）</td></tr>
+<tr><td>Illumos</td><td><a href="https://linux.die.net/man/3/clock_nanosleep"><code>clock_nanosleep</code></a>（单调时钟）</td></tr>
+<tr><td>Dragonfly</td><td><a href="https://linux.die.net/man/3/clock_nanosleep"><code>clock_nanosleep</code></a>（单调时钟）</td></tr>
+<tr><td>Hurd</td><td><a href="https://linux.die.net/man/3/clock_nanosleep"><code>clock_nanosleep</code></a>（单调时钟）</td></tr>
+<tr><td>Vxworks</td><td><a href="https://linux.die.net/man/3/clock_nanosleep"><code>clock_nanosleep</code></a>（单调时钟）</td></tr>
+<tr><td>Apple</td><td><code>mach_wait_until</code></td></tr>
+<tr><td>Fuchsia</td><td><a href="https://fuchsia.dev/reference/syscalls/nanosleep"><code>zx_nanosleep</code></a></td></tr>
+<tr><td>其他</td><td><code>sleep_until</code> 使用 <a href="fn.sleep.html" title="fn std::thread::sleep"><code>sleep</code></a>，自己不发起系统调用</td></tr>
+</tbody></table>
+</div>
+<p>**免责声明：**这些系统调用（程序请操作系统做事的请求）将来可能会发生变化。</p>
+<h2 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="examples"></a>示例</h2>
+<p>一个简单的游戏循环，把游戏限制为每秒 60 帧。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#![feature(thread_sleep_until)]
+</span><span class="kw">let </span>max_fps = <span class="number">60.0</span>;
+<span class="kw">let </span>frame_time = Duration::from_secs_f32(<span class="number">1.0</span>/max_fps);
+<span class="kw">let </span><span class="kw-2">mut </span>next_frame = Instant::now();
+<span class="kw">loop </span>{
+    thread::sleep_until(next_frame);
+    next_frame += frame_time;
+    update();
+    render();
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(thread_sleep_until)%5D%0A%0Afn+main()+%7B%0A++++use+std::time::%7BDuration,+Instant%7D;%0A++++use+std::thread;%0A++++%0A++++fn+update()+%7B%7D%0A++++fn+render()+%7B%7D%0A++++%0A++++let+max_fps+=+60.0;%0A++++let+frame_time+=+Duration::from_secs_f32(1.0/max_fps);%0A++++let+mut+next_frame+=+Instant::now();%0A++++loop+%7B%0A++++++++thread::sleep_until(next_frame);%0A++++++++next_frame+%2B=+frame_time;%0A++++++++update();%0A++++++++render();%0A++++%7D%0A%7D&amp;version=nightly&amp;edition=2024"></a></div>
+<p>一个调用不能太频繁的慢速接口，而且它要好几
+次尝试才会成功。使用 <code>sleep_until</code> 的话，这个
+接口调用所花的时间就不会影响我们什么时候重试、什么时候放弃。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#![feature(thread_sleep_until)]
+</span><span class="kw">let </span>deadline = Instant::now() + MAX_DURATION;
+<span class="kw">let </span>delay = Duration::from_millis(<span class="number">250</span>);
+<span class="kw">let </span><span class="kw-2">mut </span>next_attempt = Instant::now();
+<span class="kw">loop </span>{
+    <span class="kw">if </span>Instant::now() &gt; deadline {
+        <span class="kw">break </span><span class="prelude-val">Err</span>(());
+    }
+    <span class="kw">if let </span>Status::Ready(data) = slow_web_api_call() {
+        <span class="kw">break </span><span class="prelude-val">Ok</span>(data);
+    }
+
+    next_attempt = deadline.min(next_attempt + delay);
+    thread::sleep_until(next_attempt);
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(thread_sleep_until)%5D%0A%0Afn+main()+%7B%0A++++use+std::time::%7BDuration,+Instant%7D;%0A++++use+std::thread;%0A++++%0A++++enum+Status+%7B%0A++++++++Ready(usize),%0A++++++++Waiting,%0A++++%7D%0A++++fn+slow_web_api_call()+-%3E+Status+%7B+Status::Ready(42)+%7D%0A++++%0A++++const+MAX_DURATION:+Duration+=+Duration::from_secs(10);%0A++++%0A++++fn+try_api_call()+-%3E+Result%3Cusize,+()%3E+%7B%0A++++let+deadline+=+Instant::now()+%2B+MAX_DURATION;%0A++++let+delay+=+Duration::from_millis(250);%0A++++let+mut+next_attempt+=+Instant::now();%0A++++loop+%7B%0A++++++++if+Instant::now()+%3E+deadline+%7B%0A++++++++++++break+Err(());%0A++++++++%7D%0A++++++++if+let+Status::Ready(data)+=+slow_web_api_call()+%7B%0A++++++++++++break+Ok(data);%0A++++++++%7D%0A++++%0A++++++++next_attempt+=+deadline.min(next_attempt+%2B+delay);%0A++++++++thread::sleep_until(next_attempt);%0A++++%7D%0A++++%7D%0A++++let+_data+=+try_api_call();%0A%7D&amp;version=nightly&amp;edition=2024"></a></div></div></details></section></div></main></body></html>

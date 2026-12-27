@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="如果可能，它会编译成目标平台专用的软件断点指令（让程序暂停、好让调试器接手的指令）， 做不到的话，就退而求其次，改用别的陷入（trap，让 CPU 停下来交给操作系统处理）指令，或者直接中止程序。"><title>breakpoint in core::arch - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="core" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc fn"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">breakpoint</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../core/index.html"><img class="rust-logo" src="../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../core/index.html">core</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><div id="rustdoc-modnav"><h2><a href="index.html">In core::<wbr>arch</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">core</a>::<wbr><a href="index.html">arch</a></div><h1>Function <span class="fn">breakpoint</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../src/core/arch.rs.html#88-90">Source</a> </span></div><pre class="rust item-decl"><code>pub fn breakpoint()</code></pre><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>breakpoint</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/133724">#133724</a>)</span></div></span><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>如果可能，它会编译成目标平台专用的软件断点指令（让程序暂停、好让调试器接手的指令），
+做不到的话，就退而求其次，改用别的陷入（trap，让 CPU 停下来交给操作系统处理）指令，或者直接中止程序。</p>
+<p>这通常会让程序中止。它可能产生核心转储（core dump，把程序当时的内存内容保存到文件里），
+并且/或者让系统记录调试信息。根据所用的调试器或其他工具的不同，
+还可能有其他跟目标平台有关的额外能力；特别是，调试器也许能够从这里恢复执行。</p>
+<p>如果可能，它会生成一段指令序列，让调试器可以从断点<em>之后</em>恢复执行，
+而不是从断点<em>处</em>恢复；不过，具体的行为取决于
+目标平台和调试器，并且没有保证。</p>
+<p>如果目标平台没有任何一种调试断点指令，它可能改成编译成一条陷入指令
+（例如未定义的指令），或者编译成某种其他形式的、
+目标平台专用的中止方式，这种方式不一定能方便地恢复执行。</p>
+<p>精确的行为没有保证，它取决于 CPU 架构（处理器的种类）和操作系统。
+并不是所有的 CPU 架构都保证：在没有调试器的情况下，断点指令也会中断
+程序的执行；也不是所有的操作系统和运行环境都保证这样的
+中断会中止当前进程。在那些允许应用程序改写这种中断的行为的操作系统上
+（例如通过 SIGTRAP 信号处理函数，也就是系统发来 SIGTRAP 信号时会调用的函数），应用程序<em>应该</em>确保仍然中止进程。
+然而，不能完全掌控这种应用程序状态的代码（例如信号处理函数），
+并不总能为了健全性（内存安全）而依赖这一点。
+如果你确实依赖这一点，也就是说，你的代码的健全性要求应用程序不能从你的
+断点处继续执行，请为你的用户把这一点写进文档。</p>
+<p>只有在下面这些目标平台上，具体会生成哪条指令才是有保证的：</p>
+<ul>
+<li>在 x86 目标平台上，这会生成 <code>int3</code> 指令。</li>
+<li>在 aarch64 目标平台上，这会生成 <code>brk #0xf000</code> 指令。</li>
+</ul>
+</div></details></section></div></main></body></html>

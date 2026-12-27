@@ -1,0 +1,313 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="SIMD 和厂商内置函数（intrinsic，由编译器直接支持、通常对应一条机器指令的函数）模块。"><title>core::arch - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="core" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module arch</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../core/index.html"><img class="rust-logo" src="../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../core/index.html">core</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module arch</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#概述" title="概述">概述</a></li><li><a href="#cpu-特性检测" title="CPU 特性检测">CPU 特性检测</a><ul><li><a href="#静态的-cpu-特性检测" title="静态的 CPU 特性检测">静态的 CPU 特性检测</a></li><li><a href="#动态的-cpu-特性检测" title="动态的 CPU 特性检测">动态的 CPU 特性检测</a></li></ul></li><li><a href="#和纯硬件行为的差别" title="和纯硬件行为的差别">和纯硬件行为的差别</a></li><li><a href="#易用性" title="易用性">易用性</a></li><li><a href="#其他架构" title="其他架构">其他架构</a></li><li><a href="#示例" title="示例">示例</a></li></ul><h3><a href="#modules">Module Items</a></h3><ul class="block"><li><a href="#modules" title="Modules">Modules</a></li><li><a href="#macros" title="Macros">Macros</a></li><li><a href="#functions" title="Functions">Functions</a></li></ul></section><div id="rustdoc-modnav"><h2 class="in-crate"><a href="../index.html">In crate core</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">core</a></div><h1>Module <span>arch</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><span class="since" title="Stable since Rust version 1.27.0">1.27.0</span> · <a class="src" href="../../src/core/arch.rs.html#1-120">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>SIMD 和厂商内置函数（intrinsic，由编译器直接支持、通常对应一条机器指令的函数）模块。</p>
+<p>这个模块是用来进入针对特定架构的
+内置函数的入口，这些函数通常和 SIMD 有关（但不总是！）。Rust 能编译到的
+每种架构都可以在这里有一个子模块，这
+意味着这个模块不是可移植的！如果你在编写可移植的
+库，使用这些 API 时要小心！</p>
+<p>在这个模块下面，你会找到以架构命名的模块，例如
+<code>x86_64</code>。Rust 能编译到的每种 <code>#[cfg(target_arch)]</code> 都可以在这里有一个
+模块条目，它只在对应的目标平台上出现。例如，
+<code>i686-pc-windows-msvc</code> 目标平台在这里会有一个 <code>x86</code> 模块，而
+<code>x86_64-pc-windows-msvc</code> 有的是 <code>x86_64</code>。</p>
+<h2 id="概述"><a class="doc-anchor" href="#%E6%A6%82%E8%BF%B0">§</a><a id="overview"></a>概述</h2>
+<p>这个模块提供厂商特有的内置函数，它们通常对应
+一条机器指令。这些内置函数不是可移植的：它们
+是否可用取决于架构，而且并非该架构的
+所有机器都提供这个内置函数。</p>
+<p><code>arch</code> 模块打算作为
+更高层 API 的底层实现细节。要正确地使用它可能相当棘手，因为你需要
+保证至少做到下面几点：</p>
+<ul>
+<li>使用正确的架构模块。例如，<code>arm</code> 模块在
+<code>x86_64-unknown-linux-gnu</code> 目标平台上是不可用的。通常的做法是，
+在使用这个模块时确保恰当地使用了 <code>#[cfg]</code>，以此
+来保证这一点。</li>
+<li>程序当前运行所在的 CPU 支持被
+调用的函数。例如，在不真正支持 AVX2 的 CPU 上
+调用 AVX2 函数是不安全的。</li>
+</ul>
+<p>由于后一条保证，这个模块里的所有内置函数
+在调用者没有启用所需的目标特性（target feature）时都是 <code>unsafe</code> 的，
+调用它们时需要格外小心！</p>
+<h2 id="cpu-特性检测"><a class="doc-anchor" href="#cpu-%E7%89%B9%E6%80%A7%E6%A3%80%E6%B5%8B">§</a><a id="cpu-feature-detection"></a>CPU 特性检测</h2>
+<p>为了安全地调用这些 API，有多种
+机制可以用来确保所需的 CPU 特性是可用的，
+以便调用某个内置函数。举个例子，我们来考虑 <code>_mm256_add_epi64</code>
+这个内置函数，它用在 <code>x86</code> 和 <code>x86_64</code> 架构上。这个函数需要
+AVX2 特性（如 <a href="https://www.intel.com/content/www/us/en/docs/intrinsics-guide/index.html#text=_mm256_add_epi64&amp;expand=100">Intel 的文档</a> 所述），所以要正确地调用
+这个函数，我们需要 (a) 保证只在 <code>x86</code>/<code>x86_64</code> 上调用它，
+并且 (b) 确保这个 CPU 特性是可用的。</p>
+<h3 id="静态的-cpu-特性检测"><a class="doc-anchor" href="#%E9%9D%99%E6%80%81%E7%9A%84-cpu-%E7%89%B9%E6%80%A7%E6%A3%80%E6%B5%8B">§</a><a id="static-cpu-feature-detection"></a>静态的 CPU 特性检测</h3>
+<p>我们的第一种选择是通过
+<code>#[cfg]</code> 属性有条件地编译代码。CPU 特性对应于 <code>target_feature</code> 这个 cfg，
+可以像这样使用：</p>
+
+<div class="example-wrap ignore"><a href="#" class="tooltip" title="This example is not tested">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="attr">#[cfg(
+    all(
+        any(target_arch = <span class="string">"x86"</span>, target_arch = <span class="string">"x86_64"</span>),
+        target_feature = <span class="string">"avx2"
+    </span>)
+)]
+</span><span class="kw">fn </span>foo() {
+    <span class="attr">#[cfg(target_arch = <span class="string">"x86"</span>)]
+    </span><span class="kw">use </span>std::arch::x86::_mm256_add_epi64;
+    <span class="attr">#[cfg(target_arch = <span class="string">"x86_64"</span>)]
+    </span><span class="kw">use </span>std::arch::x86_64::_mm256_add_epi64;
+
+    <span class="kw">unsafe </span>{
+        _mm256_add_epi64(...);
+    }
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++%23%5Bcfg(%0A++++++++all(%0A++++++++++++any(target_arch+=+%22x86%22,+target_arch+=+%22x86_64%22),%0A++++++++++++target_feature+=+%22avx2%22%0A++++++++)%0A++++)%5D%0A++++fn+foo()+%7B%0A++++++++%23%5Bcfg(target_arch+=+%22x86%22)%5D%0A++++++++use+std::arch::x86::_mm256_add_epi64;%0A++++++++%23%5Bcfg(target_arch+=+%22x86_64%22)%5D%0A++++++++use+std::arch::x86_64::_mm256_add_epi64;%0A++++%0A++++++++unsafe+%7B%0A++++++++++++_mm256_add_epi64(...);%0A++++++++%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<p>这里我们用 <code>#[cfg(target_feature = "avx2")]</code> 来有条件地编译
+这个函数编译进我们的模块。这意味着，如果 <code>avx2</code> 特性是
+<em>静态启用的</em>，那么在运行时我们就会使用 <code>_mm256_add_epi64</code> 函数。
+这里的 <code>unsafe</code> 块是有理由的，因为我们用
+<code>#[cfg]</code> 保证只在
+安全保证成立的情况下才编译这段代码。</p>
+<p>静态地启用某个特性，通常是用传给编译器的 <code>-C target-feature</code> 或 <code>-C target-cpu</code> 标志。例如，如果
+你本地的 CPU 支持 AVX2，那么你可以这样编译上面的函数：</p>
+<div class="example-wrap"><pre class="language-sh"><code>$ RUSTFLAGS=&#39;-C target-cpu=native&#39; cargo build</code></pre></div>
+<p>或者，你也可以只专门启用 AVX2 这一个特性：</p>
+<div class="example-wrap"><pre class="language-sh"><code>$ RUSTFLAGS=&#39;-C target-feature=+avx2&#39; cargo build</code></pre></div>
+<p>注意，当你启用了某个特性来编译一个二进制文件时，
+一定要确保只在满足
+所需特性集合的系统上运行这个二进制文件。</p>
+<h3 id="动态的-cpu-特性检测"><a class="doc-anchor" href="#%E5%8A%A8%E6%80%81%E7%9A%84-cpu-%E7%89%B9%E6%80%A7%E6%A3%80%E6%B5%8B">§</a><a id="dynamic-cpu-feature-detection"></a>动态的 CPU 特性检测</h3>
+<p>有时静态分发（在编译时决定用哪段代码）并不完全是你想要的。你可能
+更想构建一个能在各种 CPU 上运行的可移植二进制文件，
+但它在运行时会选择可用的、优化得最好的实现。这样你就可以
+构建一个“最小公分母”式的二进制文件，它的某些
+部分针对不同的 CPU 做了更多的优化。</p>
+<p>还是拿前面那个例子来说，我们编译二进制文件时
+<em>不</em>启用 AVX2 支持，但我们想只为一个函数启用它。
+我们可以这样做：</p>
+
+<div class="example-wrap ignore"><a href="#" class="tooltip" title="This example is not tested">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="kw">fn </span>foo() {
+    <span class="attr">#[cfg(any(target_arch = <span class="string">"x86"</span>, target_arch = <span class="string">"x86_64"</span>))]
+    </span>{
+        <span class="kw">if </span><span class="macro">is_x86_feature_detected!</span>(<span class="string">"avx2"</span>) {
+            <span class="kw">return unsafe </span>{ foo_avx2() };
+        }
+    }
+
+    <span class="comment">// fallback implementation without using AVX2
+</span>}
+
+<span class="attr">#[cfg(any(target_arch = <span class="string">"x86"</span>, target_arch = <span class="string">"x86_64"</span>))]
+#[target_feature(enable = <span class="string">"avx2"</span>)]
+</span><span class="kw">unsafe fn </span>foo_avx2() {
+    <span class="attr">#[cfg(target_arch = <span class="string">"x86"</span>)]
+    </span><span class="kw">use </span>std::arch::x86::_mm256_add_epi64;
+    <span class="attr">#[cfg(target_arch = <span class="string">"x86_64"</span>)]
+    </span><span class="kw">use </span>std::arch::x86_64::_mm256_add_epi64;
+
+    <span class="kw">unsafe </span>{ _mm256_add_epi64(...); }
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++fn+foo()+%7B%0A++++++++%23%5Bcfg(any(target_arch+=+%22x86%22,+target_arch+=+%22x86_64%22))%5D%0A++++++++%7B%0A++++++++++++if+is_x86_feature_detected!(%22avx2%22)+%7B%0A++++++++++++++++return+unsafe+%7B+foo_avx2()+%7D;%0A++++++++++++%7D%0A++++++++%7D%0A++++%0A++++++++//+fallback+implementation+without+using+AVX2%0A++++%7D%0A++++%0A++++%23%5Bcfg(any(target_arch+=+%22x86%22,+target_arch+=+%22x86_64%22))%5D%0A++++%23%5Btarget_feature(enable+=+%22avx2%22)%5D%0A++++unsafe+fn+foo_avx2()+%7B%0A++++++++%23%5Bcfg(target_arch+=+%22x86%22)%5D%0A++++++++use+std::arch::x86::_mm256_add_epi64;%0A++++++++%23%5Bcfg(target_arch+=+%22x86_64%22)%5D%0A++++++++use+std::arch::x86_64::_mm256_add_epi64;%0A++++%0A++++++++unsafe+%7B+_mm256_add_epi64(...);+%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<p>这里涉及到几个组成部分，让我们
+详细地逐个看一看！</p>
+<ul>
+<li>
+<p>首先我们注意到 <code>is_x86_feature_detected!</code> 宏。这个宏由
+标准库提供，它会做必要的运行时检测，
+以判断程序运行所在的 CPU 是否支持
+指定的特性。在这个例子中，这个宏会展开成一个布尔
+表达式，求值的结果就是本地 CPU 到底是有 AVX2 特性，
+还是没有。</p>
+<p>注意，这个宏和 <code>arch</code> 模块一样，是针对特定平台的。
+例如，在 ARM 上调用 <code>is_x86_feature_detected!("avx2")</code> 会是一个
+编译时错误。为了确保不会遇到这个错误，这里用了一个语句级的
+<code>#[cfg]</code>，让这个宏只在 <code>x86</code>/<code>x86_64</code> 上被编译使用。</p>
+</li>
+<li>
+<p>接下来我们看到启用了 AVX2 的函数 <code>foo_avx2</code>。这个函数
+带有 <code>#[target_feature]</code> 属性，这个属性只为这一个函数
+启用一项 CPU 特性。使用像 <code>-C target-feature=+avx2</code> 这样的编译器标志会为整个程序启用 AVX2，而使用
+属性只会为这一个函数启用它。目前，使用
+<code>#[target_feature]</code> 属性要求函数同时是
+<code>unsafe</code> 的，就像这里看到的那样。这是因为这个函数只能在
+具有 AVX2 的系统上被正确地调用（和内置函数
+本身一样）。</p>
+</li>
+</ul>
+<p>做完这些，我们应该就得到了一个能工作的程序！这个程序能在
+所有机器上运行，并且在
+检测到支持 AVX2 的机器上使用优化过的 AVX2 实现。</p>
+<h2 id="和纯硬件行为的差别"><a class="doc-anchor" href="#%E5%92%8C%E7%BA%AF%E7%A1%AC%E4%BB%B6%E8%A1%8C%E4%B8%BA%E7%9A%84%E5%B7%AE%E5%88%AB">§</a><a id="differences-from-pure-hardware-behavior"></a>和纯硬件行为的差别</h2>
+<p>虽然这个模块里的内置函数是为了暴露底层硬件的特定指令，但
+它们并非都<em>完全</em>表现得和对应的指令一样。</p>
+<ul>
+<li>浮点运算遵循 Rust 通常的 <a href="../../core/primitive.f32.html#nan-bit-patterns">关于 NaN
+值的语义</a>。</li>
+<li>读写浮点状态寄存器的操作，一般无法有意义地
+使用，因为 Rust 不保证浮点运算可以在什么时候、在哪里
+执行。特别是，改变默认的舍入行为或
+异常行为，一般是未定义行为。</li>
+<li>有些操作具有特殊的内存模型效应，和 Rust 抽象
+机不兼容，这意味着它们要满足比在
+汇编程序中更严格的要求。最明显的是，这适用于 <a href="../../core/arch/x86/fn._mm_sfence.html#safety-of-non-temporal-stores">x86 上的非临时（non-temporal，“流式”）
+存储</a>。</li>
+</ul>
+<h2 id="易用性"><a class="doc-anchor" href="#%E6%98%93%E7%94%A8%E6%80%A7">§</a><a id="ergonomics"></a>易用性</h2>
+<p>需要特别注意的是，使用 <code>arch</code> 模块可不是
+世界上最容易的事，所以如果你想试着用它，可能得
+做好面对一些啰嗦写法的心理准备！</p>
+<p>这个模块的主要目的，是让 crates.io 上使用稳定版 Rust 的
+crate 能够构建出好用得多的抽象，而这些抽象最终会在
+底层使用 SIMD。随着时间的推移，这些抽象也可能
+进入标准库本身，但目前这个模块的任务是提供
+在稳定版 Rust 上使用厂商内置函数所必需的最基本的东西。</p>
+<h2 id="其他架构"><a class="doc-anchor" href="#%E5%85%B6%E4%BB%96%E6%9E%B6%E6%9E%84">§</a><a id="other-architectures"></a>其他架构</h2>
+<p>这份文档只针对某一种特定的架构，你可以在下面找到
+其他架构的文档：</p>
+<ul>
+<li><a href="../../core/arch/x86/index.html"><code>x86</code></a></li>
+<li><a href="../../core/arch/x86_64/index.html"><code>x86_64</code></a></li>
+<li><a href="../../core/arch/arm/index.html"><code>arm</code></a></li>
+<li><a href="../../core/arch/aarch64/index.html"><code>aarch64</code></a></li>
+<li><a href="../../core/arch/amdgpu/index.html"><code>amdgpu</code></a></li>
+<li><a href="../../core/arch/hexagon/index.html"><code>hexagon</code></a></li>
+<li><a href="../../core/arch/riscv32/index.html"><code>riscv32</code></a></li>
+<li><a href="../../core/arch/riscv64/index.html"><code>riscv64</code></a></li>
+<li><a href="../../core/arch/mips/index.html"><code>mips</code></a></li>
+<li><a href="../../core/arch/mips64/index.html"><code>mips64</code></a></li>
+<li><a href="../../core/arch/powerpc/index.html"><code>powerpc</code></a></li>
+<li><a href="../../core/arch/powerpc64/index.html"><code>powerpc64</code></a></li>
+<li><a href="../../core/arch/nvptx/index.html"><code>nvptx</code></a></li>
+<li><a href="../../core/arch/wasm32/index.html"><code>wasm32</code></a></li>
+<li><a href="../../core/arch/loongarch32/index.html"><code>loongarch32</code></a></li>
+<li><a href="../../core/arch/loongarch64/index.html"><code>loongarch64</code></a></li>
+<li><a href="../../core/arch/s390x/index.html"><code>s390x</code></a></li>
+</ul>
+<h2 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="examples"></a>示例</h2>
+<p>首先，我们来看一个不实际使用任何内置函数的例子，而是
+利用 LLVM 的自动向量化（auto-vectorization，自动把多次运算合并成一条向量指令），为
+AVX2 以及默认平台生成优化过的向量化代码。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">fn </span>main() {
+    <span class="kw">let </span><span class="kw-2">mut </span>dst = [<span class="number">0</span>];
+    add_quickly(<span class="kw-2">&amp;</span>[<span class="number">1</span>], <span class="kw-2">&amp;</span>[<span class="number">2</span>], <span class="kw-2">&amp;mut </span>dst);
+    <span class="macro">assert_eq!</span>(dst[<span class="number">0</span>], <span class="number">3</span>);
+}
+
+<span class="kw">fn </span>add_quickly(a: <span class="kw-2">&amp;</span>[u8], b: <span class="kw-2">&amp;</span>[u8], c: <span class="kw-2">&amp;mut </span>[u8]) {
+    <span class="attr">#[cfg(any(target_arch = <span class="string">"x86"</span>, target_arch = <span class="string">"x86_64"</span>))]
+    </span>{
+        <span class="comment">// Note that this `unsafe` block is safe because we're testing
+        // that the `avx2` feature is indeed available on our CPU.
+        </span><span class="kw">if </span><span class="macro">is_x86_feature_detected!</span>(<span class="string">"avx2"</span>) {
+            <span class="kw">return unsafe </span>{ add_quickly_avx2(a, b, c) };
+        }
+    }
+
+    add_quickly_fallback(a, b, c)
+}
+
+<span class="attr">#[cfg(any(target_arch = <span class="string">"x86"</span>, target_arch = <span class="string">"x86_64"</span>))]
+#[target_feature(enable = <span class="string">"avx2"</span>)]
+</span><span class="kw">unsafe fn </span>add_quickly_avx2(a: <span class="kw-2">&amp;</span>[u8], b: <span class="kw-2">&amp;</span>[u8], c: <span class="kw-2">&amp;mut </span>[u8]) {
+    add_quickly_fallback(a, b, c) <span class="comment">// the function below is inlined here
+</span>}
+
+<span class="kw">fn </span>add_quickly_fallback(a: <span class="kw-2">&amp;</span>[u8], b: <span class="kw-2">&amp;</span>[u8], c: <span class="kw-2">&amp;mut </span>[u8]) {
+    <span class="kw">for </span>((a, b), c) <span class="kw">in </span>a.iter().zip(b).zip(c) {
+        <span class="kw-2">*</span>c = <span class="kw-2">*</span>a + <span class="kw-2">*</span>b;
+    }
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++let+mut+dst+=+%5B0%5D;%0A++++add_quickly(%26%5B1%5D,+%26%5B2%5D,+%26mut+dst);%0A++++assert_eq!(dst%5B0%5D,+3);%0A%7D%0A%0Afn+add_quickly(a:+%26%5Bu8%5D,+b:+%26%5Bu8%5D,+c:+%26mut+%5Bu8%5D)+%7B%0A++++%23%5Bcfg(any(target_arch+=+%22x86%22,+target_arch+=+%22x86_64%22))%5D%0A++++%7B%0A++++++++//+Note+that+this+%60unsafe%60+block+is+safe+because+we're+testing%0A++++++++//+that+the+%60avx2%60+feature+is+indeed+available+on+our+CPU.%0A++++++++if+is_x86_feature_detected!(%22avx2%22)+%7B%0A++++++++++++return+unsafe+%7B+add_quickly_avx2(a,+b,+c)+%7D;%0A++++++++%7D%0A++++%7D%0A%0A++++add_quickly_fallback(a,+b,+c)%0A%7D%0A%0A%23%5Bcfg(any(target_arch+=+%22x86%22,+target_arch+=+%22x86_64%22))%5D%0A%23%5Btarget_feature(enable+=+%22avx2%22)%5D%0Aunsafe+fn+add_quickly_avx2(a:+%26%5Bu8%5D,+b:+%26%5Bu8%5D,+c:+%26mut+%5Bu8%5D)+%7B%0A++++add_quickly_fallback(a,+b,+c)+//+the+function+below+is+inlined+here%0A%7D%0A%0Afn+add_quickly_fallback(a:+%26%5Bu8%5D,+b:+%26%5Bu8%5D,+c:+%26mut+%5Bu8%5D)+%7B%0A++++for+((a,+b),+c)+in+a.iter().zip(b).zip(c)+%7B%0A++++++++*c+=+*a+%2B+*b;%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<p>接下来，我们来看一个手动使用内置函数的例子。这里
+我们会用 SSE4.1 的特性来实现十六进制编码。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">fn </span>main() {
+    <span class="kw">let </span><span class="kw-2">mut </span>dst = [<span class="number">0</span>; <span class="number">32</span>];
+    hex_encode(<span class="string">b"\x01\x02\x03"</span>, <span class="kw-2">&amp;mut </span>dst);
+    <span class="macro">assert_eq!</span>(<span class="kw-2">&amp;</span>dst[..<span class="number">6</span>], <span class="string">b"010203"</span>);
+
+    <span class="kw">let </span><span class="kw-2">mut </span>src = [<span class="number">0</span>; <span class="number">16</span>];
+    <span class="kw">for </span>i <span class="kw">in </span><span class="number">0</span>..<span class="number">16 </span>{
+        src[i] = (i + <span class="number">1</span>) <span class="kw">as </span>u8;
+    }
+    hex_encode(<span class="kw-2">&amp;</span>src, <span class="kw-2">&amp;mut </span>dst);
+    <span class="macro">assert_eq!</span>(<span class="kw-2">&amp;</span>dst, <span class="string">b"0102030405060708090a0b0c0d0e0f10"</span>);
+}
+
+<span class="kw">pub fn </span>hex_encode(src: <span class="kw-2">&amp;</span>[u8], dst: <span class="kw-2">&amp;mut </span>[u8]) {
+    <span class="kw">let </span>len = src.len().checked_mul(<span class="number">2</span>).unwrap();
+    <span class="macro">assert!</span>(dst.len() &gt;= len);
+
+    <span class="attr">#[cfg(any(target_arch = <span class="string">"x86"</span>, target_arch = <span class="string">"x86_64"</span>))]
+    </span>{
+        <span class="kw">if </span><span class="macro">is_x86_feature_detected!</span>(<span class="string">"sse4.1"</span>) {
+            <span class="kw">return unsafe </span>{ hex_encode_sse41(src, dst) };
+        }
+    }
+
+    hex_encode_fallback(src, dst)
+}
+
+<span class="comment">// translated from
+// &lt;https://github.com/Matherunner/bin2hex-sse/blob/master/base16_sse4.cpp&gt;
+</span><span class="attr">#[target_feature(enable = <span class="string">"sse4.1"</span>)]
+#[cfg(any(target_arch = <span class="string">"x86"</span>, target_arch = <span class="string">"x86_64"</span>))]
+</span><span class="kw">unsafe fn </span>hex_encode_sse41(<span class="kw-2">mut </span>src: <span class="kw-2">&amp;</span>[u8], dst: <span class="kw-2">&amp;mut </span>[u8]) {
+    <span class="attr">#[cfg(target_arch = <span class="string">"x86"</span>)]
+    </span><span class="kw">use </span>std::arch::x86::<span class="kw-2">*</span>;
+    <span class="attr">#[cfg(target_arch = <span class="string">"x86_64"</span>)]
+    </span><span class="kw">use </span>std::arch::x86_64::<span class="kw-2">*</span>;
+
+    <span class="kw">unsafe </span>{
+        <span class="kw">let </span>ascii_zero = _mm_set1_epi8(<span class="string">b'0' </span><span class="kw">as </span>i8);
+        <span class="kw">let </span>nines = _mm_set1_epi8(<span class="number">9</span>);
+        <span class="kw">let </span>ascii_a = _mm_set1_epi8((<span class="string">b'a' </span>- <span class="number">9 </span>- <span class="number">1</span>) <span class="kw">as </span>i8);
+        <span class="kw">let </span>and4bits = _mm_set1_epi8(<span class="number">0xf</span>);
+
+        <span class="kw">let </span><span class="kw-2">mut </span>i = <span class="number">0_isize</span>;
+        <span class="kw">while </span>src.len() &gt;= <span class="number">16 </span>{
+            <span class="kw">let </span>invec = _mm_loadu_si128(src.as_ptr() <span class="kw">as </span><span class="kw-2">*const </span><span class="kw">_</span>);
+
+            <span class="kw">let </span>masked1 = _mm_and_si128(invec, and4bits);
+            <span class="kw">let </span>masked2 = _mm_and_si128(_mm_srli_epi64(invec, <span class="number">4</span>), and4bits);
+
+            <span class="comment">// return 0xff corresponding to the elements &gt; 9, or 0x00 otherwise
+            </span><span class="kw">let </span>cmpmask1 = _mm_cmpgt_epi8(masked1, nines);
+            <span class="kw">let </span>cmpmask2 = _mm_cmpgt_epi8(masked2, nines);
+
+            <span class="comment">// add '0' or the offset depending on the masks
+            </span><span class="kw">let </span>masked1 = _mm_add_epi8(
+                masked1,
+                _mm_blendv_epi8(ascii_zero, ascii_a, cmpmask1),
+            );
+            <span class="kw">let </span>masked2 = _mm_add_epi8(
+                masked2,
+                _mm_blendv_epi8(ascii_zero, ascii_a, cmpmask2),
+            );
+
+            <span class="comment">// interleave masked1 and masked2 bytes
+            </span><span class="kw">let </span>res1 = _mm_unpacklo_epi8(masked2, masked1);
+            <span class="kw">let </span>res2 = _mm_unpackhi_epi8(masked2, masked1);
+
+            _mm_storeu_si128(dst.as_mut_ptr().offset(i * <span class="number">2</span>) <span class="kw">as </span><span class="kw-2">*mut </span><span class="kw">_</span>, res1);
+            _mm_storeu_si128(
+                dst.as_mut_ptr().offset(i * <span class="number">2 </span>+ <span class="number">16</span>) <span class="kw">as </span><span class="kw-2">*mut </span><span class="kw">_</span>,
+                res2,
+            );
+            src = <span class="kw-2">&amp;</span>src[<span class="number">16</span>..];
+            i += <span class="number">16</span>;
+        }
+
+        <span class="kw">let </span>i = i <span class="kw">as </span>usize;
+        hex_encode_fallback(src, <span class="kw-2">&amp;mut </span>dst[i * <span class="number">2</span>..]);
+    }
+}
+
+<span class="kw">fn </span>hex_encode_fallback(src: <span class="kw-2">&amp;</span>[u8], dst: <span class="kw-2">&amp;mut </span>[u8]) {
+    <span class="kw">fn </span>hex(byte: u8) -&gt; u8 {
+        <span class="kw">static </span>TABLE: <span class="kw-2">&amp;</span>[u8] = <span class="string">b"0123456789abcdef"</span>;
+        TABLE[byte <span class="kw">as </span>usize]
+    }
+
+    <span class="kw">for </span>(byte, slots) <span class="kw">in </span>src.iter().zip(dst.chunks_mut(<span class="number">2</span>)) {
+        slots[<span class="number">0</span>] = hex((<span class="kw-2">*</span>byte &gt;&gt; <span class="number">4</span>) &amp; <span class="number">0xf</span>);
+        slots[<span class="number">1</span>] = hex(<span class="kw-2">*</span>byte &amp; <span class="number">0xf</span>);
+    }
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++let+mut+dst+=+%5B0;+32%5D;%0A++++hex_encode(b%22%5Cx01%5Cx02%5Cx03%22,+%26mut+dst);%0A++++assert_eq!(%26dst%5B..6%5D,+b%22010203%22);%0A%0A++++let+mut+src+=+%5B0;+16%5D;%0A++++for+i+in+0..16+%7B%0A++++++++src%5Bi%5D+=+(i+%2B+1)+as+u8;%0A++++%7D%0A++++hex_encode(%26src,+%26mut+dst);%0A++++assert_eq!(%26dst,+b%220102030405060708090a0b0c0d0e0f10%22);%0A%7D%0A%0Apub+fn+hex_encode(src:+%26%5Bu8%5D,+dst:+%26mut+%5Bu8%5D)+%7B%0A++++let+len+=+src.len().checked_mul(2).unwrap();%0A++++assert!(dst.len()+%3E=+len);%0A%0A++++%23%5Bcfg(any(target_arch+=+%22x86%22,+target_arch+=+%22x86_64%22))%5D%0A++++%7B%0A++++++++if+is_x86_feature_detected!(%22sse4.1%22)+%7B%0A++++++++++++return+unsafe+%7B+hex_encode_sse41(src,+dst)+%7D;%0A++++++++%7D%0A++++%7D%0A%0A++++hex_encode_fallback(src,+dst)%0A%7D%0A%0A//+translated+from%0A//+%3Chttps://github.com/Matherunner/bin2hex-sse/blob/master/base16_sse4.cpp%3E%0A%23%5Btarget_feature(enable+=+%22sse4.1%22)%5D%0A%23%5Bcfg(any(target_arch+=+%22x86%22,+target_arch+=+%22x86_64%22))%5D%0Aunsafe+fn+hex_encode_sse41(mut+src:+%26%5Bu8%5D,+dst:+%26mut+%5Bu8%5D)+%7B%0A++++%23%5Bcfg(target_arch+=+%22x86%22)%5D%0A++++use+std::arch::x86::*;%0A++++%23%5Bcfg(target_arch+=+%22x86_64%22)%5D%0A++++use+std::arch::x86_64::*;%0A%0A++++unsafe+%7B%0A++++++++let+ascii_zero+=+_mm_set1_epi8(b'0'+as+i8);%0A++++++++let+nines+=+_mm_set1_epi8(9);%0A++++++++let+ascii_a+=+_mm_set1_epi8((b'a'+-+9+-+1)+as+i8);%0A++++++++let+and4bits+=+_mm_set1_epi8(0xf);%0A%0A++++++++let+mut+i+=+0_isize;%0A++++++++while+src.len()+%3E=+16+%7B%0A++++++++++++let+invec+=+_mm_loadu_si128(src.as_ptr()+as+*const+_);%0A%0A++++++++++++let+masked1+=+_mm_and_si128(invec,+and4bits);%0A++++++++++++let+masked2+=+_mm_and_si128(_mm_srli_epi64(invec,+4),+and4bits);%0A%0A++++++++++++//+return+0xff+corresponding+to+the+elements+%3E+9,+or+0x00+otherwise%0A++++++++++++let+cmpmask1+=+_mm_cmpgt_epi8(masked1,+nines);%0A++++++++++++let+cmpmask2+=+_mm_cmpgt_epi8(masked2,+nines);%0A%0A++++++++++++//+add+'0'+or+the+offset+depending+on+the+masks%0A++++++++++++let+masked1+=+_mm_add_epi8(%0A++++++++++++++++masked1,%0A++++++++++++++++_mm_blendv_epi8(ascii_zero,+ascii_a,+cmpmask1),%0A++++++++++++);%0A++++++++++++let+masked2+=+_mm_add_epi8(%0A++++++++++++++++masked2,%0A++++++++++++++++_mm_blendv_epi8(ascii_zero,+ascii_a,+cmpmask2),%0A++++++++++++);%0A%0A++++++++++++//+interleave+masked1+and+masked2+bytes%0A++++++++++++let+res1+=+_mm_unpacklo_epi8(masked2,+masked1);%0A++++++++++++let+res2+=+_mm_unpackhi_epi8(masked2,+masked1);%0A%0A++++++++++++_mm_storeu_si128(dst.as_mut_ptr().offset(i+*+2)+as+*mut+_,+res1);%0A++++++++++++_mm_storeu_si128(%0A++++++++++++++++dst.as_mut_ptr().offset(i+*+2+%2B+16)+as+*mut+_,%0A++++++++++++++++res2,%0A++++++++++++);%0A++++++++++++src+=+%26src%5B16..%5D;%0A++++++++++++i+%2B=+16;%0A++++++++%7D%0A%0A++++++++let+i+=+i+as+usize;%0A++++++++hex_encode_fallback(src,+%26mut+dst%5Bi+*+2..%5D);%0A++++%7D%0A%7D%0A%0Afn+hex_encode_fallback(src:+%26%5Bu8%5D,+dst:+%26mut+%5Bu8%5D)+%7B%0A++++fn+hex(byte:+u8)+-%3E+u8+%7B%0A++++++++static+TABLE:+%26%5Bu8%5D+=+b%220123456789abcdef%22;%0A++++++++TABLE%5Bbyte+as+usize%5D%0A++++%7D%0A%0A++++for+(byte,+slots)+in+src.iter().zip(dst.chunks_mut(2))+%7B%0A++++++++slots%5B0%5D+=+hex((*byte+%3E%3E+4)+%26+0xf);%0A++++++++slots%5B1%5D+=+hex(*byte+%26+0xf);%0A++++%7D%0A%7D&amp;edition=2024"></a></div></div></details><h2 id="modules" class="section-header">Modules<a href="#modules" class="anchor">§</a></h2><dl class="item-table"><dt><a class="mod" href="aarch64/index.html" title="mod core::arch::aarch64">aarch64</a><wbr><span class="stab portability" title="Available on AArch64 or ARM64EC only">AArch64 or ARM64EC</span></dt><dd>Platform-specific intrinsics for the <code>aarch64</code> platform.</dd><dt><a class="mod" href="loongarch64/index.html" title="mod core::arch::loongarch64">loongarch64</a><wbr><span class="stab portability" title="Available on LoongArch64 only">LoongArch64</span></dt><dd>Platform-specific intrinsics for the <code>loongarch64</code> platform.</dd><dt><a class="mod" href="wasm32/index.html" title="mod core::arch::wasm32">wasm32</a><wbr><span class="stab portability" title="Available on WebAssembly only">WebAssembly</span></dt><dd>Platform-specific intrinsics for the <code>wasm32</code> platform.</dd><dt><a class="mod" href="x86/index.html" title="mod core::arch::x86">x86</a><wbr><span class="stab portability" title="Available on x86 only">x86</span></dt><dd>Platform-specific intrinsics for the <code>x86</code> platform.</dd><dt><a class="mod" href="x86_64/index.html" title="mod core::arch::x86_64">x86_64</a><wbr><span class="stab portability" title="Available on x86-64 only">x86-64</span></dt><dd>Platform-specific intrinsics for the <code>x86_64</code> platform.</dd><dt><a class="mod" href="amdgpu/index.html" title="mod core::arch::amdgpu">amdgpu</a><wbr><span class="stab unstable" title="">Experimental</span><wbr><span class="stab portability" title="Available on AMD GPU only">AMD GPU</span></dt><dd>Platform-specific intrinsics for the <code>amdgpu</code> platform.</dd><dt><a class="mod" href="arm/index.html" title="mod core::arch::arm">arm</a><wbr><span class="stab unstable" title="">Experimental</span><wbr><span class="stab portability" title="Available on ARM only">ARM</span></dt><dd>Platform-specific intrinsics for the <code>arm</code> platform.</dd><dt><a class="mod" href="hexagon/index.html" title="mod core::arch::hexagon">hexagon</a><wbr><span class="stab unstable" title="">Experimental</span><wbr><span class="stab portability" title="Available on Hexagon only">Hexagon</span></dt><dd>Platform-specific intrinsics for the <code>hexagon</code> platform.</dd><dt><a class="mod" href="loongarch32/index.html" title="mod core::arch::loongarch32">loongarch32</a><wbr><span class="stab unstable" title="">Experimental</span><wbr><span class="stab portability" title="Available on LoongArch32 only">LoongArch32</span></dt><dd>Platform-specific intrinsics for the <code>loongarch32</code> platform.</dd><dt><a class="mod" href="mips/index.html" title="mod core::arch::mips">mips</a><wbr><span class="stab unstable" title="">Experimental</span><wbr><span class="stab portability" title="Available on MIPS only">MIPS</span></dt><dd>Platform-specific intrinsics for the <code>mips</code> platform.</dd><dt><a class="mod" href="mips64/index.html" title="mod core::arch::mips64">mips64</a><wbr><span class="stab unstable" title="">Experimental</span><wbr><span class="stab portability" title="Available on MIPS-64 only">MIPS-64</span></dt><dd>Platform-specific intrinsics for the <code>mips64</code> platform.</dd><dt><a class="mod" href="nvptx/index.html" title="mod core::arch::nvptx">nvptx</a><wbr><span class="stab unstable" title="">Experimental</span><wbr><span class="stab portability" title="Available on NVidia GPU only">NVidia GPU</span></dt><dd>Platform-specific intrinsics for the <code>NVPTX</code> platform.</dd><dt><a class="mod" href="powerpc/index.html" title="mod core::arch::powerpc">powerpc</a><wbr><span class="stab unstable" title="">Experimental</span><wbr><span class="stab portability" title="Available on PowerPC only">PowerPC</span></dt><dd>Platform-specific intrinsics for the <code>PowerPC</code> platform.</dd><dt><a class="mod" href="powerpc64/index.html" title="mod core::arch::powerpc64">powerpc64</a><wbr><span class="stab unstable" title="">Experimental</span><wbr><span class="stab portability" title="Available on PowerPC64 only">PowerPC64</span></dt><dd>Platform-specific intrinsics for the <code>PowerPC64</code> platform.</dd><dt><a class="mod" href="riscv32/index.html" title="mod core::arch::riscv32">riscv32</a><wbr><span class="stab unstable" title="">Experimental</span><wbr><span class="stab portability" title="Available on RISC-V RV32 only">RISC-V RV32</span></dt><dd>Platform-specific intrinsics for the <code>riscv32</code> platform.</dd><dt><a class="mod" href="riscv64/index.html" title="mod core::arch::riscv64">riscv64</a><wbr><span class="stab unstable" title="">Experimental</span><wbr><span class="stab portability" title="Available on RISC-V RV64 only">RISC-V RV64</span></dt><dd>Platform-specific intrinsics for the <code>riscv64</code> platform.</dd><dt><a class="mod" href="s390x/index.html" title="mod core::arch::s390x">s390x</a><wbr><span class="stab unstable" title="">Experimental</span><wbr><span class="stab portability" title="Available on s390x only">s390x</span></dt><dd>Platform-specific intrinsics for the <code>s390x</code> platform.</dd><dt><a class="mod" href="wasm/index.html" title="mod core::arch::wasm">wasm</a><wbr><span class="stab unstable" title="">Experimental</span><wbr><span class="stab portability" title="Available on `target_family=wasm` only"><code>target_family=wasm</code></span></dt><dd>Platform-specific intrinsics for the <code>wasm</code> target family.</dd><dt><a class="mod" href="wasm64/index.html" title="mod core::arch::wasm64">wasm64</a><wbr><span class="stab unstable" title="">Experimental</span><wbr><span class="stab portability" title="Available on WebAssembly only">WebAssembly</span></dt><dd>Platform-specific intrinsics for the <code>wasm64</code> platform.</dd></dl><h2 id="macros" class="section-header">Macros<a href="#macros" class="anchor">§</a></h2><dl class="item-table"><dt><a class="macro" href="macro.asm.html" title="macro core::arch::asm">asm</a></dt><dd>内联汇编（直接写在 Rust 代码里的汇编代码）。</dd><dt><a class="macro" href="macro.global_asm.html" title="macro core::arch::global_asm">global_<wbr>asm</a></dt><dd>模块级别的内联汇编（写在模块顶层，而不是写在函数体里面的汇编）。</dd><dt><a class="macro" href="macro.naked_asm.html" title="macro core::arch::naked_asm">naked_<wbr>asm</a></dt><dd>与 <code>#[naked]</code> 函数（裸函数：编译器不会自动生成函数开头和收尾的代码）配合使用的内联汇编。</dd><dt><a class="macro" href="macro.return_address.html" title="macro core::arch::return_address">return_<wbr>address</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd><code>core::arch::return_address!()</code> 宏会返回一个指针，它的地址对应当前函数的调用者，也就是调用了“使用了 <code>return_address!()</code> 宏的那个函数”的一方。
+这个指针没有来源信息（provenance，指针自带的“它来自哪块内存”的信息），就像它是用 <code>core::ptr::without_provenance</code> 创建的一样。它不能用来读取内存，除非读的是 ZST（大小为零的类型）。</dd></dl><h2 id="functions" class="section-header">Functions<a href="#functions" class="anchor">§</a></h2><dl class="item-table"><dt><a class="fn" href="fn.breakpoint.html" title="fn core::arch::breakpoint">breakpoint</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>如果可能，它会编译成目标平台专用的软件断点指令（让程序暂停、好让调试器接手的指令），
+做不到的话，就退而求其次，改用别的陷入（trap，让 CPU 停下来交给操作系统处理）指令，或者直接中止程序。</dd></dl></section></div></main></body></html>

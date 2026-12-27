@@ -1,0 +1,350 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="集合类型。"><title>std::collections - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module collections</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../std/index.html"><img class="rust-logo" src="../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module collections</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#什么时候应该用哪种集合" title="什么时候应该用哪种集合？">什么时候应该用哪种集合？</a><ul><li><a href="#在下面这些情况下用-vec" title="在下面这些情况下用 `Vec`：">在下面这些情况下用 <code>Vec</code>：</a></li><li><a href="#在下面这些情况下用-vecdeque" title="在下面这些情况下用 `VecDeque`：">在下面这些情况下用 <code>VecDeque</code>：</a></li><li><a href="#在下面这些情况下用-linkedlist" title="在下面这些情况下用 `LinkedList`：">在下面这些情况下用 <code>LinkedList</code>：</a></li><li><a href="#在下面这些情况下用-hashmap" title="在下面这些情况下用 `HashMap`：">在下面这些情况下用 <code>HashMap</code>：</a></li><li><a href="#在下面这些情况下用-btreemap" title="在下面这些情况下用 `BTreeMap`：">在下面这些情况下用 <code>BTreeMap</code>：</a></li><li><a href="#在下面这些情况下用上面这些-map-的-set-变体" title="在下面这些情况下用上面这些 `Map` 的 `Set` 变体：">在下面这些情况下用上面这些 <code>Map</code> 的 <code>Set</code> 变体：</a></li><li><a href="#在下面这些情况下用-binaryheap" title="在下面这些情况下用 `BinaryHeap`：">在下面这些情况下用 <code>BinaryHeap</code>：</a></li></ul></li><li><a href="#性能" title="性能">性能</a><ul><li><a href="#集合操作的开销" title="集合操作的开销">集合操作的开销</a></li></ul></li><li><a href="#正确且高效地使用集合" title="正确且高效地使用集合">正确且高效地使用集合</a><ul><li><a href="#容量管理" title="容量管理">容量管理</a></li><li><a href="#迭代器" title="迭代器">迭代器</a></li><li><a href="#条目" title="条目">条目</a></li></ul></li><li><a href="#插入和复杂的键" title="插入和复杂的键">插入和复杂的键</a></li></ul><h3><a href="#modules">Module Items</a></h3><ul class="block"><li><a href="#modules" title="Modules">Modules</a></li><li><a href="#structs" title="Structs">Structs</a></li><li><a href="#enums" title="Enums">Enums</a></li></ul></section><div id="rustdoc-modnav"><h2 class="in-crate"><a href="../index.html">In crate std</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">std</a></div><h1>Module <span>collections</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../src/std/collections/mod.rs.html#1-459">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>集合类型。</p>
+<p>Rust 的标准集合库为最常见的通用编程数据结构提供了高效的
+实现。通过使用这些
+标准实现，两个库之间应该就有可能
+通信，而不需要进行大量的数据转换。</p>
+<p>先把最重要的事说了：你多半应该直接用 <a href="../vec/struct.Vec.html" title="struct std::vec::Vec"><code>Vec</code></a> 或 <a href="struct.HashMap.html" title="struct std::collections::HashMap"><code>HashMap</code></a>。
+这两个集合覆盖了通用数据存储和
+处理的大多数用法。它们做自己擅长的事情做得特别出色。标准库里所有其他的
+集合都有一些特定的用法，在这些用法里它们是
+最佳选择，但相比之下这些用法差不多算是<em>小众</em>的。
+即使 <code>Vec</code> 和 <code>HashMap</code> 在技术上并不是最优的，作为起步它们大概也是
+足够好的选择。</p>
+<p>Rust 的集合可以分成四大类：</p>
+<ul>
+<li>序列：<a href="../vec/struct.Vec.html" title="struct std::vec::Vec"><code>Vec</code></a>、<a href="struct.VecDeque.html" title="struct std::collections::vec_deque::VecDeque"><code>VecDeque</code></a>、<a href="struct.LinkedList.html" title="struct std::collections::linked_list::LinkedList"><code>LinkedList</code></a></li>
+<li>映射：<a href="struct.HashMap.html" title="struct std::collections::HashMap"><code>HashMap</code></a>、<a href="struct.BTreeMap.html" title="struct std::collections::btree_map::BTreeMap"><code>BTreeMap</code></a></li>
+<li>集合：<a href="struct.HashSet.html" title="struct std::collections::HashSet"><code>HashSet</code></a>、<a href="struct.BTreeSet.html" title="struct std::collections::btree_set::BTreeSet"><code>BTreeSet</code></a></li>
+<li>其他：<a href="struct.BinaryHeap.html" title="struct std::collections::binary_heap::BinaryHeap"><code>BinaryHeap</code></a></li>
+</ul>
+<h2 id="什么时候应该用哪种集合"><a class="doc-anchor" href="#%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E5%BA%94%E8%AF%A5%E7%94%A8%E5%93%AA%E7%A7%8D%E9%9B%86%E5%90%88">§</a><a id="when-should-you-use-which-collection"></a>什么时候应该用哪种集合？</h2>
+<p>下面是对什么时候应该考虑每种集合的相当高层次、快速的概述。
+对各个集合的优缺点的
+详细讨论可以在它们各自的文档页面里找到。</p>
+<h4 id="在下面这些情况下用-vec"><a class="doc-anchor" href="#%E5%9C%A8%E4%B8%8B%E9%9D%A2%E8%BF%99%E4%BA%9B%E6%83%85%E5%86%B5%E4%B8%8B%E7%94%A8-vec">§</a><a id="use-a-vec-when"></a>在下面这些情况下用 <a href="../vec/struct.Vec.html" title="struct std::vec::Vec"><code>Vec</code></a>：</h4>
+<ul>
+<li>你想把一些项收集起来，之后再去处理或者发往别处，并且
+不关心实际存储的值有什么性质。</li>
+<li>你想要一个按特定顺序排列的元素序列，并且只会
+在末尾（或接近末尾的地方）追加。</li>
+<li>你想要一个栈。</li>
+<li>你想要一个大小可以调整的数组。</li>
+<li>你想要一个在堆上分配的数组。</li>
+</ul>
+<h4 id="在下面这些情况下用-vecdeque"><a class="doc-anchor" href="#%E5%9C%A8%E4%B8%8B%E9%9D%A2%E8%BF%99%E4%BA%9B%E6%83%85%E5%86%B5%E4%B8%8B%E7%94%A8-vecdeque">§</a><a id="use-a-vecdeque-when"></a>在下面这些情况下用 <a href="struct.VecDeque.html" title="struct std::collections::vec_deque::VecDeque"><code>VecDeque</code></a>：</h4>
+<ul>
+<li>你想要一个 <a href="../vec/struct.Vec.html" title="struct std::vec::Vec"><code>Vec</code></a>，它支持在序列的
+两端高效地插入。</li>
+<li>你想要一个队列。</li>
+<li>你想要一个双端队列（deque）。</li>
+</ul>
+<h4 id="在下面这些情况下用-linkedlist"><a class="doc-anchor" href="#%E5%9C%A8%E4%B8%8B%E9%9D%A2%E8%BF%99%E4%BA%9B%E6%83%85%E5%86%B5%E4%B8%8B%E7%94%A8-linkedlist">§</a><a id="use-a-linkedlist-when"></a>在下面这些情况下用 <a href="struct.LinkedList.html" title="struct std::collections::linked_list::LinkedList"><code>LinkedList</code></a>：</h4>
+<ul>
+<li>你想要一个大小未知的 <a href="../vec/struct.Vec.html" title="struct std::vec::Vec"><code>Vec</code></a> 或 <a href="struct.VecDeque.html" title="struct std::collections::vec_deque::VecDeque"><code>VecDeque</code></a>，并且不能容忍
+均摊开销（偶尔出现的一次较慢的操作）。</li>
+<li>你想要高效地拆分和拼接列表。</li>
+<li>你<em>绝对</em>确定自己<em>真的</em>、<em>确实</em>想要一个
+双向链表。</li>
+</ul>
+<h4 id="在下面这些情况下用-hashmap"><a class="doc-anchor" href="#%E5%9C%A8%E4%B8%8B%E9%9D%A2%E8%BF%99%E4%BA%9B%E6%83%85%E5%86%B5%E4%B8%8B%E7%94%A8-hashmap">§</a><a id="use-a-hashmap-when"></a>在下面这些情况下用 <a href="struct.HashMap.html" title="struct std::collections::HashMap"><code>HashMap</code></a>：</h4>
+<ul>
+<li>你想把任意的键和任意的值关联起来。</li>
+<li>你想要一个缓存。</li>
+<li>你想要一个映射，不需要任何额外的功能。</li>
+</ul>
+<h4 id="在下面这些情况下用-btreemap"><a class="doc-anchor" href="#%E5%9C%A8%E4%B8%8B%E9%9D%A2%E8%BF%99%E4%BA%9B%E6%83%85%E5%86%B5%E4%B8%8B%E7%94%A8-btreemap">§</a><a id="use-a-btreemap-when"></a>在下面这些情况下用 <a href="struct.BTreeMap.html" title="struct std::collections::btree_map::BTreeMap"><code>BTreeMap</code></a>：</h4>
+<ul>
+<li>你想要一个按键排序的映射。</li>
+<li>你想要能够按需获取一个范围内的条目。</li>
+<li>你关心最小或最大的键值对是什么。</li>
+<li>你想找出比某个东西更小或更大的键中最
+大或最小的那个。</li>
+</ul>
+<h4 id="在下面这些情况下用上面这些-map-的-set-变体"><a class="doc-anchor" href="#%E5%9C%A8%E4%B8%8B%E9%9D%A2%E8%BF%99%E4%BA%9B%E6%83%85%E5%86%B5%E4%B8%8B%E7%94%A8%E4%B8%8A%E9%9D%A2%E8%BF%99%E4%BA%9B-map-%E7%9A%84-set-%E5%8F%98%E4%BD%93">§</a><a id="use-the-set-variant-of-any-of-these-maps-when"></a>在下面这些情况下用上面这些 <code>Map</code> 的 <code>Set</code> 变体：</h4>
+<ul>
+<li>你只是想记住自己见过哪些键。</li>
+<li>没有什么有意义的值可以和你的键关联。</li>
+<li>你只是想要一个集合。</li>
+</ul>
+<h4 id="在下面这些情况下用-binaryheap"><a class="doc-anchor" href="#%E5%9C%A8%E4%B8%8B%E9%9D%A2%E8%BF%99%E4%BA%9B%E6%83%85%E5%86%B5%E4%B8%8B%E7%94%A8-binaryheap">§</a><a id="use-a-binaryheap-when"></a>在下面这些情况下用 <a href="struct.BinaryHeap.html" title="struct std::collections::binary_heap::BinaryHeap"><code>BinaryHeap</code></a>：</h4>
+<ul>
+<li>你想存储一堆元素，但在任何时刻都只想处理其中
+“最大的”或“最重要的”那一个。</li>
+<li>你想要一个优先队列。</li>
+</ul>
+<h2 id="性能"><a class="doc-anchor" href="#%E6%80%A7%E8%83%BD">§</a><a id="performance"></a>性能</h2>
+<p>为手头的任务选择合适的集合，需要了解每种集合
+擅长什么。这里我们简要总结各种集合在某些
+重要操作上的性能。更多细节
+请参阅每种类型的文档，并注意对于某些集合，
+实际方法的名称可能和下面的表格不同。</p>
+<p>在整篇文档中，我们对操作的记号
+遵循下面这些约定：</p>
+<ul>
+<li>集合的大小用 <code>n</code> 表示。</li>
+<li>如果涉及第二个集合，它的大小用 <code>m</code> 表示。</li>
+<li>项的下标用 <code>i</code> 表示。</li>
+<li>具有<em>均摊</em>开销的操作后面带有 <code>*</code>。</li>
+<li>具有<em>期望</em>开销的操作后面带有 <code>~</code>。</li>
+</ul>
+<p>调用往集合里添加东西的操作，偶尔会需要
+调整集合的大小——这是一个额外的操作，需要 <em>O</em>(<em>n</em>) 时间。</p>
+<p><em>均摊</em>开销是这样计算的：把这种调整大小的操作的时间开销
+<em>摊到足够长的一系列操作上</em>。由于集合调整大小是零星发生的，
+单个操作可能更慢或者更快，不过每个操作的平均开销会趋近于
+均摊
+开销。</p>
+<p>Rust 的集合从不会自动缩小，所以移除操作没有
+均摊开销。</p>
+<p><a href="struct.HashMap.html" title="struct std::collections::HashMap"><code>HashMap</code></a> 使用的是<em>期望</em>开销。理论上，它有可能表现出
+明显差于期望开销的性能，尽管这非常不可能发生。这是因为 <a href="struct.HashMap.html" title="struct std::collections::HashMap"><code>HashMap</code></a> 所用的哈希具有概率性质——
+也就是说，对于某个输入的键，有可能产生重复的哈希值，
+这会
+需要额外的计算来纠正。</p>
+<h3 id="集合操作的开销"><a class="doc-anchor" href="#%E9%9B%86%E5%90%88%E6%93%8D%E4%BD%9C%E7%9A%84%E5%BC%80%E9%94%80">§</a><a id="cost-of-collection-operations"></a>集合操作的开销</h3><div class="table"><table><thead><tr><th></th><th>get(i)（获取）</th><th>insert(i)（插入）</th><th>remove(i)（移除）</th><th>append(Vec(m))（追加）</th><th>split_off(i)（拆分）</th><th>range（范围）</th><th>append（追加）</th></tr></thead><tbody>
+<tr><td><a href="../vec/struct.Vec.html" title="struct std::vec::Vec"><code>Vec</code></a></td><td><em>O</em>(1)</td><td><em>O</em>(<em>n</em>-<em>i</em>)*</td><td><em>O</em>(<em>n</em>-<em>i</em>)</td><td><em>O</em>(<em>m</em>)*</td><td><em>O</em>(<em>n</em>-<em>i</em>)</td><td>不适用</td><td>不适用</td></tr>
+<tr><td><a href="struct.VecDeque.html" title="struct std::collections::vec_deque::VecDeque"><code>VecDeque</code></a></td><td><em>O</em>(1)</td><td><em>O</em>(min(<em>i</em>, <em>n</em>-<em>i</em>))*</td><td><em>O</em>(min(<em>i</em>, <em>n</em>-<em>i</em>))</td><td><em>O</em>(<em>m</em>)*</td><td><em>O</em>(min(<em>i</em>, <em>n</em>-<em>i</em>))</td><td>不适用</td><td>不适用</td></tr>
+<tr><td><a href="struct.LinkedList.html" title="struct std::collections::linked_list::LinkedList"><code>LinkedList</code></a></td><td><em>O</em>(min(<em>i</em>, <em>n</em>-<em>i</em>))</td><td><em>O</em>(min(<em>i</em>, <em>n</em>-<em>i</em>))</td><td><em>O</em>(min(<em>i</em>, <em>n</em>-<em>i</em>))</td><td><em>O</em>(1)</td><td><em>O</em>(min(<em>i</em>, <em>n</em>-<em>i</em>))</td><td>不适用</td><td>不适用</td></tr>
+<tr><td><a href="struct.HashMap.html" title="struct std::collections::HashMap"><code>HashMap</code></a></td><td><em>O</em>(1)~</td><td><em>O</em>(1)~*</td><td><em>O</em>(1)~</td><td>不适用</td><td>不适用</td><td>不适用</td><td>不适用</td></tr>
+<tr><td><a href="struct.BTreeMap.html" title="struct std::collections::btree_map::BTreeMap"><code>BTreeMap</code></a></td><td><em>O</em>(log(<em>n</em>))</td><td><em>O</em>(log(<em>n</em>))</td><td><em>O</em>(log(<em>n</em>))</td><td>不适用</td><td>不适用</td><td><em>O</em>(log(<em>n</em>))</td><td><em>O</em>(<em>n</em>+<em>m</em>)</td></tr>
+</tbody></table>
+</div>
+<p>注意，在开销相同的情况下，<a href="../vec/struct.Vec.html" title="struct std::vec::Vec"><code>Vec</code></a> 一般会比
+<a href="struct.VecDeque.html" title="struct std::collections::vec_deque::VecDeque"><code>VecDeque</code></a> 快，而 <a href="struct.VecDeque.html" title="struct std::collections::vec_deque::VecDeque"><code>VecDeque</code></a> 一般会比
+<a href="struct.LinkedList.html" title="struct std::collections::linked_list::LinkedList"><code>LinkedList</code></a> 快。</p>
+<p>对于集合（Set），所有操作的开销和等价的映射（Map）操作相同。</p>
+<h2 id="正确且高效地使用集合"><a class="doc-anchor" href="#%E6%AD%A3%E7%A1%AE%E4%B8%94%E9%AB%98%E6%95%88%E5%9C%B0%E4%BD%BF%E7%94%A8%E9%9B%86%E5%90%88">§</a><a id="correct-and-efficient-usage-of-collections"></a>正确且高效地使用集合</h2>
+<p>当然，知道哪种集合适合手头的任务，并不
+意味着你马上就能正确地使用它。这里有一些简短的提示，
+讲的是一般如何高效且正确地使用标准集合。如果你
+想了解某个特定集合具体怎么用，请查阅
+它的文档，里面有详细的讨论和代码示例。</p>
+<h3 id="容量管理"><a class="doc-anchor" href="#%E5%AE%B9%E9%87%8F%E7%AE%A1%E7%90%86">§</a><a id="capacity-management"></a>容量管理</h3>
+<p>很多集合都提供了几个和“容量”有关的
+构造函数和方法。这些集合一般是建立在一个数组之上的。
+最理想的情况是，这个数组的大小刚好只够放下
+集合里存储的元素，但让集合做到这一点会
+非常低效。如果底层数组在任何时候都刚好是合适的大小，
+那么每次插入一个元素时，集合都不得不
+扩大数组来装下它。由于在大多数计算机上内存分配和管理的方式，
+这几乎肯定需要分配一个全新的
+数组，并把每一个元素从旧数组复制到新数组里。
+希望你能看出，每次操作都这样做
+不会很高效。</p>
+<p>因此，大多数集合使用一种<em>均摊</em>的分配策略。它们
+一般会让自己保有相当多未被占用的空间，这样它们
+只需要偶尔扩大一次。当它们确实要扩大时，会分配一个
+大得多的数组来把元素移过去，这样要过
+一段时间才会需要再次扩大。虽然这个策略总体上很好，
+但如果集合<em>永远</em>都不需要调整它的底层
+数组，那就更好了。不幸的是，集合自己没有足够的
+信息来做到这一点。因此，这要靠我们程序员来给
+它提示。</p>
+<p>任何 <code>with_capacity</code> 构造函数都会让集合为
+指定数量的元素分配足够的空间。最理想的情况是刚好为
+那么多元素分配，但一些实现细节可能会阻止
+这一点。细节请参阅各个集合的文档。一般来说，
+当你确切知道会插入多少个元素时，请使用 <code>with_capacity</code>；
+至少要对这个数字有一个合理的上界。</p>
+<p>当预计会有大量元素涌进来时，可以用 <code>reserve</code> 这一族的
+方法来提示集合应该为即将到来的项腾出
+多少空间。和 <code>with_capacity</code> 一样，
+这些方法的确切行为取决于具体所用的集合。</p>
+<p>为了获得最佳性能，集合一般会避免缩小
+自己缩小。如果你认为一个集合不久之后不会再包含更多的
+元素，或者确实很需要那块内存，<code>shrink_to_fit</code> 方法会让
+集合把底层数组缩小到能装下其元素的
+最小大小。</p>
+<p>最后，如果你想知道一个集合的实际
+容量是多少，大多数集合都提供了一个 <code>capacity</code> 方法来按需查询这个
+信息。这对于调试很有用，也可以
+和 <code>reserve</code> 系列方法配合使用。</p>
+<h3 id="迭代器"><a class="doc-anchor" href="#%E8%BF%AD%E4%BB%A3%E5%99%A8">§</a><a id="iterators"></a>迭代器</h3>
+<p><a href="../iter/index.html" title="mod std::iter">迭代器</a>
+是 Rust 的标准库里到处使用的一种强大而稳健的机制。迭代器以一种通用的、
+安全、高效且方便的方式提供一个值的序列。迭代器的
+内容通常是
+<em>惰性</em>求值的，所以只有真正需要的值才会
+被真正产出，也不需要为了临时存储它们而进行任何分配。
+迭代器主要用 <code>for</code> 循环来消费，
+不过很多函数也接受迭代器，
+只要是需要一个集合或值序列的地方。</p>
+<p>所有的标准集合都提供了几个迭代器，用来对它们的内容进行
+批量操作。几乎每个集合都应该提供的三个主要迭代器是
+<code>iter</code>、<code>iter_mut</code> 和 <code>into_iter</code>。
+在某些集合上，提供这些迭代器是不健全的或者
+不合理的，这些集合就不提供其中的一些。</p>
+<p><code>iter</code> 提供一个迭代器，它以最“自然”的顺序产出指向集合全部内容的不可变引用。
+对于像 <a href="../vec/struct.Vec.html" title="struct std::vec::Vec"><code>Vec</code></a> 这样的序列集合，这意味着
+项会按下标从 0 开始递增的顺序被产出。对于像
+<a href="struct.BTreeMap.html" title="struct std::collections::btree_map::BTreeMap"><code>BTreeMap</code></a> 这样有序的集合，这意味着项
+会按排序的顺序被产出。对于像 <a href="struct.HashMap.html" title="struct std::collections::HashMap"><code>HashMap</code></a> 这样的无序集合，
+项会按内部表示觉得最
+方便的顺序被产出。这很适合用来通读集合的
+全部内容。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">let </span>vec = <span class="macro">vec!</span>[<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>];
+<span class="kw">for </span>x <span class="kw">in </span>vec.iter() {
+   <span class="macro">println!</span>(<span class="string">"vec contained {x:?}"</span>);
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++let+vec+=+vec!%5B1,+2,+3,+4%5D;%0A++++for+x+in+vec.iter()+%7B%0A+++++++println!(%22vec+contained+%7Bx:?%7D%22);%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<p><code>iter_mut</code> 提供一个产出<em>可变</em>引用的迭代器，它的顺序和
+<code>iter</code> 相同。这很适合用来修改集合的全部内容。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">let </span><span class="kw-2">mut </span>vec = <span class="macro">vec!</span>[<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>];
+<span class="kw">for </span>x <span class="kw">in </span>vec.iter_mut() {
+   <span class="kw-2">*</span>x += <span class="number">1</span>;
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++let+mut+vec+=+vec!%5B1,+2,+3,+4%5D;%0A++++for+x+in+vec.iter_mut()+%7B%0A+++++++*x+%2B=+1;%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<p><code>into_iter</code> 把集合本身按值转换成一个遍历其
+内容的迭代器。当集合本身不再
+需要，而值在别处需要时，这很有用。把 <code>extend</code> 和 <code>into_iter</code> 一起用
+是把一个集合的内容移到另一个集合里的主要方式。
+<code>extend</code> 会自动调用 <code>into_iter</code>，并且接受任何 <code>T: <a href="../iter/trait.IntoIterator.html" title="trait std::iter::IntoIterator">IntoIterator</a></code>。
+对迭代器本身调用 <code>collect</code> 也是把一个
+集合转换成另一个集合的好办法。这两个方法内部都应该
+使用上一节讨论的容量管理工具，
+尽可能高效地完成这件事。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">let </span><span class="kw-2">mut </span>vec1 = <span class="macro">vec!</span>[<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>];
+<span class="kw">let </span>vec2 = <span class="macro">vec!</span>[<span class="number">10</span>, <span class="number">20</span>, <span class="number">30</span>, <span class="number">40</span>];
+vec1.extend(vec2);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++let+mut+vec1+=+vec!%5B1,+2,+3,+4%5D;%0A++++let+vec2+=+vec!%5B10,+20,+30,+40%5D;%0A++++vec1.extend(vec2);%0A%7D&amp;edition=2024"></a></div>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::collections::VecDeque;
+
+<span class="kw">let </span>vec = [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>];
+<span class="kw">let </span>buf: VecDeque&lt;<span class="kw">_</span>&gt; = vec.into_iter().collect();</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::collections::VecDeque;%0A++++%0A++++let+vec+=+%5B1,+2,+3,+4%5D;%0A++++let+buf:+VecDeque%3C_%3E+=+vec.into_iter().collect();%0A%7D&amp;edition=2024"></a></div>
+<p>迭代器还提供了一系列<em>适配器</em>方法，用来对序列执行常用的
+操作。这些适配器里有函数式编程中备受喜爱的 <code>map</code>、
+<code>fold</code>、<code>skip</code> 和 <code>take</code>。对集合来说特别值得关注的是
+<code>rev</code> 适配器，它能把任何支持这个操作的迭代器反转。大多数
+集合都提供可反转的迭代器，作为反向遍历它们的
+方式。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">let </span>vec = <span class="macro">vec!</span>[<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>];
+<span class="kw">for </span>x <span class="kw">in </span>vec.iter().rev() {
+   <span class="macro">println!</span>(<span class="string">"vec contained {x:?}"</span>);
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++let+vec+=+vec!%5B1,+2,+3,+4%5D;%0A++++for+x+in+vec.iter().rev()+%7B%0A+++++++println!(%22vec+contained+%7Bx:?%7D%22);%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<p>还有几个其他的集合方法也会返回迭代器，用来产出一系列
+结果，同时避免分配一整个集合来存放结果。
+这提供了最大的灵活性，因为可以调用
+<a href="../iter/trait.Iterator.html#method.collect" title="method std::iter::Iterator::collect"><code>collect</code></a> 或者
+<a href="../iter/trait.Extend.html#tymethod.extend" title="method std::iter::Extend::extend"><code>extend</code></a>，来
+在需要的时候把这个序列“灌进”任何集合。否则，这个序列
+可以用 <code>for</code> 循环来遍历。迭代器也可以
+在只用了部分之后就被丢弃，这样就不会计算那些用不到的项。</p>
+<h3 id="条目"><a class="doc-anchor" href="#%E6%9D%A1%E7%9B%AE">§</a><a id="entries"></a>条目</h3>
+<p><code>entry</code> API 的目的是提供一种高效的机制，
+让人能根据某个键存在与否有条件地
+操作映射的内容。促成它的主要用例是提供高效的
+累加映射。例如，如果想维护一个计数，记录每个键
+被看到的次数，就得执行一些
+条件逻辑，判断这是不是第一次看到这个键。
+通常，这需要先 <code>find</code> 再 <code>insert</code>，
+实际上在每次插入时都把查找的工作做了两遍。</p>
+<p>当用户调用 <code>map.entry(key)</code> 时，映射会查找这个键，
+然后产出 <code>Entry</code> 枚举的一个变体。</p>
+<p>如果产出的是一个 <code>Vacant(entry)</code>，那就说明<em>没有</em>找到这个键。在这种情况下，
+唯一有效的操作是向这个条目 <code>insert</code> 一个值。这样做
+之后，这个空条目就被消费掉，并转换成一个可变引用，指向
+被插入的那个值。这让人们可以在查找本身的生命周期之外
+继续操作这个值。如果需要对值执行复杂的
+逻辑，而不管这个值是不是刚刚才
+插入的，这就很有用。</p>
+<p>如果产出的是一个 <code>Occupied(entry)</code>，那就说明<em>找到了</em>这个键。在这种情况下，
+用户有好几个选择：可以对这个被占用的条目的值执行 <code>get</code>、<code>insert</code> 或 <code>remove</code>。
+此外，他们可以把这个被占用的
+条目转换成一个指向它的值的可变引用，这和空条目的
+<code>insert</code> 情况是对称的。</p>
+<h4 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="examples"></a>示例</h4>
+<p>下面是 <code>entry</code> 的两种主要用法。首先是一个简单的
+例子，其中对值执行的逻辑很简单。</p>
+<h5 id="统计字符串中每个字符出现的次数"><a class="doc-anchor" href="#%E7%BB%9F%E8%AE%A1%E5%AD%97%E7%AC%A6%E4%B8%B2%E4%B8%AD%E6%AF%8F%E4%B8%AA%E5%AD%97%E7%AC%A6%E5%87%BA%E7%8E%B0%E7%9A%84%E6%AC%A1%E6%95%B0">§</a><a id="counting-the-number-of-times-each-character-in-a-string-occurs"></a>统计字符串中每个字符出现的次数</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::collections::btree_map::BTreeMap;
+
+<span class="kw">let </span><span class="kw-2">mut </span>count = BTreeMap::new();
+<span class="kw">let </span>message = <span class="string">"she sells sea shells by the sea shore"</span>;
+
+<span class="kw">for </span>c <span class="kw">in </span>message.chars() {
+    <span class="kw-2">*</span>count.entry(c).or_insert(<span class="number">0</span>) += <span class="number">1</span>;
+}
+
+<span class="macro">assert_eq!</span>(count.get(<span class="kw-2">&amp;</span><span class="string">'s'</span>), <span class="prelude-val">Some</span>(<span class="kw-2">&amp;</span><span class="number">8</span>));
+
+<span class="macro">println!</span>(<span class="string">"Number of occurrences of each character"</span>);
+<span class="kw">for </span>(char, count) <span class="kw">in </span><span class="kw-2">&amp;</span>count {
+    <span class="macro">println!</span>(<span class="string">"{char}: {count}"</span>);
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::collections::btree_map::BTreeMap;%0A++++%0A++++let+mut+count+=+BTreeMap::new();%0A++++let+message+=+%22she+sells+sea+shells+by+the+sea+shore%22;%0A++++%0A++++for+c+in+message.chars()+%7B%0A++++++++*count.entry(c).or_insert(0)+%2B=+1;%0A++++%7D%0A++++%0A++++assert_eq!(count.get(%26's'),+Some(%268));%0A++++%0A++++println!(%22Number+of+occurrences+of+each+character%22);%0A++++for+(char,+count)+in+%26count+%7B%0A++++++++println!(%22%7Bchar%7D:+%7Bcount%7D%22);%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<p>当要对值执行的逻辑更复杂时，我们可以只是
+用 <code>entry</code> API 确保值已经初始化，然后再执行
+那些逻辑。</p>
+<h5 id="跟踪酒吧里顾客的醉酒程度"><a class="doc-anchor" href="#%E8%B7%9F%E8%B8%AA%E9%85%92%E5%90%A7%E9%87%8C%E9%A1%BE%E5%AE%A2%E7%9A%84%E9%86%89%E9%85%92%E7%A8%8B%E5%BA%A6">§</a><a id="tracking-the-inebriation-of-customers-at-a-bar"></a>跟踪酒吧里顾客的醉酒程度</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::collections::btree_map::BTreeMap;
+
+<span class="comment">// A client of the bar. They have a blood alcohol level.
+</span><span class="kw">struct </span>Person { blood_alcohol: f32 }
+
+<span class="comment">// All the orders made to the bar, by client ID.
+</span><span class="kw">let </span>orders = <span class="macro">vec!</span>[<span class="number">1</span>, <span class="number">2</span>, <span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>, <span class="number">1</span>, <span class="number">2</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>, <span class="number">1</span>, <span class="number">1</span>, <span class="number">1</span>];
+
+<span class="comment">// Our clients.
+</span><span class="kw">let </span><span class="kw-2">mut </span>blood_alcohol = BTreeMap::new();
+
+<span class="kw">for </span>id <span class="kw">in </span>orders {
+    <span class="comment">// If this is the first time we've seen this customer, initialize them
+    // with no blood alcohol. Otherwise, just retrieve them.
+    </span><span class="kw">let </span>person = blood_alcohol.entry(id).or_insert(Person { blood_alcohol: <span class="number">0.0 </span>});
+
+    <span class="comment">// Reduce their blood alcohol level. It takes time to order and drink a beer!
+    </span>person.blood_alcohol <span class="kw-2">*</span>= <span class="number">0.9</span>;
+
+    <span class="comment">// Check if they're sober enough to have another beer.
+    </span><span class="kw">if </span>person.blood_alcohol &gt; <span class="number">0.3 </span>{
+        <span class="comment">// Too drunk... for now.
+        </span><span class="macro">println!</span>(<span class="string">"Sorry {id}, I have to cut you off"</span>);
+    } <span class="kw">else </span>{
+        <span class="comment">// Have another!
+        </span>person.blood_alcohol += <span class="number">0.1</span>;
+    }
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::collections::btree_map::BTreeMap;%0A++++%0A++++//+A+client+of+the+bar.+They+have+a+blood+alcohol+level.%0A++++struct+Person+%7B+blood_alcohol:+f32+%7D%0A++++%0A++++//+All+the+orders+made+to+the+bar,+by+client+ID.%0A++++let+orders+=+vec!%5B1,+2,+1,+2,+3,+4,+1,+2,+2,+3,+4,+1,+1,+1%5D;%0A++++%0A++++//+Our+clients.%0A++++let+mut+blood_alcohol+=+BTreeMap::new();%0A++++%0A++++for+id+in+orders+%7B%0A++++++++//+If+this+is+the+first+time+we've+seen+this+customer,+initialize+them%0A++++++++//+with+no+blood+alcohol.+Otherwise,+just+retrieve+them.%0A++++++++let+person+=+blood_alcohol.entry(id).or_insert(Person+%7B+blood_alcohol:+0.0+%7D);%0A++++%0A++++++++//+Reduce+their+blood+alcohol+level.+It+takes+time+to+order+and+drink+a+beer!%0A++++++++person.blood_alcohol+*=+0.9;%0A++++%0A++++++++//+Check+if+they're+sober+enough+to+have+another+beer.%0A++++++++if+person.blood_alcohol+%3E+0.3+%7B%0A++++++++++++//+Too+drunk...+for+now.%0A++++++++++++println!(%22Sorry+%7Bid%7D,+I+have+to+cut+you+off%22);%0A++++++++%7D+else+%7B%0A++++++++++++//+Have+another!%0A++++++++++++person.blood_alcohol+%2B=+0.1;%0A++++++++%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div><h2 id="插入和复杂的键"><a class="doc-anchor" href="#%E6%8F%92%E5%85%A5%E5%92%8C%E5%A4%8D%E6%9D%82%E7%9A%84%E9%94%AE">§</a><a id="insert-and-complex-keys"></a>插入和复杂的键</h2>
+<p>如果我们有一个更复杂的键，调用 <code>insert</code> 就不会
+更新键的值。例如：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::cmp::Ordering;
+<span class="kw">use </span>std::collections::BTreeMap;
+<span class="kw">use </span>std::hash::{Hash, Hasher};
+
+<span class="attr">#[derive(Debug)]
+</span><span class="kw">struct </span>Foo {
+    a: u32,
+    b: <span class="kw-2">&amp;</span><span class="lifetime">'static </span>str,
+}
+
+<span class="comment">// we will compare `Foo`s by their `a` value only.
+</span><span class="kw">impl </span>PartialEq <span class="kw">for </span>Foo {
+    <span class="kw">fn </span>eq(<span class="kw-2">&amp;</span><span class="self">self</span>, other: <span class="kw-2">&amp;</span><span class="self">Self</span>) -&gt; bool { <span class="self">self</span>.a == other.a }
+}
+
+<span class="kw">impl </span>Eq <span class="kw">for </span>Foo {}
+
+<span class="comment">// we will hash `Foo`s by their `a` value only.
+</span><span class="kw">impl </span>Hash <span class="kw">for </span>Foo {
+    <span class="kw">fn </span>hash&lt;H: Hasher&gt;(<span class="kw-2">&amp;</span><span class="self">self</span>, h: <span class="kw-2">&amp;mut </span>H) { <span class="self">self</span>.a.hash(h); }
+}
+
+<span class="kw">impl </span>PartialOrd <span class="kw">for </span>Foo {
+    <span class="kw">fn </span>partial_cmp(<span class="kw-2">&amp;</span><span class="self">self</span>, other: <span class="kw-2">&amp;</span><span class="self">Self</span>) -&gt; <span class="prelude-ty">Option</span>&lt;Ordering&gt; { <span class="self">self</span>.a.partial_cmp(<span class="kw-2">&amp;</span>other.a) }
+}
+
+<span class="kw">impl </span>Ord <span class="kw">for </span>Foo {
+    <span class="kw">fn </span>cmp(<span class="kw-2">&amp;</span><span class="self">self</span>, other: <span class="kw-2">&amp;</span><span class="self">Self</span>) -&gt; Ordering { <span class="self">self</span>.a.cmp(<span class="kw-2">&amp;</span>other.a) }
+}
+
+<span class="kw">let </span><span class="kw-2">mut </span>map = BTreeMap::new();
+map.insert(Foo { a: <span class="number">1</span>, b: <span class="string">"baz" </span>}, <span class="number">99</span>);
+
+<span class="comment">// We already have a Foo with an a of 1, so this will be updating the value.
+</span>map.insert(Foo { a: <span class="number">1</span>, b: <span class="string">"xyz" </span>}, <span class="number">100</span>);
+
+<span class="comment">// The value has been updated...
+</span><span class="macro">assert_eq!</span>(map.values().next().unwrap(), <span class="kw-2">&amp;</span><span class="number">100</span>);
+
+<span class="comment">// ...but the key hasn't changed. b is still "baz", not "xyz".
+</span><span class="macro">assert_eq!</span>(map.keys().next().unwrap().b, <span class="string">"baz"</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::cmp::Ordering;%0A++++use+std::collections::BTreeMap;%0A++++use+std::hash::%7BHash,+Hasher%7D;%0A++++%0A++++%23%5Bderive(Debug)%5D%0A++++struct+Foo+%7B%0A++++++++a:+u32,%0A++++++++b:+%26'static+str,%0A++++%7D%0A++++%0A++++//+we+will+compare+%60Foo%60s+by+their+%60a%60+value+only.%0A++++impl+PartialEq+for+Foo+%7B%0A++++++++fn+eq(%26self,+other:+%26Self)+-%3E+bool+%7B+self.a+==+other.a+%7D%0A++++%7D%0A++++%0A++++impl+Eq+for+Foo+%7B%7D%0A++++%0A++++//+we+will+hash+%60Foo%60s+by+their+%60a%60+value+only.%0A++++impl+Hash+for+Foo+%7B%0A++++++++fn+hash%3CH:+Hasher%3E(%26self,+h:+%26mut+H)+%7B+self.a.hash(h);+%7D%0A++++%7D%0A++++%0A++++impl+PartialOrd+for+Foo+%7B%0A++++++++fn+partial_cmp(%26self,+other:+%26Self)+-%3E+Option%3COrdering%3E+%7B+self.a.partial_cmp(%26other.a)+%7D%0A++++%7D%0A++++%0A++++impl+Ord+for+Foo+%7B%0A++++++++fn+cmp(%26self,+other:+%26Self)+-%3E+Ordering+%7B+self.a.cmp(%26other.a)+%7D%0A++++%7D%0A++++%0A++++let+mut+map+=+BTreeMap::new();%0A++++map.insert(Foo+%7B+a:+1,+b:+%22baz%22+%7D,+99);%0A++++%0A++++//+We+already+have+a+Foo+with+an+a+of+1,+so+this+will+be+updating+the+value.%0A++++map.insert(Foo+%7B+a:+1,+b:+%22xyz%22+%7D,+100);%0A++++%0A++++//+The+value+has+been+updated...%0A++++assert_eq!(map.values().next().unwrap(),+%26100);%0A++++%0A++++//+...but+the+key+hasn't+changed.+b+is+still+%22baz%22,+not+%22xyz%22.%0A++++assert_eq!(map.keys().next().unwrap().b,+%22baz%22);%0A%7D&amp;edition=2024"></a></div></div></details><h2 id="modules" class="section-header">Modules<a href="#modules" class="anchor">§</a></h2><dl class="item-table"><dt><a class="mod" href="binary_heap/index.html" title="mod std::collections::binary_heap">binary_<wbr>heap</a></dt><dd>用二叉堆（按规则排列元素的树形结构）实现的优先队列（按优先级取出元素的队列）。</dd><dt><a class="mod" href="btree_map/index.html" title="mod std::collections::btree_map">btree_<wbr>map</a></dt><dd>一种基于 B 树（B-Tree，一种每个节点能存多个值的搜索树）的有序映射表。</dd><dt><a class="mod" href="btree_set/index.html" title="mod std::collections::btree_set">btree_<wbr>set</a></dt><dd>一种基于 B 树（B-Tree，节点能按顺序存放多个元素的树）的有序集合。</dd><dt><a class="mod" href="hash_map/index.html" title="mod std::collections::hash_map">hash_<wbr>map</a></dt><dd>一个用二次探测和 SIMD 查找实现的哈希表。</dd><dt><a class="mod" href="hash_set/index.html" title="mod std::collections::hash_set">hash_<wbr>set</a></dt><dd>一个实现为 <code>HashMap</code> 的哈希集合，其中的值是 <code>()</code>。</dd><dt><a class="mod" href="linked_list/index.html" title="mod std::collections::linked_list">linked_<wbr>list</a></dt><dd>一个双向链表（每个节点都指向前后两个邻居），节点归链表自己所有。</dd><dt><a class="mod" href="vec_deque/index.html" title="mod std::collections::vec_deque">vec_<wbr>deque</a></dt><dd>一种双端队列（deque，两端都能添加和取出元素的队列），用可以变大的环形缓冲区（把存储空间当成首尾相接的圈来用）实现。</dd></dl><h2 id="structs" class="section-header">Structs<a href="#structs" class="anchor">§</a></h2><dl class="item-table"><dt><a class="struct" href="struct.BTreeMap.html" title="struct std::collections::BTreeMap">BTree<wbr>Map</a></dt><dd>一种基于 <a href="https://en.wikipedia.org/wiki/B-tree">B-Tree</a>（B 树，一种每个节点能存多个值的搜索树）的有序映射表。</dd><dt><a class="struct" href="struct.BTreeSet.html" title="struct std::collections::BTreeSet">BTree<wbr>Set</a></dt><dd>这是基于 B 树（节点能按顺序存放多个元素的树）的有序集合（元素不重复，并按顺序排列）。</dd><dt><a class="struct" href="struct.BinaryHeap.html" title="struct std::collections::BinaryHeap">Binary<wbr>Heap</a></dt><dd>用二叉堆（按规则排列元素的树形结构）实现的优先队列（按优先级取出元素的队列）。</dd><dt><a class="struct" href="struct.HashMap.html" title="struct std::collections::HashMap">HashMap</a></dt><dd>一个用二次探测和 SIMD 查找实现的<a href="index.html#use-a-hashmap-when" title="mod std::collections">哈希表</a>。</dd><dt><a class="struct" href="struct.HashSet.html" title="struct std::collections::HashSet">HashSet</a></dt><dd>一个<a href="index.html#use-the-set-variant-of-any-of-these-maps-when" title="mod std::collections">哈希集合</a>，实现为一个值为 <code>()</code> 的 <code>HashMap</code>。</dd><dt><a class="struct" href="struct.LinkedList.html" title="struct std::collections::LinkedList">Linked<wbr>List</a></dt><dd>一个双向链表（每个节点都指向前后两个邻居），节点归链表自己所有。</dd><dt><a class="struct" href="struct.TryReserveError.html" title="struct std::collections::TryReserveError">TryReserve<wbr>Error</a></dt><dd><code>try_reserve</code> 方法使用的错误类型。</dd><dt><a class="struct" href="struct.VecDeque.html" title="struct std::collections::VecDeque">VecDeque</a></dt><dd>一种双端队列（两端都能添加和取出元素的队列），用可以变大的环形缓冲区（把存储空间当成首尾相接的圈来用）实现。</dd></dl><h2 id="enums" class="section-header">Enums<a href="#enums" class="anchor">§</a></h2><dl class="item-table"><dt><a class="enum" href="enum.TryReserveErrorKind.html" title="enum std::collections::TryReserveErrorKind">TryReserve<wbr>Error<wbr>Kind</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>导致 <code>TryReserveError</code> 的那次内存分配的详细信息</dd></dl></section></div></main></body></html>

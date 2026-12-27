@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="访问某个位置里指定序号的字段。"><title>Field in std::intrinsics::mir - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../static.files/favicon-044be391.svg"></head><body class="rustdoc fn"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Field</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../../std/index.html"><img class="rust-logo" src="../../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Field</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#示例" title="示例">示例</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="index.html">In std::<wbr>intrinsics::<wbr>mir</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../index.html">std</a>::<wbr><a href="../index.html">intrinsics</a>::<wbr><a href="index.html">mir</a></div><h1>Function <span class="fn">Field</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../src/core/intrinsics/mir.rs.html#426-476">Source</a> </span></div><pre class="rust item-decl"><code>pub fn Field&lt;F&gt;(place: <a class="primitive" href="../../primitive.unit.html">()</a>, field: <a class="primitive" href="../../primitive.u32.html">u32</a>) -&gt; F</code></pre><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>custom_mir</code>)</span></div></span><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>访问某个位置里指定序号的字段。</p>
+<p>只有和 <a href="fn.Variant.html" title="fn std::intrinsics::mir::Variant"><code>Variant</code></a> 配合使用才有意义。如果你要访问字段的那种类型
+并没有变体，那你直接用平常的字段投影（访问字段）写法就可以了。</p>
+<p>在 Rust 里，没有正规的办法对变体做位置投影（从某个位置进一步取出其中的一部分），所以这两个
+函数是一种变通办法。要访问变体的某个字段，可以用 <code>Field(Variant(place, var_idx), field_idx)</code>，其中 <code>var_idx</code> 和 <code>field_idx</code> 要填合适的字面量。有几点
+需要注意：</p>
+<ul>
+<li><code>Variant</code> 的返回类型总是 <code>()</code>。不用担心这一点，正确的 MIR 照样会
+生成出来。</li>
+<li>在某些情况下，<code>Field</code> 的返回类型无法被推断出来。遇到这些情况，你可能需要
+在函数上把返回类型标注出来。</li>
+<li>由于 <code>Field</code> 是一次函数调用，而不是位置表达式（表示内存里某个位置的表达式），所以把它用在表达式
+的左边会被编译器拒绝。<a href="macro.place.html" title="macro std::intrinsics::mir::place"><code>place!</code></a> 这个宏就是为了
+绕开这个问题而提供的。把赋值语句的左边用这个宏包起来，好让
+编译器相信这样做没问题。</li>
+</ul>
+<h2 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="examples"></a>示例</h2>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#![allow(internal_features)]
+#![feature(custom_mir, core_intrinsics)]
+
+</span><span class="kw">use </span>core::intrinsics::mir::<span class="kw-2">*</span>;
+
+<span class="attr">#[custom_mir(dialect = <span class="string">"built"</span>)]
+</span><span class="kw">fn </span>unwrap_deref(opt: <span class="prelude-ty">Option</span>&lt;<span class="kw-2">&amp;</span>i32&gt;) -&gt; i32 {
+    <span class="macro">mir!</span> {
+        {
+            RET = <span class="kw-2">*</span>Field::&lt;<span class="kw-2">&amp;</span>i32&gt;(Variant(opt, <span class="number">1</span>), <span class="number">0</span>);
+            Return()
+        }
+    }
+}
+
+<span class="attr">#[custom_mir(dialect = <span class="string">"built"</span>)]
+</span><span class="kw">fn </span>set(opt: <span class="kw-2">&amp;mut </span><span class="prelude-ty">Option</span>&lt;i32&gt;) {
+    <span class="macro">mir!</span> {
+        {
+            <span class="macro">place!</span>(Field(Variant(<span class="kw-2">*</span>opt, <span class="number">1</span>), <span class="number">0</span>)) = <span class="number">5</span>;
+            Return()
+        }
+    }
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Ballow(internal_features)%5D%0A%23!%5Bfeature(custom_mir,+core_intrinsics)%5D%0A%0A%0Afn+main()+%7B%0A++++use+core::intrinsics::mir::*;%0A++++%0A++++%23%5Bcustom_mir(dialect+=+%22built%22)%5D%0A++++fn+unwrap_deref(opt:+Option%3C%26i32%3E)+-%3E+i32+%7B%0A++++++++mir!+%7B%0A++++++++++++%7B%0A++++++++++++++++RET+=+*Field::%3C%26i32%3E(Variant(opt,+1),+0);%0A++++++++++++++++Return()%0A++++++++++++%7D%0A++++++++%7D%0A++++%7D%0A++++%0A++++%23%5Bcustom_mir(dialect+=+%22built%22)%5D%0A++++fn+set(opt:+%26mut+Option%3Ci32%3E)+%7B%0A++++++++mir!+%7B%0A++++++++++++%7B%0A++++++++++++++++place!(Field(Variant(*opt,+1),+0))+=+5;%0A++++++++++++++++Return()%0A++++++++++++%7D%0A++++++++%7D%0A++++%7D%0A%7D&amp;version=nightly&amp;edition=2024"></a></div></div></details></section></div></main></body></html>

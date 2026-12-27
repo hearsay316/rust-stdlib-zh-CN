@@ -1,0 +1,123 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="一个用来处理进程的模块。"><title>std::process - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module process</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../std/index.html"><img class="rust-logo" src="../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module process</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#启动进程" title="启动进程">启动进程</a></li><li><a href="#处理-io" title="处理 I/O">处理 I/O</a></li><li><a href="#windows-上的参数拆分" title="Windows 上的参数拆分">Windows 上的参数拆分</a><ul><li><a href="#批处理文件的特殊处理" title="批处理文件的特殊处理">批处理文件的特殊处理</a></li></ul></li></ul><h3><a href="#structs">Module Items</a></h3><ul class="block"><li><a href="#structs" title="Structs">Structs</a></li><li><a href="#traits" title="Traits">Traits</a></li><li><a href="#functions" title="Functions">Functions</a></li></ul></section><div id="rustdoc-modnav"><h2 class="in-crate"><a href="../index.html">In crate std</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">std</a></div><h1>Module <span>process</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../src/std/process.rs.html#1-2782">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>一个用来处理进程的模块。</p>
+<p>这个模块主要关心的是启动子进程以及和子
+进程交互，不过它也提供了 <a href="fn.abort.html" title="fn std::process::abort"><code>abort</code></a> 和 <a href="fn.exit.html" title="fn std::process::exit"><code>exit</code></a>，用来终止
+当前进程。</p>
+<h2 id="启动进程"><a class="doc-anchor" href="#%E5%90%AF%E5%8A%A8%E8%BF%9B%E7%A8%8B">§</a><a id="spawning-a-process"></a>启动进程</h2>
+<p><a href="struct.Command.html" title="struct std::process::Command"><code>Command</code></a> 结构用来配置和启动进程：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::process::Command;
+
+<span class="kw">let </span>output = Command::new(<span class="string">"echo"</span>)
+    .arg(<span class="string">"Hello world"</span>)
+    .output()
+    .expect(<span class="string">"echo command should execute successfully"</span>);
+
+<span class="macro">assert_eq!</span>(<span class="string">b"Hello world\n"</span>, output.stdout.as_slice());</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::process::Command;%0A++++%0A++++let+output+=+Command::new(%22echo%22)%0A++++++++.arg(%22Hello+world%22)%0A++++++++.output()%0A++++++++.expect(%22echo+command+should+execute+successfully%22);%0A++++%0A++++assert_eq!(b%22Hello+world%5Cn%22,+output.stdout.as_slice());%0A%7D&amp;edition=2024"></a></div>
+<p><a href="struct.Command.html" title="struct std::process::Command"><code>Command</code></a> 上的几个方法，例如 <a href="struct.Command.html#method.spawn" title="method std::process::Command::spawn"><code>spawn</code></a> 和 <a href="struct.Command.html#method.output" title="method std::process::Command::output"><code>output</code></a>，可以用来
+启动一个进程。特别是，<a href="struct.Command.html#method.output" title="method std::process::Command::output"><code>output</code></a> 会启动子进程并
+等待直到进程终止，而 <a href="struct.Command.html#method.spawn" title="method std::process::Command::spawn"><code>spawn</code></a> 会返回一个 <a href="struct.Child.html" title="struct std::process::Child"><code>Child</code></a>，
+它代表被启动的子进程。</p>
+<p>在以下情况下，启动一个命令可能会返回错误：</p>
+<ul>
+<li>这个命令不存在，或者不在平台特有的 PATH 搜索列表里。</li>
+<li>达到了平台特有的内存、进程数或线程数限制。</li>
+<li>当前进程没有足够的权限来启动这个命令。</li>
+<li>找不到这个命令需要的某个动态库。</li>
+</ul>
+<p>这个列表并不完整。根据平台的不同，还可能发生其他错误。</p>
+<p>注意，只有在尝试启动子进程时这个函数才会报错。如果子进程
+被成功启动了，之后发生的任何错误都会通过
+它的 <a href="struct.ExitStatus.html" title="struct std::process::ExitStatus"><code>ExitStatus</code></a> 来报告。</p>
+<h2 id="处理-io"><a class="doc-anchor" href="#%E5%A4%84%E7%90%86-io">§</a><a id="handling-io"></a>处理 I/O</h2>
+<p>子进程的 <a href="struct.Command.html#method.stdout" title="method std::process::Command::stdout"><code>stdout</code></a>、<a href="struct.Command.html#method.stdin" title="method std::process::Command::stdin"><code>stdin</code></a> 和 <a href="struct.Command.html#method.stderr" title="method std::process::Command::stderr"><code>stderr</code></a> 可以
+通过把一个 <a href="struct.Stdio.html" title="struct std::process::Stdio"><code>Stdio</code></a> 传给对应的方法来配置，这个方法在
+<a href="struct.Command.html" title="struct std::process::Command"><code>Command</code></a> 上。子进程启动之后，可以从 <a href="struct.Child.html" title="struct std::process::Child"><code>Child</code></a> 访问它们。例如，
+把一个命令的输出通过管道传给另一个命令可以这样
+做：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::process::{Command, Stdio};
+
+<span class="comment">// stdout must be configured with `Stdio::piped` in order to use
+// `echo_child.stdout`
+</span><span class="kw">let </span>echo_child = Command::new(<span class="string">"echo"</span>)
+    .arg(<span class="string">"Oh no, a tpyo!"</span>)
+    .stdout(Stdio::piped())
+    .spawn()
+    .expect(<span class="string">"echo command should start"</span>);
+
+<span class="comment">// Note that `echo_child` is moved here, but we won't be needing
+// `echo_child` anymore
+</span><span class="kw">let </span>echo_out = echo_child.stdout.expect(<span class="string">"child stdout should open"</span>);
+
+<span class="kw">let </span><span class="kw-2">mut </span>sed_child = Command::new(<span class="string">"sed"</span>)
+    .arg(<span class="string">"s/tpyo/typo/"</span>)
+    .stdin(Stdio::from(echo_out))
+    .stdout(Stdio::piped())
+    .spawn()
+    .expect(<span class="string">"sed command should start"</span>);
+
+<span class="kw">let </span>output = sed_child.wait_with_output().expect(<span class="string">"wait_with_output on sed should succeed"</span>);
+<span class="macro">assert_eq!</span>(<span class="string">b"Oh no, a typo!\n"</span>, output.stdout.as_slice());</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::process::%7BCommand,+Stdio%7D;%0A++++%0A++++//+stdout+must+be+configured+with+%60Stdio::piped%60+in+order+to+use%0A++++//+%60echo_child.stdout%60%0A++++let+echo_child+=+Command::new(%22echo%22)%0A++++++++.arg(%22Oh+no,+a+tpyo!%22)%0A++++++++.stdout(Stdio::piped())%0A++++++++.spawn()%0A++++++++.expect(%22echo+command+should+start%22);%0A++++%0A++++//+Note+that+%60echo_child%60+is+moved+here,+but+we+won't+be+needing%0A++++//+%60echo_child%60+anymore%0A++++let+echo_out+=+echo_child.stdout.expect(%22child+stdout+should+open%22);%0A++++%0A++++let+mut+sed_child+=+Command::new(%22sed%22)%0A++++++++.arg(%22s/tpyo/typo/%22)%0A++++++++.stdin(Stdio::from(echo_out))%0A++++++++.stdout(Stdio::piped())%0A++++++++.spawn()%0A++++++++.expect(%22sed+command+should+start%22);%0A++++%0A++++let+output+=+sed_child.wait_with_output().expect(%22wait_with_output+on+sed+should+succeed%22);%0A++++assert_eq!(b%22Oh+no,+a+typo!%5Cn%22,+output.stdout.as_slice());%0A%7D&amp;edition=2024"></a></div>
+<p>注意，<a href="struct.ChildStderr.html" title="struct std::process::ChildStderr"><code>ChildStderr</code></a> 和 <a href="struct.ChildStdout.html" title="struct std::process::ChildStdout"><code>ChildStdout</code></a> 实现了 <a href="../io/trait.Read.html" title="trait std::io::Read"><code>Read</code></a>，
+<a href="struct.ChildStdin.html" title="struct std::process::ChildStdin"><code>ChildStdin</code></a> 实现了 <a href="../io/trait.Write.html" title="trait std::io::Write"><code>Write</code></a>：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::process::{Command, Stdio};
+<span class="kw">use </span>std::io::Write;
+
+<span class="kw">let </span><span class="kw-2">mut </span>child = Command::new(<span class="string">"/bin/cat"</span>)
+    .stdin(Stdio::piped())
+    .stdout(Stdio::piped())
+    .spawn()
+    .expect(<span class="string">"child should start"</span>);
+
+<span class="comment">// If the child process fills its stdout buffer, it may end up
+// waiting until the parent reads the stdout, and not be able to
+// read stdin in the meantime, causing a deadlock.
+// Writing from another thread ensures that stdout is being read
+// at the same time, avoiding the problem.
+</span><span class="kw">let </span><span class="kw-2">mut </span>stdin = child.stdin.take().expect(<span class="string">"stdin should be able to be retrieved"</span>);
+std::thread::spawn(<span class="kw">move </span>|| {
+    stdin.write_all(<span class="string">b"test"</span>).expect(<span class="string">"writing to stdin should succeed"</span>);
+});
+
+<span class="kw">let </span>output = child
+    .wait_with_output()
+    .expect(<span class="string">"wait_with_output on child should succeed"</span>);
+
+<span class="macro">assert_eq!</span>(<span class="string">b"test"</span>, output.stdout.as_slice());</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::process::%7BCommand,+Stdio%7D;%0A++++use+std::io::Write;%0A++++%0A++++let+mut+child+=+Command::new(%22/bin/cat%22)%0A++++++++.stdin(Stdio::piped())%0A++++++++.stdout(Stdio::piped())%0A++++++++.spawn()%0A++++++++.expect(%22child+should+start%22);%0A++++%0A++++//+If+the+child+process+fills+its+stdout+buffer,+it+may+end+up%0A++++//+waiting+until+the+parent+reads+the+stdout,+and+not+be+able+to%0A++++//+read+stdin+in+the+meantime,+causing+a+deadlock.%0A++++//+Writing+from+another+thread+ensures+that+stdout+is+being+read%0A++++//+at+the+same+time,+avoiding+the+problem.%0A++++let+mut+stdin+=+child.stdin.take().expect(%22stdin+should+be+able+to+be+retrieved%22);%0A++++std::thread::spawn(move+%7C%7C+%7B%0A++++++++stdin.write_all(b%22test%22).expect(%22writing+to+stdin+should+succeed%22);%0A++++%7D);%0A++++%0A++++let+output+=+child%0A++++++++.wait_with_output()%0A++++++++.expect(%22wait_with_output+on+child+should+succeed%22);%0A++++%0A++++assert_eq!(b%22test%22,+output.stdout.as_slice());%0A%7D&amp;edition=2024"></a></div><h2 id="windows-上的参数拆分"><a class="doc-anchor" href="#windows-%E4%B8%8A%E7%9A%84%E5%8F%82%E6%95%B0%E6%8B%86%E5%88%86">§</a><a id="windows-argument-splitting"></a>Windows 上的参数拆分</h2>
+<p>在 Unix 系统上，参数是作为一个字符串数组传给新进程的，
+但在 Windows 上，参数是作为一个单独的命令行字符串传递的，
+由子进程负责把它解析成一个数组。因此，父进程和
+子进程必须就命令行字符串的编码方式达成一致。</p>
+<p>大多数程序使用标准的 C 运行时 <code>argv</code>，这在实践中会
+带来一致的参数处理。不过，有些程序有它们自己解析
+命令行字符串的方式。在这些情况下，使用 <a href="struct.Command.html#method.arg" title="method std::process::Command::arg"><code>arg</code></a> 或 <a href="struct.Command.html#method.args" title="method std::process::Command::args"><code>args</code></a> 可能
+会让子进程看到的参数数组和
+父进程想要的不一样。</p>
+<p>缓解这个问题的两种办法是：</p>
+<ul>
+<li>校验不受信任的输入，只允许一个安全的子集。</li>
+<li>使用 <a href="../os/windows/process/trait.CommandExt.html#tymethod.raw_arg" title="method std::os::windows::process::CommandExt::raw_arg"><code>raw_arg</code></a> 来构造自定义的命令行。这绕过了
+<a href="struct.Command.html#method.arg" title="method std::process::Command::arg"><code>arg</code></a> 所使用的转义规则，所以使用时应当格外小心。</li>
+</ul>
+<p><code>cmd.exe</code> 和 <code>.bat</code> 文件使用非标准的参数解析方式，尤其
+容易受到恶意输入的攻击，因为它们可能被用来运行任意的 shell
+命令。不受信任的参数应该尽可能加以限制。
+关于如何处理这种情况的示例，请参阅 <a href="../os/windows/process/trait.CommandExt.html#tymethod.raw_arg" title="method std::os::windows::process::CommandExt::raw_arg"><code>raw_arg</code></a>。</p>
+<h4 id="批处理文件的特殊处理"><a class="doc-anchor" href="#%E6%89%B9%E5%A4%84%E7%90%86%E6%96%87%E4%BB%B6%E7%9A%84%E7%89%B9%E6%AE%8A%E5%A4%84%E7%90%86">§</a><a id="batch-file-special-handling"></a>批处理文件的特殊处理</h4>
+<p>在 Windows 上，<code>Command</code> 使用 Windows API 函数 <a href="https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-createprocessw"><code>CreateProcessW</code></a> 来
+启动新进程。这个函数有一个没有写进文档的特性：
+当给它一个 <code>.bat</code> 文件作为要运行的应用程序时，它会自动
+把它转换成运行 <code>cmd.exe /c</code>，并把批处理文件作为下一个参数。</p>
+<p>由于历史原因，Rust 目前保留了这个行为，在使用
+<a href="struct.Command.html#method.new" title="associated function std::process::Command::new"><code>Command::new</code></a> 时，并按照 <code>cmd.exe</code> 的规则对参数进行转义。
+由于 <code>cmd.exe</code> 的参数处理很复杂，可能无法
+安全地转义某些特殊字符，使用它们会导致
+在启动进程时返回一个错误。无法转义的
+特殊字符的集合在不同版本之间可能会有变化。</p>
+<p>还要注意，以这种方式运行批处理脚本将来可能会被移除，
+所以不应该依赖它。</p>
+</div></details><h2 id="structs" class="section-header">Structs<a href="#structs" class="anchor">§</a></h2><dl class="item-table"><dt><a class="struct" href="struct.Child.html" title="struct std::process::Child">Child</a></dt><dd>对一个正在运行或已经退出的子进程的表示。</dd><dt><a class="struct" href="struct.ChildStderr.html" title="struct std::process::ChildStderr">Child<wbr>Stderr</a></dt><dd>指向子进程标准错误的一个句柄。</dd><dt><a class="struct" href="struct.ChildStdin.html" title="struct std::process::ChildStdin">Child<wbr>Stdin</a></dt><dd>指向子进程标准输入（stdin）的一个句柄。</dd><dt><a class="struct" href="struct.ChildStdout.html" title="struct std::process::ChildStdout">Child<wbr>Stdout</a></dt><dd>指向子进程标准输出（stdout）的一个句柄。</dd><dt><a class="struct" href="struct.Command.html" title="struct std::process::Command">Command</a></dt><dd>一个进程建造者，提供精细的控制，
+决定一个新进程应该怎样被启动。</dd><dt><a class="struct" href="struct.CommandArgs.html" title="struct std::process::CommandArgs">Command<wbr>Args</a></dt><dd>一个遍历命令参数的迭代器。</dd><dt><a class="struct" href="struct.CommandEnvs.html" title="struct std::process::CommandEnvs">Command<wbr>Envs</a></dt><dd>一个遍历命令环境变量的迭代器。</dd><dt><a class="struct" href="struct.ExitCode.html" title="struct std::process::ExitCode">Exit<wbr>Code</a></dt><dd>这个类型表示当前进程在正常终止时
+可以返回给它父进程的状态码。</dd><dt><a class="struct" href="struct.ExitStatus.html" title="struct std::process::ExitStatus">Exit<wbr>Status</a></dt><dd>描述一个进程结束后的结果。</dd><dt><a class="struct" href="struct.Output.html" title="struct std::process::Output">Output</a></dt><dd>一个已经结束的进程的输出。</dd><dt><a class="struct" href="struct.Stdio.html" title="struct std::process::Stdio">Stdio</a></dt><dd>描述对于一个子进程的标准 I/O 流，当把它传给
+<a href="struct.Command.html" title="struct std::process::Command"><code>Command</code></a> 的 <a href="struct.Command.html#method.stdin" title="method std::process::Command::stdin"><code>stdin</code></a>、<a href="struct.Command.html#method.stdout" title="method std::process::Command::stdout"><code>stdout</code></a> 和 <a href="struct.Command.html#method.stderr" title="method std::process::Command::stderr"><code>stderr</code></a> 方法时，应该怎样处理它。</dd><dt><a class="struct" href="struct.CommandResolvedEnvs.html" title="struct std::process::CommandResolvedEnvs">Command<wbr>Resolved<wbr>Envs</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>遍历所有最终确定的环境变量的迭代器（逐个取出元素的工具）。</dd><dt><a class="struct" href="struct.ExitStatusError.html" title="struct std::process::ExitStatusError">Exit<wbr>Status<wbr>Error</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>描述一个进程失败后的结果。</dd></dl><h2 id="traits" class="section-header">Traits<a href="#traits" class="anchor">§</a></h2><dl class="item-table"><dt><a class="trait" href="trait.Termination.html" title="trait std::process::Termination">Termination</a></dt><dd>一个用来在 <code>main</code> 函数中实现任意返回类型的 trait。</dd></dl><h2 id="functions" class="section-header">Functions<a href="#functions" class="anchor">§</a></h2><dl class="item-table"><dt><a class="fn" href="fn.abort.html" title="fn std::process::abort">abort</a></dt><dd>以一种反常的方式终止进程。</dd><dt><a class="fn" href="fn.exit.html" title="fn std::process::exit">exit</a></dt><dd>用指定的退出码终止当前进程。</dd><dt><a class="fn" href="fn.id.html" title="fn std::process::id">id</a></dt><dd>返回操作系统分配的、和这个进程相关联的进程标识符。</dd><dt><a class="fn" href="fn.crash.html" title="fn std::process::crash">crash</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>以粗暴的方式终止进程。</dd><dt><a class="fn" href="fn.resumable_breakpoint.html" title="fn std::process::resumable_breakpoint">resumable_<wbr>breakpoint</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>触发一个调试器断点，如果可能的话暂停执行。</dd></dl></section></div></main></body></html>

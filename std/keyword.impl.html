@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="为某个类型实现的功能，或者实现了某种功能的类型。"><title>impl - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../" data-static-root-path="../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../static.files/favicon-044be391.svg"></head><body class="rustdoc keyword"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">impl</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../std/index.html"><img class="rust-logo" src="../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">impl</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#为类型实现功能" title="为类型实现功能">为类型实现功能</a><ul><li><a href="#固有实现" title="固有实现">固有实现</a></li><li><a href="#trait-实现" title="trait 实现">trait 实现</a></li></ul></li><li><a href="#指代实现了某种功能的类型" title="指代实现了某种功能的类型">指代实现了某种功能的类型</a></li></ul></section><div id="rustdoc-modnav"><h2 class="in-crate"><a href="index.html">In crate std</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1>Keyword <span class="keyword">impl</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../src/std/core/src/keyword_docs.rs.html#807">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>为某个类型实现的功能，或者实现了某种功能的类型。</p>
+<p><code>impl</code> 关键字有两种用途：</p>
+<ul>
+<li><code>impl</code> 块是一种项（item，函数、结构体这类代码单元），用来为某个类型实现一些功能。</li>
+<li>出现在类型位置上的 <code>impl Trait</code> 可以用来指代任何一个实现了名为 <code>Trait</code> 的 trait（规定类型需提供哪些能力的约定）的类型。</li>
+</ul>
+<h2 id="为类型实现功能"><a class="doc-anchor" href="#%E4%B8%BA%E7%B1%BB%E5%9E%8B%E5%AE%9E%E7%8E%B0%E5%8A%9F%E8%83%BD">§</a><a id="implementing-functionality-for-a-type"></a>为类型实现功能</h2>
+<p><code>impl</code> 关键字主要用于为类型定义实现。固有实现（inherent implementation）是独立的，
+而 trait 实现则是用来为类型或者其他
+trait 实现 trait。</p>
+<p>一个实现由若干函数和常量的定义组成。定义在
+<code>impl</code> 块里的函数可以是独立的，也就是说调用它时写成 <code>Vec::new()</code> 这样的形式。如果这个函数
+的第一个参数是 <code>self</code>、<code>&amp;self</code> 或 <code>&amp;mut self</code>，那么它还可以用
+方法调用的写法来调用，这是任何面向对象的程序员都熟悉的特性，例如 <code>vec.len()</code>。</p>
+<h3 id="固有实现"><a class="doc-anchor" href="#%E5%9B%BA%E6%9C%89%E5%AE%9E%E7%8E%B0">§</a><a id="inherent-implementations"></a>固有实现</h3>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">struct </span>Example {
+    number: i32,
+}
+
+<span class="kw">impl </span>Example {
+    <span class="kw">fn </span>boo() {
+        <span class="macro">println!</span>(<span class="string">"boo! Example::boo() was called!"</span>);
+    }
+
+    <span class="kw">fn </span>answer(<span class="kw-2">&amp;mut </span><span class="self">self</span>) {
+        <span class="self">self</span>.number += <span class="number">42</span>;
+    }
+
+    <span class="kw">fn </span>get_number(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; i32 {
+        <span class="self">self</span>.number
+    }
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++struct+Example+%7B%0A++++++++number:+i32,%0A++++%7D%0A++++%0A++++impl+Example+%7B%0A++++++++fn+boo()+%7B%0A++++++++++++println!(%22boo!+Example::boo()+was+called!%22);%0A++++++++%7D%0A++++%0A++++++++fn+answer(%26mut+self)+%7B%0A++++++++++++self.number+%2B=+42;%0A++++++++%7D%0A++++%0A++++++++fn+get_number(%26self)+-%3E+i32+%7B%0A++++++++++++self.number%0A++++++++%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<p>固有实现定义在哪里关系不大；
+只要它所实现的类型在作用域（代码里能直接使用某个名字的范围）内，它的功能也就在作用域内。</p>
+<h3 id="trait-实现"><a class="doc-anchor" href="#trait-%E5%AE%9E%E7%8E%B0">§</a><a id="trait-implementations-1"></a>trait 实现</h3>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">struct </span>Example {
+    number: i32,
+}
+
+<span class="kw">trait </span>Thingy {
+    <span class="kw">fn </span>do_thingy(<span class="kw-2">&amp;</span><span class="self">self</span>);
+}
+
+<span class="kw">impl </span>Thingy <span class="kw">for </span>Example {
+    <span class="kw">fn </span>do_thingy(<span class="kw-2">&amp;</span><span class="self">self</span>) {
+        <span class="macro">println!</span>(<span class="string">"doing a thing! also, number is {}!"</span>, <span class="self">self</span>.number);
+    }
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++struct+Example+%7B%0A++++++++number:+i32,%0A++++%7D%0A++++%0A++++trait+Thingy+%7B%0A++++++++fn+do_thingy(%26self);%0A++++%7D%0A++++%0A++++impl+Thingy+for+Example+%7B%0A++++++++fn+do_thingy(%26self)+%7B%0A++++++++++++println!(%22doing+a+thing!+also,+number+is+%7B%7D!%22,+self.number);%0A++++++++%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<p>trait 实现定义在哪里也关系不大；
+只要导入（import）它所实现的那个 trait，它的功能就能进入作用域。</p>
+<p>关于实现的更多信息，请看 <a href="../book/ch05-03-method-syntax.html">Rust 官方教程（Rust Book）</a> 或 <a href="../reference/items/implementations.html">Rust 参考手册</a>。</p>
+<h2 id="指代实现了某种功能的类型"><a class="doc-anchor" href="#%E6%8C%87%E4%BB%A3%E5%AE%9E%E7%8E%B0%E4%BA%86%E6%9F%90%E7%A7%8D%E5%8A%9F%E8%83%BD%E7%9A%84%E7%B1%BB%E5%9E%8B">§</a><a id="designating-a-type-that-implements-some-functionality"></a>指代实现了某种功能的类型</h2>
+<p><code>impl</code> 关键字的另一种用途是 <code>impl Trait</code> 语法，它可以理解为
+“实现了 Trait 的任意（或某个）具体类型”。
+它可以用作变量声明中的类型，
+可以用在<a href="https://rust-lang.github.io/rfcs/1951-expand-impl-trait.html">参数位置</a>，
+也可以用在<a href="https://rust-lang.github.io/rfcs/3425-return-position-impl-trait-in-traits.html">返回位置</a>。
+一个贴切的用例是处理闭包（closure，可以存进变量里、以后再调用的函数），因为闭包的类型是写不出名字的。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">fn </span>thing_returning_closure() -&gt; <span class="kw">impl </span>Fn(i32) -&gt; bool {
+    <span class="macro">println!</span>(<span class="string">"here's a closure for you!"</span>);
+    |x: i32| x % <span class="number">3 </span>== <span class="number">0
+</span>}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++fn+thing_returning_closure()+-%3E+impl+Fn(i32)+-%3E+bool+%7B%0A++++++++println!(%22here's+a+closure+for+you!%22);%0A++++++++%7Cx:+i32%7C+x+%25+3+==+0%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<p>关于 <code>impl Trait</code> 语法的更多信息，请看 <a href="../book/ch10-02-traits.html#returning-types-that-implement-traits">Rust 官方教程（Rust Book）</a>。</p>
+</div></details></section></div></main></body></html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="对 `process::Command` 构建器的 Unix 特有扩展。"><title>CommandExt in std::os::unix::process - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../../../" data-static-root-path="../../../../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../../../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc trait"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">CommandExt</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../../../std/index.html"><img class="rust-logo" src="../../../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../../../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Command<wbr>Ext</a></h2><h3><a href="#required-methods">Required Methods</a></h3><ul class="block"><li><a href="#tymethod.arg0" title="arg0">arg0</a></li><li><a href="#tymethod.chroot" title="chroot">chroot</a></li><li><a href="#tymethod.exec" title="exec">exec</a></li><li><a href="#tymethod.gid" title="gid">gid</a></li><li><a href="#tymethod.groups" title="groups">groups</a></li><li><a href="#tymethod.pre_exec" title="pre_exec">pre_exec</a></li><li><a href="#tymethod.process_group" title="process_group">process_group</a></li><li><a href="#tymethod.setsid" title="setsid">setsid</a></li><li><a href="#tymethod.uid" title="uid">uid</a></li></ul><h3><a href="#provided-methods">Provided Methods</a></h3><ul class="block"><li><a href="#method.before_exec" title="before_exec">before_exec</a></li></ul><h3><a href="#dyn-compatibility">Dyn Compatibility</a></h3><h3><a href="#implementors">Implementors</a></h3></section><div id="rustdoc-modnav"><h2><a href="index.html">In std::<wbr>os::<wbr>unix::<wbr>process</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../../index.html">std</a>::<wbr><a href="../../index.html">os</a>::<wbr><a href="../index.html">unix</a>::<wbr><a href="index.html">process</a></div><h1>Trait <span class="trait">Command<wbr>Ext</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../../../src/std/os/unix/process.rs.html#37-252">Source</a> </span></div><pre class="rust item-decl"><code>pub trait CommandExt {
+    // Required methods
+    fn <a href="#tymethod.uid" class="fn">uid</a>(&amp;mut self, id: <a class="primitive" href="../../../primitive.u32.html">u32</a>) -&gt; &amp;mut <a class="struct" href="../../../process/struct.Command.html" title="struct std::process::Command">Command</a>;
+<span class="item-spacer"></span>    fn <a href="#tymethod.gid" class="fn">gid</a>(&amp;mut self, id: <a class="primitive" href="../../../primitive.u32.html">u32</a>) -&gt; &amp;mut <a class="struct" href="../../../process/struct.Command.html" title="struct std::process::Command">Command</a>;
+<span class="item-spacer"></span>    fn <a href="#tymethod.groups" class="fn">groups</a>(&amp;mut self, groups: &amp;[<a class="primitive" href="../../../primitive.u32.html">u32</a>]) -&gt; &amp;mut <a class="struct" href="../../../process/struct.Command.html" title="struct std::process::Command">Command</a>;
+<span class="item-spacer"></span>    unsafe fn <a href="#tymethod.pre_exec" class="fn">pre_exec</a>&lt;F&gt;(&amp;mut self, f: F) -&gt; &amp;mut <a class="struct" href="../../../process/struct.Command.html" title="struct std::process::Command">Command</a>
+       <span class="where">where F: <a class="trait" href="../../../ops/trait.FnMut.html" title="trait std::ops::FnMut">FnMut</a>() -&gt; <a class="type" href="../../../io/type.Result.html" title="type std::io::Result">Result</a>&lt;<a class="primitive" href="../../../primitive.unit.html">()</a>&gt; + <a class="trait" href="../../../marker/trait.Send.html" title="trait std::marker::Send">Send</a> + <a class="trait" href="../../../marker/trait.Sync.html" title="trait std::marker::Sync">Sync</a> + 'static</span>;
+<span class="item-spacer"></span>    fn <a href="#tymethod.exec" class="fn">exec</a>(&amp;mut self) -&gt; <a class="struct" href="../../../io/struct.Error.html" title="struct std::io::Error">Error</a>;
+<span class="item-spacer"></span>    fn <a href="#tymethod.arg0" class="fn">arg0</a>&lt;S&gt;(&amp;mut self, arg: S) -&gt; &amp;mut <a class="struct" href="../../../process/struct.Command.html" title="struct std::process::Command">Command</a>
+       <span class="where">where S: <a class="trait" href="../../../convert/trait.AsRef.html" title="trait std::convert::AsRef">AsRef</a>&lt;<a class="struct" href="../../../ffi/struct.OsStr.html" title="struct std::ffi::OsStr">OsStr</a>&gt;</span>;
+<span class="item-spacer"></span>    fn <a href="#tymethod.process_group" class="fn">process_group</a>(&amp;mut self, pgroup: <a class="primitive" href="../../../primitive.i32.html">i32</a>) -&gt; &amp;mut <a class="struct" href="../../../process/struct.Command.html" title="struct std::process::Command">Command</a>;
+<span class="item-spacer"></span>    fn <a href="#tymethod.chroot" class="fn">chroot</a>&lt;P: <a class="trait" href="../../../convert/trait.AsRef.html" title="trait std::convert::AsRef">AsRef</a>&lt;<a class="struct" href="../../../path/struct.Path.html" title="struct std::path::Path">Path</a>&gt;&gt;(&amp;mut self, dir: P) -&gt; &amp;mut <a class="struct" href="../../../process/struct.Command.html" title="struct std::process::Command">Command</a>;
+<span class="item-spacer"></span>    fn <a href="#tymethod.setsid" class="fn">setsid</a>(&amp;mut self, setsid: <a class="primitive" href="../../../primitive.bool.html">bool</a>) -&gt; &amp;mut <a class="struct" href="../../../process/struct.Command.html" title="struct std::process::Command">Command</a>;
+
+    // Provided method
+    unsafe fn <a href="#method.before_exec" class="fn">before_exec</a>&lt;F&gt;(&amp;mut self, f: F) -&gt; &amp;mut <a class="struct" href="../../../process/struct.Command.html" title="struct std::process::Command">Command</a>
+       <span class="where">where F: <a class="trait" href="../../../ops/trait.FnMut.html" title="trait std::ops::FnMut">FnMut</a>() -&gt; <a class="type" href="../../../io/type.Result.html" title="type std::io::Result">Result</a>&lt;<a class="primitive" href="../../../primitive.unit.html">()</a>&gt; + <a class="trait" href="../../../marker/trait.Send.html" title="trait std::marker::Send">Send</a> + <a class="trait" href="../../../marker/trait.Sync.html" title="trait std::marker::Sync">Sync</a> + 'static</span> { ... }
+}</code></pre><div class="impl-restriction">ⓘ <i>This trait cannot be implemented outside <code>std</code>.</i></div><span class="item-info"><div class="stab portability">Available on <strong>Unix</strong> only.</div></span><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>对 <a href="../../../process/struct.Command.html" title="struct std::process::Command"><code>process::Command</code></a> 构建器的 Unix 特有扩展。</p>
+</div></details><h2 id="required-methods" class="section-header">Required Methods<a href="#required-methods" class="anchor">§</a></h2><div class="methods"><details class="toggle method-toggle" open><summary><section id="tymethod.uid" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../../../src/std/os/unix/process.rs.html#49">Source</a></span><h4 class="code-header">fn <a href="#tymethod.uid" class="fn">uid</a>(&amp;mut self, id: <a class="primitive" href="../../../primitive.u32.html">u32</a>) -&gt; &amp;mut <a class="struct" href="../../../process/struct.Command.html" title="struct std::process::Command">Command</a></h4></section></summary><div class="docblock"><p>设置子进程的用户 ID。这会转换成子进程中的
+一次 <code>setuid</code> 调用。如果 <code>setuid</code>
+调用失败，会导致启动失败。</p>
+<h5 id="注意"><a class="doc-anchor" href="#%E6%B3%A8%E6%84%8F">§</a><a id="notes"></a>注意</h5>
+<p>在没有指定任何组的情况下，这还会触发一次 <code>setgroups(0, NULL)</code> 调用，在子
+进程中。
+这会移除补充组（supplementary groups），它们可能给子
+进程带来了不想要的权限。</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="tymethod.gid" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../../../src/std/os/unix/process.rs.html#54">Source</a></span><h4 class="code-header">fn <a href="#tymethod.gid" class="fn">gid</a>(&amp;mut self, id: <a class="primitive" href="../../../primitive.u32.html">u32</a>) -&gt; &amp;mut <a class="struct" href="../../../process/struct.Command.html" title="struct std::process::Command">Command</a></h4></section></summary><div class="docblock"><p>和 <code>uid</code> 类似，但设置的是子进程的组 ID。它的
+语义和 <code>uid</code> 字段相同。</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="tymethod.groups" class="method"><a class="src rightside" href="../../../../src/std/os/unix/process.rs.html#59">Source</a><h4 class="code-header">fn <a href="#tymethod.groups" class="fn">groups</a>(&amp;mut self, groups: &amp;[<a class="primitive" href="../../../primitive.u32.html">u32</a>]) -&gt; &amp;mut <a class="struct" href="../../../process/struct.Command.html" title="struct std::process::Command">Command</a></h4></section><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>setgroups</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/90747">#90747</a>)</span></div></span></summary><div class="docblock"><p>设置调用进程的补充组 ID。这会转换成
+子进程中的一次 <code>setgroups</code> 调用。</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="tymethod.pre_exec" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.34.0">1.34.0</span> · <a class="src" href="../../../../src/std/os/unix/process.rs.html#111-113">Source</a></span><h4 class="code-header">unsafe fn <a href="#tymethod.pre_exec" class="fn">pre_exec</a>&lt;F&gt;(&amp;mut self, f: F) -&gt; &amp;mut <a class="struct" href="../../../process/struct.Command.html" title="struct std::process::Command">Command</a><div class="where">where
+    F: <a class="trait" href="../../../ops/trait.FnMut.html" title="trait std::ops::FnMut">FnMut</a>() -&gt; <a class="type" href="../../../io/type.Result.html" title="type std::io::Result">Result</a>&lt;<a class="primitive" href="../../../primitive.unit.html">()</a>&gt; + <a class="trait" href="../../../marker/trait.Send.html" title="trait std::marker::Send">Send</a> + <a class="trait" href="../../../marker/trait.Sync.html" title="trait std::marker::Sync">Sync</a> + 'static,</div></h4></section></summary><div class="docblock"><p>安排一个闭包，在 <code>exec</code> 函数被
+调用之前运行。</p>
+<p>这个闭包可以返回一个 I/O 错误，它的操作系统错误码会
+传回给父进程，并在请求启动
+的地方作为一个错误返回。</p>
+<p>可以登记多个闭包，它们会按照
+登记的顺序被调用。如果一个闭包返回 <code>Err</code>，那么后面的闭包
+都不会再被调用，启动操作会立即以
+失败返回。</p>
+<h5 id="注意和安全性"><a class="doc-anchor" href="#%E6%B3%A8%E6%84%8F%E5%92%8C%E5%AE%89%E5%85%A8%E6%80%A7">§</a><a id="notes-and-safety"></a>注意和安全性</h5>
+<p>这个闭包会在子进程的上下文中运行，即在
+<code>fork</code> 之后。这主要意味着，这个闭包对内存所做的任何修改都<strong>不会</strong>
+对父进程可见。
+这里通常是一个非常受限的环境，常规操作
+（像 <code>malloc</code>、通过 <a href="../../../env/index.html" title="mod std::env"><code>std::env</code></a> 访问环境变量、
+或者获取一个互斥锁）都不保证能工作（因为
+运行 <code>fork</code> 时其他线程可能还在运行）。</p>
+<p>注意，会分配内存的函数的列表里包括 <a href="../../../io/struct.Error.html#method.new"><code>Error::new</code></a> 和
+<a href="../../../io/struct.Error.html#method.other"><code>Error::other</code></a>。要表示一个不平凡的错误，优先使用 <a href="../../../macro.panic.html" title="macro std::panic"><code>panic!</code></a>。</p>
+<p>更多细节请参阅 <a href="https://pubs.opengroup.org/onlinepubs/9799919799/functions/fork.html">POSIX fork() 规范</a>
+以及你所针对的任何平台的
+等价文档，特别是关于<em>异步信号安全</em>（async-signal-safety）的要求。</p>
+<p>这也意味着所有资源，例如文件描述符和
+内存映射区域，都被复制了一份。你有责任确保
+这个闭包不会因为无效地使用这些副本
+而违反库的不变量（invariant，库内部必须始终保持成立的规则）。</p>
+<p>在闭包里 panic 只有在 panic 消息的
+所有格式化参数都能被安全地格式化时才是安全的；这是因为虽然
+<code>Command</code> 会在调用 pre_exec 钩子之前调用 <a href="../../../panic/fn.always_abort.html" title="fn std::panic::always_abort"><code>std::panic::always_abort</code></a>，
+但 panic 仍然会尝试格式化
+panic 消息。</p>
+<p>当这个闭包运行时，标准 I/O 文件描述符和
+工作目录之类的东西已经被成功修改了，所以输出到这些
+地方的内容可能不会出现在你期望的位置。</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="tymethod.exec" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.9.0">1.9.0</span> · <a class="src" href="../../../../src/std/os/unix/process.rs.html#164">Source</a></span><h4 class="code-header">fn <a href="#tymethod.exec" class="fn">exec</a>(&amp;mut self) -&gt; <a class="struct" href="../../../io/struct.Error.html" title="struct std::io::Error">Error</a></h4></section></summary><div class="docblock"><p>执行这个 <code>Command</code> 所要求的全部设置，然后调用
+<code>execvp</code> 系统调用。</p>
+<p>成功时这个函数不会返回；否则它会返回
+一个错误，说明 exec（或者设置
+<code>Command</code> 的其他部分）失败的原因。</p>
+<p><code>exec</code> 不返回的含义和调用
+<a href="../../../process/fn.exit.html" title="fn std::process::exit"><code>process::exit</code></a> 相同——当前栈或者任何其他
+线程的栈上的析构函数都不会运行。因此，建议只在
+不运行任何析构函数也没问题的地方调用 <code>exec</code>。注意，
+<code>execvp</code> 系统调用独立地保证所有内存都会被
+释放，所有带 <code>CLOEXEC</code> 选项的文件描述符（标准库打开的
+所有文件描述符默认都带这个选项）都会被关闭。</p>
+<p>和 <code>spawn</code> 不同，这个函数<strong>不会</strong> <code>fork</code> 进程来创建
+一个新的子进程。不过和 spawn 一样，标准 I/O
+描述符的默认行为是从当前进程继承它们。</p>
+<h5 id="注意-1"><a class="doc-anchor" href="#%E6%B3%A8%E6%84%8F-1">§</a><a id="notes"></a>注意</h5>
+<p>如果这个函数返回
+错误，进程可能处于“损坏状态”。例如工作目录、环境变量、信号
+处理设置、各种用户/组信息，或者标准 I/O
+文件描述符的某些方面可能已经改变。如果需要“事务性的启动”
+来优雅地处理错误，建议改用
+跨平台的 <code>spawn</code>。</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="tymethod.arg0" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.45.0">1.45.0</span> · <a class="src" href="../../../../src/std/os/unix/process.rs.html#171-173">Source</a></span><h4 class="code-header">fn <a href="#tymethod.arg0" class="fn">arg0</a>&lt;S&gt;(&amp;mut self, arg: S) -&gt; &amp;mut <a class="struct" href="../../../process/struct.Command.html" title="struct std::process::Command">Command</a><div class="where">where
+    S: <a class="trait" href="../../../convert/trait.AsRef.html" title="trait std::convert::AsRef">AsRef</a>&lt;<a class="struct" href="../../../ffi/struct.OsStr.html" title="struct std::ffi::OsStr">OsStr</a>&gt;,</div></h4></section></summary><div class="docblock"><p>设置可执行文件参数</p>
+<p>把第一个进程参数 <code>argv[0]</code> 设为
+默认可执行文件路径之外的东西。</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="tymethod.process_group" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.64.0">1.64.0</span> · <a class="src" href="../../../../src/std/os/unix/process.rs.html#206">Source</a></span><h4 class="code-header">fn <a href="#tymethod.process_group" class="fn">process_group</a>(&amp;mut self, pgroup: <a class="primitive" href="../../../primitive.i32.html">i32</a>) -&gt; &amp;mut <a class="struct" href="../../../process/struct.Command.html" title="struct std::process::Command">Command</a></h4></section></summary><div class="docblock"><p>设置子进程的进程组 ID（PGID）。相当于在子进程中的
+一次 <code>setpgid</code> 调用，但可能更高效。</p>
+<p>进程组决定了哪些进程会收到信号。</p>
+<h5 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="examples"></a>示例</h5>
+<p>在终端里按 Ctrl-C 会把 SIGINT 发送给
+当前前台进程组里的所有进程。通过在一个新的进程组里启动 <code>sleep</code>
+子进程，它就不会收到来自
+终端的 SIGINT。</p>
+<p>父进程可以安装一个信号处理函数，按照
+自己的方式来管理子进程。</p>
+<p>进程组 ID 为 0 时，会使用进程 ID 作为 PGID。</p>
+
+<div class="example-wrap ignore"><a href="#" class="tooltip" title="This example is not tested">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::process::Command;
+<span class="kw">use </span>std::os::unix::process::CommandExt;
+
+Command::new(<span class="string">"sleep"</span>)
+    .arg(<span class="string">"10"</span>)
+    .process_group(<span class="number">0</span>)
+    .spawn()<span class="question-mark">?
+    </span>.wait()<span class="question-mark">?</span>;</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B+fn+_inner()+-%3E+core::result::Result%3C(),+impl+core::fmt::Debug%3E+%7B%0A++++use+std::process::Command;%0A++++use+std::os::unix::process::CommandExt;%0A++++%0A++++Command::new(%22sleep%22)%0A++++++++.arg(%2210%22)%0A++++++++.process_group(0)%0A++++++++.spawn()?%0A++++++++.wait()?;%0A++++%0A++++Ok::%3C_,+Box%3Cdyn+std::error::Error%3E%3E(())%0A%7D+_inner().unwrap()+%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="tymethod.chroot" class="method"><a class="src rightside" href="../../../../src/std/os/unix/process.rs.html#248">Source</a><h4 class="code-header">fn <a href="#tymethod.chroot" class="fn">chroot</a>&lt;P: <a class="trait" href="../../../convert/trait.AsRef.html" title="trait std::convert::AsRef">AsRef</a>&lt;<a class="struct" href="../../../path/struct.Path.html" title="struct std::path::Path">Path</a>&gt;&gt;(&amp;mut self, dir: P) -&gt; &amp;mut <a class="struct" href="../../../process/struct.Command.html" title="struct std::process::Command">Command</a></h4></section><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>process_chroot</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/141298">#141298</a>)</span></div></span></summary><div class="docblock"><p>设置子进程的根目录。这会在子进程中调用 <code>chroot</code>，在执行
+命令之前。</p>
+<p>这发生在切换到用
+<a href="../../../process/struct.Command.html#method.current_dir" title="method std::process::Command::current_dir"><code>process::Command::current_dir</code></a> 指定的目录之前，并且那个目录是相对于新的根目录的。</p>
+<p>如果没有用 <a href="../../../process/struct.Command.html#method.current_dir" title="method std::process::Command::current_dir"><code>process::Command::current_dir</code></a> 指定目录，这会把
+目录设为 <code>/</code>，以避免让当前目录留在 chroot 之外。（这是
+和底层 <code>chroot</code> 系统调用有意不同的一点。）</p>
+<p>这通常需要特权，例如 root 或某个特定的能力（capability）。</p>
+<p>注意，<code>chroot</code> 不保证在所有操作系统上都是异步信号安全的，而在
+<code>fork</code> 和 <code>exec</code> 之间调用的函数必须是异步信号安全的。不过，在实践中，
+先 <code>fork</code>、再 <code>chroot</code>、再 <code>exec</code> 的能力是 Rust 的目标平台
+广泛提供、并且被众多程序依赖的。</p>
+<p><code>chroot</code> 本身并不是一个完整的安全或沙盒措施。它可以构成
+某种隔离机制的一部分，但要完全隔离一个进程还需要额外的步骤。</p>
+<p>更多细节请参阅 <a href="https://man7.org/linux/man-pages/man2/chroot.2.html"><code>chroot</code></a> 的手册页。</p>
+<h5 id="示例-1"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-1">§</a><a id="examples"></a>示例</h5>
+<div class="example-wrap ignore"><a href="#" class="tooltip" title="This example is not tested">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="attr">#![feature(process_chroot)]
+</span><span class="kw">use </span>std::process::Command;
+<span class="kw">use </span>std::os::unix::process::CommandExt;
+
+Command::new(<span class="string">"binary-within-new-root"</span>)
+   .chroot(<span class="string">"/new-root"</span>)
+   .spawn()<span class="question-mark">?
+   </span>.wait()<span class="question-mark">?</span>;</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(process_chroot)%5D%0A%0Afn+main()+%7B+fn+_inner()+-%3E+core::result::Result%3C(),+impl+core::fmt::Debug%3E+%7B%0A++++use+std::process::Command;%0A++++use+std::os::unix::process::CommandExt;%0A++++%0A++++Command::new(%22binary-within-new-root%22)%0A+++++++.chroot(%22/new-root%22)%0A+++++++.spawn()?%0A+++++++.wait()?;%0A++++%0A++++Ok::%3C_,+Box%3Cdyn+std::error::Error%3E%3E(())%0A%7D+_inner().unwrap()+%7D&amp;version=nightly&amp;edition=2024"></a></div></div></details><section id="tymethod.setsid" class="method"><a class="src rightside" href="../../../../src/std/os/unix/process.rs.html#251">Source</a><h4 class="code-header">fn <a href="#tymethod.setsid" class="fn">setsid</a>(&amp;mut self, setsid: <a class="primitive" href="../../../primitive.bool.html">bool</a>) -&gt; &amp;mut <a class="struct" href="../../../process/struct.Command.html" title="struct std::process::Command">Command</a></h4></section><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>process_setsid</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/105376">#105376</a>)</span></div></span></div><h2 id="provided-methods" class="section-header">Provided Methods<a href="#provided-methods" class="anchor">§</a></h2><div class="methods"><details class="toggle method-toggle deprecated" open><summary><section id="method.before_exec" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.15.0">1.15.0</span> · <a class="src" href="../../../../src/std/os/unix/process.rs.html#128-133">Source</a></span><h4 class="code-header">unsafe fn <a href="#method.before_exec" class="fn">before_exec</a>&lt;F&gt;(&amp;mut self, f: F) -&gt; &amp;mut <a class="struct" href="../../../process/struct.Command.html" title="struct std::process::Command">Command</a><div class="where">where
+    F: <a class="trait" href="../../../ops/trait.FnMut.html" title="trait std::ops::FnMut">FnMut</a>() -&gt; <a class="type" href="../../../io/type.Result.html" title="type std::io::Result">Result</a>&lt;<a class="primitive" href="../../../primitive.unit.html">()</a>&gt; + <a class="trait" href="../../../marker/trait.Send.html" title="trait std::marker::Send">Send</a> + <a class="trait" href="../../../marker/trait.Sync.html" title="trait std::marker::Sync">Sync</a> + 'static,</div></h4></section><span class="item-info"><div class="stab deprecated"><span class="emoji">👎</span><span>Deprecated since 1.37.0: <p>should be unsafe, use <code>pre_exec</code> instead</p>
+</span></div></span></summary><div class="docblock"><p>安排一个闭包，在 <code>exec</code> 函数被
+调用之前运行。</p>
+<p><code>before_exec</code> 以前是一个安全的方法，但它必须是 unsafe 的，因为这个闭包只能
+执行<em>异步信号安全</em>的操作。因此它被弃用了，取而代之的是
+unsafe 的 <a href="trait.CommandExt.html#tymethod.pre_exec" title="method std::os::unix::process::CommandExt::pre_exec"><code>pre_exec</code></a>。与此同时，Rust 获得了在新版次（edition）中把现有的安全方法
+变成完全 unsafe 的能力，<code>before_exec</code> 就是这样变成 <code>unsafe</code> 的。它仍然
+处于弃用状态；应该改用 <code>pre_exec</code>。</p>
+</div></details></div><h2 id="dyn-compatibility" class="section-header">Dyn Compatibility<a href="#dyn-compatibility" class="anchor">§</a></h2><div class="dyn-compatibility-info"><p>This trait is <b>not</b> <a href="https://doc.rust-lang.org/nightly/reference/items/traits.html#dyn-compatibility">dyn compatible</a>.</p><p><i>In older versions of Rust, dyn compatibility was called "object safety".</i></p></div><h2 id="implementors" class="section-header">Implementors<a href="#implementors" class="anchor">§</a></h2><div id="implementors-list"><div class="negative-marker"></div><section id="impl-CommandExt-for-Command" class="impl"><span class="rightside"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../../../src/std/os/unix/process.rs.html#255-316">Source</a></span><a href="#impl-CommandExt-for-Command" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.CommandExt.html" title="trait std::os::unix::process::CommandExt">CommandExt</a> for <a class="struct" href="../../../process/struct.Command.html" title="struct std::process::Command">Command</a></h3></section></div><script src="../../../../trait.impl/std/os/unix/process/trait.CommandExt.js" async></script></section></div></main></body></html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="这个宏处理自动微分。 此宏使用前向模式自动微分（forward-mode automatic differentiation，让程序自动算出导数的办法）来生成一个新函数。 它只能用在函数上。新函数会计算 这个宏所作用的那个函数的导数。"><title>autodiff_forward in std::autodiff - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc attr"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">autodiff_forward</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../std/index.html"><img class="rust-logo" src="../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">autodiff_<wbr>forward</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#用法示例" title="用法示例：">用法示例：</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="index.html">In std::<wbr>autodiff</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">std</a>::<wbr><a href="index.html">autodiff</a></div><h1>Attribute Macro <span class="attr">autodiff_<wbr>forward</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../src/core/macros/mod.rs.html#1564">Source</a> </span></div><pre class="rust item-decl"><code>#[autodiff_forward]</code></pre><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>autodiff</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/124509">#124509</a>)</span></div></span><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>这个宏处理自动微分。
+此宏使用前向模式自动微分（forward-mode automatic differentiation，让程序自动算出导数的办法）来生成一个新函数。
+它只能用在函数上。新函数会计算
+这个宏所作用的那个函数的导数。</p>
+<p>预期的用法如下：
+<code>#[autodiff_forward(NAME, INPUT_ACTIVITIES, OUTPUT_ACTIVITY)]</code></p>
+<ul>
+<li><code>NAME</code>：一个字符串，表示一个合法的函数名。</li>
+<li><code>INPUT_ACTIVITIES</code>：为每个输入参数各指定一种合法的活动性（activity，用来标明是否要计算该参数的导数）。</li>
+<li><code>OUTPUT_ACTIVITY</code>：如果函数隐式地什么都不返回
+（或者显式地返回 <code>-&gt; ()</code>），就不能设置它。否则，必须把它设为允许的活动性之一。</li>
+</ul>
+<p>ACTIVITIES（活动性）可以是 <code>Dual</code> 或 <code>Const</code>，以后会提供更多选项。</p>
+<p><code>Const</code> 应该用在非浮点数的参数上；也可以用在浮点数参数上，作为一种优化手段，
+前提是我们不想计算关于这个参数的导数。</p>
+<p><code>Dual</code> 可以用于浮点标量值，也可以用于引用、裸指针（不带普通引用的安全保证的指针）或其他
+间接的输入参数。它还可以用在标量浮点返回值上。
+如果用在返回值上，生成的函数会返回一个由两个浮点标量组成的元组（把几个值按顺序打包在一起的东西）。
+如果用在输入参数上，就会新建一个同类型的影子参数（shadow argument），
+紧跟在原来的参数后面。</p>
+<h4 id="用法示例"><a class="doc-anchor" href="#%E7%94%A8%E6%B3%95%E7%A4%BA%E4%BE%8B">§</a><a id="usage-examples"></a>用法示例：</h4>
+<div class="example-wrap ignore"><a href="#" class="tooltip" title="This example is not tested">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="attr">#![feature(autodiff)]
+</span><span class="kw">use </span>std::autodiff::<span class="kw-2">*</span>;
+<span class="attr">#[autodiff_forward(rb_fwd1, Dual, Const, Dual)]
+#[autodiff_forward(rb_fwd2, Const, Dual, Dual)]
+#[autodiff_forward(rb_fwd3, Dual, Dual, Dual)]
+</span><span class="kw">fn </span>rosenbrock(x: f64, y: f64) -&gt; f64 {
+    (<span class="number">1.0 </span>- x).powi(<span class="number">2</span>) + <span class="number">100.0 </span>* (y - x.powi(<span class="number">2</span>)).powi(<span class="number">2</span>)
+}
+<span class="attr">#[autodiff_forward(rb_inp_fwd, Dual, Dual, Dual)]
+</span><span class="kw">fn </span>rosenbrock_inp(x: f64, y: f64, out: <span class="kw-2">&amp;mut </span>f64) {
+    <span class="kw-2">*</span>out = (<span class="number">1.0 </span>- x).powi(<span class="number">2</span>) + <span class="number">100.0 </span>* (y - x.powi(<span class="number">2</span>)).powi(<span class="number">2</span>);
+}
+
+<span class="kw">fn </span>main() {
+  <span class="kw">let </span>x0 = rosenbrock(<span class="number">1.0</span>, <span class="number">3.0</span>); <span class="comment">// 400.0
+  </span><span class="kw">let </span>(x1, dx1) = rb_fwd1(<span class="number">1.0</span>, <span class="number">1.0</span>, <span class="number">3.0</span>); <span class="comment">// (400.0, -800.0)
+  </span><span class="kw">let </span>(x2, dy1) = rb_fwd2(<span class="number">1.0</span>, <span class="number">3.0</span>, <span class="number">1.0</span>); <span class="comment">// (400.0, 400.0)
+  // When seeding both arguments at once the tangent return is the sum of both.
+  </span><span class="kw">let </span>(x3, dxy) = rb_fwd3(<span class="number">1.0</span>, <span class="number">1.0</span>, <span class="number">3.0</span>, <span class="number">1.0</span>); <span class="comment">// (400.0, -400.0)
+
+  </span><span class="kw">let </span><span class="kw-2">mut </span>out = <span class="number">0.0</span>;
+  <span class="kw">let </span><span class="kw-2">mut </span>dout = <span class="number">0.0</span>;
+  rb_inp_fwd(<span class="number">1.0</span>, <span class="number">1.0</span>, <span class="number">3.0</span>, <span class="number">1.0</span>, <span class="kw-2">&amp;mut </span>out, <span class="kw-2">&amp;mut </span>dout);
+  <span class="comment">// (out, dout) == (400.0, -400.0)
+</span>}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(autodiff)%5D%0A%0Ause+std::autodiff::*;%0A%23%5Bautodiff_forward(rb_fwd1,+Dual,+Const,+Dual)%5D%0A%23%5Bautodiff_forward(rb_fwd2,+Const,+Dual,+Dual)%5D%0A%23%5Bautodiff_forward(rb_fwd3,+Dual,+Dual,+Dual)%5D%0Afn+rosenbrock(x:+f64,+y:+f64)+-%3E+f64+%7B%0A++++(1.0+-+x).powi(2)+%2B+100.0+*+(y+-+x.powi(2)).powi(2)%0A%7D%0A%23%5Bautodiff_forward(rb_inp_fwd,+Dual,+Dual,+Dual)%5D%0Afn+rosenbrock_inp(x:+f64,+y:+f64,+out:+%26mut+f64)+%7B%0A++++*out+=+(1.0+-+x).powi(2)+%2B+100.0+*+(y+-+x.powi(2)).powi(2);%0A%7D%0A%0Afn+main()+%7B%0A++let+x0+=+rosenbrock(1.0,+3.0);+//+400.0%0A++let+(x1,+dx1)+=+rb_fwd1(1.0,+1.0,+3.0);+//+(400.0,+-800.0)%0A++let+(x2,+dy1)+=+rb_fwd2(1.0,+3.0,+1.0);+//+(400.0,+400.0)%0A++//+When+seeding+both+arguments+at+once+the+tangent+return+is+the+sum+of+both.%0A++let+(x3,+dxy)+=+rb_fwd3(1.0,+1.0,+3.0,+1.0);+//+(400.0,+-400.0)%0A%0A++let+mut+out+=+0.0;%0A++let+mut+dout+=+0.0;%0A++rb_inp_fwd(1.0,+1.0,+3.0,+1.0,+%26mut+out,+%26mut+dout);%0A++//+(out,+dout)+==+(400.0,+-400.0)%0A%7D&amp;version=nightly&amp;edition=2024"></a></div>
+<p>我们可能想追踪一个输入浮点数如何影响一个或多个输出浮点数。在这种情况下，
+应该把其中一个输入的影子参数初始化为 <code>1.0</code>，而其他
+输入的影子参数应该初始化为 <code>0.0</code>。输出的影子参数应该初始化为
+<code>0.0</code>。调用生成的函数之后，输入的影子参数会被清零，
+而输出的影子参数则会包含导数。一般来说，
+如果标记为 <code>Dual</code> 的输出浮点数比输入浮点数多，前向模式的效率就更高。
+用“向量-雅可比积”（Vector-Jacobian product，VJP）这个术语，也能搜到相关的资料。</p>
+</div></details></section></div></main></body></html>

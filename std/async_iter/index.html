@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="可组合（可以把多个处理步骤拼接起来）的异步迭代。"><title>std::async_iter - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module async_iter</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../std/index.html"><img class="rust-logo" src="../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module async_<wbr>iter</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#模块结构" title="模块结构">模块结构</a></li><li><a href="#异步迭代器" title="异步迭代器">异步迭代器</a></li><li><a href="#实现异步迭代器" title="实现异步迭代器">实现异步迭代器</a></li><li><a href="#惰性" title="惰性">惰性</a></li></ul><h3><a href="#structs">Module Items</a></h3><ul class="block"><li><a href="#structs" title="Structs">Structs</a></li><li><a href="#traits" title="Traits">Traits</a></li><li><a href="#functions" title="Functions">Functions</a></li></ul></section><div id="rustdoc-modnav"><h2 class="in-crate"><a href="../index.html">In crate std</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">std</a></div><h1>Module <span>async_<wbr>iter</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../src/core/lib.rs.html#306">Source</a> </span></div><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>async_iterator</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/79024">#79024</a>)</span></div></span><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>可组合（可以把多个处理步骤拼接起来）的异步迭代。</p>
+<p>如果你手上有了某种异步（不必干等结果，等待时可以先去做别的事）的集合，
+并且需要对集合里的元素做某种操作，
+你很快就会遇到“异步迭代器”（async iterator，取下一个元素时可能需要等待的迭代器）。异步迭代器在
+地道的异步 Rust 代码里用得非常多，所以值得花时间去熟悉它们。</p>
+<p>在进一步解释之前，先说说这个模块是怎么组织的：</p>
+<h2 id="模块结构"><a class="doc-anchor" href="#%E6%A8%A1%E5%9D%97%E7%BB%93%E6%9E%84">§</a><a id="organization"></a>模块结构</h2>
+<p>这个模块大体上是按类型来组织的：</p>
+<ul>
+<li><a href="#traits">Traits</a>（trait，规定类型需要提供哪些能力的约定）是核心部分：这些 trait 定义了有哪些种类的异步迭代器，
+以及能用它们做什么。这些 trait 的方法值得
+多花一些时间去学习。</li>
+<li>函数提供了一些实用的方法，可以用来创建一些基础的异步迭代器。</li>
+<li>结构体（struct，把若干数据打包在一起的自定义类型）经常是这个
+模块里各个 trait 的方法所返回的类型。你通常应该去看创建
+<code>struct</code> 的那个方法，而不是去看 <code>struct</code> 本身。想详细了解原因，
+请看“<a href="#implementing-async-iterator">实现异步迭代器</a>”。</li>
+</ul>
+<p>就是这些！下面我们来深入了解异步迭代器。</p>
+<h2 id="异步迭代器"><a class="doc-anchor" href="#%E5%BC%82%E6%AD%A5%E8%BF%AD%E4%BB%A3%E5%99%A8">§</a><a id="async-iterators"></a>异步迭代器</h2>
+<p>这个模块的核心与灵魂就是 <a href="trait.AsyncIterator.html" title="trait std::async_iter::AsyncIterator"><code>AsyncIterator</code></a> trait。
+<a href="trait.AsyncIterator.html" title="trait std::async_iter::AsyncIterator"><code>AsyncIterator</code></a> 的核心部分看起来是这样的：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">trait </span>AsyncIterator {
+    <span class="kw">type </span>Item;
+    <span class="kw">fn </span>poll_next(<span class="self">self</span>: Pin&lt;<span class="kw-2">&amp;mut </span><span class="self">Self</span>&gt;, cx: <span class="kw-2">&amp;mut </span>Context&lt;<span class="lifetime">'_</span>&gt;) -&gt; Poll&lt;<span class="prelude-ty">Option</span>&lt;<span class="self">Self</span>::Item&gt;&gt;;
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+core::task::%7BContext,+Poll%7D;%0A++++use+core::pin::Pin;%0A++++trait+AsyncIterator+%7B%0A++++++++type+Item;%0A++++++++fn+poll_next(self:+Pin%3C%26mut+Self%3E,+cx:+%26mut+Context%3C'_%3E)+-%3E+Poll%3COption%3CSelf::Item%3E%3E;%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+<p>和 <code>Iterator</code> 不同，<code>AsyncIterator</code> 区分了下面两个方法：一个是 <a href="trait.AsyncIterator.html#tymethod.poll_next" title="method std::async_iter::AsyncIterator::poll_next"><code>poll_next</code></a>
+方法，实现 <code>AsyncIterator</code> 时会用到它；另一个是（尚待实现的）
+<code>next</code> 方法，在使用（消费）异步迭代器时会用到它。<code>AsyncIterator</code> 的使用者
+只需要关心 <code>next</code>：调用它时，它会返回一个 future（代表一次异步计算的对象，结果要等它完成才能拿到），这个 future
+会产出 <code>Option&lt;AsyncIterator::Item&gt;</code>。</p>
+<p>只要还有元素，<code>next</code> 返回的 future 就会产出 <code>Some(Item)</code>；
+而一旦元素全部取完，它就会产出 <code>None</code>，用来表示
+迭代已经结束。如果我们在等某个异步操作
+完成，这个 future 就会一直等到异步迭代器能够再次产出元素为止。</p>
+<p>每个异步迭代器都可以自己选择要不要恢复迭代，因此之后再次调用 <code>next</code>
+时，可能会在某个时刻再次产出 <code>Some(Item)</code>，也可能不会。</p>
+<p><a href="trait.AsyncIterator.html" title="trait std::async_iter::AsyncIterator"><code>AsyncIterator</code></a> 的完整定义里还包括一些其他方法，
+但它们都是默认方法（不用自己写就自带的方法），是在 <a href="trait.AsyncIterator.html#tymethod.poll_next" title="method std::async_iter::AsyncIterator::poll_next"><code>poll_next</code></a> 的基础上实现的，所以你
+不用额外做什么就能直接用上它们。</p>
+<h2 id="实现异步迭代器"><a class="doc-anchor" href="#%E5%AE%9E%E7%8E%B0%E5%BC%82%E6%AD%A5%E8%BF%AD%E4%BB%A3%E5%99%A8">§</a><a id="implementing-async-iterator"></a>实现异步迭代器</h2>
+<p>创建你自己的异步迭代器需要两步：先创建一个 <code>struct</code>，用它
+保存异步迭代器的状态；然后再为这个结构体实现 <a href="trait.AsyncIterator.html" title="trait std::async_iter::AsyncIterator"><code>AsyncIterator</code></a>，
+也就是为刚才那个 <code>struct</code>。</p>
+<p>我们来做一个名为 <code>Counter</code> 的异步迭代器，让它从 <code>1</code> 数到 <code>5</code>：</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#![feature(async_iterator)]
+
+</span><span class="comment">// First, the struct:
+
+</span><span class="doccomment">/// An async iterator which counts from one to five
+</span><span class="kw">struct </span>Counter {
+    count: usize,
+}
+
+<span class="comment">// we want our count to start at one, so let's add a new() method to help.
+// This isn't strictly necessary, but is convenient. Note that we start
+// `count` at zero, we'll see why in `poll_next()`'s implementation below.
+</span><span class="kw">impl </span>Counter {
+    <span class="kw">fn </span>new() -&gt; Counter {
+        Counter { count: <span class="number">0 </span>}
+    }
+}
+
+<span class="comment">// Then, we implement `AsyncIterator` for our `Counter`:
+
+</span><span class="kw">impl </span>AsyncIterator <span class="kw">for </span>Counter {
+    <span class="comment">// we will be counting with usize
+    </span><span class="kw">type </span>Item = usize;
+
+    <span class="comment">// poll_next() is the only required method
+    </span><span class="kw">fn </span>poll_next(<span class="kw-2">mut </span><span class="self">self</span>: Pin&lt;<span class="kw-2">&amp;mut </span><span class="self">Self</span>&gt;, cx: <span class="kw-2">&amp;mut </span>Context&lt;<span class="lifetime">'_</span>&gt;) -&gt; Poll&lt;<span class="prelude-ty">Option</span>&lt;<span class="self">Self</span>::Item&gt;&gt; {
+        <span class="comment">// Increment our count. This is why we started at zero.
+        </span><span class="self">self</span>.count += <span class="number">1</span>;
+
+        <span class="comment">// Check to see if we've finished counting or not.
+        </span><span class="kw">if </span><span class="self">self</span>.count &lt; <span class="number">6 </span>{
+            Poll::Ready(<span class="prelude-val">Some</span>(<span class="self">self</span>.count))
+        } <span class="kw">else </span>{
+            Poll::Ready(<span class="prelude-val">None</span>)
+        }
+    }
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(async_iterator)%5D%0A%0Afn+main()+%7B%0A++++use+core::async_iter::AsyncIterator;%0A++++use+core::task::%7BContext,+Poll%7D;%0A++++use+core::pin::Pin;%0A++++%0A++++//+First,+the+struct:%0A++++%0A++++///+An+async+iterator+which+counts+from+one+to+five%0A++++struct+Counter+%7B%0A++++++++count:+usize,%0A++++%7D%0A++++%0A++++//+we+want+our+count+to+start+at+one,+so+let's+add+a+new()+method+to+help.%0A++++//+This+isn't+strictly+necessary,+but+is+convenient.+Note+that+we+start%0A++++//+%60count%60+at+zero,+we'll+see+why+in+%60poll_next()%60's+implementation+below.%0A++++impl+Counter+%7B%0A++++++++fn+new()+-%3E+Counter+%7B%0A++++++++++++Counter+%7B+count:+0+%7D%0A++++++++%7D%0A++++%7D%0A++++%0A++++//+Then,+we+implement+%60AsyncIterator%60+for+our+%60Counter%60:%0A++++%0A++++impl+AsyncIterator+for+Counter+%7B%0A++++++++//+we+will+be+counting+with+usize%0A++++++++type+Item+=+usize;%0A++++%0A++++++++//+poll_next()+is+the+only+required+method%0A++++++++fn+poll_next(mut+self:+Pin%3C%26mut+Self%3E,+cx:+%26mut+Context%3C'_%3E)+-%3E+Poll%3COption%3CSelf::Item%3E%3E+%7B%0A++++++++++++//+Increment+our+count.+This+is+why+we+started+at+zero.%0A++++++++++++self.count+%2B=+1;%0A++++%0A++++++++++++//+Check+to+see+if+we've+finished+counting+or+not.%0A++++++++++++if+self.count+%3C+6+%7B%0A++++++++++++++++Poll::Ready(Some(self.count))%0A++++++++++++%7D+else+%7B%0A++++++++++++++++Poll::Ready(None)%0A++++++++++++%7D%0A++++++++%7D%0A++++%7D%0A%7D&amp;version=nightly&amp;edition=2024"></a></div><h2 id="惰性"><a class="doc-anchor" href="#%E6%83%B0%E6%80%A7">§</a><a id="laziness"></a>惰性</h2>
+<p>异步迭代器是<em>惰性</em>（lazy，不催就不动）的。这意味着，仅仅创建一个异步迭代器
+<em>并不会真的做什么</em>。在你调用 <code>poll_next</code> 之前，什么事都不会真正发生。如果你创建
+异步迭代器只是为了它的副作用（side effect，除了给出元素之外顺带造成的其他影响），
+这一点有时会让人困惑。编译器会对这种行为发出警告：</p>
+<div class="example-wrap"><pre class="language-text"><code>warning: unused result that must be used: async iterators do nothing unless polled</code></pre></div></div></details><h2 id="structs" class="section-header">Structs<a href="#structs" class="anchor">§</a></h2><dl class="item-table"><dt><a class="struct" href="struct.FromIter.html" title="struct std::async_iter::FromIter">From<wbr>Iter</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>由迭代器创建出来的异步迭代器。</dd></dl><h2 id="traits" class="section-header">Traits<a href="#traits" class="anchor">§</a></h2><dl class="item-table"><dt><a class="trait" href="trait.AsyncIterator.html" title="trait std::async_iter::AsyncIterator">Async<wbr>Iterator</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>用来处理异步迭代器（asynchronous iterator，取下一个值时可以先等待的迭代器）的 trait（规定类型需要提供哪些能力的约定）。</dd><dt><a class="trait" href="trait.IntoAsyncIterator.html" title="trait std::async_iter::IntoAsyncIterator">Into<wbr>Async<wbr>Iterator</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>把某种东西转换成异步迭代器（async iterator，取下一个元素时可能需要等待的迭代器）</dd></dl><h2 id="functions" class="section-header">Functions<a href="#functions" class="anchor">§</a></h2><dl class="item-table"><dt><a class="fn" href="fn.from_iter.html" title="fn std::async_iter::from_iter">from_<wbr>iter</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>把迭代器转换成异步迭代器。</dd></dl></section></div></main></body></html>

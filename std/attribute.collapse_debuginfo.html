@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="控制在调试信息（debug info，编译器额外生成的、供调试器使用的位置等信息）里，来自宏定义的代码位置是否 合并成调用处的位置。"><title>collapse_debuginfo - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../" data-static-root-path="../static.files/" data-current-crate="std" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../static.files/favicon-044be391.svg"></head><body class="rustdoc attribute"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">collapse_debuginfo</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../std/index.html"><img class="rust-logo" src="../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../std/index.html">std</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><div id="rustdoc-modnav"></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1>Attribute <span class="attribute">collapse_<wbr>debuginfo</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../src/std/core/src/attribute_docs.rs.html#1089">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>控制在调试信息（debug info，编译器额外生成的、供调试器使用的位置等信息）里，来自宏定义的代码位置是否
+合并成调用处的位置。</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#[collapse_debuginfo(yes)]
+</span><span class="macro">macro_rules!</span> say_hello {
+    () =&gt; {
+        <span class="macro">println!</span>(<span class="string">"hello!"</span>);
+    }
+}
+
+<span class="kw">fn </span>main() {
+    <span class="macro">say_hello!</span>();
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23%5Bcollapse_debuginfo(yes)%5D%0Amacro_rules!+say_hello+%7B%0A++++()+=%3E+%7B%0A++++++++println!(%22hello!%22);%0A++++%7D%0A%7D%0A%0Afn+main()+%7B%0A++++say_hello!();%0A%7D&amp;edition=2024"></a></div>
+<p>使用调试器时，当你单步走到 <code>say_hello!()</code> 宏这里，
+调试信息里只会看到这次宏调用，而看不到展开后的代码。</p>
+<p><code>#[collapse_debuginfo]</code> 接受三个选项：</p>
+<ul>
+<li><code>#[collapse_debuginfo(yes)]</code> — 在调试信息里合并代码位置。</li>
+<li><code>#[collapse_debuginfo(no)]</code> — 不在调试信息里合并代码位置。</li>
+<li><code>#[collapse_debuginfo(external)]</code> — 如果宏来自
+另一个 crate，就在调试信息里合并代码位置。</li>
+</ul>
+<p><code>#[collapse_debuginfo]</code> 只能用在 <code>macro_rules!</code> 上，而且只能用一次。</p>
+<p>默认行为：</p>
+<ul>
+<li>对于用户自己定义的宏，默认是 <code>external</code>。</li>
+<li>对内置宏，默认是 <code>yes</code>。</li>
+</ul>
+<p>注意：可以用 <a href="../rustc/codegen-options/index.html#collapse-macro-debuginfo"><code>-C collapse-macro-debuginfo</code></a> 这个命令行选项，同时覆盖
+默认行为，以及任何 <code>#[collapse_debuginfo]</code> 属性所设置的值。</p>
+<p>更多信息请看 Rust 参考手册（Reference）里关于 <a href="../reference/attributes/debugger.html#the-collapse_debuginfo-attribute"><code>collapse_debuginfo</code> 属性</a> 的说明。</p>
+</div></details></section></div></main></body></html>

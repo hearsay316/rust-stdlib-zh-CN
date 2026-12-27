@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="与 FFI（外部函数接口，让程序能调用其他语言写的函数）绑定相关的工具。"><title>alloc::ffi - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-84fdf7ee.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="alloc" data-themes="" data-resource-suffix="" data-rustdoc-version="1.103.0-nightly (6f5af70d5 2026-12-25)" data-channel="nightly" data-search-js="search-cb405593.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-b6a7e907.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../static.files/main-78d45f05.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module ffi</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../alloc/index.html"><img class="rust-logo" src="../../static.files/rust-logo-9a9549ea.svg" alt="logo"></a><h2><a href="../../alloc/index.html">alloc</a><span class="version">0.0.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module ffi</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#概述" title="概述">概述</a></li><li><a href="#非-rust-字符串的表示方式" title="非 Rust 字符串的表示方式">非 Rust 字符串的表示方式</a></li></ul><h3><a href="#modules">Module Items</a></h3><ul class="block"><li><a href="#modules" title="Modules">Modules</a></li><li><a href="#structs" title="Structs">Structs</a></li></ul></section><div id="rustdoc-modnav"><h2 class="in-crate"><a href="../index.html">In crate alloc</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">alloc</a></div><h1>Module <span>ffi</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><span class="since" title="Stable since Rust version 1.64.0">1.64.0</span> · <a class="src" href="../../src/alloc/ffi/mod.rs.html#1-91">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>与 FFI（外部函数接口，让程序能调用其他语言写的函数）绑定相关的工具。</p>
+<p>这个模块提供一些工具，用来处理需要跨越非 Rust 接口的数据，比如与其他
+编程语言、与底层操作系统之间来往的数据。它主要用于
+FFI（Foreign Function Interface，即外部函数接口）绑定，以及需要跟其他语言
+交换 C 风格字符串
+的那些代码。</p>
+<h2 id="概述"><a class="doc-anchor" href="#%E6%A6%82%E8%BF%B0">§</a><a id="overview"></a>概述</h2>
+<p>Rust 用 <a href="../string/struct.String.html" title="struct alloc::string::String"><code>String</code></a> 类型表示自己拥有的字符串，用
+<a href="../../core/primitive.str.html" title="primitive str"><code>str</code></a> 原生类型（语言自带的基础类型）表示借来的字符串切片。这两者
+始终采用 UTF-8 编码，并且中间可以含有 NUL 字节，
+也就是说，如果看一下组成字符串的各个字节，其中可能
+有一个 <code>\0</code>。<code>String</code> 和 <code>str</code> 都明确地记着自己的长度；
+字符串末尾没有 NUL 终止符，
+这一点和 C 不一样。</p>
+<p>C 字符串与 Rust 字符串有这些不同：</p>
+<ul>
+<li>
+<p><strong>编码</strong> - Rust 字符串是 UTF-8，但 C 字符串可能使用
+其他编码。如果你要用一个来自 C 的字符串，就应该
+明确检查它用的是哪种编码，而不是想当然地以为
+它是 UTF-8（在 Rust 里才可以这样想当然）。</p>
+</li>
+<li>
+<p><strong>字符大小</strong> - C 字符串可能使用 <code>char</code> 大小或 <code>wchar_t</code> 大小的
+字符；请<strong>注意</strong>，C 的 <code>char</code> 和 Rust 里的同名类型并不相同。
+C 标准没有明确规定这些类型实际有多大，这一点可以由各家自行
+解释；但对于由每种字符类型组成的字符串，它分别定义了不同的 API（供程序调用的接口）。
+Rust 字符串始终是 UTF-8，所以不同的
+Unicode 字符各自占用的字节数并不相同，
+每个字符用几个字节不是固定的。Rust 的 <a href="../../core/primitive.char.html" title="primitive char"><code>char</code></a> 类型表示一个“[Unicode scalar
+value]”（Unicode 标量值），它与“[Unicode
+code point]”（Unicode 码点）相似，但并不相同。</p>
+</li>
+<li>
+<p><strong>NUL 终止符和隐式的字符串长度</strong> - C 字符串通常以 NUL 结尾，
+也就是说，结尾有一个 <code>\0</code> 字符。字符串缓冲区的长度并不保存，
+而必须算出来；要算出一个字符串的长度，C 代码必须
+手动调用函数，比如：
+基于 <code>char</code> 的字符串用 <code>strlen()</code>，
+基于 <code>wchar_t</code> 的字符串用 <code>wcslen()</code>。这些函数返回的是
+字符串中的字符个数，不包括 NUL
+终止符，所以缓冲区的长度其实是 <code>len+1</code> 个字符。
+Rust 字符串没有 NUL 终止符；它的长度总是
+保存好的，不需要计算。在 Rust 里，
+读取一个字符串的长度是 <em>O</em>(1) 操作（花的时间固定；因为长度是
+存好了的）；而在 C 里，这是 <em>O</em>(<em>n</em>) 操作（时间与字符串长度成正比），因为长度
+需要通过扫描整个字符串、找到 NUL
+终止符才能算出来。</p>
+</li>
+<li>
+<p><strong>中间的 NUL 字符</strong> - C 字符串既然用 NUL
+作为终止符，这通常就意味着字符串中间不能有 NUL
+字符——中间一旦出现 NUL 字符，字符串实际上就会在那里被截断。
+而 Rust 字符串的中间<em>可以</em>有 NUL 字符，
+因为在 Rust 里，NUL 不必用来标记
+字符串的结尾。</p>
+</li>
+</ul>
+<h2 id="非-rust-字符串的表示方式"><a class="doc-anchor" href="#%E9%9D%9E-rust-%E5%AD%97%E7%AC%A6%E4%B8%B2%E7%9A%84%E8%A1%A8%E7%A4%BA%E6%96%B9%E5%BC%8F">§</a><a id="representations-of-non-rust-strings"></a>非 Rust 字符串的表示方式</h2>
+<p>当需要与采用 C ABI（沿用 C 语言的那套函数调用约定）的语言互传 UTF-8 字符串时，<a href="struct.CString.html" title="struct alloc::ffi::CString"><code>CString</code></a> 和 <a href="../../core/ffi/c_str/struct.CStr.html" title="struct core::ffi::c_str::CStr"><code>CStr</code></a>
+很有用，Python 就是这样的语言。</p>
+<ul>
+<li>
+<p><strong>从 Rust 到 C：</strong> <a href="struct.CString.html" title="struct alloc::ffi::CString"><code>CString</code></a> 表示一个自己拥有的、对 C 友好的
+字符串：它以 NUL 结尾，而且内部没有 NUL 字符。
+Rust 代码可以用一个普通字符串创建 <a href="struct.CString.html" title="struct alloc::ffi::CString"><code>CString</code></a>（前提是
+这个字符串中间没有 NUL 字符），然后
+用各种方法取得一个裸指针，类型是 <code>*mut <a href="../../core/primitive.u8.html" title="primitive u8">u8</a></code>（不带普通引用那样的安全保证），它
+随后可以作为参数，传给那些采用 C 语言
+字符串约定的函数。</p>
+</li>
+<li>
+<p><strong>从 C 到 Rust：</strong> <a href="../../core/ffi/c_str/struct.CStr.html" title="struct core::ffi::c_str::CStr"><code>CStr</code></a> 表示一个借来的 C 字符串；
+从 C 函数那里拿到一个裸指针 <code>*const <a href="../../core/primitive.u8.html" title="primitive u8">u8</a></code> 时，就可以用它来包装。
+<a href="../../core/ffi/c_str/struct.CStr.html" title="struct core::ffi::c_str::CStr"><code>CStr</code></a> 保证是一个以 NUL 结尾的字节
+数组。有了 <a href="../../core/ffi/c_str/struct.CStr.html" title="struct core::ffi::c_str::CStr"><code>CStr</code></a> 之后，你可以把它转换成 Rust 的
+<code>&amp;<a href="../../core/primitive.str.html" title="primitive str">str</a></code>（前提是它是有效的 UTF-8），或者做有损转换（不保留全部原始信息），办法是加入
+替换字符。</p>
+</li>
+</ul>
+</div></details><h2 id="modules" class="section-header">Modules<a href="#modules" class="anchor">§</a></h2><dl class="item-table"><dt><a class="mod" href="c_str/index.html" title="mod alloc::ffi::c_str">c_str</a></dt><dd><a href="struct.CString.html" title="struct alloc::ffi::CString"><code>CString</code></a> 以及和它相关的类型。</dd></dl><h2 id="structs" class="section-header">Structs<a href="#structs" class="anchor">§</a></h2><dl class="item-table"><dt><a class="struct" href="struct.CString.html" title="struct alloc::ffi::CString">CString</a></dt><dd>一种类型，表示一个自己拥有的、与 C 兼容的字符串。它以 nul 字节（值为 0 的字节）结尾，中间
+没有 nul 字节。</dd><dt><a class="struct" href="struct.FromVecWithNulError.html" title="struct alloc::ffi::FromVecWithNulError">From<wbr>VecWith<wbr>NulError</a></dt><dd>一种错误，表示 nul 字节没有处在预期的位置。</dd><dt><a class="struct" href="struct.IntoStringError.html" title="struct alloc::ffi::IntoStringError">Into<wbr>String<wbr>Error</a></dt><dd>一种错误，表示把 <a href="struct.CString.html" title="struct alloc::ffi::CString"><code>CString</code></a> 转换成 <a href="../string/struct.String.html" title="struct alloc::string::String"><code>String</code></a> 时遇到了无效的 UTF-8。</dd><dt><a class="struct" href="struct.NulError.html" title="struct alloc::ffi::NulError">NulError</a></dt><dd>一种错误，表示在字符串中间发现了 nul 字节。</dd></dl></section></div></main></body></html>
