@@ -1,0 +1,31 @@
+{"id":"library/std/src/os/unix/net/ancillary.rs:717:e340cde41da6","translation":"    /// 如果没有足够的空间，就不会添加任何文件描述符。"}
+{"id":"library/std/src/os/unix/net/ancillary.rs:718:ed98d0f9ca65","translation":"    /// 从技术上讲，这意味着这个操作会添加一条 level 为 `SOL_SOCKET`"}
+{"id":"library/std/src/os/unix/net/ancillary.rs:719:31e4d638f16f","translation":"    /// 且 type 为 `SCM_RIGHTS` 的控制消息。"}
+{"id":"library/std/src/os/unix/net/ancillary.rs:721:345ee6a708ef","translation":"    /// # 示例"}
+{"id":"library/std/src/os/unix/net/ancillary.rs:731:8ef7f0b0a6cd","translation":"    /// #![feature(unix_socket_ancillary_data)]"}
+{"id":"library/std/src/os/unix/net/ancillary.rs:732:9cfe3af00ba7","translation":"    /// use std::os::unix::net::{UnixStream, SocketAncillary};"}
+{"id":"library/std/src/os/unix/net/ancillary.rs:733:30aabb81230e","translation":"    /// use std::os::unix::io::AsRawFd;"}
+{"id":"library/std/src/os/unix/net/ancillary.rs:734:558f2b4a9c9c","translation":"    /// use std::io::IoSlice;"}
+{"id":"library/std/src/os/unix/net/ancillary.rs:736:f31ae4f759c8","translation":"    /// fn main() -> std::io::Result<()> {"}
+{"id":"library/std/src/os/unix/net/ancillary.rs:737:118798cde285","translation":"    ///     let sock = UnixStream::connect(\"/tmp/sock\")?;"}
+{"id":"library/std/src/os/unix/net/ancillary.rs:739:d49776d4eb0f","translation":"    ///     let mut ancillary_buffer = [0; 128];"}
+{"id":"library/std/src/os/unix/net/ancillary.rs:740:0e74b67c09d6","translation":"    ///     let mut ancillary = SocketAncillary::new(&mut ancillary_buffer[..]);"}
+{"id":"library/std/src/os/unix/net/ancillary.rs:741:ccadbcd1a8d9","translation":"    ///     ancillary.add_fds(&[sock.as_raw_fd()][..]);"}
+{"id":"library/std/src/os/unix/net/ancillary.rs:743:15bafbc0d0ba","translation":"    ///     let buf = [1; 8];"}
+{"id":"library/std/src/os/unix/net/ancillary.rs:744:0eaef2d3a492","translation":"    ///     let mut bufs = &mut [IoSlice::new(&buf[..])][..];"}
+{"id":"library/std/src/os/unix/net/ancillary.rs:745:6dfdd687ff44","translation":"    ///     sock.send_vectored_with_ancillary(bufs, &mut ancillary)?;"}
+{"id":"library/std/src/os/unix/net/ancillary.rs:746:bcc9a4035c71","translation":"    ///     Ok(())"}
+{"id":"library/std/src/os/unix/net/ancillary.rs:747:f1a0930abdff","translation":"    /// }"}
+{"id":"library/std/src/os/unix/net/ancillary.rs:761:21328a03fb9f","translation":"    /// 把凭据添加到辅助数据中。"}
+{"id":"library/std/src/os/unix/net/ancillary.rs:763:ea6761ca69d9","translation":"    /// 如果缓冲区里有足够的空间，这个函数就返回 `true`。"}
+{"id":"library/std/src/os/unix/net/ancillary.rs:764:0671486959ac","translation":"    /// 如果没有足够的空间，就不会添加任何凭据。"}
+{"id":"library/std/src/os/unix/net/ancillary.rs:765:cc90965bda1a","translation":"    /// 从技术上讲，这意味着这个操作会添加一条 level 为 `SOL_SOCKET`"}
+{"id":"library/std/src/os/unix/net/ancillary.rs:766:4478a4c3f3fa","translation":"    /// 且 type 为 `SCM_CREDENTIALS`、`SCM_CREDS` 或 `SCM_CREDS2` 的控制消息。"}
+{"id":"library/std/src/os/unix/net/ancillary.rs:792:dcae7d680e77","translation":"    /// 清除辅助数据，移除所有的值。"}
+{"id":"library/std/src/os/unix/net/ancillary.rs:794:e491e63d15b7","translation":"    /// # 示例"}
+{"id":"library/std/src/os/unix/net/ancillary.rs:804:78926db55fae","translation":"    /// #![feature(unix_socket_ancillary_data)]"}
+{"id":"library/std/src/os/unix/net/ancillary.rs:805:1c59387ba307","translation":"    /// use std::os::unix::net::{UnixStream, SocketAncillary, AncillaryData};"}
+{"id":"library/std/src/os/unix/net/ancillary.rs:806:a2494f57af8f","translation":"    /// use std::io::IoSliceMut;"}
+{"id":"library/std/src/os/unix/net/ancillary.rs:808:4ae8e7fd5faf","translation":"    /// fn main() -> std::io::Result<()> {"}
+{"id":"library/std/src/os/unix/net/ancillary.rs:809:c6cb79761a9f","translation":"    ///     let sock = UnixStream::connect(\"/tmp/sock\")?;"}
+{"id":"library/std/src/os/unix/net/ancillary.rs:811:419308c868bd","translation":"    ///     let mut fds1 = [0; 8];"}

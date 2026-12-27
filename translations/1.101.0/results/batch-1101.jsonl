@@ -1,0 +1,33 @@
+{"id":"library/core/src/ptr/mod.rs:2393:5203f1c32082","translation":"/// 如果我们决定让这个内建函数可以用不是 2 的幂的 `a` 来调用，那么很可能"}
+{"id":"library/core/src/ptr/mod.rs:2394:3502a901e17e","translation":"/// 直接改用一个朴素的实现会更稳妥，而不是"}
+{"id":"library/core/src/ptr/mod.rs:2395:e9ac43d1793f","translation":"/// 试图调整这段代码来适应那个变化。"}
+{"id":"library/core/src/ptr/mod.rs:2397:5fe146da6c20","translation":"/// 有任何问题请找 @nagisa。"}
+{"id":"library/core/src/ptr/mod.rs:2407:94384dba3e71","translation":"    /// 计算 `x` 模 `m` 的乘法模逆。"}
+{"id":"library/core/src/ptr/mod.rs:2409:ead2b796b6e3","translation":"    /// 这个实现是为 `align_offset` 量身定制的，它有以下前提条件："}
+{"id":"library/core/src/ptr/mod.rs:2411:d41f64b85a70","translation":"    /// * `m` 是 2 的幂；"}
+{"id":"library/core/src/ptr/mod.rs:2412:bfa75ae89f6f","translation":"    /// * `x < m`；（如果 `x ≥ m`，请改为传入 `x % m`）"}
+{"id":"library/core/src/ptr/mod.rs:2414:140779b282b5","translation":"    /// 这个函数的实现绝不能 panic。永远不能。"}
+{"id":"library/core/src/ptr/mod.rs:2417:190c8a39ec00","translation":"        /// 模 2⁴ = 16 的乘法模逆表。"}
+{"id":"library/core/src/ptr/mod.rs:2419:1bcf053c3cb1","translation":"        /// 注意，这个表不包含逆元不存在的值（也就是"}
+{"id":"library/core/src/ptr/mod.rs:2420:da3d7289b5de","translation":"        /// `0⁻¹ mod 16`、`2⁻¹ mod 16` 等）"}
+{"id":"library/core/src/ptr/mod.rs:2422:4f86af8d8b48","translation":"        /// `INV_TABLE_MOD_16` 所针对的模数。"}
+{"id":"library/core/src/ptr/mod.rs:2571:929fbf5962ea","translation":"/// 比较两个裸指针是否相等。"}
+{"id":"library/core/src/ptr/mod.rs:2573:4b466ab691c6","translation":"/// 这和使用 `==` 运算符相同，只是不那么泛型："}
+{"id":"library/core/src/ptr/mod.rs:2574:3eeb3e1a71cf","translation":"/// 参数必须是 `*const T` 裸指针，"}
+{"id":"library/core/src/ptr/mod.rs:2575:b3684e6554dd","translation":"/// 而不是任何实现了 `PartialEq` 的东西。"}
+{"id":"library/core/src/ptr/mod.rs:2577:acb563d9e5b6","translation":"/// 这可以用来按地址比较 `&T` 引用（它们会隐式强制转换为 `*const T`），"}
+{"id":"library/core/src/ptr/mod.rs:2578:8cfc09fcdf55","translation":"/// 而不是比较它们指向的值"}
+{"id":"library/core/src/ptr/mod.rs:2579:2313548e8f50","translation":"/// （`PartialEq for &T` 的实现做的就是后者）。"}
+{"id":"library/core/src/ptr/mod.rs:2581:939bec20cce3","translation":"/// 比较宽指针时，地址和元数据都会被比较。"}
+{"id":"library/core/src/ptr/mod.rs:2582:551574d363f7","translation":"/// 不过，注意比较 trait 对象指针（`*const dyn Trait`）是不可靠的：指向"}
+{"id":"library/core/src/ptr/mod.rs:2583:6f61aacdda7c","translation":"/// 相同底层类型的值的指针可能比较出不相等（因为虚表会在"}
+{"id":"library/core/src/ptr/mod.rs:2584:be224e59cde0","translation":"/// 多个代码生成单元中重复出现），而指向*不同*底层类型的值的指针可能比较出相等"}
+{"id":"library/core/src/ptr/mod.rs:2585:5fa9cae3e1a6","translation":"/// （因为相同的虚表可以在一个代码生成单元内被去重）。"}
+{"id":"library/core/src/ptr/mod.rs:2587:505543d82d14","translation":"/// # 示例"}
+{"id":"library/core/src/ptr/mod.rs:2605:46876763f05f","translation":"/// 切片也会按它们的长度来比较（胖指针）："}
+{"id":"library/core/src/ptr/mod.rs:2622:3cebcea96f63","translation":"/// 比较两个指针的*地址*是否相等，"}
+{"id":"library/core/src/ptr/mod.rs:2623:9dd019d210f3","translation":"/// 忽略[宽](core::ptr#thin-and-wide-pointers)指针中的任何元数据。"}
+{"id":"library/core/src/ptr/mod.rs:2625:451159a7923c","translation":"/// 如果参数是相同类型的瘦指针，"}
+{"id":"library/core/src/ptr/mod.rs:2626:c25e48b053fb","translation":"/// 那么这和 [`eq`] 相同。"}
+{"id":"library/core/src/ptr/mod.rs:2628:0d9a08cc3968","translation":"/// # 示例"}
+{"id":"library/core/src/ptr/mod.rs:2646:67518fc019c8","translation":"/// 比较两个函数指针的*地址*是否相等。"}

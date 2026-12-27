@@ -1,0 +1,26 @@
+{"id":"library/alloc/src/alloc.rs:216:c16a032c183e","translation":"/// 除了文档写明的要求，不能对分配器的做法作任何假设。"}
+{"id":"library/alloc/src/alloc.rs:217:fe760b393648","translation":"/// 具体来说："}
+{"id":"library/alloc/src/alloc.rs:219:51fe9fbf418f","translation":"/// - 这个函数可能完全跳过底层分配器，不保证每次都调用它。比如，"}
+{"id":"library/alloc/src/alloc.rs:220:a9d9f1025ea8","translation":"///   编译器（把源代码转成可运行程序的工具）如果能确认用栈变量（放在函数临时空间里的变量）就够了，就可以省掉这次分配。编译器"}
+{"id":"library/alloc/src/alloc.rs:221:a114d3b9e1e7","translation":"///   也可以把多次分配合成一次，只要它能同时调整"}
+{"id":"library/alloc/src/alloc.rs:222:d74ef2357f90","translation":"///   所有对应的内存释放操作。"}
+{"id":"library/alloc/src/alloc.rs:223:956c8ded8fe7","translation":"/// - 传给这个函数的指针（用来找到内存位置的值），必须是调用 [`alloc`]、"}
+{"id":"library/alloc/src/alloc.rs:224:aa4b40354066","translation":"///   [`alloc_zeroed`] 或 [`realloc`] 得到的。尤其不能传入底层"}
+{"id":"library/alloc/src/alloc.rs:225:349aa7fe3192","translation":"///   [`GlobalAlloc`] 方法返回的指针。"}
+{"id":"library/alloc/src/alloc.rs:226:35158c3e3f0f","translation":"/// - 这个函数分配的内存，其大小和最低对齐要求（起始地址必须是某个数的倍数）"}
+{"id":"library/alloc/src/alloc.rs:227:00508e094910","translation":"///   都恰好由 `layout` 指定，即使底层分配器给出了更强的保证也一样。"}
+{"id":"library/alloc/src/alloc.rs:228:9d9268c6e68d","translation":"/// - 这块内存只能通过调用 [`dealloc`] 或 [`realloc`] 来释放。尤其要注意，"}
+{"id":"library/alloc/src/alloc.rs:229:83cfe4ddc42a","translation":"///   指向这块内存的指针，不能直接传给底层 [`GlobalAlloc`] 的相应方法。"}
+{"id":"library/alloc/src/alloc.rs:230:71bc55256750","translation":"///   在调用那两个函数中的任何一个之前，访问这块内存时，"}
+{"id":"library/alloc/src/alloc.rs:231:4adfe1a41db6","translation":"///   如果用的指针不是从本函数的返回值派生出来的，就会发生未定义行为（Rust 不规定会发生什么）。"}
+{"id":"library/alloc/src/alloc.rs:232:d9200c61a1bc","translation":"///   比如，不能用底层分配器可能留在内部的指针来访问。"}
+{"id":"library/alloc/src/alloc.rs:233:4fd5c6d70b83","translation":"/// - 如果新分配的内存变大了，新增的部分"}
+{"id":"library/alloc/src/alloc.rs:234:345119a4ce07","translation":"///   在函数返回前会被设为未初始化状态（不能把里面的内容当作有效值读）。"}
+{"id":"library/alloc/src/alloc.rs:235:d2a07562d3f9","translation":"/// - 如果分配的内存变小了，旧内存中被裁掉的部分"}
+{"id":"library/alloc/src/alloc.rs:236:ac7279adb8a6","translation":"///   会在函数调用底层分配器之前被设为未初始化状态。"}
+{"id":"library/alloc/src/alloc.rs:238:49bcfccf6229","translation":"/// 预计这个函数届时会被弃用（不再推荐使用），由 `grow` 和 `shrink` 方法取代。"}
+{"id":"library/alloc/src/alloc.rs:239:2424a1f8a3ac","translation":"/// 这两个方法属于 [`Global`] 类型。这里的“届时”，是指该类型和 [`Allocator`] trait（规定类型需提供哪些能力的约定）都进入稳定版以后。"}
+{"id":"library/alloc/src/alloc.rs:241:c1ed6b0a1335","translation":"/// 本函数保证绝不会引发栈展开（发生 panic 后逐层退出函数并清理）。不过，如果调用方"}
+{"id":"library/alloc/src/alloc.rs:242:2a7bc678a55f","translation":"/// 用 [`handle_alloc_error`] 处理错误，以后仍有可能发生栈展开。"}
+{"id":"library/alloc/src/alloc.rs:244:efc1a6220cbb","translation":"/// # 安全要求"}
+{"id":"library/alloc/src/alloc.rs:246:229791df18af","translation":"/// 见 [`GlobalAlloc::realloc`]。"}

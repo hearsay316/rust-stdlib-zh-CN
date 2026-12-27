@@ -1,0 +1,32 @@
+{"id":"library/core/src/ffi/va_list.rs:150:94297e24c65b","translation":"        /// 详情见 [LLVM 源码][LLVM source]。在裸机（不运行操作系统）上，Hexagon 使用不透明指针（看不到它所指数据的内部结构）。"}
+{"id":"library/core/src/ffi/va_list.rs:152:3919810c8b1f","translation":"        /// `va_copy` 用的是 `memcpy`：<https://github.com/llvm/llvm-project/blob/5aee01a3df011e660f26660bc30a8c94a1651d8e/llvm/lib/Target/Hexagon/HexagonISelLowering.cpp#L1087-L1102>"}
+{"id":"library/core/src/ffi/va_list.rs:154:baae7414c5ce","translation":"        /// [LLVM source]:"}
+{"id":"library/core/src/ffi/va_list.rs:155:ce2c3121e210","translation":"        /// https://github.com/llvm/llvm-project/blob/0cdc1b6dd4a870fc41d4b15ad97e0001882aba58/clang/lib/CodeGen/Targets/Hexagon.cpp#L407-L417"}
+{"id":"library/core/src/ffi/va_list.rs:177:b0b4c5e39388","translation":"        /// `va_list` 的基本实现。"}
+{"id":"library/core/src/ffi/va_list.rs:179:da420afbe39b","translation":"        /// `va_copy` 用的是 `memcpy`：<https://github.com/llvm/llvm-project/blob/87e8e7d8f0db53060ef2f6ef4ab612fc0f2b4490/llvm/lib/Transforms/IPO/ExpandVariadics.cpp#L127-L129>"}
+{"id":"library/core/src/ffi/va_list.rs:188:c66d1280ee90","translation":"/// 这是一个可变参数列表，在 ABI（应用二进制接口，规定编译后的程序怎样传参等）上与 C 的 `va_list` 兼容。"}
+{"id":"library/core/src/ffi/va_list.rs:190:00dff4b6c8da","translation":"/// 编译器在 C 可变参数函数中对 `...` 脱糖（把简写展开成基本写法）时，会创建一个 `VaList`。"}
+{"id":"library/core/src/ffi/va_list.rs:191:f833a641696d","translation":"/// 这个值会自动初始化（相当于在 C 中调用 `va_start`）。"}
+{"id":"library/core/src/ffi/va_list.rs:216:acfa117f9d47","translation":"/// [`VaList::next_arg`] 方法读取可变参数列表中的下一个参数，"}
+{"id":"library/core/src/ffi/va_list.rs:217:138b78f26a64","translation":"/// 相当于 C 的 `va_arg`。"}
+{"id":"library/core/src/ffi/va_list.rs:219:8f54b607c4aa","translation":"/// 克隆 `VaList` 相当于调用 C 的 `va_copy`，会创建一个独立的游标（记录下一个参数的位置）。"}
+{"id":"library/core/src/ffi/va_list.rs:220:df7505fd0ae3","translation":"/// 从这个游标读取参数，不会影响原游标。销毁 `VaList` 时做的事，"}
+{"id":"library/core/src/ffi/va_list.rs:221:63e47539ccc3","translation":"/// 相当于调用 C 的 `va_end`。"}
+{"id":"library/core/src/ffi/va_list.rs:223:5fd9cdac82ba","translation":"/// `VaList` 可跨越 FFI（外部函数接口，供不同语言互相调用）使用。它与当前平台的 `va_list`"}
+{"id":"library/core/src/ffi/va_list.rs:224:b6e635d48c65","translation":"/// 在内存布局和 ABI 上完全一致。"}
+{"id":"library/core/src/ffi/va_list.rs:251:5e881564f30c","translation":"    /// 克隆 [`VaList`]，为同一份可变参数列表创建另一个独立的游标。"}
+{"id":"library/core/src/ffi/va_list.rs:253:5015b583000d","translation":"    /// 对应 C 的 `va_copy`。"}
+{"id":"library/core/src/ffi/va_list.rs:267:0315f0098c08","translation":"    /// 销毁 [`VaList`]。"}
+{"id":"library/core/src/ffi/va_list.rs:269:f736361025b1","translation":"    /// 对应 C 的 `va_end`。"}
+{"id":"library/core/src/ffi/va_list.rs:280:87a6287f4292","translation":"/// 可以用 [`VaList::next_arg`] 读取的类型。"}
+{"id":"library/core/src/ffi/va_list.rs:282:a2835609cbdf","translation":"/// 在当前平台上，凡是符合可变参数应用二进制"}
+{"id":"library/core/src/ffi/va_list.rs:283:33a960257f93","translation":"/// 接口（ABI）的原始类型，都实现了这个 trait（规定某类能力的接口）。以下类型总会实现它："}
+{"id":"library/core/src/ffi/va_list.rs:285:7ad44c8143e0","translation":"/// - [`c_int`]、[`c_long`] 和 [`c_longlong`]"}
+{"id":"library/core/src/ffi/va_list.rs:286:12a7c02e1cde","translation":"/// - [`c_uint`]、[`c_ulong`] 和 [`c_ulonglong`]"}
+{"id":"library/core/src/ffi/va_list.rs:287:9e182f9e4420","translation":"/// - [`c_double`]"}
+{"id":"library/core/src/ffi/va_list.rs:288:14ca2f240a32","translation":"/// - `*const T` 和 `*mut T`"}
+{"id":"library/core/src/ffi/va_list.rs:290:626ee3767974","translation":"/// 不要直接依赖 `i32` 或 `usize` 等类型的实现，"}
+{"id":"library/core/src/ffi/va_list.rs:291:18333911c270","translation":"/// 因为并非所有平台都提供这些实现。"}
+{"id":"library/core/src/ffi/va_list.rs:293:d32adf751aae","translation":"/// # 安全要求"}
+{"id":"library/core/src/ffi/va_list.rs:295:41dc99143179","translation":"/// C 传递可变参数时，会进行类型提升（用范围更大的类型传值）：比 [`c_int`] 小的有符号整数"}
+{"id":"library/core/src/ffi/va_list.rs:296:bebd6c610b4b","translation":"/// 提升为 [`c_int`]，比 [`c_uint`] 小的无符号整数提升为 [`c_uint`]，"}

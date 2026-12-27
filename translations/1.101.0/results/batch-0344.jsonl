@@ -1,0 +1,30 @@
+{"id": "library/core/src/ascii.rs:46:05f98c78d929", "translation": "/// * 这个函数从不生成 Unicode 转义。"}
+{"id": "library/core/src/ascii.rs:48:c498951ced9f", "translation": "/// # 示例"}
+{"id": "library/core/src/ascii/ascii_char.rs:1:a70df8173955", "translation": "//! 这里使用 `AsciiChar` 这个名字，尽管它目前并没有以这个名字对外公开，"}
+{"id": "library/core/src/ascii/ascii_char.rs:2:481ebe3a17a1", "translation": "//! 但因为这样可以避免一大堆“你确定你不是想用 `char` 吗？”之类的"}
+{"id": "library/core/src/ascii/ascii_char.rs:3:f05620a7793a", "translation": "//! 建议——只要这里有任何一点小错，rustc（Rust 编译器）就会给出这种建议；"}
+{"id": "library/core/src/ascii/ascii_char.rs:4:71743177757f", "translation": "//! 而且总的来说，这样也更清楚，因为我们在这里也会有意地提到 `char`。"}
+{"id": "library/core/src/ascii/ascii_char.rs:9:b9fb52a57c82", "translation": "/// 从 U+0000 到 U+007F 这 128 个 Unicode 字符之一，"}
+{"id": "library/core/src/ascii/ascii_char.rs:10:1149227dfa68", "translation": "/// 这部分通常被称为 [ASCII] 子集。"}
+{"id": "library/core/src/ascii/ascii_char.rs:12:c88b40307aea", "translation": "/// 正式地说，这是 Unicode 中的[第一个区块][block]，名叫 *Basic Latin*（基本拉丁字母）。"}
+{"id": "library/core/src/ascii/ascii_char.rs:13:4653553e902b", "translation": "/// 详情请看 [*C0 Controls and Basic Latin*][chart] 字符码表。"}
+{"id": "library/core/src/ascii/ascii_char.rs:15:6840d5369119", "translation": "/// 这个区块是以更早的 7 位字符编码标准为基础的，例如"}
+{"id": "library/core/src/ascii/ascii_char.rs:16:b1244ab0d17f", "translation": "/// ANSI X3.4-1977、ISO 646-1973 和 [NIST FIPS 1-2]。"}
+{"id": "library/core/src/ascii/ascii_char.rs:18:65d3394eb251", "translation": "/// # 什么时候该用它"}
+{"id": "library/core/src/ascii/ascii_char.rs:20:c86ffd7bbfa2", "translation": "/// 这个子集的主要优点是，它永远是合法的 UTF-8。因此，"}
+{"id": "library/core/src/ascii/ascii_char.rs:21:bf264c118913", "translation": "/// `&[ascii::Char]` -> `&str` 转换函数（以及其他相关的"}
+{"id": "library/core/src/ascii/ascii_char.rs:22:97ceb82caf12", "translation": "/// 转换函数）都是 O(1) 的（花费的时间不随长度变化）：*不需要*任何运行时检查。"}
+{"id": "library/core/src/ascii/ascii_char.rs:24:613ba7214198", "translation": "/// 如果你的代码要接收并处理字符串，通常应该支持 Unicode，"}
+{"id": "library/core/src/ascii/ascii_char.rs:25:548d58cc2081", "translation": "/// 因而应该接受 `str`，而不是把自己限制在 `ascii::Char` 上。"}
+{"id": "library/core/src/ascii/ascii_char.rs:27:ad2e3b68c7f7", "translation": "/// 不过，有些格式是有意设计成只输出 ASCII 的，"}
+{"id": "library/core/src/ascii/ascii_char.rs:28:945e14a7295d", "translation": "/// 为的是做到“8 位干净”（8-bit-clean，任何字节都能原样通过、不会被改动）。在这些情况下，"}
+{"id": "library/core/src/ascii/ascii_char.rs:29:2fc78e84a22d", "translation": "/// 生成 `ascii::Char` 会更简单也"}
+{"id": "library/core/src/ascii/ascii_char.rs:30:3ca611ea7fc1", "translation": "/// 更快，因为你不用去应付一般的 UTF-8 编码字符串那种每个字符宽度不定的特性，"}
+{"id": "library/core/src/ascii/ascii_char.rs:31:73ad78205de1", "translation": "/// 同时结果仍然可以自由地和 Rust 中其他处理一般 `str` 的东西一起使用。"}
+{"id": "library/core/src/ascii/ascii_char.rs:33:e562245e1f88", "translation": "/// 举例来说，一个 UUID 库可能会提供一种方法，把 UUID 的字符串"}
+{"id": "library/core/src/ascii/ascii_char.rs:34:51ed5c116628", "translation": "/// 表示形式生成为一个 `[ascii::Char; 36]`，这样既避免了内存分配，"}
+{"id": "library/core/src/ascii/ascii_char.rs:35:bba14b96a0c4", "translation": "/// 又仍然能通过 `as_str` 把它当作 UTF-8 使用，"}
+{"id": "library/core/src/ascii/ascii_char.rs:36:adc3f77bf5c0", "translation": "/// 不必为验证付出代价（也不需要 `unsafe` 代码）；而如果它是以"}
+{"id": "library/core/src/ascii/ascii_char.rs:37:bd6f83215b49", "translation": "/// `[u8; 36]` 的形式提供的，就必须这样做。"}
+{"id": "library/core/src/ascii/ascii_char.rs:39:93db4a78e1ba", "translation": "/// # 布局"}
+{"id": "library/core/src/ascii/ascii_char.rs:41:c50494e3ff8a", "translation": "/// 这个类型的大小和内存对齐（对数据在内存中位置的要求）都保证为 1 个字节。"}

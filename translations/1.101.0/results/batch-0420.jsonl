@@ -1,0 +1,32 @@
+{"id":"library/core/src/clone.rs:175:ccce19e3fb06","translation":"/// * 函数项类型（function item type，也就是为每个函数分别定义的、各不相同的类型）"}
+{"id":"library/core/src/clone.rs:176:9b8a668f4cf2","translation":"/// * 函数指针类型（例如 `fn() -> i32`）"}
+{"id":"library/core/src/clone.rs:177:cf0067f6ba46","translation":"/// * 闭包类型，前提是它们没有从周围环境里捕获（capture，把外面的变量记住留给自己用）任何值，"}
+{"id":"library/core/src/clone.rs:178:04c55a7a72b9","translation":"///   或者所有这样捕获到的值本身都实现了 `Clone`。"}
+{"id":"library/core/src/clone.rs:179:22fb6e2e5037","translation":"///   注意，通过共享引用（只能读取数据的引用）捕获的变量总是实现 `Clone`，"}
+{"id":"library/core/src/clone.rs:180:0751297f9cb1","translation":"///   即使被引用的那个值本身没有实现也一样，"}
+{"id":"library/core/src/clone.rs:181:8f3b8ddab644","translation":"///   而通过可变引用（允许修改数据的引用）捕获的变量则绝不会实现 `Clone`。"}
+{"id":"library/core/src/clone.rs:183:b3757c53e975","translation":"/// [`HashMap`]: ../../std/collections/struct.HashMap.html"}
+{"id":"library/core/src/clone.rs:184:5c2a89080b2a","translation":"/// [`HashSet`]: ../../std/collections/struct.HashSet.html"}
+{"id":"library/core/src/clone.rs:185:9e2ad7358fc6","translation":"/// [`BTreeMap`]: ../../std/collections/struct.BTreeMap.html"}
+{"id":"library/core/src/clone.rs:186:0e4eebf6d13b","translation":"/// [`BTreeSet`]: ../../std/collections/struct.BTreeSet.html"}
+{"id":"library/core/src/clone.rs:187:fd69bd2ba620","translation":"/// [`BinaryHeap`]: ../../std/collections/struct.BinaryHeap.html"}
+{"id":"library/core/src/clone.rs:188:9cfdb9ae624c","translation":"/// [impls]: #implementors"}
+{"id":"library/core/src/clone.rs:194:2367c57f5adc","translation":"    /// 返回这个值的一份副本。"}
+{"id":"library/core/src/clone.rs:196:023377a12a98","translation":"    /// 注意，“副本”的含义因类型而异："}
+{"id":"library/core/src/clone.rs:197:3d202235c5fb","translation":"    /// - 对大多数类型来说，这会创建一份深拷贝（deep copy，连同内部数据一起复制）且相互独立的副本"}
+{"id":"library/core/src/clone.rs:198:401dd9519cf6","translation":"    /// - 对于像 `&T` 这样的引用类型，这会创建另一个指向同一个值的引用"}
+{"id":"library/core/src/clone.rs:199:23d428f6b961","translation":"    /// - 对于像 [`Arc`] 或 [`Rc`] 这样的智能指针，这会让引用计数（记录有多少个指针指向同一个值）加一，"}
+{"id":"library/core/src/clone.rs:200:46b1970d05ca","translation":"    ///   新得到的指针仍然指向同一份底层数据"}
+{"id":"library/core/src/clone.rs:202:e9aef0ff53ab","translation":"    /// [`Arc`]: ../../std/sync/struct.Arc.html"}
+{"id":"library/core/src/clone.rs:203:374c8dbb9cb9","translation":"    /// [`Rc`]: ../../std/rc/struct.Rc.html"}
+{"id":"library/core/src/clone.rs:205:044320d3b993","translation":"    /// # 示例"}
+{"id":"library/core/src/clone.rs:214:10ecc9aa2e63","translation":"    /// 使用引用计数类型的示例："}
+{"id":"library/core/src/clone.rs:237:4d8bd0b76098","translation":"    /// 执行从 `source` 进行的复制赋值（copy-assignment，把来源值复制过来赋给自己）。"}
+{"id":"library/core/src/clone.rs:239:743ac7560280","translation":"    /// 在功能上，`a.clone_from(&b)` 与 `a = b.clone()` 等效，"}
+{"id":"library/core/src/clone.rs:240:ef71ace3ac7f","translation":"    /// 但它可以被重写，以便复用 `a` 已有的资源，避免不必要的"}
+{"id":"library/core/src/clone.rs:241:88e9cc57fc75","translation":"    /// 内存分配。"}
+{"id":"library/core/src/clone.rs:253:97153c350cf9","translation":"/// 表明这个类型的 `Clone` 实现和直接复制这个值是一回事。"}
+{"id":"library/core/src/clone.rs:255:d16f0a23071e","translation":"/// 标准库把它用在一些优化上：标准库会针对这个 trait 做特化（specialization，针对特定类型选用专门的实现），"}
+{"id":"library/core/src/clone.rs:256:b14bf1fc215d","translation":"/// 为某些函数选出更快的实现，例如"}
+{"id":"library/core/src/clone.rs:257:d431046e3397","translation":"/// [`clone_from_slice`](slice::clone_from_slice)。这个 trait 会被自动实现，"}
+{"id":"library/core/src/clone.rs:258:2d5f302960de","translation":"/// 只要使用了 `#[derive(Clone, Copy)]`。"}

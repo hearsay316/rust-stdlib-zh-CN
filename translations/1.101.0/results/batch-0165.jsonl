@@ -1,0 +1,32 @@
+{"id":"library/alloc/src/io/read.rs:125:470f4cfb5c66","translation":"    /// 不过，反过来，不安全代码中这个方法的 *调用者* 不能以为"}
+{"id":"library/alloc/src/io/read.rs:126:05a43fe06d20","translation":"    /// 实现会怎样使用 `buf` 这件事有任何保证。这个 trait 可以安全地实现，"}
+{"id":"library/alloc/src/io/read.rs:127:9f3640ef541a","translation":"    /// 所以那段本应往缓冲区里写数据的代码，也有可能从缓冲区里读数据。"}
+{"id":"library/alloc/src/io/read.rs:128:cbcfaae50566","translation":"    /// 你有责任确保 `buf` 在调用"}
+{"id":"library/alloc/src/io/read.rs:129:1d6c2ce6dd62","translation":"    /// `read` 之前已经初始化。用未初始化（还不能当作有效值来读）的 `buf` 来调用 `read`（比如"}
+{"id":"library/alloc/src/io/read.rs:130:49741f0c69f5","translation":"    /// 用的是通过 [`MaybeUninit<T>`] 得到的那种）并不安全，可能导致未定义行为（Rust 不规定会发生什么）。"}
+{"id":"library/alloc/src/io/read.rs:132:58dce0494381","translation":"    /// [`MaybeUninit<T>`]: core::mem::MaybeUninit"}
+{"id":"library/alloc/src/io/read.rs:134:ac3e4eecf719","translation":"    /// # 错误"}
+{"id":"library/alloc/src/io/read.rs:136:525b04c4879e","translation":"    /// 如果这个函数遇到任何形式的 I/O 错误或其他错误，就会返回"}
+{"id":"library/alloc/src/io/read.rs:137:4f3a89fd1028","translation":"    /// 一个代表错误的值。如果返回了错误，则必须"}
+{"id":"library/alloc/src/io/read.rs:138:aad9e20f6dab","translation":"    /// 保证没有读取任何字节。"}
+{"id":"library/alloc/src/io/read.rs:140:606836dd08da","translation":"    /// [`ErrorKind::Interrupted`]（操作被打断的错误）并不是致命错误；如果没有"}
+{"id":"library/alloc/src/io/read.rs:141:a0d0d268d71a","translation":"    /// 其他事可做，就应该重试这次读取操作。"}
+{"id":"library/alloc/src/io/read.rs:143:4b2b6a9576c9","translation":"    /// # 示例"}
+{"id":"library/alloc/src/io/read.rs:145:be6049374a0a","translation":"    /// `File` 实现了 `Read`："}
+{"id":"library/alloc/src/io/read.rs:147:6d245459a0f3","translation":"    /// [`Ok(n)`]: Ok"}
+{"id":"library/alloc/src/io/read.rs:148:f357155accef","translation":"    /// [`ErrorKind::Interrupted`]: crate::io::ErrorKind::Interrupted"}
+{"id":"library/alloc/src/io/read.rs:172:5547aa2a4904","translation":"    /// 和 `read` 类似，只不过它是把数据读进一个由多个缓冲区组成的切片里。"}
+{"id":"library/alloc/src/io/read.rs:174:1ea6164ab376","translation":"    /// 数据会按顺序复制过去，依次填满每个缓冲区，最后写入的那个"}
+{"id":"library/alloc/src/io/read.rs:175:cbda987e05a7","translation":"    /// 缓冲区可能只被填满一部分。这个方法必须"}
+{"id":"library/alloc/src/io/read.rs:176:3a6e69ba5892","translation":"    /// 表现得和调用一次 `read` 完全一样，只不过用的是拼接起来的"}
+{"id":"library/alloc/src/io/read.rs:177:e26625e09867","translation":"    /// 一组缓冲区。"}
+{"id":"library/alloc/src/io/read.rs:179:bd582eca200b","translation":"    /// 默认实现调用 `read` 时，传入的是所提供的第一个"}
+{"id":"library/alloc/src/io/read.rs:180:e0efbf2dd72d","translation":"    /// 非空缓冲区；如果不存在这样的缓冲区，就传入一个空的。"}
+{"id":"library/alloc/src/io/read.rs:186:d42386713f0f","translation":"    /// 判断这个 `Read`er（读取器）是否有高效的 `read_vectored`"}
+{"id":"library/alloc/src/io/read.rs:187:cd640f5fec3e","translation":"    /// 实现。"}
+{"id":"library/alloc/src/io/read.rs:189:f045ca488034","translation":"    /// 如果某个 `Read`er（读取器）没有覆盖默认的 `read_vectored`"}
+{"id":"library/alloc/src/io/read.rs:190:de25edcdf666","translation":"    /// 实现，使用它的代码可能希望完全避开这个方法，"}
+{"id":"library/alloc/src/io/read.rs:191:e46a4377f4fb","translation":"    /// 而为了获得更高的性能，把写入合并到单个缓冲区里。"}
+{"id":"library/alloc/src/io/read.rs:193:dc9ba326e441","translation":"    /// 默认实现返回 `false`。"}
+{"id":"library/alloc/src/io/read.rs:199:d0988748093a","translation":"    /// 读取这个数据源中直到 EOF（数据末尾）为止的所有字节，把它们放进 `buf`。"}
+{"id":"library/alloc/src/io/read.rs:201:522fd5d10bbb","translation":"    /// 从这个数据源读到的所有字节都会追加到指定的缓冲区"}

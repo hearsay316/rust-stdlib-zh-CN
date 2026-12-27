@@ -1,0 +1,34 @@
+{"id":"library/core/src/iter/mod.rs:23:7d8a556c698f","translation":"//! [Traits]: #traits"}
+{"id":"library/core/src/iter/mod.rs:24:6d18fceaea18","translation":"//! [Functions]: #functions"}
+{"id":"library/core/src/iter/mod.rs:25:2533276608be","translation":"//! [Structs]: #structs"}
+{"id":"library/core/src/iter/mod.rs:27:02c0347e3938","translation":"//! 就是这些！下面我们来深入了解迭代器。"}
+{"id":"library/core/src/iter/mod.rs:29:97fd939bfdf8","translation":"//! # 迭代器"}
+{"id":"library/core/src/iter/mod.rs:31:9513d64b7f9a","translation":"//! 这个模块的核心与灵魂就是 [`Iterator`] trait。"}
+{"id":"library/core/src/iter/mod.rs:32:115204ad18dd","translation":"//! [`Iterator`] 的核心部分看起来是这样的："}
+{"id":"library/core/src/iter/mod.rs:41:5b0ad8a51c95","translation":"//! 迭代器有一个方法 [`next`]（意思是“取下一个”），调用它会返回一个"}
+{"id":"library/core/src/iter/mod.rs:42:513c57c7bfda","translation":"//! <code>[Option]\\<Item></code>（也就是“要么有一个元素，要么没有”）。只要还有元素，调用 [`next`] 就会返回 [`Some(Item)`]；"}
+{"id":"library/core/src/iter/mod.rs:43:b5e30abc4bd0","translation":"//! 等所有元素都取完，它就会返回 `None`，"}
+{"id":"library/core/src/iter/mod.rs:44:71c639a4497f","translation":"//! 用来表示迭代已经结束。各个迭代器可以自己选择"}
+{"id":"library/core/src/iter/mod.rs:45:5cabd845b0e1","translation":"//! 要不要恢复迭代，因此之后再次调用 [`next`] 时，最后可能"}
+{"id":"library/core/src/iter/mod.rs:46:3fdf86fdffcb","translation":"//! 会在某个时刻重新开始返回 [`Some(Item)`]，也可能不会（例如，参见 [`TryIter`]）。"}
+{"id":"library/core/src/iter/mod.rs:48:07e1fb8ac86e","translation":"//! [`Iterator`] 的完整定义里还包括不少其他方法，"}
+{"id":"library/core/src/iter/mod.rs:49:ad30fd977808","translation":"//! 不过它们都是默认方法（不用自己写就自带的方法），是在 [`next`] 的基础上实现的，所以你"}
+{"id":"library/core/src/iter/mod.rs:50:1eab8044f997","translation":"//! 不用额外做什么就能直接用上它们。"}
+{"id":"library/core/src/iter/mod.rs:52:683f26a7a0d7","translation":"//! 迭代器还可以组合使用，把一个个迭代器串接起来完成"}
+{"id":"library/core/src/iter/mod.rs:53:2a106a5154b7","translation":"//! 更复杂的处理是很常见的做法。更多细节请看下面的[适配器](#adapters)一节，"}
+{"id":"library/core/src/iter/mod.rs:54:7c32771cb3ea","translation":"//! 那里有详细说明。"}
+{"id":"library/core/src/iter/mod.rs:56:fa2879d1f7be","translation":"//! [`Some(Item)`]: Some"}
+{"id":"library/core/src/iter/mod.rs:57:707e697f680a","translation":"//! [`next`]: Iterator::next"}
+{"id":"library/core/src/iter/mod.rs:58:9c70e8c6a056","translation":"//! [`TryIter`]: ../../std/sync/mpsc/struct.TryIter.html"}
+{"id":"library/core/src/iter/mod.rs:60:fbb528d2fac6","translation":"//! # 迭代的三种形式"}
+{"id":"library/core/src/iter/mod.rs:62:1a0aab2bbd3c","translation":"//! 有三个常见的方法可以用一个集合创建迭代器："}
+{"id":"library/core/src/iter/mod.rs:64:13adff0bc2b9","translation":"//! * `iter()`，遍历的是 `&T`。"}
+{"id":"library/core/src/iter/mod.rs:65:f566d12dcd57","translation":"//! * `iter_mut()`，遍历的是 `&mut T`。"}
+{"id":"library/core/src/iter/mod.rs:66:e25e76c94fdd","translation":"//! * `into_iter()`，遍历的是 `T`。"}
+{"id":"library/core/src/iter/mod.rs:68:34102546109c","translation":"//! 标准库里的各种类型，只要合适，就可能会实现这三种方法中的"}
+{"id":"library/core/src/iter/mod.rs:69:fade69d4a483","translation":"//! 一种或多种。"}
+{"id":"library/core/src/iter/mod.rs:71:2e6696233893","translation":"//! # 实现迭代器"}
+{"id":"library/core/src/iter/mod.rs:73:ae3f95c81fdf","translation":"//! 创建你自己的迭代器需要两步：先创建一个 `struct`，"}
+{"id":"library/core/src/iter/mod.rs:74:23e19948d13f","translation":"//! 用它保存迭代器的状态；然后再为这个 `struct` 实现 [`Iterator`]。"}
+{"id":"library/core/src/iter/mod.rs:75:63804a1bc1b0","translation":"//! 这个模块里有这么多 `struct`，原因就在这里：每个"}
+{"id":"library/core/src/iter/mod.rs:76:15c68f2fbcf2","translation":"//! 迭代器和迭代器适配器（把一个迭代器变成另一个迭代器的类型）都各自对应着一个。"}

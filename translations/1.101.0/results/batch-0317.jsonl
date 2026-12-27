@@ -1,0 +1,28 @@
+{"id":"library/core/src/alloc/mod.rs:194:7205a78fcec0","translation":"/// （前提是它不会把事情转交给内存块里的那个分配器）来释放它。"}
+{"id":"library/core/src/alloc/mod.rs:196:5a94898a358d","translation":"/// #### 包装型分配器"}
+{"id":"library/core/src/alloc/mod.rs:198:1901a2085799","translation":"/// 让一个分配器从另一个分配器那里获取内存，这种做法有时是说得通的。"}
+{"id":"library/core/src/alloc/mod.rs:199:4f0cc33a1fdd","translation":"/// 这类分配器常常可以写成一个包装器，包住某个泛型分配器类型。"}
+{"id":"library/core/src/alloc/mod.rs:201:e03612f6745c","translation":"/// 任何这类想要把从另一个分配器拿来的内存再分出去的分配器，都应该遵循"}
+{"id":"library/core/src/alloc/mod.rs:202:3fb5616b4197","translation":"/// 和集合一样的[步骤](#collections)，来保证内存有效。"}
+{"id":"library/core/src/alloc/mod.rs:203:961083842290","translation":"/// 否则，它可能无法控制内层分配器的最后一个实例何时"}
+{"id":"library/core/src/alloc/mod.rs:204:ef9b8196a008","translation":"/// 被修改，因此也就无法向它的调用者保证足够的[*所有权*][*ownership*]。"}
+{"id":"library/core/src/alloc/mod.rs:206:36e5e74cc343","translation":"/// 这样自然就形成了一条所有权链：分配器可以包装其他分配器，并按需要"}
+{"id":"library/core/src/alloc/mod.rs:207:665a159ad562","translation":"/// 把从内层分配器那里拿到的内存的一部分的所有权传下去。"}
+{"id":"library/core/src/alloc/mod.rs:209:8d87c531b683","translation":"/// 注意，在一串包装型分配器中，有可能形成环。例如，某个"}
+{"id":"library/core/src/alloc/mod.rs:210:cea75519b571","translation":"/// 分配器 `A` 到头来可能包着分配器 `B`，而后者又包着 `&A`。这会让 `A` 从自己那里拿"}
+{"id":"library/core/src/alloc/mod.rs:211:12f627b5b68e","translation":"/// 出内存来分配；在 `B` 看来，这可能像是 `A` 把指向同一块"}
+{"id":"library/core/src/alloc/mod.rs:212:77a7e8a9f2e2","translation":"/// 内存的指针交出了两次。这是允许的，因为 `A` 也把这块内存的所有权转给了它自己。"}
+{"id":"library/core/src/alloc/mod.rs:214:81910852ef21","translation":"/// 因此，一般来说，假定来自一个分配器的内存块"}
+{"id":"library/core/src/alloc/mod.rs:215:3602f0b7bb62","translation":"/// 互不重叠是不正确的，除非这两块内存当前都归你所有。"}
+{"id":"library/core/src/alloc/mod.rs:217:93732f214fd5","translation":"/// ### 内存适配"}
+{"id":"library/core/src/alloc/mod.rs:219:7bf7ce419582","translation":"/// 有些方法要求某个 `layout`（布局）*适配*一块内存，或者反过来。这"}
+{"id":"library/core/src/alloc/mod.rs:220:74a4e182878e","translation":"/// 意味着下面这些条件必须成立："}
+{"id":"library/core/src/alloc/mod.rs:221:9b3204f9622c","translation":"///  * 这块内存是从某个分配方法那里得到的，"}
+{"id":"library/core/src/alloc/mod.rs:222:b738a91db6e2","translation":"///  * [`layout.align()`] 必须与分配这块内存时所用的布局的对齐要求相同，并且"}
+{"id":"library/core/src/alloc/mod.rs:223:c7877d2bccb1","translation":"///  * [`layout.size()`] 必须落在 `min ..= max` 这个范围内，其中："}
+{"id":"library/core/src/alloc/mod.rs:224:1172e7764562","translation":"///    - `min` 是分配这块内存时所用的布局的大小，并且"}
+{"id":"library/core/src/alloc/mod.rs:225:097ff00bc165","translation":"///    - `max` 是 [`allocate`]、[`allocate_zeroed`]、"}
+{"id":"library/core/src/alloc/mod.rs:226:0451b0db6ca5","translation":"///      [`grow`]、[`grow_zeroed`] 或 [`shrink`] 实际返回的大小。"}
+{"id":"library/core/src/alloc/mod.rs:228:a5cccfa8d64b","translation":"/// # 安全要求"}
+{"id":"library/core/src/alloc/mod.rs:230:9b229f4d7409","translation":"/// `Allocator` 的实现者必须保证，它们"}
+{"id":"library/core/src/alloc/mod.rs:231:23ba28e13025","translation":"/// 从某个分配方法返回的每一块内存都指向有效的内存，"}

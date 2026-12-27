@@ -1,0 +1,32 @@
+{"id":"library/core/src/cmp.rs:6:296800d092d8","translation":"//! * [`PartialEq<Rhs>`] 重载了 `==` 和 `!=` 运算符（重载的意思是：让自己定义的类型也能用这些运算符）。如果"}
+{"id":"library/core/src/cmp.rs:7:caa9bf251ed2","translation":"//!   `Rhs`（运算符右边的类型）就是 `Self`，这个 trait（特征，一类类型共同遵守的规则）对应的是一种"}
+{"id":"library/core/src/cmp.rs:8:ed61e9216e5b","translation":"//!   部分等价关系（不完整的等价关系）。"}
+{"id":"library/core/src/cmp.rs:9:8cec520f7139","translation":"//! * [`Eq`] 表明重载后的 `==` 运算符对应的是"}
+{"id":"library/core/src/cmp.rs:10:7968f5ed5603","translation":"//!   等价关系（比较起来和数学上的“相等”一样讲得通）。"}
+{"id":"library/core/src/cmp.rs:11:697885202991","translation":"//! * [`Ord`] 和 [`PartialOrd`] 这两个 trait 让你可以为值定义全序（任意两个值都能比出先后）和"}
+{"id":"library/core/src/cmp.rs:12:6c199a1cc9dd","translation":"//!   偏序（有些值之间无法比较）。实现它们会重载"}
+{"id":"library/core/src/cmp.rs:13:44272e590803","translation":"//!   `<`、`<=`、`>` 和 `>=` 运算符。"}
+{"id":"library/core/src/cmp.rs:14:77c4dcba09f6","translation":"//! * [`Ordering`] 是一个枚举（只有固定几种取值的类型），由 [`Ord`] 和"}
+{"id":"library/core/src/cmp.rs:15:22ac10a62662","translation":"//!   [`PartialOrd`] 的主要函数返回，用来说明两个值的大小关系（小于、等于或"}
+{"id":"library/core/src/cmp.rs:16:17ee4f101c6c","translation":"//!   大于）。"}
+{"id":"library/core/src/cmp.rs:17:c458e8f9efa3","translation":"//! * [`Reverse`] 是一个结构体，让你可以轻松地把大小顺序反过来。"}
+{"id":"library/core/src/cmp.rs:18:4e1188d0205a","translation":"//! * [`max`] 和 [`min`] 是两个函数，它们基于 [`Ord`]，让你"}
+{"id":"library/core/src/cmp.rs:19:785d12de47cf","translation":"//!   可以求出两个值中较大的或较小的那个。"}
+{"id":"library/core/src/cmp.rs:21:62e191d1a343","translation":"//! 更多细节请查看列表中每一项各自的文档。"}
+{"id":"library/core/src/cmp.rs:23:31a67c3e2ca0","translation":"//! [`max`]: Ord::max"}
+{"id":"library/core/src/cmp.rs:24:599d80659c7c","translation":"//! [`min`]: Ord::min"}
+{"id":"library/core/src/cmp.rs:38:ae617a63f61e","translation":"/// 用相等运算符进行比较的 trait。"}
+{"id":"library/core/src/cmp.rs:40:fb93fe17f873","translation":"/// 为类型实现这个 trait，就能让 `==` 和 `!=` 运算符用在"}
+{"id":"library/core/src/cmp.rs:41:7feb06d51291","translation":"/// 这些类型上。"}
+{"id":"library/core/src/cmp.rs:43:ea6c5bc63488","translation":"/// `x.eq(y)` 也可以写成 `x == y`，`x.ne(y)` 也可以写成 `x != y`。"}
+{"id":"library/core/src/cmp.rs:44:ea61c39c386c","translation":"/// 在本文档后面的部分，我们使用这种更容易读的中缀写法（把运算符写在两个值中间）。"}
+{"id":"library/core/src/cmp.rs:46:4669bd3c378a","translation":"/// 有些类型不具有完整的等价关系，这个 trait 让它们也能用相等运算符来比较。例如，浮点数"}
+{"id":"library/core/src/cmp.rs:47:d44ef11709f9","translation":"/// （带小数点的数）就属于这种情况："}
+{"id":"library/core/src/cmp.rs:48:fcb08c4cdefd","translation":"/// `NaN != NaN`，所以浮点类型实现了 `PartialEq`，却没有实现"}
+{"id":"library/core/src/cmp.rs:49:bfaac3fc5f6d","translation":"/// [`trait@Eq`]。严格来说，当 `Rhs == Self` 时，这个 trait 对应的是一种"}
+{"id":"library/core/src/cmp.rs:50:4dab3ab46cce","translation":"/// [部分等价关系][partial equivalence relation]。"}
+{"id":"library/core/src/cmp.rs:52:ea9dfac6770c","translation":"/// [partial equivalence relation]: https://en.wikipedia.org/wiki/Partial_equivalence_relation"}
+{"id":"library/core/src/cmp.rs:54:d09c0815d3f0","translation":"/// 实现必须保证 `eq` 和 `ne` 彼此一致："}
+{"id":"library/core/src/cmp.rs:56:07b511c4e84f","translation":"/// - `a != b` 当且仅当 `!(a == b)`。"}
+{"id":"library/core/src/cmp.rs:58:49c13ad0f017","translation":"/// `ne` 的默认实现已经提供了这种一致性，而且几乎"}
+{"id":"library/core/src/cmp.rs:59:d9bd2960d309","translation":"/// 总是够用。没有非常充分的理由，不应该覆盖（换成自己写的版本）它。"}

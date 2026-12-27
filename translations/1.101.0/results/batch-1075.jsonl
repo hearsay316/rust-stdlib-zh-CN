@@ -1,0 +1,27 @@
+{"id":"library/core/src/ptr/mod.rs:116:98e688afbc05","translation":"//! 这样的一次分配仍然会有一个基地址。一次分配的"}
+{"id":"library/core/src/ptr/mod.rs:117:169747163560","translation":"//! 基地址不一定是唯一的。虽然目前一次分配的内存地址"}
+{"id":"library/core/src/ptr/mod.rs:118:657ddcafa714","translation":"//! 集合总是完全连续的（也就是说，没有“洞”），但是没有任何保证"}
+{"id":"library/core/src/ptr/mod.rs:119:5535ece643f8","translation":"//! 说这种情况不会在将来"}
+{"id":"library/core/src/ptr/mod.rs:120:a78d5c0778c7","translation":"//! 改变。"}
+{"id":"library/core/src/ptr/mod.rs:122:ecf3b2b1b933","translation":"//! 一次分配可以是可变的（常见情况）或者*只读*的。"}
+{"id":"library/core/src/ptr/mod.rs:123:fd9a8dbdbd07","translation":"//! 编译器会为没有内部可变性的 `static` 项隐式地引入只读分配，也会为"}
+{"id":"library/core/src/ptr/mod.rs:124:f6b36419e765","translation":"//! `const` 项这样做。对只读分配进行写入或者创建指向只读分配的可变引用"}
+{"id":"library/core/src/ptr/mod.rs:125:d16aeb986c00","translation":"//! 是未定义行为，而且大多数原子操作"}
+{"id":"library/core/src/ptr/mod.rs:126:2f140801e65f","translation":"//! 对只读分配也不支持（例外情况见[这里][atomic-ro]）。"}
+{"id":"library/core/src/ptr/mod.rs:127:042bcb669b07","translation":"//! 此外，有些特定于目标平台的内建函数在只读"}
+{"id":"library/core/src/ptr/mod.rs:128:15423d643284","translation":"//! 分配上也不受支持，即使它们的内存写入被屏蔽掉了，例如 [`_mm_maskmoveu_si128`]。"}
+{"id":"library/core/src/ptr/mod.rs:130:a35da5a6ec18","translation":"//! [atomic-ro]: crate::sync::atomic#atomic-accesses-to-read-only-memory"}
+{"id":"library/core/src/ptr/mod.rs:131:f63b8206a25a","translation":"//! [`_mm_maskmoveu_si128`]: ../../core/arch/x86/fn._mm_maskmoveu_si128.html"}
+{"id":"library/core/src/ptr/mod.rs:133:49c0a788fad9","translation":"//! 分配的行为必须像“正常”内存一样：特别是，读取不能有"}
+{"id":"library/core/src/ptr/mod.rs:134:a5d866dcedeb","translation":"//! 副作用，而写入必须通过通常的同步"}
+{"id":"library/core/src/ptr/mod.rs:135:a3cf719cf178","translation":"//! 原语对其他线程变得可见。"}
+{"id":"library/core/src/ptr/mod.rs:136:c65382e45d22","translation":"//! 分配必须支持目标平台可用的所有原子操作（由"}
+{"id":"library/core/src/ptr/mod.rs:137:48b94ae67420","translation":"//! `target_has_atomic*` 这组 cfg 标志决定）。"}
+{"id":"library/core/src/ptr/mod.rs:138:c451945506cd","translation":"//! 只读分配只需要支持[那里允许的][atomic-ro]操作。"}
+{"id":"library/core/src/ptr/mod.rs:139:a5ef0f3e7e1e","translation":"//! 原子操作所使用的确切指令通常是没有保证的，所以可移植的"}
+{"id":"library/core/src/ptr/mod.rs:140:062413f5d62d","translation":"//! 软件应该把所有 Rust 分配放在支持所有原子"}
+{"id":"library/core/src/ptr/mod.rs:141:e97582990c40","translation":"//! 指令的内存区域中。"}
+{"id":"library/core/src/ptr/mod.rs:143:6d1357fb80b3","translation":"//! 对于任何有基地址 `base`、大小 `size` 以及一组"}
+{"id":"library/core/src/ptr/mod.rs:144:bc34f8eb0b87","translation":"//! 地址 `addresses` 的分配，保证以下几点："}
+{"id":"library/core/src/ptr/mod.rs:145:f77eb5167582","translation":"//! - 对于 `addresses` 中的所有地址 `a`，`a` 在范围 `base .. (base +"}
+{"id":"library/core/src/ptr/mod.rs:146:7bf3c75d72f1","translation":"//!   size)` 内（注意这要求 `a < base + size`，而不是 `a <= base + size`）"}

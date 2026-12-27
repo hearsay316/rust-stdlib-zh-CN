@@ -1,0 +1,32 @@
+{"id": "library/core/src/ptr/mod.rs:2312:157952f53455", "translation": "/// 保证不会被编译器省略，也不会被编译器调换到其他外部可观察的"}
+{"id": "library/core/src/ptr/mod.rs:2313:331750565f8b", "translation": "/// 事件之外。关于易变写入的更详细的解释，请看 [`write_volatile`]。"}
+{"id": "library/core/src/ptr/mod.rs:2315:39f38e03218c", "translation": "/// # 存储的拆分"}
+{"id": "library/core/src/ptr/mod.rs:2317:d2f480cf29fe", "translation": "/// 这个函数究竟执行哪些硬件存储并未指定。"}
+{"id": "library/core/src/ptr/mod.rs:2318:e51d7bb7664d", "translation": "/// 目标缓冲区中的每个字节都会被覆盖至少一次，但顺序和粒度"}
+{"id": "library/core/src/ptr/mod.rs:2319:ae12b2bca4ff", "translation": "/// 未指定，并且有些字节可能被写入多次。"}
+{"id": "library/core/src/ptr/mod.rs:2321:f15ab7aff7ee", "translation": "/// 对于拆分如何发生，没有任何稳定性保证。它随时可能改变。"}
+{"id": "library/core/src/ptr/mod.rs:2323:ae87fd2e1bd2", "translation": "/// 因此，这个操作通常对 I/O 内存没什么用，除非 I/O 设备"}
+{"id": "library/core/src/ptr/mod.rs:2324:ef989740c385", "translation": "/// 不关心存储操作的顺序、次数和粒度。"}
+{"id": "library/core/src/ptr/mod.rs:2325:09a32a4f67d2", "translation": "/// 不过，这个操作仍然可以用来确保编译器不会省略对"}
+{"id": "library/core/src/ptr/mod.rs:2326:30e90d7de206", "translation": "/// [`write_bytes`] 的调用。"}
+{"id": "library/core/src/ptr/mod.rs:2328:18d05b2fde92", "translation": "/// # 安全要求"}
+{"id": "library/core/src/ptr/mod.rs:2330:1dc93cbebf66", "translation": "/// 如果违反了下面任何一个条件，行为就是未定义的："}
+{"id": "library/core/src/ptr/mod.rs:2332:be2c7c074b53", "translation": "/// * `dst` 必须对 `count * size_of::<T>()` 个字节的写入[有效][valid]，或者这个数量"}
+{"id": "library/core/src/ptr/mod.rs:2333:b55e4a8f7704", "translation": "///   必须是 0，或者 `dst` 必须指向所有 Rust 分配之外的内存，并且写入这块内存"}
+{"id": "library/core/src/ptr/mod.rs:2334:80931a695e26", "translation": "///   不能导致任何 Rust 分配内部的内存被修改。"}
+{"id": "library/core/src/ptr/mod.rs:2336:e866486beff7", "translation": "/// * `dst` 必须正确对齐。"}
+{"id": "library/core/src/ptr/mod.rs:2338:b3116d3d53ea", "translation": "/// 注意，即使实际复制的大小（`count * size_of::<T>()`）是"}
+{"id": "library/core/src/ptr/mod.rs:2339:36cb60aa2565", "translation": "/// `0`，这个指针也必须正确对齐。"}
+{"id": "library/core/src/ptr/mod.rs:2341:07d4252e8ec1", "translation": "/// 此外，注意用这种方式改变 `*dst`，如果写入的字节不是某个"}
+{"id": "library/core/src/ptr/mod.rs:2342:1cfef2426385", "translation": "/// `T` 的有效表示，之后很容易导致未定义行为（UB）。"}
+{"id": "library/core/src/ptr/mod.rs:2344:3ceaa983dee2", "translation": "/// [valid]: self#safety"}
+{"id": "library/core/src/ptr/mod.rs:2346:af2bd20ae798", "translation": "/// # 示例"}
+{"id": "library/core/src/ptr/mod.rs:2348:f91ec7056236", "translation": "/// 基本用法："}
+{"id": "library/core/src/ptr/mod.rs:2381:8943bf260a8b", "translation": "/// 计算一个能提高指针对齐程度的元素偏移量。"}
+{"id": "library/core/src/ptr/mod.rs:2383:e64c57c382e0", "translation": "/// 计算一个元素偏移量（不是字节偏移量），把它加到给定的指针 `p` 上，会把 `p` 的对齐至少提高到给定的对齐 `a`。"}
+{"id": "library/core/src/ptr/mod.rs:2385:9e576c7ec6d1", "translation": "/// # 安全要求"}
+{"id": "library/core/src/ptr/mod.rs:2386:3e06106bd0fc", "translation": "/// `a` 必须是 2 的幂。"}
+{"id": "library/core/src/ptr/mod.rs:2388:7480f5ffd532", "translation": "/// # 注意"}
+{"id": "library/core/src/ptr/mod.rs:2389:5895e693de6d", "translation": "/// 这个实现经过精心调整，不会 panic。如果它 panic 了，就是未定义行为（UB）。"}
+{"id": "library/core/src/ptr/mod.rs:2390:b42caeae566e", "translation": "/// 这里唯一真正可以做的改动，是修改 `INV_TABLE_MOD_16` 以及相关的"}
+{"id": "library/core/src/ptr/mod.rs:2391:86f805b213cd", "translation": "/// 常量。"}

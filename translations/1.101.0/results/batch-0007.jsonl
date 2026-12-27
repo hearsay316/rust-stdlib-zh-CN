@@ -1,0 +1,36 @@
+{"id":"library/alloc/src/borrow.rs:89:828b665015ed","translation":"/// 能装下借用的数据，让你只读访问（能读，不能改）。"}
+{"id":"library/alloc/src/borrow.rs:90:d9cd02236a49","translation":"/// 它把克隆推迟到需要改动数据，或要取得所有权（负责管理该值的资格）时才做。"}
+{"id":"library/alloc/src/borrow.rs:91:5d235e19c83e","translation":"/// 为了处理各种借用数据，它使用了 `Borrow` trait（规定类型需提供哪些能力的约定）。"}
+{"id":"library/alloc/src/borrow.rs:93:546838506449","translation":"/// `Cow` 实现了 `Deref`（让你能像使用所指的值那样使用指针）。所以可以直接调用"}
+{"id":"library/alloc/src/borrow.rs:94:b5e6a0814a72","translation":"/// 里面的数据上那些不会改动数据的方法。如果想修改数据，"}
+{"id":"library/alloc/src/borrow.rs:95:11aa5595446a","translation":"/// `to_mut` 会拿到一个指向自有值的可变引用（可以通过它修改数据）。"}
+{"id":"library/alloc/src/borrow.rs:96:309e5d35a8f1","translation":"/// 必要时会先克隆一份数据。"}
+{"id":"library/alloc/src/borrow.rs:98:d062f6f58cfd","translation":"/// 如果需要用带引用计数（记录有多少持有者）的指针，可以看看"}
+{"id":"library/alloc/src/borrow.rs:99:7c3c6f218a75","translation":"/// [`Rc::make_mut`][crate::rc::Rc::make_mut] 和"}
+{"id":"library/alloc/src/borrow.rs:100:814f45987182","translation":"/// [`Arc::make_mut`][crate::sync::Arc::make_mut]。它们也能做到"}
+{"id":"library/alloc/src/borrow.rs:101:d9667f62e97d","translation":"/// 写时克隆。"}
+{"id":"library/alloc/src/borrow.rs:103:13d32c639943","translation":"/// # 示例"}
+{"id":"library/alloc/src/borrow.rs:133:6c2da0e580f9","translation":"/// 另一个例子：把 `Cow` 放在结构体（一组放在一起的字段）里："}
+{"id":"library/alloc/src/borrow.rs:173:bac1f9209803","translation":"    /// 借用的数据。"}
+{"id":"library/alloc/src/borrow.rs:177:a821c7b9d070","translation":"    /// 自己拥有的数据。"}
+{"id":"library/alloc/src/borrow.rs:216:d2916dcb3af8","translation":"    /// 如果数据是借来的，就返回 true。此时调用 `to_mut` 需要多做一些工作。"}
+{"id":"library/alloc/src/borrow.rs:218:9f1c11d51b27","translation":"    /// 注意：这里用的是关联函数（通过类型名来调用的函数），所以要写成"}
+{"id":"library/alloc/src/borrow.rs:219:977761a96711","translation":"    /// `Cow::is_borrowed(&c)`，而不能写成 `c.is_borrowed()`。这样做是为了"}
+{"id":"library/alloc/src/borrow.rs:220:423536b18522","translation":"    /// 避免和里面的数据类型的方法冲突。"}
+{"id":"library/alloc/src/borrow.rs:222:f3cecef13af4","translation":"    /// # 示例"}
+{"id":"library/alloc/src/borrow.rs:242:a929f089fe7b","translation":"    /// 如果数据是自己拥有的，就返回 true。此时调用 `to_mut` 不需要做额外的工作。"}
+{"id":"library/alloc/src/borrow.rs:244:2559fcbbec59","translation":"    /// 注意：这里用的是关联函数（通过类型名来调用的函数），所以要写成"}
+{"id":"library/alloc/src/borrow.rs:245:cfd75982d2d2","translation":"    /// `Cow::is_owned(&c)`，而不能写成 `c.is_owned()`。这样做是为了"}
+{"id":"library/alloc/src/borrow.rs:246:e404ea6091a0","translation":"    /// 避免和里面的数据类型的方法冲突。"}
+{"id":"library/alloc/src/borrow.rs:248:03f203743052","translation":"    /// # 示例"}
+{"id":"library/alloc/src/borrow.rs:265:504cf156293d","translation":"    /// 取得一个指向自有数据的可变引用（允许修改数据的引用）。"}
+{"id":"library/alloc/src/borrow.rs:267:344f3f68644c","translation":"    /// 如果数据目前是借来的，就先克隆（复制出）一份。"}
+{"id":"library/alloc/src/borrow.rs:269:14c7ccc4fc39","translation":"    /// # 示例"}
+{"id":"library/alloc/src/borrow.rs:297:1b43fd623106","translation":"    /// 取出自己拥有的数据。"}
+{"id":"library/alloc/src/borrow.rs:299:f8a8d11f363b","translation":"    /// 如果数据目前是借来的，就先克隆（复制出）一份。"}
+{"id":"library/alloc/src/borrow.rs:301:6ac5f2a5e486","translation":"    /// # 示例"}
+{"id":"library/alloc/src/borrow.rs:303:d8dfba66f6ee","translation":"    /// 对 `Cow::Borrowed` 调用 `into_owned`，会返回借用数据的一份副本："}
+{"id":"library/alloc/src/borrow.rs:317:ec54baf884ae","translation":"    /// 对 `Cow::Owned` 调用 `into_owned`，会返回原先拥有的数据。它会从"}
+{"id":"library/alloc/src/borrow.rs:318:022b5f0a6d5c","translation":"    /// `Cow` 中把数据移出来，不会克隆数据。"}
+{"id":"library/alloc/src/borrow.rs:439:401a53e4a9e8","translation":"    /// 创建一个拥有数据的 Cow<'a, B>，用里面那个自有值的默认值来填充。"}
+{"id":"library/alloc/src/boxed.rs:1:98e4025ecd99","translation":"//! 用于在堆（程序可按需申请空间的内存区域）上分配空间的 `Box<T>` 类型。"}

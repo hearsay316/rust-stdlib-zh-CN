@@ -1,0 +1,33 @@
+{"id":"library/std/src/process.rs:194:58942bb0a009","translation":"/// 子进程没有 [`Drop`] 的实现，"}
+{"id":"library/std/src/process.rs:195:4a599d36ea24","translation":"/// 所以如果你不确保这个 `Child` 已经退出，它就会继续"}
+{"id":"library/std/src/process.rs:196:8e0f70e336fa","translation":"/// 运行，即使在指向子进程的 `Child` 句柄已经离开了"}
+{"id":"library/std/src/process.rs:197:f7fe175bc8cb","translation":"/// 作用域之后。"}
+{"id":"library/std/src/process.rs:199:a7ec62507823","translation":"/// 调用 [`wait`]（或者包装了它的其他函数）会让"}
+{"id":"library/std/src/process.rs:200:311b4ac998fd","translation":"/// 父进程等待，直到子进程真正退出，然后才"}
+{"id":"library/std/src/process.rs:201:90ae5d6cb320","translation":"/// 继续。"}
+{"id":"library/std/src/process.rs:203:9b9cd768bb59","translation":"/// # 警告"}
+{"id":"library/std/src/process.rs:205:880c75031ee8","translation":"/// 在有些系统上，必须调用 [`wait`] 或类似的函数，操作系统才会"}
+{"id":"library/std/src/process.rs:206:8369948f8620","translation":"/// 释放资源。一个已经终止但还没有被等待的进程"}
+{"id":"library/std/src/process.rs:207:ff2b0ae667f9","translation":"/// 仍然以“僵尸”的形式存在。留下太多僵尸可能会耗尽"}
+{"id":"library/std/src/process.rs:208:59a58a93c3fd","translation":"/// 全局资源（例如进程 ID）。"}
+{"id":"library/std/src/process.rs:210:f18a78d61d94","translation":"/// 标准库*不会*自动等待子进程（即使"}
+{"id":"library/std/src/process.rs:211:0e6136772806","translation":"/// `Child` 被 drop 了也不会），这要由应用程序的开发者来"}
+{"id":"library/std/src/process.rs:212:e7419d04106f","translation":"/// 做。因此，在没有先等待子进程的情况下就 drop `Child` 句柄，"}
+{"id":"library/std/src/process.rs:213:30872a62acb9","translation":"/// 在长时间运行的应用程序中是不推荐的。"}
+{"id":"library/std/src/process.rs:215:a8d526cd38ef","translation":"/// # 示例"}
+{"id":"library/std/src/process.rs:230:fb0e85075c8b","translation":"/// [`wait`]: Child::wait"}
+{"id":"library/std/src/process.rs:236:95206bfbdfb2","translation":"    /// 用来向子进程的标准输入（stdin）写入的句柄，如果它"}
+{"id":"library/std/src/process.rs:237:2e9a131c06ee","translation":"    /// 已被捕获的话。你可能会发现这样做很有帮助："}
+{"id":"library/std/src/process.rs:243:b97a1eae9e7c","translation":"    /// 这样可以避免部分移动 `child`，从而避免把自己挡住，不能调用"}
+{"id":"library/std/src/process.rs:244:da8c74c9257f","translation":"    /// `child` 上的函数，同时使用 `stdin`。"}
+{"id":"library/std/src/process.rs:248:4a9f4b188d5e","translation":"    /// 用来从子进程的标准输出（stdout）读取的句柄，如果它"}
+{"id":"library/std/src/process.rs:249:304d1c60414f","translation":"    /// 已被捕获的话。你可能会发现这样做很有帮助："}
+{"id":"library/std/src/process.rs:255:d3b8ca9ea3d4","translation":"    /// 这样可以避免部分移动 `child`，从而避免把自己挡住，不能调用"}
+{"id":"library/std/src/process.rs:256:798d461a3faf","translation":"    /// `child` 上的函数，同时使用 `stdout`。"}
+{"id":"library/std/src/process.rs:260:11bdff5c9f68","translation":"    /// 用来从子进程的标准错误（stderr）读取的句柄，如果它"}
+{"id":"library/std/src/process.rs:261:b1b19621ab10","translation":"    /// 已被捕获的话。你可能会发现这样做很有帮助："}
+{"id":"library/std/src/process.rs:267:afd7cb9c935b","translation":"    /// 这样可以避免部分移动 `child`，从而避免把自己挡住，不能调用"}
+{"id":"library/std/src/process.rs:268:fa77ab049d27","translation":"    /// `child` 上的函数，同时使用 `stderr`。"}
+{"id":"library/std/src/process.rs:308:ee63651da95e","translation":"/// 连接到一个被启动的进程的管道。"}
+{"id":"library/std/src/process.rs:310:d5361c18d701","translation":"/// 用来在这个模块和 [`imp`] 之间传递管道句柄。"}
+{"id":"library/std/src/process.rs:317:e98f94baa68a","translation":"/// 指向子进程标准输入（stdin）的一个句柄。"}

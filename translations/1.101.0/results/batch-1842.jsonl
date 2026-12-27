@@ -1,0 +1,32 @@
+{"id": "library/std/src/thread/functions.rs:42:4152c1b0b40d", "translation": "///   提醒一下，[`Send`] 标记 trait 表达的是：把它从一个线程"}
+{"id": "library/std/src/thread/functions.rs:43:4e2b63a42b8e", "translation": "///   传给另一个线程是安全的。[`Sync`] 表达的是：把指向它的"}
+{"id": "library/std/src/thread/functions.rs:44:8e89cc7ef19d", "translation": "///   引用从一个线程传给另一个线程是安全的。"}
+{"id": "library/std/src/thread/functions.rs:46:e94262f61d89", "translation": "/// # 可能引发 panic 的情况"}
+{"id": "library/std/src/thread/functions.rs:48:f93f35be5d35", "translation": "/// 如果操作系统创建线程失败，就会 panic（程序报错并中止）；请改用 [`Builder::spawn`]，"}
+{"id": "library/std/src/thread/functions.rs:49:41cdb8483971", "translation": "/// 它能让你从这类错误中恢复。"}
+{"id": "library/std/src/thread/functions.rs:51:350a9dfd50a1", "translation": "/// # 示例"}
+{"id": "library/std/src/thread/functions.rs:53:9a10b06a0a78", "translation": "/// 创建一个线程。"}
+{"id": "library/std/src/thread/functions.rs:65:bbcc320dffe8", "translation": "/// 正如模块文档里提到的，线程之间通常被设计成"}
+{"id": "library/std/src/thread/functions.rs:66:23ad44c82ba6", "translation": "/// 用 [`channels`]（通道）来通信，下面是它通常的样子。"}
+{"id": "library/std/src/thread/functions.rs:68:4380a1e6bcaf", "translation": "/// 这个例子还展示了怎样用 `move` 来把值的所有权"}
+{"id": "library/std/src/thread/functions.rs:69:c10ace14d252", "translation": "/// 交给一个线程。"}
+{"id": "library/std/src/thread/functions.rs:91:9d5dc30bf9c8", "translation": "/// 线程还可以通过它的 [`JoinHandle`] 返回一个值，你可以"}
+{"id": "library/std/src/thread/functions.rs:92:83b3f5567101", "translation": "/// 利用这一点来做异步计算（不过用 future 可能更"}
+{"id": "library/std/src/thread/functions.rs:93:951965fde688", "translation": "/// 合适）。"}
+{"id": "library/std/src/thread/functions.rs:107:25d4302ed7ea", "translation": "/// # 注意"}
+{"id": "library/std/src/thread/functions.rs:109:257dc82de793", "translation": "/// 对于“外来的”栈回退展开操作（比如 C++ 代码抛出的异常，"}
+{"id": "library/std/src/thread/functions.rs:110:e9403853d119", "translation": "/// 或者用不同的运行时编译或链接的 Rust 代码里的 `panic!`），"}
+{"id": "library/std/src/thread/functions.rs:111:f75fea4ad0c3", "translation": "/// 这个函数和 [`catch_unwind`] 一样只提供最低限度的保证；也就是说，如果用 `thread::spawn` 创建的线程"}
+{"id": "library/std/src/thread/functions.rs:112:ebfb7a5628c7", "translation": "/// 因为这样的异常一路展开到根部，可能出现两种行为之一，"}
+{"id": "library/std/src/thread/functions.rs:113:918789008f83", "translation": "/// 而具体出现哪一种是没有规定的："}
+{"id": "library/std/src/thread/functions.rs:115:d069e0390210", "translation": "/// * 进程中止。"}
+{"id": "library/std/src/thread/functions.rs:116:6f8bea6c2278", "translation": "/// * 进程不中止，并且 [`join`] 会返回一个 `Result::Err`，"}
+{"id": "library/std/src/thread/functions.rs:117:46726334c800", "translation": "///   里面装着一个不透明（看不到内部实现）的类型。"}
+{"id": "library/std/src/thread/functions.rs:119:4e8cf32fc3d2", "translation": "/// [`catch_unwind`]: ../../std/panic/fn.catch_unwind.html"}
+{"id": "library/std/src/thread/functions.rs:120:8688199aa85b", "translation": "/// [`channels`]: crate::sync::mpsc"}
+{"id": "library/std/src/thread/functions.rs:121:e089fd3d087b", "translation": "/// [`join`]: JoinHandle::join"}
+{"id": "library/std/src/thread/functions.rs:122:c71c62b160a5", "translation": "/// [`Err`]: crate::result::Result::Err"}
+{"id": "library/std/src/thread/functions.rs:134:0bba3c5b9c70", "translation": "/// 协作式地把时间片让给操作系统的调度器。"}
+{"id": "library/std/src/thread/functions.rs:136:8a9dd5aa677a", "translation": "/// 它会调用底层操作系统调度器的“让出”（yield）原语，表示"}
+{"id": "library/std/src/thread/functions.rs:137:2afa845589b2", "translation": "/// 调用线程愿意放弃它剩余的时间片，"}
+{"id": "library/std/src/thread/functions.rs:138:d103435692a0", "translation": "/// 好让操作系统可以在 CPU 上调度其他线程。"}

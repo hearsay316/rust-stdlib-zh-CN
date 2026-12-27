@@ -1,0 +1,30 @@
+{"id":"library/std/src/env.rs:674:8a6e25bbd91a","translation":"/// - 如果 'USERPROFILE' 环境变量已经设置，并且不是空字符串，就返回它的值。"}
+{"id":"library/std/src/env.rs:675:6af76ec34ec7","translation":"/// - 否则，会用 [`GetUserProfileDirectory`][msdn] 来返回路径。这一点将来可能会变。"}
+{"id":"library/std/src/env.rs:677:de2f8f772e32","translation":"/// [msdn]: https://docs.microsoft.com/en-us/windows/win32/api/userenv/nf-userenv-getuserprofiledirectorya"}
+{"id":"library/std/src/env.rs:679:9725afb4495f","translation":"/// 在 UWP（通用 Windows 平台）目标上，这个函数没有实现，总是返回 `None`。"}
+{"id":"library/std/src/env.rs:681:ba154d18e340","translation":"/// 在 Rust 1.85.0 之前，这个函数在 Windows 上"}
+{"id":"library/std/src/env.rs:682:59f3a57f8c8a","translation":"/// 返回的是 'HOME' 环境变量的值，在 Cygwin 或 Mingw 环境中，它可能返回像 `/home/you`"}
+{"id":"library/std/src/env.rs:683:7dca21cc4bda","translation":"/// 这样的非标准路径，而不是 `C:\\Users\\you`。"}
+{"id":"library/std/src/env.rs:685:91642797bc8a","translation":"/// # 示例"}
+{"id":"library/std/src/env.rs:702:13be0e4d42d7","translation":"/// 返回一个临时目录的路径。"}
+{"id":"library/std/src/env.rs:704:893ef89cd363","translation":"/// 这个临时目录可能在多个用户之间共享，或者在具有不同"}
+{"id":"library/std/src/env.rs:705:c83706dc3745","translation":"/// 权限的进程之间共享；因此，在临时目录里创建任何文件或目录"}
+{"id":"library/std/src/env.rs:706:8d79873cc56c","translation":"/// 都必须使用一种安全的方法来创建名字唯一的"}
+{"id":"library/std/src/env.rs:707:3e3b04308395","translation":"/// 文件。用一个固定或可预测的名字创建文件或目录"}
+{"id":"library/std/src/env.rs:708:0ca274d5cbe3","translation":"/// 可能导致“不安全的临时文件”这类安全漏洞。请考虑"}
+{"id":"library/std/src/env.rs:709:c7a3db2e32b9","translation":"/// 使用一个能安全创建临时文件或目录的 crate。"}
+{"id":"library/std/src/env.rs:711:740f2aafda36","translation":"/// 注意，返回的值可能是一个符号链接，而不是一个目录。"}
+{"id":"library/std/src/env.rs:713:359e8e7380e3","translation":"/// # 平台特有的行为"}
+{"id":"library/std/src/env.rs:715:6bfa11f54d4e","translation":"/// 在 Unix 上，如果 `TMPDIR` 环境变量已经设置，就返回它的值，"}
+{"id":"library/std/src/env.rs:716:b5eece2bdb80","translation":"/// 否则，返回的值取决于操作系统："}
+{"id":"library/std/src/env.rs:717:e13823951aab","translation":"/// - 在 Android 上，没有全局的临时文件夹（它通常是"}
+{"id":"library/std/src/env.rs:718:2223b6d6b3b1","translation":"///   按应用分配的）；如果程序运行在应用的命名空间里，并且系统版本是 Android 13（或更高），"}
+{"id":"library/std/src/env.rs:719:23c3e134e746","translation":"///   它会返回应用的缓存目录，否则"}
+{"id":"library/std/src/env.rs:720:ae5a8ecbd3d3","translation":"///   返回 `/data/local/tmp`。"}
+{"id":"library/std/src/env.rs:721:75a89a78d367","translation":"/// - 在基于 Darwin 的操作系统（macOS、iOS 等）上，它返回"}
+{"id":"library/std/src/env.rs:722:36781cc013d2","translation":"///   `confstr(_CS_DARWIN_USER_TEMP_DIR, ...)` 提供的目录，这是 [Apple 的"}
+{"id":"library/std/src/env.rs:723:4bc09bbe3279","translation":"///   安全指南][appledoc]所推荐的。"}
+{"id":"library/std/src/env.rs:724:ee62a4e1559a","translation":"/// - 在所有其他基于 Unix 的操作系统上，它返回 `/tmp`。"}
+{"id":"library/std/src/env.rs:726:b004c5e40470","translation":"/// 在 Windows 上，这个行为和 [`GetTempPath2`][GetTempPath2] /"}
+{"id":"library/std/src/env.rs:727:fbae7ab91ded","translation":"/// [`GetTempPath`][GetTempPath] 的等价，这个函数内部使用的就是它们。"}
+{"id":"library/std/src/env.rs:728:c738eaeeec9b","translation":"/// 具体来说，对于非 SYSTEM 的进程，这个函数会检查"}

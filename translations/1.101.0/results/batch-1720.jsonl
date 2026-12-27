@@ -1,0 +1,33 @@
+{"id":"library/std/src/sync/once.rs:230:b15dc6331efe","translation":"    /// 如果有某个 [`call_once()`] 调用已经成功完成，就返回 `true`。"}
+{"id":"library/std/src/sync/once.rs:231:e66ba7f27dec","translation":"    /// 具体来说，`is_completed` 在"}
+{"id":"library/std/src/sync/once.rs:232:37e905b81c43","translation":"    /// 下面的情况下会返回 false："}
+{"id":"library/std/src/sync/once.rs:233:9186a56771fa","translation":"    ///   * 根本没有调用过 [`call_once()`]，"}
+{"id":"library/std/src/sync/once.rs:234:74e391ff3bd9","translation":"    ///   * 调用了 [`call_once()`]，但它还没有完成，"}
+{"id":"library/std/src/sync/once.rs:235:e5056bcda27b","translation":"    ///   * 这个 [`Once`] 实例被毒化了"}
+{"id":"library/std/src/sync/once.rs:237:83433c7d10fb","translation":"    /// 这个函数返回 `false` 并不意味着 [`Once`] 没有被"}
+{"id":"library/std/src/sync/once.rs:238:136a71bdc3b1","translation":"    /// 执行。例如，它可能恰好在"}
+{"id":"library/std/src/sync/once.rs:239:5a0aa6514fc3","translation":"    /// `is_completed` 开始执行到它返回之间的这段时间里被执行了，这种情况下"}
+{"id":"library/std/src/sync/once.rs:240:34e3854763de","translation":"    /// 这个 `false` 返回值就已经过时了（但这仍然是允许的）。"}
+{"id":"library/std/src/sync/once.rs:242:50b889861973","translation":"    /// [`call_once()`]: Once::call_once"}
+{"id":"library/std/src/sync/once.rs:244:e440a5853c46","translation":"    /// # 示例"}
+{"id":"library/std/src/sync/once.rs:277:07bb408c4020","translation":"    /// 阻塞（停下来等待）当前线程，直到初始化完成。"}
+{"id":"library/std/src/sync/once.rs:279:59f75623fef1","translation":"    /// # 示例"}
+{"id":"library/std/src/sync/once.rs:295:ec48551e24cb","translation":"    /// # 可能引发 panic 的情况"}
+{"id":"library/std/src/sync/once.rs:297:9202066761f1","translation":"    /// 如果这个 [`Once`] 因为某个初始化闭包发生了 panic 而被毒化，"}
+{"id":"library/std/src/sync/once.rs:298:00860f0c4efa","translation":"    /// 这个方法也会发生 panic。请改用 [`wait_force`](Self::wait_force)，"}
+{"id":"library/std/src/sync/once.rs:299:8cc30c416b94","translation":"    /// 如果你不想要这种行为的话。"}
+{"id":"library/std/src/sync/once.rs:309:dfc4d40cf504","translation":"    /// 阻塞（停下来等待）当前线程，直到初始化完成，"}
+{"id":"library/std/src/sync/once.rs:310:227a536b5ce4","translation":"    /// 并忽略毒化。"}
+{"id":"library/std/src/sync/once.rs:312:e516f9cbd852","translation":"    /// 如果这个 [`Once`] 被毒化了，这个函数会一直阻塞（停下来等待），直到它"}
+{"id":"library/std/src/sync/once.rs:313:651b95d08fe0","translation":"    /// 完成，而不像 [`Once::wait()`] 那样在这种情况下发生 panic。"}
+{"id":"library/std/src/sync/once.rs:323:ce879d57dd58","translation":"    /// 返回这个 `Once` 实例的当前状态。"}
+{"id":"library/std/src/sync/once.rs:325:2bf12afdf1f1","translation":"    /// 由于这需要拿到一个可变引用，此刻不可能有初始化"}
+{"id":"library/std/src/sync/once.rs:326:9a13fd7ee6cb","translation":"    /// 正在进行，所以状态一定是“未完成”、“已毒化”或"}
+{"id":"library/std/src/sync/once.rs:327:bdd909206439","translation":"    /// “已完成”之一。"}
+{"id":"library/std/src/sync/once.rs:333:22fc31f06550","translation":"    /// 设置这个 `Once` 实例的当前状态。"}
+{"id":"library/std/src/sync/once.rs:335:c1bfd7925025","translation":"    /// 由于这需要拿到一个可变引用，此刻不可能有初始化"}
+{"id":"library/std/src/sync/once.rs:336:75aa6d995c1b","translation":"    /// 正在进行，所以状态一定是“未完成”、“已毒化”或"}
+{"id":"library/std/src/sync/once.rs:337:ee7af0eeb4ca","translation":"    /// “已完成”之一。"}
+{"id":"library/std/src/sync/once.rs:354:184328cfb901","translation":"    /// 创建一个新的 `Once` 值，和 [`Once::new`] 相同。"}
+{"id":"library/std/src/sync/once.rs:362:cf02b28a64cb","translation":"    /// 如果关联的 [`Once`] 在此之前就已经被毒化了，就返回 `true`，"}
+{"id":"library/std/src/sync/once.rs:363:6169a9943195","translation":"    /// 这里的“之前”指的是调用传给 [`Once::call_once_force()`] 的闭包之前。"}

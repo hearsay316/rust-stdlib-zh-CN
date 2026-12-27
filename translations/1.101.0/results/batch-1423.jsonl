@@ -1,0 +1,35 @@
+{"id":"library/std/src/fs.rs:3338:33d2bc6c7101","translation":"/// 这个函数目前对应于 Windows 上的 `CreateHardLink` 函数。"}
+{"id":"library/std/src/fs.rs:3339:eb4998738cd9","translation":"/// 在大多数 Unix 系统上，它对应于不带任何标志的 `linkat` 函数。"}
+{"id":"library/std/src/fs.rs:3340:f0ae2b2227aa","translation":"/// 在 VxWorks 和 Redox 上，它对应的是 `link` 函数。"}
+{"id":"library/std/src/fs.rs:3341:3dbe294dade0","translation":"/// 在 MacOS 上，如果 `linkat` 函数可用，它就使用这个函数，但在非常老的"}
+{"id":"library/std/src/fs.rs:3342:426ad71d9026","translation":"/// 没有 `linkat` 的系统上，会在运行时改为选择 `link`。"}
+{"id":"library/std/src/fs.rs:3343:a3a6b04cad47","translation":"/// 注意，这一点[将来可能会变][changes]。"}
+{"id":"library/std/src/fs.rs:3345:4361a04f7c36","translation":"/// [changes]: io#platform-specific-behavior"}
+{"id":"library/std/src/fs.rs:3347:cae3825e288e","translation":"/// # 错误"}
+{"id":"library/std/src/fs.rs:3349:29d9080d4b0b","translation":"/// 这个函数在以下情况下会返回一个错误，但并不"}
+{"id":"library/std/src/fs.rs:3350:d3ae9873f2df","translation":"/// 限于这些情况："}
+{"id":"library/std/src/fs.rs:3352:e390ae368d53","translation":"/// * `original` 路径不是一个文件，或者不存在。"}
+{"id":"library/std/src/fs.rs:3353:6fef678f429d","translation":"/// * 'link' 路径已经存在。"}
+{"id":"library/std/src/fs.rs:3355:219b035887d0","translation":"/// # 示例"}
+{"id":"library/std/src/fs.rs:3372:0b5ac0cdcf07","translation":"/// 在文件系统上创建一个新的符号链接。"}
+{"id":"library/std/src/fs.rs:3374:97db92639bfa","translation":"/// `link` 路径会是一个指向 `original` 路径的符号链接。"}
+{"id":"library/std/src/fs.rs:3375:b3eda74d532b","translation":"/// 在 Windows 上，这会是一个文件符号链接，而不是目录符号链接；"}
+{"id":"library/std/src/fs.rs:3376:93c8d6cd6b90","translation":"/// 因此，应该改用针对特定平台的 [`std::os::unix::fs::symlink`]"}
+{"id":"library/std/src/fs.rs:3377:dd623c071f1f","translation":"/// 和 [`std::os::windows::fs::symlink_file`] 或 [`symlink_dir`]，"}
+{"id":"library/std/src/fs.rs:3378:3e03098db3e9","translation":"/// 以便把意图表达清楚。"}
+{"id":"library/std/src/fs.rs:3380:2674229292d5","translation":"/// [`std::os::unix::fs::symlink`]: crate::os::unix::fs::symlink"}
+{"id":"library/std/src/fs.rs:3381:5de2b0eb51ef","translation":"/// [`std::os::windows::fs::symlink_file`]: crate::os::windows::fs::symlink_file"}
+{"id":"library/std/src/fs.rs:3382:7fb39a24b7bb","translation":"/// [`symlink_dir`]: crate::os::windows::fs::symlink_dir"}
+{"id":"library/std/src/fs.rs:3384:463c070302ac","translation":"/// # 示例"}
+{"id":"library/std/src/fs.rs:3404:ebe705f175af","translation":"/// 读取一个符号链接，返回这个链接所指向的文件。"}
+{"id":"library/std/src/fs.rs:3406:7799b7f14a42","translation":"/// # 平台特有的行为"}
+{"id":"library/std/src/fs.rs:3408:eaec855f6c28","translation":"/// 这个函数目前对应于 Unix 上的 `readlink` 函数"}
+{"id":"library/std/src/fs.rs:3409:bd991837f27f","translation":"/// 和 Windows 上的 `CreateFile` 函数（带 `FILE_FLAG_OPEN_REPARSE_POINT` 和"}
+{"id":"library/std/src/fs.rs:3410:eca1adb81dac","translation":"/// `FILE_FLAG_BACKUP_SEMANTICS` 标志）。"}
+{"id":"library/std/src/fs.rs:3411:47a8b59d863e","translation":"/// 注意，这一点[将来可能会变][changes]。"}
+{"id":"library/std/src/fs.rs:3413:164e75598be1","translation":"/// [changes]: io#platform-specific-behavior"}
+{"id":"library/std/src/fs.rs:3415:4274f432881c","translation":"/// # 错误"}
+{"id":"library/std/src/fs.rs:3417:6538ea02fa14","translation":"/// 这个函数在以下情况下会返回一个错误，但并不"}
+{"id":"library/std/src/fs.rs:3418:50fdab7e8e25","translation":"/// 限于这些情况："}
+{"id":"library/std/src/fs.rs:3420:c9d27febf8bb","translation":"/// * `path` 不是一个符号链接。"}
+{"id":"library/std/src/fs.rs:3421:403b7541feec","translation":"/// * `path` 不存在。"}

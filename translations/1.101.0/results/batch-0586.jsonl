@@ -1,0 +1,33 @@
+{"id":"library/core/src/io/write.rs:17:0413505b7581","translation":"/// 写入器的设计目标是能彼此组合（一个套在另一个外面用）。"}
+{"id":"library/core/src/io/write.rs:18:3bdaf47016a3","translation":"/// [`std::io`] 中许多实现都接收并返回实现了 `Write`"}
+{"id":"library/core/src/io/write.rs:19:a0d2434d2e95","translation":"/// trait 的类型。"}
+{"id":"library/core/src/io/write.rs:21:2d828df8f46e","translation":"/// [`write`]: Write::write"}
+{"id":"library/core/src/io/write.rs:22:cfe4667c0de8","translation":"/// [`flush`]: Write::flush"}
+{"id":"library/core/src/io/write.rs:23:7b3fb2e8891f","translation":"/// [`std::io`]: crate::io"}
+{"id":"library/core/src/io/write.rs:25:ab169801aa34","translation":"/// # 示例"}
+{"id":"library/core/src/io/write.rs:45:ea4bb7781c9b","translation":"/// 这个 trait 还提供了一些方便用的方法，比如 [`write_all`]，它会"}
+{"id":"library/core/src/io/write.rs:46:e4d2852eafa5","translation":"/// 循环调用 `write`，直到它的全部输入都写完为止。"}
+{"id":"library/core/src/io/write.rs:48:8df0915a180e","translation":"/// [`write_all`]: Write::write_all"}
+{"id":"library/core/src/io/write.rs:53:392bb7798a58","translation":"    /// 把一个缓冲区写进这个写入器，并返回写入了多少字节。"}
+{"id":"library/core/src/io/write.rs:55:1b1d0a9d50a6","translation":"    /// 这个函数会尝试写入 `buf` 的全部内容，但"}
+{"id":"library/core/src/io/write.rs:56:f8818593f5f3","translation":"    /// 整个写入过程可能不会成功，也可能产生一个"}
+{"id":"library/core/src/io/write.rs:57:6b6453a93c66","translation":"    /// 错误。通常，一次 `write` 调用代表的是向"}
+{"id":"library/core/src/io/write.rs:58:82f1acf3bf44","translation":"    /// 被包装的对象写入数据的一次尝试。"}
+{"id":"library/core/src/io/write.rs:60:ab220593bb7d","translation":"    /// 调用 `write` 时，并不保证会一直阻塞（停在这里等待）到数据"}
+{"id":"library/core/src/io/write.rs:61:9fda6a259e88","translation":"    /// 写完；如果某次写入本来需要阻塞，也可以通过"}
+{"id":"library/core/src/io/write.rs:62:74536bb4f0e7","translation":"    /// 一个 [`Err`] 变体（表示出错的返回值）来表明这一点。"}
+{"id":"library/core/src/io/write.rs:64:4a3b73a557e8","translation":"    /// 如果这个方法用掉了 `buf` 中 `n > 0` 个字节，它就必须返回 [`Ok(n)`]。"}
+{"id":"library/core/src/io/write.rs:65:04159420747d","translation":"    /// 如果返回值是 `Ok(n)`，那么 `n` 必须满足 `n <= buf.len()`。"}
+{"id":"library/core/src/io/write.rs:66:23656dee9257","translation":"    /// 返回值为 `Ok(0)` 通常意味着底层的对象已经"}
+{"id":"library/core/src/io/write.rs:67:e5bbae4e5d63","translation":"    /// 无法再接收字节，而且以后很可能也一样，"}
+{"id":"library/core/src/io/write.rs:68:eb6fb57a7713","translation":"    /// 或者意味着传进来的缓冲区是空的。"}
+{"id":"library/core/src/io/write.rs:70:b82a0bd1e238","translation":"    /// # 错误"}
+{"id":"library/core/src/io/write.rs:72:2de0190b5290","translation":"    /// 每次调用 `write` 都可能产生一个 I/O 错误，表明这个"}
+{"id":"library/core/src/io/write.rs:73:79aafd7ec160","translation":"    /// 操作没能完成。如果返回了错误，就说明缓冲区里的"}
+{"id":"library/core/src/io/write.rs:74:ae38f2369144","translation":"    /// 字节一个都没有写到这个写入器。"}
+{"id":"library/core/src/io/write.rs:76:fe32011d8693","translation":"    /// 如果整个缓冲区没能全部"}
+{"id":"library/core/src/io/write.rs:77:55ba59a54a6a","translation":"    /// 写到这个写入器，这**不**算错误。"}
+{"id":"library/core/src/io/write.rs:79:735571707fff","translation":"    /// 属于 [`ErrorKind::Interrupted`] 这一种的错误不是致命的，"}
+{"id":"library/core/src/io/write.rs:80:d9f5e72b6a1b","translation":"    /// 如果没有别的事可做，就应该重试这次写操作。"}
+{"id":"library/core/src/io/write.rs:82:9f577e4c2fc5","translation":"    /// [`ErrorKind::Interrupted`]: crate::io::ErrorKind::Interrupted"}
+{"id":"library/core/src/io/write.rs:84:496c309e609e","translation":"    /// # 示例"}

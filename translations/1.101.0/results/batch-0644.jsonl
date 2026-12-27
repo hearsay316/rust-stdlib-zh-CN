@@ -1,0 +1,29 @@
+{"id":"library/core/src/iter/traits/iterator.rs:2638:bf63908e2251","translation":"    /// 它从一个初始值开始，构建出一个字符串，"}
+{"id":"library/core/src/iter/traits/iterator.rs:2639:418cf0367407","translation":"    /// 然后从前往后，依次把每个元素接上去："}
+{"id":"library/core/src/iter/traits/iterator.rs:2652:9ee45a147c99","translation":"    /// 对于还不太常用迭代器的人来说，很常见的做法是写一个"}
+{"id":"library/core/src/iter/traits/iterator.rs:2653:75b78a9f16c7","translation":"    /// `for` 循环来处理一组东西，逐步算出一个结果。这类代码"}
+{"id":"library/core/src/iter/traits/iterator.rs:2654:0bddd8f6a7e1","translation":"    /// 都可以改写成 `fold()`："}
+{"id":"library/core/src/iter/traits/iterator.rs:2656:4aabc97423d1","translation":"    /// [`for`]: ../../book/ch03-05-control-flow.html#looping-through-a-collection-with-for"}
+{"id":"library/core/src/iter/traits/iterator.rs:2675:ad02e34913e9","translation":"    /// [`reduce()`]: Iterator::reduce"}
+{"id":"library/core/src/iter/traits/iterator.rs:2692:90fbb1e97fff","translation":"    /// 通过反复应用一个归约（reduce，把元素一步步合并成一个）运算，"}
+{"id":"library/core/src/iter/traits/iterator.rs:2693:c3681ab84acf","translation":"    /// 把多个元素归并为单个值。"}
+{"id":"library/core/src/iter/traits/iterator.rs:2695:726bda6af2f7","translation":"    /// 如果迭代器是空的，就返回 [`None`]；否则返回"}
+{"id":"library/core/src/iter/traits/iterator.rs:2696:316239845c06","translation":"    /// 归约的结果。"}
+{"id":"library/core/src/iter/traits/iterator.rs:2698:3558c207a619","translation":"    /// 归约函数是一个带两个参数的闭包：一个“累加器”（存放到目前为止累计结果的值）和一个元素。"}
+{"id":"library/core/src/iter/traits/iterator.rs:2699:dbb094d55316","translation":"    /// 对于至少有一个元素的迭代器，这和 [`fold()`] 是一样的，"}
+{"id":"library/core/src/iter/traits/iterator.rs:2700:c7726c631388","translation":"    /// 只是把迭代器的第一个元素当作累加器的初始值，然后把"}
+{"id":"library/core/src/iter/traits/iterator.rs:2701:ad70b86771ee","translation":"    /// 后面的每个元素都折叠进去。"}
+{"id":"library/core/src/iter/traits/iterator.rs:2703:134e65a85526","translation":"    /// [`fold()`]: Iterator::fold"}
+{"id":"library/core/src/iter/traits/iterator.rs:2705:b318c2671f7f","translation":"    /// # 示例"}
+{"id":"library/core/src/iter/traits/iterator.rs:2727:085676e512ce","translation":"    /// 通过反复应用一个归约（reduce，把元素一步步合并成一个）运算，把多个元素归并为单个值。如果"}
+{"id":"library/core/src/iter/traits/iterator.rs:2728:de16f8026faa","translation":"    /// 闭包返回失败，这个失败会立即传回给调用者。"}
+{"id":"library/core/src/iter/traits/iterator.rs:2730:f7ecedfd934b","translation":"    /// 这个方法的返回类型取决于闭包的返回类型。如果闭包"}
+{"id":"library/core/src/iter/traits/iterator.rs:2731:ee2cbddaeeb3","translation":"    /// 返回 `Result<Self::Item, E>`，那么这个函数会返回 `Result<Option<Self::Item>,"}
+{"id":"library/core/src/iter/traits/iterator.rs:2732:336372024bed","translation":"    /// E>`。如果闭包返回 `Option<Self::Item>`，那么这个函数会返回"}
+{"id":"library/core/src/iter/traits/iterator.rs:2733:aac1690125d6","translation":"    /// `Option<Option<Self::Item>>`。"}
+{"id":"library/core/src/iter/traits/iterator.rs:2735:8cb73b2a9620","translation":"    /// 在空迭代器上调用时，这个函数会返回 `Some(None)` 或者"}
+{"id":"library/core/src/iter/traits/iterator.rs:2736:a96eece34558","translation":"    /// `Ok(None)`，具体是哪一个取决于所传入闭包的类型。"}
+{"id":"library/core/src/iter/traits/iterator.rs:2738:9366c939ce87","translation":"    /// 对于至少有一个元素的迭代器，这基本上等同于用迭代器的第一个元素"}
+{"id":"library/core/src/iter/traits/iterator.rs:2739:92faeee24157","translation":"    /// 作为累加器的初始值来调用 [`try_fold()`]。"}
+{"id":"library/core/src/iter/traits/iterator.rs:2741:dead245317bf","translation":"    /// [`try_fold()`]: Iterator::try_fold"}
+{"id":"library/core/src/iter/traits/iterator.rs:2743:1f14ed1a7ed4","translation":"    /// # 示例"}

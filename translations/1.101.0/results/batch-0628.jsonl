@@ -1,0 +1,29 @@
+{"id":"library/core/src/iter/traits/iterator.rs:529:fe5eeccabf14","translation":"    /// 如果两个迭代器中有任何一个返回了 [`None`]，那么对合并后的迭代器调用 [`next`]"}
+{"id":"library/core/src/iter/traits/iterator.rs:530:7957fb522c0d","translation":"    /// 就会返回 [`None`]。"}
+{"id":"library/core/src/iter/traits/iterator.rs:531:11c26a4b0537","translation":"    /// 如果合并后的迭代器已经没有可以返回的元素了，那么之后每次尝试推进它时，都会"}
+{"id":"library/core/src/iter/traits/iterator.rs:532:3acf2b547e7f","translation":"    /// 先试着推进第一个迭代器，最多推进一次；如果这样它还是给出了一个元素，就再"}
+{"id":"library/core/src/iter/traits/iterator.rs:533:3684f9351eb4","translation":"    /// 试着推进第二个迭代器，同样最多推进一次。"}
+{"id":"library/core/src/iter/traits/iterator.rs:535:452217a49ab7","translation":"    /// 如果想“撤销”把两个迭代器拉在一起的结果，请看 [`unzip`]。"}
+{"id":"library/core/src/iter/traits/iterator.rs:537:62ad15bbedaf","translation":"    /// [`unzip`]: Iterator::unzip"}
+{"id":"library/core/src/iter/traits/iterator.rs:539:bbb3e633051c","translation":"    /// # 示例"}
+{"id":"library/core/src/iter/traits/iterator.rs:541:1eeba4db344b","translation":"    /// 基本用法："}
+{"id":"library/core/src/iter/traits/iterator.rs:555:f0b4595fe2b0","translation":"    /// 因为 `zip()` 的参数类型是 [`IntoIterator`]，所以我们可以传入"}
+{"id":"library/core/src/iter/traits/iterator.rs:556:785f9caf492c","translation":"    /// 任何能转换成 [`Iterator`] 的东西，而不仅仅是"}
+{"id":"library/core/src/iter/traits/iterator.rs:557:56cccb210425","translation":"    /// [`Iterator`] 本身。例如，数组（`[T]`）实现了"}
+{"id":"library/core/src/iter/traits/iterator.rs:558:e722b1018943","translation":"    /// [`IntoIterator`]，所以可以直接传给 `zip()`："}
+{"id":"library/core/src/iter/traits/iterator.rs:572:844fe64ad0ce","translation":"    /// `zip()` 常用来把一个无限的迭代器和一个有限的迭代器拉在一起。"}
+{"id":"library/core/src/iter/traits/iterator.rs:573:8d9886c7941c","translation":"    /// 这样做没问题，是因为那个有限的迭代器最终会返回 [`None`]，"}
+{"id":"library/core/src/iter/traits/iterator.rs:574:deed2beb0559","translation":"    /// 于是这条“拉链”就到此为止。和 `(0..)` 拉在一起的做法，看上去很像 [`enumerate`]："}
+{"id":"library/core/src/iter/traits/iterator.rs:591:5c1a10a02414","translation":"    /// 如果两个迭代器的写法差不多一样，那么用 [`zip`] 写出来可能更好读："}
+{"id":"library/core/src/iter/traits/iterator.rs:609:e83076c25c1a","translation":"    /// 对比一下另一种写法："}
+{"id":"library/core/src/iter/traits/iterator.rs:626:cdc572b7e12f","translation":"    /// [`enumerate`]: Iterator::enumerate"}
+{"id":"library/core/src/iter/traits/iterator.rs:627:b56dc806493c","translation":"    /// [`next`]: Iterator::next"}
+{"id":"library/core/src/iter/traits/iterator.rs:628:df55a7a085e8","translation":"    /// [`zip`]: crate::iter::zip"}
+{"id":"library/core/src/iter/traits/iterator.rs:641:faf35bb60b1e","translation":"    /// 创建一个新的迭代器，它会把 `separator` 的拷贝放在各项之间，"}
+{"id":"library/core/src/iter/traits/iterator.rs:642:971fd2d6c7bb","translation":"    /// 这些项来自原来的迭代器。"}
+{"id":"library/core/src/iter/traits/iterator.rs:644:c9052d814292","translation":"    /// 具体来说，在 fused（熔断式：只要有一次返回“没有了”，之后就一直返回“没有了”）的迭代器上，可以保证新的迭代器"}
+{"id":"library/core/src/iter/traits/iterator.rs:645:ef83a0fef784","translation":"    /// 只会在*相邻*的两个 `Some(_)` 项之间放一份 `separator` 的拷贝。而对于不是 fused 的迭代器，"}
+{"id":"library/core/src/iter/traits/iterator.rs:646:238348a4489b","translation":"    /// 则只保证 [`intersperse`] 创建出的新迭代器会放一份拷贝，"}
+{"id":"library/core/src/iter/traits/iterator.rs:647:8a26a379c6db","translation":"    /// 也就是把 `separator` 的拷贝放在各个 `Some(_)` 项之间，尤其是紧挨着放在接下来那个"}
+{"id":"library/core/src/iter/traits/iterator.rs:648:267499d7df56","translation":"    /// `Some(_)` 项的前面。"}
+{"id":"library/core/src/iter/traits/iterator.rs:650:6f4ba5e37b4e","translation":"    /// 例如，来看看下面这个不是 fused 的迭代器："}

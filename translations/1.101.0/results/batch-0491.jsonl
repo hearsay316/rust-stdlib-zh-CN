@@ -1,0 +1,35 @@
+{"id":"library/core/src/hash/mod.rs:371:0d971f8c4603","translation":"    /// 把一个 `u32` 写入这个哈希器（负责计算哈希值的对象）。"}
+{"id":"library/core/src/hash/mod.rs:377:7e64a251bde7","translation":"    /// 把一个 `u64` 写入这个哈希器（负责计算哈希值的对象）。"}
+{"id":"library/core/src/hash/mod.rs:383:06deb34e3c36","translation":"    /// 把一个 `u128` 写入这个哈希器（负责计算哈希值的对象）。"}
+{"id":"library/core/src/hash/mod.rs:389:d1a7a90e1750","translation":"    /// 把一个 `usize` 写入这个哈希器（负责计算哈希值的对象）。"}
+{"id":"library/core/src/hash/mod.rs:396:8603cd8f91cd","translation":"    /// 把一个 `i8` 写入这个哈希器（负责计算哈希值的对象）。"}
+{"id":"library/core/src/hash/mod.rs:402:d786926776b5","translation":"    /// 把一个 `i16` 写入这个哈希器（负责计算哈希值的对象）。"}
+{"id":"library/core/src/hash/mod.rs:408:8fa39a2685d0","translation":"    /// 把一个 `i32` 写入这个哈希器（负责计算哈希值的对象）。"}
+{"id":"library/core/src/hash/mod.rs:414:d948c02099c6","translation":"    /// 把一个 `i64` 写入这个哈希器（负责计算哈希值的对象）。"}
+{"id":"library/core/src/hash/mod.rs:420:4d46be6d750c","translation":"    /// 把一个 `i128` 写入这个哈希器（负责计算哈希值的对象）。"}
+{"id":"library/core/src/hash/mod.rs:426:f72788c50038","translation":"    /// 把一个 `isize` 写入这个哈希器（负责计算哈希值的对象）。"}
+{"id":"library/core/src/hash/mod.rs:433:a6832b90b07f","translation":"    /// 把一个长度前缀（先写上后面数据的长度）写入这个哈希器，作为做到无前缀（一个值写出的内容不会正好是另一个值写出的开头）的一部分。"}
+{"id":"library/core/src/hash/mod.rs:435:9267cd13202b","translation":"    /// 如果你在为自定义的集合实现 [`Hash`]，请先调用这个方法，再把集合的内容"}
+{"id":"library/core/src/hash/mod.rs:436:c86394770198","translation":"    /// 写入这个 `Hasher`。这样一来，"}
+{"id":"library/core/src/hash/mod.rs:437:64818f8e3bd3","translation":"    /// `(collection![1, 2, 3], collection![4, 5])` 和"}
+{"id":"library/core/src/hash/mod.rs:438:24241ce66a87","translation":"    /// `(collection![1, 2], collection![3, 4, 5])` 提供给"}
+{"id":"library/core/src/hash/mod.rs:439:7cc9ecfc29b3","translation":"    /// `Hasher` 的值序列就会不同。"}
+{"id":"library/core/src/hash/mod.rs:441:b965fc7c7a8f","translation":"    /// `impl<T> Hash for [T]` 里已经调用了这个方法，所以如果你是通过切片"}
+{"id":"library/core/src/hash/mod.rs:442:f824f859ea39","translation":"    /// （或数组、向量）自己的 `Hash::hash` 方法来计算哈希，"}
+{"id":"library/core/src/hash/mod.rs:443:fe855b990a68","translation":"    /// 就**不应该**自己再调用它。"}
+{"id":"library/core/src/hash/mod.rs:445:ea7b0b487265","translation":"    /// 这个方法只用来做域分隔（给不同用途的数据加上不同的标记，让它们不会混淆）。如果你想对"}
+{"id":"library/core/src/hash/mod.rs:446:7f3ffd968a2e","translation":"    /// 一个属于 *数据* 一部分的 `usize` 计算哈希，那么"}
+{"id":"library/core/src/hash/mod.rs:447:e6553c9c9ecd","translation":"    /// 一定要把它交给 [`Hasher::write_usize`]，而不是这个方法。"}
+{"id":"library/core/src/hash/mod.rs:449:bca4a0cbe988","translation":"    /// # 示例"}
+{"id":"library/core/src/hash/mod.rs:476:8f58fab348c8","translation":"    /// # 给实现者的说明"}
+{"id":"library/core/src/hash/mod.rs:478:f6c0cd813480","translation":"    /// 如果你已经决定，让你的 `Hasher` 甘愿承受"}
+{"id":"library/core/src/hash/mod.rs:479:a1bf4af7e2db","translation":"    /// 哈希拒绝服务攻击（Hash-DoS：攻击者故意构造大量哈希值相同的输入，让程序变得极慢），那么为了提高性能，"}
+{"id":"library/core/src/hash/mod.rs:480:7adb7e92e5fd","translation":"    /// 你可以考虑不把传入的 `len` 全部拿去算哈希，甚至完全不算。"}
+{"id":"library/core/src/hash/mod.rs:487:f875dcbf8bee","translation":"    /// 把一个 `str` 写入这个哈希器（负责计算哈希值的对象）。"}
+{"id":"library/core/src/hash/mod.rs:489:cec56f5a8bf5","translation":"    /// 如果你在实现 [`Hash`]，一般不需要调用这个方法，"}
+{"id":"library/core/src/hash/mod.rs:490:3006248c7416","translation":"    /// 因为 `impl Hash for str` 已经会调用它，所以你应该优先用那个。"}
+{"id":"library/core/src/hash/mod.rs:492:93001e88d6bd","translation":"    /// 这个方法已经自带了域分隔符（区分数据用途的标记），用来做到无前缀（一个值写出的内容不会正好是另一个值写出的开头），所以你"}
+{"id":"library/core/src/hash/mod.rs:493:8f523056c7df","translation":"    /// **不应该**在调用它之前再调用 `Self::write_length_prefix`。"}
+{"id":"library/core/src/hash/mod.rs:495:41958268464b","translation":"    /// # 给实现者的说明"}
+{"id":"library/core/src/hash/mod.rs:497:a44308ed9a83","translation":"    /// 要实现这个方法，至少有两种合理的默认做法。"}
+{"id":"library/core/src/hash/mod.rs:498:0f1592704ecd","translation":"    /// 至于哪一种会成为默认做法，目前还没有定，所以现在"}

@@ -1,0 +1,36 @@
+{"id":"library/core/src/ffi/c_str.rs:30:79a86e9c51f6","translation":"/// 是借来的引用；后者是拥有所有权的"}
+{"id":"library/core/src/ffi/c_str.rs:31:9066797eb46c","translation":"/// 字符串。"}
+{"id":"library/core/src/ffi/c_str.rs:33:9efbb9ed8a0b","translation":"/// 注意，这个结构体**没有**保证的内存布局（即便有 `repr(transparent)` 也"}
+{"id":"library/core/src/ffi/c_str.rs:34:943bd82cc17d","translation":"/// 一样），所以不应该把它放进 FFI（Rust 与 C 等其他语言互相调用的接口）函数的签名里。"}
+{"id":"library/core/src/ffi/c_str.rs:35:4129c74001e2","translation":"/// 作为替代，FFI 函数的安全包装可以借助 [`CStr::as_ptr`] 和不安全的"}
+{"id":"library/core/src/ffi/c_str.rs:36:7ccdd24041c2","translation":"/// [`CStr::from_ptr`] 构造函数，向其他使用者提供一个安全的接口。"}
+{"id":"library/core/src/ffi/c_str.rs:38:0fc1ec860a29","translation":"/// # 示例"}
+{"id":"library/core/src/ffi/c_str.rs:40:566418df5f7f","translation":"/// 查看一个来自外部代码的 C 字符串："}
+{"id":"library/core/src/ffi/c_str.rs:56:c52450bf5aa2","translation":"/// 传递一个源自 Rust 的 C 字符串："}
+{"id":"library/core/src/ffi/c_str.rs:71:d31e8bd6f950","translation":"/// 把一个来自外部的 C 字符串转换成 Rust 的 `String`："}
+{"id":"library/core/src/ffi/c_str.rs:91:d5bc804cd7d3","translation":"/// [str]: prim@str \"str\""}
+{"id":"library/core/src/ffi/c_str.rs:112:636e1f4eaa3a","translation":"/// 一种错误，表示 NUL 字节不在预期的位置上。"}
+{"id":"library/core/src/ffi/c_str.rs:114:8953bdb9204d","translation":"/// 用来创建 [`CStr`] 的切片必须恰好有一个 NUL 字节，"}
+{"id":"library/core/src/ffi/c_str.rs:115:7c41497c7a99","translation":"/// 而且它必须在末尾。"}
+{"id":"library/core/src/ffi/c_str.rs:117:e9912d28b0ab","translation":"/// 这个错误由 [`CStr::from_bytes_with_nul`] 方法创建。"}
+{"id":"library/core/src/ffi/c_str.rs:118:dc89ef43db1a","translation":"/// 更多信息请看它的文档。"}
+{"id":"library/core/src/ffi/c_str.rs:120:69f98b594ef2","translation":"/// # 示例"}
+{"id":"library/core/src/ffi/c_str.rs:130:f101496d238d","translation":"    /// 提供的数据在 `position` 位置有一个中间 NUL 字节。"}
+{"id":"library/core/src/ffi/c_str.rs:132:7801aa5a0b30","translation":"        /// 中间那个 NUL 字节的位置。"}
+{"id":"library/core/src/ffi/c_str.rs:135:03ab9f495843","translation":"    /// 提供的数据没有以 NUL 结尾。"}
+{"id":"library/core/src/ffi/c_str.rs:154:b3b75fa32c01","translation":"/// 一种错误，表示没有 NUL 字节。"}
+{"id":"library/core/src/ffi/c_str.rs:156:3f0df6a1e9c0","translation":"/// 用来创建 [`CStr`] 的切片必须在切片的某个位置"}
+{"id":"library/core/src/ffi/c_str.rs:157:e87aaac48e99","translation":"/// 含有一个 NUL 字节。"}
+{"id":"library/core/src/ffi/c_str.rs:159:bf141dc89a56","translation":"/// 这个错误由 [`CStr::from_bytes_until_nul`] 方法创建。"}
+{"id":"library/core/src/ffi/c_str.rs:171:3bcb002b3196","translation":"/// 把底层的字节当作普通字符串显示，其中无效的 UTF-8"}
+{"id":"library/core/src/ffi/c_str.rs:172:ac9c4c22cc8d","translation":"/// 会显示成十六进制转义符（用十六进制数表示字节的写法）。"}
+{"id":"library/core/src/ffi/c_str.rs:190:1a9f9396d0e9","translation":"    /// 把一个原始 C 字符串包装进安全的 C 字符串包装类型。"}
+{"id":"library/core/src/ffi/c_str.rs:192:3f937cbe3a73","translation":"    /// 这个函数会用 `CStr` 包装类型把传入的 `ptr` 包起来，这样"}
+{"id":"library/core/src/ffi/c_str.rs:193:121df66e0d0a","translation":"    /// 就可以查看并非自己拥有的 C 字符串，并和它们交互。带结尾符的缓冲区在内存中的总"}
+{"id":"library/core/src/ffi/c_str.rs:194:7e023a77e971","translation":"    /// 大小必须小于 [`isize::MAX`] **字节**"}
+{"id":"library/core/src/ffi/c_str.rs:195:a20221f3c421","translation":"    /// （这是 [`slice::from_raw_parts`] 带来的限制）。"}
+{"id":"library/core/src/ffi/c_str.rs:197:4a806b10f698","translation":"    /// # 安全要求"}
+{"id":"library/core/src/ffi/c_str.rs:199:28d306bae130","translation":"    /// * `ptr` 指向的内存必须在字符串的"}
+{"id":"library/core/src/ffi/c_str.rs:200:6e053dc88879","translation":"    ///   末尾含有一个有效的 NUL 终止符。"}
+{"id":"library/core/src/ffi/c_str.rs:202:be83bc95861e","translation":"    /// * `ptr` 必须对读取[有效][valid]，范围是直到 NUL 终止符（包括终止符）为止的字节。"}
+{"id":"library/core/src/ffi/c_str.rs:203:e76caa9f0e49","translation":"    ///   具体来说，这意味着："}

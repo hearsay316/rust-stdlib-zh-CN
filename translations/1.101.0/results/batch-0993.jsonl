@@ -1,0 +1,25 @@
+{"id":"library/core/src/pin.rs:5:fb3aa255d4ea","translation":"//! 有一个或多个指向那个值的[*指针*][pointer]时。能够依赖这个"}
+{"id":"library/core/src/pin.rs:6:68628c587d6a","translation":"//! 保证——即一个[指针][pointer]所指向的值（它的**被指向的东西**）会"}
+{"id":"library/core/src/pin.rs:8:a71ab46d2c75","translation":"//! 1. 不从它的内存位置被*移出*"}
+{"id":"library/core/src/pin.rs:9:cbb8d6eafe64","translation":"//! 2. 更一般地说，在同一个内存位置保持*有效*"}
+{"id":"library/core/src/pin.rs:11:a7bf22abae17","translation":"//! ——就叫作“固定”。我们会说一个满足这些保证的值已经被"}
+{"id":"library/core/src/pin.rs:12:5de4575e5a3a","translation":"//! “固定”了，因为它已经永久地（直到它的生命期结束）附着在它在"}
+{"id":"library/core/src/pin.rs:13:235d2a616d3b","translation":"//! 内存中的位置上，就像被钉在钉板上一样。固定一个值是一个极其有用的"}
+{"id":"library/core/src/pin.rs:14:1b55a5966f58","translation":"//! 构建块，让 [`unsafe`] 代码能够推理指向这个"}
+{"id":"library/core/src/pin.rs:15:81554da7c609","translation":"//! 固定值的裸指针是否仍然有效。[稍后我们会看到][drop-guarantee]，一旦一个值被固定，"}
+{"id":"library/core/src/pin.rs:16:c7c371a25f84","translation":"//! 它就必然在其内存位置有效，直到它的生命期结束。这个"}
+{"id":"library/core/src/pin.rs:17:3e50704c12ef","translation":"//! “固定”的概念对于在像自引用"}
+{"id":"library/core/src/pin.rs:18:0825ed51aa97","translation":"//! 类型和侵入式数据结构这样的东西之上实现安全接口是必要的，这些目前还不能在完全安全的 Rust 中"}
+{"id":"library/core/src/pin.rs:19:b8905487b3a4","translation":"//! 只用经过借用检查的[引用][reference]来建模。"}
+{"id":"library/core/src/pin.rs:21:c27118744a28","translation":"//! “固定”让我们能把一个存在于内存中某个位置的*值*置于一种状态，"}
+{"id":"library/core/src/pin.rs:22:199fdd9d0c56","translation":"//! 在这种状态下，安全代码不能把这个值*移动*到内存中的另一个位置，也不能"}
+{"id":"library/core/src/pin.rs:23:0c00aa1651be","translation":"//! 在它当前的位置使它失效（除非它实现了 [`Unpin`]，我们会"}
+{"id":"library/core/src/pin.rs:24:6a4e5b723e7b","translation":"//! [在下面讨论][self#unpin]）。任何想以某种方式和这个固定值交互，"}
+{"id":"library/core/src/pin.rs:25:f0f202505719","translation":"//! 而这种方式有可能违反这些保证的东西，必须承诺它不会真的"}
+{"id":"library/core/src/pin.rs:26:014e27caf856","translation":"//! 违反它们，用 [`unsafe`] 关键字标记这个承诺是由用户"}
+{"id":"library/core/src/pin.rs:27:3b89ebfd04d1","translation":"//! 而不是编译器维持的。这样，我们可以让其他 [`unsafe`] 代码依赖"}
+{"id":"library/core/src/pin.rs:28:dd7064910072","translation":"//! 指向这个固定值的任何指针在它被固定期间可以安全地解引用。"}
+{"id":"library/core/src/pin.rs:30:c29e5537ec73","translation":"//! 注意，只要你不使用 [`unsafe`]，就不可能以不健全的方式创建或误用一个固定"}
+{"id":"library/core/src/pin.rs:31:07da1d9f9c9c","translation":"//! 值。关于如何固定一个值以及如何使用那个固定值的实际细节，请看 [`Pin<Ptr>`] 的"}
+{"id":"library/core/src/pin.rs:32:a1f82d15c66e","translation":"//! 文档，这是一个从"}
+{"id":"library/core/src/pin.rs:33:bed2bbcfd9c9","translation":"//! 用户的角度、不使用 [`unsafe`] 的做法。"}

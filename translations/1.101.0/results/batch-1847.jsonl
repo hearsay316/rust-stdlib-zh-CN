@@ -1,0 +1,27 @@
+{"id":"library/std/src/thread/functions.rs:438:0fc85d19c7c1","translation":"/// 这个接口的典型用法是：先拿到一个指向当前线程的句柄，把它放进某个"}
+{"id":"library/std/src/thread/functions.rs:439:aef3a05374d0","translation":"/// 共享的数据结构里，让其他线程能找到它，然后在循环里反复 `park`。当某个"}
+{"id":"library/std/src/thread/functions.rs:440:760399f4cd41","translation":"/// 期望的条件成立时，另一个线程对这个句柄调用 [`unpark`]。上面最后一条要点"}
+{"id":"library/std/src/thread/functions.rs:441:4a2bce812757","translation":"/// 保证：即使 `unpark` 发生在这个线程还没完成 `park` 之前，它"}
+{"id":"library/std/src/thread/functions.rs:442:5863922131a7","translation":"/// 也会被正确地唤醒。"}
+{"id":"library/std/src/thread/functions.rs:444:401588adb42c","translation":"/// 注意，通过共享数据结构进行的协调非常关键：如果你 `unpark` 一个线程，"}
+{"id":"library/std/src/thread/functions.rs:445:b22f95967ae8","translation":"/// 却没有先确认它马上就要在你的代码里执行 `park`，那么这次 `unpark` 可能"}
+{"id":"library/std/src/thread/functions.rs:446:fa84c33b9af0","translation":"/// 被同一个线程里*另一个* `park` 消耗掉，从而导致死锁。这也意味着，"}
+{"id":"library/std/src/thread/functions.rs:447:ebe3948d6b9b","translation":"/// 在为 park 做好准备和调用 `park` 之间，你不能调用未知的代码；例如，"}
+{"id":"library/std/src/thread/functions.rs:448:7f624f874436","translation":"/// 如果你调用 `println!`，它自己可能就会调用 `park`，从而消耗掉你的 `unpark`，造成"}
+{"id":"library/std/src/thread/functions.rs:449:ddcffb2ca339","translation":"/// 死锁。"}
+{"id":"library/std/src/thread/functions.rs:451:4edd90b8f025","translation":"/// 这样设计有两个原因："}
+{"id":"library/std/src/thread/functions.rs:453:3a9e6a84cefc","translation":"/// * 构建新的同步原语时，不需要再分配互斥锁和条件变量；"}
+{"id":"library/std/src/thread/functions.rs:454:513f6dce3571","translation":"///   线程本身已经提供了基本的"}
+{"id":"library/std/src/thread/functions.rs:455:d0a4f54ca75f","translation":"///   阻塞和发信号的能力。"}
+{"id":"library/std/src/thread/functions.rs:457:e7599dca4923","translation":"/// * 在许多平台上它都能实现得非常高效。"}
+{"id":"library/std/src/thread/functions.rs:459:87593f2f58c6","translation":"/// # 内存顺序"}
+{"id":"library/std/src/thread/functions.rs:461:6a0d4d3ae95d","translation":"/// 对 `unpark` 的调用*与*对 `park` 的调用*同步*（synchronize-with），意思是说，"}
+{"id":"library/std/src/thread/functions.rs:462:bef289d094aa","translation":"/// 在调用 `unpark` 之前执行的内存操作，对于"}
+{"id":"library/std/src/thread/functions.rs:463:f8f413508842","translation":"/// 消费掉令牌并从 `park` 返回的那个线程来说是可见的。注意，针对某个线程的所有 `park` 和 `unpark`"}
+{"id":"library/std/src/thread/functions.rs:464:49c67c08fc9a","translation":"/// 操作构成一个全序，并且*所有*之前的 `unpark` 操作"}
+{"id":"library/std/src/thread/functions.rs:465:ed2179693962","translation":"/// 都与 `park` 同步（synchronize-with）。"}
+{"id":"library/std/src/thread/functions.rs:467:7194cc3d638a","translation":"/// 用原子操作的顺序术语来说，`unpark` 执行的是一次 `Release` 操作，而 `park`"}
+{"id":"library/std/src/thread/functions.rs:468:bba7f18dcd5a","translation":"/// 执行的是与之对应的 `Acquire` 操作。对同一个线程的 `unpark` 调用"}
+{"id":"library/std/src/thread/functions.rs:469:f14f7f2cdf0a","translation":"/// 构成一个[释放序列][release sequence]。"}
+{"id":"library/std/src/thread/functions.rs:471:ac945bc65937","translation":"/// 注意，线程被解除阻塞并不说明有人调用过 `unpark`，因为"}
+{"id":"library/std/src/thread/functions.rs:472:1212959b4f94","translation":"/// 唤醒也可能是虚假的。举个例子，一个有效但效率低下的"}

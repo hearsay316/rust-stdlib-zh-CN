@@ -1,0 +1,27 @@
+{"id":"library/core/src/alloc/global.rs:134:7f3a6066f2ad","translation":"/// 对分配的需求。更具体地说，下面这个代码例子是不健全的（unsound，可能破坏内存安全），无论"}
+{"id":"library/core/src/alloc/global.rs:135:3dc254b7aa7b","translation":"/// 你的自定义分配器是否支持统计一共发生了多少次分配。"}
+{"id":"library/core/src/alloc/global.rs:143:bc7f2abe5ec7","translation":"/// 注意，上面提到的优化并不是"}
+{"id":"library/core/src/alloc/global.rs:144:c91a8143f511","translation":"/// 唯一可能被采用的优化。一般来说，如果某些全局分配可以在不改变程序行为的前提下去掉，"}
+{"id":"library/core/src/alloc/global.rs:145:d96b6c04c98d","translation":"/// 你就不能指望它们一定会发生。"}
+{"id":"library/core/src/alloc/global.rs:146:43735b891b0b","translation":"/// 分配有没有发生，并不算程序行为的一部分，即使"}
+{"id":"library/core/src/alloc/global.rs:147:ccac0ade2b2e","translation":"/// 能借助一个会记录分配情况的分配器检测到它——这个分配器通过打印或者用别的方式产生"}
+{"id":"library/core/src/alloc/global.rs:148:2bd05498068d","translation":"/// 副作用（side effect，表达式求值时顺带产生的其他影响）。"}
+{"id":"library/core/src/alloc/global.rs:150:4d9d55043309","translation":"/// # 安全要求"}
+{"id":"library/core/src/alloc/global.rs:152:9078210a3359","translation":"/// `GlobalAlloc` trait 之所以是 `unsafe` trait（不安全的 trait），有好几个原因，"}
+{"id":"library/core/src/alloc/global.rs:153:ee2d8badb671","translation":"/// 而且实现者必须确保遵守下面这些约定："}
+{"id":"library/core/src/alloc/global.rs:155:40c46c33e251","translation":"/// * 如果分配器去读取、写入或释放任何"}
+{"id":"library/core/src/alloc/global.rs:156:b26e503d80be","translation":"///   处于*当前已分配*状态的内存，就是未定义行为。这些内存归用户所有，分配器不能碰它。"}
+{"id":"library/core/src/alloc/global.rs:158:1b31ae4bc0c3","translation":"/// * 这个 trait 的方法不能发生栈展开（unwind，panic 后逐层退出函数并清理）。用户可以依赖这个保证，而且编译器"}
+{"id":"library/core/src/alloc/global.rs:159:ef7d45b6452d","translation":"///   可能会把这些方法中发生的栈展开当作未定义行为。"}
+{"id":"library/core/src/alloc/global.rs:160:7464319c3453","translation":"///   * 这意味着，实现者要么处理好栈展开（例如用 [`DropGuard`] 来"}
+{"id":"library/core/src/alloc/global.rs:161:747648b54bfa","translation":"///     中止程序），要么把所有可能 panic 的 API（比如 [`Option::unwrap`]）都当作未检查的 API"}
+{"id":"library/core/src/alloc/global.rs:162:d2e596447ef8","translation":"///     （比如 [`Option::unwrap_unchecked`]）来对待。这还包括 `+` 这样的算术运算符，它们在开启溢出检查时"}
+{"id":"library/core/src/alloc/global.rs:163:3f82280cd60a","translation":"///     可能会 panic！"}
+{"id":"library/core/src/alloc/global.rs:164:a824c9171cd0","translation":"///   * 将来，这个限制可能会被取消，办法是由编译器自动插入代码，"}
+{"id":"library/core/src/alloc/global.rs:165:8178feeafdcb","translation":"///     自动把栈展开变成程序中止；但目前，这件事还得由实现者"}
+{"id":"library/core/src/alloc/global.rs:166:b6a309969cc7","translation":"///     自己正确处理。"}
+{"id":"library/core/src/alloc/global.rs:167:d0ac2b90e46b","translation":"///     用户始终可以放心地依赖一点：调用这些方法不会发生栈展开。"}
+{"id":"library/core/src/alloc/global.rs:169:5e2df1ee683f","translation":"/// * 这个 trait 的调用者可以依赖每个方法上定义的约定，"}
+{"id":"library/core/src/alloc/global.rs:170:734e546c6bf9","translation":"///   而实现者必须确保这些约定始终成立。"}
+{"id":"library/core/src/alloc/global.rs:172:8ba47ab6c840","translation":"/// # 重入（Re-entrance）"}
+{"id":"library/core/src/alloc/global.rs:174:5824ac47f249","translation":"/// 实现全局分配器时，必须小心，不要一不小心写出无限递归（反复调用自己、永远停不下来）的"}

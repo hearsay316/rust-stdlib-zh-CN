@@ -1,0 +1,28 @@
+{"id": "library/core/src/panic/unwind_safe.rs:40:8650925e6851", "translation": "/// 内存不安全。"}
+{"id": "library/core/src/panic/unwind_safe.rs:42:e71bd7b6647b", "translation": "/// 上面对展开安全性的介绍有点走马观花，关于展开安全性"}
+{"id": "library/core/src/panic/unwind_safe.rs:43:747c9e718686", "translation": "/// 以及它如何适用于 Rust 的更多信息，请看[相关的 RFC][rfc]。"}
+{"id": "library/core/src/panic/unwind_safe.rs:45:174cdb1e8e57", "translation": "/// [rfc]: https://rust-lang.github.io/rfcs/1236-stabilize-catch-panic.html"}
+{"id": "library/core/src/panic/unwind_safe.rs:47:e7b0abd0233c", "translation": "/// ## 什么是 `UnwindSafe`？"}
+{"id": "library/core/src/panic/unwind_safe.rs:49:b71380dfce84", "translation": "/// 现在我们已经对 Rust 中的展开安全性有了一个概念，"}
+{"id": "library/core/src/panic/unwind_safe.rs:50:730fc62aaa33", "translation": "/// 理解这个 trait 代表什么也很重要。如上所述，"}
+{"id": "library/core/src/panic/unwind_safe.rs:51:da3f86edff2c", "translation": "/// 见到被破坏的不变量的一种方式是通过这个模块中的 `catch_unwind` 函数，"}
+{"id": "library/core/src/panic/unwind_safe.rs:52:958cae24c380", "translation": "/// 因为它允许捕获一个 panic，然后重新使用"}
+{"id": "library/core/src/panic/unwind_safe.rs:53:51c07946e080", "translation": "/// 闭包的环境。"}
+{"id": "library/core/src/panic/unwind_safe.rs:55:fed5bcba47f9", "translation": "/// 简单地说，如果一个类型 `T` 实现了 `UnwindSafe`，它就不容易让人"}
+{"id": "library/core/src/panic/unwind_safe.rs:56:add561910a63", "translation": "/// 通过使用 `catch_unwind`（捕获一个"}
+{"id": "library/core/src/panic/unwind_safe.rs:57:be37a1149a92", "translation": "/// panic）见到被破坏的不变量。这个 trait 是一个自动 trait，所以它自动为"}
+{"id": "library/core/src/panic/unwind_safe.rs:58:4c69652f541f", "translation": "/// 很多类型实现，而且它也是按结构组合的（例如，如果一个结构体的所有组件都是展开"}
+{"id": "library/core/src/panic/unwind_safe.rs:59:91ef3c94be44", "translation": "/// 安全的，它就是展开安全的）。"}
+{"id": "library/core/src/panic/unwind_safe.rs:61:26a130707309", "translation": "/// 不过注意，这不是一个 unsafe trait，所以它没有提供一个"}
+{"id": "library/core/src/panic/unwind_safe.rs:62:36ca18e3b446", "translation": "/// 简洁的契约。相反，它的意图更像是一个"}
+{"id": "library/core/src/panic/unwind_safe.rs:63:287023a78aa2", "translation": "/// “减速带”，用来提醒 `catch_unwind` 的用户可能见到"}
+{"id": "library/core/src/panic/unwind_safe.rs:64:bb4d661fa1db", "translation": "/// 被破坏的不变量，可能需要加以考虑。"}
+{"id": "library/core/src/panic/unwind_safe.rs:66:5107fc1aa674", "translation": "/// ## 谁实现 `UnwindSafe`？"}
+{"id": "library/core/src/panic/unwind_safe.rs:68:ec8398cc06fe", "translation": "/// 像 `&mut T` 和 `&RefCell<T>` 这样的类型是**不**"}
+{"id": "library/core/src/panic/unwind_safe.rs:69:5c7fcf25a49b", "translation": "/// 展开安全的例子。一般的想法是，任何可以跨越"}
+{"id": "library/core/src/panic/unwind_safe.rs:70:69e8e6154244", "translation": "/// `catch_unwind` 共享的可变状态默认都不是展开安全的。这是因为在"}
+{"id": "library/core/src/panic/unwind_safe.rs:71:dc749db0d58a", "translation": "/// `catch_unwind` 之外很容易见到被破坏的不变量，因为数据只是"}
+{"id": "library/core/src/panic/unwind_safe.rs:72:da2fa4bd6250", "translation": "/// 像往常一样被访问。"}
+{"id": "library/core/src/panic/unwind_safe.rs:74:d8163ee9a46e", "translation": "/// 不过，像 `&Mutex<T>` 这样的类型是展开安全的，因为它们默认"}
+{"id": "library/core/src/panic/unwind_safe.rs:75:a46d3ba19f3f", "translation": "/// 实现了毒化（poisoning）。它们仍然允许见到被破坏的不变量，但"}
+{"id": "library/core/src/panic/unwind_safe.rs:76:6f4f68e92266", "translation": "/// 它们已经提供了自己的“减速带”来做到这一点。"}

@@ -1,0 +1,27 @@
+{"id":"library/std/src/os/fd/raw.rs:124:66bc4a7edbd4","translation":"    /// 文件描述符，交给调用者。这样使用时，调用者就成了这个文件描述符的唯一"}
+{"id":"library/std/src/os/fd/raw.rs:125:237770c140a0","translation":"    /// 所有者，必须在不再需要它时关闭它。"}
+{"id":"library/std/src/os/fd/raw.rs:127:2f46eeb53208","translation":"    /// 不过，并不严格要求转移所有权。请使用"}
+{"id":"library/std/src/os/fd/raw.rs:128:c0f0f3f6b27a","translation":"    /// [`Into<OwnedFd>::into`] 实现，它是严格"}
+{"id":"library/std/src/os/fd/raw.rs:129:25d9651c7423","translation":"    /// 转移所有权的 API。"}
+{"id":"library/std/src/os/fd/raw.rs:131:6243ca5a1910","translation":"    /// # 示例"}
+{"id":"library/std/src/os/fd/raw.rs:249:e8528db2fabe","translation":"/// 这个实现让我们可以在 Arc 上实现需要 `AsRawFd` 的 trait。"}
+{"id":"library/std/src/os/fd/stdio.rs:3:6032a525965a","translation":"/// 当前进程的标准输入流的文件描述符。"}
+{"id":"library/std/src/os/fd/stdio.rs:5:92ab978f2fbe","translation":"/// 更高层的句柄请参阅 [`io::stdin()`][`crate::io::stdin`]，只要可能就应该优先使用它。"}
+{"id":"library/std/src/os/fd/stdio.rs:6:996112375fd1","translation":"/// 关于为什么可能会需要这个文件描述符以及一些注意事项，请参阅 [`STDERR`]。"}
+{"id":"library/std/src/os/fd/stdio.rs:10:ec2000b9fb76","translation":"/// 当前进程的标准输出流的文件描述符。"}
+{"id":"library/std/src/os/fd/stdio.rs:12:d312157c9a4d","translation":"/// 更高层的句柄请参阅 [`io::stdout()`][`crate::io::stdout`]，只要可能就应该优先使用它。"}
+{"id":"library/std/src/os/fd/stdio.rs:13:877c8d634ce9","translation":"/// 关于为什么可能会需要这个文件描述符以及一些注意事项，请参阅 [`STDERR`]。除了"}
+{"id":"library/std/src/os/fd/stdio.rs:14:b2659cb2b5e9","translation":"/// 在那里讨论的问题之外，注意 [`Stdout`][`crate::io::Stdout`] 默认是"}
+{"id":"library/std/src/os/fd/stdio.rs:15:ade73731f115","translation":"/// 带缓冲的，而写入这个文件描述符会绕过这个缓冲区。"}
+{"id":"library/std/src/os/fd/stdio.rs:19:ae8d4ac587be","translation":"/// 当前进程的标准错误流的文件描述符。"}
+{"id":"library/std/src/os/fd/stdio.rs:21:08dfcde418a0","translation":"/// 更高层的句柄请参阅 [`io::stderr()`][`crate::io::stderr`]，只要可能就应该优先使用它。"}
+{"id":"library/std/src/os/fd/stdio.rs:22:efd360776995","translation":"/// 不过，在某些情况下，触碰 `std::io` 的句柄（或者标准库的"}
+{"id":"library/std/src/os/fd/stdio.rs:23:cbfd3ff060ce","translation":"/// 大部分其他部分）会有死锁或其他隐蔽 bug 的风险。例如："}
+{"id":"library/std/src/os/fd/stdio.rs:25:d9d9db21fb42","translation":"/// - 全局分配器必须小心地[避免重入][global-alloc-reentrancy]，而"}
+{"id":"library/std/src/os/fd/stdio.rs:26:ffa822d9bbe6","translation":"///   `std::io` 的句柄在（某些）访问时可能会分配内存。"}
+{"id":"library/std/src/os/fd/stdio.rs:27:235390d7e347","translation":"/// - 信号处理函数必须是*异步信号安全*的，这就排除了 panic、获取锁（可能"}
+{"id":"library/std/src/os/fd/stdio.rs:28:fa22951b74df","translation":"///   会死锁，如果信号处理函数打断了一个正持有那把锁的线程）、分配内存，或者"}
+{"id":"library/std/src/os/fd/stdio.rs:29:ef349839eab9","translation":"///   任何其他没有被明确声明为异步信号安全的东西。"}
+{"id":"library/std/src/os/fd/stdio.rs:30:92048c0b89af","translation":"/// - `CommandExt::pre_exec` 回调可以安全地 panic（有一些限制），但在其他方面必须"}
+{"id":"library/std/src/os/fd/stdio.rs:31:bc1b379e7360","translation":"///   遵守和信号处理函数类似的限制。特别是，当这些回调"}
+{"id":"library/std/src/os/fd/stdio.rs:32:6e8b03b85a66","translation":"///   运行时，标准 I/O 的文件描述符已经被替换了，但是保护"}

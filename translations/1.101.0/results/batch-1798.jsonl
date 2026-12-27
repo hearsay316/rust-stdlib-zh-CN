@@ -1,0 +1,33 @@
+{"id":"library/std/src/sys/path/uefi.rs:55:091af1552c55","translation":"/// 的形式），再把它和相对根路径拼接起来。然后我们递归调用这个函数，来解析 Shell"}
+{"id":"library/std/src/sys/path/uefi.rs:56:c3bf1a291207","translation":"/// 映射（如果存在的话）。"}
+{"id":"library/std/src/sys/path/uefi.rs:58:b5e76a33c1cf","translation":"/// 对于相对路径（Relative），我们用当前工作目录来构造"}
+{"id":"library/std/src/sys/path/uefi.rs:59:fdb1d85fe8b0","translation":"/// 新路径，然后递归调用这个函数，来解析 Shell 映射（如果存在的话）。"}
+{"id":"library/std/src/sys/path/uefi.rs:61:a39fa915a867","translation":"/// 最后，我们得到的是第 2 种形式，也就是绝对设备路径（Absolute Device Path），它可以用于"}
+{"id":"library/std/src/sys/path/uefi.rs:62:40e22626c28c","translation":"/// 常规的 UEFI API，比如文件、进程等方面的 API。"}
+{"id":"library/std/src/sys/path/uefi.rs:63:a4aa8ddbdedd","translation":"/// 例如：PciRoot(0x0)/Pci(0x1,0x1)/Ata(Secondary,Slave,0x0)/\\abc\\run.efi"}
+{"id":"library/std/src/sys/path/unix_like.rs:51:ca840f231999","translation":"/// 把 POSIX 路径变成绝对路径，同时不改变它的含义。"}
+{"id":"library/std/src/sys/path/windows.rs:16:de111551ac51","translation":"/// 一个以空字符结尾的宽字符串。"}
+{"id":"library/std/src/sys/path/windows.rs:21:15469182d823","translation":"    /// 不做检查，直接把一个切片转换成 WCStr。"}
+{"id":"library/std/src/sys/path/windows.rs:23:eb873c716932","translation":"    /// 虽然这样做是内存安全的，但这个切片同样不应该在中间含有空字符，"}
+{"id":"library/std/src/sys/path/windows.rs:24:efd6d375c90b","translation":"    /// 因为那可能导致不希望的截断。"}
+{"id":"library/std/src/sys/path/windows.rs:26:5731768f8f7f","translation":"    /// # 安全要求"}
+{"id":"library/std/src/sys/path/windows.rs:28:911f6abf4a13","translation":"    /// 切片必须以空字符结尾。"}
+{"id":"library/std/src/sys/path/windows.rs:59:488b25f7d9d6","translation":"/// 如果 `path` 看起来像是一个单独的文件名，就返回 true。"}
+{"id":"library/std/src/sys/path/windows.rs:69:01294b24d0c8","translation":"/// 给路径追加一个后缀。"}
+{"id":"library/std/src/sys/path/windows.rs:71:a09f507ff5a5","translation":"/// 可以用它来追加扩展名，而不会去掉已有的扩展名。"}
+{"id":"library/std/src/sys/path/windows.rs:78:934c72c3eb02","translation":"/// 返回一个 UTF-16 编码的路径，它能够绕过旧的 `MAX_PATH` 限制。"}
+{"id":"library/std/src/sys/path/windows.rs:80:9a661dd9dda8","translation":"/// 这个路径可能有逐字（verbatim）前缀，也可能没有。"}
+{"id":"library/std/src/sys/path/windows.rs:86:e8fef722520a","translation":"/// 得到一个规范化的绝对路径，它能绕过路径长度限制。"}
+{"id":"library/std/src/sys/path/windows.rs:88:4cda7f5719b0","translation":"/// 把 prefer_verbatim 设为 true，表示更强烈地倾向于使用逐字"}
+{"id":"library/std/src/sys/path/windows.rs:89:7587c9613d3d","translation":"/// 路径，即使并不是严格必需的。这样 Windows API 就可以避免"}
+{"id":"library/std/src/sys/path/windows.rs:90:481e6336bcf1","translation":"/// 重复我们做过的工作。不过，如果这个路径可能会交还给用户，或者"}
+{"id":"library/std/src/sys/path/windows.rs:91:154d44ef42c1","translation":"/// 传给其他应用程序，那么只要有可能，就最好使用非逐字的路径。"}
+{"id":"library/std/src/sys/path/windows.rs:92:061839296ab4","translation":"/// 非逐字的路径用户更容易看懂，也有更多软件"}
+{"id":"library/std/src/sys/path/windows.rs:93:a304d1c14414","translation":"/// 能处理它们。"}
+{"id":"library/std/src/sys/path/windows.rs:184:285153daac32","translation":"/// 把 Windows 路径变成绝对路径。"}
+{"id":"library/std/src/sys/path/windows.rs:215:177c2efc1ce3","translation":"/// 检验这个路径是绝对路径、完全限定的，并且经过 Windows API 处理后保持不变。"}
+{"id":"library/std/src/sys/path/windows.rs:217:79448a71c3a6","translation":"/// 例如："}
+{"id":"library/std/src/sys/path/windows.rs:219:237044cb9d74","translation":"/// - `C:\\path\\to\\file` 会返回 true。"}
+{"id":"library/std/src/sys/path/windows.rs:220:5a33ca3ea32c","translation":"/// - `C:\\path\\to\\nul` 会返回 false，因为 Windows API 会把它转换成 \\\\.\\NUL"}
+{"id":"library/std/src/sys/path/windows.rs:221:0aacd3f8d6a3","translation":"/// - `C:\\path\\to\\..\\file` 会返回 false，因为它会被解析成 `C:\\path\\file`。"}
+{"id":"library/std/src/sys/path/windows.rs:223:b8a84510c46b","translation":"/// 这个性质很有用，因为它意味着这个路径可以在非逐字路径和逐字（verbatim）"}

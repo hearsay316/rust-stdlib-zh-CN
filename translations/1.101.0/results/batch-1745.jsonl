@@ -1,0 +1,30 @@
+{"id":"library/std/src/sync/poison/rwlock.rs:496:ee0663110ea4","translation":"    /// 那么调用这个函数时可能会发生 panic。"}
+{"id":"library/std/src/sync/poison/rwlock.rs:498:96762e1e859e","translation":"    /// # 示例"}
+{"id":"library/std/src/sync/poison/rwlock.rs:520:0ee961f8693c","translation":"    /// 尝试以独占的写入权限锁定这把 `RwLock`。"}
+{"id":"library/std/src/sync/poison/rwlock.rs:522:ffa583692e93","translation":"    /// 如果此时无法获取这把锁，就返回 `Err`。"}
+{"id":"library/std/src/sync/poison/rwlock.rs:523:26749053d403","translation":"    /// 否则，返回一个 RAII 守卫，它会在"}
+{"id":"library/std/src/sync/poison/rwlock.rs:524:550ad8d0edf0","translation":"    /// 被丢弃时解开这把锁。"}
+{"id":"library/std/src/sync/poison/rwlock.rs:526:34eda6ecad69","translation":"    /// 这个函数不会阻塞（停下来等待）。"}
+{"id":"library/std/src/sync/poison/rwlock.rs:528:6a5b37ac45a3","translation":"    /// 对于有竞争的读者和写者谁会先获取到锁，"}
+{"id":"library/std/src/sync/poison/rwlock.rs:529:d39271a27008","translation":"    /// 这个函数不提供任何顺序上的保证。"}
+{"id":"library/std/src/sync/poison/rwlock.rs:531:c9b44d87b72c","translation":"    /// # 错误"}
+{"id":"library/std/src/sync/poison/rwlock.rs:533:737be906ff52","translation":"    /// 如果 `RwLock` 被毒化了，这个函数会返回 [`Poisoned`] 错误。"}
+{"id":"library/std/src/sync/poison/rwlock.rs:534:cbd2aadb7495","translation":"    /// 一把 `RwLock` 在写者持有"}
+{"id":"library/std/src/sync/poison/rwlock.rs:535:284f4b400855","translation":"    /// 独占锁的时候发生 panic，就会被毒化。只有在本来能够获取到锁的情况下，才会返回 `Poisoned`；"}
+{"id":"library/std/src/sync/poison/rwlock.rs:536:b37fbbae3baf","translation":"    /// 获取到的锁守卫会"}
+{"id":"library/std/src/sync/poison/rwlock.rs:537:df93ed73df45","translation":"    /// 包含在返回的错误里。"}
+{"id":"library/std/src/sync/poison/rwlock.rs:539:d0d60ec0e7fc","translation":"    /// 如果这把 `RwLock` 无法被获取，这个函数会返回 [`WouldBlock`] 错误，"}
+{"id":"library/std/src/sync/poison/rwlock.rs:540:446c87f99ed9","translation":"    /// 原因是它已经被锁定了。"}
+{"id":"library/std/src/sync/poison/rwlock.rs:542:ea63f6f5210a","translation":"    /// [`Poisoned`]: TryLockError::Poisoned"}
+{"id":"library/std/src/sync/poison/rwlock.rs:543:29393eecd88f","translation":"    /// [`WouldBlock`]: TryLockError::WouldBlock"}
+{"id":"library/std/src/sync/poison/rwlock.rs:546:83423d8e04a4","translation":"    /// # 示例"}
+{"id":"library/std/src/sync/poison/rwlock.rs:571:148c1e170737","translation":"    /// 判断这把锁是否被毒化了。"}
+{"id":"library/std/src/sync/poison/rwlock.rs:573:638183fcc7cb","translation":"    /// 如果还有其他线程在活动，这把锁随时都可能"}
+{"id":"library/std/src/sync/poison/rwlock.rs:574:e5802bb5c71f","translation":"    /// 变成毒化状态。如果没有额外的同步，你不应该把 `false` 值当作"}
+{"id":"library/std/src/sync/poison/rwlock.rs:575:e83b51330933","translation":"    /// 程序正确性的保证。"}
+{"id":"library/std/src/sync/poison/rwlock.rs:577:92bf699a5118","translation":"    /// # 示例"}
+{"id":"library/std/src/sync/poison/rwlock.rs:598:623134e3dd0b","translation":"    /// 清除一把锁的毒化状态。"}
+{"id":"library/std/src/sync/poison/rwlock.rs:600:e83eb0b5dc3c","translation":"    /// 如果锁被毒化了，它会一直保持毒化状态，直到调用这个函数。这样一来，就可以"}
+{"id":"library/std/src/sync/poison/rwlock.rs:601:9e1434cbd2d3","translation":"    /// 从毒化状态中恢复，并把它标记为已经恢复。例如，如果"}
+{"id":"library/std/src/sync/poison/rwlock.rs:602:26dc08afa5f9","translation":"    /// 这个值被一个已知正确的值覆盖了，那么这把锁就可以被标记为未毒化。或者，"}
+{"id":"library/std/src/sync/poison/rwlock.rs:603:b9beea49d5a9","translation":"    /// 也可以检查这个值，判断它是否处于一致的状态，如果是，"}

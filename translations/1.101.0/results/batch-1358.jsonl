@@ -1,0 +1,29 @@
+{"id":"library/std/src/collections/mod.rs:74:733bc2f40f0a","translation":"//! # 性能"}
+{"id":"library/std/src/collections/mod.rs:76:6ef2f6c94d1b","translation":"//! 为手头的任务选择合适的集合，需要了解每种集合"}
+{"id":"library/std/src/collections/mod.rs:77:86a4861f4a3e","translation":"//! 擅长什么。这里我们简要总结各种集合在某些"}
+{"id":"library/std/src/collections/mod.rs:78:4eac10ec828e","translation":"//! 重要操作上的性能。更多细节"}
+{"id":"library/std/src/collections/mod.rs:79:0b4e2f811437","translation":"//! 请参阅每种类型的文档，并注意对于某些集合，"}
+{"id":"library/std/src/collections/mod.rs:80:abc44ec94216","translation":"//! 实际方法的名称可能和下面的表格不同。"}
+{"id":"library/std/src/collections/mod.rs:82:79ae3dabd8c1","translation":"//! 在整篇文档中，我们对操作的记号"}
+{"id":"library/std/src/collections/mod.rs:83:fa5a1163d234","translation":"//! 遵循下面这些约定："}
+{"id":"library/std/src/collections/mod.rs:85:9704e4715252","translation":"//! * 集合的大小用 `n` 表示。"}
+{"id":"library/std/src/collections/mod.rs:86:c3b7e7d02d05","translation":"//! * 如果涉及第二个集合，它的大小用 `m` 表示。"}
+{"id":"library/std/src/collections/mod.rs:87:fc85fb87ebae","translation":"//! * 项的下标用 `i` 表示。"}
+{"id":"library/std/src/collections/mod.rs:88:daf0d1c608fb","translation":"//! * 具有*均摊*开销的操作后面带有 `*`。"}
+{"id":"library/std/src/collections/mod.rs:89:bd6ecf2dbd2f","translation":"//! * 具有*期望*开销的操作后面带有 `~`。"}
+{"id":"library/std/src/collections/mod.rs:91:eec461335b62","translation":"//! 调用往集合里添加东西的操作，偶尔会需要"}
+{"id":"library/std/src/collections/mod.rs:92:d093618d6ee9","translation":"//! 调整集合的大小——这是一个额外的操作，需要 *O*(*n*) 时间。"}
+{"id":"library/std/src/collections/mod.rs:94:7a9a3ec5fa4c","translation":"//! *均摊*开销是这样计算的：把这种调整大小的操作的时间开销"}
+{"id":"library/std/src/collections/mod.rs:95:de395903abcd","translation":"//! *摊到足够长的一系列操作上*。由于集合调整大小是零星发生的，"}
+{"id":"library/std/src/collections/mod.rs:96:83b40f6c61b8","translation":"//! 单个操作可能更慢或者更快，不过每个操作的平均开销会趋近于"}
+{"id":"library/std/src/collections/mod.rs:97:dbe6809ab29d","translation":"//! 均摊"}
+{"id":"library/std/src/collections/mod.rs:98:f57cd8106237","translation":"//! 开销。"}
+{"id":"library/std/src/collections/mod.rs:100:662412e6a7b7","translation":"//! Rust 的集合从不会自动缩小，所以移除操作没有"}
+{"id":"library/std/src/collections/mod.rs:101:8c4339ec41b8","translation":"//! 均摊开销。"}
+{"id":"library/std/src/collections/mod.rs:103:d0baec692661","translation":"//! [`HashMap`] 使用的是*期望*开销。理论上，它有可能表现出"}
+{"id":"library/std/src/collections/mod.rs:104:87ae4f72ba74","translation":"//! 明显差于期望开销的性能，尽管这非常不可能发生。这是因为 [`HashMap`] 所用的哈希具有概率性质——"}
+{"id":"library/std/src/collections/mod.rs:105:0e71174cd627","translation":"//! 也就是说，对于某个输入的键，有可能产生重复的哈希值，"}
+{"id":"library/std/src/collections/mod.rs:106:2d6081e4e9ad","translation":"//! 这会"}
+{"id":"library/std/src/collections/mod.rs:107:6dffa4212283","translation":"//! 需要额外的计算来纠正。"}
+{"id":"library/std/src/collections/mod.rs:109:ea7a1e3392c7","translation":"//! ## 集合操作的开销"}
+{"id":"library/std/src/collections/mod.rs:112:ff789ec26bdf","translation":"//! |                  | get(i)（获取）      | insert(i)（插入）      | remove(i)（移除）      | append(Vec(m))（追加） | split_off(i)（拆分）   | range（范围）   | append（追加） |"}

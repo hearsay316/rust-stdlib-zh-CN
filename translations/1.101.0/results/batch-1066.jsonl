@@ -1,0 +1,29 @@
+{"id": "library/core/src/ptr/const_ptr.rs:1018:ccedbb60fdcf", "translation": "    /// 得到的指针会“记住”`self` 所指的[内存分配区][allocation]；不能"}
+{"id": "library/core/src/ptr/const_ptr.rs:1019:b4b36d069764", "translation": "    /// 用来读写其他内存分配区。"}
+{"id": "library/core/src/ptr/const_ptr.rs:1021:fd1c5b746db7", "translation": "    /// 换句话说，`let z = x.wrapping_sub((x as usize) - (y as usize))` 并*不会*让 `z`"}
+{"id": "library/core/src/ptr/const_ptr.rs:1022:8cc67681fef2", "translation": "    /// 等同于 `y`，即使我们假设 `T` 的大小为 `1` 且没有溢出：`z` 仍然"}
+{"id": "library/core/src/ptr/const_ptr.rs:1023:9dd3d9a512b0", "translation": "    /// 属于 `x` 所属的对象；对它解引用会造成未定义行为，除非"}
+{"id": "library/core/src/ptr/const_ptr.rs:1024:ca84908a4d0f", "translation": "    /// `x` 和 `y` 指向同一内存分配区。"}
+{"id": "library/core/src/ptr/const_ptr.rs:1026:10f8d73406cd", "translation": "    /// 与 [`sub`] 相比，此方法主要是推迟了必须始终留在同一内存分配区内的要求："}
+{"id": "library/core/src/ptr/const_ptr.rs:1027:3ccf081a13e2", "translation": "    /// 越过对象边界时，[`sub`] 会立即造成未定义行为；"}
+{"id": "library/core/src/ptr/const_ptr.rs:1028:2d1012310917", "translation": "    /// `wrapping_sub` 会生成一个指针，但如果"}
+{"id": "library/core/src/ptr/const_ptr.rs:1029:2b3cd24d6368", "translation": "    /// 对超出所属对象范围的指针进行解引用，仍会造成未定义行为。[`sub`]"}
+{"id": "library/core/src/ptr/const_ptr.rs:1030:fbe722d6ec0b", "translation": "    /// 的优化效果更好，所以在重视性能的代码中更适合使用它。"}
+{"id": "library/core/src/ptr/const_ptr.rs:1032:b181e9c6d901", "translation": "    /// 延后进行的检查只看最终被解引用的指针值，不看"}
+{"id": "library/core/src/ptr/const_ptr.rs:1033:ad9d3986f1b6", "translation": "    /// 计算最终结果时用到的中间值。例如，"}
+{"id": "library/core/src/ptr/const_ptr.rs:1034:b7eede362504", "translation": "    /// `x.wrapping_add(o).wrapping_sub(o)` 总是等于 `x`。换句话说，离开"}
+{"id": "library/core/src/ptr/const_ptr.rs:1035:28ed1216ddaa", "translation": "    /// 内存分配区后再进入其中，也是允许的。"}
+{"id": "library/core/src/ptr/const_ptr.rs:1037:533bfcca2646", "translation": "    /// [`sub`]: #method.sub"}
+{"id": "library/core/src/ptr/const_ptr.rs:1038:75ed95a890f7", "translation": "    /// [allocation]: crate::ptr#allocation"}
+{"id": "library/core/src/ptr/const_ptr.rs:1040:6facbf4c2c4c", "translation": "    /// # 示例"}
+{"id": "library/core/src/ptr/const_ptr.rs:1071:f1bd6d494fea", "translation": "    /// 使用回绕运算从指针减去一个以字节为单位的无符号偏移量。"}
+{"id": "library/core/src/ptr/const_ptr.rs:1073:0b9ad602012d", "translation": "    /// `count` 的单位是字节。"}
+{"id": "library/core/src/ptr/const_ptr.rs:1075:7fc6eaa41ad3", "translation": "    /// 这只是为了方便：先把指针转换成 `u8` 指针，再"}
+{"id": "library/core/src/ptr/const_ptr.rs:1076:af9086853935", "translation": "    /// 对它使用 [wrapping_sub][pointer::wrapping_sub]。方法的说明见该方法的文档。"}
+{"id": "library/core/src/ptr/const_ptr.rs:1078:42510b26603b", "translation": "    /// 对于指向非 `Sized` 类型（大小不固定）的指针，此操作只会改变数据指针，"}
+{"id": "library/core/src/ptr/const_ptr.rs:1079:65d0b7d2f6c9", "translation": "    /// 不会改变元数据。"}
+{"id": "library/core/src/ptr/const_ptr.rs:1088:a7fbee4bd109", "translation": "    /// 读取 `self` 中的值，但不移动它。这样"}
+{"id": "library/core/src/ptr/const_ptr.rs:1089:fe98c1ad3d82", "translation": "    /// `self` 所在的内存保持不变。"}
+{"id": "library/core/src/ptr/const_ptr.rs:1091:3b6efb158fb9", "translation": "    /// # 安全要求"}
+{"id": "library/core/src/ptr/const_ptr.rs:1093:cab67190515c", "translation": "    /// 关于安全注意事项和示例，请参阅 [`ptr::read`]。"}
+{"id": "library/core/src/ptr/const_ptr.rs:1095:47c562e048a0", "translation": "    /// [`ptr::read`]: crate::ptr::read()"}

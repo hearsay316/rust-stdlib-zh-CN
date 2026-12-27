@@ -1,0 +1,30 @@
+{"id":"library/std/src/sys/fs/unix.rs:1003:21110969b76f","translation":"/// 可能是从远程的 FUSE 服务器那里冒上来的，而不是因为"}
+{"id":"library/std/src/sys/fs/unix.rs:1004:211d7d290789","translation":"/// 当前进程里的文件描述符无效。"}
+{"id":"library/std/src/sys/fs/unix.rs:1006:d4578b7250cb","translation":"/// 所以我们改为检查文件标志，它们属于文件描述符，而不是底层文件。"}
+{"id":"library/std/src/sys/fs/unix.rs:1007:ba198c60fd89","translation":"/// 缺点是它会多花一次系统调用，所以我们只在调试时才这么做。"}
+{"id":"library/std/src/sys/fs/unix.rs:2017:12666bbf715c","translation":"    /// 辅助函数，用“`O_NOFOLLOW` 打开 + `fchmod`”的行为作为后备方案。它会"}
+{"id":"library/std/src/sys/fs/unix.rs:2018:b51175fd0f8c","translation":"    /// 成功修改非符号链接的权限，而在遇到符号链接时失败。"}
+{"id":"library/std/src/sys/fs/unix.rs:2641:378297a72893","translation":"    /// `parent_fd` 为 `None` 表示这就是我们开始的根。"}
+{"id":"library/std/src/sys/fs/unix.rs:2642:156a2c677928","translation":"    /// 在这种情况下，只有当 `path` 是一个目录时，它才会被删除。"}
+{"id":"library/std/src/sys/fs/unix.rs:2643:0653ac160c6a","translation":"    /// 当它是 `Some` 时，这会删除任何东西。"}
+{"id":"library/std/src/sys/fs/vexos.rs:16:31d24456b968","translation":"/// VEXos 的文件描述符。"}
+{"id":"library/std/src/sys/fs/vexos.rs:18:cf13e9c7529e","translation":"/// 它存放的是一个不透明的指针，指向由 VEXos 管理的一个 [FatFs 文件对象结构][FatFs file object structure]"}
+{"id":"library/std/src/sys/fs/vexos.rs:19:b81cfa33ec2d","translation":"/// 它表示磁盘上的一个已打开文件。"}
+{"id":"library/std/src/sys/fs/vexos.rs:21:3addaa31111f","translation":"/// [FatFs file object structure]: https://github.com/Xilinx/embeddedsw/blob/master/lib/sw_services/xilffs/src/include/ff.h?rgh-link-date=2025-09-23T20%3A03%3A43Z#L215"}
+{"id":"library/std/src/sys/fs/vexos.rs:23:6497afb1e80d","translation":"/// # 安全要求"}
+{"id":"library/std/src/sys/fs/vexos.rs:25:18831bc649c1","translation":"/// 由于这个平台使用的是一个带有生存期的、指向内部文件系统结构的指针"}
+{"id":"library/std/src/sys/fs/vexos.rs:26:6f79e655e37d","translation":"/// （而不是 UNIX 风格的文件描述符表），所以必须小心"}
+{"id":"library/std/src/sys/fs/vexos.rs:27:422c9f1bac9a","translation":"/// 确保 `FileDesc` 持有的指针在它存在的整个期间都有效。"}
+{"id":"library/std/src/sys/fs/windows.rs:839:7d1f6d7dcb4c","translation":"    /// 只获取基本的文件信息，比如属性和文件时间。"}
+{"id":"library/std/src/sys/fs/windows.rs:854:e03cf225142d","translation":"    /// 删除文件，并消耗掉文件句柄，以确保删除"}
+{"id":"library/std/src/sys/fs/windows.rs:855:87d359bd8e6a","translation":"    /// 尽可能立即发生。"}
+{"id":"library/std/src/sys/fs/windows.rs:856:0525c87bc48b","translation":"    /// 它会尝试使用 `posix_delete`，如果不行就退回到 `win32_delete`"}
+{"id":"library/std/src/sys/fs/windows.rs:857:1b89615a5ba6","translation":"    /// （发生在文件系统不支持前者的情况下）。"}
+{"id":"library/std/src/sys/fs/windows.rs:869:f631a0d9d3d7","translation":"    /// 使用 POSIX 语义删除。"}
+{"id":"library/std/src/sys/fs/windows.rs:871:0c0bbf7f40d0","translation":"    /// 句柄一关闭，文件就会被删除。Windows 10 1607（也就是 RS1）及之后的版本"}
+{"id":"library/std/src/sys/fs/windows.rs:872:e388f06dd51b","translation":"    /// 支持这一点。不过有些文件系统"}
+{"id":"library/std/src/sys/fs/windows.rs:873:277407c6d51c","translation":"    /// 驱动程序即使在那之后也不支持它，例如 FAT32。"}
+{"id":"library/std/src/sys/fs/windows.rs:875:36e53559be8c","translation":"    /// 如果这个文件系统或操作系统版本不支持这个操作，"}
+{"id":"library/std/src/sys/fs/windows.rs:876:84f23b474043","translation":"    /// 那么返回的错误会是 `ERROR_NOT_SUPPORTED` 或 `ERROR_INVALID_PARAMETER`。"}
+{"id":"library/std/src/sys/fs/windows.rs:887:ff89394632b1","translation":"    /// 用 win32 语义删除文件。不过，要等到所有文件句柄都关闭，"}
+{"id":"library/std/src/sys/fs/windows.rs:888:6dd1fcebfcd0","translation":"    /// 这个文件才会真的被删除。但是，把一个文件标记为删除"}

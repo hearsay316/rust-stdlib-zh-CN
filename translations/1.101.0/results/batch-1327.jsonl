@@ -1,0 +1,34 @@
+{"id":"library/std/src/alloc.rs:324:1851e61abe10","translation":"/// 分配错误钩子是一个全局资源。可以用 [`take_alloc_error_hook`]"}
+{"id":"library/std/src/alloc.rs:325:ae07f019faf4","translation":"/// 取回之前注册的钩子，然后包装它或者丢弃它。"}
+{"id":"library/std/src/alloc.rs:327:ebc9e2e4ce35","translation":"/// # 提供的 `hook` 函数应该预料到什么"}
+{"id":"library/std/src/alloc.rs:329:104f2ff20cec","translation":"/// 钩子函数会得到一个 [`Layout`] 结构，它包含了"}
+{"id":"library/std/src/alloc.rs:330:f0c7086bfa0b","translation":"/// 关于失败的那次分配的信息。"}
+{"id":"library/std/src/alloc.rs:332:ae264f0532c6","translation":"/// 钩子函数可以选择 panic 或者中止；如果它正常返回，这"}
+{"id":"library/std/src/alloc.rs:333:6e19cf6a679d","translation":"/// 会导致立即中止。"}
+{"id":"library/std/src/alloc.rs:335:ac54d44c877e","translation":"/// 由于 [`take_alloc_error_hook`] 是一个安全的函数，它允许取回钩子，所以"}
+{"id":"library/std/src/alloc.rs:336:9ffb9ca2f1c4","translation":"/// 即使没有尝试过任何内存分配，调用这个钩子函数也必须是*健全的*。"}
+{"id":"library/std/src/alloc.rs:338:2067bedae229","translation":"/// # 默认钩子"}
+{"id":"library/std/src/alloc.rs:340:9e6dda6c0d2a","translation":"/// 如果从未调用过 [`set_alloc_error_hook`]，就会使用默认钩子，它会向标准错误"}
+{"id":"library/std/src/alloc.rs:341:5c70332793a8","translation":"/// 打印一条消息（然后返回，导致运行时中止进程）。"}
+{"id":"library/std/src/alloc.rs:342:c4d34c789939","translation":"/// 编译器选项可能让它改为 panic，并且在将来的 Rust 版本中，默认行为"}
+{"id":"library/std/src/alloc.rs:343:6de745578471","translation":"/// 可能会改成 panic。"}
+{"id":"library/std/src/alloc.rs:345:cdf696cc88c7","translation":"/// # 示例"}
+{"id":"library/std/src/alloc.rs:367:5ef2b1e93d73","translation":"/// 注销当前的分配错误钩子，并把它返回。"}
+{"id":"library/std/src/alloc.rs:369:d042f36d4ce2","translation":"/// *另请参阅函数 [`set_alloc_error_hook`]。*"}
+{"id":"library/std/src/alloc.rs:371:008d9bf19c2d","translation":"/// 如果没有注册自定义钩子，就会返回默认钩子。"}
+{"id":"library/std/src/alloc.rs:528:474787637f8a","translation":"/// 这个 trait 实现是不稳定的，只能在 nightly 上配合 `feature(allocator_ext)` 使用。"}
+{"id":"library/std/src/ascii.rs:1:f779a2e0f76d","translation":"//! 针对 ASCII 字符串和字符的操作。"}
+{"id":"library/std/src/ascii.rs:3:0ea6095962ce","translation":"//! Rust 中的大多数字符串操作都作用于 UTF-8 字符串。不过，有时"}
+{"id":"library/std/src/ascii.rs:4:f0d24b2cb745","translation":"//! 对某个特定操作来说，只考虑 ASCII 字符集更"}
+{"id":"library/std/src/ascii.rs:5:9fb56f32b03c","translation":"//! 有意义。"}
+{"id":"library/std/src/ascii.rs:7:52029d57fc17","translation":"//! [`AsciiExt`] trait 提供了一些方法，允许进行只作用于 ASCII 子集的"}
+{"id":"library/std/src/ascii.rs:8:57649366a8dc","translation":"//! 字符操作，而不动非 ASCII"}
+{"id":"library/std/src/ascii.rs:9:f1702d96fa93","translation":"//! 字符。"}
+{"id":"library/std/src/ascii.rs:11:c704c841c370","translation":"//! [`escape_default`] 函数提供一个迭代器，它遍历给定字符"}
+{"id":"library/std/src/ascii.rs:12:3fc78e29a57e","translation":"//! 转义版本的字节。"}
+{"id":"library/std/src/ascii.rs:21:050e9a159670","translation":"/// 只针对 ASCII 子集的操作的扩展方法。"}
+{"id":"library/std/src/ascii.rs:23:0c9772eb765e","translation":"/// 要注意，对看起来不是 ASCII 的字符进行操作有时"}
+{"id":"library/std/src/ascii.rs:24:eac2fdd4ee68","translation":"/// 会得到出乎意料的结果。看这个例子："}
+{"id":"library/std/src/ascii.rs:33:f5cc14955ba8","translation":"/// 在第一个例子里，转成小写后的字符串表示为 `\"cafe\\u{301}\"`"}
+{"id":"library/std/src/ascii.rs:34:75dcf5c5ce48","translation":"/// （最后一个字符是锐音符，一个[组合字符][combining character]）。和字符串里的"}
+{"id":"library/std/src/ascii.rs:35:2185b377afb1","translation":"/// 其他字符不同，这个组合字符不会被映射成"}

@@ -1,0 +1,32 @@
+{"id":"library/core/src/sync/atomic.rs:866:e097bbb144a6","translation":"    /// * `self` 必须对写入[有效][valid]，或者 `self` 必须指向"}
+{"id":"library/core/src/sync/atomic.rs:867:29a243739944","translation":"    ///   所有 Rust 分配之外的内存，并且向这块内存写入必须："}
+{"id":"library/core/src/sync/atomic.rs:868:1ca521101690","translation":"    ///   - 不会触发陷阱（trap），并且"}
+{"id":"library/core/src/sync/atomic.rs:869:b11acab3b07c","translation":"    ///   - 不会导致任何 Rust 分配内部的内存被修改。"}
+{"id":"library/core/src/sync/atomic.rs:871:e81d695ad834","translation":"    /// [valid]: core::ptr#safety"}
+{"id":"library/core/src/sync/atomic.rs:873:c139f0463772","translation":"    /// # 可能引发 panic 的情况"}
+{"id":"library/core/src/sync/atomic.rs:875:5b57b20dcb71","translation":"    /// 如果 `order` 是 [`Acquire`] 或 [`AcqRel`]，就会触发 panic。"}
+{"id":"library/core/src/sync/atomic.rs:888:8b7de9782566","translation":"    /// 把一个值存入这个布尔值，并返回之前的值。"}
+{"id":"library/core/src/sync/atomic.rs:890:940643caff28","translation":"    /// `swap` 接收一个 [`Ordering`] 参数，用来描述此次操作的"}
+{"id":"library/core/src/sync/atomic.rs:891:a8dbc54660d5","translation":"    /// 内存顺序。所有顺序模式都可以用。注意，使用"}
+{"id":"library/core/src/sync/atomic.rs:892:6c09ebf1b464","translation":"    /// [`Acquire`] 会让这次操作的写入部分采用 [`Relaxed`]，"}
+{"id":"library/core/src/sync/atomic.rs:893:08ad95dc32e0","translation":"    /// 而使用 [`Release`] 会让读取部分采用 [`Relaxed`]。"}
+{"id":"library/core/src/sync/atomic.rs:895:f0dd329955a4","translation":"    /// **注意：**这个方法只在支持对"}
+{"id":"library/core/src/sync/atomic.rs:896:dde3f56723fa","translation":"    /// `u8` 进行原子操作的平台上可用。"}
+{"id":"library/core/src/sync/atomic.rs:898:71f63f8e3486","translation":"    /// # 示例"}
+{"id":"library/core/src/sync/atomic.rs:923:11a4219aaf7a","translation":"    /// 如果当前值和 `current` 值相同，就把一个值存入这个 [`bool`]。"}
+{"id":"library/core/src/sync/atomic.rs:925:c054a7bbae11","translation":"    /// 返回值总是之前的值。如果它等于 `current`，那么"}
+{"id":"library/core/src/sync/atomic.rs:926:768d04cdf83e","translation":"    /// 值就已经被更新了。"}
+{"id":"library/core/src/sync/atomic.rs:928:76f3b55e76c2","translation":"    /// `compare_and_swap` 也接收一个 [`Ordering`] 参数，用来描述此次操作的"}
+{"id":"library/core/src/sync/atomic.rs:929:67a64bf21e16","translation":"    /// 内存顺序。注意，即使使用的是 [`AcqRel`]，这次操作"}
+{"id":"library/core/src/sync/atomic.rs:930:e4e227de836a","translation":"    /// 也可能失败，于是只执行一次 `Acquire` 读取，而不具有 `Release` 语义。"}
+{"id":"library/core/src/sync/atomic.rs:931:952449194ff4","translation":"    /// 如果发生了更新，使用 [`Acquire`] 会让这次操作的写入部分采用 [`Relaxed`]，"}
+{"id":"library/core/src/sync/atomic.rs:932:cebfb347a58e","translation":"    /// 而使用 [`Release`] 会让读取部分采用 [`Relaxed`]。"}
+{"id":"library/core/src/sync/atomic.rs:934:f0364762e908","translation":"    /// **注意：**这个方法只在支持对"}
+{"id":"library/core/src/sync/atomic.rs:935:aeeedadc7ddb","translation":"    /// `u8` 进行原子操作的平台上可用。"}
+{"id":"library/core/src/sync/atomic.rs:937:6f5ffe7d6802","translation":"    /// # 迁移到 `compare_exchange` 和 `compare_exchange_weak`"}
+{"id":"library/core/src/sync/atomic.rs:939:33be7d362c45","translation":"    /// `compare_and_swap` 等价于 `compare_exchange`，只是内存顺序"}
+{"id":"library/core/src/sync/atomic.rs:940:68d71f2622d7","translation":"    /// 要按下面的方式映射："}
+{"id":"library/core/src/sync/atomic.rs:942:d516255e8ce8","translation":"    /// 原来的顺序 | 成功时 | 失败时"}
+{"id":"library/core/src/sync/atomic.rs:943:04edce55b175","translation":"    /// -------- | ------- | -------"}
+{"id":"library/core/src/sync/atomic.rs:944:febb4a339d5f","translation":"    /// Relaxed  | Relaxed | Relaxed"}
+{"id":"library/core/src/sync/atomic.rs:945:f45c3abcc956","translation":"    /// Acquire  | Acquire | Acquire"}

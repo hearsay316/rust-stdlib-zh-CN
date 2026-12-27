@@ -1,0 +1,34 @@
+{"id":"library/core/src/char/convert.rs:172:f13d168feb78","translation":"    /// # 示例"}
+{"id":"library/core/src/char/convert.rs:196:d7d3b0013809","translation":"/// 把 `0x00..=0xFF` 中的一个字节转换为 `char`。转换后码位（Unicode 中为字符分配的编号）的数值不变，落在 U+0000 到 U+00FF 之间"}
+{"id":"library/core/src/char/convert.rs:197:fa93d7118d63","translation":"/// （包括两端）。"}
+{"id":"library/core/src/char/convert.rs:199:713dc4947ab0","translation":"/// Unicode 就是这样设计的，所以这个转换实际上是按一种字符编码（数字和字符之间的对应规则）解读字节。"}
+{"id":"library/core/src/char/convert.rs:200:eb5238b14545","translation":"/// IANA 把这种编码叫作 ISO-8859-1。"}
+{"id":"library/core/src/char/convert.rs:201:5d2a083c4568","translation":"/// 这种编码和 ASCII 兼容。"}
+{"id":"library/core/src/char/convert.rs:203:79fe7a25c8a1","translation":"/// 注意，它与 ISO/IEC 8859-1（也叫 ISO 8859-1，比前面少一个连字符）不同。"}
+{"id":"library/core/src/char/convert.rs:204:5df17dfa75fe","translation":"/// 后者留了一些“空位”，也就是没有分配给任何字符的字节值。"}
+{"id":"library/core/src/char/convert.rs:205:dae508b7ef6b","translation":"/// 而 ISO-8859-1（IANA 命名的那个）把这些空位分配给了 C0 和 C1 控制码（控制处理方式的编码）。"}
+{"id":"library/core/src/char/convert.rs:207:ad9c22fc2535","translation":"/// 注意，它和 Windows-1252（也叫代码页 1252）*也*不同。"}
+{"id":"library/core/src/char/convert.rs:208:5846fb56bd3a","translation":"/// Windows-1252 是 ISO/IEC 8859-1 的超集（保留原有内容，再加新内容）。它把其中一些空位（不是全部！）"}
+{"id":"library/core/src/char/convert.rs:209:4b42ef93dd31","translation":"/// 分给了标点和不同的拉丁字符。"}
+{"id":"library/core/src/char/convert.rs:211:e4b873f5d394","translation":"/// 更容易让人混淆的是，在 [Web](https://encoding.spec.whatwg.org/) 上，"}
+{"id":"library/core/src/char/convert.rs:212:38df02db4bc1","translation":"/// `ascii`、`iso-8859-1` 和 `windows-1252` 都是同一种编码的别名。"}
+{"id":"library/core/src/char/convert.rs:213:899b51e4264d","translation":"/// 这种编码是 Windows-1252 的超集，用对应的控制码填补了剩下的空位，"}
+{"id":"library/core/src/char/convert.rs:214:0ad1eae9cd4e","translation":"/// 这些控制码属于 C0 和 C1。"}
+{"id":"library/core/src/char/convert.rs:218:e0ddd6c34452","translation":"    /// 将 [`u8`] 转换为 [`char`]。"}
+{"id":"library/core/src/char/convert.rs:220:2dc1d44a981b","translation":"    /// # 示例"}
+{"id":"library/core/src/char/convert.rs:234:2db52d431040","translation":"/// 解析字符（把文本读成字符值）时可能返回的错误。"}
+{"id":"library/core/src/char/convert.rs:236:56b62a8a9805","translation":"/// 使用 [`char::from_str`] 方法时会创建这个 `struct`。"}
+{"id":"library/core/src/char/convert.rs:312:5b37f9cf07cb","translation":"/// 将 [`prim@u32`] 转换为 [`prim@char`] 失败时返回的错误类型。"}
+{"id":"library/core/src/char/convert.rs:314:ff5b33c3fdbe","translation":"/// 这个 `struct` 由 [`char::try_from<u32>`](char#impl-TryFrom<u32>-for-char) 方法创建。"}
+{"id":"library/core/src/char/convert.rs:315:84f08f31e07b","translation":"/// 更多说明见该方法的文档。"}
+{"id":"library/core/src/char/convert.rs:327:aef2e088bfac","translation":"/// 将给定进制（数到几就进一位）中的一位数字转换为 `char`。请见 [`char::from_digit`]。"}
+{"id":"library/core/src/char/decode.rs:1:53f218fa183d","translation":"//! 用于解码 UTF-8 和 UTF-16 的迭代器（逐项取出数据的工具）"}
+{"id":"library/core/src/char/decode.rs:7:31972cc01561","translation":"/// 这个迭代器从一个逐个给出 `u16` 的迭代器读数据，再解出以 UTF-16 编码的码位（Unicode 中为字符分配的编号）。"}
+{"id":"library/core/src/char/decode.rs:9:ebd575641ea4","translation":"/// 这个 `struct` 由 [`char`] 的 [`decode_utf16`] 方法创建。"}
+{"id":"library/core/src/char/decode.rs:10:e64313678d37","translation":"/// 更多说明见该方法的文档。"}
+{"id":"library/core/src/char/decode.rs:12:df0a3afe2075","translation":"/// [`decode_utf16`]: char::decode_utf16"}
+{"id":"library/core/src/char/decode.rs:23:ec4ee39f36c0","translation":"/// 解码（从编码数据还原字符）UTF-16 码位时可能返回的错误。"}
+{"id":"library/core/src/char/decode.rs:25:f5f96a37ef39","translation":"/// 使用 [`DecodeUtf16`] 类型时会创建这个 `struct`。"}
+{"id":"library/core/src/char/decode.rs:32:3acd9f60b3c0","translation":"/// 创建一个迭代器（逐项取出数据的工具），用来读取 `iter` 中以 UTF-16 编码的码位。"}
+{"id":"library/core/src/char/decode.rs:33:6371d4e3e31c","translation":"/// 如果遇到未配对的代理码元（UTF-16 中需要成对使用的 16 位数值），就返回 `Err`。请见 [`char::decode_utf16`]。"}
+{"id":"library/core/src/char/decode.rs:113:36410114b37f","translation":"    /// 返回导致这个错误的未配对代理码元（UTF-16 中需要成对使用的 16 位数值）。"}

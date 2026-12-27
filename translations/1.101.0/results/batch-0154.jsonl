@@ -1,0 +1,30 @@
+{"id":"library/alloc/src/io/buffered/linewriter.rs:117:53a10498df98","translation":"    /// 在这个返回的可变引用上调用方法时必须小心，"}
+{"id":"library/alloc/src/io/buffered/linewriter.rs:118:89324eb29448","translation":"    /// 因为多出来的写入可能会破坏输出流。"}
+{"id":"library/alloc/src/io/buffered/linewriter.rs:120:3ef715866f59","translation":"    /// # 示例"}
+{"id":"library/alloc/src/io/buffered/linewriter.rs:140:509ae7c7df5b","translation":"    /// 拆开这个 `LineWriter`，返回底层的写入器。"}
+{"id":"library/alloc/src/io/buffered/linewriter.rs:142:fa908f94339d","translation":"    /// 返回写入器之前，会先把内部缓冲区的内容写出去。"}
+{"id":"library/alloc/src/io/buffered/linewriter.rs:144:2ff2254bcc3f","translation":"    /// # 错误"}
+{"id":"library/alloc/src/io/buffered/linewriter.rs:146:fb2b99c604a1","translation":"    /// 如果刷出缓冲区时出错，会返回 [`Err`]。"}
+{"id":"library/alloc/src/io/buffered/linewriter.rs:148:f6f54478dc50","translation":"    /// # 示例"}
+{"id":"library/alloc/src/io/buffered/linewriter.rs:170:56f43a7dab13","translation":"    /// 获取底层写入器的引用。"}
+{"id":"library/alloc/src/io/buffered/linewriter.rs:172:bb46cb5941cf","translation":"    /// # 示例"}
+{"id":"library/alloc/src/io/buffered/linewritershim.rs:5:6a4f659f56ca","translation":"/// 用来实现按行缓冲（攒够一行就写出去）这一写入逻辑的私有辅助结构体。"}
+{"id":"library/alloc/src/io/buffered/linewritershim.rs:7:5661fab2d858","translation":"/// 这个垫片（shim，夹在中间起转接作用的一层）会临时包装一个 BufWriter，并利用它的内部实现"}
+{"id":"library/alloc/src/io/buffered/linewritershim.rs:8:89c38008a353","translation":"/// 来实现一个按行缓冲的写入器（具体做法是使用它内部的一些"}
+{"id":"library/alloc/src/io/buffered/linewritershim.rs:9:b38264aa14ca","translation":"/// 方法，比如 write_to_buf 和 flush_buf）。用这种方法，可以造出一个更高效的抽象，"}
+{"id":"library/alloc/src/io/buffered/linewritershim.rs:10:4e3a36c4ffb0","translation":"/// 它胜过那种只能访问"}
+{"id":"library/alloc/src/io/buffered/linewritershim.rs:11:d48c6cfe2d38","translation":"/// `write` 和 `flush` 的做法，而且不必多余地重复 BufWriter 的许多实现细节。"}
+{"id":"library/alloc/src/io/buffered/linewritershim.rs:12:b8d74d3fbf5b","translation":"/// 这也让已有的"}
+{"id":"library/alloc/src/io/buffered/linewritershim.rs:13:f9f29c493ed8","translation":"/// `BufWriters` 可以临时带上按行缓冲的逻辑；正是靠这一点，"}
+{"id":"library/alloc/src/io/buffered/linewritershim.rs:14:364e4e4e6a85","translation":"/// Stdout 才能在按行缓冲和按块缓冲（攒满一大块才写出去）两种模式之间来回切换。"}
+{"id":"library/alloc/src/io/buffered/linewritershim.rs:25:302a33954f01","translation":"    /// 获取内部写入器的引用（也就是被"}
+{"id":"library/alloc/src/io/buffered/linewritershim.rs:26:8f635c636899","translation":"    /// BufWriter 包装的那个写入器）。"}
+{"id":"library/alloc/src/io/buffered/linewritershim.rs:31:c93f999cdd53","translation":"    /// 获取内部写入器的可变引用（也就是被"}
+{"id":"library/alloc/src/io/buffered/linewritershim.rs:32:f53f501e3225","translation":"    /// BufWriter 包装的那个写入器）。使用这个写入器要小心，因为对它的写入"}
+{"id":"library/alloc/src/io/buffered/linewritershim.rs:33:4daff942d59a","translation":"    /// 会绕过缓冲区。"}
+{"id":"library/alloc/src/io/buffered/linewritershim.rs:38:eac65e6df1b1","translation":"    /// 获取当前缓冲在 self.buffer 里的内容"}
+{"id":"library/alloc/src/io/buffered/linewritershim.rs:43:f11f44d8f70c","translation":"    /// 当且仅当最后一个字节是换行符时，才刷出缓冲区"}
+{"id":"library/alloc/src/io/buffered/linewritershim.rs:44:9dde2de96a09","translation":"    /// （这表示之前有一次写入只成功了一部分，而我们"}
+{"id":"library/alloc/src/io/buffered/linewritershim.rs:45:c67728c983b5","translation":"    /// 想先重试把缓冲着的这一行刷出去，再继续后面的"}
+{"id":"library/alloc/src/io/buffered/linewritershim.rs:46:7d445c2514af","translation":"    /// 写入）。"}
+{"id":"library/alloc/src/io/buffered/linewritershim.rs:54:733a932da163","translation":"    /// 按行缓冲的分散写入（vectored，一次性把多个缓冲区的数据一起写出），作用于一个已经限制好上限的缓冲区列表。"}

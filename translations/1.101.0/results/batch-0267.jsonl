@@ -1,0 +1,28 @@
+{"id":"library/alloc/src/vec/mod.rs:66:a07f65b435bf","translation":"//!   - [`Layout::array::<T>(cap)`] 必须 [*fit*]（放得下）`ptr` 所指的那块内存。具体来说，"}
+{"id":"library/alloc/src/vec/mod.rs:67:1fb4314ffb83","translation":"//!     * `T` 的对齐要求必须和分配 `ptr` 时所用的 [`Layout`] 相同，并且"}
+{"id":"library/alloc/src/vec/mod.rs:68:db0f46af9cb2","translation":"//!     * `size_of::<T>() * cap` 必须不小于分配 `ptr` 时所用的 [`Layout`] 的大小，"}
+{"id":"library/alloc/src/vec/mod.rs:69:2768431c3671","translation":"//!       并且不大于分配器返回的那块内存的大小。"}
+{"id":"library/alloc/src/vec/mod.rs:70:d77bf6387d4b","translation":"//!   - `size_of::<T>() * cap` 最大不能超过 [`isize::MAX`]。"}
+{"id":"library/alloc/src/vec/mod.rs:71:4324e6978935","translation":"//!     请看 [`pointer::offset`] 的安全说明。"}
+{"id":"library/alloc/src/vec/mod.rs:72:3e9670680ae7","translation":"//! * 如果 [`size_of::<T>()`](size_of) 或 `cap` 为零，那么 `ptr` 可以是任意一个对齐满足要求、且不为空的指针。"}
+{"id":"library/alloc/src/vec/mod.rs:74:82a8e62bfc1b","translation":"//!   注意：[`Vec`] 的析构函数（销毁值时负责清理的函数）不会把 `ptr` 交给分配器去释放，"}
+{"id":"library/alloc/src/vec/mod.rs:75:e2c71eede2f0","translation":"//!   在这种（大小为零的）情况下就是如此。因此，这里用一个从分配器那里得来的指针是不明智的，因为"}
+{"id":"library/alloc/src/vec/mod.rs:76:a3eb14b12464","translation":"//!   多申请的那部分内存最后可能会泄漏（一直得不到释放）。请改用 [`ptr::dangling`]。"}
+{"id":"library/alloc/src/vec/mod.rs:77:42ebca830638","translation":"//! * 下面这些条件必须始终满足："}
+{"id":"library/alloc/src/vec/mod.rs:78:be40383c2c3e","translation":"//!   - `len` 必须小于或等于 `cap`。"}
+{"id":"library/alloc/src/vec/mod.rs:79:ab215d29d6d4","translation":"//!   - 从 `ptr` 开始，至少有 `len` 个类型为 `T` 的有效值，它们一个接一个地连续排布，"}
+{"id":"library/alloc/src/vec/mod.rs:80:b68867ba58de","translation":"//!     （就像数组那样）。这些值被视为归 [`Vec`] 所有。"}
+{"id":"library/alloc/src/vec/mod.rs:82:6be217d78362","translation":"//! 用满足这些不变量的各个部分来创建 [`Vec`]，是健全的（不会造成未定义行为，也就是结果无法预料的情况）。"}
+{"id":"library/alloc/src/vec/mod.rs:84:ffbf8de63e8b","translation":"//! 反过来，`ptr` 背后的那块内存如果是从 [`Vec::as_mut_ptr`] 或"}
+{"id":"library/alloc/src/vec/mod.rs:85:9d1bcda97017","translation":"//! 类似 [`Vec::into_raw_parts_with_allocator`] 的方法得到的，就可以被释放："}
+{"id":"library/alloc/src/vec/mod.rs:86:76e556aa4129","translation":"//! 释放时使用分配器，布局（Layout，描述一块内存的大小和对齐方式的信息）为 [`Layout::array::<T>(cap)`]，前提是"}
+{"id":"library/alloc/src/vec/mod.rs:87:4a676e030ada","translation":"//! [`size_of::<T>()`](size_of) 或 `cap` 不为零。"}
+{"id":"library/alloc/src/vec/mod.rs:88:c06d750263ba","translation":"//! 如果想自动处理分配大小为零的情况，"}
+{"id":"library/alloc/src/vec/mod.rs:89:e4db5748768a","translation":"//! 推荐使用 [`Vec::from_raw_parts_in`]，而不是自己手动"}
+{"id":"library/alloc/src/vec/mod.rs:90:322b20cb2b79","translation":"//! 释放内存。"}
+{"id":"library/alloc/src/vec/mod.rs:92:ed17039ccf41","translation":"//! [*fit*]: crate::alloc::Allocator#memory-fitting"}
+{"id":"library/alloc/src/vec/mod.rs:93:2f1430372b5b","translation":"//! [`allocate`]: crate::alloc::Allocator::allocate"}
+{"id":"library/alloc/src/vec/mod.rs:94:83a36b39eaad","translation":"//! [`push`]: Vec::push"}
+{"id":"library/alloc/src/vec/mod.rs:95:93c8c562518d","translation":"//! [`ptr::NonNull::dangling`]: NonNull::dangling"}
+{"id":"library/alloc/src/vec/mod.rs:96:df724c243512","translation":"//! [`Layout`]: crate::alloc::Layout"}
+{"id":"library/alloc/src/vec/mod.rs:97:ef83da9b5449","translation":"//! [`Layout::array::<T>(cap)`]: crate::alloc::Layout::array"}

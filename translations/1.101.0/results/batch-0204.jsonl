@@ -1,0 +1,36 @@
+{"id":"library/alloc/src/rcs/arc.rs:4206:901e47075bfc","translation":"    /// 分配一个带引用计数的切片，并把 `v` 里的各个元素移动进去。"}
+{"id":"library/alloc/src/rcs/arc.rs:4208:87c19b9201f6","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/arc.rs:4240:b4e4dc2ba275","translation":"    /// 从一个写时复制（clone-on-write，要修改时才复制一份）指针创建一个原子引用计数（计数以线程安全的方式增减）的指针，"}
+{"id":"library/alloc/src/rcs/arc.rs:4241:f3a8b8a889c6","translation":"    /// 做法是把它的内容复制过去。"}
+{"id":"library/alloc/src/rcs/arc.rs:4243:c3cc219891bb","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/arc.rs:4263:03c31244583d","translation":"    /// 把一个带原子引用计数的字符串切片转换成字节切片。"}
+{"id":"library/alloc/src/rcs/arc.rs:4265:9c437c458f55","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/arc.rs:4298:f4c4d1cb0c9d","translation":"    /// 取出 `Iterator` 里的每一个元素，把它们收集到一个 `Arc<[T]>` 里。"}
+{"id":"library/alloc/src/rcs/arc.rs:4300:8d60ba6d23f5","translation":"    /// # 性能特点"}
+{"id":"library/alloc/src/rcs/arc.rs:4302:1fae8b439468","translation":"    /// ## 一般情况"}
+{"id":"library/alloc/src/rcs/arc.rs:4304:3acdab5122de","translation":"    /// 在一般情况下，要收集到 `Arc<[T]>` 里，会先"}
+{"id":"library/alloc/src/rcs/arc.rs:4305:1f3697fd4ea2","translation":"    /// 收集到一个 `Vec<T>` 里。也就是说，当你写下面这样的代码时："}
+{"id":"library/alloc/src/rcs/arc.rs:4313:7be8e11eecd5","translation":"    /// 它的行为就和我们写了下面这段代码一样："}
+{"id":"library/alloc/src/rcs/arc.rs:4323:7136fdbd26cc","translation":"    /// 构造 `Vec<T>` 需要多少次内存分配，这里就会分配多少次，"}
+{"id":"library/alloc/src/rcs/arc.rs:4324:43a855bff3e0","translation":"    /// 然后，为了把 `Vec<T>` 变成 `Arc<[T]>`，还会分配一次。"}
+{"id":"library/alloc/src/rcs/arc.rs:4326:ead0361faa73","translation":"    /// ## 长度已知的迭代器"}
+{"id":"library/alloc/src/rcs/arc.rs:4328:7a6dcb5e329d","translation":"    /// 当你的 `Iterator` 实现了 `TrustedLen`（可信长度）并且长度确切已知时，"}
+{"id":"library/alloc/src/rcs/arc.rs:4329:d66c6ebfee08","translation":"    /// 就只会为 `Arc<[T]>` 分配一次内存。例如："}
+{"id":"library/alloc/src/rcs/arc.rs:4342:c5aeef7d8998","translation":"/// 用来把元素收集到 `Arc<[T]>` 里的特化（针对特定类型单独写的实现）trait。"}
+{"id":"library/alloc/src/rcs/arc.rs:4396:0dd219d4310c","translation":"/// 获取指针所指向的数据在 `ArcInner` 里的偏移量（离开头有多少字节）。"}
+{"id":"library/alloc/src/rcs/arc.rs:4398:663ee93cb12b","translation":"/// # 安全要求"}
+{"id":"library/alloc/src/rcs/arc.rs:4400:19e3e3b98d81","translation":"/// 这个指针必须指向一个以前有效过的 T 类型的值（并且带有有效的元数据），"}
+{"id":"library/alloc/src/rcs/arc.rs:4401:ce33e7b47e5b","translation":"/// 不过这个 T 现在已经被丢弃也没关系。"}
+{"id":"library/alloc/src/rcs/arc.rs:4418:51aa9566e66b","translation":"/// 一个独占拥有某个 [`ArcInner`] 的指针，**它并不表示里面的内容已经初始化，**"}
+{"id":"library/alloc/src/rcs/arc.rs:4419:2b7f9b081bca","translation":"/// 但它被丢弃时会释放这块内存（不会丢弃里面的值）。"}
+{"id":"library/alloc/src/rcs/arc.rs:4421:67e54d8ec8b4","translation":"/// 它是 [`Arc::make_mut()`] 的辅助类型，用来保证发生 panic 时也能正确清理。"}
+{"id":"library/alloc/src/rcs/arc.rs:4429:0ef3a2112302","translation":"    /// 分配一个 ArcInner，它的内存布局适合存放 `for_value` 或它的克隆。"}
+{"id":"library/alloc/src/rcs/arc.rs:4444:7ea3f905cf26","translation":"    /// 分配一个 ArcInner，它的内存布局适合存放 `for_value` 或它的克隆，"}
+{"id":"library/alloc/src/rcs/arc.rs:4445:501abb427e1c","translation":"    /// 如果分配失败就返回错误。"}
+{"id":"library/alloc/src/rcs/arc.rs:4459:ac141e67a517","translation":"    /// 返回一个指针，往它指向的位置写入数据，就能完成 [`Arc`] 的初始化。"}
+{"id":"library/alloc/src/rcs/arc.rs:4466:2a79d5896ab3","translation":"    /// 把它升级成一个普通的 [`Arc`]。"}
+{"id":"library/alloc/src/rcs/arc.rs:4468:c06531b1b3b1","translation":"    /// # 安全要求"}
+{"id":"library/alloc/src/rcs/arc.rs:4470:c66fcb2460cc","translation":"    /// 数据必须已经初始化过（也就是已经往 [`Self::data_ptr()`] 指向的位置写入过）。"}
+{"id":"library/alloc/src/rcs/arc.rs:4512:bee00e3dd5b7","translation":"/// 一个被独占持有的 [`Arc`]。"}
+{"id":"library/alloc/src/rcs/arc.rs:4514:3fb55de70ed9","translation":"/// 它表示一个已知被独占持有的 `Arc`，也就是说，恰好只有一个强"}
+{"id":"library/alloc/src/rcs/arc.rs:4515:9823787f718c","translation":"/// 引用指向它。可以创建多个弱指针，但试图把它们升级成强"}

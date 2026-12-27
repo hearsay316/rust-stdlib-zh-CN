@@ -1,0 +1,28 @@
+{"id":"library/core/src/task/wake.rs:44:59f1080299ed","translation":"    /// 用它来构造 [`Waker`] 的时候。这个限制在下面这种情况下会被取消："}
+{"id":"library/core/src/task/wake.rs:45:13e63802993b","translation":"    /// 构造的是一个 [`LocalWaker`]，它允许使用没有实现"}
+{"id":"library/core/src/task/wake.rs:46:95d919b21f43","translation":"    /// <code>[Send] + [Sync]</code> 的类型，比如 `Rc<T>`。"}
+{"id":"library/core/src/task/wake.rs:48:7f46697b8939","translation":"    /// `vtable` 决定了一个 `Waker` 的行为，这个 waker 是由一个"}
+{"id":"library/core/src/task/wake.rs:49:8570881c2c15","translation":"    /// `RawWaker` 创建的。对 `Waker` 的每个操作，都会调用"}
+{"id":"library/core/src/task/wake.rs:50:d28a92de29d6","translation":"    /// 底层 `RawWaker` 的 `vtable` 里对应的函数。"}
+{"id":"library/core/src/task/wake.rs:76:0db2b723f340","translation":"/// 一个虚函数表（vtable），它指定了"}
+{"id":"library/core/src/task/wake.rs:77:4af694f0286c","translation":"/// 一个 [`RawWaker`] 的行为。"}
+{"id":"library/core/src/task/wake.rs:79:07293482ce29","translation":"/// 传给 vtable 里所有函数的指针，是 `data` 指针，"}
+{"id":"library/core/src/task/wake.rs:80:47222dda84f7","translation":"/// 它来自外层的 [`RawWaker`] 对象。"}
+{"id":"library/core/src/task/wake.rs:82:d78471e87aec","translation":"/// 这个结构里的函数，只打算用在一个 `data`"}
+{"id":"library/core/src/task/wake.rs:83:222f5903c9de","translation":"/// 指针上：它属于一个正确构造出来的 [`RawWaker`] 对象，并且是在"}
+{"id":"library/core/src/task/wake.rs:84:b10fb5517baa","translation":"/// [`RawWaker`] 的实现内部被调用。用任何其他的"}
+{"id":"library/core/src/task/wake.rs:85:17ae7216af12","translation":"/// `data` 指针调用其中任何一个函数都会导致未定义行为。"}
+{"id":"library/core/src/task/wake.rs:87:cd3739603799","translation":"/// 注意，虽然这个类型实现了 `PartialEq`，但比较函数指针（因此比较"}
+{"id":"library/core/src/task/wake.rs:88:a9bb9422e306","translation":"/// 像这样含有函数指针的结构体）是不可靠的：指向同一个函数的指针可能比较出不相等"}
+{"id":"library/core/src/task/wake.rs:89:71db7d060076","translation":"/// （因为函数会在多个代码生成单元里被复制），而"}
+{"id":"library/core/src/task/wake.rs:90:9ceb6f6392ea","translation":"/// 指向*不同*函数的指针却可能比较出相等（因为完全相同的函数在"}
+{"id":"library/core/src/task/wake.rs:91:f156c7108670","translation":"/// 同一个代码生成单元内部可能会被去重）。"}
+{"id":"library/core/src/task/wake.rs:93:e97f99171d6e","translation":"/// 这个结构保证至少按 8 字节对齐。"}
+{"id":"library/core/src/task/wake.rs:95:f79369adfe57","translation":"/// # 线程安全"}
+{"id":"library/core/src/task/wake.rs:96:10ff16f01c08","translation":"/// 如果这个 [`RawWaker`] 会被用来构造一个 [`Waker`]，那么"}
+{"id":"library/core/src/task/wake.rs:97:3e8153d6fe54","translation":"/// 这些函数必须全部是线程安全的（尽管 [`RawWaker`] 是"}
+{"id":"library/core/src/task/wake.rs:98:24851ece31b2","translation":"/// <code>\\![Send] + \\![Sync]</code>）。这是因为 [`Waker`] 是 <code>[Send] + [Sync]</code>，"}
+{"id":"library/core/src/task/wake.rs:99:4b5b282745d8","translation":"/// 它可能被移动到任意的线程上，或者通过 `&` 引用来调用。例如，"}
+{"id":"library/core/src/task/wake.rs:100:32ba4ec3049a","translation":"/// 这意味着如果 `clone` 和 `drop` 函数管理着一个引用计数，"}
+{"id":"library/core/src/task/wake.rs:101:a696f01dddfa","translation":"/// 它们就必须用原子的方式来做。"}
+{"id":"library/core/src/task/wake.rs:103:290a788c5a70","translation":"/// 不过，如果这个 [`RawWaker`] 会被用来构造一个 [`LocalWaker`]，那么"}

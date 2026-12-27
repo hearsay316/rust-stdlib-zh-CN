@@ -1,0 +1,29 @@
+{"id":"library/alloc/src/fmt.rs:174:bd6814868109","translation":"//! 注意，有些类型可能没有实现对齐（让内容靠左、居中或靠右显示）。尤其是，"}
+{"id":"library/alloc/src/fmt.rs:175:aea7a199bf86","translation":"//! `Debug` trait（规定怎样打印调试信息的接口）一般没有实现它。要确保一定"}
+{"id":"library/alloc/src/fmt.rs:176:fae7c2120590","translation":"//! 补上填充（用指定字符把内容补够宽度），一个好办法是先把你的输入格式化，再给得到的字符串"}
+{"id":"library/alloc/src/fmt.rs:177:48f0188a766b","translation":"//! 补上填充，从而得到输出："}
+{"id":"library/alloc/src/fmt.rs:183:6d66245c36f0","translation":"//! ## 正负号/`#`/`0`"}
+{"id":"library/alloc/src/fmt.rs:193:19b3657a61ca","translation":"//! 这些都是用来改变格式化器（负责把值转成文字的部分）行为的标志。"}
+{"id":"library/alloc/src/fmt.rs:195:f5ed824c1272","translation":"//! * `+` - 这是给数值类型用的，表示符号"}
+{"id":"library/alloc/src/fmt.rs:196:d52fb80666f3","translation":"//!         总要打印出来。默认情况下，只有带符号值（能表示正数和负数的类型）的负号"}
+{"id":"library/alloc/src/fmt.rs:197:3b30dbc148d1","translation":"//!         会被打印，正数和无符号值（只表示非负数的类型）的符号则省略。"}
+{"id":"library/alloc/src/fmt.rs:198:bb22184430e4","translation":"//!         这个标志表示正确的符号（`+` 或 `-`）总要打印出来。"}
+{"id":"library/alloc/src/fmt.rs:199:d1d13713187d","translation":"//! * `-` - 目前没有用到"}
+{"id":"library/alloc/src/fmt.rs:200:50076306e43a","translation":"//! * `#` - 这个标志表示打印时应该使用“备用”形式（alternate，也就是换一种写法）。"}
+{"id":"library/alloc/src/fmt.rs:201:502500fbf9b4","translation":"//!         备用形式包括："}
+{"id":"library/alloc/src/fmt.rs:202:619d27803023","translation":"//!     * `#?` - 美化打印（pretty-print）[`Debug`] 格式（会加上换行和缩进）"}
+{"id":"library/alloc/src/fmt.rs:203:8436574bbf12","translation":"//!     * `#x` - 在参数前面加上 `0x`"}
+{"id":"library/alloc/src/fmt.rs:204:e5e46f589e90","translation":"//!     * `#X` - 在参数前面加上 `0x`"}
+{"id":"library/alloc/src/fmt.rs:205:0342d1cd206a","translation":"//!     * `#b` - 在参数前面加上 `0b`"}
+{"id":"library/alloc/src/fmt.rs:206:4c4ddc28dc83","translation":"//!     * `#o` - 在参数前面加上 `0o`"}
+{"id":"library/alloc/src/fmt.rs:208:58da6c0bcea4","translation":"//!   请看[格式化 trait](#formatting-traits)，了解 `?`、`x`、`X`、"}
+{"id":"library/alloc/src/fmt.rs:209:03bfa2fb32e9","translation":"//!   `b` 和 `o` 这些标志各自的作用。"}
+{"id":"library/alloc/src/fmt.rs:211:7f23842a7b78","translation":"//! * `0` - 这是给整数格式用的，表示补到 `width`（宽度）的填充"}
+{"id":"library/alloc/src/fmt.rs:212:840700bea587","translation":"//!         既要用 `0` 字符来做，又要考虑正负号的位置。像"}
+{"id":"library/alloc/src/fmt.rs:213:f59a95e3c1a2","translation":"//!         `{:08}` 这样的格式，用于整数 `1` 会得到 `00000001`，而"}
+{"id":"library/alloc/src/fmt.rs:214:28a7f9fe844b","translation":"//!         同样的格式用于整数 `-1` 会得到 `-0000001`。注意，"}
+{"id":"library/alloc/src/fmt.rs:215:b5056bc8c4e2","translation":"//!         负数版本比正数版本少一个 0。"}
+{"id":"library/alloc/src/fmt.rs:216:ad71b408fb4c","translation":"//!         注意，用来填充的 0 总是放在符号（如果有的话）之后、"}
+{"id":"library/alloc/src/fmt.rs:217:ff4a4b914430","translation":"//!         数字之前。和 `#` 标志一起使用时，也有类似的"}
+{"id":"library/alloc/src/fmt.rs:218:d6b400ec0a2d","translation":"//!         规则：填充的 0 插在前缀之后、"}
+{"id":"library/alloc/src/fmt.rs:219:eb924b0250bc","translation":"//!         数字之前。前缀算在总宽度之内。"}

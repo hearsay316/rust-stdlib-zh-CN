@@ -1,0 +1,33 @@
+{"id":"library/core/src/result.rs:17:104ba5a255e3","translation":"//! 在 `std` crate 中，[`Result`] 最常用于"}
+{"id":"library/core/src/result.rs:18:85b33032e5d0","translation":"//! [I/O](../../std/io/index.html)。"}
+{"id":"library/core/src/result.rs:20:eca13dcb68a2","translation":"//! 一个返回 [`Result`] 的简单函数可以像这样"}
+{"id":"library/core/src/result.rs:21:04e6ccd94dae","translation":"//! 定义和使用："}
+{"id":"library/core/src/result.rs:43:2687301fc848","translation":"//! 对于简单的情况，对 [`Result`] 使用模式匹配既清晰又直接，"}
+{"id":"library/core/src/result.rs:44:3d6475591bd7","translation":"//! 但 [`Result`] 也附带了一些方便的方法，"}
+{"id":"library/core/src/result.rs:45:4614a4ac6744","translation":"//! 让处理它变得更简洁。"}
+{"id":"library/core/src/result.rs:73:ce5abb8091c1","translation":"//! # Result 必须被使用"}
+{"id":"library/core/src/result.rs:75:17e60b019478","translation":"//! 用返回值来表示错误的一个常见问题是，"}
+{"id":"library/core/src/result.rs:76:1efd9179d78f","translation":"//! 很容易忽略返回值，从而没有处理"}
+{"id":"library/core/src/result.rs:77:74173149ecfe","translation":"//! 错误。[`Result`] 标注了 `#[must_use]` 属性，"}
+{"id":"library/core/src/result.rs:78:bdb1fa92daf1","translation":"//! 当一个 Result 值被忽略时，这会让编译器"}
+{"id":"library/core/src/result.rs:79:75b77dcffe35","translation":"//! 发出一条警告。这使得 [`Result`] 对于那些"}
+{"id":"library/core/src/result.rs:80:688ccfba3b31","translation":"//! 可能遇到错误、但除此之外并不返回"}
+{"id":"library/core/src/result.rs:81:39cb6832a2c7","translation":"//! 有用值的函数特别有用。"}
+{"id":"library/core/src/result.rs:83:e7d03146ab74","translation":"//! 考虑为 I/O 类型定义的 [`write_all`] 方法，"}
+{"id":"library/core/src/result.rs:84:e657fd0d2ae5","translation":"//! 它由 [`Write`] trait 定义："}
+{"id":"library/core/src/result.rs:94:d2ce5b5172e4","translation":"//! *注意：[`Write`] 的实际定义使用的是 [`io::Result`]，它"}
+{"id":"library/core/src/result.rs:95:cb1bb538c2d0","translation":"//! 只是 <code>[Result]<T, [io::Error]></code> 的一个别名。*"}
+{"id":"library/core/src/result.rs:97:7a45a1923608","translation":"//! 这个方法不产生任何值，但写入可能"}
+{"id":"library/core/src/result.rs:98:ed2b4205c3fa","translation":"//! 失败。处理错误的情况是至关重要的，*不要*写"}
+{"id":"library/core/src/result.rs:99:4f77664abd84","translation":"//! 成下面这样："}
+{"id":"library/core/src/result.rs:112:d93229d3a3ae","translation":"//! 如果你*真的*在 Rust 中这样写了，编译器会给你一条"}
+{"id":"library/core/src/result.rs:113:77491b59629b","translation":"//! 警告（默认如此，由 `unused_must_use` lint 控制）。"}
+{"id":"library/core/src/result.rs:115:2b5c8e93059e","translation":"//! 另一种做法是，如果你不想处理错误，就简单地"}
+{"id":"library/core/src/result.rs:116:0279d041e4eb","translation":"//! 用 [`expect`] 断言成功。如果写入"}
+{"id":"library/core/src/result.rs:117:fb490fd9a09e","translation":"//! 失败，这就会 panic，并给出一条消息，解释为什么预期写入"}
+{"id":"library/core/src/result.rs:118:8bfd35363f58","translation":"//! 会成功："}
+{"id":"library/core/src/result.rs:128:7b4a9d324196","translation":"//! 你也可以简单地断言成功："}
+{"id":"library/core/src/result.rs:137:6fa9bd977313","translation":"//! 或者用 [`?`] 把错误沿调用栈向上传播："}
+{"id":"library/core/src/result.rs:151:eadb4e19710f","translation":"//! # 问号运算符 `?`"}
+{"id":"library/core/src/result.rs:153:c0330a76fe63","translation":"//! 在编写调用许多返回"}
+{"id":"library/core/src/result.rs:154:033d57e53eb8","translation":"//! [`Result`] 类型的函数的代码时，错误处理可能会很繁琐。问号"}

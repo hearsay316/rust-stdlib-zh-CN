@@ -1,0 +1,24 @@
+{"id":"library/core/src/iter/adapters/zip.rs:528:f077ec1577ea","translation":"///    那么这个次数要分别按 `self` 和它的克隆（复制出一份一样的）各自计算，"}
+{"id":"library/core/src/iter/adapters/zip.rs:529:aa639f3b2395","translation":"///    不过，在克隆之前发生的那些 `self.next_back()` 调用，对 `self` 和那份克隆来说都要算进去。"}
+{"id":"library/core/src/iter/adapters/zip.rs:530:e6daf805569f","translation":"/// 4. 在调用过 `self.__iterator_get_unchecked(idx)` 之后，接下来只会调用下面这些方法，"}
+{"id":"library/core/src/iter/adapters/zip.rs:531:ebe160853b43","translation":"///    而且只会在 `self` 或者 `self` 的任何新克隆上调用："}
+{"id":"library/core/src/iter/adapters/zip.rs:532:2c728d597013","translation":"///     * `std::clone::Clone::clone`"}
+{"id":"library/core/src/iter/adapters/zip.rs:533:7c5f66341fb3","translation":"///     * `std::iter::Iterator::size_hint`"}
+{"id":"library/core/src/iter/adapters/zip.rs:534:d87a0880e5ef","translation":"///     * `std::iter::DoubleEndedIterator::next_back`"}
+{"id":"library/core/src/iter/adapters/zip.rs:535:756956777fc8","translation":"///     * `std::iter::ExactSizeIterator::len`"}
+{"id":"library/core/src/iter/adapters/zip.rs:536:7ab196170d38","translation":"///     * `std::iter::Iterator::__iterator_get_unchecked`"}
+{"id":"library/core/src/iter/adapters/zip.rs:537:76ad6e068f4c","translation":"///     * `std::iter::TrustedRandomAccessNoCoerce::size`"}
+{"id":"library/core/src/iter/adapters/zip.rs:538:672dd47b9e65","translation":"/// 5. 如果 `Self` 是 `T` 的子类型（可以当作父类型来用的类型），那么允许把 `self` 强制转换（自动转换类型）"}
+{"id":"library/core/src/iter/adapters/zip.rs:539:ec97de8cfbe8","translation":"///    成 `T`。如果在 `self.__iterator_get_unchecked(idx)` 已经调用过之后，才把 `self` 强制转换成 `T`，"}
+{"id":"library/core/src/iter/adapters/zip.rs:540:db3de892f0cc","translation":"///    那么除了第 4 条列出的方法以外，不允许再调用任何别的方法，"}
+{"id":"library/core/src/iter/adapters/zip.rs:541:2f724fadf8bc","translation":"///    对转换后得到的那个类型为 `T` 的值也一样。这样的强制转换可以进行多步。"}
+{"id":"library/core/src/iter/adapters/zip.rs:542:3dbab70f054e","translation":"///    关于第 2 条和第 3 条，`__iterator_get_unchecked(idx)` 或 `next_back()` 的调用次数，"}
+{"id":"library/core/src/iter/adapters/zip.rs:543:4b22530193dc","translation":"///    不管是在 `self` 上调用的，还是在转换后得到的类型为 `T` 的值上调用的（也包括在进一步强制转换后、"}
+{"id":"library/core/src/iter/adapters/zip.rs:544:f023fc971b27","translation":"///    类型为“父类型的父类型”（super-supertypes）的值上调用的），都要加在一起，而且它们的总和不能超过规定的上限。"}
+{"id":"library/core/src/iter/adapters/zip.rs:546:9178ae3c8683","translation":"/// 此外，在这些条件都得到满足的前提下，它必须保证："}
+{"id":"library/core/src/iter/adapters/zip.rs:548:1c6224fbe121","translation":"/// * 它不会改变 `size_hint` 返回的值"}
+{"id":"library/core/src/iter/adapters/zip.rs:549:1877daf12f31","translation":"/// * 对 `self` 调用上面列出的那些方法必须是安全的，前提是已经调用过"}
+{"id":"library/core/src/iter/adapters/zip.rs:550:a49d61727af0","translation":"///   `self.__iterator_get_unchecked(idx)`，并且假定所需的 trait（规定类型要具备哪些能力的约定）都已经实现。"}
+{"id":"library/core/src/iter/adapters/zip.rs:551:fc91914679aa","translation":"/// * 在调用 `self.__iterator_get_unchecked(idx)` 之后丢弃 `self`，也必须是安全的。"}
+{"id":"library/core/src/iter/adapters/zip.rs:552:74e07a5dfa69","translation":"/// * 如果 `Self` 是 `T` 的子类型，那么把 `self` 强制转换为 `T` 必须是安全的。"}
+{"id":"library/core/src/iter/adapters/zip.rs:561:f64e3b021db3","translation":"/// 和 [`TrustedRandomAccess`] 类似，但没有任何一条关于下面这件事的要求或保证："}

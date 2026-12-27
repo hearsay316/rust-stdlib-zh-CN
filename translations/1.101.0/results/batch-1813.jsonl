@@ -1,0 +1,31 @@
+{"id":"library/std/src/sys/random/linux.rs:39:d61cba880ef6","translation":"//! 随机数池已经初始化时才会成功。如果没有初始化，我们就退回到通过文件"}
+{"id":"library/std/src/sys/random/linux.rs:40:57c4bbbe42ee","translation":"//! 访问的办法。"}
+{"id":"library/std/src/sys/random/linux.rs:42:543cf3aa37a5","translation":"//! `/dev/urandom` 的行为和 `getrandom` 正好相反：它总是会"}
+{"id":"library/std/src/sys/random/linux.rs:43:6c6bf24c60dd","translation":"//! 给出数据，即使随机数池还没有初始化。对于生成 `HashMap` 的"}
+{"id":"library/std/src/sys/random/linux.rs:44:c07a254f7f4b","translation":"//! 键来说，这无关紧要，所以我们可以直接使用它。但对于安全敏感的数据，"}
+{"id":"library/std/src/sys/random/linux.rs:45:0ab944e8366d","translation":"//! 我们需要等到初始化完成，为此可以用 `poll` 去轮询"}
+{"id":"library/std/src/sys/random/linux.rs:46:570ff0e04b41","translation":"//! `/dev/random`。"}
+{"id":"library/std/src/sys/random/linux.rs:48:d12fcba02c57","translation":"//! 简而言之（TLDR）：我们的后备策略是："}
+{"id":"library/std/src/sys/random/linux.rs:50:e9f05ec0b36c","translation":"//! 安全敏感的数据                               | `HashMap` 的键"}
+{"id":"library/std/src/sys/random/linux.rs:51:e9df35242de6","translation":"//! //--------------------------------------------|------------------"}
+{"id":"library/std/src/sys/random/linux.rs:52:b291609cc185","translation":"//! getrandom(0)                                 | getrandom(GRND_INSECURE)"}
+{"id":"library/std/src/sys/random/linux.rs:53:3652393862c0","translation":"//! poll(\"/dev/random\") && read(\"/dev/urandom\")  | getrandom(GRND_NONBLOCK)"}
+{"id":"library/std/src/sys/random/linux.rs:54:f8fa07a69932","translation":"//!                                             | read(\"/dev/urandom\")"}
+{"id":"library/std/src/sys/random/linux.rs:56:e1def704378a","translation":"//! [^1]: <https://lwn.net/Articles/606141/>"}
+{"id":"library/std/src/sys/random/linux.rs:57:8cc9909cae61","translation":"//! [^2]: <https://lwn.net/Articles/808575/>"}
+{"id":"library/std/src/sys/random/uefi.rs:55:e71e7aa32390","translation":"/// 移植自 [getrandom](https://github.com/rust-random/getrandom/blob/master/src/backends/rdrand.rs)"}
+{"id":"library/std/src/sys/random/unix_legacy.rs:1:7b599de9e8a3","translation":"//! 来自 `/dev/urandom` 的随机数据"}
+{"id":"library/std/src/sys/random/unix_legacy.rs:3:47fab250963f","translation":"//! 在 `getentropy` 于 2024 年被标准化之前，UNIX 没有一种标准的"}
+{"id":"library/std/src/sys/random/unix_legacy.rs:4:0054967aed48","translation":"//! 获取随机数据的办法，所以各个系统只是沿着 Linux 开创的先例，"}
+{"id":"library/std/src/sys/random/unix_legacy.rs:5:6e98ba845481","translation":"//! 在 `/dev/random` 和 `/dev/urandom` 这两个路径上提供随机设备。因此，"}
+{"id":"library/std/src/sys/random/unix_legacy.rs:6:242ffe805bc5","translation":"//! 对于少数既不支持 `arc4random_buf` 也不支持 `getentropy` 的"}
+{"id":"library/std/src/sys/random/unix_legacy.rs:7:9b73505adeda","translation":"//! 系统来说，我们就直接从这个文件读取。"}
+{"id":"library/std/src/sys/stdio/motor.rs:108:ed765fe6208a","translation":"    /// 拿走一个文件描述符的所有权，并返回一个可以把数据流接到它上面的 [`Stdio`](process::Stdio)"}
+{"id":"library/std/src/sys/stdio/motor.rs:109:bf4876f4484d","translation":"    /// 对象。"}
+{"id":"library/std/src/sys/stdio/motor.rs:176:61fc2d561365","translation":"    /// 拿走一个 [`ChildStdin`](crate::process::ChildStdin) 的文件描述符的所有权。"}
+{"id":"library/std/src/sys/stdio/motor.rs:183:4b959bc2f879","translation":"/// 用提供的 `OwnedFd` 创建一个 `ChildStdin`。"}
+{"id":"library/std/src/sys/stdio/motor.rs:185:b9f42f4a79b8","translation":"/// 提供的文件描述符必须指向一个管道，"}
+{"id":"library/std/src/sys/stdio/motor.rs:186:1dc832824001","translation":"/// 并且带有 `CLOEXEC` 标志。"}
+{"id":"library/std/src/sys/stdio/motor.rs:206:aa9a40c3e037","translation":"    /// 拿走一个 [`ChildStdout`](crate::process::ChildStdout) 的文件描述符的所有权。"}
+{"id":"library/std/src/sys/stdio/motor.rs:213:b63b9788f655","translation":"/// 用提供的 `OwnedFd` 创建一个 `ChildStdout`。"}
+{"id":"library/std/src/sys/stdio/motor.rs:215:9f032c34a69d","translation":"/// 提供的文件描述符必须指向一个管道，"}

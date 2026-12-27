@@ -1,0 +1,28 @@
+{"id":"library/std/src/os/unix/process.rs:65:5b9267751a84","translation":"    /// 传回给父进程，并在请求启动"}
+{"id":"library/std/src/os/unix/process.rs:66:6617e9912405","translation":"    /// 的地方作为一个错误返回。"}
+{"id":"library/std/src/os/unix/process.rs:68:185a96c6d362","translation":"    /// 可以登记多个闭包，它们会按照"}
+{"id":"library/std/src/os/unix/process.rs:69:79f2962b9083","translation":"    /// 登记的顺序被调用。如果一个闭包返回 `Err`，那么后面的闭包"}
+{"id":"library/std/src/os/unix/process.rs:70:ad405692e153","translation":"    /// 都不会再被调用，启动操作会立即以"}
+{"id":"library/std/src/os/unix/process.rs:71:11b1d10caafc","translation":"    /// 失败返回。"}
+{"id":"library/std/src/os/unix/process.rs:73:c7da388e6a70","translation":"    /// # 注意和安全性"}
+{"id":"library/std/src/os/unix/process.rs:75:b2c67f181429","translation":"    /// 这个闭包会在子进程的上下文中运行，即在"}
+{"id":"library/std/src/os/unix/process.rs:76:8cd09a09dc79","translation":"    /// `fork` 之后。这主要意味着，这个闭包对内存所做的任何修改都**不会**"}
+{"id":"library/std/src/os/unix/process.rs:77:ed6ea914908a","translation":"    /// 对父进程可见。"}
+{"id":"library/std/src/os/unix/process.rs:78:09e036e36622","translation":"    /// 这里通常是一个非常受限的环境，常规操作"}
+{"id":"library/std/src/os/unix/process.rs:79:3cdffd81ac06","translation":"    /// （像 `malloc`、通过 [`std::env`] 访问环境变量、"}
+{"id":"library/std/src/os/unix/process.rs:80:9330dd65ae4e","translation":"    /// 或者获取一个互斥锁）都不保证能工作（因为"}
+{"id":"library/std/src/os/unix/process.rs:81:471f0ed570e2","translation":"    /// 运行 `fork` 时其他线程可能还在运行）。"}
+{"id":"library/std/src/os/unix/process.rs:83:ddf9daaa79ff","translation":"    /// 注意，会分配内存的函数的列表里包括 [`Error::new`] 和"}
+{"id":"library/std/src/os/unix/process.rs:84:1f733639a988","translation":"    /// [`Error::other`]。要表示一个不平凡的错误，优先使用 [`panic!`]。"}
+{"id":"library/std/src/os/unix/process.rs:86:b26cadde5a0c","translation":"    /// 更多细节请参阅 [POSIX fork() 规范][POSIX fork() specification]"}
+{"id":"library/std/src/os/unix/process.rs:87:c463302a5ff1","translation":"    /// 以及你所针对的任何平台的"}
+{"id":"library/std/src/os/unix/process.rs:88:844af817c936","translation":"    /// 等价文档，特别是关于*异步信号安全*（async-signal-safety）的要求。"}
+{"id":"library/std/src/os/unix/process.rs:90:321525deadd3","translation":"    /// 这也意味着所有资源，例如文件描述符和"}
+{"id":"library/std/src/os/unix/process.rs:91:4b1fe5f99e1d","translation":"    /// 内存映射区域，都被复制了一份。你有责任确保"}
+{"id":"library/std/src/os/unix/process.rs:92:f34ceb90c293","translation":"    /// 这个闭包不会因为无效地使用这些副本"}
+{"id":"library/std/src/os/unix/process.rs:93:540e13e3d6c5","translation":"    /// 而违反库的不变量（invariant，库内部必须始终保持成立的规则）。"}
+{"id":"library/std/src/os/unix/process.rs:95:4012e5fd76e1","translation":"    /// 在闭包里 panic 只有在 panic 消息的"}
+{"id":"library/std/src/os/unix/process.rs:96:ba9f0d585998","translation":"    /// 所有格式化参数都能被安全地格式化时才是安全的；这是因为虽然"}
+{"id":"library/std/src/os/unix/process.rs:97:f4cd41d6555b","translation":"    /// `Command` 会在调用 pre_exec 钩子之前调用 [`std::panic::always_abort`](crate::panic::always_abort)，"}
+{"id":"library/std/src/os/unix/process.rs:98:c67ced0d64c7","translation":"    /// 但 panic 仍然会尝试格式化"}
+{"id":"library/std/src/os/unix/process.rs:99:d786a9b196f6","translation":"    /// panic 消息。"}

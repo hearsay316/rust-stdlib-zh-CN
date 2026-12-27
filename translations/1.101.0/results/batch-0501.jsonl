@@ -1,0 +1,37 @@
+{"id":"library/core/src/hint.rs:883:75f257f8d2db","translation":"/// 内存预取操作（提前把要用的数据准备好的一种做法）预期的时间局部性（数据在多快之内会再次被用到的可能性）。"}
+{"id":"library/core/src/hint.rs:885:500835a686d9","translation":"/// 局部性表示预取来的数据在不久之后再次被用到的可能性有多大，"}
+{"id":"library/core/src/hint.rs:886:54a563fbc255","translation":"/// 因此也决定了应该把它搬进哪一级缓存（CPU 旁边存放常用数据的高速小内存）。"}
+{"id":"library/core/src/hint.rs:888:ec0a623bc811","translation":"/// 局部性只是一个提示，某些目标平台（程序要运行的那类机器）或者硬件可能会忽略它。"}
+{"id":"library/core/src/hint.rs:890:7aabca39af95","translation":"/// 和 [`prefetch_read`]、[`prefetch_write`] 这类函数一起使用。"}
+{"id":"library/core/src/hint.rs:892:99e3c2cc82bc","translation":"/// [`prefetch_read`]: crate::hint::prefetch_read"}
+{"id":"library/core/src/hint.rs:893:d802e14b60e9","translation":"/// [`prefetch_write`]: crate::hint::prefetch_write"}
+{"id":"library/core/src/hint.rs:898:1d93816ea6a2","translation":"    /// 数据预计会在之后某个时候再次被用到。"}
+{"id":"library/core/src/hint.rs:900:3dd77148e998","translation":"    /// 通常会预取到 L3 缓存（如果 CPU 支持的话）。"}
+{"id":"library/core/src/hint.rs:902:63ab0453f9e9","translation":"    /// 数据预计会在不久的将来再次被用到。"}
+{"id":"library/core/src/hint.rs:904:4b20c80477d7","translation":"    /// 通常会预取到 L2 缓存。"}
+{"id":"library/core/src/hint.rs:906:07786e4238df","translation":"    /// 数据预计很快就会再次被用到。"}
+{"id":"library/core/src/hint.rs:908:eedad697f7d1","translation":"    /// 通常会预取到 L1 缓存。"}
+{"id":"library/core/src/hint.rs:913:6137837af8a7","translation":"    /// 转换成 LLVM 为这种局部性所对应的常量。"}
+{"id":"library/core/src/hint.rs:923:d2f82a7b0f9e","translation":"/// 预取包含 `ptr` 的缓存行（缓存是 CPU 旁边存放常用数据的高速小内存，缓存行是它一次存取的一小块数据），供之后的读取使用。"}
+{"id":"library/core/src/hint.rs:925:48b9575eb69a","translation":"/// 如果把预取放在合适的位置，并且数据在之后不久就被访问，就能减少缓存未命中（要用的数据不在缓存里）带来的等待，"}
+{"id":"library/core/src/hint.rs:926:0e4fd6e6eb92","translation":"/// 但这也可能增加带宽占用，或者把别的缓存行挤出去。"}
+{"id":"library/core/src/hint.rs:928:780a75e5e546","translation":"/// 预取只是一个*提示*，某些目标平台（程序要运行的那类机器）或者硬件可能会忽略它。"}
+{"id":"library/core/src/hint.rs:930:2cedb5ad80ca","translation":"/// 传入悬空指针（不指向可用内存的指针）或无效指针是允许的：这块内存并不会"}
+{"id":"library/core/src/hint.rs:931:3c76e480a7ce","translation":"/// 真的被解引用（顺着指针去访问数据），也不会触发任何 fault（CPU 因为非法访问内存等原因报出的错误）。"}
+{"id":"library/core/src/hint.rs:933:7842ae811ac4","translation":"/// # 示例"}
+{"id":"library/core/src/hint.rs:958:f47f62800284","translation":"/// 预取包含 `ptr` 的缓存行（缓存是 CPU 旁边存放常用数据的高速小内存，缓存行是它一次存取的一小块数据），供之后的一次读取使用，但会尽量避免"}
+{"id":"library/core/src/hint.rs:959:6cb837b29413","translation":"/// 污染缓存（让之后用不到的数据占掉缓存空间）。"}
+{"id":"library/core/src/hint.rs:961:cb2e32cef979","translation":"/// 如果把预取放在合适的位置，并且数据在之后不久就被访问，就能减少缓存未命中（要用的数据不在缓存里）带来的等待，"}
+{"id":"library/core/src/hint.rs:962:617ad183d6fc","translation":"/// 但这也可能增加带宽占用，或者把别的缓存行挤出去。"}
+{"id":"library/core/src/hint.rs:964:e82293d5a945","translation":"/// 预取只是一个*提示*，某些目标平台（程序要运行的那类机器）或者硬件可能会忽略它。"}
+{"id":"library/core/src/hint.rs:966:c02600ee3c7d","translation":"/// 传入悬空指针（不指向可用内存的指针）或无效指针是允许的：这块内存并不会"}
+{"id":"library/core/src/hint.rs:967:7343ddc36e5e","translation":"/// 真的被解引用（顺着指针去访问数据），也不会触发任何 fault（CPU 因为非法访问内存等原因报出的错误）。"}
+{"id":"library/core/src/hint.rs:976:64b1fe4d62c0","translation":"/// 预取包含 `ptr` 的缓存行（缓存是 CPU 旁边存放常用数据的高速小内存，缓存行是它一次存取的一小块数据），供之后的写入使用。"}
+{"id":"library/core/src/hint.rs:978:cb361fd4c58e","translation":"/// 如果把预取放在合适的位置，并且数据在之后不久就被访问，就能减少缓存未命中（要用的数据不在缓存里）带来的等待，"}
+{"id":"library/core/src/hint.rs:979:ac363eea7dff","translation":"/// 但这也可能增加带宽占用，或者把别的缓存行挤出去。"}
+{"id":"library/core/src/hint.rs:981:733d4db45b56","translation":"/// 预取只是一个*提示*，某些目标平台（程序要运行的那类机器）或者硬件可能会忽略它。"}
+{"id":"library/core/src/hint.rs:983:4fb607b72723","translation":"/// 传入悬空指针（不指向可用内存的指针）或无效指针是允许的：这块内存并不会"}
+{"id":"library/core/src/hint.rs:984:b4a3a0588b1c","translation":"/// 真的被解引用（顺着指针去访问数据），也不会触发任何 fault（CPU 因为非法访问内存等原因报出的错误）。"}
+{"id":"library/core/src/hint.rs:995:2ac268f39bdc","translation":"/// 预取包含 `ptr` 的缓存行（缓存是 CPU 旁边存放常用数据的高速小内存，缓存行是它一次存取的一小块数据），供之后的一次写入使用，但会尽量避免"}
+{"id":"library/core/src/hint.rs:996:1c5808b7c43b","translation":"/// 污染缓存（让之后用不到的数据占掉缓存空间）。"}
+{"id":"library/core/src/hint.rs:998:0700b21362d5","translation":"/// 如果把预取放在合适的位置，并且数据在之后不久就被访问，就能减少缓存未命中（要用的数据不在缓存里）带来的等待，"}

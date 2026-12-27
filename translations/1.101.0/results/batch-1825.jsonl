@@ -1,0 +1,26 @@
+{"id":"library/std/src/sys/sync/unsafe_list.rs:2:c1976457b0fc","translation":"//! 内存分配由调用者负责。"}
+{"id":"library/std/src/sys/sync/unsafe_list.rs:4:bae5463a7b08","translation":"//! # 安全要求"}
+{"id":"library/std/src/sys/sync/unsafe_list.rs:6:d8798158bb9a","translation":"//! `UnsafeList` 自己不会对它的任何内存访问做同步，所以"}
+{"id":"library/std/src/sys/sync/unsafe_list.rs:7:aa2a74dddc9e","translation":"//! 调用者必须让对一个列表的所有操作串行进行，比如用一把锁。"}
+{"id":"library/std/src/sys/sync/unsafe_list.rs:9:c36480190ae6","translation":"//! 传给 `push` 的条目还在列表里的时候，不能让它失效，"}
+{"id":"library/std/src/sys/sync/unsafe_list.rs:10:43dfcb9b6383","translation":"//! 下面会解释一个例外情况。让条目失效（也就是为它新建一个"}
+{"id":"library/std/src/sys/sync/unsafe_list.rs:11:b46bbd7c2a8b","translation":"//! 独占引用），会让列表中存放的"}
+{"id":"library/std/src/sys/sync/unsafe_list.rs:12:c00461af9414","translation":"//! 指向这个条目的指针失效。条目会经历下面两种流程之一（另见每个操作的"}
+{"id":"library/std/src/sys/sync/unsafe_list.rs:13:18d766cab2de","translation":"//! 安全性文档）："}
+{"id":"library/std/src/sys/sync/unsafe_list.rs:15:a12d7046b9a4","translation":"//! * `push` -> `pop`：通常 `pop` 是在另一个线程上执行的。列表中"}
+{"id":"library/std/src/sys/sync/unsafe_list.rs:16:1c045da25c1d","translation":"//!   存放的条目指针保留着它在 `push` 时获得的来源（provenance）。如前所述，"}
+{"id":"library/std/src/sys/sync/unsafe_list.rs:17:b4d6bc9bed6d","translation":"//!   为了让它在 `pop` 里解引用时仍然有效，执行 push 的那个调用者在"}
+{"id":"library/std/src/sys/sync/unsafe_list.rs:18:bbbcd13d7b0f","translation":"//!   这期间不能访问这个条目。`pop` 之后，指向 `value` 的各个引用"}
+{"id":"library/std/src/sys/sync/unsafe_list.rs:19:4af35549d43a","translation":"//!   （分别由 `push` 和 `pop` 返回）会被同时持有，可能是被两个线程同时持有。这"}
+{"id":"library/std/src/sys/sync/unsafe_list.rs:20:f0347f13e864","translation":"//!   是合法的，因为它们都是共享引用；但要想修改 `value`，需要内部"}
+{"id":"library/std/src/sys/sync/unsafe_list.rs:21:1cbf6e0d712f","translation":"//!   可变性以及同步。这个同步还必须确保："}
+{"id":"library/std/src/sys/sync/unsafe_list.rs:22:e5c62db064db","translation":"//!   只有在执行 pop 的那个线程最后一次访问这个条目之后，才释放它。"}
+{"id":"library/std/src/sys/sync/unsafe_list.rs:23:92033a97ac02","translation":"//! * `push` -> `remove`：在执行 push 的那个线程上进行。调用者"}
+{"id":"library/std/src/sys/sync/unsafe_list.rs:24:3455714edb0a","translation":"//!   把指向某个条目的引用传给 `remove`，以此收回这个被 push 的"}
+{"id":"library/std/src/sys/sync/unsafe_list.rs:25:bc80ce4d17fd","translation":"//!   条目。这个条目必须还在列表里。`remove` 的调用者必须为这个条目"}
+{"id":"library/std/src/sys/sync/unsafe_list.rs:26:1fdd47d7c46d","translation":"//!   新建一个独占引用，这会让列表里存放的指向这个条目的指针失效。"}
+{"id":"library/std/src/sys/sync/unsafe_list.rs:27:f7dc7d775941","translation":"//!   在这种情况下没问题，因为 `remove` 只会覆盖这些指针，"}
+{"id":"library/std/src/sys/sync/unsafe_list.rs:28:35696d2586ee","translation":"//!   从来不会对它们解引用。"}
+{"id":"library/std/src/sys/sync/unsafe_list.rs:77:25bac6eba343","translation":"/// 由调用者分配内存的列表条目。"}
+{"id":"library/std/src/sys/sync/unsafe_list.rs:79:0b8ae2dc9743","translation":"/// 当这个条目在某个列表里的时候，列表持有一个指针，它是从"}
+{"id":"library/std/src/sys/sync/unsafe_list.rs:80:0d70ac6e710b","translation":"/// 传给 `UnsafeList::push` 的独占引用派生出来的，所以调用者都不能"}

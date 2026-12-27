@@ -1,0 +1,37 @@
+{"id":"library/alloc/src/boxed.rs:234:8a43f4683b99","translation":"/// `Box` 的内存布局（各部分在内存里怎么摆放）直接写死在编译器里，而且如果把"}
+{"id":"library/alloc/src/boxed.rs:235:3d7c500cc6c9","translation":"/// 自动 trait（满足条件就会自动实现的约定）的实现移到 `Box` 上，就会造成回归（让原本可用的代码出问题，见 #162850）。"}
+{"id":"library/alloc/src/boxed.rs:249:1e46ea5a76b1","translation":"    /// # 安全要求"}
+{"id":"library/alloc/src/boxed.rs:250:1ab32f9b4d91","translation":"    /// `ptr` 必须是非空指针（不是空地址的指针）。"}
+{"id":"library/alloc/src/boxed.rs:297:b476aade7c4c","translation":"/// 一种指针类型。它独自拥有堆（按需申请内存的区域）上那块存放 `T` 值的内存。"}
+{"id":"library/alloc/src/boxed.rs:299:341b3e5c9126","translation":"/// 更多细节请看[模块文档](self)。"}
+{"id":"library/alloc/src/boxed.rs:312:e86d9c69eb06","translation":"/// 单态函数（不按不同类型生成多个版本），用于分配一个尚未写入初始值的 `Box`。"}
+{"id":"library/alloc/src/boxed.rs:331:663ede673069","translation":"/// 给 `vec!` 用的辅助函数。"}
+{"id":"library/alloc/src/boxed.rs:333:7a85132518c2","translation":"/// 这个函数做的是不安全操作（有些安全条件要自己保证），却必须标成安全的，否则 `vec!` 就不能使用它。"}
+{"id":"library/alloc/src/boxed.rs:349:9fcf0558bb01","translation":"    /// 在堆（按需申请内存的区域）上分配空间，再把 `x` 放进去。"}
+{"id":"library/alloc/src/boxed.rs:351:e1089bbc394a","translation":"    /// 如果 `T` 的大小为零，就不会真的分配内存。"}
+{"id":"library/alloc/src/boxed.rs:352:b36c1b65cb0a","translation":"    /// 详细说明见[内存布局][memory layout]一节。"}
+{"id":"library/alloc/src/boxed.rs:354:950d5661b947","translation":"    /// # 示例"}
+{"id":"library/alloc/src/boxed.rs:360:67411dda6fc4","translation":"    /// [memory layout]: self#memory-layout"}
+{"id":"library/alloc/src/boxed.rs:377:d2d264615143","translation":"    /// 创建一个新盒子，里面的内容未初始化（还不能当作有效值来读）。"}
+{"id":"library/alloc/src/boxed.rs:379:fa671048d216","translation":"    /// # 示例"}
+{"id":"library/alloc/src/boxed.rs:404:35bf57ee0a9c","translation":"    /// 创建一个新的 `Box`。内容仍算未初始化（还不能当作有效值来读），不过内存"}
+{"id":"library/alloc/src/boxed.rs:405:c53f5a10087e","translation":"    /// 里的每个字节都填成了 `0`。"}
+{"id":"library/alloc/src/boxed.rs:407:4beafe453a5d","translation":"    /// 想知道这个方法怎么用才对、哪些用法不对，可以看 [`MaybeUninit::zeroed`][zeroed]"}
+{"id":"library/alloc/src/boxed.rs:408:4aa81641c9f7","translation":"    /// 文档里的例子。"}
+{"id":"library/alloc/src/boxed.rs:410:d6bf0e6b673f","translation":"    /// # 示例"}
+{"id":"library/alloc/src/boxed.rs:419:f5eabbcb7314","translation":"    /// [zeroed]: mem::MaybeUninit::zeroed"}
+{"id":"library/alloc/src/boxed.rs:428:bde985b894f6","translation":"    /// 创建一个新的 `Pin<Box<T>>`。如果 `T` 没有实现 [`Unpin`]（即使固定后也允许移动的标记），"}
+{"id":"library/alloc/src/boxed.rs:429:01398eb0661f","translation":"    /// `x` 就会被固定（留在内存中的同一个位置），不能再移走。"}
+{"id":"library/alloc/src/boxed.rs:431:0a8709515169","translation":"    /// 也可以分两步创建并固定 `Box`。`Box::pin(x)`"}
+{"id":"library/alloc/src/boxed.rs:432:c1e9aabb5766","translation":"    /// 和 <code>[Box::into_pin]\\([Box::new]\\(x))</code> 的效果相同。以下情况可以考虑使用"}
+{"id":"library/alloc/src/boxed.rs:433:4faa88c327f6","translation":"    /// [`into_pin`](Box::into_pin)：你已经有一个 `Box<T>`，或者你想"}
+{"id":"library/alloc/src/boxed.rs:434:b81aa65e92fb","translation":"    /// 不用 [`Box::new`]，换一种方式创建固定的 `Box`。"}
+{"id":"library/alloc/src/boxed.rs:443:ada42b976bab","translation":"    /// 在堆（按需申请内存的区域）上分配空间，再把 `x` 放进去。"}
+{"id":"library/alloc/src/boxed.rs:444:7ec4a46c83c0","translation":"    /// 如果分配失败，就返回错误。"}
+{"id":"library/alloc/src/boxed.rs:446:ef2ab37b5fa5","translation":"    /// 如果 `T` 的大小为零，就不会真的分配内存。"}
+{"id":"library/alloc/src/boxed.rs:447:d29f77dc8932","translation":"    /// 详细说明见[内存布局][memory layout]一节。"}
+{"id":"library/alloc/src/boxed.rs:449:508ad80fade8","translation":"    /// # 示例"}
+{"id":"library/alloc/src/boxed.rs:458:75cf1c0ad907","translation":"    /// [memory layout]: self#memory-layout"}
+{"id":"library/alloc/src/boxed.rs:465:8ef26d644523","translation":"    /// 在堆（按需申请内存的区域）上创建一个新盒子，内容未初始化（还不能当作有效值来读）。"}
+{"id":"library/alloc/src/boxed.rs:466:e81bfbbcd0ed","translation":"    /// 如果分配失败，就返回错误。"}
+{"id":"library/alloc/src/boxed.rs:468:0852b9b12361","translation":"    /// # 示例"}

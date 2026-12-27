@@ -1,0 +1,31 @@
+{"id": "library/core/src/task/wake.rs:759:5b78cb9361f3", "translation": "    /// 可以在运行可能"}
+{"id": "library/core/src/task/wake.rs:760:59186447feb3", "translation": "    /// 没有上限的处理循环时，临时把执行权让给其他任务。"}
+{"id": "library/core/src/task/wake.rs:762:26210e01472d", "translation": "    /// 注意，上面这意味着多次唤醒可能会被"}
+{"id": "library/core/src/task/wake.rs:763:33abf3aa8c36", "translation": "    /// 运行时合并成一次 [`poll()`] 调用。"}
+{"id": "library/core/src/task/wake.rs:765:32069956a714", "translation": "    /// 还要注意，让给其他竞争任务是没有保证的："}
+{"id": "library/core/src/task/wake.rs:766:37ee61cd74a5", "translation": "    /// 运行哪个任务由执行器决定，执行器也可以选择再次运行"}
+{"id": "library/core/src/task/wake.rs:767:98782346838d", "translation": "    /// 当前任务。"}
+{"id": "library/core/src/task/wake.rs:769:2f2f139be801", "translation": "    /// [`poll()`]: crate::future::Future::poll"}
+{"id": "library/core/src/task/wake.rs:785:6d55894495fc", "translation": "    /// 唤醒和这个 `LocalWaker` 相关联的任务，但不消费这个 `LocalWaker`。"}
+{"id": "library/core/src/task/wake.rs:787:ac69e815b328", "translation": "    /// 这个方法和 [`wake()`](Self::wake) 类似，但在"}
+{"id": "library/core/src/task/wake.rs:788:2d3cafcbbf26", "translation": "    /// 已经拥有一个 `Waker` 的情况下，它可能稍微低效一点。相比"}
+{"id": "library/core/src/task/wake.rs:789:81db251b4ebf", "translation": "    /// 调用 `waker.clone().wake()`，应该优先使用这个方法。"}
+{"id": "library/core/src/task/wake.rs:800:c4ff244180fb", "translation": "    /// 如果这个 `LocalWaker` 和另一个 `LocalWaker` 会唤醒同一个任务，就返回 `true`。"}
+{"id": "library/core/src/task/wake.rs:802:f33770c3b2b2", "translation": "    /// 这个函数是尽力而为的，即使"}
+{"id": "library/core/src/task/wake.rs:803:ff9b41ed3e73", "translation": "    /// 两个 `Waker` 会唤醒同一个任务，它也可能返回 false。不过，如果这个函数"}
+{"id": "library/core/src/task/wake.rs:804:09911f558c58", "translation": "    /// 返回 `true`，就能保证这两个 `Waker` 会唤醒同一个任务。"}
+{"id": "library/core/src/task/wake.rs:806:cfd74570b96f", "translation": "    /// 这个函数主要用于优化——例如，"}
+{"id": "library/core/src/task/wake.rs:807:9ee87532e3b7", "translation": "    /// 这个类型的 [`clone_from`](Self::clone_from) 实现用它来"}
+{"id": "library/core/src/task/wake.rs:808:d1e8b10350d5", "translation": "    /// 在两个 waker 本来就会唤醒同一个任务时避免克隆 waker。"}
+{"id": "library/core/src/task/wake.rs:820:366f1cfe72e9", "translation": "    /// 用给定的 `data` 指针和 `vtable` 创建一个新的 `LocalWaker`。"}
+{"id": "library/core/src/task/wake.rs:822:8ec967ad3281", "translation": "    /// `data` 指针可以用来按照执行器的需要存储任意的数据。"}
+{"id": "library/core/src/task/wake.rs:823:4106de47b03e", "translation": "    /// 它可以是比如一个类型被擦除的指针，指向一个 `Arc`，"}
+{"id": "library/core/src/task/wake.rs:824:01d7b1467e50", "translation": "    /// 而被指向的那个对象和这个任务相关联。"}
+{"id": "library/core/src/task/wake.rs:825:a5fb3dda43ce", "translation": "    /// 这个指针的值会作为第一个参数传给"}
+{"id": "library/core/src/task/wake.rs:826:c55c7d471192", "translation": "    /// `vtable` 里的所有函数。"}
+{"id": "library/core/src/task/wake.rs:828:34a83b43ed5c", "translation": "    /// `vtable` 决定了一个 `LocalWaker` 的行为。对"}
+{"id": "library/core/src/task/wake.rs:829:3e53fc4ba1c3", "translation": "    /// 这个 `LocalWaker` 的每个操作，都会调用 `vtable` 里"}
+{"id": "library/core/src/task/wake.rs:830:e325f7fb34ff", "translation": "    /// 对应的函数。"}
+{"id": "library/core/src/task/wake.rs:832:9506d2feb2a4", "translation": "    /// # 安全要求"}
+{"id": "library/core/src/task/wake.rs:834:dc72e3afa5a9", "translation": "    /// 返回的 `Waker` 的行为是未定义的，如果没有遵守"}
+{"id": "library/core/src/task/wake.rs:835:ffcc4c0323c7", "translation": "    /// [`RawWakerVTable`] 的文档中定义的约定。"}

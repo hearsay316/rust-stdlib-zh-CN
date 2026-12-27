@@ -1,0 +1,307 @@
+{
+  "schema_version": 1,
+  "batch_id": "1821",
+  "model": "zai-api/GLM-5.4",
+  "reasoning_effort": "max",
+  "output_format": "JSONL，每行一个对象：{\"id\":\"原条目编号\",\"translation\":\"保留注释前缀的中文译文\"}",
+  "items": [
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:66:d4bdc56b5b11",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 66,
+      "source": "//! pointer to the found tail is cached in the (current) first element of the queue.",
+      "context_before": [
+        "//! To avoid having to traverse the entire list every time we want to access the reader count, a"
+      ],
+      "context_after": [
+        "//!"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:68:167914dbc730",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 68,
+      "source": "//! Also, while the lock is unfair for performance reasons, it is still best to wake the tail node",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//! first (FIFO ordering). Since we always pop nodes off the tail of the queue, we must store"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:69:9875e7a14bd5",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 69,
+      "source": "//! first (FIFO ordering). Since we always pop nodes off the tail of the queue, we must store",
+      "context_before": [
+        "//! Also, while the lock is unfair for performance reasons, it is still best to wake the tail node"
+      ],
+      "context_after": [
+        "//! backlinks to previous nodes so that we can update the `tail` field of the (current) first"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:70:2c612f3881d3",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 70,
+      "source": "//! backlinks to previous nodes so that we can update the `tail` field of the (current) first",
+      "context_before": [
+        "//! first (FIFO ordering). Since we always pop nodes off the tail of the queue, we must store"
+      ],
+      "context_after": [
+        "//! element of the queue. Adding backlinks is done at the same time as finding the tail (via the"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:71:69da3376b417",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 71,
+      "source": "//! element of the queue. Adding backlinks is done at the same time as finding the tail (via the",
+      "context_before": [
+        "//! backlinks to previous nodes so that we can update the `tail` field of the (current) first"
+      ],
+      "context_after": [
+        "//! function [`find_tail_and_add_backlinks`]), and thus encountering a set tail field on a node"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:72:56cb17e11218",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 72,
+      "source": "//! function [`find_tail_and_add_backlinks`]), and thus encountering a set tail field on a node",
+      "context_before": [
+        "//! element of the queue. Adding backlinks is done at the same time as finding the tail (via the"
+      ],
+      "context_after": [
+        "//! indicates that all following nodes in the queue are initialized."
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:73:c6d98f6ff787",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 73,
+      "source": "//! indicates that all following nodes in the queue are initialized.",
+      "context_before": [
+        "//! function [`find_tail_and_add_backlinks`]), and thus encountering a set tail field on a node"
+      ],
+      "context_after": [
+        "//!"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:75:56e34d40b89d",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 75,
+      "source": "//! TLDR: Here's a diagram of what the queue looks like:",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//!"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:91:8e9c885fe02b",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 91,
+      "source": "//! Invariants:",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//! 1. At least one node must contain a non-null, current `tail` field."
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:92:93cdb8eae6c9",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 92,
+      "source": "//! 1. At least one node must contain a non-null, current `tail` field.",
+      "context_before": [
+        "//! Invariants:"
+      ],
+      "context_after": [
+        "//! 2. The first non-null `tail` field must be valid and current."
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:93:cd718027601c",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 93,
+      "source": "//! 2. The first non-null `tail` field must be valid and current.",
+      "context_before": [
+        "//! 1. At least one node must contain a non-null, current `tail` field."
+      ],
+      "context_after": [
+        "//! 3. All nodes preceding this node must have a correct, non-null `next` field."
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:94:2195907c4ae0",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 94,
+      "source": "//! 3. All nodes preceding this node must have a correct, non-null `next` field.",
+      "context_before": [
+        "//! 2. The first non-null `tail` field must be valid and current."
+      ],
+      "context_after": [
+        "//! 4. All nodes following this node must have a correct, non-null `prev` field."
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:95:0892964d99ab",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 95,
+      "source": "//! 4. All nodes following this node must have a correct, non-null `prev` field.",
+      "context_before": [
+        "//! 3. All nodes preceding this node must have a correct, non-null `next` field."
+      ],
+      "context_after": [
+        "//!"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:97:1ec1ef261549",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 97,
+      "source": "//! Access to the queue is controlled by the `QUEUE_LOCKED` bit. Threads will try to set this bit",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//! in two cases: one is when a thread enqueues itself and eagerly adds backlinks to the queue"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:98:66b680095e78",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 98,
+      "source": "//! in two cases: one is when a thread enqueues itself and eagerly adds backlinks to the queue",
+      "context_before": [
+        "//! Access to the queue is controlled by the `QUEUE_LOCKED` bit. Threads will try to set this bit"
+      ],
+      "context_after": [
+        "//! (which drastically improves performance), and the other is after a thread unlocks the lock to"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:99:926b8a480e1a",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 99,
+      "source": "//! (which drastically improves performance), and the other is after a thread unlocks the lock to",
+      "context_before": [
+        "//! in two cases: one is when a thread enqueues itself and eagerly adds backlinks to the queue"
+      ],
+      "context_after": [
+        "//! wake up the next waiter(s)."
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:100:ce05342314e2",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 100,
+      "source": "//! wake up the next waiter(s).",
+      "context_before": [
+        "//! (which drastically improves performance), and the other is after a thread unlocks the lock to"
+      ],
+      "context_after": [
+        "//!"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:102:b486cf60a893",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 102,
+      "source": "//! `QUEUE_LOCKED` is set atomically at the same time as the enqueuing/unlocking operations. The",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//! thread releasing the `QUEUE_LOCKED` bit will check the state of the lock (in particular, whether"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:103:8b4910cd7c59",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 103,
+      "source": "//! thread releasing the `QUEUE_LOCKED` bit will check the state of the lock (in particular, whether",
+      "context_before": [
+        "//! `QUEUE_LOCKED` is set atomically at the same time as the enqueuing/unlocking operations. The"
+      ],
+      "context_after": [
+        "//! a downgrade was requested using the [`DOWNGRADED`] bit) and wake up waiters as appropriate. This"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:104:47a77f7d4bf7",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 104,
+      "source": "//! a downgrade was requested using the [`DOWNGRADED`] bit) and wake up waiters as appropriate. This",
+      "context_before": [
+        "//! thread releasing the `QUEUE_LOCKED` bit will check the state of the lock (in particular, whether"
+      ],
+      "context_after": [
+        "//! guarantees forward progress even if the unlocking thread could not acquire the queue lock."
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:105:1f7cd802417d",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 105,
+      "source": "//! guarantees forward progress even if the unlocking thread could not acquire the queue lock.",
+      "context_before": [
+        "//! a downgrade was requested using the [`DOWNGRADED`] bit) and wake up waiters as appropriate. This"
+      ],
+      "context_after": [
+        "//!"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:107:52f3db8b86ba",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 107,
+      "source": "//! ## Memory Orderings",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//!"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:109:2f02a048a0f1",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 109,
+      "source": "//! To properly synchronize changes to the data protected by the lock, the lock is acquired and",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//! released with [`Acquire`] and [`Release`] ordering, respectively. To propagate the"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:110:3276bb99c4cc",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 110,
+      "source": "//! released with [`Acquire`] and [`Release`] ordering, respectively. To propagate the",
+      "context_before": [
+        "//! To properly synchronize changes to the data protected by the lock, the lock is acquired and"
+      ],
+      "context_after": [
+        "//! initialization of nodes, changes to the queue lock are also performed using these orderings."
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:111:5e7102171f12",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 111,
+      "source": "//! initialization of nodes, changes to the queue lock are also performed using these orderings.",
+      "context_before": [
+        "//! released with [`Acquire`] and [`Release`] ordering, respectively. To propagate the"
+      ],
+      "context_after": []
+    }
+  ]
+}

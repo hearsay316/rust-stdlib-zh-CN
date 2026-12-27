@@ -1,0 +1,25 @@
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:28:c9e1a4f92e4e","translation":"//! 接着，我们尝试一长串特殊情况的处理办法，它们一个比一个更通用、也更花代价，用的是"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:29:e67491a2b10a","translation":"//! 机器字大小的整数，以及小型的、位数固定的浮点数（先是 `f32`/`f64`，然后"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:30:f5f600a41b88","translation":"//! 是一种尾数为 64 位的类型）。扩展精度算法"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:31:71f20d648a38","translation":"//! 用的是 Eisel-Lemire 算法，该算法使用 128 位（或 192 位）的"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:32:ba7340314f71","translation":"//! 表示，能又准又快地算出绝大多数"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:33:fd3f901f3e78","translation":"//! 浮点数。如果这些办法全都失败了，我们就只好硬着头皮，改用"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:34:9a1271dab2c3","translation":"//! 大十进制数表示：把数字移进合适的范围，算出"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:35:dbebe217077c","translation":"//! 高位的有效位，然后精确地舍入到最接近的表示。"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:37:f15dd65af39b","translation":"//! 另一个需要注意的地方是 ``RawFloat`` trait，几乎所有函数都通过它"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:38:307d398451c1","translation":"//! 来做泛型参数化。有人可能觉得，只要先解析成 `f64`，再把结果转换成"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:39:2dc706e87309","translation":"//! `f32` 就够了。可惜现实并不是这样，而且这和是否使用"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:40:5ded9bbf3971","translation":"//! 二进制或者“一半取偶”舍入没有关系。"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:42:629371944446","translation":"//! 举个例子：设有 `d2` 和 `d4` 两种类型，分别表示保留两位小数"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:43:c1bbd3278481","translation":"//! 和四位小数的十进制类型，输入取 \"0.01499\"。我们用 half-up 舍入（也就是通常说的四舍五入）。"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:44:24ce51855ad5","translation":"//! 直接舍入到两位小数得到 `0.01`，但如果先舍入到四位小数，"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:45:930c06e9d1b9","translation":"//! 我们得到 `0.0150`，它再向上舍入就成了 `0.02`。同样的道理也适用于其他"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:46:ab9769f4b8fd","translation":"//! 运算：如果你想要 0.5 ULP（最末一位的半个单位）的精度，就必须让*所有计算*都用完整精度进行，"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:47:d35f6a8c4988","translation":"//! 并且*恰好只舍入一次，而且在最后*，做法是把所有被截断的位一次性考虑进来。"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:49:71a74a910b1d","translation":"//! 这个模块和它的子模块主要实现的是下面这篇文章里描述的算法："}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:50:c2a0e91e4516","translation":"//! 《Number Parsing at a Gigabyte per Second》（《每秒解析 1 GB 的数字》），在网上可以读到："}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:51:14e3dd60a64e","translation":"//! <https://arxiv.org/abs/2101.11408>。"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:53:2e1c8e27b10e","translation":"//! # 其他"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:55:741ef951988c","translation":"//! 这个转换*永远*不应该 panic（程序出错并中断运行）。代码里有断言和显式写出的 panic，"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:56:49fd97bf7e91","translation":"//! 但它们永远不应该被触发，只是用作内部的合理性检查。任何 panic 都"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:57:33f23cc8478b","translation":"//! 应当被当成 bug（程序缺陷）。"}

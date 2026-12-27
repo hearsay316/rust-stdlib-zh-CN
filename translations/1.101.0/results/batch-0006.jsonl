@@ -1,0 +1,33 @@
+{"id":"library/alloc/src/alloc.rs:644:1c1ecabff139","translation":"/// 建议在遇到分配错误时调用这个函数，"}
+{"id":"library/alloc/src/alloc.rs:645:6c88056c3cdc","translation":"/// 而不要直接调用 [`panic!`] 或类似功能。"}
+{"id":"library/alloc/src/alloc.rs:647:2266b767a45e","translation":"/// 这个函数保证发散（不会正常返回一个值）。根据"}
+{"id":"library/alloc/src/alloc.rs:648:66b6af2d51ab","translation":"/// 全局设置，它可能触发 panic（打断程序的正常流程），再根据统一的 panic 设置进行栈展开（逐层退出函数并清理）或直接终止；"}
+{"id":"library/alloc/src/alloc.rs:649:2eec6958da45","translation":"/// 也可能不经过 panic，直接终止进程（正在运行的程序），不进行栈展开。"}
+{"id":"library/alloc/src/alloc.rs:651:6f6b30e57838","translation":"/// 默认的做法如下："}
+{"id":"library/alloc/src/alloc.rs:653:65e113c02dcb","translation":"///  * 如果可执行文件链接了 `std`（也就是接入了这个库，通常如此），就"}
+{"id":"library/alloc/src/alloc.rs:654:bbb2672a9dec","translation":"///   向标准错误（专门输出错误消息的通道）写一条消息，然后直接终止进程。"}
+{"id":"library/alloc/src/alloc.rs:655:1c17c42d27f4","translation":"///   可以用 [`set_alloc_error_hook`] 和 [`take_alloc_error_hook`] 改换这种做法。"}
+{"id":"library/alloc/src/alloc.rs:656:b8ab072d90de","translation":"///   Rust 的未来版本可能改为默认触发 panic。"}
+{"id":"library/alloc/src/alloc.rs:658:605f8e7e9e20","translation":"/// * 如果可执行文件没有链接 `std`，也就是它的所有 crate（Rust 代码包）都带有"}
+{"id":"library/alloc/src/alloc.rs:659:14e4ebfbda84","translation":"///   [`#![no_std]`][no_std] 标记，就带上一条消息调用 [`panic!`]。"}
+{"id":"library/alloc/src/alloc.rs:660:5435eed8a5f6","translation":"///   和其他 panic 一样，这里也由 [panic 处理函数][The panic handler] 接手。"}
+{"id":"library/alloc/src/alloc.rs:662:18daed5b70e4","translation":"/// [`set_alloc_error_hook`]: ../../std/alloc/fn.set_alloc_error_hook.html"}
+{"id":"library/alloc/src/alloc.rs:663:42f3bc05d6ef","translation":"/// [`take_alloc_error_hook`]: ../../std/alloc/fn.take_alloc_error_hook.html"}
+{"id":"library/alloc/src/alloc.rs:664:baca39c0675f","translation":"/// [The panic handler]: https://doc.rust-lang.org/reference/runtime.html#the-panic_handler-attribute"}
+{"id":"library/alloc/src/alloc.rs:665:9f7bd6363257","translation":"/// [no_std]: https://doc.rust-lang.org/reference/names/preludes.html#the-no_std-attribute"}
+{"id":"library/alloc/src/borrow.rs:1:5ede86718080","translation":"//! 这个模块（一组相关代码）用来处理借用数据（可以使用，但不归自己管理的数据）。"}
+{"id":"library/alloc/src/borrow.rs:19:6700302af9aa","translation":"/// 把 `Clone` 的做法推广到借用数据（可以使用，但不归自己管理的数据）。"}
+{"id":"library/alloc/src/borrow.rs:21:daebbf07cd0a","translation":"/// 有些类型能从借来的数据得到自己拥有的数据。通常的做法是"}
+{"id":"library/alloc/src/borrow.rs:22:485333a1204c","translation":"/// 实现 `Clone` trait（规定类型需提供哪些能力的约定）。但 `Clone` 只能从 `&T`"}
+{"id":"library/alloc/src/borrow.rs:23:5e0821d0c296","translation":"/// 得到 `T`。`ToOwned` trait 把 `Clone` 的做法推广了，可以创建自己拥有的数据。"}
+{"id":"library/alloc/src/borrow.rs:24:c12dff0a2f22","translation":"/// 对给定类型的任何借用，都可以这样做。"}
+{"id":"library/alloc/src/borrow.rs:28:ffc42c06b48c","translation":"    /// 取得所有权（负责管理该值的资格）后得到的类型。"}
+{"id":"library/alloc/src/borrow.rs:32:e07b7f215793","translation":"    /// 从借来的数据创建自己拥有的数据，通常靠克隆（复制出一个值）。"}
+{"id":"library/alloc/src/borrow.rs:34:052adeadfb6d","translation":"    /// # 示例"}
+{"id":"library/alloc/src/borrow.rs:36:e0415b8df901","translation":"    /// 基本用法："}
+{"id":"library/alloc/src/borrow.rs:50:e8e4206adab3","translation":"    /// 用借来的数据替换自己拥有的数据，通常靠克隆（复制出一个值）。"}
+{"id":"library/alloc/src/borrow.rs:52:56148984a2c4","translation":"    /// 它把 [`Clone::clone_from`] 的做法推广到了借用数据。"}
+{"id":"library/alloc/src/borrow.rs:54:39add1a01f7e","translation":"    /// # 示例"}
+{"id":"library/alloc/src/borrow.rs:56:98d162f7d197","translation":"    /// 基本用法："}
+{"id":"library/alloc/src/borrow.rs:86:c2b05ec13972","translation":"/// 一种写时克隆（需要改动借来的数据时才复制一份）的智能指针（能访问数据，还能处理额外任务的指针）。"}
+{"id":"library/alloc/src/borrow.rs:88:a2a20204e65d","translation":"/// `Cow` 就是支持写时克隆的智能指针。它"}

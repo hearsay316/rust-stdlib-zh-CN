@@ -1,0 +1,32 @@
+{"id": "library/core/src/ptr/non_null.rs:1431:ed342ba8d522", "translation": "    /// （注意，这个例子是为了演示这个方法的一种用法而人为构造的，"}
+{"id": "library/core/src/ptr/non_null.rs:1432:2ec5fd4b0a68", "translation": "    /// 但 `let slice = NonNull::from(&x[..]);` 是写这种代码的更好的方式。）"}
+{"id": "library/core/src/ptr/non_null.rs:1442:e48e0fa7574b", "translation": "    /// 返回一个非空裸切片的长度。"}
+{"id": "library/core/src/ptr/non_null.rs:1444:40e99de8e2ae", "translation": "    /// 返回的值是**元素**的个数，而不是字节数。"}
+{"id": "library/core/src/ptr/non_null.rs:1446:0186c8d5fc61", "translation": "    /// 这个函数是安全的，即使这个非空裸切片不能被解引用为切片"}
+{"id": "library/core/src/ptr/non_null.rs:1447:0577d295e9c1", "translation": "    /// （因为这个指针没有有效的地址）。"}
+{"id": "library/core/src/ptr/non_null.rs:1449:8e2f4185fd53", "translation": "    /// # 示例"}
+{"id": "library/core/src/ptr/non_null.rs:1465:4529fa1da463", "translation": "    /// 如果这个非空裸切片的长度为 0，就返回 `true`。"}
+{"id": "library/core/src/ptr/non_null.rs:1467:21f1ff2d8770", "translation": "    /// # 示例"}
+{"id": "library/core/src/ptr/non_null.rs:1483:c8460edab2fc", "translation": "    /// 返回一个指向切片缓冲区的非空指针。"}
+{"id": "library/core/src/ptr/non_null.rs:1485:74481af786fd", "translation": "    /// # 示例"}
+{"id": "library/core/src/ptr/non_null.rs:1501:b319d9ff8a87", "translation": "    /// 返回一个指向切片缓冲区的裸指针。"}
+{"id": "library/core/src/ptr/non_null.rs:1503:cc93ad70d498", "translation": "    /// # 示例"}
+{"id": "library/core/src/ptr/non_null.rs:1520:a997acbd73ad", "translation": "    /// 返回一个指向可能未初始化的值的切片的共享引用。和"}
+{"id": "library/core/src/ptr/non_null.rs:1521:4f9bd218dfcd", "translation": "    /// [`as_ref`] 不同，它不要求值必须是已初始化的。"}
+{"id": "library/core/src/ptr/non_null.rs:1523:6101b717e448", "translation": "    /// 可变版本请参阅 [`as_uninit_slice_mut`]。"}
+{"id": "library/core/src/ptr/non_null.rs:1525:2d53a16b40f8", "translation": "    /// [`as_ref`]: NonNull::as_ref"}
+{"id": "library/core/src/ptr/non_null.rs:1526:83dab1bab965", "translation": "    /// [`as_uninit_slice_mut`]: NonNull::as_uninit_slice_mut"}
+{"id": "library/core/src/ptr/non_null.rs:1528:5ea15b862b2e", "translation": "    /// # 安全要求"}
+{"id": "library/core/src/ptr/non_null.rs:1530:53309e03d801", "translation": "    /// 调用这个方法时，你必须确保下面所有条件都成立："}
+{"id": "library/core/src/ptr/non_null.rs:1532:498f474e0dba", "translation": "    /// * 这个指针必须对 `ptr.len() * size_of::<T>()` 个字节[有效][valid]（可读），"}
+{"id": "library/core/src/ptr/non_null.rs:1533:a9ac3eeb24d1", "translation": "    ///   并且必须正确对齐。这特别意味着："}
+{"id": "library/core/src/ptr/non_null.rs:1535:bb69daa9b5ec", "translation": "    ///     * 这个切片的整个内存范围必须包含在单次分配之内！"}
+{"id": "library/core/src/ptr/non_null.rs:1536:d42e59971c3b", "translation": "    ///       切片永远不能跨越多次分配。"}
+{"id": "library/core/src/ptr/non_null.rs:1538:09d12ac6c465", "translation": "    ///     * 即使是零长度的切片，这个指针也必须是对齐的。这样要求的"}
+{"id": "library/core/src/ptr/non_null.rs:1539:e6066f325266", "translation": "    ///       一个原因是，枚举布局优化可能依赖引用"}
+{"id": "library/core/src/ptr/non_null.rs:1540:ee6d95f4c8cf", "translation": "    ///       （包括任意长度的切片）是对齐且非空的这一点来区分"}
+{"id": "library/core/src/ptr/non_null.rs:1541:2c380f191bea", "translation": "    ///       它们和其他数据。你可以得到一个可用作 `data`"}
+{"id": "library/core/src/ptr/non_null.rs:1542:7fb49924ff2a", "translation": "    ///       的指针（用于零长度的切片），方法是用 [`NonNull::dangling()`]。"}
+{"id": "library/core/src/ptr/non_null.rs:1544:0b5c1b1b0a19", "translation": "    /// * 这个切片的总大小 `ptr.len() * size_of::<T>()` 不能大于 `isize::MAX`。"}
+{"id": "library/core/src/ptr/non_null.rs:1545:50aeebdbf197", "translation": "    ///   请看 [`pointer::offset`] 的安全说明。"}
+{"id": "library/core/src/ptr/non_null.rs:1547:bc8368d7b6bc", "translation": "    /// * 你必须遵守 Rust 的别名规则，因为返回的生命周期 `'a` 是"}

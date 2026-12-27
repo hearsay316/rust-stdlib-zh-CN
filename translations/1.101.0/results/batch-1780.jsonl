@@ -1,0 +1,29 @@
+{"id":"library/std/src/sys/pal/sgx/waitqueue/mod.rs:10:79a67e7f2732","translation":"//! 被记录在飞地（enclave）里。唤醒事件的状态由一把自旋锁保护。"}
+{"id":"library/std/src/sys/pal/sgx/waitqueue/mod.rs:11:b0543023064d","translation":"//! 队列以及相关的等待状态都存放在一个 `WaitVariable` 里。"}
+{"id":"library/std/src/sys/pal/sgx/waitqueue/mod.rs:29:f95052cd9445","translation":"/// `WaitQueue` 里的一个队列条目。"}
+{"id":"library/std/src/sys/pal/sgx/waitqueue/mod.rs:31:5d0fc3f138ab","translation":"    /// 正在等待的那个线程的 TCS 地址"}
+{"id":"library/std/src/sys/pal/sgx/waitqueue/mod.rs:33:005a73c64db3","translation":"    /// 这个线程是否已经收到被唤醒的通知"}
+{"id":"library/std/src/sys/pal/sgx/waitqueue/mod.rs:37:a9993899d585","translation":"/// 和 `WaitQueue` 存放在一起的数据。这能确保对"}
+{"id":"library/std/src/sys/pal/sgx/waitqueue/mod.rs:38:ff0c01d0835a","translation":"/// 队列和这些数据的访问是同步的，因为这个类型本身并不是 `Sync`。"}
+{"id":"library/std/src/sys/pal/sgx/waitqueue/mod.rs:40:5fd5c14dfe96","translation":"/// 这个 API 的使用者应该用某种同步原语来保护共享"}
+{"id":"library/std/src/sys/pal/sgx/waitqueue/mod.rs:41:c7d167f2d128","translation":"/// 访问。`WaitVariable::new` 是唯一的构造函数，它用的是"}
+{"id":"library/std/src/sys/pal/sgx/waitqueue/mod.rs:42:35b0e6f6b0f9","translation":"/// `SpinMutex`。"}
+{"id":"library/std/src/sys/pal/sgx/waitqueue/mod.rs:65:bb00a50cc9e5","translation":"    /// 在堆上创建一个由互斥锁保护的 `WaitVariable`，并把它的队列的"}
+{"id":"library/std/src/sys/pal/sgx/waitqueue/mod.rs:66:bf8cf88d443b","translation":"    /// 链表初始化好。初始化会让这个链表引用它自己，而且"}
+{"id":"library/std/src/sys/pal/sgx/waitqueue/mod.rs:67:893b3498005b","translation":"    /// 发生在固定（pin）之前：只有那个 `Box` 指针会被移动到"}
+{"id":"library/std/src/sys/pal/sgx/waitqueue/mod.rs:68:68683c21fde2","translation":"    /// `Pin` 里，堆上的那块分配本身从不移动。"}
+{"id":"library/std/src/sys/pal/sgx/waitqueue/mod.rs:85:372a82c2dc37","translation":"/// 一个 RAII 守卫，它在被丢弃时会通知一组目标线程，并且"}
+{"id":"library/std/src/sys/pal/sgx/waitqueue/mod.rs:86:b027321fe247","translation":"/// 解锁一个互斥锁。"}
+{"id":"library/std/src/sys/pal/sgx/waitqueue/mod.rs:92:f9852dd0c136","translation":"/// 一个队列，里面是正在等待某个同步原语的线程。"}
+{"id":"library/std/src/sys/pal/sgx/waitqueue/mod.rs:94:142e2e6827e5","translation":"/// `UnsafeList` 的条目分配在等待线程自己的栈上。这样"}
+{"id":"library/std/src/sys/pal/sgx/waitqueue/mod.rs:95:81d8fff6050d","translation":"/// 就避免了堆分配器里可能出现的任何全局加锁。这是"}
+{"id":"library/std/src/sys/pal/sgx/waitqueue/mod.rs:96:bf2da36728ca","translation":"/// 安全的，因为在收到通知之前，等待线程不会从那个栈帧返回；"}
+{"id":"library/std/src/sys/pal/sgx/waitqueue/mod.rs:97:f4db795a4e2e","translation":"/// 发通知的线程则会确保在发送唤醒事件之前，"}
+{"id":"library/std/src/sys/pal/sgx/waitqueue/mod.rs:98:a9586b94cf15","translation":"/// 先清理掉所有指向这些链表条目的引用。"}
+{"id":"library/std/src/sys/pal/sgx/waitqueue/mod.rs:153:b30c5dcb1a4b","translation":"    /// 创建一个新队列。"}
+{"id":"library/std/src/sys/pal/sgx/waitqueue/mod.rs:155:78e071ff24b4","translation":"    /// # 安全要求"}
+{"id":"library/std/src/sys/pal/sgx/waitqueue/mod.rs:157:0ce5e6a78b67","translation":"    /// 调用者必须先初始化队列的链表（`UnsafeList::init`），"}
+{"id":"library/std/src/sys/pal/sgx/waitqueue/mod.rs:158:856fde2fe1fe","translation":"    /// 然后才能对这个队列做任何其他使用，包括丢弃它。"}
+{"id":"library/std/src/sys/pal/sgx/waitqueue/mod.rs:159:47e6a637a124","translation":"    /// `WaitVariable::new` 是包含它的那个结构的"}
+{"id":"library/std/src/sys/pal/sgx/waitqueue/mod.rs:160:b7458ff7f565","translation":"    /// 唯一构造函数，它会做这件事。"}
+{"id":"library/std/src/sys/pal/sgx/waitqueue/mod.rs:173:b3ca0a5a4bf7","translation":"    /// 把调用它的线程加入 `WaitVariable` 的等待队列，然后等待，"}

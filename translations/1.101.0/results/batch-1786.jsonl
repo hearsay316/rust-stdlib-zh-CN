@@ -1,0 +1,26 @@
+{"id":"library/std/src/sys/pal/unix/stack_overflow/thread_info.rs:8:3449665beafb","translation":"//! 处理函数中访问：`pthread_self()` 的值和 `errno` 的地址。由于"}
+{"id":"library/std/src/sys/pal/unix/stack_overflow/thread_info.rs:9:2ef149e451d5","translation":"//! `pthread_t` 是一个不透明的平台相关类型，所以我们在这里用"}
+{"id":"library/std/src/sys/pal/unix/stack_overflow/thread_info.rs:10:52e4db42fac1","translation":"//! `errno` 的地址。由于它是线程特有的，并且在"}
+{"id":"library/std/src/sys/pal/unix/stack_overflow/thread_info.rs:11:f0f479b230ed","translation":"//! 一个线程的整个生存期内都不会改变，我们可以用 `&errno` 作为 `BTreeMap` 的键，"}
+{"id":"library/std/src/sys/pal/unix/stack_overflow/thread_info.rs:12:c5f39a341b47","translation":"//! 这个 map 里存放的是线程特有的数据。"}
+{"id":"library/std/src/sys/pal/unix/stack_overflow/thread_info.rs:14:6dc3bb8f8888","translation":"//! 对这个 map 的并发访问由两把锁来同步——一把外层的"}
+{"id":"library/std/src/sys/pal/unix/stack_overflow/thread_info.rs:15:20e3629bafba","translation":"//! [`Mutex`] 和一把内层的自旋锁，这把自旋锁还会记住"}
+{"id":"library/std/src/sys/pal/unix/stack_overflow/thread_info.rs:16:ae3956811e5f","translation":"//! 锁的持有者是谁："}
+{"id":"library/std/src/sys/pal/unix/stack_overflow/thread_info.rs:17:4ffa6d1c6992","translation":"//! * 自旋锁是主要的同步手段：由于它只"}
+{"id":"library/std/src/sys/pal/unix/stack_overflow/thread_info.rs:18:5afab70654e3","translation":"//!   使用原生的原子操作，所以可以放心地在信号处理函数里"}
+{"id":"library/std/src/sys/pal/unix/stack_overflow/thread_info.rs:19:440454d28702","translation":"//!   使用它；[`Mutex`] 就不同了，它可能不是异步信号安全的。"}
+{"id":"library/std/src/sys/pal/unix/stack_overflow/thread_info.rs:20:ac3e739036c0","translation":"//! * [`Mutex`] 可以防止初始化逻辑里出现忙等待，因为那里"}
+{"id":"library/std/src/sys/pal/unix/stack_overflow/thread_info.rs:21:d5290c1806d0","translation":"//!   的所有访问都是在持有 [`Mutex`] 的情况下进行的，这让自旋锁在"}
+{"id":"library/std/src/sys/pal/unix/stack_overflow/thread_info.rs:22:2b4215c92ae8","translation":"//!   常见情况下显得多余。"}
+{"id":"library/std/src/sys/pal/unix/stack_overflow/thread_info.rs:23:46e39a0aefae","translation":"//! * 最后，通过把 `errno` 的地址用作这把自旋"}
+{"id":"library/std/src/sys/pal/unix/stack_overflow/thread_info.rs:24:7b20284c69d7","translation":"//!   锁处于锁定状态时的值，我们就能检测出在修改线程"}
+{"id":"library/std/src/sys/pal/unix/stack_overflow/thread_info.rs:25:f7c67f2e8958","translation":"//!   信息的过程中发生 SIGSEGV 的情况。"}
+{"id":"library/std/src/sys/pal/unix/stack_overflow/thread_info.rs:55:d2c8b3468034","translation":"/// 如果有，就获取当前线程的信息。"}
+{"id":"library/std/src/sys/pal/unix/stack_overflow/thread_info.rs:57:c2dec4046cde","translation":"/// 调用这个函数可能会让其他线程卡住（如果它们正试图修改"}
+{"id":"library/std/src/sys/pal/unix/stack_overflow/thread_info.rs:58:7cfffa2e1903","translation":"/// 自己的线程信息的话）。因此，调用者应该确保进程"}
+{"id":"library/std/src/sys/pal/unix/stack_overflow/thread_info.rs:59:7fd54a3e668d","translation":"/// 在这个函数被调用后很快就中止。"}
+{"id":"library/std/src/sys/pal/unix/stack_overflow/thread_info.rs:61:a05907cab08e","translation":"/// 如果 `f` 是异步信号安全的，那么这个函数也保证是异步信号安全的。"}
+{"id":"library/std/src/sys/pal/unix/sync/condvar.rs:25:d652317e6602","translation":"    /// # 安全要求"}
+{"id":"library/std/src/sys/pal/unix/sync/condvar.rs:26:1f854a31c058","translation":"    /// 必须已经对这个实例调用过 `init`。"}
+{"id":"library/std/src/sys/pal/unix/sync/condvar.rs:33:1bcd4c695797","translation":"    /// # 安全要求"}
+{"id":"library/std/src/sys/pal/unix/sync/condvar.rs:34:2be63ff5bde4","translation":"    /// 必须已经对这个实例调用过 `init`。"}

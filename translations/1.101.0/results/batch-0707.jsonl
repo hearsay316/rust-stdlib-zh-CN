@@ -1,0 +1,33 @@
+{"id":"library/core/src/marker.rs:416:46a7880bbcfa","translation":"/// 有些类型没法安全地复制。比如，复制 `&mut T` 会造出一个带别名（aliasing，即有别的引用也指向同一处数据）的"}
+{"id":"library/core/src/marker.rs:417:d50c983fa086","translation":"/// 可变引用。复制 [`String`] 则会让两份值都负有管理"}
+{"id":"library/core/src/marker.rs:418:93afb316b9b4","translation":"/// [`String`] 缓冲区的责任，最终导致重复释放。"}
+{"id":"library/core/src/marker.rs:420:33a36789f97b","translation":"/// 把后一种情况推广开来：任何实现了 [`Drop`] 的类型都不能是 `Copy`，因为它"}
+{"id":"library/core/src/marker.rs:421:88c4ad943cf5","translation":"/// 还管理着自己那 [`size_of::<T>`] 个字节以外的某些资源。"}
+{"id":"library/core/src/marker.rs:423:77512a42babf","translation":"/// 如果你试着给一个含有非 `Copy` 数据的结构体或枚举实现 `Copy`，就会"}
+{"id":"library/core/src/marker.rs:424:f7cfb89b3eb3","translation":"/// 得到错误 [E0204]。"}
+{"id":"library/core/src/marker.rs:426:bed8ee532e37","translation":"/// [E0204]: ../../error_codes/E0204.html"}
+{"id":"library/core/src/marker.rs:428:8bb268f20abf","translation":"/// ## 我的类型什么时候 *应该* 是 `Copy`？"}
+{"id":"library/core/src/marker.rs:430:eff468db5f7d","translation":"/// 一般来说，如果你的类型 _能够_ 实现 `Copy`，那就应该实现。不过要记住，"}
+{"id":"library/core/src/marker.rs:431:a457ea1dc167","translation":"/// 实现 `Copy` 这件事是你的类型对外公开的 API（应用程序接口，也就是别人使用你的类型时可以依赖的东西）的一部分。如果这个类型将来可能"}
+{"id":"library/core/src/marker.rs:432:d16c542bdfd0","translation":"/// 变成非 `Copy` 的，那么现在先不写 `Copy` 的实现，可能是明智的做法，为的是"}
+{"id":"library/core/src/marker.rs:433:2298a7b7451d","translation":"/// 避免以后做出破坏兼容性的 API 改动。"}
+{"id":"library/core/src/marker.rs:435:8e7f1c6c45f8","translation":"/// ## 额外的实现者"}
+{"id":"library/core/src/marker.rs:437:47b9ae8fa80a","translation":"/// 除了[下面列出的实现者][impls]以外，"}
+{"id":"library/core/src/marker.rs:438:9ea051f5dfcf","translation":"/// 下面这些类型也实现了 `Copy`："}
+{"id":"library/core/src/marker.rs:440:6c6904f5746c","translation":"/// * 函数项类型（也就是为每个函数各自定义的、互不相同的类型）"}
+{"id":"library/core/src/marker.rs:441:610e7aa64ffa","translation":"/// * 函数指针类型（例如 `fn() -> i32`）"}
+{"id":"library/core/src/marker.rs:442:1a5b6b4fea08","translation":"/// * 闭包类型，前提是它们没有从环境中捕获（把外面的变量记下来供自己使用）任何值，"}
+{"id":"library/core/src/marker.rs:443:884976a2d495","translation":"///   或者捕获到的所有值本身都实现了 `Copy`。"}
+{"id":"library/core/src/marker.rs:444:74a2624e144b","translation":"///   注意，通过共享引用捕获的变量总是实现 `Copy`"}
+{"id":"library/core/src/marker.rs:445:0fd37d3a6eee","translation":"///   （即使被引用的那个值没有实现），"}
+{"id":"library/core/src/marker.rs:446:59f86d105b4a","translation":"///   而通过可变引用捕获的变量则从不实现 `Copy`。"}
+{"id":"library/core/src/marker.rs:448:a686d370a62f","translation":"/// [`Vec<T>`]: ../../std/vec/struct.Vec.html"}
+{"id":"library/core/src/marker.rs:449:f2993349a1cc","translation":"/// [`String`]: ../../std/string/struct.String.html"}
+{"id":"library/core/src/marker.rs:450:556c292aa166","translation":"/// [`size_of::<T>`]: size_of"}
+{"id":"library/core/src/marker.rs:451:32f1df1ec8db","translation":"/// [impls]: #implementors"}
+{"id":"library/core/src/marker.rs:459:45f0a9ae8544","translation":"/// 派生宏（自动生成实现的宏），用于生成 `Copy` trait 的实现。"}
+{"id":"library/core/src/marker.rs:487:5381727fb326","translation":"/// 共享引用可以复制，但可变引用 *不能*！"}
+{"id":"library/core/src/marker.rs:491:cc32cc851d5c","translation":"/// 标记 trait（没有任何方法，只是给类型贴个标签），标出那些可以用在联合体（union，多个字段共用同一块内存的类型）的字段中，"}
+{"id":"library/core/src/marker.rs:492:d33d261dc156","translation":"/// 以及 unsafe 绑定器（binder）类型中的类型。"}
+{"id":"library/core/src/marker.rs:494:0ebf4f8ac880","translation":"/// 为以下类型实现了它："}
+{"id":"library/core/src/marker.rs:495:9fc3db694173","translation":"/// * 对所有的 `T`：`&T`、`&mut T`，"}

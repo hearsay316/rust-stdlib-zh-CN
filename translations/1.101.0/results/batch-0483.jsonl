@@ -1,0 +1,31 @@
+{"id":"library/core/src/future/future.rs:18:64fb0f982423","translation":"/// 当前任务会先被登记下来，安排好以后再唤醒："}
+{"id":"library/core/src/future/future.rs:19:b63f8c33fca2","translation":"/// 等到有可能通过再次 `poll` 取得进一步进展时就唤醒它。传给 `poll` 方法的 `context`"}
+{"id":"library/core/src/future/future.rs:20:80ab81bf85af","translation":"/// 可以提供一个 [`Waker`]，它是一个句柄（相当于一个“把手”），"}
+{"id":"library/core/src/future/future.rs:21:ef12a706a274","translation":"/// 用来唤醒当前任务。"}
+{"id":"library/core/src/future/future.rs:23:5083e05ed412","translation":"/// 使用 future 时，你一般不会直接调用 `poll`，"}
+{"id":"library/core/src/future/future.rs:24:e292b62b7e4e","translation":"/// 而是对这个值使用 `.await`。"}
+{"id":"library/core/src/future/future.rs:26:49c9443c9ec2","translation":"/// [`async`]: ../../std/keyword.async.html"}
+{"id":"library/core/src/future/future.rs:27:f1e18b7d3db0","translation":"/// [`Waker`]: crate::task::Waker"}
+{"id":"library/core/src/future/future.rs:38:28cf38511752","translation":"    /// 完成时产出的值的类型。"}
+{"id":"library/core/src/future/future.rs:43:05273d833ca2","translation":"    /// 尝试把 future 求解成最终值；如果值还没准备好，"}
+{"id":"library/core/src/future/future.rs:44:376947e151f7","translation":"    /// 就把当前任务登记上，以便之后唤醒它。"}
+{"id":"library/core/src/future/future.rs:46:227c77b6b097","translation":"    /// # 返回值"}
+{"id":"library/core/src/future/future.rs:48:f3762017ffb9","translation":"    /// 这个函数返回："}
+{"id":"library/core/src/future/future.rs:50:db8110d9ceb5","translation":"    /// - 如果 future 还没准备好，返回 [`Poll::Pending`]"}
+{"id":"library/core/src/future/future.rs:51:8638f1fb8e8a","translation":"    /// - [`Poll::Ready(val)`]，其中带有这个 future 的结果 `val`；这一项的条件是："}
+{"id":"library/core/src/future/future.rs:52:a36d81ed079f","translation":"    ///   这个 future 已经成功完成。"}
+{"id":"library/core/src/future/future.rs:54:ff674290593e","translation":"    /// future 一旦完成，使用方就不应该再对它调用 `poll`（轮询）了。"}
+{"id":"library/core/src/future/future.rs:56:2fecb3e0b5ce","translation":"    /// 当 future 还没准备好时，`poll` 会返回 `Poll::Pending`，"}
+{"id":"library/core/src/future/future.rs:57:6e344d07d933","translation":"    /// 并存下从当前 [`Context`] 里取得的 [`Waker`] 的一个克隆（副本）。"}
+{"id":"library/core/src/future/future.rs:58:62a112c4af59","translation":"    /// 一旦 future 可以取得进展，就会唤醒这个 [`Waker`]。"}
+{"id":"library/core/src/future/future.rs:59:a04efae56490","translation":"    /// 举个例子，如果有一个 future 正在等待某个套接字（socket，网络连接的一端）变得可读，"}
+{"id":"library/core/src/future/future.rs:60:99fecf323dfd","translation":"    /// 它就会对 [`Waker`] 调用 `.clone()`，并把克隆出来的那份存起来。"}
+{"id":"library/core/src/future/future.rs:61:8beebdaaaed7","translation":"    /// 当别处传来一个信号，表明这个套接字已经可读时，"}
+{"id":"library/core/src/future/future.rs:62:5b9778fc5c17","translation":"    /// 就会调用 [`Waker::wake`]，于是这个套接字 future 所在的任务被唤醒。"}
+{"id":"library/core/src/future/future.rs:63:489705238d8d","translation":"    /// 任务被唤醒之后，应该再尝试对 future 调用一次 `poll`；"}
+{"id":"library/core/src/future/future.rs:64:2a2822ec92d5","translation":"    /// 这次调用可能得出最终值，也可能还得不到。"}
+{"id":"library/core/src/future/future.rs:66:295726b658e0","translation":"    /// 注意，多次调用 `poll` 时，只有那个 [`Waker`]，"}
+{"id":"library/core/src/future/future.rs:67:8a8e75382709","translation":"    /// 也就是最近一次调用时传入的 [`Context`] 所提供的那个，才应该被安排"}
+{"id":"library/core/src/future/future.rs:68:b7c61fe0a227","translation":"    /// 去接收唤醒。"}
+{"id":"library/core/src/future/future.rs:70:58cb360596c5","translation":"    /// # 运行时特性"}
+{"id":"library/core/src/future/future.rs:72:5892729d0e81","translation":"    /// future 本身是*惰性*的（自己不会动）；必须*主动*对它进行 `poll`（轮询），"}

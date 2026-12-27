@@ -1,0 +1,32 @@
+{"id":"library/std/src/os/unix/net/stream.rs:572:d9c32e2d4f06","translation":"    ///     let mut ancillary = SocketAncillary::new(&mut ancillary_buffer[..]);"}
+{"id":"library/std/src/os/unix/net/stream.rs:573:299b4772b5dc","translation":"    ///     let size = socket.recv_vectored_with_ancillary(bufs, &mut ancillary)?;"}
+{"id":"library/std/src/os/unix/net/stream.rs:574:22b58530de5d","translation":"    ///     println!(\"received {size}\");"}
+{"id":"library/std/src/os/unix/net/stream.rs:575:c8c690b6f27e","translation":"    ///     for ancillary_result in ancillary.messages() {"}
+{"id":"library/std/src/os/unix/net/stream.rs:576:a32c3edeacb7","translation":"    ///         if let AncillaryData::ScmRights(scm_rights) = ancillary_result.unwrap() {"}
+{"id":"library/std/src/os/unix/net/stream.rs:577:4f8c7955399a","translation":"    ///             for fd in scm_rights {"}
+{"id":"library/std/src/os/unix/net/stream.rs:578:e08723a58f67","translation":"    ///                 println!(\"receive file descriptor: {fd}\");"}
+{"id":"library/std/src/os/unix/net/stream.rs:579:97473da87ca5","translation":"    ///             }"}
+{"id":"library/std/src/os/unix/net/stream.rs:580:9e464662baa5","translation":"    ///         }"}
+{"id":"library/std/src/os/unix/net/stream.rs:581:1fb7acdbf20e","translation":"    ///     }"}
+{"id":"library/std/src/os/unix/net/stream.rs:582:6d334bc02b3a","translation":"    ///     Ok(())"}
+{"id":"library/std/src/os/unix/net/stream.rs:583:d926c84bb062","translation":"    /// }"}
+{"id":"library/std/src/os/unix/net/stream.rs:597:5545e1cfcfe8","translation":"    /// 在这个套接字上发送数据和辅助数据。"}
+{"id":"library/std/src/os/unix/net/stream.rs:599:fdde3a53f345","translation":"    /// 成功时，返回写入的字节数。"}
+{"id":"library/std/src/os/unix/net/stream.rs:601:ecca20264f2d","translation":"    /// # 示例"}
+{"id":"library/std/src/os/unix/net/stream.rs:611:8eaa41062a1c","translation":"    /// #![feature(unix_socket_ancillary_data)]"}
+{"id":"library/std/src/os/unix/net/stream.rs:612:f2818111a655","translation":"    /// use std::os::unix::net::{UnixStream, SocketAncillary};"}
+{"id":"library/std/src/os/unix/net/stream.rs:613:0bfc15691fe6","translation":"    /// use std::io::IoSlice;"}
+{"id":"library/std/src/os/unix/net/stream.rs:615:f008a9f21175","translation":"    /// fn main() -> std::io::Result<()> {"}
+{"id":"library/std/src/os/unix/net/stream.rs:616:2bb7d55ba4aa","translation":"    ///     let socket = UnixStream::connect(\"/tmp/sock\")?;"}
+{"id":"library/std/src/os/unix/net/stream.rs:617:2b4f55fc14a5","translation":"    ///     let buf1 = [1; 8];"}
+{"id":"library/std/src/os/unix/net/stream.rs:618:3481dc5388c3","translation":"    ///     let buf2 = [2; 16];"}
+{"id":"library/std/src/os/unix/net/stream.rs:619:a2c5f430ccbc","translation":"    ///     let buf3 = [3; 8];"}
+{"id":"library/std/src/os/unix/net/stream.rs:620:78100d800105","translation":"    ///     let bufs = &["}
+{"id":"library/std/src/os/unix/net/stream.rs:621:480f0c1062fa","translation":"    ///         IoSlice::new(&buf1),"}
+{"id":"library/std/src/os/unix/net/stream.rs:622:92248b820e4a","translation":"    ///         IoSlice::new(&buf2),"}
+{"id":"library/std/src/os/unix/net/stream.rs:623:64c3c24e62cd","translation":"    ///         IoSlice::new(&buf3),"}
+{"id":"library/std/src/os/unix/net/stream.rs:624:0170f845defb","translation":"    ///     ][..];"}
+{"id":"library/std/src/os/unix/net/stream.rs:625:576768914db0","translation":"    ///     let fds = [0, 1, 2];"}
+{"id":"library/std/src/os/unix/net/stream.rs:626:cc5bad91a434","translation":"    ///     let mut ancillary_buffer = [0; 128];"}
+{"id":"library/std/src/os/unix/net/stream.rs:627:3dcb442b95a2","translation":"    ///     let mut ancillary = SocketAncillary::new(&mut ancillary_buffer[..]);"}
+{"id":"library/std/src/os/unix/net/stream.rs:628:f5157318b8ae","translation":"    ///     ancillary.add_fds(&fds[..]);"}

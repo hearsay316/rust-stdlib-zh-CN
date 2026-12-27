@@ -1,0 +1,28 @@
+{"id": "library/alloc/src/collections/btree/node.rs:70:399f25b3e370", "translation": "    /// 在原地初始化一个新的 `LeafNode`（直接在预留的那块内存里写入初始数据）。"}
+{"id": "library/alloc/src/collections/btree/node.rs:72:41f371ed19d8", "translation": "    /// # 安全要求"}
+{"id": "library/alloc/src/collections/btree/node.rs:74:2b5b962d564d", "translation": "    /// 调用者必须保证 `this` 指向一个 `LeafNode`。这个节点可以还没有初始化。"}
+{"id": "library/alloc/src/collections/btree/node.rs:86:9b41267f3e78", "translation": "    /// 新建一个装在堆上分配的盒子里的 `LeafNode`。堆是按需要申请和释放的内存区域。"}
+{"id": "library/alloc/src/collections/btree/node.rs:97:0d7a64f46115", "translation": "/// 这是内部节点（有子节点的节点）在内存中的表示方式。和 `LeafNode` 一样，这些节点应该藏在"}
+{"id": "library/alloc/src/collections/btree/node.rs:98:b9e956b9f8e8", "translation": "/// `BoxedNode` 后面，免得对还没初始化的键和值执行析构（销毁时的清理）。只要指针指向"}
+{"id": "library/alloc/src/collections/btree/node.rs:99:61f587a21a4c", "translation": "/// `InternalNode`，就能直接把它转换成指向节点内 `LeafNode` 部分的指针。"}
+{"id": "library/alloc/src/collections/btree/node.rs:100:883345485be8", "translation": "/// 这样，同一段代码就能处理叶节点和内部节点，甚至不用检查"}
+{"id": "library/alloc/src/collections/btree/node.rs:101:fd5d1a4be9fe", "translation": "/// 指针指的是哪一种。能做到这一点，是因为用了 `repr(C)`（按 C 语言的规则摆放字段）。"}
+{"id": "library/alloc/src/collections/btree/node.rs:107:7ac6a6d9c9d0", "translation": "    /// 这些指针指向本节点的子节点。通常认为其中有 `len + 1` 个"}
+{"id": "library/alloc/src/collections/btree/node.rs:108:12283c9a2f76", "translation": "    /// 已经初始化并且有效；但快要释放完树时，如果借用类型（说明这棵树可以怎样被访问）是"}
+{"id": "library/alloc/src/collections/btree/node.rs:109:c26d5c3d8d62", "translation": "    /// `Dying`，有些指针就会悬空（它们指向的内存已经释放）。"}
+{"id": "library/alloc/src/collections/btree/node.rs:114:199344dc743b", "translation": "    /// 新建一个装在堆上分配的盒子里的 `InternalNode`。"}
+{"id": "library/alloc/src/collections/btree/node.rs:116:6f032fa7317a", "translation": "    /// # 安全要求"}
+{"id": "library/alloc/src/collections/btree/node.rs:117:3a728f2d7c11", "translation": "    /// 内部节点有一条不变量（正常情况下始终要成立的规则）：至少有一条边"}
+{"id": "library/alloc/src/collections/btree/node.rs:118:8c406addace5", "translation": "    /// 已经初始化并且有效。这个函数不会"}
+{"id": "library/alloc/src/collections/btree/node.rs:119:0d6bed390cd0", "translation": "    /// 创建这样一条边。"}
+{"id": "library/alloc/src/collections/btree/node.rs:130:9dbc3dbb16b6", "translation": "/// 这是一个受管理的非空指针（一定不为空的指针），指向它所拥有的节点。"}
+{"id": "library/alloc/src/collections/btree/node.rs:131:6937edaf0190", "translation": "/// 它拥有的要么是 `LeafNode<K, V>`，要么是 `InternalNode<K, V>`。"}
+{"id": "library/alloc/src/collections/btree/node.rs:133:dde176d309ef", "translation": "/// 不过，`BoxedNode` 并不记录自己实际装的是两种节点中的哪一种。"}
+{"id": "library/alloc/src/collections/btree/node.rs:134:417ce59ed5c4", "translation": "/// 部分原因正是缺少这项信息，所以它"}
+{"id": "library/alloc/src/collections/btree/node.rs:135:d01225e27f5b", "translation": "/// 并不是单独的类型，也没有析构函数（销毁时自动执行清理的函数）。"}
+{"id": "library/alloc/src/collections/btree/node.rs:144:5d2100582119", "translation": "/// 指向一个节点的引用（能访问节点，但不用把它搬走）。"}
+{"id": "library/alloc/src/collections/btree/node.rs:146:7231a0d30110", "translation": "/// 这个类型有几个参数，它们决定这个引用能做什么："}
+{"id": "library/alloc/src/collections/btree/node.rs:147:f5b26c402dec", "translation": "/// - `BorrowType`：标记类型（只用来说明类别的类型）。它说明借用的种类，并带有生命周期（借用可以用多久）。"}
+{"id": "library/alloc/src/collections/btree/node.rs:148:e13257599488", "translation": "///    - 如果是 `Immut<'a>`，`NodeRef` 的用法大致和 `&'a Node` 一样。"}
+{"id": "library/alloc/src/collections/btree/node.rs:149:8d5f9ea0c317", "translation": "///    - 如果是 `ValMut<'a>`，`NodeRef` 的用法也大致和 `&'a Node` 一样，"}
+{"id": "library/alloc/src/collections/btree/node.rs:150:a12583c5e0e7", "translation": "///      但这只针对键和树结构。对值来说，它还允许"}

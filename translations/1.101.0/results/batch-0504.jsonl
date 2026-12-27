@@ -1,0 +1,28 @@
+{"id": "library/core/src/intrinsics/gpu.rs:28:f9dfd41c1117", "translation": "/// 你只能在调用过 `gpu_launch_sized_workgroup_mem::<T>` 之后，才依赖它具有 `T` 的对齐，"}
+{"id": "library/core/src/intrinsics/gpu.rs:29:ba00c383c49f", "translation": "/// 而且这次调用必须发生在当前这次程序运行当中。"}
+{"id": "library/core/src/intrinsics/gpu.rs:31:51062d11be98", "translation": "/// # 安全要求"}
+{"id": "library/core/src/intrinsics/gpu.rs:33:6a12cb7402bc", "translation": "/// 从起点（也就是返回的那个指针）开始，一直到"}
+{"id": "library/core/src/intrinsics/gpu.rs:34:6e7c8b848f8d", "translation": "/// 启动当前 GPU 核函数时指定的工作组内存大小为止，这段范围内的指针都可以安全地解引用（顺着指针去访问数据）。"}
+{"id": "library/core/src/intrinsics/gpu.rs:35:760d40d489fb", "translation": "/// 这个分配出来的大小和 `T` 没有任何关系。"}
+{"id": "library/core/src/intrinsics/gpu.rs:37:d5b7a60a3cad", "translation": "/// 用户必须负责同步（协调好各个线程的访问顺序）同一工作组内"}
+{"id": "library/core/src/intrinsics/gpu.rs:38:bc5d6a4e33d2", "translation": "/// 各线程对工作组内存的访问。通常的数据竞争（同时访问同一内存，至少一方在写且没有同步）规则在这里同样适用。"}
+{"id": "library/core/src/intrinsics/gpu.rs:40:8d745a8e9a3d", "translation": "/// # 其他 API"}
+{"id": "library/core/src/intrinsics/gpu.rs:42:528fb5fbc937", "translation": "/// CUDA 和 HIP 把它叫做动态共享内存（dynamic shared memory），由一个块（block）内的线程共享。"}
+{"id": "library/core/src/intrinsics/gpu.rs:43:99b965332a29", "translation": "/// OpenCL 和 SYCL 把它叫做局部内存（local memory），由一个工作组（work-group）内的线程共享。"}
+{"id": "library/core/src/intrinsics/gpu.rs:44:498eab4e3592", "translation": "/// GLSL 把它叫做共享内存（shared memory），由一个工作组（work group）内的各个调用（invocation，类似线程的一次执行）共享。"}
+{"id": "library/core/src/intrinsics/gpu.rs:45:af14ddbdea18", "translation": "/// DirectX 把它叫做组共享内存（groupshared memory），由一个线程组（thread-group）内的线程共享。"}
+{"id": "library/core/src/intrinsics/gpu.rs:52:650703655218", "translation": "/// 返回一个指向 HSA 核函数分发包（kernel dispatch packet）的指针。"}
+{"id": "library/core/src/intrinsics/gpu.rs:54:4cfd59aec98f", "translation": "/// 在 amdgpu 上，`gpu-kernel` 总是通过一个核函数分发包（kernel dispatch packet）来启动的。"}
+{"id": "library/core/src/intrinsics/gpu.rs:55:42ef0ac9d0f4", "translation": "/// 分发包里包含工作组的大小、启动大小和其他数据。"}
+{"id": "library/core/src/intrinsics/gpu.rs:56:bc86e02babe4", "translation": "/// 它的内容由 [HSA 平台系统架构规范][HSA Platform System Architecture Specification] 定义，"}
+{"id": "library/core/src/intrinsics/gpu.rs:57:22af35c1e237", "translation": "/// 例如 AMD 的 [hsa.h] 就实现了这份规范。"}
+{"id": "library/core/src/intrinsics/gpu.rs:58:74f5e2c9c21d", "translation": "/// 这个intrinsic返回一个指向单元类型（不携带任何数据的类型）的指针，这样 rustc（Rust 编译器）就不需要知道这个数据包的结构体是什么样的。"}
+{"id": "library/core/src/intrinsics/gpu.rs:59:66ec59811381", "translation": "/// 这个指针在整个程序运行期间都有效。"}
+{"id": "library/core/src/intrinsics/gpu.rs:61:cd03f29f5d64", "translation": "/// [HSA Platform System Architecture Specification]: https://hsafoundation.com/wp-content/uploads/2021/02/HSA-SysArch-1.2.pdf"}
+{"id": "library/core/src/intrinsics/gpu.rs:62:88c344e883d1", "translation": "/// [hsa.h]: https://github.com/ROCm/rocm-systems/blob/rocm-7.1.0/projects/rocr-runtime/runtime/hsa-runtime/inc/hsa.h#L2959"}
+{"id": "library/core/src/intrinsics/macros.rs:1:bb4d4fd8a9f3", "translation": "//! 用来声明内在函数（intrinsic，由编译器直接实现的函数）的宏。"}
+{"id": "library/core/src/intrinsics/macros.rs:3:48c13c9c70af", "translation": "/// 声明一个对其类型是泛型（适用于多种类型）的内在函数（intrinsic），但它的后备函数体（fallback body）必须"}
+{"id": "library/core/src/intrinsics/macros.rs:4:8cb61a05de23", "translation": "/// 按每种类型分别编写。浮点intrinsic就需要这样做，因为它们是泛型的，但"}
+{"id": "library/core/src/intrinsics/macros.rs:5:6dcb4e4dcfc1", "translation": "/// 每种浮点宽度（浮点数占用的位数）可能会有不同的后备函数体。"}
+{"id": "library/core/src/intrinsics/mir.rs:1:62d021c807fb", "translation": "//! rustc（Rust 编译器）内部用来手写 MIR（Rust 的一种中间表示，也就是编译器在生成机器码之前用的一种代码形式）的工具。"}
+{"id": "library/core/src/intrinsics/mir.rs:3:2dc51dc786cb", "translation": "//! 如果出于某些原因，你并不是在编写 rustc 测试，却发现自己正在考虑使用"}

@@ -1,0 +1,31 @@
+{"id":"library/alloc/src/collections/retain.rs:27:57bd15b55297","translation":"/// 如果发生 panic（程序遇到错误而中止当前操作），已经保留的元素和还没检查过的元素都会被压紧（往前挪、填掉空位），其中包括判断函数（predicate，用来决定元素留不留的函数）"}
+{"id":"library/alloc/src/collections/retain.rs:28:1ab186beb910","translation":"/// 在它身上发生 panic 的那个元素；`*total_len` 也会相应地更新。"}
+{"id":"library/alloc/src/collections/retain.rs:30:8ec0041eff14","translation":"/// 它利用 `PanicGuard` 中特化的 `SINGLE_REGION`（专门为“只有一段连续区域”的情况写的版本），"}
+{"id":"library/alloc/src/collections/retain.rs:31:2fc3db972ff0","translation":"/// 来省掉不必要的栈（函数运行时存放临时数据的空间）占用，并且对于还没检查的元素，"}
+{"id":"library/alloc/src/collections/retain.rs:32:c0d8c6feca0c","translation":"/// 在 `Vec` 的情况下只需一次批量复制就能把它们移过去。"}
+{"id":"library/alloc/src/collections/retain.rs:34:46c41d4d2bfc","translation":"/// # 安全要求"}
+{"id":"library/alloc/src/collections/retain.rs:35:ab6ea6397db6","translation":"/// - 如果 `SINGLE_REGION` 为 `true`，`front_len` 必须等于 `*total_len`。"}
+{"id":"library/alloc/src/collections/retain.rs:36:f6aa0464495a","translation":"/// - `front` 必须指向 `front_len` 个已经初始化、有效的 `T` 值。"}
+{"id":"library/alloc/src/collections/retain.rs:37:72bfe7e15f5d","translation":"/// - `back` 必须指向 `*total_len - front_len` 个已经初始化、有效的"}
+{"id":"library/alloc/src/collections/retain.rs:38:3678d6686679","translation":"///   `T` 值。"}
+{"id":"library/alloc/src/collections/retain.rs:39:0d39f0b8d5a8","translation":"/// - `front_len <= *total_len`。"}
+{"id":"library/alloc/src/collections/retain.rs:40:67213ecbf9f6","translation":"/// - 这两个区域不能重叠。"}
+{"id":"library/alloc/src/collections/retain.rs:41:e34e6b95a4e0","translation":"/// - 两个区域中的所有元素，在整个"}
+{"id":"library/alloc/src/collections/retain.rs:42:d621447bbd36","translation":"///   调用期间都必须是独占可访问的（没有其他代码同时访问它们）。"}
+{"id":"library/alloc/src/collections/retain.rs:43:ce2cdeb269fb","translation":"/// - `total_len` 不能指向这两个区域中的任何一个。"}
+{"id":"library/alloc/src/collections/retain.rs:126:fc91399ed811","translation":"    /// 返回第一个被 `f` 拒绝的元素的下标；如果每个元素都保留了，返回的就是 `None`，而不是"}
+{"id":"library/alloc/src/collections/retain.rs:127:c91bb36f03d7","translation":"    /// 一个下标。"}
+{"id":"library/alloc/src/collections/retain.rs:129:7a4b88f50ce6","translation":"    /// # 安全要求"}
+{"id":"library/alloc/src/collections/retain.rs:131:32f0da4e99b4","translation":"    /// `base` 必须至少有 `n` 个已经初始化的元素，并且"}
+{"id":"library/alloc/src/collections/retain.rs:132:a41f0085b199","translation":"    /// 在这次调用的整个期间，这个区域必须是独占可访问的（没有其他代码同时访问它）。"}
+{"id":"library/alloc/src/collections/retain.rs:147:14a22596a3b2","translation":"    /// 处理从 `g.read` 到 `end` 的元素，并推进守卫（guard，这里指 PanicGuard，它的作用是在发生 panic 时负责收尾）的"}
+{"id":"library/alloc/src/collections/retain.rs:148:a70a4c02fd0f","translation":"    /// 读下标和写下标。"}
+{"id":"library/alloc/src/collections/retain.rs:150:7b94de558429","translation":"    /// 每个元素都会按顺序传给 `f`。被拒绝的元素会被丢弃；"}
+{"id":"library/alloc/src/collections/retain.rs:151:3229dfadaadb","translation":"    /// 保留下来的元素会被移进下一个空洞（元素被移走或丢弃后留下的空位）。正常返回时，"}
+{"id":"library/alloc/src/collections/retain.rs:152:51b13b9b58ba","translation":"    /// `g.read == end`。"}
+{"id":"library/alloc/src/collections/retain.rs:154:ee9fb4f36614","translation":"    /// # 安全要求"}
+{"id":"library/alloc/src/collections/retain.rs:155:a48c895798b4","translation":"    /// - `src` 和 `dst` 必须分别是 `g.read` 和 `g.write` 对应的物理地址（内存中的实际位置）。"}
+{"id":"library/alloc/src/collections/retain.rs:156:9e4076d43175","translation":"    /// - `src` 至少包含 `end - g.read` 个元素，并且"}
+{"id":"library/alloc/src/collections/retain.rs:157:81a6cc7ea951","translation":"    ///   `dst` 至少包含 `end - g.read` 个槽位。"}
+{"id":"library/alloc/src/collections/retain.rs:158:dec9ecdd847c","translation":"    /// - `end <= g.original_len`"}
+{"id":"library/alloc/src/collections/retain.rs:159:c8387af611b2","translation":"    /// - `g.write < g.read`"}

@@ -1,0 +1,30 @@
+{"id":"library/core/src/ptr/mod.rs:1057:a5f04a250e53","translation":"/// 遵守 Rust 内存模型的工具可能不支持这个操作。推荐使用[严格的"}
+{"id":"library/core/src/ptr/mod.rs:1058:14fdb87fb47c","translation":"/// 来源信息（Strict Provenance）][self#strict-provenance] API，例如 [`with_addr`][pointer::with_addr]，只要"}
+{"id":"library/core/src/ptr/mod.rs:1059:505e95d2b3b7","translation":"/// 有可能就这么做。"}
+{"id":"library/core/src/ptr/mod.rs:1061:2174eb6b7f77","translation":"/// 在大多数平台上，这会产生一个和地址字节相同的值。"}
+{"id":"library/core/src/ptr/mod.rs:1062:1f888ae1f083","translation":"/// 需要在指针中存储额外信息的平台可能不支持这个操作，"}
+{"id":"library/core/src/ptr/mod.rs:1063:af75d99d55bc","translation":"/// 因为通常不可能真正*计算*出返回的指针"}
+{"id":"library/core/src/ptr/mod.rs:1064:2e65a48d75bc","translation":"/// 应该选取哪个来源信息。"}
+{"id":"library/core/src/ptr/mod.rs:1066:ae7539dac070","translation":"/// 这是一个[暴露的来源信息（Exposed Provenance）][crate::ptr#exposed-provenance] API。"}
+{"id":"library/core/src/ptr/mod.rs:1077:2806bf648798","translation":"/// 把一个引用转换为裸指针。"}
+{"id":"library/core/src/ptr/mod.rs:1079:7e28e6c9429f","translation":"/// 对于 `r: &T`，`from_ref(r)` 等价于 `r as *const T`（除了下面提到的注意事项），"}
+{"id":"library/core/src/ptr/mod.rs:1080:cf67803fe245","translation":"/// 但它稍微安全一点，因为它绝不会悄悄地改变类型或可变性，特别是当"}
+{"id":"library/core/src/ptr/mod.rs:1081:edc85c53656c","translation":"/// 代码被重构的时候。"}
+{"id":"library/core/src/ptr/mod.rs:1083:387f1fda93ba","translation":"/// 调用者必须确保被指向的东西比这个函数返回的指针活得更久，否则它"}
+{"id":"library/core/src/ptr/mod.rs:1084:dae25f21af79","translation":"/// 最终会悬垂。"}
+{"id":"library/core/src/ptr/mod.rs:1086:8c264546c066","translation":"/// 调用者还必须确保永远不会用这个指针或从它派生的任何指针"}
+{"id":"library/core/src/ptr/mod.rs:1087:d68b67a0321b","translation":"/// 写入这个指针（非传递地）指向的内存（在 `UnsafeCell` 内部除外）。如果"}
+{"id":"library/core/src/ptr/mod.rs:1088:35f09a49b15b","translation":"/// 你需要修改被指向的东西，请用 [`from_mut`]。具体来说，要把可变引用 `m:"}
+{"id":"library/core/src/ptr/mod.rs:1089:35051b1bb967","translation":"/// &mut T` 转换为 `*const T`，优先用 `from_mut(m).cast_const()` 来得到一个以后可以"}
+{"id":"library/core/src/ptr/mod.rs:1090:8ef9dc6aed45","translation":"/// 用来修改的指针。"}
+{"id":"library/core/src/ptr/mod.rs:1092:f598b0c71660","translation":"/// ## 和生命周期延长规则的交互"}
+{"id":"library/core/src/ptr/mod.rs:1094:798b15016517","translation":"/// 注意，这和尾表达式中临时值的生命周期延长规则有一些微妙的交互。"}
+{"id":"library/core/src/ptr/mod.rs:1095:206a3c8fc799","translation":"/// 下面这段代码是合法的，虽然方式并不明显："}
+{"id":"library/core/src/ptr/mod.rs:1104:3d1488b6e203","translation":"/// 天真地把这个转换换成 `from_ref` 是不合法的："}
+{"id":"library/core/src/ptr/mod.rs:1114:2ac088e399b3","translation":"/// 推荐的写法是在涉及裸指针时"}
+{"id":"library/core/src/ptr/mod.rs:1115:7744d4bffc7f","translation":"/// 避免依赖生命周期延长："}
+{"id":"library/core/src/ptr/mod.rs:1134:eecb8f79b5fb","translation":"/// 把一个可变引用转换为裸指针。"}
+{"id":"library/core/src/ptr/mod.rs:1136:5e4d93d3b055","translation":"/// 对于 `r: &mut T`，`from_mut(r)` 等价于 `r as *mut T`（除了下面提到的"}
+{"id":"library/core/src/ptr/mod.rs:1137:a254b9ebde5b","translation":"/// 注意事项），但它稍微安全一点，因为它绝不会悄悄地改变类型或可变性，特别是当"}
+{"id":"library/core/src/ptr/mod.rs:1138:1a83b7f50058","translation":"/// 代码被重构的时候。"}
+{"id":"library/core/src/ptr/mod.rs:1140:236ca64e4900","translation":"/// 调用者必须确保被指向的东西比这个函数返回的指针活得更久，否则它"}

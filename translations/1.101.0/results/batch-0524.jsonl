@@ -1,0 +1,25 @@
+{"id":"library/core/src/intrinsics/mod.rs:845:daed09bab22f","translation":"/// # 在指针和整数之间转换"}
+{"id":"library/core/src/intrinsics/mod.rs:847:0f1a1fc07d25","translation":"/// 在指针和整数之间做转换（也就是 transmute）时要特别小心，例如"}
+{"id":"library/core/src/intrinsics/mod.rs:848:579c9ebf455d","translation":"/// 在 `*const ()` 和 `usize` 之间转换。"}
+{"id":"library/core/src/intrinsics/mod.rs:850:2cb3330f0715","translation":"/// 在 `const` 上下文（编译期求值的场合）里把 *指针转换成整数* 是[未定义行为][ub]，除非"}
+{"id":"library/core/src/intrinsics/mod.rs:851:8cfac14c4ac3","translation":"/// 这个指针最初就是 *从* 整数创建出来的。（这包括本函数本身，"}
+{"id":"library/core/src/intrinsics/mod.rs:852:26021ce4f165","translation":"/// 也包括整数到指针的强制转换（cast），以及像 [`dangling`][crate::ptr::dangling] 这样的辅助函数，"}
+{"id":"library/core/src/intrinsics/mod.rs:853:772a974b813a","translation":"/// 还包括语义上等价的转换，比如借助 `repr(C)` 联合体的字段来做类型双关（punning，把同一块内存按另一种类型来读）。）"}
+{"id":"library/core/src/intrinsics/mod.rs:854:1b212be25c15","translation":"/// 任何想把这个结果值用于整数运算的做法，都会让"}
+{"id":"library/core/src/intrinsics/mod.rs:855:74de064aee60","translation":"/// 常量求值中止。（而且就算是在 `const` 之外，这种转换也触及了 Rust 内存模型中许多"}
+{"id":"library/core/src/intrinsics/mod.rs:856:f0ca78efd172","translation":"/// 未指定的方面，应当避免。其他做法请看"}
+{"id":"library/core/src/intrinsics/mod.rs:857:e7e23707285b","translation":"/// 下文。）"}
+{"id":"library/core/src/intrinsics/mod.rs:859:1bfd965f216a","translation":"/// 把 *整数转换成指针* 在很大程度上是一种未指定的操作。它很可能 *不*"}
+{"id":"library/core/src/intrinsics/mod.rs:860:b2b051f9897a","translation":"/// 等同于 `as` 强制转换。用这样构造出来的指针去做大小不为零的内存访问，"}
+{"id":"library/core/src/intrinsics/mod.rs:861:5cb76f0dea83","translation":"/// 目前被认为是未定义行为。"}
+{"id":"library/core/src/intrinsics/mod.rs:863:15c4e5fc6667","translation":"/// 当整数嵌在数组、元组、结构体或枚举里面时，以上这些同样适用。"}
+{"id":"library/core/src/intrinsics/mod.rs:864:2d0b85f75a97","translation":"/// 不过，就本节的目的来说，`MaybeUninit<usize>` 并不被看作是"}
+{"id":"library/core/src/intrinsics/mod.rs:865:6736adb1f81f","translation":"/// 整数类型。把 `*const ()` 转换成 `MaybeUninit<usize>` 是没问题的——但如果接着对"}
+{"id":"library/core/src/intrinsics/mod.rs:866:b06fcd17315c","translation":"/// 这个结果调用 `assume_init()`，就会被看作是完成了指针到整数的转换，"}
+{"id":"library/core/src/intrinsics/mod.rs:867:1348eeceab3d","translation":"/// 于是就会碰到上面讨论过的那些问题。"}
+{"id":"library/core/src/intrinsics/mod.rs:869:565f77243e2e","translation":"/// 特别是，用 `transmute` 做指针转整数再转回指针的往返 *并不* 是"}
+{"id":"library/core/src/intrinsics/mod.rs:870:fd6a3c811e1c","translation":"/// 没有损失的过程。如果你想借助于一个整数把指针来回转换一趟，并且还能"}
+{"id":"library/core/src/intrinsics/mod.rs:871:280c9c971317","translation":"/// 得回原来的指针，就得用 `as` 强制转换，或者把那个整数类型换成"}
+{"id":"library/core/src/intrinsics/mod.rs:872:0c62b6c43b61","translation":"/// `MaybeUninit<$int>`（并且永远不要调用 `assume_init()`）。如果你想找一种办法来"}
+{"id":"library/core/src/intrinsics/mod.rs:873:d68c8073adc0","translation":"/// 存放任意类型的数据，也请用 `MaybeUninit<T>`（它还能处理好因填充而"}
+{"id":"library/core/src/intrinsics/mod.rs:874:336fa519f503","translation":"/// 未被初始化的内存）。如果你确实需要存放“要么是一个整数、"}

@@ -1,0 +1,29 @@
+{"id":"library/core/src/marker.rs:1343:1319fa1e92f3","translation":"/// 编译器能够在宏展开之后检查这些派生出来的实现是否合法，因为"}
+{"id":"library/core/src/marker.rs:1344:91e095745baf","translation":"/// 派生的要求比手写这些实现时更严格。"}
+{"id":"library/core/src/marker.rs:1346:e82b0e4c678e","translation":"/// 这个 trait 不是给用户实现的，除了做校验之外也不打算作别的用途，"}
+{"id":"library/core/src/marker.rs:1347:820501105a82","translation":"/// 所以它永远不应该进入稳定版。"}
+{"id":"library/core/src/marker.rs:1355:c801dc764b9e","translation":"/// 允许把值再借用（reborrow，从已有的借用中临时再借一次）为独占的借用，这会创建该值的一份副本，"}
+{"id":"library/core/src/marker.rs:1356:41f376a541b6","translation":"/// 在这份副本的存活期间，不能再通过原来的来源进行读取和写入。"}
+{"id":"library/core/src/marker.rs:1363:498071d7e159","translation":"/// 派生宏（自动生成实现的宏），用来生成 `Reborrow` trait 的实现。"}
+{"id":"library/core/src/marker.rs:1371:84ed3f872836","translation":"/// 允许把可以再借用的值再借用为共享的借用，这会创建一份副本，"}
+{"id":"library/core/src/marker.rs:1372:4601bbc9dd57","translation":"/// 在这份副本的存活期间，不能再通过原来的来源进行写入。"}
+{"id":"library/core/src/marker.rs:1379:91338d24084d","translation":"/// 派生宏（自动生成实现的宏），用来生成 `CoerceShared` trait 的实现。"}
+{"id":"library/core/src/marker.rs:1381:375b9d736769","translation":"/// 共享的目标类型必须用 `#[coerce_shared(Target)]` 来指定。"}
+{"id":"library/core/src/marker.rs:1389:f45587490cc9","translation":"/// 把一个类型标记为“可遗忘的”（forgettable），使它可以被传给"}
+{"id":"library/core/src/marker.rs:1390:25a876984d06","translation":"/// [`mem::forget`](core::mem::forget)，以及其他可能把值遗忘掉的 API。"}
+{"id":"library/core/src/marker.rs:1391:f8ecf5b97ab4","translation":"/// 遗忘值的一个典型例子（不过它比"}
+{"id":"library/core/src/marker.rs:1392:26b1a8c1e24b","translation":"/// `mem::forget` 稍微不那么明显）是使用 `Rc` 里的值。`Rc` 或 `Arc` 里的值"}
+{"id":"library/core/src/marker.rs:1393:ef24d5a1abbe","translation":"/// 可能会因为引用循环（reference cycle，几个值互相引用，谁也释放不了谁）而被遗忘掉。"}
+{"id":"library/core/src/marker.rs:1395:76aee5b6a681","translation":"/// 默认情况下，所有类型都被当作是 `Forget` 的。和 [`Sized`] 类似，可以用"}
+{"id":"library/core/src/marker.rs:1396:0547108d1aa6","translation":"/// `T: ?Forget` 这种写法来放宽某个类型 `T` 的这个约束。然而，"}
+{"id":"library/core/src/marker.rs:1397:457bfcfa41e6","translation":"/// 除非明确选择退出，否则在*所有*场合都会隐式地加上 `Forget` 约束——"}
+{"id":"library/core/src/marker.rs:1398:91860d11a648","translation":"/// 尤其是在 trait 定义和关联类型中。如果启用了 `forget_trait`"}
+{"id":"library/core/src/marker.rs:1399:75ed320d08cf","translation":"/// 这个 feature（实验特性），这些约束同样可以选择退出："}
+{"id":"library/core/src/marker.rs:1408:d8bad38ee3dd","translation":"/// [`mem::forget`](core::mem::forget) 明确要达到的目的，就是不运行值的析构函数（destructor，值被销毁时用来做清理的代码）"}
+{"id":"library/core/src/marker.rs:1409:a450e8d8910f","translation":"/// （也就是它的 [`Drop`](core::ops::Drop) 实现）。"}
+{"id":"library/core/src/marker.rs:1410:e5e609a24f37","translation":"/// 与此相对，由于 `?Forget` 类型不能被遗忘，所以"}
+{"id":"library/core/src/marker.rs:1411:839da4f1e88e","translation":"/// `?Forget` 类型的析构函数**保证会被运行**。"}
+{"id":"library/core/src/marker.rs:1423:db8ac214e645","translation":"/// 标记一个类型，表示它可以自由地移动到内存中的另一个地址。"}
+{"id":"library/core/src/marker.rs:1425:6c508a1dee2c","translation":"/// 默认情况下，所有类型都被当作是 `Move` 的。和 [`Sized`] 类似，可以用"}
+{"id":"library/core/src/marker.rs:1426:1d33a18e6d1a","translation":"/// `T: ?Move` 这种写法来放宽某个类型 `T` 的这个约束。然而，"}
+{"id":"library/core/src/marker.rs:1427:57d62890610e","translation":"/// 除非明确选择退出，否则在*所有*场合都会隐式地加上 `Move` 约束——"}

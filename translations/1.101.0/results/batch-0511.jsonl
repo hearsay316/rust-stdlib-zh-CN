@@ -1,0 +1,26 @@
+{"id": "library/core/src/intrinsics/mod.rs:25:f84897cb3309", "translation": "//! 与规范等价的intrinsic，可以标上 `#[miri::intrinsic_fallback_is_spec]`；这样，它的后备"}
+{"id": "library/core/src/intrinsics/mod.rs:26:2269bdddb1de", "translation": "//! 函数体也会被 Miri 用来检查未定义行为（UB）。拿不准的时候，不要用这个属性，或者"}
+{"id": "library/core/src/intrinsics/mod.rs:27:3b6760e730d9", "translation": "//! 去问问 Miri 的维护者该怎么办。"}
+{"id": "library/core/src/intrinsics/mod.rs:29:116369b6cccf", "translation": "//! 一般来说，intrinsic算是对语言的扩展。因此，每当有新的intrinsic要暴露给"}
+{"id": "library/core/src/intrinsics/mod.rs:30:017604ef042a", "translation": "//! 稳定代码，都应该让 t-lang（Rust 语言团队）参与进来。不过，如果一个intrinsic被标上了"}
+{"id": "library/core/src/intrinsics/mod.rs:31:62d383509d9b", "translation": "//! `#[miri::intrinsic_fallback_is_spec]`，并且带有一个只使用稳定特性的后备函数体（或者，虽然本可以写出"}
+{"id": "library/core/src/intrinsics/mod.rs:32:4029b9cfda76", "translation": "//! 这样的后备函数体，只是因为某些原因，实际的后备函数体"}
+{"id": "library/core/src/intrinsics/mod.rs:33:7d8149f1df96", "translation": "//! 并不一样），而且它也没有做出超出程序可观察"}
+{"id": "library/core/src/intrinsics/mod.rs:34:642dfa2da9b8", "translation": "//! 行为（比如引导优化器往某个特定方向优化）的其他承诺，那么这个intrinsic可以"}
+{"id": "library/core/src/intrinsics/mod.rs:35:2fb8c2dbf113", "translation": "//! 在没有 t-lang 参与的情况下使用。"}
+{"id": "library/core/src/intrinsics/mod.rs:37:eb74db17ee64", "translation": "//! # 常量intrinsic"}
+{"id": "library/core/src/intrinsics/mod.rs:39:7b0c1898f493", "translation": "//! 要让一个不稳定的intrinsic可以在编译期使用，请把它的实现从"}
+{"id": "library/core/src/intrinsics/mod.rs:40:fc1470a68629", "translation": "//! <https://github.com/rust-lang/miri/blob/master/src/intrinsics> 复制到"}
+{"id": "library/core/src/intrinsics/mod.rs:41:088f45157d97", "translation": "//! <https://github.com/rust-lang/rust/blob/HEAD/compiler/rustc_const_eval/src/interpret/intrinsics.rs>，"}
+{"id": "library/core/src/intrinsics/mod.rs:42:987eadeca3d2", "translation": "//! 并把下面这个intrinsic的声明改成 `const fn`。做这件事时应当与"}
+{"id": "library/core/src/intrinsics/mod.rs:43:dc4db1ae7533", "translation": "//! wg-const-eval（常量求值工作组）协调进行。"}
+{"id": "library/core/src/intrinsics/mod.rs:45:e0d4174866f8", "translation": "//! 如果一个intrinsic要在带 `rustc_const_stable` 属性的 `const fn` 里使用，"}
+{"id": "library/core/src/intrinsics/mod.rs:46:3e432c51b42f", "translation": "//! 就需要给它加上 `#[rustc_intrinsic_const_stable_indirect]`。这样的改动"}
+{"id": "library/core/src/intrinsics/mod.rs:47:f6ae045fca02", "translation": "//! 需要 T-lang 批准，因为它可能把某个特性固定写进语言里，而这个特性是"}
+{"id": "library/core/src/intrinsics/mod.rs:48:0d814c73fb95", "translation": "//! 没有编译器支持就无法在用户代码里照样实现的。上面说的例外同样适用于"}
+{"id": "library/core/src/intrinsics/mod.rs:49:19a3ec09c3b5", "translation": "//! 标有 `#[miri::intrinsic_fallback_is_spec]` 的intrinsic。"}
+{"id": "library/core/src/intrinsics/mod.rs:51:d1a7c242beba", "translation": "//! # volatile intrinsic"}
+{"id": "library/core/src/intrinsics/mod.rs:53:3aa95a5df58a", "translation": "//! volatile intrinsic提供的是打算用来操作 I/O"}
+{"id": "library/core/src/intrinsics/mod.rs:54:0891b5e5898e", "translation": "//! 内存的操作，编译器保证不会把它们"}
+{"id": "library/core/src/intrinsics/mod.rs:55:df7ddabb66af", "translation": "//! 和其他 volatile intrinsic的操作相互调换顺序。参见 [`read_volatile`][ptr::read_volatile]"}
+{"id": "library/core/src/intrinsics/mod.rs:56:00b04fefa26b", "translation": "//! 和 [`write_volatile`][ptr::write_volatile]。"}

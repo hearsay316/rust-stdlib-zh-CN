@@ -1,0 +1,31 @@
+{"id": "library/core/src/slice/raw.rs:10:f8ac8c836a78", "translation": "/// # 安全要求"}
+{"id": "library/core/src/slice/raw.rs:12:cee151419288", "translation": "/// 如果违反了下面任何一个条件，行为就是未定义的："}
+{"id": "library/core/src/slice/raw.rs:14:d614eaa8b454", "translation": "/// * `data` 必须非空，对 `len * size_of::<T>()` 个字节的读取[有效][valid]，"}
+{"id": "library/core/src/slice/raw.rs:15:d3978740f2fd", "translation": "///   并且必须正确对齐。这特别意味着："}
+{"id": "library/core/src/slice/raw.rs:17:a68c36f2be86", "translation": "///     * 这个切片的整个内存范围必须包含在单次分配之内！"}
+{"id": "library/core/src/slice/raw.rs:18:b97d45db37f0", "translation": "///       切片永远不能跨越多次分配。见[下面](#incorrect-usage)"}
+{"id": "library/core/src/slice/raw.rs:19:39a45795cfe2", "translation": "///       一个没有考虑到这一点的错误示例。"}
+{"id": "library/core/src/slice/raw.rs:20:637a1b332df7", "translation": "///     * 即使是零长度切片或 ZST 的切片，`data` 也必须非空且对齐。"}
+{"id": "library/core/src/slice/raw.rs:21:b9021d19958c", "translation": "///       这样要求的一个原因是，枚举布局优化可能依赖引用"}
+{"id": "library/core/src/slice/raw.rs:22:638235a2fa80", "translation": "///       （包括任意长度的切片）是对齐且非空的来区分"}
+{"id": "library/core/src/slice/raw.rs:23:30443383b84c", "translation": "///       它们和其他数据。对于零长度切片，你可以取得一个可以用作 `data`"}
+{"id": "library/core/src/slice/raw.rs:24:f3ee54f8bd86", "translation": "///       的指针，方法是用 [`NonNull::dangling()`]。"}
+{"id": "library/core/src/slice/raw.rs:26:f4cfd5a56ba8", "translation": "/// * `data` 必须指向 `len` 个连续的、类型为 `T` 的正确初始化的值。"}
+{"id": "library/core/src/slice/raw.rs:28:4adf13bf935c", "translation": "/// * 返回的切片所引用的内存，在整个生命周期"}
+{"id": "library/core/src/slice/raw.rs:29:0e30bb316375", "translation": "///   `'a` 期间都不能被修改，除非是在一个 `UnsafeCell` 里面。"}
+{"id": "library/core/src/slice/raw.rs:31:ad70e1a39375", "translation": "/// * 这个切片的总大小 `len * size_of::<T>()` 不能大于 `isize::MAX`，"}
+{"id": "library/core/src/slice/raw.rs:32:965550dfe847", "translation": "///   并且把这个大小加到 `data` 上不能在地址空间里“绕回”。"}
+{"id": "library/core/src/slice/raw.rs:33:d442dfe3d9a2", "translation": "///   请参阅 [`pointer::offset`] 的安全文档。"}
+{"id": "library/core/src/slice/raw.rs:35:3d37cbe14bfa", "translation": "/// # 注意事项"}
+{"id": "library/core/src/slice/raw.rs:37:dc6a06190a10", "translation": "/// 返回的切片的生命周期是从它的用法推断出来的。为了"}
+{"id": "library/core/src/slice/raw.rs:38:4b200560d339", "translation": "/// 防止意外误用，建议把生命周期绑定到在当前上下文中"}
+{"id": "library/core/src/slice/raw.rs:39:cd9e1d8a1031", "translation": "/// 安全的任何一个来源生命周期上，比如提供一个"}
+{"id": "library/core/src/slice/raw.rs:40:556741c105a2", "translation": "/// 辅助函数，让它接受宿主值的生命周期作为切片的生命周期的来源，或者通过显式"}
+{"id": "library/core/src/slice/raw.rs:41:06a93123d10f", "translation": "/// 标注。"}
+{"id": "library/core/src/slice/raw.rs:43:a6be21d54c69", "translation": "/// # 示例"}
+{"id": "library/core/src/slice/raw.rs:55:b01abf4c0dc6", "translation": "/// ### 错误用法"}
+{"id": "library/core/src/slice/raw.rs:57:6586d78ab6c8", "translation": "/// 下面的 `join_slices` 函数是**不健全的** ⚠️"}
+{"id": "library/core/src/slice/raw.rs:83:9d82d258e949", "translation": "/// ### FFI：处理空指针"}
+{"id": "library/core/src/slice/raw.rs:85:21897ee38160", "translation": "/// 在 C++ 这样的语言中，指向空集合的指针不保证是非空的。"}
+{"id": "library/core/src/slice/raw.rs:86:c2ff9ac9e47f", "translation": "/// 接受这样的指针时，必须检查它们是否为空，以避免未定义"}
+{"id": "library/core/src/slice/raw.rs:87:611ce29653ba", "translation": "/// 行为。"}

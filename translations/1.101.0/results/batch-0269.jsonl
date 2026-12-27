@@ -1,0 +1,30 @@
+{"id":"library/alloc/src/vec/mod.rs:333:6ab9d00a0dfe","translation":"/// 可能很慢。因此，只要有可能，就推荐使用 [`Vec::with_capacity`]，"}
+{"id":"library/alloc/src/vec/mod.rs:334:1bbb9e58238c","translation":"/// 提前说明这个向量预计会变得多大。"}
+{"id":"library/alloc/src/vec/mod.rs:336:6f443a301542","translation":"/// # 保证"}
+{"id":"library/alloc/src/vec/mod.rs:338:1e9a78c15c9a","translation":"/// 下面的内容应当看作"}
+{"id":"library/alloc/src/vec/mod.rs:339:87cbee4a98c5","translation":"/// [内存布局](self#memory-layout)一节的补充说明来读。"}
+{"id":"library/alloc/src/vec/mod.rs:341:5311a9abea54","translation":"/// 由于 `Vec` 是极其基础的类型，它对自己的设计给出了很多"}
+{"id":"library/alloc/src/vec/mod.rs:342:3c696f124877","translation":"/// 保证。这些保证确保了它在一般情况下的开销尽可能地低，并且"}
+{"id":"library/alloc/src/vec/mod.rs:343:386c637b59ad","translation":"/// 能够用一些底层的原始方式被正确地操作，也就是"}
+{"id":"library/alloc/src/vec/mod.rs:344:560aff44c115","translation":"/// 由 unsafe（不安全）代码来操作。"}
+{"id":"library/alloc/src/vec/mod.rs:346:0faa96a1bc9c","translation":"/// 一个容量为 4、含有元素 `'a'` 和 `'b'` 的向量，可以"}
+{"id":"library/alloc/src/vec/mod.rs:347:fdf4ded3a6b7","translation":"/// 画成下面这样。上面那部分是 `Vec` 结构体，它包含一个"}
+{"id":"library/alloc/src/vec/mod.rs:348:4eaaff2b8879","translation":"/// 指向堆（按需申请内存的区域）上那块已分配内存起点的指针，以及长度和容量。"}
+{"id":"library/alloc/src/vec/mod.rs:349:2a7a5664025c","translation":"/// 下面那部分是堆上的那块已分配内存，是一段连续的内存块。"}
+{"id":"library/alloc/src/vec/mod.rs:363:52a2eef27445","translation":"/// - **uninit** 表示尚未初始化的内存，参见 [`MaybeUninit`]。"}
+{"id":"library/alloc/src/vec/mod.rs:364:63b9d1c32b81","translation":"/// - 注意：ABI（二进制接口，即编译后的代码在内存里怎样排布、怎样互相配合的约定）并不稳定，`Vec` 也不对自己的内存"}
+{"id":"library/alloc/src/vec/mod.rs:365:65b867009b0b","translation":"///   布局（包括字段的顺序）作任何保证。"}
+{"id":"library/alloc/src/vec/mod.rs:367:798bd9a70d61","translation":"/// `Vec` 永远不会做“小优化”（也就是当元素很少时，把元素直接"}
+{"id":"library/alloc/src/vec/mod.rs:368:98b1818d5ca5","translation":"/// 存在栈上，即函数内部自动管理的那块内存里），原因有两个："}
+{"id":"library/alloc/src/vec/mod.rs:370:556fe21edaa2","translation":"/// * 那会让 unsafe 代码更难正确地操作"}
+{"id":"library/alloc/src/vec/mod.rs:371:e39f838b80e1","translation":"///   `Vec`。那样的话，`Vec` 哪怕只是被移动一下，里面内容所在的地址也会变，不再稳定，"}
+{"id":"library/alloc/src/vec/mod.rs:372:7ed767ec66d9","translation":"///   而且要判断一个 `Vec` 是否"}
+{"id":"library/alloc/src/vec/mod.rs:373:62ad4a63bbd8","translation":"///   真的分到了内存也会变得更困难。"}
+{"id":"library/alloc/src/vec/mod.rs:375:e303517edbe3","translation":"/// * 那会让一般情况变慢，因为每次访问都要"}
+{"id":"library/alloc/src/vec/mod.rs:376:2fdc03302a57","translation":"///   多做一次分支判断（多检查一个条件）。"}
+{"id":"library/alloc/src/vec/mod.rs:378:9290d4f95494","translation":"/// `Vec` 永远不会自动缩小自己占用的内存，即使它已经完全空了。"}
+{"id":"library/alloc/src/vec/mod.rs:379:f2469530d341","translation":"/// 这样就确保了不会发生没必要的内存分配或释放。把一个 `Vec` 清空，"}
+{"id":"library/alloc/src/vec/mod.rs:380:8ecbe55df68b","translation":"/// 再把它重新填到同样的 [`len`]，应该完全不需要"}
+{"id":"library/alloc/src/vec/mod.rs:381:82c9b836491b","translation":"/// 调用分配器。如果你想释放用不着的内存，请使用"}
+{"id":"library/alloc/src/vec/mod.rs:382:c1a5c6e7cfa7","translation":"/// [`shrink_to_fit`] 或 [`shrink_to`]。"}
+{"id":"library/alloc/src/vec/mod.rs:384:0899d6ab7b22","translation":"/// 只要报告出来的容量足够，[`push`] 和 [`insert`] 就绝不会（重新）分配内存。"}

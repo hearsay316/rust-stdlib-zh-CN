@@ -1,0 +1,32 @@
+{"id":"library/std/src/os/linux/process.rs:172:6cc9c22eb35a","translation":"    /// [`Child`]: process::Child"}
+{"id":"library/std/src/os/linux/process.rs:175:cd5e74ebabdc","translation":"    /// 返回为这个 [`Child`] 创建的 [`PidFd`]，如果有的话。"}
+{"id":"library/std/src/os/linux/process.rs:176:907fd7a92211","translation":"    /// 否则返回 self 本身。"}
+{"id":"library/std/src/os/linux/process.rs:178:3820abe6ffcd","translation":"    /// 只有当 pidfd 的创建已经被请求时，它才会可用，也就是在"}
+{"id":"library/std/src/os/linux/process.rs:179:e4a4d4433de9","translation":"    /// 创建对应的 [`Command`] 时用 [`create_pidfd`] 请求了创建。"}
+{"id":"library/std/src/os/linux/process.rs:181:668fca7601d5","translation":"    /// 取走 PidFd 的所有权会消耗 Child，这是为了避免 pid 复用"}
+{"id":"library/std/src/os/linux/process.rs:182:c8c908ed8c9c","translation":"    /// 竞态。如果你还不想拆开 Child，请使用 [`pidfd`] 和 [`BorrowedFd::try_clone_to_owned`]，"}
+{"id":"library/std/src/os/linux/process.rs:183:bac8b7e5565e","translation":"    /// 这样就不用拆开 Child。"}
+{"id":"library/std/src/os/linux/process.rs:185:d89c0d70ccf1","translation":"    /// 即使请求了，pidfd 也可能不可用，原因可能是使用的是较旧"}
+{"id":"library/std/src/os/linux/process.rs:186:13ce0236b0c2","translation":"    /// 版本的 Linux，或者发生了其他某个错误。"}
+{"id":"library/std/src/os/linux/process.rs:188:11fe47fe5a34","translation":"    /// [`Command`]: process::Command"}
+{"id":"library/std/src/os/linux/process.rs:189:b4d365dabe45","translation":"    /// [`create_pidfd`]: CommandExt::create_pidfd"}
+{"id":"library/std/src/os/linux/process.rs:190:a1e2b9168b76","translation":"    /// [`pidfd`]: ChildExt::pidfd"}
+{"id":"library/std/src/os/linux/process.rs:191:455dc56c719c","translation":"    /// [`Child`]: process::Child"}
+{"id":"library/std/src/os/linux/process.rs:197:b237a2011365","translation":"/// 对 [`Command`] 的操作系统特有扩展"}
+{"id":"library/std/src/os/linux/process.rs:199:3ca0d4a11ec7","translation":"/// [`Command`]: process::Command"}
+{"id":"library/std/src/os/linux/process.rs:201:ae6775e84a32","translation":"    /// 设置是否应该为由这个命令启动的 [`Child`] 创建一个 [`PidFd`](struct@PidFd)，"}
+{"id":"library/std/src/os/linux/process.rs:202:53dee8c22c9d","translation":"    /// 这个命令就是这里的 [`Command`]。"}
+{"id":"library/std/src/os/linux/process.rs:203:0b972dc0542f","translation":"    /// 默认情况下，不会创建 pidfd。"}
+{"id":"library/std/src/os/linux/process.rs:205:d3e0dfa7fcb3","translation":"    /// 可以用 [`pidfd`] 或 [`into_pidfd`] 从子进程那里取回 pidfd。"}
+{"id":"library/std/src/os/linux/process.rs:207:60a90b08e2c2","translation":"    /// 只有在能够以一种有保证的、没有竞态的方式创建 pidfd 时，"}
+{"id":"library/std/src/os/linux/process.rs:208:b4b4a5307297","translation":"    /// 它才会被创建。否则，[`pidfd`] 会返回一个错误。"}
+{"id":"library/std/src/os/linux/process.rs:210:5221b76e7b28","translation":"    /// 如果 pidfd 已经被成功创建，并且还没有从 `Child` 那里被取走，"}
+{"id":"library/std/src/os/linux/process.rs:211:d33124b02f1c","translation":"    /// 那么对 `kill()`、`wait()` 和 `try_wait()` 的调用会使用 pidfd，"}
+{"id":"library/std/src/os/linux/process.rs:212:484567d0664c","translation":"    /// 而不是 pid。这可以防止 pid 复用竞态，例如"}
+{"id":"library/std/src/os/linux/process.rs:213:add279d8c930","translation":"    /// 同一进程中的恶意库过早回收僵尸子进程"}
+{"id":"library/std/src/os/linux/process.rs:214:3c685c27c7ba","translation":"    /// （zombie children）所造成的竞态，它们是通过 `waitpid(-1, ...)` 调用来回收的。"}
+{"id":"library/std/src/os/linux/process.rs:216:7610229fcaba","translation":"    /// [`Command`]: process::Command"}
+{"id":"library/std/src/os/linux/process.rs:217:2fc8968f1473","translation":"    /// [`Child`]: process::Child"}
+{"id":"library/std/src/os/linux/process.rs:218:c45e41ece404","translation":"    /// [`pidfd`]: fn@ChildExt::pidfd"}
+{"id":"library/std/src/os/linux/process.rs:219:11a9264b268a","translation":"    /// [`into_pidfd`]: ChildExt::into_pidfd"}
+{"id":"library/std/src/os/linux/raw.rs:1:eb1c43698a53","translation":"//! Linux 特有的原始类型定义。"}

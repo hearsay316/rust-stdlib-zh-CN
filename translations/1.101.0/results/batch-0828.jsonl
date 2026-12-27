@@ -1,0 +1,34 @@
+{"id":"library/core/src/num/f64.rs:961:574e684aadcb","translation":"    /// 这个值必须："}
+{"id":"library/core/src/num/f64.rs:963:66d1182fe57c","translation":"    /// * 不是 `NaN`"}
+{"id":"library/core/src/num/f64.rs:964:9109b500d313","translation":"    /// * 不是无穷大"}
+{"id":"library/core/src/num/f64.rs:965:75bae23142e0","translation":"    /// * 去掉小数部分后，结果能被返回类型 `Int` 表示出来"}
+{"id":"library/core/src/num/f64.rs:979:0fe431a69ece","translation":"    /// 转换成目标浮点类型，舍入方式按 IEEE 754 的规定进行。"}
+{"id":"library/core/src/num/f64.rs:981:e0262a66cae9","translation":"    /// 它等同于 `self as Flt`。如果转换到更小的类型（收窄），结果可能"}
+{"id":"library/core/src/num/f64.rs:982:fd49bc483942","translation":"    /// 变成无穷大。"}
+{"id":"library/core/src/num/f64.rs:1000:3869deea390b","translation":"    /// 向零取整，并转换成任意一种基本整数类型，超出范围的值会停在类型的边界上（这叫饱和），"}
+{"id":"library/core/src/num/f64.rs:1001:eebe7c38a5b6","translation":"    /// 并且把 `NaN` 变成 0。"}
+{"id":"library/core/src/num/f64.rs:1003:893a805c5501","translation":"    /// 它等同于 `self as Int`。"}
+{"id":"library/core/src/num/f64.rs:1023:0770df7afba1","translation":"    /// 向零取整，并转换成任意一种基本整数类型；"}
+{"id":"library/core/src/num/f64.rs:1024:a43703acb957","translation":"    /// 如果值是 `NaN`、无穷大，或者超出目标类型能表示的范围，就返回 `None`。"}
+{"id":"library/core/src/num/f64.rs:1043:efd86205ae39","translation":"    /// 向零取整，并转换成任意一种基本整数类型。"}
+{"id":"library/core/src/num/f64.rs:1045:378ddd5bacf7","translation":"    /// 它等同于 `self.to_int_checked().unwrap()`。"}
+{"id":"library/core/src/num/f64.rs:1047:c91819ca031b","translation":"    /// # 可能引发 panic 的情况"}
+{"id":"library/core/src/num/f64.rs:1049:004ebfafd337","translation":"    /// 如果值是 `NaN`、无穷大，或者超出目标类型能表示的范围，就会 panic（程序报错并退出）。"}
+{"id":"library/core/src/num/f64.rs:1068:55d800c30354","translation":"    /// 把内存里的位原样重新解释为 `u64`（二进制位一个都不动，只是换一种类型来读）。"}
+{"id":"library/core/src/num/f64.rs:1070:fd5ee8c3776d","translation":"    /// 目前在所有平台上，它都等同于 `transmute::<f64, u64>(self)`。"}
+{"id":"library/core/src/num/f64.rs:1072:b96fcf19a186","translation":"    /// 关于这个操作的可移植性（在各种平台上结果是否一致），[`from_bits`](Self::from_bits) 里有"}
+{"id":"library/core/src/num/f64.rs:1073:860263168e76","translation":"    /// 一些讨论（几乎没有什么问题）。"}
+{"id":"library/core/src/num/f64.rs:1075:e6651cfd06ff","translation":"    /// 注意，这个函数和 `as` 强制转换不同，后者尽力保留的是"}
+{"id":"library/core/src/num/f64.rs:1076:6782393b69d2","translation":"    /// *数值*，而不是二进制位。"}
+{"id":"library/core/src/num/f64.rs:1078:fa47201f2f01","translation":"    /// # 示例"}
+{"id":"library/core/src/num/f64.rs:1095:c2742c3750de","translation":"    /// 把 `u64` 的位原样重新解释为浮点数。"}
+{"id":"library/core/src/num/f64.rs:1097:2d98093c5664","translation":"    /// 目前在所有平台上，它都等同于 `transmute::<u64, f64>(v)`。"}
+{"id":"library/core/src/num/f64.rs:1098:bfa1128825fe","translation":"    /// 事实证明这个操作的可移植性非常好，原因有两个："}
+{"id":"library/core/src/num/f64.rs:1100:3a0466bc3588","translation":"    /// * 在所有受支持的平台上，浮点数和整数的字节序（多字节的数据在内存里哪个字节在前）都相同。"}
+{"id":"library/core/src/num/f64.rs:1101:855ff68b5264","translation":"    /// * IEEE 754 非常精确地规定了浮点数的位排列方式。"}
+{"id":"library/core/src/num/f64.rs:1103:f79cc5006ab7","translation":"    /// 不过有一点要注意：在 2008 版的 IEEE 754 之前，"}
+{"id":"library/core/src/num/f64.rs:1104:94f8e375f53a","translation":"    /// NaN 的信号位该怎么解释其实并没有规定。大多数平台"}
+{"id":"library/core/src/num/f64.rs:1105:b36f4f0b402b","translation":"    /// （尤其是 x86 和 ARM）选择了最终在 2008 年成为标准的那种解释，"}
+{"id":"library/core/src/num/f64.rs:1106:5a5b85a203f8","translation":"    /// 但也有一些平台没有这样做（尤其是 MIPS）。结果就是，MIPS 上的"}
+{"id":"library/core/src/num/f64.rs:1107:0bb8b00a029d","translation":"    /// 所有会发信号的 NaN（信号 NaN）到了 x86 上都是安静的 NaN，反过来也一样。"}
+{"id":"library/core/src/num/f64.rs:1109:70ee280bc5eb","translation":"    /// 这个实现并不试图跨平台保留“会不会发信号”这一点，而是"}

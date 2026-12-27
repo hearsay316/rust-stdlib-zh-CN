@@ -1,0 +1,31 @@
+{"id": "library/core/src/intrinsics/mod.rs:2616:9d843a0a6487", "translation": "/// 这也意味着下面这段代码的行为是未指定的（unspecified，Rust 不保证它具体会怎样）；它"}
+{"id": "library/core/src/intrinsics/mod.rs:2617:7835ab8cbe70", "translation": "/// 可能会引发 panic（程序报错并中断），也可能不会："}
+{"id": "library/core/src/intrinsics/mod.rs:2627:b4d3eef0387d", "translation": "/// 不安全代码（unsafe code）永远不能依赖 `is_val_statically_known` 返回某个"}
+{"id": "library/core/src/intrinsics/mod.rs:2628:6c7611698a9f", "translation": "/// 特定的值。不过，编译器通常会做到：只有当参数的值确实已知时，才让"}
+{"id": "library/core/src/intrinsics/mod.rs:2629:b704c666390f", "translation": "/// 它返回 `true`。"}
+{"id": "library/core/src/intrinsics/mod.rs:2631:79d61095e810", "translation": "/// # 类型要求"}
+{"id": "library/core/src/intrinsics/mod.rs:2633:9001e2eccc13", "translation": "/// `T` 必须是 `bool`、`char`、基本数值类型（例如 `f32`，"}
+{"id": "library/core/src/intrinsics/mod.rs:2634:b2c1073d69bb", "translation": "/// 但不包括 `NonZeroISize`），或者是任意细指针（thin pointer，不带额外元数据的指针，例如 `*mut String`）。"}
+{"id": "library/core/src/intrinsics/mod.rs:2635:7e0f1d188e7e", "translation": "/// 其他任何参数类型 *可能* 会导致编译错误。"}
+{"id": "library/core/src/intrinsics/mod.rs:2637:47f5b557a7fa", "translation": "/// ## 指针"}
+{"id": "library/core/src/intrinsics/mod.rs:2639:cf08a8ad95d8", "translation": "/// 当输入是指针时，只会考虑指针本身，"}
+{"id": "library/core/src/intrinsics/mod.rs:2640:18fe9cb5bb70", "translation": "/// 它指向的东西（pointee）没有任何影响。目前，下面这几个函数的"}
+{"id": "library/core/src/intrinsics/mod.rs:2641:72766e8655a2", "translation": "/// 行为完全相同："}
+{"id": "library/core/src/intrinsics/mod.rs:2667:7500ca445fda", "translation": "/// 交换单个值：两块内存互不重叠，并且是 *有类型* 的交换。"}
+{"id": "library/core/src/intrinsics/mod.rs:2669:a39e9ad52d40", "translation": "/// 代码生成后端（codegen backend，编译器里负责生成机器码的部分）在下面这种情况下会把它换成更好的实现："}
+{"id": "library/core/src/intrinsics/mod.rs:2670:fa531f73feb8", "translation": "/// `T` 是简单的类型，可以作为立即数（immediate，直接写在指令里的常数）来加载和存储。"}
+{"id": "library/core/src/intrinsics/mod.rs:2672:fd804344e4d6", "translation": "/// 这个intrinsic的稳定形式是 [`core::mem::swap`]。"}
+{"id": "library/core/src/intrinsics/mod.rs:2674:7ad143d6eef2", "translation": "/// # 安全要求"}
+{"id": "library/core/src/intrinsics/mod.rs:2675:1876976da45d", "translation": "/// 如果违反了下面任何一条，行为就是未定义的："}
+{"id": "library/core/src/intrinsics/mod.rs:2677:7adb12a20cca", "translation": "/// * `x` 和 `y` 都必须[有效][valid]，既可读又可写。"}
+{"id": "library/core/src/intrinsics/mod.rs:2679:2ddfb2009b3b", "translation": "/// * `x` 和 `y` 都必须正确对齐。"}
+{"id": "library/core/src/intrinsics/mod.rs:2681:c043fae68ee9", "translation": "/// * 从 `x` 开始的那块内存区域 *不能* 与从"}
+{"id": "library/core/src/intrinsics/mod.rs:2682:5fa32acad176", "translation": "///   `y` 开始的那块内存区域重叠。"}
+{"id": "library/core/src/intrinsics/mod.rs:2684:d8d36d5d24a5", "translation": "/// * `x` 和 `y` 所指向的内存中都必须存有类型为 `T` 的值。"}
+{"id": "library/core/src/intrinsics/mod.rs:2686:9a30af5bc77d", "translation": "/// [valid]: crate::ptr#safety"}
+{"id": "library/core/src/intrinsics/mod.rs:2696:7f7d1abd50cb", "translation": "/// 返回我们是否应该在运行期做一些未定义行为（UB）检查。它最终会求值成"}
+{"id": "library/core/src/intrinsics/mod.rs:2697:6bfbd8416f46", "translation": "/// `cfg!(ub_checks)`，但当混用了用不同标志构建的 crate（代码包）时，它的行为和 `cfg!` 不同："}
+{"id": "library/core/src/intrinsics/mod.rs:2698:19c9a4c66229", "translation": "/// 如果这个 crate 启用了 UB 检查，或者带有 `#[rustc_preserve_ub_checks]`"}
+{"id": "library/core/src/intrinsics/mod.rs:2699:3b9bab7b8658", "translation": "/// 属性，求值会推迟到单态化（monomorphization，把泛型代码变成针对具体类型的代码的步骤）时进行（或者推迟到这次调用被内联到"}
+{"id": "library/core/src/intrinsics/mod.rs:2700:81168aecac16", "translation": "/// 一个不再继续推迟求值的 crate 时）；否则求值可以在任何时候进行。"}
+{"id": "library/core/src/intrinsics/mod.rs:2702:f79d884c4897", "translation": "/// 这里最常见的情况是：一个开启了 ub_checks 构建的用户程序，链接到了随编译器分发的"}

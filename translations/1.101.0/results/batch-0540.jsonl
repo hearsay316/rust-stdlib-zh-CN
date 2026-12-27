@@ -1,0 +1,32 @@
+{"id": "library/core/src/intrinsics/mod.rs:2420:49e905d9fcdb", "translation": "/// 就像比较切片是否相等时那样，而不是让生成的代码体积变得非常大。"}
+{"id": "library/core/src/intrinsics/mod.rs:2422:e77016f10436", "translation": "/// 由于它是通过比较底层的字节来工作的，所以实际的 `T`"}
+{"id": "library/core/src/intrinsics/mod.rs:2423:be2d5bc67442", "translation": "/// 并不是特别重要。只会用到它的大小和对齐要求（alignment，即内存地址必须是几的倍数），"}
+{"id": "library/core/src/intrinsics/mod.rs:2424:f91e7c8d020b", "translation": "/// 而任何有效性限制（比如某些取值不合法）都会被忽略，不会被强制检查。"}
+{"id": "library/core/src/intrinsics/mod.rs:2426:e4f7325dacd6", "translation": "/// # 安全要求"}
+{"id": "library/core/src/intrinsics/mod.rs:2428:291d20251fec", "translation": "/// 只要 `*a` 或 `*b` 中有任何一个 *字节* 还没有初始化，调用它就是未定义行为（UB，Rust 不规定会发生什么）。"}
+{"id": "library/core/src/intrinsics/mod.rs:2429:5a2af5ffbd2a", "translation": "/// 注意，这个判断标准比只要求 *值* 本身"}
+{"id": "library/core/src/intrinsics/mod.rs:2430:ccad1a5c68e6", "translation": "/// 完全初始化了要更严格：如果 `T` 带有填充（padding，为了对齐而额外占用的字节），调用这个intrinsic就是未定义行为。"}
+{"id": "library/core/src/intrinsics/mod.rs:2432:ade9be3f6d1f", "translation": "/// 此外，在编译期（compile-time，也就是编译的时候）求值时，只要有任何一个字节"}
+{"id": "library/core/src/intrinsics/mod.rs:2433:1729587fe94f", "translation": "/// 在 `*a` 或 `*b` 里带有来源信息（provenance，表示它是从哪个指针那里来的），调用它就是未定义行为。"}
+{"id": "library/core/src/intrinsics/mod.rs:2435:26a35f20de9b", "translation": "/// （实现代码可以根据比较的结果来决定走哪条分支，"}
+{"id": "library/core/src/intrinsics/mod.rs:2436:aedc9d01608b", "translation": "/// 而如果比较的任何一个输入是 `undef`，这样做就是未定义行为。）"}
+{"id": "library/core/src/intrinsics/mod.rs:2442:0e0df7c8f3ef", "translation": "/// 按字典序（像查字典时比较单词先后那样，从前往后逐个比较）比较 `[left, left + bytes)` 和 `[right, right + bytes)`，"}
+{"id": "library/core/src/intrinsics/mod.rs:2443:79c3c3e74ebd", "translation": "/// 比较时把字节当作无符号数：`left` 较小时返回负数，所有"}
+{"id": "library/core/src/intrinsics/mod.rs:2444:4ce6bc373b2f", "translation": "/// 字节都相同时返回零，`left` 较大时返回正数。"}
+{"id": "library/core/src/intrinsics/mod.rs:2446:f71515ce01dd", "translation": "/// `<[u8]>::cmp` 这类功能就是靠它实现的，它通常会被转换成对 `memcmp` 的调用。"}
+{"id": "library/core/src/intrinsics/mod.rs:2448:522809440ea0", "translation": "/// # 安全要求"}
+{"id": "library/core/src/intrinsics/mod.rs:2450:6c22d6529e64", "translation": "/// `left` 和 `right` 都必须分别[有效][valid]，能够从中读取 `bytes` 个字节。"}
+{"id": "library/core/src/intrinsics/mod.rs:2452:229379d921a0", "translation": "/// 注意，这个要求针对的是整个范围，而不只是到第一个"}
+{"id": "library/core/src/intrinsics/mod.rs:2453:f0211ae74bcf", "translation": "/// 不相同的字节为止。这样就能采用一次读取一大块数据的优化方式。"}
+{"id": "library/core/src/intrinsics/mod.rs:2455:7b7c5ea5f05a", "translation": "/// [valid]: crate::ptr#safety"}
+{"id": "library/core/src/intrinsics/mod.rs:2462:2dae3ed812da", "translation": "/// 详情请看 [`std::hint::black_box`] 的文档。"}
+{"id": "library/core/src/intrinsics/mod.rs:2464:0cfadf7d009b", "translation": "/// [`std::hint::black_box`]: crate::hint::black_box"}
+{"id": "library/core/src/intrinsics/mod.rs:2470:c8240432308f", "translation": "/// 根据具体情境选择调用哪个函数。"}
+{"id": "library/core/src/intrinsics/mod.rs:2472:445e7c51d268", "translation": "/// 如果这个函数是在编译期（compile-time，也就是编译的时候）求值的，那么对"}
+{"id": "library/core/src/intrinsics/mod.rs:2473:c08cd32ab859", "translation": "/// 这个intrinsic的调用会被替换成对 `called_in_const` 的调用；否则"}
+{"id": "library/core/src/intrinsics/mod.rs:2474:f3d7d52f0279", "translation": "/// 它会被替换成对 `called_at_rt` 的调用。"}
+{"id": "library/core/src/intrinsics/mod.rs:2476:21a27f509327", "translation": "/// 调用这个函数是安全的，不过请注意下面关于稳定性的说明。"}
+{"id": "library/core/src/intrinsics/mod.rs:2478:d617c3bfe2d2", "translation": "/// # 类型要求"}
+{"id": "library/core/src/intrinsics/mod.rs:2480:88286e3cd068", "translation": "/// 这两个函数必须都是函数项（function item，直接写出函数名得到的那种值）。它们不能是函数"}
+{"id": "library/core/src/intrinsics/mod.rs:2481:7af0a7320d76", "translation": "/// 指针，也不能是闭包（closure）。第一个函数必须是 `const fn`。"}
+{"id": "library/core/src/intrinsics/mod.rs:2483:1355638df502", "translation": "/// `arg` 是打包成元组（tuple，把几个值组合在一起）的参数，它会被传给这两个函数中的"}

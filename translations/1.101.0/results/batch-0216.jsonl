@@ -1,0 +1,33 @@
+{"id":"library/alloc/src/rcs/rc.rs:1611:a4f80c8f545a","translation":"    /// 把与传入指针关联的那个 `Rc<T>` 的强引用计数"}
+{"id":"library/alloc/src/rcs/rc.rs:1612:921febabd6c6","translation":"    /// 减少一。"}
+{"id":"library/alloc/src/rcs/rc.rs:1614:d49577311d0c","translation":"    /// # 安全要求"}
+{"id":"library/alloc/src/rcs/rc.rs:1616:c02b0e7317ec","translation":"    /// 这个指针必须是通过 `Rc::into_raw` 得到的，并且必须满足"}
+{"id":"library/alloc/src/rcs/rc.rs:1617:58d1d2027c7d","translation":"    /// [`Rc::from_raw_in`][from_raw_in] 里规定的那些布局要求。"}
+{"id":"library/alloc/src/rcs/rc.rs:1618:87d10a8dffab","translation":"    /// 调用这个方法时，与它关联的 `Rc` 实例必须有效（也就是说，强引用计数至少为"}
+{"id":"library/alloc/src/rcs/rc.rs:1619:360d2cb9ddf8","translation":"    /// 1）；`ptr` 还必须指向一块"}
+{"id":"library/alloc/src/rcs/rc.rs:1620:4eafac8260c9","translation":"    /// 由全局分配器分配的内存。这个方法可以用来释放最后一个 `Rc` 以及"}
+{"id":"library/alloc/src/rcs/rc.rs:1621:5e6d9a081cb7","translation":"    /// 它背后的存储空间；但在最后一个 `Rc` 被释放之后，就**不应该**再调用它。"}
+{"id":"library/alloc/src/rcs/rc.rs:1623:a229c462b4b1","translation":"    /// [from_raw_in]: Rc::from_raw_in"}
+{"id":"library/alloc/src/rcs/rc.rs:1625:02d4846eb88e","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/rc.rs:1649:e9d46af674aa","translation":"    /// 获取指向给定裸指针背后那块已分配内存的强（`Rc`）指针的个数。"}
+{"id":"library/alloc/src/rcs/rc.rs:1651:50216f041c8b","translation":"    /// 这个方法不会消耗也不会丢弃这个指针背后的 `Rc`。"}
+{"id":"library/alloc/src/rcs/rc.rs:1653:a5d2165654c5","translation":"    /// # 安全要求"}
+{"id":"library/alloc/src/rcs/rc.rs:1655:74a188efc852","translation":"    /// 这个指针必须指向一个仍然存活的 `Rc` 所分配的内存中的值，并且带有有效的元数据（地址之外的补充信息），例如"}
+{"id":"library/alloc/src/rcs/rc.rs:1656:3ce3146b77c8","translation":"    /// 由 [`Rc::into_raw`]、"}
+{"id":"library/alloc/src/rcs/rc.rs:1657:628553622f8b","translation":"    /// [`Rc::into_raw_with_allocator`] 或 [`Rc::as_ptr`] 返回的指针。"}
+{"id":"library/alloc/src/rcs/rc.rs:1658:fba63913f47c","translation":"    /// `T` 必须和那个值有相同的对齐要求（地址必须是指定数的倍数）。"}
+{"id":"library/alloc/src/rcs/rc.rs:1659:1c1b87e7de3c","translation":"    /// 在整个方法执行期间，与它关联的 `Rc` 实例必须有效（也就是说，强引用计数至少为"}
+{"id":"library/alloc/src/rcs/rc.rs:1660:00afd6868311","translation":"    /// 1）。"}
+{"id":"library/alloc/src/rcs/rc.rs:1662:c1eb6944f923","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/rc.rs:1696:8730336b4759","translation":"    /// 返回一个指向底层分配器的引用。"}
+{"id":"library/alloc/src/rcs/rc.rs:1698:fd57a95e0487","translation":"    /// 注意：这里用的是关联函数（要通过类型名来调用的函数），所以必须"}
+{"id":"library/alloc/src/rcs/rc.rs:1699:2634fa7da3ec","translation":"    /// 写成 `Rc::allocator(&r)`，而不是 `r.allocator()`。这样"}
+{"id":"library/alloc/src/rcs/rc.rs:1700:c6ab2db04d53","translation":"    /// 做是为了避免和内部类型的方法发生冲突。"}
+{"id":"library/alloc/src/rcs/rc.rs:1707:77014efd51fe","translation":"    /// 消耗这个 `Rc`，并返回它包裹的指针和分配器。"}
+{"id":"library/alloc/src/rcs/rc.rs:1709:84636e417402","translation":"    /// 为了避免内存泄漏（该归还的内存一直没归还），必须把这个指针转换回 `Rc`，方法是"}
+{"id":"library/alloc/src/rcs/rc.rs:1710:e82a3de09887","translation":"    /// 使用 [`Rc::from_raw_in`]。"}
+{"id":"library/alloc/src/rcs/rc.rs:1712:81aa1e0b3faa","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/rc.rs:1735:39c47cbb33c3","translation":"    /// 提供一个指向数据的裸指针。"}
+{"id":"library/alloc/src/rcs/rc.rs:1737:f24be6f0a89c","translation":"    /// 各种引用计数都不会受到任何影响，这个 `Rc` 也不会被消耗。只要"}
+{"id":"library/alloc/src/rcs/rc.rs:1738:6e873d741382","translation":"    /// 这个 `Rc` 的强引用计数还大于 0，这个指针就有效。"}
+{"id":"library/alloc/src/rcs/rc.rs:1740:1bcbc200a8b8","translation":"    /// # 示例"}

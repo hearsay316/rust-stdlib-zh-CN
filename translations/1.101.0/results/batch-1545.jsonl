@@ -1,0 +1,32 @@
+{"id":"library/std/src/os/unix/fs.rs:99:73e7dec67254","translation":"    /// 缓冲区，它会返回一个 [`io::ErrorKind::UnexpectedEof`] 类型的错误。"}
+{"id":"library/std/src/os/unix/fs.rs:100:7870a0fe5ac0","translation":"    /// 在这种情况下，`buf` 的内容是未指定的。"}
+{"id":"library/std/src/os/unix/fs.rs:102:84638d40eab1","translation":"    /// 如果遇到了任何其他的读取错误，这个函数会立即"}
+{"id":"library/std/src/os/unix/fs.rs:103:516a6d9d616c","translation":"    /// 返回。在这种情况下，`buf` 的内容是未指定的。"}
+{"id":"library/std/src/os/unix/fs.rs:105:6aee83bae7fc","translation":"    /// 如果这个函数返回一个错误，那么它已经读了多少字节是"}
+{"id":"library/std/src/os/unix/fs.rs:106:1cf8a1ab0226","translation":"    /// 未指定的，但它读取的字节数永远不会超过"}
+{"id":"library/std/src/os/unix/fs.rs:107:fc46fad9815e","translation":"    /// 完全填满缓冲区所需要的。"}
+{"id":"library/std/src/os/unix/fs.rs:109:de78f5e13494","translation":"    /// # 示例"}
+{"id":"library/std/src/os/unix/fs.rs:144:94e72a1a1128","translation":"    /// 从给定的偏移量开始读取一些字节到缓冲区里。"}
+{"id":"library/std/src/os/unix/fs.rs:146:0aeeddb7f701","translation":"    /// 这相当于 [`read_at`](FileExt::read_at) 方法，只是传给它的"}
+{"id":"library/std/src/os/unix/fs.rs:147:839fe3f12305","translation":"    /// 是一个 [`BorrowedCursor`] 而不是 `&mut [u8]`，以便能和未初始化的缓冲区一起使用。新的"}
+{"id":"library/std/src/os/unix/fs.rs:148:5d8850975933","translation":"    /// 数据会被追加到 `buf` 已有的内容后面。"}
+{"id":"library/std/src/os/unix/fs.rs:150:9ac00a87c14b","translation":"    /// # 示例"}
+{"id":"library/std/src/os/unix/fs.rs:181:782dee012507","translation":"    /// 从给定的偏移量读取填满缓冲区所需要的确切字节数。"}
+{"id":"library/std/src/os/unix/fs.rs:183:827984099da7","translation":"    /// 这相当于 [`read_exact_at`](FileExt::read_exact_at) 方法，只是传给它的"}
+{"id":"library/std/src/os/unix/fs.rs:184:933b13c5f658","translation":"    /// 是一个 [`BorrowedCursor`] 而不是 `&mut [u8]`，以便能和未初始化的"}
+{"id":"library/std/src/os/unix/fs.rs:185:29215c228d1c","translation":"    /// 缓冲区一起使用。新的数据会被追加到 `buf` 已有的内容后面。"}
+{"id":"library/std/src/os/unix/fs.rs:187:6591aa5d992a","translation":"    /// # 示例"}
+{"id":"library/std/src/os/unix/fs.rs:236:c051c8fafc7b","translation":"    /// 从给定的偏移量开始写入一些字节。"}
+{"id":"library/std/src/os/unix/fs.rs:238:b19b1806390f","translation":"    /// 返回写入的字节数。"}
+{"id":"library/std/src/os/unix/fs.rs:240:2d97210bec88","translation":"    /// 这个偏移量是相对于文件开头的，因此"}
+{"id":"library/std/src/os/unix/fs.rs:241:c5d4db30f8b8","translation":"    /// 和当前光标无关。"}
+{"id":"library/std/src/os/unix/fs.rs:243:0c9ecc74ee40","translation":"    /// 这个函数不影响文件当前的光标。"}
+{"id":"library/std/src/os/unix/fs.rs:245:7a7806da43aa","translation":"    /// 当写入的位置超出了文件末尾时，文件会被相应地"}
+{"id":"library/std/src/os/unix/fs.rs:246:103cfacb3ac6","translation":"    /// 扩展，中间的那些字节会被初始化为值 0。"}
+{"id":"library/std/src/os/unix/fs.rs:248:1ec53e96bb98","translation":"    /// 注意，和 [`File::write`] 类似，返回的"}
+{"id":"library/std/src/os/unix/fs.rs:249:ba1b253c0e5c","translation":"    /// 字节比要求的少并不算错误。"}
+{"id":"library/std/src/os/unix/fs.rs:251:02d2af22ff3b","translation":"    /// # 缺陷"}
+{"id":"library/std/src/os/unix/fs.rs:252:88c94ec0fc63","translation":"    /// 在有些系统上，`write_at` 使用 [`pwrite64`] 来写文件。"}
+{"id":"library/std/src/os/unix/fs.rs:253:fc0ee6ea900b","translation":"    /// 不过，这个系统调用有一个 [bug]（缺陷）：用 `O_APPEND`"}
+{"id":"library/std/src/os/unix/fs.rs:254:d36055c71347","translation":"    /// 标志打开的文件不会遵守偏移量参数，总是"}
+{"id":"library/std/src/os/unix/fs.rs:255:bf9508de9442","translation":"    /// 追加到文件末尾。"}

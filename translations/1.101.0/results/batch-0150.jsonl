@@ -1,0 +1,27 @@
+{"id":"library/alloc/src/io/buffered/bufreader.rs:605:ebdf41e24b52","translation":"    /// 如果新的位置还在缓冲区范围内，"}
+{"id":"library/alloc/src/io/buffered/bufreader.rs:606:2447fe817e63","translation":"    /// 缓冲区就不会被清空（刷出），这样定位起来更高效。这个方法不返回"}
+{"id":"library/alloc/src/io/buffered/bufreader.rs:607:b6a3c782da35","translation":"    /// 底层读取器所在的位置，所以如果需要"}
+{"id":"library/alloc/src/io/buffered/bufreader.rs:608:2b2f6f6c513a","translation":"    /// 这个信息，调用者必须自己记录。"}
+{"id":"library/alloc/src/io/buffered/bufreader/buffer.rs:1:9961e38cd7fe","translation":"//! 把 `BufReader` 的缓冲区管理逻辑封装（打包）在一起。"}
+{"id":"library/alloc/src/io/buffered/bufreader/buffer.rs:3:fea1f6e94514","translation":"//! 这个模块把 `BufReader` 的基本功能单独抽了出来，为的是守住两条核心"}
+{"id":"library/alloc/src/io/buffered/bufreader/buffer.rs:4:41eb087529ae","translation":"//! 不变量（任何时候都必须成立的规则）："}
+{"id":"library/alloc/src/io/buffered/bufreader/buffer.rs:5:508136f96a97","translation":"//! * `buf` 中的 `filled` 个字节总是已经初始化（已经填上了有效值）的"}
+{"id":"library/alloc/src/io/buffered/bufreader/buffer.rs:6:e8da98b0d6e3","translation":"//! * `pos` 总是 <= `filled`"}
+{"id":"library/alloc/src/io/buffered/bufreader/buffer.rs:7:e1e34e15ec04","translation":"//! 既然这个模块把缓冲区的管理逻辑封装在了一起，我们就能保证：范围"}
+{"id":"library/alloc/src/io/buffered/bufreader/buffer.rs:8:8d8b99ba3e85","translation":"//! `pos..filled` 总是指向缓冲区里已初始化区域的有效索引。这意味着，"}
+{"id":"library/alloc/src/io/buffered/bufreader/buffer.rs:9:ae704c5fda78","translation":"//! 想通过 `buffer` + `consume` 从 `BufReader` 里读取数据的用户代码，"}
+{"id":"library/alloc/src/io/buffered/bufreader/buffer.rs:10:bb450c890d93","translation":"//! 可以这样做，并且不会遇到任何运行时的边界检查（检查有没有越过范围）。"}
+{"id":"library/alloc/src/io/buffered/bufreader/buffer.rs:89:c72f189e9c59","translation":"    /// 如果缓冲区里有 `amt` 个可用的字节，就把包含这些字节的切片传给"}
+{"id":"library/alloc/src/io/buffered/bufreader/buffer.rs:90:46897820a5cf","translation":"    /// `visitor` 并返回 true。如果没有足够的字节，就返回 false。"}
+{"id":"library/alloc/src/io/buffered/bufreader/buffer.rs:111:89fc0a26f9a2","translation":"    /// 把更多字节读进缓冲区，并且不丢弃其中已有的任何内容"}
+{"id":"library/alloc/src/io/buffered/bufreader/buffer.rs:128:093b991935d4","translation":"    /// 把已经读过的字节从缓冲区里移除。"}
+{"id":"library/alloc/src/io/buffered/bufwriter.rs:9:9895b10d0392","translation":"/// 包装一个写入器（writer，接收数据的一方），并缓冲它的输出。"}
+{"id":"library/alloc/src/io/buffered/bufwriter.rs:11:61fd48a19508","translation":"/// 直接使用实现了"}
+{"id":"library/alloc/src/io/buffered/bufwriter.rs:12:50ed605db58f","translation":"/// [`Write`] 的东西，效率可能非常低。例如，每次"}
+{"id":"library/alloc/src/io/buffered/bufwriter.rs:13:a87be4c5127d","translation":"/// 在 [`TcpStream`] 上调用 [`write`][`TcpStream::write`] 都会触发一次系统调用（请操作系统帮忙做事）。"}
+{"id":"library/alloc/src/io/buffered/bufwriter.rs:14:52024d2b5915","translation":"/// `BufWriter<W>` 则在内存里保存一个数据缓冲区，"}
+{"id":"library/alloc/src/io/buffered/bufwriter.rs:15:99c54a6e2978","translation":"/// 并按次数少、每次量大的批次，把数据写给底层的写入器。"}
+{"id":"library/alloc/src/io/buffered/bufwriter.rs:17:c8a158db4659","translation":"/// `BufWriter<W>` 能让这样的程序跑得更快：它们对同一个文件或网络套接字（程序收发网络数据用的接口）进行的写入既*小*又"}
+{"id":"library/alloc/src/io/buffered/bufwriter.rs:18:bebfdd15a855","translation":"/// *频繁*。但如果一次写入的数据量很大，"}
+{"id":"library/alloc/src/io/buffered/bufwriter.rs:19:f91c7f114af8","translation":"/// 或者只写一次或几次，它就帮不上忙。"}
+{"id":"library/alloc/src/io/buffered/bufwriter.rs:20:b5ec3d55c122","translation":"/// 如果写入的目标本来就在内存里，"}

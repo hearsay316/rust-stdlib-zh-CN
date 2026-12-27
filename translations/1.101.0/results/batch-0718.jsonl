@@ -1,0 +1,33 @@
+{"id":"library/core/src/marker/variance.rs:256:2b6ee3af4187","translation":"/// - [`PhantomInvariantLifetime`]"}
+{"id":"library/core/src/marker/variance.rs:258:1bb201524cf3","translation":"/// # 示例"}
+{"id":"library/core/src/mem/alignment.rs:7:bb001c142ea0","translation":"/// 一种类型，它保存的是一个 2 的幂（即 1、2、4、8……这样的数）的 `usize`，因此"}
+{"id":"library/core/src/mem/alignment.rs:8:fb1204a687f6","translation":"/// 表示 Rust 抽象机（Rust 用来描述程序行为的一种理想化机器）中一种可能的对齐值（alignment，数据在内存里的地址必须是它的倍数）。"}
+{"id":"library/core/src/mem/alignment.rs:10:ab540a9202b6","translation":"/// 注意，特别大的对齐值虽然能用这个类型表示，"}
+{"id":"library/core/src/mem/alignment.rs:11:2a452c996fea","translation":"/// 但实际的分配器（allocator，负责申请和释放内存的部件）和链接器（linker，把编译结果拼成最终程序的工具）很可能并不支持。"}
+{"id":"library/core/src/mem/alignment.rs:32:3cdba987c96c","translation":"    /// 可能的最小对齐值，即 1。"}
+{"id":"library/core/src/mem/alignment.rs:34:d617c2790c27","translation":"    /// 所有地址始终至少按这个值对齐。"}
+{"id":"library/core/src/mem/alignment.rs:36:8cf5dd4f6cbc","translation":"    /// # 示例"}
+{"id":"library/core/src/mem/alignment.rs:46:2c0c2e08f211","translation":"    /// 返回某个类型的对齐值。"}
+{"id":"library/core/src/mem/alignment.rs:48:c2ec71b78193","translation":"    /// 它给出的数值和 [`align_of`] 相同，"}
+{"id":"library/core/src/mem/alignment.rs:49:1632de7901e6","translation":"    /// 只是类型是 `Alignment`，而不是 `usize`。"}
+{"id":"library/core/src/mem/alignment.rs:58:b9f1cd45095f","translation":"    /// 返回 `val` 所指向的值的类型按 [ABI]（应用二进制接口，规定了编译好的代码怎样排布数据、怎样互相调用）必须至少具有的对齐值。"}
+{"id":"library/core/src/mem/alignment.rs:60:bf480b9688d3","translation":"    /// 这个函数和 [`Alignment::of::<T>()`][Self::of] 完全相同，前提是"}
+{"id":"library/core/src/mem/alignment.rs:61:b378a8cf3c5f","translation":"    /// <code>T: [Sized]</code>（也就是说，这个类型的大小在编译时就已经确定），"}
+{"id":"library/core/src/mem/alignment.rs:62:543616ecd90e","translation":"    /// 但它还能用来确定 `dyn Trait` 值（trait 对象，背后真正的类型可以各不相同）所需要的对齐值，也就是"}
+{"id":"library/core/src/mem/alignment.rs:63:1934dbe9ab1a","translation":"    /// 它背后那个具体类型的对齐值。"}
+{"id":"library/core/src/mem/alignment.rs:65:2407161c09ed","translation":"    /// 它给出的数值和 [`align_of_val`] 相同，"}
+{"id":"library/core/src/mem/alignment.rs:66:d934952fb5dc","translation":"    /// 只是类型是 `Alignment`，而不是 `usize`。"}
+{"id":"library/core/src/mem/alignment.rs:68:0a342303ad13","translation":"    /// [ABI]: https://en.wikipedia.org/wiki/Application_binary_interface"}
+{"id":"library/core/src/mem/alignment.rs:70:b5ca66755c5f","translation":"    /// # 示例"}
+{"id":"library/core/src/mem/alignment.rs:78:9687f12aa54b","translation":"    /// （注意：`i32` 的对齐值[并不保证][type-layout]一定是 `4`；"}
+{"id":"library/core/src/mem/alignment.rs:79:2509444ec624","translation":"    /// 也就是说，上面这句断言（检查某个条件是否成立的语句）并不是在所有平台上都能通过。）"}
+{"id":"library/core/src/mem/alignment.rs:81:ff175c044f2b","translation":"    /// `dyn` 类型的不同值，对齐值可能各不相同；"}
+{"id":"library/core/src/mem/alignment.rs:82:43a7f116014e","translation":"    /// 可以用 `Alignment::of_val()` 查出这些对齐值："}
+{"id":"library/core/src/mem/alignment.rs:94:d926187a47a5","translation":"    /// [type-layout]: ../../reference/type-layout.html#r-layout.primitive"}
+{"id":"library/core/src/mem/alignment.rs:105:504a0a1b8cf3","translation":"    /// 返回 `val` 所指向的值的类型按 [ABI] 规定必须至少具有的对齐值。"}
+{"id":"library/core/src/mem/alignment.rs:107:9f47c2459e9c","translation":"    /// 这个函数和 [`Alignment::of_val()`] 完全相同，区别只在于它可以用裸指针（raw"}
+{"id":"library/core/src/mem/alignment.rs:108:a99a475209ed","translation":"    /// pointer，限制比引用少的指针），用在这样的场合：把指针转换成"}
+{"id":"library/core/src/mem/alignment.rs:109:30534892bac9","translation":"    /// [`&` 引用][primitive@reference] 并因此受随之而来的别名规则（关于多个指针或引用能否同时访问同一份数据的规定）约束，会不健全（可能破坏内存安全），或者并不合适。"}
+{"id":"library/core/src/mem/alignment.rs:111:b039c5f8aeb6","translation":"    /// [ABI]: https://en.wikipedia.org/wiki/Application_binary_interface"}
+{"id":"library/core/src/mem/alignment.rs:113:47287267095f","translation":"    /// # 安全要求"}
+{"id":"library/core/src/mem/alignment.rs:115:3ba118068d1b","translation":"    /// 如果把这个指针再借用（reborrow，从已有的指针或引用出发再借出一个新的引用）为 `&T` 是安全的，那么调用这个函数就是安全的，"}

@@ -1,0 +1,33 @@
+{"id":"library/core/src/num/bfloat.rs:9:abaf5cb35615","translation":"/// 这个类型用 bfloat16 编码来存储数值。它特意只提供这几种操作："}
+{"id":"library/core/src/num/bfloat.rs:10:f225c9e537a9","translation":"/// 按原始位构造（直接用一串二进制位拼出数值）、比较、格式化，以及无损"}
+{"id":"library/core/src/num/bfloat.rs:11:a21ec309c1ef","translation":"/// 拓宽（转成位数更多的类型而不丢失信息）为 [`f32`]。"}
+{"id":"library/core/src/num/bfloat.rs:13:5f18496cd65d","translation":"/// 16 位脑浮点（bfloat16）的目标是保住 32 位浮点数的动态范围"}
+{"id":"library/core/src/num/bfloat.rs:14:9faadb1699ee","translation":"/// （能表示的数从最小到最大跨越的范围），同时只用一半的存储空间。它的做法是"}
+{"id":"library/core/src/num/bfloat.rs:15:c1d3ae3c7514","translation":"/// 指数（表示 2 的几次方）用 8 位，和 `f32` 一样，但尾数（有效数字那部分）只"}
+{"id":"library/core/src/num/bfloat.rs:16:6bd7653e9124","translation":"/// 用 7 位。更多信息请见 [维基百科上关于 bfloat16 的条目][wikipedia]，"}
+{"id":"library/core/src/num/bfloat.rs:17:51762af670d0","translation":"/// 那里讲得更详细。"}
+{"id":"library/core/src/num/bfloat.rs:19:f827560289aa","translation":"/// [wikipedia]: https://en.wikipedia.org/wiki/Bfloat16_floating-point_format"}
+{"id":"library/core/src/num/bfloat.rs:35:cb9fd19fc087","translation":"    /// 这个浮点类型的大小（以二进制位计）。"}
+{"id":"library/core/src/num/bfloat.rs:39:e16f5ce13c25","translation":"    /// `f16b` 内部表示所用的基数（radix，也叫“底数”，即逢几进一）。"}
+{"id":"library/core/src/num/bfloat.rs:43:a170747b1b7e","translation":"    /// 比可能取到的最大指数（以 2 为底的幂的指数）大 1，这里要求"}
+{"id":"library/core/src/num/bfloat.rs:44:3aaf35e20b51","translation":"    /// 尾数（significand）限制在 1 ≤ x < 2 之间（即 IEEE 的定义）。"}
+{"id":"library/core/src/num/bfloat.rs:46:505781227dcc","translation":"    /// 这正好对应可能取到的最大指数（以 2 为底的幂的指数）本身，这里要求"}
+{"id":"library/core/src/num/bfloat.rs:47:3fb78cdc7da6","translation":"    /// 尾数限制在 0.5 ≤ x < 1 之间（即 C 语言的定义）。"}
+{"id":"library/core/src/num/bfloat.rs:48:e86f940f970f","translation":"    /// 换句话说，这个类型能表示的所有数都"}
+{"id":"library/core/src/num/bfloat.rs:49:30e56024384b","translation":"    /// 严格小于 2<sup><i>MAX_EXP</i></sup>。"}
+{"id":"library/core/src/num/bfloat.rs:53:45eb8986af93","translation":"    /// 比*正规*数（normal，按完整精度存储的普通浮点数）可能取到的最小指数（以 2 为底的幂的指数）大 1，这里要求"}
+{"id":"library/core/src/num/bfloat.rs:54:bb44bfa47fe7","translation":"    /// 尾数限制在 1 ≤ x < 2 之间（即 IEEE 的定义）。"}
+{"id":"library/core/src/num/bfloat.rs:56:278512216399","translation":"    /// 这正好对应*正规*数可能取到的最小指数（以 2 为底的幂的指数）本身，这里要求"}
+{"id":"library/core/src/num/bfloat.rs:57:31e0f73312f3","translation":"    /// 尾数限制在 0.5 ≤ x < 1 之间（即 C 语言的定义）。"}
+{"id":"library/core/src/num/bfloat.rs:58:5d5167f9ac68","translation":"    /// 换句话说，这个类型能表示的所有正规数都"}
+{"id":"library/core/src/num/bfloat.rs:59:d1e7e259fe97","translation":"    /// 大于或等于 0.5&nbsp;×&nbsp;2<sup><i>MIN_EXP</i></sup>。"}
+{"id":"library/core/src/num/bfloat.rs:63:42d9741e29b7","translation":"    /// 使 10<sup><i>x</i></sup> 成为正规数的最小 <i>x</i>。"}
+{"id":"library/core/src/num/bfloat.rs:65:ace2187cc1d7","translation":"    /// 等于 ceil(log<sub>10</sub>&nbsp;[`MIN_POSITIVE`])。"}
+{"id":"library/core/src/num/bfloat.rs:67:2e808c2bec03","translation":"    /// [`MIN_POSITIVE`]: f16b::MIN_POSITIVE"}
+{"id":"library/core/src/num/bfloat.rs:71:f0120f593117","translation":"    /// 使 10<sup><i>x</i></sup> 成为正规数的最大 <i>x</i>。"}
+{"id":"library/core/src/num/bfloat.rs:73:e0cfc6a411e5","translation":"    /// 等于 floor(log<sub>10</sub>&nbsp;[`MAX`])。"}
+{"id":"library/core/src/num/bfloat.rs:75:4dcbd9148126","translation":"    /// [`MAX`]: f16b::MAX"}
+{"id":"library/core/src/num/bfloat.rs:79:089a961e382b","translation":"    /// 二进制下的有效位数。"}
+{"id":"library/core/src/num/bfloat.rs:81:3d11246d170c","translation":"    /// 注意，在按二进制位存储的表示中，尾数（也就是上面说的有效数字）的位数要比这个数"}
+{"id":"library/core/src/num/bfloat.rs:82:8e2c1f5b051f","translation":"    /// 小 1，因为开头的那个 1 没有明确地存下来。"}
+{"id":"library/core/src/num/bfloat.rs:86:24f14adf8e64","translation":"    /// 最小的有限 `f16b` 值。"}

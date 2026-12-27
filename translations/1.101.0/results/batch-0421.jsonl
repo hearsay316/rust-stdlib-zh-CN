@@ -1,0 +1,30 @@
+{"id":"library/core/src/clone.rs:260:2076b5d0c53f","translation":"/// 注意，这个 trait 并不意味着这个类型就是 `Copy`，因为例如"}
+{"id":"library/core/src/clone.rs:261:30b1386fcd6a","translation":"/// `core::ops::Range<i32>` 就可以健全地（不破坏内存安全）实现这个 trait。"}
+{"id":"library/core/src/clone.rs:263:c20580cbd3a9","translation":"/// # 安全要求"}
+{"id":"library/core/src/clone.rs:264:c4baeb8ee8b2","translation":"/// `Clone::clone` 必须和复制这个值等效，否则调用"}
+{"id":"library/core/src/clone.rs:265:1c9c394e6cc1","translation":"/// 像 `slice::clone_from_slice` 这样的函数就可能出现未定义行为（undefined behaviour，Rust 不规定会发生什么）。"}
+{"id":"library/core/src/clone.rs:285:ecb5d17beb08","translation":"/// 派生宏（自动生成实现的宏），用于生成 `Clone` trait 的实现。"}
+{"id":"library/core/src/clone.rs:293:30ad3144987f","translation":"/// 这个 trait（规定类型需提供哪些能力的约定）适用于这样的类型：对它们执行 [`Clone`] 操作，得到的是指向同一个"}
+{"id":"library/core/src/clone.rs:294:e9b189142397","translation":"/// 逻辑资源或共享状态的另一个别名（alias，指向同一个东西的另一个入口）。"}
+{"id":"library/core/src/clone.rs:296:4365232271d0","translation":"/// `Share` 细化了 [`Clone`] 的含义，针对的是这样的类型：克隆它的一个值时，"}
+{"id":"library/core/src/clone.rs:297:a93a6304c20f","translation":"/// 得到的是指向同一个逻辑资源或"}
+{"id":"library/core/src/clone.rs:298:f57a0c9a405d","translation":"/// 共享状态的另一个句柄、引用或别名，而不是一个独立的自有值。这个区别是"}
+{"id":"library/core/src/clone.rs:299:4378772027ce","translation":"/// 含义层面的，而不是运行方式层面的：`Share` 并不只是表示克隆"}
+{"id":"library/core/src/clone.rs:300:2f2e3c635b3d","translation":"/// 很便宜、耗时恒定、不用分配内存，或者很方便。"}
+{"id":"library/core/src/clone.rs:302:8b4f38108786","translation":"/// `Share` 是理解“再创建一个可用的值”这件事的第三种方式："}
+{"id":"library/core/src/clone.rs:304:2e5df9d9105f","translation":"/// * [`Copy`] 可能隐式地复制出一个值。"}
+{"id":"library/core/src/clone.rs:305:3c1819411361","translation":"/// * [`Clone`] 显式地创建另一个值。"}
+{"id":"library/core/src/clone.rs:306:261100459991","translation":"/// * `Share` 显式地创建另一个值，它是同一份底层"}
+{"id":"library/core/src/clone.rs:307:3f0971fc3eeb","translation":"///   逻辑资源或共享状态的别名。"}
+{"id":"library/core/src/clone.rs:309:498e79428c00","translation":"/// `Share` 不能替代 [`Copy`] 或 [`Clone`]，这两个 trait 中的任何一个也"}
+{"id":"library/core/src/clone.rs:310:09ac72a9a855","translation":"/// 都不意味着实现了它。例如，整数是 [`Copy`] 但不是 `Share`，因为"}
+{"id":"library/core/src/clone.rs:311:dd9c9bcda843","translation":"/// 复制一个整数会得到一个独立的值。同样，并不是每一个开销很小的"}
+{"id":"library/core/src/clone.rs:312:da301bec425f","translation":"/// [`Clone`] 实现都是 `Share`。"}
+{"id":"library/core/src/clone.rs:314:04d2813c543c","translation":"/// 共享引用（只能读取数据的引用）、`Rc<T>`、`Arc<T>`、`Sender<T>` 和 `SyncSender<T>` 是"}
+{"id":"library/core/src/clone.rs:315:b4aedc7565d4","translation":"/// 可以用这种方式共享的类型的例子。而像 `Vec<T>`、"}
+{"id":"library/core/src/clone.rs:316:219d01fc8c79","translation":"/// `String`、`Box<T>`、自有的集合（collections，用来装多个值的数据结构）以及类似的自有值，则不是"}
+{"id":"library/core/src/clone.rs:317:6cb23a005d0a","translation":"/// `Share`，尽管它们实现了 [`Clone`]，因为克隆它们会创建"}
+{"id":"library/core/src/clone.rs:318:9301c8c6f2ab","translation":"/// 独立的自有存储空间或独立的值所有权。可变引用（`&mut T`）"}
+{"id":"library/core/src/clone.rs:319:8178cb3d0a5b","translation":"/// 既不是 `Clone` 也不是 `Share`，因为同一时间不能有两个同时有效的可变引用。"}
+{"id":"library/core/src/clone.rs:321:ab60b7e713f5","translation":"/// 对实现者来说，调用 [`share`](Share::share) 和调用 [`clone`](Clone::clone) 等效，"}
+{"id":"library/core/src/clone.rs:322:a927bab1eb9f","translation":"/// 但它表达的意思是：得到的值是同一个"}

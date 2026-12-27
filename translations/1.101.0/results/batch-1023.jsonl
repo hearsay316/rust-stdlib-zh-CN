@@ -1,0 +1,29 @@
+{"id": "library/core/src/pin.rs:2124:0946ff0324e5", "translation": "/// </details>"}
+{"id": "library/core/src/pin.rs:2126:9b4bf2314dfc", "translation": "/// 这使得 [`pin!`] **不适合在打算*返回*值的时候固定它们**。相反，"}
+{"id": "library/core/src/pin.rs:2127:630cb2cbce54", "translation": "/// 这个值应该以*未固定*的状态被传递，直到要消费它的地方，"}
+{"id": "library/core/src/pin.rs:2128:c3468ed39c0d", "translation": "/// 在那里用 [`pin!`] 就地固定这个值才有用，甚至才合理。"}
+{"id": "library/core/src/pin.rs:2130:affad63f63c7", "translation": "/// 如果你确实需要返回一个已固定的值，请考虑改用 [`Box::pin`]。"}
+{"id": "library/core/src/pin.rs:2132:03857f32459c", "translation": "/// 另一方面，用 [`pin!`] 进行局部固定很可能比"}
+{"id": "library/core/src/pin.rs:2133:0b0ca85ad0e8", "translation": "/// 用 [`Box::pin`] 固定到一次新的堆分配中更便宜。而且，由于"}
+{"id": "library/core/src/pin.rs:2134:82d75db333fd", "translation": "/// 不需要分配器，[`pin!`] 是主要的非 `unsafe` 的、兼容 `#![no_std]` 的 [`Pin`]"}
+{"id": "library/core/src/pin.rs:2135:4c4da6500a4d", "translation": "/// 构造方法。"}
+{"id": "library/core/src/pin.rs:2137:97f4e5e8bb31", "translation": "/// [`Box::pin`]: ../../std/boxed/struct.Box.html#method.pin"}
+{"id": "library/core/src/pin.rs:2194:ef1c2761eb80", "translation": "/// `pin!` 的辅助函数，用来强制它的类型签名。"}
+{"id": "library/core/src/pin.rs:2195:22f66076a541", "translation": "/// 见 <https://github.com/rust-lang/rust/issues/153438>。"}
+{"id": "library/core/src/pin.rs:2204:3fe448d98e88", "translation": "/// `pin!` 的辅助函数，用来强制它的类型签名。"}
+{"id": "library/core/src/pin.rs:2205:80cb8dc38261", "translation": "/// 见 <https://github.com/rust-lang/rust/issues/153438>。"}
+{"id": "library/core/src/pin.rs:2207:a891ba3b2050", "translation": "/// # 安全要求"}
+{"id": "library/core/src/pin.rs:2208:c29dd551e4a1", "translation": "/// 调用这个函数的安全要求和调用"}
+{"id": "library/core/src/pin.rs:2209:fdabcdbf0538", "translation": "/// `Pin::new_unchecked`（在 `&mut pinned.value` 上）相同"}
+{"id": "library/core/src/pin/unsafe_pinned.rs:7:a8dc56f2727b", "translation": "/// 这个类型提供了一种完全退出通常的别名规则的方式；"}
+{"id": "library/core/src/pin/unsafe_pinned.rs:8:9e56c4083f17", "translation": "/// 具体来说，不保证 `&mut UnsafePinned<T>` 是唯一的指针。"}
+{"id": "library/core/src/pin/unsafe_pinned.rs:9:6899a45ec0a1", "translation": "/// 这也包含了 `UnsafeCell` 的效果，也就是说，`&UnsafePinned<T>` 可能指向"}
+{"id": "library/core/src/pin/unsafe_pinned.rs:10:acedb24d9f54", "translation": "/// 正在被修改的数据。"}
+{"id": "library/core/src/pin/unsafe_pinned.rs:12:0c959064fdfc", "translation": "/// 不过，即使你像 `pub struct Wrapper(UnsafePinned<...>)` 这样定义你的类型，有一个"}
+{"id": "library/core/src/pin/unsafe_pinned.rs:13:59b86651518a", "translation": "/// 和其他东西别名的 `&mut Wrapper` 仍然非常危险。很多泛型地处理"}
+{"id": "library/core/src/pin/unsafe_pinned.rs:14:d100d387dc06", "translation": "/// `&mut T` 的函数都假定存储 `T` 的内存是被唯一拥有的（例如"}
+{"id": "library/core/src/pin/unsafe_pinned.rs:15:9c1f6dce9537", "translation": "/// `mem::swap`）。换句话说，虽然 `&mut Wrapper` 存在别名不是立即的"}
+{"id": "library/core/src/pin/unsafe_pinned.rs:16:c91239e4b54a", "translation": "/// 未定义行为，但把这样一个可变引用暴露给你不控制的"}
+{"id": "library/core/src/pin/unsafe_pinned.rs:17:15708b758850", "translation": "/// 代码仍然是不健全的！需要用像通过 [`Pin`] 固定这样的技术来保证健全性。"}
+{"id": "library/core/src/pin/unsafe_pinned.rs:19:efba60e4fd04", "translation": "/// 和 [`UnsafeCell`](crate::cell::UnsafeCell) 类似，`UnsafePinned` 通常不会出现在"}
+{"id": "library/core/src/pin/unsafe_pinned.rs:20:377800c732ed", "translation": "/// 库的公开 API 中。它是库的内部实现细节，这些库需要"}

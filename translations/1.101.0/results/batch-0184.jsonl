@@ -1,0 +1,32 @@
+{"id":"library/alloc/src/rcs/arc.rs:135:7b6a62d30763","translation":"/// 非原子操作来记录借用计数（记录当前有多少个借用）。"}
+{"id":"library/alloc/src/rcs/arc.rs:137:8b88bbde7e5c","translation":"/// 归根结底，这意味着你可能需要把 `Arc<T>` 和某种"}
+{"id":"library/alloc/src/rcs/arc.rs:138:21ce6377e609","translation":"/// [`std::sync`] 类型搭配使用，通常是 [`Mutex<T>`][mutex]。"}
+{"id":"library/alloc/src/rcs/arc.rs:140:9636047ebe2b","translation":"/// ## 用 `Weak` 打破循环引用"}
+{"id":"library/alloc/src/rcs/arc.rs:142:f16bb1e1af97","translation":"/// [`downgrade`][downgrade] 方法可以用来创建一个不拥有"}
+{"id":"library/alloc/src/rcs/arc.rs:143:c832ddae598d","translation":"/// 数据所有权的 [`Weak`] 指针。[`Weak`] 指针可以通过 [`upgrade`][upgrade]"}
+{"id":"library/alloc/src/rcs/arc.rs:144:11bac00e8ffd","translation":"/// 升级成一个 `Arc`，但如果那块内存里存放的值已经被 drop（销毁并清理），升级就会返回 [`None`]。"}
+{"id":"library/alloc/src/rcs/arc.rs:145:e92e9d651423","translation":"/// 换句话说，`Weak` 指针不会让它里面存放的值"}
+{"id":"library/alloc/src/rcs/arc.rs:146:592015ebe6dc","translation":"/// 一直存活；不过，它们*确实*会让那块已分配的内存（"}
+{"id":"library/alloc/src/rcs/arc.rs:147:7aeb47846aee","translation":"/// 也就是真正存放这个值的内存）一直存活。"}
+{"id":"library/alloc/src/rcs/arc.rs:149:98ea12dc94b6","translation":"/// `Arc` 指针之间形成的循环引用永远不会被释放。因此，"}
+{"id":"library/alloc/src/rcs/arc.rs:150:f5c086cb16b8","translation":"/// [`Weak`] 就是用来打破循环的。例如，一棵树可以有"}
+{"id":"library/alloc/src/rcs/arc.rs:151:d23a7aa92dab","translation":"/// 从父节点指向子节点的强 `Arc` 指针，以及 [`Weak`]"}
+{"id":"library/alloc/src/rcs/arc.rs:152:89888c4488d1","translation":"/// 指针从子节点指回父节点。"}
+{"id":"library/alloc/src/rcs/arc.rs:154:d91624dce068","translation":"/// # 克隆引用"}
+{"id":"library/alloc/src/rcs/arc.rs:156:454621c857a7","translation":"/// 要从一个已有的引用计数指针创建新的引用，用的是"}
+{"id":"library/alloc/src/rcs/arc.rs:157:cd2fde2979cd","translation":"/// 为 [`Arc<T>`][Arc] 和 [`Weak<T>`][Weak] 实现的 `Clone` trait（规定类型需提供哪些能力的约定）。"}
+{"id":"library/alloc/src/rcs/arc.rs:168:b7ddf0455462","translation":"/// ## `Deref` 的行为"}
+{"id":"library/alloc/src/rcs/arc.rs:170:06d1d2b56dca","translation":"/// `Arc<T>` 会自动解引用（用指针取到它所指的值）为 `T`（通过 [`Deref`] trait），"}
+{"id":"library/alloc/src/rcs/arc.rs:171:0f5c572dce22","translation":"/// 所以你可以在 `Arc<T>` 类型的值上调用 `T` 的方法。为了避免名字"}
+{"id":"library/alloc/src/rcs/arc.rs:172:ecea80d5281b","translation":"/// 与 `T` 的方法冲突，`Arc<T>` 自己的方法都以关联函数（通过类型名来调用的函数）的形式提供，"}
+{"id":"library/alloc/src/rcs/arc.rs:173:9c4256138aea","translation":"/// 调用时要用[完全限定语法][fully qualified syntax]："}
+{"id":"library/alloc/src/rcs/arc.rs:182:cb7d62ebe81a","translation":"/// `Arc<T>` 对 `Clone` 这类 trait 的实现也可以用"}
+{"id":"library/alloc/src/rcs/arc.rs:183:e1a25cefa18c","translation":"/// 完全限定语法来调用。有些人喜欢用完全限定语法，"}
+{"id":"library/alloc/src/rcs/arc.rs:184:eb6037b9efc6","translation":"/// 另一些人则喜欢用方法调用语法。"}
+{"id":"library/alloc/src/rcs/arc.rs:196:47f4a233d0ea","translation":"/// [`Weak<T>`][Weak] 不会自动解引用为 `T`，因为里面的值可能"}
+{"id":"library/alloc/src/rcs/arc.rs:197:fa6d4818dab3","translation":"/// 已经被 drop（销毁并清理）。"}
+{"id":"library/alloc/src/rcs/arc.rs:199:82cee51321e7","translation":"/// [`Rc<T>`]: crate::rc::Rc"}
+{"id":"library/alloc/src/rcs/arc.rs:200:ad4f788994f3","translation":"/// [clone]: Clone::clone"}
+{"id":"library/alloc/src/rcs/arc.rs:201:8bd91859be4e","translation":"/// [mutex]: ../../std/sync/struct.Mutex.html"}
+{"id":"library/alloc/src/rcs/arc.rs:202:17e149b61bb9","translation":"/// [rwlock]: ../../std/sync/struct.RwLock.html"}
+{"id":"library/alloc/src/rcs/arc.rs:203:6050bc8aead8","translation":"/// [atomic]: core::sync::atomic"}

@@ -1,0 +1,29 @@
+{"id":"library/core/src/iter/traits/marker.rs:17:29d43a362ad8","translation":"/// 对一个已经返回过一次 `None` 的 fused 迭代器（用完之后会一直返回空的迭代器）调用 next，保证"}
+{"id":"library/core/src/iter/traits/marker.rs:18:916663a74417","translation":"/// 会再次返回 [`None`]。所有行为符合这一规律的迭代器都应该实现这个 trait（特征），"}
+{"id":"library/core/src/iter/traits/marker.rs:19:747e866624e1","translation":"/// 因为这样就能对 [`Iterator::fuse()`] 进行优化。"}
+{"id":"library/core/src/iter/traits/marker.rs:21:c1420f77fb76","translation":"/// 注意：一般来说，如果你需要的是 fused 迭代器，就不应该在泛型约束（对泛型参数提出的要求）里使用 `FusedIterator`。"}
+{"id":"library/core/src/iter/traits/marker.rs:22:65bd5711c764","translation":"/// 相反，你应该直接在迭代器上调用 [`Iterator::fuse()`]。"}
+{"id":"library/core/src/iter/traits/marker.rs:23:af8638027831","translation":"/// 如果迭代器本来就是 fused 的，那么多包出来的这层 [`Fuse`]"}
+{"id":"library/core/src/iter/traits/marker.rs:24:b8e991b99bbe","translation":"/// 包装就什么也不做，也不会带来性能上的损失。"}
+{"id":"library/core/src/iter/traits/marker.rs:26:50e19cbb654e","translation":"/// [`Fuse`]: crate::iter::Fuse"}
+{"id":"library/core/src/iter/traits/marker.rs:37:6cff4c53e1d6","translation":"/// 一种迭代器，它用 size_hint 报告的长度是准确的。"}
+{"id":"library/core/src/iter/traits/marker.rs:39:e69fb29c8f76","translation":"/// 这种迭代器报告的大小提示（size hint，用来估计自己还剩多少个元素）要么是精确的"}
+{"id":"library/core/src/iter/traits/marker.rs:40:b08d9342d472","translation":"/// （下限等于上限），要么上限是 [`None`]。"}
+{"id":"library/core/src/iter/traits/marker.rs:41:b1f6f5ab29bf","translation":"/// 只有在迭代器的实际长度超过下面这个值的时候，上限才可以是 [`None`]，这个值就是"}
+{"id":"library/core/src/iter/traits/marker.rs:42:32fa5d853364","translation":"/// [`usize::MAX`]。在这种情况下，下限必须是"}
+{"id":"library/core/src/iter/traits/marker.rs:43:7472a1fb6003","translation":"/// [`usize::MAX`]，这样一来，[`Iterator::size_hint()`] 的结果就是"}
+{"id":"library/core/src/iter/traits/marker.rs:44:e8993dab3368","translation":"/// `(usize::MAX, None)`。"}
+{"id":"library/core/src/iter/traits/marker.rs:46:eebc30408096","translation":"/// 这种迭代器必须恰好产出它所报告的那个数量的元素，"}
+{"id":"library/core/src/iter/traits/marker.rs:47:465bf501ee70","translation":"/// 或者在到达末尾之前发散（再也不返回，例如陷入无限循环或程序中止）。"}
+{"id":"library/core/src/iter/traits/marker.rs:49:d6a60ae4f9d0","translation":"/// # 适配器在什么情况下*不应该*是 `TrustedLen`？"}
+{"id":"library/core/src/iter/traits/marker.rs:51:7e71b19ae16c","translation":"/// 如果一个适配器（adapter，套在迭代器外面、改变它行为的工具）让迭代器按给定的数量变*短*，那么"}
+{"id":"library/core/src/iter/traits/marker.rs:52:f0e32354efab","translation":"/// 这个适配器实现 `TrustedLen` 通常是错误的。里面的"}
+{"id":"library/core/src/iter/traits/marker.rs:53:096f78e11b92","translation":"/// 迭代器可能会返回超过 `usize::MAX` 个元素，但我们没办法"}
+{"id":"library/core/src/iter/traits/marker.rs:54:be4c45799e5a","translation":"/// 知道比它少 `k` 个元素是多少，因为里面的迭代器给出的 `size_hint`"}
+{"id":"library/core/src/iter/traits/marker.rs:55:6779633b0432","translation":"/// 已经饱和（停在了能表示的最大值上），丢掉了这部分信息。"}
+{"id":"library/core/src/iter/traits/marker.rs:57:9ded9890b675","translation":"/// 这就是为什么 [`Skip<I>`](crate::iter::Skip) 不是 `TrustedLen`，"}
+{"id":"library/core/src/iter/traits/marker.rs:58:80315513b3f7","translation":"/// 即使 `I` 实现了 `TrustedLen` 也一样。"}
+{"id":"library/core/src/iter/traits/marker.rs:60:00930d44114e","translation":"/// # 安全要求"}
+{"id":"library/core/src/iter/traits/marker.rs:62:dbce9e48521a","translation":"/// 只有在遵守了上面的约定时，才可以实现这个 trait。使用"}
+{"id":"library/core/src/iter/traits/marker.rs:63:0cb6f2bdf754","translation":"/// 这个 trait 的人必须查看 [`Iterator::size_hint()`] 的上限。"}
+{"id":"library/core/src/iter/traits/marker.rs:73:06bbe217f70a","translation":"/// 一种迭代器，每当它给出一个元素时，都至少已经取走了一个元素，这些元素来自它的底层"}

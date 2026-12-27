@@ -1,0 +1,30 @@
+{"id":"library/core/src/mem/maybe_uninit.rs:744:c0f3c54e2799","translation":"    /// 更多信息。"}
+{"id":"library/core/src/mem/maybe_uninit.rs:746:f4bfc2293543","translation":"    /// 此外，和 [`ptr::read`] 函数类似，这个函数会对内容做一份"}
+{"id":"library/core/src/mem/maybe_uninit.rs:747:0d40e66fe01a","translation":"    /// 按位复制（把内存里的二进制位原样抄一遍），而不管里面的类型"}
+{"id":"library/core/src/mem/maybe_uninit.rs:748:0d90b5da6999","translation":"    /// 有没有实现 [`Copy`] trait（表示这个类型的值可以随便复制的约定）。如果要用同一份数据的"}
+{"id":"library/core/src/mem/maybe_uninit.rs:749:3a2359bfa488","translation":"    /// 多个副本（比如多次调用 `assume_init_read`，或者先调用"}
+{"id":"library/core/src/mem/maybe_uninit.rs:750:23ad51c3c907","translation":"    /// `assume_init_read`、再调用 [`assume_init`]），那么你得负责"}
+{"id":"library/core/src/mem/maybe_uninit.rs:751:90f5bb0694f6","translation":"    /// 确保这份数据确实可以复制多份。"}
+{"id":"library/core/src/mem/maybe_uninit.rs:753:e62d7e64c1c2","translation":"    /// [inv]: #initialization-invariant"}
+{"id":"library/core/src/mem/maybe_uninit.rs:754:5c09e4614f0b","translation":"    /// [`assume_init`]: MaybeUninit::assume_init"}
+{"id":"library/core/src/mem/maybe_uninit.rs:756:4c7190aa70af","translation":"    /// # 示例"}
+{"id":"library/core/src/mem/maybe_uninit.rs:758:046fb813379f","translation":"    /// 这个方法的正确用法："}
+{"id":"library/core/src/mem/maybe_uninit.rs:778:75d9b9e44c51","translation":"    /// 这个方法的*错误*用法："}
+{"id":"library/core/src/mem/maybe_uninit.rs:803:af6b9d85b33b","translation":"    /// 在原地销毁里面装的值。"}
+{"id":"library/core/src/mem/maybe_uninit.rs:805:94f46658419e","translation":"    /// 如果你拥有这个 `MaybeUninit` 的所有权，也可以改用"}
+{"id":"library/core/src/mem/maybe_uninit.rs:806:9a9a1b7dacb3","translation":"    /// [`assume_init`]。"}
+{"id":"library/core/src/mem/maybe_uninit.rs:808:29d1c041d7a7","translation":"    /// # 安全要求"}
+{"id":"library/core/src/mem/maybe_uninit.rs:810:84834704305b","translation":"    /// 调用者必须保证 `MaybeUninit<T>` 确实处于"}
+{"id":"library/core/src/mem/maybe_uninit.rs:811:94dcf88abb66","translation":"    /// 已初始化的状态。如果在内容还没有完全初始化时调用它，"}
+{"id":"library/core/src/mem/maybe_uninit.rs:812:06bf886dd710","translation":"    /// 就会导致未定义行为。"}
+{"id":"library/core/src/mem/maybe_uninit.rs:814:cc88d9aa6420","translation":"    /// 此外，类型 `T` 的所有其他必须满足的条件也都要"}
+{"id":"library/core/src/mem/maybe_uninit.rs:815:60b4eaa5a846","translation":"    /// 成立，因为 `T`（或它的成员）的 `Drop` 实现可能"}
+{"id":"library/core/src/mem/maybe_uninit.rs:816:35e7e93927cc","translation":"    /// 依赖这些条件。例如，把一个 `Vec<T>` 的指针设成一个无效但"}
+{"id":"library/core/src/mem/maybe_uninit.rs:817:e51b94cbd5c0","translation":"    /// 不为空的地址，会让它算得上已初始化（按目前的实现来说；"}
+{"id":"library/core/src/mem/maybe_uninit.rs:818:932460421f93","translation":"    /// 这并不构成稳定的保证），因为编译器知道的"}
+{"id":"library/core/src/mem/maybe_uninit.rs:819:86bac90a16c3","translation":"    /// 关于它的唯一要求，就是数据指针必须"}
+{"id":"library/core/src/mem/maybe_uninit.rs:820:294b7ca44796","translation":"    /// 不为空。然而，销毁这样一个 `Vec<T>` 会导致未定义"}
+{"id":"library/core/src/mem/maybe_uninit.rs:821:52209763e548","translation":"    /// 行为。"}
+{"id":"library/core/src/mem/maybe_uninit.rs:823:ce972905646a","translation":"    /// [`assume_init`]: MaybeUninit::assume_init"}
+{"id":"library/core/src/mem/maybe_uninit.rs:836:50ac329b66de","translation":"    /// 取得一个指向里面装的值的共享引用。"}
+{"id":"library/core/src/mem/maybe_uninit.rs:838:4b1b1b34065e","translation":"    /// 当我们想访问一个 `MaybeUninit`，它已经初始化了，但我们并不拥有这个"}

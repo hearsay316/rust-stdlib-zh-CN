@@ -1,0 +1,32 @@
+{"id":"library/core/src/mem/mod.rs:1559:d4a96cd30f2b","translation":"/// 返回值也是未指定的。无值变体（uninhabited，不可能存在任何值的变体）也会被计入。"}
+{"id":"library/core/src/mem/mod.rs:1561:4964005803b4","translation":"/// 注意，枚举将来可能会增加新的变体，"}
+{"id":"library/core/src/mem/mod.rs:1562:20fe8b206be4","translation":"/// 而这属于非破坏性变更（non-breaking change，不会让已有代码失效的改动），例如它被标上了 `#[non_exhaustive]` 的时候；"}
+{"id":"library/core/src/mem/mod.rs:1563:effcd09eadde","translation":"/// 这样一来，这个函数的结果就会改变。"}
+{"id":"library/core/src/mem/mod.rs:1565:ed1eaa55c8fd","translation":"/// # 示例"}
+{"id":"library/core/src/mem/mod.rs:1590:1942e1720dce","translation":"/// 为类型的各种有用属性提供关联常量，"}
+{"id":"library/core/src/mem/mod.rs:1591:17ae7f8f9761","translation":"/// 让它们在我们的代码里有一个统一的标准写法，读起来也更容易。"}
+{"id":"library/core/src/mem/mod.rs:1593:c6376ce15b35","translation":"/// 它放在这里只是为了简化这个库（library）里我们需要做的所有 ZST（零大小类型，也就是不占内存的类型）检查。"}
+{"id":"library/core/src/mem/mod.rs:1594:0ea06b48c3eb","translation":"/// 它目前并没有处在走向稳定化的过程中（暂时不打算成为正式、长期保证不变的功能）。"}
+{"id":"library/core/src/mem/mod.rs:1615:23737830f03c","translation":"    /// 如果这个类型不需要任何存储空间，就是 `true`。"}
+{"id":"library/core/src/mem/mod.rs:1616:1b005e796d4a","translation":"    /// 如果它的[大小](size_of)大于零，就是 `false`。"}
+{"id":"library/core/src/mem/mod.rs:1618:0027cc650a87","translation":"    /// # 示例"}
+{"id":"library/core/src/mem/mod.rs:1653:4102d4c9d720","translation":"    /// `[Self]` 可以安全使用的最大长度。"}
+{"id":"library/core/src/mem/mod.rs:1655:68d9f6fae02d","translation":"    /// 比这更大的值会让 `size_of_val` 的结果超出 `isize::MAX`，"}
+{"id":"library/core/src/mem/mod.rs:1656:9b5018585d0b","translation":"    /// 而单个对象是绝不允许出现这种情况的。"}
+{"id":"library/core/src/mem/mod.rs:1668:05a54c51891d","translation":"/// 展开后得到某个字段相对于给定类型起始位置的字节偏移量（offset，相距多少个字节）。"}
+{"id":"library/core/src/mem/mod.rs:1670:d9be48d6e0d2","translation":"/// 这个类型可以是 `struct`、`enum`、`union` 或者元组。"}
+{"id":"library/core/src/mem/mod.rs:1672:0938700a7584","translation":"/// 这个字段可以是嵌套的字段（`field1.field2`），但不能是数组下标。"}
+{"id":"library/core/src/mem/mod.rs:1673:70efc1296dda","translation":"/// 这个字段必须在调用处是可见的。"}
+{"id":"library/core/src/mem/mod.rs:1675:e4629efe2c66","translation":"/// 偏移量以 [`usize`] 类型返回。"}
+{"id":"library/core/src/mem/mod.rs:1677:3d7df7b0cbcc","translation":"/// # 动态大小类型自身的偏移量，以及它内部字段的偏移量"}
+{"id":"library/core/src/mem/mod.rs:1679:a37c25ca500e","translation":"/// 字段的类型必须是 [`Sized`]（大小已知的），但这个字段可以位于一个[动态大小][dynamically sized]的容器里。"}
+{"id":"library/core/src/mem/mod.rs:1680:07f39f4b90ff","translation":"/// 如果字段的类型是动态大小的，那你就不能用 `offset_of!`（因为这个字段的"}
+{"id":"library/core/src/mem/mod.rs:1681:da30391f9f2c","translation":"/// 对齐方式（alignment，地址必须是多少的倍数）可能也是动态的，因而它的偏移量也可能动态变化），而必须改为从一个"}
+{"id":"library/core/src/mem/mod.rs:1682:b327c93e26a3","translation":"/// 指向该容器的真实指针来取得偏移量。"}
+{"id":"library/core/src/mem/mod.rs:1713:6e73a52b10c8","translation":"/// 如果你需要取得某个 `!Sized` 类型中一个字段的偏移量，那么，由于这个偏移量可能"}
+{"id":"library/core/src/mem/mod.rs:1714:8a35e9f88686","translation":"/// 取决于实际存储的那个值（特别是，`dyn Trait` 的值的"}
+{"id":"library/core/src/mem/mod.rs:1715:f69df549324a","translation":"/// 对齐方式是动态确定的），你必须从一个具体的引用"}
+{"id":"library/core/src/mem/mod.rs:1716:0652283449bf","translation":"/// 或者指针那里取得偏移量，所以不带上这样的引用或指针，你就没法用 `offset_of!` 来干活。"}
+{"id":"library/core/src/mem/mod.rs:1718:33312b5a1d5d","translation":"/// # 布局可能会改变"}
+{"id":"library/core/src/mem/mod.rs:1720:3c926bbee8ff","translation":"/// 请注意，类型的布局（layout，数据在内存里怎样排列）一般来说[可能会改变，并且"}
+{"id":"library/core/src/mem/mod.rs:1721:ddee58e92cda","translation":"/// 和平台有关](https://doc.rust-lang.org/reference/type-layout.html)。如果"}

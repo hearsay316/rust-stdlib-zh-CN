@@ -1,0 +1,34 @@
+{"id":"library/std/src/os/linux/process.rs:21:69d8881f289b","translation":"/// 即 [`create_pidfd`]。随后，创建出来的 pidfd（进程文件描述符）可以"}
+{"id":"library/std/src/os/linux/process.rs:22:9dd5a11eacf8","translation":"/// 通过调用 [`pidfd`] 或 [`into_pidfd`] 从 [`Child`] 那里取回。"}
+{"id":"library/std/src/os/linux/process.rs:24:2353c8e46523","translation":"/// # 示例"}
+{"id":"library/std/src/os/linux/process.rs:43:669dabf952af","translation":"/// 更多细节请参阅 [`pidfd_open(2)`] 的手册页（man page）。"}
+{"id":"library/std/src/os/linux/process.rs:45:88fd3c2316fe","translation":"/// [`Command`]: process::Command"}
+{"id":"library/std/src/os/linux/process.rs:46:f8b32c89be5e","translation":"/// [`create_pidfd`]: CommandExt::create_pidfd"}
+{"id":"library/std/src/os/linux/process.rs:47:b7f9fe4564c9","translation":"/// [`Child`]: process::Child"}
+{"id":"library/std/src/os/linux/process.rs:48:3e5fc2ddb63e","translation":"/// [`pidfd`]: fn@ChildExt::pidfd"}
+{"id":"library/std/src/os/linux/process.rs:49:14adc3e1accb","translation":"/// [`into_pidfd`]: ChildExt::into_pidfd"}
+{"id":"library/std/src/os/linux/process.rs:50:6097e53dbeb5","translation":"/// [`pidfd_open(2)`]: https://man7.org/linux/man-pages/man2/pidfd_open.2.html"}
+{"id":"library/std/src/os/linux/process.rs:58:d5718dcce822","translation":"    /// 强制子进程退出。"}
+{"id":"library/std/src/os/linux/process.rs:60:e2fe7a28f544","translation":"    /// 和 [`Child::kill`] 不同，它甚至可以尝试杀死"}
+{"id":"library/std/src/os/linux/process.rs:61:ab7f6b375a4e","translation":"    /// 已经被回收（reaped，已经被父进程取走退出状态）的子进程，因为 PidFd 不会受到 pid 回收"}
+{"id":"library/std/src/os/linux/process.rs:62:30f0768eee47","translation":"    /// 竞态的影响。但这样做会返回一个错误。"}
+{"id":"library/std/src/os/linux/process.rs:64:fb2cb5294db3","translation":"    /// [`Child::kill`]: process::Child::kill"}
+{"id":"library/std/src/os/linux/process.rs:70:3fa347d35e2f","translation":"    /// 等待子进程完全退出，返回它退出时的状态。"}
+{"id":"library/std/src/os/linux/process.rs:72:0fd1cf4dc4b1","translation":"    /// 和 [`Child::wait`] 不同，它不保证关闭标准输入（stdin）的句柄。"}
+{"id":"library/std/src/os/linux/process.rs:74:ad37b7bfee4e","translation":"    /// 另外，在 6.15 之前的内核上，只有第一次尝试"}
+{"id":"library/std/src/os/linux/process.rs:75:d7f2e21d9942","translation":"    /// 回收子进程会返回一个 ExitStatus，之后再尝试"}
+{"id":"library/std/src/os/linux/process.rs:76:1932aeb3fe2e","translation":"    /// 都会返回一个错误。"}
+{"id":"library/std/src/os/linux/process.rs:78:b4daa5563bb5","translation":"    /// [`Child::wait`]: process::Child::wait"}
+{"id":"library/std/src/os/linux/process.rs:84:80da8c6ebab1","translation":"    /// 如果子进程已经退出，尝试获取它的退出状态。"}
+{"id":"library/std/src/os/linux/process.rs:86:7578aad311e0","translation":"    /// 在 6.15 之前的内核上，和 [`Child::try_wait`] 不同，只有第一次尝试"}
+{"id":"library/std/src/os/linux/process.rs:87:3d1b210fb8a1","translation":"    /// 回收子进程会返回一个 ExitStatus，之后再尝试都会返回一个错误。"}
+{"id":"library/std/src/os/linux/process.rs:89:2876499cdce5","translation":"    /// [`Child::try_wait`]: process::Child::try_wait"}
+{"id":"library/std/src/os/linux/process.rs:158:7db6dbdaf582","translation":"/// 针对 [`Child`] 的操作系统特有扩展"}
+{"id":"library/std/src/os/linux/process.rs:160:10ea696da2c9","translation":"/// [`Child`]: process::Child"}
+{"id":"library/std/src/os/linux/process.rs:162:5da9f61586cf","translation":"    /// 获取为这个 [`Child`] 创建的 [`PidFd`] 的一个引用，如果有的话。"}
+{"id":"library/std/src/os/linux/process.rs:164:17d95b350efa","translation":"    /// 只有在创建对应的命令时用"}
+{"id":"library/std/src/os/linux/process.rs:165:c418edb6860d","translation":"    /// [`create_pidfd`] 请求创建它（也就是创建对应的 [`Command`] 的时候），pidfd 才会可用。"}
+{"id":"library/std/src/os/linux/process.rs:167:60df5be8c37b","translation":"    /// 即使请求了，pidfd 也可能不可用，原因可能是使用的是较旧"}
+{"id":"library/std/src/os/linux/process.rs:168:d11dc409d2a5","translation":"    /// 版本的 Linux，或者发生了其他某个错误。"}
+{"id":"library/std/src/os/linux/process.rs:170:1947cb8250ae","translation":"    /// [`Command`]: process::Command"}
+{"id":"library/std/src/os/linux/process.rs:171:ae03c2905f7f","translation":"    /// [`create_pidfd`]: CommandExt::create_pidfd"}

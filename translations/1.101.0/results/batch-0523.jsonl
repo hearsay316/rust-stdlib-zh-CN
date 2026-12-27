@@ -1,0 +1,28 @@
+{"id": "library/core/src/intrinsics/mod.rs:803:dfebab8bcef4", "translation": "/// 把一个值移出作用域，但不运行 drop 胶水（drop glue，销毁值时自动生成的清理代码）。"}
+{"id": "library/core/src/intrinsics/mod.rs:805:488e33b88964", "translation": "/// 它只是为了 [`core::mem::forget_unsized`] 而存在；普通的 `forget` 用的是"}
+{"id": "library/core/src/intrinsics/mod.rs:806:69149370ec99", "translation": "/// `ManuallyDrop`。"}
+{"id": "library/core/src/intrinsics/mod.rs:808:4add86a95f3c", "translation": "/// 注意，和大多数intrinsic不同，调用它是安全的；"}
+{"id": "library/core/src/intrinsics/mod.rs:809:95b3b8720524", "translation": "/// 它不需要放在 `unsafe` 块里。"}
+{"id": "library/core/src/intrinsics/mod.rs:810:2abb903e0e8d", "translation": "/// 因此，具体实现不能要求用户去维持"}
+{"id": "library/core/src/intrinsics/mod.rs:811:f1d4df0e1de4", "translation": "/// 任何安全不变量（为了安全必须始终满足的条件）。"}
+{"id": "library/core/src/intrinsics/mod.rs:817:8b4ea4dadf26", "translation": "/// 把一种类型的值所占的比特位，重新解释成另一种类型。"}
+{"id": "library/core/src/intrinsics/mod.rs:819:3fba584b450a", "translation": "/// 两种类型的大小必须相同。如果不能保证这一点，编译就会失败。"}
+{"id": "library/core/src/intrinsics/mod.rs:821:f70270c5b2fa", "translation": "/// 从语义上讲，`transmute` 相当于把一种类型按比特位移动成"}
+{"id": "library/core/src/intrinsics/mod.rs:822:08cf47cb36d2", "translation": "/// 另一种类型。它把比特位从源值复制到"}
+{"id": "library/core/src/intrinsics/mod.rs:823:4093b72f4df8", "translation": "/// 目标值里，然后把原来的值忘掉（forget，不运行清理代码）。注意，源和目标"}
+{"id": "library/core/src/intrinsics/mod.rs:824:4275c5e8493e", "translation": "/// 都是按值传递的，这意味着如果 `Src` 或 `Dst` 含有填充（padding，仅为对齐而留的字节），这些填充"}
+{"id": "library/core/src/intrinsics/mod.rs:825:2a8cc005b873", "translation": "/// 并 *不* 保证能被 `transmute` 原样保留下来。"}
+{"id": "library/core/src/intrinsics/mod.rs:827:1088e553bdf6", "translation": "/// 参数和结果都必须在各自的类型下是[有效](../../nomicon/what-unsafe-does.html)的。"}
+{"id": "library/core/src/intrinsics/mod.rs:828:275fbcc8b831", "translation": "/// 违反这个条件会导致[未定义行为][ub]。编译器生成代码时的"}
+{"id": "library/core/src/intrinsics/mod.rs:829:b72f400d9207", "translation": "/// *前提是假设你——程序员——保证永远"}
+{"id": "library/core/src/intrinsics/mod.rs:830:3d9b4bfcddca", "translation": "/// 不会出现未定义行为*。因此，你有责任保证传给"}
+{"id": "library/core/src/intrinsics/mod.rs:831:093dba7686d7", "translation": "/// `transmute` 的每个值在 `Src` 和 `Dst` 两种类型下都是有效的。没能维持这个条件"}
+{"id": "library/core/src/intrinsics/mod.rs:832:fbb78eb1b665", "translation": "/// 可能导致出乎意料、不稳定的编译结果。这让 `transmute` 变得 **极其"}
+{"id": "library/core/src/intrinsics/mod.rs:833:ae96f7f5921c", "translation": "/// 不安全**。`transmute` 应该是万不得已时的最后手段。"}
+{"id": "library/core/src/intrinsics/mod.rs:835:171371ae25c9", "translation": "/// 因为 `transmute` 是按值传递的操作，所以 *被转换的值本身*"}
+{"id": "library/core/src/intrinsics/mod.rs:836:ef66fbc96289", "translation": "/// 的对齐不用操心。和其他任何函数一样，编译器已经确保"}
+{"id": "library/core/src/intrinsics/mod.rs:837:b3ae7f781e50", "translation": "/// `Src` 和 `Dst` 都正确对齐了。不过，如果要转换的值 *指向别处*"}
+{"id": "library/core/src/intrinsics/mod.rs:838:2bcac9000f84", "translation": "/// （比如指针、引用、Box……），调用者就必须确保被指向的值"}
+{"id": "library/core/src/intrinsics/mod.rs:839:972c02394860", "translation": "/// 有正确的对齐。"}
+{"id": "library/core/src/intrinsics/mod.rs:841:f836e46a54dd", "translation": "/// [nomicon](../../nomicon/transmutes.html) 里有更多的文档。"}
+{"id": "library/core/src/intrinsics/mod.rs:843:60e75fc6d441", "translation": "/// [ub]: ../../reference/behavior-considered-undefined.html"}

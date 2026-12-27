@@ -1,0 +1,33 @@
+{"id":"library/alloc/src/ffi/c_str.rs:1182:c57905610fd4","translation":"    /// <code>[Cow]::[Owned]\\([String])</code>，里面是替换后的结果。"}
+{"id":"library/alloc/src/ffi/c_str.rs:1184:3b20c588ad8b","translation":"    /// [str]: prim@str \"str\""}
+{"id":"library/alloc/src/ffi/c_str.rs:1185:2dcc22ad8735","translation":"    /// [Borrowed]: Cow::Borrowed"}
+{"id":"library/alloc/src/ffi/c_str.rs:1186:1d9b1faa622b","translation":"    /// [Owned]: Cow::Owned"}
+{"id":"library/alloc/src/ffi/c_str.rs:1187:e3994d625f34","translation":"    /// [U+FFFD]: char::REPLACEMENT_CHARACTER"}
+{"id":"library/alloc/src/ffi/c_str.rs:1189:13a58044ff25","translation":"    /// # 示例"}
+{"id":"library/alloc/src/ffi/c_str.rs:1191:2aad79e3d8ff","translation":"    /// 对包含有效 UTF-8 的 `CStr` 调用 `to_string_lossy`。字符串字面量"}
+{"id":"library/alloc/src/ffi/c_str.rs:1192:8275ede13d05","translation":"    /// （代码里直接写出的那串文字）前面的 `c` 表示这是一个 `CStr`。"}
+{"id":"library/alloc/src/ffi/c_str.rs:1200:7b1d237f10e1","translation":"    /// 对包含无效 UTF-8 的 `CStr` 调用 `to_string_lossy`："}
+{"id":"library/alloc/src/ffi/c_str.rs:1218:3f86c41e9496","translation":"    /// 把 <code>[Box]<[CStr]></code> 转换成 [`CString`]，既不复制，也不新分配内存。"}
+{"id":"library/alloc/src/ffi/c_str.rs:1220:fa793cee2d29","translation":"    /// # 示例"}
+{"id":"library/alloc/src/ffi/mod.rs:1:d66910fad273","translation":"//! 与 FFI（外部函数接口，让程序能调用其他语言写的函数）绑定相关的工具。"}
+{"id":"library/alloc/src/ffi/mod.rs:3:46b78e6b6f2d","translation":"//! 这个模块提供一些工具，用来处理需要跨越非 Rust 接口的数据，比如与其他"}
+{"id":"library/alloc/src/ffi/mod.rs:4:c8217e507088","translation":"//! 编程语言、与底层操作系统之间来往的数据。它主要用于"}
+{"id":"library/alloc/src/ffi/mod.rs:5:f5473d2ba91e","translation":"//! FFI（Foreign Function Interface，即外部函数接口）绑定，以及需要跟其他语言"}
+{"id":"library/alloc/src/ffi/mod.rs:6:2deb9ed5e42a","translation":"//! 交换 C 风格字符串"}
+{"id":"library/alloc/src/ffi/mod.rs:7:ef0fe1f01be0","translation":"//! 的那些代码。"}
+{"id":"library/alloc/src/ffi/mod.rs:9:fde9a0c63add","translation":"//! # 概述"}
+{"id":"library/alloc/src/ffi/mod.rs:11:b897247deca7","translation":"//! Rust 用 [`String`] 类型表示自己拥有的字符串，用"}
+{"id":"library/alloc/src/ffi/mod.rs:12:e92b921375cd","translation":"//! [`str`] 原生类型（语言自带的基础类型）表示借来的字符串切片。这两者"}
+{"id":"library/alloc/src/ffi/mod.rs:13:22db518a665c","translation":"//! 始终采用 UTF-8 编码，并且中间可以含有 NUL 字节，"}
+{"id":"library/alloc/src/ffi/mod.rs:14:4c8824e4bf2c","translation":"//! 也就是说，如果看一下组成字符串的各个字节，其中可能"}
+{"id":"library/alloc/src/ffi/mod.rs:15:025f17840e46","translation":"//! 有一个 `\\0`。`String` 和 `str` 都明确地记着自己的长度；"}
+{"id":"library/alloc/src/ffi/mod.rs:16:0822f202fe2a","translation":"//! 字符串末尾没有 NUL 终止符，"}
+{"id":"library/alloc/src/ffi/mod.rs:17:05e26fb54ff9","translation":"//! 这一点和 C 不一样。"}
+{"id":"library/alloc/src/ffi/mod.rs:19:e289e8452a52","translation":"//! C 字符串与 Rust 字符串有这些不同："}
+{"id":"library/alloc/src/ffi/mod.rs:21:05f7a0371bdd","translation":"//! * **编码** - Rust 字符串是 UTF-8，但 C 字符串可能使用"}
+{"id":"library/alloc/src/ffi/mod.rs:22:95ca094585c2","translation":"//! 其他编码。如果你要用一个来自 C 的字符串，就应该"}
+{"id":"library/alloc/src/ffi/mod.rs:23:5d9e75c31c0b","translation":"//! 明确检查它用的是哪种编码，而不是想当然地以为"}
+{"id":"library/alloc/src/ffi/mod.rs:24:926abfbdcf55","translation":"//! 它是 UTF-8（在 Rust 里才可以这样想当然）。"}
+{"id":"library/alloc/src/ffi/mod.rs:26:7b3b412177a7","translation":"//! * **字符大小** - C 字符串可能使用 `char` 大小或 `wchar_t` 大小的"}
+{"id":"library/alloc/src/ffi/mod.rs:27:045855fbbcff","translation":"//! 字符；请**注意**，C 的 `char` 和 Rust 里的同名类型并不相同。"}
+{"id":"library/alloc/src/ffi/mod.rs:28:424c304b4ee8","translation":"//! C 标准没有明确规定这些类型实际有多大，这一点可以由各家自行"}

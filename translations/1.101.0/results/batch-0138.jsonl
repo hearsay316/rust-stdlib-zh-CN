@@ -1,0 +1,33 @@
+{"id":"library/alloc/src/fmt.rs:220:2888c7610253","translation":"//!         这个标志会覆盖[填充字符和对齐标志](#fillalignment)。"}
+{"id":"library/alloc/src/fmt.rs:222:2be63da83812","translation":"//! ## 精度"}
+{"id":"library/alloc/src/fmt.rs:224:3707992b7f00","translation":"//! 对非数值类型，可以把精度看作“最大宽度”。如果得到的字符串"}
+{"id":"library/alloc/src/fmt.rs:225:0a37245ca8ea","translation":"//! 比这个宽度还长，就会被截断（只保留前面一部分），只留下这么多字符；截断后的值，"}
+{"id":"library/alloc/src/fmt.rs:226:1b49b9ca8ee0","translation":"//! 如果设置了 `fill`（填充字符）、`alignment`（对齐方式）和 `width`（宽度），就会按它们来输出。"}
+{"id":"library/alloc/src/fmt.rs:228:e6618fddb4e9","translation":"//! 对整数类型，精度会被忽略。"}
+{"id":"library/alloc/src/fmt.rs:230:2b6f4a44df88","translation":"//! 对浮点数类型（带小数点的数），精度表示小数点后面要打印"}
+{"id":"library/alloc/src/fmt.rs:231:ec979bfc5ec0","translation":"//! 多少位数字。"}
+{"id":"library/alloc/src/fmt.rs:233:97680bf8e4fc","translation":"//! 想指定 `precision`（精度），有三种写法："}
+{"id":"library/alloc/src/fmt.rs:235:4020ceb531d8","translation":"//! 1. 一个整数 `.N`："}
+{"id":"library/alloc/src/fmt.rs:237:1bca56eeecb5","translation":"//!    整数 `N` 本身就是精度。"}
+{"id":"library/alloc/src/fmt.rs:239:3c3198387aa6","translation":"//! 2. 一个整数或名字，后面跟美元符号 `.N$`："}
+{"id":"library/alloc/src/fmt.rs:241:5a20acf07043","translation":"//!    把格式化*参数* `N` 的值（它必须是 `usize`）当作精度。"}
+{"id":"library/alloc/src/fmt.rs:242:78d4ac242094","translation":"//!    整数指的是位置参数（按顺序编号的参数），名字指的是具名参数（取了名字的参数）。"}
+{"id":"library/alloc/src/fmt.rs:244:5f35a651ef23","translation":"//! 3. 一个星号 `.*`："}
+{"id":"library/alloc/src/fmt.rs:246:79a25f7edb9d","translation":"//!    `.*` 表示这个 `{...}` 对应的是*两个*格式化输入，而不是一个："}
+{"id":"library/alloc/src/fmt.rs:247:1ffa0674f913","translation":"//!    - 如果用的是 `{:<spec>.*}` 这种形式的格式化字符串，那么第一个输入存放"}
+{"id":"library/alloc/src/fmt.rs:248:55b8f1518ce5","translation":"//!      `usize` 类型的精度，第二个输入存放要打印的值。"}
+{"id":"library/alloc/src/fmt.rs:249:bd3b0eafac1e","translation":"//!    - 如果用的是 `{<arg>:<spec>.*}` 这种形式的格式化字符串，那么 `<arg>` 部分"}
+{"id":"library/alloc/src/fmt.rs:250:09a56a2e7f15","translation":"//!      指的是要打印的值，而 `precision` 的取法，就像指定它时用的是"}
+{"id":"library/alloc/src/fmt.rs:251:90185194a87b","translation":"//!      省略了编号的位置参数（写成 `{}`，而不是 `{<arg>:}`）。"}
+{"id":"library/alloc/src/fmt.rs:253:0f6236bd65fd","translation":"//! 例如，下面这些调用打印的都是同样的内容 `Hello x is 0.01000`："}
+{"id":"library/alloc/src/fmt.rs:282:2669c8653142","translation":"//! 而下面这些："}
+{"id":"library/alloc/src/fmt.rs:290:78110b5b336e","translation":"//! 打印出的三个结果却大不相同："}
+{"id":"library/alloc/src/fmt.rs:298:cdd28c584573","translation":"//! 截断这些值时，Rust 采用[舍入到偶数](https://en.wikipedia.org/wiki/Rounding#Rounding_half_to_even), 即 round half-to-even（正好卡在中间时，取偶数那一侧），"}
+{"id":"library/alloc/src/fmt.rs:299:1fb504bf275c","translation":"//! 这是 IEEE 754（一种浮点数标准）中默认的舍入方式。"}
+{"id":"library/alloc/src/fmt.rs:300:f7341b8c57b8","translation":"//! 例如，"}
+{"id":"library/alloc/src/fmt.rs:307:eafe033fece7","translation":"//! 会得到："}
+{"id":"library/alloc/src/fmt.rs:314:5676b110794d","translation":"//! ## 本地化"}
+{"id":"library/alloc/src/fmt.rs:316:ac535ca78d9d","translation":"//! 在有些编程语言里，字符串格式化函数的行为"}
+{"id":"library/alloc/src/fmt.rs:317:774e3d94b859","translation":"//! 取决于操作系统的区域设置。而 Rust 标准库提供的格式化函数"}
+{"id":"library/alloc/src/fmt.rs:318:7e4983394246","translation":"//! 完全没有区域设置这个概念，"}
+{"id":"library/alloc/src/fmt.rs:319:129005556c57","translation":"//! 不管用户怎么"}

@@ -1,0 +1,29 @@
+{"id":"library/core/src/attribute_docs.rs:616:2494b4417721","translation":"/// 它真正起作用的地方，是跨 crate（Rust 的代码包）边界做内联。非泛型（不带类型参数）的函数一般不会"}
+{"id":"library/core/src/attribute_docs.rs:617:6320fa84f620","translation":"/// 被内联到另一个 crate 里，因为调用它的那个 crate 编译时只拿得到它的"}
+{"id":"library/core/src/attribute_docs.rs:618:d4625ff8a903","translation":"/// 签名（参数和返回值的类型）。给它标上 `#[inline]` 之后，它的函数体就对其他 crate 可用了，这些 crate 也就能"}
+{"id":"library/core/src/attribute_docs.rs:619:a110e091e6f0","translation":"/// 把它内联："}
+{"id":"library/core/src/attribute_docs.rs:629:f330281dc77b","translation":"/// 泛型函数不需要这样做。每个用到它们的 crate 都会各自实例化（按实际用到的类型参数生成一份具体代码），所以"}
+{"id":"library/core/src/attribute_docs.rs:630:f67021aabea9","translation":"/// 它们的函数体本来就已经可以拿来内联。"}
+{"id":"library/core/src/attribute_docs.rs:632:b2f6869f4828","translation":"/// 这个属性用在函数上，有三种写法："}
+{"id":"library/core/src/attribute_docs.rs:634:4a9a2487bae8","translation":"/// - `#[inline]` 建议内联这个函数。"}
+{"id":"library/core/src/attribute_docs.rs:635:14394ead5422","translation":"/// - `#[inline(always)]` 建议在每一处调用它的地方都内联。"}
+{"id":"library/core/src/attribute_docs.rs:636:e291719122a9","translation":"/// - `#[inline(never)]` 建议永远不内联它。"}
+{"id":"library/core/src/attribute_docs.rs:638:8c343177428b","translation":"/// 你几乎从来都不需要 `#[inline(always)]`：最好让编译器自己决定，除非"}
+{"id":"library/core/src/attribute_docs.rs:639:e9c2a1a09620","translation":"/// 性能分析（profiling，测出程序哪里最耗时）表明，有一个小而频繁调用的“热点”函数，加上它有好处。`#[inline(never)]` 则很有用，可以把"}
+{"id":"library/core/src/attribute_docs.rs:640:6b87c0419e87","translation":"/// 很少走到的路径挡在调用者的代码之外，比如一个只用来报告错误的函数。"}
+{"id":"library/core/src/attribute_docs.rs:642:dc48a92f6e2c","translation":"/// 更多信息请看 Rust 参考手册（Reference）里关于 [`inline` 属性][the `inline` attribute] 的说明。"}
+{"id":"library/core/src/attribute_docs.rs:644:bc21e2725e94","translation":"/// [the `inline` attribute]: ../reference/attributes/codegen.html#the-inline-attribute"}
+{"id":"library/core/src/attribute_docs.rs:649:3bb79af6c319","translation":"/// 提示编译器：某个函数很少会被调用。"}
+{"id":"library/core/src/attribute_docs.rs:651:812a99b8b6ca","translation":"/// 给函数标上 `#[cold]`，就是告诉编译器：对这个函数的调用很少见，所以编译器可以"}
+{"id":"library/core/src/attribute_docs.rs:652:e8f5729bc4cd","translation":"/// 针对“这个函数没被调用”这种常见情况来优化。它只是一个提示："}
+{"id":"library/core/src/attribute_docs.rs:653:d7fe8be917df","translation":"/// 编译器可能不理会它，而且它不会改变函数的行为。"}
+{"id":"library/core/src/attribute_docs.rs:655:af694555caf2","translation":"/// 它通常用在处理少见情况的函数上，比如出错的路径，或者 panic（程序出错并中止运行）的路径："}
+{"id":"library/core/src/attribute_docs.rs:672:eb3744cadac3","translation":"/// 更多信息请看 Rust 参考手册（Reference）里关于 [`cold` 属性][the `cold` attribute] 的说明。"}
+{"id":"library/core/src/attribute_docs.rs:674:bc031efa1cc7","translation":"/// [the `cold` attribute]: ../reference/attributes/codegen.html#the-cold-attribute"}
+{"id":"library/core/src/attribute_docs.rs:679:73c8c936ab29","translation":"/// 让函数报告调用它的位置，而不是它自己内部的位置。"}
+{"id":"library/core/src/attribute_docs.rs:681:8a7e5c368679","translation":"/// 函数发生 panic（程序出错并中止运行）时，panic 信息通常指向这个函数内部"}
+{"id":"library/core/src/attribute_docs.rs:682:ecad718e6183","translation":"/// 发生 panic 的那一行。`#[track_caller]` 改变了这一点：它让函数能知道自己是"}
+{"id":"library/core/src/attribute_docs.rs:683:28e4a8a140f8","translation":"/// 从哪个 [`Location`]（源码位置）被调用的，这样 panic（以及任何直接使用 [`Location::caller`] 的地方）"}
+{"id":"library/core/src/attribute_docs.rs:684:a0166f6ab71c","translation":"/// 都会改为指向调用处。标准库在一些方法上用了它，例如"}
+{"id":"library/core/src/attribute_docs.rs:685:6ae8ff8fd824","translation":"/// [`Option::unwrap`]：所以 `unwrap` 失败时，报错指向的是调用它的那一行，而不是标准库里"}
+{"id":"library/core/src/attribute_docs.rs:686:8c05f7b99a09","translation":"/// 的某一行。"}

@@ -1,0 +1,31 @@
+{"id": "library/std/src/sys/sync/mutex/itron.rs:1:7fc4a1e64f72", "translation": "//! 以 μITRON 互斥锁为基础的互斥锁实现。假定 `acre_mtx` 和"}
+{"id": "library/std/src/sys/sync/mutex/itron.rs:2:01e2d0678b03", "translation": "//! `TA_INHERIT` 都是可用的。"}
+{"id": "library/std/src/sys/sync/mutex/itron.rs:10:bcb238716b31", "translation": "    /// 底层互斥锁对象的 ID"}
+{"id": "library/std/src/sys/sync/mutex/itron.rs:14:04720e550038", "translation": "/// 创建一个互斥锁对象。这个函数永远不会 panic（程序报错并中止）。"}
+{"id": "library/std/src/sys/sync/mutex/itron.rs:32:b95de7bfcd34", "translation": "    /// 获取内部互斥锁的 ID，这个对象是按需延迟创建的。"}
+{"id": "library/std/src/sys/sync/mutex/windows7.rs:1:df33e72991f4", "translation": "//! 系统互斥锁"}
+{"id": "library/std/src/sys/sync/mutex/windows7.rs:3:635249dbb30c", "translation": "//! Windows 上的互斥锁实现有点奇怪，可能不是"}
+{"id": "library/std/src/sys/sync/mutex/windows7.rs:4:a4f00374651f", "translation": "//! 一眼就能看出它在做什么。最主要的一处奇怪的地方是，这里用的是 SRWLock"}
+{"id": "library/std/src/sys/sync/mutex/windows7.rs:5:4a5f1df3c80d", "translation": "//! 而不是 CriticalSection，这样做是因为："}
+{"id": "library/std/src/sys/sync/mutex/windows7.rs:7:8b66aa658653", "translation": "//! 1. 根据"}
+{"id": "library/std/src/sys/sync/mutex/windows7.rs:8:d0c29ed95a0d", "translation": "//!    在 Windows 8 和 Windows 7 上做的基准测试，SRWLock 比 CriticalSection 快好几倍。"}
+{"id": "library/std/src/sys/sync/mutex/windows7.rs:10:328a84a9ba5a", "translation": "//! 2. CriticalSection 允许递归加锁，而 SRWLock 会死锁。"}
+{"id": "library/std/src/sys/sync/mutex/windows7.rs:11:0065dc4f3800", "translation": "//!    Unix 上的实现也会死锁，所以我们更倾向于保持一致。"}
+{"id": "library/std/src/sys/sync/mutex/windows7.rs:12:c1c41bbb5260", "translation": "//!    更多细节见 #19962。"}
+{"id": "library/std/src/sys/sync/mutex/windows7.rs:14:c73f58102126", "translation": "//! 3. 虽然 CriticalSection 是公平的而 SRWLock 不是，但 Rust 目前的方针"}
+{"id": "library/std/src/sys/sync/mutex/windows7.rs:15:7bdbe61a7d5b", "translation": "//!    是不保证公平性。"}
+{"id": "library/std/src/sys/sync/mutex/xous.rs:7:f7109818843d", "translation": "    /// “locked”这个值表示有多少个线程正在等待这把"}
+{"id": "library/std/src/sys/sync/mutex/xous.rs:8:c255e2727657", "translation": "    /// 互斥锁。可能的取值有："}
+{"id": "library/std/src/sys/sync/mutex/xous.rs:9:b8b0ed8402d2", "translation": "    ///     0：锁没有被锁住"}
+{"id": "library/std/src/sys/sync/mutex/xous.rs:10:d5c37e902f04", "translation": "    ///     1：锁被锁住了，但没有竞争"}
+{"id": "library/std/src/sys/sync/mutex/xous.rs:11:210eb27f4552", "translation": "    ///   >=2：锁被锁住了，并且有竞争"}
+{"id": "library/std/src/sys/sync/mutex/xous.rs:13:e8f3e07333dc", "translation": "    /// 当有不止一个线程在等待某把锁，或者这把锁被长时间锁住时，"}
+{"id": "library/std/src/sys/sync/mutex/xous.rs:14:186fda5f2aff", "translation": "    /// 就称这把锁是“有竞争的”。这些锁不用自旋，"}
+{"id": "library/std/src/sys/sync/mutex/xous.rs:15:3e4b6f423aac", "translation": "    /// 而是给 ticktimer 服务器发一条消息，"}
+{"id": "library/std/src/sys/sync/mutex/xous.rs:16:7520f80598a4", "translation": "    /// 请求在某把锁被解锁时把它们唤醒。"}
+{"id": "library/std/src/sys/sync/mutex/xous.rs:19:6e613bba4dc0", "translation": "    /// 这把互斥锁是否曾经有过竞争、因而去过一次"}
+{"id": "library/std/src/sys/sync/mutex/xous.rs:20:35d580fb80fc", "translation": "    /// ticktimer 服务器。如果这一位从来没有被设置过，说明我们从来没有"}
+{"id": "library/std/src/sys/sync/mutex/xous.rs:21:ee611dc71993", "translation": "    /// 走过慢路径，可以跳过注销这把互斥锁的步骤。"}
+{"id": "library/std/src/sys/sync/once/futex.rs:10:7d8fe24cbcc9", "translation": "/// 还没有运行过任何初始化，当前也没有线程在使用这个 Once。"}
+{"id": "library/std/src/sys/sync/once/futex.rs:12:f7207aa4fad5", "translation": "/// 之前有某个线程尝试过初始化这个 Once，但它 panic（程序报错并中止）了，"}
+{"id": "library/std/src/sys/sync/once/futex.rs:13:3b7b8f355b18", "translation": "/// 所以这个 Once 现在已经“毒化”了。当前没有其他线程在访问"}

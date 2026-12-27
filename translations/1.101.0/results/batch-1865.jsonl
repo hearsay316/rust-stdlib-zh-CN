@@ -1,0 +1,30 @@
+{"id":"library/std/src/thread/scoped.rs:199:c0df720fd94f","translation":"    /// [`join`]: ScopedJoinHandle::join"}
+{"id":"library/std/src/thread/scoped.rs:211:6a4ad98f53d4","translation":"    /// 用通过这个 `Builder` 设置好的各项设置，创建一个新的作用域线程。"}
+{"id":"library/std/src/thread/scoped.rs:213:66552d1154ec","translation":"    /// 和 [`Scope::spawn`] 不同，这个方法返回一个 [`io::Result`]，"}
+{"id":"library/std/src/thread/scoped.rs:214:5159ef5c3021","translation":"    /// 以便捕捉在操作系统层面创建线程时的任何失败。"}
+{"id":"library/std/src/thread/scoped.rs:216:3d70e8f77a47","translation":"    /// # 可能引发 panic 的情况"}
+{"id":"library/std/src/thread/scoped.rs:218:ce9ca4e89194","translation":"    /// 如果设置了线程名，而名字里含有空字符（null 字节），就会 panic（程序报错并中止）。"}
+{"id":"library/std/src/thread/scoped.rs:220:a7f71961ed0f","translation":"    /// # 示例"}
+{"id":"library/std/src/thread/scoped.rs:273:bd45414c1ab2","translation":"    /// 取出指向底层线程的句柄。"}
+{"id":"library/std/src/thread/scoped.rs:275:2161aa267222","translation":"    /// # 示例"}
+{"id":"library/std/src/thread/scoped.rs:293:22bef30f7f7d","translation":"    /// 等待与之关联的线程结束。"}
+{"id":"library/std/src/thread/scoped.rs:295:7e146de92726","translation":"    /// 如果关联的线程已经结束，这个函数会立即返回。"}
+{"id":"library/std/src/thread/scoped.rs:296:313f909ecff7","translation":"    /// 否则，它会完整地等到线程结束为止，包括等完"}
+{"id":"library/std/src/thread/scoped.rs:297:780ade6f2503","translation":"    /// 线程的主函数返回之后可能还在运行的所有线程本地变量的析构函数。"}
+{"id":"library/std/src/thread/scoped.rs:299:9d52a3c4ce84","translation":"    /// 按照[原子内存顺序][atomic memory orderings]的说法，关联线程的结束"}
+{"id":"library/std/src/thread/scoped.rs:300:86d41674eea3","translation":"    /// 与这个函数的返回同步（synchronizes with）。"}
+{"id":"library/std/src/thread/scoped.rs:301:d9b41a7b20f2","translation":"    /// 换句话说，那个线程执行的所有操作，都"}
+{"id":"library/std/src/thread/scoped.rs:302:cbf33f87c9e6","translation":"    /// [happen before（发生在……之前）](https://doc.rust-lang.org/nomicon/atomics.html#data-accesses)"}
+{"id":"library/std/src/thread/scoped.rs:303:ca741f3ebe0c","translation":"    /// 在 `join` 返回之后发生的所有操作。"}
+{"id":"library/std/src/thread/scoped.rs:305:e896967d2f5f","translation":"    /// 如果关联的线程 panic（程序报错并中止）了，就返回 [`Err`]，里面带着 panic 的载荷（payload）。"}
+{"id":"library/std/src/thread/scoped.rs:307:c3bb17d90508","translation":"    /// [atomic memory orderings]: crate::sync::atomic"}
+{"id":"library/std/src/thread/scoped.rs:309:981964b25e63","translation":"    /// # 示例"}
+{"id":"library/std/src/thread/scoped.rs:326:460b9057b187","translation":"    /// 检查关联的线程是否已经运行完它的主函数。"}
+{"id":"library/std/src/thread/scoped.rs:328:7ba5e3eff770","translation":"    /// `is_finished` 可以用来实现不阻塞的 join 操作：先检查"}
+{"id":"library/std/src/thread/scoped.rs:329:901ebddb458a","translation":"    /// `is_finished` 的返回值，如果它返回 `true`，再调用 `join`。这个函数不会阻塞。"}
+{"id":"library/std/src/thread/scoped.rs:330:4249c970e546","translation":"    /// 想在等待线程结束时阻塞，请用 [`join`][Self::join]。"}
+{"id":"library/std/src/thread/scoped.rs:332:2ee61a8c008f","translation":"    /// 这个函数可能在线程的主函数返回之后的一小段时间里返回 `true`，"}
+{"id":"library/std/src/thread/scoped.rs:333:edced85e25eb","translation":"    /// 但此时线程本身其实还没有停止运行。"}
+{"id":"library/std/src/thread/scoped.rs:334:546646712063","translation":"    /// 具体来说，当线程里线程本地存储的析构函数还在运行时，它就可能返回 `true`。"}
+{"id":"library/std/src/thread/scoped.rs:335:0cda3aee348f","translation":"    /// 不过，由于析构函数一般不会执行阻塞操作，"}
+{"id":"library/std/src/thread/scoped.rs:336:04c0fa02fecc","translation":"    /// 所以 [`join`][Self::join] 一般会很快返回：一旦这个函数返回"}

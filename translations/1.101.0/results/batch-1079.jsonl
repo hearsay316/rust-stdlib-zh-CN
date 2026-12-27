@@ -1,0 +1,26 @@
+{"id":"library/core/src/ptr/mod.rs:250:a30047a90aa8","translation":"//! 但下面这些仍然是健全的："}
+{"id":"library/core/src/ptr/mod.rs:252:a84a325a23c0","translation":"//! * 只从一个地址创建一个没有来源信息的指针（见 [`without_provenance`]）。这样的"}
+{"id":"library/core/src/ptr/mod.rs:253:d3e6c66f75c2","translation":"//!   指针不能用于内存访问（零大小的访问除外）。这仍然"}
+{"id":"library/core/src/ptr/mod.rs:254:0de3e9189eda","translation":"//!   可以用于像 `null` 这样的哨兵值，*或者*用来表示一个永远不会被"}
+{"id":"library/core/src/ptr/mod.rs:255:448879f230ae","translation":"//!   解引用的带标记指针。一般来说，一个整数“为了"}
+{"id":"library/core/src/ptr/mod.rs:256:ad31f5b8c14c","translation":"//!   好玩”假装成指针总是健全的，只要你不对它使用要求它有效的操作（非零大小的"}
+{"id":"library/core/src/ptr/mod.rs:257:3d32b32b172e","translation":"//!   偏移、读取、写入等）。"}
+{"id":"library/core/src/ptr/mod.rs:259:9ca15206a57f","translation":"//! * 在任何对齐足够且非空的地址上伪造一个大小为零的分配。"}
+{"id":"library/core/src/ptr/mod.rs:260:3cd6922c1b39","translation":"//!   也就是说，通常的“ZST 是假的，想怎么做就怎么做”规则适用。"}
+{"id":"library/core/src/ptr/mod.rs:262:edba32fce7b8","translation":"//! * 用 [`wrapping_offset`] 把指针移到它的来源信息之外。这包括"}
+{"id":"library/core/src/ptr/mod.rs:263:dcf612125ed6","translation":"//!   “没有”来源信息的指针。特别是，这使得做指针标记技巧是健全的。"}
+{"id":"library/core/src/ptr/mod.rs:265:cd52109cb06d","translation":"//! * 按地址比较任意的指针。指针比较忽略来源信息，而地址"}
+{"id":"library/core/src/ptr/mod.rs:266:73bc2513c2d9","translation":"//!   *本来*就是整数，所以总是有一个连贯的答案，即使这些指针是悬垂的"}
+{"id":"library/core/src/ptr/mod.rs:267:123729e3db82","translation":"//!   或者来自不同的来源信息。注意，如果你“幸运地”发现一次分配末尾的"}
+{"id":"library/core/src/ptr/mod.rs:268:1838dd16a326","translation":"//!   指针和另一次分配开头的地址“相同”，"}
+{"id":"library/core/src/ptr/mod.rs:269:dbe78dac8abe","translation":"//!   你用这个事实做的任何事*很可能*都是胡言乱语。这种胡言乱语"}
+{"id":"library/core/src/ptr/mod.rs:270:2d3247e63cc5","translation":"//!   的范围受到控制，因为这两个指针*仍然*不被允许"}
+{"id":"library/core/src/ptr/mod.rs:271:236667cea95f","translation":"//!   访问对方的分配（字节），因为它们仍然有不同的来源信息。"}
+{"id":"library/core/src/ptr/mod.rs:273:02d3b5958b44","translation":"//! 注意，Rust 中来源信息的完整定义还没有确定，因为它和"}
+{"id":"library/core/src/ptr/mod.rs:274:eeec215232e3","translation":"//! 尚未决定的[别名][aliasing]规则有交互。"}
+{"id":"library/core/src/ptr/mod.rs:276:483db5b82ce1","translation":"//! ## 指针与整数"}
+{"id":"library/core/src/ptr/mod.rs:278:568ebd4f56ad","translation":"//! 从这个讨论中可以很清楚地看到，`usize` *不能*准确地表示一个指针，"}
+{"id":"library/core/src/ptr/mod.rs:279:196f9061242c","translation":"//! 而且从指针转换到 `usize` 通常是一个*只*提取"}
+{"id":"library/core/src/ptr/mod.rs:280:945a4c4b4508","translation":"//! 地址的操作。把这个地址转换回指针需要以某种方式回答这个问题："}
+{"id":"library/core/src/ptr/mod.rs:281:a49c539ce2cd","translation":"//! 得到的指针应该有哪个来源信息？"}
+{"id":"library/core/src/ptr/mod.rs:283:b30401679d6e","translation":"//! Rust 提供了两种处理这种情况的方式：*严格的来源信息*和*暴露的来源信息*。"}

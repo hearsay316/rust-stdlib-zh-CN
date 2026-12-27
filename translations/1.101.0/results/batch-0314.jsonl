@@ -1,0 +1,28 @@
+{"id":"library/core/src/alloc/mod.rs:96:8e722f90bf45","translation":"/// 必须遵守下文详细说明的语义（各种情况下具体该怎么做的规定）；为此，先给出下面这些术语，"}
+{"id":"library/core/src/alloc/mod.rs:97:8bf863d1b4a5","translation":"/// 作为讨论分配器安全性和实现要求时的统一用词："}
+{"id":"library/core/src/alloc/mod.rs:99:cf46561b7a2c","translation":"/// ### 等价的分配器"}
+{"id":"library/core/src/alloc/mod.rs:101:6e5b9432932a","translation":"/// 多个分配器的值有时可以互相替换着用。"}
+{"id":"library/core/src/alloc/mod.rs:102:97069d606d41","translation":"/// 如果是这样，我们就说这些分配器彼此"}
+{"id":"library/core/src/alloc/mod.rs:103:d8877dbd1c52","translation":"/// *等价*。"}
+{"id":"library/core/src/alloc/mod.rs:105:9403efd3dce2","translation":"/// 使用分配器的人可以假定，等价的分配器满足下面这些规则，"}
+{"id":"library/core/src/alloc/mod.rs:106:3ad00c8727a9","translation":"/// 而实现者必须保证这些规则成立："}
+{"id":"library/core/src/alloc/mod.rs:107:be7f1e0eec96","translation":"/// * 一个分配器与它自己等价。（等价关系是自反的。）"}
+{"id":"library/core/src/alloc/mod.rs:108:c6ffdab64c56","translation":"/// * 如果一个分配器与第二个分配器等价，那么"}
+{"id":"library/core/src/alloc/mod.rs:109:19fe455ea049","translation":"///   第二个分配器也与第一个分配器等价。（等价关系是对称的。）"}
+{"id":"library/core/src/alloc/mod.rs:110:e02a28d6ede8","translation":"/// * 如果一个分配器与第二个分配器等价，并且"}
+{"id":"library/core/src/alloc/mod.rs:111:97478da68ac2","translation":"///   第二个分配器与第三个分配器等价，那么"}
+{"id":"library/core/src/alloc/mod.rs:112:3169b795f953","translation":"///   第一个分配器也与第三个分配器等价。"}
+{"id":"library/core/src/alloc/mod.rs:113:20b2e5f47409","translation":"///   （等价关系是传递的。）"}
+{"id":"library/core/src/alloc/mod.rs:114:97ce5a7ed961","translation":"/// * 移动分配器、做子类型转换（subtyping，把一个类型当作与它兼容的另一个类型来用）、转成大小不确定的类型（unsize coercion，比如把数组转成切片），或者做 trait 向上转型（trait upcasting，把子 trait 的对象当作父 trait 的对象），都不会改变"}
+{"id":"library/core/src/alloc/mod.rs:115:2fe09f5cf51c","translation":"///   这个分配器与哪些分配器等价。"}
+{"id":"library/core/src/alloc/mod.rs:116:64d7d5448139","translation":"/// * 复制或克隆一个分配器，会得到一个与它等价的分配器，前提是实现"}
+{"id":"library/core/src/alloc/mod.rs:117:76c4041d27cf","translation":"///   了 [`AllocatorClone`] trait。"}
+{"id":"library/core/src/alloc/mod.rs:119:5a59b2aceba9","translation":"/// 此外，`Allocator` 的实现者还可以规定额外的等价关系，"}
+{"id":"library/core/src/alloc/mod.rs:120:5af07d497464","translation":"/// 也就是指定哪些分配器彼此等价。这些实现者有责任保证"}
+{"id":"library/core/src/alloc/mod.rs:121:8b1662e01937","translation":"/// 等价的分配器拥有“兼容”的 `Allocator` 实现。"}
+{"id":"library/core/src/alloc/mod.rs:122:7a4a417da42a","translation":"/// 具体来说，标准库规定了下面这些等价关系："}
+{"id":"library/core/src/alloc/mod.rs:123:de670a50a698","translation":"/// * 指向分配器的引用（`&` 或 `&mut` 都行）与"}
+{"id":"library/core/src/alloc/mod.rs:124:e00e145c51e7","translation":"///   它所指向的那个分配器等价。"}
+{"id":"library/core/src/alloc/mod.rs:125:92dc9b17869d","translation":"/// * 装着分配器的 `Box`、`Rc` 或 `Arc` 与"}
+{"id":"library/core/src/alloc/mod.rs:126:be43c1de580c","translation":"///   里面的那个分配器等价。"}
+{"id":"library/core/src/alloc/mod.rs:127:4be9c749ce76","translation":"/// * 所有 `Global` 分配器的实例（这种类型的具体值）都彼此等价。"}

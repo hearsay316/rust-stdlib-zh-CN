@@ -1,0 +1,27 @@
+{"id": "library/core/src/ptr/mod.rs:2702:7001961f32c5", "translation": "/// （`Hash for &T` 的实现做的就是后者）。"}
+{"id": "library/core/src/ptr/mod.rs:2704:6aebad993a13", "translation": "/// # 示例"}
+{"id": "library/core/src/ptr/mod.rs:2791:1fd63051be88", "translation": "/// 创建一个指向某个位置（place）的 `const` 裸指针，不创建中间的引用。"}
+{"id": "library/core/src/ptr/mod.rs:2793:35eb27ec1ed8", "translation": "/// `addr_of!(expr)` 等价于 `&raw const expr`。这个宏已经被*软弃用*；"}
+{"id": "library/core/src/ptr/mod.rs:2794:75b1e9e2d522", "translation": "/// 请改用 `&raw const`。"}
+{"id": "library/core/src/ptr/mod.rs:2796:34825221a643", "translation": "/// 在什么条件下允许通过 `addr_of!` 创建的"}
+{"id": "library/core/src/ptr/mod.rs:2797:f60d609e7683", "translation": "/// 指针进行写入，仍然是一个未决问题。如果表达式 `expr` 求值得到的位置是基于一个裸指针的，那么"}
+{"id": "library/core/src/ptr/mod.rs:2798:0a1779a1d6a4", "translation": "/// `addr_of!` 的结果会继承那个裸指针的所有权限。不过，如果这个位置是"}
+{"id": "library/core/src/ptr/mod.rs:2799:558555639b8e", "translation": "/// 基于引用、局部变量或 `static` 的，那么在所有细节确定之前，适用"}
+{"id": "library/core/src/ptr/mod.rs:2800:a81eaee0366b", "translation": "/// 和共享引用相同的规则：通过这个操作创建的指针进行写入是未定义行为（UB），"}
+{"id": "library/core/src/ptr/mod.rs:2801:77a1ddde9209", "translation": "/// 但位于 `UnsafeCell` 内部的字节除外。请用 `&raw mut`（或 [`addr_of_mut`]）"}
+{"id": "library/core/src/ptr/mod.rs:2802:0a2de65e85de", "translation": "/// 来创建一个明确允许修改的裸指针。"}
+{"id": "library/core/src/ptr/mod.rs:2804:c9d5c8a27a64", "translation": "/// 用 `&`/`&mut` 创建引用只有在该指针正确对齐"}
+{"id": "library/core/src/ptr/mod.rs:2805:caa98958ed57", "translation": "/// 并且指向已初始化的数据时才被允许。对于不满足这些要求的情况，"}
+{"id": "library/core/src/ptr/mod.rs:2806:495f83468d30", "translation": "/// 应该改用裸指针。不过，`&expr as *const _` 会先创建一个引用，"}
+{"id": "library/core/src/ptr/mod.rs:2807:f911da15f5bf", "translation": "/// 再把它转换为裸指针，而那个引用要遵守和"}
+{"id": "library/core/src/ptr/mod.rs:2808:6348ba9fd1c7", "translation": "/// 所有其他引用一样的规则。这个宏可以创建一个裸指针，*而不*先创建"}
+{"id": "library/core/src/ptr/mod.rs:2809:6d2a3c414b82", "translation": "/// 引用。"}
+{"id": "library/core/src/ptr/mod.rs:2811:2d5419247145", "translation": "/// 关于如何创建指向未初始化数据的指针，请看 [`addr_of_mut`]。"}
+{"id": "library/core/src/ptr/mod.rs:2812:dbbd8c753bca", "translation": "/// 用 `addr_of` 这样做没有多大意义，因为只能"}
+{"id": "library/core/src/ptr/mod.rs:2813:3326f9e67d39", "translation": "/// 读取数据，而那是未定义行为。"}
+{"id": "library/core/src/ptr/mod.rs:2815:c3580d789006", "translation": "/// # 安全要求"}
+{"id": "library/core/src/ptr/mod.rs:2817:92421d67b4f4", "translation": "/// `addr_of!(expr)` 中的 `expr` 会作为一个位置表达式来求值，但绝不会从那个"}
+{"id": "library/core/src/ptr/mod.rs:2818:04dc73ce6b03", "translation": "/// 位置加载数据，也不要求那个位置可解引用。这意味着 `addr_of!((*ptr).field)`"}
+{"id": "library/core/src/ptr/mod.rs:2819:9d3364668dc7", "translation": "/// 仍然要求到 `field` 的投影在边界内，使用和 [`offset`] 相同的规则。"}
+{"id": "library/core/src/ptr/mod.rs:2820:f45a1b53041a", "translation": "/// 不过，即使 `ptr` 是空的、悬垂的或者没有对齐，`addr_of!(*ptr)` 也是已定义的行为。"}
+{"id": "library/core/src/ptr/mod.rs:2822:d34771eaf55b", "translation": "/// 注意，`Deref`/`Index` 强制转换（以及它们的可变版本）在"}

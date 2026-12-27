@@ -1,0 +1,34 @@
+{"id":"library/core/src/result.rs:250:dd8117b166de","translation":"//! 的大小、对齐和 ABI 与 `NonZeroI32`（以及 `Option<NonZeroI32>`）相同。它们之间"}
+{"id":"library/core/src/result.rs:251:4b2f2ac90474","translation":"//! 唯一的区别在于隐含的语义："}
+{"id":"library/core/src/result.rs:253:4ec48290fa64","translation":"//! * `Option<NonZeroI32>` 的意思是“可能存在一个非零的 i32”"}
+{"id":"library/core/src/result.rs:254:9f880a424344","translation":"//! * `Result<NonZeroI32, ()>` 的意思是“一个非零 i32 的成功结果，如果有的话”"}
+{"id":"library/core/src/result.rs:255:002136a62d32","translation":"//! * `Result<(), NonZeroI32>` 的意思是“一个非零 i32 的错误结果，如果有的话”"}
+{"id":"library/core/src/result.rs:257:238fc9dc46cb","translation":"//! [opt-rep]: ../option/index.html#representation \"Option Representation\""}
+{"id":"library/core/src/result.rs:258:e45b10591f7e","translation":"//! [function call ABI]: ../primitive.fn.html#abi-compatibility"}
+{"id":"library/core/src/result.rs:260:9af8e4892c65","translation":"//! # 方法概览"}
+{"id":"library/core/src/result.rs:262:2af3ace4d09e","translation":"//! 除了可以用模式匹配来处理之外，[`Result`] 还提供了"}
+{"id":"library/core/src/result.rs:263:c2cc2e96f616","translation":"//! 各种各样不同的方法。"}
+{"id":"library/core/src/result.rs:265:d5fa4c8b5ffa","translation":"//! ## 查询变体"}
+{"id":"library/core/src/result.rs:267:669b27d38d49","translation":"//! [`is_ok`] 和 [`is_err`] 方法返回 [`true`]，前提是 [`Result`]"}
+{"id":"library/core/src/result.rs:268:c8b920e9f8ef","translation":"//! 分别是 [`Ok`] 或 [`Err`]。"}
+{"id":"library/core/src/result.rs:270:359d8dff6515","translation":"//! [`is_ok_and`] 和 [`is_err_and`] 方法把提供的函数应用"}
+{"id":"library/core/src/result.rs:271:7ed9d16248a3","translation":"//! 到 [`Result`] 的内容上，以产生一个布尔值。如果 [`Result`] 不是预期的变体，"}
+{"id":"library/core/src/result.rs:272:68f7e957b839","translation":"//! 那么就返回 [`false`]，而不执行这个函数。"}
+{"id":"library/core/src/result.rs:274:09cd0c7c38a2","translation":"//! [`is_err`]: Result::is_err"}
+{"id":"library/core/src/result.rs:275:747b225417a5","translation":"//! [`is_ok`]: Result::is_ok"}
+{"id":"library/core/src/result.rs:276:ddcac4d8ba4d","translation":"//! [`is_ok_and`]: Result::is_ok_and"}
+{"id":"library/core/src/result.rs:277:3a7f9e304adb","translation":"//! [`is_err_and`]: Result::is_err_and"}
+{"id":"library/core/src/result.rs:279:c2e917f1dcf6","translation":"//! ## 处理引用的适配器"}
+{"id":"library/core/src/result.rs:281:243e454e4448","translation":"//! * [`as_ref`] 把 `&Result<T, E>` 转换为 `Result<&T, &E>`"}
+{"id":"library/core/src/result.rs:282:85e56feea832","translation":"//! * [`as_mut`] 把 `&mut Result<T, E>` 转换为 `Result<&mut T, &mut E>`"}
+{"id":"library/core/src/result.rs:283:c271ca0b92c2","translation":"//! * [`as_deref`] 把 `&Result<T, E>` 转换为 `Result<&T::Target, &E>`"}
+{"id":"library/core/src/result.rs:284:000df2ea15fc","translation":"//! * [`as_deref_mut`] 把 `&mut Result<T, E>` 转换为"}
+{"id":"library/core/src/result.rs:285:3daa44801c2f","translation":"//!   `Result<&mut T::Target, &mut E>`"}
+{"id":"library/core/src/result.rs:287:f598b6a7664d","translation":"//! [`as_deref`]: Result::as_deref"}
+{"id":"library/core/src/result.rs:288:263811dd7192","translation":"//! [`as_deref_mut`]: Result::as_deref_mut"}
+{"id":"library/core/src/result.rs:289:31cfbbd95863","translation":"//! [`as_mut`]: Result::as_mut"}
+{"id":"library/core/src/result.rs:290:1b5e5df02b0d","translation":"//! [`as_ref`]: Result::as_ref"}
+{"id":"library/core/src/result.rs:292:7197e7458271","translation":"//! ## 提取包含的值"}
+{"id":"library/core/src/result.rs:294:c48c849c095b","translation":"//! 这些方法在 [`Result<T, E>`] 是"}
+{"id":"library/core/src/result.rs:295:dd157005b8e8","translation":"//! [`Ok`] 变体时提取它包含的值。如果 [`Result`] 是 [`Err`]："}
+{"id":"library/core/src/result.rs:297:c6ad47eb204c","translation":"//! * [`expect`] 会 panic，并给出一条提供的自定义消息"}

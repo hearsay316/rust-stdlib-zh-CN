@@ -1,0 +1,28 @@
+{"id":"library/core/src/sync/atomic.rs:2077:9e9e605be31b","translation":"    /// # 迁移到 `compare_exchange` 和 `compare_exchange_weak`"}
+{"id":"library/core/src/sync/atomic.rs:2079:2027f406dafe","translation":"    /// `compare_and_swap` 等价于 `compare_exchange`，只是内存顺序"}
+{"id":"library/core/src/sync/atomic.rs:2080:cc675d41b6fd","translation":"    /// 要按下面的方式映射："}
+{"id":"library/core/src/sync/atomic.rs:2082:1f094cb1dbc4","translation":"    /// 原来的顺序 | 成功时 | 失败时"}
+{"id":"library/core/src/sync/atomic.rs:2083:993587471de5","translation":"    /// -------- | ------- | -------"}
+{"id":"library/core/src/sync/atomic.rs:2084:632d0448ca51","translation":"    /// Relaxed  | Relaxed | Relaxed"}
+{"id":"library/core/src/sync/atomic.rs:2085:5e9ee3fe46d6","translation":"    /// Acquire  | Acquire | Acquire"}
+{"id":"library/core/src/sync/atomic.rs:2086:4ccff8f7c8ef","translation":"    /// Release  | Release | Relaxed"}
+{"id":"library/core/src/sync/atomic.rs:2087:de2214d5ef2e","translation":"    /// AcqRel   | AcqRel  | Acquire"}
+{"id":"library/core/src/sync/atomic.rs:2088:18877b001df8","translation":"    /// SeqCst   | SeqCst  | SeqCst"}
+{"id":"library/core/src/sync/atomic.rs:2090:f9985f94b1c0","translation":"    /// `compare_and_swap` 和 `compare_exchange` 的返回类型也不同。你可以用"}
+{"id":"library/core/src/sync/atomic.rs:2091:96af9bdd203a","translation":"    /// `compare_exchange(...).unwrap_or_else(|x| x)` 来还原 `compare_and_swap` 的行为，"}
+{"id":"library/core/src/sync/atomic.rs:2092:f9dc825aa629","translation":"    /// 但在大多数情况下，更地道的做法是检查返回值是 `Ok` 还是 `Err`，"}
+{"id":"library/core/src/sync/atomic.rs:2093:ba7d2f130a8d","translation":"    /// 而不是根据读到的值来推断成功还是失败。"}
+{"id":"library/core/src/sync/atomic.rs:2095:425aac709e15","translation":"    /// 迁移时，请考虑改用 `compare_exchange_weak` 是否更合适。"}
+{"id":"library/core/src/sync/atomic.rs:2096:996673f8459b","translation":"    /// 即使比较成功，`compare_exchange_weak` 也允许虚假地失败，"}
+{"id":"library/core/src/sync/atomic.rs:2097:96a2e0accc4b","translation":"    /// 这让编译器在“比较并交换”被用于循环中时"}
+{"id":"library/core/src/sync/atomic.rs:2098:a0bc037b0c09","translation":"    /// 能生成更好的汇编代码。"}
+{"id":"library/core/src/sync/atomic.rs:2100:dde00871fefa","translation":"    /// # 示例"}
+{"id":"library/core/src/sync/atomic.rs:2128:d227dbcb41b3","translation":"    /// 如果当前值和 `current` 值相同，就把一个值存入这个指针。"}
+{"id":"library/core/src/sync/atomic.rs:2130:da0ed16f6046","translation":"    /// 返回值是一个结果，它表明新值是否已经写入，并"}
+{"id":"library/core/src/sync/atomic.rs:2131:94af85a4a156","translation":"    /// 包含之前的值。成功时，这个值保证等于 `current`。"}
+{"id":"library/core/src/sync/atomic.rs:2133:284cc8a79d4d","translation":"    /// `compare_exchange` 接收两个 [`Ordering`] 参数，用来描述此次操作的"}
+{"id":"library/core/src/sync/atomic.rs:2134:558571a42633","translation":"    /// 内存顺序。`success` 描述的是在比较成功时"}
+{"id":"library/core/src/sync/atomic.rs:2135:5067e6a6aaa6","translation":"    /// 所执行的“读取-修改-写入”操作要求的顺序，这里说的比较是和 `current` 进行比较。"}
+{"id":"library/core/src/sync/atomic.rs:2136:be9c1937c6b6","translation":"    /// `failure` 描述的是比较失败时"}
+{"id":"library/core/src/sync/atomic.rs:2137:357fa576833b","translation":"    /// 所执行的读取操作要求的顺序。使用 [`Acquire`] 作为成功时的顺序，会让这次操作的写入部分"}
+{"id":"library/core/src/sync/atomic.rs:2138:026bfa58cdd6","translation":"    /// 采用 [`Relaxed`]，而使用 [`Release`] 会让成功时的读取"}

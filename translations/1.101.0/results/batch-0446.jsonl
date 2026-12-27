@@ -1,0 +1,31 @@
+{"id":"library/core/src/convert/mod.rs:597:ce7aba6155a0","translation":"/// 一次尝试进行的转换，它会消耗（拿走）`self`，这种转换的"}
+{"id":"library/core/src/convert/mod.rs:598:072d440899ae","translation":"/// 开销可能大，也可能小。"}
+{"id":"library/core/src/convert/mod.rs:600:c7b7a6726880","translation":"/// 写库的人通常不应该直接实现这个 trait，"}
+{"id":"library/core/src/convert/mod.rs:601:d353f5392fa5","translation":"/// 而应该优先实现 [`TryFrom`] trait，它更灵活，"}
+{"id":"library/core/src/convert/mod.rs:602:8841767a6f6b","translation":"/// 而且会免费附带一份等价的 `TryInto`"}
+{"id":"library/core/src/convert/mod.rs:603:c889b478ecae","translation":"/// 实现，这要归功于"}
+{"id":"library/core/src/convert/mod.rs:604:66b97f77e892","translation":"/// 标准库里的通用实现（自动适用于一整类类型的实现）。关于这一点的更多信息，见"}
+{"id":"library/core/src/convert/mod.rs:605:af1938a6e90d","translation":"/// [`Into`] 的文档。"}
+{"id":"library/core/src/convert/mod.rs:607:ed1a7bab5bac","translation":"/// 给泛型函数（能适用于多种类型的函数）指定 trait 约束（要求传入的类型必须具备某种能力）时，优先用 [`TryInto`] 而不是 [`TryFrom`]，"}
+{"id":"library/core/src/convert/mod.rs:608:bd30c2b2d2c3","translation":"/// 这样才能保证只实现了 [`TryInto`] 的类型也可以使用。"}
+{"id":"library/core/src/convert/mod.rs:610:f276bb1537a5","translation":"/// # 实现 `TryInto`"}
+{"id":"library/core/src/convert/mod.rs:612:0ddc0db4a66b","translation":"/// 实现它时受到的限制和背后的道理，与实现"}
+{"id":"library/core/src/convert/mod.rs:613:71ca76921b01","translation":"/// [`Into`] 相同，细节见那里的说明。"}
+{"id":"library/core/src/convert/mod.rs:618:03778d650c2d","translation":"    /// 转换出错时返回的类型。"}
+{"id":"library/core/src/convert/mod.rs:622:092815a8cf74","translation":"    /// 执行转换。"}
+{"id":"library/core/src/convert/mod.rs:627:edc8270514fc","translation":"/// 简单又安全的类型转换，在某些情况下可能会以受控的方式"}
+{"id":"library/core/src/convert/mod.rs:628:cdf3c43cecf2","translation":"/// 失败。它是 [`TryInto`] 的反向操作。"}
+{"id":"library/core/src/convert/mod.rs:630:2194c0e5ddb2","translation":"/// 当你要做的类型转换可能"}
+{"id":"library/core/src/convert/mod.rs:631:e9036d034c30","translation":"/// 轻松成功、但也可能需要特殊处理时，这个 trait 就很有用。"}
+{"id":"library/core/src/convert/mod.rs:632:9551c021920b","translation":"/// 例如，想把一个 [`i64`] 转换成 [`i32`]，"}
+{"id":"library/core/src/convert/mod.rs:633:a21a4c3a6031","translation":"/// 是没法用 [`From`] trait 做到的，因为一个 [`i64`] 可能装着"}
+{"id":"library/core/src/convert/mod.rs:634:d7b7e5632717","translation":"/// 一个 [`i32`] 表示不了的值，这样转换就会丢失数据。"}
+{"id":"library/core/src/convert/mod.rs:635:24aad659cd82","translation":"/// 遇到这种情况，可以把 [`i64`] 截断成 [`i32`]，"}
+{"id":"library/core/src/convert/mod.rs:636:b77439fa53ca","translation":"/// 也可以干脆返回 [`i32::MAX`]，或者用别的办法。[`From`]"}
+{"id":"library/core/src/convert/mod.rs:637:e9d9c4f0eb79","translation":"/// trait 是为完美的转换准备的，所以 `TryFrom` trait"}
+{"id":"library/core/src/convert/mod.rs:638:4264b3a7983c","translation":"/// 会在类型转换可能出问题时告诉程序员，并让"}
+{"id":"library/core/src/convert/mod.rs:639:01e5675dedfc","translation":"/// 程序员自己决定怎么处理。"}
+{"id":"library/core/src/convert/mod.rs:641:a801d4824b33","translation":"/// # 泛型实现"}
+{"id":"library/core/src/convert/mod.rs:643:e80bf1791dab","translation":"/// - `TryFrom<T> for U` 成立就意味着 [`TryInto`]`<U> for T` 成立"}
+{"id":"library/core/src/convert/mod.rs:644:20c694ee3d1b","translation":"/// - [`try_from`] 是自反的，也就是说 `TryFrom<T> for T`"}
+{"id":"library/core/src/convert/mod.rs:645:d936107f0847","translation":"/// 是有实现的，而且不会失败——对下面的调用来说，关联的 `Error` 类型"}

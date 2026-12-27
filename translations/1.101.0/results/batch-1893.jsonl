@@ -1,0 +1,30 @@
+{"id":"library/core/src/ptr/docs/as_uninit_slice.md:19:86e4a4c78e3e","translation":"  一个原因是，枚举布局优化可能依赖引用"}
+{"id":"library/core/src/ptr/docs/as_uninit_slice.md:20:aea23e68cfeb","translation":"  （包括任意长度的切片）是对齐且非空的这一点，来把它们"}
+{"id":"library/core/src/ptr/docs/as_uninit_slice.md:21:5c956ce32085","translation":"  和其他数据区分开。你可以得到一个可用作 `data`"}
+{"id":"library/core/src/ptr/docs/as_uninit_slice.md:22:323c96638c83","translation":"  的指针（用于零长度的切片），方法是用 [`NonNull::dangling()`]。"}
+{"id":"library/core/src/ptr/docs/as_uninit_slice.md:24:21d5f56dac16","translation":"* 这个切片的总大小 `ptr.len() * size_of::<T>()` 不能大于 `isize::MAX`。"}
+{"id":"library/core/src/ptr/docs/as_uninit_slice.md:25:a21427815411","translation":"  请看 [`pointer::offset`] 的安全说明。"}
+{"id":"library/core/src/ptr/docs/as_uninit_slice.md:27:d28149f831c3","translation":"* 你必须遵守 Rust 的别名规则（哪些引用或指针可以指向同一份数据），因为返回的生命周期 `'a` 是"}
+{"id":"library/core/src/ptr/docs/as_uninit_slice.md:28:d4f3c2fcce86","translation":"  任意选定的，不一定反映数据的实际生命周期。"}
+{"id":"library/core/src/ptr/docs/as_uninit_slice.md:29:65bfa7fbd1c6","translation":"  特别是，只要这个引用还存在，这个指针所指向的内存就"}
+{"id":"library/core/src/ptr/docs/as_uninit_slice.md:30:4d9e507ffab2","translation":"  不能被修改（在 `UnsafeCell` 内部除外）。"}
+{"id":"library/core/src/ptr/docs/as_uninit_slice.md:32:f62f6bfb6db9","translation":"即使这个方法的结果没有被使用，这一点也适用！"}
+{"id":"library/core/src/ptr/docs/as_uninit_slice.md:34:e6588d10612f","translation":"另请参阅 [`slice::from_raw_parts`][]。"}
+{"id":"library/core/src/ptr/docs/as_uninit_slice.md:36:0e825661b75a","translation":"[valid]: crate::ptr#safety"}
+{"id":"library/core/src/ptr/docs/as_uninit_slice.md:37:5d9d18f553b7","translation":"[allocation]: crate::ptr#allocation"}
+{"id":"library/core/src/ptr/docs/as_uninit_slice.md:39:a8452d62b460","translation":"# 在 const 求值期间 panic"}
+{"id":"library/core/src/ptr/docs/as_uninit_slice.md:41:7b216e002946","translation":"如果在 const 求值期间无法确定这个指针是否为空，"}
+{"id":"library/core/src/ptr/docs/as_uninit_slice.md:42:2db39f389f14","translation":"此方法就会 panic。更多信息请看 [`is_null`]。"}
+{"id":"library/core/src/ptr/docs/as_uninit_slice.md:44:4db99abdf215","translation":"[`is_null`]: #method.is_null"}
+{"id":"library/core/src/ptr/docs/is_null.md:1:0fdfcbea51a5","translation":"如果这个指针是空的，就返回 `true`。"}
+{"id":"library/core/src/ptr/docs/is_null.md:3:5c7a61ee7e73","translation":"注意，对于[宽][wide]指针，只考虑被指向对象的地址，"}
+{"id":"library/core/src/ptr/docs/is_null.md:4:2dcab43873e1","translation":"忽略元数据（比如切片的长度，或者特征对象的虚表（vtable））。"}
+{"id":"library/core/src/ptr/docs/is_null.md:5:250803cab29e","translation":"因此，两个空指针仍然可能"}
+{"id":"library/core/src/ptr/docs/is_null.md:6:89351df2e729","translation":"彼此比较起来并不相等。"}
+{"id":"library/core/src/ptr/docs/is_null.md:8:3e5a2223a49b","translation":"[wide]: core::ptr#thin-and-wide-pointers"}
+{"id":"library/core/src/ptr/docs/is_null.md:10:1d183524efb8","translation":"# 在 const 求值期间 panic"}
+{"id":"library/core/src/ptr/docs/is_null.md:12:9d49b8a388f5","translation":"如果在 const 求值期间使用这个方法，而 `self` 是一个"}
+{"id":"library/core/src/ptr/docs/is_null.md:13:ca976b0a71e3","translation":"偏移到了它最初指向的内存范围之外的指针，"}
+{"id":"library/core/src/ptr/docs/is_null.md:14:8472d2551a0a","translation":"那么可能没有足够的信息来判断"}
+{"id":"library/core/src/ptr/docs/is_null.md:15:54128fa02f1e","translation":"这个指针是否为空。这是因为在编译时"}
+{"id":"library/core/src/ptr/docs/is_null.md:16:9ce15b0cbc4b","translation":"并不知道内存中的绝对地址。如果无法判断这个指针是否为空，"}

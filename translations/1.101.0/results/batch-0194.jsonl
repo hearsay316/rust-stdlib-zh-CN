@@ -1,0 +1,31 @@
+{"id":"library/alloc/src/rcs/arc.rs:1916:ce5ed2c57e85","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/arc.rs:1939:90af930eb4d8","translation":"    /// 用一个裸指针（不带普通引用的安全保证的指针）构建 `Arc<T, A>`。"}
+{"id":"library/alloc/src/rcs/arc.rs:1941:e5174a814943","translation":"    /// 这个裸指针必须是之前调用下面两个方法之一得到的：[`Arc<U,"}
+{"id":"library/alloc/src/rcs/arc.rs:1942:5cde4be50587","translation":"    /// A>::into_raw`][into_raw] 或 [`Arc<U, A>::into_raw_with_allocator`][into_raw_with_allocator]。"}
+{"id":"library/alloc/src/rcs/arc.rs:1944:91d8300b3e36","translation":"    /// # 安全要求"}
+{"id":"library/alloc/src/rcs/arc.rs:1946:7132d2542d25","translation":"    /// * 如果指针不是由下列方法返回的，却用它来创建 `Arc<T, A>`："}
+{"id":"library/alloc/src/rcs/arc.rs:1947:ebafceba3f91","translation":"    ///   [`Arc<U, A>::into_raw`][into_raw] 或 [`Arc<U, A>::into_raw_with_allocator`][into_raw_with_allocator]，"}
+{"id":"library/alloc/src/rcs/arc.rs:1948:ece4e6d43d5b","translation":"    ///   这就是未定义行为（编译器不对程序的行为做任何保证，什么都可能发生）。"}
+{"id":"library/alloc/src/rcs/arc.rs:1949:7623a5ebe50e","translation":"    /// * 如果 `U` 是固定大小的类型（编译时就知道占多少字节），它必须和 `T` 有相同的大小和对齐。如果"}
+{"id":"library/alloc/src/rcs/arc.rs:1950:dfe93a96330e","translation":"    ///   `U` 就是 `T`，这一条自然成立。"}
+{"id":"library/alloc/src/rcs/arc.rs:1951:562f3b99a72f","translation":"    /// * 如果 `U` 是不固定大小的类型（占多少字节要到运行时才知道），它的数据指针所指的内容必须和"}
+{"id":"library/alloc/src/rcs/arc.rs:1952:c3b297a8aa4f","translation":"    ///   `T` 有相同的大小和对齐。如果 `Arc<U, A>` 最初是作为"}
+{"id":"library/alloc/src/rcs/arc.rs:1953:fda6665c5fbe","translation":"    ///   `Arc<T, A>` 创建的，之后通过 [unsized coercion]（非固定大小强转，一种自动进行的类型转换）变成了 `Arc<U, A>`，"}
+{"id":"library/alloc/src/rcs/arc.rs:1954:7101aabce7a7","translation":"    ///   那么这一点自然成立。"}
+{"id":"library/alloc/src/rcs/arc.rs:1955:72a7083834fe","translation":"    /// * 注意，如果 `U`（或者 `U` 的数据指针所指的内容）并不是 `T`，只是大小"}
+{"id":"library/alloc/src/rcs/arc.rs:1956:88af8bf3fe38","translation":"    ///   和对齐相同，那这基本上就相当于把引用做了 transmute（按另一种类型重新解读同一块内存），变成了"}
+{"id":"library/alloc/src/rcs/arc.rs:1957:68e595463707","translation":"    ///   另一种类型的引用。想了解这种情况下有哪些限制，请看 [`mem::transmute`][transmute]，"}
+{"id":"library/alloc/src/rcs/arc.rs:1958:331647131d0f","translation":"    ///   那里有更多说明。"}
+{"id":"library/alloc/src/rcs/arc.rs:1959:5890bf5cd59a","translation":"    /// * 这个裸指针必须指向一块由 `alloc` 分配的内存"}
+{"id":"library/alloc/src/rcs/arc.rs:1960:529158dd2843","translation":"    /// * 调用 `from_raw` 的人必须保证，某个具体的 `T` 值只会被"}
+{"id":"library/alloc/src/rcs/arc.rs:1961:6da9fb70a722","translation":"    ///   丢弃（清理并释放）一次。"}
+{"id":"library/alloc/src/rcs/arc.rs:1963:1f3cee3b7756","translation":"    /// 这个函数之所以是 unsafe（不安全的，正确性要由调用者自己保证），是因为使用不当可能导致内存不安全，"}
+{"id":"library/alloc/src/rcs/arc.rs:1964:bfe83ea12e4c","translation":"    /// 即使返回的 `Arc<T>` 从未被访问过。"}
+{"id":"library/alloc/src/rcs/arc.rs:1966:e16e6b915dc4","translation":"    /// [into_raw]: Arc::into_raw"}
+{"id":"library/alloc/src/rcs/arc.rs:1967:e8199b709d23","translation":"    /// [into_raw_with_allocator]: Arc::into_raw_with_allocator"}
+{"id":"library/alloc/src/rcs/arc.rs:1968:7113613371c0","translation":"    /// [transmute]: core::mem::transmute"}
+{"id":"library/alloc/src/rcs/arc.rs:1969:0cf24cafe7db","translation":"    /// [unsized coercion]: https://doc.rust-lang.org/reference/type-coercions.html#unsized-coercions"}
+{"id":"library/alloc/src/rcs/arc.rs:1971:f2bd23860890","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/arc.rs:1993:5410056301ca","translation":"    /// 把切片（一段连续数据的视图）转换回它原来的数组："}
+{"id":"library/alloc/src/rcs/arc.rs:2023:56f011aaf1f9","translation":"    /// 为这块分配的内存创建一个新的 [`Weak`]（弱引用，不会阻止数据被释放）指针。"}
+{"id":"library/alloc/src/rcs/arc.rs:2025:2e1358ba7316","translation":"    /// # 示例"}

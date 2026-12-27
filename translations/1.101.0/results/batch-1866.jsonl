@@ -1,0 +1,34 @@
+{"id":"library/std/src/thread/scoped.rs:337:284d9a772737","translation":"    /// `true`，它就不会阻塞（停下来等待）明显长的一段时间。"}
+{"id":"library/std/src/thread/spawnhook.rs:7:28e9bdab9fd0","translation":"    /// 一个线程本地的链表，里面存放着 spawn 钩子。"}
+{"id":"library/std/src/thread/spawnhook.rs:9:67f0670c69e0","translation":"    /// 它是一个由 Arc 组成的链表，这样新创建出来的线程就能以很低的代价继承它。"}
+{"id":"library/std/src/thread/spawnhook.rs:11:1b1efe56fc2f","translation":"    /// （严格说来，这使它成为一组共享尾部的链表，也就是一棵链式树。）"}
+{"id":"library/std/src/thread/spawnhook.rs:36:c3761a68b27d","translation":"/// 注册一个函数，每当有线程被新创建出来时都会运行它。"}
+{"id":"library/std/src/thread/spawnhook.rs:38:61eb1f5adf8f","translation":"/// 这个钩子（hook，在某个事件发生时自动调用的函数）在父线程里执行，并返回一个函数，"}
+{"id":"library/std/src/thread/spawnhook.rs:39:2d07eb97a71d","translation":"/// 返回的这个函数将在新线程里执行。"}
+{"id":"library/std/src/thread/spawnhook.rs:41:c6a6b52c72af","translation":"/// 调用这个钩子时，会把新线程的 `Thread` 句柄传给它。"}
+{"id":"library/std/src/thread/spawnhook.rs:43:78b18b318fe5","translation":"/// 钩子只会添加给当前线程，并由它创建出来的线程继承。"}
+{"id":"library/std/src/thread/spawnhook.rs:44:a1f328d4c411","translation":"/// 换句话说，添加钩子不会影响已经在运行的线程（当前"}
+{"id":"library/std/src/thread/spawnhook.rs:45:90c0b4f3be90","translation":"/// 线程除外），也不会影响这些线程将来可能创建出来的线程。"}
+{"id":"library/std/src/thread/spawnhook.rs:47:f70c1c8f8b89","translation":"/// 这些钩子会按相反的顺序运行，从最近添加的那个开始。"}
+{"id":"library/std/src/thread/spawnhook.rs:49:1f3479c93318","translation":"/// 钩子只能添加，不能移除。"}
+{"id":"library/std/src/thread/spawnhook.rs:50:2f9b68712afa","translation":"/// 注意，这*并不*意味着保证它们一定会运行。请看 [`Builder::no_hooks`]。"}
+{"id":"library/std/src/thread/spawnhook.rs:51:2fc88082aebf","translation":"/// 你不能把“某个钩子会运行”当作前提来保证内存安全（soundness）。"}
+{"id":"library/std/src/thread/spawnhook.rs:53:29bd83690feb","translation":"/// # 用法"}
+{"id":"library/std/src/thread/spawnhook.rs:66:f9c4f563c29b","translation":"/// # 示例"}
+{"id":"library/std/src/thread/spawnhook.rs:68:297dd05eb793","translation":"/// spawn 钩子可以用来从父线程那里“继承”一个线程本地变量："}
+{"id":"library/std/src/thread/spawnhook.rs:94:50fd255045ae","translation":"/// [`Builder::no_hooks`]: crate::thread::Builder::no_hooks"}
+{"id":"library/std/src/thread/spawnhook.rs:114:a4c1f82379a9","translation":"/// 运行所有的 spawn 钩子。"}
+{"id":"library/std/src/thread/spawnhook.rs:116:2c23d7f5dee5","translation":"/// 在父线程里调用。"}
+{"id":"library/std/src/thread/spawnhook.rs:118:f13e151aa008","translation":"/// 返回那些将在新创建出来的线程里被调用的函数。"}
+{"id":"library/std/src/thread/spawnhook.rs:141:5eb784ed084f","translation":"/// 运行 spawn 钩子得到的结果。"}
+{"id":"library/std/src/thread/spawnhook.rs:143:a82f1494529f","translation":"/// 这个结构体会被发送给新线程。"}
+{"id":"library/std/src/thread/spawnhook.rs:144:4018fbac53e0","translation":"/// 它包含继承来的钩子，以及将要运行的闭包。"}
+{"id":"library/std/src/thread/thread.rs:17:6dd58a08b93e","translation":"    /// 和 `String` 一样，它保证是 UTF-8 编码；和 `CString` 一样，它以空字符结尾。"}
+{"id":"library/std/src/thread/thread.rs:44:e3eaf2ba46bf","translation":"/// `Thread` 句柄的内部表示"}
+{"id":"library/std/src/thread/thread.rs:46:80b9461f5df2","translation":"/// 我们显式设定了对齐，以兑现 Thread::into_raw 里做出的保证。这"}
+{"id":"library/std/src/thread/thread.rs:47:5e4ec6722b96","translation":"/// 让应用程序可以把额外的元数据位塞进对齐空出来的低位里，在"}
+{"id":"library/std/src/thread/thread.rs:48:99859980c6af","translation":"/// 使用原子操作时这相当有用。"}
+{"id":"library/std/src/thread/thread.rs:65:35eda107ca7b","translation":"/// 指向一个线程的句柄。"}
+{"id":"library/std/src/thread/thread.rs:67:eb8469962d3a","translation":"/// 线程用 `Thread` 类型来表示，你可以通过下面两种"}
+{"id":"library/std/src/thread/thread.rs:68:d583abbcd1d5","translation":"/// 办法之一拿到它："}
+{"id":"library/std/src/thread/thread.rs:70:3d53c3aa5eb1","translation":"/// * 新建一个线程（spawn），比如用 [`thread::spawn`]"}

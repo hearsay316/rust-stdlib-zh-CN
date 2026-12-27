@@ -1,0 +1,32 @@
+{"id":"library/alloc/src/boxed.rs:1539:6cf514318d43","translation":"    /// 注意：这里用的是关联函数（通过类型名来调用的函数），所以要写成"}
+{"id":"library/alloc/src/boxed.rs:1540:4e91e4ae17c6","translation":"    /// `Box::into_raw(b)`，而不能写成 `b.into_raw()`。这样做是为了"}
+{"id":"library/alloc/src/boxed.rs:1541:00389c6f7e52","translation":"    /// 避免和里面的数据类型的方法冲突。"}
+{"id":"library/alloc/src/boxed.rs:1543:e1d8299b74d3","translation":"    /// # 示例"}
+{"id":"library/alloc/src/boxed.rs:1544:faef5cd8a644","translation":"    /// 用 [`Box::from_raw`] 把裸指针转回 `Box`，"}
+{"id":"library/alloc/src/boxed.rs:1545:cc14b833b469","translation":"    /// 让盒子负责自动清理："}
+{"id":"library/alloc/src/boxed.rs:1551:ccf59a107156","translation":"    /// 手动清理时，自己调用析构函数，并释放"}
+{"id":"library/alloc/src/boxed.rs:1552:3ea2937d5f10","translation":"    /// 那块内存："}
+{"id":"library/alloc/src/boxed.rs:1564:4b4ed4a0ac06","translation":"    /// 注意：这样做和下面的写法等效："}
+{"id":"library/alloc/src/boxed.rs:1573:4c0ef9194974","translation":"    /// [memory layout]: self#memory-layout"}
+{"id":"library/alloc/src/boxed.rs:1574:d2ba0a0f7aaa","translation":"    /// [`deallocate`]: Allocator::deallocate"}
+{"id":"library/alloc/src/boxed.rs:1590:2b2892dc3852","translation":"    /// 消耗 `Box`（调用后不能再用原来的盒子），并返回盒子原先包着的 `NonNull` 指针（保证不是空地址的指针）。"}
+{"id":"library/alloc/src/boxed.rs:1592:f25cac9bfc11","translation":"    /// 返回的指针满足对齐要求（地址必须是指定数的倍数）。"}
+{"id":"library/alloc/src/boxed.rs:1594:95a8d763e780","translation":"    /// 调用这个函数后，要由调用者负责管理"}
+{"id":"library/alloc/src/boxed.rs:1595:9c489c68cdc5","translation":"    /// 先前由 `Box` 管理的内存。具体来说，"}
+{"id":"library/alloc/src/boxed.rs:1596:4d2773434583","translation":"    /// 调用者应该正确销毁 `T` 并释放内存。这时要按"}
+{"id":"library/alloc/src/boxed.rs:1597:cb412e5f6b18","translation":"    /// `Box` 使用的[内存布局][memory layout]（数据在内存里的摆放方式）来处理。最省事的做法"}
+{"id":"library/alloc/src/boxed.rs:1598:8a7ab0d77397","translation":"    /// 是把 `NonNull` 指针转回一个 `Box`。可以用"}
+{"id":"library/alloc/src/boxed.rs:1599:5b655cc113dc","translation":"    /// [`Box::from_non_null`] 函数来转换，再由 `Box` 的析构函数（销毁值时负责清理的函数）"}
+{"id":"library/alloc/src/boxed.rs:1600:cc9440e7c0de","translation":"    /// 完成清理工作。"}
+{"id":"library/alloc/src/boxed.rs:1602:8db5c6bf6d9a","translation":"    /// 也可以通过 [`deallocate`] 手动释放指针所指的内存，"}
+{"id":"library/alloc/src/boxed.rs:1603:075f57d80bb4","translation":"    /// 但只有指针所指的值大小不为零时才能这样做。这个大小要用"}
+{"id":"library/alloc/src/boxed.rs:1604:deae8e65c685","translation":"    /// [`size_of_val`] 来确认。如果大小为零，`Box` 可能是悬空指针（不指向可用内存的指针）。"}
+{"id":"library/alloc/src/boxed.rs:1605:eebcc017b1a3","translation":"    /// 详细说明见[内存布局][memory layout]一节。"}
+{"id":"library/alloc/src/boxed.rs:1607:11a71098153b","translation":"    /// 注意：这里用的是关联函数（通过类型名来调用的函数），所以要写成"}
+{"id":"library/alloc/src/boxed.rs:1608:89b2b93292eb","translation":"    /// `Box::into_non_null(b)`，而不能写成 `b.into_non_null()`。"}
+{"id":"library/alloc/src/boxed.rs:1609:a3888022c00c","translation":"    /// 这样做是为了避免和里面的数据类型的方法冲突。"}
+{"id":"library/alloc/src/boxed.rs:1611:65418f1864c3","translation":"    /// # 示例"}
+{"id":"library/alloc/src/boxed.rs:1612:a6f615f1b6bc","translation":"    /// 用 [`Box::from_non_null`] 把 `NonNull` 指针转回 `Box`，"}
+{"id":"library/alloc/src/boxed.rs:1613:698635570a06","translation":"    /// 让盒子负责自动清理："}
+{"id":"library/alloc/src/boxed.rs:1619:265fe56c8c07","translation":"    /// 手动清理时，自己调用析构函数，并释放"}
+{"id":"library/alloc/src/boxed.rs:1620:2386bd0fcd67","translation":"    /// 那块内存："}

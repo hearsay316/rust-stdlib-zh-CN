@@ -1,0 +1,31 @@
+{"id":"library/core/src/mem/maybe_uninit.rs:504:b3721cf0fcea","translation":"    /// [`assume_init_drop`]: Self::assume_init_drop"}
+{"id":"library/core/src/mem/maybe_uninit.rs:506:06a195b9b1bd","translation":"    /// # 示例"}
+{"id":"library/core/src/mem/maybe_uninit.rs:508:1397165cf9cd","translation":"    /// 这个方法的正确用法："}
+{"id":"library/core/src/mem/maybe_uninit.rs:526:adc061a67b44","translation":"    /// 这样使用这个方法会造成泄漏（不再用的内存没有被释放）："}
+{"id":"library/core/src/mem/maybe_uninit.rs:543:b956857312de","translation":"    /// 在某些情况下，可以用这个方法来避免写 unsafe 代码（不安全代码）。下面的示例"}
+{"id":"library/core/src/mem/maybe_uninit.rs:544:66d022442751","translation":"    /// 展示了一个固定大小的 arena（事先划好的一整块内存，对象都放在里面）的部分实现，它借出的是"}
+{"id":"library/core/src/mem/maybe_uninit.rs:545:a0136eb6beaa","translation":"    /// 被固定的引用（留在内存中的同一个位置，不能移动）。"}
+{"id":"library/core/src/mem/maybe_uninit.rs:546:75265682c917","translation":"    /// 有了 `write`，我们就不必通过裸指针（不带安全保证的指针）来写入了："}
+{"id":"library/core/src/mem/maybe_uninit.rs:580:6666a8c60d72","translation":"    /// 取得一个指向里面装的值的指针。从这个指针读取数据，或者把它变成引用，"}
+{"id":"library/core/src/mem/maybe_uninit.rs:581:6d9ad461d74f","translation":"    /// 在 `MaybeUninit<T>` 还没初始化时，都是未定义行为（Rust 不规定会发生什么）。"}
+{"id":"library/core/src/mem/maybe_uninit.rs:582:e5185786b544","translation":"    /// 往这个指针直接指向的内存写数据（不包括顺着里面的指针再找到的其他内存），是未定义行为，"}
+{"id":"library/core/src/mem/maybe_uninit.rs:583:483f505226b1","translation":"    /// 只有在 `UnsafeCell<T>` 里面时除外。"}
+{"id":"library/core/src/mem/maybe_uninit.rs:585:5a1e4f54ee9d","translation":"    /// # 示例"}
+{"id":"library/core/src/mem/maybe_uninit.rs:587:dc075300df3f","translation":"    /// 这个方法的正确用法："}
+{"id":"library/core/src/mem/maybe_uninit.rs:601:4b89d18defae","translation":"    /// 这个方法的*错误*用法："}
+{"id":"library/core/src/mem/maybe_uninit.rs:611:f027f5265e02","translation":"    /// （注意：关于“指向未初始化数据的引用”的规则还没有最终确定，"}
+{"id":"library/core/src/mem/maybe_uninit.rs:612:0d0f9c7b5811","translation":"    /// 但在确定之前，最好避免使用这样的引用。）"}
+{"id":"library/core/src/mem/maybe_uninit.rs:622:f09130e46afb","translation":"    /// 取得一个指向里面装的值的可变指针。从这个指针读取数据，或者把它变成引用，"}
+{"id":"library/core/src/mem/maybe_uninit.rs:623:e6c43fbed7e9","translation":"    /// 在 `MaybeUninit<T>` 还没初始化时，都是未定义行为。"}
+{"id":"library/core/src/mem/maybe_uninit.rs:625:57b49d36a2a8","translation":"    /// # 示例"}
+{"id":"library/core/src/mem/maybe_uninit.rs:627:699559dd6bd0","translation":"    /// 这个方法的正确用法："}
+{"id":"library/core/src/mem/maybe_uninit.rs:643:3cd8e2a30000","translation":"    /// 这个方法的*错误*用法："}
+{"id":"library/core/src/mem/maybe_uninit.rs:653:87b8ca3db8ad","translation":"    /// （注意：关于“指向未初始化数据的引用”的规则还没有最终确定，"}
+{"id":"library/core/src/mem/maybe_uninit.rs:654:970d7ad80e85","translation":"    /// 但在确定之前，最好避免使用这样的引用。）"}
+{"id":"library/core/src/mem/maybe_uninit.rs:664:4bb8222af45f","translation":"    /// 从 `MaybeUninit<T>` 容器里取出值。这是一个确保数据会被"}
+{"id":"library/core/src/mem/maybe_uninit.rs:665:0b4abafdd067","translation":"    /// 销毁的好办法，因为取出来的 `T` 会"}
+{"id":"library/core/src/mem/maybe_uninit.rs:666:8211d102fedf","translation":"    /// 按通常的方式被销毁。"}
+{"id":"library/core/src/mem/maybe_uninit.rs:668:45f7e1fb5c6d","translation":"    /// # 安全要求"}
+{"id":"library/core/src/mem/maybe_uninit.rs:670:f40f09f3fac1","translation":"    /// 调用者必须保证 `MaybeUninit<T>` 确实处于已初始化的"}
+{"id":"library/core/src/mem/maybe_uninit.rs:671:daedce18ee1c","translation":"    /// 状态，也就是[对类型 `T` 来说“有效”的状态][validity]。如果内容还没有"}
+{"id":"library/core/src/mem/maybe_uninit.rs:672:cc59a67ffb59","translation":"    /// 完全初始化就调用这个方法，会立刻导致未定义行为。"}

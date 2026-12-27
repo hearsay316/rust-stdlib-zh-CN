@@ -1,0 +1,25 @@
+{"id":"library/std/src/sys/random/linux.rs:12:69ce4097e6ef","translation":"//! 因此问题在于该使用哪一种随机源。从历史上看，"}
+{"id":"library/std/src/sys/random/linux.rs:13:3b3487666b73","translation":"//! 内核里有两个随机数池：阻塞池和非阻塞池。"}
+{"id":"library/std/src/sys/random/linux.rs:14:32c623227d56","translation":"//! 阻塞池用熵估计来限制可用的"}
+{"id":"library/std/src/sys/random/linux.rs:15:16879862a5c7","translation":"//! 字节数；而非阻塞池一旦通过阻塞"}
+{"id":"library/std/src/sys/random/linux.rs:16:6716c7e49690","translation":"//! 池完成初始化，就用一个 CPRNG（密码学安全的伪随机数生成器）返回无限多的随机字节。然而，对于一个"}
+{"id":"library/std/src/sys/random/linux.rs:17:d6a4975802e9","translation":"//! 足够强的 CPRNG 来说，熵估计对安全性并没有多大"}
+{"id":"library/std/src/sys/random/linux.rs:18:4f8cbc083b6e","translation":"//! 贡献，反而是实施 DoS 攻击（拒绝服务攻击）的绝佳途径。因此，"}
+{"id":"library/std/src/sys/random/linux.rs:19:a28c1676c193","translation":"//! 阻塞池在内核 5.6 版本中被移除了。[^2] 不过那个补丁并没有"}
+{"id":"library/std/src/sys/random/linux.rs:20:a76b30e59c9b","translation":"//! 神奇地提升非阻塞池的质量，所以即使是在更老的内核版本中，我们也可以"}
+{"id":"library/std/src/sys/random/linux.rs:21:f641fcdf64b3","translation":"//! 放心地认为它足够强，并且"}
+{"id":"library/std/src/sys/random/linux.rs:22:7d6001bc9aff","translation":"//! 无条件地使用它。"}
+{"id":"library/std/src/sys/random/linux.rs:24:1dd1e3424cbb","translation":"//! 还有一点需要考虑：非阻塞池在"}
+{"id":"library/std/src/sys/random/linux.rs:25:883ef1215639","translation":"//! 启动早期并不总是已经初始化好的。我们希望"}
+{"id":"library/std/src/sys/random/linux.rs:26:61ad5ca05a57","translation":"//! `SystemRng` 的输出具有最好的随机性质量，所以我们干脆等到它初始化完成。"}
+{"id":"library/std/src/sys/random/linux.rs:27:1614f8915af9","translation":"//! 但在生成 `HashMap` 的键时，这种做法就成了"}
+{"id":"library/std/src/sys/random/linux.rs:28:8da1193fee99","translation":"//! 潜在的死锁来源，因为额外的熵可能只有在程序"}
+{"id":"library/std/src/sys/random/linux.rs:29:80f196da3c0d","translation":"//! 得以向前推进之后才会产生。在这种情况下，我们就直接使用"}
+{"id":"library/std/src/sys/random/linux.rs:30:44dcd6a2f502","translation":"//! 系统当时能拿到的最好的随机数据。"}
+{"id":"library/std/src/sys/random/linux.rs:32:ea3c30155139","translation":"//! 所以结论是：我们总是想要非阻塞池的输出，但"}
+{"id":"library/std/src/sys/random/linux.rs:33:d7868616524d","translation":"//! 可能需要等到它初始化完成。`getrandom` 的默认行为"}
+{"id":"library/std/src/sys/random/linux.rs:34:52e6003023f6","translation":"//! 就是等到非阻塞池初始化完成之后再从那里取数，"}
+{"id":"library/std/src/sys/random/linux.rs:35:b78213095874","translation":"//! 所以如果 `getrandom` 可用，我们就用它的默认行为来生成这些字节。但对于"}
+{"id":"library/std/src/sys/random/linux.rs:36:6a87a133f383","translation":"//! `HashMap`，我们需要指定 `GRND_INSECURE` 标志，可这个标志"}
+{"id":"library/std/src/sys/random/linux.rs:37:faf9e52878a5","translation":"//! 要到内核 5.6 版本才提供。因此，如果我们检测到"}
+{"id":"library/std/src/sys/random/linux.rs:38:babce368faaa","translation":"//! 这个标志不受支持，就改试 `GRND_NONBLOCK`，而它只有在"}

@@ -1,0 +1,27 @@
+{"id":"library/alloc/src/io/read.rs:783:2306c162ce73","translation":"/// 裸机平台（bare metal，没有操作系统的硬件环境）通常只有非常少的 RAM（内存），"}
+{"id":"library/alloc/src/io/read.rs:784:299484d537c8","translation":"/// 大约在几百 KB 的量级。"}
+{"id":"library/alloc/src/io/read.rs:792:b1ccd2ff7b7e","translation":"/// 标准库里有好几个 `read_to_string` 和 `read_line` 方法会"}
+{"id":"library/alloc/src/io/read.rs:793:7e6080c7d4cd","translation":"/// 往一个 `String` 缓冲区里追加数据，但做这件事时我们必须相当小心。"}
+{"id":"library/alloc/src/io/read.rs:794:49a81651b75a","translation":"/// 实现会直接调用 `.as_mut_vec()`，然后"}
+{"id":"library/alloc/src/io/read.rs:795:1bc73e31fe6a","translation":"/// 把活儿交给一个按字节读取的方法，不过我们必须保证，"}
+{"id":"library/alloc/src/io/read.rs:796:aa85711d74e4","translation":"/// 返回时绝不会让 `buf` 处于这样的状态：在它的有效范围内"}
+{"id":"library/alloc/src/io/read.rs:797:2ed600dbcb17","translation":"/// 包含了无效的 UTF-8。"}
+{"id":"library/alloc/src/io/read.rs:799:d470f1c7ef98","translation":"/// 为了做到这一点，我们用一个 RAII 守卫（guard，一个在离开作用域被丢弃时会自动执行清理的对象；用它来防止 panic，也就是程序崩溃退出时漏掉清理），它会在"}
+{"id":"library/alloc/src/io/read.rs:800:8084319a2288","translation":"/// 被丢弃（drop）时更新字符串的长度。这个守卫一开始会"}
+{"id":"library/alloc/src/io/read.rs:801:bd203b8a2a24","translation":"/// 把字符串截短到原来的长度，只有在我们验证过"}
+{"id":"library/alloc/src/io/read.rs:802:55c15917e67b","translation":"/// 新内容是有效的 UTF-8 之后，才允许它把长度设得更长。"}
+{"id":"library/alloc/src/io/read.rs:804:51b3eb58b190","translation":"/// 这个函数里的不安全之处有两个："}
+{"id":"library/alloc/src/io/read.rs:806:a3cdfafac562","translation":"/// 1. 我们直接查看 `buf` 的原始字节，所以要自己承担 UTF-8"}
+{"id":"library/alloc/src/io/read.rs:807:804fd92799dc","translation":"///    检查这项责任。"}
+{"id":"library/alloc/src/io/read.rs:808:ed18b6cd093b","translation":"/// 2. 我们把一个原始缓冲区传给函数 `f`，并且预期"}
+{"id":"library/alloc/src/io/read.rs:809:75397f367de0","translation":"///    这个函数只会往缓冲区里*追加*字节。如果已有的字节被覆盖，变成了非 UTF-8"}
+{"id":"library/alloc/src/io/read.rs:810:efabe7dc877b","translation":"///    数据，就会出现未定义行为（undefined behavior，编译器对结果不做任何保证）。"}
+{"id":"library/alloc/src/io/read.rs:834:fc7887f39491","translation":"/// 在这里，我们要同时满足好几个互相冲突的目标："}
+{"id":"library/alloc/src/io/read.rs:836:8b001ca7e836","translation":"/// - 除非必要，否则不要分配内存"}
+{"id":"library/alloc/src/io/read.rs:837:93250d0949d2","translation":"/// - 如果已经知道确切的大小，就不要多分配内存 (#89165)"}
+{"id":"library/alloc/src/io/read.rs:838:e5d87b607c2b","translation":"/// - 如果读取器只读到少量数据（short read，实际读到的比缓冲区容量少）时，总会把剩余容量（已经分配但还没用上的空间）都初始化一遍，就不要把大缓冲区传给它们 (#23815, #23820)"}
+{"id":"library/alloc/src/io/read.rs:839:a4b1c545248d","translation":"/// - 如果在上一轮循环中，我们初始化的未填充字节数已经 >PROBE_SIZE，就不要再把未填充的字节重新初始化到备用缓冲区里 (#158008)"}
+{"id":"library/alloc/src/io/read.rs:840:1e0ad5d876e2","translation":"/// - 把大缓冲区传给不会初始化剩余容量的读取器。这样可以摊薄每次调用的开销"}
+{"id":"library/alloc/src/io/read.rs:841:bcb0267a1924","translation":"/// - 把不太小、也不太大的缓冲区传给 Windows 的读取 API，因为这两种问题它偏偏都会同时碰到，"}
+{"id":"library/alloc/src/io/read.rs:842:fbea3d7ea914","translation":"///   也就是说，读取的数据量小时有系统调用（syscall，请操作系统代做的请求）的开销，而每次读取都要付出和缓冲区大小成正比的代价 (#110650)"}
+{"id":"library/alloc/src/io/read.rs:843:b4006dd6184e","translation":"/// - 还要避免 <4 字节的读取，因为这可能把一个 UTF-8 码点（code point，一个字符的编码）拆开，这对 Windows 控制台读取来说可能是个问题 (#142847)"}

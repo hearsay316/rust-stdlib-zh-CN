@@ -1,0 +1,30 @@
+{"id":"library/core/src/iter/adapters/zip.rs:562:f0a3b4c892e8","translation":"/// 在调用 `__iterator_get_unchecked` 之后把它强制转换（自动转换类型）成父类型（这里根本就不允许这样做！）；它还"}
+{"id":"library/core/src/iter/adapters/zip.rs:563:9de623081083","translation":"/// 不要求子类型和父类型也都实现 `TrustedRandomAccessNoCoerce`。"}
+{"id":"library/core/src/iter/adapters/zip.rs:565:0c5e771a2f61","translation":"/// 这个 trait 是在 PR #85874 中创建的，目的是修复健全性（内存安全）问题 #85873，同时不造成性能退化。"}
+{"id":"library/core/src/iter/adapters/zip.rs:566:fc4b1f30ee9c","translation":"/// 这个 trait 以后可能会变，因为我们也许想另外设计一个更通用的（对性能"}
+{"id":"library/core/src/iter/adapters/zip.rs:567:106b57b46d2b","translation":"/// 优化而言）、也更完善的 trait 或者 trait 层级（一套层层相关的 trait），用来取代或者扩展"}
+{"id":"library/core/src/iter/adapters/zip.rs:568:a535ed9a0614","translation":"/// [`TrustedRandomAccess`] 和 `TrustedRandomAccessNoCoerce`。"}
+{"id":"library/core/src/iter/adapters/zip.rs:580:567187623c76","translation":"    /// 如果取出迭代器的元素时可能产生副作用（顺带造成的其他影响），则为 `true`。"}
+{"id":"library/core/src/iter/adapters/zip.rs:581:656065879b65","translation":"    /// 记得把内部的迭代器也考虑进去。"}
+{"id":"library/core/src/iter/adapters/zip.rs:585:775079cff694","translation":"/// 和 `Iterator::__iterator_get_unchecked` 类似，但不要求编译器"}
+{"id":"library/core/src/iter/adapters/zip.rs:586:8dea9b008f19","translation":"/// 知道 `U: TrustedRandomAccess` 这个约束成立。"}
+{"id":"library/core/src/iter/adapters/zip.rs:588:d8b3d0eedc5e","translation":"/// ## 安全要求"}
+{"id":"library/core/src/iter/adapters/zip.rs:590:5183e5196a55","translation":"/// 和直接调用 `get_unchecked` 时的要求相同。"}
+{"id":"library/core/src/iter/adapters/zip.rs:603:f96f2ed5d1da","translation":"    /// 如果 `Self: TrustedRandomAccess` 成立，那么调用"}
+{"id":"library/core/src/iter/adapters/zip.rs:604:4c059c62bbe3","translation":"    /// `Iterator::__iterator_get_unchecked(self, index)` 必须是安全的。"}
+{"id":"library/core/src/iter/mod.rs:1:30b807f0dca1","translation":"//! 可组合（可以把多个处理步骤拼接起来）的外部迭代（由使用者主动逐个索取元素）。"}
+{"id":"library/core/src/iter/mod.rs:3:92f50f7c175f","translation":"//! 如果你手上有了某种集合，并且需要"}
+{"id":"library/core/src/iter/mod.rs:4:bb3d2cfa38e8","translation":"//! 对这个集合里的元素做某种操作，那你很快就会"}
+{"id":"library/core/src/iter/mod.rs:5:23da6c46c191","translation":"//! 碰到“迭代器”（iterator，能让你一个接一个取出元素的对象）。迭代器在地道的 Rust 代码里用得非常多，所以"}
+{"id":"library/core/src/iter/mod.rs:6:4618c844fa12","translation":"//! 值得花时间去熟悉它们。"}
+{"id":"library/core/src/iter/mod.rs:8:d0195ef6c3c7","translation":"//! 在进一步解释之前，先说说这个模块是怎么组织的："}
+{"id":"library/core/src/iter/mod.rs:10:e0bf696e697e","translation":"//! # 模块结构"}
+{"id":"library/core/src/iter/mod.rs:12:2ad0c80b5d84","translation":"//! 这个模块大体上是按类型来组织的："}
+{"id":"library/core/src/iter/mod.rs:14:987bfa19a65c","translation":"//! * [Traits]（trait，规定类型需要提供哪些能力的约定）是核心部分：这些 trait 定义了有哪些种类的迭代器，"}
+{"id":"library/core/src/iter/mod.rs:15:040acee1064a","translation":"//!   以及可以用它们做什么。这些 trait 的方法值得"}
+{"id":"library/core/src/iter/mod.rs:16:40ff54fc3684","translation":"//!   多花一些时间深入学习。"}
+{"id":"library/core/src/iter/mod.rs:17:7dd494fba6bc","translation":"//! * [函数][Functions] 提供了一些实用的方法，可以用来创建一些基础的迭代器。"}
+{"id":"library/core/src/iter/mod.rs:18:61abcbb20414","translation":"//! * [结构体][Structs]（struct，把若干数据打包在一起的自定义类型）经常是这个"}
+{"id":"library/core/src/iter/mod.rs:19:285e4c09c175","translation":"//!   模块里各个 trait 的方法所返回的类型。你通常应该去看创建"}
+{"id":"library/core/src/iter/mod.rs:20:38b473ce9197","translation":"//!   那个 `struct` 的方法，而不是去看 `struct` 本身。想详细了解原因，"}
+{"id":"library/core/src/iter/mod.rs:21:9c145a83ab6f","translation":"//!   请看“[实现迭代器](#implementing-iterator)”。"}

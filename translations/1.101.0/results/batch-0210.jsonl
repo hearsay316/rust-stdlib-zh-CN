@@ -1,0 +1,35 @@
+{"id": "library/alloc/src/rcs/rc.rs:312:ae900b9cd939", "translation": "/// [get_mut]: Rc::get_mut"}
+{"id": "library/alloc/src/rcs/rc.rs:418:ee45790c676c", "translation": "    /// 构造一个新的 `Rc<T>`。"}
+{"id": "library/alloc/src/rcs/rc.rs:420:8d98f81d5406", "translation": "    /// # 示例"}
+{"id": "library/alloc/src/rcs/rc.rs:443:3f7533e78361", "translation": "    /// 构造一个新的 `Rc<T>`，同时交给你一个指向这块已分配内存的 `Weak<T>`，"}
+{"id": "library/alloc/src/rcs/rc.rs:444:b3b706aecbf2", "translation": "    /// 这样你就能构造出一个 `T`，它里面保存着一个指向它自己的弱指针（不会让所指的值一直留在内存里的指针）。"}
+{"id": "library/alloc/src/rcs/rc.rs:446:65b0cf1fee39", "translation": "    /// 一般来说，一个直接或"}
+{"id": "library/alloc/src/rcs/rc.rs:447:3afd629eec5c", "translation": "    /// 间接引用自身的结构体，不应该持有指向自身的强引用（会让所指的值一直留在内存里的引用），以免造成内存泄漏（该归还的内存一直没归还）。"}
+{"id": "library/alloc/src/rcs/rc.rs:448:e8657e97436b", "translation": "    /// 用这个函数，你就能在初始化"}
+{"id": "library/alloc/src/rcs/rc.rs:449:5cb52843a4eb", "translation": "    /// `T` 的时候拿到这个弱指针，这时 `Rc<T>` 还没有创建出来，于是你就可以"}
+{"id": "library/alloc/src/rcs/rc.rs:450:9d78971a0cce", "translation": "    /// 克隆这个弱指针，并把它存进 `T` 里面。"}
+{"id": "library/alloc/src/rcs/rc.rs:452:99acab070b94", "translation": "    /// `new_cyclic` 会先为 `Rc<T>` 分配由它管理的那块内存，"}
+{"id": "library/alloc/src/rcs/rc.rs:453:d610e10c970e", "translation": "    /// 然后调用你传入的闭包（可以当作值传来传去的函数），并把指向这块内存的 `Weak<T>` 交给它，"}
+{"id": "library/alloc/src/rcs/rc.rs:454:2f57eec430ce", "translation": "    /// 这之后才完成 `Rc<T>` 的构造：它会把"}
+{"id": "library/alloc/src/rcs/rc.rs:455:ac309b80ec49", "translation": "    /// 你的闭包返回的 `T` 放进这块内存。"}
+{"id": "library/alloc/src/rcs/rc.rs:457:e3589ea8feb7", "translation": "    /// 因为在 `Rc<T>::new_cyclic` 返回之前，新的 `Rc<T>` 还没有完全构造好，"}
+{"id": "library/alloc/src/rcs/rc.rs:458:599e29c890d3", "translation": "    /// 所以在你的闭包里对这个弱引用调用 [`upgrade`] 会"}
+{"id": "library/alloc/src/rcs/rc.rs:459:5b998083360d", "translation": "    /// 失败，得到一个 `None` 值。"}
+{"id": "library/alloc/src/rcs/rc.rs:461:710207dd67e5", "translation": "    /// # 可能引发 panic 的情况"}
+{"id": "library/alloc/src/rcs/rc.rs:463:f6177f6867c1", "translation": "    /// 如果 `data_fn` 发生了 panic（程序报错并中断当前操作），这个 panic 会接着传给调用者，而那个"}
+{"id": "library/alloc/src/rcs/rc.rs:464:96c56be25cc1", "translation": "    /// 临时的 [`Weak<T>`] 会被正常丢弃。"}
+{"id": "library/alloc/src/rcs/rc.rs:466:0f40dc629da7", "translation": "    /// # 示例"}
+{"id": "library/alloc/src/rcs/rc.rs:493:e792b187ba53", "translation": "    /// [`upgrade`]: Weak::upgrade"}
+{"id": "library/alloc/src/rcs/rc.rs:503:a71d29d0adb9", "translation": "    /// 构造一个新的 `Rc`，里面的内容尚未初始化。"}
+{"id": "library/alloc/src/rcs/rc.rs:505:b121504765bb", "translation": "    /// # 示例"}
+{"id": "library/alloc/src/rcs/rc.rs:533:9a8060619a2c", "translation": "    /// 构造一个新的 `Rc`，里面的内容尚未初始化，"}
+{"id": "library/alloc/src/rcs/rc.rs:534:b697f688a284", "translation": "    /// 并且这块内存都用 `0` 字节填满了。"}
+{"id": "library/alloc/src/rcs/rc.rs:536:b42798d7cbb1", "translation": "    /// 请看 [`MaybeUninit::zeroed`][zeroed]，那里有这个方法的"}
+{"id": "library/alloc/src/rcs/rc.rs:537:127259fdd788", "translation": "    /// 正确用法和错误用法的例子。"}
+{"id": "library/alloc/src/rcs/rc.rs:539:4441599da744", "translation": "    /// # 示例"}
+{"id": "library/alloc/src/rcs/rc.rs:550:551f2e62bf73", "translation": "    /// [zeroed]: mem::MaybeUninit::zeroed"}
+{"id": "library/alloc/src/rcs/rc.rs:565:318426492155", "translation": "    /// 构造一个新的 `Rc<T>`，如果分配内存失败就返回一个错误"}
+{"id": "library/alloc/src/rcs/rc.rs:567:c6d1ab062e6d", "translation": "    /// # 示例"}
+{"id": "library/alloc/src/rcs/rc.rs:591:10165dfb0dab", "translation": "    /// 构造一个新的 `Rc`，里面的内容尚未初始化；如果分配内存失败就返回一个错误"}
+{"id": "library/alloc/src/rcs/rc.rs:593:d77c1220f98e", "translation": "    /// # 示例"}
+{"id": "library/alloc/src/rcs/rc.rs:622:e0c1aa7dce27", "translation": "    /// 构造一个新的 `Rc`，里面的内容尚未初始化，"}

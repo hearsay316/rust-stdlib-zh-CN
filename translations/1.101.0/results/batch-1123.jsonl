@@ -1,0 +1,32 @@
+{"id":"library/core/src/ptr/mut_ptr.rs:2017:cd7f29277d89","translation":"    ///       切片永远不能跨越多次分配。"}
+{"id":"library/core/src/ptr/mut_ptr.rs:2019:2a73dae1f208","translation":"    ///     * 即使是零长度的切片，这个指针也必须是对齐的。这样要求的"}
+{"id":"library/core/src/ptr/mut_ptr.rs:2020:54c5658c8857","translation":"    ///       一个原因是，枚举布局优化可能依赖引用"}
+{"id":"library/core/src/ptr/mut_ptr.rs:2021:3317912dc57e","translation":"    ///       （包括任意长度的切片）是对齐且非空的这一点来区分"}
+{"id":"library/core/src/ptr/mut_ptr.rs:2022:7a61637c4672","translation":"    ///       它们和其他数据。你可以得到一个可用作 `data`"}
+{"id":"library/core/src/ptr/mut_ptr.rs:2023:b324036a53b2","translation":"    ///       的指针（用于零长度的切片），方法是用 [`NonNull::dangling()`]。"}
+{"id":"library/core/src/ptr/mut_ptr.rs:2025:2fcc05765458","translation":"    /// * 这个切片的总大小 `ptr.len() * size_of::<T>()` 不能大于 `isize::MAX`。"}
+{"id":"library/core/src/ptr/mut_ptr.rs:2026:ae6df368bf88","translation":"    ///   请看 [`pointer::offset`] 的安全说明。"}
+{"id":"library/core/src/ptr/mut_ptr.rs:2028:0bb81d522930","translation":"    /// * 你必须遵守 Rust 的别名规则，因为返回的生命周期 `'a` 是"}
+{"id":"library/core/src/ptr/mut_ptr.rs:2029:226ddb4271bb","translation":"    ///   任意选定的，不一定反映数据的实际生命周期。"}
+{"id":"library/core/src/ptr/mut_ptr.rs:2030:8e2cedda50e8","translation":"    ///   特别是，只要这个引用还存在，就不能通过任何其他指针"}
+{"id":"library/core/src/ptr/mut_ptr.rs:2031:bad44f0fcab6","translation":"    ///   访问（读取或写入）这个指针所指向的内存。"}
+{"id":"library/core/src/ptr/mut_ptr.rs:2033:01e456b41f0b","translation":"    /// 即使这个方法的结果没有被使用，这一点也适用！"}
+{"id":"library/core/src/ptr/mut_ptr.rs:2035:c7f6ba47158f","translation":"    /// 另请参阅 [`slice::from_raw_parts_mut`][]。"}
+{"id":"library/core/src/ptr/mut_ptr.rs:2037:6353ff98e595","translation":"    /// [valid]: crate::ptr#safety"}
+{"id":"library/core/src/ptr/mut_ptr.rs:2038:203cf3f16ef4","translation":"    /// [allocation]: crate::ptr#allocation"}
+{"id":"library/core/src/ptr/mut_ptr.rs:2040:0246584cc4c4","translation":"    /// # 在 const 求值期间 panic"}
+{"id":"library/core/src/ptr/mut_ptr.rs:2042:7a45cb4fde9d","translation":"    /// 如果在 const 求值期间无法确定这个指针是否为空，"}
+{"id":"library/core/src/ptr/mut_ptr.rs:2043:7cc70bf60aaf","translation":"    /// 此方法就会 panic。更多信息请看 [`is_null`]。"}
+{"id":"library/core/src/ptr/mut_ptr.rs:2045:d41a45fb3dfc","translation":"    /// [`is_null`]: #method.is_null-1"}
+{"id":"library/core/src/ptr/mut_ptr.rs:2059:545f9612173b","translation":"    /// 返回一个指向数组缓冲区的裸指针。"}
+{"id":"library/core/src/ptr/mut_ptr.rs:2061:d82c308f1ae9","translation":"    /// 这等价于把 `self` 转换为 `*mut T`，但更加类型安全。"}
+{"id":"library/core/src/ptr/mut_ptr.rs:2063:8bbfb351bb03","translation":"    /// # 示例"}
+{"id":"library/core/src/ptr/mut_ptr.rs:2078:ac9cc2d5e62d","translation":"    /// 返回一个指向包含整个数组的可变切片的裸指针。"}
+{"id":"library/core/src/ptr/mut_ptr.rs:2080:879be31c1d7d","translation":"    /// # 示例"}
+{"id":"library/core/src/ptr/mut_ptr.rs:2099:462316c9b3a9","translation":"/// 对于瘦指针，相等性是按地址比较的，地址由 [`<*mut T>::addr`](pointer::addr) 方法给出。"}
+{"id":"library/core/src/ptr/mut_ptr.rs:2113:b0afc61daf58","translation":"/// 指针相等是一个等价关系。"}
+{"id":"library/core/src/ptr/mut_ptr.rs:2121:caf0a8e7d662","translation":"/// 对于瘦指针，比较是按地址进行的，地址由 [`<*mut T>::addr`](pointer::addr) 方法给出。"}
+{"id":"library/core/src/ptr/mut_ptr.rs:2141:91ca0124374c","translation":"/// 对于瘦指针，比较是按地址进行的，地址由 [`<*mut T>::addr`](pointer::addr) 方法给出。"}
+{"id":"library/core/src/ptr/mut_ptr.rs:2181:6bfc30d5965c","translation":"    /// 返回 [`null_mut()`][crate::ptr::null_mut] 的默认值。"}
+{"id":"library/core/src/ptr/non_null.rs:11:2f1756d2b34e","translation":"/// 和 `*mut T` 一样，但非零，并且是[协变][covariant]的。"}
+{"id":"library/core/src/ptr/non_null.rs:13:0f0aa437c94c","translation":"/// 在用裸指针构建数据结构时，通常就应该用它，"}

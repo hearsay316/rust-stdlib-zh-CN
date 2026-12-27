@@ -1,0 +1,32 @@
+{"id": "library/core/src/ptr/mod.rs:756:4cc065ac39ea", "translation": "///   trait 对象，因为它们不能被读出到栈上并"}
+{"id": "library/core/src/ptr/mod.rs:757:d3c67a6cbe2f", "translation": "///   正常丢弃。"}
+{"id": "library/core/src/ptr/mod.rs:759:f9875dc58fbe", "translation": "/// * 在丢弃手动分配的内存时，这样做比用 [`ptr::read`]"}
+{"id": "library/core/src/ptr/mod.rs:760:6747c9cd2e88", "translation": "///   对优化器更友好（例如在以下东西的实现中："}
+{"id": "library/core/src/ptr/mod.rs:761:ee2e0bca4598", "translation": "///   `Box`/`Rc`/`Vec`），因为编译器不需要证明省略这次复制"}
+{"id": "library/core/src/ptr/mod.rs:762:eef1d1cefd08", "translation": "///   是健全的。"}
+{"id": "library/core/src/ptr/mod.rs:764:50999654e1f5", "translation": "/// * 它可以用来丢弃[被固定][pinned]的数据，只要 `T` 不是 `repr(packed)`"}
+{"id": "library/core/src/ptr/mod.rs:765:5e0f71fd53c3", "translation": "///   （被固定的数据在丢弃前不能被移动）。"}
+{"id": "library/core/src/ptr/mod.rs:767:55c3b4c1b81d", "translation": "/// 未对齐的值不能就地丢弃，必须先把它们复制到一个对齐的"}
+{"id": "library/core/src/ptr/mod.rs:768:c39a6123688f", "translation": "/// 位置，用的是 [`ptr::read_unaligned`]。对于 packed 结构体，这个移动"}
+{"id": "library/core/src/ptr/mod.rs:769:31f21203d2dc", "translation": "/// 是由编译器自动完成的。这意味着 packed 结构体的字段"}
+{"id": "library/core/src/ptr/mod.rs:770:e851f9b09b37", "translation": "/// 不是就地丢弃的。"}
+{"id": "library/core/src/ptr/mod.rs:772:a701267c05d1", "translation": "/// [`ptr::read`]: self::read"}
+{"id": "library/core/src/ptr/mod.rs:773:39febdaba972", "translation": "/// [`ptr::read_unaligned`]: self::read_unaligned"}
+{"id": "library/core/src/ptr/mod.rs:774:aae66543fc0e", "translation": "/// [pinned]: crate::pin"}
+{"id": "library/core/src/ptr/mod.rs:776:20522e03ce96", "translation": "/// # 安全要求"}
+{"id": "library/core/src/ptr/mod.rs:778:fa5e873a6dea", "translation": "/// 如果违反了下面任何一个条件，行为就是未定义的："}
+{"id": "library/core/src/ptr/mod.rs:780:84b3c735179f", "translation": "/// * `to_drop` 必须对读取和写入都[有效][valid]。"}
+{"id": "library/core/src/ptr/mod.rs:782:bf9be48d6ace", "translation": "/// * `to_drop` 必须正确对齐，即使 `T` 的大小是 0。"}
+{"id": "library/core/src/ptr/mod.rs:784:9f04c139016d", "translation": "/// * `to_drop` 必须非空，即使 `T` 的大小是 0。"}
+{"id": "library/core/src/ptr/mod.rs:786:1cecf01d1d92", "translation": "/// * `to_drop` 指向的值必须是可以有效丢弃的，这可能意味着"}
+{"id": "library/core/src/ptr/mod.rs:787:ec7f2d01eeef", "translation": "///   它必须维持额外的不变量。这些不变量取决于"}
+{"id": "library/core/src/ptr/mod.rs:788:01353a14d0f6", "translation": "///   被丢弃的值的类型。例如，在丢弃一个 Box 时，这个 box 的"}
+{"id": "library/core/src/ptr/mod.rs:789:2381c4dedc31", "translation": "///   指向堆的指针必须是有效的。"}
+{"id": "library/core/src/ptr/mod.rs:791:03b042dc0475", "translation": "/// * 在 `drop_in_place` 执行期间，访问"}
+{"id": "library/core/src/ptr/mod.rs:792:0e2f4dc01652", "translation": "///   `to_drop` 各部分的唯一方式是通过 `&mut self` 引用，这些引用被提供给"}
+{"id": "library/core/src/ptr/mod.rs:793:0f1c6474450f", "translation": "///   `drop_in_place` 调用的 `Drop::drop` 方法。"}
+{"id": "library/core/src/ptr/mod.rs:795:030b72a9f52b", "translation": "/// 此外，如果 `T` 不是 [`Copy`]，在"}
+{"id": "library/core/src/ptr/mod.rs:796:eab1c3fb5b05", "translation": "/// 调用 `drop_in_place` 之后使用被指向的值可能导致未定义行为。注意 `*to_drop ="}
+{"id": "library/core/src/ptr/mod.rs:797:687a88d6562b", "translation": "/// foo` 算作使用，因为它会导致这个值再次被"}
+{"id": "library/core/src/ptr/mod.rs:798:c0c7b66d7368", "translation": "/// 丢弃。[`write()`] 可以用来覆盖数据而不丢弃"}
+{"id": "library/core/src/ptr/mod.rs:799:219107275890", "translation": "/// 它。"}

@@ -1,0 +1,29 @@
+{"id":"library/core/src/task/wake.rs:628:847e50e2dadd","translation":"    /// 把 `source` 的一个克隆赋值给 `self`，除非 [`self.will_wake(source)`][Waker::will_wake] 本来就返回 true。"}
+{"id":"library/core/src/task/wake.rs:630:52b99d968672","translation":"    /// 这个方法比直接把 `source.clone()` 赋值给 `self` 更好，"}
+{"id":"library/core/src/task/wake.rs:631:35980513e36d","translation":"    /// 因为如果 `self` 已经是同一个 waker，它可以避免克隆 waker。"}
+{"id":"library/core/src/task/wake.rs:633:591eb027e2cd","translation":"    /// # 示例"}
+{"id":"library/core/src/task/wake.rs:694:ff8e6c707c85","translation":"/// `LocalWaker` 和 [`Waker`] 类似，但它没有实现 [`Send`] 或 [`Sync`]。"}
+{"id":"library/core/src/task/wake.rs:696:9aca57b029b0","translation":"/// 这个句柄封装了一个 [`RawWaker`] 实例，它定义了"}
+{"id":"library/core/src/task/wake.rs:697:bcbb9d87bcd3","translation":"/// 执行器特有的唤醒行为。"}
+{"id":"library/core/src/task/wake.rs:699:84383f145889","translation":"/// 可以用 [`local_waker`] 方法从 `Context` 里请求得到本地 waker。"}
+{"id":"library/core/src/task/wake.rs:701:1b59c969d96f","translation":"/// 一个 `LocalWaker` 的典型生命周期是这样的：它由执行器构造，用"}
+{"id":"library/core/src/task/wake.rs:702:81161eedfeb0","translation":"/// [`ContextBuilder`] 包进一个 [`Context`] 里，然后被传给 [`Future::poll()`]。之后，如果这个 future 选择返回"}
+{"id":"library/core/src/task/wake.rs:703:0b1b07ce0f5a","translation":"/// [`Poll::Pending`]，它就必须想办法把这个 waker 存起来，并在适当的时候调用 [`LocalWaker::wake()`]，"}
+{"id":"library/core/src/task/wake.rs:704:c49d3ffabf46","translation":"/// 也就是在这个 future 应该再次被轮询的时候。"}
+{"id":"library/core/src/task/wake.rs:706:ac5a94355a79","translation":"/// 它实现了 [`Clone`]，但没有实现 [`Send`] 和 [`Sync`]；因此，本地 waker 不能"}
+{"id":"library/core/src/task/wake.rs:707:ac3b81b71109","translation":"/// 被移动到其他线程。一般来说，在决定用 waker 还是本地 waker 时，"}
+{"id":"library/core/src/task/wake.rs:708:f3fa574b6075","translation":"/// 除非 waker 需要被发送到其他线程，否则本地 waker 更可取。这是因为"}
+{"id":"library/core/src/task/wake.rs:709:1304b7db10c1","translation":"/// waker 可能带来和内存同步有关的额外开销。"}
+{"id":"library/core/src/task/wake.rs:711:0472eb5b312e","translation":"/// 注意，最好使用 `local_waker.clone_from(&new_waker)`，而不是"}
+{"id":"library/core/src/task/wake.rs:712:293ba96c8c8a","translation":"/// `*local_waker = new_waker.clone()`，因为如果两个 waker"}
+{"id":"library/core/src/task/wake.rs:713:46db3d200201","translation":"/// [唤醒的是同一个任务](Self::will_wake)，前者会避免不必要的 waker 克隆。"}
+{"id":"library/core/src/task/wake.rs:715:62970db7c639","translation":"/// # 示例"}
+{"id":"library/core/src/task/wake.rs:716:110d28de8c2b","translation":"/// 用本地 waker 实现一个和 `std::thread::yield_now()` 类似的 future。"}
+{"id":"library/core/src/task/wake.rs:740:318264cea403","translation":"/// [`Future::poll()`]: core::future::Future::poll"}
+{"id":"library/core/src/task/wake.rs:741:1c1a6df041b2","translation":"/// [`Poll::Pending`]: core::task::Poll::Pending"}
+{"id":"library/core/src/task/wake.rs:742:7e2ea074bc9a","translation":"/// [`local_waker`]: core::task::Context::local_waker"}
+{"id":"library/core/src/task/wake.rs:753:b17241e05ba5","translation":"    /// 唤醒和这个 `LocalWaker` 相关联的任务。"}
+{"id":"library/core/src/task/wake.rs:755:f97825e4bb9a","translation":"    /// 只要执行器一直在运行，并且这个任务还没有结束，"}
+{"id":"library/core/src/task/wake.rs:756:2a80539316f1","translation":"    /// 就能保证每次调用 [`wake()`](Self::wake)（或"}
+{"id":"library/core/src/task/wake.rs:757:abb76b88adcb","translation":"    /// [`wake_by_ref()`](Self::wake_by_ref)）之后，至少会有一次"}
+{"id":"library/core/src/task/wake.rs:758:56cdffad9b5d","translation":"    /// 对这个 `LocalWaker` 所属任务的 [`poll()`]。这使得"}

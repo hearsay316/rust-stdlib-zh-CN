@@ -1,0 +1,28 @@
+{"id":"library/alloc/src/alloc.rs:96:ea997e69c02a","translation":"/// 这个函数会把调用转交给选定分配器的 [`GlobalAlloc::alloc`] 方法。"}
+{"id":"library/alloc/src/alloc.rs:97:5d184c8c7057","translation":"/// 如果用 `#[global_allocator]` 属性（贴在代码上的标记）注册了分配器，就选它。"}
+{"id":"library/alloc/src/alloc.rs:98:2c4df256e4a8","translation":"/// 否则，选用 `std` crate（Rust 代码包）里的默认分配器。"}
+{"id":"library/alloc/src/alloc.rs:100:e433f5e058ac","translation":"/// 但要注意：调用这个函数，*并不*等同于直接调用"}
+{"id":"library/alloc/src/alloc.rs:101:ee7a4156c013","translation":"/// 注册的分配器的 [`GlobalAlloc::alloc`] 方法。使用这个函数时，"}
+{"id":"library/alloc/src/alloc.rs:102:01be215ebfd8","translation":"/// 除了文档写明的要求，不能对分配器的做法作任何假设。"}
+{"id":"library/alloc/src/alloc.rs:103:bd0faf3c8b5e","translation":"/// 具体来说："}
+{"id":"library/alloc/src/alloc.rs:105:3dc9b2937611","translation":"/// - 这个函数可能完全跳过底层分配器，不保证每次都调用它。比如，"}
+{"id":"library/alloc/src/alloc.rs:106:3022c5f02992","translation":"///   编译器（把源代码转成可运行程序的工具）如果能确认用栈变量（放在函数临时空间里的变量）就够了，就可以省掉这次分配。编译器"}
+{"id":"library/alloc/src/alloc.rs:107:c7920ff74bbc","translation":"///   也可以把多次分配合成一次，只要它能同时调整"}
+{"id":"library/alloc/src/alloc.rs:108:6a29b94e3884","translation":"///   所有对应的内存释放操作。"}
+{"id":"library/alloc/src/alloc.rs:109:29d23ebe9035","translation":"/// - 这个函数分配的内存，其大小和最低对齐要求（起始地址必须是某个数的倍数）"}
+{"id":"library/alloc/src/alloc.rs:110:e0e85e71aafd","translation":"///   都恰好由 `layout` 指定，即使底层分配器给出了更强的保证也一样。"}
+{"id":"library/alloc/src/alloc.rs:111:dacb765c3415","translation":"/// - 这块内存只能通过调用 [`dealloc`] 或 [`realloc`] 来释放。尤其要注意，"}
+{"id":"library/alloc/src/alloc.rs:112:36a8d2570e3e","translation":"///   指向这块内存的指针（用来找到这块内存的值），不能直接传给底层 [`GlobalAlloc`] 的相应方法。"}
+{"id":"library/alloc/src/alloc.rs:113:05d3d88ded0c","translation":"///   在调用那两个函数中的任何一个之前，访问这块内存时，"}
+{"id":"library/alloc/src/alloc.rs:114:dc098bd683b6","translation":"///   如果用的指针不是从本函数的返回值派生出来的，就会发生未定义行为（Rust 不规定会发生什么）。"}
+{"id":"library/alloc/src/alloc.rs:115:1d4e6dbfb845","translation":"///   比如，不能用底层分配器可能留在内部的指针来访问。"}
+{"id":"library/alloc/src/alloc.rs:116:5043622716e6","translation":"/// - 这个函数会让内存内容恢复到未初始化状态（不能把里面的内容当作有效值读），然后才交给你。所以即使"}
+{"id":"library/alloc/src/alloc.rs:117:d13764b67665","translation":"///   你控制着底层分配器，也知道它确实为这块内存写过初始值，"}
+{"id":"library/alloc/src/alloc.rs:118:645ce3134f59","translation":"///   也不能指望拿到的内存仍然是已初始化的。"}
+{"id":"library/alloc/src/alloc.rs:120:c8d1a91db469","translation":"/// 本函数保证绝不会引发栈展开（发生 panic 后逐层退出函数并清理）。不过，如果调用方"}
+{"id":"library/alloc/src/alloc.rs:121:d68602aec70e","translation":"/// 用 [`handle_alloc_error`] 处理错误，以后仍有可能发生栈展开。"}
+{"id":"library/alloc/src/alloc.rs:123:3f8f3333feab","translation":"/// 建议优先在 `Global` 上调用 [`Allocator::allocate`]。"}
+{"id":"library/alloc/src/alloc.rs:125:c18ecf4dc75a","translation":"/// # 安全要求"}
+{"id":"library/alloc/src/alloc.rs:127:8846a0c6dc9b","translation":"/// 见 [`GlobalAlloc::alloc`]。"}
+{"id":"library/alloc/src/alloc.rs:129:7183eeb3b711","translation":"/// # 示例"}
+{"id":"library/alloc/src/alloc.rs:162:3afa89a517dd","translation":"/// 用全局分配器（为整个程序分配和释放内存的部件）释放内存。"}

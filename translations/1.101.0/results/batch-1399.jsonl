@@ -1,0 +1,33 @@
+{"id":"library/std/src/fs.rs:733:6a5a82646bab","translation":"    /// 易读的代码。你不用写"}
+{"id":"library/std/src/fs.rs:734:5bd35c709502","translation":"    /// `OpenOptions::new().append(true).open(\"example.log\")`，"}
+{"id":"library/std/src/fs.rs:735:c98f9ae5ec77","translation":"    /// 而可以写 `File::options().append(true).open(\"example.log\")`。这样"}
+{"id":"library/std/src/fs.rs:736:978473efd7f6","translation":"    /// 还省去了导入 `OpenOptions` 的麻烦。"}
+{"id":"library/std/src/fs.rs:738:595a6dfab87e","translation":"    /// 更多细节请参阅 [`OpenOptions::new`] 函数。"}
+{"id":"library/std/src/fs.rs:740:6610ce92d957","translation":"    /// # 示例"}
+{"id":"library/std/src/fs.rs:759:41e1198a8cee","translation":"    /// 尝试把操作系统内部的所有文件内容和元数据同步到磁盘上。"}
+{"id":"library/std/src/fs.rs:761:98cefe6e3275","translation":"    /// 这个函数会尝试确保所有内存中的数据在返回之前都已经写到了"}
+{"id":"library/std/src/fs.rs:762:d4eabb817630","translation":"    /// 文件系统里。"}
+{"id":"library/std/src/fs.rs:764:e7b2e7d39dc0","translation":"    /// 可以用它来处理那些原本只有在关闭"}
+{"id":"library/std/src/fs.rs:765:363e3978047e","translation":"    /// `File` 时才会被发现的错误，因为 drop 掉一个 `File` 会忽略所有错误。"}
+{"id":"library/std/src/fs.rs:766:7ab675c9eb3b","translation":"    /// 不过要注意，`sync_all` 一般比通过 drop 来关闭文件更昂贵，"}
+{"id":"library/std/src/fs.rs:767:040ceee9465e","translation":"    /// 因为后者并不要求一直阻塞到数据已经"}
+{"id":"library/std/src/fs.rs:768:441c7a196d14","translation":"    /// 写入文件系统为止。"}
+{"id":"library/std/src/fs.rs:770:5a32541ae7ee","translation":"    /// 如果不需要同步元数据，请改用 [`sync_data`]。"}
+{"id":"library/std/src/fs.rs:772:06e0369d01be","translation":"    /// [`sync_data`]: File::sync_data"}
+{"id":"library/std/src/fs.rs:774:137a89452bde","translation":"    /// # 示例"}
+{"id":"library/std/src/fs.rs:794:55c741a2cd5d","translation":"    /// 这个函数和 [`sync_all`] 类似，只不过它可能不会"}
+{"id":"library/std/src/fs.rs:795:1c70db1613f8","translation":"    /// 把文件的元数据同步到文件系统。"}
+{"id":"library/std/src/fs.rs:797:c64c7a6d5268","translation":"    /// 这是为那些必须同步内容、但不需要磁盘上"}
+{"id":"library/std/src/fs.rs:798:daac5d06ec54","translation":"    /// 的元数据的用法准备的。这个方法的目的是减少磁盘"}
+{"id":"library/std/src/fs.rs:799:6fdd9d5e5761","translation":"    /// 操作。"}
+{"id":"library/std/src/fs.rs:801:95b65f17e616","translation":"    /// 注意，在一些平台上，它可能只是简单地通过"}
+{"id":"library/std/src/fs.rs:802:5eab33975369","translation":"    /// [`sync_all`] 来实现的。"}
+{"id":"library/std/src/fs.rs:804:755bae72e7cb","translation":"    /// [`sync_all`]: File::sync_all"}
+{"id":"library/std/src/fs.rs:806:ddec6ae7644a","translation":"    /// # 示例"}
+{"id":"library/std/src/fs.rs:826:c3c69a401692","translation":"    /// 获取这个文件的独占锁（exclusive lock）。会阻塞到能够获取这把锁为止。"}
+{"id":"library/std/src/fs.rs:828:95098d53fc98","translation":"    /// 这会获取一把独占锁。在这个进程或任何其他进程中，都不能通过*其他*"}
+{"id":"library/std/src/fs.rs:829:e5e8389d3bde","translation":"    /// 文件句柄为这个文件获取另一把锁。"}
+{"id":"library/std/src/fs.rs:830:ce7756acf7a5","translation":"    /// 如果这个文件句柄/描述符（或它的一个副本）已经持有了一把锁，确切的行为"}
+{"id":"library/std/src/fs.rs:831:8c6925238f92","translation":"    /// 是未指定的，并且取决于平台，其中包括有可能死锁。"}
+{"id":"library/std/src/fs.rs:832:de72396c3ce7","translation":"    /// 不过，如果这个方法返回了，那就是已经持有了独占锁。"}
+{"id":"library/std/src/fs.rs:834:98b9019dab0c","translation":"    /// 这可能是建议锁（由程序自愿遵守），也可能是强制锁（由系统强制执行）。它是为配合 [`lock`]、"}

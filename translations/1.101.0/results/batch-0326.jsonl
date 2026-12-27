@@ -1,0 +1,29 @@
+{"id":"library/core/src/alloc/mod.rs:763:2d8b0adf8b3b","translation":"/// 举例来说，假设 `A` 是一种在被丢弃时会收回内存的分配器，而且通过 `&'static A` 得到的内存块"}
+{"id":"library/core/src/alloc/mod.rs:764:95e676766998","translation":"/// 只有在显式调用释放时才会被收回，即便如此，`&'static A` 仍然*不能*实现"}
+{"id":"library/core/src/alloc/mod.rs:765:3d2e91b548e1","translation":"/// 这个 trait。这是因为：可以先用 `A` 的一个实例，通过 `&A` 来分配内存，然后"}
+{"id":"library/core/src/alloc/mod.rs:766:77782acdcb07","translation":"/// 丢弃 `A`，这样不用显式调用释放就能收回内存。`&A` 是 `&'static A` 的父类型，所以"}
+{"id":"library/core/src/alloc/mod.rs:767:2f84c548cde4","translation":"/// 这就违反了“所有父类型的所有实例都要遵守”这条要求。"}
+{"id":"library/core/src/alloc/mod.rs:769:4cce466889a1","translation":"/// 这条要求非常严格，为的是防范与例如 `Pin::clone` 之间在[极端情况下的相互影响][pin-clone-issue]。"}
+{"id":"library/core/src/alloc/mod.rs:771:c5c7a7d76eee","translation":"/// 具体来说，必须保证以下几点："}
+{"id":"library/core/src/alloc/mod.rs:772:44975e1c9328","translation":"/// - 分配器的析构函数不会收回已分配的内存；"}
+{"id":"library/core/src/alloc/mod.rs:773:e50d277f0a1b","translation":"/// - 分配器不提供能用来收回已分配内存的安全 API（即使是经由 `&mut` 也不行）；"}
+{"id":"library/core/src/alloc/mod.rs:774:fa73b7e6b897","translation":"/// - 分配器的生命周期结束之后，不能让等价的分配器（例如 `&'a A` 对应的 `A`）"}
+{"id":"library/core/src/alloc/mod.rs:775:a3ecb30de6ed","translation":"///   有机会收回已分配的内存；并且"}
+{"id":"library/core/src/alloc/mod.rs:776:b6544024b71e","translation":"/// - 以上几条对所有等价的分配器也同样成立（见 [`Allocator`] 的文档）。"}
+{"id":"library/core/src/alloc/mod.rs:778:c9f5f6baf0f3","translation":"/// 对于 `System` 或 `Global` 这样的分配器来说，这个 trait 的安全要求自然就能满足。"}
+{"id":"library/core/src/alloc/mod.rs:780:10f2b1230b31","translation":"/// [`Pin`]: core::pin::Pin"}
+{"id":"library/core/src/alloc/mod.rs:781:0e6d201ea751","translation":"/// [*ownership*]: Allocator#memory-ownership"}
+{"id":"library/core/src/alloc/mod.rs:782:951d435e0ad7","translation":"/// [pin-clone-issue]: https://github.com/rust-lang/rust/issues/157089"}
+{"id":"library/core/src/alloc/mod.rs:898:98c1fe86a635","translation":"/// 把工作直接交给被固定的分配器去做。要求"}
+{"id":"library/core/src/alloc/mod.rs:899:c20b693eb9e1","translation":"/// [`Pin`](core::pin::Pin) 里面的智能指针（能访问数据，还能处理额外任务的指针）是行为正常的。"}
+{"id":"library/core/src/alloc/mod.rs:901:e304c65f4262","translation":"/// 这个 trait（规定类型需要提供哪些能力的约定）的实现还不稳定，只能在 nightly（每日构建的开发版）上配合 `feature(allocator_ext)` 使用。"}
+{"id":"library/core/src/alloc/mod.rs:902:e0fa5b8d7862","translation":"/// 将来它可能会被修改或删除。"}
+{"id":"library/core/src/alloc/mod.rs:964:d982307c2106","translation":"/// 这个 trait（规定类型需要提供哪些能力的约定）的实现还不稳定，只能在 nightly（每日构建的开发版）上配合 `feature(allocator_ext)` 使用。"}
+{"id":"library/core/src/alloc/mod.rs:996:7cdea2f94689","translation":"/// 用于分配器的标记 trait（没有任何方法，只是给类型贴个标签），在稳定版里只有 `Global` 实现了它。"}
+{"id":"library/core/src/alloc/mod.rs:998:25b4c6241db5","translation":"/// 启用 `feature(allocator_ext)` 之后，标准库（std）里的全部分配器都会实现这个 trait，"}
+{"id":"library/core/src/alloc/mod.rs:999:a236085c0356","translation":"/// 任何显式实现它的下游分配器（使用这个库的外部代码里的分配器）也会实现。"}
+{"id":"library/core/src/alloc/mod.rs:1001:c12fd8915e96","translation":"/// 每当一个函数构造出的类型带有"}
+{"id":"library/core/src/alloc/mod.rs:1002:82db437a6231","translation":"/// `#[unstable] A: Allocator = Global` 参数，而这个函数可能在"}
+{"id":"library/core/src/alloc/mod.rs:1003:16338e9630dc","translation":"/// `A != Global` 的情况下被调用，就会把这个 trait 用作约束（对泛型参数提出的条件）。"}
+{"id":"library/core/src/alloc/mod.rs:1005:77bcd14f9f1d","translation":"/// 这样做是为了防止稳定版代码构造出 `Arc<T, NotGlobal>` 这样的东西，例如"}
+{"id":"library/core/src/alloc/mod.rs:1006:10c54bcbd02c","translation":"/// 通过 `From<Box<T, A>> for Arc<T, A>` 这个实现来构造。"}

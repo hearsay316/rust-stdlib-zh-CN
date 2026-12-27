@@ -1,0 +1,29 @@
+{"id":"library/core/src/cell.rs:89:a333aab0fc97","translation":"//! [`OnceCell::get_or_init`] 时都用同一个函数。[`LazyCell`] 提供的正是这种功能："}
+{"id":"library/core/src/cell.rs:90:2fad05209fa2","translation":"//! 它把存放 `T` 的单元和 `F` 这样的函数配成一对，并且在给出 `&T` 之前总会先调用 `F`。"}
+{"id":"library/core/src/cell.rs:91:79aa4256ef59","translation":"//! 这一切都是隐式发生的：只要尝试对 LazyCell 解引用来取得它的内容，"}
+{"id":"library/core/src/cell.rs:92:e7e56e3bf437","translation":"//! 因此，在一个由常量初始化好的位置上使用它，要透明得多。"}
+{"id":"library/core/src/cell.rs:94:135aab5d9d17","translation":"//! 不符合这种情况的更复杂的用法，可以改用 `OnceCell<T>` 来实现。"}
+{"id":"library/core/src/cell.rs:96:a402f62d5ead","translation":"//! `LazyCell` 的工作方式是提供一个会调用该函数的 `impl Deref` 实现，"}
+{"id":"library/core/src/cell.rs:97:25479f8f1420","translation":"//! 所以你只要通过解引用就能使用它（例如 `*lazy_cell` 或 `lazy_cell.deref()`）。"}
+{"id":"library/core/src/cell.rs:99:8ca57702c22f","translation":"//! 与 `LazyCell<T, F>` 对应的 [`Sync`] 版本是 [`LazyLock<T, F>`]。"}
+{"id":"library/core/src/cell.rs:101:cd1e9c313102","translation":"//! # 什么时候该选内部可变性"}
+{"id":"library/core/src/cell.rs:103:0a8a5b6ac7a2","translation":"//! 更常见的继承可变性（修改值时必须独占访问）是"}
+{"id":"library/core/src/cell.rs:104:35a6c98fcc33","translation":"//! 让 Rust 能够对指针别名做出严密推理的关键语言特性之一，"}
+{"id":"library/core/src/cell.rs:105:3e0a554b58da","translation":"//! 从而在编译阶段就静态地防止导致崩溃的错误。因此，人们更倾向于用继承可变性，"}
+{"id":"library/core/src/cell.rs:106:4fdb16ad9434","translation":"//! 而内部可变性多少算是不得已的办法。不过，既然单元类型让本来"}
+{"id":"library/core/src/cell.rs:107:8dbeb4e36d6a","translation":"//! 不允许的修改成为可能，那么有时使用内部可变性可能是合适的，"}
+{"id":"library/core/src/cell.rs:108:4017d7827195","translation":"//! 甚至是*必须*的，例如："}
+{"id":"library/core/src/cell.rs:110:1e149b0d523b","translation":"//! * 在不可变的东西“内部”引入可变性"}
+{"id":"library/core/src/cell.rs:111:592f88e7438e","translation":"//! * 逻辑上不可变的方法的实现细节。"}
+{"id":"library/core/src/cell.rs:112:0fce67916002","translation":"//! * 会修改值的 [`Clone`] 实现。"}
+{"id":"library/core/src/cell.rs:114:adea3bc74193","translation":"//! ## 在不可变的东西“内部”引入可变性"}
+{"id":"library/core/src/cell.rs:116:f4502a30bde5","translation":"//! 许多共享智能指针类型（包括 [`Rc<T>`] 和 [`Arc<T>`]）提供的容器可以"}
+{"id":"library/core/src/cell.rs:117:d1388099286b","translation":"//! 被克隆，并在多方之间共享。由于其中装的值可能被多个别名指向，它们"}
+{"id":"library/core/src/cell.rs:118:ef07d39377eb","translation":"//! 只能用 `&` 借用，不能用 `&mut` 借用。要是没有单元，就根本"}
+{"id":"library/core/src/cell.rs:119:358802437e4a","translation":"//! 无法修改这些智能指针里面的数据。"}
+{"id":"library/core/src/cell.rs:121:d05b39101cbd","translation":"//! 因此，一种很常见的做法是把 `RefCell<T>` 放进共享指针类型里，以此重新引入"}
+{"id":"library/core/src/cell.rs:122:2d11289daf88","translation":"//! 可变性："}
+{"id":"library/core/src/cell.rs:148:e620a7658693","translation":"//! 注意，这个例子用的是 `Rc<T>` 而不是 `Arc<T>`。`RefCell<T>` 是给单线程"}
+{"id":"library/core/src/cell.rs:149:dff3a1dfc4d5","translation":"//! 场景用的。多线程场景下如果需要共享可变性，请考虑用 [`RwLock<T>`] 或 [`Mutex<T>`]"}
+{"id":"library/core/src/cell.rs:150:0933602c0f28","translation":"//! 这样的类型。"}
+{"id":"library/core/src/cell.rs:152:1f4c75ad0ecd","translation":"//! ## 逻辑上不可变的方法的实现细节"}

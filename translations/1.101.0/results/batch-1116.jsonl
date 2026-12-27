@@ -1,0 +1,29 @@
+{"id": "library/core/src/ptr/mut_ptr.rs:1116:47751bfd166f", "translation": "    /// 仍会造成未定义行为。而 [`add`]"}
+{"id": "library/core/src/ptr/mut_ptr.rs:1117:82a846c103ac", "translation": "    /// 可以进行更好的优化，所以在重视性能的代码中更适合使用它。"}
+{"id": "library/core/src/ptr/mut_ptr.rs:1119:dad00233b173", "translation": "    /// 延后进行的检查只看最终被解引用的指针值，不看"}
+{"id": "library/core/src/ptr/mut_ptr.rs:1120:c31f55ee8f07", "translation": "    /// 计算最终结果时用到的中间值。例如，"}
+{"id": "library/core/src/ptr/mut_ptr.rs:1121:59a23a473f77", "translation": "    /// `x.wrapping_add(o).wrapping_sub(o)` 总是等于 `x`。换句话说，离开"}
+{"id": "library/core/src/ptr/mut_ptr.rs:1122:27948edec982", "translation": "    /// 内存分配区后再进入其中，也是允许的。"}
+{"id": "library/core/src/ptr/mut_ptr.rs:1124:2d73fa64552d", "translation": "    /// [`add`]: #method.add"}
+{"id": "library/core/src/ptr/mut_ptr.rs:1125:f108c7429c70", "translation": "    /// [allocation]: crate::ptr#allocation"}
+{"id": "library/core/src/ptr/mut_ptr.rs:1127:8c8f6e89c761", "translation": "    /// # 示例"}
+{"id": "library/core/src/ptr/mut_ptr.rs:1156:47a6c5d29c33", "translation": "    /// 使用回绕运算（超出数值范围后从另一端继续）给指针增加一个以字节计的无符号偏移量。"}
+{"id": "library/core/src/ptr/mut_ptr.rs:1158:6ece5d85ce15", "translation": "    /// `count` 以字节为单位。"}
+{"id": "library/core/src/ptr/mut_ptr.rs:1160:cc418f9bf139", "translation": "    /// 这只是为了方便：先把指针转换成 `u8` 指针，再"}
+{"id": "library/core/src/ptr/mut_ptr.rs:1161:51fada49f811", "translation": "    /// 对它调用 [wrapping_add][pointer::wrapping_add]。文档请看那个方法。"}
+{"id": "library/core/src/ptr/mut_ptr.rs:1163:f95f2a7d0672", "translation": "    /// 对于指向非 `Sized` 类型（大小不固定）的指针，此操作只会改变数据指针，"}
+{"id": "library/core/src/ptr/mut_ptr.rs:1164:cdef84eda662", "translation": "    /// 不会改变元数据。"}
+{"id": "library/core/src/ptr/mut_ptr.rs:1173:b8d814c58dc7", "translation": "    /// 使用回绕运算（超出数值范围后从另一端继续）给指针减去一个无符号偏移量。"}
+{"id": "library/core/src/ptr/mut_ptr.rs:1175:40e588a0ba8e", "translation": "    /// `count` 以 T 为单位；例如，`count` 为 3 表示指针的偏移量为"}
+{"id": "library/core/src/ptr/mut_ptr.rs:1176:7c01074fd0ef", "translation": "    /// `3 * size_of::<T>()` 个字节。"}
+{"id": "library/core/src/ptr/mut_ptr.rs:1178:23cad9906877", "translation": "    /// # 安全要求"}
+{"id": "library/core/src/ptr/mut_ptr.rs:1180:c8bca9bb2f22", "translation": "    /// 此操作本身总是安全的，但使用得到的指针并不安全。"}
+{"id": "library/core/src/ptr/mut_ptr.rs:1182:d739e6453fc5", "translation": "    /// 得到的指针会“记住”`self` 所指向的[内存分配区][allocation]；不能"}
+{"id": "library/core/src/ptr/mut_ptr.rs:1183:ef5c97f848e5", "translation": "    /// 用它读写其他内存分配区。"}
+{"id": "library/core/src/ptr/mut_ptr.rs:1185:66cb0b63445e", "translation": "    /// 换句话说，`let z = x.wrapping_sub((x as usize) - (y as usize))` *不会*让 `z`"}
+{"id": "library/core/src/ptr/mut_ptr.rs:1186:ba2995c1db1e", "translation": "    /// 等同于 `y`，即使我们假设 `T` 的大小为 `1` 且没有溢出：`z` 仍然"}
+{"id": "library/core/src/ptr/mut_ptr.rs:1187:8713847fc011", "translation": "    /// 属于 `x` 所属的对象；对它解引用是未定义行为，除非"}
+{"id": "library/core/src/ptr/mut_ptr.rs:1188:9d3c6174a5c2", "translation": "    /// `x` 和 `y` 指向同一内存分配区。"}
+{"id": "library/core/src/ptr/mut_ptr.rs:1190:d2f72042c29e", "translation": "    /// 与 [`sub`] 相比，此方法主要是推迟了必须始终留在同一内存分配区内的要求："}
+{"id": "library/core/src/ptr/mut_ptr.rs:1191:e869cb95ec70", "translation": "    /// 越过对象边界时，[`sub`] 会立即造成未定义行为；"}
+{"id": "library/core/src/ptr/mut_ptr.rs:1192:498fbc9bd892", "translation": "    /// `wrapping_sub` 会生成一个指针，但如果解引用的指针超出了它所属对象的范围，"}

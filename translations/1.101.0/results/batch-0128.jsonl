@@ -1,0 +1,30 @@
+{"id":"library/alloc/src/ffi/c_str.rs:325:507f1926e806","translation":"    /// 的是一个真正的字节向量，而不是任何能用 Into 转换成字节向量的东西。"}
+{"id":"library/alloc/src/ffi/c_str.rs:327:cf80e934fccf","translation":"    /// # 安全要求"}
+{"id":"library/alloc/src/ffi/c_str.rs:329:7739b620cdf4","translation":"    /// 调用者必须保证 `v` 的内容里没有 nul 字节。"}
+{"id":"library/alloc/src/ffi/c_str.rs:331:202adb2682d7","translation":"    /// # 示例"}
+{"id":"library/alloc/src/ffi/c_str.rs:355:1628977d2e13","translation":"    /// 重新取得一个 `CString` 的所有权，这个字符串之前通过"}
+{"id":"library/alloc/src/ffi/c_str.rs:356:c13dcf4417e1","translation":"    /// [`CString::into_raw`] 交给了 C。"}
+{"id":"library/alloc/src/ffi/c_str.rs:358:125be3e68456","translation":"    /// 另外，字符串的长度会根据这个指针重新计算出来。"}
+{"id":"library/alloc/src/ffi/c_str.rs:360:23f62a613c5e","translation":"    /// # 安全要求"}
+{"id":"library/alloc/src/ffi/c_str.rs:362:3fc66751140c","translation":"    /// 只能把这样的指针传给这个函数：它是之前"}
+{"id":"library/alloc/src/ffi/c_str.rs:363:dde03492f26d","translation":"    /// 调用 [`CString::into_raw`] 得到的；并且它指向的内存，在重新构造出来的"}
+{"id":"library/alloc/src/ffi/c_str.rs:364:7bd0e8998fe0","translation":"    /// `CString` 存活期间，不能通过任何其他指针来访问。"}
+{"id":"library/alloc/src/ffi/c_str.rs:365:d3c8262b1342","translation":"    /// 其他用法（例如，试图取得一个由外部代码分配的字符串的所有权）"}
+{"id":"library/alloc/src/ffi/c_str.rs:366:79d0d2b2035d","translation":"    /// 很可能导致未定义行为（Rust 不规定会发生什么），或者把分配器（申请和归还内存的部件）的内部数据弄坏。"}
+{"id":"library/alloc/src/ffi/c_str.rs:368:80a964de11ff","translation":"    /// 这个函数不会检查这个裸指针（不带普通引用那样的安全保证的指针）指向的内存归谁所有。"}
+{"id":"library/alloc/src/ffi/c_str.rs:369:66d9bf8f71e1","translation":"    /// 如果对同一个裸指针调用这个函数两次，就可能发生重复释放（同一块内存被释放两次）。"}
+{"id":"library/alloc/src/ffi/c_str.rs:370:eda110eb21bc","translation":"    /// 此外，调用者必须保证这个指针不是悬空指针（不指向可用内存的指针）。"}
+{"id":"library/alloc/src/ffi/c_str.rs:372:a09a9f091a38","translation":"    /// 需要注意，长度并不只是“重新计算”而已，还要求"}
+{"id":"library/alloc/src/ffi/c_str.rs:373:c05915abf43d","translation":"    /// 重新计算出来的长度必须和当初调用"}
+{"id":"library/alloc/src/ffi/c_str.rs:374:6a53abf2d741","translation":"    /// [`CString::into_raw`] 时的原始长度一致。这意味着，[`CString::into_raw`]/`from_raw` 这两个方法"}
+{"id":"library/alloc/src/ffi/c_str.rs:375:a02acb4a8db8","translation":"    /// 不应该在下面这种情况下使用：把字符串传给"}
+{"id":"library/alloc/src/ffi/c_str.rs:376:6fe3104c3e08","translation":"    /// 会修改字符串长度的 C 函数。"}
+{"id":"library/alloc/src/ffi/c_str.rs:378:7248c1df2669","translation":"    /// > **注意：** 如果你需要借用（临时使用，但不取得所有权）一个由"}
+{"id":"library/alloc/src/ffi/c_str.rs:379:aa2c88cb964a","translation":"    /// > 外部代码分配的字符串，请用 [`CStr`]。如果你需要取得"}
+{"id":"library/alloc/src/ffi/c_str.rs:380:5e85307f26c3","translation":"    /// > 一个由外部代码分配的字符串的所有权，就需要"}
+{"id":"library/alloc/src/ffi/c_str.rs:381:b1e616c0e591","translation":"    /// > 自己想办法正确地释放它，通常"}
+{"id":"library/alloc/src/ffi/c_str.rs:382:bf55a917d5a7","translation":"    /// > 要用外部代码提供的 API 来做这件事。"}
+{"id":"library/alloc/src/ffi/c_str.rs:384:661650097e93","translation":"    /// # 示例"}
+{"id":"library/alloc/src/ffi/c_str.rs:386:dabd6b053dad","translation":"    /// 创建一个 `CString`，把所有权交给一个 `extern` 函数（通过裸指针），然后再用"}
+{"id":"library/alloc/src/ffi/c_str.rs:387:0602c077f95d","translation":"    /// `from_raw` 把所有权收回来："}
+{"id":"library/alloc/src/ffi/c_str.rs:414:ed3d62a53757","translation":"                /// 由 libc 或 compiler_builtins 提供。"}

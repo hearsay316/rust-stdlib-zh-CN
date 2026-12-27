@@ -1,0 +1,26 @@
+{"id":"library/core/src/pin.rs:167:11f1f7daf890","translation":"//!    API 表面来编码并强制执行这个不变量，用于和*任何*需要这些不变量的对象交互"}
+{"id":"library/core/src/pin.rs:169:78e97981a7fe","translation":"//! 第一个选择显然是不可取的，因为接口的 [`unsafe`] 性会"}
+{"id":"library/core/src/pin.rs:170:2e513d0358c5","translation":"//! 传播到所有和这个对象交互的代码中。"}
+{"id":"library/core/src/pin.rs:172:1d08c2f49a35","translation":"//! 对于一些用例，特别是"}
+{"id":"library/core/src/pin.rs:173:0b2a7c3d0344","translation":"//! 自引用类型，第二个选择是一个可行的解决方案。在这个模型下，任何有地址敏感状态的类型"}
+{"id":"library/core/src/pin.rs:174:9a310c9c15e4","translation":"//! 最终都会把它的数据存储在像 [`Box<T>`] 这样的东西里，小心地管理对"}
+{"id":"library/core/src/pin.rs:175:420ca23dc71a","translation":"//! 那些数据的内部访问以确保没有*移动*或其他失效发生，最后"}
+{"id":"library/core/src/pin.rs:176:90c434b61bef","translation":"//! 在上面提供一个安全的接口。"}
+{"id":"library/core/src/pin.rs:178:14d1f24f3a02","translation":"//! 使用这个模型有几个相互关联的缺点。最重要的是"}
+{"id":"library/core/src/pin.rs:179:57e8e55536fe","translation":"//! 每个单独的对象都必须假定它*只能靠自己*来确保"}
+{"id":"library/core/src/pin.rs:180:3d5972def9a5","translation":"//! 它的数据不会被*移动*或以其他方式失效。由于不同类型的值之间没有共享的"}
+{"id":"library/core/src/pin.rs:181:56eaf0a2c70e","translation":"//! 契约，一个对象不能假定和它交互的其他"}
+{"id":"library/core/src/pin.rs:182:14de751b7632","translation":"//! 对象会正确遵守和它的数据交互有关的不变量，因此必须"}
+{"id":"library/core/src/pin.rs:183:53c2e2e5f0c9","translation":"//! 保护它不受任何人的影响。因此，地址敏感类型的*组合*"}
+{"id":"library/core/src/pin.rs:184:c82ff151d9e3","translation":"//! 每次向其中添加一个新对象时都至少需要一层指针间接"}
+{"id":"library/core/src/pin.rs:185:9b815da6c3ed","translation":"//! （而且，实际上，还需要一次堆分配）。"}
+{"id":"library/core/src/pin.rs:187:b706bdd337c1","translation":"//! 虽然还有其他原因，但这个组合代价高昂的问题是促使"}
+{"id":"library/core/src/pin.rs:188:f95156b01c87","translation":"//! Rust 采用另一种模型的关键因素。特别是当"}
+{"id":"library/core/src/pin.rs:189:93ec44a8c42d","translation":"//! 人们考虑例如把最终组成一个异步任务的 [`Future`] 组合在一起意味着什么时"}
+{"id":"library/core/src/pin.rs:190:6b43b1924354","translation":"//! （包括地址敏感的 `async fn` 状态"}
+{"id":"library/core/src/pin.rs:191:70eb5722fc57","translation":"//! 机），这个问题尤其突出。可以想象，可能有很多层 [`Future`] 组合在一起，"}
+{"id":"library/core/src/pin.rs:192:81fd96d1d2c4","translation":"//! 包括处理任务不同部分的多层 `async fn`。在这种情况下，"}
+{"id":"library/core/src/pin.rs:193:99a596f48193","translation":"//! 强制每一层组合都进行间接和分配被认为不可接受。"}
+{"id":"library/core/src/pin.rs:195:fd046ccbf57d","translation":"//! [`Pin<Ptr>`] 是第三个选择的一种实现。它让我们能解决"}
+{"id":"library/core/src/pin.rs:196:26b8aedc26ea","translation":"//! 讨论第二个选择时提到的问题，方法就是围绕"}
+{"id":"library/core/src/pin.rs:197:c6ab58db061d","translation":"//! “固定”数据的保证构建一种*共享的契约语言*。"}

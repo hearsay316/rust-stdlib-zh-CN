@@ -1,0 +1,32 @@
+{"id":"library/core/src/hint.rs:134:35758e828c4c","translation":"/// 利用得上它。"}
+{"id":"library/core/src/hint.rs:136:d3a6564d875e","translation":"/// 也没有必要对一些东西的基本性质做 `assert_unchecked`。例如，"}
+{"id":"library/core/src/hint.rs:137:b1054c8a1dc1","translation":"/// 编译器早就知道 `count_ones` 的取值范围，所以下面这样写没有任何好处："}
+{"id":"library/core/src/hint.rs:138:5914bbb58af7","translation":"/// `let n = u32::count_ones(x); assert_unchecked(n <= u32::BITS);`。"}
+{"id":"library/core/src/hint.rs:140:3a9db60fbfd5","translation":"/// `assert_unchecked` 在逻辑上等价于 `if !cond { unreachable_unchecked(); }`。如果"}
+{"id":"library/core/src/hint.rs:141:633931d89732","translation":"/// 你忍不住想写 `assert_unchecked(false)`，那么就应该"}
+{"id":"library/core/src/hint.rs:142:227e4fc28036","translation":"/// 直接使用 [`unreachable_unchecked()`]。"}
+{"id":"library/core/src/hint.rs:144:b6937f398ca1","translation":"/// # 安全要求"}
+{"id":"library/core/src/hint.rs:146:12629941185c","translation":"/// `cond` 必须为 `true`。用 `false` 来调用它，会立刻造成未定义行为（UB，Rust 不规定会发生什么）。"}
+{"id":"library/core/src/hint.rs:148:5c06ffadeb73","translation":"/// # 示例"}
+{"id":"library/core/src/hint.rs:169:da1b132a1087","translation":"/// 如果没有 `assert_unchecked`，上面的函数在开启"}
+{"id":"library/core/src/hint.rs:170:fa16d3e06b87","translation":"/// 优化时会生成下面的代码："}
+{"id":"library/core/src/hint.rs:184:3cd6c426b5df","translation":"/// 加上断言（声明某个条件成立）之后，优化器（编译器里负责让代码跑得更快的部分）就能删掉多余的检查："}
+{"id":"library/core/src/hint.rs:193:9534e747b0f7","translation":"/// 这个例子和真实世界中会用的代码很不一样：把断言"}
+{"id":"library/core/src/hint.rs:194:b797ef3ace64","translation":"/// 紧挨着放在检查同一件事的代码旁边是多余的；而且解引用（用指针取到它所指的值）一个"}
+{"id":"library/core/src/hint.rs:195:e2d487dad7cd","translation":"/// 指针时，本身就自带了它不为空的假设。不过，这个例子展示了"}
+{"id":"library/core/src/hint.rs:196:00e2c11346a8","translation":"/// 即便行为之间的关联不那么明显，优化器也能做出哪些种类的改动。"}
+{"id":"library/core/src/hint.rs:214:ea9308c43ac4","translation":"/// 发出一条机器指令，告诉处理器（CPU）：它正运行在一个"}
+{"id":"library/core/src/hint.rs:215:08d2b6d0d292","translation":"/// 忙等待（空转着反复等待）的自旋循环（“自旋锁”，spin lock）里。"}
+{"id":"library/core/src/hint.rs:217:dd5f2c740ed8","translation":"/// 收到自旋循环的信号后，处理器可以调整自己的行为，例如"}
+{"id":"library/core/src/hint.rs:218:73c5c69fdc8e","translation":"/// 省电，或者切换超线程（hyper-thread，把一个 CPU 核心当成两个来用的技术）。"}
+{"id":"library/core/src/hint.rs:220:dd3f4beebbd3","translation":"/// 这个函数和 [`thread::yield_now`] 不同：后者会直接"}
+{"id":"library/core/src/hint.rs:221:4d901053d7de","translation":"/// 把执行机会让给系统的调度器（scheduler，决定接下来运行哪个线程的部分），而 `spin_loop` 并不会和"}
+{"id":"library/core/src/hint.rs:222:fc7a0e99d95d","translation":"/// 操作系统打交道。"}
+{"id":"library/core/src/hint.rs:224:4a3c3074b149","translation":"/// `spin_loop` 的一个常见用途，是在同步原语（帮多个线程协调工作的基础工具）的 CAS（比较并交换）循环里，实现有次数上限的乐观"}
+{"id":"library/core/src/hint.rs:225:fd1281f9ab60","translation":"/// 自旋等待（乐观的意思是预期只需要等很短的时间）。为了避免"}
+{"id":"library/core/src/hint.rs:226:02394a0a36ad","translation":"/// 优先级反转（priority inversion，低优先级线程反而挡住了高优先级线程）这类问题，强烈建议让自旋循环"}
+{"id":"library/core/src/hint.rs:227:cbe13e43829f","translation":"/// 在有限的迭代次数之后结束，并调用合适的阻塞式（blocking，会停下来等待的）"}
+{"id":"library/core/src/hint.rs:228:01fe03843fc0","translation":"/// 系统调用（syscall，请操作系统帮忙做事的请求）。"}
+{"id":"library/core/src/hint.rs:230:3bbed6116551","translation":"/// **注意**：在不支持接收自旋循环提示的平台上，这个"}
+{"id":"library/core/src/hint.rs:231:5622022439da","translation":"/// 函数什么也不会做。"}
+{"id":"library/core/src/hint.rs:233:e3fae196648a","translation":"/// # 示例"}

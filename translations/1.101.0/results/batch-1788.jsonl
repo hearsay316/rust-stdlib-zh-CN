@@ -1,0 +1,27 @@
+{"id":"library/std/src/sys/pal/unix/weak/dlsym.rs:41:702f41bd4cdb","translation":"    /// 它存在的话），调用 `get()` 返回的函数指针就是"}
+{"id":"library/std/src/sys/pal/unix/weak/dlsym.rs:42:5707da1b06cb","translation":"    /// 未定义行为。"}
+{"id":"library/std/src/sys/pal/unix/weak/mod.rs:1:668f24152672","translation":"//! 在 Unix 上对符号“弱链接”的支持"}
+{"id":"library/std/src/sys/pal/unix/weak/mod.rs:3:229235eecd46","translation":"//! 标准库里有一些 I/O 操作需要较新版本的操作系统，但我们目前"}
+{"id":"library/std/src/sys/pal/unix/weak/mod.rs:4:e97f562bbee0","translation":"//! 还需要和旧的发行版保持二进制兼容。为了"}
+{"id":"library/std/src/sys/pal/unix/weak/mod.rs:5:13cb9a2c6448","translation":"//! 在可用的时候使用新功能，我们用这个模块来做检测。"}
+{"id":"library/std/src/sys/pal/unix/weak/mod.rs:7:d1804759c229","translation":"//! 这里的一种选择是弱链接，但遗憾的是，它其实只"}
+{"id":"library/std/src/sys/pal/unix/weak/mod.rs:8:fa25a81e0f79","translation":"//! 对 ELF 真正可行。否则，就要用 dlsym 在运行时"}
+{"id":"library/std/src/sys/pal/unix/weak/mod.rs:9:2a55f8fde790","translation":"//! 获取符号的值。这样做也是为了兼容旧版本的 glibc，"}
+{"id":"library/std/src/sys/pal/unix/weak/mod.rs:10:7f2717d8fe14","translation":"//! 并避免对 GLIBC_PRIVATE 符号产生依赖。它假设"}
+{"id":"library/std/src/sys/pal/unix/weak/mod.rs:11:a83e61bacc88","translation":"//! 我们已经动态链接到了符号所来自的那个库，而对于"}
+{"id":"library/std/src/sys/pal/unix/weak/mod.rs:12:efda26accce8","translation":"//! libpthread/libc 这类东西来说，目前情况一直如此。"}
+{"id":"library/std/src/sys/pal/unix/weak/mod.rs:14:47cd0d6f65c9","translation":"//! 很久以前，这里对 __pthread_get_minstack"}
+{"id":"library/std/src/sys/pal/unix/weak/mod.rs:15:adebc021b815","translation":"//! 符号使用的是弱链接，但那导致 Debian 检测到了一个不必要的、过于严格的带版本"}
+{"id":"library/std/src/sys/pal/unix/weak/mod.rs:16:6aa8d0b40658","translation":"//! 的 libc6 依赖（#23628），因为它是 GLIBC_PRIVATE 的。我们现在用 `dlsym`"}
+{"id":"library/std/src/sys/pal/unix/weak/mod.rs:17:6aa66532f647","translation":"//! 在运行时查找那个符号，以避免 ELF 的带版本依赖。"}
+{"id":"library/std/src/sys/pal/wasi/cabi_realloc.rs:1:510329477247","translation":"//! 这个模块里是 `cabi_realloc` 函数的一个规范定义，"}
+{"id":"library/std/src/sys/pal/wasi/cabi_realloc.rs:2:fb0249713e07","translation":"//! 供组件模型（component model）使用。"}
+{"id":"library/std/src/sys/pal/wasi/cabi_realloc.rs:4:03555bf4b2bd","translation":"//! 组件模型的规范 ABI（canonical ABI）在内存中表示数据类型时，"}
+{"id":"library/std/src/sys/pal/wasi/cabi_realloc.rs:5:d5b85ff4fded","translation":"//! 例如在传递列表和字符串时就会用到这个函数。"}
+{"id":"library/std/src/sys/pal/wasi/cabi_realloc.rs:6:65762e135053","translation":"//! 这个函数的行为和 C 的 `realloc` 类似，但它还会"}
+{"id":"library/std/src/sys/pal/wasi/cabi_realloc.rs:7:cb1fe0989f35","translation":"//! 把对齐考虑在内。"}
+{"id":"library/std/src/sys/pal/wasi/cabi_realloc.rs:9:1a63c10b837f","translation":"//! 值得注意的是，组件并不是必须导出这个函数，不过"}
+{"id":"library/std/src/sys/pal/wasi/cabi_realloc.rs:10:90996bbdd6a7","translation":"//! 目前几乎所有组件最后都会导出它。标准库里的这个定义"}
+{"id":"library/std/src/sys/pal/wasi/cabi_realloc.rs:11:75b43b7b13ec","translation":"//! 免去了让每次编译都自己定义它的必要。"}
+{"id":"library/std/src/sys/pal/wasi/cabi_realloc.rs:13:4e3f74645252","translation":"//! 关于规范 ABI 的更多信息可以在下面找到："}
+{"id":"library/std/src/sys/pal/wasi/cabi_realloc.rs:14:1e150a328394","translation":"//! <https://github.com/WebAssembly/component-model/blob/main/design/mvp/CanonicalABI.md>"}

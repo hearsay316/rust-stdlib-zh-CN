@@ -1,0 +1,30 @@
+{"id":"library/core/src/iter/traits/iterator.rs:2585:7d792152744c","translation":"    /// 返回累加器。"}
+{"id":"library/core/src/iter/traits/iterator.rs:2587:b6f9b6b60aac","translation":"    /// 这种操作有时也叫“reduce”（归约）或“inject”（注入）。"}
+{"id":"library/core/src/iter/traits/iterator.rs:2589:d5b2103b6b05","translation":"    /// 折叠（把元素一个个合并进累加器的做法）在下面的情况很有用：你有一组东西，"}
+{"id":"library/core/src/iter/traits/iterator.rs:2590:a6f412665308","translation":"    /// 并想从中得出单个值。"}
+{"id":"library/core/src/iter/traits/iterator.rs:2592:edbe03e228c7","translation":"    /// 注意：`fold()` 以及其他类似的会遍历整个迭代器的方法，"}
+{"id":"library/core/src/iter/traits/iterator.rs:2593:cd9233009487","translation":"    /// 用在无限迭代器上时可能永远不会结束，即使对那些本来能在有限时间内"}
+{"id":"library/core/src/iter/traits/iterator.rs:2594:3c1f4a824160","translation":"    /// 得出结果的 trait 也是如此。"}
+{"id":"library/core/src/iter/traits/iterator.rs:2596:d5d090db85b4","translation":"    /// 注意：如果累加器的类型和元素的类型相同，可以用 [`reduce()`] 来把"}
+{"id":"library/core/src/iter/traits/iterator.rs:2597:d936c7bf4439","translation":"    /// 第一个元素当作初始值。"}
+{"id":"library/core/src/iter/traits/iterator.rs:2599:0b8d816e11d3","translation":"    /// 注意：`fold()` 按*左结合*（从左往右依次合并）的方式合并元素。对于"}
+{"id":"library/core/src/iter/traits/iterator.rs:2600:29daa99e16d0","translation":"    /// 像 `+` 这样满足结合律的运算符，元素按什么顺序合并并不重要；但对于像"}
+{"id":"library/core/src/iter/traits/iterator.rs:2601:ff0f9c66c462","translation":"    /// `-` 这样不满足结合律的运算符，顺序就会影响最终结果。"}
+{"id":"library/core/src/iter/traits/iterator.rs:2602:88fdaed4d157","translation":"    /// 想要 `fold()` 的*右结合*（从右往左依次合并）版本，请参阅 [`DoubleEndedIterator::rfold()`]。"}
+{"id":"library/core/src/iter/traits/iterator.rs:2604:941d8a162e53","translation":"    /// # 给实现者的说明"}
+{"id":"library/core/src/iter/traits/iterator.rs:2606:fa8fa6db07f2","translation":"    /// 其他几个（向前遍历的）方法都有默认实现，它们是基于"}
+{"id":"library/core/src/iter/traits/iterator.rs:2607:0a7d0d3eabec","translation":"    /// 这个方法写出来的，所以只要你能做得比默认实现更好，就尽量"}
+{"id":"library/core/src/iter/traits/iterator.rs:2608:3295f56e62fa","translation":"    /// 显式地实现它（默认实现只是一个 `for` 循环）。"}
+{"id":"library/core/src/iter/traits/iterator.rs:2610:a37ac7dbeb32","translation":"    /// 特别是，要尽量让这个方法在各个内部部件上调用 `fold()`，"}
+{"id":"library/core/src/iter/traits/iterator.rs:2611:c1576114f1d2","translation":"    /// 这个迭代器正是由这些内部部件组合而成的。"}
+{"id":"library/core/src/iter/traits/iterator.rs:2613:bed801965dbb","translation":"    /// # 示例"}
+{"id":"library/core/src/iter/traits/iterator.rs:2615:78bab1af6a7a","translation":"    /// 基本用法："}
+{"id":"library/core/src/iter/traits/iterator.rs:2626:bc185538d2e2","translation":"    /// 我们来一步步看看这里每一步迭代都做了什么："}
+{"id":"library/core/src/iter/traits/iterator.rs:2628:0cc0ec341aed","translation":"    /// | 元素 | acc | x | 结果 |"}
+{"id":"library/core/src/iter/traits/iterator.rs:2629:f34114f8dbc1","translation":"    /// |---------|-----|---|--------|"}
+{"id":"library/core/src/iter/traits/iterator.rs:2630:1da0de711d83","translation":"    /// |         | 0   |   |        |"}
+{"id":"library/core/src/iter/traits/iterator.rs:2631:27e739510664","translation":"    /// | 1       | 0   | 1 | 1      |"}
+{"id":"library/core/src/iter/traits/iterator.rs:2632:7664a7ae94e3","translation":"    /// | 2       | 1   | 2 | 3      |"}
+{"id":"library/core/src/iter/traits/iterator.rs:2633:0b1c5515a9ff","translation":"    /// | 3       | 3   | 3 | 6      |"}
+{"id":"library/core/src/iter/traits/iterator.rs:2635:639d8700a7a3","translation":"    /// 所以，最终结果是 `6`。"}
+{"id":"library/core/src/iter/traits/iterator.rs:2637:0fda8e5b653b","translation":"    /// 这个例子展示了 `fold()` 的左结合特性："}

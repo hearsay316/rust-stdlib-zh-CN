@@ -1,0 +1,27 @@
+{"id":"library/core/src/mem/maybe_uninit.rs:240:fea44cf630bb","translation":"/// `MaybeUninit` 是一个联合体（union，多个字段共用同一块内存）类型，而联合体上的 `#[repr(transparent)]` 还是不稳定的特性（尚未定稿；见[跟进这件事的"}
+{"id":"library/core/src/mem/maybe_uninit.rs:241:70f66c415364","translation":"/// issue](https://github.com/rust-lang/rust/issues/60405)）。随着时间推移，"}
+{"id":"library/core/src/mem/maybe_uninit.rs:242:87ec24aca9c4","translation":"/// 用在联合体上的 `#[repr(transparent)]` 到底保证什么，可能会变化，`MaybeUninit` 也可能"}
+{"id":"library/core/src/mem/maybe_uninit.rs:243:3697b4878298","translation":"/// 继续使用、也可能不再使用 `#[repr(transparent)]`。话虽如此，`MaybeUninit<T>` *永远*保证它具有"}
+{"id":"library/core/src/mem/maybe_uninit.rs:244:02b9a9b6fa01","translation":"/// 与 `T` 相同的大小、对齐要求和 ABI；只是 `MaybeUninit` 实现这一保证的"}
+{"id":"library/core/src/mem/maybe_uninit.rs:245:1caf7920f529","translation":"/// 方式可能会变化。"}
+{"id":"library/core/src/mem/maybe_uninit.rs:247:cf9bb25d757f","translation":"/// 注意，尽管 `T` 和 `MaybeUninit<T>` 在 ABI 上兼容，"}
+{"id":"library/core/src/mem/maybe_uninit.rs:248:e28fc58952b6","translation":"/// 但用 transmute（强行按另一个类型重新解释）把 `&mut T` 转成 `&mut MaybeUninit<T>`，再交给安全代码，"}
+{"id":"library/core/src/mem/maybe_uninit.rs:249:d886728f01a8","translation":"/// 仍然是不健全的（不再保证内存安全），因为这会让安全代码访问未初始化的内存："}
+{"id":"library/core/src/mem/maybe_uninit.rs:267:91d2e195eb23","translation":"/// # 有效性"}
+{"id":"library/core/src/mem/maybe_uninit.rs:269:0c1fbdc72aa1","translation":"/// `MaybeUninit<T>` 没有有效性要求——任何长度合适的[字节][bytes]"}
+{"id":"library/core/src/mem/maybe_uninit.rs:270:5c42d21cd354","translation":"/// 序列，不管已经初始化还是未初始化，都是一种有效的"}
+{"id":"library/core/src/mem/maybe_uninit.rs:271:40c9783f54c9","translation":"/// 表示形式。"}
+{"id":"library/core/src/mem/maybe_uninit.rs:273:31ddd3b0370b","translation":"/// 移动或复制一个 `MaybeUninit<T>` 类型的值（也就是做一次“按类型复制”），会原样保留"}
+{"id":"library/core/src/mem/maybe_uninit.rs:274:fd0211711494","translation":"/// 其中一些字节的内容：在这个值的表示形式里，凡是属于类型"}
+{"id":"library/core/src/mem/maybe_uninit.rs:275:4e8adf5c7d3d","translation":"/// `T` 的非填充字节，它们的[来源（指针附带的内存访问权限信息）][provenance]也会一并保留，"}
+{"id":"library/core/src/mem/maybe_uninit.rs:276:9a571051c218","translation":"/// 一字不差。"}
+{"id":"library/core/src/mem/maybe_uninit.rs:278:5feb21400f56","translation":"/// 因此，可以用 `MaybeUninit` 让一个值来回转换：先把类型为"}
+{"id":"library/core/src/mem/maybe_uninit.rs:279:8a5b2b867dbf","translation":"/// `T` 的值转成类型 `MaybeUninit<U>`，再转回类型 `T`，同时保住"}
+{"id":"library/core/src/mem/maybe_uninit.rs:280:cc993b144c51","translation":"/// 原来的值，前提是满足两个条件。第一个条件是，类型 `U` 的大小"}
+{"id":"library/core/src/mem/maybe_uninit.rs:281:1cc0467e72d1","translation":"/// 必须和类型 `T` 相同。第二个条件是，在类型 `U` 有填充字节的每个字节位置上，"}
+{"id":"library/core/src/mem/maybe_uninit.rs:282:c5694b13ab81","translation":"/// 这个值的表示形式里对应的那些字节都必须是"}
+{"id":"library/core/src/mem/maybe_uninit.rs:283:9ea617be36d2","translation":"/// 未初始化的。"}
+{"id":"library/core/src/mem/maybe_uninit.rs:285:f4cebf7505f3","translation":"/// 例如，由于类型 `[u8; size_of::<T>]` 没有"}
+{"id":"library/core/src/mem/maybe_uninit.rs:286:41af6202a4ca","translation":"/// 填充字节，所以对任何类型 `T` 来说，下面这段代码都符合安全要求，并且会返回"}
+{"id":"library/core/src/mem/maybe_uninit.rs:287:1065e4ee3581","translation":"/// 原来的值："}
+{"id":"library/core/src/mem/maybe_uninit.rs:300:70e6fe3f2a3d","translation":"/// 注意：复制一个含有引用的值时，可能会隐式地重新借用（reborrow，以原引用为基础再借一次）这些引用，"}

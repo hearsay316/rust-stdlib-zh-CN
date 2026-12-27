@@ -1,0 +1,30 @@
+{"id":"library/std/src/ffi/mod.rs:28:af2851e64222","translation":"//! C 标准没有明确规定这些类型的实际大小，"}
+{"id":"library/std/src/ffi/mod.rs:29:a422a8ae1a10","translation":"//! 但为由每种字符类型组成的字符串定义了不同的"}
+{"id":"library/std/src/ffi/mod.rs:30:674b6d61194f","translation":"//! API。Rust 字符串总是 UTF-8 的，所以不同的"}
+{"id":"library/std/src/ffi/mod.rs:31:ffb668557d24","translation":"//! Unicode 字符各自会被编码成数量不定的字节。"}
+{"id":"library/std/src/ffi/mod.rs:32:f5a281be7625","translation":"//! Rust 的 [`char`] 类型表示一个“[Unicode 标量值][Unicode scalar"}
+{"id":"library/std/src/ffi/mod.rs:33:715d8631d1fb","translation":"//! value]”，它和“[Unicode 码点][Unicode"}
+{"id":"library/std/src/ffi/mod.rs:34:e83b38fedec4","translation":"//! code point]”相似，但不完全相同。"}
+{"id":"library/std/src/ffi/mod.rs:36:c7432a1ac546","translation":"//! * **Nul 终止符和隐式的字符串长度** - C 字符串通常"}
+{"id":"library/std/src/ffi/mod.rs:37:1108f0ff7fd8","translation":"//! 是以 nul 结尾的，也就是说，它们末尾有一个 `\\0` 字符。"}
+{"id":"library/std/src/ffi/mod.rs:38:3cf017c19ada","translation":"//! 字符串缓冲区的长度不会被存储，而必须"}
+{"id":"library/std/src/ffi/mod.rs:39:a87e7635b1a7","translation":"//! 被计算出来；要计算一个字符串的长度，C 代码必须"}
+{"id":"library/std/src/ffi/mod.rs:40:0f06f4cda7f9","translation":"//! 手动调用一个像 `strlen()` 这样的函数（对于基于 `char` 的字符串），"}
+{"id":"library/std/src/ffi/mod.rs:41:867d2a3bef87","translation":"//! 或者对基于 `wchar_t` 的字符串调用 `wcslen()`。这些函数返回的是"}
+{"id":"library/std/src/ffi/mod.rs:42:cdbe4cfd58ac","translation":"//! 字符串中的字符数，不包括 nul"}
+{"id":"library/std/src/ffi/mod.rs:43:39be88b5c880","translation":"//! 终止符，所以缓冲区的长度实际上是 `len+1` 个字符。"}
+{"id":"library/std/src/ffi/mod.rs:44:c66630ccef38","translation":"//! Rust 字符串没有 nul 终止符；它们的长度总是"}
+{"id":"library/std/src/ffi/mod.rs:45:4b96575756db","translation":"//! 被存储着的，不需要计算。在 Rust"}
+{"id":"library/std/src/ffi/mod.rs:46:ca12768b0a71","translation":"//! 中，访问字符串的长度是一个 *O*(1) 操作（因为"}
+{"id":"library/std/src/ffi/mod.rs:47:4e9b96a3a630","translation":"//! 长度被存储了）；而在 C 中，它是一个 *O*(*n*) 操作，因为"}
+{"id":"library/std/src/ffi/mod.rs:48:07f052f1d091","translation":"//! 长度需要通过在字符串中扫描 nul"}
+{"id":"library/std/src/ffi/mod.rs:49:96d287bf626c","translation":"//! 终止符来计算。"}
+{"id":"library/std/src/ffi/mod.rs:51:e43455b0f7df","translation":"//! * **内部的 nul 字符** - 当 C 字符串有 nul"}
+{"id":"library/std/src/ffi/mod.rs:52:7663dc5fb3b0","translation":"//! 终止符时，这通常意味着它们中间不能有 nul"}
+{"id":"library/std/src/ffi/mod.rs:53:0f925c570712","translation":"//! 字符——一个 nul 字符实际上会"}
+{"id":"library/std/src/ffi/mod.rs:54:5f0cccc4dbe7","translation":"//! 把字符串截断。Rust 字符串中间*可以*有 nul 字符，"}
+{"id":"library/std/src/ffi/mod.rs:55:4c0bf0b028ba","translation":"//! 因为在 Rust 里 nul 不必标记字符串的"}
+{"id":"library/std/src/ffi/mod.rs:56:da0a0fefe8fc","translation":"//! 结尾。"}
+{"id":"library/std/src/ffi/mod.rs:58:e6344b527623","translation":"//! # 非 Rust 字符串的表示"}
+{"id":"library/std/src/ffi/mod.rs:60:cc94a8b3bef5","translation":"//! 当你需要和采用 C ABI 的语言（比如 Python）互相传递 UTF-8 字符串时，[`CString`] 和 [`CStr`]"}
+{"id":"library/std/src/ffi/mod.rs:61:2a29f6b3d5ef","translation":"//! 很有用。"}

@@ -1,0 +1,32 @@
+{"id":"library/core/src/marker.rs:110:81a533c523a5","translation":"/// 所有类型参数都隐式地带有一个 `Sized` 约束（对类型参数提出的条件）。如果不合适，可以用特殊语法"}
+{"id":"library/core/src/marker.rs:111:ede3ae05af7c","translation":"/// `?Sized` 去掉这个约束。"}
+{"id":"library/core/src/marker.rs:122:fea75c81b41b","translation":"/// 唯一的例外是 trait 隐式拥有的 `Self` 类型。trait 本身"}
+{"id":"library/core/src/marker.rs:123:825053534e18","translation":"/// 并没有隐式的 `Sized` 约束，因为这和 [trait 对象（像 dyn Trait 这样，只说明值满足哪些约定的类型）][trait object] 不兼容："}
+{"id":"library/core/src/marker.rs:124:15251697e79e","translation":"/// 按定义，trait 必须能和所有可能的实现者配合工作，"}
+{"id":"library/core/src/marker.rs:125:18be4b6162fd","translation":"/// 所以这些实现者可以是任意大小。"}
+{"id":"library/core/src/marker.rs:127:65e16c9a1b21","translation":"/// 虽然 Rust 允许你把 `Sized` 绑定到一个 trait 上，但你以后"}
+{"id":"library/core/src/marker.rs:128:bab81cf67579","translation":"/// 就不能用这个 trait 来构成 trait 对象了："}
+{"id":"library/core/src/marker.rs:143:a396373c22b7","translation":"/// [trait object]: ../../book/ch17-02-trait-objects.html"}
+{"id":"library/core/src/marker.rs:163:81e53ce1b875","translation":"/// 大小可以根据指针的元数据（地址之外的补充信息）确定的类型。"}
+{"id":"library/core/src/marker.rs:180:757d9201fbe0","translation":"/// 可能有固定大小、也可能没有的类型。"}
+{"id":"library/core/src/marker.rs:195:e2e80ecc2563","translation":"/// 可以被“去掉固定大小”（unsize）、转成动态大小类型（dynamically sized type，大小要到运行时才知道的类型）的类型。"}
+{"id":"library/core/src/marker.rs:197:5cff3bde852f","translation":"/// 例如，定长的数组类型 `[i8; 2]` 实现了 `Unsize<[i8]>` 和"}
+{"id":"library/core/src/marker.rs:198:af5b51c73779","translation":"/// `Unsize<dyn fmt::Debug>`。"}
+{"id":"library/core/src/marker.rs:200:8535c44b9c27","translation":"/// `Unsize` 的所有实现都由编译器自动提供。"}
+{"id":"library/core/src/marker.rs:201:45cfcc6eb357","translation":"/// 这些实现包括："}
+{"id":"library/core/src/marker.rs:203:e70a140951d2","translation":"/// - 数组 `[T; N]` 实现 `Unsize<[T]>`。"}
+{"id":"library/core/src/marker.rs:204:ce418c4ef047","translation":"/// - 一个类型实现 `Unsize<dyn Trait + 'a>`，需要同时满足以下所有条件："}
+{"id":"library/core/src/marker.rs:205:5cefb1e3ce41","translation":"///   - 这个类型实现了 `Trait`。"}
+{"id":"library/core/src/marker.rs:206:0b1947bf8aa9","translation":"///   - `Trait` 是 dyn 兼容的（dyn-compatible，意思是它可以当作 dyn Trait 这样的类型来使用）[^1]。"}
+{"id":"library/core/src/marker.rs:207:ea7ce9dd1b00","translation":"///   - 这个类型有固定大小。"}
+{"id":"library/core/src/marker.rs:208:3a582d57db3b","translation":"///   - 这个类型比 `'a` 活得更久。"}
+{"id":"library/core/src/marker.rs:209:b7a219f56d0c","translation":"/// - trait 对象 `dyn TraitA + AutoA... + 'a` 实现 `Unsize<dyn TraitB + AutoB... + 'b>`，"}
+{"id":"library/core/src/marker.rs:210:982f6c5b115f","translation":"///    需要同时满足以下所有条件："}
+{"id":"library/core/src/marker.rs:211:709234233f4e","translation":"///   - `TraitB` 是 `TraitA` 的父 trait（supertrait，要实现某个 trait 就必须先实现的那种 trait）。"}
+{"id":"library/core/src/marker.rs:212:0fa8c4fa920a","translation":"///   - `AutoB...` 是 `AutoA...` 的子集（一个大集合里的一部分）。"}
+{"id":"library/core/src/marker.rs:213:c1340e6810a9","translation":"///   - `'a` 比 `'b` 活得更久。"}
+{"id":"library/core/src/marker.rs:214:e7b26ecf4ca8","translation":"/// - 结构体 `Foo<..., T1, ..., Tn, ...>` 实现 `Unsize<Foo<..., U1, ..., Un, ...>>`，"}
+{"id":"library/core/src/marker.rs:215:e9b568941f62","translation":"///   其中可以改换任意多个（类型和常量）参数，前提是以下所有条件"}
+{"id":"library/core/src/marker.rs:216:20a87acc865d","translation":"///   都得到满足："}
+{"id":"library/core/src/marker.rs:217:8016ba90c126","translation":"///   - 只有 `Foo` 的最后一个字段的类型用到了参数 `T1`、...、`Tn`。"}
+{"id":"library/core/src/marker.rs:218:3d4c8190b645","translation":"///   - 结构体的所有其他参数都保持相同。"}

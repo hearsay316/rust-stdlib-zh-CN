@@ -1,0 +1,28 @@
+{"id": "library/core/src/intrinsics/mod.rs:3386:0b4e2336bb11", "translation": "/// 这个内在函数（intrinsic，由编译器直接实现的函数）的存在，只是为了给 Miri 和常量求值（在编译时直接算出值的阶段）提供一个钩子（hook，让它们接手处理的地方），用来检测"}
+{"id": "library/core/src/intrinsics/mod.rs:3387:6c89ad3bd3dc", "translation": "/// 可变参数列表被错误使用时出现的未定义行为（UB，即 Rust 不规定会发生什么）。"}
+{"id": "library/core/src/intrinsics/mod.rs:3398:e941831b53c9", "translation": "/// 销毁可变参数列表 `ap`，这个列表之前已经用 `va_start`（它来自对"}
+{"id": "library/core/src/intrinsics/mod.rs:3399:af7ffc5b2439", "translation": "/// `...` 的脱糖（把简写展开成基本写法））或 `va_copy` 完成了初始化。"}
+{"id": "library/core/src/intrinsics/mod.rs:3401:dafa0079c8bc", "translation": "/// 代码生成后端（编译器里负责生成机器码的部分）不应该为这个内在函数（intrinsic，由编译器直接实现的函数）提供自定义的实现。这个"}
+{"id": "library/core/src/intrinsics/mod.rs:3402:64ecbb82426e", "translation": "/// intrinsic*不*对应 LLVM 的 `va_end` intrinsic。"}
+{"id": "library/core/src/intrinsics/mod.rs:3404:7b1d71a9eb21", "translation": "/// 在目前所有的目标平台上，这个函数都是空操作（什么都不做），但它是提供给常量求值的一个钩子（hook，让常量求值接手处理的地方），用来"}
+{"id": "library/core/src/intrinsics/mod.rs:3405:3f00470c592c", "translation": "/// 检测可变参数列表被错误使用时的未定义行为（UB，即 Rust 不规定会发生什么）。"}
+{"id": "library/core/src/intrinsics/mod.rs:3407:09ab990b157f", "translation": "/// # 安全要求"}
+{"id": "library/core/src/intrinsics/mod.rs:3409:d176629dbc0a", "translation": "/// 这次调用之后，不能再通过 `ap` 访问可变参数。"}
+{"id": "library/core/src/intrinsics/mod.rs:3417:127ddcef8609", "translation": "/// 以尽力而为的方式返回调用者函数的返回地址（按内联（inlining，编译器把函数调用直接替换成函数体的优化）之后的情况算）；如果当前的后端不支持，就返回一个空指针。"}
+{"id": "library/core/src/intrinsics/mod.rs:3418:fba1405f0e1a", "translation": "/// 返回的值是否准确，只取决于实现质量的高低，但对返回值并没有"}
+{"id": "library/core/src/intrinsics/mod.rs:3419:dacfff6931c9", "translation": "/// 任何硬性保证：从形式上讲，这个内在函数（intrinsic，由编译器直接实现的函数）是不确定地（non-deterministically，每次结果可能不同）返回"}
+{"id": "library/core/src/intrinsics/mod.rs:3420:812f2397cc41", "translation": "/// 一个任意的、不带来源信息（provenance，指针自带的“它来自哪块内存”的信息）的指针。"}
+{"id": "library/core/src/intrinsics/mod.rs:3422:5bf4fa729b88", "translation": "/// 注意，和大多数intrinsic不同，调用它是安全的。这是因为它只是查找直接调用者的返回地址，而这保证是可以做到的。"}
+{"id": "library/core/src/intrinsics/mod.rs:3423:47ad15b77428", "translation": "/// gcc 或 llvm 中对应的intrinsic还有其他形式（它们的结果可能极难预料，甚至在运行时崩溃），这些形式并没有对外提供。"}
+{"id": "library/core/src/intrinsics/reflection.rs:1:375461cd01ae", "translation": "//! 用于编译时反射（reflection）的内在函数（intrinsic，由编译器直接实现的函数）"}
+{"id": "library/core/src/intrinsics/reflection.rs:3:24fa7cd31192", "translation": "//! 这里都是对 [`TypeId`](core::any::TypeId) 进行操作的方法，而它是"}
+{"id": "library/core/src/intrinsics/reflection.rs:4:da84fc95b0ca", "translation": "//! 所有编译时反射的入口。"}
+{"id": "library/core/src/intrinsics/reflection.rs:10:3c1bad9906a4", "translation": "/// 得到一个在全局范围内唯一对应于指定类型的标识符（identifier，用来认出东西的值）。这个"}
+{"id": "library/core/src/intrinsics/reflection.rs:11:af4270431117", "translation": "/// 函数对同一个类型总是返回同一个值，不管它是在"}
+{"id": "library/core/src/intrinsics/reflection.rs:12:bb54ccb60fab", "translation": "/// 哪个 crate（单独编译的一个代码包）里被调用。"}
+{"id": "library/core/src/intrinsics/reflection.rs:14:27412b9752fd", "translation": "/// 注意，和大多数内在函数（intrinsic，由编译器直接实现的函数）不同，它只能在编译时调用，"}
+{"id": "library/core/src/intrinsics/reflection.rs:15:de06d137f9f5", "translation": "/// 因为后端（编译器里负责生成机器码的部分）没有为它提供实现。唯一的调用者（也就是它"}
+{"id": "library/core/src/intrinsics/reflection.rs:16:f2fc09a550bd", "translation": "/// 稳定后的对应函数）把这个intrinsic的调用包在一个 `const` 块里，这样"}
+{"id": "library/core/src/intrinsics/reflection.rs:17:0b00236fccf6", "translation": "/// 后端只会看到一个已经算出结果的常量。"}
+{"id": "library/core/src/intrinsics/reflection.rs:19:72a444d089ed", "translation": "/// 这个intrinsic的稳定版本是 [`core::any::TypeId::of`]。"}
+{"id": "library/core/src/intrinsics/reflection.rs:25:872c570b0dd3", "translation": "/// 计算一个具体类型（concrete type，已经完全确定的类型）的类型信息。"}

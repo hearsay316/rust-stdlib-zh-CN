@@ -1,0 +1,37 @@
+{"id":"library/alloc/src/string.rs:3646:bd1b142465b4","translation":"    /// # 示例"}
+{"id":"library/alloc/src/string.rs:3666:575a899aee14","translation":"    /// 消耗 `IntoChars`（调用后就不能再用它），并返回剩下的字符串。"}
+{"id":"library/alloc/src/string.rs:3668:01082d292217","translation":"    /// # 示例"}
+{"id":"library/alloc/src/string.rs:3746:3833ff635723","translation":"/// 逐个取出并移除 `String` 中字符的迭代器（逐个提供元素的工具）。"}
+{"id":"library/alloc/src/string.rs:3748:a195d1f220bd","translation":"/// 这个结构体是由 [`String`] 的 [`drain`] 方法创建的。更多内容请看它的"}
+{"id":"library/alloc/src/string.rs:3749:eaed7e579a92","translation":"/// 文档。"}
+{"id":"library/alloc/src/string.rs:3751:e9fd02fa2856","translation":"/// [`drain`]: String::drain"}
+{"id":"library/alloc/src/string.rs:3754:a60a8fdd84fc","translation":"    /// 在析构函数（销毁值时负责清理的函数）里，会把它当作 &'a mut String 使用"}
+{"id":"library/alloc/src/string.rs:3756:68c2f830dd4b","translation":"    /// 要移除那一段的起点"}
+{"id":"library/alloc/src/string.rs:3758:871d296d0d2e","translation":"    /// 要移除那一段的终点"}
+{"id":"library/alloc/src/string.rs:3760:dbbe4f23349f","translation":"    /// 当前剩下还要移除的范围"}
+{"id":"library/alloc/src/string.rs:3790:9b1b81811e8a","translation":"    /// 以切片的形式返回这个迭代器剩下的（子）字符串。"}
+{"id":"library/alloc/src/string.rs:3792:cbb9d985eeb1","translation":"    /// # 示例"}
+{"id":"library/alloc/src/string.rs:3855:3e24d211ad9a","translation":"    /// 用单个字符分配并创建一个自己拥有的 [`String`]。"}
+{"id":"library/alloc/src/string.rs:3857:20f32d836ddd","translation":"    /// # 示例"}
+{"id":"library/alloc/src/sync.rs:3:66c5e7d846b3","translation":"//! 线程安全（多个线程同时使用也符合安全规则）的引用计数（记录有多少个指针指向同一个值）指针。"}
+{"id":"library/alloc/src/sync.rs:5:726d8a934af8","translation":"//! 更多细节请看 [`Arc<T>`][Arc] 的文档。"}
+{"id":"library/alloc/src/sync.rs:7:0dfd08ab623e","translation":"//! **注意**：这个模块只在支持对指针进行原子（整个操作一次完成，不会只做一半）"}
+{"id":"library/alloc/src/sync.rs:8:a99f86fd0592","translation":"//! 读取和写入的平台上可用。这一点可以在编译时用"}
+{"id":"library/alloc/src/sync.rs:9:ee6fb3ecf6a1","translation":"//! `#[cfg(target_has_atomic = \"ptr\")]` 来检测。"}
+{"id":"library/alloc/src/task.rs:3:43d80d47d32c","translation":"//! 用来处理异步任务（可以先暂停、以后再接着执行的任务）的类型和 trait（规定类型需要提供哪些能力的约定）。"}
+{"id":"library/alloc/src/task.rs:5:7474c282f7f3","translation":"//! **注意**：这个模块里有一些类型，只在支持对指针进行原子（整个操作一次完成，不会只做一半）"}
+{"id":"library/alloc/src/task.rs:6:c1f03553b0a1","translation":"//! 读取和写入的平台上可用。"}
+{"id":"library/alloc/src/task.rs:7:e43282fe0c4c","translation":"//! 这一点可以在编译时用"}
+{"id":"library/alloc/src/task.rs:8:94e2e4d6bce4","translation":"//! `#[cfg(target_has_atomic = \"ptr\")]` 来检测。"}
+{"id":"library/alloc/src/task.rs:19:8fb3d60f8f35","translation":"/// 在执行器（负责运行任务的部件）上唤醒某个任务的实现。"}
+{"id":"library/alloc/src/task.rs:21:4c431d960521","translation":"/// 这个 trait 可以用来创建 [`Waker`]（用来唤醒任务的对象）。执行器可以为某个类型实现"}
+{"id":"library/alloc/src/task.rs:22:3a75441eaa5a","translation":"/// 这个 trait，再用它构造一个 [`Waker`]，"}
+{"id":"library/alloc/src/task.rs:23:e75f2bae9f17","translation":"/// 把它交给在这个执行器上运行的任务。"}
+{"id":"library/alloc/src/task.rs:25:ab663b5d7e8d","translation":"/// 有一种内存安全（不会因为用错内存而出错）、用起来也更顺手的做法，可以用来代替构造"}
+{"id":"library/alloc/src/task.rs:26:dac8d4275b9b","translation":"/// [`RawWaker`]，那就是这个 trait。它支持一种常见的执行器设计：把用来"}
+{"id":"library/alloc/src/task.rs:27:1e3e081aba5a","translation":"/// 唤醒任务的数据存放在一个 [`Arc`] 里。不过有些执行器没法用这个 API，尤其是"}
+{"id":"library/alloc/src/task.rs:28:d3119dc64443","translation":"/// 嵌入式系统（运行在小设备上的系统）上的那些。正因为如此，才需要 [`RawWaker`]，"}
+{"id":"library/alloc/src/task.rs:29:efd57199a544","translation":"/// 它是给这些系统准备的另一种选择。"}
+{"id":"library/alloc/src/task.rs:31:0bfae82c8416","translation":"/// 如果某个类型 `W` 实现了这个 trait，想用它来构造 [`Waker`]，"}
+{"id":"library/alloc/src/task.rs:32:50c076712b6a","translation":"/// 可以先把它装进 [`Arc<W>`](Arc)，再对它调用 `Waker::from()`。"}
+{"id":"library/alloc/src/task.rs:33:2984e0de33b8","translation":"/// 用同样的方法也可以把它转成 [`RawWaker`]。"}

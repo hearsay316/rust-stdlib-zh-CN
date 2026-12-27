@@ -1,0 +1,30 @@
+{"id":"library/core/src/keyword_docs.rs:1313:3c3dd1c7172c","translation":"/// 调用替换成尾调用，不过并不保证一定会这么做。"}
+{"id":"library/core/src/keyword_docs.rs:1314:7962641bfe07","translation":"/// 然而，要进行尾调用优化（TCO），这个调用就必须是函数里最后发生的事情，"}
+{"id":"library/core/src/keyword_docs.rs:1315:bceae3a4f0a5","translation":"/// 并且它的结果要直接从函数返回。这个要求经常被"}
+{"id":"library/core/src/keyword_docs.rs:1316:583b3bdfabb1","translation":"/// 局部变量的 drop 代码（销毁局部变量时运行的代码）打破，因为这些代码是在算出返回值的表达式之后才运行的："}
+{"id":"library/core/src/keyword_docs.rs:1337:76a3ee65955a","translation":"/// 出于这个原因，`become` 还改变了 drop 的顺序，让局部变量"}
+{"id":"library/core/src/keyword_docs.rs:1338:827f45d7a8c9","translation":"/// 在求值这个调用*之前*就被 drop 掉。"}
+{"id":"library/core/src/keyword_docs.rs:1340:753d894a3ecd","translation":"/// 为了保证编译器能够进行尾调用，`become`"}
+{"id":"library/core/src/keyword_docs.rs:1341:bffd40bfeab2","translation":"/// 目前有下面这些要求："}
+{"id":"library/core/src/keyword_docs.rs:1342:a56c73f938a2","translation":"/// 1. 被调用者和调用者必须有相同的 ABI（编译后的代码如何传递参数和返回值的约定）、相同的参数和相同的返回类型"}
+{"id":"library/core/src/keyword_docs.rs:1343:cef6caeebd85","translation":"/// 2. 被调用者和调用者都不能有变长参数（varargs）"}
+{"id":"library/core/src/keyword_docs.rs:1344:6e26a31e8ea5","translation":"/// 3. 调用者不能标上 `#[track_caller]`"}
+{"id":"library/core/src/keyword_docs.rs:1345:80fb327d93be","translation":"///    - 被调用者可以标上 `#[track_caller]`，否则"}
+{"id":"library/core/src/keyword_docs.rs:1346:1e251a813fa9","translation":"///      再加上 `#[track_caller]` 就会变成破坏性变更（让原有用法失效的改动）。如果被调用者"}
+{"id":"library/core/src/keyword_docs.rs:1347:0301a2a027b4","translation":"///      标了 `#[track_caller]`，那么不保证一定是尾调用。"}
+{"id":"library/core/src/keyword_docs.rs:1348:7753a239fed1","translation":"/// 4. 被调用者和调用者都不能是闭包"}
+{"id":"library/core/src/keyword_docs.rs:1349:b294d040631f","translation":"///    （除非它被强制转换成了函数指针，也就是指向函数的指针）"}
+{"id":"library/core/src/keyword_docs.rs:1351:3a9b463bf64a","translation":"/// 尾调用一个函数指针是可以的："}
+{"id":"library/core/src/keyword_docs.rs:1383:5b5efe577aa0","translation":"/// 方法的接收者，或者当前模块。"}
+{"id":"library/core/src/keyword_docs.rs:1385:2d2dd31fdf8d","translation":"/// `self` 用在两种情况下：引用当前模块，以及标明方法的"}
+{"id":"library/core/src/keyword_docs.rs:1386:3c830458756b","translation":"/// 接收者（调用方法时，方法作用到的那个对象）。"}
+{"id":"library/core/src/keyword_docs.rs:1388:dafbbcef8e99","translation":"/// 在路径（写明某个东西在哪个模块里的写法）中，`self` 可以用来指代当前模块，"}
+{"id":"library/core/src/keyword_docs.rs:1389:66e13fd4f320","translation":"/// 既可以用在 [`use`] 语句里，也可以用在访问某个元素的路径里："}
+{"id":"library/core/src/keyword_docs.rs:1396:540d3ba7b592","translation":"/// 在功能上和下面这样写是一样的："}
+{"id":"library/core/src/keyword_docs.rs:1404:65c1a01f2948","translation":"/// 用 `self` 访问当前模块里的一个元素："}
+{"id":"library/core/src/keyword_docs.rs:1415:780311d21565","translation":"/// `self` 作为方法当前对象的接收者，让你在大多数情况下可以省略这个参数的"}
+{"id":"library/core/src/keyword_docs.rs:1416:3b0ccfa7f64e","translation":"/// 类型。除了这一点特别之处，`self` 的用法和其他"}
+{"id":"library/core/src/keyword_docs.rs:1417:e440fb4c8618","translation":"/// 参数基本一样："}
+{"id":"library/core/src/keyword_docs.rs:1467:ed0e30880daf","translation":"/// 注意，调用 `foo.method()` 时发生的这种自动转换并不限于"}
+{"id":"library/core/src/keyword_docs.rs:1468:c8f786aef2cd","translation":"/// 上面这些例子。更多信息请看 [Rust 参考手册][Reference]。"}
+{"id":"library/core/src/keyword_docs.rs:1470:a824eff81822","translation":"/// [`use`]: keyword.use.html"}

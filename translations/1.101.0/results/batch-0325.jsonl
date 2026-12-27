@@ -1,0 +1,29 @@
+{"id":"library/core/src/alloc/mod.rs:717:f5b539fa0c98","translation":"/// [`std`]: ../../std/index.html"}
+{"id":"library/core/src/alloc/mod.rs:718:5bc74e9c3c15","translation":"/// [`std::sync::Mutex`]: ../../std/sync/struct.Mutex.html"}
+{"id":"library/core/src/alloc/mod.rs:719:4fd362d2be20","translation":"/// [`std::thread_local`]: ../../std/macro.thread_local.html"}
+{"id":"library/core/src/alloc/mod.rs:720:8fe89b2d8c88","translation":"/// [`std::thread::current`]: ../../std/thread/fn.current.html"}
+{"id":"library/core/src/alloc/mod.rs:721:fba3d5a68dd1","translation":"/// [`std::thread::park`]: ../../std/thread/fn.park.html"}
+{"id":"library/core/src/alloc/mod.rs:722:4870f237a8c0","translation":"/// [`std::thread::Thread`]: ../../std/thread/struct.Thread.html"}
+{"id":"library/core/src/alloc/mod.rs:723:ef1362b48ce6","translation":"/// [`unpark`]: ../../std/thread/struct.Thread.html#method.unpark"}
+{"id":"library/core/src/alloc/mod.rs:728:16280d345aac","translation":"/// 标明一个类型的 [`Clone`] 实现，就 [`Allocator`] 的等价性而言是健全的（不会破坏内存安全）。"}
+{"id":"library/core/src/alloc/mod.rs:729:0f2c43532401","translation":"/// 实现者必须保证：克隆之后，得到的两个分配器是等价的"}
+{"id":"library/core/src/alloc/mod.rs:730:1669aec56cf4","translation":"/// （也就是说，用其中一个分配的内存，可以用另一个来释放）。"}
+{"id":"library/core/src/alloc/mod.rs:732:e3ad5fc6e33a","translation":"/// 这意味着，只要克隆出来的分配器还存在，只修改或丢弃（drop，销毁并清理）其中一个分配器，"}
+{"id":"library/core/src/alloc/mod.rs:733:8b0317333999","translation":"/// 并不会让它分配出来的内存块的所有权被收回。"}
+{"id":"library/core/src/alloc/mod.rs:735:57a0fe22af39","translation":"/// 此外，分配器在分配或释放内存时不得进行栈展开（逐层退出函数并清理）这条限制，"}
+{"id":"library/core/src/alloc/mod.rs:736:95e93b6064dc","translation":"/// 同样适用于这里：必须保证分配器在被克隆时也不会栈展开。"}
+{"id":"library/core/src/alloc/mod.rs:738:7d3be36e258f","translation":"/// 另外，实现了 `AllocatorClone` 的类型，要么必须明确地不可以复制"}
+{"id":"library/core/src/alloc/mod.rs:739:45a489e46280","translation":"/// （例如包含一个 `!Copy` 类型的字段），要么复制它也必须像克隆它一样遵守分配器的"}
+{"id":"library/core/src/alloc/mod.rs:740:8cd9e588ba17","translation":"/// 等价性要求。"}
+{"id":"library/core/src/alloc/mod.rs:744:0ffe858118a5","translation":"/// 标明某个分配器以及它的父类型（它能够被当作的那些上层类型）永远不会收回内存的[*所有权*][*ownership*]，除非"}
+{"id":"library/core/src/alloc/mod.rs:745:a94c51deb43c","translation":"/// 这块内存被明确地传给了它的某个释放或重新分配内存的方法。"}
+{"id":"library/core/src/alloc/mod.rs:747:4f20ee1f6bc0","translation":"/// 即使分配器被丢弃，或者它的某个生命周期（值能够存活的那段时间）结束了，也能保证"}
+{"id":"library/core/src/alloc/mod.rs:748:8606dba8dfe3","translation":"/// 从这个分配器那里得到的内存，仍然归当前的所有者所有。"}
+{"id":"library/core/src/alloc/mod.rs:750:b6ecdd93a7e1","translation":"/// 仍然可以用等价的分配器来收回内存。"}
+{"id":"library/core/src/alloc/mod.rs:752:6e4d2c00c02e","translation":"/// 配合 [`Pin`] 使用时，这一点是必不可少的，因为只有承诺了"}
+{"id":"library/core/src/alloc/mod.rs:753:0e5f4159826c","translation":"/// 内存绝不会在没有运行析构函数（值被销毁时负责清理的函数）的情况下被重复使用的分配器，才可以用来支撑被固定（pin）的指针。"}
+{"id":"library/core/src/alloc/mod.rs:755:d7eebb04d0d0","translation":"/// # 安全要求"}
+{"id":"library/core/src/alloc/mod.rs:757:791ba5f5d633","translation":"/// 实现者不得收回从这个分配器那里得到的内存块的所有权，除非"}
+{"id":"library/core/src/alloc/mod.rs:758:5f8b9559dff0","translation":"/// 这些内存块被传给了 [`Allocator`] 的某个释放或重新分配内存的方法。"}
+{"id":"library/core/src/alloc/mod.rs:760:b31bd35287da","translation":"/// 这条要求必须由实现了这个 trait（规定类型需要提供哪些能力的约定）的类型的所有实例遵守，还必须由这个类型各个父类型的*所有*实例遵守"}
+{"id":"library/core/src/alloc/mod.rs:761:f7ec225bdbd4","translation":"/// （不只是通过子类型转换，也就是把它当作父类型来用，而得到的实例）。"}

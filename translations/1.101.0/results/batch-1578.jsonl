@@ -1,0 +1,29 @@
+{"id":"library/std/src/os/unix/process.rs:216:58a3a44234d4","translation":"    /// 和底层 `chroot` 系统调用有意不同的一点。）"}
+{"id":"library/std/src/os/unix/process.rs:218:0f80c6948b5e","translation":"    /// 这通常需要特权，例如 root 或某个特定的能力（capability）。"}
+{"id":"library/std/src/os/unix/process.rs:220:79cd2288cf28","translation":"    /// 注意，`chroot` 不保证在所有操作系统上都是异步信号安全的，而在"}
+{"id":"library/std/src/os/unix/process.rs:221:724275da73f9","translation":"    /// `fork` 和 `exec` 之间调用的函数必须是异步信号安全的。不过，在实践中，"}
+{"id":"library/std/src/os/unix/process.rs:222:18c49779db7a","translation":"    /// 先 `fork`、再 `chroot`、再 `exec` 的能力是 Rust 的目标平台"}
+{"id":"library/std/src/os/unix/process.rs:223:39615228d0f8","translation":"    /// 广泛提供、并且被众多程序依赖的。"}
+{"id":"library/std/src/os/unix/process.rs:225:8fded9b8e82c","translation":"    /// `chroot` 本身并不是一个完整的安全或沙盒措施。它可以构成"}
+{"id":"library/std/src/os/unix/process.rs:226:50a119be797e","translation":"    /// 某种隔离机制的一部分，但要完全隔离一个进程还需要额外的步骤。"}
+{"id":"library/std/src/os/unix/process.rs:228:5f8310e2cb5e","translation":"    /// 更多细节请参阅 [`chroot`] 的手册页。"}
+{"id":"library/std/src/os/unix/process.rs:230:5adc50b9f755","translation":"    /// [`chroot`]: https://man7.org/linux/man-pages/man2/chroot.2.html"}
+{"id":"library/std/src/os/unix/process.rs:232:e48513820ae2","translation":"    /// # 示例"}
+{"id":"library/std/src/os/unix/process.rs:318:5cee3e5558b4","translation":"/// 对 [`ExitStatus`] 和 [`ExitStatusError`] 的 Unix 特有扩展。"}
+{"id":"library/std/src/os/unix/process.rs:320:93e7551689f2","translation":"/// 在 Unix 上，[`ExitStatus`] **不一定表示一个退出状态**（exit status，"}
+{"id":"library/std/src/os/unix/process.rs:321:13e70d8eb9f0","translation":"/// 也就是传给 `_exit` 系统调用或者由"}
+{"id":"library/std/src/os/unix/process.rs:322:3c9e8a4cbf99","translation":"/// [`ExitStatus::code()`](ExitStatus::code) 返回的那种）。它表示**任意 wait 状态**，"}
+{"id":"library/std/src/os/unix/process.rs:323:2781b928d295","translation":"/// 也就是 [`wait`] 系列系统"}
+{"id":"library/std/src/os/unix/process.rs:324:9bafb89319cf","translation":"/// 调用之一返回的状态。"}
+{"id":"library/std/src/os/unix/process.rs:326:c371b2147149","translation":"/// 一个 Unix wait 状态（也就是 Rust 的 [`ExitStatus`]）可以表示一个 Unix 退出状态，但也可以"}
+{"id":"library/std/src/os/unix/process.rs:327:27fd3678df72","translation":"/// 表示其他种类的进程事件。"}
+{"id":"library/std/src/os/unix/process.rs:329:221f0aa26f40","translation":"/// [`wait`]: https://pubs.opengroup.org/onlinepubs/9799919799/functions/wait.html"}
+{"id":"library/std/src/os/unix/process.rs:332:739307fae0fb","translation":"    /// 用底层的原始整数状态值创建一个新的 [`ExitStatus`] 或 [`ExitStatusError`]，"}
+{"id":"library/std/src/os/unix/process.rs:333:55d955f5e790","translation":"    /// 这个值来自 [`wait`]。"}
+{"id":"library/std/src/os/unix/process.rs:335:8ad2db1d3d7b","translation":"    /// 这个值应该是一个 **wait 状态，而不是退出状态**。"}
+{"id":"library/std/src/os/unix/process.rs:337:1fd05a784e08","translation":"    /// # 示例"}
+{"id":"library/std/src/os/unix/process.rs:339:6d0bfe6a8e82","translation":"    /// 一个因信号而终止的 [`wait`] 状态带着信号编号，[`ExitStatus::signal`]"}
+{"id":"library/std/src/os/unix/process.rs:340:63e1e17cc650","translation":"    /// 用平台的 [`WTERMSIG`][`wait`] 宏把它恢复出来。注意，wait 状态的"}
+{"id":"library/std/src/os/unix/process.rs:341:1ca2f0c66246","translation":"    /// 位布局**没有**被 POSIX 规定，它是平台特有的。按照大多数"}
+{"id":"library/std/src/os/unix/process.rs:342:0e5e26c5aca8","translation":"    /// Unix 平台上的惯例，信号编号占据低 7 位，退出码字节留为"}
+{"id":"library/std/src/os/unix/process.rs:343:3825cf9c91e4","translation":"    /// 零，所以一个 1 到 126 之间的单纯的信号编号会被当作一个因信号而终止的 wait"}

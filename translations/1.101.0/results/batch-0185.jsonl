@@ -1,0 +1,32 @@
+{"id":"library/alloc/src/rcs/arc.rs:204:0cd33db54bc2","translation":"/// [downgrade]: Arc::downgrade"}
+{"id":"library/alloc/src/rcs/arc.rs:205:abbc2f2b5073","translation":"/// [upgrade]: Weak::upgrade"}
+{"id":"library/alloc/src/rcs/arc.rs:206:5b8525a291ec","translation":"/// [RefCell\\<T>]: core::cell::RefCell"}
+{"id":"library/alloc/src/rcs/arc.rs:207:294d873fad6e","translation":"/// [`RefCell<T>`]: core::cell::RefCell"}
+{"id":"library/alloc/src/rcs/arc.rs:208:1e4b2fb0f45c","translation":"/// [`std::sync`]: ../../std/sync/index.html"}
+{"id":"library/alloc/src/rcs/arc.rs:209:ff8d81e00f78","translation":"/// [`Arc::clone(&from)`]: Arc::clone"}
+{"id":"library/alloc/src/rcs/arc.rs:210:09511e196f0e","translation":"/// [fully qualified syntax]: https://doc.rust-lang.org/book/ch19-03-advanced-traits.html#fully-qualified-syntax-for-disambiguation-calling-methods-with-the-same-name"}
+{"id":"library/alloc/src/rcs/arc.rs:212:a904f177ad99","translation":"/// # 示例"}
+{"id":"library/alloc/src/rcs/arc.rs:214:d2a9fe6c7fc4","translation":"/// 在多个线程之间共享一些不可变数据："}
+{"id":"library/alloc/src/rcs/arc.rs:231:9d657b4702eb","translation":"/// 共享一个可变的 [`AtomicUsize`]："}
+{"id":"library/alloc/src/rcs/arc.rs:233:b26d734218e8","translation":"/// [`AtomicUsize`]: core::sync::atomic::AtomicUsize \"sync::atomic::AtomicUsize\""}
+{"id":"library/alloc/src/rcs/arc.rs:252:3bc5858573c7","translation":"/// 关于引用计数的一般性示例，还可以看 [`rc` 文档][rc_examples]，"}
+{"id":"library/alloc/src/rcs/arc.rs:253:c6da72fccaa0","translation":"/// 那里有更多例子。"}
+{"id":"library/alloc/src/rcs/arc.rs:255:1d651eb63748","translation":"/// [rc_examples]: crate::rc#examples"}
+{"id":"library/alloc/src/rcs/arc.rs:330:19f1627db508","translation":"/// `Weak` 是 [`Arc`] 的一种版本，它对所管理的那块内存"}
+{"id":"library/alloc/src/rcs/arc.rs:331:ed5c2cdcf460","translation":"/// 只持有非拥有引用（只引用它，不算它的所有者）。"}
+{"id":"library/alloc/src/rcs/arc.rs:333:b67fa6d252c7","translation":"/// 要访问这块内存，需要在这个 `Weak` 指针上调用 [`upgrade`]，"}
+{"id":"library/alloc/src/rcs/arc.rs:334:f63b1408db59","translation":"/// 它会返回一个 <code>[Option]<[Arc]\\<T>></code>。"}
+{"id":"library/alloc/src/rcs/arc.rs:336:1192daf095de","translation":"/// 由于 `Weak` 引用不计入所有权（它不算所有者），所以它不会"}
+{"id":"library/alloc/src/rcs/arc.rs:337:fed426c86c02","translation":"/// 阻止内存里存的值被丢弃（drop：销毁并清理），而 `Weak` 本身也不保证"}
+{"id":"library/alloc/src/rcs/arc.rs:338:dc6f1cf1eb17","translation":"/// 这个值还存在。因此它可能返回 [`None`]，"}
+{"id":"library/alloc/src/rcs/arc.rs:339:5cd9ef095bcd","translation":"/// 也就是在你调用 [`upgrade`] 的时候。不过要注意，`Weak` 引用*确实*会阻止内存块本身"}
+{"id":"library/alloc/src/rcs/arc.rs:340:56f14fad2760","translation":"/// （也就是后备存储，实际存放值的那块内存）被释放。"}
+{"id":"library/alloc/src/rcs/arc.rs:342:36233b89acb1","translation":"/// `Weak` 指针很有用：它可以对一块内存保持临时引用，这块内存"}
+{"id":"library/alloc/src/rcs/arc.rs:343:ad3dd0e4944b","translation":"/// 由 [`Arc`] 管理，而里面的值仍然可以被丢弃。它还可以用来"}
+{"id":"library/alloc/src/rcs/arc.rs:344:34b2ecc532d9","translation":"/// 防止 [`Arc`] 指针之间出现循环引用，因为互相拥有的引用"}
+{"id":"library/alloc/src/rcs/arc.rs:345:78788f7d16ab","translation":"/// 会让其中任何一个 [`Arc`] 都永远无法被丢弃。例如，一棵树可以"}
+{"id":"library/alloc/src/rcs/arc.rs:346:c1f5e9081119","translation":"/// 用强 [`Arc`] 指针从父节点指向子节点，再用 `Weak`"}
+{"id":"library/alloc/src/rcs/arc.rs:347:04de113c65a5","translation":"/// 指针从子节点指回父节点。"}
+{"id":"library/alloc/src/rcs/arc.rs:349:5150c0ae372b","translation":"/// 获取 `Weak` 指针的常用方法是调用 [`Arc::downgrade`]。"}
+{"id":"library/alloc/src/rcs/arc.rs:351:e16abc926841","translation":"/// [`upgrade`]: Weak::upgrade"}
+{"id":"library/alloc/src/rcs/arc.rs:409:00733ff9ae05","translation":"/// 根据内部值的布局（数据在内存里的大小和摆放方式）计算 `ArcInner<T>` 的布局"}

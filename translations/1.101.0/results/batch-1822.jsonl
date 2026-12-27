@@ -1,0 +1,35 @@
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:123:af52b5edbabb","translation":"/// 原子的锁状态。"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:125:3a7e09418347","translation":"/// 内部的锁状态。"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:137:3b5704a8549e","translation":"/// 加锁使用指数退避（每失败一次就多等一会儿再试）。`SPIN_COUNT` 表示加锁操作"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:138:abafb6fabdf3","translation":"/// 会被重试多少次。"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:140:125d5439e186","translation":"/// 换句话说，`spin_loop` 会被调用 `2.pow(SPIN_COUNT) - 1` 次。"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:143:eda4cd319257","translation":"/// 如果可能的话，把状态标记为写锁定。"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:149:248979c8130a","translation":"/// 如果可能的话，把状态标记为读锁定。"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:159:64671c7a0921","translation":"/// 把一个 `State` 转换成 `Node`，方法是把状态的低位比特屏蔽掉，这里假定"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:160:4ce771cb0de9","translation":"/// 该状态指向一个队列节点。"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:162:e25fc7cb7838","translation":"/// # 安全要求"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:164:7f4c5007e1f7","translation":"/// 这个状态必须包含一个指向队列节点的合法指针。"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:170:1d1942f8f61d","translation":"/// 一个正在锁队列上等待的线程的表示形式。"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:172:32c7ce5a627f","translation":"/// 我们在线程的执行栈上初始化这些 `Node`，以避免分配内存。"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:174:0d9158ba32be","translation":"/// 注意，我们需要 16 字节的对齐，以确保任何"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:175:02042d7b2d2b","translation":"/// 指向 `Node` 的指针的最低 4 位始终为零（这是为了模块"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:176:3fdc12054f9a","translation":"/// 文档里描述的那些标志位）。"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:187:12d385b49d6b","translation":"/// 一个使用 relaxed（宽松）操作的原子节点指针。"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:205:ad5918c1d5ae","translation":"    /// 创建一个新的队列节点。"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:217:ae71b9bb4ae7","translation":"    /// 让这个节点做好等待的准备。"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:224:1bc4307506b2","translation":"    /// 等待，直到另一个线程把这个节点标记为已完成（[`complete`](Node::complete)）。"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:226:a3036e37b261","translation":"    /// # 安全要求"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:228:cbe76bda4adc","translation":"    /// 只能由创建这个节点的那个线程调用。"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:237:75c8b92e5ff7","translation":"    /// 以原子操作把这个节点标记为已完成。"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:239:5d1ec2610bde","translation":"    /// # 安全要求"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:241:8a97f36e0b96","translation":"    /// `node` 必须指向一个合法的 `Node`，并且这个节点不能比这次调用活得更久。"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:253:5580313ac8ad","translation":"/// 遍历队列并找到尾部，在遍历的同时给队列加上反向链接。"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:255:df88cc42eb0b","translation":"/// 只要队列没有在被修改，就可以从多个线程同时调用这个函数"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:256:73165d58e426","translation":"/// （在为多个读者解锁时就会发生这种情况）。"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:258:b0eeb7242ad3","translation":"/// # 安全要求"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:260:2585294370d7","translation":"/// * `head` 必须指向一个合法队列中的某个节点。"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:261:5c64a6b68b8c","translation":"/// * `head` 必须位于上一次执行移除操作时所用的前一个头节点之前。"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:262:ae7289fc2ee1","translation":"/// * 从 `head` 开始的那部分队列在这次调用期间不能被修改。"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:288:e44d39917762","translation":"/// 把以 `tail` 结尾的队列中的所有线程都标记为已完成（[`complete`](Node::complete)）。"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:290:abdba2abcae4","translation":"/// # 安全要求"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:292:dfae0e0427f8","translation":"/// * `tail` 必须是一个完全链接好的队列的合法尾部。"}

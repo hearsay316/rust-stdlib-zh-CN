@@ -1,0 +1,35 @@
+{"id":"library/std/src/fs.rs:3649:2f5be0c0c9ba","translation":"///   不会防止 TOCTOU 竞态，因为底层平台没有实现"}
+{"id":"library/std/src/fs.rs:3650:b4d646ae3ab3","translation":"///   所需的平台支持。"}
+{"id":"library/std/src/fs.rs:3652:9a21ac66a469","translation":"/// [TOCTOU]: self#time-of-check-to-time-of-use-toctou"}
+{"id":"library/std/src/fs.rs:3653:90d2212adee5","translation":"/// [changes]: io#platform-specific-behavior"}
+{"id":"library/std/src/fs.rs:3655:28af64abc3a6","translation":"/// # 错误"}
+{"id":"library/std/src/fs.rs:3657:2c371ec81733","translation":"/// 请参阅 [`fs::remove_file`] 和 [`fs::remove_dir`]。"}
+{"id":"library/std/src/fs.rs:3659:4e9c20175047","translation":"/// 如果在*任何一个*组成路径上，[`remove_dir_all`] 调用 [`remove_dir`] 或 [`remove_file`] 失败了，"}
+{"id":"library/std/src/fs.rs:3660:f61fd93a206d","translation":"/// （*包括*根 `path`），它就会失败。因此，"}
+{"id":"library/std/src/fs.rs:3662:7eeac2a13be4","translation":"/// - 你要删除的目录*必须*存在，这意味着这个函数*不是幂等的*。"}
+{"id":"library/std/src/fs.rs:3663:73d5c21e7929","translation":"/// - 如果 `path` *不是*一个目录，[`remove_dir_all`] 就会失败。"}
+{"id":"library/std/src/fs.rs:3665:589c6265cf32","translation":"/// 如果你的使用场景不需要确认删除成功，可以考虑忽略这个错误。"}
+{"id":"library/std/src/fs.rs:3667:de9f6bbae1d2","translation":"/// 如果有别的代码并发地往这个目录里写入，这个函数可能会返回 [`io::ErrorKind::DirectoryNotEmpty`]，"}
+{"id":"library/std/src/fs.rs:3668:c0b08237d46d","translation":"/// 这通常表示有一些内容被删除了，但没有全部删除。"}
+{"id":"library/std/src/fs.rs:3669:a2827b0f97a0","translation":"/// 只有在没有发生任何删除时，才会返回 [`io::ErrorKind::NotFound`]。"}
+{"id":"library/std/src/fs.rs:3671:cfa8ac65959a","translation":"/// [`fs::remove_file`]: remove_file"}
+{"id":"library/std/src/fs.rs:3672:9e2489e7d960","translation":"/// [`fs::remove_dir`]: remove_dir"}
+{"id":"library/std/src/fs.rs:3674:c7c046cdffbe","translation":"/// # 示例"}
+{"id":"library/std/src/fs.rs:3691:99558c07a437","translation":"/// 返回一个迭代器，遍历一个目录里的条目。"}
+{"id":"library/std/src/fs.rs:3693:277011cdc38c","translation":"/// 这个迭代器会产生 <code>[io::Result]<[DirEntry]></code> 的实例。"}
+{"id":"library/std/src/fs.rs:3694:e87c29e0a702","translation":"/// 在迭代器最初构造之后，可能会遇到新的错误。"}
+{"id":"library/std/src/fs.rs:3695:8933ddb5223b","translation":"/// 当前目录和父目录的条目（通常是 `.` 和 `..`）会被"}
+{"id":"library/std/src/fs.rs:3696:7ccff27917bd","translation":"/// 跳过。"}
+{"id":"library/std/src/fs.rs:3698:3c652b81f967","translation":"/// `read_dir` 返回条目的顺序在不同调用之间可能改变。如果需要可重现的"}
+{"id":"library/std/src/fs.rs:3699:4516c3b52e6e","translation":"/// 顺序，就应该显式地对条目排序。"}
+{"id":"library/std/src/fs.rs:3701:a930450555e5","translation":"/// # 平台特有的行为"}
+{"id":"library/std/src/fs.rs:3703:b9e52d5dc81e","translation":"/// 这个函数目前对应于 Unix 上的 `opendir` 函数"}
+{"id":"library/std/src/fs.rs:3704:70602ca95f37","translation":"/// 和 Windows 上的 `FindFirstFileEx` 函数。推进迭代器"}
+{"id":"library/std/src/fs.rs:3705:361095195fe4","translation":"/// 目前对应于 Unix 上的 `readdir` 和 Windows 上的 `FindNextFile`。"}
+{"id":"library/std/src/fs.rs:3706:09341c0c2267","translation":"/// 注意，这一点[将来可能会变][changes]。"}
+{"id":"library/std/src/fs.rs:3708:016d18f7a370","translation":"/// [changes]: io#platform-specific-behavior"}
+{"id":"library/std/src/fs.rs:3710:ccb379c64864","translation":"/// 这个迭代器返回条目的顺序取决于平台和"}
+{"id":"library/std/src/fs.rs:3711:4639284ce689","translation":"/// 文件系统。"}
+{"id":"library/std/src/fs.rs:3713:4fd7fd657d84","translation":"/// # 错误"}
+{"id":"library/std/src/fs.rs:3715:33c7275a5276","translation":"/// 这个函数在以下情况下会返回一个错误，但并不"}
+{"id":"library/std/src/fs.rs:3716:0ce89b67bb88","translation":"/// 限于这些情况："}

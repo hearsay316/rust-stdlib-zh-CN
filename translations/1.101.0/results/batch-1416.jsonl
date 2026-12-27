@@ -1,0 +1,32 @@
+{"id":"library/std/src/fs.rs:2650:5d0f6a808772","translation":"    /// # Windows"}
+{"id":"library/std/src/fs.rs:2652:d60eba57f632","translation":"    /// 在 Windows 上，这会设置或清除 [`FILE_ATTRIBUTE_READONLY`](https://docs.microsoft.com/en-us/windows/win32/fileio/file-attribute-constants)。"}
+{"id":"library/std/src/fs.rs:2653:fa05c715f29b","translation":"    /// 如果设置了 `FILE_ATTRIBUTE_READONLY`，那么对这个文件的写入会失败，"}
+{"id":"library/std/src/fs.rs:2654:424e925d1a95","translation":"    /// 但用户可能仍然有修改这个标志的权限。如果"}
+{"id":"library/std/src/fs.rs:2655:40da15e6688d","translation":"    /// *没有*设置 `FILE_ATTRIBUTE_READONLY`，那么当"}
+{"id":"library/std/src/fs.rs:2656:818e8b8a5e9e","translation":"    /// 用户没有写入这个文件的权限时，写入仍然可能失败。"}
+{"id":"library/std/src/fs.rs:2658:ec05999cff18","translation":"    /// 在 Windows 7 及更早的版本中，这个属性会阻止删除空"}
+{"id":"library/std/src/fs.rs:2659:cb88ff8a671a","translation":"    /// 目录。它不会阻止修改目录的内容。"}
+{"id":"library/std/src/fs.rs:2660:37be3fd575bd","translation":"    /// 在更新的 Windows 版本中，这个属性对目录会被忽略。"}
+{"id":"library/std/src/fs.rs:2662:0468e0cae38d","translation":"    /// # Unix（包括 macOS）"}
+{"id":"library/std/src/fs.rs:2664:146c898d21ec","translation":"    /// 在基于 Unix 的平台上，这会设置或清除"}
+{"id":"library/std/src/fs.rs:2665:aa343cc676a3","translation":"    /// 所有者、组*以及*其他人的写访问位，分别相当于 `chmod a+w <file>`"}
+{"id":"library/std/src/fs.rs:2666:607c3c6af7f2","translation":"    /// 或 `chmod a-w <file>`。后者会把写权限"}
+{"id":"library/std/src/fs.rs:2667:b50d1b2a9a01","translation":"    /// 授予所有用户！在 Unix 上，你可以使用 [`PermissionsExt`] trait"}
+{"id":"library/std/src/fs.rs:2668:3e53fb4d38d3","translation":"    /// 来避免这个问题。"}
+{"id":"library/std/src/fs.rs:2670:9c95c6326ba3","translation":"    /// [`PermissionsExt`]: crate::os::unix::fs::PermissionsExt"}
+{"id":"library/std/src/fs.rs:2672:ff96d70ab6e8","translation":"    /// # 示例"}
+{"id":"library/std/src/fs.rs:2700:fbf6d2e45333","translation":"    /// 测试这个文件类型是否表示一个目录。"}
+{"id":"library/std/src/fs.rs:2701:1a8046524b7a","translation":"    /// 这个结果和"}
+{"id":"library/std/src/fs.rs:2702:17683cc633e9","translation":"    /// [`is_file`] 和 [`is_symlink`] 的结果是互斥的；这些"}
+{"id":"library/std/src/fs.rs:2703:638ea608d736","translation":"    /// 测试中只有零个或一个能通过。"}
+{"id":"library/std/src/fs.rs:2705:2ea91192d44d","translation":"    /// [`is_file`]: FileType::is_file"}
+{"id":"library/std/src/fs.rs:2706:7c183da9d9ba","translation":"    /// [`is_symlink`]: FileType::is_symlink"}
+{"id":"library/std/src/fs.rs:2708:298905cdccf0","translation":"    /// # 示例"}
+{"id":"library/std/src/fs.rs:2727:cb2ea2e2182e","translation":"    /// 测试这个文件类型是否表示一个普通文件。"}
+{"id":"library/std/src/fs.rs:2728:40b55aa78c4c","translation":"    /// 这个结果和"}
+{"id":"library/std/src/fs.rs:2729:7aec1c4103c7","translation":"    /// [`is_dir`] 和 [`is_symlink`] 的结果是互斥的；这些"}
+{"id":"library/std/src/fs.rs:2730:04e8600f1109","translation":"    /// 测试中只有零个或一个能通过。"}
+{"id":"library/std/src/fs.rs:2732:2361c884758f","translation":"    /// 当目的只是从源读取（或向源写入）时，最"}
+{"id":"library/std/src/fs.rs:2733:fe7408a8bcd8","translation":"    /// 可靠的测试这个源能否被读取（或写入）的方式是打开"}
+{"id":"library/std/src/fs.rs:2734:b2f51aff78cf","translation":"    /// 它。只使用 `is_file` 可能会破坏像 `diff <( prog_a )` 这样的工作流程（例如在"}
+{"id":"library/std/src/fs.rs:2735:d11e46ff9c11","translation":"    /// 类 Unix 系统上）。请参阅 [`File::open`] 或"}

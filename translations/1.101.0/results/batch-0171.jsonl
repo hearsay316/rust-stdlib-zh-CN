@@ -1,0 +1,30 @@
+{"id": "library/alloc/src/io/read.rs:724:950ea20ab5b6", "translation": "/// 是否成功，否则你的缓冲区可能是空的，或者只填了一部分。）"}
+{"id": "library/alloc/src/io/read.rs:726:017933632233", "translation": "/// # 性能"}
+{"id": "library/alloc/src/io/read.rs:728:72f3dab23ff8", "translation": "/// 这个函数更容易用、类型也更安全，但代价是"}
+{"id": "library/alloc/src/io/read.rs:729:e80ddadc5d47", "translation": "/// 你对性能的控制会更少。比如说，你不能"}
+{"id": "library/alloc/src/io/read.rs:730:f9259327d0d8", "translation": "/// 像 [`String::with_capacity`] 加"}
+{"id": "library/alloc/src/io/read.rs:731:f33536cba7ec", "translation": "/// [`Read::read_to_string`] 那样预先分配内存。另外，如果读取时出了错，"}
+{"id": "library/alloc/src/io/read.rs:732:6b02af629885", "translation": "/// 你也不能重复使用这个缓冲区。"}
+{"id": "library/alloc/src/io/read.rs:734:5b33e4be8806", "translation": "/// 在很多情况下，这个函数的性能已经够用，用一点性能换取易用性"}
+{"id": "library/alloc/src/io/read.rs:735:06989907511e", "translation": "/// 和类型安全是值得的。不过，有些情况下你"}
+{"id": "library/alloc/src/io/read.rs:736:e581fe28320f", "translation": "/// 需要更好地控制性能，那种情况下你一定要直接"}
+{"id": "library/alloc/src/io/read.rs:737:fde5263006c2", "translation": "/// 使用 [`Read::read_to_string`]。"}
+{"id": "library/alloc/src/io/read.rs:739:30b02d19abb3", "translation": "/// 注意，在某些特殊情况下（比如读取文件时），这个函数会"}
+{"id": "library/alloc/src/io/read.rs:740:7e9b8ac6a493", "translation": "/// 根据要读取的输入的大小来预先分配内存。在这些"}
+{"id": "library/alloc/src/io/read.rs:741:fc233ecee34d", "translation": "/// 情况下，性能应该和你使用"}
+{"id": "library/alloc/src/io/read.rs:742:122663416ad7", "translation": "/// [`Read::read_to_string`] 并手动预先分配缓冲区一样好。"}
+{"id": "library/alloc/src/io/read.rs:744:a93ef42ec374", "translation": "/// # 错误"}
+{"id": "library/alloc/src/io/read.rs:746:e8994c648663", "translation": "/// 这个函数会强制你处理错误，因为输出（也就是 `String`）"}
+{"id": "library/alloc/src/io/read.rs:747:5718cd961725", "translation": "/// 被包在 [`Result`] 里。可能出现的错误请看 [`Read::read_to_string`]。"}
+{"id": "library/alloc/src/io/read.rs:748:febcc56414b6", "translation": "/// 只要出了错，你得到的就是 [`Err`]，所以"}
+{"id": "library/alloc/src/io/read.rs:749:2ff41913d733", "translation": "/// 不用担心缓冲区是空的或者只填了一部分。"}
+{"id": "library/alloc/src/io/read.rs:751:6a0ce9dbafe0", "translation": "/// # 示例"}
+{"id": "library/alloc/src/io/read.rs:763:ac72567dbb98", "translation": "/// # 用法说明"}
+{"id": "library/alloc/src/io/read.rs:765:a677278c4f83", "translation": "/// `read_to_string` 会试着一直读取数据源，直到 EOF（数据末尾，表示没有更多数据了），但很多数据源是持续不断的数据流，"}
+{"id": "library/alloc/src/io/read.rs:766:5a7b31d118b8", "translation": "/// 它们不会发出 EOF。在这些情况下，`read_to_string` 会无限期地阻塞（一直卡在那里等数据，不再往下执行）。标准输入"}
+{"id": "library/alloc/src/io/read.rs:767:8eb04d423240", "translation": "/// 就是这样一种流：如果是通过管道（pipe，把一个程序的输出直接送给另一个程序）接进来的，它可能是有限的，但通常它是连续不断的。例如，"}
+{"id": "library/alloc/src/io/read.rs:768:70d7b410b706", "translation": "/// `cat file | my-rust-program` 会在 cat 关闭时正确地以 `EOF` 结束。"}
+{"id": "library/alloc/src/io/read.rs:769:30976739cf13", "translation": "/// 而读取用户输入，或者运行那些一直开着、不会退出的程序，数据流就永远不会以"}
+{"id": "library/alloc/src/io/read.rs:770:fd3844883dc7", "translation": "/// `EOF` 结束（例如 `yes | my-rust-program`）。"}
+{"id": "library/alloc/src/io/read.rs:772:63e56d65bc68", "translation": "/// 配合 `BufReader` 使用 `.lines()`，或者使用 [`read`]，可能是更好的解决办法"}
+{"id": "library/alloc/src/io/read.rs:774:6e365b9dd0a0", "translation": "/// [`read`]: Read::read"}

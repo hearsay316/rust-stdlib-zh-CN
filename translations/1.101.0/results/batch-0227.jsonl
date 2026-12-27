@@ -1,0 +1,36 @@
+{"id":"library/alloc/src/rcs/rc.rs:4044:04cc52c6d9cf","translation":"/// # 安全要求"}
+{"id":"library/alloc/src/rcs/rc.rs:4046:6c1b7a9cda4c","translation":"/// 这个指针必须指向一个之前有效的 T 实例（并且带有有效的元数据，"}
+{"id":"library/alloc/src/rcs/rc.rs:4047:8c1115f4c086","translation":"/// 也就是地址之外的那部分补充信息），不过这个 T 现在已经被丢弃了也没关系。"}
+{"id":"library/alloc/src/rcs/rc.rs:4064:5a856924d9e7","translation":"/// 一个被独自拥有的 [`Rc`]。"}
+{"id":"library/alloc/src/rcs/rc.rs:4066:97dc3ede2bc7","translation":"/// 它表示一个已知被独自拥有的 `Rc`，也就是说，恰好只有一个强"}
+{"id":"library/alloc/src/rcs/rc.rs:4067:c98bc1d23cea","translation":"/// 引用。可以创建多个弱指针，但试图把它们升级成强引用会失败，除非它们指向的"}
+{"id":"library/alloc/src/rcs/rc.rs:4068:0238fe3ad42f","translation":"/// `UniqueRc` 已经被转换成了普通的 `Rc`。"}
+{"id":"library/alloc/src/rcs/rc.rs:4070:bd85a97e7d2d","translation":"/// 因为它是被独自拥有的，所以 `UniqueRc` 里的内容可以随意修改。一种常见的"}
+{"id":"library/alloc/src/rcs/rc.rs:4071:789ca81db322","translation":"/// 用法是：让一个对象在初始化阶段可以修改，之后让它变成"}
+{"id":"library/alloc/src/rcs/rc.rs:4072:7317bcd3fe08","translation":"/// 不可变的，并转换成普通的 `Rc`。"}
+{"id":"library/alloc/src/rcs/rc.rs:4074:b4202a79930d","translation":"/// 可以用它作为一种灵活的方式来创建循环的数据结构（里面的引用绕成一圈、互相指向），就像下面的例子一样。"}
+{"id":"library/alloc/src/rcs/rc.rs:4096:299056129ce8","translation":"/// 用 `UniqueRc` 而不是 [`Rc::new_cyclic`] 来构建循环的数据结构，有一个好处："}
+{"id":"library/alloc/src/rcs/rc.rs:4097:c6ea94a42cfd","translation":"/// [`Rc::new_cyclic`] 的 `data_fn` 参数不能是异步的，也不能返回 [`Result`]。就像上面的"}
+{"id":"library/alloc/src/rcs/rc.rs:4098:cb07ccc0595c","translation":"/// 例子展示的那样，在构建循环数据时，`UniqueRc` 更加灵活，"}
+{"id":"library/alloc/src/rcs/rc.rs:4099:3c13c622551d","translation":"/// 包括可以使用可能失败的或异步的构造函数（用来创建出值的函数）。"}
+{"id":"library/alloc/src/rcs/rc.rs:4199:fe9b440c5d1e","translation":"    /// 判断两个 `UniqueRc` 是否相等。"}
+{"id":"library/alloc/src/rcs/rc.rs:4201:cad5a1fde02e","translation":"    /// 如果两个 `UniqueRc` 里面的值相等，它们就相等。"}
+{"id":"library/alloc/src/rcs/rc.rs:4203:db3ba25556ff","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/rc.rs:4218:7511d5cfcf63","translation":"    /// 判断两个 `UniqueRc` 是否不相等。"}
+{"id":"library/alloc/src/rcs/rc.rs:4220:fdb70edc38d8","translation":"    /// 如果两个 `UniqueRc` 里面的值不相等，它们就不相等。"}
+{"id":"library/alloc/src/rcs/rc.rs:4222:7c0101827a1f","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/rc.rs:4240:bf2e997bfa61","translation":"    /// 对两个 `UniqueRc` 做部分比较（有可能比不出结果）。"}
+{"id":"library/alloc/src/rcs/rc.rs:4242:171d114bf5e8","translation":"    /// 比较时，会对它们里面的值调用 `partial_cmp()`。"}
+{"id":"library/alloc/src/rcs/rc.rs:4244:64b25ac95da5","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/rc.rs:4260:a59bb6da008d","translation":"    /// 判断两个 `UniqueRc` 是否满足“小于”。"}
+{"id":"library/alloc/src/rcs/rc.rs:4262:8f5bed2666e2","translation":"    /// 比较时，会对它们里面的值调用 `<`。"}
+{"id":"library/alloc/src/rcs/rc.rs:4264:38d2842ec9c2","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/rc.rs:4279:f768706a54e9","translation":"    /// 判断两个 `UniqueRc` 是否满足“小于或等于”。"}
+{"id":"library/alloc/src/rcs/rc.rs:4281:318ae583b986","translation":"    /// 比较时，会对它们里面的值调用 `<=`。"}
+{"id":"library/alloc/src/rcs/rc.rs:4283:b17f693cf00f","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/rc.rs:4298:969684c10684","translation":"    /// 判断两个 `UniqueRc` 是否满足“大于”。"}
+{"id":"library/alloc/src/rcs/rc.rs:4300:ca78ddb1f768","translation":"    /// 比较时，会对它们里面的值调用 `>`。"}
+{"id":"library/alloc/src/rcs/rc.rs:4302:6fca8b9b3629","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/rc.rs:4317:00f31ab5d355","translation":"    /// 判断两个 `UniqueRc` 是否满足“大于或等于”。"}
+{"id":"library/alloc/src/rcs/rc.rs:4319:1eb4cb4d2b56","translation":"    /// 比较时，会对它们里面的值调用 `>=`。"}
+{"id":"library/alloc/src/rcs/rc.rs:4321:5beede2bb9cb","translation":"    /// # 示例"}

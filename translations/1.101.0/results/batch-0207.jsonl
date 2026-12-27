@@ -1,0 +1,31 @@
+{"id":"library/alloc/src/rcs/arc.rs:5065:357cec9bd67c","translation":"    /// 成 [`Arc`]（使用 [`UniqueArc::into_arc`]）之前，试图升级这个弱引用都会失败。"}
+{"id":"library/alloc/src/rcs/arc.rs:5090:0ba4700d88bb","translation":"    /// 写入值，然后转换成 `UniqueArc<T, A>`。"}
+{"id":"library/alloc/src/rcs/arc.rs:5092:5dd2f61af4dc","translation":"    /// 这个方法的转换方式和 [`assume_init`](Self::assume_init) 类似，但"}
+{"id":"library/alloc/src/rcs/arc.rs:5093:fcba083be81c","translation":"    /// 它会在转换之前先把 `value` 写进去，因此保证了安全。"}
+{"id":"library/alloc/src/rcs/arc.rs:5104:bf2f3359f963","translation":"    /// 转换成 `UniqueArc<T, A>`。"}
+{"id":"library/alloc/src/rcs/arc.rs:5106:2860120204c5","translation":"    /// # 安全要求"}
+{"id":"library/alloc/src/rcs/arc.rs:5108:cc2a368736be","translation":"    /// 和 [`MaybeUninit::assume_init`] 一样，"}
+{"id":"library/alloc/src/rcs/arc.rs:5109:20344cd74fbe","translation":"    /// 必须由调用者来保证这个值"}
+{"id":"library/alloc/src/rcs/arc.rs:5110:6c4cce25f4dc","translation":"    /// 确实处于已经初始化的状态。"}
+{"id":"library/alloc/src/rcs/arc.rs:5111:7c9dad6b6610","translation":"    /// 如果内容还没有完全初始化就调用它，"}
+{"id":"library/alloc/src/rcs/arc.rs:5112:0caa236730d4","translation":"    /// 会立即导致未定义行为（程序可能做出任何无法预料的事情）。"}
+{"id":"library/alloc/src/rcs/arc.rs:5114:8f81036c873d","translation":"    /// [`MaybeUninit::assume_init`]: mem::MaybeUninit::assume_init"}
+{"id":"library/alloc/src/rcs/arc.rs:5219:b7ec4a331e6b","translation":"/// 这个 trait 实现是不稳定的，只能在 nightly（每日构建的开发版）上配合 `feature(allocator_ext)` 使用。"}
+{"id":"library/alloc/src/rcs/rc.rs:1:59d9f9ece60c","translation":"//! 单线程的引用计数指针。“Rc”代表“Reference Counted”（引用计数）。"}
+{"id":"library/alloc/src/rcs/rc.rs:3:fbe22320c272","translation":"//! [`Rc<T>`][`Rc`] 类型提供对 `T` 类型值的共享所有权（多个指针共同拥有同一个值），"}
+{"id":"library/alloc/src/rcs/rc.rs:4:d8e623f149ab","translation":"//! 这个值分配在堆（按需申请内存的区域）上。对 [`Rc`] 调用 [`clone`][clone] 会产生一个新的"}
+{"id":"library/alloc/src/rcs/rc.rs:5:c86b8535f419","translation":"//! 指针，它指向堆上的同一块已分配内存。当指向某块已分配内存的最后一个 [`Rc`] 指针"}
+{"id":"library/alloc/src/rcs/rc.rs:6:8a947b906801","translation":"//! 被销毁时，存放在那块内存里的值（通常"}
+{"id":"library/alloc/src/rcs/rc.rs:7:a96da3eb15d0","translation":"//! 叫做“内部值”）也会被丢弃。"}
+{"id":"library/alloc/src/rcs/rc.rs:9:37afdbf836ec","translation":"//! 在 Rust 中，共享引用默认不允许修改，[`Rc`]"}
+{"id":"library/alloc/src/rcs/rc.rs:10:c959dd517ef7","translation":"//! 也不例外：一般来说，你无法获得指向"}
+{"id":"library/alloc/src/rcs/rc.rs:11:c053d4508d87","translation":"//! [`Rc`] 里面某个东西的可变引用。如果你需要可变性（能修改内容），可以把一个 [`Cell`]"}
+{"id":"library/alloc/src/rcs/rc.rs:12:da97d9f83e59","translation":"//! 或 [`RefCell`] 放进这个 [`Rc`] 里面；可以看看[这个例子，它在"}
+{"id":"library/alloc/src/rcs/rc.rs:13:7e1c863197aa","translation":"//! 一个 `Rc` 里面实现了可变性][mutability]。"}
+{"id":"library/alloc/src/rcs/rc.rs:15:be45250929d2","translation":"//! [`Rc`] 使用非原子的引用计数（计数的增减不是线程安全的）。这意味着开销非常"}
+{"id":"library/alloc/src/rcs/rc.rs:16:943a11b87ad0","translation":"//! 低，但是 [`Rc`] 不能在线程之间传递，因此 [`Rc`]"}
+{"id":"library/alloc/src/rcs/rc.rs:17:91c756447029","translation":"//! 没有实现 [`Send`]。所以，Rust 编译器"}
+{"id":"library/alloc/src/rcs/rc.rs:18:2e4868be96a4","translation":"//! 会在*编译时*检查，确保你没有在线程之间传递 [`Rc`]，"}
+{"id":"library/alloc/src/rcs/rc.rs:19:e23e5a95764d","translation":"//! 如果你需要多线程可用的原子引用计数，请使用"}
+{"id":"library/alloc/src/rcs/rc.rs:20:99801902bf46","translation":"//! [`sync::Arc`][arc]。"}
+{"id":"library/alloc/src/rcs/rc.rs:22:45b30792c509","translation":"//! [`downgrade`][downgrade] 方法可以用来创建一个不拥有所有权的"}

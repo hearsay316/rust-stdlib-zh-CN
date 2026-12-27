@@ -1,0 +1,32 @@
+{"id": "library/std/src/env.rs:328:745f67da9a99", "translation": "/// 没有其他线程会读取环境，所以唯一健全的选择是"}
+{"id": "library/std/src/env.rs:329:1c107f64afa9", "translation": "/// 在多线程程序中完全不使用 `set_var` 或 `remove_var`。"}
+{"id": "library/std/src/env.rs:331:928f40903848", "translation": "/// 关于 Unix 上这种不安全性的讨论可以在下面找到："}
+{"id": "library/std/src/env.rs:333:827ed9d0d2e3", "translation": "///  - [Austin Group 的 Bugzilla（针对 POSIX）](https://austingroupbugs.net/view.php?id=188)"}
+{"id": "library/std/src/env.rs:334:bcfab014b25e", "translation": "///  - [GNU C 库的 Bugzilla](https://sourceware.org/bugzilla/show_bug.cgi?id=15607#c2)"}
+{"id": "library/std/src/env.rs:336:4560e04ee886", "translation": "/// 要把一个环境变量传给子进程，你可以改用 [`Command::env`]。"}
+{"id": "library/std/src/env.rs:338:280201f36b1d", "translation": "/// [`std::net::ToSocketAddrs`]: crate::net::ToSocketAddrs"}
+{"id": "library/std/src/env.rs:339:84b10cc8620f", "translation": "/// [`Command::env`]: crate::process::Command::env"}
+{"id": "library/std/src/env.rs:341:422b5bf10fef", "translation": "/// # 可能引发 panic 的情况"}
+{"id": "library/std/src/env.rs:343:0dbcd1c098f2", "translation": "/// 如果 `key` 是空的、含有 ASCII 等号 `'='`"}
+{"id": "library/std/src/env.rs:344:3e851a137dca", "translation": "/// 或 NUL 字符 `'\\0'`，或者 `value` 含有 NUL 字符，这个函数就可能触发 panic。"}
+{"id": "library/std/src/env.rs:346:4146366639bb", "translation": "/// # 示例"}
+{"id": "library/std/src/env.rs:368:3948690a355a", "translation": "/// 从当前正在运行的进程的环境中移除一个环境变量。"}
+{"id": "library/std/src/env.rs:370:b52cbd8e656c", "translation": "/// # 安全要求"}
+{"id": "library/std/src/env.rs:372:aa59d8cc0ab5", "translation": "/// 在单线程程序中调用这个函数是健全的。"}
+{"id": "library/std/src/env.rs:374:4de880522830", "translation": "/// 在 Windows 上，无论是单线程"}
+{"id": "library/std/src/env.rs:375:a0b906a865c6", "translation": "/// 还是多线程程序，调用这个函数也总是健全的。"}
+{"id": "library/std/src/env.rs:377:b60eed3ed2a5", "translation": "/// 在其他操作系统的多线程程序中，唯一健全的选择是"}
+{"id": "library/std/src/env.rs:378:87cc4c78632e", "translation": "/// 完全不使用 `set_var` 或 `remove_var`。"}
+{"id": "library/std/src/env.rs:380:0e5eef67a42c", "translation": "/// 确切的要求是：你"}
+{"id": "library/std/src/env.rs:381:6f9c9325932f", "translation": "/// 必须确保没有其他线程在同时写入或"}
+{"id": "library/std/src/env.rs:382:eed382323962", "translation": "/// *读取*（！）环境，用的不是"}
+{"id": "library/std/src/env.rs:383:7605214c8e96", "translation": "/// 这个模块里的那些函数或全局变量。问题在于，这些操作系统"}
+{"id": "library/std/src/env.rs:384:d968012a9210", "translation": "/// 不提供线程安全的读取环境的方式，而大多数 C"}
+{"id": "library/std/src/env.rs:385:c140987e9302", "translation": "/// 库（包括 libc 本身）都不说明哪些函数会读取"}
+{"id": "library/std/src/env.rs:386:a5408573be87", "translation": "/// 环境。即使是 Rust 标准库里的函数也可能"}
+{"id": "library/std/src/env.rs:387:6147227234cb", "translation": "/// 不经过这个模块就读取环境，例如为了做 DNS"}
+{"id": "library/std/src/env.rs:388:7104802dfd44", "translation": "/// 查询，见 [`std::net::ToSocketAddrs`]。对于"}
+{"id": "library/std/src/env.rs:389:328428543788", "translation": "/// 一个库将来的版本中哪些函数可能读取环境，没有做出稳定的"}
+{"id": "library/std/src/env.rs:390:391f136278d3", "translation": "/// 保证。这一切使得你实际上不可能保证"}
+{"id": "library/std/src/env.rs:391:95c2a51ebcb8", "translation": "/// 没有其他线程会读取环境，所以唯一健全的选择是"}
+{"id": "library/std/src/env.rs:392:5a8310fcdc3d", "translation": "/// 在多线程程序中完全不使用 `set_var` 或 `remove_var`。"}

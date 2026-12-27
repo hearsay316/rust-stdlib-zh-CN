@@ -1,0 +1,27 @@
+{"id":"library/core/src/pin.rs:199:7d15da6a3de4","translation":"//! [^pin-drop-future]: Future 本身永远不需要通知其他代码它们"}
+{"id":"library/core/src/pin.rs:200:9aaf619f09a5","translation":"//! 正在被丢弃，但像基于栈的侵入式链表这样的数据结构需要。"}
+{"id":"library/core/src/pin.rs:202:ae774b0c18aa","translation":"//! ## 用 [`Pin<Ptr>`] 固定值"}
+{"id":"library/core/src/pin.rs:204:814579542c90","translation":"//! 为了固定一个值，我们把一个*指向那个值的指针*（某种类型 `Ptr`）包在一个"}
+{"id":"library/core/src/pin.rs:205:28b88beb55fb","translation":"//! [`Pin<Ptr>`] 里。[`Pin<Ptr>`] 可以包装任何指针类型，形成一个承诺：**被指向的东西**"}
+{"id":"library/core/src/pin.rs:206:dde6a35bf7d2","translation":"//! 不会被*移动*或[以其他方式失效][subtle-details]。"}
+{"id":"library/core/src/pin.rs:208:1d79e715fd3e","translation":"//! 我们把这样一个 [`Pin`] 包装的指针叫作**固定指针，**（或者固定引用、固定"}
+{"id":"library/core/src/pin.rs:209:2c7e3dbdaabe","translation":"//! `Box` 等），因为它的存在就是在概念上把底层的"}
+{"id":"library/core/src/pin.rs:210:cc5891415983","translation":"//! 被指向的东西固定在原地的东西：它就是那个比喻中把数据固定在钉板"}
+{"id":"library/core/src/pin.rs:211:99bfdc3b0f74","translation":"//! （内存）上的“钉子”。"}
+{"id":"library/core/src/pin.rs:213:ef565677003b","translation":"//! 注意，被 [`Pin`] 包装的东西不是我们想要固定的值本身，而"}
+{"id":"library/core/src/pin.rs:214:747fea6139c4","translation":"//! 是一个指向那个值的指针！[`Pin<Ptr>`] 固定的不是 `Ptr`；它固定的是"}
+{"id":"library/core/src/pin.rs:215:5c123fe48211","translation":"//! 这个指针的***被指向的**值*。"}
+{"id":"library/core/src/pin.rs:217:999b0b573787","translation":"//! ### 作为一种库契约的固定"}
+{"id":"library/core/src/pin.rs:219:99610ac50f61","translation":"//! 固定不需要也不使用任何编译器“魔法”[^noalias]，只是"}
+{"id":"library/core/src/pin.rs:220:d85b099acf37","translation":"//! 库 API 的 [`unsafe`] 部分和它的用户之间的一个特定契约。"}
+{"id":"library/core/src/pin.rs:222:f99d2068e490","translation":"//! 作为 [`Pin`] API 的 [`unsafe`] 部分的用户，强调这一点很重要。"}
+{"id":"library/core/src/pin.rs:223:1e223496a620","translation":"//! 实际上，这意味着通过创建一个"}
+{"id":"library/core/src/pin.rs:224:49517ecf7c83","translation":"//! [`Pin<Ptr>`] 来执行“固定”一个值的操作，*并不会*真正改变编译器对"}
+{"id":"library/core/src/pin.rs:225:99a82a7cedbb","translation":"//! 内部值的行为方式！有可能用不正确的 [`unsafe`] 代码创建一个 [`Pin<Ptr>`]，指向一个"}
+{"id":"library/core/src/pin.rs:226:9ffb53ca9b24","translation":"//! 实际上不满足固定值必须满足的不变量的值，并以"}
+{"id":"library/core/src/pin.rs:227:7b4c2f12ef25","translation":"//! 这种方式导致未定义行为，即使是在（从那一点起）完全安全的代码中。同样，使用"}
+{"id":"library/core/src/pin.rs:228:4531a20996fd","translation":"//! [`unsafe`]，你可以从一个 [`Pin<Ptr>`] 得到一个裸的 [`&mut T`]，并"}
+{"id":"library/core/src/pin.rs:229:e3cfe79dad40","translation":"//! 用它无效地*移动*出这个固定值。确保这些不变量不被违反是"}
+{"id":"library/core/src/pin.rs:230:bfdb984fb09a","translation":"//! [`Pin`] API 的 [`unsafe`] 部分的用户的工作。"}
+{"id":"library/core/src/pin.rs:232:dc801c86d299","translation":"//! 这和例如 [`UnsafeCell`] 不同，后者会改变程序编译"}
+{"id":"library/core/src/pin.rs:233:1004aff0c656","translation":"//! 产物的语义。一个 [`Pin<Ptr>`] 是一个指向某个值的句柄，我们承诺不会从它移出，"}

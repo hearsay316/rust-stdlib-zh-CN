@@ -1,0 +1,26 @@
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:79:ec0c8a32e373","translation":"这个函数编译进我们的模块。这意味着，如果 `avx2` 特性是"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:80:a2c1ffca69df","translation":"*静态启用的*，那么在运行时我们就会使用 `_mm256_add_epi64` 函数。"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:81:d3743100de8c","translation":"这里的 `unsafe` 块是有理由的，因为我们用"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:82:8d6b458d1f1c","translation":"`#[cfg]` 保证只在"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:83:5242f660ab3f","translation":"安全保证成立的情况下才编译这段代码。"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:85:552d7c481d4d","translation":"静态地启用某个特性，通常是用传给编译器的 `-C"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:86:32bfd8b20916","translation":"target-feature` 或 `-C target-cpu` 标志。例如，如果"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:87:093e19606df2","translation":"你本地的 CPU 支持 AVX2，那么你可以这样编译上面的函数："}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:93:2923b74bb0db","translation":"或者，你也可以只专门启用 AVX2 这一个特性："}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:99:ad6c17d65edf","translation":"注意，当你启用了某个特性来编译一个二进制文件时，"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:100:349f24303142","translation":"一定要确保只在满足"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:101:7ccf1fd4178e","translation":"所需特性集合的系统上运行这个二进制文件。"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:103:49dda5b8a3cc","translation":"## 动态的 CPU 特性检测"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:105:ebdded634fd0","translation":"有时静态分发（在编译时决定用哪段代码）并不完全是你想要的。你可能"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:106:ecdbefca384c","translation":"更想构建一个能在各种 CPU 上运行的可移植二进制文件，"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:107:d84b1451b6a6","translation":"但它在运行时会选择可用的、优化得最好的实现。这样你就可以"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:108:6be7d030ccf7","translation":"构建一个“最小公分母”式的二进制文件，它的某些"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:109:2e26411b4e6a","translation":"部分针对不同的 CPU 做了更多的优化。"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:111:bf0ba3ecf541","translation":"还是拿前面那个例子来说，我们编译二进制文件时"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:112:04b9c8fce5f6","translation":"*不*启用 AVX2 支持，但我们想只为一个函数启用它。"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:113:a1f0852aa705","translation":"我们可以这样做："}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:139:1f4356a06c73","translation":"这里涉及到几个组成部分，让我们"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:140:4e468f848518","translation":"详细地逐个看一看！"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:142:79ac08e3b465","translation":"* 首先我们注意到 `is_x86_feature_detected!` 宏。这个宏由"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:143:edf950ada901","translation":"  标准库提供，它会做必要的运行时检测，"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:144:f6832ea7888b","translation":"  以判断程序运行所在的 CPU 是否支持"}

@@ -1,0 +1,31 @@
+{"id":"library/core/src/error.rs:371:5e825c91c519","translation":"    /// 不断调用 [`Error::source`] 往下追。"}
+{"id":"library/core/src/error.rs:373:8f4d44f67a18","translation":"    /// 如果你想跳过当前这个错误，只用它的来源，"}
+{"id":"library/core/src/error.rs:374:f2302649adf1","translation":"    /// 就用 `skip(1)`。"}
+{"id":"library/core/src/error.rs:376:1ab0922a1ae2","translation":"    /// # 示例"}
+{"id":"library/core/src/error.rs:440:cb4d859178df","translation":"/// 向给定的 `impl Error` 请求一个类型为 `T` 的值。"}
+{"id":"library/core/src/error.rs:442:0828d08b5d20","translation":"/// # 示例"}
+{"id":"library/core/src/error.rs:444:cf0fcc1d9b78","translation":"/// 从一个错误里取出一个字符串值。"}
+{"id":"library/core/src/error.rs:463:88339e3ab745","translation":"/// 向给定的 `impl Error` 请求一个类型为 `T` 的引用。"}
+{"id":"library/core/src/error.rs:465:240a9a8c7ae8","translation":"/// # 示例"}
+{"id":"library/core/src/error.rs:467:5d6285d0bded","translation":"/// 从一个错误里取出一个字符串引用。"}
+{"id":"library/core/src/error.rs:486:cca2b0b1e0d3","translation":"/// 按标签（用来区分想要哪种值的标记）向 `Error` 请求一个特定的值。"}
+{"id":"library/core/src/error.rs:500:64a08fe51b2d","translation":"/// `Request` 支持泛型（同一套代码适用于多种类型）的访问方式，由类型决定要取什么数据。目前它的使用仅限于"}
+{"id":"library/core/src/error.rs:501:30b64df3bd5b","translation":"/// 标准库内部，用在这样的场合：trait 的作者希望让实现这个 trait 的人也能共享泛型"}
+{"id":"library/core/src/error.rs:502:91fc986c10e8","translation":"/// 信息，使它能跨越 trait 的边界传递。促使它诞生的、也是最典型的用例是"}
+{"id":"library/core/src/error.rs:503:02522a0a64a5","translation":"/// `core::error::Error`，因为没有它的话，每种具体类型都得单独写一个方法（例如"}
+{"id":"library/core/src/error.rs:504:a2dd170384fe","translation":"/// 实现者想提供给用户看的 `std::backtrace::Backtrace` 实例）。"}
+{"id":"library/core/src/error.rs:506:4adf2d9fa6e6","translation":"/// # 数据流向"}
+{"id":"library/core/src/error.rs:508:26880bc007f6","translation":"/// 为了说明 Request 对象预期的数据流向，我们设想两类概念上的使用者，"}
+{"id":"library/core/src/error.rs:509:10c38bc9210c","translation":"/// 他们被 API 边界分隔开："}
+{"id":"library/core/src/error.rs:511:2dde69b8f952","translation":"/// * 消费者：消费者使用 Request 实例来请求对象；例如，某个 crate（代码包）向用户提供了"}
+{"id":"library/core/src/error.rs:512:8692af1fb4d7","translation":"///   花哨的 `Error`/`Result` 报告，想从给定的 `dyn Error` 里请求一个 Backtrace（调用栈，记录程序是怎么一路走到这里的）。"}
+{"id":"library/core/src/error.rs:514:cf291db7bfae","translation":"/// * 生产者：生产者在收到 Request 请求时提供对象；例如，某个库带有一个"}
+{"id":"library/core/src/error.rs:515:5d9fe1e95a2a","translation":"///   `Error` 实现，它会在实例被"}
+{"id":"library/core/src/error.rs:516:11f114c4fdb2","translation":"///   创建时自动记录 backtrace（调用栈）。"}
+{"id":"library/core/src/error.rs:518:fa024e9ef946","translation":"/// 消费者只需要知道把请求提交到哪里，并且应该处理好"}
+{"id":"library/core/src/error.rs:519:33f47ed7ef28","translation":"/// 请求没有得到满足的情况，因为生产者给出的响应用的是 `Option<T>`。"}
+{"id":"library/core/src/error.rs:521:ac8cbcc3c9ef","translation":"/// * 生产者给它的某个特定类型的字段填好了值（或者已经做好了"}
+{"id":"library/core/src/error.rs:522:a7663175d5cb","translation":"///   按需生成所请求的值的准备），例如 `backtrace::Backtrace` 或"}
+{"id":"library/core/src/error.rs:523:2470076c45e5","translation":"///   `std::backtrace::Backtrace`。"}
+{"id":"library/core/src/error.rs:524:ad7e42c36344","translation":"/// * 消费者请求一个特定类型的对象（比如 `std::backtrace::Backtrace`）。对于"}
+{"id":"library/core/src/error.rs:525:488aeba16927","translation":"///   `dyn Error` trait 对象（也就是生产者），有一些叫 `request_ref` 和"}

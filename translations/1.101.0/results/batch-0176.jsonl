@@ -1,0 +1,30 @@
+{"id":"library/alloc/src/panicking.rs:9:f8d4a4fcbc2c","translation":"/// 一个内部 trait，std 用它把数据从 std 传给 `panic_unwind` 和"}
+{"id":"library/alloc/src/panicking.rs:10:3fb1948759a2","translation":"/// 其他 panic 运行时（负责处理 panic 的那部分底层代码）。它不打算在近期稳定下来，请不要"}
+{"id":"library/alloc/src/panicking.rs:11:1e9b4efa36d6","translation":"/// 使用。"}
+{"id":"library/alloc/src/panicking.rs:13:8c34136f58c0","translation":"    /// 完全取得里面内容的所有权。"}
+{"id":"library/alloc/src/panicking.rs:15:4633dde0c278","translation":"    /// 调用这个方法之后，`self` 里只会留下一个占位用的默认值。"}
+{"id":"library/alloc/src/panicking.rs:16:de14ed8f9201","translation":"    /// 把这个方法调用两次，或者在调用它之后再调用 `get`，都是错误的。"}
+{"id":"library/alloc/src/panicking.rs:18:4e4be54a7f61","translation":"    /// 这里以借用的方式传入参数，是因为 panic 运行时（`__rust_start_panic`）只会"}
+{"id":"library/alloc/src/panicking.rs:19:4903c244c99f","translation":"    /// 拿到一个借来的 `dyn PanicPayload`。"}
+{"id":"library/alloc/src/panicking.rs:22:5a871f38212c","translation":"    /// 只是借用一下里面的内容。"}
+{"id":"library/alloc/src/panicking.rs:25:5c013fb3adf8","translation":"    /// 尝试把这些内容当作 `&str` 借出来，可以的话不做任何内存分配。"}
+{"id":"library/alloc/src/raw_vec/mod.rs:33:adf341beec36","translation":"    /// 新内存中的内容是未初始化的。"}
+{"id":"library/alloc/src/raw_vec/mod.rs:36:3dd71073cd49","translation":"    /// 保证新内存全部为零。"}
+{"id":"library/alloc/src/raw_vec/mod.rs:45:58622baebc09","translation":"/// `Cap(cap)`；不过如果 `T` 是零大小类型（ZST，不占内存的类型），那就是 `Cap::ZERO`。"}
+{"id":"library/alloc/src/raw_vec/mod.rs:47:8f71a7f5f29a","translation":"/// # 安全要求：cap 必须小于等于 `isize::MAX`。"}
+{"id":"library/alloc/src/raw_vec/mod.rs:53:2219bc3a1979","translation":"/// 一个底层工具，用来更顺手地分配、重新分配和释放"}
+{"id":"library/alloc/src/raw_vec/mod.rs:54:cab55579c122","translation":"/// 堆上的一块内存缓冲区，不用操心其中的各种边界情况（corner case，少见但容易漏掉的特殊情况）。"}
+{"id":"library/alloc/src/raw_vec/mod.rs:55:60db0b6e47bb","translation":"/// 这个类型非常适合用来构建你自己的数据结构，比如 Vec 和 VecDeque。"}
+{"id":"library/alloc/src/raw_vec/mod.rs:56:5e4ef550bef9","translation":"/// 具体来说："}
+{"id":"library/alloc/src/raw_vec/mod.rs:58:cb9e1e8e9dce","translation":"/// * 对零大小类型（ZST，不占内存的类型），会给出 `NonNull::dangling()`。"}
+{"id":"library/alloc/src/raw_vec/mod.rs:59:293a2fabad04","translation":"/// * 对长度为零的分配，会给出 `NonNull::dangling()`。"}
+{"id":"library/alloc/src/raw_vec/mod.rs:60:1d1a2a5b16db","translation":"/// * 避免释放 `NonNull::dangling()`。"}
+{"id":"library/alloc/src/raw_vec/mod.rs:61:4785e2acc9e5","translation":"/// * 能捕获容量计算中的所有溢出（把它们变成“capacity overflow（容量溢出）” panic）。"}
+{"id":"library/alloc/src/raw_vec/mod.rs:62:7a03c9c2a0ca","translation":"/// * 防止在 32 位系统上分配超过 `isize::MAX` 个字节。"}
+{"id":"library/alloc/src/raw_vec/mod.rs:63:42976d16d2d6","translation":"/// * 为大于 `isize::MAX` 的容量提供了空位（niche，类型里用不到的取值，编译器可以拿它做优化）。"}
+{"id":"library/alloc/src/raw_vec/mod.rs:64:6d8a122a3d7e","translation":"/// * 防止你的长度发生溢出。"}
+{"id":"library/alloc/src/raw_vec/mod.rs:65:99d849c03341","translation":"/// * 对于可能失败（fallible）的分配，会调用 `handle_alloc_error`。"}
+{"id":"library/alloc/src/raw_vec/mod.rs:66:0481d61be3df","translation":"/// * 当且仅当 `(T, A)` 实现了 `Send`、`Sync` 和 `UnwindSafe` 时，它才实现这些 trait。"}
+{"id":"library/alloc/src/raw_vec/mod.rs:67:3199c5930407","translation":"/// * 带有 `PhantomData<T>`，以保证自动 trait（满足条件就会自动实现的约定）和 `may_dangle` 方面的正确性。"}
+{"id":"library/alloc/src/raw_vec/mod.rs:68:b4875df066b6","translation":"/// * 利用分配器返回的多余空间，用上可用的最大容量。"}
+{"id":"library/alloc/src/raw_vec/mod.rs:70:f513f80fcc6a","translation":"/// 这个类型完全不会去查看它所管理的内存。被丢弃（drop）时，它*一定*会"}

@@ -1,0 +1,34 @@
+{"id":"library/core/src/slice/ascii.rs:383:3303738db204","translation":"/// 由任意数量的 ASCII 空白分隔。"}
+{"id":"library/core/src/slice/ascii.rs:385:f0a7786b60b2","translation":"/// 这个结构由 [`[u8]`][byteslice] 上的 [`split_ascii_whitespace`] 方法创建。"}
+{"id":"library/core/src/slice/ascii.rs:386:90be45e66298","translation":"/// 更多信息请参阅它的文档。"}
+{"id":"library/core/src/slice/ascii.rs:388:0284dca02e70","translation":"/// [`split_ascii_whitespace`]: slice::split_ascii_whitespace"}
+{"id":"library/core/src/slice/ascii.rs:389:a7c041161015","translation":"/// [byteslice]: prim@slice"}
+{"id":"library/core/src/slice/ascii.rs:428:00efdd9d7615","translation":"    /// 返回被切分切片的剩余部分。"}
+{"id":"library/core/src/slice/ascii.rs:430:b2ccd888efa1","translation":"    /// 如果迭代器是空的，就返回 `None`。"}
+{"id":"library/core/src/slice/ascii.rs:432:4bb80cf013d1","translation":"    /// # 示例"}
+{"id":"library/core/src/slice/ascii.rs:466:77621a580be3","translation":"/// 一个遍历字节切片的转义版本的迭代器。"}
+{"id":"library/core/src/slice/ascii.rs:468:9b6049d195b5","translation":"/// 这个 `struct` 由 [`slice::escape_ascii`] 方法创建。更多信息"}
+{"id":"library/core/src/slice/ascii.rs:469:2ac6cba641ea","translation":"/// 请参阅它的文档。"}
+{"id":"library/core/src/slice/ascii.rs:568:4f0bb081db8b","translation":"/// *不*使用一次处理一个块的优化的 ASCII 测试。"}
+{"id":"library/core/src/slice/ascii.rs:570:4def010beb12","translation":"/// 这里的结构是精心安排的，为的是生成漂亮的小代码——它比“显而易见的”写法"}
+{"id":"library/core/src/slice/ascii.rs:571:281ae998143a","translation":"/// 生成的代码更小：它用 `-O`，而后者用 `-C opt-level=s`。如果你"}
+{"id":"library/core/src/slice/ascii.rs:572:3ca5edbf5f83","translation":"/// 改动了它，一定要运行（并在需要时更新）汇编测试。"}
+{"id":"library/core/src/slice/ascii.rs:586:8f7f5ea0b880","translation":"/// 优化过的 ASCII 测试，它会（在可能的时候）使用一次处理一个 usize 的操作，"}
+{"id":"library/core/src/slice/ascii.rs:587:ee6db65e59aa","translation":"/// 而不是一次处理一个字节的操作。"}
+{"id":"library/core/src/slice/ascii.rs:589:73b4540d530c","translation":"/// 这里用的算法相当简单。如果 `s` 太短，我们就"}
+{"id":"library/core/src/slice/ascii.rs:590:29fcd8909238","translation":"/// 逐个检查每个字节，然后结束。否则："}
+{"id":"library/core/src/slice/ascii.rs:592:1fbf9b81f391","translation":"/// - 用一次非对齐的加载读取第一个机器字。"}
+{"id":"library/core/src/slice/ascii.rs:593:ab69d3dde0d4","translation":"/// - 把指针对齐，然后用对齐的加载读取后续的机器字，直到末尾。"}
+{"id":"library/core/src/slice/ascii.rs:594:a6279c1d4ccd","translation":"/// - 用一次非对齐的加载从 `s` 读取最后一个 `usize`。"}
+{"id":"library/core/src/slice/ascii.rs:596:7ef6210a0c94","translation":"/// 如果这些加载中的任何一个得到了让（上面的）`contains_nonascii`"}
+{"id":"library/core/src/slice/ascii.rs:597:ec2594b52b1b","translation":"/// 返回 true 的东西，那么我们就知道答案是 false。"}
+{"id":"library/core/src/slice/ascii.rs:613:0aac73b6cbd5","translation":"            /// 如果机器字 `v` 中有任何字节不是 ASCII（>= 128），就返回 `true`。取自"}
+{"id":"library/core/src/slice/ascii.rs:614:f71a46e5773e","translation":"            /// `../str/mod.rs`，那里对 utf8 校验做了类似的事情。"}
+{"id":"library/core/src/slice/ascii.rs:700:7d88c855cf3f","translation":"/// 用于 SSE2 向量化 ASCII 检查的块大小（4 次 16 字节的加载）。"}
+{"id":"library/core/src/slice/ascii.rs:734:586d0c8f9b18","translation":"/// 用于 NEON 向量化 ASCII 检查的块大小（4 次 16 字节的加载）。"}
+{"id":"library/core/src/slice/ascii.rs:738:5b0f7b297ce6","translation":"/// 单个 NEON 向量的宽度，用来向量化处理被展开的"}
+{"id":"library/core/src/slice/ascii.rs:739:6ba477ef3d40","translation":"/// `NEON_CHUNK_SIZE` 循环剩下的尾巴。"}
+{"id":"library/core/src/slice/ascii.rs:785:dcf8a3dbed94","translation":"/// 使用显式的 SIMD 内建函数，以防止 LLVM 用有问题的代码自动向量化"}
+{"id":"library/core/src/slice/ascii.rs:786:2acf0fdd857d","translation":"/// （例如在 x86-64 上逐个提取掩码位的 AVX-512）。"}
+{"id":"library/core/src/slice/ascii.rs:827:45f6a2a29915","translation":"/// 优化为在 `loongarch64` 上使用 `vmskltz.b` 指令的 ASCII 测试。"}
+{"id":"library/core/src/slice/ascii.rs:829:55a6929e5a04","translation":"/// 其他平台不太可能从这种代码结构中受益，所以它们"}

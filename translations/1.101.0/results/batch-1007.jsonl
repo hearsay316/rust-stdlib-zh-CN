@@ -1,0 +1,28 @@
+{"id":"library/core/src/pin.rs:693:5dbf65732cb2","translation":"//! 原来固定的值的内存位置被覆盖之前，向依赖它的值发送"}
+{"id":"library/core/src/pin.rs:694:ba914236a102","translation":"//! 必要的通知。"}
+{"id":"library/core/src/pin.rs:696:77616f37cc0a","translation":"//! ## 投影和结构化固定"}
+{"id":"library/core/src/pin.rs:697:92b01c47b16f","translation":"//! [structural-pinning]: self#projections-and-structural-pinning"}
+{"id":"library/core/src/pin.rs:699:fef766e82934","translation":"//! 对于普通的结构体，我们很自然地想添加*投影*方法，让调用者在"}
+{"id":"library/core/src/pin.rs:700:6998d9275ebc","translation":"//! 能借用整个结构体时，可以"}
+{"id":"library/core/src/pin.rs:701:1cd79e0c3cd9","translation":"//! 借用结构体内部的一个或多个字段："}
+{"id":"library/core/src/pin.rs:715:8a6a3045691f","translation":"//! 在处理地址敏感类型时，这些函数的签名应该是什么并不明显。如果"}
+{"id":"library/core/src/pin.rs:716:afa6cabc718d","translation":"//! `field` 接受 <code>self: [Pin]<[&mut Struct][&mut]></code>，它应该"}
+{"id":"library/core/src/pin.rs:717:ebfae537bac0","translation":"//! 返回 [`&mut Field`] 还是 <code>[Pin]<[`&mut Field`]></code>？这个问题也会出现在"}
+{"id":"library/core/src/pin.rs:718:c5c5e17c02af","translation":"//! `enum` 和像 [`Vec<T>`]、[`Box<T>`]、[`RefCell<T>`] 这样的包装类型上。（这个问题"}
+{"id":"library/core/src/pin.rs:719:4d29eaa62632","translation":"//! 同样适用于共享引用，但为了说明，我们会考察更常见的可变"}
+{"id":"library/core/src/pin.rs:720:c65365c6cf42","translation":"//! 引用的情况）"}
+{"id":"library/core/src/pin.rs:722:5939f9b3a312","translation":"//! 事实证明，由 `Struct` 的作者决定“投影”应该产生哪种类型。"}
+{"id":"library/core/src/pin.rs:723:16bd8bbf7af5","translation":"//! 不过这个选择必须是*一致的*：如果一个 pin 在一个地方被投影到某个字段，"}
+{"id":"library/core/src/pin.rs:724:5b489fae23ca","translation":"//! 那么很可能不应该在其他地方不经过投影就暴露这个"}
+{"id":"library/core/src/pin.rs:725:6df199aa43f0","translation":"//! pin。"}
+{"id":"library/core/src/pin.rs:727:b01ccdcd97a6","translation":"//! 作为数据结构的作者，你可以为每个字段决定固定是否"}
+{"id":"library/core/src/pin.rs:728:64b86d1354f4","translation":"//! “传播”到这个字段。会传播的固定也叫“结构化的”，"}
+{"id":"library/core/src/pin.rs:729:de5ab6e49e69","translation":"//! 因为它遵循类型的结构。"}
+{"id":"library/core/src/pin.rs:731:93795e1ecb25","translation":"//! 这个选择取决于你的 [`unsafe`] 代码要正常工作需要这个字段提供什么保证。"}
+{"id":"library/core/src/pin.rs:732:1f37ba4e1625","translation":"//! 如果这个字段本身是地址敏感的，或者参与了父结构体的地址"}
+{"id":"library/core/src/pin.rs:733:6c3bd13a511d","translation":"//! 敏感性，它就需要被结构化固定。"}
+{"id":"library/core/src/pin.rs:735:0bc7716b3999","translation":"//! 一个有用的检验是：如果消费 <code>[Pin]\\<[&mut Struct][&mut]></code> 的 [`unsafe`] 代码"}
+{"id":"library/core/src/pin.rs:736:7b5c4d7a9b3f","translation":"//! 还需要记录字段本身的地址，这可能是那个字段"}
+{"id":"library/core/src/pin.rs:737:2d3f8859a9c9","translation":"//! 被结构化固定的证据。不幸的是，没有一成不变的规则。"}
+{"id":"library/core/src/pin.rs:739:5d41f4906ba1","translation":"//! ### 选择让固定对 `field` *不是*结构化的……"}
+{"id":"library/core/src/pin.rs:741:698a879099fd","translation":"//! 虽然违反直觉，但这往往是更简单的选择：如果你不暴露一个"}

@@ -1,0 +1,31 @@
+{"id":"library/core/src/intrinsics/simd/mod.rs:585:27f0d793731d","translation":"/// `T` 必须是由整数组成的向量。"}
+{"id":"library/core/src/intrinsics/simd/mod.rs:587:6844e20eb8cb","translation":"/// `U` 必须是 `T` 的元素类型。"}
+{"id":"library/core/src/intrinsics/simd/mod.rs:592:e73f3c2d6b0b","translation":"/// 把整数向量截断成位掩码（bitmask，用一个个二进制位记录真假的一种数据）。"}
+{"id":"library/core/src/intrinsics/simd/mod.rs:594:00cf89017db3","translation":"/// `T` 必须是整数向量。"}
+{"id":"library/core/src/intrinsics/simd/mod.rs:596:8b06adab0c9a","translation":"/// `U` 必须是下面两种之一：位数不小于该向量元素个数的最小无符号整数类型，"}
+{"id":"library/core/src/intrinsics/simd/mod.rs:597:c00140632a88","translation":"/// 或者位数总和不小于 `T` 元素个数的最短 `u8` 数组（两种情况下的元素个数，指的都是 `T` 的）。"}
+{"id":"library/core/src/intrinsics/simd/mod.rs:599:7ed0a2f86881","translation":"/// 每个元素都被截断成单独一位，再打包进结果里。"}
+{"id":"library/core/src/intrinsics/simd/mod.rs:601:e0d66bc32a1f","translation":"/// 无论输出是数组还是无符号整数，都把它看作一串"}
+{"id":"library/core/src/intrinsics/simd/mod.rs:602:34a600b5065b","translation":"/// 连续的二进制位。位掩码总是打包在输出的最低有效一端（数值最小的那一端），"}
+{"id":"library/core/src/intrinsics/simd/mod.rs:603:1f32ae54c5ac","translation":"/// 并在最高有效的几位（数值最大的那几位）里补 0。这些位的排列顺序取决于"}
+{"id":"library/core/src/intrinsics/simd/mod.rs:604:f3203f681b27","translation":"/// 字节序（endianness，指多字节数据在内存里哪个字节排在前面）："}
+{"id":"library/core/src/intrinsics/simd/mod.rs:606:9ea026735092","translation":"/// * 在小端序（little endian，低位部分排在前面）下，最低有效位对应向量的第一个元素。"}
+{"id":"library/core/src/intrinsics/simd/mod.rs:607:1ed30f76ac0f","translation":"/// * 在大端序（big endian，高位部分排在前面）下，最低有效位对应向量的最后一个元素。"}
+{"id":"library/core/src/intrinsics/simd/mod.rs:609:ed605515e2d8","translation":"/// 例如，`[!0, 0, !0, !0]` 会打包成"}
+{"id":"library/core/src/intrinsics/simd/mod.rs:610:f4495312b522","translation":"/// - 在小端序下是 `0b1101u8` 或 `[0b1101]`，"}
+{"id":"library/core/src/intrinsics/simd/mod.rs:611:4640bc15dee2","translation":"/// - 在大端序下是 `0b1011u8` 或 `[0b1011]`。"}
+{"id":"library/core/src/intrinsics/simd/mod.rs:613:09b162ba0ae0","translation":"/// 再来看一个更大的例子，"}
+{"id":"library/core/src/intrinsics/simd/mod.rs:614:35019face37c","translation":"/// `[!0, 0, 0, 0, 0, 0, 0, 0, !0, !0, 0, 0, 0, 0, !0, 0]` 会打包成"}
+{"id":"library/core/src/intrinsics/simd/mod.rs:615:ddfb1a849036","translation":"/// - 在小端序下是 `0b0100001100000001u16` 或 `[0b00000001, 0b01000011]`，"}
+{"id":"library/core/src/intrinsics/simd/mod.rs:616:9663ea4861f4","translation":"/// - 在大端序下是 `0b1000000011000010u16` 或 `[0b10000000, 0b11000010]`。"}
+{"id":"library/core/src/intrinsics/simd/mod.rs:618:084b8f6f7afd","translation":"/// 最后是一个长度不是 2 的幂、并且占多个字节的例子："}
+{"id":"library/core/src/intrinsics/simd/mod.rs:619:05f030969c44","translation":"/// `[!0, !0, 0, !0, 0, 0, !0, 0, !0, 0]` 会打包成"}
+{"id":"library/core/src/intrinsics/simd/mod.rs:620:7d86afa2a3be","translation":"/// - 在小端序下是 `0b0101001011u16` 或 `[0b01001011, 0b01]`，"}
+{"id":"library/core/src/intrinsics/simd/mod.rs:621:bc95f9ab5d91","translation":"/// - 在大端序下是 `0b1101001010u16` 或 `[0b11, 0b01001010]`。"}
+{"id":"library/core/src/intrinsics/simd/mod.rs:623:36870ccdb489","translation":"/// # 安全要求"}
+{"id":"library/core/src/intrinsics/simd/mod.rs:624:bb6d8fe60353","translation":"/// `x` 必须只包含 `0` 和 `!0`。"}
+{"id":"library/core/src/intrinsics/simd/mod.rs:629:2adc94a7b247","translation":"/// 按照掩码（mask，用来决定每个位置选哪一个的一组真假标记）选取元素。"}
+{"id":"library/core/src/intrinsics/simd/mod.rs:631:c4dcc81a1831","translation":"/// `T` 必须是一个向量。"}
+{"id":"library/core/src/intrinsics/simd/mod.rs:633:6a08cdbf4361","translation":"/// `M` 必须是和 `T` 长度相同的整数向量（但每个元素的大小可以任意）。"}
+{"id":"library/core/src/intrinsics/simd/mod.rs:635:e63bb5141fa6","translation":"/// 对每个元素，如果 `mask` 里对应的值是 `!0`，选中的元素取自"}
+{"id":"library/core/src/intrinsics/simd/mod.rs:636:bac261a37943","translation":"/// `if_true`；如果 `mask` 里对应的值是 `0`，选中的元素取自"}

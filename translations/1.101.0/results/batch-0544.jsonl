@@ -1,0 +1,29 @@
+{"id":"library/core/src/intrinsics/mod.rs:2738:369713db93e2","translation":"/// 值，以免出现不健全（unsound，可能让程序出错或产生安全问题）的情况。"}
+{"id":"library/core/src/intrinsics/mod.rs:2745:041b012e57ba","translation":"/// 创建一个新的抽象分配（abstract allocation，在逻辑上单独划分出来的一块内存），作为 `ptr` 所指向的那块分配的子分配。"}
+{"id":"library/core/src/intrinsics/mod.rs:2746:1e9f2da4238f","translation":"/// 返回的指针和 `ptr` 的地址相同，但它的来源信息（provenance，记录这个指针是从哪块内存来的）"}
+{"id":"library/core/src/intrinsics/mod.rs:2747:e44378e1925e","translation":"/// 属于这个新的分配。新的分配是未初始化的，"}
+{"id":"library/core/src/intrinsics/mod.rs:2748:8156adf0c979","translation":"/// 除非设置了 `zeroed`，那样它会被全部填成零。"}
+{"id":"library/core/src/intrinsics/mod.rs:2749:ccdb64aecc9f","translation":"/// 父分配（parent allocation，也就是上面那块分配）中对应的那块内存区域，"}
+{"id":"library/core/src/intrinsics/mod.rs:2750:70f1865e722a","translation":"/// 只要这个抽象分配还存在，就不可以访问。"}
+{"id":"library/core/src/intrinsics/mod.rs:2752:cc40be08d1fc","translation":"/// # 安全要求"}
+{"id":"library/core/src/intrinsics/mod.rs:2753:07652b8d7ec3","translation":"/// 调用者必须保证："}
+{"id":"library/core/src/intrinsics/mod.rs:2755:50df7648e6b3","translation":"/// - `ptr` 参数必须是一个指针，指向某个仍然存活（live，还没有被释放）的内存分配。"}
+{"id":"library/core/src/intrinsics/mod.rs:2756:5c40ec39f7e0","translation":"/// - 它必须可以解引用（dereferenceable，也就是可以从中读取）`size` 个字节，并且按照 `align` 对齐。"}
+{"id":"library/core/src/intrinsics/mod.rs:2757:e0e1b58d6c59","translation":"/// - `size` 参数必须不为零。"}
+{"id":"library/core/src/intrinsics/mod.rs:2758:1abe139b6da5","translation":"/// - `align` 参数必须是 2 的幂。"}
+{"id":"library/core/src/intrinsics/mod.rs:2759:8b255f912a62","translation":"/// - 如果 `zeroed` 为 true，`ptr` 所指向的内存必须已经全部是零。"}
+{"id":"library/core/src/intrinsics/mod.rs:2770:23b30154d10b","translation":"/// 销毁一个抽象子分配。返回的指针具有相同的"}
+{"id":"library/core/src/intrinsics/mod.rs:2771:82a4bd1cd177","translation":"/// 地址（与 `ptr` 一样），但它的来源信息（provenance，记录这个指针是从哪块内存来的）属于父分配，也就是这个"}
+{"id":"library/core/src/intrinsics/mod.rs:2772:32b5cb6719b2","translation":"/// 抽象分配所指向的那块分配。这样一来，"}
+{"id":"library/core/src/intrinsics/mod.rs:2773:8352d919ce50","translation":"/// 父分配中对应的那部分内存就又可以访问了。之前"}
+{"id":"library/core/src/intrinsics/mod.rs:2774:9f4151ce0f88","translation":"/// 被这个自定义分配覆盖的那些字节，现在全都处于未初始化状态。"}
+{"id":"library/core/src/intrinsics/mod.rs:2775:6a580d3b46df","translation":"/// 以后再用这个子分配的来源信息去访问它们，就是未定义行为（UB）。"}
+{"id":"library/core/src/intrinsics/mod.rs:2777:845be5c43427","translation":"/// # 安全要求"}
+{"id":"library/core/src/intrinsics/mod.rs:2778:57acd1bfccb4","translation":"/// 调用者必须保证："}
+{"id":"library/core/src/intrinsics/mod.rs:2780:329f5e88b97d","translation":"/// - `ptr` 参数是一个指针，指向某个仍然存活（live，还没有被释放）的内存分配，并且这块分配是由 `abstract_allocator_child_alloc` 创建的。"}
+{"id":"library/core/src/intrinsics/mod.rs:2781:a625ce42b23f","translation":"/// - `size` 和 `align` 要与当初传给 `abstract_allocator_child_alloc` 的值一致。"}
+{"id":"library/core/src/intrinsics/mod.rs:2792:8791becd8400","translation":"/// 在编译期分配一块内存。"}
+{"id":"library/core/src/intrinsics/mod.rs:2793:d81e53aab750","translation":"/// 在运行期，它只是返回一个空指针（null pointer，这是分配失败时通常返回的值）。"}
+{"id":"library/core/src/intrinsics/mod.rs:2795:7edf9526aaa1","translation":"/// # 安全要求"}
+{"id":"library/core/src/intrinsics/mod.rs:2797:4b79f3511e80","translation":"/// - `align` 参数必须是 2 的幂。"}
+{"id":"library/core/src/intrinsics/mod.rs:2798:73118b6b72f1","translation":"///    - 在编译期，如果违反这条约束，就会出现编译错误。"}

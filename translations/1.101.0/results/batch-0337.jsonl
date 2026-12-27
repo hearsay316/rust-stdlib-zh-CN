@@ -1,0 +1,33 @@
+{"id":"library/core/src/array/iter.rs:97:ecb737a87a55","translation":"    /// - 这个范围必须是规范的，也就是 `initialized.start <= initialized.end`。"}
+{"id":"library/core/src/array/iter.rs:98:bafa6eac4564","translation":"    /// - 这个范围不能超出缓冲区的边界，也就是 `initialized.end <= N`。"}
+{"id":"library/core/src/array/iter.rs:99:9a29e8fb00cc","translation":"    ///   （就像用 `[0][100..100]` 取下标会失败一样，尽管这个范围是空的。）"}
+{"id":"library/core/src/array/iter.rs:101:b87a12748294","translation":"    /// 实际初始化的元素比这里提到的更多，也是健全的（不会造成内存安全问题），不过这"}
+{"id":"library/core/src/array/iter.rs:102:3b15b571480b","translation":"    /// 很可能会导致那些多出来的元素泄漏（它们占用的内存不会被释放）。"}
+{"id":"library/core/src/array/iter.rs:104:9866c4d02286","translation":"    /// # 示例"}
+{"id":"library/core/src/array/iter.rs:157:510a72e5fdf9","translation":"    /// 创建一个元素类型为 `T` 的迭代器，它不返回任何元素。"}
+{"id":"library/core/src/array/iter.rs:159:eaf0370c195d","translation":"    /// 如果你只是需要一个空的迭代器，那么请改用"}
+{"id":"library/core/src/array/iter.rs:160:bd706ebf33f4","translation":"    /// [`iter::empty()`](crate::iter::empty)。"}
+{"id":"library/core/src/array/iter.rs:161:2cde59601a01","translation":"    /// 而如果你需要一个空数组，就用 `[]`。"}
+{"id":"library/core/src/array/iter.rs:163:117bb0c5e3a6","translation":"    /// 但当你*专门*需要 `array::IntoIter<T, N>` 时，这个方法就很有用。"}
+{"id":"library/core/src/array/iter.rs:165:5a502ba35f0f","translation":"    /// # 示例"}
+{"id":"library/core/src/array/iter.rs:179:772f1da9e551","translation":"    /// `[1, 2].into_iter()` 和 `[].into_iter()` 的类型不同"}
+{"id":"library/core/src/array/iter.rs:193:d6136ceb261c","translation":"    /// 不过用这个方法，你可以得到一个长度合适的空迭代器："}
+{"id":"library/core/src/array/iter.rs:216:09dbb4a22c77","translation":"    /// 返回一个不可变切片，包含所有尚未被产出（迭代器还没交出来）"}
+{"id":"library/core/src/array/iter.rs:217:5b2785f71bb1","translation":"    /// 的元素。"}
+{"id":"library/core/src/array/iter.rs:224:3efdfff5dbb1","translation":"    /// 返回一个可变切片，包含所有尚未被产出的元素。"}
+{"id":"library/core/src/array/iter/iter_inner.rs:1:b7ee49fe4147","translation":"//! 定义数组用的 `IntoIter` 迭代器，它会取得数组的所有权。"}
+{"id":"library/core/src/array/iter/iter_inner.rs:11:cb917c2f8bda","translation":"    /// # 安全要求"}
+{"id":"library/core/src/array/iter/iter_inner.rs:12:cf2595867d71","translation":"    /// `self[alive]` 在调用之前都已初始化，"}
+{"id":"library/core/src/array/iter/iter_inner.rs:13:195b30f0739b","translation":"    /// 并且在调用之后不再被使用（除非先重新初始化它们）。"}
+{"id":"library/core/src/array/iter/iter_inner.rs:30:f52b7f268ad3","translation":"/// 按值（取得所有权）数组迭代器的内部实现。"}
+{"id":"library/core/src/array/iter/iter_inner.rs:32:437963fc25fc","translation":"/// 真正的 `array::IntoIter<T, N>` 保存的是一个 `PolymorphicIter<[MaybeUninit<T>, N]>`，"}
+{"id":"library/core/src/array/iter/iter_inner.rs:33:36527f20bcec","translation":"/// 并在迭代时把它转成不定长类型（unsizing，去掉类型里的长度信息）：`PolymorphicIter<[MaybeUninit<T>]>`。"}
+{"id":"library/core/src/array/iter/iter_inner.rs:39:e9a8900d345e","translation":"    /// `data` 中还没有被产出（交出来）的元素。"}
+{"id":"library/core/src/array/iter/iter_inner.rs:41:e0256b49e751","translation":"    /// 不变量（必须始终成立的条件）："}
+{"id":"library/core/src/array/iter/iter_inner.rs:42:d57c8b738081","translation":"    /// - `alive.end <= N`"}
+{"id":"library/core/src/array/iter/iter_inner.rs:44:9fa3f97b00dc","translation":"    /// （另外，`IndexRange` 类型要求 `alive.start <= alive.end`。）"}
+{"id":"library/core/src/array/iter/iter_inner.rs:47:7141444fa12e","translation":"    /// 这就是我们正在遍历的那个数组。"}
+{"id":"library/core/src/array/iter/iter_inner.rs:49:b67e7f5b3686","translation":"    /// 下标 `i` 满足 `alive.start <= i < alive.end` 的元素还没有"}
+{"id":"library/core/src/array/iter/iter_inner.rs:50:16b0448a91cc","translation":"    /// 被产出，是有效的数组元素。而下标 `i"}
+{"id":"library/core/src/array/iter/iter_inner.rs:51:2a1554b978f5","translation":"    /// < alive.start` 或 `i >= alive.end` 的元素已经被产出过，之后"}
+{"id":"library/core/src/array/iter/iter_inner.rs:52:dd1fad8e4c07","translation":"    /// 不能再访问！那些已经“死掉”的元素甚至可能处于"}

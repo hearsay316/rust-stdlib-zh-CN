@@ -1,0 +1,30 @@
+{"id":"library/core/src/intrinsics/mod.rs:875:f72b70d11afd","translation":"/// 要么是一个指针”的东西，请用 `*mut ()`：整数可以转成指针再转回来，而且不会"}
+{"id":"library/core/src/intrinsics/mod.rs:876:706c063a7cff","translation":"/// 有任何损失（通过 `as` 强制转换，或者通过 `transmute`）。"}
+{"id":"library/core/src/intrinsics/mod.rs:878:eac3a39f7d10","translation":"/// # 示例"}
+{"id":"library/core/src/intrinsics/mod.rs:880:6b8d542b6f59","translation":"/// 有几件事，`transmute` 确实很有用。"}
+{"id":"library/core/src/intrinsics/mod.rs:882:ae719dc52831","translation":"/// 把指针变成函数指针。这种做法 *不* 能移植到"}
+{"id":"library/core/src/intrinsics/mod.rs:883:2881102e5bb9","translation":"/// 函数指针和数据指针大小不同的机器上。"}
+{"id":"library/core/src/intrinsics/mod.rs:899:0dffcef01bd3","translation":"/// 延长生命周期，或者缩短不变（invariant）的生命周期。这是"}
+{"id":"library/core/src/intrinsics/mod.rs:900:ab1971178480","translation":"/// 高级的、非常不安全的 Rust 用法！"}
+{"id":"library/core/src/intrinsics/mod.rs:914:88717a9bb836","translation":"/// # 替代方案"}
+{"id":"library/core/src/intrinsics/mod.rs:916:9d49308b9cdf","translation":"/// 别灰心：`transmute` 的很多用途都可以用别的办法实现。"}
+{"id":"library/core/src/intrinsics/mod.rs:917:078e2b427d83","translation":"/// 下面列出 `transmute` 的一些常见用法，它们都可以换成更安全的"}
+{"id":"library/core/src/intrinsics/mod.rs:918:7dc0ac87b72d","translation":"/// 写法。"}
+{"id":"library/core/src/intrinsics/mod.rs:920:947c712325b0","translation":"/// 把原始字节（`[u8; SZ]`）变成 `u32`、`f64` 等："}
+{"id":"library/core/src/intrinsics/mod.rs:939:d9631e13a87f","translation":"/// 把指针变成 `usize`："}
+{"id":"library/core/src/intrinsics/mod.rs:951:fb1b1730c460","translation":"/// 注意，用 `transmute` 把指针变成 `usize`（如上所述）是[未定义"}
+{"id":"library/core/src/intrinsics/mod.rs:952:d9f8040b81a7","translation":"/// 行为][ub]（在 `const` 上下文中）。而且就算在 const 之外，这个操作也可能表现得"}
+{"id":"library/core/src/intrinsics/mod.rs:953:92532ba3b2dc","translation":"/// 不像预期那样——它触及了 Rust 内存模型中许多未指定的方面。"}
+{"id":"library/core/src/intrinsics/mod.rs:954:f2657411b10a","translation":"/// 根据代码具体想做什么，下面这些替代方案都比"}
+{"id":"library/core/src/intrinsics/mod.rs:955:2cfa5596a4e0","translation":"/// 指针到整数的转换更好："}
+{"id":"library/core/src/intrinsics/mod.rs:956:24f5a2806d5e","translation":"/// - 如果代码只是想把任意类型的数据存进某个缓冲区，需要为这个缓冲区"}
+{"id":"library/core/src/intrinsics/mod.rs:957:ada6b788549c","translation":"///   选一个类型，那就可以用 [`MaybeUninit`][crate::mem::MaybeUninit]。"}
+{"id":"library/core/src/intrinsics/mod.rs:958:f49010486508","translation":"/// - 如果代码其实是想对指针指向的地址做运算，那就可以用 `as`"}
+{"id":"library/core/src/intrinsics/mod.rs:959:afa1193d708c","translation":"///   强制转换，或者用 [`ptr.addr()`][pointer::addr]。"}
+{"id":"library/core/src/intrinsics/mod.rs:961:9fbce8395e19","translation":"/// 把 `*mut T` 变成 `&mut T`："}
+{"id":"library/core/src/intrinsics/mod.rs:973:cfdd90fb9ad7","translation":"/// 把 `&mut T` 变成 `&mut U`："}
+{"id":"library/core/src/intrinsics/mod.rs:986:8bc424be3f10","translation":"/// 把 `&str` 变成 `&[u8]`："}
+{"id":"library/core/src/intrinsics/mod.rs:1002:2a9ca02c5ebd","translation":"/// 把 `Vec<&T>` 变成 `Vec<Option<&T>>`。"}
+{"id":"library/core/src/intrinsics/mod.rs:1004:33827f043b8e","translation":"/// 要对容器里内容的内部类型做转换，你必须确保没有"}
+{"id":"library/core/src/intrinsics/mod.rs:1005:7322d738d04e","translation":"/// 破坏这个容器的任何不变量。对于 `Vec`，这意味着内部类型的"}
+{"id":"library/core/src/intrinsics/mod.rs:1006:acb5ff97494f","translation":"/// *大小和对齐方式* 都必须一致。其他容器可能依赖于"}

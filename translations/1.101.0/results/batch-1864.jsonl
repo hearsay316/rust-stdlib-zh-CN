@@ -1,0 +1,30 @@
+{"id":"library/std/src/thread/scoped.rs:92:5168c498ff04","translation":"/// 请先在作用域结束之前对它们调用 [`join`][ScopedJoinHandle::join]。"}
+{"id":"library/std/src/thread/scoped.rs:94:8fa3a3bd28c0","translation":"/// # 示例"}
+{"id":"library/std/src/thread/scoped.rs:122:30afb291fdef","translation":"/// # 生命周期"}
+{"id":"library/std/src/thread/scoped.rs:124:d9308d2a51a1","translation":"/// 作用域线程涉及两个生命周期：`'scope` 和 `'env`。"}
+{"id":"library/std/src/thread/scoped.rs:126:387027435323","translation":"/// `'scope` 这个生命周期代表作用域本身存活的时间。"}
+{"id":"library/std/src/thread/scoped.rs:127:5962bb5ac8f6","translation":"/// 也就是说：在这段时间里可以创建新的作用域线程，"}
+{"id":"library/std/src/thread/scoped.rs:128:84bac915dff5","translation":"/// 而且这些线程在这段时间里可能还在运行。"}
+{"id":"library/std/src/thread/scoped.rs:129:9770b0193565","translation":"/// 这个生命周期一结束，所有作用域线程都已经被 join（等待结束）过了。"}
+{"id":"library/std/src/thread/scoped.rs:130:f57a3aa3f641","translation":"/// 这个生命周期从 `scope` 函数内部开始，在 `f`（传给 `scope` 的参数）开始执行之前。"}
+{"id":"library/std/src/thread/scoped.rs:131:fe344c243d04","translation":"/// 它在 `f` 返回、并且所有作用域线程都被 join 之后结束，但在 `scope` 返回之前。"}
+{"id":"library/std/src/thread/scoped.rs:133:3debb5f2c732","translation":"/// `'env` 这个生命周期代表“被作用域线程借用的东西”能活多久。"}
+{"id":"library/std/src/thread/scoped.rs:134:3258bb08e271","translation":"/// 这个生命周期必须比对 `scope` 的这次调用活得更久，所以不能比 `'scope` 短。"}
+{"id":"library/std/src/thread/scoped.rs:135:242d6f734b69","translation":"/// 它可以刚好只覆盖对 `scope` 的这次调用，也就是说，任何比这次调用活得久的东西，"}
+{"id":"library/std/src/thread/scoped.rs:136:f744f7a41427","translation":"/// 比如紧挨着作用域之前定义的局部变量，都可以被作用域线程借用。"}
+{"id":"library/std/src/thread/scoped.rs:138:e4d7e2c8b818","translation":"/// `'env: 'scope` 这个约束是 `Scope` 类型定义的一部分。"}
+{"id":"library/std/src/thread/scoped.rs:177:b51c5b5c32a7","translation":"    /// 在一个作用域内创建一个新线程，并返回它的 [`ScopedJoinHandle`]。"}
+{"id":"library/std/src/thread/scoped.rs:179:d5e4cab83733","translation":"    /// 和普通（非作用域）线程不同，用这个函数创建的线程可以"}
+{"id":"library/std/src/thread/scoped.rs:180:7c91a411e148","translation":"    /// 借用作用域之外的非 `'static` 数据。更多信息请看 [`scope`] 的"}
+{"id":"library/std/src/thread/scoped.rs:181:b442e1d8e4c2","translation":"    /// 文档。"}
+{"id":"library/std/src/thread/scoped.rs:183:fed4e41c96c4","translation":"    /// join 句柄提供了一个 [`join`] 方法，可以用来等待被创建出来的"}
+{"id":"library/std/src/thread/scoped.rs:184:66e30cbacc4a","translation":"    /// 线程结束。如果被创建出来的线程 panic（程序报错并中止）了，[`join`] 会返回一个 [`Err`]，"}
+{"id":"library/std/src/thread/scoped.rs:185:77ed9dd881af","translation":"    /// 里面装着 panic 的载荷（payload）。"}
+{"id":"library/std/src/thread/scoped.rs:187:370d296d9487","translation":"    /// 如果 join 句柄被丢弃（drop），那么在作用域结束时，被创建出来的线程会被隐式地 join（等待结束）。"}
+{"id":"library/std/src/thread/scoped.rs:188:0a755990362a","translation":"    /// 在这种情况下，如果被创建出来的线程 panic（程序报错并中止）了，[`scope`]"}
+{"id":"library/std/src/thread/scoped.rs:189:261957cf6c43","translation":"    /// 会在所有线程都被 join 之后跟着 panic。"}
+{"id":"library/std/src/thread/scoped.rs:191:647308e5e390","translation":"    /// 这个函数用 [`Builder`] 的默认参数创建线程。"}
+{"id":"library/std/src/thread/scoped.rs:192:f7c635c3276d","translation":"    /// 想指定新线程的栈大小或者名字，请用 [`Builder::spawn_scoped`]。"}
+{"id":"library/std/src/thread/scoped.rs:194:e62c8d9285be","translation":"    /// # 可能引发 panic 的情况"}
+{"id":"library/std/src/thread/scoped.rs:196:77fb8eeaf184","translation":"    /// 如果操作系统创建线程失败，就会 panic（程序报错并中止）；请改用 [`Builder::spawn_scoped`]，"}
+{"id":"library/std/src/thread/scoped.rs:197:53713363a873","translation":"    /// 它能让你从这类错误中恢复。"}

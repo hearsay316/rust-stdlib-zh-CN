@@ -1,0 +1,31 @@
+{"id":"library/std/src/sync/poison/rwlock.rs:183:374374e4fad6","translation":"/// 在 [`RwLockReadGuard`] 上。"}
+{"id":"library/std/src/sync/poison/rwlock.rs:185:d792a4fb9547","translation":"/// [`map`]: RwLockReadGuard::map"}
+{"id":"library/std/src/sync/poison/rwlock.rs:186:699422f5d132","translation":"/// [`filter_map`]: RwLockReadGuard::filter_map"}
+{"id":"library/std/src/sync/poison/rwlock.rs:197:196f9e0b95bd","translation":"    /// 指向 `RwLock` 所保护的数据的指针。注意，这里我们用的是指针，而不是"}
+{"id":"library/std/src/sync/poison/rwlock.rs:198:7a0662b1c156","translation":"    /// `&'rwlock T`，为的是避免违反 `noalias`，因为 `MappedRwLockReadGuard` 实例的不可变性"}
+{"id":"library/std/src/sync/poison/rwlock.rs:199:2fc4b56f4c23","translation":"    /// 只保持到它被丢弃为止，而不是贯穿它的整个作用域。"}
+{"id":"library/std/src/sync/poison/rwlock.rs:200:204e4dd2f1f3","translation":"    /// 用 `NonNull` 而不用 `*const T`，是为了能做小生境优化（niche optimization，利用永远不会出现的值来省空间）。`NonNull` 还"}
+{"id":"library/std/src/sync/poison/rwlock.rs:201:5b57970f5f80","translation":"    /// 对 `T` 是协变的，就像 `&T` 那样。"}
+{"id":"library/std/src/sync/poison/rwlock.rs:203:f3dff07eaf36","translation":"    /// 指向内部的 [`sys::RwLock`] 的引用，我们已经为读取锁定了它。"}
+{"id":"library/std/src/sync/poison/rwlock.rs:213:4d376919e29c","translation":"/// 一种 RAII 结构，被丢弃时用来放开一把锁的独占写入权限，"}
+{"id":"library/std/src/sync/poison/rwlock.rs:214:68016283ba0c","translation":"/// 它可以指向受保护数据的某个子字段。"}
+{"id":"library/std/src/sync/poison/rwlock.rs:216:25f6a39ef09c","translation":"/// 这个结构是由 [`map`] 和 [`filter_map`] 方法创建的，这些方法"}
+{"id":"library/std/src/sync/poison/rwlock.rs:217:2966e3082c3c","translation":"/// 在 [`RwLockWriteGuard`] 上。"}
+{"id":"library/std/src/sync/poison/rwlock.rs:219:60d5d90e1b2a","translation":"/// [`map`]: RwLockWriteGuard::map"}
+{"id":"library/std/src/sync/poison/rwlock.rs:220:45223ac8d867","translation":"/// [`filter_map`]: RwLockWriteGuard::filter_map"}
+{"id":"library/std/src/sync/poison/rwlock.rs:231:13984bc8757f","translation":"    /// 指向 `RwLock` 所保护的数据的指针。注意，这里我们用的是指针，而不是"}
+{"id":"library/std/src/sync/poison/rwlock.rs:232:a188de209b23","translation":"    /// `&'rwlock T`，为的是避免违反 `noalias`，因为 `MappedRwLockWriteGuard` 实例的唯一性"}
+{"id":"library/std/src/sync/poison/rwlock.rs:233:ad4fe7aa2317","translation":"    /// 只保持到它被丢弃为止，而不是贯穿它的整个作用域。"}
+{"id":"library/std/src/sync/poison/rwlock.rs:234:989e8990c337","translation":"    /// 用 `NonNull` 而不用 `*const T`，是为了能做小生境优化。"}
+{"id":"library/std/src/sync/poison/rwlock.rs:236:6ae49a0ed2bb","translation":"    /// `NonNull` 对 `T` 是协变的，所以我们在这里加了一个 `PhantomData<&'rwlock mut T>` 字段，用来"}
+{"id":"library/std/src/sync/poison/rwlock.rs:237:828a87fecf02","translation":"    /// 强制对 `T` 保持正确的不变性（invariance，既不协变也不逆变）。"}
+{"id":"library/std/src/sync/poison/rwlock.rs:239:c54d8ecf8c56","translation":"    /// 指向内部的 [`sys::RwLock`] 的引用，我们已经为写入锁定了它。"}
+{"id":"library/std/src/sync/poison/rwlock.rs:241:4149e4c6e9a1","translation":"    /// 指向原来的 `RwLock` 的毒化状态的引用。"}
+{"id":"library/std/src/sync/poison/rwlock.rs:243:cec150db2325","translation":"    /// 毒化守卫。更多信息请参阅 [`poison`] 模块。"}
+{"id":"library/std/src/sync/poison/rwlock.rs:258:45e9387fb322","translation":"    /// 创建一个新的 `RwLock<T>` 实例，它处于未锁定状态。"}
+{"id":"library/std/src/sync/poison/rwlock.rs:260:71e2fcc35af3","translation":"    /// # 示例"}
+{"id":"library/std/src/sync/poison/rwlock.rs:274:5b0e4633fd7b","translation":"    /// 通过克隆来返回里面保存的值。"}
+{"id":"library/std/src/sync/poison/rwlock.rs:276:4d8196401854","translation":"    /// # 错误"}
+{"id":"library/std/src/sync/poison/rwlock.rs:278:295e47cf7feb","translation":"    /// 如果 `RwLock` 被毒化了，这个函数会返回一个错误。一把"}
+{"id":"library/std/src/sync/poison/rwlock.rs:279:a03de7d4ae66","translation":"    /// `RwLock` 在写者持有独占"}
+{"id":"library/std/src/sync/poison/rwlock.rs:280:04dbefa5cc18","translation":"    /// 锁的时候发生 panic，就会被毒化。"}

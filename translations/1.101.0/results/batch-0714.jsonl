@@ -1,0 +1,33 @@
+{"id":"library/core/src/marker.rs:1097:099af4dcf038","translation":"/// 一个标记，表示这类类型可以用作 `const` 泛型参数的类型。"}
+{"id":"library/core/src/marker.rs:1099:5b87fe038e20","translation":"/// 这些类型必须有一个正规的等价关系（`Eq`），而且它必须是自动"}
+{"id":"library/core/src/marker.rs:1100:3e75873e0056","translation":"/// 派生（由编译器自动生成实现）的（`StructuralPartialEq`）。编译器里有一条写死的检查，确保"}
+{"id":"library/core/src/marker.rs:1101:4f1828b1a83a","translation":"/// 它的所有字段也都是 `ConstParamTy`，这就意味着，一层一层递归地看，所有字段"}
+{"id":"library/core/src/marker.rs:1102:cc2d1c3e7fa9","translation":"/// 都是 `StructuralPartialEq`。"}
+{"id":"library/core/src/marker.rs:1112:3fae2671a253","translation":"/// 派生宏（自动生成实现的宏），用来生成 `ConstParamTy` trait 的实现。"}
+{"id":"library/core/src/marker.rs:1145:b6ee17bac9f1","translation":"/// 派生宏（自动生成实现的宏），让智能指针（能访问数据，还能处理额外任务的指针）可以和 trait 对象（像 dyn Trait 这样，只说明值满足哪些约定的类型）一起使用。"}
+{"id":"library/core/src/marker.rs:1147:957b3ce54300","translation":"/// # 这个宏的作用"}
+{"id":"library/core/src/marker.rs:1149:3e5c8081e4c9","translation":"/// 这个宏打算用在用户自己定义的指针类型上，它使得"}
+{"id":"library/core/src/marker.rs:1150:41f3a3fea9ff","translation":"/// 对用户自己定义的指针所指向的目标做强制转换（让编译器自动把一种类型转成另一种）成为可能。这体现在两个方面："}
+{"id":"library/core/src/marker.rs:1152:426685d033a4","translation":"/// ## 对指针指向的目标做 unsizing 强制转换"}
+{"id":"library/core/src/marker.rs:1154:a3e2ff261124","translation":"/// 用了这个宏之后，下面这个例子就能通过编译："}
+{"id":"library/core/src/marker.rs:1182:633bf4194a82","translation":"/// 如果没有 `#[derive(CoercePointee)]` 宏，这个例子就会失败，并给出下面的错误："}
+{"id":"library/core/src/marker.rs:1197:8077ecf310ce","translation":"/// ## dyn 兼容性"}
+{"id":"library/core/src/marker.rs:1199:8eaeafe582be","translation":"/// 这个宏让你能够按用户自己定义的指针类型来做动态分发（程序运行时才决定实际调用哪段代码）。也就是说，以这个用户定义的指针类型为"}
+{"id":"library/core/src/marker.rs:1200:9a7e3ecf2f37","translation":"/// 接收者（调用方法时，方法作用到的那个对象）的 trait 都是 dyn 兼容的。例如，下面这段代码能通过编译："}
+{"id":"library/core/src/marker.rs:1228:1013dc7acf01","translation":"/// 如果把结构体上的 `#[derive(CoercePointee)]` 标注删掉，上面的例子"}
+{"id":"library/core/src/marker.rs:1229:30f57a0fa638","translation":"/// 就会失败，并给出这条错误信息："}
+{"id":"library/core/src/marker.rs:1250:4fcc0774f43f","translation":"/// # 使用这个宏的要求"}
+{"id":"library/core/src/marker.rs:1252:d7a9e8cbdf73","translation":"/// 只有满足以下条件时才能使用这个宏："}
+{"id":"library/core/src/marker.rs:1253:32cffa2748ea","translation":"/// * 这个类型是一个 `#[repr(transparent)]` 结构体（把相关数据放在一起的类型）。"}
+{"id":"library/core/src/marker.rs:1254:7aa36a20644b","translation":"/// * 它那个大小不为零的字段，类型必须是标准库里的指针类型"}
+{"id":"library/core/src/marker.rs:1255:f235c320177c","translation":"///   （引用、裸指针、`NonNull`、`Box`、`Rc`、`Arc` 等），或者是另一个"}
+{"id":"library/core/src/marker.rs:1256:92c175d9187d","translation":"///   同样用了 `#[derive(CoercePointee)]` 宏的用户自己定义的类型。"}
+{"id":"library/core/src/marker.rs:1257:78a1b849f7c7","translation":"/// * 零大小（不占内存）的字段不能提到任何泛型参数，除非这个零大小字段的"}
+{"id":"library/core/src/marker.rs:1258:d8efe6229903","translation":"///   类型是 [`PhantomData`]。"}
+{"id":"library/core/src/marker.rs:1260:78d13056a795","translation":"/// ## 多个类型参数"}
+{"id":"library/core/src/marker.rs:1262:6a4805096433","translation":"/// 如果这个类型有多个类型参数，那你必须明确指定其中哪一个"}
+{"id":"library/core/src/marker.rs:1263:fa5880e0d136","translation":"/// 用于动态分发（程序运行时才决定实际调用哪段代码）。例如："}
+{"id":"library/core/src/marker.rs:1274:3a6f03879436","translation":"/// 当结构体只有一个类型参数时，写不写 `#[pointee]` 都可以：写了是允许的，但不是必须的。"}
+{"id":"library/core/src/marker.rs:1276:2a994e46e0e6","translation":"/// # 示例"}
+{"id":"library/core/src/marker.rs:1278:5b34f86d4479","translation":"/// `Rc` 类型的一个自定义实现："}
+{"id":"library/core/src/marker.rs:1342:452023f38a6f","translation":"/// 一个 trait，为使用了 `derive(CoercePointee)` 的 ADT（代数数据类型，指结构体、枚举、联合体这类类型）实现，好让"}

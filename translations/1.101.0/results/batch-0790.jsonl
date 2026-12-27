@@ -1,0 +1,32 @@
+{"id": "library/core/src/num/f128.rs:813:6fc5eca355af", "translation": "    /// 这等价于 `self as Int`。"}
+{"id": "library/core/src/num/f128.rs:833:e6a495107167", "translation": "    /// 向零舍入（朝 0 的方向取整），并转换成任意一种基本整数类型；"}
+{"id": "library/core/src/num/f128.rs:834:d00033d5e388", "translation": "    /// 如果这个值是 `NaN`、无穷大，或者放不进目标类型，就返回 `None`。"}
+{"id": "library/core/src/num/f128.rs:854:5b361f584987", "translation": "    /// 向零舍入（朝 0 的方向取整），并转换成任意一种基本整数类型。"}
+{"id": "library/core/src/num/f128.rs:856:bf128bfcbdb9", "translation": "    /// 这等价于 `self.to_int_checked().unwrap()`。"}
+{"id": "library/core/src/num/f128.rs:858:5256eda516fd", "translation": "    /// # 可能引发 panic 的情况"}
+{"id": "library/core/src/num/f128.rs:860:9878c2aa41d6", "translation": "    /// 如果这个值是 `NaN`、无穷大，或者放不进目标类型，就会 panic（程序报错并退出）。"}
+{"id": "library/core/src/num/f128.rs:881:5a746ea78f94", "translation": "    /// 按位重解释（直接把内存里的二进制位当作另一种类型来看，不做数值转换）为 `u128`。"}
+{"id": "library/core/src/num/f128.rs:883:ce78caa7a30e", "translation": "    /// 目前在所有平台上，这都和 `transmute::<f128, u128>(self)` 完全相同。"}
+{"id": "library/core/src/num/f128.rs:885:e2658f4328ea", "translation": "    /// 关于这个运算的可移植性，请看 [`from_bits`](#method.from_bits) 里的"}
+{"id": "library/core/src/num/f128.rs:886:40e977a1970d", "translation": "    /// 一些讨论（几乎没有什么问题）。"}
+{"id": "library/core/src/num/f128.rs:888:98990a3afd19", "translation": "    /// 请注意，这个函数和用 `as` 做的类型转换不同：后者试图"}
+{"id": "library/core/src/num/f128.rs:889:c4b150b55b9d", "translation": "    /// 保留的是*数值*，而不是按位的值。"}
+{"id": "library/core/src/num/f128.rs:908:88a8c8e0a18c", "translation": "    /// 把 `u128` 按位重解释（直接把内存里的二进制位当作另一种类型来看，不做数值转换）为本类型。"}
+{"id": "library/core/src/num/f128.rs:910:c17cd7e75d59", "translation": "    /// 目前在所有平台上，这都和 `transmute::<u128, f128>(v)` 完全相同。"}
+{"id": "library/core/src/num/f128.rs:911:409d9f7edc26", "translation": "    /// 事实证明，这个运算的可移植性非常好，原因有两个："}
+{"id": "library/core/src/num/f128.rs:913:6822bd732dd7", "translation": "    /// * 在所有受支持的平台上，浮点数和整数的字节序（endianness，即多字节的数据在内存里哪个字节排在前面）都相同。"}
+{"id": "library/core/src/num/f128.rs:914:8a2df9dbc1c9", "translation": "    /// * IEEE 754 非常精确地规定了浮点数的位布局（各个二进制位怎么排列）。"}
+{"id": "library/core/src/num/f128.rs:916:28f0bbdc618e", "translation": "    /// 不过有一点要注意：在 2008 版的 IEEE 754 之前，"}
+{"id": "library/core/src/num/f128.rs:917:94c057d312db", "translation": "    /// 并没有真正规定该怎样解释 NaN 的信号位。大多数平台"}
+{"id": "library/core/src/num/f128.rs:918:0622373d8067", "translation": "    /// （尤其是 x86 和 ARM）选择了后来在 2008 年最终"}
+{"id": "library/core/src/num/f128.rs:919:0c46a1846337", "translation": "    /// 被定为标准的那种解释，但有些平台没有这样做（尤其是 MIPS）。结果是，"}
+{"id": "library/core/src/num/f128.rs:920:57fd97f4f60a", "translation": "    /// MIPS 上的所有信号 NaN 在 x86 上都是静默 NaN，反过来也一样。"}
+{"id": "library/core/src/num/f128.rs:922:0c59d40a4368", "translation": "    /// 这个实现没有试图跨平台保留“是不是信号 NaN”这一点，"}
+{"id": "library/core/src/num/f128.rs:923:2b54a59e21ce", "translation": "    /// 而是优先保留精确的位。这意味着，"}
+{"id": "library/core/src/num/f128.rs:924:7479daeef0e8", "translation": "    /// NaN 里编码的任何载荷（payload，NaN 中附带的信息）都会被保留，即使这个方法的"}
+{"id": "library/core/src/num/f128.rs:925:451639a7c72e", "translation": "    /// 结果通过网络从一台 x86 机器传到一台 MIPS 机器上，也是如此。"}
+{"id": "library/core/src/num/f128.rs:927:c8f8c7a24657", "translation": "    /// 如果这个方法的结果只由生成它的同一种"}
+{"id": "library/core/src/num/f128.rs:928:666a79b33113", "translation": "    /// 架构（architecture，即 CPU 的种类）来处理，那就不用担心可移植性问题。"}
+{"id": "library/core/src/num/f128.rs:930:d68cc75fcf08", "translation": "    /// 如果输入不是 NaN，那就不用担心可移植性问题。"}
+{"id": "library/core/src/num/f128.rs:932:69d9dc712509", "translation": "    /// 如果你不关心“是不是信号 NaN”（很可能如此），那就不用"}
+{"id": "library/core/src/num/f128.rs:933:c0aba7e3503f", "translation": "    /// 担心可移植性问题。"}

@@ -1,0 +1,29 @@
+{"id":"library/std/src/sys/thread_local/native/mod.rs:14:87aafcdc3c0d","translation":"//! 初始化，以及它的析构函数和销毁过程。"}
+{"id":"library/std/src/sys/thread_local/native/mod.rs:15:e3e1a42553db","translation":"//! 访问这个 TLS 变量时，会比较当前的状态："}
+{"id":"library/std/src/sys/thread_local/native/mod.rs:17:daa9ce336407","translation":"//! 1. 如果状态是 `Initial`，就初始化存储空间，把状态"}
+{"id":"library/std/src/sys/thread_local/native/mod.rs:18:2661585abbb7","translation":"//!    转换为 `Alive`，并且（如果适用）注册析构函数，然后"}
+{"id":"library/std/src/sys/thread_local/native/mod.rs:19:38c9e9c4a306","translation":"//!    返回一个指向该值的引用。"}
+{"id":"library/std/src/sys/thread_local/native/mod.rs:20:bd30b68a716a","translation":"//! 2. 如果状态是 `Alive`，说明之前已经完成了初始化，所以"}
+{"id":"library/std/src/sys/thread_local/native/mod.rs:21:cfb1ffb620b8","translation":"//!    返回一个指向该值的引用。"}
+{"id":"library/std/src/sys/thread_local/native/mod.rs:22:b1b6fb5e2bef","translation":"//! 3. 如果状态是 `Destroyed`，说明析构函数已经运行过了，所以"}
+{"id":"library/std/src/sys/thread_local/native/mod.rs:23:f8d1a8bb2fae","translation":"//!    返回 [`None`]。"}
+{"id":"library/std/src/sys/thread_local/native/mod.rs:25:886f199f9146","translation":"//! TLS 析构函数会把状态设为 `Destroyed`，并丢弃（drop）当前的值。"}
+{"id":"library/std/src/sys/thread_local/native/mod.rs:27:5402470d1e02","translation":"//! 为了简化代码，我们让 `LazyStorage` 对“已销毁状态”是泛型的，"}
+{"id":"library/std/src/sys/thread_local/native/mod.rs:28:fc8865ee3e7a","translation":"//! 并对实现了 `!Drop` 的类型用 `!` 类型（never 类型）作为类型参数。这"}
+{"id":"library/std/src/sys/thread_local/native/mod.rs:29:17cb30f455ca","translation":"//! 就为这些值去掉了 `Destroyed` 状态，从而可以有更多的 niche"}
+{"id":"library/std/src/sys/thread_local/native/mod.rs:30:5e97f9dcad54","translation":"//! 优化（利用某些取值不可能出现，来节省空间或去掉标志位的优化）发生在 `State` 枚举上。对于 `Drop` 类型，则使用 `()`。"}
+{"id":"library/std/src/sys/thread_local/no_threads.rs:1:e499fc64d7cd","translation":"//! 在有些目标平台（比如 wasm）上没有线程，所以不需要生成"}
+{"id":"library/std/src/sys/thread_local/no_threads.rs:2:f45564b62321","translation":"//! 线程本地变量，直接使用普通的静态变量就行了！"}
+{"id":"library/std/src/sys/thread_local/no_threads.rs:93:7a8f462629bd","translation":"    /// 获取一个指向这个 TLS 值的指针，必要时会用"}
+{"id":"library/std/src/sys/thread_local/no_threads.rs:94:6ba295bcff0e","translation":"    /// 提供的参数来初始化它。"}
+{"id":"library/std/src/sys/thread_local/no_threads.rs:96:446d993d3efc","translation":"    /// 一旦发生了重入初始化（在初始化过程中又进入了初始化），"}
+{"id":"library/std/src/sys/thread_local/no_threads.rs:97:b279f716b62e","translation":"    /// 得到的这个指针就不能再使用了。"}
+{"id":"library/std/src/sys/thread_local/os.rs:79:a3e112054fbf","translation":"/// 用一个普通的全局静态变量来存储这个键；这样所提供的状态"}
+{"id":"library/std/src/sys/thread_local/os.rs:80:5a087d151509","translation":"/// 就是线程本地的。"}
+{"id":"library/std/src/sys/thread_local/os.rs:81:33c30cca8156","translation":"/// 不变量：ALIGN 必须是一个合法的对齐值，并且不小于 `value_align::<T>`。"}
+{"id":"library/std/src/sys/thread_local/os.rs:102:ad20212f9b40","translation":"/// 等价于 `Box<Value<T>, System>`，但可能是过度对齐的（对齐要求比类型本身要求的更高）。"}
+{"id":"library/std/src/sys/thread_local/os.rs:164:b7b8c2d4513b","translation":"    /// 获取一个指向这个 TLS 值的指针，必要时会用"}
+{"id":"library/std/src/sys/thread_local/os.rs:165:7ac8aa6f6fb2","translation":"    /// 提供的参数来初始化它。如果这个 TLS 变量已经被销毁，就返回"}
+{"id":"library/std/src/sys/thread_local/os.rs:166:863f927f0c97","translation":"    /// 空指针。"}
+{"id":"library/std/src/sys/thread_local/os.rs:168:441f93bc8909","translation":"    /// 一旦发生了重入初始化（在初始化过程中又进入了初始化），"}
+{"id":"library/std/src/sys/thread_local/os.rs:169:c693bb78ac25","translation":"    /// 或者线程已经被销毁，得到的这个指针就不能再使用了。"}

@@ -1,0 +1,31 @@
+{"id":"library/core/src/alloc/mod.rs:669:cf780d4deab2","translation":"/// `#[global_allocator]` 属性（贴在代码上的标记）把它注册为标准库默认使用的分配器。"}
+{"id":"library/core/src/alloc/mod.rs:671:ddd00f28894a","translation":"/// 实现了这个 trait（规定类型需要提供哪些能力的约定）的类型，可以作为默认分配器，"}
+{"id":"library/core/src/alloc/mod.rs:672:1ca984d5e827","translation":"/// 负责 `Box`、`Vec` 以及各种集合类型背后的内存分配。"}
+{"id":"library/core/src/alloc/mod.rs:673:95b668ca306d","translation":"/// 例如，`System` 分配器就实现了这个 trait，因此可以像下面这样"}
+{"id":"library/core/src/alloc/mod.rs:674:894f11f35adc","translation":"/// 明确地把它设为默认分配器："}
+{"id":"library/core/src/alloc/mod.rs:682:122913f7b614","translation":"/// `Global` 分配器会把所有内存分配请求都转发给"}
+{"id":"library/core/src/alloc/mod.rs:683:c3150f0bcc5f","translation":"/// 用 `#[global_allocator]` 标注的那个 `static`（整个程序运行期间都存在的固定变量）。因此，`Global` 自己并不"}
+{"id":"library/core/src/alloc/mod.rs:684:2d50a3b59ed9","translation":"/// 实现 `GlobalAllocator`，因为那样会导致无限递归（函数一层层不停地调用自己，永远停不下来）。"}
+{"id":"library/core/src/alloc/mod.rs:686:bafb747ead7c","translation":"/// # 给实现者的说明"}
+{"id":"library/core/src/alloc/mod.rs:688:d1c181c81335","translation":"/// 这个 trait 的作用，是防止出现无限递归：如果默认分配器"}
+{"id":"library/core/src/alloc/mod.rs:689:d57d1e06f057","translation":"/// 试图通过 `Global` 来分配内存"}
+{"id":"library/core/src/alloc/mod.rs:690:6e3affe65bb8","translation":"/// （也就是向它自己要内存），就会出现这种无限递归。"}
+{"id":"library/core/src/alloc/mod.rs:692:868e53a501b7","translation":"/// 什么时候应该实现这个 trait："}
+{"id":"library/core/src/alloc/mod.rs:693:40937469435d","translation":"/// * 自定义的全局分配器（为整个程序分配和释放内存的部件），并且它只使用系统提供的内存分配"}
+{"id":"library/core/src/alloc/mod.rs:694:ed0b35772f48","translation":"///   服务。"}
+{"id":"library/core/src/alloc/mod.rs:695:b695382764d2","translation":"/// * 包装了另一个分配器的分配器，而且被包装的那个分配器实现了 `GlobalAllocator`。"}
+{"id":"library/core/src/alloc/mod.rs:697:417cf1dedb9f","translation":"/// 什么时候**不应该**实现这个 trait："}
+{"id":"library/core/src/alloc/mod.rs:698:76fadbf7cb2a","translation":"/// * 包装任意分配器的包装器（被包装的有可能正好是 `Global`，"}
+{"id":"library/core/src/alloc/mod.rs:699:51f8a90a7f18","translation":"///   那样就会导致无限递归）。"}
+{"id":"library/core/src/alloc/mod.rs:701:9624dba287df","translation":"/// # 安全要求"}
+{"id":"library/core/src/alloc/mod.rs:703:8bff7928aa6a","translation":"/// 实现全局分配器时，必须小心，不要一不小心写出无限"}
+{"id":"library/core/src/alloc/mod.rs:704:ca1635070927","translation":"/// 递归的实现，因为 Rust 标准库里的许多功能在内部可能会分配内存。"}
+{"id":"library/core/src/alloc/mod.rs:705:dd5c1d6794e7","translation":"/// 例如，在某些平台上，[`std::sync::Mutex`] 可能会分配内存，"}
+{"id":"library/core/src/alloc/mod.rs:706:81a9bb221e92","translation":"/// 所以在全局分配器里使用它会带来很大的问题。"}
+{"id":"library/core/src/alloc/mod.rs:708:b6fc20be5a23","translation":"/// 因此，一般来说，应该只使用"}
+{"id":"library/core/src/alloc/mod.rs:709:69cfec14f849","translation":"/// [`core`] 提供的标准库功能，避免在全局分配器里使用 [`std`]。[`std`] 里有少数几个功能"}
+{"id":"library/core/src/alloc/mod.rs:710:548b81a33064","translation":"/// 保证不会用 `#[global_allocator]` 来分配内存："}
+{"id":"library/core/src/alloc/mod.rs:712:19efbe2d8eaa","translation":"///  - [`std::thread_local`]，"}
+{"id":"library/core/src/alloc/mod.rs:713:7f2bfbd4545f","translation":"///  - [`std::thread::current`]，"}
+{"id":"library/core/src/alloc/mod.rs:714:c980ecef530a","translation":"///  - [`std::thread::park`]，以及 [`std::thread::Thread`] 的 [`unpark`] 方法和"}
+{"id":"library/core/src/alloc/mod.rs:715:6eac9aaebb4e","translation":"/// 它的 [`Clone`] 实现。"}

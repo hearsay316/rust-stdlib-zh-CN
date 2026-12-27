@@ -1,0 +1,27 @@
+{"id":"library/core/src/pin.rs:915:6c8b37f6d35b","translation":"//! [`VecDeque<T>`]: ../../std/collections/struct.VecDeque.html"}
+{"id":"library/core/src/pin.rs:916:4facb9dc8e26","translation":"//! [VecDeque]: ../../std/collections/struct.VecDeque.html \"collections::VecDeque\""}
+{"id":"library/core/src/pin.rs:917:b7bdeb618e5e","translation":"//! [`String`]: ../../std/string/struct.String.html \"String\""}
+{"id":"library/core/src/pin.rs:937:42385df3147d","translation":"/// 一个把它指向的东西固定在原地的指针。"}
+{"id":"library/core/src/pin.rs:939:3ac29db5c6c4","translation":"/// [`Pin`] 是对某种指针 `Ptr` 的包装，它让那个指针“固定”它"}
+{"id":"library/core/src/pin.rs:940:b3506551b4ab","translation":"/// 指向的值，从而阻止那个指针引用的值被移动"}
+{"id":"library/core/src/pin.rs:941:8b061cc12715","translation":"/// 或者在内存中的那个位置以其他方式失效，除非它实现了 [`Unpin`]。"}
+{"id":"library/core/src/pin.rs:943:bdd79a5c9fb7","translation":"/// *关于固定（pinning）更详尽的探讨，请看 [`pin` 模块][`pin` module] 文档。*"}
+{"id":"library/core/src/pin.rs:945:1fb9fb5fa33c","translation":"/// ## 用 [`Pin<Ptr>`] 固定值"}
+{"id":"library/core/src/pin.rs:947:036ab649d7a4","translation":"/// 为了固定一个值，我们把一个*指向那个值的指针*（某种类型 `Ptr`）包在一个"}
+{"id":"library/core/src/pin.rs:948:c79c04691a20","translation":"/// [`Pin<Ptr>`] 里。[`Pin<Ptr>`] 可以包装任何指针类型，形成一个承诺：**被指向的东西**"}
+{"id":"library/core/src/pin.rs:949:9096ac2659f1","translation":"/// 不会被*移动*或[以其他方式失效][subtle-details]。如果被指向的值的类型"}
+{"id":"library/core/src/pin.rs:950:ae02f47bbdbc","translation":"/// 实现了 [`Unpin`]，我们可以完全无视这些要求，并且可以把任何"}
+{"id":"library/core/src/pin.rs:951:d32e3116f5ab","translation":"/// 指向那个值的指针通过 [`Pin::new`] 直接包进 [`Pin`]。如果被指向的值的类型没有"}
+{"id":"library/core/src/pin.rs:952:bda6066796ac","translation":"/// 实现 [`Unpin`]，Rust 就不会让我们直接使用 [`Pin::new`] 函数，"}
+{"id":"library/core/src/pin.rs:953:c9ac6eda8c35","translation":"/// 我们就需要用某种更专门的方式构造一个 [`Pin`] 包装的指针，"}
+{"id":"library/core/src/pin.rs:954:23a839c5c1c3","translation":"/// 这些方式在下面讨论。"}
+{"id":"library/core/src/pin.rs:956:fddbb5a25ac3","translation":"/// 我们把这样一个 [`Pin`] 包装的指针叫作**固定指针**（或者固定引用、固定"}
+{"id":"library/core/src/pin.rs:957:2d824ec524ea","translation":"/// [`Box`] 等），因为它的存在就是把底层被指向的东西固定在"}
+{"id":"library/core/src/pin.rs:958:ddf9a5120908","translation":"/// 原地的东西：它就是那个比喻中把数据固定在钉板（内存）上的“钉子”。"}
+{"id":"library/core/src/pin.rs:960:7c2aad3286c4","translation":"/// 需要着重强调的是，[`Pin`] 里面的东西不是我们想要固定的值"}
+{"id":"library/core/src/pin.rs:961:c760e2a406c9","translation":"/// 本身，而是一个指向那个值的指针！[`Pin<Ptr>`] 固定的不是 `Ptr`，而是"}
+{"id":"library/core/src/pin.rs:962:8ad5853612c6","translation":"/// 这个指针的***被指向的**值*。"}
+{"id":"library/core/src/pin.rs:964:26de062a1d1c","translation":"/// 为了健全性需要固定相关保证的最常见的一组类型是"}
+{"id":"library/core/src/pin.rs:965:36a546ded21f","translation":"/// 编译器生成的状态机，它们为下面这样的东西的返回值实现 [`Future`]："}
+{"id":"library/core/src/pin.rs:966:94a25037e551","translation":"/// `async fn`。这些编译器生成的 [`Future`] 可能包含自引用指针，这是"}
+{"id":"library/core/src/pin.rs:967:526c2e63e0f9","translation":"/// [`Pin`] 最常见的用例之一。关于这一点，更多细节在"}

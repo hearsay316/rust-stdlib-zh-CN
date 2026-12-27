@@ -1,0 +1,30 @@
+{"id":"library/alloc/src/boxed.rs:72:28db7137114e","translation":"//! 自己手动释放。"}
+{"id":"library/alloc/src/boxed.rs:74:cada21daffaf","translation":"//! 注意，即使是 [`Global`] 分配器，也不一定会用悬空指针（不指向可用内存的指针）来表示"}
+{"id":"library/alloc/src/boxed.rs:75:df800468ee3d","translation":"//! 大小为零的分配，虽然*大多数*实现确实会这么做。"}
+{"id":"library/alloc/src/boxed.rs:77:9e434ab064de","translation":"//! 只要 `T: Sized`（T 的大小在编译时就已知），`Box<T>` 就保证"}
+{"id":"library/alloc/src/boxed.rs:78:11f6c9cbeb84","translation":"//! 只用一个指针表示，而且和 C 指针的 ABI（编译后的代码如何表示和传递数据的约定）兼容"}
+{"id":"library/alloc/src/boxed.rs:79:85adb9f06ba1","translation":"//! （也就是和 C 的 `T*` 类型兼容）。因此，如果有用 extern \"C\" 声明的"}
+{"id":"library/alloc/src/boxed.rs:80:53becbc2027c","translation":"//! Rust 函数要供 C 代码调用，就可以"}
+{"id":"library/alloc/src/boxed.rs:81:f9a7599caf06","translation":"//! 在这些 Rust 函数里使用 `Box<T>` 类型，而在 C 那边用 `T*` 作为"}
+{"id":"library/alloc/src/boxed.rs:82:9fb7a66b883a","translation":"//! 对应的类型。比如，下面这个 C 头文件（供其他代码查看声明的文件）"}
+{"id":"library/alloc/src/boxed.rs:83:6b2a50a65166","translation":"//! 声明了两个函数，分别用来创建和销毁一个 `Foo` 类型的"}
+{"id":"library/alloc/src/boxed.rs:84:33e36079e439","translation":"//! 值："}
+{"id":"library/alloc/src/boxed.rs:96:4407baf12de8","translation":"//! 这两个函数可以用下面的 Rust 代码来实现。在这里，"}
+{"id":"library/alloc/src/boxed.rs:97:8c1c4f39574b","translation":"//! C 中的 `struct Foo*` 类型在 Rust 里写成 `Box<Foo>`，"}
+{"id":"library/alloc/src/boxed.rs:98:0325997e784b","translation":"//! 这样就能表达由谁负责管理这个值。还要注意，有一个参数允许传入空指针："}
+{"id":"library/alloc/src/boxed.rs:99:5f20849f68d9","translation":"//! 它是 `foo_delete` 的参数，在 Rust 里写成 `Option<Box<Foo>>`（可以有值，也可以没有值），因为 `Box<Foo>`"}
+{"id":"library/alloc/src/boxed.rs:100:57ab16a52173","translation":"//! 不能是空指针。"}
+{"id":"library/alloc/src/boxed.rs:115:e04c8d7c5e48","translation":"//! 虽然 `Box<T>` 和 C 指针的表示方式及 C ABI 都相同，"}
+{"id":"library/alloc/src/boxed.rs:116:ca0991ab78d4","translation":"//! 但这不代表可以随便把一个 `T*` 转成 `Box<T>`，"}
+{"id":"library/alloc/src/boxed.rs:117:b4d8b27aa56e","translation":"//! 并指望它正常工作。`Box<T>` 值一定是完全满足对齐要求的"}
+{"id":"library/alloc/src/boxed.rs:118:b34af37987bd","translation":"//! 非空指针。此外，`Box<T>` 的析构函数会尝试"}
+{"id":"library/alloc/src/boxed.rs:119:7f4d59d1350a","translation":"//! 用全局分配器（为整个程序分配和释放内存的部件）释放这个值。通常最好的做法是，"}
+{"id":"library/alloc/src/boxed.rs:120:287f281c3c09","translation":"//! 只在指针符合下面这个条件时才用 `Box<T>`："}
+{"id":"library/alloc/src/boxed.rs:121:8b8cfaad966c","translation":"//! 它来自全局分配器。"}
+{"id":"library/alloc/src/boxed.rs:123:7ca02231dd57","translation":"//! **重要。** 至少现在，应该避免在下面这种情况下使用"}
+{"id":"library/alloc/src/boxed.rs:124:77243f3e3683","translation":"//! `Box<T>`：函数是在 C 里定义的，却是"}
+{"id":"library/alloc/src/boxed.rs:125:256c91dddc41","translation":"//! 从 Rust 调用的。这种情况下，Rust 的类型要照着 C 的类型写。"}
+{"id":"library/alloc/src/boxed.rs:126:54d9ea64ed2d","translation":"//! 两边的类型应尽量一致。如果用 `Box<T>` 这样的类型去配 C 中定义的"}
+{"id":"library/alloc/src/boxed.rs:127:ea0e3e3a8834","translation":"//! 普通 `T*`，可能导致未定义行为（Rust 不规定会发生什么）。"}
+{"id":"library/alloc/src/boxed.rs:128:c9a537e81b13","translation":"//! 详见 [rust-lang/unsafe-code-guidelines#198][ucg#198]。"}
+{"id":"library/alloc/src/boxed.rs:130:a0e8ed85a710","translation":"//! # 不安全代码的注意事项"}

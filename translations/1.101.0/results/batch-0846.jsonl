@@ -1,0 +1,29 @@
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:59:1267a7519f8a","translation":"//! 这里有单元测试，但它们在保证正确性方面少得可怜，只覆盖了"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:60:bb7520526e33","translation":"//! 一小部分可能出现的错误。范围广得多的测试放在目录"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:61:869faa7c0928","translation":"//! `src/tools/test-float-parse` 里，是一个 Rust 程序。"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:63:b11327ae3ccc","translation":"//! 关于整数溢出的说明：这个文件的很多地方都要拿十进制"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:64:242358d1ebad","translation":"//! 指数 `e` 来做算术运算。主要是把小数点挪来挪去：挪到第一个十进制数字之前、"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:65:dcbd3896a8dc","translation":"//! 最后一个十进制数字之后，等等。这样做的时候一不小心就可能溢出。我们依靠"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:66:af04cc415e43","translation":"//! 解析子模块只交出足够小的指数，这里说的“足够”是指"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:67:fb6598758761","translation":"//! “指数加上或减去十进制数字的位数之后，仍然能装进一个 64 位整数”。"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:68:8ec89bfabe85","translation":"//! 更大的指数也会被接受，但我们不对它们做算术运算，而是立刻把它们"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:69:6493ee24b056","translation":"//! 变成 {正,负} 的 {零,无穷大} 之一。"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:71:92c921892e03","translation":"//! # 记号"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:73:8cff8d3eabc4","translation":"//! 这个模块使用的记号和 Lemire 的论文一样："}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:75:b44ce06c2904","translation":"//! - `m`：二进制尾数；总是非负的"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:76:c901bb04956a","translation":"//! - `p`：二进制指数；有符号整数"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:77:557e4e3f3b43","translation":"//! - `w`：十进制尾数；总是非负的"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:78:a95cad6a900f","translation":"//! - `q`：十进制指数；有符号整数"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:80:b25bd8af0911","translation":"//! 这样，二进制浮点数就用 `m * 2^p` 表示，而 `w * 10^q` 就是它"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:81:64b1dd9c4a91","translation":"//! 对应的十进制等价形式。"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:108:c774a16908e1","translation":"/// 对 `Float` 的扩展，是用 Lemire 方法做解析时所必需的。"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:110:ca42d3ca6c45","translation":"/// 为什么需要它，请看父模块的文档注释。"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:112:2ce1c938f4db","translation":"/// 不打算在 `dec2flt` 模块之外使用。"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:115:96a7ad2cc7f1","translation":"    /// 快速路径（fast path，指能一步直接算出结果的简便办法）情况下的最大指数，即 `⌊(SIG_BITS+1)/log2(5)⌋`"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:122:9c8ed6e83766","translation":"    /// 快速路径情况下的最小指数，即 `-⌊(SIG_BITS+1)/log2(5)⌋`"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:125:f2a2bf62cec1","translation":"    /// 伪装的快速路径（disguised fast path）情况下所能表示的最大指数。"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:126:e79b6628e755","translation":"    /// 它是 `MAX_EXPONENT_FAST_PATH + ⌊(SIG_BITS+1)/log2(10)⌋`"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:130:e1bdf128aabd","translation":"    /// 快速路径所允许的最大尾数（对 f64 来说是 `1 << 53`）。"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:133:43265a65d66b","translation":"    /// 取一个小的 10 的幂，供快速路径做乘法时使用。"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:136:7321e697ec67","translation":"    /// 通过 as 强制转换把整数变成浮点数。"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:137:5fd5117497de","translation":"    /// 它只在快速路径算法里被调用，因此"}

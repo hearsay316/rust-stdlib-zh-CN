@@ -1,0 +1,31 @@
+{"id":"library/core/src/alloc/global.rs:175:702db584142d","translation":"/// 实现，因为 Rust 标准库里的许多东西在它们自己的"}
+{"id":"library/core/src/alloc/global.rs:176:f66a961040e4","translation":"/// 实现中可能会分配内存。例如，在某些平台上，[`std::sync::Mutex`] 可能会分配内存，所以在"}
+{"id":"library/core/src/alloc/global.rs:177:21b034bfb637","translation":"/// 全局分配器里使用它会带来严重的问题。"}
+{"id":"library/core/src/alloc/global.rs:179:d61b6cc039be","translation":"/// 因此，一般来说，应当只用通过"}
+{"id":"library/core/src/alloc/global.rs:180:ca7c54cf9992","translation":"/// [`core`] 就能用的库功能，并避免在全局分配器里使用 [`std`]。[`std`] 里有少数几项功能"}
+{"id":"library/core/src/alloc/global.rs:181:6f708bf511a2","translation":"/// 保证不会用 `#[global_allocator]` 来分配内存："}
+{"id":"library/core/src/alloc/global.rs:183:56c90ae0fd95","translation":"///  - [`std::thread_local`]，"}
+{"id":"library/core/src/alloc/global.rs:184:b23b8fe32788","translation":"///  - [`std::thread::current`]，"}
+{"id":"library/core/src/alloc/global.rs:185:779e76434738","translation":"///  - [`std::thread::park`]，以及 [`std::thread::Thread`] 的 [`unpark`] 方法和"}
+{"id":"library/core/src/alloc/global.rs:186:759d6f199534","translation":"///    它的 [`Clone`] 实现。"}
+{"id": "library/core/src/alloc/global.rs:188:2a44ccc1da08", "translation": "/// [`std`]: ../../std/index.html"}
+{"id":"library/core/src/alloc/global.rs:189:f79e28090331","translation":"/// [`std::sync::Mutex`]: ../../std/sync/struct.Mutex.html"}
+{"id":"library/core/src/alloc/global.rs:190:6e1a293e9a18","translation":"/// [`std::thread_local`]: ../../std/macro.thread_local.html"}
+{"id":"library/core/src/alloc/global.rs:191:f3122e3ba769","translation":"/// [`std::thread::current`]: ../../std/thread/fn.current.html"}
+{"id":"library/core/src/alloc/global.rs:192:7d216da74728","translation":"/// [`std::thread::park`]: ../../std/thread/fn.park.html"}
+{"id":"library/core/src/alloc/global.rs:193:b4fb490a15f4","translation":"/// [`std::thread::Thread`]: ../../std/thread/struct.Thread.html"}
+{"id":"library/core/src/alloc/global.rs:194:c7501c371d2c","translation":"/// [`unpark`]: ../../std/thread/struct.Thread.html#method.unpark"}
+{"id":"library/core/src/alloc/global.rs:195:64746c2b1752","translation":"/// [`DropGuard`]: core::mem::DropGuard"}
+{"id":"library/core/src/alloc/global.rs:198:10da5d9823f4","translation":"    /// 按照给定的 `layout`（内存布局：要多大、地址要怎样对齐）分配内存。"}
+{"id":"library/core/src/alloc/global.rs:200:35d9e227d640","translation":"    /// 返回一个指向新分配出来的内存的指针，"}
+{"id":"library/core/src/alloc/global.rs:201:7e8f440e8014","translation":"    /// 如果分配失败，则返回 null（空指针）来表示失败。"}
+{"id":"library/core/src/alloc/global.rs:203:4f0d6088d348","translation":"    /// # 安全要求"}
+{"id":"library/core/src/alloc/global.rs:205:4e472adebe53","translation":"    /// `layout` 的大小必须不为零。如果试图为大小为零的 `layout` 分配内存，将会"}
+{"id":"library/core/src/alloc/global.rs:206:77d012d08b3c","translation":"    /// 导致未定义行为（Rust 不规定会发生什么）。"}
+{"id":"library/core/src/alloc/global.rs:208:b022cff7e5ec","translation":"    /// （扩展这个 trait 的子 trait 可能会对"}
+{"id":"library/core/src/alloc/global.rs:209:af18e6bd58c0","translation":"    /// 行为给出更具体的限定，例如保证在收到大小为零的分配请求时"}
+{"id":"library/core/src/alloc/global.rs:210:c8491eb1c6cf","translation":"    /// 返回一个哨兵地址（专门用来表示某种特殊情况的地址）或空指针。）"}
+{"id":"library/core/src/alloc/global.rs:212:327bc0f96fe8","translation":"    /// 分配出来的这块内存可能是已经初始化的，也可能是没有初始化的。"}
+{"id":"library/core/src/alloc/global.rs:214:9f847f421eb7","translation":"    /// # 错误"}
+{"id":"library/core/src/alloc/global.rs:216:a71cdd31ff72","translation":"    /// 返回空指针表示：要么内存已经用完，"}
+{"id":"library/core/src/alloc/global.rs:217:629ef7876ed1","translation":"    /// 要么 `layout` 不满足这个分配器对大小或对齐（起始地址必须是某个数的倍数）的要求。"}

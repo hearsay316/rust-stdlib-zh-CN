@@ -1,0 +1,28 @@
+{"id":"library/core/src/pin.rs:852:d36f79101a11","translation":"//! 方法来得到指向元素的固定引用。不过，它*不能*允许调用"}
+{"id":"library/core/src/pin.rs:853:c3626b5a390c","translation":"//! [`pop`][Vec::pop]（在一个已固定的 [`Vec<T>`] 上），因为那会移动（结构化"}
+{"id":"library/core/src/pin.rs:854:1e6901f1b3cf","translation":"//! 固定的）内容！它也不能允许 [`push`][Vec::push]，这可能会重新分配内存，从而也"}
+{"id":"library/core/src/pin.rs:855:65665bd64b5f","translation":"//! 移动内容。"}
+{"id":"library/core/src/pin.rs:857:8e0139cdfa8d","translation":"//! 一个没有结构化固定的 [`Vec<T>`] 可以"}
+{"id":"library/core/src/pin.rs:858:82e6de6f1cd5","translation":"//! <code>impl\\<T> [Unpin] for [`Vec<T>`]</code>，因为内容永远不会被固定，"}
+{"id":"library/core/src/pin.rs:859:159ddfe3cff2","translation":"//! 而且 [`Vec<T>`] 本身也可以被移动。"}
+{"id":"library/core/src/pin.rs:860:87f6f7ee72e3","translation":"//! 在这种情况下，固定对这个向量根本没有任何影响。"}
+{"id":"library/core/src/pin.rs:862:606234bfec61","translation":"//! 在标准库中，指针类型一般没有结构化固定，"}
+{"id":"library/core/src/pin.rs:863:0f5bf5c8dd71","translation":"//! 因此它们不提供固定投影。这就是为什么 <code>[`Box<T>`]: [Unpin]</code>"}
+{"id":"library/core/src/pin.rs:864:8d75bd9d1f75","translation":"//! 对所有 `T` 都成立。对指针类型这样做是有道理的，因为移动"}
+{"id":"library/core/src/pin.rs:865:500604039fb1","translation":"//! [`Box<T>`] 实际上并不移动 `T`：[`Box<T>`] 可以自由地"}
+{"id":"library/core/src/pin.rs:866:75ddf464d846","translation":"//! 移动（也就是 [`Unpin`]），即使 `T` 不是。事实上，即使是 <code>[Pin]<[`Box<T>`]></code> 和"}
+{"id":"library/core/src/pin.rs:867:096ce23f1591","translation":"//! <code>[Pin]<[`&mut T`]></code> 本身也总是 [`Unpin`] 的，原因相同："}
+{"id":"library/core/src/pin.rs:868:459468d131b2","translation":"//! 它们的内容（`T`）是固定的，但指针本身可以移动而不移动"}
+{"id":"library/core/src/pin.rs:869:4129a35ffe03","translation":"//! 已固定的数据。对于 [`Box<T>`] 和 <code>[Pin]<[`Box<T>`]></code>，"}
+{"id":"library/core/src/pin.rs:870:f8c5d42b6041","translation":"//! 内容是否固定完全独立于"}
+{"id":"library/core/src/pin.rs:871:44e4de841373","translation":"//! 指针是否固定，这意味着固定*不是*结构化的。"}
+{"id":"library/core/src/pin.rs:873:a3a6a8abfd16","translation":"//! 在实现 [`Future`] 组合器时，你通常需要对"}
+{"id":"library/core/src/pin.rs:874:4ab8598d8069","translation":"//! 嵌套的 future 使用结构化固定，因为你需要得到指向它们的固定（[`Pin`] 包装的）引用来"}
+{"id":"library/core/src/pin.rs:875:0bc038d83499","translation":"//! 调用 [`poll`]。但如果你的组合器包含其他不需要固定的数据，"}
+{"id":"library/core/src/pin.rs:876:96823e090f7c","translation":"//! 你可以让这些字段不是结构化的，从而可以用一个"}
+{"id":"library/core/src/pin.rs:877:42c858a68d3e","translation":"//! 可变引用自由地访问它们，即使你只有 <code>[Pin]<[`&mut Self`]></code>"}
+{"id":"library/core/src/pin.rs:878:92e48731b8dd","translation":"//! （例如在你自己的 [`poll`] 实现中）。"}
+{"id":"library/core/src/pin.rs:880:66ae85b26d54","translation":"//! [`&mut T`]: &mut"}
+{"id":"library/core/src/pin.rs:881:252ef149b696","translation":"//! [`&mut self`]: &mut"}
+{"id":"library/core/src/pin.rs:882:d680ab6a2d34","translation":"//! [`&mut Self`]: &mut"}
+{"id":"library/core/src/pin.rs:883:01bb758a1462","translation":"//! [`&mut Field`]: &mut"}

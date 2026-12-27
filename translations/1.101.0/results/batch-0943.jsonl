@@ -1,0 +1,29 @@
+{"id":"library/core/src/ops/deref.rs:182:6e023b744e27","translation":"/// [“可变解引用强制转换”][coercion]。在不可变语境中，使用的是 [`Deref`]。"}
+{"id":"library/core/src/ops/deref.rs:184:950a7d5c8f21","translation":"/// **警告：**解引用强制转换是一个强大的语言特性，它对"}
+{"id":"library/core/src/ops/deref.rs:185:9bddeb6ccf63","translation":"/// 每个实现了 `DerefMut` 的类型都有深远的影响。"}
+{"id":"library/core/src/ops/deref.rs:186:1ea4c28c0501","translation":"/// 编译器会悄悄地插入对 `DerefMut::deref_mut` 的调用。出于这个"}
+{"id":"library/core/src/ops/deref.rs:187:8c6c36dc916e","translation":"/// 原因，实现 `DerefMut` 时应该小心，只在"}
+{"id":"library/core/src/ops/deref.rs:188:51d4dff2936b","translation":"/// 可变解引用强制转换是可取的时候才这样做。请看 [`Deref` 文档][implementing]，"}
+{"id":"library/core/src/ops/deref.rs:189:7c4d3ae8832f","translation":"/// 其中有关于这通常何时可取或不可取的建议。"}
+{"id":"library/core/src/ops/deref.rs:191:c432b133ab25","translation":"/// 实现 `DerefMut` 或 `Deref` 的类型通常叫作“智能"}
+{"id":"library/core/src/ops/deref.rs:192:240da8e58ec3","translation":"/// 指针”，解引用强制转换的机制是专门设计来"}
+{"id":"library/core/src/ops/deref.rs:193:67d561909322","translation":"/// 促进这个名字所暗示的类似指针的行为的。通常，"}
+{"id":"library/core/src/ops/deref.rs:194:8b0a82a1ed78","translation":"/// “智能指针”类型的目的是改变一个包含的值的所有权语义"}
+{"id":"library/core/src/ops/deref.rs:195:79cf1fd97523","translation":"/// （例如 [`Rc`][rc] 或 [`Cow`][cow]），或者改变一个包含的值的"}
+{"id":"library/core/src/ops/deref.rs:196:8fcb010998c1","translation":"/// 存储语义（例如 [`Box`][box]）。"}
+{"id":"library/core/src/ops/deref.rs:198:165bf1c99ce6","translation":"/// # 可变解引用强制转换"}
+{"id":"library/core/src/ops/deref.rs:200:aeed83e88d19","translation":"/// 如果 `T` 实现了 `DerefMut<Target = U>`，并且 `v` 是一个类型为 `T` 的值，"}
+{"id":"library/core/src/ops/deref.rs:201:1e4cbf17e463","translation":"/// 那么："}
+{"id":"library/core/src/ops/deref.rs:203:65d9f5ef4a83","translation":"/// * 在可变语境中，`*v`（其中 `T` 既不是引用也不是裸指针）"}
+{"id":"library/core/src/ops/deref.rs:204:946af86e7ce3","translation":"///   等价于 `*DerefMut::deref_mut(&mut v)`。"}
+{"id":"library/core/src/ops/deref.rs:205:2d56193e323d","translation":"/// * 类型为 `&mut T` 的值会被强制转换为类型为 `&mut U` 的值"}
+{"id":"library/core/src/ops/deref.rs:206:d4573be58c19","translation":"/// * `T` 隐式实现类型 `U` 的所有（可变）方法。"}
+{"id":"library/core/src/ops/deref.rs:208:d128ba22ef94","translation":"/// 更多细节请看 [*The Rust Programming Language* 中的那一章][book]，"}
+{"id":"library/core/src/ops/deref.rs:209:f846a0a2d59a","translation":"/// 以及 reference 中关于[解引用运算符][ref-deref-op]、"}
+{"id":"library/core/src/ops/deref.rs:210:9fc428e80965","translation":"/// [方法解析][method resolution] 和[类型强制转换][type coercions]的部分。"}
+{"id":"library/core/src/ops/deref.rs:212:11e15fffdcc3","translation":"/// # 可能失败性"}
+{"id":"library/core/src/ops/deref.rs:214:04320ac789e5","translation":"/// **这个 trait 的方法永远不应该意外失败**。解引用强制转换意味着"}
+{"id":"library/core/src/ops/deref.rs:215:4af34cd8f99a","translation":"/// 编译器经常会隐式插入对 `DerefMut::deref_mut` 的调用。"}
+{"id":"library/core/src/ops/deref.rs:216:0c626a4d04e6","translation":"/// 当 `DerefMut` 被隐式调用时，解引用期间的失败会非常令人困惑。"}
+{"id":"library/core/src/ops/deref.rs:217:54027c5e472a","translation":"/// 在大多数用途中它应该是不会失败的，不过"}
+{"id":"library/core/src/ops/deref.rs:218:d50d4178ad01","translation":"/// 如果这个类型由于程序员的错误而被误用，panic 可能是可以接受的，"}

@@ -1,0 +1,34 @@
+{"id":"library/std/src/thread/mod.rs:224:09447d667d48","translation":"/// 就是线程 panic（程序报错并中止）时带着的那个值；"}
+{"id":"library/std/src/thread/mod.rs:225:753b628e9b70","translation":"/// 也就是调用 `panic!` 宏时传给它的参数。"}
+{"id":"library/std/src/thread/mod.rs:226:3cb5577f6ccf","translation":"/// 和普通的错误不同，这个值没有实现"}
+{"id":"library/std/src/thread/mod.rs:227:ca0ae3575b0b","translation":"/// [`Error`](crate::error::Error) trait。"}
+{"id":"library/std/src/thread/mod.rs:229:ce29cba09373","translation":"/// 因此，处理线程 panic 的合理方式有两种："}
+{"id":"library/std/src/thread/mod.rs:231:5dcd1fa2d728","translation":"/// 1. 用 [`std::panic::resume_unwind`] 把 panic 继续传播出去；"}
+{"id":"library/std/src/thread/mod.rs:232:f1abe6155850","translation":"/// 2. 或者，如果这个线程本来就被当作一个子系统边界，"}
+{"id":"library/std/src/thread/mod.rs:233:4d186313cfae","translation":"/// 用来把系统级的故障隔离在外面，"}
+{"id":"library/std/src/thread/mod.rs:234:bbb7b80bc8f2","translation":"/// 那就对 `Err` 这个变体做匹配，用合适的方式处理这个 panic。"}
+{"id":"library/std/src/thread/mod.rs:236:d475c7b73452","translation":"/// 没有发生 panic 就运行完的线程，被视为成功退出。"}
+{"id":"library/std/src/thread/mod.rs:238:227b87175cc6","translation":"/// # 示例"}
+{"id":"library/std/src/thread/mod.rs:240:f957b1b0e4cc","translation":"/// 对已经 join（等待结束）的线程的结果做匹配："}
+{"id":"library/std/src/thread/mod.rs:259:4039327f405f","translation":"/// [`Result`]: crate::result::Result"}
+{"id":"library/std/src/thread/mod.rs:260:721aaf2bc850","translation":"/// [`std::panic::resume_unwind`]: crate::panic::resume_unwind"}
+{"id":"library/std/src/thread/scoped.rs:12:ecd551e89419","translation":"/// 一个用来在其中创建作用域线程的作用域。"}
+{"id":"library/std/src/thread/scoped.rs:14:b480f7d49b13","translation":"/// 详情请看 [`scope`]。"}
+{"id":"library/std/src/thread/scoped.rs:18:b3751b86fbb1","translation":"    /// 对 'scope 保持不变性（invariant），以确保 'scope 不能被缩小，"}
+{"id":"library/std/src/thread/scoped.rs:19:e9ae4b22bac1","translation":"    /// 这对保证内存安全（soundness）是必要的。"}
+{"id":"library/std/src/thread/scoped.rs:21:379c861f5a57","translation":"    /// 如果没有不变性，这段代码虽然能正常编译，但会不安全（unsound）："}
+{"id":"library/std/src/thread/scoped.rs:35:bc6cf252305d","translation":"/// 一份拥有所有权的许可，用来 join（等待结束）一个作用域线程，也就是阻塞到它终止为止。"}
+{"id":"library/std/src/thread/scoped.rs:37:213c82f08ea0","translation":"/// 详情请看 [`Scope::spawn`]。"}
+{"id":"library/std/src/thread/scoped.rs:73:ecd598e3d2a0","translation":"/// 创建一个用来创建作用域线程的作用域。"}
+{"id":"library/std/src/thread/scoped.rs:75:01d04a9651ff","translation":"/// 传给 `scope` 的函数会拿到一个 [`Scope`] 对象，"}
+{"id":"library/std/src/thread/scoped.rs:76:2a142efe62b6","translation":"/// 通过它可以[创建][`Scope::spawn`]作用域线程。"}
+{"id":"library/std/src/thread/scoped.rs:78:c29f2a104b0d","translation":"/// 和非作用域线程不同，作用域线程可以借用非 `'static` 的数据，"}
+{"id":"library/std/src/thread/scoped.rs:79:c4596a6ed59d","translation":"/// 因为作用域保证所有线程都会在作用域结束时被 join（等待结束）。"}
+{"id":"library/std/src/thread/scoped.rs:81:e35b38f5f2ca","translation":"/// 在作用域内创建出来的所有线程，只要没有被手动 join，"}
+{"id":"library/std/src/thread/scoped.rs:82:dcefebc5d08d","translation":"/// 都会在这个函数返回之前被自动 join。"}
+{"id":"library/std/src/thread/scoped.rs:83:a0fab165969f","translation":"/// 不过要注意，join 只会等到这些线程的主函数运行结束；即使"}
+{"id":"library/std/src/thread/scoped.rs:84:a4a2ba25e10e","translation":"/// 这个函数已经返回，这些线程里线程本地变量的析构函数可能"}
+{"id":"library/std/src/thread/scoped.rs:85:d36603e25a17","translation":"/// 还在运行。"}
+{"id":"library/std/src/thread/scoped.rs:87:08424dd0226c","translation":"/// # 可能引发 panic 的情况"}
+{"id":"library/std/src/thread/scoped.rs:89:a4830d64fdfc","translation":"/// 如果被自动 join 的线程里有任何一个发生过 panic（程序报错并中止），这个函数就会 panic。"}
+{"id":"library/std/src/thread/scoped.rs:91:b45a96a65929","translation":"/// 如果你想处理被创建出来的线程里发生的 panic，"}

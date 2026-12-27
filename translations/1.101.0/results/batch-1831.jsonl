@@ -1,0 +1,28 @@
+{"id":"library/std/src/sys/thread_local/guard/windows.rs:191:3f7718ff42be","translation":"/// 用的判断方法是 `GetModuleHandleExW(FLAG_FROM_ADDRESS, cleanup) != GetModuleHandleW(ptr::null())`。"}
+{"id":"library/std/src/sys/thread_local/guard/windows.rs:193:0f250ed91f29","translation":"/// 如果 `cleanup` 位于主可执行文件里，那么在进程退出之前，"}
+{"id":"library/std/src/sys/thread_local/guard/windows.rs:194:c80624e310c1","translation":"/// 它的代码不可能被取消映射，所以不需要卸载钩子。"}
+{"id":"library/std/src/sys/thread_local/guard/windows.rs:196:0ffa7f92cb44","translation":"/// 如果它位于某个 DLL 里，那么这个 DLL 可能会在进程还在"}
+{"id":"library/std/src/sys/thread_local/guard/windows.rs:197:10ace2432f88","translation":"/// 运行的时候被卸载，所以必须在那个映像被"}
+{"id":"library/std/src/sys/thread_local/guard/windows.rs:198:7782d921f58b","translation":"/// 取消映射之前，取消注册这个 FLS 回调。"}
+{"id":"library/std/src/sys/thread_local/guard/windows.rs:200:9dca61224721","translation":"/// 失败时返回 true，也就是假定它可以被卸载。"}
+{"id":"library/std/src/sys/thread_local/key/racy.rs:1:e347f1bbe406","translation":"//! 一种使用有竞争初始化的 `LazyKey` 实现。"}
+{"id":"library/std/src/sys/thread_local/key/racy.rs:3:02f82590a952","translation":"//! 遗憾的是，`std` 目前支持的平台中，没有一个允许"}
+{"id":"library/std/src/sys/thread_local/key/racy.rs:4:eb665c595be4","translation":"//! 在编译时创建 TLS 键。因此我们需要一种延迟创建键的办法。"}
+{"id":"library/std/src/sys/thread_local/key/racy.rs:5:8e78fe6b6742","translation":"//! 我们不用 `OnceLock` 这样会阻塞的接口，而是使用有竞争的初始化，它"}
+{"id":"library/std/src/sys/thread_local/key/racy.rs:6:359388a6db43","translation":"//! 应该更轻量，而且能避免和其余的"}
+{"id":"library/std/src/sys/thread_local/key/racy.rs:7:0fe55a967398","translation":"//! `std` 代码形成循环依赖。"}
+{"id":"library/std/src/sys/thread_local/key/racy.rs:11:74f5576b7346","translation":"/// 一种用于静态分配的 TLS 键的类型。"}
+{"id":"library/std/src/sys/thread_local/key/racy.rs:13:a4547b29e020","translation":"/// 它基本上就是一个 `LazyLock<Key>`，但避免了阻塞，也避免了"}
+{"id":"library/std/src/sys/thread_local/key/racy.rs:14:c8dc9d21e47b","translation":"/// 和 `std` 其余部分之间的循环依赖。"}
+{"id":"library/std/src/sys/thread_local/key/racy.rs:16:868390bd3575","translation":"    /// 内部的静态 TLS 键（内部细节）。"}
+{"id":"library/std/src/sys/thread_local/key/racy.rs:18:727fa707d617","translation":"    /// TLS 值的析构函数。"}
+{"id":"library/std/src/sys/thread_local/key/racy.rs:22:fc71c115d2f2","translation":"/// 一个不太可能作为 TLS 键被返回的哨兵值。"}
+{"id":"library/std/src/sys/thread_local/key/windows.rs:1:bd048c70787e","translation":"//! `LazyKey` 在 Windows 上的实现。"}
+{"id":"library/std/src/sys/thread_local/key/windows.rs:3:0b18c973a370","translation":"//! Windows 没有运行析构函数的原生支持，所以我们自己管理一份"}
+{"id":"library/std/src/sys/thread_local/key/windows.rs:4:78f1cb42fb9a","translation":"//! 析构函数列表，用来记录怎样销毁各个键。然后我们会在之后安装一个"}
+{"id":"library/std/src/sys/thread_local/key/windows.rs:5:a619673a5793","translation":"//! 回调，让它在线程退出时被调用，运行所有"}
+{"id":"library/std/src/sys/thread_local/key/windows.rs:6:d29480e7cb25","translation":"//! 该运行的析构函数（见 [`guard`](guard) 模块的文档）。"}
+{"id":"library/std/src/sys/thread_local/key/windows.rs:8:ac762eab53fe","translation":"//! 这个做法很可能需要随着时间改进，不过这个模块尝试实现了一套"}
+{"id":"library/std/src/sys/thread_local/key/windows.rs:9:4a91d1c5098c","translation":"//! “穷人版”的析构回调系统。一旦我们拿到了要运行什么的列表，"}
+{"id":"library/std/src/sys/thread_local/key/windows.rs:10:f7ef264d429c","translation":"//! 就遍历所有的键，检查它们的值，如果值"}
+{"id":"library/std/src/sys/thread_local/key/windows.rs:11:17d33b74f8e3","translation":"//! 不为空，就运行析构函数（在这之前先把它们设为空）。"}

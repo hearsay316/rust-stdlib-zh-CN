@@ -1,0 +1,32 @@
+{"id":"library/core/src/result.rs:155:cd982656a0c5","translation":"//! 运算符 [`?`] 隐藏了沿调用栈向上传播错误的"}
+{"id":"library/core/src/result.rs:156:9e33f35fed34","translation":"//! 一些样板代码。"}
+{"id":"library/core/src/result.rs:158:c68b0ac43e7c","translation":"//! 它把下面这种写法："}
+{"id":"library/core/src/result.rs:191:26ee6a46d7da","translation":"//! 替换为这种写法："}
+{"id":"library/core/src/result.rs:215:0dd969a7f7df","translation":"//! *这样好多了！*"}
+{"id":"library/core/src/result.rs:217:c397e657af61","translation":"//! 在表达式末尾加上 [`?`]，得到的就是 [`Ok`] 解包出来的值，除非结果"}
+{"id":"library/core/src/result.rs:218:1a743aed0438","translation":"//! 是 [`Err`]，在这种情况下，[`Err`] 会从外层的函数提前返回。"}
+{"id":"library/core/src/result.rs:220:798bb0d77864","translation":"//! [`?`] 可以用在返回 [`Result`] 的函数中，因为它提供了"}
+{"id":"library/core/src/result.rs:221:fb14d1c6b159","translation":"//! [`Err`] 的提前返回。"}
+{"id":"library/core/src/result.rs:223:9b819cd40030","translation":"//! [`expect`]: Result::expect"}
+{"id":"library/core/src/result.rs:224:8a62945952a0","translation":"//! [`Write`]: ../../std/io/trait.Write.html \"io::Write\""}
+{"id":"library/core/src/result.rs:225:e0939954d1f6","translation":"//! [`write_all`]: ../../std/io/trait.Write.html#method.write_all \"io::Write::write_all\""}
+{"id":"library/core/src/result.rs:226:8b69bc471cf4","translation":"//! [`io::Result`]: ../../std/io/type.Result.html \"io::Result\""}
+{"id":"library/core/src/result.rs:227:cf1a0df19a1b","translation":"//! [`?`]: crate::ops::Try"}
+{"id":"library/core/src/result.rs:228:e9d4fdae067f","translation":"//! [`Ok(T)`]: Ok"}
+{"id":"library/core/src/result.rs:229:fdd2829071fb","translation":"//! [`Err(E)`]: Err"}
+{"id":"library/core/src/result.rs:230:ac63cf46ae15","translation":"//! [io::Error]: ../../std/io/struct.Error.html \"io::Error\""}
+{"id":"library/core/src/result.rs:232:8ecee0bd5bfc","translation":"//! # 表示方式"}
+{"id":"library/core/src/result.rs:234:35e88c10fa8a","translation":"//! 在某些情况下，[`Result<T, E>`] 带有大小、对齐和 ABI"}
+{"id":"library/core/src/result.rs:235:ef7d298f8227","translation":"//! 方面的保证。具体来说，`T` 或 `E` 这两个类型中必须有一个"}
+{"id":"library/core/src/result.rs:236:3af30c25c291","translation":"//! 符合 `Option` 的[表示保证][opt-rep]（我们"}
+{"id":"library/core/src/result.rs:237:e0f15df63171","translation":"//! 把这个类型称为 `I`），而*另一个*类型是一个对齐为"}
+{"id":"library/core/src/result.rs:238:51d636babc2b","translation":"//! 1 的零大小类型（“1-ZST”）。"}
+{"id":"library/core/src/result.rs:240:cb13276f1780","translation":"//! 如果是这样，那么 `Result<T, E>` 的大小、对齐和"}
+{"id":"library/core/src/result.rs:241:72afb841eff8","translation":"//! [函数调用 ABI][function call ABI] 就和 `I` 相同（因此也和 `Option<I>` 相同）。如果 `I` 是 `T`，"}
+{"id":"library/core/src/result.rs:242:fcaaa4a06722","translation":"//! 那么把一个类型为 `I` 的值 `t` 转换（transmute）为类型"}
+{"id":"library/core/src/result.rs:243:2bfa8182564d","translation":"//! `Result<T, E>`（得到值 `Ok(t)`），以及把一个类型为"}
+{"id":"library/core/src/result.rs:244:58cd2d77a960","translation":"//! `Result<T, E>` 的值 `Ok(t)` 转换为类型 `I`（得到值 `t`），就都是合理的。如果 `I`"}
+{"id":"library/core/src/result.rs:245:2f6dcf672838","translation":"//! 是 `E`，同样的道理也适用，只需把 `Ok` 换成 `Err`。"}
+{"id":"library/core/src/result.rs:247:860658677c52","translation":"//! 例如，`NonZeroI32` 符合 `Option` 的表示"}
+{"id":"library/core/src/result.rs:248:aeb8b4739d19","translation":"//! 保证，而 `()` 是一个对齐为 1 的零大小类型。这意味着"}
+{"id":"library/core/src/result.rs:249:b86601e685ec","translation":"//! `Result<NonZeroI32, ()>` 和 `Result<(), NonZeroI32>` 的大小、对齐和 ABI 都与"}

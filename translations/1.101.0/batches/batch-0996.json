@@ -1,0 +1,345 @@
+{
+  "schema_version": 1,
+  "batch_id": "0996",
+  "model": "zai-api/GLM-5.4",
+  "reasoning_effort": "max",
+  "output_format": "JSONL，每行一个对象：{\"id\":\"原条目编号\",\"translation\":\"保留注释前缀的中文译文\"}",
+  "items": [
+    {
+      "id": "library/core/src/pin.rs:133:1858ed4082b4",
+      "file": "library/core/src/pin.rs",
+      "line": 133,
+      "source": "//! that looks something like so:",
+      "context_before": [
+        "//! Such types that have an *address-sensitive* state usually follow a lifecycle"
+      ],
+      "context_after": [
+        "//!"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:135:85c47d9513b4",
+      "file": "library/core/src/pin.rs",
+      "line": 135,
+      "source": "//! 1. A value is created which can be freely moved around.",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//!     * e.g. calling an async function which returns a state machine implementing [`Future`]"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:136:5c7e9ffc68f0",
+      "file": "library/core/src/pin.rs",
+      "line": 136,
+      "source": "//!     * e.g. calling an async function which returns a state machine implementing [`Future`]",
+      "context_before": [
+        "//! 1. A value is created which can be freely moved around."
+      ],
+      "context_after": [
+        "//! 2. An operation causes the value to depend on its own address not changing"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:137:5dc12f577831",
+      "file": "library/core/src/pin.rs",
+      "line": 137,
+      "source": "//! 2. An operation causes the value to depend on its own address not changing",
+      "context_before": [
+        "//!     * e.g. calling an async function which returns a state machine implementing [`Future`]"
+      ],
+      "context_after": [
+        "//!     * e.g. calling [`poll`] for the first time on the produced [`Future`]"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:138:60bb5cd2641d",
+      "file": "library/core/src/pin.rs",
+      "line": 138,
+      "source": "//!     * e.g. calling [`poll`] for the first time on the produced [`Future`]",
+      "context_before": [
+        "//! 2. An operation causes the value to depend on its own address not changing"
+      ],
+      "context_after": [
+        "//! 3. Further pieces of the safe interface of the type use internal [`unsafe`] operations which"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:139:d5c61f21037b",
+      "file": "library/core/src/pin.rs",
+      "line": 139,
+      "source": "//! 3. Further pieces of the safe interface of the type use internal [`unsafe`] operations which",
+      "context_before": [
+        "//!     * e.g. calling [`poll`] for the first time on the produced [`Future`]"
+      ],
+      "context_after": [
+        "//!    assume that the address of the value is stable"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:140:8833ea0dbec2",
+      "file": "library/core/src/pin.rs",
+      "line": 140,
+      "source": "//!    assume that the address of the value is stable",
+      "context_before": [
+        "//! 3. Further pieces of the safe interface of the type use internal [`unsafe`] operations which"
+      ],
+      "context_after": [
+        "//!     * e.g. subsequent calls to [`poll`]"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:141:014f941a4782",
+      "file": "library/core/src/pin.rs",
+      "line": 141,
+      "source": "//!     * e.g. subsequent calls to [`poll`]",
+      "context_before": [
+        "//!    assume that the address of the value is stable"
+      ],
+      "context_after": [
+        "//! 4. Before the value is invalidated (e.g. deallocated), it is *dropped*, giving it a chance to"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:142:ee42aacd8d88",
+      "file": "library/core/src/pin.rs",
+      "line": 142,
+      "source": "//! 4. Before the value is invalidated (e.g. deallocated), it is *dropped*, giving it a chance to",
+      "context_before": [
+        "//!     * e.g. subsequent calls to [`poll`]"
+      ],
+      "context_after": [
+        "//!    notify anything with pointers to itself that those pointers will be invalidated"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:143:9496516641f8",
+      "file": "library/core/src/pin.rs",
+      "line": 143,
+      "source": "//!    notify anything with pointers to itself that those pointers will be invalidated",
+      "context_before": [
+        "//! 4. Before the value is invalidated (e.g. deallocated), it is *dropped*, giving it a chance to"
+      ],
+      "context_after": [
+        "//!     * e.g. [`drop`]ping the [`Future`] [^pin-drop-future]"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:144:6f887e21e6a0",
+      "file": "library/core/src/pin.rs",
+      "line": 144,
+      "source": "//!     * e.g. [`drop`]ping the [`Future`] [^pin-drop-future]",
+      "context_before": [
+        "//!    notify anything with pointers to itself that those pointers will be invalidated"
+      ],
+      "context_after": [
+        "//!"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:146:e77653f99871",
+      "file": "library/core/src/pin.rs",
+      "line": 146,
+      "source": "//! There are two possible ways to ensure the invariants required for 2. and 3. above (which",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//! apply to any address-sensitive type, not just self-referential types) do not get broken."
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:147:fb1165acbd36",
+      "file": "library/core/src/pin.rs",
+      "line": 147,
+      "source": "//! apply to any address-sensitive type, not just self-referential types) do not get broken.",
+      "context_before": [
+        "//! There are two possible ways to ensure the invariants required for 2. and 3. above (which"
+      ],
+      "context_after": [
+        "//!"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:149:a4822a49ae42",
+      "file": "library/core/src/pin.rs",
+      "line": 149,
+      "source": "//! 1. Have the value detect when it is moved and update all the pointers that point to itself.",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//! 2. Guarantee that the address of the value does not change (and that memory is not re-used"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:150:2c6cb19a2495",
+      "file": "library/core/src/pin.rs",
+      "line": 150,
+      "source": "//! 2. Guarantee that the address of the value does not change (and that memory is not re-used",
+      "context_before": [
+        "//! 1. Have the value detect when it is moved and update all the pointers that point to itself."
+      ],
+      "context_after": [
+        "//!    for anything else) during the time that the pointers to it are expected to be valid to"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:151:a88d4baf8b96",
+      "file": "library/core/src/pin.rs",
+      "line": 151,
+      "source": "//!    for anything else) during the time that the pointers to it are expected to be valid to",
+      "context_before": [
+        "//! 2. Guarantee that the address of the value does not change (and that memory is not re-used"
+      ],
+      "context_after": [
+        "//!    dereference."
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:152:e77bff6c17ba",
+      "file": "library/core/src/pin.rs",
+      "line": 152,
+      "source": "//!    dereference.",
+      "context_before": [
+        "//!    for anything else) during the time that the pointers to it are expected to be valid to"
+      ],
+      "context_after": [
+        "//!"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:154:b600f59442d1",
+      "file": "library/core/src/pin.rs",
+      "line": 154,
+      "source": "//! Since, as we discussed, Rust can move values without notifying them that they have moved, the",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//! first option is ruled out."
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:155:26f00a400f8d",
+      "file": "library/core/src/pin.rs",
+      "line": 155,
+      "source": "//! first option is ruled out.",
+      "context_before": [
+        "//! Since, as we discussed, Rust can move values without notifying them that they have moved, the"
+      ],
+      "context_after": [
+        "//!"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:157:061311c635d6",
+      "file": "library/core/src/pin.rs",
+      "line": 157,
+      "source": "//! In order to implement the second option, we must in some way enforce its key invariant,",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//! *i.e.* prevent the value from being *moved* or otherwise invalidated (you may notice this"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:158:c9dd97e9b190",
+      "file": "library/core/src/pin.rs",
+      "line": 158,
+      "source": "//! *i.e.* prevent the value from being *moved* or otherwise invalidated (you may notice this",
+      "context_before": [
+        "//! In order to implement the second option, we must in some way enforce its key invariant,"
+      ],
+      "context_after": [
+        "//! sounds an awful lot like the definition of *pinning* a value). There are a few ways one might"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:159:52630ec0eb15",
+      "file": "library/core/src/pin.rs",
+      "line": 159,
+      "source": "//! sounds an awful lot like the definition of *pinning* a value). There are a few ways one might",
+      "context_before": [
+        "//! *i.e.* prevent the value from being *moved* or otherwise invalidated (you may notice this"
+      ],
+      "context_after": [
+        "//! be able to enforce this invariant in Rust:"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:160:5f9918b31ee5",
+      "file": "library/core/src/pin.rs",
+      "line": 160,
+      "source": "//! be able to enforce this invariant in Rust:",
+      "context_before": [
+        "//! sounds an awful lot like the definition of *pinning* a value). There are a few ways one might"
+      ],
+      "context_after": [
+        "//!"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:162:b799cc2d7bbf",
+      "file": "library/core/src/pin.rs",
+      "line": 162,
+      "source": "//! 1. Offer a wholly `unsafe` API to interact with the object, thus requiring every caller to",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//!    uphold the invariant themselves"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:163:db354cced936",
+      "file": "library/core/src/pin.rs",
+      "line": 163,
+      "source": "//!    uphold the invariant themselves",
+      "context_before": [
+        "//! 1. Offer a wholly `unsafe` API to interact with the object, thus requiring every caller to"
+      ],
+      "context_after": [
+        "//! 2. Store the value that must not be moved behind a carefully managed pointer internal to"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:164:b60cc278e657",
+      "file": "library/core/src/pin.rs",
+      "line": 164,
+      "source": "//! 2. Store the value that must not be moved behind a carefully managed pointer internal to",
+      "context_before": [
+        "//!    uphold the invariant themselves"
+      ],
+      "context_after": [
+        "//!    the object"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:165:db8fa8b8c6e0",
+      "file": "library/core/src/pin.rs",
+      "line": 165,
+      "source": "//!    the object",
+      "context_before": [
+        "//! 2. Store the value that must not be moved behind a carefully managed pointer internal to"
+      ],
+      "context_after": [
+        "//! 3. Leverage the type system to encode and enforce this invariant by presenting a restricted"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:166:216e7b541d13",
+      "file": "library/core/src/pin.rs",
+      "line": 166,
+      "source": "//! 3. Leverage the type system to encode and enforce this invariant by presenting a restricted",
+      "context_before": [
+        "//!    the object"
+      ],
+      "context_after": [
+        "//!    API surface to interact with *any* object that requires these invariants"
+      ]
+    }
+  ]
+}

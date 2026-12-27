@@ -1,0 +1,31 @@
+{"id": "library/alloc/src/rcs/rc.rs:1762:d13b0e4946c3", "translation": "    /// 用裸指针（不带普通引用的安全保证的指针）创建 `Rc<T, A>`，这块内存来自给定的分配器。"}
+{"id": "library/alloc/src/rcs/rc.rs:1764:690b7403d451", "translation": "    /// 这个裸指针必须是之前由下面两个函数中的一个返回的：[`Rc<U,"}
+{"id": "library/alloc/src/rcs/rc.rs:1765:c775abfc88b6", "translation": "    /// A>::into_raw`][into_raw] 或 [`Rc<U, A>::into_raw_with_allocator`][into_raw_with_allocator]。"}
+{"id": "library/alloc/src/rcs/rc.rs:1767:7805b84b8866", "translation": "    /// # 安全要求"}
+{"id": "library/alloc/src/rcs/rc.rs:1769:879da15b79d7", "translation": "    /// * 用一个指针创建 `Rc<T, A>`，但这个指针并不是调用"}
+{"id": "library/alloc/src/rcs/rc.rs:1770:f2ba6e0d48a0", "translation": "    ///   [`Rc<U, A>::into_raw`][into_raw] 或 [`Rc<U, A>::into_raw_with_allocator`][into_raw_with_allocator]"}
+{"id": "library/alloc/src/rcs/rc.rs:1771:22ce3fd12b07", "translation": "    ///   返回的，这就属于未定义行为（Rust 不规定会发生什么）。"}
+{"id": "library/alloc/src/rcs/rc.rs:1772:18741f335059", "translation": "    /// * 如果 `U` 有固定大小（大小在编译时就确定），它的大小就必须和 `T` 一样，"}
+{"id": "library/alloc/src/rcs/rc.rs:1773:ccf779267dc3", "translation": "    ///   对齐方式（数据在内存中的起始地址要满足的倍数要求）也一样。如果 `U` 就是 `T`，这自然成立。"}
+{"id": "library/alloc/src/rcs/rc.rs:1774:ed91f20b809f", "translation": "    /// * 如果 `U` 的大小在编译时并不固定，那么指向其数据的指针必须"}
+{"id": "library/alloc/src/rcs/rc.rs:1775:2510bc7b3806", "translation": "    ///   和 `T` 具有相同的大小和对齐方式。如果这个 `Rc<U, A>` 最初"}
+{"id": "library/alloc/src/rcs/rc.rs:1776:aedd9edf1ea1", "translation": "    ///   是用 `Rc<T, A>` 创建的，之后才经过[无尺寸强制转换][unsized coercion]（unsized coercion）变成 `Rc<U, A>`，"}
+{"id": "library/alloc/src/rcs/rc.rs:1777:32f311e1f89b", "translation": "    ///   这一点自然成立。"}
+{"id": "library/alloc/src/rcs/rc.rs:1778:b1466022a26c", "translation": "    /// * 注意，如果 `U` 或者 `U` 的数据指针所指的并不是 `T`，只是大小"}
+{"id": "library/alloc/src/rcs/rc.rs:1779:e8a3315a0f47", "translation": "    ///   和对齐方式相同，那么这基本上等同于把一种类型的引用强行当成另一种类型的引用来用"}
+{"id": "library/alloc/src/rcs/rc.rs:1780:53796230806e", "translation": "    ///   （即 transmute）。关于这种情况有哪些限制，请参阅 [`mem::transmute`][transmute]，"}
+{"id": "library/alloc/src/rcs/rc.rs:1781:7d9000fa08de", "translation": "    ///   那里有更多信息。"}
+{"id": "library/alloc/src/rcs/rc.rs:1782:63c907fda853", "translation": "    /// * 这个裸指针必须指向由 `alloc` 分配的一块内存。"}
+{"id": "library/alloc/src/rcs/rc.rs:1783:4ca6c486cc68", "translation": "    /// * 调用 `from_raw` 的人必须保证，同一个 `T` 值只会被销毁（drop，"}
+{"id": "library/alloc/src/rcs/rc.rs:1784:1a673a358c6f", "translation": "    ///   即执行它的清理代码）一次。"}
+{"id": "library/alloc/src/rcs/rc.rs:1786:bc983142ba32", "translation": "    /// 这个函数是不安全的（unsafe），因为使用不当可能导致内存不安全（程序可能访问不该访问的内存），"}
+{"id": "library/alloc/src/rcs/rc.rs:1787:ad663211dddf", "translation": "    /// 即使返回的 `Rc<T, A>` 从来没有被访问过。"}
+{"id": "library/alloc/src/rcs/rc.rs:1789:8d538be11043", "translation": "    /// [into_raw]: Rc::into_raw"}
+{"id": "library/alloc/src/rcs/rc.rs:1790:73c631908b4c", "translation": "    /// [into_raw_with_allocator]: Rc::into_raw_with_allocator"}
+{"id": "library/alloc/src/rcs/rc.rs:1791:331a231788ce", "translation": "    /// [transmute]: core::mem::transmute"}
+{"id": "library/alloc/src/rcs/rc.rs:1792:6034c4ecbc98", "translation": "    /// [unsized coercion]: https://doc.rust-lang.org/reference/type-coercions.html#unsized-coercions"}
+{"id": "library/alloc/src/rcs/rc.rs:1794:62de15c7f79d", "translation": "    /// # 示例"}
+{"id": "library/alloc/src/rcs/rc.rs:1816:ce17b71e63d3", "translation": "    /// 把切片（一段连续的元素）转回原来的数组："}
+{"id": "library/alloc/src/rcs/rc.rs:1845:4d2120d2bbcd", "translation": "    /// 为这块分配的内存新建一个 [`Weak`] 指针（弱指针：不拥有数据，也不阻止数据被销毁）。"}
+{"id": "library/alloc/src/rcs/rc.rs:1847:1b0f41bb39f4", "translation": "    /// # 示例"}
+{"id": "library/alloc/src/rcs/rc.rs:1869:0e98ac866bbc", "translation": "    /// 获取指向这块分配的内存的 [`Weak`] 指针的数量。"}

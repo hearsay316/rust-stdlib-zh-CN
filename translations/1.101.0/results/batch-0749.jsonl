@@ -1,0 +1,33 @@
+{"id":"library/core/src/mem/mod.rs:1244:4096b9195442","translation":"/// 它用 `const`-`assert` 来检查大小，而不是靠类型检查（typeck，编译器核对类型是否匹配的过程）里的一些取巧办法，"}
+{"id":"library/core/src/mem/mod.rs:1245:94af0bb7d6dd","translation":"/// 除此之外，它在语义上和 `transmute` 完全相同。"}
+{"id":"library/core/src/mem/mod.rs:1247:dd0f608b890b","translation":"/// 它不会以这个名字稳定下来（成为正式、长期保证不变的功能）。"}
+{"id":"library/core/src/mem/mod.rs:1249:2b167a0c6e5d","translation":"/// # 安全要求"}
+{"id":"library/core/src/mem/mod.rs:1251:878fafc9e501","translation":"/// 安全要求请参阅 [`transmute`]。"}
+{"id":"library/core/src/mem/mod.rs:1252:857f479c2b23","translation":"/// 这个函数在语义上和 `transmute` 完全相同。"}
+{"id":"library/core/src/mem/mod.rs:1254:20701a23f340","translation":"/// [`transmute`]: crate::mem::transmute"}
+{"id":"library/core/src/mem/mod.rs:1256:d480ebe0f144","translation":"/// # 示例"}
+{"id":"library/core/src/mem/mod.rs:1283:860152ea4b30","translation":"/// 一种不透明类型（opaque type，看不到它内部是什么样的类型），用来表示枚举的判别值（discriminant，也就是枚举给每个变体分配的编号）。"}
+{"id":"library/core/src/mem/mod.rs:1285:96bf3bd57e8d","translation":"/// 更多信息请看本模块中的 [`discriminant`] 函数。"}
+{"id":"library/core/src/mem/mod.rs:1289:25f180a02e04","translation":"/// 这是 [`Discriminant::ord`] 的实现细节。"}
+{"id":"library/core/src/mem/mod.rs:1294:fd704183608d","translation":"    /// 返回一个给这个 [`Discriminant`] 排序用的键。这个键的实现，就某种意义上来说"}
+{"id":"library/core/src/mem/mod.rs:1295:7e35f5b729c2","translation":"    /// 是不稳定的，这里说的是*语义化版本号*（semantic versioning，给软件版本编号的一套约定）方面。请不要把它和下面这个概念混为一谈："}
+{"id":"library/core/src/mem/mod.rs:1296:7d17981344a8","translation":"    /// [*“不稳定排序”*][\"unstable sort\"]。"}
+{"id":"library/core/src/mem/mod.rs:1298:e6f37106e5ee","translation":"    /// 因为所有类型都有一个可以公开访问的 [`Discriminant`]，"}
+{"id":"library/core/src/mem/mod.rs:1299:a0fe60a23fd3","translation":"    /// 不管该类型的顺序是否属于它的稳定性保证的一部分，"}
+{"id":"library/core/src/mem/mod.rs:1300:91ec89ad786f","translation":"    /// 所以不能指望返回的 [`DiscriminantOrd`] 的确切顺序"}
+{"id":"library/core/src/mem/mod.rs:1301:97b7055d1868","translation":"    /// 在跨 crate（Rust 的代码包）使用时保持稳定。这一点和某个类型大小的"}
+{"id":"library/core/src/mem/mod.rs:1302:a53efd2b4a6d","translation":"    /// 稳定性很相似，类型的大小是由 [`size_of`] 返回的。"}
+{"id":"library/core/src/mem/mod.rs:1304:7e90ba657dd2","translation":"    /// 来自枚举的判别值，会按照各个变体（variant，枚举的一种可能取值）在源码中"}
+{"id":"library/core/src/mem/mod.rs:1305:7a2320b5334b","translation":"    /// 声明的先后顺序以及各自被赋予的值来排序，这和派生（derive，让编译器自动生成）出来的"}
+{"id":"library/core/src/mem/mod.rs:1306:85a42771b520","translation":"    /// [`PartialOrd`] 和 [`Ord`] 实现是一致的。其他所有种类的判别值，它们的顺序"}
+{"id":"library/core/src/mem/mod.rs:1307:988e0e1abbd3","translation":"    /// 都是*未指定的*，不过*通常*都会被简单地判成相等。"}
+{"id":"library/core/src/mem/mod.rs:1309:69951743b8fc","translation":"    /// 使用这个函数的人，应当尽可能改为依赖 [`Ord`] 的实现，"}
+{"id":"library/core/src/mem/mod.rs:1310:15d06ddf5407","translation":"    /// 也就是 `T` 实现的那一个。"}
+{"id":"library/core/src/mem/mod.rs:1312:215f24d36a2d","translation":"    /// # 示例"}
+{"id":"library/core/src/mem/mod.rs:1336:32cb6a3348ba","translation":"    /// 上游的各个库和编译器随时都可以改变判别值的"}
+{"id":"library/core/src/mem/mod.rs:1337:fc83085cb7f0","translation":"    /// 确切顺序，除非文档明确说明了它是稳定的。"}
+{"id":"library/core/src/mem/mod.rs:1338:68c8ae9592a5","translation":"    /// 下面的代码*可能*随时失效："}
+{"id":"library/core/src/mem/mod.rs:1356:3c80071c28f2","translation":"    /// [\"unstable sort\"]: slice::sort_unstable"}
+{"id":"library/core/src/mem/mod.rs:1457:5546bca3ba8d","translation":"/// 返回一个值，它能唯一地标识 `v` 所在的枚举变体（variant，枚举的一种可能取值）。"}
+{"id":"library/core/src/mem/mod.rs:1459:f0cd8dfc2ac3","translation":"/// 如果 `T` 不是枚举，调用这个函数不会导致未定义行为（UB，Rust 不规定会发生什么），但"}
+{"id":"library/core/src/mem/mod.rs:1460:0cc335252b59","translation":"/// 返回值是未指定的。"}

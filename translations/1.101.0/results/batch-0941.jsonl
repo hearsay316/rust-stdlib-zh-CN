@@ -1,0 +1,29 @@
+{"id":"library/core/src/ops/deref.rs:46:81df4c5d03ed","translation":"/// 1. 解引用函数的实现是廉价的；并且"}
+{"id":"library/core/src/ops/deref.rs:47:3c1a9d9c4628","translation":"/// 1. 这个类型的用户不会被任何解引用强制转换行为吓到。"}
+{"id":"library/core/src/ops/deref.rs:49:4967abba913c","translation":"/// 一般来说，如果满足以下条件，解引用 trait **不应该**被实现："}
+{"id":"library/core/src/ops/deref.rs:51:2141bb0499f7","translation":"/// 1. 解引用实现可能意外失败；或者"}
+{"id":"library/core/src/ops/deref.rs:52:de08eba7861c","translation":"/// 1. 这个类型有一些很可能和目标类型上的方法"}
+{"id":"library/core/src/ops/deref.rs:53:3b9c29869a17","translation":"///    冲突的方法；或者"}
+{"id":"library/core/src/ops/deref.rs:54:7fff80a2d0ca","translation":"/// 1. 把解引用强制转换作为公开 API 的一部分承诺下来是不可取的。"}
+{"id":"library/core/src/ops/deref.rs:56:ebfde20395fb","translation":"/// 注意，在许多目标类型上泛型地实现解引用 trait，和"}
+{"id":"library/core/src/ops/deref.rs:57:941ff4e9ea14","translation":"/// 只为特定的目标类型这样做，之间有很大的"}
+{"id":"library/core/src/ops/deref.rs:58:dd6ade23202b","translation":"/// 区别。"}
+{"id":"library/core/src/ops/deref.rs:60:5bda2668848f","translation":"/// 泛型实现，例如为 [`Box<T>`][box] 实现的（它对所有"}
+{"id":"library/core/src/ops/deref.rs:61:17fb79d16aa5","translation":"/// 类型泛型，并解引用到 `T`），应该注意提供很少的方法或不提供"}
+{"id":"library/core/src/ops/deref.rs:62:44d13fefb65c","translation":"/// 方法，因为目标类型是未知的，所以每个方法都可能"}
+{"id":"library/core/src/ops/deref.rs:63:ac41fff4479f","translation":"/// 和目标类型上的某个方法冲突，给用户造成困惑。"}
+{"id":"library/core/src/ops/deref.rs:64:57353bcf857a","translation":"/// `impl<T> Box<T>` 没有任何方法（不过有几个关联函数），"}
+{"id":"library/core/src/ops/deref.rs:65:758f50151b2d","translation":"/// 部分就是这个原因。"}
+{"id":"library/core/src/ops/deref.rs:67:719311cd9084","translation":"/// 特定的实现，例如为 [`String`][string] 实现的（它的 `Deref`"}
+{"id":"library/core/src/ops/deref.rs:68:54053e65640d","translation":"/// 实现有 `Target = str`），可以有很多方法，因为避免"}
+{"id":"library/core/src/ops/deref.rs:69:d65f8ddfc7c1","translation":"/// 冲突要容易得多。`String` 和 `str` 都有很多方法，而且"}
+{"id":"library/core/src/ops/deref.rs:70:eabf293eb979","translation":"/// `String` 还表现得像它拥有 `str` 的每个方法一样，因为"}
+{"id":"library/core/src/ops/deref.rs:71:7db93286f33d","translation":"/// 解引用强制转换。实现类型也可以是泛型的，而实现"}
+{"id":"library/core/src/ops/deref.rs:72:308ade8c7630","translation":"/// 在这个意义上仍然是特定的；例如 [`Vec<T>`][vec]"}
+{"id":"library/core/src/ops/deref.rs:73:b7da248a750c","translation":"/// 解引用到 `[T]`，所以 `T` 的方法并不适用。"}
+{"id":"library/core/src/ops/deref.rs:75:e1b5db64fdfa","translation":"/// 还要考虑，解引用强制转换意味着解引用 trait 是一个类型的"}
+{"id":"library/core/src/ops/deref.rs:76:71458eef18e0","translation":"/// 公开 API 中比任何其他 trait 都大得多的"}
+{"id":"library/core/src/ops/deref.rs:77:713fad04bc15","translation":"/// 一部分，因为它被编译器隐式调用。因此，建议考虑这是否是"}
+{"id":"library/core/src/ops/deref.rs:78:175f27dbaa5a","translation":"/// 你愿意作为公开 API 来支持的东西。"}
+{"id":"library/core/src/ops/deref.rs:80:2144a602123d","translation":"/// [`AsRef`] 和 [`Borrow`][core::borrow::Borrow] trait 有着非常相似的签名，"}
+{"id":"library/core/src/ops/deref.rs:81:ad97d8df70b6","translation":"/// 和 `Deref` 相比。除了或代替解引用 trait，实现其中之一或两者可能是可取的。"}

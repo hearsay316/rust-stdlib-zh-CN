@@ -1,0 +1,28 @@
+{"id": "library/alloc/src/slice.rs:5:64c71a506f65", "translation": "//! 这个模块里的大多数结构体都是迭代器（用来一个一个访问元素的对象）类型，"}
+{"id": "library/alloc/src/slice.rs:6:e9cef3143162", "translation": "//! 只能通过某个特定的函数来创建。例如，`slice.iter()` 会给出一个 [`Iter`]。"}
+{"id": "library/alloc/src/slice.rs:8:c09dbea8bc78", "translation": "//! 这里还提供了几个函数，可以从指向某个值的引用"}
+{"id": "library/alloc/src/slice.rs:9:e2be5d61768a", "translation": "//! 或者从一个裸指针（不带普通引用的安全保证的指针）创建切片。"}
+{"id": "library/alloc/src/slice.rs:70:03bbc3b2851f", "translation": "    /// 按升序（从小到大）给切片排序，并保持相等元素原来的先后顺序。"}
+{"id": "library/alloc/src/slice.rs:72:6572952d29ef", "translation": "    /// 这种排序是稳定的（也就是说，不会改变相等元素的先后顺序），并且最坏情况下"}
+{"id": "library/alloc/src/slice.rs:73:6a48cce6e8c2", "translation": "    /// 所花的时间是 *O*(*n* \\* log(*n*)) 这个量级。"}
+{"id": "library/alloc/src/slice.rs:75:2b88af56ec41", "translation": "    /// 如果为 `T` 实现的 [`Ord`] 并不满足[全序][total order]（任意两个值都能比出先后），这个函数"}
+{"id": "library/alloc/src/slice.rs:76:2f6a79b704a2", "translation": "    /// 可能会 panic（程序报错并中断）；即使函数正常结束，切片里的元素最终"}
+{"id": "library/alloc/src/slice.rs:77:4d3357e75b03", "translation": "    /// 排成什么顺序也没有明确规定。另见下面关于 panic 的说明。"}
+{"id": "library/alloc/src/slice.rs:79:b1714ccc92d6", "translation": "    /// 如果情况允许，更推荐用不稳定排序，因为它通常比稳定"}
+{"id": "library/alloc/src/slice.rs:80:2d61dc794777", "translation": "    /// 排序更快，而且不需要分配辅助内存。参见"}
+{"id": "library/alloc/src/slice.rs:81:52861338d11b", "translation": "    /// [`sort_unstable`](slice::sort_unstable)。例外是已经部分排好序的切片，它们"}
+{"id": "library/alloc/src/slice.rs:82:3b878e9c02e8", "translation": "    /// 用 `slice::sort` 可能更合适。"}
+{"id": "library/alloc/src/slice.rs:84:e8d52a3670c2", "translation": "    /// 给只实现了 [`PartialOrd`] 的类型（比如 [`f32`] 和 [`f64`]）排序，需要"}
+{"id": "library/alloc/src/slice.rs:85:42b583ee208b", "translation": "    /// 额外小心。例如，`f32::NAN != f32::NAN`，这就不满足"}
+{"id": "library/alloc/src/slice.rs:86:acb41aaeceb4", "translation": "    /// [`Ord`] 要求的自反性（每个值都要等于它自己）。如果换用一个比较函数，"}
+{"id": "library/alloc/src/slice.rs:87:af0a5fa44122", "translation": "    /// 配合 `slice::sort_by` 使用，比如 [`f32::total_cmp`] 或 [`f64::total_cmp`]，它们定义了"}
+{"id": "library/alloc/src/slice.rs:88:8ce9e525cabe", "translation": "    /// 一种[全序][total order]（任意两个值都能比出先后），这样用户就能给含有浮点数的切片排序。"}
+{"id": "library/alloc/src/slice.rs:89:56a8b8cd2014", "translation": "    /// 另一种做法是：如果能保证切片里的所有值都在某个子集（一个大集合里的一部分）里，而 [`PartialOrd::partial_cmp`] 在这个子集上"}
+{"id": "library/alloc/src/slice.rs:90:337ba73ad813", "translation": "    /// 构成[全序][total order]，那么就可以用 `sort_by(|a, b|"}
+{"id": "library/alloc/src/slice.rs:91:23448725a841", "translation": "    /// a.partial_cmp(b).unwrap())` 给切片排序。"}
+{"id": "library/alloc/src/slice.rs:93:055e2b833eba", "translation": "    /// # 当前的实现"}
+{"id": "library/alloc/src/slice.rs:95:3cd04db5bcfb", "translation": "    /// 目前的实现基于 Orson Peters 和 Lukas Bergdoll 的 [driftsort]，它"}
+{"id": "library/alloc/src/slice.rs:96:e73e2b6a3679", "translation": "    /// 结合了快速排序（quicksort）平均情况下速度快的优点，以及归并排序（mergesort）最坏情况下"}
+{"id": "library/alloc/src/slice.rs:97:d317024986b0", "translation": "    /// 速度快、能检测出部分已排好序的连续片段的优点。对于完全排好序或完全倒序的输入，"}
+{"id": "library/alloc/src/slice.rs:98:69f5146a37dd", "translation": "    /// 它能达到线性时间（所花时间和数据量成正比）。如果输入中有 k 个不同的元素，排序所需时间的期望值是 *O*(*n* \\* log(*k*))。"}
+{"id": "library/alloc/src/slice.rs:100:db538190f36b", "translation": "    /// 排序时额外使用的辅助内存怎么分配，取决于输入的长度。短切片"}

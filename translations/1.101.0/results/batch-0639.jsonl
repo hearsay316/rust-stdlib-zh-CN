@@ -1,0 +1,28 @@
+{"id":"library/core/src/iter/traits/iterator.rs:1994:fde297f714b3","translation":"    /// 能帮助推断算法明确地知道你想把元素收集"}
+{"id":"library/core/src/iter/traits/iterator.rs:1995:e0131a00e017","translation":"    /// 到哪一种集合里。"}
+{"id":"library/core/src/iter/traits/iterator.rs:1997:d1eeaf8b65b9","translation":"    /// # 示例"}
+{"id":"library/core/src/iter/traits/iterator.rs:1999:45555a519db3","translation":"    /// 基本用法："}
+{"id":"library/core/src/iter/traits/iterator.rs:2011:7334d1699b5e","translation":"    /// 注意，我们需要在左边写上 `: Vec<i32>`。这是因为"}
+{"id":"library/core/src/iter/traits/iterator.rs:2012:422735db40ab","translation":"    /// 我们也可以改成收集到别的类型里，比如 [`VecDeque<T>`]："}
+{"id":"library/core/src/iter/traits/iterator.rs:2014:fd339a958e38","translation":"    /// [`VecDeque<T>`]: ../../std/collections/struct.VecDeque.html"}
+{"id":"library/core/src/iter/traits/iterator.rs:2028:c0bc093eb7fe","translation":"    /// 改用“turbofish”，而不是给 `doubled` 标注类型："}
+{"id":"library/core/src/iter/traits/iterator.rs:2038:af79d7236182","translation":"    /// 因为 `collect()` 只关心你要收集到什么类型里，所以"}
+{"id":"library/core/src/iter/traits/iterator.rs:2039:a59bbf5b3d9d","translation":"    /// 你仍然可以在 turbofish 里使用部分的类型提示 `_`："}
+{"id":"library/core/src/iter/traits/iterator.rs:2049:6b4700fdcb07","translation":"    /// 用 `collect()` 生成一个 [`String`]："}
+{"id":"library/core/src/iter/traits/iterator.rs:2062:3219eade09ad","translation":"    /// 如果你有一列 [`Result<T, E>`][`Result`]，可以用 `collect()`"}
+{"id":"library/core/src/iter/traits/iterator.rs:2063:eaa94f63db3e","translation":"    /// 来看看其中有没有失败的情况："}
+{"id":"library/core/src/iter/traits/iterator.rs:2081:40466cdeadad","translation":"    /// [`iter`]: Iterator::next"}
+{"id":"library/core/src/iter/traits/iterator.rs:2082:aef7bbfb2147","translation":"    /// [`String`]: ../../std/string/struct.String.html"}
+{"id":"library/core/src/iter/traits/iterator.rs:2083:72e1373bee48","translation":"    /// [`char`]: type@char"}
+{"id":"library/core/src/iter/traits/iterator.rs:2105:5ec50fc9113f","translation":"    /// 把一个迭代器转换成一个集合，但这是可能失败的操作：一旦遇到"}
+{"id":"library/core/src/iter/traits/iterator.rs:2106:e612de435e54","translation":"    /// 失败，就会立即停下（短路）。"}
+{"id":"library/core/src/iter/traits/iterator.rs:2108:2bef23e5f5dc","translation":"    /// `try_collect()` 是 [`collect()`][`collect`] 的一个变种，它允许在收集"}
+{"id":"library/core/src/iter/traits/iterator.rs:2109:0b757ddccc18","translation":"    /// 的过程中进行可能失败的转换。它的主要用途是简化这样一类转换：把产出"}
+{"id":"library/core/src/iter/traits/iterator.rs:2110:0cb8b7e5304d","translation":"    /// [`Option<T>`][`Option`] 的迭代器变成 `Option<Collection<T>>`，对其他 [`Try`]"}
+{"id":"library/core/src/iter/traits/iterator.rs:2111:ac3df785a83e","translation":"    /// 类型（例如 [`Result`]）也是同理。"}
+{"id":"library/core/src/iter/traits/iterator.rs:2113:12f3d57df8a4","translation":"    /// 重要的是，`try_collect()` 并不要求外层的 [`Try`] 类型也实现 [`FromIterator`]；"}
+{"id":"library/core/src/iter/traits/iterator.rs:2114:f0c8f09bc64d","translation":"    /// 只有 `Try::Output` 对应的内层类型必须实现它。具体来说，"}
+{"id":"library/core/src/iter/traits/iterator.rs:2115:628d17c6e05a","translation":"    /// 这意味着收集到 `ControlFlow<_, Vec<i32>>` 里是合法的，因为 `Vec<i32>` 实现了"}
+{"id":"library/core/src/iter/traits/iterator.rs:2116:dcca8a991bf8","translation":"    /// [`FromIterator`]，尽管 [`ControlFlow`] 并没有实现。"}
+{"id":"library/core/src/iter/traits/iterator.rs:2118:888fa04d49cc","translation":"    /// 另外，如果在 `try_collect()` 执行过程中遇到了失败，迭代器仍然是有效的，"}
+{"id":"library/core/src/iter/traits/iterator.rs:2119:ad0409a0b599","translation":"    /// 还可以继续使用；这时它会从引发失败的那个"}

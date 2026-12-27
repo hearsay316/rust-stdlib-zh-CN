@@ -1,0 +1,33 @@
+{"id":"library/core/src/hash/mod.rs:499:c22ea886489a","translation":"    /// 你最好专门写一个实现来覆盖它。"}
+{"id":"library/core/src/hash/mod.rs:501:5d32120a91b5","translation":"    /// ## 通用的做法"}
+{"id":"library/core/src/hash/mod.rs:503:0ace7b7dc343","translation":"    /// 用长度前缀来实现这个方法，永远都是正确的："}
+{"id":"library/core/src/hash/mod.rs:518:fa4a9f0a7035","translation":"    /// 而且，如果你的 `Hasher` 是按 `usize` 大小的块来工作的，这样做很可能"}
+{"id":"library/core/src/hash/mod.rs:519:0fe368ace019","translation":"    /// 非常高效，因为任何更复杂的做法都很可能"}
+{"id":"library/core/src/hash/mod.rs:520:844e35b0e448","translation":"    /// 最后比只拿着长度多跑一轮（round，哈希算法里处理一块数据的那一步）还要慢。"}
+{"id":"library/core/src/hash/mod.rs:522:9d0a78331e09","translation":"    /// ## 如果你的 `Hasher` 是按字节工作的"}
+{"id":"library/core/src/hash/mod.rs:524:bbe64a8dbca6","translation":"    /// `str` 采用 UTF-8 编码有一个好处：`b'\\xFF'` 这个字节"}
+{"id":"library/core/src/hash/mod.rs:525:5b24cc0282fb","translation":"    /// 永远不会出现。这意味着你可以把它追加到要哈希的字节流"}
+{"id":"library/core/src/hash/mod.rs:526:8d1b9a19a993","translation":"    /// 的末尾，同时保持无前缀："}
+{"id":"library/core/src/hash/mod.rs:541:47db704ea5d4","translation":"    /// 但这要求你的实现不要额外填充（padding，补一些多余的字节），"}
+{"id":"library/core/src/hash/mod.rs:542:e0b43cbd13cd","translation":"    /// 因此一般要求你维护一个缓冲区，等缓冲区满了"}
+{"id":"library/core/src/hash/mod.rs:543:75584cb10df8","translation":"    /// （或者调用了 `finish`）才跑一轮。"}
+{"id":"library/core/src/hash/mod.rs:545:13a08cbfcc3a","translation":"    /// 这是因为，如果 `write` 把数据填充到固定大小的块，"}
+{"id":"library/core/src/hash/mod.rs:546:109d226fb944","translation":"    /// 那么它的填充方式很可能让 `\"a\"` 和 `\"a\\x00\"`"}
+{"id":"library/core/src/hash/mod.rs:547:0937f59d08ae","translation":"    /// 最后要哈希的序列变得一模一样，从而造成冲突。"}
+{"id":"library/core/src/hash/mod.rs:608:5e5094308d09","translation":"/// 一个用来创建 [`Hasher`] 实例的 trait（规定类型需要提供哪些能力的约定）。"}
+{"id":"library/core/src/hash/mod.rs:610:d76ea2e92d54","translation":"/// `BuildHasher` 通常用来（例如由 [`HashMap`] 使用）为每个键"}
+{"id":"library/core/src/hash/mod.rs:611:2898907f6f63","translation":"/// 创建 [`Hasher`]，这样各个键的哈希就是彼此独立的，"}
+{"id":"library/core/src/hash/mod.rs:612:e70a7597566f","translation":"/// 因为 [`Hasher`] 是带有状态的。"}
+{"id":"library/core/src/hash/mod.rs:614:f645904d696f","translation":"/// 对于每一个 `BuildHasher` 实例，由它创建的 [`Hasher`]"}
+{"id":"library/core/src/hash/mod.rs:615:d5aa46fdf88e","translation":"/// （通过 [`build_hasher`]）应当是完全相同的。也就是说，如果把同样的字节流"}
+{"id":"library/core/src/hash/mod.rs:616:cc421c57fda9","translation":"/// 送入每个哈希器（负责计算哈希值的对象），得到的输出也会相同。"}
+{"id":"library/core/src/hash/mod.rs:618:5ca6c10c9554","translation":"/// # 示例"}
+{"id":"library/core/src/hash/mod.rs:633:aa4ad4efcaea","translation":"/// [`build_hasher`]: BuildHasher::build_hasher"}
+{"id":"library/core/src/hash/mod.rs:634:881da65d3c58","translation":"/// [`HashMap`]: ../../std/collections/struct.HashMap.html"}
+{"id":"library/core/src/hash/mod.rs:638:ca9134bf058b","translation":"    /// 将要创建的哈希器的类型。"}
+{"id":"library/core/src/hash/mod.rs:642:25fc4afac255","translation":"    /// 创建一个新的哈希器。"}
+{"id":"library/core/src/hash/mod.rs:644:bf6ad3849238","translation":"    /// 在同一个实例上每次调用 `build_hasher`，都应该产生完全相同的"}
+{"id":"library/core/src/hash/mod.rs:645:77ec750493cc","translation":"    /// [`Hasher`]。"}
+{"id":"library/core/src/hash/mod.rs:647:6f7977bef4d5","translation":"    /// # 示例"}
+{"id":"library/core/src/hash/mod.rs:658:147383b3278a","translation":"    /// 计算单个值的哈希。"}
+{"id":"library/core/src/hash/mod.rs:660:3f3a812901bf","translation":"    /// 这个方法是为了方便那些 *使用* 哈希值的代码，例如"}

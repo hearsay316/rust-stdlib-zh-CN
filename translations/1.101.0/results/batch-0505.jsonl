@@ -1,0 +1,25 @@
+{"id":"library/core/src/intrinsics/mir.rs:4:ad6789e34945","translation":"//! 这个功能，那就回头吧。它*极其*不稳定。我们完全没有打算让"}
+{"id":"library/core/src/intrinsics/mir.rs:5:8c90bdb57ea9","translation":"//! 除了 rustc 的测试套件（编译器自带的一整套测试）刚好用到的那些东西之外，其他任何写法都能正常工作。如果你打错"}
+{"id":"library/core/src/intrinsics/mir.rs:6:c1f19d17dc85","translation":"//! 一个字，编译器很可能会报内部错误（ICE，即编译器自己出了故障）。说真的，这个功能解决不了你的问题。不如转而"}
+{"id":"library/core/src/intrinsics/mir.rs:7:1ddb65b99f8b","translation":"//! 支持 [rustc public 项目组](https://github.com/rust-lang/rustc_public)。"}
+{"id":"library/core/src/intrinsics/mir.rs:9:7aeef390e077","translation":"//! 本模块的文档讲的是怎么使用这个功能。如果你感兴趣的是"}
+{"id":"library/core/src/intrinsics/mir.rs:10:cd2e96679b66","translation":"//! 怎么修改它的实现，那些文档大部分都在"}
+{"id":"library/core/src/intrinsics/mir.rs:11:dde2942511f8","translation":"//! `rustc_mir_build/src/build/custom/mod.rs` 里。"}
+{"id":"library/core/src/intrinsics/mir.rs:13:361f8855e8a5","translation":"//! 典型的用法看起来是这样："}
+{"id":"library/core/src/intrinsics/mir.rs:40:a563b011a96d","translation":"//! `custom_mir` 属性告诉编译器把这个函数当作自定义 MIR 来处理。这个"}
+{"id":"library/core/src/intrinsics/mir.rs:41:a372cf6146a1","translation":"//! 属性只能用在函数上——没有任何办法把自定义 MIR 插到"}
+{"id":"library/core/src/intrinsics/mir.rs:42:a07dc7d90e56","translation":"//! 另一个函数的中间。`dialect` 和 `phase` 这两个参数用来说明你在这里插入的是哪一种 [MIR 版本][dialect"}
+{"id":"library/core/src/intrinsics/mir.rs:43:9839479ca665","translation":"//! docs]。一般来说，你会想用 `#![custom_mir(dialect = \"built\")]`，"}
+{"id":"library/core/src/intrinsics/mir.rs:44:d75e9ff7cae9","translation":"//! 前提是你希望自己写的 MIR 被完整的 MIR 流水线（编译器处理 MIR 时依次执行的一串步骤）修改；否则就用 `#![custom_mir(dialect ="}
+{"id":"library/core/src/intrinsics/mir.rs:45:0bb9b75874d7","translation":"//! \"runtime\", phase = \"optimized\")]`。"}
+{"id":"library/core/src/intrinsics/mir.rs:47:c485d33b07aa","translation":"//! [dialect docs]:"}
+{"id":"library/core/src/intrinsics/mir.rs:48:b85da7900247","translation":"//!     https://doc.rust-lang.org/nightly/nightly-rustc/rustc_middle/mir/enum.MirPhase.html"}
+{"id":"library/core/src/intrinsics/mir.rs:50:bf2e355a25cd","translation":"//! [`mir!`] 宏的输入包括："}
+{"id":"library/core/src/intrinsics/mir.rs:52:7f7c3082ef10","translation":"//!  - 可选的返回类型标注，写法是 `type RET = ...;`。遇到下面的情况时必须写："}
+{"id":"library/core/src/intrinsics/mir.rs:53:ae52d8976cc2","translation":"//!    编译器推断不出 RET 的类型。"}
+{"id":"library/core/src/intrinsics/mir.rs:54:2302f3f404e9","translation":"//!  - 一串局部变量的声明，可以为空。局部变量也可以就地声明，也就是直接写在"}
+{"id":"library/core/src/intrinsics/mir.rs:55:51add8bf95fd","translation":"//!    用 `let` 赋值的地方。类型推断（编译器自动推出变量的类型）一般都能用；遮蔽（用同一个名字重新声明一个新变量）则不行。"}
+{"id":"library/core/src/intrinsics/mir.rs:56:4aa5beec0833","translation":"//!  - 一串基本块（一段按顺序执行的代码）。其中第一个是起始块，程序从这里开始执行。"}
+{"id":"library/core/src/intrinsics/mir.rs:57:097519f96528","translation":"//!    除了起始块，其余每个块都要起一个名字，这样才能在后面"}
+{"id":"library/core/src/intrinsics/mir.rs:58:8a63ed5d3ccb","translation":"//!    引用它们。"}
+{"id":"library/core/src/intrinsics/mir.rs:59:7892cea0c7b8","translation":"//!     - 每个块都是一串以分号结尾的语句，最后跟着一个终止语句（terminator，决定接下来执行哪个块）。"}

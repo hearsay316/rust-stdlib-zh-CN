@@ -1,0 +1,30 @@
+{"id":"library/alloc/src/alloc.rs:1:604f77caca85","translation":"//! 内存分配 API（让程序申请内存的接口）"}
+{"id":"library/alloc/src/alloc.rs:46:c3754b1e32e3","translation":"/// 给全局分配器（为整个程序分配和释放内存的部件）套了一层外壳。"}
+{"id":"library/alloc/src/alloc.rs:48:38f9735c593c","translation":"/// 这个类型实现了 [`Allocator`] trait（规定类型需提供哪些能力的约定）。它把收到的调用"}
+{"id":"library/alloc/src/alloc.rs:49:306649da5682","translation":"/// 转发给用 `#[global_allocator]` 属性（贴在代码上的标记）注册的分配器。"}
+{"id":"library/alloc/src/alloc.rs:50:c59707be38b8","translation":"/// 如果没注册，就转发给 `std` crate（Rust 代码包）里的默认分配器。"}
+{"id":"library/alloc/src/alloc.rs:52:88fa7298f77e","translation":"/// `Global` 不是全局分配器本身，而是它外面的一层封装。"}
+{"id":"library/alloc/src/alloc.rs:53:925bacdff5d8","translation":"/// 如果全局分配器用到 `Global`，调用就会转回全局分配器，造成递归（反复调用自己）。"}
+{"id":"library/alloc/src/alloc.rs:54:c56a71e473fc","translation":"/// 为了防止这种情况，`Global` 不实现 [`GlobalAlloc`]。"}
+{"id":"library/alloc/src/alloc.rs:56:ba39151527b7","translation":"/// 这和 [`alloc`]、[`dealloc`] 等全局内存分配函数一样："}
+{"id":"library/alloc/src/alloc.rs:57:a091190d4e47","translation":"/// 何时、以什么方式把调用转发给用"}
+{"id":"library/alloc/src/alloc.rs:58:4fb38a88f377","translation":"/// `#[global_allocator]` 注册的分配器，并没有明确规定。详细情况见这些函数的安全说明。"}
+{"id":"library/alloc/src/alloc.rs:60:9ef286ecb4fe","translation":"/// 特别要注意：即使知道注册的是哪个分配器，"}
+{"id":"library/alloc/src/alloc.rs:61:533c8495939f","translation":"/// 直接调用这个全局分配器，也不等同于调用"}
+{"id":"library/alloc/src/alloc.rs:62:4365f353bb0e","translation":"/// `Global`。不能用其中一个来释放另一个分配的内存。"}
+{"id":"library/alloc/src/alloc.rs:64:f51753342936","translation":"/// 必须把 `Global` 当作不透明（内部怎么做不对外公开）的分配器。它只保证遵守"}
+{"id":"library/alloc/src/alloc.rs:65:0796992c0319","translation":"/// [`Allocator`] 文档里的约定，并满足下面这些条件："}
+{"id":"library/alloc/src/alloc.rs:66:d4c49af212c8","translation":"/// * 所有 `Global` 实例（这种类型的具体值）都[*等价*][*equivalent*]（用起来可以互相替换）。"}
+{"id":"library/alloc/src/alloc.rs:67:4b28af09c66f","translation":"/// * 从 `Global` 拿到的内存，只会因调用释放或重新分配内存的函数而失效。"}
+{"id":"library/alloc/src/alloc.rs:68:992d2ea6b7c7","translation":"///   如果没有这样的调用，这块内存就会一直有效，直到程序结束。"}
+{"id":"library/alloc/src/alloc.rs:69:d29de10ebb6f","translation":"/// * [`alloc`](self) 模块（一组相关代码）里的全局分配函数等价于"}
+{"id":"library/alloc/src/alloc.rs:70:3a7769db8c1b","translation":"///   `Global` 上的相应方法。不过，这些函数不允许申请大小为零的内存，"}
+{"id":"library/alloc/src/alloc.rs:71:2797d76cb68d","translation":"///   也会自动忽略返回空间中超出申请大小的那部分。"}
+{"id":"library/alloc/src/alloc.rs:72:6b554c01a743","translation":"///   比如，用 [`alloc::alloc`](self::alloc) 分配的内存，可以用"}
+{"id":"library/alloc/src/alloc.rs:73:7e0b4db420f5","translation":"///   [`Global.deallocate`](Global::deallocate) 释放。反过来也可以。"}
+{"id":"library/alloc/src/alloc.rs:75:a78292a52b5e","translation":"/// 注意，目前 `Global` 的实现没有充分利用"}
+{"id":"library/alloc/src/alloc.rs:76:eadbc0927338","translation":"/// [`Allocator`] 的一些特性，比如分配大小为零的内存（目前这样做"}
+{"id":"library/alloc/src/alloc.rs:77:06cff77d2fe7","translation":"/// 会返回悬空指针，也就是不指向可用内存的指针）和超额分配（给的空间比申请的多）。"}
+{"id":"library/alloc/src/alloc.rs:78:7106ebfbdfec","translation":"/// 以后的实现可能会变。不能靠这些行为来保证程序正确！"}
+{"id":"library/alloc/src/alloc.rs:80:20b842028800","translation":"/// [*equivalent*]: Allocator#equivalent-allocators"}
+{"id":"library/alloc/src/alloc.rs:94:bff3b7202a75","translation":"/// 用全局分配器（为整个程序分配和释放内存的部件）申请内存。"}

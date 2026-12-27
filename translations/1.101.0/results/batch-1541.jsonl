@@ -1,0 +1,33 @@
+{"id": "library/std/src/os/solid/io.rs:30:24503407d111", "translation": "//!  - `close`，因为这会结束资源的动态生命周期，"}
+{"id": "library/std/src/os/solid/io.rs:31:5366eeb5caa3", "translation": "//!    却没有结束文件描述符的生命周期。"}
+{"id": "library/std/src/os/solid/io.rs:33:d8357e7506cf", "translation": "//!  - `dup2`/`dup3`，在第二个参数上，因为这个参数"}
+{"id": "library/std/src/os/solid/io.rs:34:18fc9e27cc7a", "translation": "//!    会被关闭并被赋予一个新的资源，这可能会破坏"}
+{"id": "library/std/src/os/solid/io.rs:35:e9b557d90057", "translation": "//!    其他使用那个文件描述符的代码的假设。"}
+{"id": "library/std/src/os/solid/io.rs:37:2d0228e1abfb", "translation": "//! `BorrowedFd` 值可以用在能够安全访问 `dup`"}
+{"id": "library/std/src/os/solid/io.rs:38:2d14c45af373", "translation": "//! 系统调用的 API 中，所以实现 `AsFd` 或 `From<OwnedFd>` 的类型不应该"}
+{"id": "library/std/src/os/solid/io.rs:39:cb09ba602136", "translation": "//! 假定自己总是对底层文件"}
+{"id": "library/std/src/os/solid/io.rs:40:cdbe263c5a89", "translation": "//! 描述符拥有独占访问。"}
+{"id": "library/std/src/os/solid/io.rs:42:282281178fbc", "translation": "//! 就像盒子一样，`OwnedFd` 值在概念上拥有它所指向的资源，"}
+{"id": "library/std/src/os/solid/io.rs:43:98421cbe414c", "translation": "//! 并在 drop 时释放（关闭）它。"}
+{"id": "library/std/src/os/solid/io.rs:45:d6b9b92c8648", "translation": "//! [`BorrowedFd<'a>`]: crate::os::solid::io::BorrowedFd"}
+{"id": "library/std/src/os/solid/io.rs:55:14340d680b28", "translation": "/// 原始文件描述符。"}
+{"id": "library/std/src/os/solid/io.rs:61:4460ffcc42bf", "translation": "/// 一个借用的 SOLID 套接字文件描述符。"}
+{"id": "library/std/src/os/solid/io.rs:63:cb3610c43f54", "translation": "/// 它有一个生命周期参数，把它和拥有这个套接字的某个东西的"}
+{"id": "library/std/src/os/solid/io.rs:64:fa116f8713d3", "translation": "/// 生命周期绑在一起。"}
+{"id": "library/std/src/os/solid/io.rs:66:316b391dddf6", "translation": "/// 它使用 `repr(transparent)`，内存表示和宿主（host）的文件"}
+{"id": "library/std/src/os/solid/io.rs:67:84260b05abe6", "translation": "/// 描述符相同，所以在 FFI 中，凡是把套接字当作"}
+{"id": "library/std/src/os/solid/io.rs:68:7dc4a59c8e25", "translation": "/// 参数传递（不会被保存，也不会被消耗）的地方都可以使用它，而且它的值永远不会是"}
+{"id": "library/std/src/os/solid/io.rs:69:ac799a15e493", "translation": "/// `SOLID_NET_INVALID_FD`。"}
+{"id": "library/std/src/os/solid/io.rs:71:8c1d5b030dab", "translation": "/// 这个类型的 `.to_owned()` 实现返回的是另一个 `BorrowedFd`，"}
+{"id": "library/std/src/os/solid/io.rs:72:93dd40f5278d", "translation": "/// 而不是一个 `OwnedFd`。它只是对原始"}
+{"id": "library/std/src/os/solid/io.rs:73:f7ba29d5782a", "translation": "/// 套接字做一次简单的复制，然后这个副本在同一个生命周期下被借用。"}
+{"id": "library/std/src/os/solid/io.rs:82:a6c04c0ee651", "translation": "/// 一个拥有的 SOLID 套接字文件描述符。"}
+{"id": "library/std/src/os/solid/io.rs:84:62ac5710984a", "translation": "/// 它在 drop 时会关闭这个文件描述符。"}
+{"id": "library/std/src/os/solid/io.rs:86:0e8080a10ecb", "translation": "/// 它使用 `repr(transparent)`，内存表示和宿主（host）的文件"}
+{"id": "library/std/src/os/solid/io.rs:87:bded42024a83", "translation": "/// 描述符相同，所以在 FFI 中，凡是把套接字当作"}
+{"id": "library/std/src/os/solid/io.rs:88:3326ec548864", "translation": "/// 参数传递（不会被保存，也不会被消耗）的地方都可以使用它，而且它的值永远不会是"}
+{"id": "library/std/src/os/solid/io.rs:89:8f9ba17a1f30", "translation": "/// `SOLID_NET_INVALID_FD`。"}
+{"id": "library/std/src/os/solid/io.rs:97:ec957c240c86", "translation": "    /// 返回一个持有给定原始文件描述符的 `BorrowedFd`。"}
+{"id": "library/std/src/os/solid/io.rs:99:1b7762e6038a", "translation": "    /// # 安全要求"}
+{"id": "library/std/src/os/solid/io.rs:101:386d0c1e99cf", "translation": "    /// `fd` 所指向的资源在这个"}
+{"id": "library/std/src/os/solid/io.rs:102:a5a3529c308c", "translation": "    /// 返回的 `BorrowedFd` 存续期间必须保持打开，而且它不能具有"}

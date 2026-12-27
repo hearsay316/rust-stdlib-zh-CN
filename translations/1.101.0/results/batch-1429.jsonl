@@ -1,0 +1,36 @@
+{"id":"library/std/src/fs.rs:3834:e245b84c8acf","translation":"///   这应该能在 Linux（Android 除外）、基于 BSD 的平台、QNX、NTO 和 NuttX 上工作。"}
+{"id":"library/std/src/fs.rs:3835:895c66ccbbc0","translation":"///   如果这不受支持，我们就回退到："}
+{"id":"library/std/src/fs.rs:3836:f45dc1b40bd0","translation":"///   * 支持符号链接的基于 Unix 的平台：带 `O_NOFOLLOW` 的 `open`，然后"}
+{"id":"library/std/src/fs.rs:3837:86eded11bc83","translation":"///   调用 [`File::set_permissions`]。"}
+{"id":"library/std/src/fs.rs:3838:22ebce98ae0c","translation":"///   * 不支持符号链接的基于 Unix 的平台：`open`，然后调用 [`File::set_permissions`]。"}
+{"id":"library/std/src/fs.rs:3839:187a947ccc64","translation":"/// * Windows：带 `FILE_FLAG_OPEN_REPARSE_POINT` 的 `CreateFileW`，然后"}
+{"id":"library/std/src/fs.rs:3840:47558bfe0bd4","translation":"///   调用 `SetFileInformationByHandle`。"}
+{"id":"library/std/src/fs.rs:3842:243d71250cc6","translation":"/// 注意，这一点[将来可能会变][changes]。"}
+{"id":"library/std/src/fs.rs:3844:5a2f80977976","translation":"/// [changes]: io#platform-specific-behavior"}
+{"id":"library/std/src/fs.rs:3846:80cdaaa568fd","translation":"/// [`fs::set_permissions`]: crate::fs::set_permissions"}
+{"id":"library/std/src/fs.rs:3848:ae6fbb4d3a53","translation":"/// # 错误"}
+{"id":"library/std/src/fs.rs:3850:4c2436201358","translation":"/// 这个函数在以下情况下会返回一个错误，但并不"}
+{"id":"library/std/src/fs.rs:3851:5f32d623a709","translation":"/// 限于这些情况："}
+{"id":"library/std/src/fs.rs:3853:8b359ab8aae4","translation":"/// * `path` 不存在。"}
+{"id":"library/std/src/fs.rs:3854:d4e0fd977218","translation":"/// * 用户没有修改这个文件属性的权限。"}
+{"id":"library/std/src/fs.rs:3856:741e473428e5","translation":"/// 注意：在 Linux 和其他支持符号链接的基于 Unix 的平台（非 BSD）上，"}
+{"id":"library/std/src/fs.rs:3857:1a2be8e3d229","translation":"/// 如果最后一个元素是符号链接，这会导致一个 [`Unsupported`] 错误。"}
+{"id":"library/std/src/fs.rs:3859:15b5c8ab258c","translation":"/// [`Unsupported`]: crate::io::ErrorKind::Unsupported"}
+{"id":"library/std/src/fs.rs:3861:0e4c34777240","translation":"/// # 示例"}
+{"id":"library/std/src/fs.rs:3884:eaf55add03b1","translation":"    /// 创建一组新的选项，对所有"}
+{"id":"library/std/src/fs.rs:3885:87ef34ee8b57","translation":"    /// 平台使用默认的模式/安全设置，并且是非递归的。"}
+{"id":"library/std/src/fs.rs:3887:367a93504fc5","translation":"    /// # 示例"}
+{"id":"library/std/src/fs.rs:3900:e7d79ab48b6f","translation":"    /// 表示应该递归地创建目录，把所有"}
+{"id":"library/std/src/fs.rs:3901:7451122643f1","translation":"    /// 父目录都创建出来。不存在的父目录会用相同的"}
+{"id":"library/std/src/fs.rs:3902:f77cda8d7ce9","translation":"    /// 安全和权限设置来创建。"}
+{"id":"library/std/src/fs.rs:3904:2ed6f5a5ce36","translation":"    /// 这个选项默认为 `false`。"}
+{"id":"library/std/src/fs.rs:3906:3b4093b23c0e","translation":"    /// # 示例"}
+{"id":"library/std/src/fs.rs:3920:90c4bb3f6107","translation":"    /// 用在这个"}
+{"id":"library/std/src/fs.rs:3921:c0f65915a21b","translation":"    /// 构建器里配置的选项创建指定的目录。"}
+{"id":"library/std/src/fs.rs:3923:f286872370bf","translation":"    /// 如果目录已经存在，这会被视为一个错误，除非"}
+{"id":"library/std/src/fs.rs:3924:bbe74220349b","translation":"    /// 启用了递归模式。"}
+{"id":"library/std/src/fs.rs:3926:1d5947f6d27d","translation":"    /// # 示例"}
+{"id":"library/std/src/fs.rs:4005:ad415993b205","translation":"/// 如果这个路径指向一个存在的实体，就返回 `Ok(true)`。"}
+{"id":"library/std/src/fs.rs:4007:8aef0d566807","translation":"/// 这个函数会穿过符号链接去查询"}
+{"id":"library/std/src/fs.rs:4008:a80dc749d75e","translation":"/// 目标文件的信息。如果符号链接是坏的，这会返回 `Ok(false)`。"}
+{"id":"library/std/src/fs.rs:4010:2f83145b1beb","translation":"/// 和 [`Path::exists`] 方法不同，这个函数只会返回 `Ok(true)` 或 `Ok(false)`，前提是"}

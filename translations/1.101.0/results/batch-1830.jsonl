@@ -1,0 +1,28 @@
+{"id":"library/std/src/sys/thread_local/guard/key.rs:50:0aff3d84092a","translation":"    /// 下一轮销毁（在 TLS 析构函数内部进行）。"}
+{"id":"library/std/src/sys/thread_local/guard/key.rs:70:187b62aea1dd","translation":"    /// [`crate::rt::thread_cleanup`] 在这个线程上是否还没有运行。"}
+{"id":"library/std/src/sys/thread_local/guard/key.rs:75:108451249c7d","translation":"    /// 操作系统可能会在没有析构函数的情况下提前释放各个键的值，**早于**"}
+{"id":"library/std/src/sys/thread_local/guard/key.rs:76:9b79fd34108c","translation":"    /// [`crate::rt::thread_cleanup`] 运行（比如 ESP-IDF、glibc 和 musl 会在"}
+{"id":"library/std/src/sys/thread_local/guard/key.rs:77:b63525c23d37","translation":"    /// TLS 销毁的第一轮就释放它们）。因此，本地指针需要"}
+{"id":"library/std/src/sys/thread_local/guard/key.rs:78:a7ff517672c9","translation":"    /// 一个析构函数，在"}
+{"id":"library/std/src/sys/thread_local/guard/key.rs:79:017bd0581fec","translation":"    /// [`cleanup_pending`] 返回 `true` 期间，由它把值重新存回去。"}
+{"id":"library/std/src/sys/thread_local/guard/retained.rs:1:9b695a59d501","translation":"//! 自己运行所有 TLS 析构函数、然后才运行"}
+{"id":"library/std/src/sys/thread_local/guard/retained.rs:2:572d97177f3f","translation":"//! [`crate::rt::thread_cleanup`] 的 guard，绝不会在清理之前释放没有"}
+{"id":"library/std/src/sys/thread_local/guard/retained.rs:3:8632d9781717","translation":"//! 析构函数的键的值。因此，本地指针不需要析构函数。"}
+{"id":"library/std/src/sys/thread_local/guard/retained.rs:7:f1b6879787c6","translation":"/// 只被 `local_pointer!` 的 `keep` 析构函数引用，而它"}
+{"id":"library/std/src/sys/thread_local/guard/retained.rs:8:811be1da49a4","translation":"/// 在这里从来不会被注册（`LOCAL_POINTER_NEEDS_DTOR` 是 `false`）。"}
+{"id":"library/std/src/sys/thread_local/guard/solid.rs:1:527887aa06b1","translation":"//! SOLID 和 macOS 一样，有用来注册 TLS 析构函数的接口。但由于"}
+{"id":"library/std/src/sys/thread_local/guard/solid.rs:2:0c566dc7f5c5","translation":"//! 它不允许给那个函数指定参数，而且不会为已终止的"}
+{"id":"library/std/src/sys/thread_local/guard/solid.rs:3:c1a22f335d6d","translation":"//! 任务运行析构函数，所以我们仍然保留自己的列表。"}
+{"id":"library/std/src/sys/thread_local/guard/windows.rs:1:36c0e0c5a9ff","translation":"//! 对 Windows TLS 析构函数的支持。"}
+{"id":"library/std/src/sys/thread_local/guard/windows.rs:3:29af2f270f04","translation":"//! Windows 有一个接口，可以为 FLS（纤程本地存储）变量提供析构函数，"}
+{"id":"library/std/src/sys/thread_local/guard/windows.rs:4:c261dcd3f892","translation":"//! 就我们的目的而言，它的行为和 TLS 变量类似 [1]。"}
+{"id":"library/std/src/sys/thread_local/guard/windows.rs:6:cbb8f091b8b2","translation":"//! 所有 TLS 析构函数都由*我们*来跟踪，而不是由 Windows 运行时跟踪。"}
+{"id":"library/std/src/sys/thread_local/guard/windows.rs:7:f6ca3491ff8c","translation":"//! 这意味着，对于我们知道的"}
+{"id":"library/std/src/sys/thread_local/guard/windows.rs:8:23f122718a63","translation":"//! 每一个 TLS 键或变量，我们都有一份全局的析构函数列表。"}
+{"id":"library/std/src/sys/thread_local/guard/windows.rs:10:d35a82d7e9b1","translation":"//! [1]: https://devblogs.microsoft.com/oldnewthing/20191011-00/?p=102989"}
+{"id":"library/std/src/sys/thread_local/guard/windows.rs:46:7d493cf1c9b7","translation":"/// 用来跟踪我们当前是否正处于 `enable` 的临界区之内。"}
+{"id":"library/std/src/sys/thread_local/guard/windows.rs:47:8e29531bef65","translation":"/// 对 miri 来说，这些原子操作会带来同步，可能把用户代码里的 bug 掩盖掉，"}
+{"id":"library/std/src/sys/thread_local/guard/windows.rs:48:600c47208b1a","translation":"/// 而且它们也用不着，因为 `atexit` 反正不被支持，所以可以跳过它们。"}
+{"id":"library/std/src/sys/thread_local/guard/windows.rs:73:1ded08377376","translation":"    /// 标记进程退出的开始，并返回我们是否应该释放这个 FLS 键。"}
+{"id":"library/std/src/sys/thread_local/guard/windows.rs:109:97e4e0d22855","translation":"/// 设置当前线程，让它在结束时调用 `cleanup`。"}
+{"id":"library/std/src/sys/thread_local/guard/windows.rs:190:c700a2bcba81","translation":"/// 检查 `cleanup` 是否位于和主可执行文件不同的模块里，"}

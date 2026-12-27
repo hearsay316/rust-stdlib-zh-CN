@@ -1,0 +1,29 @@
+{"id":"library/core/src/borrow.rs:10:5adbedf75af0","translation":"/// 诸如 [`Box<T>`] 或 [`Rc<T>`] 这样的指针类型，按具体用途来专门选择。除了这些"}
+{"id":"library/core/src/borrow.rs:11:e91848542b5d","translation":"/// 能用于任何类型的通用包装类型之外，有些类型还提供可选的附加部分，用来提供"}
+{"id":"library/core/src/borrow.rs:12:b5fa745248ab","translation":"/// 可能开销不小的功能。这类类型的一个例子是"}
+{"id":"library/core/src/borrow.rs:13:6ce57c2ea2cd","translation":"/// [`String`]，它在基本的"}
+{"id":"library/core/src/borrow.rs:14:2fe9f5c5e06c","translation":"/// [`str`] 的基础上增加了延长字符串的能力。这需要保存额外的信息，而对于"}
+{"id":"library/core/src/borrow.rs:15:89bf151f0156","translation":"/// 简单的不可变字符串来说，这些信息并不需要。"}
+{"id":"library/core/src/borrow.rs:17:8fe2417a2e68","translation":"/// 这些类型让你通过指向底层数据所属类型的引用，来访问"}
+{"id":"library/core/src/borrow.rs:18:e1eaef222368","translation":"/// 底层数据。这时就说它们被“借用为”那种类型。"}
+{"id":"library/core/src/borrow.rs:19:5c35cda11bbe","translation":"/// 例如，[`Box<T>`] 可以借用为 `T`，而 [`String`]"}
+{"id":"library/core/src/borrow.rs:20:83db4fca6c93","translation":"/// 可以借用为 `str`。"}
+{"id":"library/core/src/borrow.rs:22:67c642e4bd11","translation":"/// 类型通过实现 trait 来表明自己可以借用为某个类型 `T`。具体做法是实现"}
+{"id":"library/core/src/borrow.rs:23:01111ce2fd18","translation":"/// `Borrow<T>`，并提供一个指向 `T` 的引用；这个引用是在 trait 的"}
+{"id":"library/core/src/borrow.rs:24:2534624120d8","translation":"/// [`borrow`] 方法里给出的。一个类型可以随意地借用为好几种不同的类型。"}
+{"id":"library/core/src/borrow.rs:25:3e5934f16691","translation":"/// 如果它想以可变的方式借用为这个类型，也就是允许修改底层的数据，"}
+{"id":"library/core/src/borrow.rs:26:a7c8a93af91c","translation":"/// 那就可以另外再实现 [`BorrowMut<T>`]。"}
+{"id":"library/core/src/borrow.rs:28:668566359c3c","translation":"/// 此外，在为其他 trait 提供实现时，需要"}
+{"id":"library/core/src/borrow.rs:29:5a3454806bbd","translation":"/// 考虑：既然这个类型是底层类型的一种表示形式，这些实现的行为"}
+{"id":"library/core/src/borrow.rs:30:07ac4677e695","translation":"/// 是否就应该和底层类型的相应实现完全相同。"}
+{"id":"library/core/src/borrow.rs:31:0fa1cf60b87c","translation":"/// 泛型代码通常会使用 `Borrow<T>`，用在它依赖"}
+{"id":"library/core/src/borrow.rs:32:c7889f6ee005","translation":"/// 这些额外 trait 实现具有一致行为的情况下。"}
+{"id":"library/core/src/borrow.rs:33:60a3760872d5","translation":"/// 这些 trait 很可能会以额外 trait 约束的形式出现。"}
+{"id":"library/core/src/borrow.rs:35:37adbffcbb72","translation":"/// 特别是，`Eq`、`Ord` 和 `Hash` 对于借用的值和拥有的值必须是等价的："}
+{"id":"library/core/src/borrow.rs:36:db480ef887d0","translation":"/// `x.borrow() == y.borrow()` 应该给出"}
+{"id":"library/core/src/borrow.rs:37:c2bb8341bf21","translation":"/// 和 `x == y` 相同的结果。"}
+{"id":"library/core/src/borrow.rs:39:ab345918e0b8","translation":"/// 如果泛型代码只需要对所有能"}
+{"id":"library/core/src/borrow.rs:40:864306e7574f","translation":"/// 提供指向相关类型 `T` 的引用的类型都行得通，那么通常更好的选择是使用"}
+{"id":"library/core/src/borrow.rs:41:c6e3793a8d84","translation":"/// [`AsRef<T>`]，因为有更多的类型能安全地实现它。"}
+{"id":"library/core/src/borrow.rs:43:c97af79bd3bd","translation":"/// [`Box<T>`]: ../../std/boxed/struct.Box.html"}
+{"id":"library/core/src/borrow.rs:44:386463168861","translation":"/// [`Mutex<T>`]: ../../std/sync/struct.Mutex.html"}

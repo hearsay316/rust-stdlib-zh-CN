@@ -1,0 +1,30 @@
+{"id": "library/core/src/ptr/mod.rs:2107:3d1c8306888f", "translation": "/// 这个函数究竟执行哪些硬件加载，通常高度依赖于目标平台。"}
+{"id": "library/core/src/ptr/mod.rs:2109:da6d804a23ef", "translation": "/// 对于一个简单的标量，例如当 `T` 是瘦指针时，这通常是一次加载，前提是"}
+{"id": "library/core/src/ptr/mod.rs:2110:29163150a3e7", "translation": "/// 你的目标平台支持正好那种大小和对齐的加载。"}
+{"id": "library/core/src/ptr/mod.rs:2112:251474697257", "translation": "/// 对于其他任何东西，它会以某种未指定的方式拆分成多次加载。"}
+{"id": "library/core/src/ptr/mod.rs:2113:02375920576a", "translation": "/// 这甚至可能发生在标量上：特别是，在许多平台上加载一个 `u128` 仍然需要拆分，"}
+{"id": "library/core/src/ptr/mod.rs:2114:696c87cfedde", "translation": "/// 尽管它是“一个”标量。在许多平台上，加载任何比指针大的东西都需要拆分。"}
+{"id": "library/core/src/ptr/mod.rs:2115:fb6b28990a72", "translation": "/// 在所有当前的目标平台上，大于 64 字节的加载都需要拆分。"}
+{"id": "library/core/src/ptr/mod.rs:2116:2076989614f9", "translation": "/// 任何大小不是 2 的幂的加载也几乎肯定需要拆分。"}
+{"id": "library/core/src/ptr/mod.rs:2118:ff1ee33849bf", "translation": "/// 对于拆分如何发生，没有任何稳定性保证。它随时可能改变。"}
+{"id": "library/core/src/ptr/mod.rs:2120:1166adadc579", "translation": "/// # 安全要求"}
+{"id": "library/core/src/ptr/mod.rs:2122:88a0b98a38bb", "translation": "/// 和 [`read`] 一样，`read_volatile` 会创建 `T` 的一个按位复制的副本，不管 `T` 是不是"}
+{"id": "library/core/src/ptr/mod.rs:2123:21174f63b349", "translation": "/// [`Copy`]。如果 `T` 不是 [`Copy`]，同时使用返回的值和 `*src` 处的值可能"}
+{"id": "library/core/src/ptr/mod.rs:2124:2dc6c106e2a6", "translation": "/// [违反内存安全][read-ownership]。不过，把非 [`Copy`] 的类型存储在易变内存中"}
+{"id": "library/core/src/ptr/mod.rs:2125:d067b8ca7407", "translation": "/// 几乎肯定是错误的。"}
+{"id": "library/core/src/ptr/mod.rs:2127:cd3173a8ad64", "translation": "/// 如果违反了下面任何一个条件，行为就是未定义的："}
+{"id": "library/core/src/ptr/mod.rs:2129:ff7ae22122b6", "translation": "/// * `src` 必须对读取[有效][valid]，或者 `T` 必须是 ZST（零大小类型），或者 `src` 必须指向"}
+{"id": "library/core/src/ptr/mod.rs:2130:85dc02324be5", "translation": "///   所有 Rust 分配之外的内存，并且读取这块内存不能导致任何"}
+{"id": "library/core/src/ptr/mod.rs:2131:97cff7862a15", "translation": "///   Rust 分配内部的内存被修改。"}
+{"id": "library/core/src/ptr/mod.rs:2133:9235ff501c63", "translation": "/// * `src` 必须正确对齐。"}
+{"id": "library/core/src/ptr/mod.rs:2135:1e1ec0fc3755", "translation": "/// * 从 `src` 读取必须产生一个类型为 `T` 的正确初始化的值。"}
+{"id": "library/core/src/ptr/mod.rs:2137:662e348f0578", "translation": "/// 注意，即使 `T` 的大小是 `0`，这个指针也必须正确对齐。"}
+{"id": "library/core/src/ptr/mod.rs:2139:16f009a9b6e4", "translation": "/// [valid]: self#safety"}
+{"id": "library/core/src/ptr/mod.rs:2140:036b591bbefc", "translation": "/// [read-ownership]: read#ownership-of-the-returned-value"}
+{"id": "library/core/src/ptr/mod.rs:2142:9420b13f60da", "translation": "/// # 示例"}
+{"id": "library/core/src/ptr/mod.rs:2144:52fc482f77e8", "translation": "/// 基本用法："}
+{"id": "library/core/src/ptr/mod.rs:2155:47a3a4f3f25f", "translation": "/// 通过把这个类型包在一个 packed 结构体里，可以进行未对齐的读取："}
+{"id": "library/core/src/ptr/mod.rs:2188:c7309bc55c0d", "translation": "/// 用给定的值对一个内存位置执行易变写入（volatile 写入），不读取也不丢弃"}
+{"id": "library/core/src/ptr/mod.rs:2189:7c9ca54185c5", "translation": "/// 旧的值。"}
+{"id": "library/core/src/ptr/mod.rs:2191:07f13c3aa8e5", "translation": "/// 易变操作（volatile 操作）用于访问 I/O 内存。因此，它们被认为是外部"}
+{"id": "library/core/src/ptr/mod.rs:2192:62ca9ea7e342", "translation": "/// 可观察的事件（就像系统调用一样），并且保证不会被编译器省略，也不会被编译器调换到"}

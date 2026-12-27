@@ -1,0 +1,28 @@
+{"id":"library/core/src/ptr/mod.rs:32:32563af88917","translation":"//!   访问同一块内存。也就是说，引用访问和指针访问不能"}
+{"id":"library/core/src/ptr/mod.rs:33:db48078c8ef2","translation":"//!   交错进行。"}
+{"id":"library/core/src/ptr/mod.rs:35:4bf8dac35545","translation":"//! 这些公理，再加上用 [`offset`] 做指针算术时的谨慎使用，"}
+{"id":"library/core/src/ptr/mod.rs:36:4f11368cb412","translation":"//! 足以在不安全代码中正确实现很多有用的东西。更强的保证"}
+{"id":"library/core/src/ptr/mod.rs:37:97217a2bbc5f","translation":"//! 最终会提供，因为[别名][aliasing]规则正在被确定。更多"}
+{"id":"library/core/src/ptr/mod.rs:38:dd632767dcb3","translation":"//! 信息请看[书][book]，以及 reference 中专门讨论"}
+{"id":"library/core/src/ptr/mod.rs:39:7c05ed8eb186","translation":"//! [未定义行为][ub]的那一节。"}
+{"id":"library/core/src/ptr/mod.rs:41:0295b9b9f398","translation":"//! 注意，像 [`read`] 和 [`write`][`write()`] 这样的一些操作确实允许空指针，只要"}
+{"id":"library/core/src/ptr/mod.rs:42:18849793b3fd","translation":"//! 访问的总大小为零。不过，其他操作会在内部把指针转换成"}
+{"id":"library/core/src/ptr/mod.rs:43:e77dde7c7d7e","translation":"//! 引用。因此，“对读/写有效”的一般概念不包括空指针，"}
+{"id":"library/core/src/ptr/mod.rs:44:9e20d93e91b8","translation":"//! 而允许空指针的那些具体操作会把这一点作为例外提到。此外，"}
+{"id":"library/core/src/ptr/mod.rs:45:ad82a506291d","translation":"//! [`read_volatile`] 和 [`write_volatile`] 可以用在更多的情况下；细节请看它们的"}
+{"id":"library/core/src/ptr/mod.rs:46:d9c427e487d8","translation":"//! 文档。"}
+{"id":"library/core/src/ptr/mod.rs:48:ea73a499e467","translation":"//! 如果一个指针对任何非零大小的访问都无效，我们就说它是“悬垂的”。这"}
+{"id":"library/core/src/ptr/mod.rs:49:345da288d986","translation":"//! 意味着越界的指针、指向已释放内存的指针、空指针，以及用"}
+{"id":"library/core/src/ptr/mod.rs:50:0cb091dd3e82","translation":"//! [`NonNull::dangling`] 创建的指针都是悬垂的。"}
+{"id":"library/core/src/ptr/mod.rs:52:076ede6399d9","translation":"//! ## 对齐"}
+{"id":"library/core/src/ptr/mod.rs:54:55752846fc7a","translation":"//! 上面定义的有效裸指针不一定是正确对齐的（这里"}
+{"id":"library/core/src/ptr/mod.rs:55:94d7add27869","translation":"//! “正确”的对齐是由被指向的类型定义的，也就是说 `*const T` 必须"}
+{"id":"library/core/src/ptr/mod.rs:56:7c893bb4c1e6","translation":"//! 对齐到 `align_of::<T>()`）。不过，大多数函数要求它们的"}
+{"id":"library/core/src/ptr/mod.rs:57:85c372b1a081","translation":"//! 参数正确对齐，并且会在文档中显式"}
+{"id":"library/core/src/ptr/mod.rs:58:33589d7d4993","translation":"//! 说明这个要求。值得注意的例外有"}
+{"id":"library/core/src/ptr/mod.rs:59:9a41171e8af7","translation":"//! [`read_unaligned`] 和 [`write_unaligned`]。"}
+{"id":"library/core/src/ptr/mod.rs:61:96060acea728","translation":"//! 当一个函数要求正确对齐时，即使访问"}
+{"id":"library/core/src/ptr/mod.rs:62:22f76bda88b5","translation":"//! 的大小是 0，也就是说即使实际上没有触碰内存，它也这样要求。在这种情况下请考虑使用"}
+{"id":"library/core/src/ptr/mod.rs:63:12e0acdac356","translation":"//! [`NonNull::dangling`]。"}
+{"id":"library/core/src/ptr/mod.rs:65:84fd95adc7b4","translation":"//! ## 指针到引用的转换"}
+{"id":"library/core/src/ptr/mod.rs:67:6384fd2e5dbc","translation":"//! 把指针转换为引用时（例如通过 `&*ptr` 或 `&mut *ptr`），"}

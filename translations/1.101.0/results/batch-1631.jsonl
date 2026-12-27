@@ -1,0 +1,36 @@
+{"id":"library/std/src/path.rs:1157:0e6c16def5ea","translation":"/// 关于总体做法的更多细节，可以在"}
+{"id":"library/std/src/path.rs:1158:a337b9e71153","translation":"/// [模块文档](self) 中找到。"}
+{"id":"library/std/src/path.rs:1160:c70df9fa424d","translation":"/// # 示例"}
+{"id":"library/std/src/path.rs:1162:c9b9a763d0aa","translation":"/// 你可以用 [`push`] 从一些组件拼出一个 `PathBuf`，"}
+{"id":"library/std/src/path.rs:1163:ecb13df396bf","translation":"/// 这些组件是："}
+{"id":"library/std/src/path.rs:1177:42034ca7aa43","translation":"/// 不过，[`push`] 最适合用在动态的场合。如果你事先知道所有的组件，"}
+{"id":"library/std/src/path.rs:1178:94ce07953630","translation":"/// 下面是更好的做法："}
+{"id":"library/std/src/path.rs:1186:57091672c259","translation":"/// 我们还可以做得更好！既然这些都是字符串，我们可以用"}
+{"id":"library/std/src/path.rs:1187:23391e07c641","translation":"/// `From::from`："}
+{"id":"library/std/src/path.rs:1195:f64763155ee9","translation":"/// 哪种方法最好，取决于你所处的情况。"}
+{"id":"library/std/src/path.rs:1197:7595d47c2fe1","translation":"/// 注意，`PathBuf` 并不总是会清理它的参数，例如"}
+{"id":"library/std/src/path.rs:1198:eb91d89cc2f5","translation":"/// [`push`] 允许用包含分隔符的字符串构造路径："}
+{"id":"library/std/src/path.rs:1211:2ae36b453417","translation":"/// 对于这样的输入，`PathBuf` 的行为将来可能会改成 panic。"}
+{"id":"library/std/src/path.rs:1212:29851d56107b","translation":"/// 要添加由多个部分组成的路径，应该使用 [`Extend::extend`]。"}
+{"id":"library/std/src/path.rs:1220:c49b0b2d051f","translation":"    /// 分配一个空的 `PathBuf`。"}
+{"id":"library/std/src/path.rs:1222:13022ea079d0","translation":"    /// # 示例"}
+{"id":"library/std/src/path.rs:1237:09c218868b31","translation":"    /// 创建一个新的 `PathBuf`，它带有一个给定的容量，用来创建"}
+{"id":"library/std/src/path.rs:1238:862f476674d4","translation":"    /// 内部的 [`OsString`]。请参阅 [`OsString`] 上定义的 [`with_capacity`]。"}
+{"id":"library/std/src/path.rs:1240:076ee648eaac","translation":"    /// # 示例"}
+{"id":"library/std/src/path.rs:1254:e8454ea63c7b","translation":"    /// [`with_capacity`]: OsString::with_capacity"}
+{"id":"library/std/src/path.rs:1262:654902ac0ba2","translation":"    /// 强制转换成一个 [`Path`] 切片。"}
+{"id":"library/std/src/path.rs:1264:9828266b6e0e","translation":"    /// # 示例"}
+{"id":"library/std/src/path.rs:1280:bcbe8f72392d","translation":"    /// 消耗并泄漏这个 `PathBuf`，返回一个指向其内容的可变引用，"}
+{"id":"library/std/src/path.rs:1281:3e73980561dd","translation":"    /// 也就是 `&'a mut Path`。"}
+{"id":"library/std/src/path.rs:1283:f77a18a17256","translation":"    /// 返回的生命周期由调用者自由选择，包括 'static。"}
+{"id":"library/std/src/path.rs:1284:d7183da174cf","translation":"    /// 实际上，这个函数最适合用于在程序剩余生命期内"}
+{"id":"library/std/src/path.rs:1285:0342c8e01f6c","translation":"    /// 一直存活的数据，因为 drop 返回的引用会导致内存泄漏。"}
+{"id":"library/std/src/path.rs:1287:f2a9e5768574","translation":"    /// 它不会重新分配或缩小这个 `PathBuf`，所以泄漏的那块分配可能包含"}
+{"id":"library/std/src/path.rs:1288:68fd140928f4","translation":"    /// 不属于返回切片的多余容量。如果你想丢弃多余的"}
+{"id":"library/std/src/path.rs:1289:2b78f3edac2e","translation":"    /// 容量，请调用 [`into_boxed_path`]，然后再调用 [`Box::leak`]。"}
+{"id":"library/std/src/path.rs:1290:f0c2afd760ef","translation":"    /// 不过，要记住，修剪容量可能会导致一次重新分配和复制。"}
+{"id":"library/std/src/path.rs:1292:b62a414ab5de","translation":"    /// [`into_boxed_path`]: Self::into_boxed_path"}
+{"id":"library/std/src/path.rs:1299:10a949b3c00b","translation":"    /// 用 `path` 扩展 `self`。"}
+{"id":"library/std/src/path.rs:1301:74cd442cf8a7","translation":"    /// 如果 `path` 是绝对路径，它会替换当前的路径。"}
+{"id":"library/std/src/path.rs:1303:d89dbd63c226","translation":"    /// 在 Windows 上："}
+{"id":"library/std/src/path.rs:1305:d2e16d4b2390","translation":"    /// * 如果 `path` 有根但没有前缀（例如，`\\windows`），它"}

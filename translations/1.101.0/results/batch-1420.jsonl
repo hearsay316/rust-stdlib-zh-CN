@@ -1,0 +1,36 @@
+{"id":"library/std/src/fs.rs:3110:51920578daf6","translation":"/// 和 Windows 上的 `GetFileInformationByHandle` 函数。"}
+{"id":"library/std/src/fs.rs:3111:f441f2ab687a","translation":"/// 注意，这一点[将来可能会变][changes]。"}
+{"id":"library/std/src/fs.rs:3113:eda0ea07b539","translation":"/// [changes]: io#platform-specific-behavior"}
+{"id":"library/std/src/fs.rs:3115:a9f5a328a6df","translation":"/// # 错误"}
+{"id":"library/std/src/fs.rs:3117:0a95cbb7d0bd","translation":"/// 这个函数在以下情况下会返回一个错误，但并不"}
+{"id":"library/std/src/fs.rs:3118:cf7fab22007e","translation":"/// 限于这些情况："}
+{"id":"library/std/src/fs.rs:3120:ec5986b32285","translation":"/// * 用户没有对 `path` 执行 `metadata` 调用的权限。"}
+{"id":"library/std/src/fs.rs:3121:0bec76c0a28b","translation":"/// * `path` 不存在。"}
+{"id":"library/std/src/fs.rs:3123:e81323849bbc","translation":"/// # 示例"}
+{"id":"library/std/src/fs.rs:3141:69a8dcf156fc","translation":"/// 把一个文件或目录重命名为新的名字，如果"}
+{"id":"library/std/src/fs.rs:3142:3c0dc90fd82a","translation":"/// `to` 已经存在，就替换原来的文件。"}
+{"id":"library/std/src/fs.rs:3144:7404a77628a3","translation":"/// 如果新的名字在不同的挂载点上，这是行不通的。"}
+{"id":"library/std/src/fs.rs:3146:166dad28012e","translation":"/// # 平台特有的行为"}
+{"id":"library/std/src/fs.rs:3148:056674b8f3ab","translation":"/// 这个函数目前对应于 Unix 上的 [rename] 函数，"}
+{"id":"library/std/src/fs.rs:3149:1f0700eba865","translation":"/// 以及 Windows 上的 `MoveFileExW`（回退到 `SetFileInformationByHandle`）。"}
+{"id":"library/std/src/fs.rs:3150:661e8f371f33","translation":"/// 确切的行为有所不同："}
+{"id":"library/std/src/fs.rs:3152:65dfe2735819","translation":"/// - 如果 `to` 不存在，`from` 可以是任何东西。"}
+{"id":"library/std/src/fs.rs:3153:e41444efb926","translation":"/// - 在 Unix 上，当 `from` 是一个目录且 `to` 存在时，`to` 必须是一个空目录。"}
+{"id":"library/std/src/fs.rs:3154:a0a2e18757b1","translation":"/// - 在 Unix 上，当 `from` 不是一个目录且 `to` 存在时，`to` 不能是一个目录。"}
+{"id":"library/std/src/fs.rs:3155:831e75407bb1","translation":"/// - 在 Windows 10 版本 1607 及以上，如果"}
+{"id":"library/std/src/fs.rs:3156:4be9f8610c28","translation":"///   文件系统支持 `FileRenameInfoEx`，行为就和 Unix 相同。"}
+{"id":"library/std/src/fs.rs:3157:82ea32e7f136","translation":"/// - 否则，在 Windows 上，`from` 可以是任何东西，但 `to` 不能是一个目录。"}
+{"id":"library/std/src/fs.rs:3159:a92681140469","translation":"/// 注意，这一点[将来可能会变][changes]。"}
+{"id":"library/std/src/fs.rs:3161:d242d30b66e0","translation":"/// [changes]: io#platform-specific-behavior"}
+{"id":"library/std/src/fs.rs:3162:99c9713e59ac","translation":"/// [rename]: https://pubs.opengroup.org/onlinepubs/9799919799/functions/rename.html"}
+{"id":"library/std/src/fs.rs:3164:a05fecfa7b85","translation":"/// # 错误"}
+{"id":"library/std/src/fs.rs:3166:65a23f6bef8e","translation":"/// 这个函数在以下情况下会返回一个错误，但并不"}
+{"id":"library/std/src/fs.rs:3167:b0fe02c9db79","translation":"/// 限于这些情况："}
+{"id":"library/std/src/fs.rs:3169:d4240906a5f0","translation":"/// * `from` 不存在。"}
+{"id":"library/std/src/fs.rs:3170:ce7318d43ee9","translation":"/// * 用户没有查看内容的权限。"}
+{"id":"library/std/src/fs.rs:3171:694cc46752a8","translation":"/// * `from` 和 `to` 在不同的文件系统上。"}
+{"id":"library/std/src/fs.rs:3173:2aec149452ca","translation":"/// # 示例"}
+{"id":"library/std/src/fs.rs:3190:363ba8c3d5e2","translation":"/// 把一个文件或目录重命名为新的名字，返回 [`AlreadyExists`] 的条件是 `to` 已经"}
+{"id":"library/std/src/fs.rs:3191:c90111bb32fc","translation":"/// 存在。"}
+{"id":"library/std/src/fs.rs:3193:21c63c8e94d5","translation":"/// 和 [`fs::rename`] 不同，目标永远不会被覆盖。这个检查是作为"}
+{"id":"library/std/src/fs.rs:3194:32df2455c0b5","translation":"/// 同一个操作的一部分进行的，这避免了先检查再重命名的竞态。"}

@@ -1,0 +1,37 @@
+{"id":"library/alloc/src/ffi/c_str.rs:613:a324ddecbbf5","translation":"    /// 绕过“不能从实现了 [`Drop`] trait（接口）的结构体里把值移出去”这条限制。"}
+{"id":"library/alloc/src/ffi/c_str.rs:624:40d566987893","translation":"    /// 把 <code>[Vec]<[u8]></code> 转换成 [`CString`]，但不检查给定的"}
+{"id":"library/alloc/src/ffi/c_str.rs:625:d3e645a632b4","translation":"    /// [`Vec`] 的不变量（它必须始终满足的条件）。"}
+{"id":"library/alloc/src/ffi/c_str.rs:627:c2174fd2aa5f","translation":"    /// # 安全要求"}
+{"id":"library/alloc/src/ffi/c_str.rs:629:674d0135f365","translation":"    /// 给定的 [`Vec`] 的最后一个元素**必须**是一个 NUL 字节。"}
+{"id":"library/alloc/src/ffi/c_str.rs:630:06c6e71cb01b","translation":"    /// 也就是说，它不能是空的，其他任何位置也不能再有 NUL 字节。"}
+{"id":"library/alloc/src/ffi/c_str.rs:632:0b4d9be6f4fb","translation":"    /// # 示例"}
+{"id":"library/alloc/src/ffi/c_str.rs:653:7ccbf11e084f","translation":"    /// 尝试把 <code>[Vec]<[u8]></code> 转换成 [`CString`]。"}
+{"id":"library/alloc/src/ffi/c_str.rs:655:91eca104ffde","translation":"    /// 这个方法会在程序运行时做检查，确保"}
+{"id":"library/alloc/src/ffi/c_str.rs:656:2633bbf851a7","translation":"    /// [`Vec`] 里只有一个 NUL 字节，而且它就是最后一个元素。"}
+{"id":"library/alloc/src/ffi/c_str.rs:658:1a151b85a2d1","translation":"    /// # 错误"}
+{"id":"library/alloc/src/ffi/c_str.rs:660:55ded9669ae6","translation":"    /// 如果有 NUL 字节但它不是最后一个元素，或者根本没有"}
+{"id":"library/alloc/src/ffi/c_str.rs:661:bba29eb7f6db","translation":"    /// NUL 字节，就会返回一个错误。"}
+{"id":"library/alloc/src/ffi/c_str.rs:663:43fb503700d5","translation":"    /// # 示例"}
+{"id":"library/alloc/src/ffi/c_str.rs:665:4842d0f7ce76","translation":"    /// 转换成功时，得到的结果与调用 [`CString::new`]"}
+{"id":"library/alloc/src/ffi/c_str.rs:666:352f98650503","translation":"    /// 且不传入结尾 NUL 字节时相同。"}
+{"id":"library/alloc/src/ffi/c_str.rs:677:0289dc57d107","translation":"    /// 格式不正确的 [`Vec`] 会产生一个错误。"}
+{"id":"library/alloc/src/ffi/c_str.rs:731:daa16da0100b","translation":"/// 这项工作交给 [`CStr`] 对 [`fmt::Debug`] 的实现来完成，"}
+{"id":"library/alloc/src/ffi/c_str.rs:732:48579aa07043","translation":"/// 无效的 UTF-8 会显示成十六进制转义符（用十六进制数表示字节的写法）。"}
+{"id":"library/alloc/src/ffi/c_str.rs:742:947e7d62718a","translation":"    /// 把 [`CString`] 转换成 <code>[Vec]<[u8]></code>。"}
+{"id":"library/alloc/src/ffi/c_str.rs:744:449f124b20ed","translation":"    /// 这个转换会消耗 [`CString`]（调用后不能再用原来的值），并去掉结尾的 NUL 终止符。"}
+{"id":"library/alloc/src/ffi/c_str.rs:753:df679c9af075","translation":"    /// 创建一个空的 `CString`。"}
+{"id":"library/alloc/src/ffi/c_str.rs:770:1e54dbc51fdd","translation":"    /// 把 `Cow<'a, CStr>` 转换成 `CString`。如果内容是"}
+{"id":"library/alloc/src/ffi/c_str.rs:771:9b1e8d584ac4","translation":"    /// 借来的（可以使用，但不归自己管理），就先复制一份。"}
+{"id":"library/alloc/src/ffi/c_str.rs:780:729157200784","translation":"    /// 把 `&CStr` 转换成 `Box<CStr>`，"}
+{"id":"library/alloc/src/ffi/c_str.rs:781:37094d7e2cad","translation":"    /// 做法是把内容复制到一个新分配的 [`Box`] 里。"}
+{"id":"library/alloc/src/ffi/c_str.rs:789:7f880274063f","translation":"    /// 把 `&mut CStr` 转换成 `Box<CStr>`，"}
+{"id":"library/alloc/src/ffi/c_str.rs:790:7310fcaf6b7e","translation":"    /// 做法是把内容复制到一个新分配的 [`Box`] 里。"}
+{"id":"library/alloc/src/ffi/c_str.rs:798:7b70eb87d1ef","translation":"    /// 把 `Cow<'a, CStr>` 转换成 `Box<CStr>`。如果内容是"}
+{"id":"library/alloc/src/ffi/c_str.rs:799:d913aa2b1d32","translation":"    /// 借来的（可以使用，但不归自己管理），就先复制一份。"}
+{"id":"library/alloc/src/ffi/c_str.rs:811:167264564cac","translation":"    /// 把 <code>[Box]<[CStr]></code> 转换成 [`CString`]，既不复制，也不新分配内存。"}
+{"id":"library/alloc/src/ffi/c_str.rs:822:a6e8c423f406","translation":"    /// 把 <code>[Vec]<[NonZero]<[u8]>></code> 转换成 [`CString`]，"}
+{"id":"library/alloc/src/ffi/c_str.rs:823:311237920322","translation":"    /// 既不复制，也不检查里面有没有 NUL 字节。"}
+{"id":"library/alloc/src/ffi/c_str.rs:844:04fc54690d4b","translation":"    /// 把字符串 `s` 转换成 [`CString`]。"}
+{"id":"library/alloc/src/ffi/c_str.rs:846:5b784590764f","translation":"    /// 这个方法与 [`CString::new`] 等价。"}
+{"id":"library/alloc/src/ffi/c_str.rs:857:f9e0b1a118e2","translation":"    /// 如果 [`CString`] 里是有效的 UTF-8 数据，就把它转换成 [`String`]。"}
+{"id":"library/alloc/src/ffi/c_str.rs:859:213ffafc8a10","translation":"    /// 这个方法与 [`CString::into_string`] 等价。"}

@@ -1,0 +1,32 @@
+{"id":"library/core/src/alloc/layout.rs:568:fe2dc28f640c","translation":"    /// 创建一个布局（layout，即对一块内存的大小和对齐要求的描述），它描述一条这样的记录：先是 `self`，"}
+{"id":"library/core/src/alloc/layout.rs:569:877cdccbb3db","translation":"    /// 后面紧跟 `next`，两者之间不额外添加填充（为了对齐而补上的字节）。由于没有"}
+{"id":"library/core/src/alloc/layout.rs:570:d027216ad4ef","translation":"    /// 插入填充，所以 `next` 的对齐要求无关紧要，"}
+{"id":"library/core/src/alloc/layout.rs:571:81ad80f70d38","translation":"    /// 而且*完全*不会计入最后得到的布局。"}
+{"id":"library/core/src/alloc/layout.rs:573:1f2951a9e3ea","translation":"    /// 如果出现算术溢出（数值超出类型能表示的范围），就返回 `LayoutError`。"}
+{"id":"library/core/src/alloc/layout.rs:585:16388087c9e6","translation":"    /// 创建一个布局，描述 `[T; n]`（含 n 个 T 的数组）这样一条记录。"}
+{"id":"library/core/src/alloc/layout.rs:587:88bf847bd424","translation":"    /// 如果出现算术溢出，或者总大小会超过"}
+{"id":"library/core/src/alloc/layout.rs:588:0adcc8091380","translation":"    /// `isize::MAX`，就返回 `LayoutError`。"}
+{"id":"library/core/src/alloc/layout.rs:604:d27182e8547f","translation":"/// [`LayoutError`] 的旧名字。"}
+{"id":"library/core/src/alloc/layout.rs:607:65e5e6f52608","translation":"/// `LayoutError` 会在下面的情况下返回：传给"}
+{"id":"library/core/src/alloc/layout.rs:608:3ecf5554f929","translation":"/// `Layout::from_size_align`"}
+{"id":"library/core/src/alloc/layout.rs:609:7dc7523c3ab9","translation":"/// 或其他某个 `Layout` 构造函数（用来创建值的函数）"}
+{"id":"library/core/src/alloc/layout.rs:610:ee4e057b206b","translation":"/// 的参数，不满足文档写明的约束。"}
+{"id":"library/core/src/alloc/mod.rs:1:33693a3feab5","translation":"//! 内存分配 API（让程序申请和释放内存的接口）"}
+{"id":"library/core/src/alloc/mod.rs:26:7b610062972e","translation":"/// `AllocError` 这个错误表示内存分配失败，"}
+{"id":"library/core/src/alloc/mod.rs:27:6bac53720dde","translation":"/// 原因可能是系统资源已经耗尽，也可能是"}
+{"id":"library/core/src/alloc/mod.rs:28:47d10bb7e818","translation":"/// 把给定的输入参数和这个"}
+{"id":"library/core/src/alloc/mod.rs:29:974f92772349","translation":"/// 分配器（负责申请和释放内存的部件）搭配使用时出了问题。"}
+{"id":"library/core/src/alloc/mod.rs:45:8f493a69c63d","translation":"/// 实现 `Allocator` trait（规定类型需提供哪些能力的约定）的类型，可以分配、扩大、缩小和释放任意大小的"}
+{"id":"library/core/src/alloc/mod.rs:46:6732ca340c37","translation":"/// 数据块，这些数据块由 [`Layout`][] 描述。"}
+{"id":"library/core/src/alloc/mod.rs:48:2506ca243ecf","translation":"/// `Allocator` 主要设计用来实现在 ZST（零大小类型，即不占内存的类型）、引用或智能指针（带额外功能的指针）上，"}
+{"id":"library/core/src/alloc/mod.rs:49:2ff24aa0259c","translation":"/// 但也可以直接实现在真正拥有内存的那种底层类型上，只要它"}
+{"id":"library/core/src/alloc/mod.rs:50:e49240606549","translation":"/// 能守住必要的保证。一般来说，`MyAlloc([u8; N])` 这种类型的分配器，"}
+{"id":"library/core/src/alloc/mod.rs:51:79ea1fce960e","translation":"/// 必须先被固定（pin，让它一直留在内存里的同一个位置），或者用别的办法让它不可移动，否则就"}
+{"id":"library/core/src/alloc/mod.rs:52:0176ce006ff9","translation":"/// 无法安全地创建出来，也就谈不上正确。"}
+{"id":"library/core/src/alloc/mod.rs:54:b69daeee1add","translation":"/// 和 [`GlobalAlloc`][] 不同，`Allocator` 允许分配大小为零的内存。如果底层"}
+{"id":"library/core/src/alloc/mod.rs:55:ae24f6c958e0","translation":"/// 分配器不支持这种分配（比如 jemalloc），或者对此返回空指针（值是空地址的指针）"}
+{"id":"library/core/src/alloc/mod.rs:56:f1f8c67a520d","translation":"/// （比如 `libc::malloc`），实现就必须发现并处理好这种情况。"}
+{"id":"library/core/src/alloc/mod.rs:58:894496a2cda3","translation":"/// # 示例"}
+{"id":"library/core/src/alloc/mod.rs:60:11ca843364fd","translation":"/// 下面这个例子会记录当前存在（还没释放）的分配数量："}
+{"id":"library/core/src/alloc/mod.rs:93:6fd23b4fae2e","translation":"/// ## 实现要求"}
+{"id":"library/core/src/alloc/mod.rs:95:0765c98db404","translation":"/// 为了让这个 trait 既能灵活使用，又不破坏内存安全，实现者"}

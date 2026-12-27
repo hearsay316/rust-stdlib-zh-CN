@@ -1,0 +1,29 @@
+{"id":"library/core/src/ops/unsize.rs:3:bf605a83d888","translation":"/// 一个 trait，表明这是一个指针或指针的包装，"}
+{"id":"library/core/src/ops/unsize.rs:4:b28352677773","translation":"/// 可以对它指向的东西进行无大小化。"}
+{"id":"library/core/src/ops/unsize.rs:6:6e2c9b8cb8c7","translation":"/// 更多细节请看 [DST 强制转换 RFC][dst-coerce] 和 [nomicon 中关于强制转换的条目][nomicon-coerce]，"}
+{"id":"library/core/src/ops/unsize.rs:7:e555c869709f","translation":"/// 它们讲得更详细。"}
+{"id":"library/core/src/ops/unsize.rs:9:0c77e0c989a9","translation":"/// 对于内建的指针类型，如果 `T: Unsize<U>`，指向 `T` 的指针会强制转换为指向 `U` 的指针，"}
+{"id":"library/core/src/ops/unsize.rs:10:e4388d4c01ad","translation":"/// 做法是从瘦指针转换成胖指针。"}
+{"id":"library/core/src/ops/unsize.rs:12:d66572af81bd","translation":"/// 对于自定义类型，这里的强制转换是通过把 `Foo<T>` 强制转换为 `Foo<U>` 来工作的，"}
+{"id":"library/core/src/ops/unsize.rs:13:e617fcf4fe9d","translation":"/// 前提是存在一个 `CoerceUnsized<Foo<U>> for Foo<T>` 的实现。"}
+{"id":"library/core/src/ops/unsize.rs:14:5c24bf4f7afe","translation":"/// 只有当 `Foo<T>` 只有一个涉及"}
+{"id":"library/core/src/ops/unsize.rs:15:4126ba943cf6","translation":"/// `T` 的非 phantomdata 字段时，才能写这样一个实现。如果那个字段的类型是 `Bar<T>`，就必须存在一个"}
+{"id":"library/core/src/ops/unsize.rs:16:5e0b38d2d0d5","translation":"/// `CoerceUnsized<Bar<U>> for Bar<T>` 的实现。这个强制转换的工作方式是"}
+{"id":"library/core/src/ops/unsize.rs:17:2aa7424fa7a4","translation":"/// 把 `Bar<T>` 字段强制转换为 `Bar<U>`，并填充其余的字段，"}
+{"id":"library/core/src/ops/unsize.rs:18:12bec5cfb372","translation":"/// 它们来自 `Foo<T>`，用来创建一个 `Foo<U>`。这实际上会一路深入到一个指针"}
+{"id":"library/core/src/ops/unsize.rs:19:5d0780c5b895","translation":"/// 字段并强制转换它。"}
+{"id":"library/core/src/ops/unsize.rs:21:322a9d315e58","translation":"/// 一般来说，对于智能指针，你会实现"}
+{"id":"library/core/src/ops/unsize.rs:22:b269530a972e","translation":"/// `CoerceUnsized<Ptr<U>> for Ptr<T> where T: Unsize<U>, U: ?Sized`，并在"}
+{"id":"library/core/src/ops/unsize.rs:23:8c706b2e5d55","translation":"/// `T` 本身上加一个可选的 `?Sized` 约束。对于直接嵌入 `T` 的包装类型，"}
+{"id":"library/core/src/ops/unsize.rs:24:5be747333cbd","translation":"/// 例如 `Cell<T>` 和 `RefCell<T>`，你"}
+{"id":"library/core/src/ops/unsize.rs:25:e2c03d8d9c59","translation":"/// 可以直接实现 `CoerceUnsized<Wrap<U>> for Wrap<T> where T: CoerceUnsized<U>`。"}
+{"id":"library/core/src/ops/unsize.rs:26:467c48ad2ca7","translation":"/// 这会让像 `Cell<Box<T>>` 这样的类型的强制转换能工作。"}
+{"id":"library/core/src/ops/unsize.rs:28:3c4831fc2ca9","translation":"/// [`Unsize`][unsize] 用来标记那些在指针后面时可以被强制转换为 DST 的类型。"}
+{"id":"library/core/src/ops/unsize.rs:29:5ee1b10b944a","translation":"/// 它由编译器自动实现。"}
+{"id":"library/core/src/ops/unsize.rs:31:e1bdca382e85","translation":"/// [dst-coerce]: https://rust-lang.github.io/rfcs/0982-dst-coercion.html"}
+{"id":"library/core/src/ops/unsize.rs:32:3926cd19d544","translation":"/// [unsize]: crate::marker::Unsize"}
+{"id":"library/core/src/ops/unsize.rs:33:472fd98d4a6f","translation":"/// [nomicon-coerce]: ../../nomicon/coercions.html"}
+{"id":"library/core/src/ops/unsize.rs:74:c44774e07347","translation":"/// `DispatchFromDyn` 用于 dyn 兼容性[^1]检查的实现中（具体来说"}
+{"id":"library/core/src/ops/unsize.rs:75:b56656a751ba","translation":"/// 是允许任意的 self 类型），以保证一个方法的接收者类型可以被分派。"}
+{"id":"library/core/src/ops/unsize.rs:77:29dc365c07ca","translation":"/// 注意：`DispatchFromDyn` 曾一度叫作 `CoerceSized`（并且有着略有"}
+{"id":"library/core/src/ops/unsize.rs:78:c76994581827","translation":"/// 不同的解释）。"}

@@ -1,0 +1,33 @@
+{"id":"library/core/src/marker.rs:753:a12d60a5526a","translation":"/// 有时你会遇到这样的情况：你有一些没用到的类型参数，它们"}
+{"id":"library/core/src/marker.rs:754:f0575645356d","translation":"/// 指明结构体和哪种类型的数据“绑定”在一起，尽管那种"}
+{"id":"library/core/src/marker.rs:755:ada2835190d6","translation":"/// 数据实际上并不在结构体里。下面是一个"}
+{"id":"library/core/src/marker.rs:756:c6d554a5534f","translation":"/// 在 [FFI]（外部函数接口，让 Rust 和其他语言写的代码互相调用）中出现的例子。外部接口使用"}
+{"id":"library/core/src/marker.rs:757:17d0fa923c28","translation":"/// `*mut ()` 类型的句柄（handle，用来指代某个值的小标记）来指代不同"}
+{"id":"library/core/src/marker.rs:758:3171b848df55","translation":"/// 类型的 Rust 值。我们用一个幽灵类型参数来记录对应的 Rust 类型，把它放在"}
+{"id":"library/core/src/marker.rs:759:b3edb69a79b9","translation":"/// 结构体 `ExternalResource` 上，这个结构体包装了一个句柄。"}
+{"id":"library/core/src/marker.rs:761:b08abc6d4cfd","translation":"/// [FFI]: ../../book/ch19-01-unsafe-rust.html#using-extern-functions-to-call-external-code"}
+{"id":"library/core/src/marker.rs:795:8a551e75ced6","translation":"/// ## 所有权与丢弃检查（drop check）"}
+{"id":"library/core/src/marker.rs:797:0a8e06c61c82","translation":"/// `PhantomData` 和丢弃检查之间的确切相互作用，**将来可能会改变**。"}
+{"id":"library/core/src/marker.rs:799:cd12d60ee3d8","translation":"/// 目前，加上一个 `PhantomData<T>` 类型的字段，意味着你的类型在极其罕见的情形下 *拥有* 类型为"}
+{"id":"library/core/src/marker.rs:800:2edac19df631","translation":"/// `T` 的数据。这反过来会影响 Rust 编译器的[丢弃检查][drop check]"}
+{"id":"library/core/src/marker.rs:801:96d106697ebe","translation":"/// 分析。确切的规则请看[丢弃检查][drop check]的文档。"}
+{"id":"library/core/src/marker.rs:803:2193c2b23039","translation":"/// ## 内存布局"}
+{"id":"library/core/src/marker.rs:805:1ec6b7f0cab5","translation":"/// 对所有的 `T`，以下几点是有保证的："}
+{"id":"library/core/src/marker.rs:806:ef100a14c0cf","translation":"/// * `size_of::<PhantomData<T>>() == 0`"}
+{"id":"library/core/src/marker.rs:807:a455ec03e7c5","translation":"/// * `align_of::<PhantomData<T>>() == 1`"}
+{"id":"library/core/src/marker.rs:809:163976a4b784","translation":"/// [drop check]: Drop#drop-check"}
+{"id":"library/core/src/marker.rs:869:fb4ea5f2cd04","translation":"/// 编译器内部使用的 trait，用来说明枚举判别值（discriminant，枚举里用来区分各个变体的编号）的类型。"}
+{"id":"library/core/src/marker.rs:871:27db504e50d8","translation":"/// 这个 trait 会为每一种类型自动实现，并且不会给"}
+{"id":"library/core/src/marker.rs:872:efbaf2481f30","translation":"/// [`mem::Discriminant`] 增加任何保证。用 transmute（强行把值按另一种类型重新解释）"}
+{"id":"library/core/src/marker.rs:873:590c78d24db5","translation":"/// 在 `DiscriminantKind::Discriminant` 和 `mem::Discriminant` 之间转换，属于**未定义行为**（Rust 不规定会发生什么）。"}
+{"id":"library/core/src/marker.rs:875:aa35a3dc1e97","translation":"/// [`mem::Discriminant`]: crate::mem::Discriminant"}
+{"id":"library/core/src/marker.rs:885:2797a847d2d3","translation":"    /// 判别值的类型，它必须满足"}
+{"id":"library/core/src/marker.rs:886:c45075fafcb5","translation":"    /// `mem::Discriminant` 所要求的 trait 约束。"}
+{"id":"library/core/src/marker.rs:891:b3324a516d3e","translation":"/// 用来判断一个类型的内部是否"}
+{"id":"library/core/src/marker.rs:892:97c1995cbea2","translation":"/// 含有 `UnsafeCell`，但不包括隔着一次间接引用（indirection，要经过指针或引用才能到达）的情况。"}
+{"id":"library/core/src/marker.rs:893:6b1da6439ec6","translation":"/// 例如，这会影响该类型的一个 `static`（静态变量）"}
+{"id":"library/core/src/marker.rs:894:011678f255d1","translation":"/// 会被放进只读的静态内存，还是可写的静态内存。"}
+{"id":"library/core/src/marker.rs:895:5a897252fe1f","translation":"/// 它还可以用来声明：某个具有泛型类型的常量"}
+{"id":"library/core/src/marker.rs:896:d48ab2ada5ce","translation":"/// 不会含有内部可变性，从而允许"}
+{"id":"library/core/src/marker.rs:897:7553cd99e99a","translation":"/// 把这个常量放到引用后面。"}
+{"id":"library/core/src/marker.rs:899:9dc13696f1bc","translation":"/// # 安全要求"}

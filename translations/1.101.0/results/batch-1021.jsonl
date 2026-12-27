@@ -1,0 +1,31 @@
+{"id":"library/core/src/pin.rs:1846:602c233be8d3","translation":"/// [`Pin`] 用到的任何安全 trait 提供“恶意的”实现。"}
+{"id":"library/core/src/pin.rs:1848:9dbceacacd94","translation":"/// ## 指针必须始终引用同一个对象"}
+{"id":"library/core/src/pin.rs:1850:2e21f72d21f8","translation":"/// 在同一个 `Pin<P>` 实例上调用 [`deref`]/[`deref_mut`] 必须"}
+{"id":"library/core/src/pin.rs:1851:b4a3bbcd8ed9","translation":"/// 始终引用同一个对象。也就是说，这些方法返回的地址"}
+{"id":"library/core/src/pin.rs:1852:ba113dd56d1d","translation":"/// 不能改变。即使指针类型被移动了，这也适用。"}
+{"id":"library/core/src/pin.rs:1854:a6ebd0607575","translation":"/// 这些强制转换也必须不改变底层的基本类型。这里，"}
+{"id":"library/core/src/pin.rs:1855:96b3d050bc7b","translation":"/// trait 对象的基本类型是虚表所对应的类型。"}
+{"id":"library/core/src/pin.rs:1856:afa373f31d4f","translation":"/// 切片的基本类型是元素类型相同、长度为"}
+{"id":"library/core/src/pin.rs:1857:32379319394a","translation":"/// 元数据中指定长度的数组。有大小的类型的基本类型就是"}
+{"id":"library/core/src/pin.rs:1858:68950087de4f","translation":"/// 这个类型本身。"}
+{"id":"library/core/src/pin.rs:1860:5380cf2de768","translation":"/// 例如，在对一个固定的指针进行无大小化强制转换之后，`deref_mut` 不能"}
+{"id":"library/core/src/pin.rs:1861:8793eafc913a","translation":"/// 返回一个包装它转换前所引用的值的 `#[repr(transparent)]` 包装器，"}
+{"id":"library/core/src/pin.rs:1862:75d54952726a","translation":"/// 即使地址没有变。"}
+{"id":"library/core/src/pin.rs:1864:b29a018646b9","translation":"/// ## 指针不能移动它指向的东西"}
+{"id":"library/core/src/pin.rs:1866:995c9865511a","translation":"/// [`deref_mut`] 方法和指针类型的析构函数是用"}
+{"id":"library/core/src/pin.rs:1867:be4642f1bb8d","translation":"/// `&mut self` 接收者调用的，但它们的行为必须就像接收者是 `self: Pin<&mut"}
+{"id":"library/core/src/pin.rs:1868:ccd09bc26d37","translation":"/// Self>` 一样。也就是说，它们不能从底层的值中移动出去。"}
+{"id":"library/core/src/pin.rs:1870:ab98398911e4","translation":"/// 例如，`deref_mut` 不能对内部的值调用 `swap`。"}
+{"id":"library/core/src/pin.rs:1872:b010446d1eba","translation":"/// ## 对指针的共享访问"}
+{"id":"library/core/src/pin.rs:1874:a4b679a74ed1","translation":"/// 如果这个指针类型用 `&P` 引用作为这个值没有被"}
+{"id":"library/core/src/pin.rs:1875:e81f05719a32","translation":"/// 固定的证据，那么它不能把传给 [`Clone`] 或格式化 trait 的 `&self` 参数"}
+{"id":"library/core/src/pin.rs:1876:b661a8829710","translation":"/// （[`fmt::Debug`]、[`fmt::Display`]、[`fmt::Pointer`]）"}
+{"id":"library/core/src/pin.rs:1877:f77589769c79","translation":"/// 当作这样的证据。"}
+{"id":"library/core/src/pin.rs:1879:d55f1ddba61f","translation":"/// 例如，给定一个 `Pin<Arc<T>>`，没有办法得到一个 `&Arc<T>`"}
+{"id":"library/core/src/pin.rs:1880:5f0de94dd6b9","translation":"/// （注意 `Deref` 只给出一个 `&T`）。因此，[`Arc`] 类型可以"}
+{"id":"library/core/src/pin.rs:1881:851aa936c456","translation":"/// 假定一个 `&Arc<T>` 值只可能在 `T` 没有被固定时存在，"}
+{"id":"library/core/src/pin.rs:1882:14ad03265557","translation":"/// 这证明了 [`Arc::get_mut`] 方法的健全性。"}
+{"id":"library/core/src/pin.rs:1884:ba87e2ff77ce","translation":"/// ## 克隆固定的指针"}
+{"id":"library/core/src/pin.rs:1886:c201ca29b510","translation":"/// 当一个 [`Pin<P>`] 被克隆时，`clone` 返回的 `P` 指针值"}
+{"id":"library/core/src/pin.rs:1887:885ab27c8e66","translation":"/// 会被传给 [`Pin::new_unchecked`]。[`Clone`] 的实现必须"}
+{"id":"library/core/src/pin.rs:1888:29a34e7dbbde","translation":"/// 返回一个让这样做是健全的值。"}

@@ -1,0 +1,29 @@
+{"id":"library/core/src/convert/mod.rs:204:d8007b0c5b36","translation":"/// [`String`]: ../../std/string/struct.String.html"}
+{"id":"library/core/src/convert/mod.rs:221:f4200e2246d0","translation":"    /// 把这个类型转换为输入类型（通常会自动推断）的共享引用（只能读取数据的引用）。"}
+{"id":"library/core/src/convert/mod.rs:226:fa22ec6dd086","translation":"/// 用来做开销很小的“可变引用到可变引用”转换。"}
+{"id":"library/core/src/convert/mod.rs:228:71179046e280","translation":"/// 这个 trait 和 [`AsRef`] 类似，但用来在可变"}
+{"id":"library/core/src/convert/mod.rs:229:145b97a42752","translation":"/// 引用之间进行转换。如果需要的转换开销很大，更好的做法是"}
+{"id":"library/core/src/convert/mod.rs:230:ccae2bf58652","translation":"/// 实现 [`From`]（让 `&mut T` 能转换成目标类型），或者另写一个专门的函数。"}
+{"id":"library/core/src/convert/mod.rs:232:ea9a56377c68","translation":"/// **注意：这个 trait 的实现绝不能失败**。如果转换可能失败，请"}
+{"id":"library/core/src/convert/mod.rs:233:f70148ce708c","translation":"/// 改用一个专门的方法，让它返回 [`Option<T>`] 或 [`Result<T, E>`]。"}
+{"id":"library/core/src/convert/mod.rs:235:320dda5da9d4","translation":"/// # 泛型实现"}
+{"id":"library/core/src/convert/mod.rs:237:a5b3e112c68c","translation":"/// 如果内层类型是可变引用，`AsMut` 会自动解引用（自动穿过引用去找它指向的值）"}
+{"id":"library/core/src/convert/mod.rs:238:260facb92596","translation":"/// （例如：不管 `foo` 的类型是 `&mut Foo` 还是 `&mut &mut Foo`，`foo.as_mut()` 的效果都一样）。"}
+{"id":"library/core/src/convert/mod.rs:240:2df71b22042c","translation":"/// 注意：由于历史上的原因，上面这条目前并不是对所有"}
+{"id":"library/core/src/convert/mod.rs:241:6a9b8def15ab","translation":"/// [能以可变方式解引用的类型][mutably dereferenceable types]都成立。例如，`foo.as_mut()` 的效果就*不会*和"}
+{"id":"library/core/src/convert/mod.rs:242:c0f3c72ca70c","translation":"/// `Box::new(foo).as_mut()` 相同。实际上，许多智能指针（能访问数据，还能处理额外任务的指针）也提供了 `as_mut` 实现，但它们只是"}
+{"id":"library/core/src/convert/mod.rs:243:a1ebfebf9341","translation":"/// 返回一个指向[被指向的值][pointed-to value]的引用（并没有做开销很小的"}
+{"id":"library/core/src/convert/mod.rs:244:007457c2a381","translation":"/// “引用到引用”转换）。不过，不应该只是为了做可变解引用就使用 [`AsMut::as_mut`]；"}
+{"id":"library/core/src/convert/mod.rs:245:fcbe9d3e38fe","translation":"/// 这种情况可以改用 [`Deref` 强制转换]['`Deref` coercion']："}
+{"id":"library/core/src/convert/mod.rs:247:2cf9a5c104ba","translation":"/// [mutably dereferenceable types]: core::ops::DerefMut"}
+{"id":"library/core/src/convert/mod.rs:248:3ed8f5555bef","translation":"/// [pointed-to value]: core::ops::Deref::Target"}
+{"id":"library/core/src/convert/mod.rs:249:ee30163d68e3","translation":"/// ['`Deref` coercion']: core::ops::DerefMut#mutable-deref-coercion"}
+{"id":"library/core/src/convert/mod.rs:259:ea584b1c5298","translation":"/// 实现了 [`DerefMut`] 的类型，可以考虑再加上 `AsMut<T>` 的实现，写法"}
+{"id":"library/core/src/convert/mod.rs:260:10fe807b5eec","translation":"/// 如下："}
+{"id":"library/core/src/convert/mod.rs:262:a0785a722546","translation":"/// [`DerefMut`]: core::ops::DerefMut"}
+{"id":"library/core/src/convert/mod.rs:288:ed73653c5a47","translation":"/// # 自反性"}
+{"id":"library/core/src/convert/mod.rs:290:1a2b853b31a3","translation":"/// 理想情况下，`AsMut` 应该是自反的（也就是能转换成它自己），也就是说，应该有一个 `impl<T: ?Sized> AsMut<T> for T`"}
+{"id":"library/core/src/convert/mod.rs:291:376f0f0d578c","translation":"/// 的实现，其中的 [`as_mut`] 只是原样返回传入的参数。"}
+{"id":"library/core/src/convert/mod.rs:292:4301f9ef1471","translation":"/// 由于技术上的限制，目前*没有*提供这样的通用实现（自动适用于一整类类型的实现）。限制来自"}
+{"id":"library/core/src/convert/mod.rs:293:a2ebf231da57","translation":"/// Rust 的类型系统：它会和另一个已有的通用实现重叠（两种实现会同时适用于同一个类型），那个实现是为"}
+{"id":"library/core/src/convert/mod.rs:294:29e42325dacc","translation":"/// `&mut T where T: AsMut<U>` 写的，正是它让 `AsMut` 能够自动解引用（见上文“泛型"}

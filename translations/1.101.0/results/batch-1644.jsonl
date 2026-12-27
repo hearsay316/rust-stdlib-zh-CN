@@ -1,0 +1,33 @@
+{"id":"library/std/src/path.rs:3666:209ac3da9a72","translation":"    /// # 另请参阅"}
+{"id":"library/std/src/path.rs:3668:3f261793c227","translation":"    /// 这是一个把错误都当成 false 的便捷函数。如果你想"}
+{"id":"library/std/src/path.rs:3669:61228f18f121","translation":"    /// 检查错误，请调用 [`fs::symlink_metadata`] 并处理它的 [`Result`]。然后再调用"}
+{"id":"library/std/src/path.rs:3670:0c30e5bd35a5","translation":"    /// [`fs::Metadata::is_symlink`]，如果结果是 [`Ok`] 的话。"}
+{"id":"library/std/src/path.rs:3677:d53a3ef6953d","translation":"    /// 把一个 [`Box<Path>`](Box) 转换成 [`PathBuf`]，不复制，也不"}
+{"id":"library/std/src/path.rs:3678:4b1cecb52ba2","translation":"    /// 分配。"}
+{"id":"library/std/src/path.rs:3714:a51eb66622ca","translation":"/// 一个辅助结构，用来配合 [`format!`] 和 `{}` 安全地打印路径。"}
+{"id":"library/std/src/path.rs:3716:118aa1e58a6c","translation":"/// 一个 [`Path`] 可能包含非 Unicode 数据。这个 `struct` 实现了"}
+{"id":"library/std/src/path.rs:3717:3368f40d46cb","translation":"/// [`Display`] trait，以一种能缓解这个问题的方式。它是由"}
+{"id":"library/std/src/path.rs:3718:af36a81dc9fb","translation":"/// [`Path`] 上的 [`display`](Path::display) 方法创建的。根据平台的不同，这可能做有损"}
+{"id":"library/std/src/path.rs:3719:1ce143acedac","translation":"/// 转换。如果你想要一个对路径进行转义的实现，"}
+{"id":"library/std/src/path.rs:3720:ad2f76c4afff","translation":"/// 请改用 [`Debug`]。"}
+{"id":"library/std/src/path.rs:3722:c1aa54c3deb0","translation":"/// # 示例"}
+{"id":"library/std/src/path.rs:3732:88ff1e7872d1","translation":"/// [`Display`]: fmt::Display"}
+{"id":"library/std/src/path.rs:3733:eb6472a766d9","translation":"/// [`format!`]: crate::format"}
+{"id":"library/std/src/path.rs:4053:09d6397b1f0f","translation":"/// 在不访问文件系统的情况下把这个路径变成绝对路径。"}
+{"id":"library/std/src/path.rs:4055:07cb7b30946d","translation":"/// 如果这个路径是相对路径，就把当前目录用作基准目录。"}
+{"id":"library/std/src/path.rs:4056:701d51297780","translation":"/// 所有中间组件都会按照平台特有的"}
+{"id":"library/std/src/path.rs:4057:0de72e0d8ab9","translation":"/// 规则来解析，但和 [`canonicalize`][crate::fs::canonicalize] 不同，这"}
+{"id":"library/std/src/path.rs:4058:d2f9d4b17cbf","translation":"/// 不会解析符号链接，即使路径不存在也可能成功。"}
+{"id":"library/std/src/path.rs:4060:9f30d9f08e12","translation":"/// 如果 `path` 是空的，或者获取"}
+{"id":"library/std/src/path.rs:4061:85aaff644ef4","translation":"/// [当前目录][crate::env::current_dir] 失败，就会"}
+{"id":"library/std/src/path.rs:4062:39a2eab89066","translation":"/// 返回一个错误。"}
+{"id":"library/std/src/path.rs:4064:0f7e538bd0e6","translation":"/// # 平台特有的行为"}
+{"id":"library/std/src/path.rs:4066:09bf0fd31a30","translation":"/// 在 POSIX 平台上，路径是按照 [POSIX 语义][posix-semantics] 解析的，"}
+{"id":"library/std/src/path.rs:4067:ec286b445c8d","translation":"/// 只是它不会去解析符号链接。这意味着它会保留 `..`"}
+{"id":"library/std/src/path.rs:4068:5706a347017c","translation":"/// 组件和结尾的分隔符。"}
+{"id":"library/std/src/path.rs:4070:9aae708fbe91","translation":"/// 在 Windows 上，对于原样（verbatim）路径，这会直接返回给定的路径。对于其他"}
+{"id":"library/std/src/path.rs:4071:f0426b71cadc","translation":"/// 路径，这目前相当于调用"}
+{"id":"library/std/src/path.rs:4072:3b91a2d79855","translation":"/// [`GetFullPathNameW`][windows-path]。"}
+{"id":"library/std/src/path.rs:4074:c73d80b7a6fc","translation":"/// 在 Cygwin 上，这目前相当于调用 [`cygwin_conv_path`][cygwin-path]，"}
+{"id":"library/std/src/path.rs:4075:999f9538f07f","translation":"/// 模式为 `CCP_WIN_A_TO_POSIX`，然后像其他 POSIX 平台那样处理。"}
+{"id":"library/std/src/path.rs:4076:7fef29b687e3","translation":"/// 如果给定的是一个 Windows 路径，它会被转换成一个绝对的 POSIX 路径，而不"}

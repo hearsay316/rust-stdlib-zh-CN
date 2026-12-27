@@ -1,0 +1,32 @@
+{"id":"library/core/src/cmp.rs:1277:0a5a4a0e7d0a","translation":"/// 某个 crate 多加了几个 `PartialOrd` 实现，就可能导致下游 crate 构建失败。"}
+{"id":"library/core/src/cmp.rs:1279:976b6e5f463a","translation":"/// ## 推论"}
+{"id":"library/core/src/cmp.rs:1281:0c7afafe4cda","translation":"/// 下面这些推论都可以由上面的要求推出："}
+{"id":"library/core/src/cmp.rs:1283:d6b9caece3dd","translation":"/// - `<` 和 `>` 的不自反性（一个值不会小于或大于它自己）：`!(a < a)`、`!(a > a)`"}
+{"id":"library/core/src/cmp.rs:1284:355abb398608","translation":"/// - `>` 的传递性：如果 `a > b` 且 `b > c`，那么 `a > c`"}
+{"id":"library/core/src/cmp.rs:1285:f61409e19c2c","translation":"/// - `partial_cmp` 的对偶性：`partial_cmp(a, b) == partial_cmp(b, a).map(Ordering::reverse)`"}
+{"id":"library/core/src/cmp.rs:1287:151b0d2073dc","translation":"/// ## 严格偏序与非严格偏序"}
+{"id":"library/core/src/cmp.rs:1289:17b798299250","translation":"/// `<` 和 `>` 运算符的行为符合*严格*偏序。但是，`<=` 和 `>=`"}
+{"id":"library/core/src/cmp.rs:1290:b2b011805cce","translation":"/// 的行为**不**符合*非严格*偏序。这是因为在数学上，非严格"}
+{"id":"library/core/src/cmp.rs:1291:511d714eac1a","translation":"/// 偏序要求具有自反性（每个值都和它自己有这种关系），也就是说 `a <= a` 必须对"}
+{"id":"library/core/src/cmp.rs:1292:256d22cdab43","translation":"/// 每个 `a` 都成立。但对实现了 `PartialOrd` 的类型来说，情况并不总是如此，例如："}
+{"id":"library/core/src/cmp.rs:1299:3677338e44fd","translation":"/// ## 可派生"}
+{"id":"library/core/src/cmp.rs:1301:302880d6ab87","translation":"/// 这个 trait 可以配合 `#[derive]` 使用。"}
+{"id":"library/core/src/cmp.rs:1303:8754dc857cbc","translation":"/// 在结构体（把几个字段放在一起组成的类型）上用 `derive` 派生时，它会生成一种"}
+{"id":"library/core/src/cmp.rs:1304:2040f4094ca4","translation":"/// [字典序](https://en.wikipedia.org/wiki/Lexicographic_order)（像查词典那样逐个比较），依据是结构体各个字段"}
+{"id":"library/core/src/cmp.rs:1305:6af20aa76e78","translation":"/// 从上到下的声明顺序。"}
+{"id":"library/core/src/cmp.rs:1307:d5716f0389f9","translation":"/// 在枚举（只有固定几种取值的类型）上用 `derive` 派生时，各个变体（枚举的一种取值）先按判别值"}
+{"id":"library/core/src/cmp.rs:1308:179e502d1131","translation":"/// （discriminant，枚举里用来区分变体的数值）来排序，判别值相同时再按字段排序。默认情况下，写在前面的变体判别值"}
+{"id":"library/core/src/cmp.rs:1309:72d411b3f34d","translation":"/// 最小，写在最后面的变体判别值最大。下面是一个例子："}
+{"id":"library/core/src/cmp.rs:1321:b0e5d34415f6","translation":"/// 不过，手动设置判别值可以改变这种默认行为："}
+{"id":"library/core/src/cmp.rs:1333:c17b7cb607e6","translation":"/// ## 如何实现 `PartialOrd`？"}
+{"id":"library/core/src/cmp.rs:1335:cdccb072c996","translation":"/// `PartialOrd` 只要求实现 [`partial_cmp`] 方法，其余方法"}
+{"id":"library/core/src/cmp.rs:1336:5e5e31c26707","translation":"/// 会由默认实现自动生成。"}
+{"id":"library/core/src/cmp.rs:1338:543ccc3d22f6","translation":"/// 不过，对于不具有全序"}
+{"id":"library/core/src/cmp.rs:1339:a97405e9732d","translation":"/// （任意两个值都能比出先后）的类型，仍然可以单独实现其余的方法。例如，对浮点数（带小数点的数）来说，`NaN < 0 == false` 和 `NaN >= 0 == false`"}
+{"id":"library/core/src/cmp.rs:1340:feb421525da1","translation":"/// （参见 IEEE 754-2008 第 5.11 节）。"}
+{"id":"library/core/src/cmp.rs:1342:e1a2898669ce","translation":"/// `PartialOrd` 要求你的类型实现了 [`PartialEq`]。"}
+{"id":"library/core/src/cmp.rs:1344:dc894ef26f94","translation":"/// 如果你的类型实现了 [`Ord`]，就可以借助 [`cmp`] 来实现 [`partial_cmp`]："}
+{"id":"library/core/src/cmp.rs:1376:d5e6ed419d40","translation":"/// 你可能也会发现，在你的类型的各个字段上使用 [`partial_cmp`] 很有用。下面是一个例子，例子里的"}
+{"id":"library/core/src/cmp.rs:1377:ff24f14ebb0c","translation":"/// `Person` 类型带有一个浮点数字段 `height`，排序时只用这一个"}
+{"id":"library/core/src/cmp.rs:1378:e4d076e043ae","translation":"/// 字段："}
+{"id":"library/core/src/cmp.rs:1402:d04540d198ae","translation":"/// ## 错误实现 `PartialOrd` 的例子"}

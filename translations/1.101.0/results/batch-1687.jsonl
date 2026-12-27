@@ -1,0 +1,33 @@
+{"id":"library/std/src/sync/mpmc/mod.rs:218:6cac289ce157","translation":"/// 其中每个 [`send`] 都要等到有配对的 [`recv`] 出现才会返回。"}
+{"id":"library/std/src/sync/mpmc/mod.rs:220:aa7be69c38f0","translation":"/// 可以克隆 [`Sender`]，以便向同一个通道多次 [`send`]"}
+{"id":"library/std/src/sync/mpmc/mod.rs:221:2273106ee81a","translation":"/// 消息。[`Receiver`] 也可以克隆，从而拥有多个接收端。"}
+{"id":"library/std/src/sync/mpmc/mod.rs:223:2982a7c0c4ed","translation":"/// 和异步通道一样，如果在尝试发送消息时，[`Receiver`] 已经断开连接，"}
+{"id":"library/std/src/sync/mpmc/mod.rs:224:e3d08aed50a1","translation":"/// 也就是用 [`Sender`] 调用 [`send`] 时，[`send`] 方法会返回"}
+{"id":"library/std/src/sync/mpmc/mod.rs:225:2f462fcdabf8","translation":"/// [`SendError`]。类似地，如果在尝试接收消息时，[`Sender`] 已经断开连接，"}
+{"id":"library/std/src/sync/mpmc/mod.rs:226:c0366672221b","translation":"/// 也就是调用 [`recv`] 时，[`recv`] 方法会返回一个 [`RecvError`]。"}
+{"id":"library/std/src/sync/mpmc/mod.rs:228:72e26983c77e","translation":"/// [`send`]: Sender::send"}
+{"id":"library/std/src/sync/mpmc/mod.rs:229:e61093b5a6db","translation":"/// [`recv`]: Receiver::recv"}
+{"id":"library/std/src/sync/mpmc/mod.rs:231:590b0d25f405","translation":"/// # 示例"}
+{"id":"library/std/src/sync/mpmc/mod.rs:266:71bd6717fdc8","translation":"/// Rust 同步 [`channel`] 类型的发送端。"}
+{"id":"library/std/src/sync/mpmc/mod.rs:268:2ca5a98d4af2","translation":"/// 可以通过 [`send`] 经由这个通道发送消息。"}
+{"id":"library/std/src/sync/mpmc/mod.rs:270:9e8be42d62ee","translation":"/// 注意：所有发送端（最初的那个和它的克隆）都必须被丢弃（drop），接收端"}
+{"id":"library/std/src/sync/mpmc/mod.rs:271:16e112adf843","translation":"/// 通过 [`Receiver::recv`] 接收消息时才会停止阻塞。"}
+{"id":"library/std/src/sync/mpmc/mod.rs:273:85c467714bbf","translation":"/// [`send`]: Sender::send"}
+{"id":"library/std/src/sync/mpmc/mod.rs:275:72e2b3f1281c","translation":"/// # 示例"}
+{"id":"library/std/src/sync/mpmc/mod.rs:307:9fa648d74032","translation":"/// 几种不同风格的发送端。"}
+{"id":"library/std/src/sync/mpmc/mod.rs:309:33394ff9934a","translation":"    /// 基于预先分配好的数组实现的有界通道。"}
+{"id":"library/std/src/sync/mpmc/mod.rs:312:8fd1a7d75293","translation":"    /// 用链表实现的无界通道。"}
+{"id":"library/std/src/sync/mpmc/mod.rs:315:54669d1fbf22","translation":"    /// 零容量通道。"}
+{"id":"library/std/src/sync/mpmc/mod.rs:330:c238c212ce44","translation":"    /// 尝试向通道发送一条消息，且不会阻塞（不会停下来等待）。"}
+{"id":"library/std/src/sync/mpmc/mod.rs:332:6a277c808849","translation":"    /// 这个方法会立即把消息发送到通道里；如果通道已满或已断开连接，则会"}
+{"id":"library/std/src/sync/mpmc/mod.rs:333:159ce21ac8db","translation":"    /// 返回一个错误。返回的错误里包含原来的那条消息。"}
+{"id":"library/std/src/sync/mpmc/mod.rs:335:eb969c05977d","translation":"    /// 如果在零容量通道上调用，只有恰好同时"}
+{"id":"library/std/src/sync/mpmc/mod.rs:336:7f301bb17222","translation":"    /// 在通道另一端有接收操作在进行时，这个方法才能把消息发送出去。"}
+{"id":"library/std/src/sync/mpmc/mod.rs:338:c21c515bed55","translation":"    /// # 示例"}
+{"id":"library/std/src/sync/mpmc/mod.rs:358:cdca036293e0","translation":"    /// 尝试通过这个通道发送一个值，如果无法发送，就把这个值"}
+{"id":"library/std/src/sync/mpmc/mod.rs:359:169a3049666d","translation":"    /// 原样返回。"}
+{"id":"library/std/src/sync/mpmc/mod.rs:361:c600f23b02c7","translation":"    /// 发送成功的情形是：确认通道的另一端"}
+{"id":"library/std/src/sync/mpmc/mod.rs:362:0bda3c3bb444","translation":"    /// 还没有挂断。发送失败的情形则是："}
+{"id":"library/std/src/sync/mpmc/mod.rs:363:5aecdb5b1f72","translation":"    /// 对应的接收端已经被释放（它占用的内存已被回收）。注意，"}
+{"id":"library/std/src/sync/mpmc/mod.rs:364:fb3cf8ea339c","translation":"    /// 返回值为 [`Err`] 意味着数据永远不会"}
+{"id":"library/std/src/sync/mpmc/mod.rs:365:ae5db7c2242b","translation":"    /// 被接收到；但返回值为 [`Ok`] *并不* 意味着数据"}

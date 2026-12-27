@@ -1,0 +1,31 @@
+{"id":"library/core/src/marker.rs:542:4ce7d5d11715","translation":"/// 不是 `Sync` 的类型，是那些以线程不安全（多个线程同时用可能出问题）的方式带有“内部"}
+{"id":"library/core/src/marker.rs:543:1d2ee9df902d","translation":"/// 可变性”（interior mutability，通过共享引用也能修改内部数据）的类型，比如 [`Cell`][cell]"}
+{"id":"library/core/src/marker.rs:544:20d5c72a7a63","translation":"/// 和 [`RefCell`][refcell]。这些类型允许"}
+{"id":"library/core/src/marker.rs:545:bf991a793c99","translation":"/// 即使通过不可变的共享引用，也能修改"}
+{"id":"library/core/src/marker.rs:546:06a47e524c14","translation":"/// 自己的内容。例如，[`Cell<T>`][cell] 的 `set` 方法接收的是 `&self`，所以它只需要"}
+{"id":"library/core/src/marker.rs:547:0d9629a76791","translation":"/// 一个共享引用 [`&Cell<T>`][cell]。这个方法不做任何"}
+{"id":"library/core/src/marker.rs:548:0990f7ca164e","translation":"/// 同步，因此 [`Cell`][cell] 不能是 `Sync`。"}
+{"id":"library/core/src/marker.rs:550:c0663956261a","translation":"/// 非 `Sync` 类型的另一个例子是引用计数"}
+{"id":"library/core/src/marker.rs:551:001f683c05dd","translation":"/// （reference counting，记录着当前有几个指针指向同一份数据）指针 [`Rc`][rc]。只要拿到任意一个引用 [`&Rc<T>`][rc]，你就能克隆出"}
+{"id":"library/core/src/marker.rs:552:eb93d249b8d7","translation":"/// 一个新的 [`Rc<T>`][rc]，而这一步是以非原子（non-atomic，没有做成不可分割的一步）的方式修改引用计数。"}
+{"id":"library/core/src/marker.rs:554:508982c5f538","translation":"/// 如果确实需要线程安全的内部可变性，"}
+{"id":"library/core/src/marker.rs:555:9cca9b8c20d9","translation":"/// Rust 提供了[原子数据类型][atomic data types]，还提供了显式加锁的手段，也就是通过"}
+{"id":"library/core/src/marker.rs:556:f42127d2b5fd","translation":"/// [`sync::Mutex`][mutex] 和 [`sync::RwLock`][rwlock]。这些类型"}
+{"id":"library/core/src/marker.rs:557:500ca14957db","translation":"/// 能保证任何修改都不会引起数据竞争，因此这些类型"}
+{"id":"library/core/src/marker.rs:558:c918917a9298","translation":"/// 都是 `Sync`。同样，[`sync::Arc`][arc] 提供了一个线程安全的"}
+{"id":"library/core/src/marker.rs:559:a05ebdbb89b5","translation":"/// 对应物，它对应的就是 [`Rc`][rc]。"}
+{"id":"library/core/src/marker.rs:561:b1c956d485c0","translation":"/// 任何带有内部可变性的类型，都必须用"}
+{"id":"library/core/src/marker.rs:562:46f36a86a91a","translation":"/// [`cell::UnsafeCell`][unsafecell] 把那些"}
+{"id":"library/core/src/marker.rs:563:971e51ee6e2c","translation":"/// 可以通过共享引用来修改的值包起来。不这样做就是"}
+{"id":"library/core/src/marker.rs:564:e5c1391c6fb2","translation":"/// [未定义行为][ub]。例如，用 [`transmute`][transmute] 把类型从"}
+{"id":"library/core/src/marker.rs:565:05f281f40b63","translation":"/// `&T` 转换成 `&mut T` 是不合法的。"}
+{"id":"library/core/src/marker.rs:567:fcbc8641fa1f","translation":"/// 关于 `Sync` 的更多细节，请看 [Nomicon][nomicon-send-and-sync]。"}
+{"id":"library/core/src/marker.rs:569:369903eedd60","translation":"/// [box]: ../../std/boxed/struct.Box.html"}
+{"id":"library/core/src/marker.rs:570:1b2543286fea","translation":"/// [vec]: ../../std/vec/struct.Vec.html"}
+{"id":"library/core/src/marker.rs:571:9e8940bf08e7","translation":"/// [cell]: crate::cell::Cell"}
+{"id":"library/core/src/marker.rs:572:71a8c2ff69d4","translation":"/// [refcell]: crate::cell::RefCell"}
+{"id":"library/core/src/marker.rs:573:e7c9a20b636b","translation":"/// [rc]: ../../std/rc/struct.Rc.html"}
+{"id":"library/core/src/marker.rs:574:7c86418034a8","translation":"/// [arc]: ../../std/sync/struct.Arc.html"}
+{"id":"library/core/src/marker.rs:575:da3f9e3923aa","translation":"/// [atomic data types]: crate::sync::atomic"}
+{"id":"library/core/src/marker.rs:576:35800b0100c9","translation":"/// [mutex]: ../../std/sync/struct.Mutex.html"}
+{"id":"library/core/src/marker.rs:577:bf99e6c5e87e","translation":"/// [rwlock]: ../../std/sync/struct.RwLock.html"}

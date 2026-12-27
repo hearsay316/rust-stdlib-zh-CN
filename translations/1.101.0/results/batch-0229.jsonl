@@ -1,0 +1,35 @@
+{"id":"library/alloc/src/rcs/rc.rs:4511:f46c4b6d840c","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/rc.rs:4580:1a51d68afab1","translation":"    /// 把 `UniqueRc` 转换成普通的 [`Rc`]。"}
+{"id":"library/alloc/src/rcs/rc.rs:4582:fb61a0344e34","translation":"    /// 这会消耗 `UniqueRc`（调用后不能再用原来的值），并返回一个普通的 [`Rc`]，里面装的就是 `value`，"}
+{"id":"library/alloc/src/rcs/rc.rs:4583:9b1c2433aad3","translation":"    /// 也就是传给 `into_rc` 的那个值。"}
+{"id":"library/alloc/src/rcs/rc.rs:4585:c2ecc1d858fb","translation":"    /// 在调用这个方法之前创建的任何弱引用，现在都可以升级"}
+{"id":"library/alloc/src/rcs/rc.rs:4586:671350e57b72","translation":"    /// 成强引用了。"}
+{"id":"library/alloc/src/rcs/rc.rs:4638:e72aef98ad57","translation":"    /// 创建一个指向这个 `UniqueRc` 的新弱引用。"}
+{"id":"library/alloc/src/rcs/rc.rs:4640:bc008b37abf7","translation":"    /// 在这个 `UniqueRc` 还没有被转换"}
+{"id":"library/alloc/src/rcs/rc.rs:4641:b0de9b332216","translation":"    /// 成 [`Rc`]（用的是 [`UniqueRc::into_rc`]）之前，试图升级这个弱引用会失败。"}
+{"id":"library/alloc/src/rcs/rc.rs:4654:ceb50748101e","translation":"    /// 写入值，然后转换成 `UniqueRc<T, A>`。"}
+{"id":"library/alloc/src/rcs/rc.rs:4656:079332dce0a5","translation":"    /// 这个方法的转换方式和 [`assume_init`](Self::assume_init) 类似，但"}
+{"id":"library/alloc/src/rcs/rc.rs:4657:64a22bd58fed","translation":"    /// 会在转换之前先把 `value` 写进去，这样就保证了安全。"}
+{"id":"library/alloc/src/rcs/rc.rs:4668:acc378a9adba","translation":"    /// 转换成 `UniqueRc<T, A>`。"}
+{"id":"library/alloc/src/rcs/rc.rs:4670:364d43022d8d","translation":"    /// # 安全要求"}
+{"id":"library/alloc/src/rcs/rc.rs:4672:22f7a3f19a79","translation":"    /// 和 [`MaybeUninit::assume_init`] 一样，"}
+{"id":"library/alloc/src/rcs/rc.rs:4673:4c8339b150d6","translation":"    /// 要由调用者来保证这个值"}
+{"id":"library/alloc/src/rcs/rc.rs:4674:df6f015fcb4c","translation":"    /// 确实已经处于初始化完成的状态。"}
+{"id":"library/alloc/src/rcs/rc.rs:4675:f075408490c5","translation":"    /// 如果内容还没有完全初始化就调用它，"}
+{"id":"library/alloc/src/rcs/rc.rs:4676:eadafa1f95ae","translation":"    /// 会立刻导致未定义行为（Rust 不规定会发生什么）。"}
+{"id":"library/alloc/src/rcs/rc.rs:4678:81903c34e568","translation":"    /// [`MaybeUninit::assume_init`]: mem::MaybeUninit::assume_init"}
+{"id":"library/alloc/src/rcs/rc.rs:4726:209bcd9d004e","translation":"/// 一个独自拥有某个 [`RcInner`] 的指针。**它并不表示里面的内容已经初始化完成，**"}
+{"id":"library/alloc/src/rcs/rc.rs:4727:6e4732f0d211","translation":"/// 但它被丢弃（drop）时，会释放这块内存（不会丢弃里面的值）。"}
+{"id":"library/alloc/src/rcs/rc.rs:4729:59628d0a1c57","translation":"/// 它是 [`Rc::make_mut()`] 的辅助类型，用来保证发生 panic（程序报错并中断）时也能正确清理。"}
+{"id":"library/alloc/src/rcs/rc.rs:4730:0a0a0ce71eb7","translation":"/// 它几乎和 `UniqueRc<MaybeUninit<T>, A>` 一模一样，唯一的区别是它允许 `T: !Sized`"}
+{"id":"library/alloc/src/rcs/rc.rs:4731:607fd7f60086","translation":"/// （也就是 T 可以是大小不确定的类型），而 `MaybeUninit` 不允许。"}
+{"id":"library/alloc/src/rcs/rc.rs:4739:c48f2fc33fb7","translation":"    /// 分配一个 RcInner，它的内存布局（数据怎么排列、占多少空间）适合存放 `for_value` 或它的克隆。"}
+{"id":"library/alloc/src/rcs/rc.rs:4754:a89b52215fde","translation":"    /// 分配一个 RcInner，它的内存布局（数据怎么排列、占多少空间）适合存放 `for_value` 或它的克隆，"}
+{"id":"library/alloc/src/rcs/rc.rs:4755:f2554f13b1a7","translation":"    /// 如果分配失败就返回一个错误。"}
+{"id":"library/alloc/src/rcs/rc.rs:4769:873d5bdaa509","translation":"    /// 返回需要往里面写入数据、用来初始化 [`Rc`] 的那个指针。"}
+{"id":"library/alloc/src/rcs/rc.rs:4776:168839bbc2f2","translation":"    /// 把它升级成普通的 [`Rc`]。"}
+{"id":"library/alloc/src/rcs/rc.rs:4778:a1aa2eb5c448","translation":"    /// # 安全要求"}
+{"id":"library/alloc/src/rcs/rc.rs:4780:cc3bbb16681d","translation":"    /// 数据必须已经初始化完成（也就是已经往 [`Self::data_ptr()`] 写入了数据）。"}
+{"id":"library/alloc/src/rcs/rc.rs:4858:1d429947b37e","translation":"/// 这个 trait（规定类型需提供哪些能力的约定）的实现尚不稳定，只能在 nightly 版（Rust 的测试版）中配合 `feature(allocator_ext)` 使用。"}
+{"id":"library/alloc/src/slice.rs:1:5d21f9ec8597","translation":"//! 用于切片（slice）这种基础类型的工具。"}
+{"id":"library/alloc/src/slice.rs:3:00e43223b255","translation":"//! *[也可以看看切片基础类型的文档](slice)。*"}

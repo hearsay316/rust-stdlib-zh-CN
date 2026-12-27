@@ -1,0 +1,32 @@
+{"id":"library/std/src/os/solaris/net.rs:13:54f9255fc0ef","translation":"/// [`UnixStream`]: net::UnixStream"}
+{"id":"library/std/src/os/solaris/net.rs:16:f457e740522d","translation":"    /// 在这个套接字上启用独占绑定。"}
+{"id":"library/std/src/os/solaris/net.rs:18:0512c8838ef5","translation":"    /// 如果为 true，并且这个套接字已经设置了 `SO_REUSEADDR`，"}
+{"id":"library/std/src/os/solaris/net.rs:19:b87f10074f40","translation":"    /// 这会抵消它的效果。"}
+{"id":"library/std/src/os/solaris/net.rs:20:980c2b664027","translation":"    /// 请参阅 [`man 3 tcp`](https://docs.oracle.com/cd/E88353_01/html/E37843/setsockopt-3c.html)"}
+{"id":"library/std/src/os/solaris/net.rs:24:d83b2efb1822","translation":"    /// 获取这个套接字的独占绑定（bind exclusivity）状态。"}
+{"id":"library/std/src/os/solaris/raw.rs:1:3e85b8c0b8cc","translation":"//! Solaris 特有的原始类型定义"}
+{"id":"library/std/src/os/solid/ffi.rs:1:9369b4bd6960","translation":"//! 对 `std::ffi` 模块中基本类型的 SOLID 特有扩展"}
+{"id":"library/std/src/os/solid/ffi.rs:3:98489e8ed432","translation":"//! # 示例"}
+{"id":"library/std/src/os/solid/io.rs:1:8534c5590344","translation":"//! 对通用 I/O 基本类型的 SOLID 特有扩展"}
+{"id":"library/std/src/os/solid/io.rs:3:91e252c3cffd","translation":"//! 就像裸指针一样，原始的 SOLID 套接字文件描述符指向"}
+{"id":"library/std/src/os/solid/io.rs:4:694688263403","translation":"//! 生命周期是动态的资源，如果它们比"}
+{"id":"library/std/src/os/solid/io.rs:5:78d592b7da86","translation":"//! 所指向的资源活得更久，它们就会悬空；如果它们是用无效的值创建的，就可能是伪造的。"}
+{"id":"library/std/src/os/solid/io.rs:7:01123b8a1265","translation":"//! 这个模块提供三种类型来表示原始文件描述符，"}
+{"id":"library/std/src/os/solid/io.rs:8:5c4790f977f7","translation":"//! 它们有不同的所有权属性：原始的（raw）、借用的（borrowed）和拥有的（owned），"}
+{"id":"library/std/src/os/solid/io.rs:9:aa053faac810","translation":"//! 这和用来表示指针的类型类似："}
+{"id":"library/std/src/os/solid/io.rs:11:0b2d7f68a1d5","translation":"//! | 类型               | 类似于 |"}
+{"id":"library/std/src/os/solid/io.rs:12:690eebe52c14","translation":"//! | ------------------ | ------------ |"}
+{"id":"library/std/src/os/solid/io.rs:13:79c1b345cc03","translation":"//! | [`RawFd`]          | `*const _`   |"}
+{"id":"library/std/src/os/solid/io.rs:14:15406b2b7a89","translation":"//! | [`BorrowedFd<'a>`] | `&'a _`      |"}
+{"id":"library/std/src/os/solid/io.rs:15:3644b2819116","translation":"//! | [`OwnedFd`]        | `Box<_>`     |"}
+{"id":"library/std/src/os/solid/io.rs:17:7b63cf530af4","translation":"//! 就像裸指针一样，`RawFd` 值是基本类型的值。而在新代码中，"}
+{"id":"library/std/src/os/solid/io.rs:18:ed4506ed4326","translation":"//! 应该认为用它们做 I/O 是不安全的（类似于对它们解引用）。"}
+{"id":"library/std/src/os/solid/io.rs:19:244679184938","translation":"//! Rust 并不是一直都有这条指导，所以 Rust 生态系统中已有的代码"}
+{"id":"library/std/src/os/solid/io.rs:20:81e7a9cc85fb","translation":"//! 常常没有把 `RawFd` 的使用标为不安全。等到"}
+{"id":"library/std/src/os/solid/io.rs:21:c70b2bfaf9f6","translation":"//! `io_safety` 特性稳定之后，会鼓励各个库迁移，"}
+{"id":"library/std/src/os/solid/io.rs:22:1a71d06e03a4","translation":"//! 做法是给解引用 `RawFd` 值的 API 加上 `unsafe`，或者"}
+{"id":"library/std/src/os/solid/io.rs:23:5caee7f00f33","translation":"//! 改用 `BorrowedFd` 或 `OwnedFd`。"}
+{"id":"library/std/src/os/solid/io.rs:25:89710d4ceaff","translation":"//! 就像引用一样，`BorrowedFd` 值和一个生命周期绑定，以确保"}
+{"id":"library/std/src/os/solid/io.rs:26:53e4c6e1c9c3","translation":"//! 它们不会比所指向的资源活得更久。它们可以安全地"}
+{"id":"library/std/src/os/solid/io.rs:27:f3fd1c59538e","translation":"//! 使用。`BorrowedFd` 值可以用在能够安全访问"}
+{"id":"library/std/src/os/solid/io.rs:28:07101e7353fb","translation":"//! 任何系统调用的 API 中，除了以下这些："}

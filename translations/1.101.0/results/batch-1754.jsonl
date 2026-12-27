@@ -1,0 +1,26 @@
+{"id":"library/std/src/sys/backtrace.rs:192:cad5824e4132","translation":"/// 另请参见 `output`。"}
+{"id":"library/std/src/sys/configure_builtins.rs:1:4b8d10d8fe2e","translation":"//! compiler-builtins 为下面这些 compiler-builtin 功能提供运行时支持，它们"}
+{"id":"library/std/src/sys/configure_builtins.rs:2:43886921075e","translation":"//! 需要动态初始化才能按预期工作，例如 aarch64 的"}
+{"id":"library/std/src/sys/configure_builtins.rs:3:c2c613b870a5","translation":"//! outline-atomics（外联原子操作）。"}
+{"id":"library/std/src/sys/configure_builtins.rs:5:c623551d7277","translation":"/// 如果支持的话，在启动时启用 LSE 原子操作。"}
+{"id":"library/std/src/sys/configure_builtins.rs:7:a55dd5a50d15","translation":"/// 使用的链接器段参照了 [`ctor`] 的做法，并设置了优先级，让它在用户的"}
+{"id":"library/std/src/sys/configure_builtins.rs:8:f1df2e9e2afb","translation":"/// 代码之前稍微早一点运行："}
+{"id":"library/std/src/sys/configure_builtins.rs:10:cc0945614079","translation":"/// - Apple 使用 `__mod_init_func` 段，需要 `mod_init_funcs` 才能设置"}
+{"id":"library/std/src/sys/configure_builtins.rs:11:396cfee7502d","translation":"///   `S_MOD_INIT_FUNC_POINTERS`。似乎没有办法表明优先级。"}
+{"id":"library/std/src/sys/configure_builtins.rs:12:cc6bcfbbdb85","translation":"/// - Windows 使用 `.CRT$XCT`，它在用户的构造函数之前运行（用户构造函数应该使用 `.CRT$XCU`）。"}
+{"id":"library/std/src/sys/configure_builtins.rs:13:4ac12e3605a0","translation":"/// - ELF 使用优先级为 90 的 `.init_array`，它比我们的 `ARGV_INIT_ARRAY`"}
+{"id":"library/std/src/sys/configure_builtins.rs:14:ef417821fc60","translation":"///   初始化器（优先级 99）先运行。按照文档，两者都在 0-100 这个保留给实现使用的范围内，这些文档是关于"}
+{"id":"library/std/src/sys/configure_builtins.rs:15:3947d4c2b673","translation":"///   [`prio-ctor-dtor`] 警告的，而且这和 compiler-rt 的 `CONSTRUCTOR_PRIORITY` 一致。"}
+{"id":"library/std/src/sys/configure_builtins.rs:17:c6606dbc3f62","translation":"/// 这和 compiler-rt 处理 `__aarch64_have_lse_atomics` 的方式类似。为了节省启动"}
+{"id":"library/std/src/sys/configure_builtins.rs:18:2d8e2f6dcca1","translation":"/// 时间，只有在可能会用到 compiler-builtins 里的外联原子操作例程时，才会运行这个初始化器。"}
+{"id":"library/std/src/sys/configure_builtins.rs:19:eefa652a01db","translation":"/// 如果已经知道 LSE 可用，那么这些调用根本不会被生成出来。"}
+{"id":"library/std/src/sys/configure_builtins.rs:21:ce025fa464dd","translation":"/// 初始化是在一个全局构造函数里完成的，这样不管"}
+{"id":"library/std/src/sys/configure_builtins.rs:22:1d3f5c497ca0","translation":"/// 是否使用了 Rust 的 `init`，也不管我们是否处在 `dylib` 或 `no_main` 的情况下，我们都能得到相同的行为（而不是"}
+{"id":"library/std/src/sys/configure_builtins.rs:23:0eaaef2544aa","translation":"/// 把它作为 pre-main 启动的一部分来做）。这也和 C 的实现一致。"}
+{"id":"library/std/src/sys/configure_builtins.rs:25:fb9ceeb80210","translation":"/// 理想情况下，`core` 里也有类似的东西就好了，但检测 CPU 特性需要"}
+{"id":"library/std/src/sys/configure_builtins.rs:26:3742e5bc56c0","translation":"/// 操作系统提供的辅助向量（auxiliary vector）。我们把初始化放在 `std` 里做，而不是作为"}
+{"id":"library/std/src/sys/configure_builtins.rs:27:1cf2e4731016","translation":"/// `compiler-builtins` 的一部分，因为 builtins 依赖 std 是不可能的，而且把"}
+{"id":"library/std/src/sys/configure_builtins.rs:28:a9bb21f95c05","translation":"/// `std-detect` 的一部分内联进来要乱糟糟得多。"}
+{"id":"library/std/src/sys/configure_builtins.rs:30:e238bde63e0d","translation":"/// [`ctor`]: https://github.com/mmastrac/rust-ctor/blob/63382b833ddcbfb8b064f4e86bfa1ed4026ff356/shared/src/macros/mod.rs#L522-L534"}
+{"id":"library/std/src/sys/configure_builtins.rs:31:ed9ff3243be2","translation":"/// [`prio-ctor-dtor`]: https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html"}
+{"id":"library/std/src/sys/env/hermit.rs:48:d83eb4065754","translation":"/// 返回一个向量，里面是当前进程"}

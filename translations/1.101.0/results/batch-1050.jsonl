@@ -1,0 +1,23 @@
+{"id":"library/core/src/primitive_docs.rs:1799:2fcb8eb496cc","translation":"/// ABI 兼容性问题只出现在改变函数指针类型的代码中，"}
+{"id":"library/core/src/primitive_docs.rs:1800:75c82d5f6e8f","translation":"/// 以及通过 `extern` 块导入函数的代码中。改变函数指针的类型是"}
+{"id":"library/core/src/primitive_docs.rs:1801:4fec474c6057","translation":"/// 极其不安全的（也就是说，比 [`transmute_copy`][mem::transmute_copy] 还要不安全得多），"}
+{"id":"library/core/src/primitive_docs.rs:1802:b95c1914b22f","translation":"/// 只应该在最特殊的情况下发生。大多数 Rust 代码只是通过"}
+{"id":"library/core/src/primitive_docs.rs:1803:6a9444d0a540","translation":"/// `use` 导入函数。所以，你很可能不需要担心 ABI 兼容性。"}
+{"id":"library/core/src/primitive_docs.rs:1805:8dfa377cea49","translation":"/// 但假设出现了这种情况，规则是什么呢？在本节中，我们只考虑"}
+{"id":"library/core/src/primitive_docs.rs:1806:7acb33d9dda0","translation":"/// 直接的 Rust 到 Rust 调用（定义和调用点都对"}
+{"id":"library/core/src/primitive_docs.rs:1807:17f20d15a0a6","translation":"/// Rust 编译器可见）的 ABI，而不是一般的链接——一旦函数通过 `extern` 块导入，就"}
+{"id":"library/core/src/primitive_docs.rs:1808:acc083bc8b0c","translation":"/// 有更多需要考虑的事情，我们在这里不深入讨论。注意这也适用于"}
+{"id":"library/core/src/primitive_docs.rs:1809:3d0a29433218","translation":"/// 通过函数指针跨语言边界传递/调用函数。"}
+{"id":"library/core/src/primitive_docs.rs:1811:e48f9bde934e","translation":"/// **本节中的任何内容都不应被当作对非 Rust 到 Rust 调用的保证，即使使用了"}
+{"id":"library/core/src/primitive_docs.rs:1812:eda182703a62","translation":"/// `core::ffi` 或 `libc` 中的类型**。"}
+{"id":"library/core/src/primitive_docs.rs:1814:f87c80e68bb2","translation":"/// 要认为两个签名*ABI 兼容*，它们必须使用兼容的 ABI 字符串，"}
+{"id":"library/core/src/primitive_docs.rs:1815:a146fb644133","translation":"/// 必须接受相同数量的参数，并且各个参数类型和返回类型"}
+{"id":"library/core/src/primitive_docs.rs:1816:d604e4c9e016","translation":"/// 必须 ABI 兼容。ABI 字符串通过 `extern \"ABI\" fn(...) -> ...` 声明；注意"}
+{"id":"library/core/src/primitive_docs.rs:1817:0f55a3a646bf","translation":"/// `fn name(...) -> ...` 隐式使用 `\"Rust\"` ABI 字符串，而 `extern fn name(...) -> ...`"}
+{"id":"library/core/src/primitive_docs.rs:1818:2fccdd7b296d","translation":"/// 隐式使用 `\"C\"` ABI 字符串。"}
+{"id":"library/core/src/primitive_docs.rs:1820:14647bb5df4d","translation":"/// 如果两个 ABI 字符串相同，或者其中一个是"}
+{"id":"library/core/src/primitive_docs.rs:1821:8431f775fefd","translation":"/// `$X-unwind` 而另一个是 `$X`，那么保证它们是兼容的，其中 `$X` 是下列之一：\"C\"、\"aapcs\"、"}
+{"id":"library/core/src/primitive_docs.rs:1822:b6c8b14a2e58","translation":"/// \"fastcall\"、\"stdcall\"、\"system\"、\"sysv64\"、\"thiscall\"、\"vectorcall\"、\"win64\"。（注意，[函数展开是"}
+{"id":"library/core/src/primitive_docs.rs:1823:22f366fdb72c","translation":"/// 未定义行为][unwind-ub]，除非*调用者和被调用者双方*都使用"}
+{"id":"library/core/src/primitive_docs.rs:1824:ba34b9d6cbbd","translation":"/// 允许展开的签名，例如 \"C-unwind\"。Rust 保证用"}
+{"id":"library/core/src/primitive_docs.rs:1825:1650ce519ad1","translation":"/// 像 \"C\" 这样的非展开 ABI 定义的函数永远不会因为 panic 而展开，所以未定义行为只可能"}

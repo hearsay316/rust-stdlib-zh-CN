@@ -1,0 +1,28 @@
+{"id":"library/core/src/alloc/mod.rs:577:b80f55fc6809","translation":"    /// 注意，这个方法返回的大小可以任意大，所以它可能并没有真正"}
+{"id":"library/core/src/alloc/mod.rs:578:b46b5d612490","translation":"    /// 缩小内存块。这个方法的主要作用是：之后调用分配器时，"}
+{"id":"library/core/src/alloc/mod.rs:579:4f44a1be56b4","translation":"    /// 可以用更小的布局（记录内存块大小和对齐要求的信息），即使分配器返回的内存块并没有变小。"}
+{"id":"library/core/src/alloc/mod.rs:580:924b044c2cae","translation":"    /// 旧内存块开头 `new_layout.size()` 个字节（这个数可能小于返回的大小）里的内容，"}
+{"id":"library/core/src/alloc/mod.rs:581:065042f0b021","translation":"    /// 会被分配器搬到新内存块的开头。"}
+{"id":"library/core/src/alloc/mod.rs:583:960ce7f0b73c","translation":"    /// 即使内存块是在原地缩小的，超出返回大小的那部分也不可以访问。"}
+{"id":"library/core/src/alloc/mod.rs:584:bd8c73d65319","translation":"    /// 调用方并不拥有那部分内存；拿新指针去访问超出新大小的范围，甚至可能是无效的。"}
+{"id":"library/core/src/alloc/mod.rs:586:96964f107b4f","translation":"    /// 如果这个方法返回 `Err`，调用方（调用这个方法的代码）会重新取得整块内存的所有权。"}
+{"id":"library/core/src/alloc/mod.rs:587:13c93afe8e60","translation":"    /// 内存里的内容保持原样，`ptr` 仍然可以用来对这块内存进行读取和写入。"}
+{"id":"library/core/src/alloc/mod.rs:589:1aac8a2567c7","translation":"    /// # 安全要求"}
+{"id":"library/core/src/alloc/mod.rs:591:463c23deb1a9","translation":"    /// * `ptr` 必须指向一块从当前这个分配器（或者一个等价的分配器）那里取得的内存，"}
+{"id":"library/core/src/alloc/mod.rs:592:8d0a40ed7522","translation":"    /// * `old_layout` 必须[*适合*][*fit*]这块内存（`new_layout` 这个参数不需要适合它），"}
+{"id":"library/core/src/alloc/mod.rs:593:fe7b02c1b359","translation":"    /// * `new_layout.size()` 必须小于或等于 `old_layout.size()`，并且"}
+{"id":"library/core/src/alloc/mod.rs:594:0646fecdaf11","translation":"    /// * 必须遵守分配器关于所有权的约定。"}
+{"id":"library/core/src/alloc/mod.rs:596:16d9e4908021","translation":"    /// 注意，`new_layout.align()` 可以和 `old_layout.align()` 不一样。"}
+{"id":"library/core/src/alloc/mod.rs:598:4d30ed01f114","translation":"    /// # 错误"}
+{"id":"library/core/src/alloc/mod.rs:600:b36f37cd271c","translation":"    /// 在下面的情况下返回 `Err`：新布局不满足分配器对大小和"}
+{"id":"library/core/src/alloc/mod.rs:601:7fb32ce27ee4","translation":"    /// 对齐（要求内存地址是某个数的倍数）的限制，或者缩小内存块因为别的原因失败了。"}
+{"id":"library/core/src/alloc/mod.rs:603:bab5409179f6","translation":"    /// 建议各个实现在内存耗尽时返回 `Err`，而不是"}
+{"id":"library/core/src/alloc/mod.rs:604:81a4cea38b94","translation":"    /// 中止程序，但这并不是硬性要求。（具体来说，*允许*基于"}
+{"id":"library/core/src/alloc/mod.rs:605:8fd59a89d541","translation":"    /// 一个底层的原生分配库（系统或运行环境自带的那一层分配库）来实现这个 trait（规定类型需要提供哪些能力的约定），即使那个库在内存耗尽时会中止程序。）"}
+{"id":"library/core/src/alloc/mod.rs:607:e27ff802b5e0","translation":"    /// 如果调用方想在遇到分配错误时停止后续的计算，建议"}
+{"id":"library/core/src/alloc/mod.rs:608:05f6f3ba0994","translation":"    /// 调用 [`handle_alloc_error`] 函数，而不是直接调用 `panic!` 或类似的东西。"}
+{"id":"library/core/src/alloc/mod.rs:610:192d4b196a25","translation":"    /// # 示例"}
+{"id":"library/core/src/alloc/mod.rs:637:0b0a8f8bdb0c","translation":"    /// [*fit*]: #memory-fitting"}
+{"id":"library/core/src/alloc/mod.rs:638:c3d0dea88a94","translation":"    /// [*ownership*]: #memory-ownership"}
+{"id":"library/core/src/alloc/mod.rs:639:d45d0fe250f5","translation":"    /// [`handle_alloc_error`]: ../../alloc/alloc/fn.handle_alloc_error.html"}
+{"id":"library/core/src/alloc/mod.rs:668:80fb6a3c5164","translation":"/// 一种 [`Allocator`]，可以通过"}

@@ -1,0 +1,27 @@
+{"id":"library/core/src/pin.rs:558:4be0ab4d8964","translation":"//! 类似地，如果用一个 [`Vec`] 存储已固定的值，并用 [`Vec::set_len`]"}
+{"id":"library/core/src/pin.rs:559:ba096c31d8c7","translation":"//! 手动“杀死”向量的某些元素，所有被“杀死”的项都会失效，"}
+{"id":"library/core/src/pin.rs:560:f1e2121ff299","translation":"//! 如果这些项是被固定的，那就是*未定义行为*。"}
+{"id":"library/core/src/pin.rs:562:2e356b5d0865","translation":"//! 这两种情况都有些刻意，但至关重要的是要记住，[`Pin`] 固定的数据"}
+{"id":"library/core/src/pin.rs:563:884069c22d84","translation":"//! 在失效之前*必须*被 [`drop`]；这不仅是为防止内存泄漏，也是"}
+{"id":"library/core/src/pin.rs:564:ebb331fc7c1e","translation":"//! 一个健全性问题。作为推论，下面的代码*永远*不可能是安全的："}
+{"id":"library/core/src/pin.rs:580:118574c7ae79","translation":"//! 因为 [`mem::ManuallyDrop`] 抑制了 `Type` 的析构函数，所以当"}
+{"id":"library/core/src/pin.rs:581:bd2e3f2c82e1","translation":"//! <code>[Box]<[ManuallyDrop]\\<Type>></code> 被丢弃时，析构函数不会运行，从而违反了"}
+{"id":"library/core/src/pin.rs:582:cca8e0bc982d","translation":"//! <code>[Pin]<[&mut] Type>></code> 的丢弃保证。"}
+{"id":"library/core/src/pin.rs:584:7860dcee4da6","translation":"//! 当然，以一种让底层存储永远不会失效"}
+{"id":"library/core/src/pin.rs:585:5520c0a11133","translation":"//! 或被重用的方式*泄漏*内存仍然是可以的：[`mem::forget`] 一个 [`Box<T>`] 可以防止它的存储"}
+{"id":"library/core/src/pin.rs:586:99b145c0cf54","translation":"//! 被重用，所以 [`drop`] 保证仍然得到满足。"}
+{"id":"library/core/src/pin.rs:588:82800bdf0b53","translation":"//! # 实现地址敏感类型。"}
+{"id":"library/core/src/pin.rs:590:b298daa219cc","translation":"//! 本节详细讨论实现你自己的"}
+{"id":"library/core/src/pin.rs:591:f3cfcf54a4bf","translation":"//! 地址敏感类型时的重要注意事项，这和只是泛型地使用 [`Pin<Ptr>`]"}
+{"id":"library/core/src/pin.rs:592:4cab5ce00bf0","translation":"//! 是不同的。"}
+{"id":"library/core/src/pin.rs:594:259a2ee64b41","translation":"//! ## 为有地址敏感状态的类型实现 [`Drop`]"}
+{"id":"library/core/src/pin.rs:595:feb6acd84b2b","translation":"//! [drop-impl]: self#implementing-drop-for-types-with-address-sensitive-states"}
+{"id":"library/core/src/pin.rs:597:43a6e69f5573","translation":"//! [`drop`] 函数接受 [`&mut self`]，但*即使那个 `self` 已经被"}
+{"id":"library/core/src/pin.rs:598:fe7f6020637a","translation":"//! 固定*，它也会被调用！为有地址敏感状态的类型实现 [`Drop`] 需要一些小心，因为如果 `self`"}
+{"id":"library/core/src/pin.rs:599:01729312a3c0","translation":"//! 确实在 [`drop`] 被调用之前处于地址敏感状态，那就好像编译器"}
+{"id":"library/core/src/pin.rs:600:032f10488d51","translation":"//! 自动调用了 [`Pin::get_unchecked_mut`]。"}
+{"id":"library/core/src/pin.rs:602:b4169911b80f","translation":"//! 在纯安全代码中这永远不会造成问题，因为创建一个指向"}
+{"id":"library/core/src/pin.rs:603:b1f99d22cd1a","translation":"//! 有地址敏感状态的类型（因此不实现 `Unpin`）的固定指针需要 `unsafe`，"}
+{"id":"library/core/src/pin.rs:604:4c6182e482ee","translation":"//! 但要注意，选择利用固定相关的保证"}
+{"id":"library/core/src/pin.rs:605:0454bcb65b58","translation":"//! 来为你类型实现中的有效性提供依据，对这个类型的"}
+{"id":"library/core/src/pin.rs:606:199f3fdb1e70","translation":"//! [`Drop`][Drop] 的实现也有影响：如果你的类型的一个元素可能被固定过，"}

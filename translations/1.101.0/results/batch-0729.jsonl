@@ -1,0 +1,28 @@
+{"id":"library/core/src/mem/maybe_uninit.rs:436:fc051191b930","translation":"    /// 但 `MaybeUninit<&'static i32>::zeroed()` 不是，因为引用不能"}
+{"id":"library/core/src/mem/maybe_uninit.rs:437:ea652c4ececf","translation":"    /// 是空指针。"}
+{"id":"library/core/src/mem/maybe_uninit.rs:439:a5bd5d5b8db8","translation":"    /// 注意，如果 `T` 有填充字节（为对齐而留出的字节），在返回"}
+{"id":"library/core/src/mem/maybe_uninit.rs:440:66d30aa84d69","translation":"    /// `MaybeUninit<T>` 值时，这些字节*不会*原样保留，所以"}
+{"id":"library/core/src/mem/maybe_uninit.rs:441:6535afd6b608","translation":"    /// 不保证它们是零。"}
+{"id":"library/core/src/mem/maybe_uninit.rs:443:7c7ffc600ba1","translation":"    /// 注意：销毁 `MaybeUninit<T>` 时，绝不会运行 `T` 的析构代码。"}
+{"id":"library/core/src/mem/maybe_uninit.rs:444:a751be0de953","translation":"    /// 如果 `T` 已初始化，你得负责让它得到清理。"}
+{"id":"library/core/src/mem/maybe_uninit.rs:446:e2c8434585f7","translation":"    /// # 示例"}
+{"id":"library/core/src/mem/maybe_uninit.rs:448:49834c952a3c","translation":"    /// 这个函数的正确用法：用零初始化结构体，前提是它的每个"}
+{"id":"library/core/src/mem/maybe_uninit.rs:449:56714c6cd0e9","translation":"    /// 字段都把全零的位模式（内存里的那串二进制位）当作有效值。"}
+{"id":"library/core/src/mem/maybe_uninit.rs:459:112cd9016a8e","translation":"    /// 在 const 上下文（编译时就能求值的地方）也可以用它。例如，"}
+{"id":"library/core/src/mem/maybe_uninit.rs:460:6657dba54bb8","translation":"    /// 在注册插件时，用它标记静态数组的末尾。"}
+{"id":"library/core/src/mem/maybe_uninit.rs:462:16fc38bf2a67","translation":"    /// 这个函数的*错误*用法：调用 `x.zeroed().assume_init()`，"}
+{"id":"library/core/src/mem/maybe_uninit.rs:463:8c07b314e315","translation":"    /// 但 `0` 并不是该类型的有效位模式："}
+{"id":"library/core/src/mem/maybe_uninit.rs:487:739d9e14fd91","translation":"    /// 设置 `MaybeUninit<T>` 中的值。"}
+{"id":"library/core/src/mem/maybe_uninit.rs:489:155ca2d90018","translation":"    /// 这会覆盖旧值，但不销毁它。所以别调用两次，"}
+{"id":"library/core/src/mem/maybe_uninit.rs:490:ef3696c86525","translation":"    /// 除非你有意跳过析构函数（清理旧值的函数）。"}
+{"id":"library/core/src/mem/maybe_uninit.rs:491:ce0cc673adee","translation":"    /// 为方便使用，这还会返回一个可变引用（可以通过它修改值），"}
+{"id":"library/core/src/mem/maybe_uninit.rs:492:180696ab40da","translation":"    /// 指向 `self` 中现已安全初始化的内容。"}
+{"id":"library/core/src/mem/maybe_uninit.rs:494:43838144922a","translation":"    /// 由于内容存在 `ManuallyDrop` 里，析构函数不会自动"}
+{"id":"library/core/src/mem/maybe_uninit.rs:495:a68e48417c53","translation":"    /// 清理内部数据。如果 MaybeUninit 离开作用域（变量可用的范围）前没调用"}
+{"id":"library/core/src/mem/maybe_uninit.rs:496:c6a1d0654b26","translation":"    /// [`assume_init`]、[`assume_init_drop`] 或类似的方法，就不会清理。拿到"}
+{"id":"library/core/src/mem/maybe_uninit.rs:497:c5df3de12eec","translation":"    /// 这个方法返回的可变引用后，需要记住"}
+{"id":"library/core/src/mem/maybe_uninit.rs:498:f85a2656eb46","translation":"    /// 这一点。Rust 的安全规则认为泄漏（不再用的资源没被释放）不算不安全，但"}
+{"id":"library/core/src/mem/maybe_uninit.rs:499:efc5ab5a67c7","translation":"    /// 通常仍应避免。不过，这个可变引用"}
+{"id":"library/core/src/mem/maybe_uninit.rs:500:8617caeb69d4","translation":"    /// 用起来就像其他可变引用一样。所以通过它写入新值，"}
+{"id":"library/core/src/mem/maybe_uninit.rs:501:c1dd4964da37","translation":"    /// 还是会销毁旧内容。"}
+{"id":"library/core/src/mem/maybe_uninit.rs:503:ac8fccded6cf","translation":"    /// [`assume_init`]: Self::assume_init"}

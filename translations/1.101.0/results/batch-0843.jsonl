@@ -1,0 +1,30 @@
+{"id":"library/core/src/num/imp/dec2flt/decimal_seq.rs:221:fe017d2097e5","translation":"/// 把这个浮点数的大整数表示解析成一个十进制数。"}
+{"id":"library/core/src/num/imp/dec2flt/fpu.rs:1:ad44d2017c58","translation":"//! 各平台专用的汇编指令，用来避免"}
+{"id":"library/core/src/num/imp/dec2flt/fpu.rs:2:08e2922a39a1","translation":"//! 在带 FPU（浮点运算器，专门负责浮点数计算的硬件）的处理器架构上出现中间舍入。"}
+{"id":"library/core/src/num/imp/dec2flt/fpu.rs:26:2f0c860fad9a","translation":"    /// 一个结构体，用来保存 FPU 控制字（control word）原来的值，这样在这个结构体被丢弃（drop）时"}
+{"id":"library/core/src/num/imp/dec2flt/fpu.rs:27:37ece713c3eb","translation":"    /// 就能把原值恢复回去。"}
+{"id":"library/core/src/num/imp/dec2flt/fpu.rs:29:d71cdc3e720d","translation":"    /// x87 FPU 的控制字是一个 16 位寄存器（译注：原文这里写作“x87 FPU 是一个 16 位寄存器”），它的各个字段如下："}
+{"id":"library/core/src/num/imp/dec2flt/fpu.rs:31:c76f57fd5d50","translation":"    /// | 12-15 | 10-11 | 8-9 | 6-7 |  5 |  4 |  3 |  2 |  1 |  0 |"}
+{"id":"library/core/src/num/imp/dec2flt/fpu.rs:32:ecfcab5e0f03","translation":"    /// |------:|------:|----:|----:|---:|---:|---:|---:|---:|---:|"}
+{"id":"library/core/src/num/imp/dec2flt/fpu.rs:33:1b18089a7bb6","translation":"    /// |       | RC    | PC  |     | PM | UM | OM | ZM | DM | IM |"}
+{"id":"library/core/src/num/imp/dec2flt/fpu.rs:35:b78bcf142233","translation":"    /// 所有字段的文档都可以在《IA-32 Architectures Software"}
+{"id":"library/core/src/num/imp/dec2flt/fpu.rs:36:cf9c1ccd9863","translation":"    /// Developer's Manual》（软件开发者手册，第 1 卷）里找到。"}
+{"id":"library/core/src/num/imp/dec2flt/fpu.rs:38:3c14dc83dd01","translation":"    /// 对下面的代码来说，唯一相关的字段是 PC，即精度控制（Precision Control）。这个"}
+{"id":"library/core/src/num/imp/dec2flt/fpu.rs:39:2f9bc0d78eaf","translation":"    /// 字段决定 FPU 所做运算的精度。它可以设成："}
+{"id":"library/core/src/num/imp/dec2flt/fpu.rs:40:65273e5fefdf","translation":"    ///  - 0b00，单精度（single precision），即 32 位"}
+{"id":"library/core/src/num/imp/dec2flt/fpu.rs:41:274728806d33","translation":"    ///  - 0b10，双精度（double precision），即 64 位"}
+{"id":"library/core/src/num/imp/dec2flt/fpu.rs:42:fe71ddc0c1de","translation":"    ///  - 0b11，双扩展精度（double extended precision），即 80 位（默认状态）"}
+{"id":"library/core/src/num/imp/dec2flt/fpu.rs:43:d1a7371904f3","translation":"    /// 值 0b01 是保留的，不应使用。"}
+{"id":"library/core/src/num/imp/dec2flt/fpu.rs:58:5ce26cca351b","translation":"    /// 把 FPU 的精度字段设为 `T`，并返回一个 `FPUControlWord`。"}
+{"id":"library/core/src/num/imp/dec2flt/lemire.rs:1:8b13df7ca9d1","translation":"//! Eisel-Lemire 算法的实现。"}
+{"id":"library/core/src/num/imp/dec2flt/lemire.rs:8:c6598b707bdc","translation":"/// 用扩展精度的浮点表示来计算 w * 10^q。"}
+{"id":"library/core/src/num/imp/dec2flt/lemire.rs:10:20bdd836dd4b","translation":"/// 快速地把一个浮点数的有效数字和十进制指数（译注：原文这里写作 of a the）"}
+{"id":"library/core/src/num/imp/dec2flt/lemire.rs:11:2e9700b1fab1","translation":"/// 转换成带有一个二进制浮点数的扩展表示。这个"}
+{"id":"library/core/src/num/imp/dec2flt/lemire.rs:12:302ae261a4d3","translation":"/// 算法能准确地解析绝大多数情况，"}
+{"id":"library/core/src/num/imp/dec2flt/lemire.rs:13:adaa5cb617e2","translation":"/// 并且使用 128 位表示（另备有 192 位的"}
+{"id":"library/core/src/num/imp/dec2flt/lemire.rs:14:a53ac999320d","translation":"/// 后备表示）。"}
+{"id":"library/core/src/num/imp/dec2flt/lemire.rs:16:f8a3037a4189","translation":"/// 这个算法借助预先算好的 5 的幂，按十进制指数来对指数做缩放，并计算这个"}
+{"id":"library/core/src/num/imp/dec2flt/lemire.rs:17:a6ed6742625b","translation":"/// 表示能否毫无歧义地舍入到最近的"}
+{"id":"library/core/src/num/imp/dec2flt/lemire.rs:18:00f28abc48a6","translation":"/// 机器浮点数。接近“正中间”的情况（near-halfway cases）不在这里处理，"}
+{"id":"library/core/src/num/imp/dec2flt/lemire.rs:19:18aabbef7cc4","translation":"/// 它们用一个为负的、带偏移的二进制指数"}
+{"id":"library/core/src/num/imp/dec2flt/lemire.rs:20:d8cbf5ab3e82","translation":"/// 来表示。"}

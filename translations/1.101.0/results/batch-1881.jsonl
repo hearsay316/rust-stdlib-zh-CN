@@ -1,0 +1,32 @@
+{"id":"library/core/src/error.md:30:5cc89eb6752a","translation":"* [`match`] 和 [`downcast`]（响应）"}
+{"id":"library/core/src/error.md:31:9a5996a8ae7c","translation":"* 问号运算符（[`?`]）（传播）"}
+{"id":"library/core/src/error.md:32:399127d1db04","translation":"* 只有一部分稳定的 [`Try`] trait（接口）（传播；构造）"}
+{"id":"library/core/src/error.md:33:b1f03fa79d0d","translation":"* [`Termination`]（报告）"}
+{"id":"library/core/src/error.md:35:25b681de893e","translation":"## 把错误转换成 panic"}
+{"id":"library/core/src/error.md:37:52ba0e21e5b5","translation":"panic 系统和错误系统并不是完全分开的。很多时候，"}
+{"id":"library/core/src/error.md:38:aa86f9bb801a","translation":"在某个 API（供别的代码调用的接口）里本来属于预料之中的运行时失败的错误，"}
+{"id":"library/core/src/error.md:39:abc0944b1bf6","translation":"对调用者来说却可能代表缺陷。针对这些情况，标准库提供了一些 API，"}
+{"id":"library/core/src/error.md:40:bce10ec06f56","translation":"用来构造以 `Error` 作为来源（source）的 panic。"}
+{"id":"library/core/src/error.md:42:a56c994873b0","translation":"* [`Result::unwrap`]"}
+{"id":"library/core/src/error.md:43:7f9952a0f974","translation":"* [`Result::expect`]"}
+{"id":"library/core/src/error.md:45:611db687a346","translation":"这两个函数作用相同：如果"}
+{"id":"library/core/src/error.md:46:b648e3121b71","translation":"`Result` 是 `Ok`，就返回里面的值；如果 `Result` 是 `Err`，就 panic，并把里面的错误"}
+{"id":"library/core/src/error.md:47:b93a66d190dc","translation":"打印出来作为来源。它们唯一的区别在于：用 `expect` 时你"}
+{"id":"library/core/src/error.md:48:e819a7677586","translation":"可以提供一条 panic 错误消息，它会和来源一起打印出来；而"}
+{"id":"library/core/src/error.md:49:2295349e296f","translation":"`unwrap` 只有一条默认消息，仅仅说明你 unwrap（拆开取值）的是一个 `Err`。"}
+{"id":"library/core/src/error.md:51:effdd961e48d","translation":"这两者当中，一般更推荐 `expect`，因为它的 `msg` 参数让你"}
+{"id":"library/core/src/error.md:52:2c653c84f26d","translation":"能说明自己的意图和前提假设，这样追溯 panic 的来源"}
+{"id":"library/core/src/error.md:53:f2cae8ae1d2a","translation":"就更容易。而 `unwrap` 在有些情况下仍然很合适，"}
+{"id":"library/core/src/error.md:54:597c1f94a0b4","translation":"比如你能轻而易举地证明某段代码永远不会"}
+{"id":"library/core/src/error.md:55:1033ae4ec0b2","translation":"panic，例如 `\"127.0.0.1\".parse::<std::net::IpAddr>().unwrap()`，或者是在早期"}
+{"id":"library/core/src/error.md:56:2dc712bf8ff0","translation":"做原型（先把大致功能快速搭出来试试）的时候。"}
+{"id":"library/core/src/error.md:58:d765b1880738","translation":"# 常见的消息风格"}
+{"id":"library/core/src/error.md:60:71d8409029cd","translation":"人们在给 `expect` 写消息时，常见的有两种风格。一种是用"}
+{"id":"library/core/src/error.md:61:ead3b6c4f239","translation":"这条消息向遇到 panic 的用户说明情况"}
+{"id":"library/core/src/error.md:62:b6b7dc60c399","translation":"（“expect 当作错误消息”）；另一种是用这条消息向"}
+{"id":"library/core/src/error.md:63:fcc4af9f76b8","translation":"正在调试这个 panic 的开发者说明情况（“expect 当作前提条件”）。"}
+{"id":"library/core/src/error.md:65:a6a2daec35d9","translation":"前一种情况下，expect 的消息用来描述已经发生的"}
+{"id":"library/core/src/error.md:66:77b1f50a6bb6","translation":"错误——它被看作一个缺陷。看下面这个例子："}
+{"id":"library/core/src/error.md:73:e1261c3a60f1","translation":"按照“expect 当作错误消息”的风格，我们会用 expect 来说明"}
+{"id":"library/core/src/error.md:74:9a51f5db4fed","translation":"本该设置好的环境变量却没有设置："}
+{"id":"library/core/src/error.md:81:441d2874b1e8","translation":"而在“expect 当作前提条件”的风格里，我们会转而描述"}

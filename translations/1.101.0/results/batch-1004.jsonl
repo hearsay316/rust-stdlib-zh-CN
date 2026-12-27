@@ -1,0 +1,29 @@
+{"id":"library/core/src/pin.rs:517:47e85bbc021b","translation":"//! 为了做到这一点，固定一个值增加了一个*额外的*不变量，要使"}
+{"id":"library/core/src/pin.rs:518:b1434a474302","translation":"//! 已固定数据的使用有效，必须维持这个不变量，它是在同类型的非固定值"}
+{"id":"library/core/src/pin.rs:519:ee3c70aac3e3","translation":"//! 要有效就必须维持的那些不变量之上增加的："}
+{"id":"library/core/src/pin.rs:521:7ea6a6d75841","translation":"//! 从通过构造一个指向某个值的 [`Pin`] 固定指针把它固定起来的那一刻起，这个值"}
+{"id":"library/core/src/pin.rs:522:ecf4259050e6","translation":"//! 就必须*在内存中的同一个地址上保持**有效***，*直到它的 [`drop`] 处理函数被"}
+{"id":"library/core/src/pin.rs:523:76d89025c8d9","translation":"//! 调用。*"}
+{"id":"library/core/src/pin.rs:525:5699ddaea7f9","translation":"//! 这里有一些我们还没有详细讨论的微妙之处。上面"}
+{"id":"library/core/src/pin.rs:526:b0a85da681cb","translation":"//! 描述的不变量意味着，是的，"}
+{"id":"library/core/src/pin.rs:528:4c40cd10f85e","translation":"//! 1. 这个值不能从它在内存中的位置被移出"}
+{"id":"library/core/src/pin.rs:530:310735c76630","translation":"//! 但它也意味着，"}
+{"id":"library/core/src/pin.rs:532:73136d177271","translation":"//! 2. 存储这个值的内存位置不能失效或被挪作他用，"}
+{"id":"library/core/src/pin.rs:533:3516ea911cfa","translation":"//!    在已固定值的生命期内，直到它的 [`drop`] 返回或 panic"}
+{"id":"library/core/src/pin.rs:535:243d18ac17f2","translation":"//! 这一点很微妙，但对于健全地实现侵入式数据结构是必需的。"}
+{"id":"library/core/src/pin.rs:537:d39a41315a30","translation":"//! ## `Drop` 保证"}
+{"id":"library/core/src/pin.rs:539:bb6c3086a019","translation":"//! 需要有一种方式，让一个已固定的值通知所有依赖它固定"}
+{"id":"library/core/src/pin.rs:540:180579c98e30","translation":"//! 状态的代码它即将被销毁。这样，依赖它的代码可以"}
+{"id":"library/core/src/pin.rs:541:05de48a704e9","translation":"//! 从它的数据结构中移除这个固定值的地址，或者在其他方面改变它的行为，因为"}
+{"id":"library/core/src/pin.rs:542:e39cfd2e0db1","translation":"//! 它知道不能再依赖那个值存在于它被固定的位置上。"}
+{"id":"library/core/src/pin.rs:544:9ba73db3618c","translation":"//! 因此，在任何我们可能想覆盖一个固定值的情况下，那个值的 [`drop`] 必须"}
+{"id":"library/core/src/pin.rs:545:e490b833437f","translation":"//! 事先被调用（除非这个固定值实现了 [`Unpin`]，那样的话我们可以像往常一样"}
+{"id":"library/core/src/pin.rs:546:9af36b938c4d","translation":"//! 忽略 [`Pin`] 的所有保证）。"}
+{"id":"library/core/src/pin.rs:548:478338daa456","translation":"//! 最常见的存储重用情况是栈上的值作为"}
+{"id":"library/core/src/pin.rs:549:035183a2aa4a","translation":"//! 函数返回的一部分被销毁，以及堆存储被释放。在这两种情况下，[`drop`] 都会"}
+{"id":"library/core/src/pin.rs:550:6e843c5d2a99","translation":"//! 由 Rust 在使用标准安全代码时替我们运行。不过，对于手动堆分配或"}
+{"id":"library/core/src/pin.rs:551:7a88c42c8ab4","translation":"//! 其他自定义分配的存储，[`unsafe`] 代码必须确保先调用 [`ptr::drop_in_place`]，"}
+{"id":"library/core/src/pin.rs:552:43d0d4c31a9c","translation":"//! 再释放并重用该存储。"}
+{"id":"library/core/src/pin.rs:554:4151613b7581","translation":"//! 此外，即使没有任何存储被（取消）分配，存储“重用”/失效也可能发生。"}
+{"id":"library/core/src/pin.rs:555:5592d506a413","translation":"//! 例如，如果我们有一个包含 `Some(v)` 的 [`Option`]，其中 `v` 是固定的，那么 `v`"}
+{"id":"library/core/src/pin.rs:556:bc4afce60a9f","translation":"//! 会因为把这个 option 设为 `None` 而失效。"}

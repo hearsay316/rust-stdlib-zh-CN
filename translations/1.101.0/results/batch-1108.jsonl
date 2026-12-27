@@ -1,0 +1,32 @@
+{"id": "library/core/src/ptr/mut_ptr.rs:302:612ddb5b427e", "translation": "    /// [`as_ref`]: pointer#method.as_ref-1"}
+{"id": "library/core/src/ptr/mut_ptr.rs:304:f8d2dafde6f4", "translation": "    /// # 另请参阅"}
+{"id": "library/core/src/ptr/mut_ptr.rs:305:60e3034385dc", "translation": "    /// 可变版本请参阅 [`as_uninit_mut`]。"}
+{"id": "library/core/src/ptr/mut_ptr.rs:307:264cb9784bd2", "translation": "    /// [`as_uninit_mut`]: #method.as_uninit_mut"}
+{"id": "library/core/src/ptr/mut_ptr.rs:309:c16b59c7e974", "translation": "    /// # 示例"}
+{"id": "library/core/src/ptr/mut_ptr.rs:335:1c372322152f", "translation": "    /// 如果这些限制很难满足，可以考虑改用 [`wrapping_offset`](#method.wrapping_offset)。"}
+{"id": "library/core/src/ptr/mut_ptr.rs:336:9ae1243565bf", "translation": "    /// 此方法唯一的好处是，它"}
+{"id": "library/core/src/ptr/mut_ptr.rs:337:e6182a3f4c6b", "translation": "    /// 能让编译器进行更积极的优化。"}
+{"id": "library/core/src/ptr/mut_ptr.rs:339:6b4591b7920e", "translation": "    /// # 示例"}
+{"id": "library/core/src/ptr/mut_ptr.rs:395:f54799f4a69b", "translation": "    /// 给指针增加一个以字节计的有符号偏移量。"}
+{"id": "library/core/src/ptr/mut_ptr.rs:397:97b48f4d9e1a", "translation": "    /// `count` 以**字节**为单位。"}
+{"id": "library/core/src/ptr/mut_ptr.rs:399:b698d6a9b73d", "translation": "    /// 这只是为了方便：先把指针转换成 `u8` 指针，再"}
+{"id": "library/core/src/ptr/mut_ptr.rs:400:6e4951836de1", "translation": "    /// 对它调用 [offset][pointer::offset]。"}
+{"id": "library/core/src/ptr/mut_ptr.rs:402:47996ebd97e7", "translation": "    /// 对于指向非 `Sized` 类型（大小不固定）的指针，此操作只会改变数据指针，"}
+{"id": "library/core/src/ptr/mut_ptr.rs:403:8d2222f0262c", "translation": "    /// 不会改变元数据。"}
+{"id": "library/core/src/ptr/mut_ptr.rs:405:b7fb22e5b759", "translation": "    /// # 安全要求"}
+{"id": "library/core/src/ptr/mut_ptr.rs:407:b03aefc65c20", "translation": "    /// 文档和安全要求请看 [offset][pointer::offset]。"}
+{"id": "library/core/src/ptr/mut_ptr.rs:418:a94f040794e9", "translation": "    /// 使用回绕运算（超出数值范围后从另一端继续）给指针增加一个有符号偏移量。"}
+{"id": "library/core/src/ptr/mut_ptr.rs:420:c0b7f41b73f9", "translation": "    /// `count` 以 T 为单位；例如，`count` 为 3 表示指针的偏移量为"}
+{"id": "library/core/src/ptr/mut_ptr.rs:421:16c5537b7dae", "translation": "    /// `3 * size_of::<T>()` 个字节。"}
+{"id": "library/core/src/ptr/mut_ptr.rs:423:20184b25870b", "translation": "    /// # 安全要求"}
+{"id": "library/core/src/ptr/mut_ptr.rs:425:2ccb35bffb9f", "translation": "    /// 此操作本身总是安全的，但使用得到的指针并不安全。"}
+{"id": "library/core/src/ptr/mut_ptr.rs:427:6c837ba14c01", "translation": "    /// 得到的指针会“记住”`self` 所指向的[内存分配区][allocation]"}
+{"id": "library/core/src/ptr/mut_ptr.rs:428:ba51ff7adebb", "translation": "    /// （这叫作“[来源信息（Provenance）](ptr/index.html#provenance)”）。"}
+{"id": "library/core/src/ptr/mut_ptr.rs:429:99fd79436046", "translation": "    /// 不能用这个指针读写其他内存分配区。"}
+{"id": "library/core/src/ptr/mut_ptr.rs:431:d209f882dae8", "translation": "    /// 换句话说，`let z = x.wrapping_offset((y as isize) - (x as isize))` *不会*让 `z`"}
+{"id": "library/core/src/ptr/mut_ptr.rs:432:b795f3eda795", "translation": "    /// 等同于 `y`，即使我们假设 `T` 的大小为 `1` 且没有溢出：`z` 仍然"}
+{"id": "library/core/src/ptr/mut_ptr.rs:433:4a997ab6c07a", "translation": "    /// 属于 `x` 所属的对象；对它解引用是未定义行为，除非"}
+{"id": "library/core/src/ptr/mut_ptr.rs:434:5d637326bd26", "translation": "    /// `x` 和 `y` 指向同一内存分配区。"}
+{"id": "library/core/src/ptr/mut_ptr.rs:436:94cc3f891a92", "translation": "    /// 与 [`offset`] 相比，此方法主要是推迟了必须始终留在同一内存分配区内的要求："}
+{"id": "library/core/src/ptr/mut_ptr.rs:437:953b6a60d034", "translation": "    /// 越过对象边界时，[`offset`] 会立即造成未定义行为；"}
+{"id": "library/core/src/ptr/mut_ptr.rs:438:5d2e7a39496f", "translation": "    /// `wrapping_offset` 会生成一个指针，但如果解引用的指针超出了它所属对象的范围，"}

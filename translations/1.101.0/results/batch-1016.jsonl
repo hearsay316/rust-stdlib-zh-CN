@@ -1,0 +1,29 @@
+{"id":"library/core/src/pin.rs:1245:f6d014b652b2","translation":"    /// 从那个引用中移出（例如使用 [`mem::swap`]）。"}
+{"id":"library/core/src/pin.rs:1247:146c2d78c469","translation":"    /// 例如，在一个 `&'a mut T` 上调用 `Pin::new_unchecked` 是不安全的，因为"}
+{"id":"library/core/src/pin.rs:1248:9151489e1f11","translation":"    /// 虽然你能在给定的生命周期 `'a` 内固定它，但你无法控制"}
+{"id":"library/core/src/pin.rs:1249:140955ad4f0f","translation":"    /// 在 `'a` 结束之后它是否还被固定，因此无法维持"}
+{"id":"library/core/src/pin.rs:1250:db8d28910dc6","translation":"    /// “一个值一旦被固定，就保持固定直到它被丢弃”这个保证："}
+{"id":"library/core/src/pin.rs:1266:4ceb9f72d5a8","translation":"    /// 一个值一旦被固定，就必须保持固定直到它被丢弃（除非它的类型实现了"}
+{"id":"library/core/src/pin.rs:1267:c87c95bc6fa5","translation":"    /// `Unpin`）。由于 `Pin<&mut T>` 并不拥有这个值，丢弃 `Pin` 不会丢弃"}
+{"id":"library/core/src/pin.rs:1268:0acda15c21b9","translation":"    /// 这个值，也不会结束固定契约。所以在丢弃"}
+{"id":"library/core/src/pin.rs:1269:b4fb5c453fe5","translation":"    /// `Pin<&mut T>` 之后移动这个值仍然违反了 API 契约。"}
+{"id":"library/core/src/pin.rs:1271:37965d34293a","translation":"    /// 类似地，在一个 `Rc<T>` 上调用 `Pin::new_unchecked` 是不安全的，因为可能有"}
+{"id":"library/core/src/pin.rs:1272:15ce13d3b9a1","translation":"    /// 指向同一块数据的别名，它们不受固定限制的约束："}
+{"id":"library/core/src/pin.rs:1293:c72e7099c9b6","translation":"    /// ## 闭包捕获的固定"}
+{"id":"library/core/src/pin.rs:1295:3d4617efd3c4","translation":"    /// 在闭包中使用 `Pin::new_unchecked` 时需要特别注意："}
+{"id":"library/core/src/pin.rs:1296:8be3883a8bb4","translation":"    /// `Pin::new_unchecked(&mut var)`，其中 `var` 是一个按值（移动）捕获的闭包捕获，"}
+{"id":"library/core/src/pin.rs:1297:e0a8adb564a1","translation":"    /// 它隐含地承诺了这个闭包本身是固定的，并且对这个闭包捕获的*所有*"}
+{"id":"library/core/src/pin.rs:1298:c0dcc83616ae","translation":"    /// 使用都遵守这个固定。"}
+{"id":"library/core/src/pin.rs:1318:bbb41b95a5c6","translation":"    /// 当把一个闭包传给另一个 API 时，它可能随时移动这个闭包，所以"}
+{"id":"library/core/src/pin.rs:1319:db60bde08d5f","translation":"    /// 只有当 API 明确记录了闭包是固定的，才能对闭包捕获使用 `Pin::new_unchecked`。"}
+{"id":"library/core/src/pin.rs:1320:a521ecb3337e","translation":"    /// 否则就不行。"}
+{"id":"library/core/src/pin.rs:1322:b661fb54a58b","translation":"    /// 更好的替代方案是避开所有这些麻烦，改为在外层函数中"}
+{"id":"library/core/src/pin.rs:1323:b0589ee60512","translation":"    /// 进行固定（这里使用 [`pin!`][crate::pin::pin] 宏）："}
+{"id":"library/core/src/pin.rs:1345:a1af63473ec8","translation":"    /// [`mem::swap`]: crate::mem::swap"}
+{"id":"library/core/src/pin.rs:1346:4fb703b732d7","translation":"    /// [`pin` module docs]: self"}
+{"id":"library/core/src/pin.rs:1355:59b63b2bc782","translation":"    /// 得到一个指向这个 [`Pin`] 所指向的固定值的共享引用。"}
+{"id":"library/core/src/pin.rs:1357:d8c1812e3a43","translation":"    /// 这是一个泛型方法，用于从 `&Pin<Pointer<T>>` 得到 `Pin<&T>`。"}
+{"id":"library/core/src/pin.rs:1358:19e166467671","translation":"    /// 它是安全的，因为作为 `Pin::new_unchecked` 契约的一部分，"}
+{"id":"library/core/src/pin.rs:1359:12c774269e0d","translation":"    /// 被指向的东西在 `Pin<Pointer<T>>` 创建之后不能移动。"}
+{"id":"library/core/src/pin.rs:1360:9060d33eb1a4","translation":"    /// `Pointer::Deref` 的“恶意”实现同样"}
+{"id":"library/core/src/pin.rs:1361:996f5c2f2e0a","translation":"    /// 被 `Pin::new_unchecked` 的契约排除在外。"}

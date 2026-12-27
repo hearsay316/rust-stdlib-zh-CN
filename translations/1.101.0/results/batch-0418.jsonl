@@ -1,0 +1,32 @@
+{"id":"library/core/src/clone.rs:7:32de42a921e3","translation":"//! 包含归自己所有的堆盒（owned box，把数据放在堆上、由这个值负责管理的盒子），也没有实现 [`Drop`]），所以编译器认为"}
+{"id":"library/core/src/clone.rs:8:36723ca7a6c5","translation":"//! 复制它们既省事又安全。对于其他类型，必须显式（明确地写出来）制作副本，"}
+{"id":"library/core/src/clone.rs:9:1cc7ae6c1117","translation":"//! 按照惯例，做法是实现 [`Clone`] trait 并调用"}
+{"id":"library/core/src/clone.rs:10:091d5ec789df","translation":"//! [`clone`] 方法。"}
+{"id":"library/core/src/clone.rs:12:5fdc3939a2c3","translation":"//! [`clone`]: Clone::clone"}
+{"id":"library/core/src/clone.rs:14:9204efef13ab","translation":"//! 基本用法示例："}
+{"id":"library/core/src/clone.rs:21:85c69a30cb77","translation":"//! 要想轻松地实现 Clone trait，你也可以使用"}
+{"id":"library/core/src/clone.rs:22:6579184b378d","translation":"//! `#[derive(Clone)]`。示例："}
+{"id":"library/core/src/clone.rs:43:b7a4fedbbd2f","translation":"/// 一个常用的 trait（规定类型需提供哪些能力的约定），用来显式（明确地写出来）创建一个与原值相同的副本。"}
+{"id":"library/core/src/clone.rs:45:19d29087475a","translation":"/// 调用 [`clone`] 总会得到一个新值。"}
+{"id":"library/core/src/clone.rs:46:c73f7b9c855f","translation":"/// 不过，对于指向其他数据的类型（例如智能指针，也就是能访问数据、还能处理额外任务的指针，或者普通引用），"}
+{"id":"library/core/src/clone.rs:47:4a3b73d1c567","translation":"/// 新值指向的可能还是同一份底层数据，而不是把它再复制一份。"}
+{"id":"library/core/src/clone.rs:48:653104c2ee2f","translation":"/// 更多细节请看 [`Clone::clone`]。"}
+{"id":"library/core/src/clone.rs:50:eeab09dc615e","translation":"/// 这个区别在给某些结构体用 `#[derive(Clone)]` 时尤其重要：这些结构体含有"}
+{"id":"library/core/src/clone.rs:51:d8d4e65c497a","translation":"/// 像 `Arc<Mutex<T>>` 这样的智能指针——克隆出来的结构体会和"}
+{"id":"library/core/src/clone.rs:52:c14fbb6b849a","translation":"/// 原来的结构体共享可变状态。"}
+{"id":"library/core/src/clone.rs:54:09e2566c617d","translation":"/// 它和 [`Copy`] 的区别在于：[`Copy`] 是隐式的，是不费什么开销的按位复制（bit-wise copy，把内存里的每一位原样照抄一遍），而"}
+{"id":"library/core/src/clone.rs:55:b10d29c4d399","translation":"/// `Clone` 总是显式的，开销可大可小。[`Copy`] 没有任何方法，所以你"}
+{"id":"library/core/src/clone.rs:56:c5b16fe0bc54","translation":"/// 无法改变它的行为；但实现 `Clone` 时，你提供的 `clone` 方法"}
+{"id":"library/core/src/clone.rs:57:6a66c863be65","translation":"/// 可以运行任意代码。"}
+{"id":"library/core/src/clone.rs:59:bd6421470ec2","translation":"/// 由于 `Clone` 是 [`Copy`] 的父 trait（supertrait，要实现后者就必须先实现它），任何实现了 `Copy` 的类型都必须同时实现"}
+{"id":"library/core/src/clone.rs:60:d3b6c562d731","translation":"/// `Clone`。"}
+{"id":"library/core/src/clone.rs:62:f451d207c955","translation":"/// ## 可派生"}
+{"id":"library/core/src/clone.rs:64:56735a4d8b6e","translation":"/// 如果所有字段都是 `Clone`，这个 trait 就可以配合 `#[derive]` 使用。用 `derive`（派生，让编译器自动生成实现）得到的"}
+{"id":"library/core/src/clone.rs:65:9122feb955a9","translation":"/// [`Clone`] 实现会对每个字段调用 [`clone`]。"}
+{"id":"library/core/src/clone.rs:67:eefe49b177e2","translation":"/// [`clone`]: Clone::clone"}
+{"id":"library/core/src/clone.rs:69:605eb56949ba","translation":"/// 对于泛型（generic，类型里某些部分先留空、使用时再指定）结构体，`#[derive]` 会有条件地实现 `Clone`，办法是加上 `Clone` 约束（bound，对类型提出的要求），加在"}
+{"id":"library/core/src/clone.rs:70:10a9878c39e3","translation":"/// 泛型参数上。"}
+{"id":"library/core/src/clone.rs:80:1aa854b25841","translation":"/// ## 如何实现 `Clone`？"}
+{"id":"library/core/src/clone.rs:82:6ccd27d8d850","translation":"/// 属于 [`Copy`] 的类型，它们的 `Clone` 实现应该是很简单的（trivial，不做多余的事）。更正式地说："}
+{"id":"library/core/src/clone.rs:83:3abee4a7e18b","translation":"/// 如果 `T: Copy`、`x: T`、`y: &T`，那么 `let x = y.clone();` 等价于 `let x = *y;`。"}
+{"id":"library/core/src/clone.rs:84:92084caa4606","translation":"/// 手动实现时应当小心保持这条规则始终成立；不过，不安全代码（unsafe code）"}

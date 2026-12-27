@@ -1,0 +1,27 @@
+{"id":"library/alloc/src/byte_str.rs:696:aec2eebe02eb","translation":"    /// 这个方法叫 `to_string()`，是因为我们希望 `ByteStr` 能"}
+{"id":"library/alloc/src/byte_str.rs:697:a35ea0ee3fcc","translation":"    /// 实现 `Display`，但 `ToString` trait（把值转成字符串的约定）已经为实现"}
+{"id":"library/alloc/src/byte_str.rs:698:c194df4b26bb","translation":"    /// `Display` 的所有类型提供了通用实现；这个 trait 方法"}
+{"id":"library/alloc/src/byte_str.rs:699:80067a42c2ef","translation":"    /// 会用 Unicode 替换字符，而不是返回一个"}
+{"id":"library/alloc/src/byte_str.rs:700:da385aa0bde4","translation":"    /// `Result`（表示成功或失败的结果），这样就能容许内容不是 UTF-8。"}
+{"id":"library/alloc/src/collections/binary_heap/mod.rs:1:53226a2cc9e9","translation":"//! 用二叉堆（按规则排列元素的树形结构）实现的优先队列（按优先级取出元素的队列）。"}
+{"id":"library/alloc/src/collections/binary_heap/mod.rs:3:11f3ae0878aa","translation":"//! 插入元素和取出最大元素的时间复杂度（运行所需时间随数据量变化的规律）是 *O*(log(*n*))。"}
+{"id":"library/alloc/src/collections/binary_heap/mod.rs:4:c221cc804ad8","translation":"//! 查看最大元素的时间复杂度是 *O*(1)。把向量转成二叉堆"}
+{"id":"library/alloc/src/collections/binary_heap/mod.rs:5:bbf905cfa812","translation":"//! 可以直接在原处完成，时间复杂度是 *O*(*n*)。二叉堆还可以"}
+{"id":"library/alloc/src/collections/binary_heap/mod.rs:6:cf7cdd17d258","translation":"//! 直接在原处转换成有序向量，用时 *O*(*n* * log(*n*))，"}
+{"id":"library/alloc/src/collections/binary_heap/mod.rs:7:e5b9d9696d9d","translation":"//! 这就能用来进行原地堆排序。"}
+{"id":"library/alloc/src/collections/binary_heap/mod.rs:9:2fea1f60111f","translation":"//! # 示例"}
+{"id":"library/alloc/src/collections/binary_heap/mod.rs:11:a79c69fe37d8","translation":"//! 下面是一个较完整的示例：它实现了 [Dijkstra 算法][dijkstra]，"}
+{"id":"library/alloc/src/collections/binary_heap/mod.rs:12:dae0b1b98bb7","translation":"//! 用来解决[最短路径问题][sssp]，也就是在[有向图][dir_graph]中找出最短的路线。"}
+{"id":"library/alloc/src/collections/binary_heap/mod.rs:13:fdc8b1407174","translation":"//! 这个例子还展示了如何让 [`BinaryHeap`] 搭配自定义类型使用。"}
+{"id":"library/alloc/src/collections/binary_heap/mod.rs:15:fb77b3134c16","translation":"//! [dijkstra]: https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm"}
+{"id":"library/alloc/src/collections/binary_heap/mod.rs:16:e965947e77ec","translation":"//! [sssp]: https://en.wikipedia.org/wiki/Shortest_path_problem"}
+{"id":"library/alloc/src/collections/binary_heap/mod.rs:17:388cd198b011","translation":"//! [dir_graph]: https://en.wikipedia.org/wiki/Directed_graph"}
+{"id":"library/alloc/src/collections/binary_heap/mod.rs:159:8a74e10d86db","translation":"/// 用二叉堆（按规则排列元素的树形结构）实现的优先队列（按优先级取出元素的队列）。"}
+{"id":"library/alloc/src/collections/binary_heap/mod.rs:161:ca9fd221f29c","translation":"/// 这是一个最大堆（每次优先取出最大元素）。"}
+{"id":"library/alloc/src/collections/binary_heap/mod.rs:163:1241212f1176","translation":"/// 如果在元素还放在堆里时修改了它，导致它和其他元素的顺序"}
+{"id":"library/alloc/src/collections/binary_heap/mod.rs:164:c9afccbd94a7","translation":"/// 按 [`Ord`] trait（规定值如何排序的约定）判断发生了变化，这属于逻辑错误。"}
+{"id":"library/alloc/src/collections/binary_heap/mod.rs:165:5cf8b0b4b182","translation":"/// 通常只有通过内部可变性（不改变外部引用也能修改内容）、全局状态、输入输出或不安全代码，才可能发生这种情况。"}
+{"id":"library/alloc/src/collections/binary_heap/mod.rs:166:c05fc60fd8ac","translation":"/// 因此出现的错误行为没有明确规定，但"}
+{"id":"library/alloc/src/collections/binary_heap/mod.rs:167:388c1e622aae","translation":"/// 只会限制在发现该逻辑错误的堆里，不会"}
+{"id":"library/alloc/src/collections/binary_heap/mod.rs:168:8463cb3ad346","translation":"/// 被限制在发现错误的 `BinaryHeap` 内，也不会导致未定义行为（Rust 不规定会发生什么）。可能出现 panic、结果错误、"}
+{"id":"library/alloc/src/collections/binary_heap/mod.rs:169:21b81cd8824f","translation":"/// 进程中止、内存泄漏或程序一直运行下去。"}

@@ -1,0 +1,33 @@
+{"id":"library/core/src/num/niche_types.rs:37:184c178f6147","translation":"            /// # 安全要求"}
+{"id":"library/core/src/num/niche_types.rs:38:c8a4a075e00c","translation":"            /// 如果 `val` 不在这个类型的有效范围内，就会立刻造成语言层面的未定义行为（UB），"}
+{"id":"library/core/src/num/niche_types.rs:39:6a5beef733ee","translation":"            /// 因为这违反了有效性不变量（一条必须始终成立的规则）。"}
+{"id":"library/core/src/num/nonzero.rs:1:0fa41161f022","translation":"//! 定义了已知不等于零的整数类型。"}
+{"id":"library/core/src/num/nonzero.rs:14:cab4e7d30a52","translation":"/// 一个标记 trait（marker trait，没有任何方法，只是给类型贴个标签），用于可以为零的基本类型。"}
+{"id":"library/core/src/num/nonzero.rs:16:c058fb1921c3","translation":"/// 这是 <code>[NonZero]\\<T></code> 的实现细节，随时可能被删除或替换。"}
+{"id":"library/core/src/num/nonzero.rs:18:34551366fec2","translation":"/// # 安全要求"}
+{"id":"library/core/src/num/nonzero.rs:20:4e4a70a7cdb0","translation":"/// 实现这个 trait 的类型必须是基本类型，而且清零之后仍然是有效值。"}
+{"id":"library/core/src/num/nonzero.rs:22:ea72a39feb87","translation":"/// 关联类型 `Self::NonZeroInner` 必须和 `Self` 有相同的大小和对齐（align，对内存地址的倍数要求），"}
+{"id":"library/core/src/num/nonzero.rs:23:58177dcbec82","translation":"/// 但它要带有一个空位（niche，类型里用不到的取值），并且位有效性要能保证下面这些 `transmutes`（把内存重新解释成另一种类型）是健全的（不会导致未定义行为）："}
+{"id":"library/core/src/num/nonzero.rs:25:8e8e55974310","translation":"/// - 从 `Self::NonZeroInner` 到 `Option<Self::NonZeroInner>`"}
+{"id":"library/core/src/num/nonzero.rs:26:ac4501b28408","translation":"/// - 从 `Option<Self::NonZeroInner>` 到 `Self`"}
+{"id":"library/core/src/num/nonzero.rs:28:33bda68dfb9b","translation":"/// （因此，从 `Self::NonZeroInner` 到 `Self` 的转换也成立。）"}
+{"id":"library/core/src/num/nonzero.rs:35:0d2f92bebfc1","translation":"    /// 一个和 `Self` 类似、但空位（niche）里包含零的类型。"}
+{"id":"library/core/src/num/nonzero.rs:70:20a521701a6d","translation":"/// 一个已知不等于零的值。"}
+{"id":"library/core/src/num/nonzero.rs:72:2f436fe46458","translation":"/// 这样就能在内存布局（数据在内存里的摆放方式）上做一些优化。"}
+{"id":"library/core/src/num/nonzero.rs:73:346ec052627b","translation":"/// 例如，`Option<NonZero<u32>>` 和 `u32` 的大小相同："}
+{"id":"library/core/src/num/nonzero.rs:81:22636f620c0b","translation":"/// # 布局"}
+{"id":"library/core/src/num/nonzero.rs:83:0f8ecb0a7402","translation":"/// `NonZero<T>` 保证与 `T` 有相同的布局和位有效性（bit validity，哪些二进制位组合算是有效的值），"}
+{"id":"library/core/src/num/nonzero.rs:84:e26442bfe3d4","translation":"/// 例外是全零的位模式（内存里的那串二进制位）无效。"}
+{"id":"library/core/src/num/nonzero.rs:85:5e4762fa38fe","translation":"/// `Option<NonZero<T>>` 保证与 `T` 的 ABI（应用二进制接口，规定编译后的程序怎样表示和传递数据）兼容，包括在"}
+{"id":"library/core/src/num/nonzero.rs:86:699f80ea8bfc","translation":"/// FFI（外部函数接口，即和其他编程语言互相调用）中。"}
+{"id":"library/core/src/num/nonzero.rs:88:85cd6f9c511f","translation":"/// 多亏了[空指针优化][null pointer optimization]，`NonZero<T>` 和"}
+{"id":"library/core/src/num/nonzero.rs:89:de14ccbd21d3","translation":"/// `Option<NonZero<T>>` 保证具有相同的大小和对齐："}
+{"id":"library/core/src/num/nonzero.rs:98:c34229934039","translation":"/// [null pointer optimization]: crate::option#representation"}
+{"id":"library/core/src/num/nonzero.rs:100:8968ebd22bd7","translation":"/// # 关于泛型用法的说明"}
+{"id":"library/core/src/num/nonzero.rs:102:eb571e019c5c","translation":"/// `NonZero<T>` 只能和标准库里的一些基本类型"}
+{"id":"library/core/src/num/nonzero.rs:103:69a217f0996a","translation":"/// （例如 `u8`、`i32` 等）一起使用。类型参数 `T` 必须实现"}
+{"id":"library/core/src/num/nonzero.rs:104:6fd616f3386b","translation":"/// 内部 trait [`ZeroablePrimitive`]；目前计划让它永远保持不稳定（unstable），"}
+{"id":"library/core/src/num/nonzero.rs:105:c6aed1bdeca7","translation":"/// 并且不允许用户自己实现。因此，你不能把 `NonZero<T>`"}
+{"id":"library/core/src/num/nonzero.rs:106:dab8d7c35ed6","translation":"/// 用在你自己的类型上，也不能为所有的 `NonZero<T>` 统一实现 trait，"}
+{"id":"library/core/src/num/nonzero.rs:107:18d85183e409","translation":"/// 只能为具体的类型实现。"}
+{"id":"library/core/src/num/nonzero.rs:491:ea610c3fe148","translation":"    /// 如果给定的值不是零，就创建一个非零值。"}

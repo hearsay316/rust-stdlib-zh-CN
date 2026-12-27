@@ -1,0 +1,31 @@
+{"id":"library/core/src/num/imp/bignum.rs:65:3bb8d473c0e9","translation":"/// 那个 5 的幂，以及对应的指数。用在 `mul_pow5` 里。"}
+{"id":"library/core/src/num/imp/bignum.rs:71:8660dedcfbcd","translation":"        /// 在栈上分配的任意精度（有一定上限）整数。"}
+{"id":"library/core/src/num/imp/bignum.rs:73:a639be766e69","translation":"        /// 它背后是一个固定大小的数组，数组的元素是指定类型（叫作“位”，digit）。"}
+{"id":"library/core/src/num/imp/bignum.rs:74:24bd797b73c6","translation":"        /// 虽然这个数组不算很大（通常是几百字节），"}
+{"id":"library/core/src/num/imp/bignum.rs:75:afd0c8781243","translation":"        /// 但不加考虑地复制它，可能会让性能下降。"}
+{"id":"library/core/src/num/imp/bignum.rs:76:c794be2fbb20","translation":"        /// 所以这个类型故意没有实现 `Copy`。"}
+{"id":"library/core/src/num/imp/bignum.rs:78:8578e22c87f3","translation":"        /// bignum 的所有运算在发生溢出时都会 panic（程序报错并中止）。"}
+{"id":"library/core/src/num/imp/bignum.rs:79:e23aa1e3cb3d","translation":"        /// 调用方要负责选用足够大的 bignum 类型。"}
+{"id":"library/core/src/num/imp/bignum.rs:81:680e4df5ea3e","translation":"            /// 正在使用的最高“位”的下标（offset）再加 1。"}
+{"id":"library/core/src/num/imp/bignum.rs:82:cee844937b8b","translation":"            /// 这个值不会减小，所以要注意计算的顺序。"}
+{"id":"library/core/src/num/imp/bignum.rs:83:5ea019378c44","translation":"            /// `base[size..]` 应当全为零。"}
+{"id":"library/core/src/num/imp/bignum.rs:85:5e88d2f3aaad","translation":"            /// 各个“位”（digit）。`[a, b, c, ...]` 表示 `a + b*2^W + c*2^(2W) + ...`"}
+{"id":"library/core/src/num/imp/bignum.rs:86:c48770418190","translation":"            /// 其中 `W` 是 digit 类型（“位”的类型）所含的二进制位数。"}
+{"id":"library/core/src/num/imp/bignum.rs:91:24e5efd7b4f4","translation":"            /// 用一个“位”（digit）构造一个 bignum。"}
+{"id":"library/core/src/num/imp/bignum.rs:98:34afd78e5821","translation":"            /// 用一个 `u64` 值构造一个 bignum。"}
+{"id":"library/core/src/num/imp/bignum.rs:110:26de828e2883","translation":"            /// 以切片 `[a, b, c, ...]` 的形式返回内部的各个“位”，这个切片表示的数值为"}
+{"id":"library/core/src/num/imp/bignum.rs:111:0ea996e52d6f","translation":"            /// `a + b * 2^W + c * 2^(2W) + ...`，其中 `W` 是 digit 类型（“位”的类型）"}
+{"id":"library/core/src/num/imp/bignum.rs:112:3e306278e757","translation":"            /// 所含的二进制位数。"}
+{"id":"library/core/src/num/imp/bignum.rs:117:0abfa5dd20ba","translation":"            /// 返回第 `i` 个二进制位，其中第 0 个二进制位是最低有效位（最靠右、权重最小的那一位）。"}
+{"id":"library/core/src/num/imp/bignum.rs:118:1efb02020fd8","translation":"            /// 换句话说，就是权重为 `2^i` 的那一位。"}
+{"id":"library/core/src/num/imp/bignum.rs:126:a2809ca561bb","translation":"            /// 如果这个 bignum 是零，就返回 `true`。"}
+{"id":"library/core/src/num/imp/bignum.rs:131:4451d174ae5e","translation":"            /// 返回表示这个值所需的二进制位数。注意，零"}
+{"id":"library/core/src/num/imp/bignum.rs:132:dc6d8a2c3230","translation":"            /// 被认为需要 0 位。"}
+{"id":"library/core/src/num/imp/bignum.rs:145:49f3c2f8db23","translation":"            /// 把 `other` 加到自身，并返回自身的可变引用。"}
+{"id":"library/core/src/num/imp/bignum.rs:180:d24b8255e2e2","translation":"            /// 从自身减去 `other`，并返回自身的可变引用。"}
+{"id":"library/core/src/num/imp/bignum.rs:196:7b71ca448ba5","translation":"            /// 自身乘以一个“位”大小的 `other`，并返回自身的"}
+{"id":"library/core/src/num/imp/bignum.rs:197:7d9efe463331","translation":"            /// 可变引用。"}
+{"id":"library/core/src/num/imp/bignum.rs:214:c9f86ef8b497","translation":"            /// 自身乘以 `2^bits`，并返回自身的可变引用。"}
+{"id":"library/core/src/num/imp/bignum.rs:253:d8d12f842318","translation":"            /// 自身乘以 `5^e`，并返回自身的可变引用。"}
+{"id":"library/core/src/num/imp/bignum.rs:279:97afc45e2ed8","translation":"            /// 自身乘以一个数，这个数由 `other[0] + other[1] * 2^W +"}
+{"id": "library/core/src/num/imp/bignum.rs:280:54c68b146af1", "translation": "            /// other[2] * 2^(2W) + ...` 描述（其中 `W` 是 digit 类型（用来存一个数位的整数类型）的位数）"}

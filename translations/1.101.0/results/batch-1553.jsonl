@@ -1,0 +1,29 @@
+{"id":"library/std/src/os/unix/fs/dirs.rs:163:3a618e119281","translation":"/// 不过，虽然有些工具在 macOS 上确实使用 XDG 约定，但要注意"}
+{"id":"library/std/src/os/unix/fs/dirs.rs:164:414c5d1e51fe","translation":"/// macOS 对用户目录有它自己的一套约定。请仔细"}
+{"id":"library/std/src/os/unix/fs/dirs.rs:165:94fa231149bb","translation":"/// 考虑你的用户会期望你的应用程序遵循"}
+{"id":"library/std/src/os/unix/fs/dirs.rs:166:70386b4873e4","translation":"/// 哪套约定，以及你可能需要支持的任何旧路径兼容性。"}
+{"id":"library/std/src/os/unix/fs/dirs.rs:168:d259a8660993","translation":"/// [xdg-user-dirs]: https://www.freedesktop.org/wiki/Software/xdg-user-dirs/"}
+{"id":"library/std/src/os/unix/fs/dirs.rs:171:d15565aef0c3","translation":"    /// 按照 [xdg-user-dirs] 工具的约定加载用户目录路径。"}
+{"id":"library/std/src/os/unix/fs/dirs.rs:173:55afb92ca8d3","translation":"    /// 它直接读取并解析 `$XDG_CONFIG_HOME/user-dirs.dirs`"}
+{"id":"library/std/src/os/unix/fs/dirs.rs:174:f6eabd8cb817","translation":"    /// 文件，这个文件是由 [xdg-user-dirs] 工具定义和维护的。"}
+{"id":"library/std/src/os/unix/fs/dirs.rs:176:8515ca313086","translation":"    /// # 错误"}
+{"id":"library/std/src/os/unix/fs/dirs.rs:178:df9dc3b7bb6f","translation":"    /// 如果无法确定用户的主目录，或者"}
+{"id":"library/std/src/os/unix/fs/dirs.rs:179:e813917fac9e","translation":"    /// 无法读取 `$XDG_CONFIG_HOME/user-dirs.dirs` 文件，就会返回错误。"}
+{"id":"library/std/src/os/unix/fs/dirs.rs:181:992b19247bd0","translation":"    /// # 实现特有的行为"}
+{"id":"library/std/src/os/unix/fs/dirs.rs:183:0b112a2199f1","translation":"    /// 只支持 xdg-user-dirs-update 维护的格式。任何"}
+{"id":"library/std/src/os/unix/fs/dirs.rs:184:e2978c153818","translation":"    /// 不符合预期格式的配置都会导致"}
+{"id":"library/std/src/os/unix/fs/dirs.rs:185:206e54583770","translation":"    /// 那个目录被加载为一个未指定的路径或 `None`。更"}
+{"id":"library/std/src/os/unix/fs/dirs.rs:186:d9ed2082f256","translation":"    /// 具体地说："}
+{"id":"library/std/src/os/unix/fs/dirs.rs:188:6dc25334c85b","translation":"    /// - 任何不是 `XDG_{NAME}_DIR={path}` 格式的行都会被忽略，其中 `{NAME}`"}
+{"id":"library/std/src/os/unix/fs/dirs.rs:189:218e86db4529","translation":"    ///   是 `DESKTOP`、`DOWNLOAD`、`TEMPLATES`、`PUBLICSHARE`、"}
+{"id":"library/std/src/os/unix/fs/dirs.rs:190:1d92837f0ee8","translation":"    ///   `DOCUMENTS`、`MUSIC`、`PICTURES` 或 `VIDEOS` 之一。"}
+{"id":"library/std/src/os/unix/fs/dirs.rs:191:09fab910991b","translation":"    /// - `{path}` 必须是一个用 `\"` 括起来的、经过 shell 转义的路径。"}
+{"id":"library/std/src/os/unix/fs/dirs.rs:192:3d6ef54be580","translation":"    /// - `{path}` 只能以 `/` 或 `$HOME/` 开头。相对于主目录的路径"}
+{"id":"library/std/src/os/unix/fs/dirs.rs:193:9ed2adb62538","translation":"    ///   会相对于 [`env::home_dir`] 返回；不会进行"}
+{"id":"library/std/src/os/unix/fs/dirs.rs:194:aea41795d61b","translation":"    ///   shell 展开。"}
+{"id":"library/std/src/os/unix/fs/dirs.rs:195:d476432dafcf","translation":"    /// - 一个目录如果只被设为 `$HOME`，就表示它被移除了，会导致"}
+{"id":"library/std/src/os/unix/fs/dirs.rs:196:cf91568ac4d2","translation":"    ///   那个路径得到一个 `None` 值。"}
+{"id":"library/std/src/os/unix/fs/dirs.rs:197:39d3d0a9fe75","translation":"    /// - 如果存在除开头的 `$HOME` 之外的 shell 展开语法，"}
+{"id":"library/std/src/os/unix/fs/dirs.rs:198:83e0c6cdd761","translation":"    ///   产生的目录路径就是未指定的。按照 xdg-user-dirs 工具的说法，这是"}
+{"id":"library/std/src/os/unix/fs/dirs.rs:199:2e1d1cdd6f03","translation":"    ///   无效的配置。"}
+{"id":"library/std/src/os/unix/fs/dirs.rs:201:9e3ec03e778c","translation":"    /// 这个行为将来可能会改变。我们明确保留"}

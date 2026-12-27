@@ -1,0 +1,24 @@
+{"id": "library/core/src/intrinsics/mod.rs:2703:aae7f80651d8", "translation": "/// sysroot（随编译器分发的标准库等组件所在的目录）上；这个 sysroot 构建时没有开启 ub_checks，但带有 `#[rustc_preserve_ub_checks]` 属性。"}
+{"id": "library/core/src/intrinsics/mod.rs:2704:52ee01b55c91", "translation": "/// 对于在用户 crate（代码包）里进行单态化（monomorphization，把泛型代码变成针对具体类型的代码的步骤）的代码（也就是泛型函数，以及带有"}
+{"id": "library/core/src/intrinsics/mod.rs:2705:42b45bf4de70", "translation": "/// `#[inline]` 的函数），用 `ub_checks()` 而不是 `cfg!(ub_checks)` 来决定是否启用断言（assertion，检查某个条件、不满足就报错的语句），意味着："}
+{"id": "library/core/src/intrinsics/mod.rs:2706:5aa383c25c85", "translation": "/// 只要 *用户 crate* 开启了 UB 检查，断言就会被启用。不过，如果"}
+{"id": "library/core/src/intrinsics/mod.rs:2707:33c6d83d9aed", "translation": "/// 用户关闭了 UB 检查，这些检查仍然会被优化掉。这个intrinsic"}
+{"id": "library/core/src/intrinsics/mod.rs:2708:206da7e6485e", "translation": "/// 主要被 [`core::ub_checks::assert_unsafe_precondition`] 使用。"}
+{"id": "library/core/src/intrinsics/mod.rs:2710:f74a44b2026d", "translation": "/// # 编译期求值"}
+{"id": "library/core/src/intrinsics/mod.rs:2712:e896bfd51fff", "translation": "/// 在编译期求值（consteval）时，这个函数目前返回 `true`。这是因为 `ub_checks`"}
+{"id": "library/core/src/intrinsics/mod.rs:2713:fe61251fe690", "translation": "/// 这个配置项的值在不同的 crate 里可能不一样，但我们需要这个函数在编译期求值时总是返回同一个"}
+{"id": "library/core/src/intrinsics/mod.rs:2714:fe335b4cc4e8", "translation": "/// 值，以免出现不健全（unsound，可能让程序出错或产生安全问题）的情况。"}
+{"id": "library/core/src/intrinsics/mod.rs:2721:3ebbe532b7d9", "translation": "/// 返回我们是否应该在运行期做一些溢出检查（overflow checking，检查计算结果是否超出了类型能表示的范围）。它最终会求值成"}
+{"id": "library/core/src/intrinsics/mod.rs:2722:08f52fa1c9b6", "translation": "/// `cfg!(overflow_checks)`，但当混用了用不同标志构建的 crate（代码包）时，它的行为和 `cfg!` 不同："}
+{"id": "library/core/src/intrinsics/mod.rs:2723:6fcbf6b88062", "translation": "/// 如果这个 crate 启用了溢出检查，或者带有 `#[rustc_inherit_overflow_checks]`"}
+{"id": "library/core/src/intrinsics/mod.rs:2724:bbbcf5e7d36f", "translation": "/// 属性，求值会推迟到单态化（monomorphization，把泛型代码变成针对具体类型的代码的步骤）时进行（或者推迟到这次调用被内联到"}
+{"id": "library/core/src/intrinsics/mod.rs:2725:f0482ea1f766", "translation": "/// 一个不再继续推迟求值的 crate 时）；否则求值可以在任何时候进行。"}
+{"id": "library/core/src/intrinsics/mod.rs:2727:96f965ccda1d", "translation": "/// 这里最常见的情况是：一个开启了 overflow_checks 构建的用户程序，链接到了随编译器分发的"}
+{"id": "library/core/src/intrinsics/mod.rs:2728:0f2da37f7d06", "translation": "/// sysroot（随编译器分发的标准库等组件所在的目录）上；这个 sysroot 构建时没有开启 overflow_checks，但带有 `#[rustc_inherit_overflow_checks]` 属性。"}
+{"id": "library/core/src/intrinsics/mod.rs:2729:2496ac6ebc70", "translation": "/// 对于在用户 crate 里进行单态化的代码（也就是泛型函数，以及带有"}
+{"id": "library/core/src/intrinsics/mod.rs:2730:495fd999f436", "translation": "/// `#[inline]` 的函数），用 `overflow_checks()` 而不是 `cfg!(overflow_checks)` 来决定是否启用断言（assertion，检查某个条件、不满足就报错的语句），意味着："}
+{"id": "library/core/src/intrinsics/mod.rs:2731:1e0e0003f8a8", "translation": "/// 只要 *用户 crate* 开启了溢出检查，断言就会被启用。不过，如果"}
+{"id": "library/core/src/intrinsics/mod.rs:2732:daaded9e6169", "translation": "/// 用户关闭了溢出检查，这些检查仍然会被优化掉。"}
+{"id": "library/core/src/intrinsics/mod.rs:2734:01c6da084a74", "translation": "/// # 编译期求值"}
+{"id": "library/core/src/intrinsics/mod.rs:2736:b014574581c4", "translation": "/// 在编译期求值（consteval）时，这个函数目前返回 `true`。这是因为 `overflow_checks`"}
+{"id": "library/core/src/intrinsics/mod.rs:2737:6738104f4551", "translation": "/// 这个配置项的值在不同的 crate 里可能不一样，但我们需要这个函数在编译期求值时总是返回同一个"}

@@ -1,0 +1,33 @@
+{"id":"library/alloc/src/rcs/arc.rs:2871:bea985706146","translation":"    /// 否则返回 `false`。"}
+{"id":"library/alloc/src/rcs/arc.rs:2873:d91e6e90c682","translation":"    /// 如果这个函数返回 `true`，那么可以保证，调用 [`get_mut_unchecked`] 是安全的，"}
+{"id":"library/alloc/src/rcs/arc.rs:2874:98912d4ed245","translation":"    /// 也就是说，只要在这期间没有发生克隆，就可以在这个 `Arc` 上调用它。"}
+{"id":"library/alloc/src/rcs/arc.rs:2876:066594ca8356","translation":"    /// 如果其他线程能通过共享引用（允许多处同时使用的引用）调用 `clone` 或"}
+{"id":"library/alloc/src/rcs/arc.rs:2877:e559f5f07772","translation":"    /// `downgrade`，这个结果就可能过时。请确保你独占地"}
+{"id":"library/alloc/src/rcs/arc.rs:2878:8bbf69742312","translation":"    /// 访问这个 `Arc`。"}
+{"id":"library/alloc/src/rcs/arc.rs:2880:ea5b50f9e24a","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/arc.rs:2899:1d5fbdc6cb24","translation":"    /// # 指针失效"}
+{"id":"library/alloc/src/rcs/arc.rs:2901:213c8d3cf3e5","translation":"    /// 这个函数的返回值总是和 `Arc::get_mut(arc).is_some()` 相同。不过，"}
+{"id":"library/alloc/src/rcs/arc.rs:2902:0ce1bfcbabcd","translation":"    /// 和那个操作不同的是，它不会产生任何指向底层数据的可变引用，"}
+{"id":"library/alloc/src/rcs/arc.rs:2903:203d966ab0a4","translation":"    /// 这意味着这次调用不会让任何指向 `Arc` 内部数据的指针失效。因此，下面"}
+{"id":"library/alloc/src/rcs/arc.rs:2904:b68b7ca1c51a","translation":"    /// 这段代码是有效的："}
+{"id":"library/alloc/src/rcs/arc.rs:2917:8603b9b53565","translation":"    /// 如果做下面这些改动，这个示例就会变得不健全（不再保证内存安全）："}
+{"id":"library/alloc/src/rcs/arc.rs:2919:e72fed5ec044","translation":"    /// - 用 `Arc::get_mut` 创建可变引用，同时还通过"}
+{"id":"library/alloc/src/rcs/arc.rs:2920:4238a952bddf","translation":"    ///   `pointer` 访问那个值。"}
+{"id":"library/alloc/src/rcs/arc.rs:2921:fc33c795bb75","translation":"    /// - 在解引用 `pointer` 之前就丢弃 `arc`，使它变成悬垂指针（指向已经释放的内存）。"}
+{"id":"library/alloc/src/rcs/arc.rs:2923:1605674b5877","translation":"    /// # 原子操作的顺序"}
+{"id":"library/alloc/src/rcs/arc.rs:2925:95e602cc3214","translation":"    /// 其他指向同一块已分配内存的 `Arc` 指针如果被并发地丢弃，就会和这次"}
+{"id":"library/alloc/src/rcs/arc.rs:2926:2d22a5566474","translation":"    /// 调用同步——也就是说，这次调用会在底层的强、弱引用计数上执行一次 `Acquire` 操作"}
+{"id":"library/alloc/src/rcs/arc.rs:2927:079c961b0f6a","translation":"    /// （“获取”，一种用来和其他线程同步的内存顺序）。这样就保证了调用 `get_mut_unchecked` 是安全的。"}
+{"id":"library/alloc/src/rcs/arc.rs:2929:7ed6a29e86e1","translation":"    /// 注意，这个操作需要给弱引用计数加锁，所以并发调用"}
+{"id":"library/alloc/src/rcs/arc.rs:2930:ac9b88b94325","translation":"    /// `downgrade` 时可能会短暂地自旋等待（反复循环检查，直到可以继续为止）。"}
+{"id":"library/alloc/src/rcs/arc.rs:2932:f38ca23b7273","translation":"    /// [`get_mut_unchecked`]: Self::get_mut_unchecked"}
+{"id":"library/alloc/src/rcs/arc.rs:2962:dff8b17e4a5c","translation":"    /// 丢弃这个 `Arc`。"}
+{"id":"library/alloc/src/rcs/arc.rs:2964:f36d1d76465f","translation":"    /// 这会让强引用计数减一。如果强引用"}
+{"id":"library/alloc/src/rcs/arc.rs:2965:b51c8fda9cf3","translation":"    /// 计数变成零，那么剩下的其他引用（如果有的话）只可能是"}
+{"id":"library/alloc/src/rcs/arc.rs:2966:8fb9e933e5f2","translation":"    /// [`Weak`]，所以我们用 `drop` 丢弃内部的值。"}
+{"id":"library/alloc/src/rcs/arc.rs:2968:bfee350f07a0","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/arc.rs:3042:ac2925325678","translation":"    /// 尝试把 `Arc<dyn Any + Send + Sync>` 向下转型（downcast，转回它实际所属的具体类型）。"}
+{"id":"library/alloc/src/rcs/arc.rs:3044:c6a7397f3069","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/arc.rs:3077:5dfe9acc777f","translation":"    /// 把 `Arc<dyn Any + Send + Sync>` 向下转型为具体类型。"}
+{"id":"library/alloc/src/rcs/arc.rs:3079:3e82f67e3fd0","translation":"    /// 想要安全的替代做法，请看 [`downcast`]。"}
+{"id":"library/alloc/src/rcs/arc.rs:3081:5e43663448fd","translation":"    /// # 示例"}

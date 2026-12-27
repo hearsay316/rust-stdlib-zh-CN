@@ -1,0 +1,32 @@
+{"id":"library/alloc/src/io/error.rs:238:d1dddd461d72","translation":"    /// 把 `TryReserveError` 转换成带有 [`ErrorKind::OutOfMemory`] 的错误。"}
+{"id":"library/alloc/src/io/error.rs:240:272f4107aeac","translation":"    /// `TryReserveError` 不会出现在该错误的 `source()`（错误来源）里，"}
+{"id":"library/alloc/src/io/error.rs:241:ab6e02ad15ab","translation":"    /// 但将来这一点可能会改变。"}
+{"id":"library/alloc/src/io/error.rs:255:cb0a492d2ba2","translation":"    /// # 安全要求"}
+{"id":"library/alloc/src/io/error.rs:257:7d0dee05c836","translation":"    /// `ptr` 必须有效，可以传给 `Box::from_raw`。"}
+{"id":"library/alloc/src/io/impls.rs:250:666e5991d5b1","translation":"/// 通过从切片（连续的一段数据）里复制数据，为 `&[u8]` 实现了 Read。"}
+{"id":"library/alloc/src/io/impls.rs:252:c6d05bb42c81","translation":"/// 注意，读取操作会让切片改为指向还没读到的部分。"}
+{"id":"library/alloc/src/io/impls.rs:253:055633382b0b","translation":"/// 读到 EOF（数据末尾）时，切片就变空了。"}
+{"id":"library/alloc/src/io/impls.rs:393:82da79a487f0","translation":"/// 通过往向量（能自动变长的数组）末尾追加数据，为 `Vec<u8>` 实现了 Write。"}
+{"id":"library/alloc/src/io/impls.rs:394:36dba4bf8c81","translation":"/// 向量会按需要变长。"}
+{"id":"library/alloc/src/io/impls.rs:450:657a7ddbc75b","translation":"/// 通过从 `VecDeque`（双端队列，两头都能进出数据的队列）的前端取走字节，为 `VecDeque<u8>` 实现了 Read。"}
+{"id":"library/alloc/src/io/impls.rs:454:41a65fff519f","translation":"    /// 用“front”切片（前端那一段）的内容填充 `buf`，这个切片由"}
+{"id":"library/alloc/src/io/impls.rs:455:eefb5d4df97a","translation":"    /// [`as_slices`][`VecDeque::as_slices`] 返回。如果 `VecDeque` 里的各段字节切片"}
+{"id":"library/alloc/src/io/impls.rs:456:463e52257313","translation":"    /// 并不连续，就需要多次调用 `read` 才能读完全部内容。"}
+{"id":"library/alloc/src/io/impls.rs:542:9aabb49a4aa5","translation":"/// 通过从 `VecDeque` 的前端读取字节，为 `VecDeque<u8>` 实现了 BufRead。"}
+{"id":"library/alloc/src/io/impls.rs:546:843aa378943f","translation":"    /// 返回“front”切片（前端那一段）的内容，这个切片由"}
+{"id":"library/alloc/src/io/impls.rs:547:920d1cb5a091","translation":"    /// [`as_slices`][`VecDeque::as_slices`] 返回。如果 `VecDeque` 里的各段字节切片"}
+{"id":"library/alloc/src/io/impls.rs:548:92568b2e3fff","translation":"    /// 并不连续，就需要多次调用 `fill_buf` 才能读完全部内容。"}
+{"id":"library/alloc/src/io/impls.rs:561:3d33cda73f14","translation":"/// 通过往 `VecDeque` 末尾追加数据，并按需要让它变长，为 `VecDeque<u8>` 实现了 Write。"}
+{"id":"library/alloc/src/io/mod.rs:1:b9efb4d2af24","translation":"//! 用于核心 I/O（输入/输出）功能的 trait（规定类型需提供哪些能力的约定）、辅助工具和类型定义。"}
+{"id":"library/alloc/src/io/mod.rs:3:416edad63133","translation":"//! `io` 模块里有许多常见的东西，你做输入输出时"}
+{"id":"library/alloc/src/io/mod.rs:4:4ccb6ba1c8a1","translation":"//! 会用到它们。这个模块最核心的部分是"}
+{"id":"library/alloc/src/io/mod.rs:5:52ce7803ffdf","translation":"//! [`Read`] 和 [`Write`] 这两个 trait，它们提供了"}
+{"id":"library/alloc/src/io/mod.rs:6:429b0ab8a06d","translation":"//! 读写输入输出时最通用的接口。"}
+{"id":"library/alloc/src/io/mod.rs:8:2ce5fa4c0caa","translation":"//! ## Read 和 Write"}
+{"id":"library/alloc/src/io/mod.rs:10:7730bda68f0c","translation":"//! 因为它们是 trait，很多其他类型都实现了 [`Read`] 和 [`Write`]，"}
+{"id":"library/alloc/src/io/mod.rs:11:db3482d93fad","translation":"//! 你也可以为自己的类型实现它们。因此，"}
+{"id":"library/alloc/src/io/mod.rs:12:804f7dd70835","translation":"//! 在这个模块的文档各处，你会看到几种不同的 I/O 类型："}
+{"id":"library/alloc/src/io/mod.rs:13:29a1357c826d","translation":"//! [`File`]、[`TcpStream`]，有时甚至还有 [`Vec<T>`]。"}
+{"id":"library/alloc/src/io/mod.rs:14:059f86aa3969","translation":"//! 举个例子，[`Read`] 添加了一个 [`read`][`Read::read`] 方法，我们可以在"}
+{"id":"library/alloc/src/io/mod.rs:15:085d82fb2939","translation":"//! [`File`] 上使用它："}
+{"id":"library/alloc/src/io/mod.rs:34:68122af55259","translation":"//! [`Read`] 和 [`Write`] 实在太重要了，所以实现这两个 trait 的类型都有个"}

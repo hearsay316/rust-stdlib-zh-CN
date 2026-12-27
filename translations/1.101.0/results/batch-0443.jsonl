@@ -1,0 +1,30 @@
+{"id":"library/core/src/convert/mod.rs:397:c4b2a3e11ad2","translation":"/// 在 Rust 1.41 之前，如果目标类型不属于当前 crate（包），"}
+{"id":"library/core/src/convert/mod.rs:398:f9aff5315039","translation":"/// 你就没法直接实现 [`From`]。"}
+{"id":"library/core/src/convert/mod.rs:399:d2a90eaa3d3c","translation":"/// 例如，看看下面这段代码："}
+{"id":"library/core/src/convert/mod.rs:410:803658c561bc","translation":"/// 在旧版本的语言里，这段代码无法通过编译，因为当时 Rust 的孤儿规则"}
+{"id":"library/core/src/convert/mod.rs:411:70a8e7e5a241","translation":"/// 要稍微严格一些。为了绕开这个限制，你可以直接实现 [`Into`]："}
+{"id":"library/core/src/convert/mod.rs:422:b87ec1cd2744","translation":"/// 有一点很重要：[`Into`] 并不会附带一个 [`From`] 的实现"}
+{"id":"library/core/src/convert/mod.rs:423:48dde8c4b5e0","translation":"/// （而 [`From`] 会附带 [`Into`] 的实现）。因此，你应该始终先尝试实现 [`From`]，"}
+{"id":"library/core/src/convert/mod.rs:424:004e8423b09a","translation":"/// 只有在没法实现 [`From`] 时，才退而求其次去实现 [`Into`]。"}
+{"id":"library/core/src/convert/mod.rs:426:0723609f5427","translation":"/// # 示例"}
+{"id":"library/core/src/convert/mod.rs:428:76ae4e5d3707","translation":"/// [`String`] 实现了 [`Into`]`<`[`Vec`]`<`[`u8`]`>>`："}
+{"id":"library/core/src/convert/mod.rs:430:b75a7a0a9417","translation":"/// 要想表达“我们希望一个泛型函数（能适用于多种类型的函数）能接收所有"}
+{"id":"library/core/src/convert/mod.rs:431:cbbee342ddd0","translation":"/// 可以转换成指定类型 `T` 的参数”，可以使用 [`Into`]`<T>` 这样的 trait 约束（要求传入的类型必须具备某种能力）。"}
+{"id":"library/core/src/convert/mod.rs:432:717e71a50a93","translation":"/// 例如：函数 `is_hello` 能接收所有可以转换成"}
+{"id":"library/core/src/convert/mod.rs:433:01e58f0469ff","translation":"/// [`Vec`]`<`[`u8`]`>` 的参数。"}
+{"id":"library/core/src/convert/mod.rs:445:c19ade20b672","translation":"/// [`String`]: ../../std/string/struct.String.html"}
+{"id":"library/core/src/convert/mod.rs:446:29631c640dc4","translation":"/// [`Vec`]: ../../std/vec/struct.Vec.html"}
+{"id":"library/core/src/convert/mod.rs:452:3ff28f6460d1","translation":"    /// 把这个类型转换为输入类型（通常会自动推断）。"}
+{"id":"library/core/src/convert/mod.rs:458:45a2793698b3","translation":"/// 用来做“值到值”的转换，转换时会消耗（拿走）输入的值。它是"}
+{"id":"library/core/src/convert/mod.rs:459:ee39db1ca6a8","translation":"/// [`Into`] 的反向操作。"}
+{"id":"library/core/src/convert/mod.rs:461:318f56f61da4","translation":"/// 应该始终优先实现 `From`，而不是 [`Into`]，"}
+{"id":"library/core/src/convert/mod.rs:462:358c95ed8d5a","translation":"/// 因为实现了 `From`，就自动有了一份 [`Into`] 的实现，"}
+{"id":"library/core/src/convert/mod.rs:463:f6c66b4e51f5","translation":"/// 这要归功于标准库里的通用实现（自动适用于一整类类型的实现）。"}
+{"id":"library/core/src/convert/mod.rs:465:3ba3d3f4ca99","translation":"/// 只有在同时满足两个条件时才去实现 [`Into`]：你的目标版本早于 Rust 1.41，而且要转换成的类型"}
+{"id":"library/core/src/convert/mod.rs:466:a1d6cf8e2aaf","translation":"/// 在当前 crate（包）之外。"}
+{"id":"library/core/src/convert/mod.rs:467:98321b94fe80","translation":"/// 在早期版本里，`From` 做不了这类转换，原因是 Rust 的"}
+{"id":"library/core/src/convert/mod.rs:468:5afbfb8e6e83","translation":"/// 孤儿规则（impl 涉及的 trait 和类型，至少有一个必须是当前 crate 里定义的）。"}
+{"id":"library/core/src/convert/mod.rs:469:33a3c75ad9e8","translation":"/// 更多细节见 [`Into`]。"}
+{"id":"library/core/src/convert/mod.rs:471:11197607497b","translation":"/// 给泛型函数（能适用于多种类型的函数）指定 trait 约束（要求传入的类型必须具备某种能力）时，优先用 [`Into`] 而不是 [`From`]，"}
+{"id":"library/core/src/convert/mod.rs:472:44d2bf7af8ee","translation":"/// 这样才能保证只实现了 [`Into`] 的类型也可以使用。"}
+{"id":"library/core/src/convert/mod.rs:474:667237494168","translation":"/// `From` trait 在做错误处理时也非常有用。当我们写一个"}

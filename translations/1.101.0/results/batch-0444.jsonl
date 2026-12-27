@@ -1,0 +1,27 @@
+{"id":"library/core/src/convert/mod.rs:475:f0c7055ab301","translation":"/// 可能失败的函数时，返回类型一般会写成 `Result<T, E>` 这种形式。"}
+{"id":"library/core/src/convert/mod.rs:476:4ccaccf57c33","translation":"/// `From` 能简化错误处理：它允许函数只返回一种错误类型，"}
+{"id":"library/core/src/convert/mod.rs:477:46e8f2358bdf","translation":"/// 用这一个类型把多种不同的错误类型都包起来。更多细节见“示例”一节和[官方教程][book]，"}
+{"id":"library/core/src/convert/mod.rs:478:7882261771ba","translation":"/// 那里讲得更详细。"}
+{"id":"library/core/src/convert/mod.rs:480:6dedfef4b49a","translation":"/// **注意：这个 trait 的实现绝不能失败**。`From` trait 是为完美的转换准备的。"}
+{"id":"library/core/src/convert/mod.rs:481:770d06193a7f","translation":"/// 如果转换可能失败，或者并不完美，请改用 [`TryFrom`]。"}
+{"id":"library/core/src/convert/mod.rs:483:b2814e026d5e","translation":"/// # 泛型实现"}
+{"id":"library/core/src/convert/mod.rs:485:ceb10e7cfbdb","translation":"/// - `From<T> for U` 成立就意味着 [`Into`]`<U> for T` 成立"}
+{"id":"library/core/src/convert/mod.rs:486:a5b3ba2068c6","translation":"/// - `From` 是自反的，也就是说 `From<T> for T` 是有实现的"}
+{"id":"library/core/src/convert/mod.rs:488:94520e9885c9","translation":"/// # 什么时候该实现 `From`"}
+{"id":"library/core/src/convert/mod.rs:490:8e8fc502918e","translation":"/// 虽然哪些转换可以用"}
+{"id":"library/core/src/convert/mod.rs:491:1cacd46f1e75","translation":"/// `From` 的实现来做，在技术上并没有限制，但大家普遍期望这些转换"}
+{"id":"library/core/src/convert/mod.rs:492:10c8e72374b0","translation":"/// 通常只限于下面几种："}
+{"id":"library/core/src/convert/mod.rs:494:2d2c9639e88e","translation":"/// * 转换是*不会失败的*：如果转换可能失败，就改用 [`TryFrom`]；"}
+{"id":"library/core/src/convert/mod.rs:495:050d1c36604f","translation":"///   不要提供会 panic（程序报错并中断执行）的 `From` 实现。"}
+{"id":"library/core/src/convert/mod.rs:497:442c62967d21","translation":"/// * 转换是*无损的*：从语义（值的实际含义）上说，它不应该丢失或丢掉"}
+{"id":"library/core/src/convert/mod.rs:498:dc16c42a8e0e","translation":"///   信息。例如，`i32: From<u16>` 是存在的，因为原来的"}
+{"id":"library/core/src/convert/mod.rs:499:251a7a942710","translation":"///   值可以用 `u16: TryFrom<i32>` 恢复回来。又如 `String: From<&str>`"}
+{"id":"library/core/src/convert/mod.rs:500:89e67c57ed39","translation":"///   也是存在的，因为通过"}
+{"id":"library/core/src/convert/mod.rs:501:01054274a942","translation":"///   `Deref` 就能得到和原值等价的东西。但 `From` 不能用来把 `u32` 转换成 `u16`，因为"}
+{"id":"library/core/src/convert/mod.rs:502:738a63e28917","translation":"///   这种转换没法做到无损。（这里有一点灵活余地，针对的是"}
+{"id":"library/core/src/convert/mod.rs:503:be8ea9d04d36","translation":"///   语义上认为不相关的信息。例如，"}
+{"id":"library/core/src/convert/mod.rs:504:9eb77be198eb","translation":"///   `Box<[T]>: From<Vec<T>>` 是存在的，尽管它可能不会保留容量（不重新分配内存时最多能容纳的元素个数），"}
+{"id":"library/core/src/convert/mod.rs:505:2c78db19dbf3","translation":"///   就像两个向量的容量不同，却仍然可以相等一样。）"}
+{"id":"library/core/src/convert/mod.rs:507:d0ffa6cf41a1","translation":"/// * 转换是*保留值的*：得到的值在概念上是什么、是什么意思，"}
+{"id":"library/core/src/convert/mod.rs:508:a666dd0f44a2","translation":"///   都和原来一样，尽管 Rust 类型和底层技术上的"}
+{"id":"library/core/src/convert/mod.rs:509:e3d4cf238438","translation":"///   表示方式可能不同。例如 `-1_i8 as u8` 是*无损的*，"}

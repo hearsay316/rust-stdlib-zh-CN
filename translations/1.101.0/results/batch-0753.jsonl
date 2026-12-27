@@ -1,0 +1,29 @@
+{"id":"library/core/src/mem/mod.rs:1826:22612312e7f1","translation":"/// 例如，一个库可以设计出大小为零（不占任何字节）的令牌（token，一种当“凭证”用的小对象），并且让它们是 `!Default + !Clone` 的（没有默认值，也不能克隆），"}
+{"id":"library/core/src/mem/mod.rs:1827:6bf088553840","translation":"/// 这样就能限制令牌的创建：只有负责初始化某些状态、或者划定一个作用域的函数，才能创建它们。可要是凭空变出这样一个"}
+{"id":"library/core/src/mem/mod.rs:1828:b3a3e7e35e19","translation":"/// 令牌，就可能破坏不变量（invariant，必须始终成立的规则），并导致不健全（unsoundness，指破坏了 Rust 的安全保证）。"}
+{"id":"library/core/src/mem/mod.rs:1830:ddd052092726","translation":"/// # 示例"}
+{"id":"library/core/src/mem/mod.rs:1839:6c54f695a6b6","translation":"/// [inhabited]: https://doc.rust-lang.org/reference/glossary.html#inhabited"}
+{"id":"library/core/src/mem/transmutability.rs:3:70c9aa52725a","translation":"/// 标明 `Src` 可以 transmute（按位重新解释，也就是把内存里同样的比特当作另一种类型来读）成 `Self`。"}
+{"id":"library/core/src/mem/transmutability.rs:5:aa40c936f3a3","translation":"/// # 实现"}
+{"id":"library/core/src/mem/transmutability.rs:7:56bf4f959f41","translation":"/// 这个 trait（特征，有点像“接口”）没法手动实现。编译器会当场（on-the-fly）为所有满足下列条件的类型实现它，条件是："}
+{"id":"library/core/src/mem/transmutability.rs:8:7a18e47306ab","translation":"/// 对于类型 `Src` 和 `Self`，在给定一组由程序员承担的安全"}
+{"id":"library/core/src/mem/transmutability.rs:9:cef5db0bdf50","translation":"/// 义务（见 [`Assume`]）之后，编译器已经证明"}
+{"id":"library/core/src/mem/transmutability.rs:10:4b50be39bcf4","translation":"/// `Src` 类型的值的比特可以被健全地（soundly，不会破坏安全保证）重新解释为 `Self`。"}
+{"id":"library/core/src/mem/transmutability.rs:12:0bb14967fc3e","translation":"/// # 安全要求"}
+{"id":"library/core/src/mem/transmutability.rs:14:79b72d8eb947","translation":"/// 如果 `Dst: TransmuteFrom<Src, ASSUMPTIONS>`，编译器保证："}
+{"id":"library/core/src/mem/transmutability.rs:15:12f4bdaba65f","translation":"/// `Src` 可以健全地*联合 transmute*（union-transmute）成 `Dst` 类型的值，前提是"}
+{"id":"library/core/src/mem/transmutability.rs:16:7996d61ef6bb","translation":"/// 程序员已经保证：给定的 [`ASSUMPTIONS`](Assume)"}
+{"id":"library/core/src/mem/transmutability.rs:17:8395f441a85a","translation":"/// 都得到了满足。"}
+{"id":"library/core/src/mem/transmutability.rs:19:de5b6995ca71","translation":"/// 联合 transmute 指的是任何下面这种形式的按位重新解释（bit-reinterpretation）转换："}
+{"id":"library/core/src/mem/transmutability.rs:41:e69eb95cdb53","translation":"/// 注意，这种写法比"}
+{"id":"library/core/src/mem/transmutability.rs:42:96a3066903de","translation":"/// [`mem::transmute_copy`](super::transmute_copy) 更宽松；联合 transmute 允许"}
+{"id":"library/core/src/mem/transmutability.rs:43:529c1055e233","translation":"/// 这样的转换：在 `Src` 的比特后面接上填充（padding，不存放有效数据的字节），用来填满"}
+{"id":"library/core/src/mem/transmutability.rs:44:50c601019029","translation":"/// `Self` 末尾那些未初始化的字节；例如："}
+{"id":"library/core/src/mem/transmutability.rs:61:f90dff02f752","translation":"/// # 注意事项"}
+{"id":"library/core/src/mem/transmutability.rs:63:0f6ed71dec01","translation":"/// ## 可移植性"}
+{"id":"library/core/src/mem/transmutability.rs:65:126ac62ad4e2","translation":"/// 这个 trait 的实现不提供任何可移植性（portability，指换一套环境后结果保持不变）方面的保证，"}
+{"id":"library/core/src/mem/transmutability.rs:66:1344e7780b08","translation":"/// 无论是换一套工具链（toolchain，编译用的整套工具）、换个目标平台，还是重新编译一次。"}
+{"id":"library/core/src/mem/transmutability.rs:67:6953807ee649","translation":"/// 对于 `Src`、`Self` 和 `ASSUME` 的某些组合，这个 trait 可能只在"}
+{"id":"library/core/src/mem/transmutability.rs:68:61f32a0f61cb","translation":"/// 某些工具链、目标平台或某几次编译里有实现，在另一些里则没有。例如，如果"}
+{"id":"library/core/src/mem/transmutability.rs:69:13238a512039","translation":"/// `Src` 或 `Self` 的布局（layout，即数据在内存里怎么排列）是非确定的（non-deterministic，每次编译的结果可能不同），那么这个 trait 到底有没有"}
+{"id":"library/core/src/mem/transmutability.rs:70:2c01635b1aa9","translation":"/// 实现，也可能是不确定的。即使 `Src`"}

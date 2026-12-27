@@ -1,0 +1,29 @@
+{"id":"library/core/src/alloc/mod.rs:510:8c99cc2f5095","translation":"    /// 在成功调用"}
+{"id":"library/core/src/alloc/mod.rs:511:88a0693c0df2","translation":"    /// `grow_zeroed` 之后，内存块里会包含下面这些内容："}
+{"id":"library/core/src/alloc/mod.rs:512:884d00463cb7","translation":"    ///   * `0..old_layout.size()` 范围内的字节是从原来的内存块里搬过来的。"}
+{"id":"library/core/src/alloc/mod.rs:513:73a73fc753f7","translation":"    ///   * `old_layout.size()..new_size` 范围内的字节都是零。`new_size` 指的是"}
+{"id":"library/core/src/alloc/mod.rs:514:2db26c650dbe","translation":"    ///     调用 `grow_zeroed` 之后返回的那块内存的大小，它可能比"}
+{"id":"library/core/src/alloc/mod.rs:515:efc5876be612","translation":"    ///     `new_layout.size()` 更大。"}
+{"id":"library/core/src/alloc/mod.rs:517:7bc6e547d56b","translation":"    /// # 安全要求"}
+{"id":"library/core/src/alloc/mod.rs:519:78e35f0dce4a","translation":"    /// 和 [`grow`] 相同。"}
+{"id":"library/core/src/alloc/mod.rs:521:65626425a024","translation":"    /// # 错误"}
+{"id":"library/core/src/alloc/mod.rs:523:16c6b02f2cfd","translation":"    /// 在下面的情况下返回 `Err`：新布局（记录内存块大小和对齐要求的信息）不满足分配器对大小和"}
+{"id":"library/core/src/alloc/mod.rs:524:5c0ee6dd3eb3","translation":"    /// 对齐（要求内存地址是某个数的倍数）的限制，或者扩大内存块因为别的原因失败了。"}
+{"id":"library/core/src/alloc/mod.rs:526:73c12874330e","translation":"    /// 建议各个实现在内存耗尽时返回 `Err`，而不是"}
+{"id":"library/core/src/alloc/mod.rs:527:7181d9b4ed41","translation":"    /// 中止程序，但这并不是硬性要求。（具体来说，*允许*基于"}
+{"id":"library/core/src/alloc/mod.rs:528:75eda023d5f0","translation":"    /// 一个底层的原生分配库（系统或运行环境自带的那一层分配库）来实现这个 trait（规定类型需要提供哪些能力的约定），即使那个库在内存耗尽时会中止程序。）"}
+{"id":"library/core/src/alloc/mod.rs:530:440282a059c5","translation":"    /// 如果调用方想在遇到分配错误时停止后续的计算，建议"}
+{"id":"library/core/src/alloc/mod.rs:531:8ae2ca63abe8","translation":"    /// 调用 [`handle_alloc_error`] 函数，而不是直接调用 `panic!` 或类似的东西。"}
+{"id":"library/core/src/alloc/mod.rs:533:6c29cf30519d","translation":"    /// [`handle_alloc_error`]: ../../alloc/alloc/fn.handle_alloc_error.html"}
+{"id":"library/core/src/alloc/mod.rs:534:ef9b6527639c","translation":"    /// [*fit*]: #memory-fitting"}
+{"id":"library/core/src/alloc/mod.rs:535:70c4cd19cc69","translation":"    /// [`grow`]: Allocator::grow"}
+{"id":"library/core/src/alloc/mod.rs:563:cb895b8e9ed1","translation":"    /// 尝试缩小一块内存。"}
+{"id":"library/core/src/alloc/mod.rs:565:0f7780c85bd3","translation":"    /// 返回一个新的 [`NonNull<[u8]>`][NonNull]，里面是一个指针，以及实际分配到的"}
+{"id":"library/core/src/alloc/mod.rs:566:210dc33af543","translation":"    /// 内存的大小。这个指针适合用来存放 `new_layout` 所描述的数据。为了做到"}
+{"id":"library/core/src/alloc/mod.rs:567:828bee2f5124","translation":"    /// 这一点，分配器可以把 `ptr` 所指向的内存块缩小，让它符合新的布局。"}
+{"id":"library/core/src/alloc/mod.rs:569:e83e52d91ebc","translation":"    /// 调用这个方法时，内存的[*所有权*][*ownership*]会交还给分配器。"}
+{"id":"library/core/src/alloc/mod.rs:571:a815e31c357e","translation":"    /// 如果返回 `Ok`，那么 `ptr` 所指向的那块内存仍然归分配器所有"}
+{"id":"library/core/src/alloc/mod.rs:572:9fcaf8d38975","translation":"    /// （如果返回的新内存块和它有重叠的部分，那么重叠的部分除外）。"}
+{"id":"library/core/src/alloc/mod.rs:573:1ef51f6678f9","translation":"    /// 不能再通过旧的 `ptr` 访问这块内存，即使内存块是在原地（位置没有变）改了大小也不行。"}
+{"id":"library/core/src/alloc/mod.rs:574:a0b153a6bde4","translation":"    /// 现在，新返回的指针是唯一可以用来访问这块内存的有效指针；所有权"}
+{"id":"library/core/src/alloc/mod.rs:575:9c252787b908","translation":"    /// 经由它转交，并且对应的是更新后的布局。"}

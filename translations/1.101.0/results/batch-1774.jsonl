@@ -1,0 +1,28 @@
+{"id":"library/std/src/sys/pal/sgx/abi/usercalls/alloc.rs:318:aa27ab8ca93d","translation":"    /// 在用户内存里为一个含 `n` 个元素的 `[T]` 分配空间。"}
+{"id":"library/std/src/sys/pal/sgx/abi/usercalls/alloc.rs:323:9b62ec82a517","translation":"    /// 从一个裸的瘦指针和一个切片长度创建一个拥有所有权的 `User<[T]>`。"}
+{"id":"library/std/src/sys/pal/sgx/abi/usercalls/alloc.rs:325:491fe0838dbf","translation":"    /// # 安全要求"}
+{"id":"library/std/src/sys/pal/sgx/abi/usercalls/alloc.rs:326:0126ec546149","translation":"    /// 调用者必须确保 `ptr` 指向 `len` 个 `T` 类型的元素，"}
+{"id":"library/std/src/sys/pal/sgx/abi/usercalls/alloc.rs:327:56b3d844d98e","translation":"    /// 可以用 `free` usercall 释放、满足 `T` 的对齐要求，并且"}
+{"id":"library/std/src/sys/pal/sgx/abi/usercalls/alloc.rs:328:960f2bd43a6c","translation":"    /// 是被独占拥有的。"}
+{"id":"library/std/src/sys/pal/sgx/abi/usercalls/alloc.rs:330:58b8b01fab13","translation":"    /// # 可能引发 panic 的情况"}
+{"id":"library/std/src/sys/pal/sgx/abi/usercalls/alloc.rs:331:04c86237706d","translation":"    /// 在以下情况下，这个函数会 panic："}
+{"id":"library/std/src/sys/pal/sgx/abi/usercalls/alloc.rs:333:23442190bf0b","translation":"    /// * 指针没有对齐"}
+{"id":"library/std/src/sys/pal/sgx/abi/usercalls/alloc.rs:334:f33d552c827b","translation":"    /// * 指针为空"}
+{"id":"library/std/src/sys/pal/sgx/abi/usercalls/alloc.rs:335:c2443365d435","translation":"    /// * 指向的范围超出了地址空间"}
+{"id":"library/std/src/sys/pal/sgx/abi/usercalls/alloc.rs:336:bea7d2692800","translation":"    /// * 指向的范围不在用户内存里"}
+{"id":"library/std/src/sys/pal/sgx/abi/usercalls/alloc.rs:342:244dccc8cbc1","translation":"/// 把切片 `(ptr, len)` 分成三部分，其中中间那一部分是"}
+{"id":"library/std/src/sys/pal/sgx/abi/usercalls/alloc.rs:343:c90b0067fc8e","translation":"/// 按 `u64` 对齐的。"}
+{"id":"library/std/src/sys/pal/sgx/abi/usercalls/alloc.rs:345:2d02d5d33958","translation":"/// 返回值 `(prefix_len, mid_len, suffix_len)` 加起来等于 `len`。"}
+{"id":"library/std/src/sys/pal/sgx/abi/usercalls/alloc.rs:346:3b27d72bb562","translation":"/// 返回值满足这样的条件：内存区域 `(ptr + prefix_len,"}
+{"id":"library/std/src/sys/pal/sgx/abi/usercalls/alloc.rs:347:e8cb6797a181","translation":"/// mid_len)` 是可能的最大区域，其中 `ptr + prefix_len` 按"}
+{"id":"library/std/src/sys/pal/sgx/abi/usercalls/alloc.rs:348:63fbf6f6288f","translation":"/// `u64` 对齐，并且 `mid_len` 是 `u64` 的字节大小的整数倍。这"}
+{"id":"library/std/src/sys/pal/sgx/abi/usercalls/alloc.rs:349:c5d9c082c6e3","translation":"/// 意味着可以保证 `prefix_len` 和 `suffix_len` 都小于"}
+{"id":"library/std/src/sys/pal/sgx/abi/usercalls/alloc.rs:350:bf5a575499a2","translation":"/// `u64` 的字节大小，并且 `(ptr, prefix_len)` 和 `(ptr + prefix_len +"}
+{"id":"library/std/src/sys/pal/sgx/abi/usercalls/alloc.rs:351:72dfb6d2f445","translation":"/// mid_len, suffix_len)` 都不会跨越对齐边界。"}
+{"id":"library/std/src/sys/pal/sgx/abi/usercalls/alloc.rs:385:6180e2fba83f","translation":"/// 把 `len` 字节的数据从飞地指针 `src` 复制到用户空间的 `dst`"}
+{"id":"library/std/src/sys/pal/sgx/abi/usercalls/alloc.rs:387:3144da650f12","translation":"/// 这个函数通过确保所有对不可信内存的写入都满足下面两条之一，来缓解残留数据（stale data）漏洞："}
+{"id":"library/std/src/sys/pal/sgx/abi/usercalls/alloc.rs:388:3d4ff7dff263","translation":"///  - 前面有 VERW 指令，后面跟着 MFENCE; LFENCE 指令序列"}
+{"id":"library/std/src/sys/pal/sgx/abi/usercalls/alloc.rs:389:7d7b5f68b668","translation":"///  - 或者是以 8 字节为单位，并且按 8 字节边界对齐"}
+{"id":"library/std/src/sys/pal/sgx/abi/usercalls/alloc.rs:391:75412c41493e","translation":"/// # 可能引发 panic 的情况"}
+{"id":"library/std/src/sys/pal/sgx/abi/usercalls/alloc.rs:392:d34cf34796b1","translation":"/// 在以下情况下，这个函数会 panic："}
+{"id":"library/std/src/sys/pal/sgx/abi/usercalls/alloc.rs:394:8dfd709934e2","translation":"/// * `src` 指针为空"}

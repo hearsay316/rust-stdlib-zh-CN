@@ -1,0 +1,36 @@
+{"id":"library/std/src/sync/mod.rs:259:8bbd553aed02","translation":"/// [`wait_timeout`]: Condvar::wait_timeout"}
+{"id":"library/std/src/sync/mod.rs:265:c00de945e9f7","translation":"    /// 如果已知这次等待超时了，就返回 `true`。"}
+{"id":"library/std/src/sync/mod.rs:267:edb61fa1f891","translation":"    /// # 示例"}
+{"id":"library/std/src/sync/mod.rs:269:d1c606bb749c","translation":"    /// 这个例子启动一个线程，它会先睡 20 毫秒，"}
+{"id":"library/std/src/sync/mod.rs:270:203371f6b5f3","translation":"    /// 然后更新一个布尔值，再通知条件变量。"}
+{"id":"library/std/src/sync/mod.rs:272:33a27e7eb5a4","translation":"    /// 主线程会在条件变量上以 10 毫秒的超时等待，"}
+{"id":"library/std/src/sync/mod.rs:273:a65b4708fd0c","translation":"    /// 超时后就退出循环。"}
+{"id":"library/std/src/sync/mpmc/array.rs:1:f806bba7f770","translation":"//! 基于一个预分配数组的有界通道。"}
+{"id":"library/std/src/sync/mpmc/array.rs:3:840d1861b8e6","translation":"//! 这种变体有一个固定的正容量。"}
+{"id":"library/std/src/sync/mpmc/array.rs:5:767af7004ff4","translation":"//! 这个实现基于 Dmitry Vyukov 的有界 MPMC 队列。"}
+{"id":"library/std/src/sync/mpmc/array.rs:7:945ea20bd76d","translation":"//! 来源："}
+{"id":"library/std/src/sync/mpmc/array.rs:8:fafde7573867","translation":"//!   - <http://www.1024cores.net/home/lock-free-algorithms/queues/bounded-mpmc-queue>"}
+{"id":"library/std/src/sync/mpmc/array.rs:9:b97abfccc524","translation":"//!   - <https://docs.google.com/document/d/1yIAYmbvL3JxOKOjuCyon7JhW4cSv1wy5hC0ApeGMV9s/pub>"}
+{"id":"library/std/src/sync/mpmc/array.rs:22:50daefde05a8","translation":"/// 通道里的一个槽位。"}
+{"id":"library/std/src/sync/mpmc/array.rs:24:ab40fe0541c9","translation":"    /// 当前的戳记（stamp）。"}
+{"id":"library/std/src/sync/mpmc/array.rs:27:babce93f8c86","translation":"    /// 这个槽位里的消息。要么在 `read` 中被读出，要么通过"}
+{"id":"library/std/src/sync/mpmc/array.rs:28:53eb55da06ca","translation":"    /// `discard_all_messages` 被丢弃。"}
+{"id":"library/std/src/sync/mpmc/array.rs:32:3b4ed4cdb787","translation":"/// 数组变体的令牌类型。"}
+{"id":"library/std/src/sync/mpmc/array.rs:35:70bf84205c33","translation":"    /// 要读取或写入的槽位。"}
+{"id":"library/std/src/sync/mpmc/array.rs:38:4a5dce4f025b","translation":"    /// 读取或写入之后存进槽位的戳记。"}
+{"id":"library/std/src/sync/mpmc/array.rs:49:6fe59f1ac2b8","translation":"/// 基于一个预分配数组的有界通道。"}
+{"id":"library/std/src/sync/mpmc/array.rs:51:d40416ad95bd","translation":"    /// 通道的头。"}
+{"id":"library/std/src/sync/mpmc/array.rs:53:0eb35cc4f2c7","translation":"    /// 这个值是一个“戳记”，由缓冲区里的一个索引、一个标记位和一个圈数（lap）组成，"}
+{"id":"library/std/src/sync/mpmc/array.rs:54:824b63ee187b","translation":"    /// 但被打包进一个 `usize` 里。低位表示索引，高位"}
+{"id":"library/std/src/sync/mpmc/array.rs:55:f61e57a1507e","translation":"    /// 表示圈数。头里的标记位总是零。"}
+{"id":"library/std/src/sync/mpmc/array.rs:57:64d13855568e","translation":"    /// 消息是从通道的头弹出的。"}
+{"id":"library/std/src/sync/mpmc/array.rs:60:038a0615d8fc","translation":"    /// 通道的尾。"}
+{"id":"library/std/src/sync/mpmc/array.rs:62:2cae89d73c42","translation":"    /// 这个值是一个“戳记”，由缓冲区里的一个索引、一个标记位和一个圈数组成，"}
+{"id":"library/std/src/sync/mpmc/array.rs:63:48b72b19c6e8","translation":"    /// 但被打包进一个 `usize` 里。低位表示索引，高位"}
+{"id":"library/std/src/sync/mpmc/array.rs:64:ca7dbbbca077","translation":"    /// 表示圈数。标记位表示通道已经断开连接。"}
+{"id":"library/std/src/sync/mpmc/array.rs:66:f148198aba79","translation":"    /// 消息是被推进通道的尾部的。"}
+{"id":"library/std/src/sync/mpmc/array.rs:69:dba176f1e763","translation":"    /// 存放槽位的缓冲区。"}
+{"id":"library/std/src/sync/mpmc/array.rs:72:2371d78fa749","translation":"    /// 通道的容量。"}
+{"id":"library/std/src/sync/mpmc/array.rs:75:74838a47a262","translation":"    /// 一个值为 `{ lap: 1, mark: 0, index: 0 }` 的戳记。"}
+{"id":"library/std/src/sync/mpmc/array.rs:78:55d306f54eef","translation":"    /// 如果在尾里设置了这个位，就表示通道已经断开连接。"}
+{"id":"library/std/src/sync/mpmc/array.rs:81:735432e70096","translation":"    /// 通道满时正在等待的发送者。"}

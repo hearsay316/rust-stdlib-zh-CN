@@ -1,0 +1,31 @@
+{"id":"library/core/src/cmp.rs:803:0760651bdcd7","translation":"/// - `partial_cmp(a, b) == Some(cmp(a, b))`。"}
+{"id":"library/core/src/cmp.rs:804:634a92ec62fe","translation":"/// - `max(a, b) == max_by(a, b, cmp)`（由默认实现保证）。"}
+{"id":"library/core/src/cmp.rs:805:1354913007cd","translation":"/// - `min(a, b) == min_by(a, b, cmp)`（由默认实现保证）。"}
+{"id":"library/core/src/cmp.rs:806:da2192c4a017","translation":"/// - 对于 `a.clamp(min, max)`，请看[方法文档](#method.clamp)（由默认"}
+{"id":"library/core/src/cmp.rs:807:04f123d5f365","translation":"///   实现保证）。"}
+{"id":"library/core/src/cmp.rs:809:ff7d20ccd52a","translation":"/// 违反这些要求属于逻辑错误（程序的做法不符合规则）。逻辑错误会导致什么行为并没有"}
+{"id":"library/core/src/cmp.rs:810:d2a16027e715","translation":"/// 明确规定，但使用这个 trait 的人必须保证这样的逻辑错误*不会*导致"}
+{"id":"library/core/src/cmp.rs:811:635829958aba","translation":"/// 未定义行为（Rust 不规定会发生什么）。这意味着 `unsafe` 代码**不得**依赖这些"}
+{"id":"library/core/src/cmp.rs:812:1cb0a591e568","translation":"/// 方法的正确性。"}
+{"id":"library/core/src/cmp.rs:814:57157be1667d","translation":"/// ## 推论"}
+{"id":"library/core/src/cmp.rs:816:b66b2b8ce59a","translation":"/// 根据上述内容以及 `PartialOrd` 的要求，可以推出：对所有的 `a`、`b` 和 `c`："}
+{"id":"library/core/src/cmp.rs:818:4001b62d5e0f","translation":"/// - `a < b`、`a == b`、`a > b` 三者中恰好有一个为真；并且"}
+{"id":"library/core/src/cmp.rs:819:6119fffaf7b3","translation":"/// - `<` 具有传递性：`a < b` 且 `b < c` 能推出 `a < c`。`==` 和"}
+{"id":"library/core/src/cmp.rs:820:26d4ce5b0543","translation":"///   `>` 也必须同样具有传递性。"}
+{"id":"library/core/src/cmp.rs:822:6ff80a6e7564","translation":"/// 从数学上讲，`<` 运算符定义了一种严格[弱序][weak order]（要求比全序宽松的排序规则）。如果 `==`"}
+{"id":"library/core/src/cmp.rs:823:5b9612d1380f","translation":"/// 符合数学上的相等，那么它还定义了一种严格[全序][total order]。"}
+{"id":"library/core/src/cmp.rs:825:8ca054b75770","translation":"/// [weak order]: https://en.wikipedia.org/wiki/Weak_ordering"}
+{"id":"library/core/src/cmp.rs:826:b072cc46accd","translation":"/// [total order]: https://en.wikipedia.org/wiki/Total_order"}
+{"id":"library/core/src/cmp.rs:828:bd316bc39f9c","translation":"/// ## 可派生"}
+{"id":"library/core/src/cmp.rs:830:83aa0f7ac521","translation":"/// 这个 trait 可以配合 `#[derive]` 使用。"}
+{"id":"library/core/src/cmp.rs:832:bb940845186b","translation":"/// 在结构体上用 `derive` 派生（让编译器自动生成实现）它时，它会生成一种"}
+{"id":"library/core/src/cmp.rs:833:8acee4bfc7c4","translation":"/// [字典序](https://en.wikipedia.org/wiki/Lexicographic_order)（像查词典那样逐项比较）排列，依据是结构体成员"}
+{"id":"library/core/src/cmp.rs:834:7dbffcedc7a8","translation":"/// 从上到下的声明顺序。"}
+{"id":"library/core/src/cmp.rs:836:4e5c389df282","translation":"/// 在枚举上用 `derive` 派生它时，变体主要按它们的判别值（枚举给每个变体分配的编号）排序，其次"}
+{"id":"library/core/src/cmp.rs:837:0e8828bca203","translation":"/// 再按它们的字段排序。默认情况下，写在上面的变体判别值最小，"}
+{"id":"library/core/src/cmp.rs:838:af4da19c30d1","translation":"/// 写在下面的变体判别值最大。下面是一个例子："}
+{"id":"library/core/src/cmp.rs:850:2f3103640dfe","translation":"/// 不过，手动设置判别值可以改变这种默认行为："}
+{"id":"library/core/src/cmp.rs:862:09d88976a3b2","translation":"/// ## 字典序比较"}
+{"id":"library/core/src/cmp.rs:864:60ae45692cfb","translation":"/// 字典序比较是一种具有下列性质的操作："}
+{"id":"library/core/src/cmp.rs:865:57aac91d0b41","translation":"///  - 两个序列逐个元素进行比较。"}
+{"id":"library/core/src/cmp.rs:866:2b2315646bae","translation":"///  - 第一个不相同的元素决定了哪个序列按字典序小于或大于"}

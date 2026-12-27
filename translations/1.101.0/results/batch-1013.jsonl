@@ -1,0 +1,27 @@
+{"id":"library/core/src/pin.rs:968:25dad9d53575","translation":"/// [`pin` 模块][`pin` module] 文档中提供，但可以这么说，它们需要固定提供的保证才能"}
+{"id":"library/core/src/pin.rs:969:09e38404133e","translation":"/// 被健全地实现。"}
+{"id":"library/core/src/pin.rs:971:d366266a518a","translation":"/// 对 `async fn` 实现的这个要求意味着 [`Future`] trait"}
+{"id":"library/core/src/pin.rs:972:f4f2a3c24ba1","translation":"/// 要求所有对 [`poll`] 的调用都使用 <code>self: [Pin]\\<&mut Self></code> 参数，而不是"}
+{"id":"library/core/src/pin.rs:973:63087003764c","translation":"/// 通常的 `&mut self`。因此，手动轮询一个 future 时，你需要先固定"}
+{"id":"library/core/src/pin.rs:974:37ed89ff283d","translation":"/// 它。"}
+{"id":"library/core/src/pin.rs:976:3cd9e87d4f1b","translation":"/// 你可能注意到，源自 `async fn` 的 [`Future`] 只占所有"}
+{"id":"library/core/src/pin.rs:977:f497f626aa14","translation":"/// 存在的 [`Future`] 的一小部分，但我们不得不为所有 [`Future`] 修改 [`poll`] 的签名"}
+{"id":"library/core/src/pin.rs:978:276100fa5d67","translation":"/// 来迁就它们。这很不幸，但语言试图用一种方式"}
+{"id":"library/core/src/pin.rs:979:ec2a20d879ee","translation":"/// 缓解这个 API 选择带来的额外摩擦：[`Unpin`] trait。"}
+{"id":"library/core/src/pin.rs:981:b689a857dad7","translation":"/// 绝大多数 Rust 类型没有任何理由关心被固定。这些"}
+{"id":"library/core/src/pin.rs:982:16a9ad3a2f41","translation":"/// 类型实现了 [`Unpin`] trait，它让这个类型的所有值完全退出"}
+{"id":"library/core/src/pin.rs:983:bd74fd7d7017","translation":"/// 和固定有关的保证。对于这些类型的值，用一个"}
+{"id":"library/core/src/pin.rs:984:52bf97fbbfa2","translation":"/// [`Pin<Ptr>`] 指向一个值来固定它不会有任何实际效果。"}
+{"id":"library/core/src/pin.rs:986:fd2a261cc18e","translation":"/// 之所以有这个区别，正是为了让像 [`Future::poll`] 这样的 API 能对所有类型接受"}
+{"id":"library/core/src/pin.rs:987:0334292ae197","translation":"/// 一个 [`Pin<Ptr>`] 参数，而只让真正关心固定保证的 [`Future`] 类型"}
+{"id":"library/core/src/pin.rs:988:7dfffa661554","translation":"/// 付出人体工程学上的代价。对于大多数 [`Future`] 类型"}
+{"id":"library/core/src/pin.rs:989:dc1d2b8f652f","translation":"/// （它们没有理由关心被固定，因此实现了 [`Unpin`]），"}
+{"id":"library/core/src/pin.rs:990:cdf4df5747cf","translation":"/// <code>[Pin]\\<&mut Self></code> 的行为会和普通的 `&mut Self` 完全一样，允许直接"}
+{"id":"library/core/src/pin.rs:991:347fe57d67c9","translation":"/// 访问底层的值。只有*不*实现 [`Unpin`] 的类型会受到限制。"}
+{"id":"library/core/src/pin.rs:993:a80382b1ba0a","translation":"/// ### 固定一个实现了 [`Unpin`] 的类型的值"}
+{"id":"library/core/src/pin.rs:995:cf011ef8f5f0","translation":"/// 如果你需要“固定”的值的类型实现了 [`Unpin`]，你可以轻松地把任何"}
+{"id":"library/core/src/pin.rs:996:bfad4b5ad461","translation":"/// 指向那个值的指针包进一个 [`Pin`]，方法是调用 [`Pin::new`]。"}
+{"id":"library/core/src/pin.rs:1008:50f0b21fd383","translation":"/// ### 把一个值固定在一个 [`Box`] 里"}
+{"id":"library/core/src/pin.rs:1010:0390a96ba7f3","translation":"/// 固定一个没有实现 [`Unpin`] 的值，最简单也最灵活的方式是把这个值放进"}
+{"id":"library/core/src/pin.rs:1011:1ad7d6f87335","translation":"/// 一个 [`Box`] 里，然后把这个 [`Box`] 变成一个“固定 [`Box`]”，方法是把它包在"}
+{"id":"library/core/src/pin.rs:1012:d5dd80a1d60c","translation":"/// 一个 [`Pin`] 里。你可以用 [`Box::pin`] 一步完成这两件事。让我们看一个"}

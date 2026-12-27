@@ -1,0 +1,31 @@
+{"id":"library/core/src/str/pattern.rs:221:8bd69084562c","translation":"/// 实现者必须确保 trait 中的所有函数都遵守"}
+{"id":"library/core/src/str/pattern.rs:222:3b52c0259bb5","translation":"/// `# Guarantees` 各节里列出的保证。已有默认实现的"}
+{"id":"library/core/src/str/pattern.rs:223:e3ee3ea182f2","translation":"/// 方法会自动满足各自的保证。"}
+{"id":"library/core/src/str/pattern.rs:225:92af1dc8f3a1","translation":"    /// 返回实际要在其中查找的字符串"}
+{"id":"library/core/src/str/pattern.rs:227:a6e1c531d6ed","translation":"    /// # 保证"}
+{"id":"library/core/src/str/pattern.rs:229:3abca24e680e","translation":"    /// 始终返回同一个 [`&str`][str]。"}
+{"id":"library/core/src/str/pattern.rs:232:f8cb792f0888","translation":"    /// 从开头往后执行下一步搜索。"}
+{"id":"library/core/src/str/pattern.rs:234:32076f1ba91c","translation":"    /// - 返回 [`Match(a, b)`][SearchStep::Match]，表示 `haystack[a..b]`"}
+{"id":"library/core/src/str/pattern.rs:235:30bd9583121a","translation":"    ///   与模式匹配。"}
+{"id":"library/core/src/str/pattern.rs:236:4ada6a4866cc","translation":"    /// - 返回 [`Reject(a, b)`][SearchStep::Reject]，表示 `haystack[a..b]`"}
+{"id":"library/core/src/str/pattern.rs:237:0e92790a85c9","translation":"    ///   不可能与模式匹配，连部分匹配也不可能。"}
+{"id":"library/core/src/str/pattern.rs:238:93e2f970fd64","translation":"    /// - 返回 [`Done`][SearchStep::Done]，表示待搜索字符串的每个字节"}
+{"id":"library/core/src/str/pattern.rs:239:bc46a18fe0ad","translation":"    ///   都已检查。"}
+{"id":"library/core/src/str/pattern.rs:241:cc0dfbbfba20","translation":"    /// # 保证"}
+{"id":"library/core/src/str/pattern.rs:243:27d5fb70b51d","translation":"    /// - 依次返回的 [`Match`][SearchStep::Match] 和"}
+{"id":"library/core/src/str/pattern.rs:244:ffffa50e7cc3","translation":"    ///  [`Reject`][SearchStep::Reject] 值（到 [`Done`][SearchStep::Done] 为止），"}
+{"id":"library/core/src/str/pattern.rs:245:e58b497fdc69","translation":"    ///  所包含的索引范围彼此相邻、互不重叠。"}
+{"id":"library/core/src/str/pattern.rs:246:298d9b190575","translation":"    ///  它们覆盖整个待搜索字符串，端点都落在 UTF-8 字符的边界（字符之间的位置）上。这样，"}
+{"id":"library/core/src/str/pattern.rs:247:af2b04e40cc7","translation":"    ///  使用这个 trait 的代码就能直接切出字符串的片段，不用在程序运行时再检查。"}
+{"id":"library/core/src/str/pattern.rs:249:57112582f5d1","translation":"    /// [`Match`][SearchStep::Match] 的范围必须包含完整的"}
+{"id":"library/core/src/str/pattern.rs:250:eb7ea95d4c63","translation":"    /// 匹配内容，但 [`Reject`][SearchStep::Reject] 的范围可以拆成"}
+{"id":"library/core/src/str/pattern.rs:251:965cf331ffe9","translation":"    /// 任意多个相邻的片段。这两种范围的长度都可以为零。"}
+{"id":"library/core/src/str/pattern.rs:253:5278b82a2b9f","translation":"    /// 例如，用模式 `\"aaa\"` 搜索字符串 `\"cbaaaaab\"`，"}
+{"id":"library/core/src/str/pattern.rs:254:52861b57d5a4","translation":"    /// 可能依次得到以下结果："}
+{"id":"library/core/src/str/pattern.rs:255:17d68aafe33b","translation":"    /// `[Reject(0, 1), Reject(1, 2), Match(2, 5), Reject(5, 8)]`"}
+{"id":"library/core/src/str/pattern.rs:258:5b7379af9cb6","translation":"    /// 找到下一个 [`Match`][SearchStep::Match] 结果。参见 [`next()`][Searcher::next]。"}
+{"id":"library/core/src/str/pattern.rs:260:7ebff1db8570","translation":"    /// # 保证"}
+{"id":"library/core/src/str/pattern.rs:262:d72439fa9afe","translation":"    /// - 每个返回的 `Some((a, b))` 都必须满足 `a <= b <= self.haystack().len()`，"}
+{"id":"library/core/src/str/pattern.rs:263:8628f8587dd9","translation":"    ///   且两个端点都必须落在 UTF-8 字符的边界上。"}
+{"id":"library/core/src/str/pattern.rs:264:df68638876a8","translation":"    /// - 匹配范围必须按从前往后的顺序返回，"}
+{"id":"library/core/src/str/pattern.rs:265:bbdd05271c25","translation":"    ///   不能回到待搜索字符串中已处理过的部分。"}

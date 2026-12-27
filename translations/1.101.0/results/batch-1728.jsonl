@@ -1,0 +1,32 @@
+{"id":"library/std/src/sync/poison.rs:164:051b557d98f7","translation":"/// 每把锁自己的文档里。对于处于毒化状态的锁，除非手动清除这个状态，"}
+{"id":"library/std/src/sync/poison.rs:165:e3f900e0ad6f","translation":"/// 否则以后每次获取都会返回这个错误。"}
+{"id":"library/std/src/sync/poison.rs:167:20014dc04a0d","translation":"/// # 示例"}
+{"id":"library/std/src/sync/poison.rs:191:e73389e7440a","translation":"/// [`Mutex`]: crate::sync::Mutex"}
+{"id":"library/std/src/sync/poison.rs:192:2c0b205d0763","translation":"/// [`RwLock`]: crate::sync::RwLock"}
+{"id":"library/std/src/sync/poison.rs:200:54ba7fe57f06","translation":"/// 一种枚举，列出尝试获取锁时可能出现的、与 [`TryLockResult`] 相关的"}
+{"id":"library/std/src/sync/poison.rs:201:8b10a3f842ae","translation":"/// 错误，这些错误可能来自 [`try_lock`] 方法（在"}
+{"id":"library/std/src/sync/poison.rs:202:9c351eab6b74","translation":"/// [`Mutex`] 上），或者 [`try_read`] 和 [`try_write`] 方法（在 [`RwLock`] 上）。"}
+{"id":"library/std/src/sync/poison.rs:204:de86d488f176","translation":"/// [`try_lock`]: crate::sync::Mutex::try_lock"}
+{"id":"library/std/src/sync/poison.rs:205:7a2cced5a04a","translation":"/// [`try_read`]: crate::sync::RwLock::try_read"}
+{"id":"library/std/src/sync/poison.rs:206:34a018acf933","translation":"/// [`try_write`]: crate::sync::RwLock::try_write"}
+{"id":"library/std/src/sync/poison.rs:207:e0f1bab443d7","translation":"/// [`Mutex`]: crate::sync::Mutex"}
+{"id":"library/std/src/sync/poison.rs:208:820aae5d031e","translation":"/// [`RwLock`]: crate::sync::RwLock"}
+{"id":"library/std/src/sync/poison.rs:211:c87d306f044e","translation":"    /// 因为另一个线程在持有"}
+{"id":"library/std/src/sync/poison.rs:212:41be6267424c","translation":"    /// 这把锁的时候失败了，所以无法获取它。"}
+{"id":"library/std/src/sync/poison.rs:215:69f8add457f5","translation":"    /// 因为这个操作"}
+{"id":"library/std/src/sync/poison.rs:216:9e4218650c76","translation":"    /// 否则就会阻塞（停下来等待），所以此时无法获取这把锁。"}
+{"id":"library/std/src/sync/poison.rs:221:d772dbee7225","translation":"/// 一个类型别名，表示可能被毒化的加锁方法的结果。"}
+{"id":"library/std/src/sync/poison.rs:223:7b430e44497d","translation":"/// 这个结果的 [`Ok`] 变体表示这个原语没有"}
+{"id":"library/std/src/sync/poison.rs:224:5bc5f43ba988","translation":"/// 被毒化，操作的结果就包含在里面。[`Err`] 变体表示"}
+{"id":"library/std/src/sync/poison.rs:225:d4e836f03891","translation":"/// 这个原语被毒化了。注意，[`Err`] 变体*还*携带了"}
+{"id":"library/std/src/sync/poison.rs:226:03b5a0e3e46f","translation":"/// 一个由加锁方法赋予的关联值，可以通过"}
+{"id":"library/std/src/sync/poison.rs:227:647e16ba78f3","translation":"/// [`into_inner`] 方法获取它。这个关联值的含义取决于对应的"}
+{"id":"library/std/src/sync/poison.rs:228:7afc2a381e96","translation":"/// 加锁方法。"}
+{"id":"library/std/src/sync/poison.rs:230:2288fc5ca3b2","translation":"/// [`into_inner`]: PoisonError::into_inner"}
+{"id":"library/std/src/sync/poison.rs:234:3a1ee1d529b7","translation":"/// 一个类型别名，表示非阻塞加锁方法的结果。"}
+{"id":"library/std/src/sync/poison.rs:236:8f74caafea11","translation":"/// 更多信息请参阅 [`LockResult`]。`TryLockResult` 不一定"}
+{"id":"library/std/src/sync/poison.rs:237:74dd53471e75","translation":"/// 在 [`Err`] 类型里持有相关的守卫，因为这把锁可能"}
+{"id":"library/std/src/sync/poison.rs:238:6d18afb07ee8","translation":"/// 是因为其他原因而没有被获取。"}
+{"id":"library/std/src/sync/poison.rs:260:2f4370856759","translation":"    /// 创建一个 `PoisonError`。"}
+{"id":"library/std/src/sync/poison.rs:262:40181748cb52","translation":"    /// 它通常是由 [`Mutex::lock`](crate::sync::Mutex::lock)"}
+{"id":"library/std/src/sync/poison.rs:263:7ca488475fe2","translation":"    /// 或 [`RwLock::read`](crate::sync::RwLock::read) 这样的方法创建的。"}

@@ -1,0 +1,32 @@
+{"id":"library/core/src/marker.rs:578:9f461d97ef42","translation":"/// [unsafecell]: crate::cell::UnsafeCell"}
+{"id":"library/core/src/marker.rs:579:61a3afd65dc2","translation":"/// [ub]: ../../reference/behavior-considered-undefined.html"}
+{"id":"library/core/src/marker.rs:580:acc27eb12e15","translation":"/// [transmute]: crate::mem::transmute"}
+{"id":"library/core/src/marker.rs:581:99d302950c15","translation":"/// [nomicon-send-and-sync]: ../../nomicon/send-and-sync.html"}
+{"id":"library/core/src/marker.rs:677:2bcb65168609","translation":"/// 一种零大小类型（自身不占内存的类型），用来标记那些“表现得好像”自己拥有一个 `T` 的东西。"}
+{"id":"library/core/src/marker.rs:679:93c1d13bb057","translation":"/// 给你的类型加上一个 `PhantomData<T>` 字段，就是在告诉编译器：你的"}
+{"id":"library/core/src/marker.rs:680:a057a0a107a1","translation":"/// 类型表现得好像存着一个类型为 `T` 的值，尽管它其实"}
+{"id":"library/core/src/marker.rs:681:50292213e1c5","translation":"/// 并没有存。在推算某些安全性属性时，会用到这条信息。"}
+{"id":"library/core/src/marker.rs:683:6d2868040358","translation":"/// 关于怎样使用 `PhantomData<T>` 的更深入的讲解，请看"}
+{"id":"library/core/src/marker.rs:684:ebe74aab4a35","translation":"/// [Nomicon](../../nomicon/phantom-data.html)。"}
+{"id":"library/core/src/marker.rs:686:63a47fb09e8d","translation":"/// # 一条吓人的注记 👻👻👻"}
+{"id":"library/core/src/marker.rs:688:da8442dfac74","translation":"/// 尽管 `PhantomData` 和“幽灵类型”（phantom types）的名字都很吓人，但它们只是"}
+{"id":"library/core/src/marker.rs:689:6b14aca4199c","translation":"/// 有关系，但并不完全相同。幽灵类型参数指的就是一个"}
+{"id":"library/core/src/marker.rs:690:405c2b928af9","translation":"/// 从未被使用的类型参数。在 Rust 里，这常常会让编译器"}
+{"id":"library/core/src/marker.rs:691:c9926befba53","translation":"/// 抱怨（报错），而解决办法就是借助 `PhantomData` 添加一个“假”的用处。"}
+{"id":"library/core/src/marker.rs:693:c60f48bc070a","translation":"/// # 示例"}
+{"id":"library/core/src/marker.rs:695:95e38ab4510d","translation":"/// ## 没用到的生命周期参数"}
+{"id":"library/core/src/marker.rs:697:f6d9621ec696","translation":"/// `PhantomData` 最常见的用途，也许就是用在一个带有"}
+{"id":"library/core/src/marker.rs:698:102f8c89418b","translation":"/// 没用到的生命周期参数（lifetime parameter，标明数据能存活多久的参数）的结构体上，这通常出现在某些 unsafe 代码里。比如，"}
+{"id":"library/core/src/marker.rs:699:7f5f52381b50","translation":"/// 下面这个结构体 `Slice` 有两个 `*const T` 类型的指针，"}
+{"id":"library/core/src/marker.rs:700:3afbc90f2d87","translation":"/// 大概指向某个地方的一个数组："}
+{"id":"library/core/src/marker.rs:709:714b77b2ca37","translation":"/// 这里的意图是：底层的数据只在一个生命周期内有效，即"}
+{"id":"library/core/src/marker.rs:710:cbb4130534e9","translation":"/// 生命周期 `'a`，所以 `Slice` 不应该比 `'a` 活得更久。然而，这个"}
+{"id":"library/core/src/marker.rs:711:263d425759de","translation":"/// 意图并没有在代码里表达出来，因为代码里没有用到"}
+{"id":"library/core/src/marker.rs:712:c3d3a4b8d2ea","translation":"/// 生命周期 `'a` 的任何地方，于是也就不清楚它约束的是哪些数据。"}
+{"id":"library/core/src/marker.rs:713:2d807861b60e","translation":"/// 我们可以纠正这一点，办法是告诉编译器，让它表现得 *就像*"}
+{"id":"library/core/src/marker.rs:714:f4c8d23492a9","translation":"/// `Slice` 结构体里含有一个引用 `&'a T` 一样："}
+{"id":"library/core/src/marker.rs:727:2eec3253ac3a","translation":"/// 这样又会顺带推导出生命周期约束 `T: 'a`，它表示"}
+{"id":"library/core/src/marker.rs:728:bfc9109bd5ef","translation":"/// `T` 里的任何引用在整个生命周期 `'a` 内都有效。"}
+{"id":"library/core/src/marker.rs:730:0a08291bf048","translation":"/// 初始化 `Slice` 的时候，你只需要提供值"}
+{"id":"library/core/src/marker.rs:731:cfb276cf0167","translation":"/// `PhantomData`，作为字段 `phantom` 的值："}
+{"id":"library/core/src/marker.rs:751:a6827cfb39b4","translation":"/// ## 没用到的类型参数"}

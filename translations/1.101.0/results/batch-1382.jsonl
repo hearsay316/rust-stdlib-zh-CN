@@ -1,0 +1,29 @@
+{"id":"library/std/src/ffi/os_str.rs:33:d2279e6bd5bb","translation":"/// `OsString` 和 [`OsStr`] 弥合了这个差距：它们同时表示 Rust"}
+{"id":"library/std/src/ffi/os_str.rs:34:9cb65c831166","translation":"/// 的字符串值和平台原生的字符串值，特别是，如果可能的话，"}
+{"id":"library/std/src/ffi/os_str.rs:35:e54cf5983582","translation":"/// 允许把一个 Rust 字符串零开销地转换成一个“OS”字符串。这样做的"}
+{"id":"library/std/src/ffi/os_str.rs:36:08f28a298128","translation":"/// 一个后果是 `OsString` 实例*不是*以 `NUL` 结尾的；要把它"}
+{"id":"library/std/src/ffi/os_str.rs:37:2a3a368a4fa6","translation":"/// 传给比如 Unix 系统调用，你应该创建一个 [`CStr`]。"}
+{"id":"library/std/src/ffi/os_str.rs:39:74c2772a2692","translation":"/// `OsString` 之于 <code>&[OsStr]</code>，就像 [`String`] 之于 <code>&[str]</code>：每一对里"}
+{"id":"library/std/src/ffi/os_str.rs:40:96dc6bcd87b8","translation":"/// 前者是拥有所有权的字符串；后者是借来的"}
+{"id":"library/std/src/ffi/os_str.rs:41:fee3d9cc2ecb","translation":"/// 引用。"}
+{"id":"library/std/src/ffi/os_str.rs:43:baa0c9a47692","translation":"/// 注意，`OsString` 和 [`OsStr`] 内部不一定是用"}
+{"id":"library/std/src/ffi/os_str.rs:44:1e8887ba3e0b","translation":"/// 平台原生的形式保存字符串的；虽然在 Unix 上，字符串存储为"}
+{"id":"library/std/src/ffi/os_str.rs:45:6b97a4478b03","translation":"/// 8 位值的序列，但在 Windows 上（如刚才所说，那里的字符串是基于 16 位值的），"}
+{"id":"library/std/src/ffi/os_str.rs:46:a289ebd150c0","translation":"/// 字符串实际上也是存储为 8 位"}
+{"id":"library/std/src/ffi/os_str.rs:47:85f567f2c967","translation":"/// 值的序列，用一种不那么严格的 UTF-8 变体编码。在处理"}
+{"id":"library/std/src/ffi/os_str.rs:48:9022bce9cf97","translation":"/// 容量和长度值时，理解这一点很有用。"}
+{"id":"library/std/src/ffi/os_str.rs:50:2a2389f38606","translation":"/// # `OsString` 的容量"}
+{"id":"library/std/src/ffi/os_str.rs:52:251e88ac273b","translation":"/// 对于从有效 Unicode 创建的 OS 字符串，容量的单位是 UTF-8 字节；"}
+{"id":"library/std/src/ffi/os_str.rs:53:cd40cb5ecd3b","translation":"/// 对于其他内容，容量的单位是某种未指定编码下的字节。在一个给定的目标平台上，所有"}
+{"id":"library/std/src/ffi/os_str.rs:54:b5a2067ca6ca","translation":"/// `OsString` 和 `OsStr` 值的容量都用同样的单位，所以下面的代码可以正常工作："}
+{"id":"library/std/src/ffi/os_str.rs:66:045d39360619","translation":"/// # 创建 `OsString`"}
+{"id":"library/std/src/ffi/os_str.rs:68:f42526f602d1","translation":"/// **从 Rust 字符串创建**：`OsString` 实现了"}
+{"id":"library/std/src/ffi/os_str.rs:69:9136c6b22ecb","translation":"/// <code>[From]<[String]></code>，所以你可以用 <code>my_string.[into]\\()</code>"}
+{"id":"library/std/src/ffi/os_str.rs:70:326dbfaf73c8","translation":"/// 从一个普通的 Rust 字符串创建一个 `OsString`。"}
+{"id":"library/std/src/ffi/os_str.rs:72:9e0820d4f127","translation":"/// **从切片创建：**就像你可以从一个空的 Rust"}
+{"id":"library/std/src/ffi/os_str.rs:73:42009e053ff7","translation":"/// [`String`] 开始，然后用 [`String::push_str`] 往里面推一些 <code>&[str]</code>"}
+{"id":"library/std/src/ffi/os_str.rs:74:e573f46baba0","translation":"/// 子字符串切片一样，你也可以创建一个空的 `OsString`，"}
+{"id":"library/std/src/ffi/os_str.rs:75:728e4bbb042d","translation":"/// 用的是 [`OsString::new`] 方法，然后用"}
+{"id":"library/std/src/ffi/os_str.rs:76:93c292cc3297","translation":"/// [`OsString::push`] 方法往里面推字符串切片。"}
+{"id":"library/std/src/ffi/os_str.rs:78:20dae35fe6a4","translation":"/// # 取出指向整个 OS 字符串的借用引用"}
+{"id":"library/std/src/ffi/os_str.rs:80:72b7ea026a2b","translation":"/// 你可以用 [`OsString::as_os_str`] 方法得到一个 <code>&[OsStr]</code>，"}

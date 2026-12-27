@@ -1,0 +1,30 @@
+{"id": "library/alloc/src/boxed.rs:3:db4dac24808e", "translation": "//! 在 Rust 里，[`Box<T>`]（常简称为“盒子”）提供了最简单的"}
+{"id": "library/alloc/src/boxed.rs:4:e04b4bec7917", "translation": "//! 堆分配方式。盒子拥有这块内存，也就是由它负责管理。"}
+{"id": "library/alloc/src/boxed.rs:5:22c0536a5e54", "translation": "//! 盒子离开作用域（它在代码中可用的范围）时，里面的值会被销毁。盒子还保证，"}
+{"id": "library/alloc/src/boxed.rs:6:16d910fe54d9", "translation": "//! 分配的空间绝不会超过 `isize::MAX` 字节。"}
+{"id": "library/alloc/src/boxed.rs:8:1ab651a41f47", "translation": "//! # 示例"}
+{"id": "library/alloc/src/boxed.rs:10:650bd4a3133f", "translation": "//! 创建一个 [`Box`]，把一个值从栈（函数运行时用来存放临时数据的空间）移到堆上："}
+{"id": "library/alloc/src/boxed.rs:17:3906576b3e98", "translation": "//! 通过[解引用][dereferencing]（用指针取到它所指的值），把一个值从 [`Box`] 移回栈上："}
+{"id": "library/alloc/src/boxed.rs:24:d9b8402f65a9", "translation": "//! 创建一个递归数据结构（能一层一层套用自身类型的结构）："}
+{"id": "library/alloc/src/boxed.rs:38:6ca7653357d5", "translation": "//! 这会打印 `Cons(1, Cons(2, Nil))`。"}
+{"id": "library/alloc/src/boxed.rs:40:87138f8e5319", "translation": "//! 递归结构必须借助盒子存放内部的递归部分。比如，如果 `Cons`"}
+{"id": "library/alloc/src/boxed.rs:41:3e7083f72806", "translation": "//! 按下面的样子定义："}
+{"id": "library/alloc/src/boxed.rs:49:7fb1d2685e57", "translation": "//! 这样写行不通。因为 `List` 的大小取决于"}
+{"id": "library/alloc/src/boxed.rs:50:c8e5ab93e951", "translation": "//! 列表里的元素个数，所以没法预先知道要给"}
+{"id": "library/alloc/src/boxed.rs:51:f9957d827f05", "translation": "//! `Cons` 分配多少内存。换用大小固定的 [`Box<T>`]，就能确定"}
+{"id": "library/alloc/src/boxed.rs:52:0f990c20d5b5", "translation": "//! 一个 `Cons` 需要多大的空间。"}
+{"id": "library/alloc/src/boxed.rs:54:62b3dcd23160", "translation": "//! # 内存布局"}
+{"id": "library/alloc/src/boxed.rs:56:00b87cc9d076", "translation": "//! 下面介绍内存布局（数据在内存里的摆放方式）。对于大小不为零的值，[`Box<T, A>`] 会用自己的 `A` 类型分配器（申请和归还内存的部件）来分配内存。"}
+{"id": "library/alloc/src/boxed.rs:57:7e61826a2c7c", "translation": "//! 在 `Box` 和用 `A` 分配出的裸指针（没有引用那样的安全保证的指针）之间，可以双向转换，但要满足以下条件："}
+{"id": "library/alloc/src/boxed.rs:58:08d97978b996", "translation": "//! - 按 [`size_of_val`] 的结果，指针所指的值大小不为零；"}
+{"id": "library/alloc/src/boxed.rs:59:f43d999952d9", "translation": "//! - 所指值的 [`Layout::for_value`] [*适合*](Allocator#memory-fitting) 这块内存；"}
+{"id": "library/alloc/src/boxed.rs:60:2b11e97bd4db", "translation": "//! - 按指针的元数据（地址之外的补充信息），所指的内容是一个有效的 `T` 值。"}
+{"id": "library/alloc/src/boxed.rs:62:69ac83f284b8", "translation": "//! 对于大小为零的值，[`Box<T, A>`] 可以使用任何满足对齐要求（地址必须是指定数的倍数）的非空指针（不是空地址的指针）。"}
+{"id": "library/alloc/src/boxed.rs:63:da76250b8024", "translation": "//! 把 `A` 分配的零大小内存转成 `Box`，只要"}
+{"id": "library/alloc/src/boxed.rs:64:e3c50ca3763a", "translation": "//! 它对应的是一个有效的 `T` 值，这种转换就在内存安全上没有问题。不过，这样做可能造成内存泄漏（该归还的内存没归还），因为"}
+{"id": "library/alloc/src/boxed.rs:65:a14fc064fdeb", "translation": "//! [`Box`] 的析构函数（销毁值时负责清理的函数）不会调用 [`deallocate`](Allocator::deallocate)"}
+{"id": "library/alloc/src/boxed.rs:66:edb74c0ea1e9", "translation": "//! 来释放为大小为零的值分配的内存。建议改用 [`ptr::dangling`]。"}
+{"id": "library/alloc/src/boxed.rs:68:113e95e4bb58", "translation": "//! 同样，从 `Box` 拿到裸指针后，若要手动释放它指向的内存，"}
+{"id": "library/alloc/src/boxed.rs:69:fc23ddf598fb", "translation": "//! 所指的值必须大小不为零。因为大小为零的值用的指针，"}
+{"id": "library/alloc/src/boxed.rs:70:88067a7e5c0d", "translation": "//! 可能根本不是这个分配器给的。建议"}
+{"id": "library/alloc/src/boxed.rs:71:b36ac10da978", "translation": "//! 把 [`Box::into_raw_with_allocator`] 和 [`Box::from_raw_in`] 配对使用，而不是"}

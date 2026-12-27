@@ -1,0 +1,30 @@
+{"id":"library/std/src/sync/nonpoison/mutex.rs:14:a5ccea650e00","translation":"/// 这个锁，请参阅 [`poison::Mutex`]。"}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:16:19f5d535df2e","translation":"/// [`poison::Mutex`]: crate::sync::poison::Mutex"}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:18:08c11562c0a4","translation":"/// # 示例"}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:20:6c23e9d30a74","translation":"/// 注意，这个 `Mutex` **不会**通过中毒来传播"}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:21:4e19896468ac","translation":"/// 持有锁时 panic 的线程的信息。如果你需要这个功能，请参阅 [`poison::Mutex`]。"}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:55:2c746db99657","translation":"/// `T` 必须是 `Send`，[`Mutex`] 才能是 `Send`，因为"}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:56:a3b486a6e7fb","translation":"/// 可以通过 [`into_inner`] 从 `Mutex` 中取出拥有的 `T`。"}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:58:abd4126d32be","translation":"/// [`into_inner`]: Mutex::into_inner"}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:62:8725dd6efadd","translation":"/// `T` 必须是 `Send`，[`Mutex`] 才能是 `Sync`。"}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:63:b53447b7b159","translation":"/// 这确保了受保护的数据可以安全地从多个线程"}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:64:b2c6a52b9133","translation":"/// 访问，而不会导致数据竞争或其他不安全的行为。"}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:66:e3fd28e06770","translation":"/// [`Mutex<T>`] 一次只向一个线程提供对 `T` 的可变访问。不过，"}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:67:d44b1e3036f1","translation":"/// `T` 必须是 `Send`，因为以这种方式访问非 `Send` 的结构"}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:68:617f9cfc3a59","translation":"/// 是不安全的。例如，考虑 [`Rc`]，它是一个非原子的引用计数智能指针，"}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:69:2c6db9ffc82b","translation":"/// 它不是 `Send`。用 `Rc`，我们可以有多个副本"}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:70:000c738135bf","translation":"/// 指向同一个堆分配，引用计数是非原子的。如果我们用 `Mutex<Rc<_>>`，"}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:71:3a5fb37c9e38","translation":"/// 它只能保护 `Rc` 的一个实例不被共享访问，让其他副本容易受到"}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:72:0b0ba6588c00","translation":"/// 潜在的数据竞争的影响。"}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:74:3489de3186ce","translation":"/// 还要注意，`T` 不必是 `Sync`，因为 `&T` 一次只会提供给"}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:75:724929471355","translation":"/// 一个线程，如果 `T` 不是 `Sync` 的话。"}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:77:e0089c6a1690","translation":"/// [`Rc`]: crate::rc::Rc"}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:81:be880295edb9","translation":"/// 一个对互斥锁的“作用域锁”的 RAII 实现。当这个结构被"}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:82:a7b49cd084c2","translation":"/// drop（离开作用域）时，锁就会被解锁。"}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:84:29223c0f8540","translation":"/// 受互斥锁保护的数据可以通过这个守卫的"}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:85:80cca0ea09e3","translation":"/// [`Deref`] 和 [`DerefMut`] 实现来访问。"}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:87:2f58d1ecfc36","translation":"/// 这个结构是由 [`lock`] 和 [`try_lock`] 方法创建的，这些方法在"}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:88:e72a0982dd4a","translation":"/// [`Mutex`] 上。"}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:90:1ae1962436a0","translation":"/// [`lock`]: Mutex::lock"}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:91:6a0db0a8c40f","translation":"/// [`try_lock`]: Mutex::try_lock"}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:106:5c69622052ac","translation":"/// 为了最大化平台可移植性，[`MutexGuard`] 不是 `Send`。"}

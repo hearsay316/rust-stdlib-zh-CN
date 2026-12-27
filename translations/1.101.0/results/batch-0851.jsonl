@@ -1,0 +1,27 @@
+{"id":"library/core/src/num/imp/flt2dec/mod.rs:414:103894d3f9c9","translation":"/// 当作草稿区使用。`upper` 用来决定非有限值"}
+{"id":"library/core/src/num/imp/flt2dec/mod.rs:415:537c1338d9ad","translation":"/// （也就是 `inf` 和 `nan`）的大小写，或者指数前缀（`e` 或 `E`）的大小写。"}
+{"id":"library/core/src/num/imp/flt2dec/mod.rs:416:bb1663ffcc87","translation":"/// 最先输出的部分总是 `Part::Sign`（它可以是"}
+{"id":"library/core/src/num/imp/flt2dec/mod.rs:417:115c56c7083d","translation":"/// 空字符串，如果不需要输出符号的话）。"}
+{"id":"library/core/src/num/imp/flt2dec/mod.rs:419:cd9a77975c3c","translation":"/// `format_shortest` 应当是底层的生成数字的函数。"}
+{"id":"library/core/src/num/imp/flt2dec/mod.rs:420:2cdedeb0e3dd","translation":"/// 它应当返回缓冲区中它已经填好的那一部分。"}
+{"id":"library/core/src/num/imp/flt2dec/mod.rs:421:1162946da19c","translation":"/// 这里你多半会想用 `strategy::grisu::format_shortest`。"}
+{"id":"library/core/src/num/imp/flt2dec/mod.rs:423:a8674c26eac6","translation":"/// `dec_bounds` 是一个元组（把几个值打包成的一组值）`(lo, hi)`，它规定了只有当"}
+{"id":"library/core/src/num/imp/flt2dec/mod.rs:424:2d4547c012bc","translation":"/// `10^lo <= V < 10^hi` 时才把这个数格式化成普通小数形式。注意这里说的是*显示出来*的 `V`，"}
+{"id":"library/core/src/num/imp/flt2dec/mod.rs:425:6f37fa2fc29d","translation":"/// 而不是实际的 `v`！因此，指数形式里打印出来的指数都"}
+{"id":"library/core/src/num/imp/flt2dec/mod.rs:426:d921692a07e4","translation":"/// 不会落在这个范围内，从而避免混淆。"}
+{"id":"library/core/src/num/imp/flt2dec/mod.rs:428:1827aec4279a","translation":"/// 字节缓冲区应当至少有 `MAX_SIG_DIGITS` 个字节长。"}
+{"id":"library/core/src/num/imp/flt2dec/mod.rs:429:9143da53d694","translation":"/// 可用的部分至少要有 6 个，因为最坏的情况会像下面这样："}
+{"id":"library/core/src/num/imp/flt2dec/mod.rs:430:a6e7a5e6489f","translation":"/// `[+][1][.][2345][e][-][6]`。"}
+{"id":"library/core/src/num/imp/flt2dec/mod.rs:483:b2ae80e79a53","translation":"/// 返回最大缓冲区大小的一个相当粗略的近似值（也就是上限），"}
+{"id":"library/core/src/num/imp/flt2dec/mod.rs:484:80746281b460","translation":"/// 它是根据给定的解码后指数算出来的。"}
+{"id":"library/core/src/num/imp/flt2dec/mod.rs:486:40d4738c54f2","translation":"/// 精确的上限是："}
+{"id":"library/core/src/num/imp/flt2dec/mod.rs:488:13306764056f","translation":"/// - 当 `exp < 0` 时，最大长度是 `ceil(log_10 (5^-exp * (2^64 - 1)))`。"}
+{"id":"library/core/src/num/imp/flt2dec/mod.rs:489:850ccc86682d","translation":"/// - 当 `exp >= 0` 时，最大长度是 `ceil(log_10 (2^exp * (2^64 - 1)))`。"}
+{"id":"library/core/src/num/imp/flt2dec/mod.rs:491:8c40b3e00bee","translation":"/// `ceil(log_10 (x^exp * (2^64 - 1)))` 小于 `ceil(log_10 (2^64 - 1)) +"}
+{"id":"library/core/src/num/imp/flt2dec/mod.rs:492:0fe212d3f2f2","translation":"/// ceil(exp * log_10 x)`，而后者又小于 `20 + (1 + exp * log_10 x)`。"}
+{"id":"library/core/src/num/imp/flt2dec/mod.rs:493:f87efe738587","translation":"/// 我们用到了 `log_10 2 < 5/16` 和 `log_10 5 < 12/16` 这两个事实，这就"}
+{"id":"library/core/src/num/imp/flt2dec/mod.rs:494:e5f7f9ec148a","translation":"/// 足够满足我们的需要了。"}
+{"id":"library/core/src/num/imp/flt2dec/mod.rs:496:86b91e7f63b3","translation":"/// 为什么需要它？`format_exact` 这类函数会把整个缓冲区填满，"}
+{"id":"library/core/src/num/imp/flt2dec/mod.rs:497:ff8cbefef72b","translation":"/// 除非受“最后一位数字的位置”这条限制约束；但有可能"}
+{"id":"library/core/src/num/imp/flt2dec/mod.rs:498:c3c87b4e09d5","translation":"/// 请求的位数大得离谱（比如说 30,000 位）。"}
+{"id":"library/core/src/num/imp/flt2dec/mod.rs:499:03fb47c845c0","translation":"/// 而缓冲区绝大部分都会被零填满，所以我们不想"}

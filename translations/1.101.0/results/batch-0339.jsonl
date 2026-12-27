@@ -1,0 +1,34 @@
+{"id":"library/core/src/array/mod.rs:121:fa1e9cf2d91e","translation":"/// 如果闭包返回 `Result<T, E>`，你就会得到一个 `Result<[T; N], E>`。"}
+{"id":"library/core/src/array/mod.rs:122:417586d0fbe8","translation":"/// 如果闭包返回 `Option<T>`，你就会得到一个 `Option<[T; N]>`。"}
+{"id":"library/core/src/array/mod.rs:124:769ba510ac09","translation":"/// # 参数"}
+{"id":"library/core/src/array/mod.rs:126:ab158bbe9222","translation":"/// * `cb`：回调（由函数自动调用的函数），传给它的参数是当前数组元素的下标。"}
+{"id":"library/core/src/array/mod.rs:128:323b6035c620","translation":"/// # 示例"}
+{"id":"library/core/src/array/mod.rs:163:c3005883fd74","translation":"/// 把一个指向 `T` 的引用转换成指向长度为 1 的数组的引用（不会复制数据）。"}
+{"id":"library/core/src/array/mod.rs:171:c5c46ae01c06","translation":"/// 把一个指向 `T` 的可变引用转换成指向长度为 1 的数组的可变引用（不会复制数据）。"}
+{"id":"library/core/src/array/mod.rs:179:68953a825a3e","translation":"/// 把切片（借用一段连续元素得到的视图）转换成数组失败时返回的错误类型。"}
+{"id":"library/core/src/array/mod.rs:237:2ae448176847","translation":"/// 尝试从切片 `&[T]` 复制数据，创建一个 `[T; N]` 数组。"}
+{"id":"library/core/src/array/mod.rs:238:5c29754a8fad","translation":"/// 当 `slice.len() == N` 时成功。"}
+{"id":"library/core/src/array/mod.rs:263:1b3b1d633fa1","translation":"/// 尝试从可变切片 `&mut [T]` 复制数据，创建一个 `[T; N]` 数组。"}
+{"id":"library/core/src/array/mod.rs:264:b0c337c8a853","translation":"/// 当 `slice.len() == N` 时成功。"}
+{"id":"library/core/src/array/mod.rs:289:46dacdc451c3","translation":"/// 尝试创建一个数组引用 `&[T; N]`，它来自一个切片引用 `&[T]`。当"}
+{"id":"library/core/src/array/mod.rs:290:e36a58547987","translation":"/// `slice.len() == N` 时成功。"}
+{"id":"library/core/src/array/mod.rs:312:f933e43392a4","translation":"/// 尝试创建一个可变数组引用 `&mut [T; N]`，它来自一个可变切片引用"}
+{"id":"library/core/src/array/mod.rs:313:149ccbc161e8","translation":"/// `&mut [T]`。当 `slice.len() == N` 时成功。"}
+{"id":"library/core/src/array/mod.rs:335:654af994d213","translation":"/// 数组的哈希值（哈希：把数据计算成一个较短的摘要值）与对应切片的相同，"}
+{"id":"library/core/src/array/mod.rs:336:815c739b4af0","translation":"/// 这正是 `Borrow` 实现所要求的。"}
+{"id":"library/core/src/array/mod.rs:406:eef97a988fc4","translation":"/// 按[字典顺序](Ord#lexicographical-comparison)（像查词典那样逐项比较）实现数组的比较。"}
+{"id":"library/core/src/array/mod.rs:442:bb475131908d","translation":"/// 按[字典顺序](Ord#lexicographical-comparison)（像查词典那样逐项比较）实现数组的比较。"}
+{"id":"library/core/src/array/mod.rs:530:b22ed26edc2d","translation":"    /// 返回一个和 `self` 大小相同的数组，其中每个元素都经过函数 `f` 的处理，"}
+{"id":"library/core/src/array/mod.rs:531:dd8c33250745","translation":"    /// 处理按顺序进行。"}
+{"id":"library/core/src/array/mod.rs:533:1ab5dff2e4e5","translation":"    /// 如果你不一定需要一个新的固定大小的数组，可以考虑改用"}
+{"id":"library/core/src/array/mod.rs:534:11a8d8611510","translation":"    /// [`Iterator::map`]。"}
+{"id":"library/core/src/array/mod.rs:537:c6ead0141531","translation":"    /// # 关于性能和栈使用的说明"}
+{"id":"library/core/src/array/mod.rs:539:4be6a1f53172","translation":"    /// 注意，这个方法是*急切*的（立即执行，不会等到需要时才算）。它会把 `f` 完整地调用 `N` 次，"}
+{"id":"library/core/src/array/mod.rs:540:4025ebc90f9a","translation":"    /// 然后才返回新的数组。"}
+{"id":"library/core/src/array/mod.rs:542:50e95b394749","translation":"    /// 这意味着 `arr.map(f).map(g)` 一般来说*不*等价于"}
+{"id":"library/core/src/array/mod.rs:543:9f78bdc51cbe","translation":"    /// `array.map(|x| g(f(x)))`：前者会先调用 `f` 4 次，再调用 `g` 4 次，"}
+{"id":"library/core/src/array/mod.rs:544:acc8d162560a","translation":"    /// 而后者是交替调用的（`fgfgfgfg`）。"}
+{"id":"library/core/src/array/mod.rs:546:cb3525d7d82d","translation":"    /// 这样做的一个后果是，它可能占用相当多的栈空间，尤其是在"}
+{"id":"library/core/src/array/mod.rs:547:a4734bd912c3","translation":"    /// 调试模式下或者数组很长的时候。编译器后端（负责生成机器码的部分）也许能把它优化掉，"}
+{"id":"library/core/src/array/mod.rs:548:8feb5e40b9bf","translation":"    /// 但特别是当映射比较复杂时，它可能优化不掉。"}
+{"id":"library/core/src/array/mod.rs:550:1a65831aac73","translation":"    /// 如果你只做一步 `map`，并且确实想要一个数组作为结果，"}

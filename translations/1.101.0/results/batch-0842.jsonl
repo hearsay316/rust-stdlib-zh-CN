@@ -1,0 +1,32 @@
+{"id":"library/core/src/num/imp/dec2flt/decimal_seq.rs:5:2af7a0436887","translation":"//! 确定这个浮点数。"}
+{"id":"library/core/src/num/imp/dec2flt/decimal_seq.rs:7:fa3020513468","translation":"//! 这里用的技术叫“简单十进制转换”（Simple Decimal Conversion），由"}
+{"id":"library/core/src/num/imp/dec2flt/decimal_seq.rs:8:07808e4d0280","translation":"//! Nigel Tao 和 Ken Thompson 提出。关于这个算法的详细说明，可以看"}
+{"id":"library/core/src/num/imp/dec2flt/decimal_seq.rs:9:ca166f747e41","translation":"//! 《ParseNumberF64 by Simple Decimal Conversion》这篇文章，"}
+{"id":"library/core/src/num/imp/dec2flt/decimal_seq.rs:10:b89313768355","translation":"//! 它在网上就能读到：<https://nigeltao.github.io/blog/2020/parse-number-f64-simple.html>。"}
+{"id":"library/core/src/num/imp/dec2flt/decimal_seq.rs:16:2804dc231481","translation":"/// 一个十进制浮点数，用一串十进制数字来表示。"}
+{"id":"library/core/src/num/imp/dec2flt/decimal_seq.rs:19:67775545a574","translation":"    /// 这个十进制数的有效数字个数。"}
+{"id":"library/core/src/num/imp/dec2flt/decimal_seq.rs:21:04028a742384","translation":"    /// 小数点在有效数字中的偏移量。"}
+{"id":"library/core/src/num/imp/dec2flt/decimal_seq.rs:23:128965992809","translation":"    /// 这个十进制数里存下的有效数字是否被截断过（truncated，也就是多出来的数字被丢掉了）。"}
+{"id":"library/core/src/num/imp/dec2flt/decimal_seq.rs:25:c56198f3b868","translation":"    /// 存放原始数字的缓冲区（buffer，一块用来临时放数据的地方），每个数字都在 [0, 9] 之内。"}
+{"id":"library/core/src/num/imp/dec2flt/decimal_seq.rs:36:1853ba83ab45","translation":"    /// 要毫无歧义地舍入到一个 64 位浮点数，最多需要多少位数字。"}
+{"id":"library/core/src/num/imp/dec2flt/decimal_seq.rs:38:c7140f6fb8d8","translation":"    /// 对 IEEE 754 的 binary64 浮点数来说，这需要 767 位数字。所以我们存下“最多位数 + 1”位。"}
+{"id":"library/core/src/num/imp/dec2flt/decimal_seq.rs:40:5191bc8426d6","translation":"    /// 把一个二进制（基数 2）的浮点数精确地表示成 `b` 进制的形式，前提是"}
+{"id":"library/core/src/num/imp/dec2flt/decimal_seq.rs:41:01d075166d85","translation":"    /// `b` 能被 2 整除。这个函数计算的是"}
+{"id":"library/core/src/num/imp/dec2flt/decimal_seq.rs:42:99cf1e3ecc5d","translation":"    /// 精确表示这个浮点数所需的数字位数。"}
+{"id":"library/core/src/num/imp/dec2flt/decimal_seq.rs:44:38b1451f4027","translation":"    /// 根据《Handbook of Floating Point Arithmetic》（《浮点算术手册》），"}
+{"id":"library/core/src/num/imp/dec2flt/decimal_seq.rs:45:a1a38ffd3ef2","translation":"    /// 对于 IEEE754，设 `emin` 是最小指数，`p2` 是"}
+{"id":"library/core/src/num/imp/dec2flt/decimal_seq.rs:46:24fd4d360e56","translation":"    /// 精度（precision），`b` 是基数，那么所需数字位数如下："}
+{"id":"library/core/src/num/imp/dec2flt/decimal_seq.rs:48:2cc82a34fc63","translation":"    /// `−emin + p2 + ⌊(emin + 1) log(2, b) − log(1 − 2^(−p2), b)⌋`"}
+{"id":"library/core/src/num/imp/dec2flt/decimal_seq.rs:50:9dfbaeb117dc","translation":"    /// 对于 f32，代入后得到："}
+{"id":"library/core/src/num/imp/dec2flt/decimal_seq.rs:51:23153bd0ffa2","translation":"    ///     emin = -126"}
+{"id":"library/core/src/num/imp/dec2flt/decimal_seq.rs:52:5080753943ff","translation":"    ///     p2 = 24"}
+{"id":"library/core/src/num/imp/dec2flt/decimal_seq.rs:54:1c51997d53a5","translation":"    /// 对于 f64，代入后得到："}
+{"id":"library/core/src/num/imp/dec2flt/decimal_seq.rs:55:1c886c71a377","translation":"    ///     emin = -1022"}
+{"id":"library/core/src/num/imp/dec2flt/decimal_seq.rs:56:eb270c323b97","translation":"    ///     p2 = 53"}
+{"id":"library/core/src/num/imp/dec2flt/decimal_seq.rs:58:bea33a764c14","translation":"    /// 用 Python 写就是："}
+{"id":"library/core/src/num/imp/dec2flt/decimal_seq.rs:59:4fc91a5c412d","translation":"    ///     `-emin + p2 + math.floor((emin+ 1)*math.log(2, b)-math.log(1-2**(-p2), b))`"}
+{"id":"library/core/src/num/imp/dec2flt/decimal_seq.rs:62:341582b5965b","translation":"    /// 一个 64 位整数能精确表示的最多十进制位数。"}
+{"id":"library/core/src/num/imp/dec2flt/decimal_seq.rs:66:c8a64c9b9c10","translation":"    /// 如果装得下，就往缓冲区里追加一个数字。"}
+{"id":"library/core/src/num/imp/dec2flt/decimal_seq.rs:77:b71f3db9a2b5","translation":"    /// 去掉缓冲区末尾的 0。"}
+{"id":"library/core/src/num/imp/dec2flt/decimal_seq.rs:125:1c4349677c23","translation":"    /// 计算 decimal * 2^shift。"}
+{"id":"library/core/src/num/imp/dec2flt/decimal_seq.rs:171:ef92e6d8fddb","translation":"    /// 计算 decimal * 2^-shift。"}

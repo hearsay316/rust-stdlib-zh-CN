@@ -1,0 +1,30 @@
+{"id":"library/core/src/mem/manually_drop.rs:98:8525a28f91d5","translation":"/// 移动这个 `ManuallyDrop<T>`，曾被[认为是"}
+{"id":"library/core/src/mem/manually_drop.rs:99:ec1f8746b1c9","translation":"/// 未定义行为](https://github.com/rust-lang/unsafe-code-guidelines/issues/245)（也就是程序不再保证按预期运行）。"}
+{"id":"library/core/src/mem/manually_drop.rs:100:7952b2527902","translation":"/// 也就是说，下面的代码会导致未定义行为："}
+{"id":"library/core/src/mem/manually_drop.rs:112:a1747e59dc20","translation":"/// 注意，使用泛型类型（留了空位、以后可以填入具体类型的类型）时，这种情况也可能"}
+{"id":"library/core/src/mem/manually_drop.rs:113:0e5250f5925a","translation":"/// 出现：提供该类型的库的使用者，可以把泛型参数换成 `Box<_>`，"}
+{"id":"library/core/src/mem/manually_drop.rs:114:978a51bc7b03","translation":"/// 然后再移动这个库里的类型："}
+{"id":"library/core/src/mem/manually_drop.rs:147:26968f5ec1e1","translation":"/// [drop order]: https://doc.rust-lang.org/reference/destructors.html"}
+{"id":"library/core/src/mem/manually_drop.rs:148:00b39e261647","translation":"/// [`mem::zeroed`]: crate::mem::zeroed"}
+{"id":"library/core/src/mem/manually_drop.rs:149:893604b4ed6a","translation":"/// [`MaybeUninit<T>`]: crate::mem::MaybeUninit"}
+{"id":"library/core/src/mem/manually_drop.rs:150:09e3c04d188f","translation":"/// [`MaybeUninit`]: crate::mem::MaybeUninit"}
+{"id":"library/core/src/mem/manually_drop.rs:161:c51527ffd14f","translation":"    /// 把一个值包起来，让它改由你手动销毁。"}
+{"id":"library/core/src/mem/manually_drop.rs:163:7373f8da000b","translation":"    /// # 示例"}
+{"id":"library/core/src/mem/manually_drop.rs:184:90d528a0bebe","translation":"    /// 从 `ManuallyDrop` 容器里取出值。"}
+{"id":"library/core/src/mem/manually_drop.rs:186:f39f795cf36a","translation":"    /// 这样，这个值就可以再次被销毁。"}
+{"id":"library/core/src/mem/manually_drop.rs:188:f22e1537b01e","translation":"    /// # 示例"}
+{"id":"library/core/src/mem/manually_drop.rs:202:f444a88916ea","translation":"    /// 把值从 `ManuallyDrop<T>` 容器里取出去。"}
+{"id":"library/core/src/mem/manually_drop.rs:204:15665da7c01a","translation":"    /// 这个方法主要是为在 drop（销毁）时把值移出去而准备的。"}
+{"id":"library/core/src/mem/manually_drop.rs:205:4b35eddb023c","translation":"    /// 与其用 [`ManuallyDrop::drop`] 来手动销毁这个值，"}
+{"id":"library/core/src/mem/manually_drop.rs:206:0c8a4655568c","translation":"    /// 不如用这个方法把值取出来，想怎么用就怎么用。"}
+{"id":"library/core/src/mem/manually_drop.rs:208:675046e19426","translation":"    /// 只要有可能，最好改用 [`into_inner`][`ManuallyDrop::into_inner`]，"}
+{"id":"library/core/src/mem/manually_drop.rs:209:0c01d34da115","translation":"    /// 这样能防止 `ManuallyDrop<T>` 里的内容被复制出重复的一份。"}
+{"id":"library/core/src/mem/manually_drop.rs:211:088f4a7e8b47","translation":"    /// # 安全要求"}
+{"id":"library/core/src/mem/manually_drop.rs:213:ad084388281b","translation":"    /// 这个函数在含义上就是把里面装的值移走，但它不会阻止你之后继续使用，"}
+{"id":"library/core/src/mem/manually_drop.rs:214:f4f824834fcd","translation":"    /// 容器的状态保持不变。"}
+{"id":"library/core/src/mem/manually_drop.rs:215:bce4aac07b64","translation":"    /// 你要自己负责确保这个 `ManuallyDrop` 不会再被使用。"}
+{"id":"library/core/src/mem/manually_drop.rs:229:73f7d2816673","translation":"    /// 手动销毁里面装的值。"}
+{"id":"library/core/src/mem/manually_drop.rs:231:25c057bae277","translation":"    /// 这完全等价于用一个指向里面那个值的指针来调用 [`ptr::drop_in_place`]。"}
+{"id":"library/core/src/mem/manually_drop.rs:232:0e9b781da8ac","translation":"    /// 因此，除非里面装的值是 packed 结构体（字段在内存里紧密排列、不留空隙的结构体），"}
+{"id":"library/core/src/mem/manually_drop.rs:233:e85a28bf43a5","translation":"    /// 否则析构函数（清理这个值的函数）会在原地被调用，不需要移动这个"}
+{"id":"library/core/src/mem/manually_drop.rs:234:a4e48c430963","translation":"    /// 值，所以可以用它来安全地销毁[固定][pinned]的数据。"}

@@ -1,0 +1,31 @@
+{"id":"library/alloc/src/boxed.rs:132:3db445b3856c","translation":"//! **提醒：下面是不安全代码（有些安全条件要由程序员自己保证的代码）的注意事项，不是正式规范。内容还可能改变。"}
+{"id":"library/alloc/src/boxed.rs:133:cc94b3e299d7","translation":"//! 今后也可能放宽这些限制！这里只是简单概括了"}
+{"id":"library/alloc/src/boxed.rs:134:e3d9eca9962d","translation":"//! 编译器（把源代码转成可运行程序的工具）目前采用的规则。**"}
+{"id":"library/alloc/src/boxed.rs:136:b7c37cf98809","translation":"//! `Box<T>` 和 `&mut T` 的别名规则（能否通过不同的指针或引用访问同一份数据）相同。`Box<T>`"}
+{"id":"library/alloc/src/boxed.rs:137:f7d2c21aef23","translation":"//! 要求能独占访问盒子里的数据。从盒子派生出的裸指针，"}
+{"id":"library/alloc/src/boxed.rs:138:69245e3636f5","translation":"//! 一旦盒子被用来修改里面的值、被移走，或被借用为 `&mut T`，"}
+{"id":"library/alloc/src/boxed.rs:139:6b0796a1446a","translation":"//! 就不能再用。想了解在不安全代码里怎样使用盒子，可以看"}
+{"id":"library/alloc/src/boxed.rs:140:7445d8ac0c9e","translation":"//! [rust-lang/unsafe-code-guidelines#326][ucg#326]。"}
+{"id":"library/alloc/src/boxed.rs:142:c0d3a866915a","translation":"//! # 版次（可选用的 Rust 语言规则）"}
+{"id":"library/alloc/src/boxed.rs:144:7d7cd7e2ed56","translation":"//! Rust 2021 版次里，数组（长度固定的一组同类型值）的 `IntoIterator`（让数据能被逐项取出的约定）实现有一项特殊处理。"}
+{"id":"library/alloc/src/boxed.rs:145:589103575844","translation":"//! 具体做法见[这里][array]。后来才发现，类似的"}
+{"id":"library/alloc/src/boxed.rs:146:78a153e8da58","translation":"//! 临时办法也得用在盒装切片（装在盒子里的一段连续数据）上。Rust 2024 版次加上了这项处理。"}
+{"id":"library/alloc/src/boxed.rs:148:4cbaa3b43b40","translation":"//! 具体来说，所有版次都给 `Box<[T]>` 实现了 `IntoIterator`。"}
+{"id":"library/alloc/src/boxed.rs:149:051cdc60796e","translation":"//! 但在早期版次里，某些对盒装切片的 `into_iter()` 调用会改用切片本身的实现。这里的“早期”指的是"}
+{"id":"library/alloc/src/boxed.rs:150:204a7dbda1d1","translation":"//! Rust 2024 之前的版次："}
+{"id":"library/alloc/src/boxed.rs:177:5844ee9a0ac2","translation":"//! 和数组的实现一样，这里以后也可能取消这项特殊处理。"}
+{"id":"library/alloc/src/boxed.rs:178:ddfa7283541e","translation":"//! 为了让代码保持兼容，最好别依赖这项随版次变化的行为，"}
+{"id":"library/alloc/src/boxed.rs:179:64ae1ba62ca5","translation":"//! 以免换用将来的编译器版本时受这个差异影响。"}
+{"id":"library/alloc/src/boxed.rs:181:caecc70a0ea1","translation":"//! [ucg#198]: https://github.com/rust-lang/unsafe-code-guidelines/issues/198"}
+{"id":"library/alloc/src/boxed.rs:182:c4ce0c5dcc3b","translation":"//! [ucg#326]: https://github.com/rust-lang/unsafe-code-guidelines/issues/326"}
+{"id":"library/alloc/src/boxed.rs:183:5e4a687a6555","translation":"//! [dereferencing]: core::ops::Deref"}
+{"id":"library/alloc/src/boxed.rs:184:0927a68b2650","translation":"//! [`Box::<T>::from_raw(value)`]: Box::from_raw"}
+{"id":"library/alloc/src/boxed.rs:185:a7f758993577","translation":"//! [`Global`]: crate::alloc::Global"}
+{"id":"library/alloc/src/boxed.rs:186:7fde484e834e","translation":"//! [`Layout`]: crate::alloc::Layout"}
+{"id":"library/alloc/src/boxed.rs:187:5a12f3f26d5b","translation":"//! [`Layout::for_value(&*value)`]: crate::alloc::Layout::for_value"}
+{"id":"library/alloc/src/boxed.rs:188:ebf4e187719a","translation":"//! [valid]: ptr#safety"}
+{"id":"library/alloc/src/boxed.rs:220:601921065410","translation":"/// 与类型转换有关的 `Box<_>` 实现，如 `From`、`downcast` 等。"}
+{"id":"library/alloc/src/boxed.rs:222:7d5d3bf35c5c","translation":"/// `Box<_>` 中与迭代器（可以逐项取出数据的工具）有关的实现。"}
+{"id":"library/alloc/src/boxed.rs:224:5738d4dfef05","translation":"/// [`ThinBox`] 的实现。"}
+{"id":"library/alloc/src/boxed.rs:232:30f4fc564f1f","translation":"/// 这是个内部封装（用一个类型把两样东西包在一起），用来装 `Box` 里的指针和 `PhantomData`（不占空间的类型标记）。"}
+{"id":"library/alloc/src/boxed.rs:233:6333383e625b","translation":"/// 这个类型本身没有特殊含义。之所以需要它，只是因为"}

@@ -1,0 +1,31 @@
+{"id":"library/alloc/src/io/mod.rs:35:94ff7d421811","translation":"//! 昵称：读取器（reader）和写入器（writer）。所以有时你会看到文档写“某个读取器”，"}
+{"id":"library/alloc/src/io/mod.rs:36:831f2b49ccd5","translation":"//! 而不是“某个实现了 [`Read`] trait 的类型”。这样省事多了！"}
+{"id":"library/alloc/src/io/mod.rs:38:3da8ef652a0f","translation":"//! ## Seek 和 BufRead"}
+{"id":"library/alloc/src/io/mod.rs:40:d9467227f266","translation":"//! 除此之外，还提供了两个重要的 trait：[`Seek`]"}
+{"id":"library/alloc/src/io/mod.rs:41:ae26b297d735","translation":"//! 和 [`BufRead`]。这两个 trait 都建立在读取器之上，用来控制"}
+{"id":"library/alloc/src/io/mod.rs:42:2becf2314ad6","translation":"//! 读取怎样进行。[`Seek`] 让你控制下一个字节"}
+{"id":"library/alloc/src/io/mod.rs:43:8337e4cb2b7b","translation":"//! 从哪里来："}
+{"id":"library/alloc/src/io/mod.rs:66:a12ca8c727ad","translation":"//! [`BufRead`] 用一个内部缓冲区（临时存放数据的内存）提供了好几种别的读取方式。不过"}
+{"id":"library/alloc/src/io/mod.rs:67:fd79cc10cc6a","translation":"//! 要展示它的本领，我们需要先笼统地谈谈缓冲区。请继续往下读！"}
+{"id":"library/alloc/src/io/mod.rs:69:a1f980d4ad4f","translation":"//! ## BufReader 和 BufWriter"}
+{"id":"library/alloc/src/io/mod.rs:71:3a50c1e70573","translation":"//! 基于字节的接口用起来很笨拙，效率也可能不高，因为我们得几乎不停地"}
+{"id":"library/alloc/src/io/mod.rs:72:5f2336fd3685","translation":"//! 调用操作系统。为了解决这个问题，"}
+{"id":"library/alloc/src/io/mod.rs:73:6fbb78088b54","translation":"//! `std::io` 自带了两个结构体，[`BufReader`] 和 [`BufWriter`]，它们包装"}
+{"id":"library/alloc/src/io/mod.rs:74:24cf832e7ddf","translation":"//! 读取器和写入器。这层包装用了一个缓冲区，既减少了"}
+{"id":"library/alloc/src/io/mod.rs:75:6d0888ad713e","translation":"//! 调用的次数，又提供了更好用的方法，让你正好拿到自己想要的数据。"}
+{"id":"library/alloc/src/io/mod.rs:77:f5337ff9c985","translation":"//! 举个例子，[`BufReader`] 配合 [`BufRead`] trait，能给任何读取器"}
+{"id":"library/alloc/src/io/mod.rs:78:36ce192bc641","translation":"//! 添加一些额外的方法："}
+{"id":"library/alloc/src/io/mod.rs:99:09f78042cf60","translation":"//! [`BufWriter`] 没有添加任何新的写入方式；它只是把每一次对"}
+{"id":"library/alloc/src/io/mod.rs:100:0d54013b97da","translation":"//! [`write`][`Write::write`] 的调用都缓冲起来："}
+{"id":"library/alloc/src/io/mod.rs:122:1c74613c04b1","translation":"//! ## 迭代器类型"}
+{"id":"library/alloc/src/io/mod.rs:124:fc90c0931f1b","translation":"//! `std::io` 提供的结构体里，有很大一部分是为各种"}
+{"id":"library/alloc/src/io/mod.rs:125:3f19f2e7a5a6","translation":"//! 逐个遍历 I/O 数据的方式准备的。例如，[`Lines`] 用来把数据按"}
+{"id":"library/alloc/src/io/mod.rs:126:1172e1266a45","translation":"//! 行拆分开："}
+{"id":"library/alloc/src/io/mod.rs:145:c6fcfd15db70","translation":"//! ## io::Result"}
+{"id":"library/alloc/src/io/mod.rs:147:0787b3af4ad4","translation":"//! 最后（但绝不是说它不重要）要介绍的是 [`io::Result`]。这个类型用作"}
+{"id":"library/alloc/src/io/mod.rs:148:e33d9645f650","translation":"//! 许多 `std::io` 函数的返回类型，这些函数可能出错；你自己的函数"}
+{"id":"library/alloc/src/io/mod.rs:149:e074ad26d356","translation":"//! 也可以返回它。这个模块里的许多示例"}
+{"id":"library/alloc/src/io/mod.rs:150:cf27862dc8f6","translation":"//! 都用了 [`?` operator]（问号运算符）："}
+{"id":"library/alloc/src/io/mod.rs:167:71fe35e0c742","translation":"//! `read_input()` 的返回类型 [`io::Result<()>`][`io::Result`] 是一种很"}
+{"id":"library/alloc/src/io/mod.rs:168:bdaf1779df19","translation":"//! 常见的类型，适合那些没有“真正”返回值、但确实想在"}
+{"id":"library/alloc/src/io/mod.rs:169:50df764dd236","translation":"//! 出错时返回错误的函数。在这个例子里，这个函数唯一的目的就是"}

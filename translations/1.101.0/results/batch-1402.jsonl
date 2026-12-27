@@ -1,0 +1,32 @@
+{"id":"library/std/src/fs.rs:951:aa895fb3bf33","translation":"    /// 被关闭时，或者当 [`unlock`] 方法被调用时，锁就会被释放。"}
+{"id":"library/std/src/fs.rs:953:73d2b9b743c7","translation":"    /// # 平台特有的行为"}
+{"id":"library/std/src/fs.rs:955:13e1918a3f61","translation":"    /// 这个函数目前对应于 Unix 上的 `flock` 函数（带 `LOCK_EX` 和"}
+{"id":"library/std/src/fs.rs:956:a907e080e128","translation":"    /// `LOCK_NB` 标志），以及 Windows 上的 `LockFileEx` 函数（带 `LOCKFILE_EXCLUSIVE_LOCK`"}
+{"id":"library/std/src/fs.rs:957:fa162e9982c4","translation":"    /// 和 `LOCKFILE_FAIL_IMMEDIATELY` 标志）。注意，这一点"}
+{"id":"library/std/src/fs.rs:958:924412def77d","translation":"    /// [将来可能会变][changes]。"}
+{"id":"library/std/src/fs.rs:960:772583d6502b","translation":"    /// 在 Windows 上，如果文件只是以追加模式打开的，给它加锁就会失败。要给一个文件加锁，"}
+{"id":"library/std/src/fs.rs:961:25cf7543289f","translation":"    /// 请用 `.read(true)`、`.read(true).append(true)` 或 `.write(true)` 之一打开它。"}
+{"id":"library/std/src/fs.rs:963:53334f53be97","translation":"    /// [changes]: io#platform-specific-behavior"}
+{"id":"library/std/src/fs.rs:965:4e0e801360af","translation":"    /// [`lock`]: File::lock"}
+{"id":"library/std/src/fs.rs:966:b55d9cfc7020","translation":"    /// [`lock_shared`]: File::lock_shared"}
+{"id":"library/std/src/fs.rs:967:d17bc52c634c","translation":"    /// [`try_lock`]: File::try_lock"}
+{"id":"library/std/src/fs.rs:968:5d696f281096","translation":"    /// [`try_lock_shared`]: File::try_lock_shared"}
+{"id":"library/std/src/fs.rs:969:e41450ba7596","translation":"    /// [`unlock`]: File::unlock"}
+{"id":"library/std/src/fs.rs:970:415030b578da","translation":"    /// [`read`]: Read::read"}
+{"id":"library/std/src/fs.rs:971:b7993524bad5","translation":"    /// [`write`]: Write::write"}
+{"id":"library/std/src/fs.rs:973:8ca27b7f712a","translation":"    /// # 示例"}
+{"id":"library/std/src/fs.rs:996:1161d1739840","translation":"    /// 尝试获取这个文件上的一个共享（非独占）锁。"}
+{"id":"library/std/src/fs.rs:998:3b6113fd7230","translation":"    /// 如果这个文件上已经持有了一个不同的锁，就返回 `Err(TryLockError::WouldBlock)`，前提是这个锁是"}
+{"id":"library/std/src/fs.rs:999:70eb183bf4fc","translation":"    /// 通过另一个句柄/描述符持有的。"}
+{"id":"library/std/src/fs.rs:1001:1ca03eb4a807","translation":"    /// 这会获取一个共享锁；在这个进程或任何其他进程中，可以有多个"}
+{"id":"library/std/src/fs.rs:1002:fffe7db31ad3","translation":"    /// 文件句柄持有一个共享锁，但同一时刻不能有任何句柄持有独占锁。"}
+{"id":"library/std/src/fs.rs:1004:7d3d66b6a8e1","translation":"    /// 这个锁可能是建议锁（由程序自愿遵守），也可能是强制锁（由系统强制执行）。这个锁旨在和 [`lock`]、"}
+{"id":"library/std/src/fs.rs:1005:fa81fd9c9042","translation":"    /// [`try_lock`]、[`lock_shared`]、[`try_lock_shared`] 和 [`unlock`] 配合使用。它和"}
+{"id":"library/std/src/fs.rs:1006:4e8e3860b5e3","translation":"    /// 其他方法（例如 [`read`] 和 [`write`]）的交互是平台特有的，它可能"}
+{"id":"library/std/src/fs.rs:1007:3d0a58c9b5b2","translation":"    /// 导致没有持锁者阻塞，也可能不会。"}
+{"id":"library/std/src/fs.rs:1009:f26e764fc4bc","translation":"    /// 如果这个文件句柄或它的一个克隆已经持有一个锁，确切的行为"}
+{"id":"library/std/src/fs.rs:1010:9c688aa151fe","translation":"    /// 是未指定的，并且取决于平台，包括可能发生死锁。"}
+{"id":"library/std/src/fs.rs:1011:2458b2294a20","translation":"    /// 不过，如果这个方法返回 `Ok(())`，那么它就已经获取了一个共享锁。"}
+{"id":"library/std/src/fs.rs:1013:99caa203c211","translation":"    /// 当这个文件（以及从它复制或继承的任何其他文件描述符/句柄）"}
+{"id":"library/std/src/fs.rs:1014:2443595698ea","translation":"    /// 被关闭时，或者当 [`unlock`] 方法被调用时，锁就会被释放。"}
+{"id":"library/std/src/fs.rs:1016:24f4d5391f2a","translation":"    /// # 平台特有的行为"}

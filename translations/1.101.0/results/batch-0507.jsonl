@@ -1,0 +1,31 @@
+{"id":"library/core/src/intrinsics/mir.rs:239:6b17f7b12747","translation":"//!    都有对应的关联函数。"}
+{"id":"library/core/src/intrinsics/mir.rs:240:81925e6f745d","translation":"//!  - 一元运算和二元运算就用 Rust 平常的写法，比如 `a * b`、`!c` 等。"}
+{"id":"library/core/src/intrinsics/mir.rs:241:cae590234951","translation":"//!  - 二元运算 `Offset`（偏移）可以用 [`Offset`] 来创建。"}
+{"id":"library/core/src/intrinsics/mir.rs:242:0ea8eab99b3d","translation":"//!  - 带溢出检查的二元运算，写法是把对应的二元运算包在 [`Checked`] 里。"}
+{"id":"library/core/src/intrinsics/mir.rs:243:61be12021766","translation":"//!  - 数组重复语法（`[foo; 10]`）会创建对应的右值。"}
+{"id":"library/core/src/intrinsics/mir.rs:245:2c4646d30934","translation":"//! #### 终止语句（Terminator）"}
+{"id":"library/core/src/intrinsics/mir.rs:247:32d09d9460f5","translation":"//!  - [`Goto`]、[`Return`]、[`Unreachable`] 和 [`Drop`](Drop()) 都有关联函数。"}
+{"id":"library/core/src/intrinsics/mir.rs:248:bb92e1488b48","translation":"//!  - `match some_int_operand` 会变成 `SwitchInt`。每个分支都应写成 `literal => basic_block`"}
+{"id":"library/core/src/intrinsics/mir.rs:249:f44cd43b455a","translation":"//!     - 例外的是最后一个分支，它必须写成 `_ => basic_block`，对应的是"}
+{"id":"library/core/src/intrinsics/mir.rs:250:2d2636b2e527","translation":"//!       “其余情况”分支（前面的值都没匹配上时走的那一支）。"}
+{"id":"library/core/src/intrinsics/mir.rs:251:9fa4dcf46cbf","translation":"//!  - [`Call`] 也有一个关联函数，写法比较特殊："}
+{"id":"library/core/src/intrinsics/mir.rs:252:f8887418b77b","translation":"//!    `Call(ret_val = function(arg1, arg2, ...), ReturnTo(next_block), UnwindContinue())`。"}
+{"id":"library/core/src/intrinsics/mir.rs:253:2fd99a449002","translation":"//!  - [`TailCall`] 没有存放返回值的目标位置，也没有下一个块，所以它的写法只是"}
+{"id":"library/core/src/intrinsics/mir.rs:254:88e3bb702c36","translation":"//!    `TailCall(function(arg1, arg2, ...))`。"}
+{"id":"library/core/src/intrinsics/mir.rs:256:000d293b9623","translation":"//! #### 调试信息（Debuginfo）"}
+{"id":"library/core/src/intrinsics/mir.rs:258:86ad713a27e4","translation":"//! 调试信息会把源代码里的变量名（这些变量可能已经不存在了）和"}
+{"id":"library/core/src/intrinsics/mir.rs:259:38ede1d4a173","translation":"//! 指明该变量的值存放在哪里的 MIR 表达式关联起来。这样写所用的语法"}
+{"id":"library/core/src/intrinsics/mir.rs:260:bd818e3fd509","translation":"//! 是："}
+{"id":"library/core/src/intrinsics/mir.rs:264:b5122a265628","translation":"//! `expression` 里既可以用位置，也可以用常量。"}
+{"id":"library/core/src/intrinsics/mir.rs:296:22bdf7ba2822","translation":"/// 表示基本块（一段按顺序执行的代码）的类型。"}
+{"id":"library/core/src/intrinsics/mir.rs:298:d1a8dce53e6f","translation":"/// 所有终止语句的返回类型都是这个类型，这有助于获得一定的类型安全。"}
+{"id":"library/core/src/intrinsics/mir.rs:301:937c5a60c577","translation":"    /// 一个非清理的基本块（也就是普通的基本块）。"}
+{"id":"library/core/src/intrinsics/mir.rs:303:5a7732f9d128","translation":"    /// 一个处在栈展开（unwind，出错后逐层退出函数并做清理）路径上的基本块。"}
+{"id":"library/core/src/intrinsics/mir.rs:307:decce67adf48","translation":"/// 在栈展开过程中终止进程的原因。"}
+{"id":"library/core/src/intrinsics/mir.rs:310:40ad34d8f639","translation":"    /// 按照这个函数的 ABI（二进制接口，规定函数怎么被调用），根本不可能进行栈展开。"}
+{"id":"library/core/src/intrinsics/mir.rs:312:af2f945cce2f","translation":"    /// 我们已经在为一次正在进行的栈展开做清理，这时又出现了*第二次*、*嵌套的*栈展开，它是由"}
+{"id":"library/core/src/intrinsics/mir.rs:313:665143cbae9b","translation":"    /// drop 胶水（drop glue，编译器自动生成、负责做清理的代码）触发的。"}
+{"id":"library/core/src/intrinsics/mir.rs:332:be2f8faf904e","translation":"    /// 一种继续栈展开的展开动作。"}
+{"id":"library/core/src/intrinsics/mir.rs:337:0f5ace63975a","translation":"    /// 一种会触发未定义行为（编译器不保证结果）的展开动作。"}
+{"id":"library/core/src/intrinsics/mir.rs:342:5403a74879a4","translation":"    /// 一种终止程序执行的展开动作。"}
+{"id":"library/core/src/intrinsics/mir.rs:344:d1b2cac91c2c","translation":"    /// `UnwindTerminate` 也可以当作终止语句来用。"}

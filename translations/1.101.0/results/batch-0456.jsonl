@@ -1,0 +1,32 @@
+{"id":"library/core/src/ffi/c_str.rs:205:96ef3f0e2fce","translation":"    ///     * 这个 `CStr` 占用的整段内存必须在同一次分配（同一次申请得到的内存）之内！"}
+{"id":"library/core/src/ffi/c_str.rs:206:d65ce138803a","translation":"    ///     * 即使 C 字符串长度为零，`ptr` 也必须不是空指针。"}
+{"id":"library/core/src/ffi/c_str.rs:208:134aaaa215c0","translation":"    /// * 返回的 `CStr` 所引用的内存，在"}
+{"id":"library/core/src/ffi/c_str.rs:209:5002f83e7a22","translation":"    ///   生命周期 `'a`（值能存活多久）的整个期间都不能被修改。"}
+{"id":"library/core/src/ffi/c_str.rs:211:0320d8a0b6f3","translation":"    /// * NUL 终止符与 `ptr` 的距离必须在 `isize::MAX` 以内"}
+{"id":"library/core/src/ffi/c_str.rs:213:a5e0ecd92ab9","translation":"    /// > **注意**：这个操作本意是一次零开销的类型转换，但"}
+{"id":"library/core/src/ffi/c_str.rs:214:bd4413937075","translation":"    /// > 目前的实现会先算出"}
+{"id":"library/core/src/ffi/c_str.rs:215:18ed33c037fa","translation":"    /// > 字符串的长度。这一点并不保证以后一直如此。"}
+{"id":"library/core/src/ffi/c_str.rs:217:c6834f384ff0","translation":"    /// # 注意事项"}
+{"id":"library/core/src/ffi/c_str.rs:219:997fdf989813","translation":"    /// 返回的切片的生命周期是从它的用法推断出来的。为了防止不小心用错，"}
+{"id":"library/core/src/ffi/c_str.rs:220:92f9728bbbf8","translation":"    /// 建议把这个生命周期绑定到在当前上下文中安全的那个来源生命周期上，"}
+{"id":"library/core/src/ffi/c_str.rs:221:d31bdb4542ed","translation":"    /// 比如写一个辅助函数，让它以某个宿主值的生命周期作为切片的生命周期，"}
+{"id":"library/core/src/ffi/c_str.rs:222:d7ebd7368af8","translation":"    /// 或者显式地标注出来。"}
+{"id":"library/core/src/ffi/c_str.rs:224:00786dce7bb2","translation":"    /// # 示例"}
+{"id":"library/core/src/ffi/c_str.rs:251:8d9e68b0be8f","translation":"    /// [valid]: core::ptr#safety"}
+{"id":"library/core/src/ffi/c_str.rs:275:97588d4bd8c0","translation":"    /// 用一个可以含有任意数量 NUL 的字节切片创建一个 C 字符串包装类型。"}
+{"id":"library/core/src/ffi/c_str.rs:277:8e00b9e84fe9","translation":"    /// 这个方法可以从任何字节切片创建 `CStr`，只要切片"}
+{"id":"library/core/src/ffi/c_str.rs:278:309c0711081a","translation":"    /// 至少含有一个 NUL 字节。与 [`CStr::from_bytes_with_nul`] 不同，调用方"}
+{"id":"library/core/src/ffi/c_str.rs:279:170309874ab8","translation":"    /// 不需要知道 NUL 字节在哪里。"}
+{"id":"library/core/src/ffi/c_str.rs:281:6b8bc5fe58ab","translation":"    /// 如果第一个字节就是 NUL 字符，这个方法会返回一个"}
+{"id":"library/core/src/ffi/c_str.rs:282:ee96a46545db","translation":"    /// 空的 `CStr`。如果有多个 NUL 字符，`CStr` 会在"}
+{"id":"library/core/src/ffi/c_str.rs:283:df377f1426ec","translation":"    /// 第一个 NUL 处结束。"}
+{"id":"library/core/src/ffi/c_str.rs:285:5a073f72ee9f","translation":"    /// 如果切片只在末尾有一个 NUL 字节，这个方法就"}
+{"id":"library/core/src/ffi/c_str.rs:286:970a4e3e7764","translation":"    /// 等价于 [`CStr::from_bytes_with_nul`]。"}
+{"id":"library/core/src/ffi/c_str.rs:288:9c962bad966f","translation":"    /// # 示例"}
+{"id":"library/core/src/ffi/c_str.rs:321:9b7729dfa223","translation":"    /// 用一个恰好带有一个 NUL"}
+{"id":"library/core/src/ffi/c_str.rs:322:b4f93b69c710","translation":"    /// 终止符的字节切片创建一个 C 字符串包装类型。"}
+{"id":"library/core/src/ffi/c_str.rs:324:b87ad950045d","translation":"    /// 这个函数会把传入的 `bytes` 转成 `CStr`"}
+{"id":"library/core/src/ffi/c_str.rs:325:2b952db759df","translation":"    /// 包装类型，转换之前会先确认这个字节切片以 NUL 结尾，"}
+{"id":"library/core/src/ffi/c_str.rs:326:a445d7c94f26","translation":"    /// 并且中间没有任何 NUL 字节。"}
+{"id":"library/core/src/ffi/c_str.rs:328:9a45501372e8","translation":"    /// 如果 NUL 字节可能不在末尾，"}
+{"id":"library/core/src/ffi/c_str.rs:329:e39fe5e7e5e1","translation":"    /// 可以改用 [`CStr::from_bytes_until_nul`]。"}

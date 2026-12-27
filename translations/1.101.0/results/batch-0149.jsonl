@@ -1,0 +1,28 @@
+{"id": "library/alloc/src/io/buffered/bufreader.rs:515:2c26b71893fb", "translation": "    /// 假设 `BufReader<R>` 没有"}
+{"id": "library/alloc/src/io/buffered/bufreader.rs:516:37978f8d8651", "translation": "    /// 内部缓冲区时，底层读取器将会处于的位置。"}
+{"id": "library/alloc/src/io/buffered/bufreader.rs:518:c9d0a352e72e", "translation": "    /// 定位时总是会丢弃内部缓冲区，即使定位的目标位置本来还在缓冲区范围之内。"}
+{"id": "library/alloc/src/io/buffered/bufreader.rs:519:cb8cb88b1ff1", "translation": "    /// 这样就保证了：定位之后立刻调用"}
+{"id": "library/alloc/src/io/buffered/bufreader.rs:520:977338a4f7ec", "translation": "    /// [`BufReader::into_inner()`]，得到的底层读取器"}
+{"id": "library/alloc/src/io/buffered/bufreader.rs:521:20301a71eb5f", "translation": "    /// 会处在同一个位置。"}
+{"id": "library/alloc/src/io/buffered/bufreader.rs:523:ab6acf8df738", "translation": "    /// 如果想定位时不丢弃内部缓冲区，请用 [`BufReader::seek_relative`]。"}
+{"id": "library/alloc/src/io/buffered/bufreader.rs:525:8816b7fd2a06", "translation": "    /// 更多细节见 [`std::io::Seek`]。"}
+{"id": "library/alloc/src/io/buffered/bufreader.rs:527:0cf1d26bd028", "translation": "    /// 注意：在一种极端情况下，当你用 <code>[SeekFrom::Current]\\(n)</code> 定位，"}
+{"id": "library/alloc/src/io/buffered/bufreader.rs:528:a2ca3cab94b4", "translation": "    /// 而 `n` 减去内部缓冲区的长度后会超出 `i64` 能表示的范围（溢出）时，"}
+{"id": "library/alloc/src/io/buffered/bufreader.rs:529:460280101d71", "translation": "    /// 实际会执行两次定位，而不是一次。如果第二次定位返回"}
+{"id": "library/alloc/src/io/buffered/bufreader.rs:530:438d2b8a4167", "translation": "    /// [`Err`]，底层读取器会停留的位置，就和"}
+{"id": "library/alloc/src/io/buffered/bufreader.rs:531:36df7b4fcc5c", "translation": "    /// 你用 <code>[SeekFrom::Current]\\(0)</code> 调用 `seek` 时会得到的位置相同。"}
+{"id": "library/alloc/src/io/buffered/bufreader.rs:533:31ac7f4b90d0", "translation": "    /// [`std::io::Seek`]: Seek"}
+{"id": "library/alloc/src/io/buffered/bufreader.rs:559:b72c3e16db76", "translation": "    /// 返回当前的读写位置（从流的开头算起）。"}
+{"id": "library/alloc/src/io/buffered/bufreader.rs:561:e0cfa9c5ca34", "translation": "    /// 返回的值等同于 `self.seek(SeekFrom::Current(0))` 的结果，"}
+{"id": "library/alloc/src/io/buffered/bufreader.rs:562:93e40802f106", "translation": "    /// 但不会清空（刷出）内部缓冲区。正因为做了这个优化，"}
+{"id": "library/alloc/src/io/buffered/bufreader.rs:563:cf9d616a3a96", "translation": "    /// 这个函数不能保证：在它之后立刻调用 `.into_inner()`，"}
+{"id": "library/alloc/src/io/buffered/bufreader.rs:564:352603402ef4", "translation": "    /// 得到的底层读取器会处在同一个位置。如果"}
+{"id": "library/alloc/src/io/buffered/bufreader.rs:565:cab3198aee36", "translation": "    /// 你需要这个保证，请改用 [`BufReader::seek`]。"}
+{"id": "library/alloc/src/io/buffered/bufreader.rs:567:27a566bbe6ce", "translation": "    /// # 可能引发 panic 的情况"}
+{"id": "library/alloc/src/io/buffered/bufreader.rs:569:9e985f654564", "translation": "    /// 如果内部读取器的位置"}
+{"id": "library/alloc/src/io/buffered/bufreader.rs:570:99a243187e44", "translation": "    /// 小于已缓冲的数据量，这个函数就会 panic（程序报错并中断）。这可能发生在以下情况：内部读取器"}
+{"id": "library/alloc/src/io/buffered/bufreader.rs:571:51332a8c3a28", "translation": "    /// 对 [`Seek::stream_position`] 的实现不正确，或者"}
+{"id": "library/alloc/src/io/buffered/bufreader.rs:572:36696d988fef", "translation": "    /// 因为你直接在底层读取器上调用 [`Seek::seek`]，"}
+{"id": "library/alloc/src/io/buffered/bufreader.rs:573:96825484491c", "translation": "    /// 导致位置不同步了。"}
+{"id": "library/alloc/src/io/buffered/bufreader.rs:575:ea908f007a5f", "translation": "    /// # 示例"}
+{"id": "library/alloc/src/io/buffered/bufreader.rs:603:85b3acfead78", "translation": "    /// 相对于当前位置进行定位（移动读写位置）。"}

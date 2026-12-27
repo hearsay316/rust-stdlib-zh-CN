@@ -1,0 +1,27 @@
+{"id":"library/core/src/cell.rs:2190:dc8974aa780f","translation":"///   位于 `UnsafeCell<_>` 内，那么即使引用还有效，也可以在"}
+{"id":"library/core/src/cell.rs:2191:60437b2f8ef4","translation":"///   最后一次使用引用（解引用或重新借用）之后释放那部分数据。但不能只释放"}
+{"id":"library/core/src/cell.rs:2192:00403ec6713c","translation":"///   引用所指数据的一部分。所以，要释放 `&T` 指向的内存，必须保证"}
+{"id":"library/core/src/cell.rs:2193:add26bf1259f","translation":"///   *每一部分*（包括用于对齐的填充字节）都位于 `UnsafeCell` 内。"}
+{"id":"library/core/src/cell.rs:2195:e82ba91ecf5b","translation":"/// 不过，每次创建或解引用 `&UnsafeCell<T>` 时，它都必须指向"}
+{"id":"library/core/src/cell.rs:2196:f03d1494b8e0","translation":"/// 尚未释放的内存。如果编译器能证明这片内存还有效，它可以插入额外的读取，"}
+{"id":"library/core/src/cell.rs:2197:fa83f7c2de8e","translation":"/// 即使代码中没写这些读取。"}
+{"id":"library/core/src/cell.rs:2199:ceee8f5adc0d","translation":"/// 为了便于正确设计代码，下面明确列出几种允许的情况。"}
+{"id":"library/core/src/cell.rs:2200:132faacc64e3","translation":"/// 这些情况适用于单线程代码："}
+{"id":"library/core/src/cell.rs:2202:9b6ce8148fea","translation":"/// 1. 可以把 `&T` 引用交给安全代码。它可以和其他 `&T`"}
+{"id":"library/core/src/cell.rs:2203:eb9e8f4e688c","translation":"///    引用同时存在，但不能和 `&mut T` 同时指向同一份数据。"}
+{"id":"library/core/src/cell.rs:2205:a04169e77d46","translation":"/// 2. 可以把 `&mut T` 引用交给安全代码，前提是没有其他 `&mut T` 或 `&T`"}
+{"id":"library/core/src/cell.rs:2206:72f8965cd5ed","translation":"///    同时指向同一份数据。`&mut T` 必须始终是唯一的。"}
+{"id":"library/core/src/cell.rs:2208:07ca73ee58e8","translation":"/// 注意，可以修改 `&UnsafeCell<T>` 的内容，即使还有其他"}
+{"id":"library/core/src/cell.rs:2209:ee5d755e529a","translation":"/// `&UnsafeCell<T>` 引用指向同一个单元；"}
+{"id":"library/core/src/cell.rs:2210:df1c56aef1a2","translation":"/// 前提是你用别的办法让上述规则一直成立。但以下情况仍是未定义行为："}
+{"id":"library/core/src/cell.rs:2211:6746dfb69aea","translation":"/// 让 `&mut UnsafeCell<T>` 有别名（不论*哪种*类型，`&mut` 有别名都不行）。也就是说，`UnsafeCell` 这个包装类型"}
+{"id":"library/core/src/cell.rs:2212:cd0ce010c589","translation":"/// 只对*共享*访问做了特殊处理，也就是通过"}
+{"id":"library/core/src/cell.rs:2213:e4c37eb965fa","translation":"/// `&UnsafeCell<_>` 引用进行的访问。对于*独占*访问，"}
+{"id":"library/core/src/cell.rs:2214:fa8aeae7d083","translation":"/// 例如通过 `&mut UnsafeCell<_>` 访问，则不做特殊处理。无论是单元本身还是里面的值，"}
+{"id":"library/core/src/cell.rs:2215:31c76cb494eb","translation":"/// 在这次 `&mut` 借用期间都不能有别名。"}
+{"id":"library/core/src/cell.rs:2216:d0e5880f6475","translation":"/// [`.get_mut()`] 就体现了这一点：它是一个*安全*的获取方法，返回"}
+{"id":"library/core/src/cell.rs:2217:3c713d9c3640","translation":"/// 一个 `&mut T`。"}
+{"id":"library/core/src/cell.rs:2219:84aebbdc09a4","translation":"/// [`.get_mut()`]: `UnsafeCell::get_mut`"}
+{"id":"library/core/src/cell.rs:2221:569c5d6df6b4","translation":"/// # 内存布局"}
+{"id":"library/core/src/cell.rs:2223:d62ac12d979c","translation":"/// `UnsafeCell<T>` 在内存中的表示和它包住的类型 `T` 完全一样。因此，"}
+{"id":"library/core/src/cell.rs:2224:5daae39085b1","translation":"/// 可以在 `T` 和 `UnsafeCell<T>` 之间转换。"}

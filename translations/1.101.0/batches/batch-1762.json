@@ -1,0 +1,309 @@
+{
+  "schema_version": 1,
+  "batch_id": "1762",
+  "model": "zai-api/GLM-5.4",
+  "reasoning_effort": "max",
+  "output_format": "JSONL，每行一个对象：{\"id\":\"原条目编号\",\"translation\":\"保留注释前缀的中文译文\"}",
+  "items": [
+    {
+      "id": "library/std/src/sys/io/kernel_copy/linux.rs:2:469ffbea6d40",
+      "file": "library/std/src/sys/io/kernel_copy/linux.rs",
+      "line": 2,
+      "source": "//! containing types (`File`, `TcpStream`, etc.) to more efficient syscalls than `read(2)` and `write(2)`.",
+      "context_before": [
+        "//! This module contains specializations that can offload `io::copy()` operations on file descriptor"
+      ],
+      "context_after": [
+        "//!"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/io/kernel_copy/linux.rs:4:e404384173d3",
+      "file": "library/std/src/sys/io/kernel_copy/linux.rs",
+      "line": 4,
+      "source": "//! Specialization is only applied to wholly std-owned types so that user code can't observe",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//! that the `Read` and `Write` traits are not used."
+      ]
+    },
+    {
+      "id": "library/std/src/sys/io/kernel_copy/linux.rs:5:56f7e50fa36a",
+      "file": "library/std/src/sys/io/kernel_copy/linux.rs",
+      "line": 5,
+      "source": "//! that the `Read` and `Write` traits are not used.",
+      "context_before": [
+        "//! Specialization is only applied to wholly std-owned types so that user code can't observe"
+      ],
+      "context_after": [
+        "//!"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/io/kernel_copy/linux.rs:7:0c1da4b581fb",
+      "file": "library/std/src/sys/io/kernel_copy/linux.rs",
+      "line": 7,
+      "source": "//! Since a copy operation involves a reader and writer side where each can consist of different types",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//! and also involve generic wrappers (e.g. `Take`, `BufReader`) it is not practical to specialize"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/io/kernel_copy/linux.rs:8:15b82bd15548",
+      "file": "library/std/src/sys/io/kernel_copy/linux.rs",
+      "line": 8,
+      "source": "//! and also involve generic wrappers (e.g. `Take`, `BufReader`) it is not practical to specialize",
+      "context_before": [
+        "//! Since a copy operation involves a reader and writer side where each can consist of different types"
+      ],
+      "context_after": [
+        "//! a single method on all possible combinations."
+      ]
+    },
+    {
+      "id": "library/std/src/sys/io/kernel_copy/linux.rs:9:da37edb4b045",
+      "file": "library/std/src/sys/io/kernel_copy/linux.rs",
+      "line": 9,
+      "source": "//! a single method on all possible combinations.",
+      "context_before": [
+        "//! and also involve generic wrappers (e.g. `Take`, `BufReader`) it is not practical to specialize"
+      ],
+      "context_after": [
+        "//!"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/io/kernel_copy/linux.rs:11:4335ac39ea84",
+      "file": "library/std/src/sys/io/kernel_copy/linux.rs",
+      "line": 11,
+      "source": "//! Instead readers and writers are handled separately by the `CopyRead` and `CopyWrite` specialization",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//! traits and then specialized on by the `Copier::copy` method."
+      ]
+    },
+    {
+      "id": "library/std/src/sys/io/kernel_copy/linux.rs:12:926f08e992cd",
+      "file": "library/std/src/sys/io/kernel_copy/linux.rs",
+      "line": 12,
+      "source": "//! traits and then specialized on by the `Copier::copy` method.",
+      "context_before": [
+        "//! Instead readers and writers are handled separately by the `CopyRead` and `CopyWrite` specialization"
+      ],
+      "context_after": [
+        "//!"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/io/kernel_copy/linux.rs:14:078babbdf45c",
+      "file": "library/std/src/sys/io/kernel_copy/linux.rs",
+      "line": 14,
+      "source": "//! `Copier` uses the specialization traits to unpack the underlying file descriptors and",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//! additional prerequisites and constraints imposed by the wrapper types."
+      ]
+    },
+    {
+      "id": "library/std/src/sys/io/kernel_copy/linux.rs:15:fb5ba346ccbf",
+      "file": "library/std/src/sys/io/kernel_copy/linux.rs",
+      "line": 15,
+      "source": "//! additional prerequisites and constraints imposed by the wrapper types.",
+      "context_before": [
+        "//! `Copier` uses the specialization traits to unpack the underlying file descriptors and"
+      ],
+      "context_after": [
+        "//!"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/io/kernel_copy/linux.rs:17:be49939d6c95",
+      "file": "library/std/src/sys/io/kernel_copy/linux.rs",
+      "line": 17,
+      "source": "//! Once it has obtained all necessary pieces and brought any wrapper types into a state where they",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//! can be safely bypassed it will attempt to use the `copy_file_range(2)`,"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/io/kernel_copy/linux.rs:18:dde441cc49d4",
+      "file": "library/std/src/sys/io/kernel_copy/linux.rs",
+      "line": 18,
+      "source": "//! can be safely bypassed it will attempt to use the `copy_file_range(2)`,",
+      "context_before": [
+        "//! Once it has obtained all necessary pieces and brought any wrapper types into a state where they"
+      ],
+      "context_after": [
+        "//! `sendfile(2)` or `splice(2)` syscalls to move data directly between file descriptors."
+      ]
+    },
+    {
+      "id": "library/std/src/sys/io/kernel_copy/linux.rs:19:7b76536449bb",
+      "file": "library/std/src/sys/io/kernel_copy/linux.rs",
+      "line": 19,
+      "source": "//! `sendfile(2)` or `splice(2)` syscalls to move data directly between file descriptors.",
+      "context_before": [
+        "//! can be safely bypassed it will attempt to use the `copy_file_range(2)`,"
+      ],
+      "context_after": [
+        "//! Since those syscalls have requirements that cannot be fully checked in advance it attempts"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/io/kernel_copy/linux.rs:20:4eb0f379fb36",
+      "file": "library/std/src/sys/io/kernel_copy/linux.rs",
+      "line": 20,
+      "source": "//! Since those syscalls have requirements that cannot be fully checked in advance it attempts",
+      "context_before": [
+        "//! `sendfile(2)` or `splice(2)` syscalls to move data directly between file descriptors."
+      ],
+      "context_after": [
+        "//! to use them one after another (guided by hints) to figure out which one works and"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/io/kernel_copy/linux.rs:21:e70d16bbf3b2",
+      "file": "library/std/src/sys/io/kernel_copy/linux.rs",
+      "line": 21,
+      "source": "//! to use them one after another (guided by hints) to figure out which one works and",
+      "context_before": [
+        "//! Since those syscalls have requirements that cannot be fully checked in advance it attempts"
+      ],
+      "context_after": [
+        "//! falls back to the generic read-write copy loop if none of them does."
+      ]
+    },
+    {
+      "id": "library/std/src/sys/io/kernel_copy/linux.rs:22:9aac5455d0c7",
+      "file": "library/std/src/sys/io/kernel_copy/linux.rs",
+      "line": 22,
+      "source": "//! falls back to the generic read-write copy loop if none of them does.",
+      "context_before": [
+        "//! to use them one after another (guided by hints) to figure out which one works and"
+      ],
+      "context_after": [
+        "//! Once a working syscall is found for a pair of file descriptors it will be called in a loop"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/io/kernel_copy/linux.rs:23:2e058ea5d3cd",
+      "file": "library/std/src/sys/io/kernel_copy/linux.rs",
+      "line": 23,
+      "source": "//! Once a working syscall is found for a pair of file descriptors it will be called in a loop",
+      "context_before": [
+        "//! falls back to the generic read-write copy loop if none of them does."
+      ],
+      "context_after": [
+        "//! until the copy operation is completed."
+      ]
+    },
+    {
+      "id": "library/std/src/sys/io/kernel_copy/linux.rs:24:cc57567b5ab9",
+      "file": "library/std/src/sys/io/kernel_copy/linux.rs",
+      "line": 24,
+      "source": "//! until the copy operation is completed.",
+      "context_before": [
+        "//! Once a working syscall is found for a pair of file descriptors it will be called in a loop"
+      ],
+      "context_after": [
+        "//!"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/io/kernel_copy/linux.rs:26:315cc332c322",
+      "file": "library/std/src/sys/io/kernel_copy/linux.rs",
+      "line": 26,
+      "source": "//! Advantages of using these syscalls:",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//!"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/io/kernel_copy/linux.rs:28:cf7d76ba1191",
+      "file": "library/std/src/sys/io/kernel_copy/linux.rs",
+      "line": 28,
+      "source": "//! * fewer context switches since reads and writes are coalesced into a single syscall",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//!   and more bytes are transferred per syscall. This translates to higher throughput"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/io/kernel_copy/linux.rs:29:b47dae8c96ef",
+      "file": "library/std/src/sys/io/kernel_copy/linux.rs",
+      "line": 29,
+      "source": "//!   and more bytes are transferred per syscall. This translates to higher throughput",
+      "context_before": [
+        "//! * fewer context switches since reads and writes are coalesced into a single syscall"
+      ],
+      "context_after": [
+        "//!   and fewer CPU cycles, at least for sufficiently large transfers to amortize the initial probing."
+      ]
+    },
+    {
+      "id": "library/std/src/sys/io/kernel_copy/linux.rs:30:47fc1ded4b5c",
+      "file": "library/std/src/sys/io/kernel_copy/linux.rs",
+      "line": 30,
+      "source": "//!   and fewer CPU cycles, at least for sufficiently large transfers to amortize the initial probing.",
+      "context_before": [
+        "//!   and more bytes are transferred per syscall. This translates to higher throughput"
+      ],
+      "context_after": [
+        "//! * `copy_file_range` creates reflink copies on CoW filesystems, thus moving less data and"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/io/kernel_copy/linux.rs:31:48a7f1dcb228",
+      "file": "library/std/src/sys/io/kernel_copy/linux.rs",
+      "line": 31,
+      "source": "//! * `copy_file_range` creates reflink copies on CoW filesystems, thus moving less data and",
+      "context_before": [
+        "//!   and fewer CPU cycles, at least for sufficiently large transfers to amortize the initial probing."
+      ],
+      "context_after": [
+        "//!   consuming less disk space"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/io/kernel_copy/linux.rs:32:058f5729e117",
+      "file": "library/std/src/sys/io/kernel_copy/linux.rs",
+      "line": 32,
+      "source": "//!   consuming less disk space",
+      "context_before": [
+        "//! * `copy_file_range` creates reflink copies on CoW filesystems, thus moving less data and"
+      ],
+      "context_after": [
+        "//! * `sendfile` and `splice` can perform zero-copy IO under some circumstances while"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/io/kernel_copy/linux.rs:33:4474c446c847",
+      "file": "library/std/src/sys/io/kernel_copy/linux.rs",
+      "line": 33,
+      "source": "//! * `sendfile` and `splice` can perform zero-copy IO under some circumstances while",
+      "context_before": [
+        "//!   consuming less disk space"
+      ],
+      "context_after": [
+        "//!   a naive copy loop would move every byte through the CPU."
+      ]
+    }
+  ]
+}

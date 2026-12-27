@@ -1,0 +1,31 @@
+{"id":"library/alloc/src/rcs/rc.rs:1494:9f346c7998f1","translation":"    ///   对齐要求上都和 `T` 相同。如果 `Rc<U>` 是先通过"}
+{"id":"library/alloc/src/rcs/rc.rs:1495:6c98f52e6043","translation":"    ///   `Rc<T>` 构造出来的，之后又通过[转成大小不确定类型的强制转换（unsized coercion）][unsized coercion]转成了 `Rc<U>`，"}
+{"id":"library/alloc/src/rcs/rc.rs:1496:17afef9c127a","translation":"    ///   这自然成立。"}
+{"id":"library/alloc/src/rcs/rc.rs:1497:2f760a18c10a","translation":"    /// * 注意，如果 `U` 或 `U` 的数据指针并不是 `T`，只是大小"}
+{"id":"library/alloc/src/rcs/rc.rs:1498:7356d23b901a","translation":"    ///   和对齐要求相同，这基本上就相当于把引用 transmute（按原始比特重新解释）成了别的类型。"}
+{"id":"library/alloc/src/rcs/rc.rs:1499:ada8ea4b0a6b","translation":"    ///   关于这种情况下有哪些限制，请看 [`mem::transmute`][transmute]，"}
+{"id":"library/alloc/src/rcs/rc.rs:1500:7999f2dedc8e","translation":"    ///   那里有更多信息。"}
+{"id":"library/alloc/src/rcs/rc.rs:1501:ceeb0663dd0b","translation":"    /// * 这个裸指针必须指向一块由全局分配器（为整个程序分配和释放内存的部件）分配的内存"}
+{"id":"library/alloc/src/rcs/rc.rs:1502:af5971a2beb8","translation":"    /// * 使用 `from_raw` 的人必须保证，同一个 `T` 值只被"}
+{"id":"library/alloc/src/rcs/rc.rs:1503:fb86545d8742","translation":"    ///   丢弃一次。"}
+{"id":"library/alloc/src/rcs/rc.rs:1505:4463dcd0aa43","translation":"    /// 这个函数是 unsafe（不安全）的，因为使用不当可能导致内存不安全，"}
+{"id":"library/alloc/src/rcs/rc.rs:1506:ff967297752f","translation":"    /// 即使返回的 `Rc<T>` 从未被访问过也是如此。"}
+{"id":"library/alloc/src/rcs/rc.rs:1508:4c4c06f73449","translation":"    /// [into_raw]: Rc::into_raw"}
+{"id":"library/alloc/src/rcs/rc.rs:1509:9129a00ee0b7","translation":"    /// [into_raw_with_allocator]: Rc::into_raw_with_allocator"}
+{"id":"library/alloc/src/rcs/rc.rs:1510:f1a59c8167b1","translation":"    /// [transmute]: core::mem::transmute"}
+{"id":"library/alloc/src/rcs/rc.rs:1511:d125e5b3f89c","translation":"    /// [unsized coercion]: https://doc.rust-lang.org/reference/type-coercions.html#unsized-coercions"}
+{"id":"library/alloc/src/rcs/rc.rs:1513:29dd47a7a2bb","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/rc.rs:1532:b8280becdae8","translation":"    /// 把切片转换回它原来的数组："}
+{"id":"library/alloc/src/rcs/rc.rs:1552:89496df92ad8","translation":"    /// 消耗这个 `Rc`，并返回它所包裹的指针。"}
+{"id":"library/alloc/src/rcs/rc.rs:1554:055164ffe424","translation":"    /// 为了避免内存泄漏（该归还的内存一直没归还），必须把这个指针转换回 `Rc`，方法是"}
+{"id":"library/alloc/src/rcs/rc.rs:1555:4a09a5850f88","translation":"    /// 使用 [`Rc::from_raw`]。"}
+{"id":"library/alloc/src/rcs/rc.rs:1557:3573f62a2933","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/rc.rs:1576:4f255c12686a","translation":"    /// 把与传入指针关联的那个 `Rc<T>` 的强引用计数"}
+{"id":"library/alloc/src/rcs/rc.rs:1577:5fc7e6c0e2ad","translation":"    /// 增加一。"}
+{"id":"library/alloc/src/rcs/rc.rs:1579:35af305c7e05","translation":"    /// # 安全要求"}
+{"id":"library/alloc/src/rcs/rc.rs:1581:69837277cc89","translation":"    /// 这个指针必须是通过 [`Rc::into_raw`] 得到的，并且必须满足"}
+{"id":"library/alloc/src/rcs/rc.rs:1582:177e496f2e06","translation":"    /// [`Rc::from_raw_in`] 里规定的那些布局要求。"}
+{"id":"library/alloc/src/rcs/rc.rs:1583:e41ae0ab9cfc","translation":"    /// 与它关联的 `Rc` 实例必须有效（也就是说，强引用计数至少为"}
+{"id":"library/alloc/src/rcs/rc.rs:1584:f8c836279b5c","translation":"    /// 1），并且在整个方法执行期间都如此；`ptr` 还必须指向一块"}
+{"id":"library/alloc/src/rcs/rc.rs:1585:134db109797a","translation":"    /// 由全局分配器分配的内存。"}
+{"id":"library/alloc/src/rcs/rc.rs:1587:d365d8ebfd9c","translation":"    /// # 示例"}

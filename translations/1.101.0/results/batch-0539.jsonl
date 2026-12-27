@@ -1,0 +1,29 @@
+{"id": "library/core/src/intrinsics/mod.rs:2348:7728fd0a756b", "translation": "/// 这个intrinsic的稳定版本是 [`core::mem::discriminant`]。"}
+{"id": "library/core/src/intrinsics/mod.rs:2354:bc57b64ebb0d", "translation": "/// Rust 的“try catch”（尝试并捕获）机制，用于栈展开（unwinding，发生 panic 也就是程序报错并中断时，一层层退出函数的过程）。它会调用函数指针 `try_fn`，并把"}
+{"id": "library/core/src/intrinsics/mod.rs:2355:3f6dcf6d08ed", "translation": "/// 数据指针 `data` 传给它；如果 `try_fn` 运行期间发生了栈展开，就会调用 `catch_fn`。"}
+{"id": "library/core/src/intrinsics/mod.rs:2356:3ea4850ae71f", "translation": "/// 如果发生了栈展开并且调用了 `catch_fn`，返回 `true`；否则返回 `false`。"}
+{"id": "library/core/src/intrinsics/mod.rs:2358:5cd29705fcd8", "translation": "/// `catch_fn` 自己不能引发栈展开。"}
+{"id": "library/core/src/intrinsics/mod.rs:2360:7d0fd635adb3", "translation": "/// 第三个参数是一个函数，发生栈展开时（无论是 Rust 的 `panic` 还是来自外部代码的栈展开）会调用它。这个函数接收数据指针，以及一个指针，"}
+{"id": "library/core/src/intrinsics/mod.rs:2361:f8bdd291e195", "translation": "/// 这个指针指向被捕获到的异常对象，而异常对象的格式取决于具体的编译目标（target）和"}
+{"id": "library/core/src/intrinsics/mod.rs:2362:354fd8e1d4c6", "translation": "/// 运行时。"}
+{"id": "library/core/src/intrinsics/mod.rs:2364:80f33f5d10dd", "translation": "/// 注意，如果是来自外部代码的栈展开，异常对象里的数据在 Rust 里可能无法"}
+{"id": "library/core/src/intrinsics/mod.rs:2365:acb1fb46e92f", "translation": "/// 被安全地使用，所以不应该通过标准库直接暴露出来。为了"}
+{"id": "library/core/src/intrinsics/mod.rs:2366:cf1d83bd9848", "translation": "/// 防止不安全的访问，标准库的实现可以选择中止整个进程，或者给用户"}
+{"id": "library/core/src/intrinsics/mod.rs:2367:d1183365299f", "translation": "/// 一个不透明（看不到内部内容）的错误类型。"}
+{"id": "library/core/src/intrinsics/mod.rs:2369:f0f462d6a4b7", "translation": "/// 想了解更多，请查看编译器的源代码，以及这个intrinsic的稳定版本的文档，稳定版本是"}
+{"id": "library/core/src/intrinsics/mod.rs:2370:a0ec27a6e392", "translation": "/// `std::panic::catch_unwind`。"}
+{"id": "library/core/src/intrinsics/mod.rs:2379:e3b1845b8a05", "translation": "/// 生成一条 `nontemporal`（非临时）存储指令，它提示 CPU（处理器）不要把这些数据留在"}
+{"id": "library/core/src/intrinsics/mod.rs:2380:1ea27450086c", "translation": "/// 缓存里。除了性能上有差别，它和 `ptr.write(val)` 完全等价。"}
+{"id": "library/core/src/intrinsics/mod.rs:2382:72a6ca645413", "translation": "/// 并不是所有处理器架构（architecture）都提供这样的操作。例如 x86 就没有：虽然它有 `MOVNT` 指令，"}
+{"id": "library/core/src/intrinsics/mod.rs:2383:54516f786e91", "translation": "/// 但那个操作 *并不* 等价于 `ptr.write(val)`（`MOVNT` 的写入可以被重新排序，"}
+{"id": "library/core/src/intrinsics/mod.rs:2384:1f1adb466ef6", "translation": "/// 而普通写入是不允许这样重排的）。"}
+{"id": "library/core/src/intrinsics/mod.rs:2389:4e5b9598e7a4", "translation": "/// 详情请看 `<*const T>::offset_from` 的文档。"}
+{"id": "library/core/src/intrinsics/mod.rs:2395:955b1ef7528d", "translation": "/// 详情请看 `<*const T>::offset_from_unsigned` 的文档。"}
+{"id": "library/core/src/intrinsics/mod.rs:2401:06f5f6646ad8", "translation": "/// 详情请看 `<*const T>::guaranteed_eq` 的文档。"}
+{"id": "library/core/src/intrinsics/mod.rs:2402:ce2e16940585", "translation": "/// 如果无法确定结果，返回 `2`。"}
+{"id": "library/core/src/intrinsics/mod.rs:2403:cfb61004bc7c", "translation": "/// 如果能保证两个指针相等，返回 `1`。"}
+{"id": "library/core/src/intrinsics/mod.rs:2404:2c5430f0a7d6", "translation": "/// 如果能保证两个指针不相等，返回 `0`。"}
+{"id": "library/core/src/intrinsics/mod.rs:2414:f454a08286bd", "translation": "/// 判断两个值的原始字节是否相同。"}
+{"id": "library/core/src/intrinsics/mod.rs:2416:9bf485bb657f", "translation": "/// 这对数组特别有用，因为它允许这样做：直接"}
+{"id": "library/core/src/intrinsics/mod.rs:2417:e56dafc95ee9", "translation": "/// 比较 `i96`，而不必为 `[6 x i16]` 强行使用 `alloca`（在栈上分配临时空间的指令）。"}
+{"id": "library/core/src/intrinsics/mod.rs:2419:692930528ff6", "translation": "/// 数据长度超过某个由后端（backend，编译器里负责生成机器码的部分）决定的阈值时，它会生成对 `memcmp` 的调用，"}

@@ -1,0 +1,30 @@
+{"id":"library/core/src/panic/panic_info.rs:119:a2c3b0b8a375","translation":"    /// 再次被调用。"}
+{"id":"library/core/src/panic/panic_info.rs:150:f04e6cc6f714","translation":"    /// 得到格式化后的消息，前提是它没有需要在运行时格式化的参数。"}
+{"id":"library/core/src/panic/panic_info.rs:152:9064c5f5d83f","translation":"    /// 在某些情况下，这可以用来避免分配。"}
+{"id":"library/core/src/panic/panic_info.rs:154:78bb9e0f23ef","translation":"    /// # 保证"}
+{"id":"library/core/src/panic/panic_info.rs:156:42b52c71b9e9","translation":"    /// 对于 `panic!(\"just a literal\")`，保证这个函数"}
+{"id":"library/core/src/panic/panic_info.rs:157:06ff4bbbd94a","translation":"    /// 返回 `Some(\"just a literal\")`。"}
+{"id":"library/core/src/panic/panic_info.rs:159:2d4852b79b93","translation":"    /// 对于大多数带有占位符的情况，这个函数会返回 `None`。"}
+{"id":"library/core/src/panic/panic_info.rs:161:8ed73f88878d","translation":"    /// 细节请看 [`fmt::Arguments::as_str`]。"}
+{"id":"library/core/src/panic/unwind_safe.rs:11:33e419f96bd0","translation":"/// 一个标记 trait，表示 Rust 中“panic 安全”的类型。"}
+{"id":"library/core/src/panic/unwind_safe.rs:13:4f0d2ab165e1","translation":"/// 这个 trait 默认为许多类型实现，在实现的推断方面它的行为和"}
+{"id":"library/core/src/panic/unwind_safe.rs:14:c5ce4c91f190","translation":"/// [`Send`] 和 [`Sync`] trait 类似。这个"}
+{"id":"library/core/src/panic/unwind_safe.rs:15:76e0d4b6c6ba","translation":"/// trait 的目的是编码哪些类型可以安全地跨越 [`catch_unwind`]"}
+{"id":"library/core/src/panic/unwind_safe.rs:16:d169510dbb2f","translation":"/// 边界而不用担心展开安全性。"}
+{"id":"library/core/src/panic/unwind_safe.rs:18:3270fef1ffc8","translation":"/// [`catch_unwind`]: ../../std/panic/fn.catch_unwind.html"}
+{"id":"library/core/src/panic/unwind_safe.rs:20:358ba5c533b6","translation":"/// ## 什么是展开安全性？"}
+{"id":"library/core/src/panic/unwind_safe.rs:22:a72f8b0cdbbc","translation":"/// 在 Rust 中，一个函数可以“提前返回”，如果它 panic 了，或者调用了"}
+{"id":"library/core/src/panic/unwind_safe.rs:23:82dd7e10519c","translation":"/// 一个间接地 panic 的函数。这种控制流并不总是"}
+{"id":"library/core/src/panic/unwind_safe.rs:24:c1fc7e261e1f","translation":"/// 被预料到的，并且有可能通过"}
+{"id":"library/core/src/panic/unwind_safe.rs:25:50bd4c354647","translation":"/// 两个关键组成部分的结合导致微妙的 bug："}
+{"id":"library/core/src/panic/unwind_safe.rs:27:b2731eb4b4e7","translation":"/// 1. 当线程"}
+{"id":"library/core/src/panic/unwind_safe.rs:28:81bf7c7f04b7","translation":"///    panic 时，一个数据结构处于暂时无效的状态。"}
+{"id":"library/core/src/panic/unwind_safe.rs:29:00409185636e","translation":"/// 2. 这个被破坏的不变量之后被观察到。"}
+{"id":"library/core/src/panic/unwind_safe.rs:31:0f060dab93a7","translation":"/// 通常在 Rust 中，很难执行第 (2) 步，因为捕获一个"}
+{"id":"library/core/src/panic/unwind_safe.rs:32:e137ca039afb","translation":"/// panic 要么需要生成一个线程（这反过来使得之后很难"}
+{"id":"library/core/src/panic/unwind_safe.rs:33:ea9b354646e3","translation":"/// 见到被破坏的不变量），要么需要使用这个模块中的 `catch_unwind` 函数。"}
+{"id":"library/core/src/panic/unwind_safe.rs:34:dcdd2683197d","translation":"/// 此外，即使见到了一个被破坏的不变量，在 Rust 中它通常也不是"}
+{"id":"library/core/src/panic/unwind_safe.rs:35:12f0e6486a39","translation":"/// 问题，因为没有未初始化的值（不像在 C 或 C++ 中）。"}
+{"id":"library/core/src/panic/unwind_safe.rs:37:68ba8fdd1c56","translation":"/// 不过，在 Rust 中**逻辑**不变量有可能被破坏，"}
+{"id":"library/core/src/panic/unwind_safe.rs:38:546fa2945984","translation":"/// 这最终可能导致行为上的 bug。展开安全性在"}
+{"id":"library/core/src/panic/unwind_safe.rs:39:a0cb564e72ff","translation":"/// Rust 中的另一个关键方面是，在没有 `unsafe` 代码的情况下，panic 不会导致"}

@@ -1,0 +1,29 @@
+{"id":"library/core/src/sync/atomic.rs:4861:8a3b03078164","translation":"/// 模型，它没能体现出一些细微之处。它真正给出的唯一保证是，"}
+{"id":"library/core/src/sync/atomic.rs:4862:abb84835e1db","translation":"/// `compiler_fence` 能和信号处理函数以及类似的代码建立同步，"}
+{"id":"library/core/src/sync/atomic.rs:4863:13072993dee3","translation":"/// 前提是遵守 [`fence`] 文档中描述的规则。"}
+{"id":"library/core/src/sync/atomic.rs:4865:4af5c763e5c2","translation":"/// `compiler_fence` 对应于 C 和 C++ 中的 [`atomic_signal_fence`]。"}
+{"id":"library/core/src/sync/atomic.rs:4867:bdc15eca54ff","translation":"/// [`atomic_signal_fence`]: https://en.cppreference.com/w/cpp/atomic/atomic_signal_fence"}
+{"id":"library/core/src/sync/atomic.rs:4869:3916f701248e","translation":"/// # 可能引发 panic 的情况"}
+{"id":"library/core/src/sync/atomic.rs:4871:371a1d5be180","translation":"/// 如果 `order` 是 [`Relaxed`]，就会触发 panic。"}
+{"id":"library/core/src/sync/atomic.rs:4873:48ede3d972f4","translation":"/// # 示例"}
+{"id":"library/core/src/sync/atomic.rs:4875:99972c0de0c1","translation":"/// 如果没有这两个 `compiler_fence` 调用，`signal_handler` 里对 `IMPORTANT_VARIABLE` 的读取"}
+{"id":"library/core/src/sync/atomic.rs:4876:4f40df0b76eb","translation":"/// 就是*未定义行为*，因为它构成了数据竞争，尽管一切都是发生在单个线程里的。"}
+{"id":"library/core/src/sync/atomic.rs:4877:18b322fd44a3","translation":"/// 这是因为信号处理函数被认为是和与它关联的线程并发运行的，"}
+{"id":"library/core/src/sync/atomic.rs:4878:130df0b14414","translation":"/// 要在线程和它的信号处理函数之间传递数据，需要显式的同步。"}
+{"id":"library/core/src/sync/atomic.rs:4879:89f0bf873f85","translation":"/// 下面的代码使用两个 `compiler_fence` 调用来建立常见的"}
+{"id":"library/core/src/sync/atomic.rs:4880:2d41d2d3d17d","translation":"/// release-acquire（释放-获取）同步模式（图示请参阅 [`fence`]）。"}
+{"id":"library/core/src/sync/atomic.rs:4948:2c4ff04eee0a","translation":"/// 提示处理器：现在正处于一个忙等的自旋循环（“自旋锁”）里。"}
+{"id":"library/core/src/sync/atomic.rs:4950:b278ab8e70a3","translation":"/// 这个函数已经被弃用，请改用 [`hint::spin_loop`]。"}
+{"id":"library/core/src/sync/atomic.rs:4952:45224c4be563","translation":"/// [`hint::spin_loop`]: crate::hint::spin_loop"}
+{"id":"library/core/src/sync/mod.rs:1:4f3a4126dbd8","translation":"//! 同步原语"}
+{"id":"library/core/src/sync/sync_view.rs:1:7d7ab036ee01","translation":"//! 定义了 [`SyncView`]。"}
+{"id":"library/core/src/sync/sync_view.rs:13:4aea7901893e","translation":"/// `SyncView` 提供对底层值的*可变*访问，也叫*独占*"}
+{"id":"library/core/src/sync/sync_view.rs:14:27949681fd29","translation":"/// 访问。不过，只有当底层值满足下面的条件时，它才允许对底层值进行*不可变*访问，或者叫*共享*"}
+{"id":"library/core/src/sync/sync_view.rs:15:564f787d4f9d","translation":"/// 访问：这个值必须实现 [`Sync`]。"}
+{"id":"library/core/src/sync/sync_view.rs:17:6bfae53dc5c3","translation":"/// 这看起来可能没什么用，但它让 `SyncView` 可以*无条件地*"}
+{"id":"library/core/src/sync/sync_view.rs:18:0b3e13d96665","translation":"/// 实现 `Sync`。确实，`Sync` 的安全要求是：`SyncView`"}
+{"id":"library/core/src/sync/sync_view.rs:19:612b1040a7ac","translation":"/// 要成为 `Sync`，跨线程*共享*它必须是健全的，也就是说，让"}
+{"id":"library/core/src/sync/sync_view.rs:20:6c217e16e022","translation":"/// 让 `&SyncView` 跨越线程边界必须是健全的。按设计，一个 `&SyncView<T>`，如果它的 `Sync`"}
+{"id":"library/core/src/sync/sync_view.rs:21:94fb1d43294d","translation":"/// 要求没有被满足（也就是说 `T` 没有实现这个标记 trait），那就没有任何可用的 API，这让它毫无用处，因此无害，因此是内存安全的。"}
+{"id":"library/core/src/sync/sync_view.rs:23:36b886327889","translation":"/// 某些结构（比如 [`Future`]）只能在拥有*独占*访问时使用，"}
+{"id":"library/core/src/sync/sync_view.rs:24:16c49d488a2f","translation":"/// 它们通常实现了 [`Send`] 但没有实现 `Sync`，所以 `SyncView` 可以作为一种提示，告诉"}

@@ -1,0 +1,23 @@
+{"id": "library/core/src/intrinsics/mir.rs:672:15917beeddbf", "translation": "/// 会变成"}
+{"id": "library/core/src/intrinsics/mir.rs:771:bde95e8f6fd5", "translation": "/// 辅助宏，用来声明各个基本块。"}
+{"id": "library/core/src/intrinsics/mod.rs:1:96b26b3e7128", "translation": "//! 编译器的内在函数（intrinsic，由编译器直接实现的函数）。"}
+{"id": "library/core/src/intrinsics/mod.rs:3:778fb4b60cfb", "translation": "//! 这个模块里的函数是 `core` 的实现细节，"}
+{"id": "library/core/src/intrinsics/mod.rs:4:3a2dc480ebf5", "translation": "//! 不应该在标准库之外使用。一般来说，我们是通过"}
+{"id": "library/core/src/intrinsics/mod.rs:5:0d90001642a8", "translation": "//! 稳定的包装函数来提供对这些intrinsic的访问的。请改用这些包装函数。"}
+{"id": "library/core/src/intrinsics/mod.rs:7:90e38a6cad55", "translation": "//! 下面这些 import（导入语句）让 Rust 代码能用到intrinsic。它们真正的实现放在编译器里。"}
+{"id": "library/core/src/intrinsics/mod.rs:8:eb490c0acf77", "translation": "//! 其中一些intrinsic会在 <https://github.com/rust-lang/rust/blob/HEAD/compiler/rustc_mir_transform/src/lower_intrinsics.rs> 里被下降（lower，改写成更底层的代码）成 MIR。"}
+{"id": "library/core/src/intrinsics/mod.rs:9:f981cf2d1e63", "translation": "//! 其余的intrinsic，针对 LLVM 后端（也就是代码生成后端，即编译器里负责生成机器码的部分）的实现位于 <https://github.com/rust-lang/rust/blob/HEAD/compiler/rustc_codegen_ssa/src/mir/intrinsic.rs>"}
+{"id": "library/core/src/intrinsics/mod.rs:10:5177b1afb4c1", "translation": "//! 和 <https://github.com/rust-lang/rust/blob/HEAD/compiler/rustc_codegen_llvm/src/intrinsic.rs>，"}
+{"id": "library/core/src/intrinsics/mod.rs:11:400a4f0bb8d8", "translation": "//! 针对常量求值（在编译期间算出常量的值）的实现则位于 <https://github.com/rust-lang/rust/blob/HEAD/compiler/rustc_const_eval/src/interpret/intrinsics.rs>。"}
+{"id": "library/core/src/intrinsics/mod.rs:13:b5a1e428bf21", "translation": "//! intrinsic不需要函数体。不过，它也可以选择带一个函数体，我们把它叫做"}
+{"id": "library/core/src/intrinsics/mod.rs:14:c248de63138a", "translation": "//! “后备函数体”（fallback body）。没有为某个intrinsic提供专门实现的代码生成后端"}
+{"id": "library/core/src/intrinsics/mod.rs:15:c983a09ae0c9", "translation": "//! 会使用它，这样就更容易为特定操作添加新的intrinsic，"}
+{"id": "library/core/src/intrinsics/mod.rs:16:04a0a28551ed", "translation": "//! 因为不必在每个代码生成后端里都实现一遍。显然，后备函数体必须"}
+{"id": "library/core/src/intrinsics/mod.rs:17:618d5838f817", "translation": "//! 是对该intrinsic的文档规范的一种正确实现。在某些情况下，"}
+{"id": "library/core/src/intrinsics/mod.rs:18:4414113a1272", "translation": "//! 后备函数体会与规范*等价*。注意，这是一个很强的要求："}
+{"id": "library/core/src/intrinsics/mod.rs:19:0bcbdf9b4cee", "translation": "//! 如果规范说“输入 `x` 为偶数时是 UB（未定义行为）”，那么一个正确的实现可以完全不管这一点，"}
+{"id": "library/core/src/intrinsics/mod.rs:20:018f46191c45", "translation": "//! 在这种情况下想怎么做都行；而一个*等价*的实现则必须真的去检查这个"}
+{"id": "library/core/src/intrinsics/mod.rs:21:af572bd375ec", "translation": "//! 条件，并在那种情况下触发 UB（例如使用 `hint::assert_unchecked()`）。类似地，如果"}
+{"id": "library/core/src/intrinsics/mod.rs:22:09974476931b", "translation": "//! 规范说“返回 `x` 或 `y`，返回哪个是不确定的”，那么一个*等价*的实现"}
+{"id": "library/core/src/intrinsics/mod.rs:23:c9b51298c42c", "translation": "//! 就必须真的做一次不确定的选择，并返回其中任意一个值（例如调用另一个"}
+{"id": "library/core/src/intrinsics/mod.rs:24:47fce7a24f3d", "translation": "//! 具有同样不确定性的语言操作）。带有这种后备函数体、而且后备函数体"}

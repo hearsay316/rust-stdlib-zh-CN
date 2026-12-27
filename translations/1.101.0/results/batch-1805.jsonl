@@ -1,0 +1,24 @@
+{"id": "library/std/src/sys/platform_version/darwin/public_extern.rs:17:06a6ebb7dc30", "translation": "//! ## 背景"}
+{"id": "library/std/src/sys/platform_version/darwin/public_extern.rs:19:37ee1f806471", "translation": "//! 关于这项功能最早的讨论见："}
+{"id": "library/std/src/sys/platform_version/darwin/public_extern.rs:20:4247fc8dab6d", "translation": "//! - <https://lists.llvm.org/pipermail/cfe-dev/2016-July/049851.html>"}
+{"id": "library/std/src/sys/platform_version/darwin/public_extern.rs:21:f2cb35669c24", "translation": "//! - <https://reviews.llvm.org/D27827>"}
+{"id": "library/std/src/sys/platform_version/darwin/public_extern.rs:22:1c399ce459df", "translation": "//! - <https://reviews.llvm.org/D30136>"}
+{"id": "library/std/src/sys/platform_version/darwin/public_extern.rs:24:7562aec209e6", "translation": "//! 原项目在 `compiler-rt` 中的实现见："}
+{"id": "library/std/src/sys/platform_version/darwin/public_extern.rs:25:eb1bf894ba6e", "translation": "//! <https://github.com/llvm/llvm-project/blob/llvmorg-20.1.0/compiler-rt/lib/builtins/os_version_check.c>"}
+{"id": "library/std/src/sys/platform_version/darwin/public_extern.rs:27:4b01004fb315", "translation": "//! 理想情况下，这些符号或许应该放在 Apple 的 `libSystem.dylib` 中。"}
+{"id": "library/std/src/sys/platform_version/darwin/public_extern.rs:28:e33840211ade", "translation": "//! 因为它们的实现相当复杂，涉及分配内存、读环境变量（系统传给程序的设置）、访问文件"}
+{"id": "library/std/src/sys/platform_version/darwin/public_extern.rs:29:9e892cd1eb9c", "translation": "//! 和在运行时加载动态库（可在运行时载入的库），还得把这套代码放进每个二进制文件。"}
+{"id": "library/std/src/sys/platform_version/darwin/public_extern.rs:31:08488d79efc7", "translation": "//! Apple 当初为什么没这么做，如今已无从考证。一个说得通的理由是："}
+{"id": "library/std/src/sys/platform_version/darwin/public_extern.rs:32:e47138b57f1c", "translation": "//! 把它做进 `compiler-rt`，就能立即让这项功能"}
+{"id": "library/std/src/sys/platform_version/darwin/public_extern.rs:33:cc544ea2de33", "translation": "//! 在较旧的操作系统上使用。"}
+{"id": "library/std/src/sys/platform_version/darwin/public_extern.rs:35:1f6d9cb5c2e5", "translation": "//! Rust 将来也许会提供类似 `@available` 的功能，"}
+{"id": "library/std/src/sys/platform_version/darwin/public_extern.rs:36:aa9bf3971d41", "translation": "//! 但可能会由 `std` 提供一个宏，而不是做成编译器内置功能。因此，现在把这部分逻辑放在"}
+{"id": "library/std/src/sys/platform_version/darwin/public_extern.rs:37:164faf4bf31b", "translation": "//! `std` 里是合理的：既可以用 `std` 现成的工具，又不用让"}
+{"id": "library/std/src/sys/platform_version/darwin/public_extern.rs:38:4a823b6f2f74", "translation": "//! `compiler-builtins` 依赖 `libSystem.dylib`。"}
+{"id": "library/std/src/sys/platform_version/darwin/public_extern.rs:40:291862c35ff6", "translation": "//! 这也意味着，如果用户既要链接 C/Objective-C/Swift 代码，*又* 在所有 crate（编译单元）中使用 `#![no_std]`，"}
+{"id": "library/std/src/sys/platform_version/darwin/public_extern.rs:41:43151ec94efd", "translation": "//! 就可能因为缺少这些符号而遇到链接错误。不过，在 Apple 系统上使用 `no_std`"}
+{"id": "library/std/src/sys/platform_version/darwin/public_extern.rs:42:311851ec1811", "translation": "//! 并不常见，因此不支持这种用法应该也没问题。"}
+{"id": "library/std/src/sys/platform_version/darwin/public_extern.rs:44:bad049f4e56d", "translation": "//! 若遇到这个问题，可以链接 `libclang_rt.osx.a`，或用其他方式接入 Clang 的 `compiler-rt`。"}
+{"id": "library/std/src/sys/platform_version/darwin/public_extern.rs:46:691e179f5a65", "translation": "//! 另见 <https://github.com/rust-lang/compiler-builtins/pull/794> 中的讨论。"}
+{"id": "library/std/src/sys/platform_version/darwin/public_extern.rs:48:4247368068b8", "translation": "//! ## 实现细节"}
+{"id": "library/std/src/sys/platform_version/darwin/public_extern.rs:50:dd42c5bb9f9a", "translation": "//! 注意：从 macOS 10.15 起，`libSystem.dylib` _确实_ 提供了一个未公开记录的接口："}

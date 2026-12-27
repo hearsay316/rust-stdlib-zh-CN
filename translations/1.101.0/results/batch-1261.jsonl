@@ -1,0 +1,25 @@
+{"id":"library/core/src/sync/atomic.rs:15:1a8c46b7f5f5","translation":"//! [线程模型](../../../std/thread/index.html#the-threading-model)。"}
+{"id":"library/core/src/sync/atomic.rs:16:4377d18d4dc4","translation":"//! 共享一个原子变量最常见的方式是把它放进一个 [`Arc`][arc]（一个"}
+{"id":"library/core/src/sync/atomic.rs:17:f2c955a23814","translation":"//! 原子引用计数的共享指针）里。"}
+{"id":"library/core/src/sync/atomic.rs:19:0f9fe01049e7","translation":"//! [arc]: ../../../std/sync/struct.Arc.html"}
+{"id":"library/core/src/sync/atomic.rs:21:1c8b9ebcb2e1","translation":"//! 原子类型可以存放在静态变量里，用"}
+{"id":"library/core/src/sync/atomic.rs:22:9d1ae0c39de0","translation":"//! 像 [`AtomicBool::new`] 这样的常量初始化函数来初始化。原子静态变量"}
+{"id":"library/core/src/sync/atomic.rs:23:d84fb5e2ad4f","translation":"//! 常常用于惰性的全局初始化。"}
+{"id":"library/core/src/sync/atomic.rs:25:b169a48f1c28","translation":"//! ## 原子访问的内存模型"}
+{"id":"library/core/src/sync/atomic.rs:27:97882162ca5e","translation":"//! Rust 原子操作目前遵循和 [C++20 原子操作][cpp] 相同的规则，具体来说是"}
+{"id":"library/core/src/sync/atomic.rs:28:7a8413b7d466","translation":"//! [`intro.races`][cpp-intro.races] 一节中的规则，但不包括“consume”内存顺序。由于"}
+{"id":"library/core/src/sync/atomic.rs:29:3d946f7046fe","translation":"//! C++ 使用基于对象的内存模型，而 Rust 是基于访问的，所以要"}
+{"id":"library/core/src/sync/atomic.rs:30:008307adc870","translation":"//! 把 C++ 规则应用到 Rust 上，需要做一些转换工作：每当 C++ 谈到“某个对象的"}
+{"id":"library/core/src/sync/atomic.rs:31:97c59d4d3709","translation":"//! 值”时，我们把它理解为执行一次读取所得到的字节。当 C++"}
+{"id":"library/core/src/sync/atomic.rs:32:0b131f23aedb","translation":"//! 标准谈到“某个原子对象的值”时，这指的是执行一次"}
+{"id":"library/core/src/sync/atomic.rs:33:00f584786135","translation":"//! 原子加载的结果（通过这个模块里提供的操作）。“对原子对象的修改”"}
+{"id":"library/core/src/sync/atomic.rs:34:f47af3fd470f","translation":"//! 指的是一次原子存储。"}
+{"id":"library/core/src/sync/atomic.rs:36:46eb7c8926bb","translation":"//! 最终的结果*几乎*等价于这样说：创建一个指向 Rust 原子类型之一的*共享引用*，"}
+{"id":"library/core/src/sync/atomic.rs:37:5b20f0e20249","translation":"//! 对应于在 C++ 中创建一个 `atomic_ref`，并且当这个共享引用的生命周期结束时，这个 `atomic_ref` 就"}
+{"id":"library/core/src/sync/atomic.rs:38:d32a57aab8a3","translation":"//! 被销毁。主要的区别是，Rust"}
+{"id":"library/core/src/sync/atomic.rs:39:3cdac6b60bdb","translation":"//! 允许对同一块内存并发地进行原子读取和非原子读取，因为这在"}
+{"id":"library/core/src/sync/atomic.rs:40:801ca65d233f","translation":"//! C++ 内存模型里不会造成任何问题；它们在 C++ 中被禁止，只是因为 C++ 把内存划分成了“原子"}
+{"id":"library/core/src/sync/atomic.rs:41:3f35b3b5877a","translation":"//! 对象”和“非原子对象”（`atomic_ref` 会暂时把一个非原子对象"}
+{"id":"library/core/src/sync/atomic.rs:42:ebb2f94c054f","translation":"//! 转换成原子对象）。"}
+{"id":"library/core/src/sync/atomic.rs:44:37a7b5dd43b9","translation":"//! 这个模型最重要的方面是*数据竞争*是未定义行为。数据竞争"}
+{"id":"library/core/src/sync/atomic.rs:45:3f8922f914c1","translation":"//! 被定义为相互冲突的、未同步的访问，且其中至少有一个访问是"}

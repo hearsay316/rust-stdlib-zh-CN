@@ -1,0 +1,34 @@
+{"id":"library/core/src/mem/alignment.rs:182:7ed6dda2f7f5","translation":"    /// `align` 必须是 2 的幂。"}
+{"id":"library/core/src/mem/alignment.rs:184:4462e2a130ef","translation":"    /// 换句话说，它必须等于 `1 << exp`，其中 `exp` 是 `0..usize::BITS` 范围内的某个值。"}
+{"id":"library/core/src/mem/alignment.rs:185:6c944987f083","translation":"    /// 它*不能*是零。"}
+{"id":"library/core/src/mem/alignment.rs:202:23be67402b2d","translation":"    /// 以 [`usize`] 的形式返回对齐值。"}
+{"id":"library/core/src/mem/alignment.rs:213:bc3587288c44","translation":"    /// 以 <code>[NonZero]<[usize]></code> 的形式返回对齐值。"}
+{"id":"library/core/src/mem/alignment.rs:227:213bf78704a7","translation":"    /// 返回对齐值以 2 为底的对数。"}
+{"id":"library/core/src/mem/alignment.rs:229:9f4f38139d57","translation":"    /// 由于 `self` 表示的是一个 2 的幂，所以这个结果总是精确的。"}
+{"id":"library/core/src/mem/alignment.rs:231:23e844eb036d","translation":"    /// # 示例"}
+{"id":"library/core/src/mem/alignment.rs:246:5ad965a3e42e","translation":"    /// 返回一个位掩码（bit mask，用来按二进制位做比较的一串 0 和 1），可以用它来匹配这个对齐值。"}
+{"id":"library/core/src/mem/alignment.rs:248:c67dbf0e6126","translation":"    /// 它等于 `!(self.as_usize() - 1)`。"}
+{"id":"library/core/src/mem/alignment.rs:250:03b14030f828","translation":"    /// # 示例"}
+{"id":"library/core/src/mem/alignment.rs:356:9e4f95304062","translation":"/// 返回 [`Alignment::MIN`]，它对任何类型都有效。"}
+{"id":"library/core/src/mem/drop_guard.rs:6:395aa19add8b","translation":"/// 包装一个值，并在它被丢弃（drop，值不再使用而被销毁）时运行一个闭包（closure，可以保存起来、以后再调用的函数）。"}
+{"id":"library/core/src/mem/drop_guard.rs:8:8ffbf76f02f9","translation":"/// 这很适合用来就地、快速地创建析构函数（destructor，销毁值时负责清理的函数）。"}
+{"id":"library/core/src/mem/drop_guard.rs:10:36889ebcd7cc","translation":"/// # 示例"}
+{"id":"library/core/src/mem/drop_guard.rs:45:346a4b10c3b7","translation":"    /// 创建一个新的 `DropGuard` 实例。"}
+{"id":"library/core/src/mem/drop_guard.rs:47:1e7e5272adf2","translation":"    /// # 示例"}
+{"id":"library/core/src/mem/drop_guard.rs:63:568fe52043ae","translation":"    /// 消耗掉这个 `DropGuard`，并返回它包装的值。"}
+{"id":"library/core/src/mem/drop_guard.rs:65:a0f4a0072f9d","translation":"    /// 这样做不会执行闭包。通常更推荐调用"}
+{"id":"library/core/src/mem/drop_guard.rs:66:b3a1bdb7361e","translation":"    /// 这个函数而不是 `mem::forget`，因为它会返回存着的"}
+{"id":"library/core/src/mem/drop_guard.rs:67:f2ab64c46152","translation":"    /// 值，并丢弃闭包捕获（capture，即闭包内部用到的外部变量）的那些变量，而不是让它们拥有的"}
+{"id":"library/core/src/mem/drop_guard.rs:68:9fdf76f2608b","translation":"    /// 资源泄漏。"}
+{"id":"library/core/src/mem/drop_guard.rs:70:72da55988604","translation":"    /// # 示例"}
+{"id":"library/core/src/mem/manually_drop.rs:6:7f864ef723b8","translation":"/// 一种包装类型，用来阻止编译器自动调用 `T` 的"}
+{"id":"library/core/src/mem/manually_drop.rs:7:04877e3163c8","translation":"/// 析构函数（destructor，销毁值时负责清理的函数）。这个包装是零开销的。"}
+{"id":"library/core/src/mem/manually_drop.rs:9:3685e614b0c1","translation":"/// 保证 `ManuallyDrop<T>` 的内存布局（数据在内存里的摆放方式）和位有效性（bit validity，哪些二进制位组合算是有效的值）都与"}
+{"id":"library/core/src/mem/manually_drop.rs:10:13b184c8145f","translation":"/// `T` 相同，并且和 `T` 一样适用相同的内存布局优化。因此，"}
+{"id":"library/core/src/mem/manually_drop.rs:11:abf07f38ab14","translation":"/// 它对编译器就其内容所做的假设*没有任何影响*。"}
+{"id":"library/core/src/mem/manually_drop.rs:12:19358cdd184b","translation":"/// 例如，初始化一个 `ManuallyDrop<&mut T>` 时如果用的是"}
+{"id":"library/core/src/mem/manually_drop.rs:13:8a96792b1ed9","translation":"/// [`mem::zeroed`]，就是未定义行为（Rust 不规定会发生什么）。如果需要处理未初始化的"}
+{"id":"library/core/src/mem/manually_drop.rs:14:8b906af74d4a","translation":"/// 数据，请改用 [`MaybeUninit<T>`]。"}
+{"id":"library/core/src/mem/manually_drop.rs:16:2dce9ddb42e8","translation":"/// 注意，访问 `ManuallyDrop<T>` 里面的值是安全的（可以在普通的安全代码里直接使用）。这意味着"}
+{"id":"library/core/src/mem/manually_drop.rs:17:03d1b18ed208","translation":"/// 内容已经被丢弃的 `ManuallyDrop<T>` 不能通过公开的安全 API（应用程序接口，也就是提供给外部使用的函数和类型）暴露出去。"}
+{"id":"library/core/src/mem/manually_drop.rs:18:be29b50f1e4f","translation":"/// 与此相应，`ManuallyDrop::drop` 是一个不安全（unsafe）函数。"}

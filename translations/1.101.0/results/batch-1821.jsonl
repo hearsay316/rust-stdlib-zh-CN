@@ -1,0 +1,25 @@
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:66:d4bdc56b5b11","translation":"//! 指向找到的尾部的指针会被缓存在队列（当前）的第一个元素里。"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:68:167914dbc730","translation":"//! 另外，虽然出于性能原因这把锁是不公平的，但最好还是先唤醒尾部节点"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:69:9875e7a14bd5","translation":"//! （先进先出的顺序）。由于我们总是从队列的尾部弹出节点，所以必须"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:70:2c612f3881d3","translation":"//! 存储指向前一个节点的反向链接，这样才能更新 `tail` 字段，也就是"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:71:69da3376b417","translation":"//! 队列（当前）第一个元素里存的那个。添加反向链接是和寻找尾部同时进行的（通过"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:72:56cb17e11218","translation":"//! [`find_tail_and_add_backlinks`] 函数），因此，在一个节点上遇到已经设置好的 tail 字段"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:73:c6d98f6ff787","translation":"//! 就说明队列中所有在它之后的节点都已经初始化了。"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:75:56e34d40b89d","translation":"//! 简而言之（TLDR）：下面是一张示意图，说明这个队列长什么样："}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:91:8e9c885fe02b","translation":"//! 不变量："}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:92:93cdb8eae6c9","translation":"//! 1. 至少有一个节点必须包含一个非空且是最新的 `tail` 字段。"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:93:cd718027601c","translation":"//! 2. 第一个非空的 `tail` 字段必须是合法且最新的。"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:94:2195907c4ae0","translation":"//! 3. 在这个节点之前的所有节点，都必须有一个正确且非空的 `next` 字段。"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:95:0892964d99ab","translation":"//! 4. 在这个节点之后的所有节点，都必须有一个正确且非空的 `prev` 字段。"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:97:1ec1ef261549","translation":"//! 对队列的访问由 `QUEUE_LOCKED` 位控制。线程会在两种情况下尝试设置这一位："}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:98:66b680095e78","translation":"//! 一种是在线程把自己加入队列、并迫不及待地为队列添加反向链接时"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:99:926b8a480e1a","translation":"//! （这会大幅提升性能）；另一种是在线程解锁之后，要"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:100:ce05342314e2","translation":"//! 唤醒下一个（或几个）等待者时。"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:102:b486cf60a893","translation":"//! `QUEUE_LOCKED` 是和入队、解锁操作同时以原子方式设置的。"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:103:8b4910cd7c59","translation":"//! 释放 `QUEUE_LOCKED` 位的线程会检查锁的状态（特别是有没有"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:104:47a77f7d4bf7","translation":"//! 通过 [`DOWNGRADED`] 位请求降级），并适当地唤醒等待者。这"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:105:1f7cd802417d","translation":"//! 就保证了程序总能向前推进，即使解锁的线程没能拿到队列锁。"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:107:52f3db8b86ba","translation":"//! ## 内存顺序"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:109:2f02a048a0f1","translation":"//! 为了正确地同步对锁所保护数据的修改，获取锁和"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:110:3276bb99c4cc","translation":"//! 释放锁分别使用 [`Acquire`] 和 [`Release`] 顺序。为了传递"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:111:5e7102171f12","translation":"//! 节点的初始化，对队列锁的修改也使用这些顺序。"}

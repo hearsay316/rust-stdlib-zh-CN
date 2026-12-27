@@ -1,0 +1,33 @@
+{"id":"library/core/src/array/mod.rs:551:6d18ed7d5f74","translation":"    /// 那就尽管用这个方法。它的实现用了不少技巧，"}
+{"id":"library/core/src/array/mod.rs:552:efe47d6bdefb","translation":"    /// 来帮助优化器（编译器里负责让代码跑得更快的部分）把它处理好。特别是对于简单的数组，"}
+{"id":"library/core/src/array/mod.rs:553:5edbd591aa25","translation":"    /// 比如 `[u8; 3]` 或 `[f32; 4]`，完全不用担心什么。"}
+{"id":"library/core/src/array/mod.rs:555:bf2b7ae8e59a","translation":"    /// 不过，如果你其实并不是非要一个装着结果的*数组*，"}
+{"id":"library/core/src/array/mod.rs:556:0f9f8df31450","translation":"    /// 而只是想处理一下这些结果，那么你很可能更应该用 [`Iterator::map`]。"}
+{"id":"library/core/src/array/mod.rs:558:ed1cfaee83b8","translation":"    /// 举例来说，与其预先把数组里的所有元素都从数组映射到另一个数组、"}
+{"id":"library/core/src/array/mod.rs:559:6cf20f394e64","translation":"    /// 等这全部做完之后才开始迭代，"}
+{"id":"library/core/src/array/mod.rs:569:bb3b9bf597f0","translation":"    /// 通常更好的做法是使用一个类似下面这样的迭代器："}
+{"id":"library/core/src/array/mod.rs:579:402932215201","translation":"    /// 因为这样更有可能避免产生很大的临时值（用完就丢的中间结果）。"}
+{"id":"library/core/src/array/mod.rs:582:658ff5c39f47","translation":"    /// # 示例"}
+{"id":"library/core/src/array/mod.rs:610:7ded3cac1870","translation":"    /// 把一个可能失败的函数 `f` 依次应用到数组 `self` 的每个元素上，"}
+{"id":"library/core/src/array/mod.rs:611:5d3d9036af2d","translation":"    /// 返回一个和 `self` 大小相同的数组，或者返回遇到的第一个错误。"}
+{"id":"library/core/src/array/mod.rs:613:7a5baa1797a0","translation":"    /// 这个函数的返回类型取决于闭包的返回类型。"}
+{"id":"library/core/src/array/mod.rs:614:8525eaa2d477","translation":"    /// 如果闭包返回 `Result<T, E>`，你就会得到一个 `Result<[T; N], E>`。"}
+{"id":"library/core/src/array/mod.rs:615:7ff0640e8b61","translation":"    /// 如果闭包返回 `Option<T>`，你就会得到一个 `Option<[T; N]>`。"}
+{"id":"library/core/src/array/mod.rs:617:d7de0bf33e99","translation":"    /// # 示例"}
+{"id":"library/core/src/array/mod.rs:656:f0c51609f82f","translation":"    /// 返回一个包含整个数组的切片。相当于 `&s[..]`。"}
+{"id":"library/core/src/array/mod.rs:663:d05a31a8178b","translation":"    /// 返回一个包含整个数组的可变切片。相当于"}
+{"id":"library/core/src/array/mod.rs:664:edf4e2eef92d","translation":"    /// `&mut s[..]`。"}
+{"id":"library/core/src/array/mod.rs:671:7cad88a436af","translation":"    /// 借用（临时使用，不拿走所有权）每个元素，返回一个由引用组成的数组，它的大小"}
+{"id":"library/core/src/array/mod.rs:672:f5b69f0c397a","translation":"    /// 和 `self` 相同。"}
+{"id":"library/core/src/array/mod.rs:675:97b10a48ac8d","translation":"    /// # 示例"}
+{"id":"library/core/src/array/mod.rs:683:6d169ee0b8df","translation":"    /// 这个方法和别的方法配合使用时特别有用，比如"}
+{"id":"library/core/src/array/mod.rs:684:99dae8ff9354","translation":"    /// [`map`](#method.map)。这样一来，你就能避免把原来的"}
+{"id":"library/core/src/array/mod.rs:685:088bd319a8bf","translation":"    /// 数组移动（把所有权转交出去），只要它的元素不是 [`Copy`]。"}
+{"id":"library/core/src/array/mod.rs:712:5868a3d5eef4","translation":"    /// 可变地借用每个元素，返回一个由可变引用组成的数组，它的大小"}
+{"id":"library/core/src/array/mod.rs:713:93950fb197fb","translation":"    /// 和 `self` 相同。"}
+{"id":"library/core/src/array/mod.rs:716:da81f3973638","translation":"    /// # 示例"}
+{"id":"library/core/src/array/mod.rs:743:ad76c1266c91","translation":"    /// 在某个下标处把一个数组引用分成两段。"}
+{"id":"library/core/src/array/mod.rs:745:af8be715f6a7","translation":"    /// 第一段包含 `[0, M)` 中的所有下标（不包括"}
+{"id":"library/core/src/array/mod.rs:746:f363bd8175e9","translation":"    /// 下标 `M` 本身），第二段则包含"}
+{"id":"library/core/src/array/mod.rs:747:3291d7ca5cf6","translation":"    /// `[M, N)` 中的所有下标（不包括下标 `N` 本身）。"}
+{"id":"library/core/src/array/mod.rs:749:cdf07dda9de2","translation":"    /// # 可能引发 panic 的情况"}

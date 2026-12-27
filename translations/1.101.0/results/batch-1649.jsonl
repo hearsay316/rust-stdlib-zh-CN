@@ -1,0 +1,30 @@
+{"id":"library/std/src/process.rs:28:80d82b730e34","translation":"//! - 这个命令不存在，或者不在平台特有的 PATH 搜索列表里。"}
+{"id":"library/std/src/process.rs:29:d7043fbafa19","translation":"//! - 达到了平台特有的内存、进程数或线程数限制。"}
+{"id":"library/std/src/process.rs:30:6b57ebaea3e8","translation":"//! - 当前进程没有足够的权限来启动这个命令。"}
+{"id":"library/std/src/process.rs:31:cd92f13ec50f","translation":"//! - 找不到这个命令需要的某个动态库。"}
+{"id":"library/std/src/process.rs:33:7d391e3b5c4d","translation":"//! 这个列表并不完整。根据平台的不同，还可能发生其他错误。"}
+{"id":"library/std/src/process.rs:35:bac2e6b40d9a","translation":"//! 注意，只有在尝试启动子进程时这个函数才会报错。如果子进程"}
+{"id":"library/std/src/process.rs:36:4da6b978d25b","translation":"//! 被成功启动了，之后发生的任何错误都会通过"}
+{"id":"library/std/src/process.rs:37:f3254a1ed699","translation":"//! 它的 [`ExitStatus`] 来报告。"}
+{"id":"library/std/src/process.rs:39:1c46ede2aea2","translation":"//! # 处理 I/O"}
+{"id":"library/std/src/process.rs:41:fca7b69a23c4","translation":"//! 子进程的 [`stdout`]、[`stdin`] 和 [`stderr`] 可以"}
+{"id":"library/std/src/process.rs:42:53c385af4e4f","translation":"//! 通过把一个 [`Stdio`] 传给对应的方法来配置，这个方法在"}
+{"id":"library/std/src/process.rs:43:78a0660914b1","translation":"//! [`Command`] 上。子进程启动之后，可以从 [`Child`] 访问它们。例如，"}
+{"id":"library/std/src/process.rs:44:29180d608a0d","translation":"//! 把一个命令的输出通过管道传给另一个命令可以这样"}
+{"id":"library/std/src/process.rs:45:4055ced44260","translation":"//! 做："}
+{"id":"library/std/src/process.rs:73:8bb3b63974d6","translation":"//! 注意，[`ChildStderr`] 和 [`ChildStdout`] 实现了 [`Read`]，"}
+{"id":"library/std/src/process.rs:74:9b68a564dfe1","translation":"//! [`ChildStdin`] 实现了 [`Write`]："}
+{"id":"library/std/src/process.rs:103:d00edab88462","translation":"//! # Windows 上的参数拆分"}
+{"id":"library/std/src/process.rs:105:03429deaf3dc","translation":"//! 在 Unix 系统上，参数是作为一个字符串数组传给新进程的，"}
+{"id":"library/std/src/process.rs:106:ae2138f86bbf","translation":"//! 但在 Windows 上，参数是作为一个单独的命令行字符串传递的，"}
+{"id":"library/std/src/process.rs:107:2580a10bf3ac","translation":"//! 由子进程负责把它解析成一个数组。因此，父进程和"}
+{"id":"library/std/src/process.rs:108:f4c041a1906f","translation":"//! 子进程必须就命令行字符串的编码方式达成一致。"}
+{"id":"library/std/src/process.rs:110:9e5fe89c51bd","translation":"//! 大多数程序使用标准的 C 运行时 `argv`，这在实践中会"}
+{"id":"library/std/src/process.rs:111:b949b2bc3f9a","translation":"//! 带来一致的参数处理。不过，有些程序有它们自己解析"}
+{"id":"library/std/src/process.rs:112:5c603db7f770","translation":"//! 命令行字符串的方式。在这些情况下，使用 [`arg`] 或 [`args`] 可能"}
+{"id":"library/std/src/process.rs:113:d302cedead3b","translation":"//! 会让子进程看到的参数数组和"}
+{"id":"library/std/src/process.rs:114:b6f31ad59fd0","translation":"//! 父进程想要的不一样。"}
+{"id":"library/std/src/process.rs:116:935c0473e221","translation":"//! 缓解这个问题的两种办法是："}
+{"id":"library/std/src/process.rs:118:a102f185a446","translation":"//! * 校验不受信任的输入，只允许一个安全的子集。"}
+{"id":"library/std/src/process.rs:119:32795a43485c","translation":"//! * 使用 [`raw_arg`] 来构造自定义的命令行。这绕过了"}
+{"id":"library/std/src/process.rs:120:bc0acd913eb5","translation":"//!   [`arg`] 所使用的转义规则，所以使用时应当格外小心。"}

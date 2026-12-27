@@ -1,0 +1,28 @@
+{"id":"library/core/src/io/error/repr_bitpacked.rs:52:f05b75d69239","translation":"//!   运算。这样做应该能保住指针的来源信息（provenance，指针自带的“它来自哪块内存”的信息），否则这些信息就"}
+{"id":"library/core/src/io/error/repr_bitpacked.rs:53:f894367c229f","translation":"//!   会丢失。"}
+{"id":"library/core/src/io/error/repr_bitpacked.rs:55:e5a163b30c3c","translation":"//! - **标签 0b10**：存放的是 `ErrorData::Os(i32)` 的数据。我们把 `i32`"}
+{"id":"library/core/src/io/error/repr_bitpacked.rs:56:a4d056a3f2b1","translation":"//!   存在这个指针最高的 32 位（最左边的那 32 位）里，而 `2..32` 这些位不派"}
+{"id":"library/core/src/io/error/repr_bitpacked.rs:57:894685aff878","translation":"//!   任何用场。之所以用最高的 32 位，只是为了让我们能轻松地"}
+{"id":"library/core/src/io/error/repr_bitpacked.rs:58:447698b48cb8","translation":"//!   恢复出正负号正确的 `i32` 错误码。"}
+{"id":"library/core/src/io/error/repr_bitpacked.rs:60:23c51c78e6c4","translation":"//! - **标签 0b11**：存放的是 `ErrorData::Simple(ErrorKind)` 的数据。这里同样把"}
+{"id":"library/core/src/io/error/repr_bitpacked.rs:61:7451fb5e5de9","translation":"//!   `ErrorKind` 存在最高的 32 位里，尽管它远远用不了"}
+{"id":"library/core/src/io/error/repr_bitpacked.rs:62:ebcd66a407d3","translation":"//!   那么多位。这里大部分位都空着没用，不过目前也"}
+{"id":"library/core/src/io/error/repr_bitpacked.rs:63:6b4ab308572d","translation":"//!   没有别的地方要用到它们。"}
+{"id":"library/core/src/io/error/repr_bitpacked.rs:65:2aac6d8e372b","translation":"//! # `NonNull<()>` 的使用"}
+{"id":"library/core/src/io/error/repr_bitpacked.rs:67:0384d5d52715","translation":"//! 所有的东西都存放在一个 `NonNull<()>` 里，这看起来很奇怪，但其实是有"}
+{"id":"library/core/src/io/error/repr_bitpacked.rs:68:3f276d140deb","translation":"//! 道理的。"}
+{"id":"library/core/src/io/error/repr_bitpacked.rs:70:ac392efeea28","translation":"//! 从概念上说，你或许更愿意把它想成这样："}
+{"id":"library/core/src/io/error/repr_bitpacked.rs:84:0217abab1638","translation":"//! 但这样写有几个问题："}
+{"id":"library/core/src/io/error/repr_bitpacked.rs:86:86e8b9de6494","translation":"//! 1. 访问联合体（union，同一块内存可以按几种不同类型来解读的类型）的成员，相当于做一次 transmute（不改变内存里的内容、只改变类型的转换），所以这种表示方式"}
+{"id":"library/core/src/io/error/repr_bitpacked.rs:87:649ba40033d7","translation":"//!    要求我们至少在一个方向上"}
+{"id":"library/core/src/io/error/repr_bitpacked.rs:88:5e75e451ab3e","translation":"//!    在整数和指针之间做这种转换，而这可能是 UB（未定义行为）；就算不是，"}
+{"id":"library/core/src/io/error/repr_bitpacked.rs:89:b11f00f0739b","translation":"//!    编译器分析起来也可能比明确的“指针转整数”操作更费劲。"}
+{"id":"library/core/src/io/error/repr_bitpacked.rs:91:83b2cad9977e","translation":"//! 2. 就算联合体的所有字段都有空位（niche，类型里用不到的取值，编译器可以拿它做优化），联合体本身也没有，"}
+{"id":"library/core/src/io/error/repr_bitpacked.rs:92:0cf27efefea6","translation":"//!    尽管这一点将来可能会变。这会让像"}
+{"id":"library/core/src/io/error/repr_bitpacked.rs:93:f48b9ca412a4","translation":"//!    `io::Result<()>` 和 `io::Result<usize>` 这样的类型变大，这就违背了"}
+{"id":"library/core/src/io/error/repr_bitpacked.rs:94:b6ac52843daa","translation":"//!    做这种位打包的部分初衷。"}
+{"id":"library/core/src/io/error/repr_bitpacked.rs:96:61196aecfed1","translation":"//! 把所有东西存进一个 `NonZero<usize>`（或者别的什么整数）里，对于给指针打标签这种做法来说"}
+{"id":"library/core/src/io/error/repr_bitpacked.rs:97:ad504f4db5b5","translation":"//! 会更传统一些，但这样做会丢掉来源信息（provenance），"}
+{"id":"library/core/src/io/error/repr_bitpacked.rs:98:82b01e22f587","translation":"//! 没法在 `const fn` 里构造，而且多半"}
+{"id":"library/core/src/io/error/repr_bitpacked.rs:99:9d8dfa53b477","translation":"//! 还会碰上别的问题。"}
+{"id":"library/core/src/io/error/repr_bitpacked.rs:101:5f8aa2a52f72","translation":"//! `NonNull<()>` 看起来是唯一的替代方案，"}

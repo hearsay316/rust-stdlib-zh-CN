@@ -1,0 +1,30 @@
+{"id":"library/std/src/thread/mod.rs:13:607207cf16e6","translation":"//! 线程安全的，就能很容易地在线程之间共享，用的是"}
+{"id":"library/std/src/thread/mod.rs:14:7682cca9a087","translation":"//! 原子引用计数（用原子操作来统计“有几个主人”）的容器 [`Arc`]。"}
+{"id":"library/std/src/thread/mod.rs:16:95c5b4a21b94","translation":"//! 在 Rust 里，致命的逻辑错误会导致*线程 panic*（线程报错并中止），在此期间"}
+{"id":"library/std/src/thread/mod.rs:17:24b836cd33d1","translation":"//! 线程会对栈进行回退展开（unwind，一层层退出函数），运行析构函数并释放"}
+{"id":"library/std/src/thread/mod.rs:18:c22ff3c75cce","translation":"//! 它拥有的资源。虽然 panic 并不是被设计成“try/catch”那样的机制，"}
+{"id":"library/std/src/thread/mod.rs:19:3cf665445f82","translation":"//! 但 Rust 里的 panic 仍然可以被捕获（除非编译时设置了 `panic=abort`），方法是"}
+{"id":"library/std/src/thread/mod.rs:20:99e015cb5ab6","translation":"//! 用 [`catch_unwind`](crate::panic::catch_unwind)，捕获之后可以从中恢复，"}
+{"id":"library/std/src/thread/mod.rs:21:e0fd455da49c","translation":"//! 也可以用"}
+{"id":"library/std/src/thread/mod.rs:22:32e7087de433","translation":"//! [`resume_unwind`](crate::panic::resume_unwind) 把它继续传播出去。如果这个 panic"}
+{"id":"library/std/src/thread/mod.rs:23:1f851f60f123","translation":"//! 没有被捕获，线程就会退出，不过也可以选择在另一个线程里"}
+{"id":"library/std/src/thread/mod.rs:24:f0262cec0f1a","translation":"//! 用 [`join`] 察觉到这个 panic。如果主线程发生了 panic"}
+{"id":"library/std/src/thread/mod.rs:25:ceb988fbe815","translation":"//! 而这个 panic 没有被捕获，整个程序就会以一个"}
+{"id":"library/std/src/thread/mod.rs:26:1dc3c6fc30fd","translation":"//! 非零的退出码结束。"}
+{"id":"library/std/src/thread/mod.rs:28:d9c2c8300a50","translation":"//! 当 Rust 程序的主线程终止时，整个程序都会"}
+{"id":"library/std/src/thread/mod.rs:29:c360533a48c3","translation":"//! 关闭，即使其他线程还在运行；而剩下的这些线程栈上的析构函数"}
+{"id":"library/std/src/thread/mod.rs:30:08b0d5ede861","translation":"//! 可能不会被执行。不过，这个模块"}
+{"id":"library/std/src/thread/mod.rs:31:cd9536a4f596","translation":"//! 提供了方便的工具，可以自动等待一个线程"}
+{"id":"library/std/src/thread/mod.rs:32:3a1d4b92ee81","translation":"//! 终止（也就是 join）。"}
+{"id":"library/std/src/thread/mod.rs:34:6f2adbc6be76","translation":"//! ## 创建线程"}
+{"id":"library/std/src/thread/mod.rs:36:1698efa5e99c","translation":"//! 用 [`thread::spawn`][`spawn`] 函数可以创建一个新线程："}
+{"id":"library/std/src/thread/mod.rs:46:79894c77f0e2","translation":"//! 在这个例子中，新创建的线程是“分离的”（detached），意思是程序"}
+{"id":"library/std/src/thread/mod.rs:47:488932d98071","translation":"//! 没有办法知道这个线程什么时候运行完毕，或者以别的"}
+{"id":"library/std/src/thread/mod.rs:48:2ba4084ed2fd","translation":"//! 方式终止。"}
+{"id":"library/std/src/thread/mod.rs:50:65c4a8decac5","translation":"//! 想知道线程什么时候运行完毕，就必须拿到 [`JoinHandle`]"}
+{"id":"library/std/src/thread/mod.rs:51:efaba2bb8291","translation":"//! 对象，它是调用 [`spawn`] 时返回的，它提供了"}
+{"id":"library/std/src/thread/mod.rs:52:16bf9bd9fc0d","translation":"//! 一个 `join` 方法，让调用者可以等待新创建的线程"}
+{"id":"library/std/src/thread/mod.rs:53:e26aafc7aa3e","translation":"//! 运行完毕："}
+{"id":"library/std/src/thread/mod.rs:65:fa98d9fea875","translation":"//! [`join`] 方法返回一个 [`thread::Result`]：如果线程正常结束，里面是 [`Ok`]，装着新创建的线程"}
+{"id":"library/std/src/thread/mod.rs:66:5a9851ba663f","translation":"//! 最后产生的值；如果线程 panic 了，里面是 [`Err`]，装着传给"}
+{"id":"library/std/src/thread/mod.rs:67:be3e7d9aab4e","translation":"//! [`panic!`] 调用的那个值。"}

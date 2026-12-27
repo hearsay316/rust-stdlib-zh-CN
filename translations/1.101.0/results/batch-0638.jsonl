@@ -1,0 +1,27 @@
+{"id":"library/core/src/iter/traits/iterator.rs:1939:e22cefbd8fd1","translation":"    /// 在“按引用”适配器上调用消费型方法（直接或间接调用 `next`）"}
+{"id":"library/core/src/iter/traits/iterator.rs:1940:f3a6b7cea6bb","translation":"    /// 会消费原来的迭代器，"}
+{"id":"library/core/src/iter/traits/iterator.rs:1941:f4d19c48219d","translation":"    /// 但取得所有权（拥有并支配某个值的资格）的方法（也就是那些带 `self` 参数的方法）"}
+{"id":"library/core/src/iter/traits/iterator.rs:1942:7b8d1bc86cbc","translation":"    /// 只会拿走“按引用”迭代器的所有权。"}
+{"id":"library/core/src/iter/traits/iterator.rs:1944:3ca1fba40351","translation":"    /// 这在你想要使用取得所有权的方法"}
+{"id":"library/core/src/iter/traits/iterator.rs:1945:732d3b52571b","translation":"    /// （比如下面例子里的 `take`）、"}
+{"id":"library/core/src/iter/traits/iterator.rs:1946:579ac2031484","translation":"    /// 同时又不想交出原来迭代器的所有权时很有用，"}
+{"id":"library/core/src/iter/traits/iterator.rs:1947:6465c5312c7f","translation":"    /// 这样你之后还能继续使用原来的迭代器。"}
+{"id":"library/core/src/iter/traits/iterator.rs:1949:a399a1a70389","translation":"    /// 它使用了 [`impl<I: Iterator + ?Sized> Iterator for &mut I { type Item = I::Item; ...}`](Iterator#impl-Iterator-for-%26mut+I)。"}
+{"id":"library/core/src/iter/traits/iterator.rs:1951:944b051780f9","translation":"    /// # 示例"}
+{"id":"library/core/src/iter/traits/iterator.rs:1973:cfae23d6b2aa","translation":"    /// 把一个迭代器转换成一个集合（collection，用来装一堆东西的容器）。"}
+{"id":"library/core/src/iter/traits/iterator.rs:1975:c3f365db4bc5","translation":"    /// `collect()` 会取得一个迭代器的所有权，并生成你要求的"}
+{"id":"library/core/src/iter/traits/iterator.rs:1976:417103e0365d","translation":"    /// 那种集合。迭代器本身并不知道自己"}
+{"id":"library/core/src/iter/traits/iterator.rs:1977:2ed34e89f1c4","translation":"    /// 最终会被装进哪种容器；目标集合完全由你要求"}
+{"id":"library/core/src/iter/traits/iterator.rs:1978:f79809647b3f","translation":"    /// `collect()` 返回的类型来决定。这让 `collect()` 成为标准库里"}
+{"id":"library/core/src/iter/traits/iterator.rs:1979:90619f8388f9","translation":"    /// 更强大的方法之一，而且它在各种各样的"}
+{"id":"library/core/src/iter/traits/iterator.rs:1980:a7e34e0334be","translation":"    /// 场景中都会派上用场。"}
+{"id":"library/core/src/iter/traits/iterator.rs:1982:5330f1a34f4f","translation":"    /// `collect()` 最基本的用法是把一种"}
+{"id":"library/core/src/iter/traits/iterator.rs:1983:e21769aa13c6","translation":"    /// 集合变成另一种。你先拿出一个集合，对它调用 [`iter`]，"}
+{"id":"library/core/src/iter/traits/iterator.rs:1984:354be5844296","translation":"    /// 做一系列转换，最后再 `collect()`。"}
+{"id":"library/core/src/iter/traits/iterator.rs:1986:a6f8c5852bf9","translation":"    /// `collect()` 也可以创建一些并不算典型"}
+{"id":"library/core/src/iter/traits/iterator.rs:1987:3eabf1db723a","translation":"    /// 集合的类型实例。例如，[`String`] 可以由一个个 [`char`] 拼成，"}
+{"id":"library/core/src/iter/traits/iterator.rs:1988:1653320a6811","translation":"    /// 而一个产出 [`Result<T, E>`][`Result`] 元素的迭代器，可以收集"}
+{"id":"library/core/src/iter/traits/iterator.rs:1989:443b49dc2302","translation":"    /// 成 `Result<Collection<T>, E>`。更多例子见下面的示例。"}
+{"id":"library/core/src/iter/traits/iterator.rs:1991:92fca5bda9d9","translation":"    /// 因为 `collect()` 非常通用，所以可能在类型"}
+{"id":"library/core/src/iter/traits/iterator.rs:1992:30d3342a326d","translation":"    /// 推断（编译器自动判断类型的过程）上引起问题。因此，`collect()` 是少数几个你会用到"}
+{"id":"library/core/src/iter/traits/iterator.rs:1993:5e8894d2321c","translation":"    /// 那种被亲切地称为“turbofish”（涡轮鱼）的语法的地方：`::<>`。这"}

@@ -1,0 +1,31 @@
+{"id":"library/core/src/marker.rs:496:367791017ec7","translation":"/// * 对所有的 `T`：`ManuallyDrop<T>`，"}
+{"id":"library/core/src/marker.rs:497:c6e619036caa","translation":"/// * 元素实现了 `BikeshedGuaranteedNoDrop` 的元组（tuple，把几个值按顺序打包成一组）和数组，"}
+{"id":"library/core/src/marker.rs:498:c9666078af43","translation":"/// * 除此之外，所有实现了 `Copy` 的类型。"}
+{"id":"library/core/src/marker.rs:500:c3d58f631628","translation":"/// 值得注意的是，出于 semver（语义化版本兼容性）方面的原因，这里并没有包括所有"}
+{"id":"library/core/src/marker.rs:501:68032c59d13c","translation":"/// 可以“平凡析构”（trivially destructible，销毁时不需要做任何事）的类型。"}
+{"id":"library/core/src/marker.rs:503:bf14ba51d742","translation":"/// 这个名字目前只是暂定的。这个 trait 唯一的作用，就是反映出"}
+{"id":"library/core/src/marker.rs:504:880bf920c4d4","translation":"/// 出于字段有效性方面的考虑，允许用在联合体里的那一组类型。"}
+{"id":"library/core/src/marker.rs:512:a989f659a950","translation":"/// 这样一类类型：在多个线程之间共享它的引用是安全的。"}
+{"id":"library/core/src/marker.rs:514:ca30f7a724c3","translation":"/// 只要编译器认定这样做合适，就会"}
+{"id":"library/core/src/marker.rs:515:a7944d00d519","translation":"/// 自动实现这个 trait（规定一个类型要具备哪些能力的约定）。"}
+{"id":"library/core/src/marker.rs:517:76f4a68f5923","translation":"/// 精确的定义是：某个类型 `T` 是 [`Sync`]，当且仅当 `&T` 是"}
+{"id":"library/core/src/marker.rs:518:1d2c0ab0ae4d","translation":"/// [`Send`]。换句话说，就是不存在任何出现"}
+{"id":"library/core/src/marker.rs:519:e1dc7df067cd","translation":"/// [未定义行为（Rust 不规定会发生什么）][ub]（包括数据竞争，即多个线程同时访问同一处内存且至少有一方在写）的可能——只要是在线程之间传递"}
+{"id":"library/core/src/marker.rs:520:c760756706f3","translation":"/// `&T` 引用。"}
+{"id":"library/core/src/marker.rs:522:22b9cd9ab650","translation":"/// 正如大家所料，像 [`u8`] 和 [`f64`] 这样的基本类型（primitive types）"}
+{"id":"library/core/src/marker.rs:523:a90c3b450540","translation":"/// 都是 [`Sync`]，由它们组成的简单聚合类型（把多个值放在一起组成的类型）也是，"}
+{"id":"library/core/src/marker.rs:524:b774fdadd133","translation":"/// 比如元组、结构体和枚举。基本的 [`Sync`] 类型"}
+{"id":"library/core/src/marker.rs:525:5983b54a921d","translation":"/// 还包括 `&T` 这类“不可变”类型，以及那些具有简单的"}
+{"id":"library/core/src/marker.rs:526:c9d849d3b3d6","translation":"/// 继承可变性（inherited mutability，它能不能修改取决于它里面的各个字段能不能修改）的类型，比如 [`Box<T>`][box]、[`Vec<T>`][vec]，还有"}
+{"id":"library/core/src/marker.rs:527:b73bde761e57","translation":"/// 大多数其他的集合类型。（泛型参数本身必须是 [`Sync`]，"}
+{"id":"library/core/src/marker.rs:528:24d01be9b1a7","translation":"/// 它所在的容器才会是 [`Sync`]。）"}
+{"id":"library/core/src/marker.rs:530:3401ea0446f3","translation":"/// 由这个定义可以推出一个有点出乎意料的结果：`&mut T`"}
+{"id":"library/core/src/marker.rs:531:1a658257a1d1","translation":"/// 是 `Sync`（前提是 `T` 是 `Sync`），尽管看起来这样好像会"}
+{"id":"library/core/src/marker.rs:532:67db9379617e","translation":"/// 允许未同步的（没有用锁等工具协调各线程的）修改。诀窍在于，放在共享引用后面的可变"}
+{"id":"library/core/src/marker.rs:533:df7968cc9f0c","translation":"/// 引用（也就是 `& &mut T`）"}
+{"id":"library/core/src/marker.rs:534:d171c7d379c2","translation":"/// 会变成只读的，就好像它是 `& &T` 一样。所以不存在"}
+{"id":"library/core/src/marker.rs:535:8837778ba7bb","translation":"/// 发生数据竞争的风险。"}
+{"id":"library/core/src/marker.rs:537:eee2a439de1e","translation":"/// 下面简短总结一下 [`Sync`] 和 [`Send`] 跟引用之间的关系："}
+{"id":"library/core/src/marker.rs:538:248165e2dd6f","translation":"/// * `&T` 是 [`Send`]，当且仅当 `T` 是 [`Sync`]"}
+{"id":"library/core/src/marker.rs:539:7a2d678318d3","translation":"/// * `&mut T` 是 [`Send`]，当且仅当 `T` 是 [`Send`]"}
+{"id":"library/core/src/marker.rs:540:43a0c88e4fb5","translation":"/// * `&T` 和 `&mut T` 是 [`Sync`]，当且仅当 `T` 是 [`Sync`]"}

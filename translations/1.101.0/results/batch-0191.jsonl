@@ -1,0 +1,33 @@
+{"id":"library/alloc/src/rcs/arc.rs:1481:b0e4364cc0ac","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/arc.rs:1506:870155c580c6","translation":"    /// 创建一个新的 `Arc<T>`，里面放的是 `value` 的一份克隆（复制出来的副本）。"}
+{"id":"library/alloc/src/rcs/arc.rs:1508:cc479d1430a6","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/arc.rs:1522:d7a2714b979f","translation":"    /// 创建一个新的 `Arc<T>`，里面放的是 `value` 的一份克隆（复制出来的副本），如果分配内存失败就返回错误"}
+{"id":"library/alloc/src/rcs/arc.rs:1524:f11fcb686706","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/arc.rs:1541:46eafc87fa17","translation":"    /// 用指定的分配器（申请和归还内存的部件）创建一个新的 `Arc<T>`，里面放的是 `value` 的一份克隆（复制出来的副本）。"}
+{"id":"library/alloc/src/rcs/arc.rs:1543:6458c71011a8","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/arc.rs:1570:5d4d60330d3b","translation":"    /// 用指定的分配器（申请和归还内存的部件）创建一个新的 `Arc<T>`，里面放的是 `value` 的一份克隆（复制出来的副本），如果分配内存失败就返回错误"}
+{"id":"library/alloc/src/rcs/arc.rs:1572:5864daf33e6d","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/arc.rs:1603:0438a22d5cba","translation":"    /// 转换成 `Arc<[T]>`。"}
+{"id":"library/alloc/src/rcs/arc.rs:1605:423cc7278192","translation":"    /// # 安全要求"}
+{"id":"library/alloc/src/rcs/arc.rs:1607:dc75d70e010d","translation":"    /// 和 [`MaybeUninit::assume_init`] 一样，"}
+{"id":"library/alloc/src/rcs/arc.rs:1608:8ac301294fec","translation":"    /// 调用者必须保证里面的值"}
+{"id":"library/alloc/src/rcs/arc.rs:1609:95ccbb8df9c9","translation":"    /// 确实已经初始化（已经放入可以正常读取的值）。"}
+{"id":"library/alloc/src/rcs/arc.rs:1610:d06278c12807","translation":"    /// 如果内容还没完全初始化就调用这个方法，"}
+{"id":"library/alloc/src/rcs/arc.rs:1611:9de0d8085778","translation":"    /// 就会立刻发生未定义行为（Rust 不规定会发生什么）。"}
+{"id":"library/alloc/src/rcs/arc.rs:1613:230aae7f8446","translation":"    /// [`MaybeUninit::assume_init`]: mem::MaybeUninit::assume_init"}
+{"id":"library/alloc/src/rcs/arc.rs:1615:5b82fe20bab0","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/arc.rs:1643:d66b81a12657","translation":"    /// 用裸指针（不带普通引用的安全保证的指针）创建一个 `Arc<T>`。"}
+{"id":"library/alloc/src/rcs/arc.rs:1645:926bf67f679b","translation":"    /// 这个裸指针必须是之前调用下列函数之一时得到的："}
+{"id":"library/alloc/src/rcs/arc.rs:1646:b23eaab99176","translation":"    /// [`Arc<U>::into_raw`][into_raw] 或 [`Arc<U>::into_raw_with_allocator`][into_raw_with_allocator]。"}
+{"id":"library/alloc/src/rcs/arc.rs:1648:35abc933d484","translation":"    /// # 安全要求"}
+{"id":"library/alloc/src/rcs/arc.rs:1650:a0366d0b9f76","translation":"    /// * 如果用来创建 `Arc<T>` 的指针，并不是"}
+{"id":"library/alloc/src/rcs/arc.rs:1651:5e8db4fcbb86","translation":"    ///   由 [`Arc<U>::into_raw`][into_raw] 或 [`Arc<U>::into_raw_with_allocator`][into_raw_with_allocator] 返回的，"}
+{"id":"library/alloc/src/rcs/arc.rs:1652:f129744acf59","translation":"    ///   这就是未定义行为。"}
+{"id":"library/alloc/src/rcs/arc.rs:1653:838b986f3e83","translation":"    /// * 如果 `U` 是定长的（大小在编译时就确定），它的大小和对齐要求（数据在内存中的起始地址必须满足的倍数条件）必须和 `T` 相同。如果"}
+{"id":"library/alloc/src/rcs/arc.rs:1654:63b890037c4b","translation":"    ///   `U` 就是 `T`，这一点自然成立。"}
+{"id":"library/alloc/src/rcs/arc.rs:1655:72450e477360","translation":"    /// * 如果 `U` 是不定长的（大小在编译时不确定），它的数据指针（实际指向数据的那个指针）所指的内容，大小和"}
+{"id":"library/alloc/src/rcs/arc.rs:1656:c45e6bd45a41","translation":"    ///   对齐要求必须和 `T` 相同。如果 `Arc<U>` 原本是通过"}
+{"id":"library/alloc/src/rcs/arc.rs:1657:85d203e7e2ff","translation":"    ///   `Arc<T>` 创建的，后来又经过[unsized coercion]（转成不定长类型的强制转换）变成了 `Arc<U>`，"}
+{"id":"library/alloc/src/rcs/arc.rs:1658:4a2aa4693738","translation":"    ///   这一点自然成立。"}
+{"id":"library/alloc/src/rcs/arc.rs:1659:b25f7966a9c1","translation":"    /// * 注意，如果 `U`（或者 `U` 的数据指针所指的内容）并不是 `T`，只是大小和"}
+{"id":"library/alloc/src/rcs/arc.rs:1660:0191c93547e2","translation":"    ///   对齐要求相同，那这基本上就相当于对不同类型的引用做 transmute（把同一块内存按另一种类型重新解释）。更多信息见"}

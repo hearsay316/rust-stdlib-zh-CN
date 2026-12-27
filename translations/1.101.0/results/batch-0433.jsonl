@@ -1,0 +1,26 @@
+{"id":"library/core/src/cmp.rs:1245:4949564a27d9","translation":"/// - **传递性**：如果 `A: PartialOrd<B>`、`B: PartialOrd<C>` 和 `A: PartialOrd<C>` 都成立，那么当 `a"}
+{"id":"library/core/src/cmp.rs:1246:2fc58c8dc6c5","translation":"///   < b` 和 `b < c` 都成立时，必然有 `a < c`。对 `==` 和 `>` 也有同样的要求。更长的链也必须"}
+{"id":"library/core/src/cmp.rs:1247:d87f5655d703","translation":"///   满足这条规则，例如 `A: PartialOrd<B>`、`B: PartialOrd<C>`、`C:"}
+{"id":"library/core/src/cmp.rs:1248:c2be25731976","translation":"///   PartialOrd<D>` 和 `A: PartialOrd<D>` 都存在的情况。"}
+{"id":"library/core/src/cmp.rs:1249:a30a8d72fd0c","translation":"/// - **对偶性**（交换比较双方，结论也反过来）：如果 `A: PartialOrd<B>` 和 `B: PartialOrd<A>` 都成立，那么 `a < b` 成立当且仅当 `b >"}
+{"id":"library/core/src/cmp.rs:1250:04a5ccaa96e0","translation":"///   a` 成立。"}
+{"id":"library/core/src/cmp.rs:1252:fd73b6863c61","translation":"/// 注意，`B: PartialOrd<A>`（对偶用）和 `A: PartialOrd<C>`（传递用）这两个实现（impl）并不是必须"}
+{"id":"library/core/src/cmp.rs:1253:267c59fc7056","translation":"/// 存在的；但只要它们确实存在，这些要求就对它们适用。"}
+{"id":"library/core/src/cmp.rs:1255:ce09a72a8628","translation":"/// 违反这些要求就属于逻辑错误（程序的做法不符合规则）。逻辑错误会带来什么行为并没有"}
+{"id":"library/core/src/cmp.rs:1256:6fa2dcbfc3b2","translation":"/// 明确规定，但使用这个 trait（规定类型需提供哪些能力的约定）的人必须保证这类逻辑错误*不*会导致"}
+{"id":"library/core/src/cmp.rs:1257:b443b4550216","translation":"/// 未定义行为（Rust 不规定会发生什么）。这意味着，`unsafe` 代码**绝不能**依赖这些"}
+{"id":"library/core/src/cmp.rs:1258:8e18e1508c99","translation":"/// 方法的正确性。"}
+{"id":"library/core/src/cmp.rs:1260:7d3af0c02881","translation":"/// ## 跨 crate（Rust 代码包）的注意事项"}
+{"id":"library/core/src/cmp.rs:1262:9a1307da7c58","translation":"/// 一个 crate 为另一个 crate 里的类型实现 `PartialOrd` 时（也就是说，想让自己的一种类型能和标准库里的"}
+{"id":"library/core/src/cmp.rs:1263:b33e532f9d4f","translation":"/// 某种类型做比较），要守住上面这些要求就可能变得棘手。我们建议：永远不要为外部类型（别的 crate 定义的类型）实现这个 trait。"}
+{"id":"library/core/src/cmp.rs:1264:9d5183c44ba3","translation":"/// 换句话说，这样的 crate 可以写"}
+{"id":"library/core/src/cmp.rs:1265:970c0c5f6256","translation":"/// `impl PartialOrd<ForeignType> for LocalType`，但是应该"}
+{"id":"library/core/src/cmp.rs:1266:ccae264b410a","translation":"/// *避免*写 `impl PartialOrd<LocalType> for ForeignType`。"}
+{"id":"library/core/src/cmp.rs:1268:ef2836e08d37","translation":"/// 这样就避开了传递链来回跨越 crate 边界的问题：对于所有本地类型（当前 crate 自己定义的类型）"}
+{"id":"library/core/src/cmp.rs:1269:5f65a29f6ca0","translation":"/// `T`，你可以假定别的 crate 都不会添加能比较 `T < U` 的 `impl`。"}
+{"id":"library/core/src/cmp.rs:1270:345298884c6e","translation":"/// 换句话说，如果别的 crate 添加了 `impl`，使得能搭出更长的传递链 `U1 < ..."}
+{"id":"library/core/src/cmp.rs:1271:9e18839148ab","translation":"/// < T < V1 < ...`，那么出现在 `T` 右边的所有类型，都必须是定义"}
+{"id":"library/core/src/cmp.rs:1272:638f93d23f94","translation":"/// `T` 的那个 crate 本来就认识的类型。这样一来，就排除了下游 crate（依赖本 crate 的那些 crate）可以"}
+{"id":"library/core/src/cmp.rs:1273:16a768fe7e76","translation":"/// 添加新的 `impl`、把外部类型之间的比较“拼接”起来、从而"}
+{"id":"library/core/src/cmp.rs:1274:e87caa9942cc","translation":"/// 破坏传递性的那种传递链。"}
+{"id":"library/core/src/cmp.rs:1276:2624d8c5765a","translation":"/// 不写这种针对外部类型的 `impl`，还能避免向前兼容（旧代码在新版本上还能继续用）方面的问题：如果"}

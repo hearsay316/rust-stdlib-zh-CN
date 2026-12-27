@@ -1,0 +1,27 @@
+{"id": "library/core/src/io/error/repr_bitpacked.rs:8:39ccadb60026", "translation": "//! 从概念上说，它存放的数据和我们在其他目标平台上用的“非压缩”（unpacked）版本相同。"}
+{"id": "library/core/src/io/error/repr_bitpacked.rs:9:3e8b1fe64085", "translation": "//! 具体来说，你可以把它想象成下面这个枚举（enum，一种只能取几种固定形态之一的类型）的优化版本"}
+{"id": "library/core/src/io/error/repr_bitpacked.rs:10:34c8839d3d92", "translation": "//! （它大致等同于"}
+{"id": "library/core/src/io/error/repr_bitpacked.rs:11:da25f8b5060c", "translation": "//! `repr_unpacked::Repr` 所存放的内容，例如 `super::ErrorData<Box<Custom>>`）："}
+{"id": "library/core/src/io/error/repr_bitpacked.rs:22:b66105f93753", "translation": "//! 不过，它把这些数据紧凑地打包进了一个 64 位、且不为零的值里。"}
+{"id": "library/core/src/io/error/repr_bitpacked.rs:24:6af42d2e887d", "translation": "//! 这样的优化不仅让 `io::Error` 只占一个指针的大小，"}
+{"id": "library/core/src/io/error/repr_bitpacked.rs:25:8c44fb414092", "translation": "//! 连 `io::Result` 也跟着受益，尤其是在"}
+{"id": "library/core/src/io/error/repr_bitpacked.rs:26:d82ea375f391", "translation": "//! `io::Result<()>`（现在是 64 位）或 `io::Result<u64>`（现在是"}
+{"id": "library/core/src/io/error/repr_bitpacked.rs:27:2c0721dc5ef6", "translation": "//! 128 位）这类很常见的情况下。"}
+{"id": "library/core/src/io/error/repr_bitpacked.rs:29:c69263f24f49", "translation": "//! # 布局"}
+{"id": "library/core/src/io/error/repr_bitpacked.rs:30:c1c034282230", "translation": "//! 带标签的值一共 64 位，其中最低的 2 位（最右边的两位）用来存放"}
+{"id": "library/core/src/io/error/repr_bitpacked.rs:31:5532fb4ec4a7", "translation": "//! 标签。也就是说，一共有 4 种“变体”："}
+{"id": "library/core/src/io/error/repr_bitpacked.rs:33:f97a0d47804f", "translation": "//! - **标签 0b00**：第一个变体等同于"}
+{"id": "library/core/src/io/error/repr_bitpacked.rs:34:f0ec532c4d70", "translation": "//!   `ErrorData::SimpleMessage`，它直接存放一个 `&'static SimpleMessage`。"}
+{"id": "library/core/src/io/error/repr_bitpacked.rs:36:d439202292ce", "translation": "//!   `SimpleMessage` 的对齐要求（起始地址必须是某个数的倍数）>= 4（这是用"}
+{"id": "library/core/src/io/error/repr_bitpacked.rs:37:fa2289225632", "translation": "//!   `#[repr(align)]` 提出来的，并在本文件末尾用静态检查（编译时就能做的检查）确认过），这"}
+{"id": "library/core/src/io/error/repr_bitpacked.rs:38:6e835e04fbd7", "translation": "//!   意味着每个 `&'static SimpleMessage` 的两个标签位都应该是 0，"}
+{"id": "library/core/src/io/error/repr_bitpacked.rs:39:546fe56126a2", "translation": "//!   也就是说，它带标签和不带标签时的表示方式是一样的。"}
+{"id": "library/core/src/io/error/repr_bitpacked.rs:41:01d2d2728717", "translation": "//!   这意味着我们可以跳过给它打标签这一步，而这是必须的，因为这个变体可以"}
+{"id": "library/core/src/io/error/repr_bitpacked.rs:42:ef5ea9f7be49", "translation": "//!   在 `const fn`（编译时就能执行的函数）里构造，而这类函数多半没法给指针打标签（或者"}
+{"id": "library/core/src/io/error/repr_bitpacked.rs:43:1f9a26e9da8d", "translation": "//!   至少这么做会很麻烦）。"}
+{"id": "library/core/src/io/error/repr_bitpacked.rs:45:3dca3daffb38", "translation": "//! - **标签 0b01**：另一个存放指针的变体，存放的是"}
+{"id": "library/core/src/io/error/repr_bitpacked.rs:46:65d39cfc1a1a", "translation": "//!   `ErrorData::Custom` 的数据，剩下的 62 位用来存放一个"}
+{"id": "library/core/src/io/error/repr_bitpacked.rs:47:50b9855b700b", "translation": "//!   `Box<Custom>`。`Custom` 的对齐要求也 >= 4，所以最低的两位"}
+{"id": "library/core/src/io/error/repr_bitpacked.rs:48:f4840dd18d52", "translation": "//!   是空闲的，可以用来放标签。"}
+{"id": "library/core/src/io/error/repr_bitpacked.rs:50:66c00e1406b2", "translation": "//!   唯一需要特别说明的是，这里是用 `ptr::wrapping_add` 和"}
+{"id": "library/core/src/io/error/repr_bitpacked.rs:51:55df79df93a4", "translation": "//!   `ptr::wrapping_sub` 来给指针打标签的，而不是用按位"}

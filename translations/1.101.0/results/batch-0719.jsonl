@@ -1,0 +1,29 @@
+{"id":"library/core/src/mem/alignment.rs:116:74129a8e9464","translation":"    /// （这种情况下，你也可以直接调用 [`of_val`][Self::of_val]）。"}
+{"id":"library/core/src/mem/alignment.rs:117:c6763dabe0f4","translation":"    /// 否则，必须满足下面这些条件："}
+{"id":"library/core/src/mem/alignment.rs:119:4eed65cd9d32","translation":"    /// - 如果 `T` 是 `Sized`，那么调用这个函数总是安全的。"}
+{"id":"library/core/src/mem/alignment.rs:120:3e92c51ec888","translation":"    /// - 如果 `T` 的不定长尾部（unsized tail，即类型末尾那段大小不固定的部分）是："}
+{"id":"library/core/src/mem/alignment.rs:121:c343fbccd34d","translation":"    ///     - [切片][slice]，那么这个切片尾部的长度必须是一个已经初始化的"}
+{"id":"library/core/src/mem/alignment.rs:122:8fcebffa2cc7","translation":"    ///       整数，并且*整个值*的大小"}
+{"id":"library/core/src/mem/alignment.rs:123:b18ccd59f7ee","translation":"    ///       （不定长尾部的长度 + 定长前缀）必须能用 `isize` 表示。"}
+{"id":"library/core/src/mem/alignment.rs:124:7c600b5fbcbd","translation":"    ///       对于不定长尾部长度为 0 的特殊情况，调用这个函数"}
+{"id":"library/core/src/mem/alignment.rs:125:50b39f0bd8f1","translation":"    ///       是安全的。"}
+{"id":"library/core/src/mem/alignment.rs:126:9a3eb7bb4baa","translation":"    ///     - [trait 对象][trait object]，那么指针里的虚表（vtable，一种记录类型大小、对齐方式等信息的表）部分必须指向"}
+{"id":"library/core/src/mem/alignment.rs:127:04ef1c8aed2a","translation":"    ///       一个有效的虚表，且它必须是通过 unsizing 强制转换（把定长类型转成不定长类型的自动转换）得到的；并且"}
+{"id":"library/core/src/mem/alignment.rs:128:bd07eff767f3","translation":"    ///       *整个值*的大小（不定长尾部的长度 + 定长前缀）"}
+{"id":"library/core/src/mem/alignment.rs:129:28d85ef2d926","translation":"    ///       必须能用 `isize` 表示。"}
+{"id":"library/core/src/mem/alignment.rs:130:d94e69c0ac84","translation":"    ///     - [外部类型][extern type]（extern type，尚不稳定的特性），那么调用这个函数总是"}
+{"id":"library/core/src/mem/alignment.rs:131:f137f4f1e2a6","translation":"    ///       安全的，但它可能会 panic（异常中断），也可能返回错误的值，因为"}
+{"id":"library/core/src/mem/alignment.rs:132:7b3216060973","translation":"    ///       外部类型的内存布局（数据在内存里的摆放方式）是未知的。这和"}
+{"id":"library/core/src/mem/alignment.rs:133:b437a6b9e0e4","translation":"    ///       对“尾部是外部类型的类型”的引用调用 [`Alignment::of_val`] 时的行为相同。"}
+{"id":"library/core/src/mem/alignment.rs:134:8a9d769b714e","translation":"    ///     - 其他情况：出于保守考虑，不允许调用这个函数。"}
+{"id":"library/core/src/mem/alignment.rs:136:6912dfcac80f","translation":"    /// [trait object]: ../../book/ch17-02-trait-objects.html"}
+{"id":"library/core/src/mem/alignment.rs:137:161a64ec9d7a","translation":"    /// [extern type]: ../../unstable-book/language-features/extern-types.html"}
+{"id":"library/core/src/mem/alignment.rs:139:a1323fd1b087","translation":"    /// # 示例"}
+{"id":"library/core/src/mem/alignment.rs:147:a2cf9c9c7583","translation":"    /// （注意：`i32` 的对齐值[并不保证][type-layout]一定是 `4`；"}
+{"id":"library/core/src/mem/alignment.rs:148:6bb0fd159974","translation":"    /// 也就是说，上面这句断言（检查某个条件是否成立的语句）并不是在所有平台上都能通过。）"}
+{"id":"library/core/src/mem/alignment.rs:150:6d05396a332d","translation":"    /// [type-layout]: ../../reference/type-layout.html#r-layout.primitive"}
+{"id":"library/core/src/mem/alignment.rs:162:22678610ab51","translation":"    /// 用一个 `usize` 创建 `Alignment`；如果不成功，就返回 `None`。不成功是指这个值"}
+{"id":"library/core/src/mem/alignment.rs:163:70d6c24e7340","translation":"    /// 不是 2 的幂。"}
+{"id":"library/core/src/mem/alignment.rs:165:a5e2a5bced60","translation":"    /// 注意，`0` 不是 2 的幂，也不是有效的对齐值。"}
+{"id":"library/core/src/mem/alignment.rs:178:f460adb859de","translation":"    /// 用一个值为 2 的幂的 `usize` 创建 `Alignment`。"}
+{"id":"library/core/src/mem/alignment.rs:180:f2cc2a34a3dc","translation":"    /// # 安全要求"}

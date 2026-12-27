@@ -1,0 +1,33 @@
+{"id":"library/core/src/ffi/c_str.rs:331:ad410f5009c0","translation":"    /// # 示例"}
+{"id":"library/core/src/ffi/c_str.rs:340:53c5179c7323","translation":"    /// 如果末尾没有 NUL 终止符（表示字符串结束的零字节），创建 `CStr` 就会报错："}
+{"id":"library/core/src/ffi/c_str.rs:349:a5d397ad3c65","translation":"    /// 如果中间有 NUL 字节，创建 `CStr` 也会报错："}
+{"id":"library/core/src/ffi/c_str.rs:372:372f6040ca13","translation":"    /// 以不安全的方式，把字节切片（一段连续字节的视图）包装成 C 字符串。"}
+{"id":"library/core/src/ffi/c_str.rs:374:43c80fcac81b","translation":"    /// 这个函数会直接把传入的 `bytes` 转成 `CStr` 包装类型，"}
+{"id":"library/core/src/ffi/c_str.rs:375:d175318914fe","translation":"    /// 不检查数据是否符合要求。"}
+{"id":"library/core/src/ffi/c_str.rs:377:685570e4ba5c","translation":"    /// # 安全要求"}
+{"id":"library/core/src/ffi/c_str.rs:378:4fb4fc4f3d98","translation":"    /// 传入的切片**必须**以 NUL 结尾，中间"}
+{"id":"library/core/src/ffi/c_str.rs:379:d1b79bb04464","translation":"    /// 不能有 NUL 字节。"}
+{"id":"library/core/src/ffi/c_str.rs:381:f463620fbfdd","translation":"    /// # 示例"}
+{"id":"library/core/src/ffi/c_str.rs:428:3686e051d70b","translation":"    /// 返回这个 C 字符串内部的指针（记录内存地址的值）。"}
+{"id":"library/core/src/ffi/c_str.rs:430:52baf784dee9","translation":"    /// 只要 `self` 仍然有效，返回的指针就有效。它指向"}
+{"id":"library/core/src/ffi/c_str.rs:431:f8d945313de7","translation":"    /// 一块连续的内存。这块内存以一个值为 0 的字节"}
+{"id":"library/core/src/ffi/c_str.rs:432:d97184b8d588","translation":"    /// 标记字符串的结尾。"}
+{"id":"library/core/src/ffi/c_str.rs:434:05b7fbfe372e","translation":"    /// 返回的指针类型是"}
+{"id":"library/core/src/ffi/c_str.rs:435:b0ad0580d869","translation":"    /// [`*const c_char`][crate::ffi::c_char]。它是"}
+{"id":"library/core/src/ffi/c_str.rs:436:45eca9b2d7a0","translation":"    /// `*const i8` 还是 `*const u8` 的别名，取决于平台。"}
+{"id":"library/core/src/ffi/c_str.rs:438:81dbaef3f48a","translation":"    /// **警告**"}
+{"id":"library/core/src/ffi/c_str.rs:440:f301eede56c8","translation":"    /// 返回的指针只能用来读取。通过它写入（包括把它交给"}
+{"id":"library/core/src/ffi/c_str.rs:441:2a0db4fe5c73","translation":"    /// 会写入该地址的 C 代码）会导致未定义行为（程序结果无法保证）。"}
+{"id":"library/core/src/ffi/c_str.rs:443:6907e2535130","translation":"    /// 你必须确保这块内存不会被"}
+{"id":"library/core/src/ffi/c_str.rs:444:da0448a3d833","translation":"    /// 过早释放。例如，下面的代码在"}
+{"id":"library/core/src/ffi/c_str.rs:445:aef3cae26df8","translation":"    /// `unsafe` 块内使用 `ptr` 时会导致未定义行为："}
+{"id":"library/core/src/ffi/c_str.rs:472:0784e950a480","translation":"    /// 这是因为 `as_ptr` 返回的指针不携带任何"}
+{"id":"library/core/src/ffi/c_str.rs:473:ad780fa2829c","translation":"    /// 生命周期信息（它能用多久）。而 `CString` 会在"}
+{"id":"library/core/src/ffi/c_str.rs:474:3a32be249022","translation":"    /// 包含它的表达式一求值完就被释放。"}
+{"id":"library/core/src/ffi/c_str.rs:475:5229eef05749","translation":"    /// 要解决这个问题，请把 `CString` 存到一个局部变量中："}
+{"id":"library/core/src/ffi/c_str.rs:495:1001860809cf","translation":"    /// 如果有需要，将来也可以把这个接口公开。"}
+{"id":"library/core/src/ffi/c_str.rs:505:8898a287f9b5","translation":"    /// 返回 `self` 的长度。与 C 的 `strlen` 一样，不计入末尾的 NUL 终止符。"}
+{"id":"library/core/src/ffi/c_str.rs:507:4c89b0fcda7a","translation":"    /// > **注意**：目前此方法只做一次常数时间（耗时不随数据大小变化）的"}
+{"id":"library/core/src/ffi/c_str.rs:508:94279800c53b","translation":"    /// > 类型转换。不过将来计划改为："}
+{"id":"library/core/src/ffi/c_str.rs:509:46732786d2ae","translation":"    /// > 每次调用这个方法时都计算长度。"}
+{"id":"library/core/src/ffi/c_str.rs:511:e6a59b0b8881","translation":"    /// # 示例"}

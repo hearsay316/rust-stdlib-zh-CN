@@ -1,0 +1,30 @@
+{"id": "library/std/src/sync/poison/mutex.rs:88:8005dacb661e", "translation": "/// [`unwrap()`]: Result::unwrap"}
+{"id": "library/std/src/sync/poison/mutex.rs:89:a28e63c50aff", "translation": "/// [`PoisonError`]: super::PoisonError"}
+{"id": "library/std/src/sync/poison/mutex.rs:90:188bea92f639", "translation": "/// [`into_inner`]: super::PoisonError::into_inner"}
+{"id": "library/std/src/sync/poison/mutex.rs:91:84ece4ae00f0", "translation": "/// [panic hook]: crate::panic::set_hook"}
+{"id": "library/std/src/sync/poison/mutex.rs:92:24a665b07e6c", "translation": "/// [`catch_unwind`]: crate::panic::catch_unwind"}
+{"id": "library/std/src/sync/poison/mutex.rs:93:d00a9b5d7526", "translation": "/// [`Cell`]: crate::cell::Cell"}
+{"id": "library/std/src/sync/poison/mutex.rs:95:ed8cd6de7dc8", "translation": "/// # 示例"}
+{"id": "library/std/src/sync/poison/mutex.rs:133:03599bb997a2", "translation": "/// 从已毒化的互斥锁中恢复："}
+{"id": "library/std/src/sync/poison/mutex.rs:162:dd1e75e59c4f", "translation": "/// 若想在当前作用域结束前提前解锁互斥锁守卫，"}
+{"id": "library/std/src/sync/poison/mutex.rs:163:72dcfc120fff", "translation": "/// 可以创建一个内部作用域，或手动丢弃守卫。"}
+{"id": "library/std/src/sync/poison/mutex.rs:233:d682fabe073c", "translation": "/// `T` 必须实现 `Send`，[`Mutex`] 才能实现 `Send`，因为可以通过"}
+{"id": "library/std/src/sync/poison/mutex.rs:234:3c447cbcf573", "translation": "/// [`into_inner`] 从 `Mutex` 中取出归调用者所有的 `T`。"}
+{"id": "library/std/src/sync/poison/mutex.rs:236:caf08271ddbd", "translation": "/// [`into_inner`]: Mutex::into_inner"}
+{"id": "library/std/src/sync/poison/mutex.rs:240:d5330bddf92f", "translation": "/// `T` 必须实现 `Send`，[`Mutex`] 才能实现 `Sync`。"}
+{"id": "library/std/src/sync/poison/mutex.rs:241:b82e640ad601", "translation": "/// 这样就能确保多个线程安全地访问受保护的数据，"}
+{"id": "library/std/src/sync/poison/mutex.rs:242:2b0a56a6ea85", "translation": "/// 不会产生数据竞争或其他不安全行为。"}
+{"id": "library/std/src/sync/poison/mutex.rs:244:a45a4a5b2aa7", "translation": "/// [`Mutex<T>`] 每次只允许一个线程可变地访问 `T`。不过，有一点必不可少："}
+{"id": "library/std/src/sync/poison/mutex.rs:245:6bb15b69e4b6", "translation": "/// `T` 必须实现 `Send`，因为让未实现 `Send` 的结构体以这种方式被访问并不安全。"}
+{"id": "library/std/src/sync/poison/mutex.rs:246:3ac4881446ed", "translation": "/// 例如， [`Rc`] 是一种非原子引用计数智能指针，"}
+{"id": "library/std/src/sync/poison/mutex.rs:247:24fcc34bcdfe", "translation": "/// 它没有实现 `Send`。使用 `Rc` 时，多个副本可以指向同一块堆"}
+{"id": "library/std/src/sync/poison/mutex.rs:248:c0667ee08281", "translation": "/// 内存，并共享一个非原子引用计数。如果使用 `Mutex<Rc<_>>`，它"}
+{"id": "library/std/src/sync/poison/mutex.rs:249:d1edb87e2f91", "translation": "/// 只能阻止其他线程访问其中一个 `Rc` 实例，其他副本仍可能引发"}
+{"id": "library/std/src/sync/poison/mutex.rs:250:80bcd47cb3de", "translation": "/// 数据竞争。"}
+{"id": "library/std/src/sync/poison/mutex.rs:252:d0b49ee93836", "translation": "/// 还要注意，`T` 不必实现 `Sync`，因为 `&T` 只会提供给"}
+{"id": "library/std/src/sync/poison/mutex.rs:253:88624a217c02", "translation": "/// 一个线程使用（如果 `T` 没有实现 `Sync`）。"}
+{"id": "library/std/src/sync/poison/mutex.rs:255:7b8a8be438aa", "translation": "/// [`Rc`]: crate::rc::Rc"}
+{"id": "library/std/src/sync/poison/mutex.rs:259:262d2d463062", "translation": "/// 一个互斥锁的 RAII 守卫（离开作用域时自动解锁的对象）。当此对象"}
+{"id": "library/std/src/sync/poison/mutex.rs:260:84bca1c3931f", "translation": "/// 被丢弃（离开作用域）时，锁就会解开。"}
+{"id": "library/std/src/sync/poison/mutex.rs:262:910c495bdec8", "translation": "/// 互斥锁保护的数据可以通过此守卫来访问，用的是它的"}
+{"id": "library/std/src/sync/poison/mutex.rs:263:f24334173420", "translation": "/// [`Deref`] 和 [`DerefMut`] 实现。"}

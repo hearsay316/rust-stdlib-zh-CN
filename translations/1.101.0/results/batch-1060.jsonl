@@ -1,0 +1,32 @@
+{"id": "library/core/src/ptr/const_ptr.rs:444:f5c2b27d297a", "translation": "    /// [allocation]: crate::ptr#allocation"}
+{"id": "library/core/src/ptr/const_ptr.rs:446:26f608eb0048", "translation": "    /// # 示例"}
+{"id": "library/core/src/ptr/const_ptr.rs:478:8f6936f42719", "translation": "    /// 使用回绕运算（超出数值范围后从另一端继续）给指针增加一个以字节计的有符号偏移量。"}
+{"id": "library/core/src/ptr/const_ptr.rs:480:4862143133cc", "translation": "    /// `count` 以**字节**为单位。"}
+{"id": "library/core/src/ptr/const_ptr.rs:482:0abf20874557", "translation": "    /// 这只是为了方便：先把指针转换成 `u8` 指针，再"}
+{"id": "library/core/src/ptr/const_ptr.rs:483:9a19a378528b", "translation": "    /// 对它调用 [wrapping_offset][pointer::wrapping_offset]。文档请看那个"}
+{"id": "library/core/src/ptr/const_ptr.rs:484:feaa042fec1f", "translation": "    /// 方法。"}
+{"id": "library/core/src/ptr/const_ptr.rs:486:95749380a017", "translation": "    /// 对于指向非 `Sized` 类型（大小不固定）的指针，此操作只会改变数据指针，"}
+{"id": "library/core/src/ptr/const_ptr.rs:487:b504ee316008", "translation": "    /// 不会改变元数据。"}
+{"id": "library/core/src/ptr/const_ptr.rs:496:e9449721b169", "translation": "    /// 按照一个掩码（mask）把指针里的一些比特位清零。"}
+{"id": "library/core/src/ptr/const_ptr.rs:498:03c679924f49", "translation": "    /// 这是 `ptr.map_addr(|a| a & mask)` 的简便写法。"}
+{"id": "library/core/src/ptr/const_ptr.rs:500:726603ba1d3c", "translation": "    /// 对于指向非 `Sized` 类型（大小不固定）的指针，此操作只会改变数据指针，"}
+{"id": "library/core/src/ptr/const_ptr.rs:501:abedd93a991b", "translation": "    /// 不会改变元数据。"}
+{"id": "library/core/src/ptr/const_ptr.rs:503:f2221b36a1bf", "translation": "    /// ## 示例"}
+{"id": "library/core/src/ptr/const_ptr.rs:534:493b553062be", "translation": "    /// 计算同一次分配内两个指针之间的距离。返回的值以"}
+{"id": "library/core/src/ptr/const_ptr.rs:535:637ce9cc31ee", "translation": "    /// T 为单位：字节距离除以了 `size_of::<T>()`。"}
+{"id": "library/core/src/ptr/const_ptr.rs:537:9a97f426adeb", "translation": "    /// 这等价于 `(self as isize - origin as isize) / (size_of::<T>() as isize)`，"}
+{"id": "library/core/src/ptr/const_ptr.rs:538:1b57df1f4bbb", "translation": "    /// 不同，只是它有很多更多的机会导致未定义行为（UB），换来的是编译器"}
+{"id": "library/core/src/ptr/const_ptr.rs:539:f8a689629276", "translation": "    /// 能更好地理解你在做什么。"}
+{"id": "library/core/src/ptr/const_ptr.rs:541:37a33f2c12fc", "translation": "    /// 此方法的主要动机是计算一个数组/切片的 `len`，这个数组/切片"}
+{"id": "library/core/src/ptr/const_ptr.rs:542:e3238d69fbe7", "translation": "    /// 是 `T` 的，目前用一个“start”指针和一个“end”指针"}
+{"id": "library/core/src/ptr/const_ptr.rs:543:7b5228296087", "translation": "    /// 表示（“end”是数组的“末尾再往后一个位置”）。"}
+{"id": "library/core/src/ptr/const_ptr.rs:544:b836cd9feef3", "translation": "    /// 在这种情况下，`end.offset_from(start)` 就能给你数组的长度。"}
+{"id": "library/core/src/ptr/const_ptr.rs:546:ce87692bcff7", "translation": "    /// 对于这个用法，下面所有的安全要求都自然满足。"}
+{"id": "library/core/src/ptr/const_ptr.rs:548:f2e5101512ce", "translation": "    /// [`offset`]: #method.offset"}
+{"id": "library/core/src/ptr/const_ptr.rs:550:1716076abba4", "translation": "    /// # 安全要求"}
+{"id": "library/core/src/ptr/const_ptr.rs:552:1b745a452504", "translation": "    /// 如果违反了下面任何一个条件，结果就是未定义行为："}
+{"id": "library/core/src/ptr/const_ptr.rs:554:a04dd4c545eb", "translation": "    /// * `self` 和 `origin` 必须满足以下之一："}
+{"id": "library/core/src/ptr/const_ptr.rs:556:bff1ad097cd1", "translation": "    ///   * 指向同一个地址，或者"}
+{"id": "library/core/src/ptr/const_ptr.rs:557:92940822f880", "translation": "    ///   * 都[派生自][crate::ptr#provenance]指向同一个[分配][allocation]的指针，并且两个指针"}
+{"id": "library/core/src/ptr/const_ptr.rs:558:922700e57d14", "translation": "    ///     之间的内存范围必须在那个对象的边界之内。（示例见下文。）"}
+{"id": "library/core/src/ptr/const_ptr.rs:560:a8b685b73272", "translation": "    /// * 两个指针之间的距离（以字节计）必须是"}

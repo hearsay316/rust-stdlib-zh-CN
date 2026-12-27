@@ -1,0 +1,30 @@
+{"id":"library/alloc/src/vec/mod.rs:4033:98278f47ea86","translation":"    /// 这个方法会分配一个新的 `Vec`，并把 `self` 的所有内容都 `clone`"}
+{"id":"library/alloc/src/vec/mod.rs:4034:0aa3f6b7351f","translation":"    /// 到其中。复制出来的 `Vec` 的容量不强制要求和原来那个的"}
+{"id":"library/alloc/src/vec/mod.rs:4035:3010bdb00514","translation":"    /// 容量相同。"}
+{"id":"library/alloc/src/vec/mod.rs:4041:727116256d6f","translation":"    /// 用 `source` 内容的一份克隆覆盖 `self` 的内容。"}
+{"id":"library/alloc/src/vec/mod.rs:4043:44872d8c71eb","translation":"    /// 我们更推荐用这个方法，而不是直接把 `source.clone()` 赋值给 `self`，"}
+{"id":"library/alloc/src/vec/mod.rs:4044:f3605a24ce30","translation":"    /// 因为只要有可能，它就能避免重新分配内存。此外，如果元素类型"}
+{"id":"library/alloc/src/vec/mod.rs:4045:99125f7b4d42","translation":"    /// `T` 重写了 `clone_from()`，它还会复用 `self` 的各个"}
+{"id":"library/alloc/src/vec/mod.rs:4046:66fcd772e6f4","translation":"    /// 元素占用的资源。"}
+{"id":"library/alloc/src/vec/mod.rs:4048:60f663206e02","translation":"    /// # 示例"}
+{"id":"library/alloc/src/vec/mod.rs:4068:3574084c7d13","translation":"/// 向量的哈希值和它对应切片的哈希值相同，"}
+{"id":"library/alloc/src/vec/mod.rs:4069:0339a2ad6c49","translation":"/// 这是 `core::borrow::Borrow` 的实现所要求的。"}
+{"id":"library/alloc/src/vec/mod.rs:4107:e12a62932dc9","translation":"/// 把一个迭代器（逐个提供元素的工具）收集到一个 Vec 中，通常是通过 [`Iterator::collect()`] 来调用的"}
+{"id":"library/alloc/src/vec/mod.rs:4109:757bb8685769","translation":"/// # 分配行为"}
+{"id":"library/alloc/src/vec/mod.rs:4111:a690613dc7d6","translation":"/// 一般来说，`Vec` 不保证采用任何特定的增长策略或分配策略。"}
+{"id":"library/alloc/src/vec/mod.rs:4112:1ab982266110","translation":"/// 这一点同样适用于这个 trait 实现。"}
+{"id":"library/alloc/src/vec/mod.rs:4114:4fe876ffdeb9","translation":"/// **注意：**这一节讲的是实现细节，因此不受"}
+{"id":"library/alloc/src/vec/mod.rs:4115:0170f52e400b","translation":"/// 稳定性保证的约束。"}
+{"id":"library/alloc/src/vec/mod.rs:4117:021ec012b019","translation":"/// Vec 可能使用下面任何一种策略，也可能一种都不用，"}
+{"id":"library/alloc/src/vec/mod.rs:4118:edcbf9a5960a","translation":"/// 具体取决于传进来的迭代器："}
+{"id":"library/alloc/src/vec/mod.rs:4120:7d43db6ef9d8","translation":"/// * 根据 [`Iterator::size_hint()`] 预先分配内存"}
+{"id":"library/alloc/src/vec/mod.rs:4121:a7354b3b369e","translation":"///   * 如果元素的数量不在所给的上下界之内，就引发 panic"}
+{"id":"library/alloc/src/vec/mod.rs:4122:ed2d1c3adf46","translation":"/// * 使用一种均摊（把偶尔的大开销平均分摊到每次操作上）的增长策略，类似于一次只 `pushing` 一个元素"}
+{"id":"library/alloc/src/vec/mod.rs:4123:a12cf536c969","translation":"/// * 直接在迭代器背后的那块原有内存上就地迭代"}
+{"id":"library/alloc/src/vec/mod.rs:4125:a14e4224df04","translation":"/// 最后一种情况值得留意。它是一种优化，在很多情况下能减少峰值内存"}
+{"id":"library/alloc/src/vec/mod.rs:4126:4f3d3c5522bd","translation":"/// 占用，并改善缓存局部性（数据放得集中，读取更快）。但是，如果创建的内存块很大、存活时间又很短，"}
+{"id":"library/alloc/src/vec/mod.rs:4127:399377223c3b","translation":"/// 却只收集了其中一小部分元素，多出来的容量后来也用不上，"}
+{"id":"library/alloc/src/vec/mod.rs:4128:881e87d939a2","translation":"/// 而且得到的 `Vec` 又被移动到一个存活时间更长的结构里，那么这种优化就可能让那块很大的"}
+{"id":"library/alloc/src/vec/mod.rs:4129:30c175fb2851","translation":"/// 内存活得比需要的更久，结果反而增加内存"}
+{"id":"library/alloc/src/vec/mod.rs:4130:18608b1a4c9d","translation":"/// 占用。"}
+{"id":"library/alloc/src/vec/mod.rs:4132:8fc3d765bb68","translation":"/// 如果这成了问题，可以用 [`Vec::shrink_to()`]、"}

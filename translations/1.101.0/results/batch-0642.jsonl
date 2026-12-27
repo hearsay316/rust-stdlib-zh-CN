@@ -1,0 +1,30 @@
+{"id":"library/core/src/iter/traits/iterator.rs:2434:688f5c48f66e","translation":"    /// 这个方法写出来的，所以只要你能做得比默认实现更好，就尽量"}
+{"id":"library/core/src/iter/traits/iterator.rs:2435:fb695f3c2f20","translation":"    /// 显式地实现它（默认实现只是一个 `for` 循环）。"}
+{"id":"library/core/src/iter/traits/iterator.rs:2437:22ff93d095c9","translation":"    /// 特别是，要尽量让这个方法在组成该迭代器的各个内部部件上调用 `try_fold()`。"}
+{"id":"library/core/src/iter/traits/iterator.rs:2438:966b026f83b5","translation":"    /// 如果需要多次调用，"}
+{"id":"library/core/src/iter/traits/iterator.rs:2439:89729a5f1865","translation":"    /// 那么用 `?` 运算符来一路传递累加器的值会很方便，"}
+{"id":"library/core/src/iter/traits/iterator.rs:2440:fd33d041fa2c","translation":"    /// 但要小心，在那些提前返回之前，必须先维护好所有不变量"}
+{"id":"library/core/src/iter/traits/iterator.rs:2441:1b4174f4f630","translation":"    /// （需要始终保持成立的条件）。这是一个 `&mut self` 方法，所以"}
+{"id":"library/core/src/iter/traits/iterator.rs:2442:b6e65b4a4143","translation":"    /// 在这里遇到错误之后，迭代必须还能接着进行。"}
+{"id":"library/core/src/iter/traits/iterator.rs:2444:e4777b653f83","translation":"    /// # 示例"}
+{"id":"library/core/src/iter/traits/iterator.rs:2446:8e762e26fada","translation":"    /// 基本用法："}
+{"id":"library/core/src/iter/traits/iterator.rs:2457:98948147c180","translation":"    /// 短路："}
+{"id":"library/core/src/iter/traits/iterator.rs:2473:48a0a10fea78","translation":"    /// 虽然你不能在闭包里用 `break` 跳出，但 [`ControlFlow`] 类型可以做到"}
+{"id":"library/core/src/iter/traits/iterator.rs:2474:1e8c8534eeaa","translation":"    /// 类似的事情："}
+{"id":"library/core/src/iter/traits/iterator.rs:2513:3ead9ca85766","translation":"    /// 一个迭代器方法，它对迭代器里的每个元素应用一个可能失败的函数，"}
+{"id":"library/core/src/iter/traits/iterator.rs:2514:042a51e3570a","translation":"    /// 遇到第一个错误就停下，并返回那个错误。"}
+{"id":"library/core/src/iter/traits/iterator.rs:2516:cac8b598c9e8","translation":"    /// 也可以把它看作 [`for_each()`] 的可能失败版本，"}
+{"id":"library/core/src/iter/traits/iterator.rs:2517:79630f1e3586","translation":"    /// 或者 [`try_fold()`] 的无状态版本（不带着累加器一路传递）。"}
+{"id":"library/core/src/iter/traits/iterator.rs:2519:c22288764b7e","translation":"    /// [`for_each()`]: Iterator::for_each"}
+{"id":"library/core/src/iter/traits/iterator.rs:2520:c396c641d605","translation":"    /// [`try_fold()`]: Iterator::try_fold"}
+{"id":"library/core/src/iter/traits/iterator.rs:2522:d679036831a7","translation":"    /// # 示例"}
+{"id":"library/core/src/iter/traits/iterator.rs:2541:725700534f98","translation":"    /// [`ControlFlow`] 类型可以用在这个方法上，来应对那些"}
+{"id":"library/core/src/iter/traits/iterator.rs:2542:eb6d405836c1","translation":"    /// 在普通循环里你会用 `break` 和 `continue` 的场合："}
+{"id":"library/core/src/iter/traits/iterator.rs:2574:bbebff33c97c","translation":"    /// 通过反复应用一个运算，把每个元素依次折叠（合并）进一个累加器（存放累计结果的值）里，"}
+{"id":"library/core/src/iter/traits/iterator.rs:2575:ed07f889eda6","translation":"    /// 并返回最终结果。"}
+{"id":"library/core/src/iter/traits/iterator.rs:2577:90796014b6a7","translation":"    /// `fold()` 接收两个参数：一个初始值，和一个闭包，这个闭包有"}
+{"id":"library/core/src/iter/traits/iterator.rs:2578:7b1794e79698","translation":"    /// 两个参数：“累加器”和一个元素。闭包返回的值"}
+{"id":"library/core/src/iter/traits/iterator.rs:2579:be51911cddf9","translation":"    /// 就是累加器在下一轮迭代时应该有的值。"}
+{"id":"library/core/src/iter/traits/iterator.rs:2581:11a97f240804","translation":"    /// 初始值就是累加器在第一次调用时"}
+{"id":"library/core/src/iter/traits/iterator.rs:2582:a7db600a2de2","translation":"    /// 拥有的值。"}
+{"id":"library/core/src/iter/traits/iterator.rs:2584:13d22865bf85","translation":"    /// 把这个闭包应用到迭代器的每个元素之后，`fold()` 会"}

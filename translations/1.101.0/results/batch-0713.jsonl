@@ -1,0 +1,30 @@
+{"id":"library/core/src/marker.rs:970:55481d7b296b","translation":"/// `&mut T` 都能用，而不只是 `T: Unpin` 时才行）。"}
+{"id":"library/core/src/marker.rs:972:e3474e2b20e0","translation":"/// *不过*，[`mem::replace`] 不能用在 `!Unpin` 的数据上，如果这份数据因为被包在"}
+{"id":"library/core/src/marker.rs:973:fc48322ab57c","translation":"/// 指向它的 [`Pin<Ptr>`] 里而处于*固定*状态。这是因为你无法（安全地）通过"}
+{"id":"library/core/src/marker.rs:974:9ea9956e9504","translation":"/// [`Pin<Ptr>`] 拿到指向它所指值的 `&mut T`，而要调用"}
+{"id":"library/core/src/marker.rs:975:65cf6804a57c","translation":"/// [`mem::replace`] 又需要这样一个引用，而*正是这一点*让整套机制能够成立。"}
+{"id":"library/core/src/marker.rs:977:05874fd3691d","translation":"/// 所以，像下面这样的操作只能对实现了 `Unpin` 的类型做："}
+{"id":"library/core/src/marker.rs:993:eb77d75c9d44","translation":"/// 几乎每个类型都会自动实现这个 trait。编译器完全可以采取"}
+{"id":"library/core/src/marker.rs:994:695228e0b239","translation":"/// 保守的做法：把类型标记为 [`Unpin`]，只要组成它的各个字段的类型"}
+{"id":"library/core/src/marker.rs:995:723fa2ffc040","translation":"/// 也都是 [`Unpin`]。这是因为，如果一个类型实现了 [`Unpin`]，那么"}
+{"id":"library/core/src/marker.rs:996:a92f5cbe3cb0","translation":"/// 这个类型的实现如果靠与固定有关的保证来保持健全（不出现未定义行为），就是不健全的（可能破坏内存安全），"}
+{"id":"library/core/src/marker.rs:997:7df81ba2ba3f","translation":"/// *即使*是通过“固定”指针来看它也一样！如果某个类型为了做到健全而依赖固定，它的实现者就有责任"}
+{"id":"library/core/src/marker.rs:998:6be9d7c923ae","translation":"/// 确保这个类型*没有*被标记为 [`Unpin`]，"}
+{"id":"library/core/src/marker.rs:999:4b831032131e","translation":"/// 做法是添加一个 [`PhantomPinned`] 字段。更多细节请看 [`pin` module] 的文档。"}
+{"id":"library/core/src/marker.rs:1001:f89a08aee1cb","translation":"/// [`mem::replace`]: crate::mem::replace \"mem replace\""}
+{"id":"library/core/src/marker.rs:1002:43e36b2bb3f6","translation":"/// [`Future`]: crate::future::Future \"Future\""}
+{"id":"library/core/src/marker.rs:1003:9aac3783075d","translation":"/// [`Future::poll`]: crate::future::Future::poll \"Future poll\""}
+{"id":"library/core/src/marker.rs:1004:604bd645d7b6","translation":"/// [`Pin`]: crate::pin::Pin \"Pin\""}
+{"id":"library/core/src/marker.rs:1005:ba7609bd4fe4","translation":"/// [`Pin<Ptr>`]: crate::pin::Pin \"Pin\""}
+{"id":"library/core/src/marker.rs:1006:f0dfc7a397c1","translation":"/// [`pin` module]: crate::pin \"pin module\""}
+{"id":"library/core/src/marker.rs:1007:4749d6a56e68","translation":"/// [section about `Unpin`]: crate::pin#unpin \"pin module docs about unpin\""}
+{"id":"library/core/src/marker.rs:1008:a47f091a7aa9","translation":"/// [`unsafe`]: ../../std/keyword.unsafe.html \"keyword unsafe\""}
+{"id":"library/core/src/marker.rs:1017:e37c08b17cb4","translation":"/// 一个标记类型（只用来说明某种属性的类型），它不实现 `Unpin`。"}
+{"id":"library/core/src/marker.rs:1019:7b1a1b11e876","translation":"/// 如果某个类型里含有一个 `PhantomPinned`，它默认就不会实现 `Unpin`。"}
+{"id":"library/core/src/marker.rs:1054:31780e04b9a7","translation":"/// 一个标记，用于可以被丢弃（drop，不再使用时被清理）的类型。"}
+{"id":"library/core/src/marker.rs:1056:4f147f7b65a7","translation":"/// 它应当用在 `[const]` 约束（对类型提出的要求）里，"}
+{"id":"library/core/src/marker.rs:1057:9a0840ac01d4","translation":"/// 因为不带 const 的约束对每个类型都总是成立。"}
+{"id":"library/core/src/marker.rs:1066:5460605eacb3","translation":"/// 一个标记，用于元组（tuple，把几个值按顺序打包在一起）类型。"}
+{"id":"library/core/src/marker.rs:1068:d44fb022a0fe","translation":"/// 这个 trait 的实现是编译器内置的，"}
+{"id":"library/core/src/marker.rs:1069:b68555f12fc3","translation":"/// 不能为任何用户自己定义的类型实现它。"}
+{"id":"library/core/src/marker.rs:1083:113b77b334f5","translation":"/// 创建一个新式的、直接表示的常量参数。"}

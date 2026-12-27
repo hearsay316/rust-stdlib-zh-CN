@@ -1,0 +1,31 @@
+{"id":"library/alloc/src/rcs/arc.rs:1031:3dab4d5ebdab","translation":"    /// 两个线程可能都先检查自己持有的是不是最后一个实例，检查发生在"}
+{"id":"library/alloc/src/rcs/arc.rs:1032:ffc0f9ea782e","translation":"    /// `Arc::try_unwrap` 里；结果两个线程都发现自己不是，于是两个线程"}
+{"id":"library/alloc/src/rcs/arc.rs:1033:2a9d2850068d","translation":"    /// 都在调用 [`ok`][`Result::ok`] 时把自己的实例扔掉，从而销毁它。"}
+{"id":"library/alloc/src/rcs/arc.rs:1034:3b2985e68315","translation":"    /// 在这种情况下，`Arc` 里的值会被安全地销毁，"}
+{"id":"library/alloc/src/rcs/arc.rs:1035:db788d807099","translation":"    /// 而且恰好只由其中一个线程来销毁，但两个线程谁都没法"}
+{"id":"library/alloc/src/rcs/arc.rs:1036:23e52a02540e","translation":"    /// 再使用这个值。"}
+{"id":"library/alloc/src/rcs/arc.rs:1038:bd9752da7691","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/arc.rs:1073:ed41b31195e3","translation":"    /// 如果这个 `Arc` 恰好只有一个强引用，就返回里面的值。"}
+{"id":"library/alloc/src/rcs/arc.rs:1075:bd837119f8b0","translation":"    /// 否则，它会返回 [`None`]，并丢弃这个 `Arc`。"}
+{"id":"library/alloc/src/rcs/arc.rs:1077:4d8be2d8e013","translation":"    /// 即使还有弱引用存在，这个操作也会成功。"}
+{"id":"library/alloc/src/rcs/arc.rs:1079:a18a733e9b36","translation":"    /// 如果对这个 `Arc` 的每一个克隆都调用 `Arc::into_inner`，"}
+{"id":"library/alloc/src/rcs/arc.rs:1080:4ce343a9c2f6","translation":"    /// 那么可以保证恰好有一次调用会返回里面的值。"}
+{"id":"library/alloc/src/rcs/arc.rs:1081:9f3c27b40058","translation":"    /// 这尤其意味着里面的值不会被丢弃。"}
+{"id":"library/alloc/src/rcs/arc.rs:1083:0fbe189920bd","translation":"    /// [`Arc::try_unwrap`] 在概念上和 `Arc::into_inner` 相似，但它"}
+{"id":"library/alloc/src/rcs/arc.rs:1084:e3c8cedaf024","translation":"    /// 是为不同的使用场景准备的。如果你还是把它直接当作"}
+{"id":"library/alloc/src/rcs/arc.rs:1085:dce3fadc6913","translation":"    /// `Arc::into_inner` 的替代品来用，比如写成表达式"}
+{"id":"library/alloc/src/rcs/arc.rs:1086:05e5cb63f5e9","translation":"    /// <code>[Arc::try_unwrap]\\(this).[ok][Result::ok]()</code>，那么它并"}
+{"id":"library/alloc/src/rcs/arc.rs:1087:53d4618f5feb","translation":"    /// **不能**给出上一段所描述的那个保证。"}
+{"id":"library/alloc/src/rcs/arc.rs:1088:8cb988710475","translation":"    /// 想了解更多，请看下面的示例，并读一读"}
+{"id":"library/alloc/src/rcs/arc.rs:1089:1d43f6a2eb4d","translation":"    /// [`Arc::try_unwrap`] 的文档。"}
+{"id":"library/alloc/src/rcs/arc.rs:1091:3904a1ad0c60","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/arc.rs:1093:e5f92c4502ee","translation":"    /// 一个最简单的示例，用来说明 `Arc::into_inner` 给出的保证。"}
+{"id":"library/alloc/src/rcs/arc.rs:1116:41aa2cff1f7f","translation":"    /// 一个更贴近实际的示例，用来说明为什么需要 `Arc::into_inner`："}
+{"id":"library/alloc/src/rcs/arc.rs:1200:fd8e053491e3","translation":"    /// 对 `Arc` 里的值做映射（用函数把原值换成结果）。能复用原先的内存就复用。"}
+{"id":"library/alloc/src/rcs/arc.rs:1202:578826b76826","translation":"    /// 这个函数会把 `Arc` 里那个值的引用传给 `f`，然后把得到的结果返回，结果同样"}
+{"id":"library/alloc/src/rcs/arc.rs:1203:3c71910494a8","translation":"    /// 装在一个 `Arc` 里。"}
+{"id":"library/alloc/src/rcs/arc.rs:1205:43e6c9aeb681","translation":"    /// 注意：这里用的是关联函数（通过类型名来调用的函数），所以要写成"}
+{"id":"library/alloc/src/rcs/arc.rs:1206:aca3e8763b78","translation":"    /// `Arc::map(a, f)`，而不能写成 `r.map(a)`。这样做是为了"}
+{"id":"library/alloc/src/rcs/arc.rs:1207:f288f7464c2a","translation":"    /// 避免和里面的数据类型的方法冲突。"}
+{"id":"library/alloc/src/rcs/arc.rs:1209:ad3a29663ec2","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/arc.rs:1244:0d0ada63796e","translation":"    /// 尝试对 `Arc` 里的值做映射（用函数把原值换成结果）。能复用原先的内存就复用。"}

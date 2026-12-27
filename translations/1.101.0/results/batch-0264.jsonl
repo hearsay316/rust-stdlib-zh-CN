@@ -1,0 +1,28 @@
+{"id":"library/alloc/src/vec/in_place_collect.rs:96:a680ec16c357","translation":"//! 注意，这里说的安全性问题，关系到 `impl Drop for IntoIter` 写得对不对，"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:97:e2fd44f63281","translation":"//! 而不是关系到 `InPlaceIterable` 所给出的保证。"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:99:b11b9d2c6347","translation":"//! # 适配器的实现"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:101:8cb5882e41f8","translation":"//! 适配器必须满足的不变量（正常情况下始终要成立的规则）在 [`SourceIter`] 和 [`InPlaceIterable`] 里有文档说明，"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:102:c11e94c4ad7b","translation":"//! 但要把它们弄对可能相当微妙，原因有好几个，而且其中有些并不是局部的原因（出在别处的代码上）。"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:103:ac4fc13e5324","translation":"//! 举例来说，为 [`Peekable`] 实现 `InPlaceIterable` 本来是行得通的，"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:104:7f59d475a613","translation":"//! 只不过它是有状态的，而且可以克隆；`IntoIter` 的克隆实现会缩短底层的那块已分配内存，"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:105:405e0392230c","translation":"//! 这意味着，如果先窥探（peek）过这个迭代器，然后又克隆了它，可用的空间就"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:106:d933ed7a4034","translation":"//! 不够了，这样就破坏了一条不变量（[#85322]）。"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:108:f22b8b9cad4d","translation":"//! [#85322]: https://github.com/rust-lang/rust/issues/85322"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:109:948221983286","translation":"//! [`Peekable`]: core::iter::Peekable"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:112:409bff5684c3","translation":"//! # 示例"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:114:0bed573f4675","translation":"//! 下面是一些会被这个特化优化的情况，更多例子可以在 `Vec` 的"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:115:2056f849b7f7","translation":"//! 基准测试（benchmark，用来测量速度的测试）里找到："}
+{"id":"library/alloc/src/vec/in_place_collect.rs:214:4ff6c6bc24fd","translation":"/// 它给源类型提供了一个简写，因为 Rust 里没有局部类型别名（type alias，给类型起的另一个名字）这种东西。"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:358:163f6ce49fc1","translation":"/// 一个辅助 trait，用来存放“原地迭代并收集”循环的各个特化实现"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:360:8318a3373c47","translation":"    /// 把迭代器（`self`）收集到目标缓冲区（`dst`）里，并返回收集到的元素"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:361:e9054a93fa1c","translation":"    /// 个数。`end` 是这块已分配内存里最后一个可写入的元素，用来做边界检查。"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:363:71dbd5139964","translation":"    /// 这个方法是经过特化的，它的其中一个实现会调用"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:364:b9134e2847cc","translation":"    /// `Iterator::__iterator_get_unchecked`，并且给它加上了 `TrustedRandomAccessNoCoerce` 这个约束，"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:365:65dc117aee2c","translation":"    /// 约束的对象是 `I`。这意味着，调用这个方法的人必须把"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:366:7e53ed211df0","translation":"    /// 那个 trait 的安全条件考虑进去。"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:415:2560b2d78eba","translation":"/// 为原地迭代特化服务的内部辅助 trait。"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:417:0452001fcca5","translation":"/// 目前只有 [`vec::IntoIter`]（它返回一个指向自己的引用）和"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:418:7ea98f65f193","translation":"/// [`binary_heap::IntoIter`]（它返回一个指向自己内部表示的引用）实现了这个 trait。"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:420:b5bd25bdb05c","translation":"/// 由于这是一个内部 trait，它能隐藏一个实现细节：`binary_heap::IntoIter`"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:421:a94840890331","translation":"/// 在内部使用的是 `vec::IntoIter`。"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:423:faf0a8a756c7","translation":"/// [`vec::IntoIter`]: super::IntoIter"}

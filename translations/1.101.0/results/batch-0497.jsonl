@@ -1,0 +1,30 @@
+{"id":"library/core/src/hint.rs:267:c2dda542fdc3","translation":"/// [`thread::yield_now`]: ../../std/thread/fn.yield_now.html"}
+{"id":"library/core/src/hint.rs:315:1d57138a8d6a","translation":"/// 这是一个恒等函数（传进去什么，就原样返回什么），它 *__提示__* 编译器（把源代码转成可运行程序的工具）："}
+{"id":"library/core/src/hint.rs:316:3937c2360886","translation":"/// 对 `black_box` 可能做的事，要按最坏的情况来估计。"}
+{"id":"library/core/src/hint.rs:318:7ebb69aee5e5","translation":"/// 和 [`std::convert::identity`] 不同，Rust 鼓励编译器这样假定：`black_box` 可以"}
+{"id":"library/core/src/hint.rs:319:aaee67927c1e","translation":"/// 用 `dummy` 做 Rust 代码允许做的任何合法的事情，只要不会"}
+{"id":"library/core/src/hint.rs:320:36c0765c71cb","translation":"/// 在调用它的代码里造成未定义行为（Rust 不规定会发生什么）。正因为有这个特点，`black_box` 很适合用在某些代码里，"}
+{"id":"library/core/src/hint.rs:321:467f79c94241","translation":"/// 这些代码不希望发生某些优化（编译器为了让程序跑得更快而自动做的改写），比如基准测试（测量代码运行快慢的测试）。"}
+{"id":"library/core/src/hint.rs:323:e9d6a0187f30","translation":"/// <div class=\"warning\">"}
+{"id":"library/core/src/hint.rs:325:3000691176e3","translation":"/// 不过要注意，`black_box` 只能（而且只可能）以“尽力而为”的方式提供。至于它"}
+{"id":"library/core/src/hint.rs:326:65dcc95fc411","translation":"/// 到底能挡住多少优化，则可能因平台和所用的代码生成后端（编译器里真正生成机器码的那部分）"}
+{"id":"library/core/src/hint.rs:327:1cfde8fddd10","translation":"/// 而不同。除了“它会像恒等函数那样原样返回值”这一点以外，程序不能为了*正确性*而依赖 `black_box`。"}
+{"id":"library/core/src/hint.rs:328:249fe85a8279","translation":"/// 因此，**绝对不能靠它来控制程序的关键行为。**"}
+{"id":"library/core/src/hint.rs:329:917df44ca594","translation":"/// 这也意味着，在密码学（研究加密的学问）或安全方面，这个函数"}
+{"id":"library/core/src/hint.rs:330:0a5912436f65","translation":"/// 不提供任何保证。"}
+{"id":"library/core/src/hint.rs:332:bd1ee10d9659","translation":"/// 这个限制并不是 `black_box` 独有的；在整个 Rust 语言里，"}
+{"id":"library/core/src/hint.rs:333:ebe16f477f15","translation":"/// 都没有哪种机制能提供恒定时间密码学（让代码运行的时间不随输入而变的加密方法）所需要的保证。"}
+{"id":"library/core/src/hint.rs:334:52bcfa0fd430","translation":"/// （LLVM 里也没有这样的机制，所以其他所有基于 LLVM 的编译器也都是这样。）"}
+{"id":"library/core/src/hint.rs:336:61b99bb7bde9","translation":"/// </div>"}
+{"id":"library/core/src/hint.rs:338:450169aa772b","translation":"/// [`std::convert::identity`]: crate::convert::identity"}
+{"id":"library/core/src/hint.rs:340:47923a6a8030","translation":"/// # 什么时候有用？"}
+{"id":"library/core/src/hint.rs:342:dd980994d335","translation":"/// 虽然不适合用在那些不容出错的关键场合，但在做基准测试时，`black_box` 的功能"}
+{"id":"library/core/src/hint.rs:343:b1e9c91a898b","translation":"/// 一般是可以信赖的，也应该在这种场合使用它。它会尽力确保"}
+{"id":"library/core/src/hint.rs:344:2cec40649939","translation":"/// 编译器不会根据上下文（周围的代码）把你想测试的那部分代码优化掉。"}
+{"id":"library/core/src/hint.rs:345:97e39bffd501","translation":"/// 例如："}
+{"id":"library/core/src/hint.rs:361:e05583200b03","translation":"/// 理论上，编译器可以做下面这样的优化："}
+{"id":"library/core/src/hint.rs:363:3777d5009928","translation":"/// - `needle` 和 `haystack` 的值始终不变，于是把对 `contains` 的调用移到循环外面，"}
+{"id":"library/core/src/hint.rs:364:312a9b4f3f67","translation":"///   再删掉循环"}
+{"id":"library/core/src/hint.rs:365:0f912b3576d0","translation":"/// - 把 `contains` 内联（把函数的代码直接展开到调用它的地方）"}
+{"id":"library/core/src/hint.rs:366:b9e768813d7d","translation":"/// - `needle` 和 `haystack` 的值在编译时就已知，`contains` 的结果永远是 true。于是"}
+{"id":"library/core/src/hint.rs:367:244ef9c7c5c5","translation":"///   删掉这个调用，换成 `true`"}

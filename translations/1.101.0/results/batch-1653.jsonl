@@ -1,0 +1,31 @@
+{"id":"library/std/src/process.rs:620:b983b02e8d57","translation":"    /// [`status`]: Self::status"}
+{"id":"library/std/src/process.rs:621:3cc8ed40eec5","translation":"    /// [`output`]: Self::output"}
+{"id":"library/std/src/process.rs:623:ba3448f83ccb","translation":"    /// 提供建造者方法来改变这些默认值，"}
+{"id":"library/std/src/process.rs:624:20a75b88cd4d","translation":"    /// 或者用其他方式配置进程。"}
+{"id":"library/std/src/process.rs:626:f903b9dce0c5","translation":"    /// 如果 `program` 包含路径分隔符，它会被解释为一个绝对"}
+{"id":"library/std/src/process.rs:627:c12b6c57487c","translation":"    /// 路径，或者一个从当前工作目录开始的相对路径。"}
+{"id":"library/std/src/process.rs:628:1ea3672da282","translation":"    /// 如果 `program` 不包含路径分隔符，`PATH` 环境变量"}
+{"id":"library/std/src/process.rs:629:6e7515b06840","translation":"    /// 会以操作系统定义的方式被搜索。"}
+{"id":"library/std/src/process.rs:631:b9683318e3d1","translation":"    /// # 平台特有的行为"}
+{"id":"library/std/src/process.rs:633:884fa1e16279","translation":"    /// 下面的细节描述的是目前的行为，但这些细节"}
+{"id":"library/std/src/process.rs:634:cdcbdd6a82f9","translation":"    /// 在将来的 Rust 版本中可能会改变。"}
+{"id":"library/std/src/process.rs:636:92f39a5533c1","translation":"    /// 在 Unix 上，搜索的 `PATH` 来自子进程的环境："}
+{"id":"library/std/src/process.rs:638:8d96847795b9","translation":"    /// - 如果环境没有被修改，子进程会继承父进程的"}
+{"id":"library/std/src/process.rs:639:79c194fb517b","translation":"    ///   `PATH`，搜索的就是它。"}
+{"id":"library/std/src/process.rs:640:755690201ed8","translation":"    /// - 如果通过 [`env`] 显式设置了 `PATH`，搜索的就是这个新值。"}
+{"id":"library/std/src/process.rs:641:2aa59ac695b1","translation":"    /// - 如果 [`env_clear`] 或 [`env_remove`] 移除了 `PATH` 而"}
+{"id":"library/std/src/process.rs:642:b2ec3e78cf00","translation":"    ///   没有替代值，`execvp` 会回退到一个操作系统定义的默认值（通常是"}
+{"id":"library/std/src/process.rs:643:56ce9808b5fd","translation":"    ///   `/bin:/usr/bin`），而**不是**父进程的 `PATH`。这可能找不到"}
+{"id":"library/std/src/process.rs:644:68f2704f8fac","translation":"    ///   依赖父进程 `PATH` 的程序。"}
+{"id":"library/std/src/process.rs:646:6e86b3c2df75","translation":"    /// 为了避免意外，请使用绝对路径，或者显式设置 `PATH`，"}
+{"id":"library/std/src/process.rs:647:130787f0aa2b","translation":"    /// 在修改子进程的环境时，在 `Command` 上设置。"}
+{"id":"library/std/src/process.rs:649:6a1498afffcf","translation":"    /// 在 Windows 上，Rust 会在启动之前解析可执行文件的路径，而不是"}
+{"id":"library/std/src/process.rs:650:15fd755fba6f","translation":"    /// 把名字交给 `CreateProcessW` 去解析。当"}
+{"id":"library/std/src/process.rs:651:9b0693205599","translation":"    /// `program` 不包含路径分隔符时，会搜索以下位置，"}
+{"id":"library/std/src/process.rs:652:b8ebad9a6baa","translation":"    /// 顺序是："}
+{"id":"library/std/src/process.rs:654:0ed9760f8944","translation":"    /// 1. 子进程的 `PATH`，如果通过 [`env`] 显式设置了的话。"}
+{"id":"library/std/src/process.rs:655:0253d81c7065","translation":"    /// 2. 当前可执行文件所在的目录。"}
+{"id":"library/std/src/process.rs:656:63d42c24efe0","translation":"    /// 3. 系统目录（`GetSystemDirectoryW`）。"}
+{"id":"library/std/src/process.rs:657:fee4f63dea93","translation":"    /// 4. Windows 目录（`GetWindowsDirectoryW`）。"}
+{"id":"library/std/src/process.rs:658:33f5cf8b7c84","translation":"    /// 5. 父进程的 `PATH`。"}
+{"id":"library/std/src/process.rs:660:8c57bcaf928c","translation":"    /// 注意：当 `PATH` 通过 [`env_clear`] 或 [`env_remove`] 被清空时，"}

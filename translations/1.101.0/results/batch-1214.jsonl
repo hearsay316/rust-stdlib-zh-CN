@@ -1,0 +1,27 @@
+{"id": "library/core/src/slice/sort/shared/smallsort.rs:750:19d841d2bc50", "translation": "/// 另外，`v.as_ptr()` 和 `dst` 不能重叠，并且 v.len() 必须 >= 2。"}
+{"id": "library/core/src/slice/sort/shared/smallsort.rs:752:d97b4baf21b5", "translation": "/// 注意 T 必须是 Freeze，比较函数是在过时的"}
+{"id": "library/core/src/slice/sort/shared/smallsort.rs:753:c6775afaf1d7", "translation": "/// 临时“副本”上求值的，这些副本可能不会出现在最终的数组里。"}
+{"id": "library/core/src/slice/sort/stable/drift.rs:1:fa5427a4fbb7", "translation": "//! 这个模块包含混合的顶层循环，它把自底向上的归并排序和自顶向下的"}
+{"id": "library/core/src/slice/sort/stable/drift.rs:2:d1534100fff7", "translation": "//! 快速排序结合起来。"}
+{"id": "library/core/src/slice/sort/stable/drift.rs:11:28c45c5b7185", "translation": "/// 根据比较函数 `is_less` 对 `v` 排序。如果 `eager_sort` 为 true，"}
+{"id": "library/core/src/slice/sort/stable/drift.rs:12:af4e373a02ff", "translation": "/// 它只会做小排序和实际的归并，确保最坏情况的复杂度为 O(N * log(N))。"}
+{"id": "library/core/src/slice/sort/stable/drift.rs:13:1f128398c44e", "translation": "/// `scratch.len()` 必须至少为"}
+{"id": "library/core/src/slice/sort/stable/drift.rs:14:08086b129d3e", "translation": "/// `max(v.len() - v.len() / 2, SMALL_SORT_GENERAL_SCRATCH_LEN)`，否则实现可能会中止。"}
+{"id": "library/core/src/slice/sort/stable/drift.rs:15:70e9b22a95b2", "translation": "/// 完全升序和完全降序的输入会正好用 N - 1"}
+{"id": "library/core/src/slice/sort/stable/drift.rs:16:d6d04922baf7", "translation": "/// 次比较就排好序。"}
+{"id": "library/core/src/slice/sort/stable/drift.rs:18:e26d517caa45", "translation": "/// 这是 driftsort 的主循环，它使用 powersort 的启发式方法来"}
+{"id": "library/core/src/slice/sort/stable/drift.rs:19:285e533c00b5", "translation": "/// 决定按什么顺序归并各个游程（run），细节见下文。"}
+{"id": "library/core/src/slice/sort/stable/drift.rs:219:284935c6f9ea", "translation": "/// 创建一个新的逻辑游程。"}
+{"id": "library/core/src/slice/sort/stable/drift.rs:221:f5741f75305a", "translation": "/// 一个逻辑游程可以是有序的，也可以是无序的。如果已经存在一个"}
+{"id": "library/core/src/slice/sort/stable/drift.rs:222:d8e5fe142cca", "translation": "/// 达到 `min_good_run_len` 阈值的游程，它就会作为一个有序的"}
+{"id": "library/core/src/slice/sort/stable/drift.rs:223:2f14526bedaf", "translation": "/// 游程被返回。如果没有，结果取决于 `eager_sort` 的值。如果它是 true，"}
+{"id": "library/core/src/slice/sort/stable/drift.rs:224:d57120b38efb", "translation": "/// 就返回一个长度为 `T::SMALL_SORT_THRESHOLD` 的有序游程；如果它"}
+{"id": "library/core/src/slice/sort/stable/drift.rs:225:35831bb08578", "translation": "/// 是 false，就返回一个长度为 `min_good_run_len` 的无序游程。"}
+{"id": "library/core/src/slice/sort/stable/drift.rs:273:778d4394147a", "translation": "/// 紧凑地存储一个游程的长度，以及它是否有序。这"}
+{"id": "library/core/src/slice/sort/stable/drift.rs:274:75d9fa4df883", "translation": "/// 总能放进一个 `usize` 里，因为最大的切片长度是 [`isize::MAX`]。"}
+{"id": "library/core/src/slice/sort/stable/merge.rs:1:4cfbfa5547b5", "translation": "//! 这个模块包含用来归并两个有序子切片的逻辑。"}
+{"id": "library/core/src/slice/sort/stable/merge.rs:6:8153610f9c19", "translation": "/// 用 `scratch` 作为临时存储，归并两个非递减的游程 `v[..mid]` 和 `v[mid..]`，"}
+{"id": "library/core/src/slice/sort/stable/merge.rs:7:3039f97fda36", "translation": "/// 并把结果存回 `v[..]`。"}
+{"id": "library/core/src/slice/sort/stable/merge.rs:73:5c6dde20bb64", "translation": "    /// # 安全要求"}
+{"id": "library/core/src/slice/sort/stable/merge.rs:74:9eb5a000e3dc", "translation": "    /// 调用者必须保证 `self` 的初始化方式使得 `start -> end` 是"}
+{"id": "library/core/src/slice/sort/stable/merge.rs:75:229c4c42f09c", "translation": "    /// 较长的那个子切片，并且 `dst` 至少可以被写入较短子切片的"}

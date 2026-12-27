@@ -1,0 +1,32 @@
+{"id":"library/core/src/iter/range.rs:155:c0ee053b994c","translation":"    /// * `Step::backward_checked(a, n).and_then(|x| Step::backward_checked(x, m)) == n.checked_add(m).and_then(|x| Step::backward_checked(a, x))`"}
+{"id":"library/core/src/iter/range.rs:156:98fc3bead917","translation":"    /// * `Step::backward_checked(a, n).and_then(|x| Step::backward_checked(x, m)) == try { Step::backward_checked(a, n.checked_add(m)?) }`"}
+{"id":"library/core/src/iter/range.rs:158:da00650b50a7","translation":"    /// 对于任意的 `a` 和 `n`："}
+{"id":"library/core/src/iter/range.rs:160:caf87cc5834d","translation":"    /// * `Step::backward_checked(a, n) == (0..n).try_fold(a, |x, _| Step::backward_checked(x, 1))`"}
+{"id":"library/core/src/iter/range.rs:161:02a0093ede7b","translation":"    ///   * 推论：`Step::backward_checked(a, 0) == Some(a)`。"}
+{"id":"library/core/src/iter/range.rs:164:40e0e84299ea","translation":"    /// 返回沿着 *后继*（下一个值）的方向，从"}
+{"id":"library/core/src/iter/range.rs:165:7cdae2eeaf71","translation":"    /// `self` 出发走 `count` 步会得到的值，同时附带一个布尔值（只有真、假两种取值），记录是否"}
+{"id":"library/core/src/iter/range.rs:166:5b7350e8dd9a","translation":"    /// 发生了溢出（结果超出了这种类型能表示的范围）。"}
+{"id":"library/core/src/iter/range.rs:168:e788b90a5f66","translation":"    /// 如果这样做会溢出，超出 `Self` 能表示的取值范围，那么"}
+{"id":"library/core/src/iter/range.rs:169:985acb60195d","translation":"    /// 返回的值是没有明确规定的，不应该依赖它；不过通常来说，用回绕（按模运算，也就是超出范围后"}
+{"id":"library/core/src/iter/range.rs:170:25e0d6c6dcf8","translation":"    /// 从另一头接着算）的方式来实现，最有利于"}
+{"id":"library/core/src/iter/range.rs:171:14bcd1ce9be5","translation":"    /// 优化。"}
+{"id":"library/core/src/iter/range.rs:173:a30f62f3e97a","translation":"    /// # 不变量"}
+{"id":"library/core/src/iter/range.rs:175:5560c47bd65f","translation":"    /// 对于任意的 `a`、`n` 和 `m`，在不发生溢出的前提下："}
+{"id":"library/core/src/iter/range.rs:177:3cf3e68c64a2","translation":"    /// * `Step::backward_overflowing(Step::backward_overflowing(a, n).0, m) == Step::backward_overflowing(a, n + m)`"}
+{"id":"library/core/src/iter/range.rs:179:ab9953bdf6b3","translation":"    /// 对于任意的 `a` 和 `n`，在不发生溢出的前提下："}
+{"id":"library/core/src/iter/range.rs:181:80714f713e56","translation":"    /// * `Step::backward_overflowing(a, n) == (Step::backward_checked(a, n).unwrap(), false)`"}
+{"id":"library/core/src/iter/range.rs:183:fac7f9c9cb0d","translation":"    /// 对于任意的 `a` 和 `n`："}
+{"id":"library/core/src/iter/range.rs:185:d9e249f254bd","translation":"    /// * `Step::backward_overflowing(a, n) == (0..n).fold((a, false), |(x, y), _| { let (s, o) = Step::backward_overflowing(x, 1); (s, y || o) })`"}
+{"id":"library/core/src/iter/range.rs:186:418f6aac0e22","translation":"    ///   * 推论：`Step::backward_overflowing(a, 0) == (a, false)`。"}
+{"id":"library/core/src/iter/range.rs:189:e6e4dd87b41c","translation":"    /// 返回沿着 *前驱*（上一个值）的方向，从"}
+{"id":"library/core/src/iter/range.rs:190:a56c33b40131","translation":"    /// `self` 出发走 `count` 步会得到的值。"}
+{"id":"library/core/src/iter/range.rs:192:20f10e63a76d","translation":"    /// 如果这样做会溢出（超出 `Self` 能表示的取值范围），"}
+{"id":"library/core/src/iter/range.rs:193:4e90a133488c","translation":"    /// 那么这个函数可以引发 panic（程序报错并中止）、回绕（按模运算，超出范围后从另一头接着算），或者做饱和处理（超出范围时停在最大值或最小值）。"}
+{"id":"library/core/src/iter/range.rs:194:f3868378200a","translation":"    /// 建议的行为是：在启用了调试断言（debug assertion，通常只在调试版本里启用的检查）时引发 panic，"}
+{"id":"library/core/src/iter/range.rs:195:3e325fe4c466","translation":"    /// 在其他情况下回绕或做饱和处理。"}
+{"id":"library/core/src/iter/range.rs:197:9659163db153","translation":"    /// 不安全的代码不应该依赖溢出之后的行为是正确的。"}
+{"id":"library/core/src/iter/range.rs:199:6029b16ba6ad","translation":"    /// # 不变量"}
+{"id":"library/core/src/iter/range.rs:201:b83cd7ca1df3","translation":"    /// 对于任意的 `a`、`n` 和 `m`，在不发生溢出的前提下："}
+{"id":"library/core/src/iter/range.rs:203:c857f878c5b3","translation":"    /// * `Step::backward(Step::backward(a, n), m) == Step::backward(a, n + m)`"}
+{"id":"library/core/src/iter/range.rs:205:1625159487d8","translation":"    /// 对于任意的 `a` 和 `n`，在不发生溢出的前提下："}
+{"id":"library/core/src/iter/range.rs:207:969d0b242099","translation":"    /// * `Step::backward_checked(a, n) == Some(Step::backward(a, n))`"}

@@ -1,0 +1,33 @@
+{"id": "library/core/src/slice/raw.rs:298:37d025a99861", "translation": "/// * `end` 指针必须是一个[有效][valid]且正确对齐的指针，指向最后一个元素的*后面一个位置*"}
+{"id": "library/core/src/slice/raw.rs:299:7269d2f3fdfa", "translation": "///   的位置，使得从 end 指针到 start 指针的偏移量"}
+{"id": "library/core/src/slice/raw.rs:300:bbfeb0dbe640", "translation": "///   就是这个切片的长度。"}
+{"id": "library/core/src/slice/raw.rs:302:615e9517cfda", "translation": "/// * 这个切片的整个内存范围必须包含在单次分配之内！"}
+{"id": "library/core/src/slice/raw.rs:303:108e2cb2904b", "translation": "///   切片永远不能跨越多次分配。"}
+{"id": "library/core/src/slice/raw.rs:305:d3b15a0dd18c", "translation": "/// * 这个范围必须包含 `N` 个连续的、类型为 `T` 的正确初始化的值。"}
+{"id": "library/core/src/slice/raw.rs:307:1cee962b9d98", "translation": "/// * 返回的切片所引用的内存，不能通过任何其他指针"}
+{"id": "library/core/src/slice/raw.rs:308:22dcf3fb2182", "translation": "///   （不是从返回值派生出来的）来访问，在整个生命周期 `'a` 期间。"}
+{"id": "library/core/src/slice/raw.rs:309:2e2a334232aa", "translation": "///   禁止读访问和写访问。"}
+{"id": "library/core/src/slice/raw.rs:311:266a01f4df93", "translation": "/// * 这个范围的总长度不能大于 `isize::MAX`，"}
+{"id": "library/core/src/slice/raw.rs:312:047c6ac3d52a", "translation": "///   并且把这个大小加到 `start` 上不能在地址空间里“绕回”。"}
+{"id": "library/core/src/slice/raw.rs:313:440eedcf9e65", "translation": "///   请参阅 [`pointer::offset`] 的安全文档。"}
+{"id": "library/core/src/slice/raw.rs:315:65d5921e281b", "translation": "/// 注意，用 [`slice::as_mut_ptr_range`] 创建的范围满足这些要求。"}
+{"id": "library/core/src/slice/raw.rs:317:112efab9db0a", "translation": "/// # 可能引发 panic 的情况"}
+{"id": "library/core/src/slice/raw.rs:319:6135ba4f8bf5", "translation": "/// 如果 `T` 是零大小类型（“ZST”），这个函数会 panic。"}
+{"id": "library/core/src/slice/raw.rs:321:6845eb1791d0", "translation": "/// # 注意事项"}
+{"id": "library/core/src/slice/raw.rs:323:1a63fb644700", "translation": "/// 返回的切片的生命周期是从它的用法推断出来的。为了"}
+{"id": "library/core/src/slice/raw.rs:324:f5e59311e4ed", "translation": "/// 防止意外误用，建议把生命周期绑定到在当前上下文中"}
+{"id": "library/core/src/slice/raw.rs:325:a79e46d6d3db", "translation": "/// 安全的任何一个来源生命周期上，比如提供一个"}
+{"id": "library/core/src/slice/raw.rs:326:677117bd8ed7", "translation": "/// 辅助函数，让它接受宿主值的生命周期作为切片的生命周期的来源，或者通过显式"}
+{"id": "library/core/src/slice/raw.rs:327:2ea4fbcd72b4", "translation": "/// 标注。"}
+{"id": "library/core/src/slice/raw.rs:329:9ac1b3c492d3", "translation": "/// # 示例"}
+{"id": "library/core/src/slice/raw.rs:344:4f17a1d61526", "translation": "/// [valid]: ptr#safety"}
+{"id": "library/core/src/slice/rotate.rs:6:06706c543200", "translation": "/// 旋转范围 `[mid-left, mid+right)`，使得 `mid` 处的元素"}
+{"id": "library/core/src/slice/rotate.rs:7:1d65e21444ec", "translation": "/// 成为第一个元素。等价地说，把这个范围向左旋转 `left` 个元素，或者向右旋转 `right` 个"}
+{"id": "library/core/src/slice/rotate.rs:8:654fa74ade1a", "translation": "/// 元素。"}
+{"id": "library/core/src/slice/rotate.rs:10:ebde20e13890", "translation": "/// # 安全要求"}
+{"id": "library/core/src/slice/rotate.rs:12:7bd709e6a686", "translation": "/// 指定的范围必须是可读可写的。"}
+{"id": "library/core/src/slice/rotate.rs:46:fc60016d17e0", "translation": "/// 在三种旋转算法之间做选择。见下面的算法文档。"}
+{"id": "library/core/src/slice/rotate.rs:48:0b26c55a101f", "translation": "/// # 安全要求"}
+{"id": "library/core/src/slice/rotate.rs:50:a68c6fe6cd1a", "translation": "/// 指定的范围必须是可读可写的。"}
+{"id": "library/core/src/slice/rotate.rs:71:a9bd8c8fdcb3", "translation": "/// 如果 `min(left, right)` 小到能放进一个栈缓冲区，就使用算法 1。"}
+{"id": "library/core/src/slice/rotate.rs:72:1c7ce31a580a", "translation": "/// 把这 `min(left, right)` 个元素复制到缓冲区上，对其他元素使用 `memmove`，并且"}

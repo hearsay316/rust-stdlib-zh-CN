@@ -1,0 +1,35 @@
+{"id":"library/alloc/src/rcs/arc.rs:2599:9b2926a0b9c6","translation":"    /// 另请参阅 [`get_mut`]，它会直接失败，而不会克隆内部的值，"}
+{"id":"library/alloc/src/rcs/arc.rs:2600:0067a851c1f4","translation":"    /// 也不会断开 [`Weak`] 指针的关联。"}
+{"id":"library/alloc/src/rcs/arc.rs:2602:d59dabe98c9b","translation":"    /// [`clone`]: Clone::clone"}
+{"id":"library/alloc/src/rcs/arc.rs:2603:858929819ed3","translation":"    /// [`get_mut`]: Arc::get_mut"}
+{"id":"library/alloc/src/rcs/arc.rs:2605:62576a0a3f6d","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/arc.rs:2623:b4bf4400a9d0","translation":"    /// [`Weak`] 指针会被断开关联的情况："}
+{"id":"library/alloc/src/rcs/arc.rs:2724:559387df7801","translation":"    /// 如果我们是 `T` 唯一的引用，就把它解包拿出来；否则，克隆 `T`，并返回"}
+{"id":"library/alloc/src/rcs/arc.rs:2725:bd52bccf9c55","translation":"    /// 克隆出来的那个。"}
+{"id":"library/alloc/src/rcs/arc.rs:2727:5d6690a4d564","translation":"    /// 假设 `arc_t` 的类型是 `Arc<T>`，那么这个函数在效果上等同于"}
+{"id":"library/alloc/src/rcs/arc.rs:2728:027f37b5a966","translation":"    /// `(*arc_t).clone()`，但会尽可能避免克隆内部的值。"}
+{"id":"library/alloc/src/rcs/arc.rs:2730:678697927147","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/arc.rs:2760:d82168341efd","translation":"    /// 返回一个指向给定 `Arc` 内部数据的可变引用，前提是"}
+{"id":"library/alloc/src/rcs/arc.rs:2761:72b3c2349299","translation":"    /// 没有其他 `Arc` 或 [`Weak`] 指针指向同一块已分配的内存。"}
+{"id":"library/alloc/src/rcs/arc.rs:2763:970e0188a058","translation":"    /// 否则返回 [`None`]，因为修改一个被共享的值"}
+{"id":"library/alloc/src/rcs/arc.rs:2764:587ad1fa70cb","translation":"    /// 是不安全的。"}
+{"id":"library/alloc/src/rcs/arc.rs:2766:3c5a5a2635f4","translation":"    /// 另请参阅 [`make_mut`][make_mut]：如果还存在其他指针，它会 [`clone`][clone]"}
+{"id":"library/alloc/src/rcs/arc.rs:2767:59b913ffbb2f","translation":"    /// 内部的值。这里说的其他指针，指的是同一块内存上的其他 `Arc` 指针。"}
+{"id":"library/alloc/src/rcs/arc.rs:2769:4249ffb029b1","translation":"    /// [make_mut]: Arc::make_mut"}
+{"id":"library/alloc/src/rcs/arc.rs:2770:3087423b68b1","translation":"    /// [clone]: Clone::clone"}
+{"id":"library/alloc/src/rcs/arc.rs:2772:8fa2d417c541","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/arc.rs:2799:3c99e20aacf8","translation":"    /// 返回一个指向给定 `Arc` 内部数据的可变引用，"}
+{"id":"library/alloc/src/rcs/arc.rs:2800:ed928cbd2597","translation":"    /// 不做任何检查。"}
+{"id":"library/alloc/src/rcs/arc.rs:2802:01dbc9727ebe","translation":"    /// 另请参阅 [`get_mut`]，它是安全的，并且会做适当的检查。"}
+{"id":"library/alloc/src/rcs/arc.rs:2804:025893aadd37","translation":"    /// [`get_mut`]: Arc::get_mut"}
+{"id":"library/alloc/src/rcs/arc.rs:2806:ad4ac2e3b3c1","translation":"    /// # 安全要求"}
+{"id":"library/alloc/src/rcs/arc.rs:2808:a43e7a67fc9d","translation":"    /// 如果存在其他指向同一块已分配内存的 `Arc` 或 [`Weak`] 指针，那么"}
+{"id":"library/alloc/src/rcs/arc.rs:2809:7d79bb5af83f","translation":"    /// 在返回的借用（暂时把数据交给别人使用）仍然有效期间，它们都不能被解引用（顺着指针去访问数据），也不能有尚未结束的借用；"}
+{"id":"library/alloc/src/rcs/arc.rs:2810:9f12138a22f7","translation":"    /// 并且它们内部的类型必须和这个 Arc 内部的类型"}
+{"id":"library/alloc/src/rcs/arc.rs:2811:b0fc902abfc9","translation":"    /// 完全相同（包括生命周期，即引用保持有效的期限）。如果不存在这样的指针，这一点自然成立，"}
+{"id":"library/alloc/src/rcs/arc.rs:2812:31c91047b755","translation":"    /// 比如刚调用完 `Arc::new` 之后。"}
+{"id":"library/alloc/src/rcs/arc.rs:2814:93ed7fe9e9e9","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/arc.rs:2827:beca179790cd","translation":"    /// 指向同一块已分配内存的其他 `Arc` 指针，必须是同一个类型的。"}
+{"id":"library/alloc/src/rcs/arc.rs:2841:7099e93ccfe9","translation":"    /// 指向同一块已分配内存的其他 `Arc` 指针，必须是完全相同的类型，包括生命周期也要相同。"}
+{"id":"library/alloc/src/rcs/arc.rs:2868:2a7b5ae78afb","translation":"    /// 判断它是否是指向底层数据的唯一引用。"}
+{"id":"library/alloc/src/rcs/arc.rs:2870:82114b91b540","translation":"    /// 如果没有其他 `Arc` 或 [`Weak`] 指针指向同一块已分配的内存，就返回 `true`；"}

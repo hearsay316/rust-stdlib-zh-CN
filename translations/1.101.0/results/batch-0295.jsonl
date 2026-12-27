@@ -1,0 +1,32 @@
+{"id":"library/alloc/src/vec/mod.rs:4133:d9027a525ba5","translation":"/// [`Vec::shrink_to_fit()`]，或者改成收集到 [`Box<[T]>`][owned slice] 里，这样还能额外缩小"}
+{"id":"library/alloc/src/vec/mod.rs:4134:ca992057867d","translation":"/// 那个存活时间很长的结构的大小。"}
+{"id":"library/alloc/src/vec/mod.rs:4136:ed458e2b4206","translation":"/// [owned slice]: Box"}
+{"id":"library/alloc/src/vec/mod.rs:4165:7dfa6a2a1486","translation":"    /// 创建一个消耗型迭代器（会取得向量里所有元素的所有权），也就是说，它会把每个值从"}
+{"id":"library/alloc/src/vec/mod.rs:4166:7fc2cb8513d4","translation":"    /// 向量中移出去（从开头到末尾）。调用这个方法后，就不能再使用"}
+{"id":"library/alloc/src/vec/mod.rs:4167:a5ad95252752","translation":"    /// 这个向量了。"}
+{"id":"library/alloc/src/vec/mod.rs:4169:f27e6e82562d","translation":"    /// # 示例"}
+{"id":"library/alloc/src/vec/mod.rs:4313:8f6dbf953a85","translation":"    /// 创建一个拼接（splice）迭代器，它会把向量中指定的范围"}
+{"id":"library/alloc/src/vec/mod.rs:4314:72ffb7f443e8","translation":"    /// 替换成给定的 `replace_with` 迭代器产生的元素，并逐个交出被移除的那些元素。"}
+{"id":"library/alloc/src/vec/mod.rs:4315:5f1dfcc1ac19","translation":"    /// `replace_with` 的长度不需要和 `range` 相同。"}
+{"id":"library/alloc/src/vec/mod.rs:4317:baa1c9a0e77f","translation":"    /// 即使 `Splice` 迭代器在被丢弃之前没有被消费完（没有取完元素），`range` 也照样会被移除。"}
+{"id":"library/alloc/src/vec/mod.rs:4319:bfb4d11c6eb8","translation":"    /// 会从向量中移除多少个元素是没有明确规定的（当"}
+{"id":"library/alloc/src/vec/mod.rs:4320:ce05ff038629","translation":"    /// `Splice` 值被泄漏时）。"}
+{"id":"library/alloc/src/vec/mod.rs:4322:ca78ae6ab8cd","translation":"    /// 输入的迭代器 `replace_with` 只有在 `Splice` 值被丢弃时才会被消费。"}
+{"id":"library/alloc/src/vec/mod.rs:4324:6dafb3a4a085","translation":"    /// 在下列情况下，这样做是最优的："}
+{"id":"library/alloc/src/vec/mod.rs:4326:550f9d7aa821","translation":"    /// * 尾部（向量中位于 `range` 之后的元素）为空，"}
+{"id":"library/alloc/src/vec/mod.rs:4327:e573d8c7fd28","translation":"    /// * 或者 `replace_with` 产生的元素个数少于或等于 `range` 的长度"}
+{"id":"library/alloc/src/vec/mod.rs:4328:665e5f237826","translation":"    /// * 或者它的 `size_hint()` 的下界是准确的。"}
+{"id":"library/alloc/src/vec/mod.rs:4330:621717715a14","translation":"    /// 否则，就会分配一个临时向量，并且尾部元素要被移动两次。"}
+{"id":"library/alloc/src/vec/mod.rs:4332:29cc0a7c5dea","translation":"    /// # 可能引发 panic 的情况"}
+{"id":"library/alloc/src/vec/mod.rs:4334:61bb91cc1618","translation":"    /// 如果范围的 `start_bound > end_bound`，或者范围在某一端有边界，"}
+{"id":"library/alloc/src/vec/mod.rs:4335:f37da37faa43","translation":"    /// 而且这个边界超出了向量的长度，就会引发 panic。"}
+{"id":"library/alloc/src/vec/mod.rs:4337:c2d6451c60aa","translation":"    /// # 示例"}
+{"id":"library/alloc/src/vec/mod.rs:4347:b49c80ba324b","translation":"    /// 用 `splice` 在向量中的指定位置高效地插入新元素，"}
+{"id":"library/alloc/src/vec/mod.rs:4348:8530c6b3cbb4","translation":"    /// 这个位置由一个空范围指出："}
+{"id":"library/alloc/src/vec/mod.rs:4368:004e702f654f","translation":"    /// 创建一个迭代器，它用一个闭包（可以作为参数传递的小函数）来判断范围内的某个元素是否应该被移除。"}
+{"id":"library/alloc/src/vec/mod.rs:4370:3b067e4c6f1f","translation":"    /// 如果闭包返回 `true`，这个元素就会从向量中移除，"}
+{"id":"library/alloc/src/vec/mod.rs:4371:2ff42bb11234","translation":"    /// 并被交出来。如果闭包返回 `false`，或者引发了 panic，这个元素"}
+{"id":"library/alloc/src/vec/mod.rs:4372:98b3f6031c9a","translation":"    /// 会留在向量里，不会被交出来。"}
+{"id":"library/alloc/src/vec/mod.rs:4374:ac64aa88489d","translation":"    /// 只有落在给定范围内的元素才会被考虑取出，但是"}
+{"id":"library/alloc/src/vec/mod.rs:4375:0c65108a8ea2","translation":"    /// 只要有元素被取出了，范围之后的所有元素仍然需要被移动。"}
+{"id":"library/alloc/src/vec/mod.rs:4377:4b5baa734d6a","translation":"    /// 如果返回的 `ExtractIf` 没有被用完，例如因为它还没有迭代就被丢弃，"}

@@ -1,0 +1,28 @@
+{"id":"library/std/src/os/windows/io/mod.rs:7:8605508ce822","translation":"//! 这个模块提供三种类型来表示原始句柄和套接字，"}
+{"id":"library/std/src/os/windows/io/mod.rs:8:f6b553e609b0","translation":"//! 它们有不同的所有权属性：原始的（raw）、借用的（borrowed）和拥有的（owned），"}
+{"id":"library/std/src/os/windows/io/mod.rs:9:0933edd3dd6d","translation":"//! 这和用来表示指针的类型类似。这些类型反映了 Windows 上 [I/O"}
+{"id":"library/std/src/os/windows/io/mod.rs:10:67a1223d4743","translation":"//! 安全][io-safety] 的概念。"}
+{"id":"library/std/src/os/windows/io/mod.rs:12:8e769e239556","translation":"//! | 类型                   | 类似于 |"}
+{"id":"library/std/src/os/windows/io/mod.rs:13:85a85f1808b4","translation":"//! | ---------------------- | ------------ |"}
+{"id":"library/std/src/os/windows/io/mod.rs:14:ab66d9c3aaef","translation":"//! | [`RawHandle`]          | `*const _`   |"}
+{"id":"library/std/src/os/windows/io/mod.rs:15:2fd72c04ba45","translation":"//! | [`RawSocket`]          | `*const _`   |"}
+{"id":"library/std/src/os/windows/io/mod.rs:16:73b7532368d1","translation":"//! |                        |              |"}
+{"id":"library/std/src/os/windows/io/mod.rs:17:7ad88712a1f6","translation":"//! | [`BorrowedHandle<'a>`] | `&'a _`      |"}
+{"id":"library/std/src/os/windows/io/mod.rs:18:0a1887c15e83","translation":"//! | [`BorrowedSocket<'a>`] | `&'a _`      |"}
+{"id":"library/std/src/os/windows/io/mod.rs:19:2ca9fbdaa7f4","translation":"//! |                        |              |"}
+{"id":"library/std/src/os/windows/io/mod.rs:20:966e40ec64c7","translation":"//! | [`OwnedHandle`]        | `Box<_>`     |"}
+{"id":"library/std/src/os/windows/io/mod.rs:21:f61afc0a78bf","translation":"//! | [`OwnedSocket`]        | `Box<_>`     |"}
+{"id":"library/std/src/os/windows/io/mod.rs:23:ffce22f2a930","translation":"//! 就像裸指针一样，`RawHandle` 和 `RawSocket` 值是基本类型的值。"}
+{"id":"library/std/src/os/windows/io/mod.rs:24:e00db9662b2c","translation":"//! 而在新代码中，应该认为用它们做 I/O 是不安全的（类似于"}
+{"id":"library/std/src/os/windows/io/mod.rs:25:f1d77de5702f","translation":"//! 对它们解引用）。Rust 并不是一直都有这条指导，所以"}
+{"id":"library/std/src/os/windows/io/mod.rs:26:b90355ede51d","translation":"//! Rust 生态系统中已有的代码常常没有把 `RawHandle` 和"}
+{"id":"library/std/src/os/windows/io/mod.rs:27:2b6a6d65dbf7","translation":"//! `RawSocket` 的使用标为不安全。"}
+{"id":"library/std/src/os/windows/io/mod.rs:28:fbe03dda6170","translation":"//! 我们鼓励各个库迁移，做法是给 API 加上 `unsafe`，这些 API"}
+{"id":"library/std/src/os/windows/io/mod.rs:29:c09818b2cbec","translation":"//! 会解引用 `RawHandle` 和 `RawSocket` 值，或者"}
+{"id":"library/std/src/os/windows/io/mod.rs:30:637327545403","translation":"//! 改用 `BorrowedHandle`、`BorrowedSocket`、`OwnedHandle` 或 `OwnedSocket`。"}
+{"id":"library/std/src/os/windows/io/mod.rs:32:5f1828cf7665","translation":"//! 就像引用一样，`BorrowedHandle` 和 `BorrowedSocket` 值和一个"}
+{"id":"library/std/src/os/windows/io/mod.rs:33:ca4bc15c6099","translation":"//! 生命周期绑定，以确保它们不会比所指向的资源活得更久。"}
+{"id":"library/std/src/os/windows/io/mod.rs:34:edeb73ebf84c","translation":"//! 它们可以安全地使用。`BorrowedHandle` 和 `BorrowedSocket` 值可以"}
+{"id":"library/std/src/os/windows/io/mod.rs:35:82114a51083d","translation":"//! 用在能够安全访问任何系统调用的 API 中，除了"}
+{"id":"library/std/src/os/windows/io/mod.rs:36:ec079d641aa2","translation":"//! `CloseHandle`、`closesocket`，或者任何其他会结束"}
+{"id":"library/std/src/os/windows/io/mod.rs:37:5114eebd1531","translation":"//! 资源的动态生命周期、却不结束"}

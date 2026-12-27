@@ -1,0 +1,30 @@
+{"id": "library/core/src/pin.rs:1505:bb7a822cbf55", "translation": "    /// 注意，你必须能够保证 `Ptr` 所指向的数据"}
+{"id": "library/core/src/pin.rs:1506:c33650b9ed98", "translation": "    /// 会一直被当作固定的来对待，直到它的 `drop` 处理完成为止！"}
+{"id": "library/core/src/pin.rs:1508:8abe388cb814", "translation": "    /// *更多信息请看 [`pin` 模块文档][self]*"}
+{"id": "library/core/src/pin.rs:1510:b758e139bd72", "translation": "    /// 如果底层数据是 [`Unpin`] 的，就应该用 [`Pin::into_inner`] 来"}
+{"id": "library/core/src/pin.rs:1511:5d1638159483", "translation": "    /// 代替。"}
+{"id": "library/core/src/pin.rs:1522:ae3d932a4222", "translation": "    /// 通过映射内部的值来构造一个新的 pin。"}
+{"id": "library/core/src/pin.rs:1524:bd2bed319bf2", "translation": "    /// 例如，如果你想得到指向某个东西的一个字段的 `Pin`，"}
+{"id": "library/core/src/pin.rs:1525:5d60b2affa8b", "translation": "    /// 可以用这个方法在一行代码中访问那个字段。"}
+{"id": "library/core/src/pin.rs:1526:d42a78bff9ee", "translation": "    /// 不过，这些“固定投影”有几个坑；"}
+{"id": "library/core/src/pin.rs:1527:495ea3c4e4ce", "translation": "    /// 关于这个主题的更多细节，请看 [`pin` 模块][`pin` module] 的文档。"}
+{"id": "library/core/src/pin.rs:1529:8845cf5bac8f", "translation": "    /// # 安全要求"}
+{"id": "library/core/src/pin.rs:1531:ad212bd40267", "translation": "    /// 这个函数是不安全的。你必须保证你返回的数据"}
+{"id": "library/core/src/pin.rs:1532:429021cedc43", "translation": "    /// 在参数值不移动时不移动（例如，"}
+{"id": "library/core/src/pin.rs:1533:2dc52f68a963", "translation": "    /// 因为它是那个值的字段之一），并且保证你没有"}
+{"id": "library/core/src/pin.rs:1534:738118f5633a", "translation": "    /// 从传给内部函数的参数中移出数据。"}
+{"id": "library/core/src/pin.rs:1536:3f552370ed36", "translation": "    /// [`pin` module]: self#projections-and-structural-pinning"}
+{"id": "library/core/src/pin.rs:1551:cab737967137", "translation": "    /// 从一个 pin 中得到一个共享引用。"}
+{"id": "library/core/src/pin.rs:1553:a03affb7caad", "translation": "    /// 这是安全的，因为不可能从一个共享引用中移出。"}
+{"id": "library/core/src/pin.rs:1554:6711d895c44c", "translation": "    /// 这里看起来可能有一个和内部可变性有关的问题：事实上，"}
+{"id": "library/core/src/pin.rs:1555:1228826b726e", "translation": "    /// *确实*可以把一个 `T` 从 `&RefCell<T>` 中移出来。不过，"}
+{"id": "library/core/src/pin.rs:1556:322e931ec411", "translation": "    /// 只要不同时存在一个 `Pin<&T>` 指向"}
+{"id": "library/core/src/pin.rs:1557:67087783d7e7", "translation": "    /// `RefCell` 内部的 `T`，这就不是问题，并且 `RefCell<T>` 不让你得到"}
+{"id": "library/core/src/pin.rs:1558:a71fcc85bce8", "translation": "    /// 一个指向其内容的 `Pin<&T>` 指针。更多细节请看关于[“固定投影”][\"pinning projections\"]"}
+{"id": "library/core/src/pin.rs:1559:2a9776d19388", "translation": "    /// 的讨论。"}
+{"id": "library/core/src/pin.rs:1561:fa6fcbabd65d", "translation": "    /// 注意：`Pin` 也实现了指向目标的 `Deref`，可以用它"}
+{"id": "library/core/src/pin.rs:1562:2fd0a5ed5590", "translation": "    /// 来访问内部的值。不过，`Deref` 只提供一个"}
+{"id": "library/core/src/pin.rs:1563:2982a168c595", "translation": "    /// 生命周期和 `Pin` 的借用一样长的引用，而不是"}
+{"id": "library/core/src/pin.rs:1564:53278d6cf949", "translation": "    /// `Pin` 中包含的引用的生命周期。这个方法允许把这个 `Pin` 转换成一个引用，"}
+{"id": "library/core/src/pin.rs:1565:166b081fa1f1", "translation": "    /// 它的生命周期和它包装的引用相同。"}
+{"id": "library/core/src/pin.rs:1567:16a0e6194b1a", "translation": "    /// [\"pinning projections\"]: self#projections-and-structural-pinning"}

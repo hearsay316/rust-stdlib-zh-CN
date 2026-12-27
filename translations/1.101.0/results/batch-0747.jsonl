@@ -1,0 +1,33 @@
+{"id":"library/core/src/mem/mod.rs:990:6ad768dd2c11","translation":"/// 这个函数没有什么魔法，它实际上就是这样定义的："}
+{"id":"library/core/src/mem/mod.rs:996:ada00829b7dc","translation":"/// 因为 `_x` 被移动进了函数里，所以它会被自动[销毁][drop]，而且是在"}
+{"id":"library/core/src/mem/mod.rs:997:450e0cff3961","translation":"/// 函数返回之前。"}
+{"id":"library/core/src/mem/mod.rs:999:ff7bb3c61228","translation":"/// [drop]: Drop"}
+{"id":"library/core/src/mem/mod.rs:1001:877c1ecb47f4","translation":"/// # 示例"}
+{"id":"library/core/src/mem/mod.rs:1003:ec542032972e","translation":"/// 基本用法："}
+{"id":"library/core/src/mem/mod.rs:1011:d9e84f9aa234","translation":"/// 由于 [`RefCell`] 是在程序运行时才检查借用规则的，所以 `drop` 可以"}
+{"id":"library/core/src/mem/mod.rs:1012:baf19476c3e7","translation":"/// 用来提前释放对 [`RefCell`] 的借用（暂时借用其中值的访问权）："}
+{"id":"library/core/src/mem/mod.rs:1028:652e2a4ee58a","translation":"/// 整数以及其他实现了 [`Copy`] 的类型不受 `drop` 影响。"}
+{"id":"library/core/src/mem/mod.rs:1043:43faac67a290","translation":"/// [`RefCell`]: crate::cell::RefCell"}
+{"id":"library/core/src/mem/mod.rs:1054:30b380eb6662","translation":"/// 按位复制一个值（把内存里的每一位原样抄一份）。"}
+{"id":"library/core/src/mem/mod.rs:1056:90391bc39501","translation":"/// 这个函数没有什么魔法，它实际上就是这样定义的："}
+{"id":"library/core/src/mem/mod.rs:1061:523f22e729b2","translation":"/// 当你想把一个函数指针传给组合子（combinator，接收函数作为参数的辅助函数），而又不想另外定义一个新闭包时，这个函数很有用。"}
+{"id":"library/core/src/mem/mod.rs:1063:de53bbc7636b","translation":"/// 示例："}
+{"id":"library/core/src/mem/mod.rs:1076:9334b240b421","translation":"/// 把 `src` 解释成 `&Dst` 类型，然后读取 `src`，但不移动"}
+{"id":"library/core/src/mem/mod.rs:1077:40fe80035ca9","translation":"/// 里面的值。"}
+{"id":"library/core/src/mem/mod.rs:1079:71cad93aa031","translation":"/// 这个函数会不加检查地假定指针 `src` 指向的内存有 [`size_of::<Dst>`][size_of]"}
+{"id":"library/core/src/mem/mod.rs:1080:aa5923ce04c3","translation":"/// 个字节是有效的：它先把 `&Src` 重新解释成 `&Dst`，再读取这个 `&Dst`（不过这一步的做法，"}
+{"id":"library/core/src/mem/mod.rs:1081:eda64af28b13","translation":"/// 就算 `&Dst` 的对齐要求比 `&Src` 更严格，也是正确的）。"}
+{"id":"library/core/src/mem/mod.rs:1082:93e7a9328811","translation":"/// 它还会不加检查地把里面的值复制一份，而不是从 `src` 里把值移动出去。"}
+{"id":"library/core/src/mem/mod.rs:1084:24b3ee4b8afd","translation":"/// 如果 `Src` 和 `Dst` 的大小不一样，并不会产生编译错误，但"}
+{"id":"library/core/src/mem/mod.rs:1085:24c1df2927c9","translation":"/// 我们强烈建议只在 `Src` 和 `Dst` 大小"}
+{"id":"library/core/src/mem/mod.rs:1086:603f2aa3aafb","translation":"/// 相同的地方调用这个函数。如果 `Dst` 更大，这个函数就会引发[未定义行为][ub]（Rust 不规定会发生什么），"}
+{"id":"library/core/src/mem/mod.rs:1087:73ea00982054","translation":"/// 也就是说，比 `Src` 更大。"}
+{"id":"library/core/src/mem/mod.rs:1089:7581438b26ee","translation":"/// [ub]: ../../reference/behavior-considered-undefined.html"}
+{"id":"library/core/src/mem/mod.rs:1091:8cfef8d14d8f","translation":"/// 如果你手里的是裸指针（raw pointer，不受 Rust 安全检查保护的指针）而不是引用，那么你可能想找的是"}
+{"id":"library/core/src/mem/mod.rs:1092:49415bf419d9","translation":"/// `src.cast::<Dst>().`[`read_unaligned()`](pointer#method.read_unaligned)。"}
+{"id":"library/core/src/mem/mod.rs:1094:c5a9a4dde4fc","translation":"/// # 安全要求"}
+{"id":"library/core/src/mem/mod.rs:1096:3631a2c634db","translation":"/// - 要求 `size_of_val::<Src>(src) >= size_of::<Dst>()`"}
+{"id":"library/core/src/mem/mod.rs:1097:83c8b175cf2c","translation":"/// - `src` 后面的前 `size_of::<Dst>()` 个字节必须是*可读的*"}
+{"id":"library/core/src/mem/mod.rs:1098:c4957b84f48c","translation":"/// - `src` 后面的前 `size_of::<Dst>()` 个字节，在"}
+{"id":"library/core/src/mem/mod.rs:1099:122a8d89f41b","translation":"///   按 `Dst` 解释时必须是*[有效][valid]*"}
+{"id":"library/core/src/mem/mod.rs:1101:692c0fc2cf9c","translation":"/// 除此之外，请记住，大多数类型除了“在类型层面算作已初始化”之外，"}

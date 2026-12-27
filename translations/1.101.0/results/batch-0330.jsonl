@@ -1,0 +1,30 @@
+{"id":"library/core/src/any.rs:632:d71d10fdcd7c","translation":"/// `fn(&'static str)`，就是两个不同的 'static 类型；然而，"}
+{"id":"library/core/src/any.rs:633:85486af6e626","translation":"/// `fn(&str)` 是 `fn(&'static str)` 的子类型，因为任何类型为"}
+{"id":"library/core/src/any.rs:634:c58fa87ef2a1","translation":"/// `fn(&str)` 的值，都可以用在需要 `fn(&'static str)` 类型的值的地方。"}
+{"id":"library/core/src/any.rs:636:f7dc5f8ebdf7","translation":"/// 这意味着，围绕 `TypeId` 构建的抽象（把细节包起来供别人复用的通用代码），"}
+{"id":"library/core/src/any.rs:637:19417b087c49","translation":"/// 尽管其参数受 `'static` 约束，也仍然要小心不必要或不恰当的型变（子类型关系"}
+{"id":"library/core/src/any.rs:638:647299b28462","translation":"/// 如何延伸到泛型类型上）：建议优先做到不变，也就是不让这种延伸发生。"}
+{"id":"library/core/src/any.rs:639:a6a85ef4acdf","translation":"/// 这样做几乎不会影响易用性，却能大大降低"}
+{"id":"library/core/src/any.rs:640:d9d37fe5e65c","translation":"/// 代码不健全（不再保证内存安全）的风险，这是非常可贵的。"}
+{"id":"library/core/src/any.rs:642:df6329f92a23","translation":"/// ## 示例"}
+{"id":"library/core/src/any.rs:644:1fff487898ef","translation":"/// 假设 `SubType` 是 `SuperType` 的子类型，也就是说，"}
+{"id":"library/core/src/any.rs:645:690b8a44b1b4","translation":"/// 类型为 `SubType` 的值可以用在任何"}
+{"id":"library/core/src/any.rs:646:18d744d4ab94","translation":"/// 需要 `SuperType` 类型的值的地方。"}
+{"id":"library/core/src/any.rs:647:6b92f17e8b4b","translation":"/// 再假设 `CoVar<T>` 是一个泛型类型，它对 `T` 是协变的（子类型关系会原样传递）；"}
+{"id":"library/core/src/any.rs:648:63e7928ea8a5","translation":"/// 很多其他类型也是这样，包括 `PhantomData<T>` 和 `Vec<T>`。"}
+{"id":"library/core/src/any.rs:650:190703569ccd","translation":"/// 那么，根据协变性，`CoVar<SubType>` 就是 `CoVar<SuperType>` 的子类型，"}
+{"id":"library/core/src/any.rs:651:37d97c4288da","translation":"/// 也就是说，类型为 `CoVar<SubType>` 的值可以用在任何"}
+{"id":"library/core/src/any.rs:652:3da254dee938","translation":"/// 需要 `CoVar<SuperType>` 类型的值的地方。"}
+{"id":"library/core/src/any.rs:654:be1fe111f7f8","translation":"/// 这时，如果 `CoVar<SuperType>` 依靠 `TypeId::of::<SuperType>()` 来维持某些不变量（必须始终成立的规则），"}
+{"id":"library/core/src/any.rs:655:9b793c6afb76","translation":"/// 这些不变量就可能被破坏，因为一个 `CoVar<SuperType>` 类型的值可以"}
+{"id":"library/core/src/any.rs:656:439917316c1e","translation":"/// 不经过它的任何方法就被创建出来，就像这样："}
+{"id":"library/core/src/any.rs:668:9c29184624bd","translation":"/// 下面是一个示例程序，它尝试用 `TypeId::of` 来"}
+{"id":"library/core/src/any.rs:669:e83018d10be3","translation":"/// 实现一个泛型类型 `Unique<T>`，保证每种 `Unique<T>` 的实例都是唯一的，"}
+{"id":"library/core/src/any.rs:670:913cbd159b04","translation":"/// 也就是说，对每个类型 `T` 来说，任何时刻最多只能存在一个 `Unique<T>` 类型的值。"}
+{"id":"library/core/src/any.rs:726:5b27a8203d11","translation":"    /// 这里必须是一个指针数组，因为数组的第一项里带有来源信息（provenance，"}
+{"id":"library/core/src/any.rs:727:5e84e12c4d26","translation":"    /// 也就是指针“来自哪里”的记录）。这份信息确切地知道这个"}
+{"id":"library/core/src/any.rs:728:a7fd6f5cb537","translation":"    /// TypeId 实际对应的是哪个类型，这样 CTFE（编译期函数求值）和 miri 就能据此工作。"}
+{"id":"library/core/src/any.rs:729:8929964fbdfe","translation":"    /// 在程序运行时，数组里的所有指针装的都是哈希值的各个位，"}
+{"id":"library/core/src/any.rs:730:053ffb4fc5cf","translation":"    /// 于是整个 `TypeId` 实际上只是该类型的一个 `u128` 哈希值。"}
+{"id":"library/core/src/any.rs:751:605306263505","translation":"    /// 返回泛型类型参数的 `TypeId`。"}
+{"id":"library/core/src/any.rs:753:702132a0e61e","translation":"    /// # 示例"}

@@ -1,0 +1,29 @@
+{"id":"library/core/src/task/wake.rs:104:d219aeb7c391","translation":"/// 这些函数就不需要是线程安全的。这意味着 <code>\\![Send] + \\![Sync]</code> 的"}
+{"id":"library/core/src/task/wake.rs:105:4a3a31045726","translation":"///  数据可以存储在数据指针里，引用计数也不需要任何原子的"}
+{"id":"library/core/src/task/wake.rs:106:1f8be4391660","translation":"/// 同步。这是因为 [`LocalWaker`] 本身就不是线程安全的，所以它不能"}
+{"id":"library/core/src/task/wake.rs:107:0bfee61e03ec","translation":"/// 被发送到其他线程。"}
+{"id":"library/core/src/task/wake.rs:114:f30e3384bb26","translation":"    /// 当 [`RawWaker`] 被克隆时，这个函数会被调用，例如当"}
+{"id":"library/core/src/task/wake.rs:115:b197e5deaab0","translation":"    /// 存放这个 [`RawWaker`] 的 [`Waker`] 被克隆的时候。"}
+{"id":"library/core/src/task/wake.rs:117:3dc0230e6b7a","translation":"    /// 这个函数的实现必须保留所有的资源，这些资源是"}
+{"id":"library/core/src/task/wake.rs:118:cb93394c5804","translation":"    /// 这个额外的 [`RawWaker`] 实例以及它关联的任务"}
+{"id":"library/core/src/task/wake.rs:119:89794b666d81","translation":"    /// 所需要的。在得到的 [`RawWaker`] 上调用 `wake`，应该"}
+{"id":"library/core/src/task/wake.rs:120:fe44d619b4a4","translation":"    /// 唤醒原来那个 [`RawWaker`] 本来会唤醒的同一个任务。"}
+{"id":"library/core/src/task/wake.rs:123:0dcdadd994fb","translation":"    /// 当在 [`Waker`] 上调用 `wake` 时，这个函数会被调用。"}
+{"id":"library/core/src/task/wake.rs:124:bfc197cbaffa","translation":"    /// 它必须唤醒和这个 [`RawWaker`] 相关联的任务。"}
+{"id":"library/core/src/task/wake.rs:126:da3cd6f7c65e","translation":"    /// 这个函数的实现必须确保释放所有的"}
+{"id":"library/core/src/task/wake.rs:127:eb7fff325fe1","translation":"    /// 资源，这些资源是和这个 [`RawWaker`] 实例"}
+{"id":"library/core/src/task/wake.rs:128:3f2f4fb03187","translation":"    /// 以及它关联的任务相关联的。"}
+{"id":"library/core/src/task/wake.rs:131:a2422db232b4","translation":"    /// 当在 [`Waker`] 上调用 `wake_by_ref` 时，这个函数会被调用。"}
+{"id":"library/core/src/task/wake.rs:132:ff9adb753bbd","translation":"    /// 它必须唤醒和这个 [`RawWaker`] 相关联的任务。"}
+{"id":"library/core/src/task/wake.rs:134:bb8458290149","translation":"    /// 这个函数和 `wake` 类似，但不能消费（拿走）提供给它的数据"}
+{"id":"library/core/src/task/wake.rs:135:61310f014e6c","translation":"    /// 指针。"}
+{"id":"library/core/src/task/wake.rs:138:5eb89cfec094","translation":"    /// 当一个 [`Waker`] 被 drop 时，这个函数会被调用。"}
+{"id":"library/core/src/task/wake.rs:140:01800d7d8aa3","translation":"    /// 这个函数的实现必须确保释放所有的"}
+{"id":"library/core/src/task/wake.rs:141:5d6d1c89240d","translation":"    /// 资源，这些资源是和这个 [`RawWaker`] 实例"}
+{"id":"library/core/src/task/wake.rs:142:60f59efa8e75","translation":"    /// 以及它关联的任务相关联的。"}
+{"id":"library/core/src/task/wake.rs:147:93ef4f2532a2","translation":"    /// 创建一个新的 `RawWakerVTable`，使用给定的 `clone`、`wake`、"}
+{"id":"library/core/src/task/wake.rs:148:ca4ddeedad10","translation":"    /// `wake_by_ref` 和 `drop` 函数。"}
+{"id":"library/core/src/task/wake.rs:150:ff72681f8f43","translation":"    /// 如果这个 [`RawWaker`] 会被用来构造一个 [`Waker`]，那么"}
+{"id":"library/core/src/task/wake.rs:151:398561c96571","translation":"    /// 这些函数必须全部是线程安全的（尽管 [`RawWaker`] 是"}
+{"id":"library/core/src/task/wake.rs:152:1b3b34e3dc2b","translation":"    /// <code>\\![Send] + \\![Sync]</code>）。这是因为 [`Waker`] 是 <code>[Send] + [Sync]</code>，"}
+{"id":"library/core/src/task/wake.rs:153:d7fbf4d2ea74","translation":"    /// 它可能被移动到任意的线程上，或者通过 `&` 引用来调用。例如，"}

@@ -1,0 +1,26 @@
+{"id":"library/core/src/macros/mod.rs:1556:3056a238f4f6","translation":"    /// `0.0`。调用生成的函数之后，输入的影子参数会被清零，"}
+{"id":"library/core/src/macros/mod.rs:1557:095b7d40e1ad","translation":"    /// 而输出的影子参数则会包含导数。一般来说，"}
+{"id":"library/core/src/macros/mod.rs:1558:11fd617b1747","translation":"    /// 如果标记为 `Dual` 的输出浮点数比输入浮点数多，前向模式的效率就更高。"}
+{"id":"library/core/src/macros/mod.rs:1559:cbf0f7d19bfe","translation":"    /// 用“向量-雅可比积”（Vector-Jacobian product，VJP）这个术语，也能搜到相关的资料。"}
+{"id":"library/core/src/macros/mod.rs:1568:f6484629c829","translation":"    /// 此宏使用反向模式自动微分（reverse-mode automatic differentiation，让程序自动算出导数的办法）来生成一个新函数。"}
+{"id":"library/core/src/macros/mod.rs:1569:c88c917bd33e","translation":"    /// 它只能用在函数上。新函数会计算"}
+{"id":"library/core/src/macros/mod.rs:1570:4364acffd3f4","translation":"    /// 这个宏所作用的那个函数的导数。"}
+{"id":"library/core/src/macros/mod.rs:1572:5d2a0b0f0937","translation":"    /// 预期的用法如下："}
+{"id":"library/core/src/macros/mod.rs:1573:be93d9ba7573","translation":"    /// `#[autodiff_reverse(NAME, INPUT_ACTIVITIES, OUTPUT_ACTIVITY)]`"}
+{"id":"library/core/src/macros/mod.rs:1575:a8449ea431f5","translation":"    /// - `NAME`：一个字符串，表示一个合法的函数名。"}
+{"id":"library/core/src/macros/mod.rs:1576:bb2bcfad4503","translation":"    /// - `INPUT_ACTIVITIES`：为每个输入参数各指定一种合法的活动性（activity，用来标明要不要计算该参数的导数）。"}
+{"id":"library/core/src/macros/mod.rs:1577:bc0104e7d038","translation":"    /// - `OUTPUT_ACTIVITY`：如果函数隐式地什么都不返回"}
+{"id":"library/core/src/macros/mod.rs:1578:ceb52d23f9b5","translation":"    ///   （或者显式地返回 `-> ()`），就不能设置它。否则，必须把它设为允许的活动性之一。"}
+{"id":"library/core/src/macros/mod.rs:1580:1d389f015daa","translation":"    /// ACTIVITIES（活动性）可以是 `Active`、`Duplicated` 或 `Const`，以后会提供更多选项。"}
+{"id":"library/core/src/macros/mod.rs:1582:6e186f81358d","translation":"    /// `Active` 可以用于浮点标量值。"}
+{"id":"library/core/src/macros/mod.rs:1583:7beea565b7ee","translation":"    /// 如果用在输入上，生成的函数的返回元组（把几个值按顺序打包在一起的东西）里会追加一个新的浮点数。"}
+{"id":"library/core/src/macros/mod.rs:1584:9b3eb3ae28ab","translation":"    /// 如果函数返回的是浮点标量，返回值也可以用 `Active`，"}
+{"id":"library/core/src/macros/mod.rs:1585:c31653571569","translation":"    /// 这时参数列表里会追加一个浮点标量，它起到种子（seed，计算的起点）的作用。"}
+{"id":"library/core/src/macros/mod.rs:1587:d0c49546c4f4","translation":"    /// `Duplicated` 可以用在引用、裸指针（不带普通引用的安全保证的指针）或其他间接的输入"}
+{"id":"library/core/src/macros/mod.rs:1588:e03ad9f2e455","translation":"    /// 参数上。它会新建一个同类型的影子参数（shadow argument），紧跟在原来的参数后面。"}
+{"id":"library/core/src/macros/mod.rs:1589:244e88058746","translation":"    /// 如果参数是 const（不可变）引用或指针，它的影子参数就是一个可变引用或可变指针。"}
+{"id":"library/core/src/macros/mod.rs:1591:b1fc33ae9908","translation":"    /// `Const` 应该用在非浮点数的参数上；也可以用在浮点数参数上，作为一种优化手段，"}
+{"id":"library/core/src/macros/mod.rs:1592:aa6dca1ef384","translation":"    /// 前提是我们不想计算关于这个参数的导数。"}
+{"id":"library/core/src/macros/mod.rs:1594:f9385960d55f","translation":"    /// ### 用法示例："}
+{"id":"library/core/src/macros/mod.rs:1619:2acf97090114","translation":"    /// 我们经常想追踪一个或多个输入浮点数如何影响某一个输出浮点数。这个输出可以"}
+{"id":"library/core/src/macros/mod.rs:1620:ed7a127ea726","translation":"    /// 是标量返回值，也可以是可变引用或可变指针参数。如果是后一种情况，"}

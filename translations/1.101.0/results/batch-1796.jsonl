@@ -1,0 +1,37 @@
+{"id":"library/std/src/sys/pal/xous/params.rs:25:95d15b9d5e1d","translation":"//!     /// 整个应用程序切片的大小，以字节为单位，包括所有的头"}
+{"id":"library/std/src/sys/pal/xous/params.rs:26:42a4458d0609","translation":"//!     length: u32,"}
+{"id":"library/std/src/sys/pal/xous/params.rs:28:6787e81bd8f9","translation":"//!     /// 现有的应用程序参数的个数。必须至少为 1（也就是这个块本身）"}
+{"id":"library/std/src/sys/pal/xous/params.rs:29:42dbce6580e3","translation":"//!     entries: (parameter_count  as u32).to_bytes_le(),"}
+{"id":"library/std/src/sys/pal/xous/params.rs:30:b45e380b738a","translation":"//! }"}
+{"id":"library/std/src/sys/pal/xous/params.rs:32:799025d17e17","translation":"//! #[repr(C)]"}
+{"id":"library/std/src/sys/pal/xous/params.rs:33:09600c2ce242","translation":"//! struct EnvironmentBlock {"}
+{"id":"library/std/src/sys/pal/xous/params.rs:34:639a6f404c98","translation":"//!     magic: b\"EnvB\","}
+{"id":"library/std/src/sys/pal/xous/params.rs:36:82e1c1513acb","translation":"//!     /// 总的字节数，不包括这个头"}
+{"id":"library/std/src/sys/pal/xous/params.rs:37:82df8f66c014","translation":"//!     size: 2+data.len(),"}
+{"id":"library/std/src/sys/pal/xous/params.rs:39:41d51230d680","translation":"//!     /// 环境变量的个数"}
+{"id":"library/std/src/sys/pal/xous/params.rs:40:4edfe738ad3b","translation":"//!     count: u16,"}
+{"id":"library/std/src/sys/pal/xous/params.rs:42:db8b2cb2d9b5","translation":"//!     /// 用来逐个遍历的环境变量"}
+{"id":"library/std/src/sys/pal/xous/params.rs:43:d974801ed7fb","translation":"//!     data: [u8; 0],"}
+{"id":"library/std/src/sys/pal/xous/params.rs:44:95d9c3e1fb55","translation":"//! }"}
+{"id":"library/std/src/sys/pal/xous/params.rs:46:515bd8d76054","translation":"//! 环境变量放在一个 `EnvB` 块里。其中的 `data` 部分是"}
+{"id":"library/std/src/sys/pal/xous/params.rs:47:7c8b9e9fe65f","translation":"//! 一个如下形式的字节序列："}
+{"id":"library/std/src/sys/pal/xous/params.rs:49:e1cecf048234","translation":"//!      (u16 /* key_len */; [0u8; key_len as usize] /* key */,"}
+{"id":"library/std/src/sys/pal/xous/params.rs:50:023793a4a090","translation":"//!       u16 /* val_len */ [0u8; val_len as usize])"}
+{"id":"library/std/src/sys/pal/xous/params.rs:52:0c0536716e96","translation":"//! #[repr(C)]"}
+{"id":"library/std/src/sys/pal/xous/params.rs:53:8ba4b8ee98cf","translation":"//! struct ArgumentList {"}
+{"id":"library/std/src/sys/pal/xous/params.rs:54:be4430f0bf90","translation":"//!     magic: b\"ArgL\","}
+{"id":"library/std/src/sys/pal/xous/params.rs:56:fe0373b0868c","translation":"//!     /// 总的字节数，不包括这个头"}
+{"id":"library/std/src/sys/pal/xous/params.rs:57:baa3a0d48166","translation":"//!     size: 2+data.len(),"}
+{"id":"library/std/src/sys/pal/xous/params.rs:59:673a6c1b7920","translation":"//!     /// 参数变量的个数"}
+{"id":"library/std/src/sys/pal/xous/params.rs:60:4105ea938e5b","translation":"//!     count: u16,"}
+{"id":"library/std/src/sys/pal/xous/params.rs:62:3936d9952946","translation":"//!     /// 用来逐个遍历的参数"}
+{"id":"library/std/src/sys/pal/xous/params.rs:63:6fd7223d131c","translation":"//!     data: [u8; 0],"}
+{"id":"library/std/src/sys/pal/xous/params.rs:64:40dc7dbd17f8","translation":"//! }"}
+{"id":"library/std/src/sys/pal/xous/params.rs:66:8cdabd78bcc0","translation":"//! 参数（args）只是一个字符串数组，代表命令行参数。"}
+{"id":"library/std/src/sys/pal/xous/params.rs:67:39a08206e8ca","translation":"//! 它们是如下形式的序列："}
+{"id":"library/std/src/sys/pal/xous/params.rs:69:7d79fb5b3333","translation":"//!      (u16 /* val_len */ [0u8; val_len as usize])"}
+{"id":"library/std/src/sys/pal/xous/params.rs:79:3fb6b7a74556","translation":"/// 记住参数块的位置。"}
+{"id":"library/std/src/sys/pal/xous/params.rs:81:866e780b2cea","translation":"/// # 安全要求"}
+{"id":"library/std/src/sys/pal/xous/params.rs:82:00e06847869b","translation":"/// * 这个函数只能在 `main` 之前调用。"}
+{"id":"library/std/src/sys/pal/xous/params.rs:83:0bf7ced8d86f","translation":"/// * `data` 要么是 `null`，要么指向一个有效的参数块。"}
+{"id":"library/std/src/sys/pal/xous/params.rs:99:e28f2a609e49","translation":"/// 一个魔数，表示我们有一个环境块"}

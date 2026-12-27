@@ -1,0 +1,23 @@
+{"id": "library/alloc/src/collections/btree/map.rs:118:b9a09cc256ac", "translation": "/// 查询、设置、更新和删除键及其对应的值："}
+{"id": "library/alloc/src/collections/btree/map.rs:120:8c313a76f70e", "translation": "/// [`Entry API`]: BTreeMap::entry"}
+{"id": "library/alloc/src/collections/btree/map.rs:150:bc6ceb3ad510", "translation": "/// # 背景"}
+{"id": "library/alloc/src/collections/btree/map.rs:152:e6d44ea63229", "translation": "/// B 树和[二叉搜索树][binary search tree]（每个节点按大小分到左右两边的树）类似，不过更适合现代计算机一次处理一组数据的方式。"}
+{"id": "library/alloc/src/collections/btree/map.rs:153:dbed63dc700e", "translation": "/// 所以它的每个节点里会放一整组元素，"}
+{"id": "library/alloc/src/collections/btree/map.rs:154:6ce16b155e00", "translation": "/// 而不是只放一个元素。"}
+{"id": "library/alloc/src/collections/btree/map.rs:156:31264c5999ab", "translation": "/// B 树要在缓存（CPU 旁边存放常用数据的高速小内存）效率和减少查找工作量之间做取舍。"}
+{"id": "library/alloc/src/collections/btree/map.rs:157:fed43208ea06", "translation": "/// 理论上，二叉搜索树（BST）是有序映射表的最佳选择，"}
+{"id": "library/alloc/src/collections/btree/map.rs:158:9e6200579aeb", "translation": "/// 因为完全平衡的 BST 查找一个元素时，比较次数是理论上最少的"}
+{"id": "library/alloc/src/collections/btree/map.rs:159:29a75e2f9a8c", "translation": "/// （log<sub>2</sub>n）。但在现实中，这种做法"}
+{"id": "library/alloc/src/collections/btree/map.rs:160:bbd7ea27f9db", "translation": "/// 对现代计算机来说效率*很低*。特别是，每个元素"}
+{"id": "library/alloc/src/collections/btree/map.rs:161:57d8be005c79", "translation": "/// 都单独放在堆（程序可按需申请空间的内存区域）上分配的节点里。这样每次插入"}
+{"id": "library/alloc/src/collections/btree/map.rs:162:b23bf312597e", "translation": "/// 都要申请堆内存；每次比较也可能因为跳到别处读数据而没有命中缓存。"}
+{"id": "library/alloc/src/collections/btree/map.rs:163:64034b017725", "translation": "/// 由于实际中堆内存分配和缓存未命中都很费时间，我们不得不至少"}
+{"id": "library/alloc/src/collections/btree/map.rs:164:58c2698fe75f", "translation": "/// 重新考虑二叉搜索树这种做法。"}
+{"id": "library/alloc/src/collections/btree/map.rs:166:9cbced40b8b9", "translation": "/// B 树则让每个节点在连续的一段内存里放 B-1 到 2B-1 个元素。这样做"}
+{"id": "library/alloc/src/collections/btree/map.rs:167:3a6f87642f1d", "translation": "/// 能把内存分配次数减少到原来的约 1/B，并提高查找时的缓存效率。"}
+{"id": "library/alloc/src/collections/btree/map.rs:168:d668b5ef58c6", "translation": "/// 不过，查找时平均要做*更多*次比较。"}
+{"id": "library/alloc/src/collections/btree/map.rs:169:68e156144e6f", "translation": "/// 比较次数的确切数目取决于节点里的查找方式。想让缓存效率最好，"}
+{"id": "library/alloc/src/collections/btree/map.rs:170:6439be3912d1", "translation": "/// 可以从头到尾逐个检查节点。想让比较次数最少，可以"}
+{"id": "library/alloc/src/collections/btree/map.rs:171:1517ca8e86ef", "translation": "/// 在节点中用二分查找（每次比较后排除一半范围）。折中做法是先"}
+{"id": "library/alloc/src/collections/btree/map.rs:172:1ceff6c0849a", "translation": "/// 每隔 i<sup>th</sup> 个元素检查一次，其中 i 选一个合适的数。"}
+{"id": "library/alloc/src/collections/btree/map.rs:174:3002a5fa8ec1", "translation": "/// 目前，我们的实现只是直接逐个查找。这样做"}

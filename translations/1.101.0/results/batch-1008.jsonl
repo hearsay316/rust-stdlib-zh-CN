@@ -1,0 +1,28 @@
+{"id":"library/core/src/pin.rs:742:13f8eab9ab0c","translation":"//! <code>[Pin]<[&mut] Field></code>，你就不需要小心其他代码"}
+{"id":"library/core/src/pin.rs:743:bf7c2287ede6","translation":"//! 从那个字段中移出，你只需要确保永远不会创建一个指向"}
+{"id":"library/core/src/pin.rs:744:292791f95472","translation":"//! 那个字段的固定引用。当然这也意味着，如果你决定一个字段没有"}
+{"id":"library/core/src/pin.rs:745:16837f4305cf","translation":"//! 结构化固定，你就不能编写 [`unsafe`] 代码来（错误地）假定那个"}
+{"id":"library/core/src/pin.rs:746:c03a807e0048","translation":"//! 字段*是*结构化固定的！"}
+{"id":"library/core/src/pin.rs:748:91d057797ec1","translation":"//! 没有结构化固定的字段可以有一个投影方法，把"}
+{"id":"library/core/src/pin.rs:749:4a3d66b0b402","translation":"//! <code>[Pin]<[&mut] Struct></code> 转换成 [`&mut Field`]："}
+{"id":"library/core/src/pin.rs:766:bfce6645b6e9","translation":"//! 在这种情况下，你还可以 <code>impl [Unpin] for Struct {}</code>，*即使*"}
+{"id":"library/core/src/pin.rs:767:cd550fac606b","translation":"//! `field` 的类型不是 [`Unpin`] 的。既然我们已经明确选择不关心"}
+{"id":"library/core/src/pin.rs:768:1a87207fe0d7","translation":"//! `field` 的固定保证，`field` 的类型和固定交互的方式在"}
+{"id":"library/core/src/pin.rs:769:a0d8d5e90f81","translation":"//! 它在 `Struct` 中的使用语境下就不再相关了。"}
+{"id":"library/core/src/pin.rs:771:dbd484e5a52b","translation":"//! ### 选择让固定对 `field` *是*结构化的……"}
+{"id":"library/core/src/pin.rs:773:b1aa913f8cdd","translation":"//! 另一种选择是决定固定对 `field` 是“结构化的”，"}
+{"id":"library/core/src/pin.rs:774:d803690d47a0","translation":"//! 意思是如果结构体被固定，那么这个字段也是。"}
+{"id":"library/core/src/pin.rs:776:006c4b64a059","translation":"//! 这允许写一个创建 <code>[Pin]<[`&mut Field`]></code> 的投影，从而"}
+{"id":"library/core/src/pin.rs:777:2b477129781a","translation":"//! 证明这个字段是固定的："}
+{"id":"library/core/src/pin.rs:791:548066f250af","translation":"//! 结构化固定附带一些额外的要求："}
+{"id":"library/core/src/pin.rs:793:838650a7877f","translation":"//! 1.  *结构化的 [`Unpin`]。*一个结构体能是 [`Unpin`] 的，只有当它所有的"}
+{"id":"library/core/src/pin.rs:794:0ad9c9c6f516","translation":"//!     结构化固定字段也都是。这是 [`Unpin`] 默认的行为。"}
+{"id":"library/core/src/pin.rs:795:1c779280a0bc","translation":"//!     不过，作为库作者，你有责任不写像"}
+{"id":"library/core/src/pin.rs:796:9d629dcb1be1","translation":"//!     <code>impl\\<T> [Unpin] for Struct\\<T> {}</code> 这样的东西，然后又提供一个方法，为"}
+{"id":"library/core/src/pin.rs:797:75e55a62f8ce","translation":"//!     `T` 的某个内部字段提供结构化固定，而它可能不是 [`Unpin`] 的！（添加*任何*"}
+{"id":"library/core/src/pin.rs:798:4bc161b2c139","translation":"//!     投影操作都需要不安全代码，所以 [`Unpin`] 是一个安全 trait 这一事实并不"}
+{"id":"library/core/src/pin.rs:799:6b26389bdd3b","translation":"//!     违背“只有当你使用"}
+{"id":"library/core/src/pin.rs:800:335baf287390","translation":"//!     [`unsafe`] 时才需要担心这些”的原则。）"}
+{"id":"library/core/src/pin.rs:802:67b6b5178099","translation":"//! 2.  *固定时的销毁。*如[上面][drop-impl]所讨论的，[`drop`] 接受"}
+{"id":"library/core/src/pin.rs:803:3e64861dd0bc","translation":"//!     [`&mut self`]，但这个结构体（以及它的字段）之前可能已经被固定。"}
+{"id":"library/core/src/pin.rs:804:873c4c08de3e","translation":"//!     析构函数的写法必须就像它的参数是"}

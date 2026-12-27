@@ -1,0 +1,26 @@
+{"id":"library/core/src/ptr/mod.rs:334:ffe91ab0a454","translation":"//! 有足够的来源信息来自己执行那次读/写。这样，你所有"}
+{"id":"library/core/src/ptr/mod.rs:335:9cf70ee3d3cc","translation":"//! 从地址到指针的转换本质上都只是在施加偏移/索引。"}
+{"id":"library/core/src/ptr/mod.rs:337:b46e9cf257d9","translation":"//! 对于像带标记的指针这样的简单情况，这通常是很容易做到的，*只要你"}
+{"id":"library/core/src/ptr/mod.rs:338:555b57cda362","translation":"//! 把带标记的指针表示成一个真正的指针而不是 `usize`*。例如："}
+{"id":"library/core/src/ptr/mod.rs:363:867df4dbf2e6","translation":"//! （是的，如果你一直在并发数据结构中用 [`AtomicUsize`] 存指针，你就应该"}
+{"id":"library/core/src/ptr/mod.rs:364:81681ed7ff3c","translation":"//! 改用 [`AtomicPtr`]。如果这会搞乱你原子地操作指针的方式，"}
+{"id":"library/core/src/ptr/mod.rs:365:ae66709cd1dc","translation":"//! 我们想知道为什么，以及需要做什么来修复它。）"}
+{"id":"library/core/src/ptr/mod.rs:367:6d946cd0e3b2","translation":"//! 对于那些*必须*只从一个地址创建有效指针的情况，例如访问固定地址上"}
+{"id":"library/core/src/ptr/mod.rs:368:45d7b8a89e36","translation":"//! 内存映射接口的裸机代码，目前无法用严格的"}
+{"id":"library/core/src/ptr/mod.rs:369:be25c969c9c7","translation":"//! 来源信息 API 处理，应该用[暴露的来源信息](#exposed-provenance)。"}
+{"id":"library/core/src/ptr/mod.rs:371:3a700ff88d4f","translation":"//! ## 暴露的来源信息"}
+{"id":"library/core/src/ptr/mod.rs:373:ae7377d13cb8","translation":"//! 如上所述，用严格的来源信息 API 无法进行整数到指针的转换。"}
+{"id":"library/core/src/ptr/mod.rs:374:50c4efddd383","translation":"//! 这是有意为之的：严格来源信息的目标是提供一个清晰的规范，我们"}
+{"id":"library/core/src/ptr/mod.rs:375:d74ca9397039","translation":"//! 相信它可以被无歧义地形式化，并且可以进行精确的形式推理。"}
+{"id":"library/core/src/ptr/mod.rs:376:52189cdc6d4f","translation":"//! 整数到指针的转换（目前）没有这样一个清晰的规范。"}
+{"id":"library/core/src/ptr/mod.rs:378:e53f85cd8489","translation":"//! 然而，存在一些无法避免整数到指针转换的情况，或者"}
+{"id":"library/core/src/ptr/mod.rs:379:917d73597410","translation":"//! 避免它们需要大规模重构的情况。传统的平台 API 也经常假定"}
+{"id":"library/core/src/ptr/mod.rs:380:fa8db752ac7a","translation":"//! `usize` 能捕捉构成一个指针的所有信息。"}
+{"id":"library/core/src/ptr/mod.rs:381:d1a2f26a4666","translation":"//! 裸机平台也可能需要“凭空”合成一个指针，而"}
+{"id":"library/core/src/ptr/mod.rs:382:548504c9dc7f","translation":"//! 没有任何地方可以获得合适的来源信息。"}
+{"id":"library/core/src/ptr/mod.rs:384:97521ef41db7","translation":"//! Rust 处理整数到指针转换的模型叫作*暴露的来源信息*。然而，"}
+{"id":"library/core/src/ptr/mod.rs:385:ec2931685fc9","translation":"//! 暴露的来源信息的语义比起严格来源信息来立足点要薄弱得多，而且"}
+{"id":"library/core/src/ptr/mod.rs:386:d38cac54c362","translation":"//! 目前还不清楚能否为暴露的来源信息定义一个令人满意的无歧义语义。"}
+{"id":"library/core/src/ptr/mod.rs:387:da9f873fc89d","translation":"//! （如果这听起来很糟，那么请放心，其他提供"}
+{"id":"library/core/src/ptr/mod.rs:388:4c5b074b7991","translation":"//! 整数到指针转换的流行语言表现得也不好。）此外，暴露的来源信息"}
+{"id":"library/core/src/ptr/mod.rs:389:01825cca8611","translation":"//! （无法很好地）和 [Miri] 和 [CHERI] 这样的工具配合。"}

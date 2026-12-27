@@ -1,0 +1,28 @@
+{"id":"library/core/src/iter/traits/marker.rs:74:1175e69ea083","translation":"/// [`SourceIter`]（它的来源迭代器）。"}
+{"id":"library/core/src/iter/traits/marker.rs:76:ce2ab082fc18","translation":"/// 调用任何能让迭代器往前走的方法（例如 [`next()`] 或 [`try_fold()`]），"}
+{"id":"library/core/src/iter/traits/marker.rs:77:8e6fe9593230","translation":"/// 都保证每走一步，迭代器底层来源里至少有一个值"}
+{"id":"library/core/src/iter/traits/marker.rs:78:00a12be3d9e0","translation":"/// 已经被移走，并且迭代器链的结果可以插"}
+{"id":"library/core/src/iter/traits/marker.rs:79:897206147a61","translation":"/// 回它原来的位置，前提是来源的结构限制允许这样的插入。"}
+{"id":"library/core/src/iter/traits/marker.rs:80:b973ae9f5ba5","translation":"/// 换句话说，这个 trait 表明：一条迭代器流水线（iterator pipeline，一串首尾相接的迭代器处理步骤）可以原地收集（collect in place，直接把结果写回原来存放元素的位置）。"}
+{"id":"library/core/src/iter/traits/marker.rs:82:629760ba015a","translation":"/// 这个 trait 主要用于原地迭代（in-place iteration）。更多信息请参考 [`vec::in_place_collect`]"}
+{"id":"library/core/src/iter/traits/marker.rs:83:e6b6e9a685ea","translation":"/// 模块的文档。"}
+{"id":"library/core/src/iter/traits/marker.rs:85:4f890c7b4efc","translation":"/// [`vec::in_place_collect`]: ../../../../alloc/vec/in_place_collect/index.html"}
+{"id":"library/core/src/iter/traits/marker.rs:86:587975178928","translation":"/// [`SourceIter`]: crate::iter::SourceIter"}
+{"id":"library/core/src/iter/traits/marker.rs:87:8cb42d007620","translation":"/// [`next()`]: Iterator::next"}
+{"id":"library/core/src/iter/traits/marker.rs:88:ff8eac6ff6db","translation":"/// [`try_fold()`]: Iterator::try_fold"}
+{"id":"library/core/src/iter/traits/marker.rs:93:3abe2692dbac","translation":"    /// 整条迭代器流水线中发生的“一对多”元素展开的乘积。"}
+{"id":"library/core/src/iter/traits/marker.rs:94:ad9cb3969c64","translation":"    /// 例如，[[u8; 4]; 4].iter().flatten().flatten() 的 `EXPAND_BY` 就是 16。"}
+{"id":"library/core/src/iter/traits/marker.rs:95:0595614735ad","translation":"    /// 这是一个上限，也就是说，这些变换每处理一个"}
+{"id":"library/core/src/iter/traits/marker.rs:96:9489c70c54ea","translation":"    /// 输入元素，最多只会产出这么多个元素。它是用来做布局计算的。"}
+{"id":"library/core/src/iter/traits/marker.rs:98:2d4c7629fdb1","translation":"    /// 整条迭代器流水线中发生的“多对一”元素合并的乘积。"}
+{"id":"library/core/src/iter/traits/marker.rs:99:5127f8f9980d","translation":"    /// 例如，[u8].iter().array_chunks::<4>().array_chunks::<4>() 的 `MERGE_BY` 就是 16。"}
+{"id":"library/core/src/iter/traits/marker.rs:100:02682d7d39c4","translation":"    /// 这是一个下限，也就是说，这些变换每产出一个"}
+{"id":"library/core/src/iter/traits/marker.rs:101:98d4a38f2881","translation":"    /// 输出元素，至少要消耗这么多个元素。"}
+{"id":"library/core/src/iter/traits/marker.rs:105:7df47d3d7ef2","translation":"/// 一种遵守了 [`Step`] 的所有不变量（始终必须成立的规则）的类型。"}
+{"id":"library/core/src/iter/traits/marker.rs:107:0d13763f9b54","translation":"/// [`Step::steps_between()`] 的不变量（始终必须成立的规则）是"}
+{"id":"library/core/src/iter/traits/marker.rs:108:ea2c87a38b1b","translation":"/// [`TrustedLen`] 的不变量的超集（前者包含后者的全部）。因此，[`TrustedLen`] 也在所有"}
+{"id":"library/core/src/iter/traits/marker.rs:109:24b376c9f149","translation":"/// 泛型类型参数相同的范围类型上得到了实现。"}
+{"id":"library/core/src/iter/traits/marker.rs:111:c00aff633d66","translation":"/// # 安全要求"}
+{"id":"library/core/src/iter/traits/marker.rs:113:47a812387ac0","translation":"/// 为给定类型编写的 [`Step`] 实现必须保证它的所有"}
+{"id":"library/core/src/iter/traits/marker.rs:114:f426f76c5440","translation":"/// 方法的所有不变量都成立。详情请看 [`Step`] trait 的文档，"}
+{"id":"library/core/src/iter/traits/marker.rs:115:4365e220ab25","translation":"/// 使用者可以在不安全代码（unsafe code）中放心地依赖这些不变量。"}

@@ -1,0 +1,35 @@
+{"id":"library/std/src/fs.rs:3718:e2de0d4e83bf","translation":"/// * 提供的 `path` 不存在。"}
+{"id":"library/std/src/fs.rs:3719:ccb3edd0c3d9","translation":"/// * 这个进程没有查看内容的权限。"}
+{"id":"library/std/src/fs.rs:3720:72698019142e","translation":"/// * `path` 指向的是一个非目录的文件。"}
+{"id":"library/std/src/fs.rs:3722:bb679e6e2c5c","translation":"/// # 示例"}
+{"id":"library/std/src/fs.rs:3771:c6f329bc62d6","translation":"/// 修改一个文件或目录上的权限。"}
+{"id":"library/std/src/fs.rs:3773:c9c1504459b7","translation":"/// # 平台特有的行为"}
+{"id":"library/std/src/fs.rs:3775:5a66fd86c85a","translation":"/// 这个函数目前对应于 Unix 上的 `chmod` 函数"}
+{"id":"library/std/src/fs.rs:3776:acdf1e43de1a","translation":"/// 和 Windows 上的 `SetFileAttributes` 函数。"}
+{"id":"library/std/src/fs.rs:3777:bbfc4f84d0b4","translation":"/// 注意，这一点[将来可能会变][changes]。"}
+{"id":"library/std/src/fs.rs:3779:3b63a54978f3","translation":"/// [changes]: io#platform-specific-behavior"}
+{"id":"library/std/src/fs.rs:3781:b3391dd2445d","translation":"/// ## 符号链接"}
+{"id":"library/std/src/fs.rs:3782:b3178f3abd8f","translation":"/// 在类 UNIX 系统上，这个函数会更新"}
+{"id":"library/std/src/fs.rs:3783:e24d43b9e300","translation":"/// 符号链接所指向的文件的权限位。"}
+{"id":"library/std/src/fs.rs:3785:0f25091d259f","translation":"/// 注意，这种行为可能导致权限提升漏洞："}
+{"id":"library/std/src/fs.rs:3786:1c2f9f98802e","translation":"/// 在一个目录里创建符号链接的能力，让你可以"}
+{"id":"library/std/src/fs.rs:3787:38508de8d60c","translation":"/// 导致另一个文件或目录的权限被修改。"}
+{"id":"library/std/src/fs.rs:3789:91f18a848359","translation":"/// 因此，应该避免把这个函数用在符号链接上。"}
+{"id":"library/std/src/fs.rs:3790:21852878d296","translation":"/// 在可能的情况下，应该在创建时就设置好权限。"}
+{"id":"library/std/src/fs.rs:3792:d057fabf5d26","translation":"/// # 理由"}
+{"id":"library/std/src/fs.rs:3793:d85307013e9c","translation":"/// POSIX 没有规定 `lchmod` 函数，"}
+{"id":"library/std/src/fs.rs:3794:a92bc47817fa","translation":"/// 而且无论设置了什么权限位，符号链接都可以被跟随。"}
+{"id":"library/std/src/fs.rs:3796:5c777855f37e","translation":"/// # 错误"}
+{"id":"library/std/src/fs.rs:3798:d4197884416a","translation":"/// 这个函数在以下情况下会返回一个错误，但并不"}
+{"id":"library/std/src/fs.rs:3799:e3ac247b26f9","translation":"/// 限于这些情况："}
+{"id":"library/std/src/fs.rs:3801:d8dbf03d1e8d","translation":"/// * `path` 不存在。"}
+{"id":"library/std/src/fs.rs:3802:bcf02b162a3b","translation":"/// * 用户没有修改这个文件属性的权限。"}
+{"id":"library/std/src/fs.rs:3804:a8262fedfef1","translation":"/// # 示例"}
+{"id":"library/std/src/fs.rs:3823:f8ea7207e00e","translation":"/// 修改一个文件或目录上的权限。在某些平台上，如果这个"}
+{"id":"library/std/src/fs.rs:3824:39d97d39ddf8","translation":"/// 文件是符号链接，它会修改符号链接本身的权限位，而不是"}
+{"id":"library/std/src/fs.rs:3825:711e57687322","translation":"/// 目标的权限位（例如 Windows、BSD、MacOS）。在其他平台上，"}
+{"id":"library/std/src/fs.rs:3826:7329b2266d39","translation":"/// 试图修改符号链接的权限会导致一个错误（例如 Linux）。"}
+{"id":"library/std/src/fs.rs:3828:b662140b8933","translation":"/// 注意，路径中非末尾的元素允许是符号链接。"}
+{"id":"library/std/src/fs.rs:3830:abcc443207fa","translation":"/// # 平台特有的行为"}
+{"id":"library/std/src/fs.rs:3832:3846c5ba4f56","translation":"/// 这个函数目前对应于以下底层操作："}
+{"id":"library/std/src/fs.rs:3833:4a047af08bb6","translation":"/// * Unix：只要可能，我们就使用带 `AT_SYMLINK_NOFOLLOW` 的 `fchmodat`。"}

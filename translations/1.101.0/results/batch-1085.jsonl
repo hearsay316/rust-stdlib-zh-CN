@@ -1,0 +1,35 @@
+{"id": "library/core/src/ptr/mod.rs:606:104b5677df68", "translation": "///   而且 `dst` 必须保持有效，即使在为复制 `count * size_of::<T>()` 个字节而读取 `src` 时也是如此。（这"}
+{"id": "library/core/src/ptr/mod.rs:607:546f662685b0", "translation": "///   意味着如果内存范围重叠，`dst` 指针不能因为读取 `src` 而失效。）"}
+{"id": "library/core/src/ptr/mod.rs:609:37b8359e9350", "translation": "/// * `src` 和 `dst` 都必须正确对齐。"}
+{"id": "library/core/src/ptr/mod.rs:611:f543dacd4f37", "translation": "/// 和 [`read`] 一样，`copy` 会创建 `T` 的一个按位复制的副本，不管"}
+{"id": "library/core/src/ptr/mod.rs:612:e81e32f4be50", "translation": "/// `T` 是不是 [`Copy`]。如果 `T` 不是 [`Copy`]，同时使用"}
+{"id": "library/core/src/ptr/mod.rs:613:66be8d7d237b", "translation": "/// 从 `*src` 开始的区域中的值和从 `*dst` 开始的区域中的值可能"}
+{"id": "library/core/src/ptr/mod.rs:614:5ace538a43bc", "translation": "/// [违反内存安全][read-ownership]。"}
+{"id": "library/core/src/ptr/mod.rs:616:d61101c50a7d", "translation": "/// 注意，即使实际复制的大小（`count * size_of::<T>()`）是"}
+{"id": "library/core/src/ptr/mod.rs:617:552acfc2f58b", "translation": "/// `0`，这些指针也必须正确对齐。"}
+{"id": "library/core/src/ptr/mod.rs:619:df5f975bea7a", "translation": "/// [`read`]: crate::ptr::read"}
+{"id": "library/core/src/ptr/mod.rs:620:bb9f3d062606", "translation": "/// [read-ownership]: crate::ptr::read#ownership-of-the-returned-value"}
+{"id": "library/core/src/ptr/mod.rs:621:1ef5f00bc50d", "translation": "/// [valid]: crate::ptr#safety"}
+{"id": "library/core/src/ptr/mod.rs:623:e60332336bd7", "translation": "/// # 示例"}
+{"id": "library/core/src/ptr/mod.rs:625:29804cbc1f3e", "translation": "/// 从一个不安全的缓冲区高效地创建一个 Rust 向量："}
+{"id": "library/core/src/ptr/mod.rs:674:a4704d3e56b1", "translation": "/// 把从 `dst` 开始的 `count * size_of::<T>()` 个字节的内存设置为"}
+{"id": "library/core/src/ptr/mod.rs:675:a86a44ff7191", "translation": "/// `val`。"}
+{"id": "library/core/src/ptr/mod.rs:677:4731e86aaad9", "translation": "/// `write_bytes` 和 C 的 [`memset`] 类似，但它把 `count *"}
+{"id": "library/core/src/ptr/mod.rs:678:0ee0d5006ed1", "translation": "/// size_of::<T>()` 个字节设置为 `val`。"}
+{"id": "library/core/src/ptr/mod.rs:680:ade8b08ae254", "translation": "/// [`memset`]: https://en.cppreference.com/w/c/string/byte/memset"}
+{"id": "library/core/src/ptr/mod.rs:682:b7154b87e062", "translation": "/// # 安全要求"}
+{"id": "library/core/src/ptr/mod.rs:684:febad186f894", "translation": "/// 如果违反了下面任何一个条件，行为就是未定义的："}
+{"id": "library/core/src/ptr/mod.rs:686:d8d86380ef64", "translation": "/// * `dst` 必须对 `count * size_of::<T>()` 个字节的写入[有效][valid]，或者这个数量必须是 0。"}
+{"id": "library/core/src/ptr/mod.rs:688:26ed64efe24f", "translation": "/// * `dst` 必须正确对齐。"}
+{"id": "library/core/src/ptr/mod.rs:690:5a0601eaa0ef", "translation": "/// 注意，即使实际复制的大小（`count * size_of::<T>()`）是"}
+{"id": "library/core/src/ptr/mod.rs:691:33e292cd6427", "translation": "/// `0`，这个指针也必须正确对齐。"}
+{"id": "library/core/src/ptr/mod.rs:693:24cd3d55b6a7", "translation": "/// 此外，注意用这种方式改变 `*dst`，如果写入的字节不是某个"}
+{"id": "library/core/src/ptr/mod.rs:694:7227143ef05b", "translation": "/// `T` 的有效表示，之后很容易导致未定义行为（UB）。例如，"}
+{"id": "library/core/src/ptr/mod.rs:695:3f4cd34e6f88", "translation": "/// 下面是这个函数的一种**不正确**用法："}
+{"id": "library/core/src/ptr/mod.rs:707:852d4d0cdc39", "translation": "/// [valid]: crate::ptr#safety"}
+{"id": "library/core/src/ptr/mod.rs:709:05a6cb33995e", "translation": "/// # 示例"}
+{"id": "library/core/src/ptr/mod.rs:711:f7c8843f2d31", "translation": "/// 基本用法："}
+{"id": "library/core/src/ptr/mod.rs:745:84d00182a702", "translation": "/// 运行被指向的值的析构函数（如果有的话）。"}
+{"id": "library/core/src/ptr/mod.rs:747:36be7501549d", "translation": "/// 这和调用 [`ptr::read`] 并丢弃"}
+{"id": "library/core/src/ptr/mod.rs:748:6a4da885af9c", "translation": "/// 结果几乎是相同的，但有下面这些优点："}
+{"id": "library/core/src/ptr/mod.rs:755:d1811c65654b", "translation": "/// * 必须用 `drop_in_place` 来丢弃无大小类型，例如"}

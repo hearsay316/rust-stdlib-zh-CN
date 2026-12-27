@@ -1,0 +1,31 @@
+{"id":"library/core/src/clone.rs:85:2525bcc7527b","translation":"/// 不能依赖它来保证内存安全。"}
+{"id":"library/core/src/clone.rs:87:757da21f162d","translation":"/// 举个例子：一个存放函数指针（指向函数的地址）的泛型结构体。在这种情况下，它的"}
+{"id":"library/core/src/clone.rs:88:66ad0bb2add2","translation":"/// `Clone` 实现不能用 `derive` 派生得到，但可以这样实现："}
+{"id":"library/core/src/clone.rs:102:7c55fa74ff78","translation":"/// 如果我们用 `derive` 派生："}
+{"id":"library/core/src/clone.rs:109:987ed2b0f314","translation":"/// 自动派生出来的实现会带上不必要的 `T: Copy` 和 `T: Clone` 约束："}
+{"id":"library/core/src/clone.rs:125:43977eb81d42","translation":"/// 这些约束是没有必要的，因为显然函数本身应该"}
+{"id":"library/core/src/clone.rs:126:240d9b098d19","translation":"/// 可以被复制和克隆，即使它的返回类型不可以："}
+{"id":"library/core/src/clone.rs:142:715b29119a20","translation":"/// ## `Clone` 与 `PartialEq`/`Eq`"}
+{"id":"library/core/src/clone.rs:143:c3674b5737f5","translation":"/// `Clone` 是为了复制对象而设计的。因此，同时实现"}
+{"id":"library/core/src/clone.rs:144:4cdd50a52edd","translation":"/// `Clone` 和 [`PartialEq`] 时，应当满足下面这条性质："}
+{"id":"library/core/src/clone.rs:148:03cbd2bd5fb8","translation":"/// 换句话说，如果一个对象和它自己比较的结果是相等，"}
+{"id":"library/core/src/clone.rs:149:edb3bad84985","translation":"/// 那么它的克隆和原对象比较的结果也必须是相等。"}
+{"id":"library/core/src/clone.rs:151:98544cf89be3","translation":"/// 对于还实现了 [`Eq`] 的类型——这类类型的 `x == x` 总是成立——"}
+{"id":"library/core/src/clone.rs:152:f79b6e945aae","translation":"/// 这就意味着 `x.clone() == x` 必须总是为真。"}
+{"id":"library/core/src/clone.rs:153:ea2d68aeb506","translation":"/// 标准库中的一些集合（collections，用来装多个值的数据结构），比如"}
+{"id":"library/core/src/clone.rs:154:d1aee665930a","translation":"/// [`HashMap`]、[`HashSet`]、[`BTreeMap`]、[`BTreeSet`] 和 [`BinaryHeap`]，"}
+{"id":"library/core/src/clone.rs:155:cbf70ae7fda1","translation":"/// 它们要正常工作，靠的就是它们的键遵守这条性质。"}
+{"id":"library/core/src/clone.rs:156:d07bf6e7897c","translation":"/// 此外，这些集合还要求克隆一个键之后，"}
+{"id":"library/core/src/clone.rs:157:f91f3ef8f8d2","translation":"/// 它的 [`Hash`] 和 [`Ord`] 方法得出的结果保持不变。好在，只要 `x.clone() == x` 成立，"}
+{"id":"library/core/src/clone.rs:158:c0c9e4bc0641","translation":"/// 这一点就会自动满足——前提是 `Hash` 和 `Ord` 都按照各自的要求正确实现了。"}
+{"id":"library/core/src/clone.rs:160:f2a5f09400a7","translation":"/// 用 `#[derive(Clone, PartialEq)]` 同时派生 `Clone` 和 [`PartialEq`] 时，"}
+{"id":"library/core/src/clone.rs:161:0ff1d66e2dd3","translation":"/// 或者在派生这两者的同时还用 `#[derive(Clone, PartialEq, Eq)]` 派生 [`Eq`] 时，"}
+{"id":"library/core/src/clone.rs:162:24ce1b5b19f7","translation":"/// 这条性质会自动得到满足——前提是"}
+{"id":"library/core/src/clone.rs:163:727f1a5aa75f","translation":"/// 组成它们的那些底层类型本身满足这条性质。"}
+{"id":"library/core/src/clone.rs:165:70449971471b","translation":"/// 违反这条性质属于逻辑错误。逻辑错误会带来什么行为并没有"}
+{"id":"library/core/src/clone.rs:166:4a757f2c0087","translation":"/// 明确规定，但 trait 的使用者必须保证这样的逻辑错误*不会*导致"}
+{"id":"library/core/src/clone.rs:167:03e83854469f","translation":"/// 未定义行为（undefined behavior，Rust 不规定会发生什么）。这意味着 `unsafe` 代码**绝不能**依赖这条性质"}
+{"id":"library/core/src/clone.rs:168:b791ef88cd78","translation":"/// 得到满足。"}
+{"id":"library/core/src/clone.rs:170:086f7e5e2899","translation":"/// ## 额外的实现者"}
+{"id":"library/core/src/clone.rs:172:fbe3296ae7a9","translation":"/// 除了[下面列出的实现者][impls]以外，"}
+{"id":"library/core/src/clone.rs:173:b2b05aa3e65d","translation":"/// 下列类型也实现了 `Clone`："}

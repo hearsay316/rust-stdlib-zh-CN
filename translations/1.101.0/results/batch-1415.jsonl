@@ -1,0 +1,32 @@
+{"id":"library/std/src/fs.rs:2589:409ba6e29713","translation":"    /// 在 Windows 上，这会返回 [`FILE_ATTRIBUTE_READONLY`](https://docs.microsoft.com/en-us/windows/win32/fileio/file-attribute-constants)。"}
+{"id":"library/std/src/fs.rs:2590:36adc1c0596e","translation":"    /// 如果设置了 `FILE_ATTRIBUTE_READONLY`，那么对这个文件的写入会失败，"}
+{"id":"library/std/src/fs.rs:2591:79979696ea01","translation":"    /// 但用户可能仍然有修改这个标志的权限。如果"}
+{"id":"library/std/src/fs.rs:2592:750194505041","translation":"    /// *没有*设置 `FILE_ATTRIBUTE_READONLY`，那么写入仍然可能失败，"}
+{"id":"library/std/src/fs.rs:2593:482a385eba96","translation":"    /// 原因是缺少写权限。"}
+{"id":"library/std/src/fs.rs:2594:101588b5c314","translation":"    /// 这个属性对目录的行为取决于 Windows"}
+{"id":"library/std/src/fs.rs:2595:011ac640faa0","translation":"    /// 的版本。"}
+{"id":"library/std/src/fs.rs:2597:6fdeafe7a7fc","translation":"    /// # Unix（包括 macOS）"}
+{"id":"library/std/src/fs.rs:2599:1ca18280898c","translation":"    /// 在基于 Unix 的平台上，这会检查所有者、组或其他人中是否有*任何一方*的"}
+{"id":"library/std/src/fs.rs:2600:a69350a3a249","translation":"    /// 写权限位被设置。它不考虑其他任何因素，包括："}
+{"id":"library/std/src/fs.rs:2602:961b91234946","translation":"    /// * 当前用户是否属于这个文件所属的组。"}
+{"id":"library/std/src/fs.rs:2603:7b6004013a4c","translation":"    /// * 由 ACL（访问控制列表）授予的权限。"}
+{"id":"library/std/src/fs.rs:2604:a0ec21a0b59e","translation":"    /// * `root` 用户可以写入没有设置任何写位的文件。"}
+{"id":"library/std/src/fs.rs:2605:354485356ab8","translation":"    /// * 挂载为只读的文件系统上的可写文件。"}
+{"id":"library/std/src/fs.rs:2607:934de82a0e1d","translation":"    /// [`PermissionsExt`] trait 提供了对权限位的直接访问，"}
+{"id":"library/std/src/fs.rs:2608:8b4d53a6fee8","translation":"    /// 但它也不读取 ACL。"}
+{"id":"library/std/src/fs.rs:2610:dceb59efaf0a","translation":"    /// [`PermissionsExt`]: crate::os::unix::fs::PermissionsExt"}
+{"id":"library/std/src/fs.rs:2612:fbb37122a409","translation":"    /// # 示例"}
+{"id":"library/std/src/fs.rs:2631:948bc035da4e","translation":"    /// 修改这组权限的只读标志。如果"}
+{"id":"library/std/src/fs.rs:2632:855902515d57","translation":"    /// `readonly` 参数是 `true`，使用得到的 `Permission` 就会"}
+{"id":"library/std/src/fs.rs:2633:c3b6ec50a1e8","translation":"    /// 更新文件权限以禁止写入。反过来，如果它是 `false`，"}
+{"id":"library/std/src/fs.rs:2634:47e8f0931de0","translation":"    /// 使用得到的 `Permission` 就会更新文件权限以允许"}
+{"id":"library/std/src/fs.rs:2635:fa19e5d7e7dd","translation":"    /// 写入。"}
+{"id":"library/std/src/fs.rs:2637:252065318591","translation":"    /// 这个操作**不会**修改文件的属性。它只会"}
+{"id":"library/std/src/fs.rs:2638:35c0795b042a","translation":"    /// 修改这个 `Permissions` 实例中这些属性在内存里的值。"}
+{"id":"library/std/src/fs.rs:2639:a3769798b323","translation":"    /// 要修改文件的属性，请使用 [`set_permissions`]"}
+{"id":"library/std/src/fs.rs:2640:6109da457ace","translation":"    /// 函数，它把这些属性的修改提交到文件。"}
+{"id":"library/std/src/fs.rs:2642:fe9c0fb549ac","translation":"    /// # 注意"}
+{"id":"library/std/src/fs.rs:2644:0207cb12ad9a","translation":"    /// 在 Unix 上，`set_readonly(false)` 会让文件变得*所有人可写*。"}
+{"id":"library/std/src/fs.rs:2645:6c9e8776b7f1","translation":"    /// 在 Unix 上，你可以使用 [`PermissionsExt`] trait 来避免这个问题。"}
+{"id":"library/std/src/fs.rs:2647:2b0604276deb","translation":"    /// 它也不考虑访问控制列表（ACL）或 Unix 的组"}
+{"id":"library/std/src/fs.rs:2648:7c7718909adc","translation":"    /// 成员关系。"}

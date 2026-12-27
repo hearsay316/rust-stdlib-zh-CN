@@ -1,0 +1,33 @@
+{"id":"library/alloc/src/io/read.rs:287:2f24d9e99f93","translation":"    /// [`read`]: Read::read"}
+{"id":"library/alloc/src/io/read.rs:288:55cf54d08f89","translation":"    /// [`Vec::try_reserve`]: crate::vec::Vec::try_reserve"}
+{"id":"library/alloc/src/io/read.rs:294:2a8beccfc408","translation":"    /// 读取这个数据源中直到 EOF（数据末尾）为止的所有字节，并追加到 `buf`。"}
+{"id":"library/alloc/src/io/read.rs:296:12b9d86b4191","translation":"    /// 如果成功，这个函数会返回读取的字节数，"}
+{"id":"library/alloc/src/io/read.rs:297:13ab98e0c2ca","translation":"    /// 这些字节已被追加到 `buf`。"}
+{"id":"library/alloc/src/io/read.rs:299:e01dad7c62be","translation":"    /// # 错误"}
+{"id":"library/alloc/src/io/read.rs:301:3341fe714f1c","translation":"    /// 如果这个流里的数据 *不是* 有效的 UTF-8，就会返回"}
+{"id":"library/alloc/src/io/read.rs:302:690828042f2a","translation":"    /// 一个错误，而 `buf` 保持不变。"}
+{"id":"library/alloc/src/io/read.rs:304:406ea2959595","translation":"    /// 其他关于错误的规则，请看 [`read_to_end`]。"}
+{"id":"library/alloc/src/io/read.rs:306:c978c2a3525b","translation":"    /// [`read_to_end`]: Read::read_to_end"}
+{"id":"library/alloc/src/io/read.rs:308:9d883bc89ced","translation":"    /// # 示例"}
+{"id":"library/alloc/src/io/read.rs:310:8a8d0d3599c5","translation":"    /// `File` 实现了 `Read`："}
+{"id":"library/alloc/src/io/read.rs:326:afd731e62a83","translation":"    /// （另见便捷函数 `std::fs::read_to_string`，它用来"}
+{"id":"library/alloc/src/io/read.rs:327:9d67202c5991","translation":"    /// 读取文件。）"}
+{"id":"library/alloc/src/io/read.rs:329:6877123cbba0","translation":"    /// # 用法说明"}
+{"id":"library/alloc/src/io/read.rs:331:161b2e7a371a","translation":"    /// `read_to_string` 会尝试一直读取数据源，直到 EOF（数据末尾），但许多数据源是连续的流，"}
+{"id":"library/alloc/src/io/read.rs:332:e0450f1a9c8e","translation":"    /// 它们不会发出 EOF。在这些情况下，`read_to_string` 会无限期地阻塞（一直等下去）。标准输入"}
+{"id":"library/alloc/src/io/read.rs:333:cae49d479cae","translation":"    /// 就是这样一个流：如果通过管道接入，它可能是有限的，但通常是不间断的。例如，"}
+{"id":"library/alloc/src/io/read.rs:334:da77d9bc9289","translation":"    /// `cat file | my-rust-program` 会正确地结束，因为 cat 关闭时会送来 `EOF`。"}
+{"id":"library/alloc/src/io/read.rs:335:c1ecd47f423a","translation":"    /// 读取用户输入，或者运行一直不关闭的程序，则永远不会有"}
+{"id":"library/alloc/src/io/read.rs:336:34183989eb03","translation":"    /// `EOF` 来结束这个流（例如 `yes | my-rust-program`）。"}
+{"id":"library/alloc/src/io/read.rs:338:7e32204a788b","translation":"    /// 在 `BufReader` 上使用 `.lines()`，或者使用 [`read`]，都可以提供更好的解决方案"}
+{"id":"library/alloc/src/io/read.rs:340:76cbb661abcf","translation":"    /// [`read`]: Read::read"}
+{"id":"library/alloc/src/io/read.rs:346:a7cedd401ee3","translation":"    /// 读取恰好能填满 `buf` 的字节数。"}
+{"id":"library/alloc/src/io/read.rs:348:845aee4bddc6","translation":"    /// 这个函数会读取足够多的字节，把"}
+{"id":"library/alloc/src/io/read.rs:349:8d22e6174e11","translation":"    /// 指定的缓冲区 `buf` 完全填满。"}
+{"id":"library/alloc/src/io/read.rs:351:e75ef09ae768","translation":"    /// 这个方法的 *实现* 不能对 `buf` 里原有的内容做任何假设，即使是在"}
+{"id":"library/alloc/src/io/read.rs:352:b09b14aa19e9","translation":"    /// 调用这个函数时也是如此。建议各实现只往 `buf` 里写入数据，"}
+{"id":"library/alloc/src/io/read.rs:353:91e3be4c2637","translation":"    /// 而不要读取它原有的内容。关于这个话题，[`read`] 的文档里有更"}
+{"id":"library/alloc/src/io/read.rs:354:3205d4faebd6","translation":"    /// 详细的解释。"}
+{"id":"library/alloc/src/io/read.rs:356:b5906a1e459e","translation":"    /// # 错误"}
+{"id":"library/alloc/src/io/read.rs:358:58010f6e2437","translation":"    /// 如果这个函数遇到属于"}
+{"id":"library/alloc/src/io/read.rs:359:cd8ffaa46301","translation":"    /// [`ErrorKind::Interrupted`] 类型的错误，就会忽略这个错误，继续"}

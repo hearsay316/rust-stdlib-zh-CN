@@ -1,0 +1,29 @@
+{"id":"library/std/src/time.rs:133:b1d66c690b3a","translation":"/// 可以用来测量两个时刻之间的时长（或者比较两个"}
+{"id":"library/std/src/time.rs:134:91d072237548","translation":"/// 时刻的先后）。"}
+{"id":"library/std/src/time.rs:136:8c4ee1b6bb19","translation":"/// 举例："}
+{"id":"library/std/src/time.rs:152:d6b9c2f8d1bf","translation":"/// [platform bugs]: Instant#monotonicity"}
+{"id":"library/std/src/time.rs:154:6e06a2da88be","translation":"/// # 底层使用的系统调用"}
+{"id":"library/std/src/time.rs:156:e6c1b1b504f2","translation":"/// 下面这些系统调用[目前][currently]被 `now()` 用来查出"}
+{"id":"library/std/src/time.rs:157:99b0e789afbd","translation":"/// 当前的时间："}
+{"id":"library/std/src/time.rs:159:b11f4812137d","translation":"/// |  平台 |               系统调用                                            |"}
+{"id":"library/std/src/time.rs:160:9bebbf32a158","translation":"/// |-----------|----------------------------------------------------------------------|"}
+{"id":"library/std/src/time.rs:161:36e3ec3e8f7e","translation":"/// | SGX       | [`insecure_time` usercall]。更多信息见[SGX 中的计时][timekeeping in SGX] |"}
+{"id":"library/std/src/time.rs:162:f54c88ffde8b","translation":"/// | UNIX      | 用 `CLOCK_MONOTONIC` 调用 [clock_gettime]                               |"}
+{"id":"library/std/src/time.rs:163:5e389834a955","translation":"/// | WASI      | 用 `CLOCK_MONOTONIC` 调用 [clock_gettime]                               |"}
+{"id":"library/std/src/time.rs:164:98aab19955d8","translation":"/// | Darwin    | 用 `CLOCK_UPTIME_RAW` 调用 [clock_gettime]                              |"}
+{"id":"library/std/src/time.rs:165:65b8123c0069","translation":"/// | VXWorks   | 用 `CLOCK_MONOTONIC` 调用 [clock_gettime]                               |"}
+{"id":"library/std/src/time.rs:166:52651ac840dc","translation":"/// | SOLID     | `get_tim`                                                            |"}
+{"id":"library/std/src/time.rs:167:16e7152253bb","translation":"/// | Windows   | [QueryPerformanceCounter]                                            |"}
+{"id":"library/std/src/time.rs:169:dd97359cd47f","translation":"/// [currently]: crate::io#platform-specific-behavior"}
+{"id":"library/std/src/time.rs:170:cf55d32abb43","translation":"/// [QueryPerformanceCounter]: https://docs.microsoft.com/en-us/windows/win32/api/profileapi/nf-profileapi-queryperformancecounter"}
+{"id":"library/std/src/time.rs:171:e155e396c6be","translation":"/// [`insecure_time` usercall]: https://edp.fortanix.com/docs/api/fortanix_sgx_abi/struct.Usercalls.html#method.insecure_time"}
+{"id":"library/std/src/time.rs:172:4ac81ad77a7e","translation":"/// [timekeeping in SGX]: https://edp.fortanix.com/docs/concepts/rust-std/#codestdtimecode"}
+{"id":"library/std/src/time.rs:173:50c60b09efca","translation":"/// [clock_gettime]: https://pubs.opengroup.org/onlinepubs/9799919799/functions/clock_getres.html"}
+{"id":"library/std/src/time.rs:175:89d9f1a06701","translation":"/// **免责声明：**这些系统调用（程序请操作系统做事的请求）将来可能会发生变化。"}
+{"id":"library/std/src/time.rs:177:6e3147785e8d","translation":"/// > 注意：像 [`add`] 这样的数学运算可能会 panic（程序报错并中止），"}
+{"id":"library/std/src/time.rs:178:1ebc6febe7f0","translation":"/// > 条件是新的时刻没法表示。"}
+{"id":"library/std/src/time.rs:180:0421d7131a8a","translation":"/// [`add`]: Instant::add"}
+{"id":"library/std/src/time.rs:182:7b6ba3ec8438","translation":"/// ## 单调性"}
+{"id":"library/std/src/time.rs:184:1b0fc60d84cf","translation":"/// 在所有平台上，只要有能保证单调行为的操作系统接口（API），`Instant` 都会尽量使用它；"}
+{"id":"library/std/src/time.rs:185:766a21af12dd","translation":"/// 所有[第 1 层（tier 1）][tier 1]平台都有这样的接口。"}
+{"id":"library/std/src/time.rs:186:c4d5534655a3","translation":"/// 在实际使用中，这些保证在极少数情况下会被破坏，原因是硬件、虚拟化"}

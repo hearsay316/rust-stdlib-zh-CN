@@ -1,0 +1,29 @@
+{"id": "library/core/src/intrinsics/fallback.rs:166:83d92b8ca62d", "translation": "    /// 参见 [`super::unchecked_funnel_shl`]，其中 `self` 对应 `a`，"}
+{"id": "library/core/src/intrinsics/fallback.rs:167:98a6a9b808fa", "translation": "    /// `right` 对应 `b`。"}
+{"id": "library/core/src/intrinsics/fallback.rs:170:12c4fed31b78", "translation": "    /// 我们只是需要通过 trait 做一层中转，来处理不同的类型，"}
+{"id": "library/core/src/intrinsics/fallback.rs:171:f041ced7f8c9", "translation": "    /// 因为用泛型（适用于多种类型）去调用内在函数（intrinsic，由编译器直接实现的函数）是行不通的。"}
+{"id": "library/core/src/intrinsics/fallback.rs:173:469a264dca62", "translation": "    /// # 安全要求"}
+{"id": "library/core/src/intrinsics/fallback.rs:175:5a7c771e3b7a", "translation": "    /// 参见 [`super::unchecked_funnel_shr`]，其中 `self` 对应 `a`，"}
+{"id": "library/core/src/intrinsics/fallback.rs:176:71494ca5231e", "translation": "    /// `right` 对应 `b`。"}
+{"id": "library/core/src/intrinsics/fallback.rs:234:ab5735046af8", "translation": "    /// 参见 [`super::carryless_mul`]；我们只是需要通过 trait 做一层中转来处理"}
+{"id": "library/core/src/intrinsics/fallback.rs:235:01ed376e8147", "translation": "    /// 不同的类型，因为用泛型（适用于多种类型）去调用内在函数（intrinsic，由编译器直接实现的函数）是行不通的。"}
+{"id": "library/core/src/intrinsics/gpu.rs:1:9cde8f2694bf", "translation": "//! 用于 GPU（显卡上的处理器）目标平台（程序要运行的那类机器）的内在函数（intrinsic，由编译器直接实现的函数）。"}
+{"id": "library/core/src/intrinsics/gpu.rs:3:899fa60d0aac", "translation": "//! 这个模块里的intrinsic是打算在 GPU 目标平台上使用的。"}
+{"id": "library/core/src/intrinsics/gpu.rs:4:1f77dea5e67b", "translation": "//! 它们可能只适用于特定的平台，不过总的来说，各个 GPU 目标平台都很相似。"}
+{"id": "library/core/src/intrinsics/gpu.rs:8:ec05e2941189", "translation": "/// 返回指向工作组内存的指针，这块内存在 GPU 上启动（launch）时分配。"}
+{"id": "library/core/src/intrinsics/gpu.rs:10:246f156fe2fb", "translation": "/// 工作组内存（workgroup memory）是一块内存区域，由同一个工作组（workgroup，也就是一起执行的一组线程）里的"}
+{"id": "library/core/src/intrinsics/gpu.rs:11:3d21c003636d", "translation": "/// 所有线程（程序里独立运行的一条执行流程）共享。访问它比访问其他内存更快，但这些指针在"}
+{"id": "library/core/src/intrinsics/gpu.rs:12:30cffa086abb", "translation": "/// 获取它的那个工作组之外就不管用了。"}
+{"id": "library/core/src/intrinsics/gpu.rs:13:bf60ff7bec46", "translation": "/// 工作组内存可以静态分配（在编译时就定好），也可以在编译之后分配，也就是在"}
+{"id": "library/core/src/intrinsics/gpu.rs:14:7a1244f06b2b", "translation": "/// 启动 GPU 核函数（gpu-kernel，在 GPU 上运行的函数）的时候。`gpu_launch_sized_workgroup_mem` 返回的指针指向"}
+{"id": "library/core/src/intrinsics/gpu.rs:15:727a1be95c44", "translation": "/// 启动时分配的那块内存。"}
+{"id": "library/core/src/intrinsics/gpu.rs:16:29dcdd22fd44", "translation": "/// 这块内存的大小在每次启动 GPU 核函数时都可以不同，取决于"}
+{"id": "library/core/src/intrinsics/gpu.rs:17:37a71ae9da21", "translation": "/// 启动时指定了什么。"}
+{"id": "library/core/src/intrinsics/gpu.rs:18:fa19fadc5b97", "translation": "/// 不过，对齐要求（地址必须是某个数的倍数）是由核函数本身在编译时固定下来的。"}
+{"id": "library/core/src/intrinsics/gpu.rs:20:c893c12829bc", "translation": "/// 返回的指针是工作组内存区域的起点，这块区域是"}
+{"id": "library/core/src/intrinsics/gpu.rs:21:0735afea92bd", "translation": "/// 在启动时分配的。"}
+{"id": "library/core/src/intrinsics/gpu.rs:22:f8588c67580f", "translation": "/// 在同一个工作组里，对 `gpu_launch_sized_workgroup_mem` 的所有调用，不管"}
+{"id": "library/core/src/intrinsics/gpu.rs:23:79d63cc2e80a", "translation": "/// 使用的泛型类型是什么，返回的都是同一个地址，因此它们互为别名，指向的是同一块内存。"}
+{"id": "library/core/src/intrinsics/gpu.rs:24:7d06c275234c", "translation": "/// 返回的指针至少按照 `T` 的对齐要求来对齐。"}
+{"id": "library/core/src/intrinsics/gpu.rs:26:7988befedc96", "translation": "/// 如果用多个不同的类型多次调用 `gpu_launch_sized_workgroup_mem`，而这些类型的"}
+{"id": "library/core/src/intrinsics/gpu.rs:27:a929aef77db0", "translation": "/// 对齐要求又各不相同，那么对于得到的指针，"}

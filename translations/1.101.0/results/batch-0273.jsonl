@@ -1,0 +1,30 @@
+{"id":"library/alloc/src/vec/mod.rs:571:b44e567c93e9","translation":"    /// 对齐值不同。这块缓冲区当初是按对齐值 2（对应 `u16`）分配的，但把它"}
+{"id":"library/alloc/src/vec/mod.rs:572:27ab996a71c8","translation":"    /// 转成 `Vec<u8>` 之后，释放它时按的却是对齐值 1。要避开"}
+{"id":"library/alloc/src/vec/mod.rs:573:b2f3b646847b","translation":"    /// 这些问题，通常更好的做法是做类型转换（casting/transmuting）时改用"}
+{"id":"library/alloc/src/vec/mod.rs:574:39812a59a613","translation":"    /// [`slice::from_raw_parts`]。"}
+{"id":"library/alloc/src/vec/mod.rs:576:7c52fca82fad","translation":"    /// `ptr` 的所有权（由谁负责管理它）实际上转交给了这个"}
+{"id":"library/alloc/src/vec/mod.rs:577:c9516a90f882","translation":"    /// `Vec<T>`，之后它可以随意释放、重新分配这块内存，或者改动"}
+{"id":"library/alloc/src/vec/mod.rs:578:47144002a02c","translation":"    /// 指针所指内存里的内容。一定要确保，调用这个"}
+{"id":"library/alloc/src/vec/mod.rs:579:ef255c023a22","translation":"    /// 函数之后，不再有别的地方使用这个"}
+{"id":"library/alloc/src/vec/mod.rs:580:be8d85b7ced6","translation":"    /// 指针。"}
+{"id":"library/alloc/src/vec/mod.rs:582:596ebe5181f2","translation":"    /// [`String`]: crate::string::String"}
+{"id":"library/alloc/src/vec/mod.rs:583:25032c3c6c66","translation":"    /// [memory layout]: self#memory-layout"}
+{"id":"library/alloc/src/vec/mod.rs:585:12636c09a460","translation":"    /// # 示例"}
+{"id":"library/alloc/src/vec/mod.rs:607:9fab3591dccb","translation":"    /// 使用在别处分配的内存："}
+{"id":"library/alloc/src/vec/mod.rs:639:6ef0447bee27","translation":"    /// 直接用一个 `NonNull` 指针（保证不是空地址的指针）、一个长度和一个容量，创建 `Vec<T>`。"}
+{"id":"library/alloc/src/vec/mod.rs:641:0a452a22efe2","translation":"    /// # 安全要求"}
+{"id":"library/alloc/src/vec/mod.rs:643:815337c6fdf6","translation":"    /// 这几部分必须满足 [内存布局][memory layout] 一节里描述的不变量（任何时候都必须成立的规则），"}
+{"id":"library/alloc/src/vec/mod.rs:644:acfcb027349f","translation":"    /// 并且使用分配器 [`Global`]。"}
+{"id":"library/alloc/src/vec/mod.rs:646:7ec20f5940fe","translation":"    /// 违反这些条件可能带来麻烦，比如破坏分配器内部的"}
+{"id":"library/alloc/src/vec/mod.rs:647:1fc720a4ecf5","translation":"    /// 数据结构。举个例子：通常**并不**安全的做法是"}
+{"id":"library/alloc/src/vec/mod.rs:648:f6bbcc90a526","translation":"    /// 用一个指向 C 语言 `char` 数组的指针来构造 `Vec<u8>`，数组长度的类型是"}
+{"id":"library/alloc/src/vec/mod.rs:649:ea38eba23e53","translation":"    /// `size_t`；只有当这个数组最初是由"}
+{"id":"library/alloc/src/vec/mod.rs:650:d51dcce50015","translation":"    /// `Vec` 或 `String` 分配的，这样做才安全。"}
+{"id":"library/alloc/src/vec/mod.rs:651:44d8ae71cdd1","translation":"    /// 同样，用一个 `Vec<u16>` 和它的长度来构造这样的向量也不安全，因为"}
+{"id":"library/alloc/src/vec/mod.rs:652:58a92c918482","translation":"    /// 分配器在意对齐值（它规定内存起始地址必须是几的倍数），而这两种类型的"}
+{"id":"library/alloc/src/vec/mod.rs:653:15185838bf9b","translation":"    /// 对齐值不同。这块缓冲区当初是按对齐值 2（对应 `u16`）分配的，但把它"}
+{"id":"library/alloc/src/vec/mod.rs:654:01ff97112a32","translation":"    /// 转成 `Vec<u8>` 之后，释放它时按的却是对齐值 1。要避开"}
+{"id":"library/alloc/src/vec/mod.rs:655:bb1b6a6ea375","translation":"    /// 这些问题，通常更好的做法是做类型转换（casting/transmuting）时改用"}
+{"id":"library/alloc/src/vec/mod.rs:656:b5babeedaa6e","translation":"    /// [`NonNull::slice_from_raw_parts`]。"}
+{"id":"library/alloc/src/vec/mod.rs:658:3012cfe4c173","translation":"    /// `ptr` 的所有权实际上转交给了这个"}
+{"id":"library/alloc/src/vec/mod.rs:659:52f036b2cbb5","translation":"    /// `Vec<T>`，之后它可以随意释放、重新分配这块内存，或者改动"}

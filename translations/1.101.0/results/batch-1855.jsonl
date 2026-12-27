@@ -1,0 +1,28 @@
+{"id":"library/std/src/thread/local.rs:85:21e2bc867643","translation":"/// 线程本地存储里所有类型的析构函数都一定会被运行。举个"}
+{"id":"library/std/src/thread/local.rs:86:289bebf49c19","translation":"/// 例子，下面是一些已知的例外情况，这些情况下析构函数不会被运行："}
+{"id":"library/std/src/thread/local.rs:88:ddc42ff03efa","translation":"/// 1. 在 Unix 系统上，如果使用的是基于 pthread 的 TLS，那么"}
+{"id":"library/std/src/thread/local.rs:89:2931ca5ad0e9","translation":"///    主线程退出时，它的 TLS 值的析构函数不会被运行。注意，"}
+{"id":"library/std/src/thread/local.rs:90:500b36c95614","translation":"///    主线程退出之后，整个应用程序也会立即退出。"}
+{"id":"library/std/src/thread/local.rs:91:d0f334876a7a","translation":"/// 2. 在所有平台上，TLS 都有可能在销毁阶段重新初始化其他的 TLS 槽位。"}
+{"id":"library/std/src/thread/local.rs:92:abd1e1685b8e","translation":"///    有些平台保证这种情况不会"}
+{"id":"library/std/src/thread/local.rs:93:da72a7d1408a","translation":"///    无限发生下去：它们禁止重新初始化任何已经被"}
+{"id":"library/std/src/thread/local.rs:94:219e909e9418","translation":"///    销毁的槽位；但并不是所有平台都有这道防护。没有这道"}
+{"id":"library/std/src/thread/local.rs:95:8ec512bc8df0","translation":"///    防护的平台通常会有一个人为设定的上限，超过这个上限之后就不再"}
+{"id":"library/std/src/thread/local.rs:96:84735acc1a4a","translation":"///    运行任何析构函数。"}
+{"id":"library/std/src/thread/local.rs:97:d2620e0bbbb0","translation":"/// 3. 在 Windows 系统上，进程退出时，TLS 析构函数可能只会在"}
+{"id":"library/std/src/thread/local.rs:98:444f2c414d5c","translation":"///    导致进程退出的那个线程上运行。这是因为"}
+{"id":"library/std/src/thread/local.rs:99:536a1197a199","translation":"///    其他线程可能是被强行终止的。"}
+{"id":"library/std/src/thread/local.rs:101:36e7579f9ab2","translation":"///    如果一个线程在[被转换成纤程（fiber）][converted into a fiber]的状态下退出，TLS 析构函数可能会被漏掉（leak，不会被运行）；"}
+{"id":"library/std/src/thread/local.rs:102:78a265e6f630","translation":"///    或者，如果 Rust 的 TLS 析构支持是在纤程里运行时才第一次被用到，也可能被漏掉。"}
+{"id":"library/std/src/thread/local.rs:104:986017017dbe","translation":"///    如果一个进程加载了 Rust 的 `cdylib`，它不能让 Rust 的 TLS 析构支持"}
+{"id":"library/std/src/thread/local.rs:105:f4c4a78b44f0","translation":"///    在进程关闭期间才第一次被初始化。"}
+{"id":"library/std/src/thread/local.rs:107:853ed7da2615","translation":"///    动态卸载一个 Rust 的 `cdylib` 时，还没运行的 TLS 析构函数可能会在"}
+{"id":"library/std/src/thread/local.rs:108:ad8a5dee18aa","translation":"///    卸载过程中运行，也可能会被漏掉。"}
+{"id":"library/std/src/thread/local.rs:110:127ffc448d74","translation":"/// [converted into a fiber]: https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-convertthreadtofiber"}
+{"id":"library/std/src/thread/local.rs:111:b79c65f0b589","translation":"/// [loader lock]: https://docs.microsoft.com/en-us/windows/win32/dlls/dynamic-link-library-best-practices"}
+{"id":"library/std/src/thread/local.rs:112:29e85cbfb257","translation":"/// [`with`]: LocalKey::with"}
+{"id":"library/std/src/thread/local.rs:306:134484273275","translation":"/// 声明一个新的线程本地存储键，它的类型是 [`std::thread::LocalKey`]。"}
+{"id":"library/std/src/thread/local.rs:308:52cd27467015","translation":"/// # 语法"}
+{"id":"library/std/src/thread/local.rs:310:48d22134f68f","translation":"/// 这个宏可以包住任意多个 static 声明，让它们变成线程本地的。"}
+{"id":"library/std/src/thread/local.rs:311:b5d3fd49a4d4","translation":"/// 每个 static 都可以带可见性和属性。例如："}
+{"id":"library/std/src/thread/local.rs:326:00e64f307b74","translation":"/// 注意，只能拿到指向内部数据的共享引用（`&T`），所以一个这样的"}

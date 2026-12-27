@@ -1,0 +1,27 @@
+{"id":"library/std/src/sys/io/kernel_copy/linux.rs:34:92a5eaafd700","translation":"//!   朴素的复制循环则会让每一个字节都经过 CPU。"}
+{"id":"library/std/src/sys/io/kernel_copy/linux.rs:36:a4e5fc438a41","translation":"//! 缺点："}
+{"id":"library/std/src/sys/io/kernel_copy/linux.rs:38:d18b1d4a209f","translation":"//! * 小于默认缓冲区大小的复制操作，在某些情况下（尤其是在"}
+{"id":"library/std/src/sys/io/kernel_copy/linux.rs:39:43293e073d78","translation":"//!   旧内核上）会比朴素做法引发更多的系统调用。正如上面提到的，"}
+{"id":"library/std/src/sys/io/kernel_copy/linux.rs:40:81d602c62405","translation":"//!   系统调用的选择会参考提示信息来尽量减少这种可能性，但这些提示并不完美。"}
+{"id":"library/std/src/sys/io/kernel_copy/linux.rs:41:205d5275fc1b","translation":"//! * 优化只对标准库的类型生效。如果用户添加了自定义的包装类型，比如为了报告"}
+{"id":"library/std/src/sys/io/kernel_copy/linux.rs:42:d397095ecf55","translation":"//!   进度，就可能会遇到性能骤降。"}
+{"id":"library/std/src/sys/io/kernel_copy/linux.rs:43:44ab0d685354","translation":"//! * 复杂度"}
+{"id":"library/std/src/sys/io/kernel_copy/linux.rs:166:ca68a7014fb8","translation":"/// 这个类型表示两种东西之一：根据来源类型推断出来的 `RawFd` 的 `FileType`，"}
+{"id":"library/std/src/sys/io/kernel_copy/linux.rs:167:34397d8d4cda","translation":"/// 或者实际的元数据"}
+{"id":"library/std/src/sys/io/kernel_copy/linux.rs:169:ee03532c67da","translation":"/// 这个类型上的方法只提供提示，由于有 `AsRawFd` 和 `FromRawFd`，推断出来的"}
+{"id":"library/std/src/sys/io/kernel_copy/linux.rs:170:3aed496d08e9","translation":"/// 类型可能是错的。"}
+{"id":"library/std/src/sys/io/kernel_copy/linux.rs:175:fdb5cc368683","translation":"    /// 我们没有任何元数据，因为 stat 系统调用失败了"}
+{"id":"library/std/src/sys/io/kernel_copy/linux.rs:223:1363a081db15","translation":"/// 在下面两种情况下返回 true：在 sendfile/splice 调用之后对来源所做的修改不会"}
+{"id":"library/std/src/sys/io/kernel_copy/linux.rs:224:12df261ebd3e","translation":"/// 在接收方变得可见；或者来源已经明确选择了这种行为（例如把一个文件"}
+{"id":"library/std/src/sys/io/kernel_copy/linux.rs:225:0484b5ffe400","translation":"/// 拼接到一个管道里，这时管道就是来源）。"}
+{"id":"library/std/src/sys/io/kernel_copy/linux.rs:227:56e84afe28f4","translation":"/// 这会阻止“文件 -> 管道”和“文件 -> 套接字”的 splice/sendfile 优化，以维护"}
+{"id":"library/std/src/sys/io/kernel_copy/linux.rs:228:f9f045bc11ce","translation":"/// io::copy 的 Read/Write API 语义。"}
+{"id":"library/std/src/sys/io/kernel_copy/linux.rs:230:eeb6f003df0a","translation":"/// 注意：这并不是百分之百严密的，调用者可以用 RawFd 转换方法把一个"}
+{"id":"library/std/src/sys/io/kernel_copy/linux.rs:231:21aab477c6c7","translation":"/// 普通文件变成一个 TcpSocket，而这里会不加检查地把它当作套接字。"}
+{"id":"library/std/src/sys/io/kernel_copy/linux.rs:355:0ec559337b76","translation":"    /// 含有缓冲区的实现（也就是 `BufReader`）必须把它们内部"}
+{"id":"library/std/src/sys/io/kernel_copy/linux.rs:356:4f674cad5cc2","translation":"    /// 缓冲区里的数据转移到 `writer` 里，直到缓冲区被清空，或者已经传输了 `limit` 个字节，"}
+{"id":"library/std/src/sys/io/kernel_copy/linux.rs:357:f1d03fd0d683","translation":"    /// 以先发生的为准。"}
+{"id":"library/std/src/sys/io/kernel_copy/linux.rs:358:2b645c17eb38","translation":"    /// 如果存在嵌套的缓冲区，必须先把外层的缓冲区排空。"}
+{"id":"library/std/src/sys/io/kernel_copy/linux.rs:360:9c2f24728a9b","translation":"    /// 这是必要的，这样才能在绕过包装类型、直接操作底层文件描述符的同时"}
+{"id":"library/std/src/sys/io/kernel_copy/linux.rs:361:3fd4367e0940","translation":"    /// 保持数据的顺序。"}
+{"id":"library/std/src/sys/io/kernel_copy/linux.rs:366:52f2aeb40191","translation":"    /// 更新各个 `Take` 包装器，减去已经复制的字节数。"}

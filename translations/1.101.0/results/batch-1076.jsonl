@@ -1,0 +1,30 @@
+{"id":"library/core/src/ptr/mod.rs:147:1fc967857693","translation":"//! - `base` 不等于 [`null()`]（也就是数值"}
+{"id":"library/core/src/ptr/mod.rs:148:298a7beb6936","translation":"//!   为 0 的地址）"}
+{"id":"library/core/src/ptr/mod.rs:149:91caec1c5792","translation":"//! - `base + size <= usize::MAX`"}
+{"id":"library/core/src/ptr/mod.rs:150:157b81b5e40f","translation":"//! - `size <= isize::MAX`"}
+{"id":"library/core/src/ptr/mod.rs:152:359bd38a16c7","translation":"//! 作为这些保证的推论，给定任何地址 `a`，它属于"}
+{"id":"library/core/src/ptr/mod.rs:153:377a1e52afbf","translation":"//! 一次分配的地址集合："}
+{"id":"library/core/src/ptr/mod.rs:154:a34e9d7c86c1","translation":"//! - 保证 `a - base` 不会溢出 `isize`"}
+{"id":"library/core/src/ptr/mod.rs:155:6974052cfc9c","translation":"//! - 保证 `a - base` 是非负的"}
+{"id":"library/core/src/ptr/mod.rs:156:92213354a30f","translation":"//! - 保证在给定 `o = a - base`（也就是 `a` 在"}
+{"id":"library/core/src/ptr/mod.rs:157:b5f94afa6ecb","translation":"//!   这次分配内的偏移量）的情况下，`base + o` 不会回绕地址空间（换句"}
+{"id":"library/core/src/ptr/mod.rs:158:d74f782eeb04","translation":"//!   话说，不会溢出 `usize`）"}
+{"id":"library/core/src/ptr/mod.rs:160:b57dc03fcad9","translation":"//! 分配通常有一个不能改变的固定大小。不过，通过"}
+{"id":"library/core/src/ptr/mod.rs:161:e38579aadeac","translation":"//! 直接调用操作系统的页表操作（例如通过 `mmap`）创建的分配，允许"}
+{"id":"library/core/src/ptr/mod.rs:162:76c80a17e9ee","translation":"//! 通过在末尾添加更多页来增长。在开头之前添加更多页，或者"}
+{"id":"library/core/src/ptr/mod.rs:163:3613ff82668d","translation":"//! 取消映射分配的一部分（也就是缩小它或者在它上面打洞），目前"}
+{"id":"library/core/src/ptr/mod.rs:164:5793bff2c80e","translation":"//! 不受支持。通过“编译器认可的”操作创建的分配，例如 `std::alloc`"}
+{"id":"library/core/src/ptr/mod.rs:165:d2a4f7134ef9","translation":"//! 的方法或 `libc::malloc`，永远不能改变它们的大小，即使它们底层用的是 `mmap`。"}
+{"id":"library/core/src/ptr/mod.rs:167:23e6a4628e1a","translation":"//! [`null()`]: null"}
+{"id":"library/core/src/ptr/mod.rs:169:0f224f759dbc","translation":"//! # 瘦指针和宽指针"}
+{"id":"library/core/src/ptr/mod.rs:171:22722b8db0ea","translation":"//! 有些指针在被指向的东西的地址之外还可以携带额外的元数据。它们叫作"}
+{"id":"library/core/src/ptr/mod.rs:172:08ea270f1a54","translation":"//! **宽指针**（或者**胖指针**）。"}
+{"id":"library/core/src/ptr/mod.rs:173:b7e07e295b97","translation":"//! 只存储被指向的东西的地址的指针则叫作**瘦指针**，每个"}
+{"id":"library/core/src/ptr/mod.rs:174:6b1857c220ed","translation":"//! 指向有大小的类型的指针都保证是瘦的。"}
+{"id":"library/core/src/ptr/mod.rs:176:2d7d59559fbb","translation":"//! 目前，宽指针的大小是瘦指针的两倍，"}
+{"id":"library/core/src/ptr/mod.rs:177:17addcab2b5f","translation":"//! 不过这在将来可能会改变。"}
+{"id":"library/core/src/ptr/mod.rs:179:c212bd483d92","translation":"//! 宽指针在处理 [`DSTs`] 时很常用。"}
+{"id":"library/core/src/ptr/mod.rs:181:9158da5f861b","translation":"//! [`DSTs`]: https://doc.rust-lang.org/reference/dynamically-sized-types.html"}
+{"id":"library/core/src/ptr/mod.rs:183:8c8f44920152","translation":"//! # 来源信息"}
+{"id":"library/core/src/ptr/mod.rs:185:97e97f4c1aab","translation":"//! 指针*不*仅仅是“整数”或“地址”。例如，没有争议的是，"}
+{"id":"library/core/src/ptr/mod.rs:186:5d359eec3941","translation":"//! 释放后使用显然是未定义行为，即使你“走运”"}

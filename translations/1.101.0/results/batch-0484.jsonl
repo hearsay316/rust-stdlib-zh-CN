@@ -1,0 +1,27 @@
+{"id":"library/core/src/future/future.rs:73:4d176ba21758","translation":"    /// 底层的计算才能往前推进。"}
+{"id":"library/core/src/future/future.rs:74:9977feebb321","translation":"    /// 这意味着，每当当前任务被唤醒，它都应该主动地重新 `poll` 自己仍然关心的"}
+{"id":"library/core/src/future/future.rs:75:a0da34820a28","translation":"    /// 那些尚未完成的 future。"}
+{"id":"library/core/src/future/future.rs:77:f433b14279b7","translation":"    /// 话虽如此，有些 future 代表的值，可能是由另一个任务在计算的。"}
+{"id":"library/core/src/future/future.rs:78:3f7161e1979e","translation":"    /// 在这种情况下，future 底层的计算只是一条“管道”，"}
+{"id":"library/core/src/future/future.rs:79:75cd8f9465fc","translation":"    /// 用来传递另一个任务正在计算的值；"}
+{"id":"library/core/src/future/future.rs:80:0e4245bef6ed","translation":"    /// 而那个任务会独立于这个 future 继续进行。"}
+{"id":"library/core/src/future/future.rs:81:aac2fabf23fa","translation":"    /// 这类 future 通常是在把一个新任务派生（spawn，也就是启动）到异步运行时里的时候得到的；"}
+{"id":"library/core/src/future/future.rs:82:34da9d50b529","translation":"    /// 异步运行时（async runtime）指的是负责调度、执行异步任务的那部分程序。"}
+{"id":"library/core/src/future/future.rs:84:d0acd192924e","translation":"    /// 不应该在紧密的循环里一遍又一遍地调用 `poll` 函数——"}
+{"id":"library/core/src/future/future.rs:85:b85e1532c285","translation":"    /// 相反，只应该在 future 表示自己已经可以继续推进时才调用它"}
+{"id":"library/core/src/future/future.rs:86:00d56cd2497e","translation":"    /// （它是通过调用 `wake()` 来表示这一点的）。如果你熟悉 Unix 上的系统调用（syscall，程序请操作系统办事的接口）"}
+{"id":"library/core/src/future/future.rs:87:9cd7007cf76f","translation":"    /// `poll(2)` 或 `select(2)`，那么值得注意：future 通常"}
+{"id":"library/core/src/future/future.rs:88:6a47d0c85654","translation":"    /// *不会*有“每次唤醒都得把所有事件查一遍”这样的麻烦；"}
+{"id":"library/core/src/future/future.rs:89:ce024e54c1d6","translation":"    /// 它们更像 `epoll(4)`。"}
+{"id":"library/core/src/future/future.rs:91:031e7b6eaf0d","translation":"    /// 实现 `poll` 时应该尽量很快返回，而且不应该阻塞。"}
+{"id":"library/core/src/future/future.rs:92:c8287c7bc363","translation":"    /// 很快返回可以避免不必要地把线程或事件循环（event loop，反复等待并处理事件的那个循环）堵住。"}
+{"id":"library/core/src/future/future.rs:93:87bee439e167","translation":"    /// 如果事先就知道，"}
+{"id":"library/core/src/future/future.rs:94:d7ecbf3d0e0e","translation":"    /// 某次 `poll` 调用可能要花不少时间，就应该把这项工作交给线程池（thread pool，一组随时可以干活的线程）或类似的东西去做，"}
+{"id":"library/core/src/future/future.rs:95:be65a7b28829","translation":"    /// 好让 `poll`"}
+{"id":"library/core/src/future/future.rs:96:0916df5dc6bf","translation":"    /// 能够很快返回。"}
+{"id":"library/core/src/future/future.rs:98:bba85d9429a0","translation":"    /// # 可能引发 panic 的情况"}
+{"id":"library/core/src/future/future.rs:100:f8827c4fb932","translation":"    /// future 一旦完成（也就是 `poll` 返回了 `Ready`），"}
+{"id":"library/core/src/future/future.rs:101:54dff4d23933","translation":"    /// 再调用它的 `poll` 方法就可能 panic（程序出错并中止当前执行）、永远阻塞下去，"}
+{"id":"library/core/src/future/future.rs:102:b92e221c599a","translation":"    /// 或者造成别的问题；对于这种调用会产生什么影响，`Future` trait 没有任何要求。"}
+{"id":"library/core/src/future/future.rs:103:d5b8c83cecca","translation":"    /// 不过，由于 `poll` 方法没有标成 `unsafe`，"}
+{"id":"library/core/src/future/future.rs:104:aaf47ae9bfb3","translation":"    /// Rust 的常规规则仍然适用：调用绝不能导致未定义行为（Rust 不规定会发生什么），"}

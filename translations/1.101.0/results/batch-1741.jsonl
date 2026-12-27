@@ -1,0 +1,34 @@
+{"id": "library/std/src/sync/poison/rwlock.rs:47:35787d6f0e0a", "translation": "/// # 毒化（poisoning）"}
+{"id": "library/std/src/sync/poison/rwlock.rs:49:f1c9642c70f9", "translation": "/// 和 [`Mutex`] 一样，`RwLock` 在发生 panic 时[通常][usually]会被毒化。不过"}
+{"id": "library/std/src/sync/poison/rwlock.rs:50:09edcb488a0c", "translation": "/// 请注意，只有当 panic 是在 `RwLock`"}
+{"id": "library/std/src/sync/poison/rwlock.rs:51:cac5755d28ac", "translation": "/// 被独占锁定（写入模式）的时候发生，它才可能被毒化。如果任何读者发生了 panic，"}
+{"id": "library/std/src/sync/poison/rwlock.rs:52:75b0e3be8149", "translation": "/// 那么这把锁不会被毒化。"}
+{"id": "library/std/src/sync/poison/rwlock.rs:54:b95d669c5bd2", "translation": "/// [usually]: super::Mutex#poisoning"}
+{"id": "library/std/src/sync/poison/rwlock.rs:56:0fe6476dd162", "translation": "/// # 示例"}
+{"id": "library/std/src/sync/poison/rwlock.rs:91:42b031f2a1bd", "translation": "/// [`Mutex`]: super::Mutex"}
+{"id": "library/std/src/sync/poison/rwlock.rs:95:7353e8710286", "translation": "    /// 用来同步各线程对受保护数据的访问的内部 [`sys::RwLock`]。"}
+{"id": "library/std/src/sync/poison/rwlock.rs:97:7a205dbd1454", "translation": "    /// 一个标志，表示这把 `RwLock` 是否已经被毒化。"}
+{"id": "library/std/src/sync/poison/rwlock.rs:99:38e5dacac2c0", "translation": "    /// 受锁保护的数据。"}
+{"id": "library/std/src/sync/poison/rwlock.rs:113:eaf07986aecf", "translation": "/// 一种 RAII 结构，被丢弃时"}
+{"id": "library/std/src/sync/poison/rwlock.rs:114:91b1c01713cd", "translation": "/// 用来放开一把锁的共享读取权限。"}
+{"id": "library/std/src/sync/poison/rwlock.rs:116:20f873bf3eb2", "translation": "/// 这个结构是由 [`read`] 和 [`try_read`] 方法创建的，这些方法在"}
+{"id": "library/std/src/sync/poison/rwlock.rs:117:34290a2a4dbe", "translation": "/// [`RwLock`] 上。"}
+{"id": "library/std/src/sync/poison/rwlock.rs:119:619a86837283", "translation": "/// [`read`]: RwLock::read"}
+{"id": "library/std/src/sync/poison/rwlock.rs:120:76562496f6d4", "translation": "/// [`try_read`]: RwLock::try_read"}
+{"id": "library/std/src/sync/poison/rwlock.rs:132:6c37efad955f", "translation": "    /// 指向 `RwLock` 所保护的数据的指针。注意，这里我们用的是指针，而不是"}
+{"id": "library/std/src/sync/poison/rwlock.rs:133:ae5177d2aa28", "translation": "    /// `&'rwlock T`，为的是避免违反 `noalias`，因为 `RwLockReadGuard` 实例的不可变性"}
+{"id": "library/std/src/sync/poison/rwlock.rs:134:f5f7e82dab8e", "translation": "    /// 只保持到它被丢弃为止，而不是贯穿它的整个作用域。"}
+{"id": "library/std/src/sync/poison/rwlock.rs:135:092562bef276", "translation": "    /// 用 `NonNull` 而不用 `*const T`，是为了能做小生境优化（niche optimization，利用永远不会出现的值来省空间）。`NonNull` 还"}
+{"id": "library/std/src/sync/poison/rwlock.rs:136:8217a29bab5b", "translation": "    /// 对 `T` 是协变的，就像 `&T` 那样。"}
+{"id": "library/std/src/sync/poison/rwlock.rs:138:c90b86a5bc1b", "translation": "    /// 指向内部的 [`sys::RwLock`] 的引用，我们已经为读取锁定了它。"}
+{"id": "library/std/src/sync/poison/rwlock.rs:148:4127736fe5de", "translation": "/// 一种 RAII 结构，被丢弃时"}
+{"id": "library/std/src/sync/poison/rwlock.rs:149:55152fd5d30b", "translation": "/// 用来放开一把锁的独占写入权限。"}
+{"id": "library/std/src/sync/poison/rwlock.rs:151:de1006f5a798", "translation": "/// 这个结构是由 [`write`] 和 [`try_write`] 方法创建的，这些方法"}
+{"id": "library/std/src/sync/poison/rwlock.rs:152:4506c6bb9c1c", "translation": "/// 在 [`RwLock`] 上。"}
+{"id": "library/std/src/sync/poison/rwlock.rs:154:364ebde41f9d", "translation": "/// [`write`]: RwLock::write"}
+{"id": "library/std/src/sync/poison/rwlock.rs:155:340be83da875", "translation": "/// [`try_write`]: RwLock::try_write"}
+{"id": "library/std/src/sync/poison/rwlock.rs:167:0a2a2e10c94e", "translation": "    /// 指向我们已经为写入锁定的那把 [`RwLock`] 的引用。"}
+{"id": "library/std/src/sync/poison/rwlock.rs:169:227eb7292a47", "translation": "    /// 毒化守卫。更多信息请参阅 [`poison`] 模块。"}
+{"id": "library/std/src/sync/poison/rwlock.rs:179:40b87fd512fa", "translation": "/// 一种 RAII 结构，被丢弃时用来放开一把锁的共享读取权限，"}
+{"id": "library/std/src/sync/poison/rwlock.rs:180:0e928e832ac0", "translation": "/// 它可以指向受保护数据的某个子字段。"}
+{"id": "library/std/src/sync/poison/rwlock.rs:182:53f32257ae41", "translation": "/// 这个结构是由 [`map`] 和 [`filter_map`] 方法创建的，这些方法"}

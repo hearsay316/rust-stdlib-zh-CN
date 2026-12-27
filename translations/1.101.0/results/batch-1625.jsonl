@@ -1,0 +1,33 @@
+{"id":"library/std/src/panic.rs:497:a8a362b6bd7c","translation":"/// `get_backtrace_style` 之后，对 `RUST_BACKTRACE` 的任何改变都不会有影响。"}
+{"id":"library/std/src/panic.rs:499:d350097e0c7e","translation":"/// `RUST_BACKTRACE` 是按照这些规则读取的："}
+{"id":"library/std/src/panic.rs:501:88c237b7e977","translation":"/// * `0` 对应 `BacktraceStyle::Off`"}
+{"id":"library/std/src/panic.rs:502:d614a336fad9","translation":"/// * `full` 对应 `BacktraceStyle::Full`"}
+{"id":"library/std/src/panic.rs:503:8418e7ec90ae","translation":"/// * `1` 对应 `BacktraceStyle::Short`"}
+{"id":"library/std/src/panic.rs:504:b53b65ff86db","translation":"/// * 其他值目前对应 `BacktraceStyle::Short`，但这一点将来可能"}
+{"id":"library/std/src/panic.rs:505:e0054226ed78","translation":"///   会改变"}
+{"id":"library/std/src/panic.rs:507:24b1b76bea97","translation":"/// 如果目前不支持回溯，就返回 `None`。"}
+{"id":"library/std/src/panicking.rs:1:fac96aa19488","translation":"//! `panic!` 宏的各个组成部分以及"}
+{"id":"library/std/src/panicking.rs:2:2ebbd56e3ec0","translation":"//! 相关运行时部分的实现。"}
+{"id":"library/std/src/panicking.rs:4:c75cdb3f54e8","translation":"//! 具体来说，这个模块包含以下内容的实现："}
+{"id":"library/std/src/panicking.rs:6:6c00977e6b5a","translation":"//! * panic 钩子"}
+{"id":"library/std/src/panicking.rs:7:ab05812cfd05","translation":"//! * 执行 panic，直到进行实际的实现"}
+{"id":"library/std/src/panicking.rs:8:776a988218f0","translation":"//! * 围绕“try”的垫片（shim）"}
+{"id":"library/std/src/panicking.rs:61:ae54f1fec83e","translation":"    /// `PanicPayload` 只在需要时才延迟进行分配（这避免了"}
+{"id":"library/std/src/panicking.rs:62:13a928d72c7c","translation":"    /// 在使用“abort”panic 运行时时进行分配）。"}
+{"id":"library/std/src/panicking.rs:67:c443d48cda76","translation":"/// 如果 FFI 代码捕获了一个 Rust"}
+{"id":"library/std/src/panicking.rs:68:49818a5b1fb3","translation":"/// panic 但没有重新抛出它，panic 运行时就会调用这个函数。我们不支持这种情况，因为它会"}
+{"id":"library/std/src/panicking.rs:69:c4526d0963c1","translation":"/// 打乱我们的 panic 计数。"}
+{"id":"library/std/src/panicking.rs:76:9bcb9d800ff3","translation":"/// 如果 panic 运行时捕获到一个"}
+{"id":"library/std/src/panicking.rs:77:bb22f7943478","translation":"/// 不对应于 Rust panic 的异常对象，就会调用这个函数。"}
+{"id":"library/std/src/panicking.rs:84:e393af74a7f2","translation":"/// 如果 panic 运行时捕获到一个"}
+{"id":"library/std/src/panicking.rs:85:983382e7dc96","translation":"/// 由标准库的另一个实例产生的异常对象，就会调用这个函数。"}
+{"id":"library/std/src/panicking.rs:113:f51fa95acf23","translation":"/// 登记一个自定义的 panic 钩子，替换之前登记的钩子。"}
+{"id":"library/std/src/panicking.rs:115:94fba24acace","translation":"/// panic 钩子在线程 panic 时被调用，但在 panic 运行时"}
+{"id":"library/std/src/panicking.rs:116:b1fe42b150af","translation":"/// 被调用之前。因此，这个钩子在中止型和展开型"}
+{"id":"library/std/src/panicking.rs:117:7b42c58960e3","translation":"/// 运行时下都会运行。"}
+{"id":"library/std/src/panicking.rs:119:118c58d8f5bc","translation":"/// 默认钩子在启动时登记，它会向标准错误打印一条消息，"}
+{"id":"library/std/src/panicking.rs:120:5914ac64d209","translation":"/// 并在被请求时生成一个回溯。可以用 `set_hook` 函数自定义这个行为。"}
+{"id":"library/std/src/panicking.rs:121:b70ad6be3ce4","translation":"/// 在恢复默认钩子的同时，可以用 [`take_hook`]"}
+{"id":"library/std/src/panicking.rs:122:3f873f10a666","translation":"/// 函数取回当前的钩子。"}
+{"id":"library/std/src/panicking.rs:124:09b77b501601","translation":"/// [`take_hook`]: ./fn.take_hook.html"}
+{"id":"library/std/src/panicking.rs:126:489c0a0584d7","translation":"/// 钩子会得到一个 `PanicHookInfo` 结构，它包含一些信息，"}

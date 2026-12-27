@@ -1,0 +1,25 @@
+{"id": "library/core/src/ptr/mod.rs:2076:6d80973ab2db", "translation": "/// - 当易变操作用于某次[分配][allocation]内部的内存时，它的行为和"}
+{"id": "library/core/src/ptr/mod.rs:2077:411758c06c8e", "translation": "///   [`read`] 完全一样，只是多了一个保证：它不会被省略，也不会被调换到"}
+{"id": "library/core/src/ptr/mod.rs:2078:a1d609dfab8d", "translation": "///   其他外部可观察的事件之外（见上文）。这意味着这个操作会"}
+{"id": "library/core/src/ptr/mod.rs:2079:9464c17b25ba", "translation": "///   真正访问内存，而不会比如被降级为复用之前一次读取的数据。除此之外，"}
+{"id": "library/core/src/ptr/mod.rs:2080:042585024e54", "translation": "///   通常的内存访问规则都适用（包括来源信息）。特别是，就像"}
+{"id": "library/core/src/ptr/mod.rs:2081:5bc52ec594b9", "translation": "///   在 C 中一样，一个操作是否是易变的，对于涉及"}
+{"id": "library/core/src/ptr/mod.rs:2082:5df7b4fff2e7", "translation": "///   从多个线程并发访问的问题没有任何影响。在这方面，易变访问的行为和非原子"}
+{"id": "library/core/src/ptr/mod.rs:2083:0f6bef7b7ae1", "translation": "///   访问完全一样。"}
+{"id": "library/core/src/ptr/mod.rs:2085:445d517e416d", "translation": "/// - 不过，易变操作也可以用来访问任何 Rust 分配*之外*的内存。"}
+{"id": "library/core/src/ptr/mod.rs:2086:75545d368c1a", "translation": "///   在这种用法中，这个指针*不*需要对读取[有效][valid]。这"}
+{"id": "library/core/src/ptr/mod.rs:2087:9957ddcd5276", "translation": "///   通常用于必须通过 I/O 内存映射来访问的 CPU 寄存器和外设寄存器，"}
+{"id": "library/core/src/ptr/mod.rs:2088:61dd10f31dc7", "translation": "///   最常见的是位于硬件保留的固定地址上。它们往往有和其操作相关联的特殊"}
+{"id": "library/core/src/ptr/mod.rs:2089:30cb07b2b64c", "translation": "///   语义，不能用作通用内存。"}
+{"id": "library/core/src/ptr/mod.rs:2090:0cb2610951cf", "translation": "///   在这里，任何地址值都是可能的，包括 0 和 [`usize::MAX`]，只要这种读取的"}
+{"id": "library/core/src/ptr/mod.rs:2091:8e868c486d09", "translation": "///   语义被目标硬件明确定义。这个指针的来源信息是"}
+{"id": "library/core/src/ptr/mod.rs:2092:7bb11c494c61", "translation": "///   无关紧要的，它可以用 [`without_provenance`] 创建。这个访问可以"}
+{"id": "library/core/src/ptr/mod.rs:2093:8d1bbedade7e", "translation": "///   触发陷阱（trap），这时必须立即中止进程。它也可能导致其他副作用，但"}
+{"id": "library/core/src/ptr/mod.rs:2094:1ed7b604c8a8", "translation": "///   这些副作用绝不能以任何方式影响 Rust 分配的内存。这种访问仍然不被认为是"}
+{"id": "library/core/src/ptr/mod.rs:2095:03e2efd1ed90", "translation": "///   [原子的][atomic]，因此不能用于线程间同步。"}
+{"id": "library/core/src/ptr/mod.rs:2097:10d7fd19321d", "translation": "/// 注意，当 T 是零大小类型时，易变内存操作是空操作，可以被忽略。"}
+{"id": "library/core/src/ptr/mod.rs:2099:ca40f515493c", "translation": "/// 在 const 求值期间调用时，它的行为就像一次普通的读取。特别是，这种"}
+{"id": "library/core/src/ptr/mod.rs:2100:4e4316428920", "translation": "/// 读取必须总是属于上面两种情况中的第一种。"}
+{"id": "library/core/src/ptr/mod.rs:2102:d2439f66459e", "translation": "/// [allocation]: crate::ptr#allocated-object"}
+{"id": "library/core/src/ptr/mod.rs:2103:b1ec7ea1bf49", "translation": "/// [atomic]: crate::sync::atomic#memory-model-for-atomic-accesses"}
+{"id": "library/core/src/ptr/mod.rs:2105:50e8a1a28571", "translation": "/// # 加载的拆分"}

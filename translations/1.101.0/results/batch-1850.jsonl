@@ -1,0 +1,26 @@
+{"id":"library/std/src/thread/functions.rs:647:dc1827001d66","translation":"///   处理器组里的逻辑 CPU。在 Windows 11 和 Windows Server 2022 之前，进程默认"}
+{"id":"library/std/src/thread/functions.rs:648:7109977cb6d0","translation":"///   被限制在单个处理器组内，所以这个数量反映的是进程"}
+{"id":"library/std/src/thread/functions.rs:649:eab6afb2b7f3","translation":"///   不显式选择加入其他处理器组时能用的 CPU。从 Windows"}
+{"id":"library/std/src/thread/functions.rs:650:b8fbcb2d928e","translation":"///   11 和 Windows Server 2022 开始，进程及其线程的亲和性（允许在哪些 CPU 上运行的设置）默认"}
+{"id":"library/std/src/thread/functions.rs:651:cb5533daaa39","translation":"///   覆盖所有处理器组，所以在逻辑 CPU 多于 64 个的系统上，"}
+{"id":"library/std/src/thread/functions.rs:652:256e71003c13","translation":"///   它报告的 CPU 数量可能比程序实际能用的要少。"}
+{"id":"library/std/src/thread/functions.rs:653:228a7c380752","translation":"/// - 在受进程级亲和性掩码（规定进程只能用哪些 CPU）或者作业对象（job object）限制的系统上，"}
+{"id":"library/std/src/thread/functions.rs:654:f01b9fc0883e","translation":"///   它可能把可用的并行度算多。"}
+{"id":"library/std/src/thread/functions.rs:656:e11cff71e908","translation":"/// 在 Linux 上："}
+{"id":"library/std/src/thread/functions.rs:657:3ec1af6e9ada","translation":"/// - 当并行度受到进程级亲和性掩码或者 cgroup 配额的限制，"}
+{"id":"library/std/src/thread/functions.rs:658:552c0cd8bed1","translation":"///   而又无法查询 `sched_getaffinity()` 或者 cgroup 文件系统时（比如因为沙箱限制），"}
+{"id":"library/std/src/thread/functions.rs:659:b299c17862b2","translation":"///   它可能把可用的并行度算多。"}
+{"id":"library/std/src/thread/functions.rs:660:d34bfa81401e","translation":"/// - 如果当前线程的亲和性掩码没有反映出进程的 cpuset（进程可用的 CPU 集合），"}
+{"id":"library/std/src/thread/functions.rs:661:9a76a7111232","translation":"///   比如因为线程被钉在（固定在）某些 CPU 上，它可能把并行度算少。"}
+{"id":"library/std/src/thread/functions.rs:662:6cdfe334aa63","translation":"/// - 如果进程处于某个 cgroup v1 的 cpu 控制器之下，这个函数可能需要"}
+{"id":"library/std/src/thread/functions.rs:663:f747227f2eb8","translation":"///   扫描挂载点来找到对应的 cgroup v1 控制器，"}
+{"id":"library/std/src/thread/functions.rs:664:a9388526d9d1","translation":"///   在挂载点数量很多的系统上，这可能要花一些时间。"}
+{"id":"library/std/src/thread/functions.rs:665:081e1485caa3","translation":"///   （这对 cgroup v2 不适用，对不在任何"}
+{"id":"library/std/src/thread/functions.rs:666:2ad7183df57b","translation":"///   cgroup 里的进程也不适用。）"}
+{"id":"library/std/src/thread/functions.rs:667:11142b7a8405","translation":"/// - 它不会尝试把 `ulimit` 考虑进去。如果对线程数量设置了上限，"}
+{"id":"library/std/src/thread/functions.rs:668:129ee5b7f7f3","translation":"///   `available_parallelism` 无法知道一个 Rust 程序应该占用这个上限中的多少，"}
+{"id":"library/std/src/thread/functions.rs:669:a0c33c953b09","translation":"///   也无法以一种可靠且没有竞争的方式知道这个上限已经被占用了多少。"}
+{"id":"library/std/src/thread/functions.rs:671:164762ce8273","translation":"/// 在所有目标平台上："}
+{"id":"library/std/src/thread/functions.rs:672:fbcbfd678b6c","translation":"/// - 在设有 CPU 用量限制的虚拟机里运行时，"}
+{"id":"library/std/src/thread/functions.rs:673:b55650306774","translation":"/// 它可能把可用的并行度算多（比如宿主机超卖，分配出去的资源超过了实际拥有的）。"}
+{"id":"library/std/src/thread/functions.rs:675:79922679d919","translation":"/// # 错误"}

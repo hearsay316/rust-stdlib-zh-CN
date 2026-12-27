@@ -1,0 +1,34 @@
+{"id":"library/alloc/src/slice.rs:276:efa42bd6e973","translation":"    /// 情况下也很快的优点，同时在完全排好序和完全倒序的输入上都能达到线性时间。"}
+{"id":"library/alloc/src/slice.rs:277:ccd98c34e5d1","translation":"    /// 输入中有 *k* 个不同的元素时，所用时间是 *O*(*k* \\* log(*n*))。它利用了"}
+{"id":"library/alloc/src/slice.rs:278:39c57f6b769c","translation":"    /// CPU 中常见的超标量乱序执行能力（同时处理多条指令，执行顺序也不必和程序里写的顺序一样），"}
+{"id":"library/alloc/src/slice.rs:279:77b2702a194b","translation":"    /// 以便高效地完成这项操作。"}
+{"id":"library/alloc/src/slice.rs:281:ae41aae58ea4","translation":"    /// 最坏情况下，这个算法会分配一个长度等于切片长度的 `Vec<(K, usize)>`，用作临时"}
+{"id":"library/alloc/src/slice.rs:282:53f570460e2e","translation":"    /// 存储空间。"}
+{"id":"library/alloc/src/slice.rs:284:9e851b927f38","translation":"    /// # 可能引发 panic 的情况"}
+{"id":"library/alloc/src/slice.rs:286:d4d6f68d7804","translation":"    /// 如果 `K` 的 [`Ord`] 实现没有做到[全序][total order]（任何两个值都能比较出大小或者相等），或者"}
+{"id":"library/alloc/src/slice.rs:287:1572ac5d913f","translation":"    /// [`Ord`] 的实现引发了 panic（程序出错并中止当前操作），这个函数就可能 panic。"}
+{"id":"library/alloc/src/slice.rs:289:8b2473458a1b","translation":"    /// 切片上的所有安全函数都遵守一条始终成立的规则：即使函数引发了 panic，所有"}
+{"id":"library/alloc/src/slice.rs:290:f77146d0c22e","translation":"    /// 原来的元素也仍然留在切片里，而且通过内部可变性（通过共享引用也能修改内部数据）做出的任何修改，"}
+{"id":"library/alloc/src/slice.rs:291:d575ba0d6770","translation":"    /// 都会在输入中体现出来。这保证了用来做恢复处理的代码（例如在"}
+{"id":"library/alloc/src/slice.rs:292:a6fc3d1855c7","translation":"    /// `Drop` 的实现里面，或者在 `catch_unwind` 之后）仍然能访问所有原来的"}
+{"id":"library/alloc/src/slice.rs:293:c4f8722eeac3","translation":"    /// 元素。比如说，如果这个切片属于某个 `Vec`，那么 `Vec::drop` 方法就能"}
+{"id":"library/alloc/src/slice.rs:294:838bf996b960","translation":"    /// 把其中包含的所有元素都清理掉。"}
+{"id":"library/alloc/src/slice.rs:296:e61ad05de711","translation":"    /// # 示例"}
+{"id":"library/alloc/src/slice.rs:306:4d2327c655e8","translation":"    /// [ipnsort]: https://github.com/Voultapher/sort-research-rs/tree/main/ipnsort"}
+{"id":"library/alloc/src/slice.rs:307:8c5f87280b92","translation":"    /// [total order]: https://en.wikipedia.org/wiki/Total_order"}
+{"id":"library/alloc/src/slice.rs:358:a061b9b5a668","translation":"    /// 把 `self` 复制到一个新的 `Vec` 里。"}
+{"id":"library/alloc/src/slice.rs:360:d0572ab0beb0","translation":"    /// # 示例"}
+{"id":"library/alloc/src/slice.rs:379:8a8fb0aacbcd","translation":"    /// 使用指定的分配器（负责申请和释放内存的部件），把 `self` 复制到一个新的 `Vec` 里。"}
+{"id":"library/alloc/src/slice.rs:381:7c4e95a246d6","translation":"    /// # 示例"}
+{"id":"library/alloc/src/slice.rs:463:c0d9214003aa","translation":"    /// 把 `self` 转换成一个向量，既不克隆，也不分配新内存。"}
+{"id":"library/alloc/src/slice.rs:465:235f2b54144e","translation":"    /// 得到的向量还可以通过"}
+{"id":"library/alloc/src/slice.rs:466:ec4da0967411","translation":"    /// `Vec<T>` 的 `into_boxed_slice` 方法再转换回盒装切片（用盒子管理的一段连续同类型数据）。"}
+{"id":"library/alloc/src/slice.rs:468:7a426582ee8a","translation":"    /// # 示例"}
+{"id":"library/alloc/src/slice.rs:491:56e81454c1c0","translation":"    /// 把一个切片复制 `n` 次，创建出一个向量。"}
+{"id":"library/alloc/src/slice.rs:493:c1fee1e1a910","translation":"    /// # 可能引发 panic 的情况"}
+{"id":"library/alloc/src/slice.rs:495:73c0bff51365","translation":"    /// 如果算出来的容量会溢出（超出所能表示的最大值），这个函数就会 panic（程序出错并中止当前操作）。"}
+{"id":"library/alloc/src/slice.rs:497:bdcab2baab00","translation":"    /// # 示例"}
+{"id":"library/alloc/src/slice.rs:503:bfb9365a502d","translation":"    /// 溢出时引发 panic："}
+{"id":"library/alloc/src/slice.rs:586:fde24656b65d","translation":"    /// 把一个 `T` 类型的切片压平，也就是把里面的各部分首尾相接，拼成一个单独的值 `Self::Output`。"}
+{"id":"library/alloc/src/slice.rs:588:8c98dc73b3e2","translation":"    /// # 示例"}
+{"id":"library/alloc/src/slice.rs:603:435c13779471","translation":"    /// 把一个 `T` 类型的切片压平，也就是把里面的各部分首尾相接，拼成一个单独的值 `Self::Output`，并在相邻两部分之间"}

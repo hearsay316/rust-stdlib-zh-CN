@@ -1,0 +1,30 @@
+{"id":"library/alloc/src/vec/mod.rs:1852:690ce71bca2c","translation":"    /// 或者往这些元素里写入数据，都仍然可能让这个指针失效。"}
+{"id":"library/alloc/src/vec/mod.rs:1853:e2ac5b9df3e6","translation":"    /// 怎样利用这项保证，请看下面的第二个示例。"}
+{"id":"library/alloc/src/vec/mod.rs:1856:97ca4b546163","translation":"    /// # 示例"}
+{"id":"library/alloc/src/vec/mod.rs:1869:ebb36d5f50ef","translation":"    /// 多亏了上面关于别名的保证，下面这段代码是合法的："}
+{"id":"library/alloc/src/vec/mod.rs:1884:18b35dc5513e","translation":"    /// [`as_mut_ptr`]: Vec::as_mut_ptr"}
+{"id":"library/alloc/src/vec/mod.rs:1885:182ee8565010","translation":"    /// [`as_ptr`]: Vec::as_ptr"}
+{"id":"library/alloc/src/vec/mod.rs:1886:d94cc2a3aa93","translation":"    /// [`as_non_null`]: Vec::as_non_null"}
+{"id":"library/alloc/src/vec/mod.rs:1887:3e0225dd33f9","translation":"    /// [didn't allocate]: self#memory-layout"}
+{"id":"library/alloc/src/vec/mod.rs:1899:4f30822143a4","translation":"    /// 返回一个指向向量缓冲区（存放元素的那块内存）的可变裸指针；如果向量"}
+{"id":"library/alloc/src/vec/mod.rs:1900:080af6ccb355","translation":"    /// [没有分配过内存][didn't allocate]，则返回一个悬垂（不指向任何有效内存）的裸指针，这种指针只在读取零长度数据时有效。"}
+{"id":"library/alloc/src/vec/mod.rs:1902:80a19e9eef08","translation":"    /// 调用者必须保证向量的存活时间比这个函数返回的指针"}
+{"id":"library/alloc/src/vec/mod.rs:1903:336000be9953","translation":"    /// 更长，否则这个指针最后会变成悬垂指针。"}
+{"id":"library/alloc/src/vec/mod.rs:1904:6bdde96ce89d","translation":"    /// 修改向量可能会导致它的缓冲区被重新分配，"}
+{"id":"library/alloc/src/vec/mod.rs:1905:59d4e8c28257","translation":"    /// 这也会让所有指向它的指针失效。"}
+{"id":"library/alloc/src/vec/mod.rs:1907:039b99f976fc","translation":"    /// 这个方法保证：就别名模型（aliasing model，规定指针和引用可以怎样重叠使用的规则）而言，它"}
+{"id":"library/alloc/src/vec/mod.rs:1908:312ecd333671","translation":"    /// 不会实际生成一个指向底层切片的引用，因此返回的指针"}
+{"id":"library/alloc/src/vec/mod.rs:1909:fc963ef50aaf","translation":"    /// 和 [`as_ptr`]、[`as_mut_ptr`]"}
+{"id":"library/alloc/src/vec/mod.rs:1910:de4d6e6e8bfd","translation":"    /// 以及 [`as_non_null`] 的其他调用混在一起使用时，仍然有效。"}
+{"id":"library/alloc/src/vec/mod.rs:1911:721692c94bb6","translation":"    /// 注意，如果调用了其他会实际生成引用的方法——不管引用的是整个切片，"}
+{"id":"library/alloc/src/vec/mod.rs:1912:f8af6f284735","translation":"    /// 还是你打算通过这个指针访问的某个特定元素，"}
+{"id":"library/alloc/src/vec/mod.rs:1913:cd044689d706","translation":"    /// 都仍然可能让这个指针失效。"}
+{"id":"library/alloc/src/vec/mod.rs:1914:ce1b7a9ecfb7","translation":"    /// 怎样利用这项保证，请看下面的第二个示例。"}
+{"id":"library/alloc/src/vec/mod.rs:1916:3293fb57343d","translation":"    /// 这个方法还保证：只要 `T` 不是零大小类型（占用的内存为零字节），并且容量"}
+{"id":"library/alloc/src/vec/mod.rs:1917:1caf321cac5a","translation":"    /// 不为零，就可以把这个指针传给 [`dealloc`]，同时传入布局（数据在内存里的排列方式）"}
+{"id":"library/alloc/src/vec/mod.rs:1918:e65daf205549","translation":"    /// `Layout::array::<T>(capacity)`，用它来释放背后的内存。如果你这样做了，"}
+{"id":"library/alloc/src/vec/mod.rs:1919:3a16637ac194","translation":"    /// 一定要小心，不要让这个 `Vec` 运行析构函数（值被丢弃时用来做清理的代码），因为丢弃它会导致"}
+{"id":"library/alloc/src/vec/mod.rs:1920:ce836c56733e","translation":"    /// 同一块内存被释放两次。要做到这一点，通常的做法是把 `Vec` 包在一个 [`ManuallyDrop`] 里。"}
+{"id":"library/alloc/src/vec/mod.rs:1922:ebf32ad7a6d6","translation":"    /// # 示例"}
+{"id":"library/alloc/src/vec/mod.rs:1940:783b2570455d","translation":"    /// 多亏了上面关于别名的保证，下面这段代码是合法的："}
+{"id":"library/alloc/src/vec/mod.rs:1954:300c509470bd","translation":"    /// 用 [`Box`]（它内部会用 [`dealloc`]）来释放一个向量："}

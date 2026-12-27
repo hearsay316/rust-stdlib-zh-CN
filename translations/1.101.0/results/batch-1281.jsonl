@@ -1,0 +1,28 @@
+{"id":"library/core/src/sync/atomic.rs:2200:6c2e87bb3e5b","translation":"    /// [`Relaxed`]。失败时的顺序只能是 [`SeqCst`]、[`Acquire`] 或 [`Relaxed`]。"}
+{"id":"library/core/src/sync/atomic.rs:2202:0edaa9e8226e","translation":"    /// **注意：**这个方法只在支持对指针进行原子操作的平台"}
+{"id":"library/core/src/sync/atomic.rs:2203:fb6a11a47b94","translation":"    /// 上可用。"}
+{"id":"library/core/src/sync/atomic.rs:2205:4afba960c71b","translation":"    /// # 示例"}
+{"id":"library/core/src/sync/atomic.rs:2222:8dc69d88f8ef","translation":"    /// # 注意事项"}
+{"id":"library/core/src/sync/atomic.rs:2224:9dbb47fa506a","translation":"    /// `compare_exchange` 是一种[比较并交换操作][compare-and-swap operation]，因此有 CAS 操作"}
+{"id":"library/core/src/sync/atomic.rs:2225:bf8df7fe44c1","translation":"    /// 常见的缺点。尤其是，先读取这个值，再配合之前的那次读取进行一次成功的"}
+{"id":"library/core/src/sync/atomic.rs:2226:6453934cffd6","translation":"    /// `compare_exchange`，*并不能确保*其他线程没有"}
+{"id":"library/core/src/sync/atomic.rs:2227:29d03e8f41fc","translation":"    /// 在这期间改变过这个值！通常重要的是，当*相等*检查"}
+{"id":"library/core/src/sync/atomic.rs:2228:fcc89b648748","translation":"    /// 被用在 `compare_exchange` 里来检查某个值的*同一性*时，但相等"}
+{"id":"library/core/src/sync/atomic.rs:2229:164f3debe6c2","translation":"    /// 并不一定意味着同一。对指针来说这是特别常见的情况，因为"}
+{"id":"library/core/src/sync/atomic.rs:2230:2ada5eefe2ec","translation":"    /// 一个指针持有相同的地址，并不意味着那个地址上存在同一个对象！"}
+{"id":"library/core/src/sync/atomic.rs:2231:13d40ae3b883","translation":"    /// 在这种情况下，`compare_exchange` 可能导致 [ABA 问题][ABA problem]。"}
+{"id":"library/core/src/sync/atomic.rs:2233:dc8c75c60f2c","translation":"    /// [ABA Problem]: https://en.wikipedia.org/wiki/ABA_problem"}
+{"id":"library/core/src/sync/atomic.rs:2234:6195c7d406c1","translation":"    /// [compare-and-swap operation]: https://en.wikipedia.org/wiki/Compare-and-swap"}
+{"id":"library/core/src/sync/atomic.rs:2254:d50c0714e236","translation":"    /// 它是 [`AtomicPtr::try_update`] 的别名。"}
+{"id":"library/core/src/sync/atomic.rs:2276:61022b8263f6","translation":"    /// 取出当前的值，并对它应用一个会返回可选"}
+{"id":"library/core/src/sync/atomic.rs:2277:429a32df9ecb","translation":"    /// 新值的函数。返回一个 `Result`，内容是 `Ok(previous_value)`（如果函数"}
+{"id":"library/core/src/sync/atomic.rs:2278:038b2142002e","translation":"    /// 返回了 `Some(_)`），否则是 `Err(previous_value)`。"}
+{"id":"library/core/src/sync/atomic.rs:2280:cfa32ea0c66d","translation":"    /// 另请参阅：[`update`](`AtomicPtr::update`)。"}
+{"id":"library/core/src/sync/atomic.rs:2282:b38e8eddd250","translation":"    /// 注意：如果在此期间这个值被"}
+{"id":"library/core/src/sync/atomic.rs:2283:0f70e5d0a62d","translation":"    /// 其他线程改过了，这个函数可能会被调用多次，"}
+{"id":"library/core/src/sync/atomic.rs:2284:8508d9744fee","translation":"    /// 只要函数仍然返回 `Some(_)`；但"}
+{"id":"library/core/src/sync/atomic.rs:2285:ebd15ea94d5f","translation":"    /// 对存储的值来说，这个函数只会被应用一次。"}
+{"id":"library/core/src/sync/atomic.rs:2287:84c49c6d4055","translation":"    /// `try_update` 接收两个 [`Ordering`] 参数，用来描述这次操作的"}
+{"id":"library/core/src/sync/atomic.rs:2288:63a101b2e547","translation":"    /// 内存顺序。第一个描述的是这次操作最终成功时所要求的"}
+{"id":"library/core/src/sync/atomic.rs:2289:66e11f0b9bfc","translation":"    /// 顺序，而第二个描述的是"}
+{"id":"library/core/src/sync/atomic.rs:2290:0c42594f45e2","translation":"    /// 读取操作所要求的顺序。它们分别对应的是成功顺序和失败顺序，来自"}

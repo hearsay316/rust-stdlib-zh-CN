@@ -1,0 +1,27 @@
+{"id": "library/std/src/sys/platform_version/darwin/mod.rs:183:a77fef2ff97a", "translation": "/// 具体来说，读取 `ProductVersion` 和 `iOSSupportVersion` 两个键的值。在模拟器上，则从"}
+{"id": "library/std/src/sys/platform_version/darwin/mod.rs:184:444b21b991a6", "translation": "/// `$IPHONE_SIMULATOR_ROOT/System/Library/CoreServices/SystemVersion.plist` 文件中读取。"}
+{"id": "library/std/src/sys/platform_version/darwin/mod.rs:186:e7bd36a51b3e", "translation": "/// 这个文件从 macOS 10.3 起就有了，远早于编译器支持的最低版本。"}
+{"id": "library/std/src/sys/platform_version/darwin/mod.rs:187:004714abc676", "translation": "/// 截至本文撰写时，`rustc` 支持的最低版本是 macOS 10.12。"}
+{"id": "library/std/src/sys/platform_version/darwin/mod.rs:189:c0b4d0c1c0c9", "translation": "/// # 实现"}
+{"id": "library/std/src/sys/platform_version/darwin/mod.rs:191:d5385124e688", "translation": "/// 这里的做法和 `compiler-rt` 大致相同：在运行时查找 CoreFoundation"}
+{"id": "library/std/src/sys/platform_version/darwin/mod.rs:192:1e188edf728f", "translation": "/// 中解析 PList（属性列表，一种保存配置数据的文件格式）的工具，这样就不用自己重新实现，"}
+{"id": "library/std/src/sys/platform_version/darwin/mod.rs:193:6a3eb0a20d44", "translation": "/// 也不用在 `std` 中加入一套完整的 PList 解析器，后者的开销似乎不小。"}
+{"id": "library/std/src/sys/platform_version/darwin/mod.rs:195:79f1e8ebc9b6", "translation": "/// 如果这个做法不合适，我们 _或许可以_ 自己解析 PList"}
+{"id": "library/std/src/sys/platform_version/darwin/mod.rs:196:d7b3b5b23893", "translation": "/// （它似乎在所有版本中都用纯文本的 \"xml1\" 格式），但这样做似乎容易出问题。"}
+{"id": "library/std/src/sys/platform_version/darwin/mod.rs:205:e4d2241cc722", "translation": "/// 从给定的 PList 解析操作系统版本。"}
+{"id": "library/std/src/sys/platform_version/darwin/mod.rs:207:d76b0b9ce78a", "translation": "/// 为了便于测试，这段逻辑从 [`version_from_plist`] 中拆了出来。"}
+{"id": "library/std/src/sys/platform_version/darwin/mod.rs:258:7af755156c61", "translation": "/// 在 CFDictionary 中查找指定字符串键的值，并把这个值转换为 [`OSVersion`]。"}
+{"id": "library/std/src/sys/platform_version/darwin/mod.rs:313:6e3cbf63b724", "translation": "/// 从 b\"10.1\" 或 b\"14.3.7\" 这样的字节字符串（由字节组成的字符串）中解析操作系统版本。"}
+{"id": "library/std/src/sys/platform_version/darwin/mod.rs:331:c4e08263ba85", "translation": "/// 获取相对于当前环境所有文件所在根目录的路径。"}
+{"id": "library/std/src/sys/platform_version/darwin/public_extern.rs:1:38fc6258b1c1", "translation": "//! # 供其他编译器使用的运行时版本检查 ABI（二进制代码之间的调用约定）"}
+{"id": "library/std/src/sys/platform_version/darwin/public_extern.rs:3:8ddf44489bd2", "translation": "//! Rust 对外提供本文件中的符号（供链接器查找的名称），这样链接（把编译好的代码接在一起）时，"}
+{"id": "library/std/src/sys/platform_version/darwin/public_extern.rs:4:3c4661fa4cab", "translation": "//! 就能接入使用了下列版本检查功能的代码："}
+{"id": "library/std/src/sys/platform_version/darwin/public_extern.rs:5:d6b72a9aab82", "translation": "//! - Clang 的 `__builtin_available` 宏（在编译时展开成代码的写法）。"}
+{"id": "library/std/src/sys/platform_version/darwin/public_extern.rs:6:b0ed6249daf9", "translation": "//! - Objective-C 的 `@available`。"}
+{"id": "library/std/src/sys/platform_version/darwin/public_extern.rs:7:c77093a83c8a", "translation": "//! - Swift 的 `#available`。"}
+{"id": "library/std/src/sys/platform_version/darwin/public_extern.rs:9:357f064164fc", "translation": "//! 如果 Rust 不提供这些符号，在链接使用了这些功能的"}
+{"id": "library/std/src/sys/platform_version/darwin/public_extern.rs:10:23bba29513ab", "translation": "//! C/Objective-C/Swift 库时就会报错。"}
+{"id": "library/std/src/sys/platform_version/darwin/public_extern.rs:12:65d666e9ba73", "translation": "//! 是否提供这些符号，主要取决于如何优化实现，"}
+{"id": "library/std/src/sys/platform_version/darwin/public_extern.rs:13:13dd568fc6ed", "translation": "//! 不应依赖这些符号始终可用。我们的目标是让用"}
+{"id": "library/std/src/sys/platform_version/darwin/public_extern.rs:14:b06d4a892653", "translation": "//! Clang 的 `__builtin_available`（或类似功能）编译出来的代码始终能正常链接。例如，"}
+{"id": "library/std/src/sys/platform_version/darwin/public_extern.rs:15:4c8c37d9b8eb", "translation": "//! 如果不再支持 Clang 11（Xcode 11），我们可能会移除 `__isOSVersionAtLeast`。"}

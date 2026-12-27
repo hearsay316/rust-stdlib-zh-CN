@@ -1,0 +1,25 @@
+{"id":"library/core/src/ptr/mod.rs:219:0362d2d93017","translation":"//! 通过像 [`offset`]、"}
+{"id":"library/core/src/ptr/mod.rs:220:7bdedbe983df","translation":"//! 借用和指针转换这样的操作从原始指针传递派生的指针隐式继承。有些操作可能会*缩小*派生的"}
+{"id":"library/core/src/ptr/mod.rs:221:79158615e657","translation":"//! 来源信息的权限，限制它能访问多少内存或者它能有效多久（例如借用一个"}
+{"id":"library/core/src/ptr/mod.rs:222:8f06c9a9e15a","translation":"//! 子字段和子切片可以缩小来源信息的空间部分，而所有借用都"}
+{"id":"library/core/src/ptr/mod.rs:223:07af9f061f4a","translation":"//! 可以缩小来源信息的时间部分）。不过，没有任何操作能够*扩大*"}
+{"id":"library/core/src/ptr/mod.rs:224:3a1be6d05378","translation":"//! 派生来源信息的权限：即使你“知道”有一个更大的分配，你"}
+{"id":"library/core/src/ptr/mod.rs:225:59485f9f736d","translation":"//! 也不能派生一个有更大来源信息的指针。同样，你不能把两个"}
+{"id":"library/core/src/ptr/mod.rs:226:130265fbc442","translation":"//! 相邻的来源信息“重新合并”成一个（例如用一个 `fn merge(&[T], &[T]) -> &[T]`）。"}
+{"id":"library/core/src/ptr/mod.rs:228:cfaf5a875b2e","translation":"//! 指向某个位置的引用总是至少对这个位置占用的内存拥有来源信息。"}
+{"id":"library/core/src/ptr/mod.rs:229:1a9b5f8edc58","translation":"//! 指向某个切片的引用总是至少对这个切片描述的范围拥有来源信息。"}
+{"id":"library/core/src/ptr/mod.rs:230:721de17b8f3f","translation":"//! 一个引用的来源信息是否以及究竟何时会被“缩小”到*正好*覆盖"}
+{"id":"library/core/src/ptr/mod.rs:231:6b6ca19f2e09","translation":"//! 它指向的内存，目前还没有确定。"}
+{"id":"library/core/src/ptr/mod.rs:233:112811ba57b2","translation":"//! *共享*引用拥有的来源信息永远只允许从内存读取，"}
+{"id":"library/core/src/ptr/mod.rs:234:e2c040b910b5","translation":"//! 永远不允许写入，但在 [`UnsafeCell`] 内部除外。"}
+{"id":"library/core/src/ptr/mod.rs:236:a1fe698bce69","translation":"//! 来源信息会影响一个程序是否有未定义行为："}
+{"id":"library/core/src/ptr/mod.rs:238:b6f460903270","translation":"//! * 通过一个对该内存没有来源信息的指针访问"}
+{"id":"library/core/src/ptr/mod.rs:239:a9964c59e734","translation":"//!   那块内存是未定义行为。注意，位于其来源信息“末尾”的指针实际上并没有超出它的"}
+{"id":"library/core/src/ptr/mod.rs:240:0d54b613d667","translation":"//!   来源信息，它只是有 0 个可以加载/存储的字节。零大小的访问不需要任何"}
+{"id":"library/core/src/ptr/mod.rs:241:af626f0e9268","translation":"//!   来源信息，因为它们访问的是一个空的内存范围。"}
+{"id":"library/core/src/ptr/mod.rs:243:512e51c71340","translation":"//! * 用 [`offset`] 把一个指针移动跨越一段不包含在"}
+{"id":"library/core/src/ptr/mod.rs:244:143a251dc382","translation":"//!   它派生自的那次分配中的内存范围，或者用 [`offset_from`] 计算两个指针的距离，而它们不是"}
+{"id":"library/core/src/ptr/mod.rs:245:3223f7848de0","translation":"//!   从同一次分配派生的。来源信息用来确切说明“派生自”到底"}
+{"id":"library/core/src/ptr/mod.rs:246:b36e1ddccd72","translation":"//!   是什么意思：一个指针的谱系会被追溯到它所源自的原始指针，"}
+{"id":"library/core/src/ptr/mod.rs:247:91485315d4d0","translation":"//!   这样就确定了相关的分配。特别是，移动一个"}
+{"id":"library/core/src/ptr/mod.rs:248:81cbea41bf44","translation":"//!   派生自现在已经释放的东西的指针总是未定义行为（UB），除非偏移量是 0。"}

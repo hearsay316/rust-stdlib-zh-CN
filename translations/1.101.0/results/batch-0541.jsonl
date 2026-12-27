@@ -1,0 +1,29 @@
+{"id": "library/core/src/intrinsics/mod.rs:2484:8d61eb284272", "translation": "/// 那一个函数，因此这两个函数都必须接受同一类型的"}
+{"id": "library/core/src/intrinsics/mod.rs:2485:e597f5cb84ef", "translation": "/// 参数。两个函数都必须返回 RET。"}
+{"id": "library/core/src/intrinsics/mod.rs:2487:5ea06c665fe5", "translation": "/// # 稳定性方面的注意事项"}
+{"id": "library/core/src/intrinsics/mod.rs:2489:681b3f0943bb", "translation": "/// Rust 还没有决定是否允许 `const fn` 自己判断它"}
+{"id": "library/core/src/intrinsics/mod.rs:2490:0e742f4c7c97", "translation": "/// 是在编译期（compile-time，编译的时候）还是在运行期（runtime，程序运行的时候）执行。因此，只要是在稳定版（stable，正式发布的版本）代码能访问到的地方使用这个"}
+{"id": "library/core/src/intrinsics/mod.rs:2491:3d3cbebb3939", "translation": "/// intrinsic，最关键的就是："}
+{"id": "library/core/src/intrinsics/mod.rs:2492:bce43308dfca", "translation": "/// 那个稳定的 `const fn` 在两种"}
+{"id": "library/core/src/intrinsics/mod.rs:2493:ff5e0a4c2d29", "translation": "/// 执行方式下的整体行为必须相同。（这里，未定义行为被算作与任何其他行为“相同”，"}
+{"id": "library/core/src/intrinsics/mod.rs:2494:bdc86699678c", "translation": "/// 所以如果这个函数在运行期表现出未定义行为，"}
+{"id": "library/core/src/intrinsics/mod.rs:2495:819a4d6297fe", "translation": "/// 那么它在编译期就可以想怎么做就怎么做。）"}
+{"id": "library/core/src/intrinsics/mod.rs:2497:47cc57d9655a", "translation": "/// 下面这个例子说明了它可能怎样引发问题："}
+{"id": "library/core/src/intrinsics/mod.rs:2520:209d762edf79", "translation": "/// 目前，这样的断言总是会成功；在 Rust 做出"}
+{"id": "library/core/src/intrinsics/mod.rs:2521:2084559e5da8", "translation": "/// 别的决定之前，都不应该违反这条原则。"}
+{"id": "library/core/src/intrinsics/mod.rs:2533:55d8e50cb1c9", "translation": "/// 一个宏，用来让调用 const_eval_select 更方便。用法如下："}
+{"id": "library/core/src/intrinsics/mod.rs:2544:5e492dfa1898", "translation": "/// `@capture` 块声明了外围的哪些变量或表达式可以在"}
+{"id": "library/core/src/intrinsics/mod.rs:2545:11ebd4bffcee", "translation": "/// `if const` 里面使用。"}
+{"id": "library/core/src/intrinsics/mod.rs:2546:aeeca86c9da7", "translation": "/// 注意，这个 `if` 的两个分支实际上各自会变成一个独立的函数，这正是为什么"}
+{"id": "library/core/src/intrinsics/mod.rs:2547:4f3d147f41d0", "translation": "/// 这个宏支持为这些函数设置属性。这两个函数都会被标上 `#[inline]`。"}
+{"id": "library/core/src/intrinsics/mod.rs:2549:c7a4b125d2d9", "translation": "/// 关于这个intrinsic的规则和要求，请看 [`const_eval_select()`]。"}
+{"id": "library/core/src/intrinsics/mod.rs:2594:3da7dc0cb3ff", "translation": "/// 返回参数的值能否在"}
+{"id": "library/core/src/intrinsics/mod.rs:2595:6b32b0382eec", "translation": "/// 编译期被静态地确定（statically known，也就是不用运行程序，编译时就已经知道它的值）。"}
+{"id": "library/core/src/intrinsics/mod.rs:2597:ffb20dac52b6", "translation": "/// 当有一种代码写法能让程序在"}
+{"id": "library/core/src/intrinsics/mod.rs:2598:b52a08fc0dfc", "translation": "/// 某些变量的值已知时跑得 *更快*，但在"}
+{"id": "library/core/src/intrinsics/mod.rs:2599:d45a46c1f65a", "translation": "/// 一般情况下跑得 *更慢* 时，这个函数就很有用：可以用 `if is_val_statically_known(var)`"}
+{"id": "library/core/src/intrinsics/mod.rs:2600:5bd508e87ac0", "translation": "/// 来在这两种写法之间做选择。这个 `if` 会被优化掉，"}
+{"id": "library/core/src/intrinsics/mod.rs:2601:dc042481dec8", "translation": "/// 最后只留下想要的那条分支。"}
+{"id": "library/core/src/intrinsics/mod.rs:2603:e82c5137ba01", "translation": "/// 正式地说（按语言的规则来说），这个函数会不确定地（non-deterministically，结果不固定）返回 `true`"}
+{"id": "library/core/src/intrinsics/mod.rs:2604:6700afa92b5d", "translation": "/// 或 `false`，调用者必须保证在这两种情况下程序的行为都是健全的（sound，不会出问题）。"}
+{"id": "library/core/src/intrinsics/mod.rs:2605:73fbde0906de", "translation": "/// 换句话说，下面的代码有 *未定义行为*（Undefined Behavior，Rust 不规定会发生什么）："}

@@ -1,0 +1,31 @@
+{"id":"library/core/src/any.rs:926:92fa1ad77fe9","translation":"/// 至少目前是这样。"}
+{"id":"library/core/src/any.rs:928:b175e9eff96f","translation":"/// # 示例"}
+{"id":"library/core/src/any.rs:930:dd835dc8e1f5","translation":"/// 打印默认的整数类型和浮点类型。"}
+{"id":"library/core/src/any.rs:950:f46074517f9c","translation":"/// 一个 trait，会自动为所有不带关联类型约束的 `dyn Trait<'b, C> + 'a` 实现。"}
+{"id":"library/core/src/any.rs:951:6ad4038edeb8","translation":"/// 这里的生命周期参数，应当与用来约束那些泛型类型参数的生命周期一致，"}
+{"id":"library/core/src/any.rs:952:4990c5ad1dd2","translation":"/// 这些泛型类型参数之后会被转换成由 `TryAsDynCompatible` 约束的 dyn trait。"}
+{"id":"library/core/src/any.rs:954:ada727878598","translation":"/// 这是必需的，有了它，`try_as_dyn` 才能健全地（不破坏内存安全）把非 'static 类型"}
+{"id":"library/core/src/any.rs:955:f4ddd10f2de9","translation":"/// 转换成 `dyn Trait`。"}
+{"id":"library/core/src/any.rs:957:3aba5144e70b","translation":"/// 注意：这些要求足以保证健全性（内存安全），但并不确定"}
+{"id":"library/core/src/any.rs:958:02037d883e88","translation":"/// 它们是否都必要。我们也许可以去掉其中一些要求，改用"}
+{"id":"library/core/src/any.rs:959:930613eadc6c","translation":"/// 更精确的要求。"}
+{"id":"library/core/src/any.rs:966:b3dea21cca57","translation":"/// 如果 `T` 可以被强制转换（自动转换类型）为 dyn trait 类型 `U`，就返回 `Some(&U)`；否则返回 `None`。"}
+{"id":"library/core/src/any.rs:968:7a3cb16e675f","translation":"/// <div class=\"warning\">"}
+{"id":"library/core/src/any.rs:970:3cc10682d328","translation":"/// 这个函数是按“尽力而为”的方式实现的。我们并不总能判断出"}
+{"id":"library/core/src/any.rs:971:74afc33f7513","translation":"/// 某个泛型类型是否实现了某个 trait，所以这个函数可能给出假阴性（漏判），"}
+{"id":"library/core/src/any.rs:972:aff25f53fe84","translation":"/// 也就是说，即使 `T` 实现了所请求的 trait，它也可能返回 `None`。"}
+{"id":"library/core/src/any.rs:974:4afa5b47a71d","translation":"/// 如果 `T` *没有*实现所请求的 trait，`try_as_dyn` 保证返回 `None`；"}
+{"id":"library/core/src/any.rs:975:70e16d33cea4","translation":"/// 但它从来不保证一定返回 `Some`。它的用途是做性能"}
+{"id":"library/core/src/any.rs:976:93742414403c","translation":"/// 优化和调试。对于某个类型来说，`try_as_dyn` 调用成功这件事，绝不能"}
+{"id":"library/core/src/any.rs:977:293fa0d11e95","translation":"/// 被当作正确性的依据（也就是说，即使 `try_as_dyn` 错误地返回了"}
+{"id":"library/core/src/any.rs:978:cd902e432cbb","translation":"/// `None`），调用者也必须能正确运行。"}
+{"id":"library/core/src/any.rs:980:7b01520ad39c","translation":"/// </div>"}
+{"id":"library/core/src/any.rs:982:c16b23865d95","translation":"/// # 假阴性的例子"}
+{"id":"library/core/src/any.rs:984:c585900ba231","translation":"/// 在实际使用中，有些情况下 `try_as_dyn::<T, dyn Trait>` 会返回 `None`，"}
+{"id":"library/core/src/any.rs:985:a06d3377c090","translation":"/// 尽管 `T` 其实实现了 `Trait`。比如："}
+{"id":"library/core/src/any.rs:986:7d59bddfeae3","translation":"/// * `T` 对 `Trait` 的实现依赖生命周期"}
+{"id":"library/core/src/any.rs:987:d68588101939","translation":"/// * `T` 对 `Trait` 的实现是内建实现（编译器自带的实现，例如 `dyn Debug` 实现了 `Debug`）"}
+{"id":"library/core/src/any.rs:988:2b36527ccacc","translation":"/// * `T` 对 `Trait` 的实现带有 trait 约束，而要判断这个约束，需要一层层地推断"}
+{"id":"library/core/src/any.rs:989:6564381dab2e","translation":"/// 依赖生命周期的实现或内建实现"}
+{"id":"library/core/src/any.rs:991:a5a23cfdf252","translation":"/// 这个列表并不完整。关于这些限制，有一份更详细的文档，地址是"}
+{"id":"library/core/src/any.rs:992:4a1020dff96b","translation":"/// <https://doc.rust-lang.org/unstable-book/library-features/try-as-dyn.html>。不过，要点在下面"}

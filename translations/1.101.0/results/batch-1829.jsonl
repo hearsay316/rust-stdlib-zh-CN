@@ -1,0 +1,26 @@
+{"id":"library/std/src/sys/thread_local/destructors/linux_like.rs:6:b81c0302ea64","translation":"//! 我们想要的功能：它会安排一个回调，这个回调会在线程退出时带着"}
+{"id":"library/std/src/sys/thread_local/destructors/linux_like.rs:7:a809b1ef4c0f","translation":"//! 提供的参数被运行。"}
+{"id":"library/std/src/sys/thread_local/destructors/linux_like.rs:9:a2f7293aaed8","translation":"//! 遗憾的是，我们支持的最低 glibc 版本（在撰写本文时）"}
+{"id":"library/std/src/sys/thread_local/destructors/linux_like.rs:10:14b97336020e","translation":"//! 是 2.17，所以我们只能弱链接这个符号，并且需要使用"}
+{"id":"library/std/src/sys/thread_local/destructors/linux_like.rs:11:ceef21771c3c","translation":"//! [`list`](super::list) 析构函数实现作为后备方案。"}
+{"id":"library/std/src/sys/thread_local/destructors/linux_like.rs:16:1bf7bf3bebae","translation":"    /// 这样做是必要的，因为 std 默认链接到的 __cxa_thread_atexit_impl 实现"}
+{"id":"library/std/src/sys/thread_local/destructors/linux_like.rs:17:7c5972c571ef","translation":"    /// 可能是一个 C 或 C++ 实现，而它并没有"}
+{"id":"library/std/src/sys/thread_local/destructors/linux_like.rs:18:99268f1824fe","translation":"    /// 使用 Clang 的整数规范化选项来编译。"}
+{"id":"library/std/src/sys/thread_local/destructors/list.rs:22:61721e1ca91c","translation":"/// [`guard`] 模块包含一些和平台有关的函数，如果已经调用过"}
+{"id":"library/std/src/sys/thread_local/destructors/list.rs:23:feffaac51807","translation":"/// [`guard::enable`]，它们会在线程退出时运行这个函数。"}
+{"id":"library/std/src/sys/thread_local/destructors/list.rs:25:28f3015bb8cc","translation":"/// # 安全要求"}
+{"id":"library/std/src/sys/thread_local/destructors/list.rs:27:5d694f950f24","translation":"/// 只能在线程退出时运行，以保证在 TLS 变量被销毁时"}
+{"id":"library/std/src/sys/thread_local/destructors/list.rs:28:0e00b22f487f","translation":"/// 没有任何仍然有效的引用指向它们。"}
+{"id":"library/std/src/sys/thread_local/guard/aix.rs:1:bf40989c7dfb","translation":"//! AIX 使用 `__pt_atexit_np` 来注册线程析构函数。"}
+{"id":"library/std/src/sys/thread_local/guard/aix.rs:2:67b2782400f0","translation":"//! 调用它会注册一个回调，这个回调会在线程终止时运行，"}
+{"id":"library/std/src/sys/thread_local/guard/aix.rs:3:2bd185570617","translation":"//! 也会在进程退出时运行（针对主线程）。"}
+{"id":"library/std/src/sys/thread_local/guard/apple.rs:1:105a980af745","translation":"//! macOS 允许通过 _tlv_atexit 注册析构函数。但由于在 TLS 析构函数"}
+{"id":"library/std/src/sys/thread_local/guard/apple.rs:2:c9d4ec32d375","translation":"//! 正在运行时调用它是未定义行为（UB），所以我们仍然需要保留自己的"}
+{"id":"library/std/src/sys/thread_local/guard/apple.rs:3:815c4e7dfbcf","translation":"//! 析构函数列表。"}
+{"id":"library/std/src/sys/thread_local/guard/key.rs:1:9371705109e2","translation":"//! 很多 UNIX 平台都没有专门的办法为原生 TLS"}
+{"id":"library/std/src/sys/thread_local/guard/key.rs:2:ba37f740932d","translation":"//! （也就是 `#[thread_local] static`）注册析构函数。作为替代，我们使用一个带析构函数的 TLS 键，它会运行"}
+{"id":"library/std/src/sys/thread_local/guard/key.rs:3:b4f21e1e167b","translation":"//! 析构函数列表里所有的原生 TLS 析构函数。它也会运行 `rt::thread_cleanup`。"}
+{"id":"library/std/src/sys/thread_local/guard/key.rs:46:668c37f22ca1","translation":"    /// 在使用基于键的 TLS 的平台上，系统会替我们运行析构函数，所以我们不必"}
+{"id":"library/std/src/sys/thread_local/guard/key.rs:47:50d0ee0b4710","translation":"    /// 调用 `destructors::run`。不过，我们仍然必须确保 [`crate::rt::thread_cleanup`]"}
+{"id":"library/std/src/sys/thread_local/guard/key.rs:48:0c5035b350af","translation":"    /// 被调用。而且我们应该确保它是在丢弃所有普通的 Rust 线程本地变量之后，才*最后*被调用。"}
+{"id":"library/std/src/sys/thread_local/guard/key.rs:49:9d4305d15d50","translation":"    /// 这是通过把一个 TLS 析构函数的执行推迟到"}

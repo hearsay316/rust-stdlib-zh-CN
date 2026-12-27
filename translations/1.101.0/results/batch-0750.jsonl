@@ -1,0 +1,29 @@
+{"id":"library/core/src/mem/mod.rs:1462:a74596ba8bce","translation":"/// # 稳定性"}
+{"id":"library/core/src/mem/mod.rs:1464:7b8b58a83b90","translation":"/// 如果枚举的定义变了，枚举变体的判别值也可能跟着变。不过，只要用的是同一个编译器，某个变体的判别值"}
+{"id":"library/core/src/mem/mod.rs:1465:c08055474901","translation":"/// 在多次编译之间是不会变的。更多细节请看 [Rust 参考手册][Reference]，"}
+{"id":"library/core/src/mem/mod.rs:1466:1f85a9aec3a8","translation":"/// 那里有进一步的说明。"}
+{"id":"library/core/src/mem/mod.rs:1468:a712e2f7368e","translation":"/// [Reference]: ../../reference/items/enumerations.html#custom-discriminant-values-for-fieldless-enumerations"}
+{"id":"library/core/src/mem/mod.rs:1470:44bf734e6541","translation":"/// [`Discriminant<T>`] 的值和 `T` 中的任何*自由生命周期*（free lifetime，像普通参数那样直接写出来的生命周期）都没有关系。因此，"}
+{"id":"library/core/src/mem/mod.rs:1471:af67f6e3aff8","translation":"/// 把 `Discriminant<Foo<'a>>` 当作 `Discriminant<Foo<'b>>` 来读或写（无论是通过"}
+{"id":"library/core/src/mem/mod.rs:1472:8dae92a28009","translation":"/// [`transmute`] 还是别的办法），永远是健全的（不会造成未定义行为）。但请注意，这一点对其他种类的"}
+{"id":"library/core/src/mem/mod.rs:1473:6d196cc38528","translation":"/// 泛型参数，以及对高阶生命周期（higher-ranked lifetime，意思是“对任意生命周期都成立”）来说，**并不**成立；`Discriminant<Foo<A>>` 和"}
+{"id":"library/core/src/mem/mod.rs:1474:29dd52394697","translation":"/// `Discriminant<Foo<B>>`，以及 `Discriminant<Bar<dyn for<'a> Trait<'a>>>` 和"}
+{"id":"library/core/src/mem/mod.rs:1475:76ee719fc361","translation":"/// `Discriminant<Bar<dyn Trait<'static>>>`，可能互不兼容。"}
+{"id":"library/core/src/mem/mod.rs:1477:583bdafa2598","translation":"/// # 示例"}
+{"id":"library/core/src/mem/mod.rs:1479:5635662d7f56","translation":"/// 可以用它来比较带有数据的枚举，同时不管"}
+{"id":"library/core/src/mem/mod.rs:1480:2df8a66520af","translation":"/// 数据具体是什么："}
+{"id":"library/core/src/mem/mod.rs:1492:f993a71774bf","translation":"/// ## 获取判别值的数值"}
+{"id":"library/core/src/mem/mod.rs:1494:4d1f730c70df","translation":"/// 注意，用 [`transmute`] 把 [`Discriminant`] 转换成基本类型（primitive，像整数这样的简单类型）是*未定义行为*！"}
+{"id":"library/core/src/mem/mod.rs:1496:32817eeb4cde","translation":"/// 如果一个枚举只有单元变体（不带任何数据的变体），那么可以通过"}
+{"id":"library/core/src/mem/mod.rs:1497:dc6e1e12acbc","translation":"/// [`as`] 强制转换来获取判别值的数值："}
+{"id":"library/core/src/mem/mod.rs:1511:7decb57e1bc1","translation":"/// 如果一个枚举明确选用了[原始表示形式][primitive representation]来存放它的判别值，"}
+{"id":"library/core/src/mem/mod.rs:1512:27216db4b280","translation":"/// 那么就可以用指针去读取存放判别值的那块内存位置。"}
+{"id":"library/core/src/mem/mod.rs:1513:e22e3d967f9c","translation":"/// 但是，对于使用[默认表示形式][default representation]的枚举，**不能**这样做，因为"}
+{"id":"library/core/src/mem/mod.rs:1514:ca612fbab191","translation":"/// 判别值采用什么样的布局（layout，数据在内存里怎样排列）、存放在哪里，都是没有定义的——它甚至可能"}
+{"id":"library/core/src/mem/mod.rs:1515:1394f6bf1fe8","translation":"/// 根本没有被存储！"}
+{"id":"library/core/src/mem/mod.rs:1517:ff8b65ef820f","translation":"/// [`as`]: ../../std/keyword.as.html"}
+{"id":"library/core/src/mem/mod.rs:1518:36d49bd6f5f3","translation":"/// [primitive representation]: ../../reference/type-layout.html#primitive-representations"}
+{"id":"library/core/src/mem/mod.rs:1519:6edadd90d745","translation":"/// [default representation]: ../../reference/type-layout.html#the-default-representation"}
+{"id":"library/core/src/mem/mod.rs:1555:49d76bd1b732","translation":"/// 返回枚举类型 `T` 中变体的个数。"}
+{"id":"library/core/src/mem/mod.rs:1557:9d1c2e85f2db","translation":"/// 如果 `T` 不是枚举，调用这个函数不会导致未定义行为（UB，Rust 不规定会发生什么），但"}
+{"id":"library/core/src/mem/mod.rs:1558:3fdd19e40f48","translation":"/// 返回值是未指定的。同样，如果 `T` 是一个变体个数超过 `usize::MAX` 的枚举，"}

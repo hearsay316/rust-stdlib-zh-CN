@@ -1,0 +1,32 @@
+{"id": "library/alloc/src/io/buffered/bufwriter.rs:21:4286ac5cac2b", "translation": "/// 比如是一个 <code>[Vec]\\<u8></code>，用它也没有任何好处。"}
+{"id": "library/alloc/src/io/buffered/bufwriter.rs:23:e88273d358ee", "translation": "/// 在 `BufWriter<W>` 被丢弃（不再使用、被销毁）之前，一定要调用 [`flush`]（刷出：把缓冲的数据真正写出去）。"}
+{"id": "library/alloc/src/io/buffered/bufwriter.rs:24:6dc238946501", "translation": "/// 丢弃时虽然会尝试把缓冲区里的内容刷出去，但在丢弃过程中"}
+{"id": "library/alloc/src/io/buffered/bufwriter.rs:25:17f3a6d9a507", "translation": "/// 发生的任何错误都会被忽略。调用 [`flush`] 则能确保缓冲区是空的，"}
+{"id": "library/alloc/src/io/buffered/bufwriter.rs:26:49f54654d2ab", "translation": "/// 这样丢弃时根本不会去尝试"}
+{"id": "library/alloc/src/io/buffered/bufwriter.rs:27:35a45d2f58ef", "translation": "/// 文件操作。"}
+{"id": "library/alloc/src/io/buffered/bufwriter.rs:29:0e6bfde33913", "translation": "/// # 示例"}
+{"id": "library/alloc/src/io/buffered/bufwriter.rs:31:60ad77a2c5b3", "translation": "/// 我们来把 1 到 10 这些数字写到一个 [`TcpStream`] 里："}
+{"id": "library/alloc/src/io/buffered/bufwriter.rs:44:31cab016d3bd", "translation": "/// 因为我们没有用缓冲，所以只能一个一个地写，每写一个字节都要付出"}
+{"id": "library/alloc/src/io/buffered/bufwriter.rs:45:9f346e1c8dfe", "translation": "/// 一次系统调用的开销（额外花费的时间）。用"}
+{"id": "library/alloc/src/io/buffered/bufwriter.rs:46:3a53d04a5c68", "translation": "/// `BufWriter<W>` 就能解决这个问题："}
+{"id": "library/alloc/src/io/buffered/bufwriter.rs:61:a335826a47b5", "translation": "/// 用 `BufWriter<W>` 包装这个流之后，这十次写入会被缓冲区"}
+{"id": "library/alloc/src/io/buffered/bufwriter.rs:62:5fc38b11ff23", "translation": "/// 归拢到一起，等到"}
+{"id": "library/alloc/src/io/buffered/bufwriter.rs:63:10eab3efaf85", "translation": "/// `stream` 被刷出时，它们会在一次系统调用中全部写出去。"}
+{"id": "library/alloc/src/io/buffered/bufwriter.rs:66:9dc2dc4194d4", "translation": "/// [`TcpStream::write`]: ../../std/net/struct.TcpStream.html#method.write"}
+{"id": "library/alloc/src/io/buffered/bufwriter.rs:67:0b627484c4b2", "translation": "/// [`TcpStream`]: ../../std/net/struct.TcpStream.html"}
+{"id": "library/alloc/src/io/buffered/bufwriter.rs:68:0b499a142bfd", "translation": "/// [`flush`]: BufWriter::flush"}
+{"id": "library/alloc/src/io/buffered/bufwriter.rs:84:66783e351a58", "translation": "    /// 创建一个使用默认缓冲区容量的 `BufWriter<W>`。目前这个默认值是 8 KiB，"}
+{"id": "library/alloc/src/io/buffered/bufwriter.rs:85:8fe2770e0c1a", "translation": "    /// 但将来可能会改变。"}
+{"id": "library/alloc/src/io/buffered/bufwriter.rs:87:5a9d374f425d", "translation": "    /// # 示例"}
+{"id": "library/alloc/src/io/buffered/bufwriter.rs:102:6590220abd9c", "translation": "    /// 先尝试分配一个内部缓冲区，*然后* 再调用给定的函数"}
+{"id": "library/alloc/src/io/buffered/bufwriter.rs:103:3db732b7a1d2", "translation": "    /// 来获取内部的写入器 `W`。"}
+{"id": "library/alloc/src/io/buffered/bufwriter.rs:115:f5bb60f9dfbe", "translation": "    /// 创建一个新的 `BufWriter<W>`，它的缓冲区容量至少是指定的值。"}
+{"id": "library/alloc/src/io/buffered/bufwriter.rs:117:8927363f386a", "translation": "    /// # 示例"}
+{"id": "library/alloc/src/io/buffered/bufwriter.rs:119:e809f347f86b", "translation": "    /// 创建一个缓冲区，容量至少为 100 字节。"}
+{"id": "library/alloc/src/io/buffered/bufwriter.rs:135:f95d35e6c390", "translation": "    /// 拆开这个 `BufWriter<W>`，返回底层的写入器。"}
+{"id": "library/alloc/src/io/buffered/bufwriter.rs:137:17ee0ab39e41", "translation": "    /// 返回写入器之前，会先把缓冲区里的内容写出去。"}
+{"id": "library/alloc/src/io/buffered/bufwriter.rs:139:3ba89fe2bf9c", "translation": "    /// # 错误"}
+{"id": "library/alloc/src/io/buffered/bufwriter.rs:141:79dbef3e5c77", "translation": "    /// 如果在刷出缓冲区时出错，会返回 [`Err`]。"}
+{"id": "library/alloc/src/io/buffered/bufwriter.rs:143:f235afe8c2a8", "translation": "    /// # 示例"}
+{"id": "library/alloc/src/io/buffered/bufwriter.rs:163:d709a8cc09ac", "translation": "    /// 拆开这个 `BufWriter<W>`，返回底层的写入器，以及已经缓冲"}
+{"id": "library/alloc/src/io/buffered/bufwriter.rs:164:d954ac95a4f6", "translation": "    /// 但还没写出去的数据。"}

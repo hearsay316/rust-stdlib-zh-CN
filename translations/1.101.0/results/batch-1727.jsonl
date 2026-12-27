@@ -1,0 +1,30 @@
+{"id":"library/std/src/sync/poison.rs:27:3e1ed14dab95","translation":"//! - [`Condvar`]：条件变量，提供在"}
+{"id":"library/std/src/sync/poison.rs:28:5f8f15849686","translation":"//!   等待某个事件发生时阻塞（停下来等待）一个线程的能力。"}
+{"id":"library/std/src/sync/poison.rs:30:a61375e271f9","translation":"//!   条件变量通常和"}
+{"id":"library/std/src/sync/poison.rs:31:c8bc5ffb29a3","translation":"//!   一个布尔谓词（也就是一个条件）以及一把互斥锁关联在一起。"}
+{"id":"library/std/src/sync/poison.rs:32:eba260a074ab","translation":"//!   这个实现与 [`poison::Mutex`](Mutex) 配套使用，"}
+{"id":"library/std/src/sync/poison.rs:33:e7dea6926a98","translation":"//!   而后者使用了毒化机制。"}
+{"id":"library/std/src/sync/poison.rs:34:9c966ce04b83","translation":"//!   因此，[`Condvar::wait()`] 会返回一个 [`LockResult`]，"}
+{"id":"library/std/src/sync/poison.rs:35:7974f8aeddbe","translation":"//!   就像 [`poison::Mutex::lock()`](Mutex::lock) 那样。"}
+{"id":"library/std/src/sync/poison.rs:37:3b68c1a859e8","translation":"//! - [`Mutex`]：互斥机制，它保证"}
+{"id":"library/std/src/sync/poison.rs:38:75bf11e0fd7e","translation":"//!   同一时刻最多只有一个线程能访问某些数据。"}
+{"id":"library/std/src/sync/poison.rs:40:d085bf81fbfb","translation":"//!   在持有锁的时候发生 panic 通常会让互斥锁被毒化，但"}
+{"id":"library/std/src/sync/poison.rs:41:8c10b05fba02","translation":"//!   并不保证在所有情况下都能检测到这种情况。"}
+{"id":"library/std/src/sync/poison.rs:42:b12239c3a8db","translation":"//!   [`Mutex::lock()`] 会返回一个 [`LockResult`]，提供了一种"}
+{"id":"library/std/src/sync/poison.rs:43:44a1079abee8","translation":"//!   处理毒化状态的办法。更多信息请参阅 [`Mutex` 的文档](Mutex#poisoning)。"}
+{"id":"library/std/src/sync/poison.rs:45:9b8b4fca5228","translation":"//! - [`RwLock`]：提供一种互斥机制，它允许"}
+{"id":"library/std/src/sync/poison.rs:46:84a502d1b169","translation":"//!   同时有多个读者，而同一时刻只允许一个"}
+{"id":"library/std/src/sync/poison.rs:47:b04786886acd","translation":"//!   写者。在某些情况下，这比"}
+{"id":"library/std/src/sync/poison.rs:48:a25e6b0066ae","translation":"//!   互斥锁更高效。"}
+{"id":"library/std/src/sync/poison.rs:50:faacac5632b4","translation":"//!   和 [`Mutex`] 一样，这个实现在发生 panic 时通常会被毒化。"}
+{"id":"library/std/src/sync/poison.rs:51:aa8cc70c1527","translation":"//!   不过请注意，只有在 panic 是在 `RwLock`"}
+{"id":"library/std/src/sync/poison.rs:52:cbaf70cb6b48","translation":"//!   被独占锁定（写入模式）的时候发生，它才可能被毒化。如果任何读者发生了 panic，"}
+{"id":"library/std/src/sync/poison.rs:53:8a8c5227fe3e","translation":"//!   那么这把锁不会被毒化。"}
+{"id":"library/std/src/sync/poison.rs:55:c8a87660cd7c","translation":"//! 注意，[`Once`] 类型也使用了毒化机制，但由于它有不会毒化的 `force`"}
+{"id":"library/std/src/sync/poison.rs:56:34db95e46a8e","translation":"//! 方法可用，所以没有单独的 `nonpoison` 版本和 `poison` 版本。"}
+{"id":"library/std/src/sync/poison.rs:58:1fd2940192da","translation":"//! [`Once`]: crate::sync::Once"}
+{"id":"library/std/src/sync/poison.rs:107:c9d51ebb55c9","translation":"    /// 为不带守卫的借用检查这个标志，这时我们只关心已经存在的毒化。"}
+{"id":"library/std/src/sync/poison.rs:113:0fb1c83ee64d","translation":"    /// 为带守卫的借用检查这个标志，这时当 `done` 为真时我们也可能设置毒化。"}
+{"id":"library/std/src/sync/poison.rs:160:6a679c1e03b9","translation":"/// 一种在获取锁时可能被返回的错误类型。"}
+{"id":"library/std/src/sync/poison.rs:162:6a08d1e2e0cb","translation":"/// 只要有线程在锁被持有的时候失败了，[`Mutex`] 和 [`RwLock`] 都会被毒化。"}
+{"id":"library/std/src/sync/poison.rs:163:798392b48da3","translation":"/// 至于什么时候锁会被毒化，其确切含义记录在"}

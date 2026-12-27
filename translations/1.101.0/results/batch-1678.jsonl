@@ -1,0 +1,31 @@
+{"id":"library/std/src/sync/mod.rs:53:4fc44d386adf","translation":"//! 优化的任意组合，只要最终优化后的代码执行时"}
+{"id":"library/std/src/sync/mod.rs:54:c5d48980b97f","translation":"//! 产生的结果和未优化的代码相同。"}
+{"id":"library/std/src/sync/mod.rs:56:51fc8dd47736","translation":"//! 由于现代计算机中涉及的[并发][concurrency]，"}
+{"id":"library/std/src/sync/mod.rs:57:8ef10b111512","translation":"//! 关于程序执行顺序的假设往往是错的。访问"}
+{"id":"library/std/src/sync/mod.rs:58:eaaf46c220d4","translation":"//! 全局变量可能导致不确定的结果，**即使**"}
+{"id":"library/std/src/sync/mod.rs:59:fe6c3c6ab3d0","translation":"//! 禁用了编译器优化，也**仍然有可能**"}
+{"id":"library/std/src/sync/mod.rs:60:c250a0f77731","translation":"//! 引入同步 bug。"}
+{"id":"library/std/src/sync/mod.rs:62:4d7368a310fd","translation":"//! 注意，多亏了 Rust 的安全保证，访问全局（static）"}
+{"id":"library/std/src/sync/mod.rs:63:2227e1e544e7","translation":"//! 变量需要 `unsafe` 代码，前提是我们不使用"}
+{"id":"library/std/src/sync/mod.rs:64:05f5ef1e74b4","translation":"//! 这个模块里的任何同步原语。"}
+{"id":"library/std/src/sync/mod.rs:66:69915463f631","translation":"//! [constant folding]: https://en.wikipedia.org/wiki/Constant_folding"}
+{"id":"library/std/src/sync/mod.rs:67:033768978923","translation":"//! [concurrency]: https://en.wikipedia.org/wiki/Concurrency_(computer_science)"}
+{"id":"library/std/src/sync/mod.rs:69:fcc90bc556d6","translation":"//! ## 乱序执行"}
+{"id":"library/std/src/sync/mod.rs:71:8d0cf4588ced","translation":"//! 指令可能以不同于我们定义的顺序执行，"}
+{"id":"library/std/src/sync/mod.rs:72:4632aceed35f","translation":"//! 原因有很多："}
+{"id":"library/std/src/sync/mod.rs:74:a8f0360e2dec","translation":"//! - **编译器**重排指令：如果编译器能在"}
+{"id":"library/std/src/sync/mod.rs:75:7c20d04309e2","translation":"//!   更早的点发出一条指令，它就会尽量这样做。例如，它"}
+{"id":"library/std/src/sync/mod.rs:76:993601244d9e","translation":"//!   可能把内存读取提升到代码块的开头，让 CPU 可以"}
+{"id":"library/std/src/sync/mod.rs:77:2d4a9bc0cfbc","translation":"//!   开始从内存[预取][prefetching]这些值。"}
+{"id":"library/std/src/sync/mod.rs:79:14c201d1c93d","translation":"//!   在单线程场景中，这会在编写"}
+{"id":"library/std/src/sync/mod.rs:80:2a242b9d2ae5","translation":"//!   信号处理函数或某些种类的底层代码时引起问题。"}
+{"id":"library/std/src/sync/mod.rs:81:50e05734f23e","translation":"//!   使用[编译器栅栏][compiler fences]来阻止这种重排。"}
+{"id":"library/std/src/sync/mod.rs:83:5fce6329eddf","translation":"//! - **单个处理器**[乱序][out-of-order]执行指令："}
+{"id":"library/std/src/sync/mod.rs:84:cdf8b526a6ee","translation":"//!   现代 CPU 能够进行[超标量][superscalar]执行，"}
+{"id":"library/std/src/sync/mod.rs:85:dd189a9a21a0","translation":"//!   也就是说，多条指令可能同时执行，"}
+{"id":"library/std/src/sync/mod.rs:86:87c8cec9de0f","translation":"//!   尽管机器代码描述的是一个顺序过程。"}
+{"id":"library/std/src/sync/mod.rs:88:f9cbf23f2c80","translation":"//!   这种重排由 CPU 透明地处理。"}
+{"id":"library/std/src/sync/mod.rs:90:5869c7cdaf6b","translation":"//! - **多处理器**系统同时执行多个硬件线程："}
+{"id":"library/std/src/sync/mod.rs:91:8ed159ded75e","translation":"//!   在多线程场景中，你可以使用两种"}
+{"id":"library/std/src/sync/mod.rs:92:727a79d2e8ce","translation":"//!   原语来处理同步："}
+{"id":"library/std/src/sync/mod.rs:93:a237d0fc2db6","translation":"//!   - [内存栅栏][memory fences]确保内存访问对"}

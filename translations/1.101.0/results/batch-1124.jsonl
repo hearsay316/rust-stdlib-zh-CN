@@ -1,0 +1,28 @@
+{"id":"library/core/src/ptr/non_null.rs:14:ad9e5919b735","translation":"/// 但由于它多出的一些"}
+{"id":"library/core/src/ptr/non_null.rs:15:29ac5fcee327","translation":"/// 性质，用起来最终更危险。如果你不确定是否应该用 `NonNull<T>`，那就直接用 `*mut T`！"}
+{"id":"library/core/src/ptr/non_null.rs:17:8e0e0cc2e948","translation":"/// 和 `*mut T` 不同，这个指针必须始终非空，即使这个指针"}
+{"id":"library/core/src/ptr/non_null.rs:18:e146886b1f96","translation":"/// 从来没有被解引用。这样枚举就可以把这个被禁止的值"}
+{"id":"library/core/src/ptr/non_null.rs:19:cc0c619663e4","translation":"/// 用作判别值——`Option<NonNull<T>>` 和 `*mut T` 的大小相同。"}
+{"id":"library/core/src/ptr/non_null.rs:20:df365dfeddff","translation":"/// 不过，只要不被解引用，这个指针仍然可以是悬垂的。"}
+{"id":"library/core/src/ptr/non_null.rs:22:f990141a19d8","translation":"/// 和 `*mut T` 不同，`NonNull<T>` 对 `T` 是协变的。对于大多数数据结构和安全抽象，"}
+{"id":"library/core/src/ptr/non_null.rs:23:635081b48f18","translation":"/// 这通常是正确的选择，例如 `Box`、`Rc`、`Arc`、`Vec`"}
+{"id":"library/core/src/ptr/non_null.rs:24:73f6782f9d9a","translation":"/// 和 `LinkedList`。"}
+{"id":"library/core/src/ptr/non_null.rs:26:f06eec53eb6d","translation":"/// 在少数情况下，如果你的类型提供了一种通过 `NonNull<T>` 修改 `T` 的值的方式，"}
+{"id":"library/core/src/ptr/non_null.rs:27:087b9d54cfb4","translation":"/// 并且你需要防止型变带来不健全（例如，如果 `T` 可能是一个生命周期"}
+{"id":"library/core/src/ptr/non_null.rs:28:a6ef6ad69a55","translation":"/// 更短的引用），你就应该添加一个字段让你的类型是不变的，例如"}
+{"id":"library/core/src/ptr/non_null.rs:29:413e39093b36","translation":"/// `PhantomData<Cell<T>>` 或 `PhantomData<&'a mut T>`。"}
+{"id":"library/core/src/ptr/non_null.rs:31:937e55dcf257","translation":"/// 必须是不变的类型的一个例子："}
+{"id":"library/core/src/ptr/non_null.rs:41:c6de93ca1a8d","translation":"/// 注意，`NonNull<T>` 有一个针对 `&T` 的 `From` 实现。不过，这并不"}
+{"id":"library/core/src/ptr/non_null.rs:42:7c13389f756e","translation":"/// 改变下面这个事实：通过（派生自）共享"}
+{"id":"library/core/src/ptr/non_null.rs:43:77d3cf8ba3e5","translation":"/// 引用的指针进行修改是未定义行为，除非修改发生在"}
+{"id":"library/core/src/ptr/non_null.rs:44:cc236d3bbb72","translation":"/// [`UnsafeCell<T>`] 内部。从共享引用创建可变引用也是一样的。"}
+{"id":"library/core/src/ptr/non_null.rs:45:05354f75c862","translation":"/// 在没有 `UnsafeCell<T>` 的情况下使用这个 `From` 实现时，"}
+{"id":"library/core/src/ptr/non_null.rs:46:105ee03ebe8c","translation":"/// 你有责任确保 `as_mut` 永远不会被调用，并且 `as_ptr`"}
+{"id":"library/core/src/ptr/non_null.rs:47:6e48d9662b4e","translation":"/// 永远不会被用来进行修改。"}
+{"id":"library/core/src/ptr/non_null.rs:49:25b4b7119f50","translation":"/// # 布局"}
+{"id":"library/core/src/ptr/non_null.rs:51:b0c726e69020","translation":"/// 保证 `NonNull<T>` 和 `*mut T` 有相同的布局和位有效性，"}
+{"id":"library/core/src/ptr/non_null.rs:52:6f21d438ae2c","translation":"/// 唯一的例外是空指针是无效的。"}
+{"id":"library/core/src/ptr/non_null.rs:53:710bb51ec1d2","translation":"/// 保证 `Option<NonNull<T>>` 和 `*mut T` 是 ABI 兼容的，包括在"}
+{"id":"library/core/src/ptr/non_null.rs:54:f9b4e3e0b67e","translation":"/// FFI 中。"}
+{"id":"library/core/src/ptr/non_null.rs:56:3599217ec80b","translation":"/// 多亏了[空指针优化][null pointer optimization]，"}
+{"id":"library/core/src/ptr/non_null.rs:57:1bbb2339267f","translation":"/// `NonNull<T>` 和 `Option<NonNull<T>>`"}

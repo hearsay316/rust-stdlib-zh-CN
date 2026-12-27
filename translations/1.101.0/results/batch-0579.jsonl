@@ -1,0 +1,34 @@
+{"id":"library/core/src/io/error/repr_bitpacked.rs:102:df7aa8c5ab08","translation":"//! 尽管用指针类型去存放一个有时"}
+{"id":"library/core/src/io/error/repr_bitpacked.rs:103:e43a4de3f412","translation":"//! 可能是整数的东西，确实相当奇怪。"}
+{"id":"library/core/src/io/error/repr_bitpacked.rs:118:1e9f1b29d298","translation":"/// 内部的表示方式。"}
+{"id":"library/core/src/io/error/repr_bitpacked.rs:120:8623b8eea5e9","translation":"/// 更多说明请看模块文档。这里只是为了硬加进一项检查，用来确认我们"}
+{"id":"library/core/src/io/error/repr_bitpacked.rs:121:f4240362ed00","translation":"/// 确实不是 unwind 安全的（unwind-safe，指在 panic 引发栈展开期间也能被安全使用）。"}
+{"id":"library/core/src/io/error/repr_unpacked.rs:1:181d0b479588","translation":"//! 这是一种相当简单的“非压缩”错误表示方式，用在"}
+{"id":"library/core/src/io/error/repr_unpacked.rs:2:b8b90313d0b3","translation":"//! 非 64 位的目标平台上。在那类平台上，压缩的 64 位表示方式行不通，而且"}
+{"id":"library/core/src/io/error/repr_unpacked.rs:3:00344e19f244","translation":"//! 就算行得通也没有好处。"}
+{"id":"library/core/src/io/impls.rs:103:7a4ff9089dfa","translation":"/// `&mut [u8]` 的 Write 实现方式是把数据复制进切片，覆盖"}
+{"id":"library/core/src/io/impls.rs:104:450b12fec33b","translation":"/// 它原有的数据。"}
+{"id":"library/core/src/io/impls.rs:106:ccd410c1fd16","translation":"/// 注意，写入会让切片改为指向尚未写入的那一部分。"}
+{"id":"library/core/src/io/impls.rs:107:aa14a840bdf3","translation":"/// 切片被完全覆盖之后，就会变成空的。"}
+{"id":"library/core/src/io/impls.rs:109:28cb27ad1dbe","translation":"/// 如果要写入的字节数超过了切片的大小，写操作就会"}
+{"id":"library/core/src/io/impls.rs:110:1c8286c37bfd","translation":"/// 返回“短写”（实际写入的字节数比要求的少），最终会返回 `Ok(0)`；在这种情况下，`write_all` 会返回"}
+{"id":"library/core/src/io/impls.rs:111:ae497b203add","translation":"/// 类型为 `ErrorKind::WriteZero` 的错误。"}
+{"id":"library/core/src/io/io_slice.rs:31:6023705667f6","translation":"/// 一种缓冲区类型，配合 `Read::read_vectored` 使用。"}
+{"id":"library/core/src/io/io_slice.rs:33:08ea015e43b8","translation":"/// 从含义上讲，它只是对 `&mut [u8]` 的一层包装，但它保证与"}
+{"id":"library/core/src/io/io_slice.rs:34:1ad57298f64e","translation":"/// Unix 平台上的 `iovec` 类型以及 `WSABUF` 类型 ABI（编译后的代码如何表示和传递数据的约定）兼容，后者用在"}
+{"id":"library/core/src/io/io_slice.rs:35:0885fc8591c5","translation":"/// Windows 上。"}
+{"id":"library/core/src/io/io_slice.rs:54:0c85b8ce1ed7","translation":"    /// 创建一个新的 `IoSliceMut`，它包着一个字节切片。"}
+{"id":"library/core/src/io/io_slice.rs:56:5103055fd59e","translation":"    /// # 可能引发 panic 的情况"}
+{"id":"library/core/src/io/io_slice.rs:58:8b1140ba7dd4","translation":"    /// 在 Windows 上，如果切片大于 4GB，就会 panic。"}
+{"id":"library/core/src/io/io_slice.rs:66:4caf35dfe10b","translation":"    /// 把这个切片的内部游标向前移动。"}
+{"id":"library/core/src/io/io_slice.rs:68:3e1ce667deed","translation":"    /// 另见 [`IoSliceMut::advance_slices`]，它可以推进"}
+{"id":"library/core/src/io/io_slice.rs:69:bb06bbecaaf7","translation":"    /// 多个缓冲区的游标。"}
+{"id":"library/core/src/io/io_slice.rs:71:419910f5b83d","translation":"    /// # 可能引发 panic 的情况"}
+{"id":"library/core/src/io/io_slice.rs:73:5ef72d72e501","translation":"    /// 如果试图把游标推进到超出切片末尾的位置，就会 panic。"}
+{"id":"library/core/src/io/io_slice.rs:75:522c4f89fddb","translation":"    /// # 示例"}
+{"id":"library/core/src/io/io_slice.rs:95:a6ab5e638f94","translation":"    /// 推进一个由切片组成的切片。"}
+{"id":"library/core/src/io/io_slice.rs:97:b365b74c359e","translation":"    /// 它会缩短这个切片，去掉那些已经被完全越过的 `IoSliceMut`。"}
+{"id":"library/core/src/io/io_slice.rs:98:82dcabd5145c","translation":"    /// 如果游标最后停在某个 `IoSliceMut` 的中间，就会修改它，"}
+{"id":"library/core/src/io/io_slice.rs:99:3ce7c9d111b6","translation":"    /// 让它从游标所在的位置开始。"}
+{"id":"library/core/src/io/io_slice.rs:101:804b2fd07257","translation":"    /// 例如，假设我们有一个切片，里面是两个各 8 字节的 `IoSliceMut`，我们推进 10 字节，"}
+{"id":"library/core/src/io/io_slice.rs:102:ec1249721621","translation":"    /// 那么结果里只会剩下第二个 `IoSliceMut`，并且它已经推进了 2 字节。"}

@@ -1,0 +1,30 @@
+{"id":"library/std/src/os/windows/fs/dirs.rs:41:42e9f25fbd9a","translation":"    /// 图形应用程序。"}
+{"id":"library/std/src/os/windows/fs/dirs.rs:43:bb2873be7b4e","translation":"    /// 这个行为将来可能会改变。我们明确保留"}
+{"id":"library/std/src/os/windows/fs/dirs.rs:44:ad7459c4c97e","translation":"    /// 去做的一种改变是：加载这个列表中目前没有的"}
+{"id":"library/std/src/os/windows/fs/dirs.rs:45:450e13048e3f","translation":"    /// 其他常用目录。"}
+{"id":"library/std/src/os/windows/fs/dirs.rs:47:5bde76247c50","translation":"    /// [`cache_home`]: HomeDirs::cache_home"}
+{"id":"library/std/src/os/windows/fs/dirs.rs:48:0d18c34742e1","translation":"    /// [`config_home`]: HomeDirs::config_home"}
+{"id":"library/std/src/os/windows/fs/dirs.rs:49:f73d10176cf7","translation":"    /// [`data_home`]: HomeDirs::data_home"}
+{"id":"library/std/src/os/windows/fs/dirs.rs:50:bdbfcb8d2c32","translation":"    /// [`state_home`]: HomeDirs::state_home"}
+{"id":"library/std/src/os/windows/fs/dirs.rs:54:a50da5d2bec2","translation":"    /// 使用 [已知文件夹][Known Folders] API 加载已知的用户文件夹路径。"}
+{"id":"library/std/src/os/windows/fs/dirs.rs:56:4aa83ff69b90","translation":"    /// 加载的已知文件夹有："}
+{"id":"library/std/src/os/windows/fs/dirs.rs:58:dcb4a889ea22","translation":"    /// | `HomeDirs` | [`KNOWNFOLDERID`] |"}
+{"id":"library/std/src/os/windows/fs/dirs.rs:59:3f0101d25941","translation":"    /// | ---------- | ----------------- |"}
+{"id":"library/std/src/os/windows/fs/dirs.rs:60:0891ccbfc84d","translation":"    /// | [`cache_home`] | [`FOLDERID_LocalAppData`] (`%LOCALAPPDATA%`) |"}
+{"id":"library/std/src/os/windows/fs/dirs.rs:61:c2eacdd75533","translation":"    /// | [`config_home`] | [`FOLDERID_RoamingAppData`] (`%APPDATA%`) |"}
+{"id":"library/std/src/os/windows/fs/dirs.rs:62:db5524625225","translation":"    /// | [`data_home`] | [`FOLDERID_RoamingAppData`] (`%APPDATA%`) |"}
+{"id":"library/std/src/os/windows/fs/dirs.rs:63:f65cf02e8d9d","translation":"    /// | [`state_home`] | [`FOLDERID_LocalAppData`] (`%LOCALAPPDATA%`) |"}
+{"id":"library/std/src/os/windows/fs/dirs.rs:65:1f3cc0364288","translation":"    /// 注意，缓存/状态都放在 LocalAppData 里，而配置/数据"}
+{"id":"library/std/src/os/windows/fs/dirs.rs:66:f548d15a8ff5","translation":"    /// 放在 RoamingAppData 里。多个用户目录总是有可能"}
+{"id":"library/std/src/os/windows/fs/dirs.rs:67:ec9187a9a154","translation":"    /// 被配置成同一个路径，而这是 Windows 平台上常见的"}
+{"id":"library/std/src/os/windows/fs/dirs.rs:68:92e0c1d10613","translation":"    /// 配置，所以不要假定不同用户目录中的文件"}
+{"id":"library/std/src/os/windows/fs/dirs.rs:69:18e2a961f0be","translation":"    /// 不可能互为别名，就更加重要了。"}
+{"id":"library/std/src/os/windows/fs/dirs.rs:71:444257851b47","translation":"    /// # 错误"}
+{"id":"library/std/src/os/windows/fs/dirs.rs:73:330f8ade2737","translation":"    /// 如果底层系统的发现 API 返回错误，就会返回错误。"}
+{"id":"library/std/src/os/windows/fs/dirs.rs:74:016613346171","translation":"    /// 没有配置路径不算错误，会得到一个"}
+{"id":"library/std/src/os/windows/fs/dirs.rs:75:1715a5115594","translation":"    /// `None` 值。"}
+{"id":"library/std/src/os/windows/fs/dirs.rs:77:6d2588c67877","translation":"    /// # 实现特有的行为"}
+{"id":"library/std/src/os/windows/fs/dirs.rs:79:80718853f9e4","translation":"    /// 对当前用户，每个已知文件夹调用一次 [`SHGetKnownFolderPath`]。"}
+{"id":"library/std/src/os/windows/fs/dirs.rs:80:cc826ad7054e","translation":"    /// 如果文件夹不存在，不会创建它。"}
+{"id":"library/std/src/os/windows/fs/dirs.rs:82:855a6e3bb2d4","translation":"    /// 调用这个函数的线程上应该先初始化"}
+{"id":"library/std/src/os/windows/fs/dirs.rs:83:29e64bd5f82b","translation":"    /// COM，否则它可能返回意外的错误。"}

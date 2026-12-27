@@ -1,0 +1,36 @@
+{"id": "library/core/src/ptr/mod.rs:1787:a01b3698f52c", "translation": "/// [valid]: self#safety"}
+{"id": "library/core/src/ptr/mod.rs:1789:fe63b3e3367a", "translation": "/// ## 关于 `packed` 结构体"}
+{"id": "library/core/src/ptr/mod.rs:1791:a9070baf9ea3", "translation": "/// 试图创建一个指向结构体中 `unaligned` 字段的裸指针，所用"}
+{"id": "library/core/src/ptr/mod.rs:1792:9bb8ae93f44e", "translation": "/// 的表达式像 `&packed.unaligned as *const FieldType`，这会创建一个"}
+{"id": "library/core/src/ptr/mod.rs:1793:58c0916373f7", "translation": "/// 中间的未对齐引用，然后才把它转换为裸指针。"}
+{"id": "library/core/src/ptr/mod.rs:1794:1e4a84d0115a", "translation": "/// 这个引用是临时的并且立刻就被转换了，这并不重要，"}
+{"id": "library/core/src/ptr/mod.rs:1795:9134ac24a58d", "translation": "/// 因为编译器总是期望引用是正确对齐的。"}
+{"id": "library/core/src/ptr/mod.rs:1796:ca4369afa6ec", "translation": "/// 因此，使用 `&packed.unaligned as *const FieldType` 会立即在你的程序中造成"}
+{"id": "library/core/src/ptr/mod.rs:1797:b6764d4053a3", "translation": "/// *未定义行为*。"}
+{"id": "library/core/src/ptr/mod.rs:1799:434f946538cc", "translation": "/// 作为替代，你必须用 `&raw const` 语法来创建这个指针。"}
+{"id": "library/core/src/ptr/mod.rs:1800:ddce137ee00e", "translation": "/// 你可以把这样构造的指针和这个函数一起使用。"}
+{"id": "library/core/src/ptr/mod.rs:1802:5ba59b0f4f2d", "translation": "/// 下面是一个例子，说明什么不该做，以及这和 `read_unaligned` 的关系："}
+{"id": "library/core/src/ptr/mod.rs:1824:5a76e397122e", "translation": "/// 不过，直接访问未对齐的字段，例如用 `packed.unaligned`，是安全的。"}
+{"id": "library/core/src/ptr/mod.rs:1826:d2de2a6f1ece", "translation": "/// # 示例"}
+{"id": "library/core/src/ptr/mod.rs:1828:58b799007158", "translation": "/// 从一个字节缓冲区读取一个 `usize` 值："}
+{"id": "library/core/src/ptr/mod.rs:1866:03ef0d849859", "translation": "/// 用给定的值覆盖一个内存位置，不读取也不"}
+{"id": "library/core/src/ptr/mod.rs:1867:455ff963abd3", "translation": "/// 丢弃旧的值。"}
+{"id": "library/core/src/ptr/mod.rs:1869:706e13187a37", "translation": "/// `write` 不会丢弃 `dst` 的内容。这是安全的，但它可能泄漏"}
+{"id": "library/core/src/ptr/mod.rs:1870:ea4d51c232cc", "translation": "/// 分配或资源，所以要小心不要覆盖一个"}
+{"id": "library/core/src/ptr/mod.rs:1871:26f3260263bd", "translation": "/// 应该被丢弃的对象。"}
+{"id": "library/core/src/ptr/mod.rs:1873:9d71ddf7a3e7", "translation": "/// 此外，它不会丢弃 `src`。在语义上，`src` 被移动到了"}
+{"id": "library/core/src/ptr/mod.rs:1874:60a1ac1227c1", "translation": "/// `dst` 所指向的位置。"}
+{"id": "library/core/src/ptr/mod.rs:1876:16896dc8481a", "translation": "/// 这适合用来初始化未初始化的内存，或者覆盖"}
+{"id": "library/core/src/ptr/mod.rs:1877:6afb6b0d7acf", "translation": "/// 之前已经从中[`read`] 过数据的内存。"}
+{"id": "library/core/src/ptr/mod.rs:1879:a7111e679cb1", "translation": "/// # 安全要求"}
+{"id": "library/core/src/ptr/mod.rs:1881:b272cdf02f4a", "translation": "/// 如果违反了下面任何一个条件，行为就是未定义的："}
+{"id": "library/core/src/ptr/mod.rs:1883:192096f28285", "translation": "/// * `dst` 必须对写入[有效][valid]，或者 `T` 必须是 ZST。"}
+{"id": "library/core/src/ptr/mod.rs:1885:baaedecfdc8a", "translation": "/// * `dst` 必须正确对齐。如果没有对齐，请用 [`write_unaligned`] 来"}
+{"id": "library/core/src/ptr/mod.rs:1886:1f672d8d3d96", "translation": "///   代替。"}
+{"id": "library/core/src/ptr/mod.rs:1888:6b483f32a238", "translation": "/// 注意，即使 `T` 的大小是 `0`，这个指针也必须正确对齐。"}
+{"id": "library/core/src/ptr/mod.rs:1890:d2e2df6078c2", "translation": "/// [valid]: self#safety"}
+{"id": "library/core/src/ptr/mod.rs:1892:70f93db30118", "translation": "/// # 示例"}
+{"id": "library/core/src/ptr/mod.rs:1894:16cd74fc7dbb", "translation": "/// 基本用法："}
+{"id": "library/core/src/ptr/mod.rs:1907:dec52d801ff2", "translation": "/// 手动实现 [`mem::swap`]："}
+{"id": "library/core/src/ptr/mod.rs:1977:52db249ae16c", "translation": "/// 用给定的值覆盖一个内存位置，不读取也不"}
+{"id": "library/core/src/ptr/mod.rs:1978:a8453e54aab3", "translation": "/// 丢弃旧的值。"}

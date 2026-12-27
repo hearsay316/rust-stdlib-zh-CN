@@ -1,0 +1,31 @@
+{"id":"library/std/src/sync/mpmc/list.rs:626:595984e39d76","translation":"    /// 如果通道是满的，就返回 `true`。"}
+{"id":"library/std/src/sync/mpmc/mod.rs:1:3c2e48e864e2","translation":"//! 多生产者、多消费者的 FIFO（先进先出）队列通信原语。"}
+{"id":"library/std/src/sync/mpmc/mod.rs:3:2ca4049f00ed","translation":"//! 这个模块通过通道提供基于消息的通信，具体"}
+{"id":"library/std/src/sync/mpmc/mod.rs:4:60799703a404","translation":"//! 由两个类型定义："}
+{"id":"library/std/src/sync/mpmc/mod.rs:6:3c3605b8d5c7","translation":"//! * [`Sender`]"}
+{"id":"library/std/src/sync/mpmc/mod.rs:7:a21296e56d85","translation":"//! * [`Receiver`]"}
+{"id":"library/std/src/sync/mpmc/mod.rs:9:b2a33b43ad28","translation":"//! [`Sender`] 用来向一组 [`Receiver`] 发送数据，发送的每个"}
+{"id":"library/std/src/sync/mpmc/mod.rs:10:ff732bf11563","translation":"//! 数据项只会被投递给（最多）一个接收者。发送者和接收者都是"}
+{"id":"library/std/src/sync/mpmc/mod.rs:11:870b4a97a1c7","translation":"//! 可克隆的（多生产者），这样许多线程可以同时"}
+{"id":"library/std/src/sync/mpmc/mod.rs:12:1c0f74f09532","translation":"//! 向接收者发送数据（多消费者）。"}
+{"id":"library/std/src/sync/mpmc/mod.rs:14:a9c96f5a1a29","translation":"//! 这些通道有两种变体："}
+{"id":"library/std/src/sync/mpmc/mod.rs:16:4ed1a0fc98a7","translation":"//! 1. 异步的、无限缓冲的通道。[`channel`] 函数"}
+{"id":"library/std/src/sync/mpmc/mod.rs:17:17ce21c8c1dc","translation":"//!    会返回一个 `(Sender, Receiver)` 元组，其中所有的发送都是"}
+{"id":"library/std/src/sync/mpmc/mod.rs:18:ac65bd0cfd2b","translation":"//!    **异步的**（它们永远不会为了等待空间可用而阻塞；"}
+{"id":"library/std/src/sync/mpmc/mod.rs:19:8344eb6c1084","translation":"//!    关于阻塞的精确保证，请参阅 [`std::sync`]。）这个通道"}
+{"id":"library/std/src/sync/mpmc/mod.rs:20:571b5152ca19","translation":"//!    在概念上有一个无限的缓冲区。"}
+{"id":"library/std/src/sync/mpmc/mod.rs:22:d6e3ded026df","translation":"//! 2. 同步的、有界的通道。[`sync_channel`] 函数"}
+{"id":"library/std/src/sync/mpmc/mod.rs:23:b329d37f2fd8","translation":"//!    会返回一个 `(Sender, Receiver)` 元组，其中存放"}
+{"id":"library/std/src/sync/mpmc/mod.rs:24:240ea93c4b54","translation":"//!    待处理消息的存储是一个固定大小的预分配缓冲区。所有的发送都是"}
+{"id":"library/std/src/sync/mpmc/mod.rs:25:1c2f7bed9985","translation":"//!    **同步的**，会阻塞直到有缓冲区空间可用。注意"}
+{"id":"library/std/src/sync/mpmc/mod.rs:26:de0b31882708","translation":"//!    上界为 0 是允许的，这会让通道变成一个“会合”"}
+{"id":"library/std/src/sync/mpmc/mod.rs:27:99b31b2c7af2","translation":"//!    （rendezvous）通道，每个发送者把一条消息原子地交给一个接收者。"}
+{"id":"library/std/src/sync/mpmc/mod.rs:29:346a3a26e1ec","translation":"//! [`send`]: Sender::send"}
+{"id":"library/std/src/sync/mpmc/mod.rs:30:9902bb778b14","translation":"//! [`std::sync`]: ../index.html#blocking-guarantees"}
+{"id":"library/std/src/sync/mpmc/mod.rs:32:c6def0c3fe99","translation":"//! ## 断开连接"}
+{"id":"library/std/src/sync/mpmc/mod.rs:34:3e7c120b18c2","translation":"//! 通道上的发送和接收操作都会返回一个 [`Result`]，"}
+{"id":"library/std/src/sync/mpmc/mod.rs:35:92da3769e764","translation":"//! 表明操作是否成功。一次不成功的操作"}
+{"id":"library/std/src/sync/mpmc/mod.rs:36:416b4ecdf21f","translation":"//! 通常意味着通道的另一半已经“挂断”了，"}
+{"id":"library/std/src/sync/mpmc/mod.rs:37:20e37292a9db","translation":"//! 也就是在它所在的线程里被 drop 了。"}
+{"id":"library/std/src/sync/mpmc/mod.rs:39:89210b62e3e7","translation":"//! 一旦通道的一半被释放了，大多数操作就不能"}
+{"id":"library/std/src/sync/mpmc/mod.rs:40:5534301284e3","translation":"//! 再继续取得进展，所以会返回 [`Err`]。许多"}

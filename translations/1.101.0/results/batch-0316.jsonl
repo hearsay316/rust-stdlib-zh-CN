@@ -1,0 +1,26 @@
+{"id":"library/core/src/alloc/mod.rs:164:98286e3a4bd5","translation":"/// 由[*所有权*][*ownership*]一节中收回所有权的条件可知，集合（collection，用来装多个值的数据结构）可以按照下面的做法，把一块内存用作"}
+{"id":"library/core/src/alloc/mod.rs:165:a3ebf0652076","translation":"/// 存储空间："}
+{"id":"library/core/src/alloc/mod.rs:166:bb0e0817dd4b","translation":"/// * 不释放这块内存，"}
+{"id":"library/core/src/alloc/mod.rs:167:1e0872e3d082","translation":"/// * 拥有当初提供这块内存的那个分配器（或者一个等价的分配器），并且"}
+{"id":"library/core/src/alloc/mod.rs:168:3526e6a56051","translation":"/// * 不公开提供对该分配器的 `&mut` 访问。"}
+{"id":"library/core/src/alloc/mod.rs:170:c5f802f152a3","translation":"/// 注意，只是拿着一个指向这块内存的指针，一般是不够的，因为"}
+{"id":"library/core/src/alloc/mod.rs:171:d950edf0f2d5","translation":"/// 当分配器被单独修改或丢弃（drop，不再使用时被清理）时，集合可能会失去所有权。"}
+{"id":"library/core/src/alloc/mod.rs:173:846d1d703532","translation":"/// 即使还存在其他确定仍然活着的等价分配器，集合也仍然"}
+{"id":"library/core/src/alloc/mod.rs:174:7c7da10539d2","translation":"/// 不应该公开提供对自己分配器的 `&mut` 访问，因为这样的 API 可以被用来替换"}
+{"id":"library/core/src/alloc/mod.rs:175:f28be848112c","translation":"/// 分配器，而一旦内存块被用错误的"}
+{"id":"library/core/src/alloc/mod.rs:176:654bd230d175","translation":"/// 分配器释放，就会导致未定义行为。"}
+{"id":"library/core/src/alloc/mod.rs:178:e4a808a94994","translation":"/// 另一方面，集合可以安全地把自己分配器的 `&` 访问公开给不可信的代码。"}
+{"id":"library/core/src/alloc/mod.rs:179:d0fce1ae488a","translation":"/// 这是因为，一个分配器在只拿到"}
+{"id":"library/core/src/alloc/mod.rs:180:8cb649f3cbfa","translation":"/// `&` 访问时，它的安全公开 API 不能用来释放内存，也不能把"}
+{"id":"library/core/src/alloc/mod.rs:181:714c1b5decf0","translation":"/// 内存块的所有权交给分配器。此外，分配器的 unsafe（不安全）公开 API 如果只拿到"}
+{"id":"library/core/src/alloc/mod.rs:182:c701edb469ec","translation":"/// `&` 访问，就必须在文档里说明它对所有权、以及对受影响内存的有效性有什么影响"}
+{"id":"library/core/src/alloc/mod.rs:183:536ae6180d56","translation":"/// （例如，从 [`Global`] 分配来的内存，可以用独立的 [`dealloc`]"}
+{"id":"library/core/src/alloc/mod.rs:184:573a67187514","translation":"/// 函数来释放）。"}
+{"id":"library/core/src/alloc/mod.rs:186:d9811559172a","translation":"/// 注意，如果你把一个分配器移动到它自己分配出来的一块内存里，那么"}
+{"id":"library/core/src/alloc/mod.rs:187:5dcd6b589258","translation":"/// 你就不能释放这块内存，也不能丢弃这个分配器（如果它的析构函数会收回这块内存），"}
+{"id":"library/core/src/alloc/mod.rs:188:cc5773ac0412","translation":"/// 直到你把它从这块内存里移出来为止。"}
+{"id":"library/core/src/alloc/mod.rs:189:0f3fdc6c64b0","translation":"/// 如果这样做，分配器 API 的 `&(mut) self` 参数就会是从指向这块内存的"}
+{"id":"library/core/src/alloc/mod.rs:190:dba4c8bd87a1","translation":"/// 指针派生出来的；这不算是对这块内存的独占所有权，"}
+{"id":"library/core/src/alloc/mod.rs:191:b07b0e90ee84","translation":"/// 而且，如果分配器让某些内存失效，而某个"}
+{"id":"library/core/src/alloc/mod.rs:192:cda0e252d599","translation":"/// `&(mut) self` 参数仍然指向这些内存，就可能立即导致未定义行为。"}
+{"id":"library/core/src/alloc/mod.rs:193:01d76a07a6ac","translation":"/// 一般来说，释放其他内存块仍然是可以的；此外，也可以用一个等价的分配器"}

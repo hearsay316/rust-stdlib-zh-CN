@@ -1,0 +1,30 @@
+{"id":"library/std/src/net/udp.rs:131:e2e15e99a196","translation":"    /// 多出来的字节可能会被丢弃。"}
+{"id":"library/std/src/net/udp.rs:133:0aad020a0638","translation":"    /// 请参阅这个函数针对各平台的文档；如果底层系统"}
+{"id":"library/std/src/net/udp.rs:134:dd07cc8d4bef","translation":"    /// 调用是这样的，那么它的行为和 [`UdpSocket::recv`] 不同被认为是"}
+{"id":"library/std/src/net/udp.rs:135:893b406d5b04","translation":"    /// 正确的。"}
+{"id":"library/std/src/net/udp.rs:137:a45cb791eb48","translation":"    /// # 示例"}
+{"id":"library/std/src/net/udp.rs:153:2813053a49e4","translation":"    /// 在这个套接字上接收一条数据报消息，但不会把它从"}
+{"id":"library/std/src/net/udp.rs:154:fb2b7a2350bd","translation":"    /// 队列里移走。成功时返回读取的字节数和来源地址。"}
+{"id":"library/std/src/net/udp.rs:156:b505cf7df30d","translation":"    /// 调用这个函数时必须传入一个有效且足够大的字节数组 `buf`，"}
+{"id":"library/std/src/net/udp.rs:157:431561142d55","translation":"    /// 能装得下消息的字节。如果消息太长，放不进提供的缓冲区，"}
+{"id":"library/std/src/net/udp.rs:158:c1d582115c13","translation":"    /// 那么只有放得下的字节会被复制到 `buf` 里；多出来的字节不会由"}
+{"id":"library/std/src/net/udp.rs:159:e3cd818f7d04","translation":"    /// 这次调用返回。数据报本身会完整地留在队列里，所以之后用"}
+{"id":"library/std/src/net/udp.rs:160:027a110c246a","translation":"    /// 足够大的缓冲区调用 [`UdpSocket::recv_from`] 仍然能收到完整的"}
+{"id":"library/std/src/net/udp.rs:161:fdcf90e767e5","translation":"    /// 消息。"}
+{"id":"library/std/src/net/udp.rs:163:7f119dc00af3","translation":"    /// 用太小的缓冲区窥视时，是成功并返回被截断的长度，"}
+{"id":"library/std/src/net/udp.rs:164:88bc50fd6e07","translation":"    /// 还是失败，取决于平台。例如，Windows 在这种情况下会返回一个错误"}
+{"id":"library/std/src/net/udp.rs:165:1753b804ab98","translation":"    /// （`WSAEMSGSIZE`）。"}
+{"id":"library/std/src/net/udp.rs:167:2dcbfb4da4de","translation":"    /// 连续调用会返回相同的数据。这是通过传入"}
+{"id":"library/std/src/net/udp.rs:168:6688fa217d5d","translation":"    /// `MSG_PEEK` 标志给底层的 `recvfrom` 系统调用来实现的。"}
+{"id":"library/std/src/net/udp.rs:170:4c9a975966bf","translation":"    /// 不要用这个函数来实现忙等（busy waiting，不停地循环检查），而应该使用 `libc::poll` 来"}
+{"id":"library/std/src/net/udp.rs:171:f6a185a316b2","translation":"    /// 同步一个或多个套接字上的 IO 事件。"}
+{"id":"library/std/src/net/udp.rs:173:f33aea3c730f","translation":"    /// # 示例"}
+{"id":"library/std/src/net/udp.rs:189:5cdc780da9d7","translation":"    /// 通过这个套接字把数据发送到给定的地址。成功时返回写入的"}
+{"id":"library/std/src/net/udp.rs:190:4b26ddb85a44","translation":"    /// 字节数。注意，操作系统可能会拒绝"}
+{"id":"library/std/src/net/udp.rs:191:6306bc64ca94","translation":"    /// 大于 65507 的缓冲区。不过，只有当缓冲区大小超过"}
+{"id":"library/std/src/net/udp.rs:192:465a538ee57d","translation":"    /// `i32::MAX` 时才有可能出现部分写入。"}
+{"id":"library/std/src/net/udp.rs:194:fd77b19c73d1","translation":"    /// 地址类型可以是任何实现了 [`ToSocketAddrs`] trait 的类型。具体的"}
+{"id":"library/std/src/net/udp.rs:195:36640fdb88c2","translation":"    /// 例子请参阅它的文档。"}
+{"id":"library/std/src/net/udp.rs:197:3c8a27256c07","translation":"    /// `addr` 可能对应多个地址，但 `send_to`"}
+{"id":"library/std/src/net/udp.rs:198:753f4e7e95b3","translation":"    /// 只会把数据发送到 `addr` 给出的第一个地址。"}
+{"id":"library/std/src/net/udp.rs:200:ce94187005dd","translation":"    /// 当本地套接字的 IP 版本"}

@@ -1,0 +1,29 @@
+{"id":"library/core/src/mem/maybe_uninit.rs:301:72d1fed51fc5","translation":"/// 这样一来，返回值的来源（指针附带的内存访问权限信息）可能不同于原值。"}
+{"id":"library/core/src/mem/maybe_uninit.rs:302:9e8184e6b3f7","translation":"/// 即使是直接返回传入值的恒等函数，也是一样："}
+{"id":"library/core/src/mem/maybe_uninit.rs:308:3a7b40d612c6","translation":"/// 注意：如果一个值在本应是填充字节的位置存有已初始化的字节，"}
+{"id":"library/core/src/mem/maybe_uninit.rs:309:6a1df06a9a9a","translation":"/// 移动或复制这个值时，可能会丢掉那些字节原有的"}
+{"id":"library/core/src/mem/maybe_uninit.rs:310:cae01673c750","translation":"/// 内容。因此，虽然原值不变，"}
+{"id":"library/core/src/mem/maybe_uninit.rs:311:27de2e2531c6","translation":"/// 用来*表示*这个值的字节却可能改变。同样，"}
+{"id":"library/core/src/mem/maybe_uninit.rs:312:4be0dd04c7ed","translation":"/// 这也适用于 `trivial_identity`。"}
+{"id":"library/core/src/mem/maybe_uninit.rs:314:49f5db10ad32","translation":"/// 注意：如果类型 `U` 的填充字节位置，"}
+{"id":"library/core/src/mem/maybe_uninit.rs:315:cd93bc834116","translation":"/// 在原值中对应的是已初始化的字节，来回转换就可能"}
+{"id":"library/core/src/mem/maybe_uninit.rs:316:af959a23d5eb","translation":"/// 触发未定义行为，或得到不同的值。例如，下面的做法"}
+{"id":"library/core/src/mem/maybe_uninit.rs:317:977e9d343968","translation":"/// 不符合安全要求，因为 `T` 要求所有字节都已初始化："}
+{"id":"library/core/src/mem/maybe_uninit.rs:331:89506d7e6088","translation":"/// 反过来，下面的做法符合安全要求，因为 `T` 允许值的表示中"}
+{"id":"library/core/src/mem/maybe_uninit.rs:332:6ed36ca159d5","translation":"/// 有未初始化的字节。不过，来回转换可能会改变这个值："}
+{"id":"library/core/src/mem/maybe_uninit.rs:347:2337a741003b","translation":"/// [bytes]: ../../reference/memory-model.html#bytes"}
+{"id":"library/core/src/mem/maybe_uninit.rs:348:4325838ab2a3","translation":"/// [provenance]: crate::ptr#provenance"}
+{"id":"library/core/src/mem/maybe_uninit.rs:385:b49e1a00f104","translation":"    /// 用给定值初始化并创建一个新的 `MaybeUninit<T>`。"}
+{"id":"library/core/src/mem/maybe_uninit.rs:386:152243902fc9","translation":"    /// 可以安全地对这个函数的返回值调用 [`assume_init`]。"}
+{"id":"library/core/src/mem/maybe_uninit.rs:388:4c8cd65b346a","translation":"    /// 注意：销毁 `MaybeUninit<T>` 时，绝不会运行 `T` 的析构代码（用来清理值的代码）。"}
+{"id":"library/core/src/mem/maybe_uninit.rs:389:e889ab0f88d1","translation":"    /// 如果 `T` 已初始化，你得负责让它得到清理。"}
+{"id":"library/core/src/mem/maybe_uninit.rs:391:7d52f7623095","translation":"    /// # 示例"}
+{"id":"library/core/src/mem/maybe_uninit.rs:401:5271723d3dff","translation":"    /// [`assume_init`]: MaybeUninit::assume_init"}
+{"id":"library/core/src/mem/maybe_uninit.rs:410:2fa7a93f410d","translation":"    /// 创建一个新的、处于未初始化状态的 `MaybeUninit<T>`。"}
+{"id":"library/core/src/mem/maybe_uninit.rs:412:924b7c895c49","translation":"    /// 注意：销毁 `MaybeUninit<T>` 时，绝不会运行 `T` 的析构代码。"}
+{"id":"library/core/src/mem/maybe_uninit.rs:413:dfca64c31297","translation":"    /// 如果 `T` 已初始化，你得负责让它得到清理。"}
+{"id":"library/core/src/mem/maybe_uninit.rs:415:a6e5d640535a","translation":"    /// 可以在[类型文档][MaybeUninit]里找到一些示例。"}
+{"id":"library/core/src/mem/maybe_uninit.rs:417:3e4fbaa36135","translation":"    /// # 示例"}
+{"id":"library/core/src/mem/maybe_uninit.rs:433:e12bab3cb18a","translation":"    /// 创建一个新的 `MaybeUninit<T>`。它处于未初始化状态，但内存中的"}
+{"id":"library/core/src/mem/maybe_uninit.rs:434:b720aef4cd8a","translation":"    /// 字节都填成 `0`。这是否算正确初始化，要看 `T` 的要求。"}
+{"id":"library/core/src/mem/maybe_uninit.rs:435:b97ad64a05da","translation":"    /// 例如，`MaybeUninit<usize>::zeroed()` 得到的内容是已初始化的，"}

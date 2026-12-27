@@ -1,0 +1,33 @@
+{"id": "library/core/src/slice/mod.rs:1509:e7be9916e520", "translation": "    /// [`as_rchunks_mut`]，也许可以用类似下面的写法："}
+{"id": "library/core/src/slice/mod.rs:1510:d8f8e12b9657", "translation": "    /// `if let (chunks, []) = slice.as_chunks_mut()` 或"}
+{"id": "library/core/src/slice/mod.rs:1511:a7e17c81e1a7", "translation": "    /// `let (chunks, []) = slice.as_chunks_mut() else { unreachable!() };`。"}
+{"id": "library/core/src/slice/mod.rs:1513:657d63705262", "translation": "    /// [`as_chunks_mut`]: slice::as_chunks_mut"}
+{"id": "library/core/src/slice/mod.rs:1514:3d9fd26ec011", "translation": "    /// [`as_rchunks_mut`]: slice::as_rchunks_mut"}
+{"id": "library/core/src/slice/mod.rs:1516:d8ab8bb9f6ed", "translation": "    /// # 安全要求"}
+{"id": "library/core/src/slice/mod.rs:1518:513d2be3167f", "translation": "    /// 只有在下面这些条件下才能调用它："}
+{"id": "library/core/src/slice/mod.rs:1519:8c555458b901", "translation": "    /// - 这个切片正好能分成 `N` 个元素的块（也就是 `self.len() % N == 0`）。"}
+{"id": "library/core/src/slice/mod.rs:1520:94fe1023f646", "translation": "    /// - `N != 0`。"}
+{"id": "library/core/src/slice/mod.rs:1522:b6ecffd92fdb", "translation": "    /// # 示例"}
+{"id": "library/core/src/slice/mod.rs:1561:d727bc7f0dcd", "translation": "    /// 把这个切片分成一个由 `N` 个元素的数组组成的切片，"}
+{"id": "library/core/src/slice/mod.rs:1562:6f8837dd371a", "translation": "    /// 从切片的开头开始，"}
+{"id": "library/core/src/slice/mod.rs:1563:0ff29852e280", "translation": "    /// 以及一个长度严格小于 `N` 的剩余切片。"}
+{"id": "library/core/src/slice/mod.rs:1565:f1eefa683049", "translation": "    /// 剩余部分在除法的意义上是有意义的。给定"}
+{"id": "library/core/src/slice/mod.rs:1566:512b97711501", "translation": "    /// `let (chunks, remainder) = slice.as_chunks_mut()`，那么："}
+{"id": "library/core/src/slice/mod.rs:1567:7e2dc6c1ec86", "translation": "    /// - `chunks.len()` 等于 `slice.len() / N`，"}
+{"id": "library/core/src/slice/mod.rs:1568:24dc41b4e57d", "translation": "    /// - `remainder.len()` 等于 `slice.len() % N`，以及"}
+{"id": "library/core/src/slice/mod.rs:1569:51677ffbc4d0", "translation": "    /// - `slice.len()` 等于 `chunks.len() * N + remainder.len()`。"}
+{"id": "library/core/src/slice/mod.rs:1571:8dd15e28d27f", "translation": "    /// 你可以用 [`as_flattened_mut`] 把这些块重新展平成一个 `T` 的切片。"}
+{"id": "library/core/src/slice/mod.rs:1573:2ad7c558faaf", "translation": "    /// [`as_flattened_mut`]: slice::as_flattened_mut"}
+{"id": "library/core/src/slice/mod.rs:1575:ca6f48d8b646", "translation": "    /// # 可能引发 panic 的情况"}
+{"id": "library/core/src/slice/mod.rs:1577:d33487e583a6", "translation": "    /// 如果 `N` 是零，就会触发 panic。"}
+{"id": "library/core/src/slice/mod.rs:1579:5e2a5151dcc6", "translation": "    /// 注意，这个检查针对的是一个 const 泛型参数，而不是运行时的"}
+{"id": "library/core/src/slice/mod.rs:1580:d1f4aa523ca8", "translation": "    /// 值，因此某个特定的单态化版本要么总是会 panic，"}
+{"id": "library/core/src/slice/mod.rs:1581:991f6e050a54", "translation": "    /// 要么永远不会 panic。"}
+{"id": "library/core/src/slice/mod.rs:1583:3ce6f0ee6113", "translation": "    /// # 示例"}
+{"id": "library/core/src/slice/mod.rs:1616:36caec1cd98d", "translation": "    /// 把这个切片分成一个由 `N` 个元素的数组组成的切片，"}
+{"id": "library/core/src/slice/mod.rs:1617:571d9ba1f4cc", "translation": "    /// 从切片的末尾开始，"}
+{"id": "library/core/src/slice/mod.rs:1618:b8f31cd1fc81", "translation": "    /// 以及一个长度严格小于 `N` 的剩余切片。"}
+{"id": "library/core/src/slice/mod.rs:1620:cb4dcb717802", "translation": "    /// 剩余部分在除法的意义上是有意义的。给定"}
+{"id": "library/core/src/slice/mod.rs:1621:1517a01a3f74", "translation": "    /// `let (remainder, chunks) = slice.as_rchunks_mut()`，那么："}
+{"id": "library/core/src/slice/mod.rs:1622:7cc9c7c5a2e9", "translation": "    /// - `remainder.len()` 等于 `slice.len() % N`，"}
+{"id": "library/core/src/slice/mod.rs:1623:6a989574b8c6", "translation": "    /// - `chunks.len()` 等于 `slice.len() / N`，以及"}

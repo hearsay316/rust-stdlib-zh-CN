@@ -1,0 +1,33 @@
+{"id": "library/alloc/src/rcs/rc.rs:2025:8bd5156d1ade", "translation": "    /// # 指针失效"}
+{"id": "library/alloc/src/rcs/rc.rs:2027:b71f42bd8ad4", "translation": "    /// 这个函数的返回值总是和 `Rc::get_mut(rc).is_some()` 相同。不过，"}
+{"id": "library/alloc/src/rcs/rc.rs:2028:1a92e0ba7a45", "translation": "    /// 和那个操作不同，它不会产生任何指向底层数据的可变引用，"}
+{"id": "library/alloc/src/rcs/rc.rs:2029:2e4a008cc27d", "translation": "    /// 也就是说，这次调用不会让任何指向 `Rc` 里数据的指针失效。所以，"}
+{"id": "library/alloc/src/rcs/rc.rs:2030:ac4ff2b442e9", "translation": "    /// 下面这段代码是合法的："}
+{"id": "library/alloc/src/rcs/rc.rs:2043:b97ac7877a0b", "translation": "    /// 如果做下面这些改动，这个例子就会变得不健全（unsound，即可能破坏内存安全）："}
+{"id": "library/alloc/src/rcs/rc.rs:2045:c372dbb80ae6", "translation": "    /// - 用 `Rc::get_mut` 创建一个可变引用，同时又通过"}
+{"id": "library/alloc/src/rcs/rc.rs:2046:2fce94ce668c", "translation": "    ///   `pointer` 访问这个值。"}
+{"id": "library/alloc/src/rcs/rc.rs:2047:5626d3ea55ae", "translation": "    /// - 在通过 `pointer` 取值之前先销毁（drop）`rc`，使它悬空（指向已经释放的内存）。"}
+{"id": "library/alloc/src/rcs/rc.rs:2049:219bc7d65f04", "translation": "    /// [`get_mut_unchecked`]: Self::get_mut_unchecked"}
+{"id": "library/alloc/src/rcs/rc.rs:2056:28201530af0a", "translation": "    /// 返回一个指向给定 `Rc` 内部数据的可变引用，前提是没有"}
+{"id": "library/alloc/src/rcs/rc.rs:2057:736d9a1e5640", "translation": "    /// 其他 `Rc` 或 [`Weak`]（弱指针）指向同一块分配的内存。"}
+{"id": "library/alloc/src/rcs/rc.rs:2059:6c970374127b", "translation": "    /// 否则返回 [`None`]，因为修改一个被共享的值"}
+{"id": "library/alloc/src/rcs/rc.rs:2060:8c48d695653a", "translation": "    /// 并不安全。"}
+{"id": "library/alloc/src/rcs/rc.rs:2062:28310fd49cde", "translation": "    /// 另请参见 [`make_mut`][make_mut]，它会 [`clone`][clone]"}
+{"id": "library/alloc/src/rcs/rc.rs:2063:358a2420f0aa", "translation": "    /// 内部的值（在还有其他 `Rc` 指针的情况下）。"}
+{"id": "library/alloc/src/rcs/rc.rs:2065:544bbb6992b0", "translation": "    /// [make_mut]: Rc::make_mut"}
+{"id": "library/alloc/src/rcs/rc.rs:2066:6766f2ab72e4", "translation": "    /// [clone]: Clone::clone"}
+{"id": "library/alloc/src/rcs/rc.rs:2068:eecf146eded6", "translation": "    /// # 示例"}
+{"id": "library/alloc/src/rcs/rc.rs:2087:f785b02e88cf", "translation": "    /// 返回一个指向给定 `Rc` 内部数据的可变引用，"}
+{"id": "library/alloc/src/rcs/rc.rs:2088:bd6469ae8076", "translation": "    /// 不做任何检查。"}
+{"id": "library/alloc/src/rcs/rc.rs:2090:4953c43a6951", "translation": "    /// 另请参见 [`get_mut`]，它是安全的，并且会做必要的检查。"}
+{"id": "library/alloc/src/rcs/rc.rs:2092:75d51ff06421", "translation": "    /// [`get_mut`]: Rc::get_mut"}
+{"id": "library/alloc/src/rcs/rc.rs:2094:369939693416", "translation": "    /// # 安全要求"}
+{"id": "library/alloc/src/rcs/rc.rs:2096:2b8cfee4b75c", "translation": "    /// 如果存在其他指向同一块分配的内存的 `Rc` 或 [`Weak`] 指针，那么在返回的借用"}
+{"id": "library/alloc/src/rcs/rc.rs:2097:0d9cd8c56ebd", "translation": "    /// （borrow，临时使用数据的这段时间）有效期间，它们都不能被解引用（顺着指针取值），"}
+{"id": "library/alloc/src/rcs/rc.rs:2098:224438bab349", "translation": "    /// 也不能有正在进行的借用；而且它们内部的类型必须和这个 Rc 的内部类型"}
+{"id": "library/alloc/src/rcs/rc.rs:2099:fe7f96d1e12b", "translation": "    /// 完全相同（包括生命周期，即引用能使用的期限）。如果不存在这样的指针，"}
+{"id": "library/alloc/src/rcs/rc.rs:2100:147f7f99e272", "translation": "    /// 这个条件自然成立，比如在刚调用完 `Rc::new` 之后。"}
+{"id": "library/alloc/src/rcs/rc.rs:2102:96f5ec1fed40", "translation": "    /// # 示例"}
+{"id": "library/alloc/src/rcs/rc.rs:2115:2b30ea13ed08", "translation": "    /// 其他指向同一块分配的内存的 `Rc` 指针，必须是同一种类型的。"}
+{"id": "library/alloc/src/rcs/rc.rs:2129:6177be44e47b", "translation": "    /// 其他指向同一块分配的内存的 `Rc` 指针，必须是完全相同的类型，包括生命周期。"}
+{"id": "library/alloc/src/rcs/rc.rs:2156:3435550dbc2f", "translation": "    /// 如果两个 `Rc` 指向同一块分配的内存，就返回 `true`，判断方式类似于"}

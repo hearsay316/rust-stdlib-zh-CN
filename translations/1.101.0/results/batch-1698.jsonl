@@ -1,0 +1,31 @@
+{"id":"library/std/src/sync/mpsc.rs:475:e4e1a76c48d7","translation":"    /// 这不是一个带缓冲的通道，那么就是没有 [`Receiver`] 可以"}
+{"id":"library/std/src/sync/mpsc.rs:476:27c633efeb25","translation":"    /// 用来获取这些数据。"}
+{"id":"library/std/src/sync/mpsc.rs:480:baf9af56fce1","translation":"    /// 这个 [`sync_channel`] 的接收端那一半已经断开连接，所以这些数据"}
+{"id":"library/std/src/sync/mpsc.rs:481:528fd87d13c1","translation":"    /// 无法被发送。在这种情况下，数据会被返还给被调用者。"}
+{"id":"library/std/src/sync/mpsc.rs:487:4a106f62b34a","translation":"    /// 消耗这个错误，并返回里面的值。"}
+{"id":"library/std/src/sync/mpsc.rs:489:78762c6c0dc9","translation":"    /// # 示例"}
+{"id":"library/std/src/sync/mpsc.rs:510:acd604bd54e2","translation":"/// 创建一个新的异步通道，返回发送者/接收者两半。"}
+{"id":"library/std/src/sync/mpsc.rs:512:cb868a61698f","translation":"/// 在 [`Sender`] 上发送的所有数据都会在 [`Receiver`] 上"}
+{"id":"library/std/src/sync/mpsc.rs:513:ba935aba1ecb","translation":"/// 变得可用，顺序和发送时相同，没有任何 [`send`] 会阻塞调用它的"}
+{"id":"library/std/src/sync/mpsc.rs:514:31ef989faab8","translation":"/// 线程（这个通道有一个“无限缓冲区”，这和 [`sync_channel`] 不同，"}
+{"id":"library/std/src/sync/mpsc.rs:515:f9daa8be0111","translation":"/// 后者在达到缓冲区上限后会阻塞）。[`recv`] 会阻塞，直到"}
+{"id":"library/std/src/sync/mpsc.rs:516:04b15c7af3e0","translation":"/// 有消息可用，只要至少还有一个 [`Sender`] 活着（包括克隆）。"}
+{"id":"library/std/src/sync/mpsc.rs:518:036b76c8b714","translation":"/// [`Sender`] 可以被克隆，以便多次 [`send`] 到同一个通道，但"}
+{"id":"library/std/src/sync/mpsc.rs:519:29b38852b4b5","translation":"/// 只支持一个 [`Receiver`]。"}
+{"id":"library/std/src/sync/mpsc.rs:521:4e570fb3595b","translation":"/// 如果 [`Receiver`] 断开了连接，而此时正在试图 [`send`]，用"}
+{"id":"library/std/src/sync/mpsc.rs:522:35466a325f18","translation":"/// [`Sender`]，那么 [`send`] 方法会返回一个 [`SendError`]。类似地，如果"}
+{"id":"library/std/src/sync/mpsc.rs:523:592f5a10448f","translation":"/// [`Sender`] 断开了连接，而此时正在试图 [`recv`]，那么 [`recv`] 方法会"}
+{"id":"library/std/src/sync/mpsc.rs:524:887891b16538","translation":"/// 返回一个 [`RecvError`]。"}
+{"id":"library/std/src/sync/mpsc.rs:526:44901d28bd02","translation":"/// [`send`]: Sender::send"}
+{"id":"library/std/src/sync/mpsc.rs:527:db9be28118e8","translation":"/// [`recv`]: Receiver::recv"}
+{"id":"library/std/src/sync/mpsc.rs:529:0167e99b311c","translation":"/// # 示例"}
+{"id":"library/std/src/sync/mpsc.rs:555:eb8c2a05bdba","translation":"/// 创建一个新的同步的有界通道。"}
+{"id":"library/std/src/sync/mpsc.rs:557:ec5e077b3024","translation":"/// 在 [`SyncSender`] 上发送的所有数据都会在 [`Receiver`] 上"}
+{"id":"library/std/src/sync/mpsc.rs:558:28328eb6a6fc","translation":"/// 变得可用，顺序和发送时相同。和异步的 [`channel`] 一样，"}
+{"id":"library/std/src/sync/mpsc.rs:559:5ae67112afce","translation":"/// [`Receiver`] 会阻塞，直到有消息可用。不过 `sync_channel`"}
+{"id":"library/std/src/sync/mpsc.rs:560:6091e3767f82","translation":"/// 在发送者的语义上有很大不同。"}
+{"id":"library/std/src/sync/mpsc.rs:562:e447db237878","translation":"/// 这个通道有一个内部缓冲区，消息会在其中排队。"}
+{"id":"library/std/src/sync/mpsc.rs:563:bfb1d7db21de","translation":"/// `bound` 指定缓冲区的大小。当内部缓冲区满了，"}
+{"id":"library/std/src/sync/mpsc.rs:564:bbf3ba325ac7","translation":"/// 之后的发送会*阻塞*，等待缓冲区腾出空间。注意"}
+{"id":"library/std/src/sync/mpsc.rs:565:3e91fe4f651c","translation":"/// 缓冲区大小为 0 是有效的，在这种情况下它变成“会合通道”，"}
+{"id":"library/std/src/sync/mpsc.rs:566:aad8b8ea26b3","translation":"/// 其中每个 [`send`] 要等到有一个 [`recv`] 和它配对才会返回。"}

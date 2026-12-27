@@ -1,0 +1,32 @@
+{"id":"library/core/src/cell.rs:1922:1d5a971d84dd","translation":"    /// 闭包（可以用到外部变量的函数）返回的错误。"}
+{"id":"library/core/src/cell.rs:1924:3162784fdf61","translation":"    /// 此时 `RefCell` 已处于可变借用（可读写访问）状态，所以这个操作不会失败。"}
+{"id":"library/core/src/cell.rs:1926:3f6472bef28c","translation":"    /// 这是关联函数（通过类型名调用的函数），"}
+{"id":"library/core/src/cell.rs:1927:6984cfa2b447","translation":"    /// 要写成 `RefMut::try_map(...)`。如果把它做成方法，"}
+{"id":"library/core/src/cell.rs:1928:0c80b6ee5c38","translation":"    /// 就会和通过 `Deref`（解引用）调用 `RefCell` 内部数据的同名方法冲突。"}
+{"id":"library/core/src/cell.rs:1930:9cc2c60f19fa","translation":"    /// # 示例"}
+{"id":"library/core/src/cell.rs:1972:7468afe36736","translation":"    /// 把 `RefMut` 拆成多个 `RefMut`，让它们分别指向"}
+{"id":"library/core/src/cell.rs:1973:e656b5cd0a84","translation":"    /// 所借数据的不同部分。"}
+{"id":"library/core/src/cell.rs:1975:8de1ff674ccb","translation":"    /// 原来的 `RefCell` 会一直处于可变借用（可读写访问）状态，"}
+{"id":"library/core/src/cell.rs:1976:ec524bfb9d94","translation":"    /// 直到返回的两个 `RefMut` 都离开作用域（它们有效的代码范围）。"}
+{"id":"library/core/src/cell.rs:1978:df7782890707","translation":"    /// 此时 `RefCell` 已处于可变借用状态，所以这个操作不会失败。"}
+{"id":"library/core/src/cell.rs:1980:89934887c168","translation":"    /// 这是关联函数（通过类型名调用的函数），"}
+{"id":"library/core/src/cell.rs:1981:5c2240f41253","translation":"    /// 要写成 `RefMut::map_split(...)`。如果把它做成方法，"}
+{"id":"library/core/src/cell.rs:1982:6ffe3a11cc9b","translation":"    /// 就会和通过 `Deref`（解引用）调用 `RefCell` 内部数据的同名方法冲突。"}
+{"id":"library/core/src/cell.rs:1984:1f21e42429f9","translation":"    /// # 示例"}
+{"id":"library/core/src/cell.rs:2014:7b26e722e306","translation":"    /// 将自身转换成指向原数据的可变引用（可读写的引用）。"}
+{"id":"library/core/src/cell.rs:2016:bcc79d283373","translation":"    /// 原来的 `RefCell` 再也不能被借用，并会一直显示为已被"}
+{"id":"library/core/src/cell.rs:2017:38c139d5a914","translation":"    /// 可变借用。因此，返回的引用是指向其内部数据的唯一引用。"}
+{"id":"library/core/src/cell.rs:2019:65d2dc3fe0fb","translation":"    /// 这是关联函数（通过类型名调用的函数），"}
+{"id":"library/core/src/cell.rs:2020:da8ecb1836e0","translation":"    /// 要写成 `RefMut::leak(...)`。如果把它做成方法，"}
+{"id":"library/core/src/cell.rs:2021:99ad6d027c3f","translation":"    /// 就会和通过 `Deref`（解引用）调用 `RefCell` 内部数据的同名方法冲突。"}
+{"id":"library/core/src/cell.rs:2023:82d0d3ec02c7","translation":"    /// # 示例"}
+{"id":"library/core/src/cell.rs:2096:903041c0cf38","translation":"/// 这是一个包装类型，用来包住从 `RefCell<T>` 可变借用（借来读写）的值。"}
+{"id":"library/core/src/cell.rs:2098:c8c9ee9c82b2","translation":"/// 更多信息见[模块文档](self)。"}
+{"id":"library/core/src/cell.rs:2146:978814e5c7da","translation":"/// 这是 Rust 实现内部可变性（通过共享引用也能改内部数据）的基础类型。"}
+{"id":"library/core/src/cell.rs:2148:3ac28b53c76c","translation":"/// 在 Rust 中，如果你有一个 `&T` 引用，编译器通常会利用下面这个事实来优化代码："}
+{"id":"library/core/src/cell.rs:2149:7ad4fa22b509","translation":"/// `&T` 指向的数据不会改变。去修改这些数据是未定义行为（Rust 不保证会发生什么）。例如，"}
+{"id":"library/core/src/cell.rs:2150:d3eb9a87ff4d","translation":"/// 不能通过别名（指向同一数据的另一个引用或指针）修改，也不能把 `&T` 重新解释为 `&mut T` 再修改。"}
+{"id":"library/core/src/cell.rs:2151:8ccb1cd8b7a8","translation":"/// `UnsafeCell<T>` 不受 `&T` 的不可变保证限制。共享引用"}
+{"id":"library/core/src/cell.rs:2152:c135b0a512bb","translation":"/// `&UnsafeCell<T>` 可以指向正在被修改的数据。这就叫“内部可变性”。"}
+{"id":"library/core/src/cell.rs:2154:42458f5751db","translation":"/// 其他支持内部可变性的类型，例如 [`Cell<T>`] 和 [`RefCell<T>`]，"}
+{"id":"library/core/src/cell.rs:2155:02dd893d9048","translation":"/// 内部都用 `UnsafeCell` 包住数据。"}

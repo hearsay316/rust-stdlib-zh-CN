@@ -1,0 +1,29 @@
+{"id":"library/std/src/thread/mod.rs:69:5f48bda3258c","translation":"//! 注意，创建新线程的那个线程和被创建出来的线程之间，并没有父/子关系。"}
+{"id":"library/std/src/thread/mod.rs:70:de5ee8b05f5b","translation":"//! 特别是，被创建出来的线程可能比创建它的线程活得久，也"}
+{"id":"library/std/src/thread/mod.rs:71:78a887eebead","translation":"//! 可能不比它久，除非创建它的线程是主线程。"}
+{"id":"library/std/src/thread/mod.rs:73:86ae14787837","translation":"//! ## 配置线程"}
+{"id":"library/std/src/thread/mod.rs:75:87cb9cc5b179","translation":"//! 新线程在被创建出来之前，可以通过 [`Builder`] 类型来配置，"}
+{"id":"library/std/src/thread/mod.rs:76:7bc1877b96e5","translation":"//! 它目前允许你设置线程的名字和栈大小："}
+{"id":"library/std/src/thread/mod.rs:87:0a65b721080d","translation":"//! ## `Thread` 类型"}
+{"id":"library/std/src/thread/mod.rs:89:d07e48741b80","translation":"//! 线程用 [`Thread`] 类型来表示，你可以通过下面两种"}
+{"id":"library/std/src/thread/mod.rs:90:09b1a8255ed4","translation":"//! 办法之一拿到它："}
+{"id":"library/std/src/thread/mod.rs:92:b42ae1235165","translation":"//! * 创建一个新线程，比如用 [`thread::spawn`][`spawn`]"}
+{"id":"library/std/src/thread/mod.rs:93:76ab7151ff47","translation":"//!   函数来创建线程，然后在得到的 [`JoinHandle`] 上调用 [`thread`][`JoinHandle::thread`] 方法。"}
+{"id":"library/std/src/thread/mod.rs:94:450d3ec61cc9","translation":"//! * 获取当前线程：使用 [`thread::current`] 函数。"}
+{"id":"library/std/src/thread/mod.rs:96:a41859aa7e37","translation":"//! 即使线程不是由这个模块的接口创建出来的，[`thread::current`]"}
+{"id":"library/std/src/thread/mod.rs:97:a798f81a982c","translation":"//! 函数也照样能用。"}
+{"id":"library/std/src/thread/mod.rs:99:3db65d6a5414","translation":"//! ## 线程本地存储"}
+{"id":"library/std/src/thread/mod.rs:101:4956b1fcb172","translation":"//! 这个模块还为 Rust 程序提供了线程本地存储的实现。"}
+{"id":"library/std/src/thread/mod.rs:102:7a4516a0436a","translation":"//! 线程本地存储是一种把数据存进“全局变量”的方法，"}
+{"id":"library/std/src/thread/mod.rs:103:e5fc13097a0b","translation":"//! 但程序里的每个线程都有属于自己的一份副本。"}
+{"id":"library/std/src/thread/mod.rs:104:e2c03ffc3e3d","translation":"//! 各线程不共享这份数据，所以访问它不需要同步。"}
+{"id":"library/std/src/thread/mod.rs:106:38347f8154a9","translation":"//! 线程本地键（thread-local key）拥有它所装的那个值，并会在"}
+{"id":"library/std/src/thread/mod.rs:107:786434092b1a","translation":"//! 线程退出时销毁这个值。它用 [`thread_local!`] 宏来创建，可以装任何"}
+{"id":"library/std/src/thread/mod.rs:108:1165113e3f3d","translation":"//! 是 `'static` 的值（不能装借来的指针）。它提供一个访问函数，"}
+{"id":"library/std/src/thread/mod.rs:109:5177293cac61","translation":"//! [`with`]，它把指向这个值的一个共享引用交给指定的"}
+{"id":"library/std/src/thread/mod.rs:110:c9454d3af0e8","translation":"//! 闭包。线程本地键只允许对值进行共享访问，因为如果允许可变借用，就没"}
+{"id":"library/std/src/thread/mod.rs:111:0f4b848f4c5e","translation":"//! 办法保证唯一性。大多数值"}
+{"id":"library/std/src/thread/mod.rs:112:3401dfe5dc36","translation":"//! 都会想借助某种形式的**内部可变性（interior mutability）**，"}
+{"id":"library/std/src/thread/mod.rs:113:8f51f6ae0b1d","translation":"//! 也就是通过 [`Cell`] 或 [`RefCell`] 类型来实现。"}
+{"id":"library/std/src/thread/mod.rs:115:92bfa3d3b086","translation":"//! ## 给线程起名字"}
+{"id":"library/std/src/thread/mod.rs:117:0c224f751785","translation":"//! 线程可以带上一个名字，方便识别。默认情况下，新创建出来的"}

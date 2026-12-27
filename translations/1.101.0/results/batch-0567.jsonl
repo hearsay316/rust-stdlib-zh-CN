@@ -1,0 +1,29 @@
+{"id":"library/core/src/io/borrowed_buf.rs:201:4efaa7face77","translation":"/// `BorrowedBuf` 已填充部分的一部分，游标再也不能访问或重新写入它们。换句话说，"}
+{"id":"library/core/src/io/borrowed_buf.rs:202:008ca475b80f","translation":"/// 游标跟踪的是底层 `BorrowedBuf` 里还没填充的那部分。"}
+{"id":"library/core/src/io/borrowed_buf.rs:204:8f60303f526a","translation":"/// 生命周期 `'a` 是对底层缓冲区存活时间的一个限制（这也意味着，按传递关系，它同样是对"}
+{"id":"library/core/src/io/borrowed_buf.rs:205:9c39b755b3e4","translation":"/// 那个缓冲区里各个元素存活时间的限制）。"}
+{"id":"library/core/src/io/borrowed_buf.rs:207:1be78288f4e2","translation":"    /// 创建这个游标时所用的那个缓冲区里，元素的起始位置。"}
+{"id":"library/core/src/io/borrowed_buf.rs:208:01605a54aa67","translation":"    /// 安全性不变量（safety invariant，为了保证安全必须始终成立的条件）：它指向 `*borrowed_buf` 的*整个*缓冲区的开头，并且"}
+{"id":"library/core/src/io/borrowed_buf.rs:209:99dcdf9cc190","translation":"    /// 对 `(*borrowed_buf).buf.len()` 个元素来说，用它进行读取和写入都是有效的，这样一来"}
+{"id":"library/core/src/io/borrowed_buf.rs:210:6c7840d70747","translation":"    /// `(*borrowed_buf).filled` 作为下标时总能落在这个缓冲区的范围之内。"}
+{"id":"library/core/src/io/borrowed_buf.rs:212:2a49db6444a0","translation":"    /// 创建这个游标时所用的缓冲区。"}
+{"id":"library/core/src/io/borrowed_buf.rs:213:8c217a7ba00d","translation":"    /// 安全性不变量："}
+{"id":"library/core/src/io/borrowed_buf.rs:214:7340429612af","translation":"    /// 1. 在上面那个 `buf` 字段还存活期间，被指向者（pointee，也就是指针所指向的那个对象）的拥有者*绝不*会访问 `(*borrowed_buf).buf`，"}
+{"id":"library/core/src/io/borrowed_buf.rs:215:bbb8c711ba9e","translation":"    ///    因为只要游标还存活，这个对象身上就一直有一个 `&mut` 引用。"}
+{"id":"library/core/src/io/borrowed_buf.rs:216:96e2f1be1835","translation":"    /// 2. 我们保证只访问 `filled` 和 `init` 这两个字段，以及 `buf` 字段的"}
+{"id":"library/core/src/io/borrowed_buf.rs:217:2c9f4bd145ca","translation":"    ///    元数据（metadata，例如切片的长度这类附带信息），并且只通过 `borrowed_buf` 指针访问，绝不触发对 `buf` 的指针的任何重新标记（retag，"}
+{"id":"library/core/src/io/borrowed_buf.rs:218:4faf487c07c8","translation":"    ///    借用检查模型里给引用重新打标签的动作），因为上面那个 `buf` 字段保存的是对它的再借用（reborrow，"}
+{"id":"library/core/src/io/borrowed_buf.rs:219:1f35cefdbefe","translation":"    ///    基于一个引用再借出来的引用），而如果再次去访问它的父对象，对这个再借用来说就是一次来自外部的访问（foreign access）。这也包括："}
+{"id":"library/core/src/io/borrowed_buf.rs:220:44bbf977345a","translation":"    ///    不要用 `borrowed_buf` 造出指向整个被指向者的引用，而只能通过"}
+{"id":"library/core/src/io/borrowed_buf.rs:221:12c3151933dd","translation":"    ///    直接操作指针的方式来访问这几个字段。"}
+{"id":"library/core/src/io/borrowed_buf.rs:287:52eb0c4b7a3e","translation":"    /// # 安全要求"}
+{"id":"library/core/src/io/borrowed_buf.rs:289:02476db7d6f1","translation":"    /// 如果传入的是 `true`，那么游标里的所有元素都必须已经初始化。"}
+{"id":"library/core/src/io/borrowed_buf.rs:298:ade40b071191","translation":"    /// # 安全要求"}
+{"id":"library/core/src/io/borrowed_buf.rs:300:e8cb2aca22d1","translation":"    /// 游标接下来的 `n` 个元素必须已经初始化。"}
+{"id":"library/core/src/io/borrowed_buf.rs:311:69026a57968f","translation":"    /// 通过克隆出一个生命周期更短的游标，来对这个游标做再借用（reborrow）。"}
+{"id":"library/core/src/io/borrowed_buf.rs:313:34dd48a7a27a","translation":"    /// 由于游标对它底层的缓冲区保持着独占访问，所以只要新游标还存在，被借用的那个游标就"}
+{"id":"library/core/src/io/borrowed_buf.rs:314:1b3df2ea4cae","translation":"    /// 无法访问。"}
+{"id":"library/core/src/io/borrowed_buf.rs:320:7ae933af7299","translation":"    /// 返回游标里还可以使用的空间大小。"}
+{"id":"library/core/src/io/borrowed_buf.rs:326:843111cd9ced","translation":"    /// 返回已经写入创建这个游标时所用的那个 `BorrowedBuf` 的元素个数。"}
+{"id":"library/core/src/io/borrowed_buf.rs:328:8ee259cd1145","translation":"    /// 特别地，这个游标的所有再借用共享同一个计数，返回的都是这个数。"}
+{"id":"library/core/src/io/borrowed_buf.rs:334:fe9090b1c841","translation":"    /// 如果缓冲区已经初始化，返回 `true`。"}

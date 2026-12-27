@@ -1,0 +1,30 @@
+{"id":"library/std/src/thread/current.rs:256:e27ac8a7842b","translation":"/// 获取一个指向调用它的那个线程的句柄。"}
+{"id":"library/std/src/thread/current.rs:258:b3cd7c02c36a","translation":"/// # 示例"}
+{"id":"library/std/src/thread/current.rs:260:885c828d1f55","translation":"/// 用 `thread::current()` 获取一个指向当前线程的句柄："}
+{"id":"library/std/src/thread/current.rs:323:3c3429b60817","translation":"/// 这应该在 [`crate::rt::thread_cleanup`] 里运行，用来重置线程"}
+{"id":"library/std/src/thread/current.rs:324:a5ade386dca0","translation":"/// 句柄。"}
+{"id":"library/std/src/thread/functions.rs:1:4c6c7510c32f","translation":"//! 自由函数（不属于任何类型的函数）。"}
+{"id":"library/std/src/thread/functions.rs:12:981009bd7b78","translation":"/// 创建一个新线程，并返回它的 [`JoinHandle`]。"}
+{"id":"library/std/src/thread/functions.rs:14:6ba4bf0b12d9","translation":"/// join 句柄提供了一个 [`join`] 方法，可以用来等待被创建出来的"}
+{"id":"library/std/src/thread/functions.rs:15:d51069ffb188","translation":"/// 线程结束。如果被创建出来的线程 panic（程序报错并中止）了，[`join`] 会返回一个 [`Err`]，"}
+{"id":"library/std/src/thread/functions.rs:16:2a102921a111","translation":"/// 里面装着传给 [`panic!`] 的参数。"}
+{"id":"library/std/src/thread/functions.rs:18:5492c0405908","translation":"/// 如果 join 句柄被丢弃（drop），被创建出来的线程就会被隐式地*分离*。"}
+{"id":"library/std/src/thread/functions.rs:19:18d564efe33d","translation":"/// 在这种情况下，就不能再 join（等待结束）这个被创建出来的线程了。"}
+{"id":"library/std/src/thread/functions.rs:20:ffa75fda2e62","translation":"/// （程序有责任对自己创建的线程要么最终 join 它们，要么把它们分离；"}
+{"id":"library/std/src/thread/functions.rs:21:009cdeb19ec8","translation":"/// 否则就会造成资源泄漏。）"}
+{"id":"library/std/src/thread/functions.rs:23:cdfdf7bea106","translation":"/// 这个函数用 [`Builder`] 的默认参数创建线程。"}
+{"id":"library/std/src/thread/functions.rs:24:afcd2aa7651c","translation":"/// 想指定新线程的栈大小或者名字，请用 [`Builder::spawn`]。"}
+{"id":"library/std/src/thread/functions.rs:26:a527520bed63","translation":"/// 从 `spawn` 的签名可以看出，"}
+{"id":"library/std/src/thread/functions.rs:27:a53b91b00092","translation":"/// 传给 `spawn` 的闭包和它的返回值都受到两个约束，下面来解释一下："}
+{"id":"library/std/src/thread/functions.rs:29:72492988fc91","translation":"/// - `'static` 约束的意思是，这个闭包和它的返回值"}
+{"id":"library/std/src/thread/functions.rs:30:b41cbc39446d","translation":"///   的生命周期必须是整个程序运行期间。这样做的原因是"}
+{"id":"library/std/src/thread/functions.rs:31:75109c812bb4","translation":"///   线程可以比创建它时所在的作用域活得更久。"}
+{"id":"library/std/src/thread/functions.rs:33:5c022cd6a85f","translation":"///   确实，如果这个线程（以及随之而来的它的返回值）可能比"}
+{"id":"library/std/src/thread/functions.rs:34:1230bd222be7","translation":"///   调用者活得更久，我们就需要确保它们在那之后仍然有效；而由于我们"}
+{"id":"library/std/src/thread/functions.rs:35:4c3723af0c5a","translation":"///   *无法*知道它什么时候返回，就需要让它们尽可能长时间地保持有效，"}
+{"id":"library/std/src/thread/functions.rs:36:c02bdf041d03","translation":"///   也就是直到程序结束，所以才有 `'static`"}
+{"id":"library/std/src/thread/functions.rs:37:b9d05a82e2d5","translation":"///   这个生命周期约束。"}
+{"id":"library/std/src/thread/functions.rs:38:026aeb066059","translation":"/// - [`Send`] 约束是因为需要把这个闭包"}
+{"id":"library/std/src/thread/functions.rs:39:3314e4fd2c6c","translation":"///   *按值*（连同所有权一起，而不是借用）从创建它的线程传给新线程。它的"}
+{"id":"library/std/src/thread/functions.rs:40:807609b44936","translation":"///   返回值也需要从新线程传给"}
+{"id":"library/std/src/thread/functions.rs:41:2b59cccfaa5e","translation":"///   对它执行 `join` 的那个线程。"}

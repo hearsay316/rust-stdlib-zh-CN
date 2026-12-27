@@ -1,0 +1,31 @@
+{"id":"library/core/src/sync/atomic.rs:3996:c2658991ff2b","translation":"            /// 原子类型是靠内部可变性（interior mutability，也就是通过共享引用也能修改）工作的。对原子类型的所有修改都是"}
+{"id":"library/core/src/sync/atomic.rs:3997:579ef878b871","translation":"            /// 通过共享引用来改变它的值，只要使用的是原子操作，就可以安全地这样做。"}
+{"id":"library/core/src/sync/atomic.rs:3998:6b18f3f26352","translation":"            /// 任何对返回的裸指针的使用都需要一个 `unsafe` 块，并且仍然必须遵守"}
+{"id":"library/core/src/sync/atomic.rs:3999:6338df11256f","translation":"            /// [内存模型][memory model]的要求。"}
+{"id":"library/core/src/sync/atomic.rs:4001:2f0eb9c2df1e","translation":"            /// # 示例"}
+{"id":"library/core/src/sync/atomic.rs:4020:f97c0976f7c8","translation":"            /// [memory model]: self#memory-model-for-atomic-accesses"}
+{"id":"library/core/src/sync/atomic.rs:4265:d3f7bce27f51","translation":"        /// 一个初始化为 `0` 的 [`AtomicIsize`]。"}
+{"id":"library/core/src/sync/atomic.rs:4276:44a918c01e43","translation":"        /// 一个初始化为 `0` 的 [`AtomicUsize`]。"}
+{"id":"library/core/src/sync/atomic.rs:4357:36e935c351bb","translation":"/// 返回之前的值（类似 __sync_fetch_and_add）。"}
+{"id":"library/core/src/sync/atomic.rs:4375:7a656d897a3b","translation":"/// 返回之前的值（类似 __sync_fetch_and_sub）。"}
+{"id":"library/core/src/sync/atomic.rs:4393:84f30e31c762","translation":"/// 专为 stdarch 公开暴露的；其他任何人都不应该使用它。"}
+{"id":"library/core/src/sync/atomic.rs:4596:de9277147c58","translation":"/// 把 `*dst` 更新成 `val` 和旧值中的最大值（按有符号数比较）"}
+{"id":"library/core/src/sync/atomic.rs:4614:8e3b02e64232","translation":"/// 把 `*dst` 更新成 `val` 和旧值中的最小值（按有符号数比较）"}
+{"id":"library/core/src/sync/atomic.rs:4632:1bb59332548d","translation":"/// 把 `*dst` 更新成 `val` 和旧值中的最大值（按无符号数比较）"}
+{"id":"library/core/src/sync/atomic.rs:4650:618ab1592f0f","translation":"/// 把 `*dst` 更新成 `val` 和旧值中的最小值（按无符号数比较）"}
+{"id":"library/core/src/sync/atomic.rs:4668:1b0f1b3da044","translation":"/// 一个原子栅栏（fence）。"}
+{"id":"library/core/src/sync/atomic.rs:4670:254250f472dd","translation":"/// 栅栏会在它自己和别的线程中的原子操作或栅栏之间建立同步关系。"}
+{"id":"library/core/src/sync/atomic.rs:4671:0a9f3b2795b0","translation":"/// 把栅栏想成是阻止编译器和 CPU 围绕它重新排列某些类型的内存操作，会有助于理解，"}
+{"id":"library/core/src/sync/atomic.rs:4672:4479e334d167","translation":"/// 但这只是一个简化的模型，"}
+{"id":"library/core/src/sync/atomic.rs:4673:d9e91d4eb555","translation":"/// 它没能体现出一些细微之处。"}
+{"id":"library/core/src/sync/atomic.rs:4675:f4f7e02f7f8f","translation":"/// 使用原子栅栏有 3 种不同的方式："}
+{"id":"library/core/src/sync/atomic.rs:4677:8a39008d9c2e","translation":"/// - 原子操作 - 栅栏同步：一个具有（至少）[`Release`] 顺序语义的原子操作"}
+{"id":"library/core/src/sync/atomic.rs:4678:e7a5b49b61c6","translation":"///   和一个具有（至少）[`Acquire`] 顺序语义的栅栏同步。"}
+{"id":"library/core/src/sync/atomic.rs:4679:7972e184b48b","translation":"/// - 栅栏 - 原子操作同步：一个具有（至少）[`Release`] 顺序语义的栅栏"}
+{"id":"library/core/src/sync/atomic.rs:4680:2d5f25138056","translation":"///   和一个具有（至少）[`Acquire`] 顺序语义的原子操作同步。"}
+{"id":"library/core/src/sync/atomic.rs:4681:3956afdc6b49","translation":"/// - 栅栏 - 栅栏同步：一个具有（至少）[`Release`] 顺序语义的栅栏"}
+{"id":"library/core/src/sync/atomic.rs:4682:7ad93b8a1f33","translation":"///   和一个具有（至少）[`Acquire`] 顺序语义的栅栏同步。"}
+{"id":"library/core/src/sync/atomic.rs:4684:4f833c12d8a3","translation":"/// 这 3 种方式是对常规的、不用栅栏的“原子操作 - 原子操作”同步的补充。"}
+{"id":"library/core/src/sync/atomic.rs:4686:5637c1f61d38","translation":"/// ## 原子操作 - 栅栏"}
+{"id":"library/core/src/sync/atomic.rs:4688:8702470fdc43","translation":"/// 在下面的情况下，一个线程上的原子操作会和另一个线程上的栅栏同步："}
+{"id":"library/core/src/sync/atomic.rs:4690:65a6e7b6a3e5","translation":"/// -   在线程 1 上："}

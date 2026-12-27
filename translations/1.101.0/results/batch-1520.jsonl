@@ -1,0 +1,35 @@
+{"id": "library/std/src/os/fd/owned.rs:118:76f8ebf10e3f", "translation": "    /// 描述符，和已有的 `OwnedFd` 实例一样。"}
+{"id": "library/std/src/os/fd/owned.rs:126:dfa1f744db1c", "translation": "    /// 创建一个新的 `OwnedFd` 实例，它共享同一个底层文件"}
+{"id": "library/std/src/os/fd/owned.rs:127:a7985b630c19", "translation": "    /// 描述符，和已有的 `BorrowedFd` 实例一样。"}
+{"id": "library/std/src/os/fd/owned.rs:192:43168d7b908b", "translation": "    /// 用给定的原始文件描述符构造一个 `Self` 的新实例。"}
+{"id": "library/std/src/os/fd/owned.rs:194:0265ef7b5725", "translation": "    /// # 安全要求"}
+{"id": "library/std/src/os/fd/owned.rs:196:ec1e804db672", "translation": "    /// `fd` 所指向的资源必须是打开的，并且适合接管"}
+{"id": "library/std/src/os/fd/owned.rs:197:4ddebb54a2ef", "translation": "    /// [所有权][io-safety]。这个资源必须不需要 `close` 之外的任何清理。"}
+{"id": "library/std/src/os/fd/owned.rs:199:4b945f227388", "translation": "    /// [io-safety]: io#io-safety"}
+{"id": "library/std/src/os/fd/owned.rs:201:bbd7222c431a", "translation": "    /// # 可能引发 panic 的情况"}
+{"id": "library/std/src/os/fd/owned.rs:203:aabeded59ff9", "translation": "    /// 如果原始文件描述符的值是 `-1`，就会 panic。"}
+{"id": "library/std/src/os/fd/owned.rs:269:afe9ffcee669", "translation": "/// 一个从底层对象借用文件描述符的 trait。"}
+{"id": "library/std/src/os/fd/owned.rs:271:d937d0aa7701", "translation": "/// 它只在 unix 平台上可用，而且必须先导入才能"}
+{"id": "library/std/src/os/fd/owned.rs:272:994d54ca58b1", "translation": "/// 调用这个方法。Windows 平台有对应的 `AsHandle` 和"}
+{"id": "library/std/src/os/fd/owned.rs:273:2ca288e30d2a", "translation": "/// `AsSocket` 这组 trait。"}
+{"id": "library/std/src/os/fd/owned.rs:276:05c30f93cd48", "translation": "    /// 借用文件描述符。"}
+{"id": "library/std/src/os/fd/owned.rs:278:41a69f063cbc", "translation": "    /// # 示例"}
+{"id": "library/std/src/os/fd/owned.rs:343:69a4190232d3", "translation": "    /// 接管一个 [`File`](fs::File) 的底层文件描述符的所有权。"}
+{"id": "library/std/src/os/fd/owned.rs:354:9e2175854db6", "translation": "    /// 返回一个 [`File`](fs::File)，它接管给定的"}
+{"id": "library/std/src/os/fd/owned.rs:355:90004cdd1ea8", "translation": "    /// 文件描述符的所有权。"}
+{"id": "library/std/src/os/fd/owned.rs:376:421f42097e46", "translation": "    /// 接管一个 [`TcpStream`](crate::net::TcpStream) 的套接字文件描述符的所有权。"}
+{"id": "library/std/src/os/fd/owned.rs:409:8a9d1a998443", "translation": "    /// 接管一个 [`TcpListener`](crate::net::TcpListener) 的套接字文件描述符的所有权。"}
+{"id": "library/std/src/os/fd/owned.rs:442:bff2d216bb25", "translation": "    /// 接管一个 [`UdpSocket`](crate::net::UdpSocket) 的文件描述符的所有权。"}
+{"id": "library/std/src/os/fd/owned.rs:462:77046b9f8693", "translation": "/// 实现从 `BorrowedFd` 到指定类型的 `AsRef<$t>` 转换。"}
+{"id": "library/std/src/os/fd/owned.rs:464:6ac357e408cd", "translation": "/// # 安全要求"}
+{"id": "library/std/src/os/fd/owned.rs:466:ca04f8f9624c", "translation": "/// 把 `&BorrowedFd` transmute 成 `&$t` 必须是健全的。"}
+{"id": "library/std/src/os/fd/owned.rs:468:111cc7f04e02", "translation": "/// 这通常意味着："}
+{"id": "library/std/src/os/fd/owned.rs:470:fc6a6065850e", "translation": "/// - $t 必须是一个包装类型，其中 `BorrowedFd`、`OwnedFd` 或 `RawFd` 是唯一的非 ZST 字段。"}
+{"id": "library/std/src/os/fd/owned.rs:471:70073e44cc6c", "translation": "///   名义上它还要求 repr(transparent)，但 std 可以作弊，因为我们可以"}
+{"id": "library/std/src/os/fd/owned.rs:472:f868a019c6af", "translation": "///   和 rustc 的布局实现细节保持同步。"}
+{"id": "library/std/src/os/fd/owned.rs:473:41ad96bc5c3a", "translation": "/// - `&$t` 不能有任何允许关闭文件描述符的方法。"}
+{"id": "library/std/src/os/fd/owned.rs:474:17fae33e216c", "translation": "/// - `&$t` 的实现必须容忍实例从任何种类的文件描述符创建出来，而不"}
+{"id": "library/std/src/os/fd/owned.rs:475:9d5e851bafb7", "translation": "///   经过某个专门的构造函数，类似于 `From<OwnedFd>` 是一个空操作（noop）的"}
+{"id": "library/std/src/os/fd/owned.rs:476:cc4b964adee0", "translation": "///   转换。"}
+{"id": "library/std/src/os/fd/owned.rs:515:76a303fc7bca", "translation": "/// 这个实现让我们可以在 Arc 上实现需要 `AsFd` 的 trait。"}
+{"id": "library/std/src/os/fd/raw.rs:1:03b0fb05d540", "translation": "//! 原始的类 Unix 文件描述符。"}

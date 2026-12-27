@@ -1,0 +1,33 @@
+{"id":"library/alloc/src/string.rs:250:9e6b9a8f42cd","translation":"/// `example_func(&example_string);` 这一行改成"}
+{"id":"library/alloc/src/string.rs:251:e9a43fbdac04","translation":"/// `example_func(example_string.as_str());`，这里用到了 [`as_str()`] 方法，"}
+{"id":"library/alloc/src/string.rs:252:fad5c7961c82","translation":"/// 它能明确地取出这段文字所在的字符串切片。第二种"}
+{"id":"library/alloc/src/string.rs:253:d0dce5c4b23c","translation":"/// 做法是把 `example_func(&example_string);` 改成"}
+{"id":"library/alloc/src/string.rs:254:12ed275aec3a","translation":"/// `example_func(&*example_string);`。在这种情况下，我们是先把一个"}
+{"id":"library/alloc/src/string.rs:255:9eac33fb8b6f","translation":"/// `String` 解引用成 [`str`]，再取得这个 [`str`] 的引用，把它变回"}
+{"id":"library/alloc/src/string.rs:256:090ce826cec6","translation":"/// [`&str`]。第二种写法更符合 Rust 的惯用写法，不过两种写法都能明确地完成"}
+{"id":"library/alloc/src/string.rs:257:fefe0afa71f7","translation":"/// 转换，而不必依赖隐式转换。"}
+{"id":"library/alloc/src/string.rs:259:346225a8ee6f","translation":"/// # 内存布局"}
+{"id":"library/alloc/src/string.rs:261:22f8e32ee4e6","translation":"/// 一个 `String` 由三个部分组成：一个指向某些字节的指针（记录一块内存放在哪里的值）、一个"}
+{"id":"library/alloc/src/string.rs:262:7862c50a1d89","translation":"/// 长度，以及一个容量。指针指向 `String` 用来"}
+{"id":"library/alloc/src/string.rs:263:3816812e2877","translation":"/// 存放数据的内部缓冲区（一块用来存放数据的连续内存）。长度是目前已经存放在"}
+{"id":"library/alloc/src/string.rs:264:e39352df9552","translation":"/// 缓冲区里的字节数，容量则是缓冲区的大小（以字节计）。因此，"}
+{"id":"library/alloc/src/string.rs:265:45da87868238","translation":"/// 长度总是小于或等于容量。"}
+{"id":"library/alloc/src/string.rs:267:e93cfe37a246","translation":"/// 这个缓冲区总是存放在堆（程序运行时可以按需要申请、用完再归还的内存区域）上。"}
+{"id":"library/alloc/src/string.rs:269:43b21b7a9694","translation":"/// 你可以用 [`as_ptr`]、[`len`] 和 [`capacity`] 这几个"}
+{"id":"library/alloc/src/string.rs:270:d4e6a8f1bc12","translation":"/// 方法来查看这几项："}
+{"id":"library/alloc/src/string.rs:289:a8e40dde9aa3","translation":"/// [`as_ptr`]: str::as_ptr"}
+{"id":"library/alloc/src/string.rs:290:7fe843fb146d","translation":"/// [`len`]: String::len"}
+{"id":"library/alloc/src/string.rs:291:6d08c24f6c30","translation":"/// [`capacity`]: String::capacity"}
+{"id":"library/alloc/src/string.rs:293:d4d6863866f4","translation":"/// 如果一个 `String` 有足够的容量，那么往里面添加元素时就不会"}
+{"id":"library/alloc/src/string.rs:294:f51532162499","translation":"/// 重新分配内存。比如，看看下面这个程序："}
+{"id":"library/alloc/src/string.rs:307:0295b35ec1f9","translation":"/// 它会输出下面的内容："}
+{"id":"library/alloc/src/string.rs:318:792205f2ed6d","translation":"/// 一开始，我们完全没有分配任何内存；但随着我们不断往字符串后面"}
+{"id":"library/alloc/src/string.rs:319:7ec570a04736","translation":"/// 追加内容，它会相应地增加自己的容量。如果我们换一种做法，用"}
+{"id":"library/alloc/src/string.rs:320:87a9206b0335","translation":"/// [`with_capacity`] 方法在一开始就分配好正确的容量："}
+{"id":"library/alloc/src/string.rs:333:ae2ca4533ed2","translation":"/// [`with_capacity`]: String::with_capacity"}
+{"id":"library/alloc/src/string.rs:335:0424b796f252","translation":"/// 最后得到的输出就不一样了："}
+{"id":"library/alloc/src/string.rs:346:f4fe07f2f4f7","translation":"/// 在这里，就不需要在循环里面再分配更多内存了。"}
+{"id":"library/alloc/src/string.rs:348:c621f0aff603","translation":"/// [str]: prim@str \"str\""}
+{"id":"library/alloc/src/string.rs:349:caa21cab0e1a","translation":"/// [`str`]: prim@str \"str\""}
+{"id":"library/alloc/src/string.rs:350:ec8d1cf8c227","translation":"/// [`&str`]: prim@str \"&str\""}
+{"id":"library/alloc/src/string.rs:351:b3e6f2ae9993","translation":"/// [Deref]: core::ops::Deref \"ops::Deref\""}

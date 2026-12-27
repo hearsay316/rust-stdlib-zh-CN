@@ -1,0 +1,30 @@
+{"id":"library/core/src/hint.rs:25:d9b4653a2049","translation":"/// 指令，甚至出现在看似无关的代码中，"}
+{"id":"library/core/src/hint.rs:26:92dcbdc7115e","translation":"/// 从而造成很难调试的问题。"}
+{"id":"library/core/src/hint.rs:28:0af5481f8d75","translation":"/// 请尽量少用这个函数。可以考虑改用 [`unreachable!`] 宏，"}
+{"id":"library/core/src/hint.rs:29:097f89b85a07","translation":"/// 它可能会妨碍一些优化，但如果真的"}
+{"id":"library/core/src/hint.rs:30:3966bde59812","translation":"/// 执行到了那里，则会安全地 panic（程序报错并中止）。请做基准测试（测量代码运行快慢的测试），看看使用"}
+{"id":"library/core/src/hint.rs:31:5f3c24e1669f","translation":"/// `unreachable_unchecked()` 能不能带来性能上的好处。"}
+{"id":"library/core/src/hint.rs:33:4afe828f0b6f","translation":"/// # 示例"}
+{"id":"library/core/src/hint.rs:35:05e0e83077ef","translation":"/// `unreachable_unchecked()` 可以用在这样的情况下：编译器"}
+{"id":"library/core/src/hint.rs:36:fb8531f0e672","translation":"/// 无法证明先前已经确立的不变量（任何时候都必须成立的规则）。如果这些不变量"}
+{"id":"library/core/src/hint.rs:37:77b6a4cda41e","translation":"/// 是由编译器无法分析的外部代码维持的，那么这种情况"}
+{"id":"library/core/src/hint.rs:38:1ddbae2f7268","translation":"/// 就更有可能出现。"}
+{"id":"library/core/src/hint.rs:78:998ec2d4b498","translation":"/// 虽然在下面这个例子里使用 `unreachable_unchecked()` 是完全健全的（不会导致未定义行为），"}
+{"id":"library/core/src/hint.rs:79:144d8e8520bb","translation":"/// 因为编译器能够证明这里不可能发生除以零，但是基准测试（测量代码运行快慢的测试）表明，"}
+{"id":"library/core/src/hint.rs:80:ecc679bd9f73","translation":"/// `unreachable_unchecked()` 相比"}
+{"id":"library/core/src/hint.rs:81:eea2d9eb55d6","translation":"/// 使用 [`unreachable!`] 没有任何好处，而后者不会引入"}
+{"id":"library/core/src/hint.rs:82:c3f0d414a0aa","translation":"/// 出现未定义行为的可能性。"}
+{"id":"library/core/src/hint.rs:114:f4d377a4d6fe","translation":"/// 向编译器做出一个 *健全性*（内存安全）方面的承诺：`cond` 成立。"}
+{"id":"library/core/src/hint.rs:116:e056c47abfb2","translation":"/// 这也许能让优化器（编译器里负责让代码跑得更快的部分）把事情简化，但也可能让生成的代码"}
+{"id":"library/core/src/hint.rs:117:0c5c05ed9fef","translation":"/// 变慢。无论哪种情况，调用它都很可能让编译花更长的时间。"}
+{"id":"library/core/src/hint.rs:119:ee723968ea88","translation":"/// 你可能在别的地方见过它，叫作"}
+{"id":"library/core/src/hint.rs:120:52d7c211322f","translation":"/// [`llvm.assume`](https://llvm.org/docs/LangRef.html#llvm-assume-intrinsic)，在 C 语言里则叫"}
+{"id":"library/core/src/hint.rs:121:7d7c47e27c78","translation":"/// [`__builtin_assume`](https://clang.llvm.org/docs/LanguageExtensions.html#builtin-assume)。"}
+{"id":"library/core/src/hint.rs:123:bb99daf2efdc","translation":"/// 这样做会把一个正确性要求（违反了只是结果不对）升级成健全性要求（违反了会导致未定义行为）。没有"}
+{"id":"library/core/src/hint.rs:124:02f0edda1d4a","translation":"/// 非常好的理由，就不要这么做。"}
+{"id":"library/core/src/hint.rs:126:c1552b536cac","translation":"/// # 用法"}
+{"id":"library/core/src/hint.rs:128:48704c462edc","translation":"/// 这是一个视情况使用的微优化（只带来很小性能提升的优化）工具，而且它被允许什么都不做。每次使用"}
+{"id":"library/core/src/hint.rs:129:e4466ee97613","translation":"/// 都应该配一个可重复的基准测试来证明它的价值，并且要准备好将来把它删掉，"}
+{"id":"library/core/src/hint.rs:130:10ad263b8425","translation":"/// 以防优化器变得更聪明之后不再需要它。"}
+{"id":"library/core/src/hint.rs:132:6a7e10e31c23","translation":"/// 条件越复杂，它就越不可能派上用场。例如，"}
+{"id":"library/core/src/hint.rs:133:883e2730388b","translation":"/// `assert_unchecked(foo.is_sorted())` 这个值已经足够复杂，编译器不太可能"}

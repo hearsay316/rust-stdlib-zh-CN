@@ -1,0 +1,23 @@
+{"id":"library/core/src/sync/atomic_load_volatile.md:22:29137f2fabc7","translation":"  副作用绝不能以任何方式影响 Rust 分配的内存。"}
+{"id":"library/core/src/sync/atomic_load_volatile.md:24:2fbd2cfda452","translation":"在这两种情况下，这个访问还会按照给定的 `order` 被认为是原子的。这样就可以"}
+{"id":"library/core/src/sync/atomic_load_volatile.md:25:03273d46c9b2","translation":"和与本程序共享内存的其他线程或设备同步。"}
+{"id":"library/core/src/sync/atomic_load_volatile.md:27:a949e2b7aa54","translation":"在 const 求值期间调用时，它的行为就像一次普通的原子读取。特别是，"}
+{"id":"library/core/src/sync/atomic_load_volatile.md:28:7e5d06161d41","translation":"这种读取必须总是属于上面两种情况中的第一种。"}
+{"id":"library/core/src/sync/atomic_load_volatile.md:30:10eb4b21ad9a","translation":"[allocation]: crate::ptr#allocated-object"}
+{"id":"library/core/src/sync/atomic_store_volatile.md:1:2b24eddb4a23","translation":"易变操作（volatile 操作）用于访问 I/O 内存。因此，它们被认为是外部"}
+{"id":"library/core/src/sync/atomic_store_volatile.md:2:58a47a1ce227","translation":"可观察的事件（就像系统调用一样），并且保证不会被编译器省略，也"}
+{"id":"library/core/src/sync/atomic_store_volatile.md:3:ae1e1ba65a26","translation":"不会被编译器调换到其他外部可观察的事件之外。记住这一点，需要区分两种"}
+{"id":"library/core/src/sync/atomic_store_volatile.md:4:948df7c73527","translation":"用法："}
+{"id":"library/core/src/sync/atomic_store_volatile.md:6:2e0d352f3456","translation":"- 当易变操作用于某次[分配][allocation]内部的内存时，它的行为和"}
+{"id":"library/core/src/sync/atomic_store_volatile.md:7:91bb7eda0068","translation":"  [`store`][Self::store] 完全一样，只是多了一个保证：它不会被省略，也不会被调换到"}
+{"id":"library/core/src/sync/atomic_store_volatile.md:8:d2cf872d5dc5","translation":"  其他外部可观察的事件之外（见上文）。这意味着这个操作会"}
+{"id":"library/core/src/sync/atomic_store_volatile.md:9:966f7a31cb52","translation":"  真正访问内存，而不会比如被降级为一次寄存器访问。除此之外，所有"}
+{"id":"library/core/src/sync/atomic_store_volatile.md:10:25cfc88962fc","translation":"  通常的内存访问规则都适用（包括来源信息）。"}
+{"id":"library/core/src/sync/atomic_store_volatile.md:12:304255b7e417","translation":"- 不过，易变操作也可以用来访问任何 Rust 分配_之外_的内存。"}
+{"id":"library/core/src/sync/atomic_store_volatile.md:13:8986580d5793","translation":"  在这种用法中，这个指针*不*需要对写入[有效][valid]。这"}
+{"id":"library/core/src/sync/atomic_store_volatile.md:14:6bebe95e9d53","translation":"  通常用于必须通过 I/O 内存映射来访问的 CPU 寄存器和外设寄存器，"}
+{"id":"library/core/src/sync/atomic_store_volatile.md:15:47e58619f596","translation":"  最常见的是位于硬件保留的固定地址上。它们往往有和其操作相关联的特殊"}
+{"id":"library/core/src/sync/atomic_store_volatile.md:16:0b504f6b0fba","translation":"  语义，不能用作通用内存。在这里，任何地址"}
+{"id":"library/core/src/sync/atomic_store_volatile.md:17:7a2c122638b2","translation":"  值都是可能的，包括 0 和 [`usize::MAX`]，只要这种写入的"}
+{"id":"library/core/src/sync/atomic_store_volatile.md:18:2950a0374d86","translation":"  语义被目标硬件明确定义。这个指针的来源信息是无关紧要的，它可以用"}
+{"id":"library/core/src/sync/atomic_store_volatile.md:19:18d97c4060e3","translation":"  [`without_provenance_mut`][crate::ptr::without_provenance_mut] 创建。这个访问可以"}

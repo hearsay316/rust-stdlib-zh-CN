@@ -1,0 +1,29 @@
+{"id":"library/core/src/primitive_docs.rs:1730:29488c0000c3","translation":"/// `extern \"ABI\"`，不能是可变参数的。更多信息请看[nomicon 中关于"}
+{"id":"library/core/src/primitive_docs.rs:1731:c46ee26abe5d","translation":"/// 可变参数函数][nomicon-variadic]的一节。"}
+{"id":"library/core/src/primitive_docs.rs:1733:7ddb5954f5c5","translation":"/// [nomicon-variadic]: ../nomicon/ffi.html#variadic-functions"}
+{"id":"library/core/src/primitive_docs.rs:1735:61312547ae83","translation":"/// ### 创建函数指针"}
+{"id":"library/core/src/primitive_docs.rs:1737:387c02d6b8b6","translation":"/// 当 `bar` 是一个函数的名字时，表达式 `bar` *不是*"}
+{"id":"library/core/src/primitive_docs.rs:1738:1b065b633802","translation":"/// 函数指针。相反，它表示一个无法命名的类型的值，这个类型"}
+{"id":"library/core/src/primitive_docs.rs:1739:be4078c2a020","translation":"/// 唯一地标识函数 `bar`。这个值是零大小的，因为这个"}
+{"id":"library/core/src/primitive_docs.rs:1740:871dbd27841e","translation":"/// 类型已经标识了这个函数。这样做的优点是“调用”"}
+{"id":"library/core/src/primitive_docs.rs:1741:50a06107b0d2","translation":"/// 这个值（它实现了 `Fn*` trait）不需要动态"}
+{"id":"library/core/src/primitive_docs.rs:1742:086fff8ebce2","translation":"/// 分派。"}
+{"id":"library/core/src/primitive_docs.rs:1744:e2c6823caea8","translation":"/// 这个零大小类型会*强制转换*为普通的函数指针。例如："}
+{"id":"library/core/src/primitive_docs.rs:1758:394608713161","translation":"/// 最后一行表明 `&bar` 也不是函数指针。相反，它"}
+{"id":"library/core/src/primitive_docs.rs:1759:bf8553d1fcf8","translation":"/// 是一个指向该函数特有的 ZST 的引用。`&bar` 基本上从来不是你"}
+{"id":"library/core/src/primitive_docs.rs:1760:6b07b648cee2","translation":"/// 想要的东西，当 `bar` 是一个函数时。"}
+{"id":"library/core/src/primitive_docs.rs:1762:2dfcb26ab854","translation":"/// ### 和整数之间的转换"}
+{"id":"library/core/src/primitive_docs.rs:1764:28e966d4282c","translation":"/// 你可以把函数指针直接转换为整数："}
+{"id":"library/core/src/primitive_docs.rs:1771:82e40a6d25c4","translation":"/// 不过，不能直接转换回去。你需要用 `transmute`："}
+{"id":"library/core/src/primitive_docs.rs:1783:737cd125ab27","translation":"/// 关键是，在 `transmute` 成函数指针之前，我们先 `as` 转换成裸指针。"}
+{"id":"library/core/src/primitive_docs.rs:1784:c2abb09de3a7","translation":"/// 这避免了整数到指针的 `transmute`，那可能有问题。"}
+{"id":"library/core/src/primitive_docs.rs:1785:090b2151a4bd","translation":"/// 在裸指针和函数指针之间（也就是两种指针类型之间）transmute 是没问题的。"}
+{"id":"library/core/src/primitive_docs.rs:1787:dfbf2fa0a691","translation":"/// 注意，在函数指针和数据指针"}
+{"id":"library/core/src/primitive_docs.rs:1788:abbfddd95cd7","translation":"/// 大小不同的平台上，这一切都不可移植。"}
+{"id":"library/core/src/primitive_docs.rs:1790:8e25079fb3bf","translation":"/// ### ABI 兼容性"}
+{"id":"library/core/src/primitive_docs.rs:1791:1fd0a900e80d","translation":"/// [ABI compatibility]: #abi-compatibility"}
+{"id":"library/core/src/primitive_docs.rs:1793:d6194acd997e","translation":"/// 一般来说，当一个函数用一种签名声明，而通过一个具有"}
+{"id":"library/core/src/primitive_docs.rs:1794:79d7dd4154a2","translation":"/// 不同签名的函数指针调用时，这两个签名必须*ABI 兼容*，否则通过"}
+{"id":"library/core/src/primitive_docs.rs:1795:24e6d46395ba","translation":"/// 那个函数指针调用这个函数就是未定义行为。ABI 兼容比仅仅"}
+{"id":"library/core/src/primitive_docs.rs:1796:06626c151149","translation":"/// 有相同的内存布局要严格得多；例如，即使 `i32` 和 `f32` 有相同的大小和"}
+{"id":"library/core/src/primitive_docs.rs:1797:2c68a5c44c0a","translation":"/// 对齐，它们也可能被传到不同的寄存器中，因而不 ABI 兼容。"}

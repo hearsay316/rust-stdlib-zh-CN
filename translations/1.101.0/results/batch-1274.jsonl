@@ -1,0 +1,29 @@
+{"id":"library/core/src/sync/atomic.rs:1400:f346c47d79d8","translation":"    /// 这个方法主要用于 FFI（和外部代码交互），那里的函数签名可能会用到"}
+{"id":"library/core/src/sync/atomic.rs:1401:bbc0fe0ac601","translation":"    /// `*mut bool`，而不是 `&AtomicBool`。"}
+{"id":"library/core/src/sync/atomic.rs:1403:5b02a70184f7","translation":"    /// 从这个原子类型的共享引用返回一个 `*mut` 指针是安全的，因为"}
+{"id":"library/core/src/sync/atomic.rs:1404:04b3aa2cbbf5","translation":"    /// 原子类型是靠内部可变性（interior mutability，也就是通过共享引用也能修改）工作的。对原子类型的所有修改都是"}
+{"id":"library/core/src/sync/atomic.rs:1405:d649e6f95fd3","translation":"    /// 通过共享引用来改变它的值，只要使用的是原子操作，就可以安全地这样做。"}
+{"id":"library/core/src/sync/atomic.rs:1406:a1b47caec6fb","translation":"    /// 任何对返回的裸指针的使用都需要一个 `unsafe` 块，并且仍然必须遵守"}
+{"id":"library/core/src/sync/atomic.rs:1407:706e05986e6e","translation":"    /// [内存模型][memory model]的要求。"}
+{"id":"library/core/src/sync/atomic.rs:1409:95f489508ba2","translation":"    /// # 示例"}
+{"id":"library/core/src/sync/atomic.rs:1426:afc2e5364e46","translation":"    /// [memory model]: self#memory-model-for-atomic-accesses"}
+{"id":"library/core/src/sync/atomic.rs:1436:bdc0a96432a4","translation":"    /// 它是 [`AtomicBool::try_update`] 的别名。"}
+{"id":"library/core/src/sync/atomic.rs:1459:648ac78252b0","translation":"    /// 取出当前的值，并对它应用一个会返回可选"}
+{"id":"library/core/src/sync/atomic.rs:1460:fae775068595","translation":"    /// 新值的函数。返回一个 `Result`，内容是 `Ok(previous_value)`（如果函数"}
+{"id":"library/core/src/sync/atomic.rs:1461:723f8965db14","translation":"    /// 返回了 `Some(_)`），否则是 `Err(previous_value)`。"}
+{"id":"library/core/src/sync/atomic.rs:1463:a19a14f5e7f5","translation":"    /// 另请参阅：[`update`](`AtomicBool::update`)。"}
+{"id":"library/core/src/sync/atomic.rs:1465:8e9a64d35093","translation":"    /// 注意：如果在此期间这个值被"}
+{"id":"library/core/src/sync/atomic.rs:1466:51e3b83fee49","translation":"    /// 其他线程改过了，这个函数可能会被调用多次，"}
+{"id":"library/core/src/sync/atomic.rs:1467:50da0cc569bd","translation":"    /// 只要函数仍然返回 `Some(_)`；但"}
+{"id":"library/core/src/sync/atomic.rs:1468:0ba346ff82f4","translation":"    /// 对存储的值来说，这个函数只会被应用一次。"}
+{"id":"library/core/src/sync/atomic.rs:1470:ddf235737779","translation":"    /// `try_update` 接收两个 [`Ordering`] 参数，用来描述这次操作的"}
+{"id":"library/core/src/sync/atomic.rs:1471:8eefa4c8bcbf","translation":"    /// 内存顺序。第一个描述的是这次操作最终成功时所要求的"}
+{"id":"library/core/src/sync/atomic.rs:1472:ecc1504072b9","translation":"    /// 顺序，而第二个描述的是"}
+{"id":"library/core/src/sync/atomic.rs:1473:16b816a0b7d6","translation":"    /// 读取操作所要求的顺序。它们分别对应的是成功顺序和失败顺序，来自"}
+{"id":"library/core/src/sync/atomic.rs:1474:8a291ff1a22b","translation":"    /// [`AtomicBool::compare_exchange`]。"}
+{"id":"library/core/src/sync/atomic.rs:1476:f069ee965094","translation":"    /// 使用 [`Acquire`] 作为成功时的顺序，会让这次"}
+{"id":"library/core/src/sync/atomic.rs:1477:8934585cca31","translation":"    /// 操作的写入部分采用 [`Relaxed`]，而使用 [`Release`] 会让最终成功时的"}
+{"id":"library/core/src/sync/atomic.rs:1478:0d6e5c10dfb7","translation":"    /// 读取采用 [`Relaxed`]。（失败的）读取顺序只能是 [`SeqCst`]、"}
+{"id":"library/core/src/sync/atomic.rs:1479:3c4006d37d03","translation":"    /// [`Acquire`] 或 [`Relaxed`]。"}
+{"id":"library/core/src/sync/atomic.rs:1481:a925eebf4348","translation":"    /// **注意：**这个方法只在支持对"}
+{"id":"library/core/src/sync/atomic.rs:1482:56454592b7cb","translation":"    /// `u8` 进行原子操作的平台上可用。"}

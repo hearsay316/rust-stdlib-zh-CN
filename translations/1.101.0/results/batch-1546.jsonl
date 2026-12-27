@@ -1,0 +1,32 @@
+{"id":"library/std/src/os/unix/fs.rs:257:eb99a8603011","translation":"    /// 有可能无意中设置了这个标志，就像下面的例子那样。"}
+{"id":"library/std/src/os/unix/fs.rs:258:b76ef5f89312","translation":"    /// 因此，在修改选项时保持警惕很重要，以减少"}
+{"id":"library/std/src/os/unix/fs.rs:259:3bf80e065ba2","translation":"    /// 意外的行为。"}
+{"id":"library/std/src/os/unix/fs.rs:279:f1a39f348e88","translation":"    /// [`File::write`]: fs::File::write"}
+{"id":"library/std/src/os/unix/fs.rs:280:43d22e9a76d1","translation":"    /// [`pwrite64`]: https://man7.org/linux/man-pages/man2/pwrite.2.html"}
+{"id":"library/std/src/os/unix/fs.rs:281:7d0fd79e9a5b","translation":"    /// [bug]: https://man7.org/linux/man-pages/man2/pwrite.2.html#BUGS"}
+{"id":"library/std/src/os/unix/fs.rs:283:88fa3af41e58","translation":"    /// # 示例"}
+{"id":"library/std/src/os/unix/fs.rs:302:e6eb98762668","translation":"    /// 和 `write_at` 类似，只是它从一个由缓冲区组成的切片里写入。"}
+{"id":"library/std/src/os/unix/fs.rs:304:dfec1744b793","translation":"    /// 数据会依次从每个缓冲区复制，最后"}
+{"id":"library/std/src/os/unix/fs.rs:305:898ba3fb8d03","translation":"    /// 读取的缓冲区可能只被部分消耗。这个方法的行为必须"}
+{"id":"library/std/src/os/unix/fs.rs:306:97930fcf5894","translation":"    /// 等同于用拼接起来的缓冲区调用 `write_at`。"}
+{"id":"library/std/src/os/unix/fs.rs:312:44ee032544e1","translation":"    /// 尝试从给定的偏移量开始写入整个缓冲区。"}
+{"id":"library/std/src/os/unix/fs.rs:314:de8cc2bcd02c","translation":"    /// 这个偏移量是相对于文件开头的，因此"}
+{"id":"library/std/src/os/unix/fs.rs:315:e0fbf076e73b","translation":"    /// 和当前光标无关。"}
+{"id":"library/std/src/os/unix/fs.rs:317:a11b8640509d","translation":"    /// 这个函数不影响文件当前的光标。"}
+{"id":"library/std/src/os/unix/fs.rs:319:7606d33e167c","translation":"    /// 这个方法会不断地调用 [`write_at`]，直到没有更多"}
+{"id":"library/std/src/os/unix/fs.rs:320:4efa5b859338","translation":"    /// 数据可写，或者返回了一个非 [`io::ErrorKind::Interrupted`] 类型的"}
+{"id":"library/std/src/os/unix/fs.rs:321:c858bbd4f831","translation":"    /// 错误。在整个缓冲区被成功写入或者发生这样的错误之前，这个方法不会"}
+{"id":"library/std/src/os/unix/fs.rs:322:7c37f0fb2af6","translation":"    /// 返回。这个方法产生的第一个"}
+{"id":"library/std/src/os/unix/fs.rs:323:a66832f29d81","translation":"    /// 非 [`io::ErrorKind::Interrupted`] 类型的错误会被"}
+{"id":"library/std/src/os/unix/fs.rs:324:0e2484275cbe","translation":"    /// 返回。"}
+{"id":"library/std/src/os/unix/fs.rs:326:fae6339feda8","translation":"    /// # 错误"}
+{"id":"library/std/src/os/unix/fs.rs:328:65a01fa13c10","translation":"    /// 这个函数会返回第一个"}
+{"id":"library/std/src/os/unix/fs.rs:329:b9ba05dfffcd","translation":"    /// 非 [`io::ErrorKind::Interrupted`] 类型的错误，也就是 [`write_at`] 返回的那个。"}
+{"id":"library/std/src/os/unix/fs.rs:331:05c5c576c27a","translation":"    /// [`write_at`]: FileExt::write_at"}
+{"id":"library/std/src/os/unix/fs.rs:333:b44aff26ec43","translation":"    /// # 示例"}
+{"id":"library/std/src/os/unix/fs.rs:367:87df157abe3d","translation":"    /// 把这个文件切换到非阻塞模式，或者退出非阻塞模式。"}
+{"id":"library/std/src/os/unix/fs.rs:369:f32209c2c484","translation":"    /// 在非阻塞模式下，不能立即完成的读取和写入"}
+{"id":"library/std/src/os/unix/fs.rs:370:d5f49090062b","translation":"    /// 会返回一个 [`io::ErrorKind::WouldBlock`] 类型的错误，而不是"}
+{"id":"library/std/src/os/unix/fs.rs:371:c0a0f40d394a","translation":"    /// 等待。这主要用于设备、FIFO（命名管道）、管道、套接字和"}
+{"id":"library/std/src/os/unix/fs.rs:372:99fb67696638","translation":"    /// 类似的东西；它通常对普通文件没有效果。"}
+{"id":"library/std/src/os/unix/fs.rs:374:a50fd8fa969e","translation":"    /// 这会设置或清除 `O_NONBLOCK` 标志，它和任何"}

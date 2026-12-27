@@ -1,0 +1,29 @@
+{"id":"library/core/src/pin.rs:377:043348283649","translation":"//! 你就需要为你想固定的 [`Unpin`] 类型创建你自己的包装类型，然后"}
+{"id":"library/core/src/pin.rs:378:a9d5449b9a97","translation":"//! 用 [`PhantomPinned`] 退出 [`Unpin`]。"}
+{"id":"library/core/src/pin.rs:380:1eecf2f0bf14","translation":"//! 暴露对你想保持固定的内部字段的访问也必须仔细"}
+{"id":"library/core/src/pin.rs:381:58391441723a","translation":"//! 考虑！记住，暴露一个方法，它给出对一个"}
+{"id":"library/core/src/pin.rs:382:450d16906279","translation":"//! <code>[Pin]<[&mut] InnerT></code> 的访问，其中 <code>InnerT: [Unpin]</code>，会让安全代码"}
+{"id":"library/core/src/pin.rs:383:e7b4324d9335","translation":"//! 轻易地把内部值从那个固定指针中移出，而这正是你"}
+{"id":"library/core/src/pin.rs:384:10a5a4a15fe9","translation":"//! 想要防止的！通过一个固定指针暴露一个固定值的字段叫作"}
+{"id":"library/core/src/pin.rs:385:5b5d94548e62","translation":"//! “投影”一个 pin，而决定一个 pin 在哪些情况下可以"}
+{"id":"library/core/src/pin.rs:386:b9e170c21017","translation":"//! 被投影的更一般的情况叫作“结构化固定”。我们会在"}
+{"id":"library/core/src/pin.rs:387:c34c5c46863a","translation":"//! [下面][structural-pinning]更详细地讨论这一点。"}
+{"id":"library/core/src/pin.rs:389:4c62a5c52241","translation":"//! # 地址敏感类型的例子"}
+{"id":"library/core/src/pin.rs:390:a9a354f746fd","translation":"//! [address-sensitive-examples]: #examples-of-address-sensitive-types"}
+{"id":"library/core/src/pin.rs:392:297410f08f60","translation":"//! ## 一个自引用结构体"}
+{"id":"library/core/src/pin.rs:393:6df771fc8579","translation":"//! [self-ref]: #a-self-referential-struct"}
+{"id":"library/core/src/pin.rs:394:745921536349","translation":"//! [`Unmovable`]: #a-self-referential-struct"}
+{"id":"library/core/src/pin.rs:396:4f8046230c3d","translation":"//! 自引用结构体是最简单的一种地址敏感类型。"}
+{"id":"library/core/src/pin.rs:398:d408b248b16e","translation":"//! 让一个结构体持有指回它自己的指针通常很有用，这"}
+{"id":"library/core/src/pin.rs:399:b2d8919aed74","translation":"//! 让程序能高效地跟踪结构体的各个部分。"}
+{"id":"library/core/src/pin.rs:400:d85c21f84e59","translation":"//! 下面，`slice` 字段是一个指向 `data` 字段内部的指针，"}
+{"id":"library/core/src/pin.rs:401:f7d5f9458d08","translation":"//! 我们可以想象它被用来跟踪 `data` 的一个滑动窗口，在解析器"}
+{"id":"library/core/src/pin.rs:402:d11944265d96","translation":"//! 代码中。"}
+{"id":"library/core/src/pin.rs:404:7a8e7302ab60","translation":"//! 如前所述，这个模式也被编译器生成的"}
+{"id":"library/core/src/pin.rs:405:12130667d428","translation":"//! [`Future`] 广泛使用。"}
+{"id":"library/core/src/pin.rs:472:9cb942337696","translation":"//! ## 一个侵入式的双向链表"}
+{"id":"library/core/src/pin.rs:473:01090dcf083d","translation":"//! [linked-list]: #an-intrusive-doubly-linked-list"}
+{"id":"library/core/src/pin.rs:475:b2fb1f18e251","translation":"//! 在一个侵入式双向链表中，集合本身并不拥有存储"}
+{"id":"library/core/src/pin.rs:476:64c2d85e191d","translation":"//! 它每个元素的内存。相反，每个客户都可以自由地以它喜欢的任何方式为它"}
+{"id":"library/core/src/pin.rs:477:b12f169f951c","translation":"//! 添加到列表中的元素分配空间，包括在栈上！元素可以存储"}
+{"id":"library/core/src/pin.rs:478:f9d9b19c12f4","translation":"//! 在一个比集合生命周期更短的栈帧中，前提是它们被从列表中移除，"}

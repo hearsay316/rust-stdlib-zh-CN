@@ -1,0 +1,26 @@
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:26:d161875186be","translation":"更高层 API 的底层实现细节。要正确地使用它可能相当棘手，因为你需要"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:27:493c221c38bc","translation":"保证至少做到下面几点："}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:29:eb282693474e","translation":"* 使用正确的架构模块。例如，`arm` 模块在"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:30:5daee7c655f3","translation":"  `x86_64-unknown-linux-gnu` 目标平台上是不可用的。通常的做法是，"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:31:b649f4afed0b","translation":"  在使用这个模块时确保恰当地使用了 `#[cfg]`，以此"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:32:50d5e75086b7","translation":"  来保证这一点。"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:33:0fe2d25091be","translation":"* 程序当前运行所在的 CPU 支持被"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:34:3809894b6671","translation":"  调用的函数。例如，在不真正支持 AVX2 的 CPU 上"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:35:aa90c3f88531","translation":"  调用 AVX2 函数是不安全的。"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:37:2da698a2d8be","translation":"由于后一条保证，这个模块里的所有内置函数"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:38:378ff33e7596","translation":"在调用者没有启用所需的目标特性（target feature）时都是 `unsafe` 的，"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:39:2c0c6209d4e9","translation":"调用它们时需要格外小心！"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:41:cc4797d3bf48","translation":"# CPU 特性检测"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:43:93630a38884f","translation":"为了安全地调用这些 API，有多种"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:44:d61291a8c3f0","translation":"机制可以用来确保所需的 CPU 特性是可用的，"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:45:ee30c7f7f030","translation":"以便调用某个内置函数。举个例子，我们来考虑 `_mm256_add_epi64`"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:46:8bdab78d6962","translation":"这个内置函数，它用在 `x86` 和 `x86_64` 架构上。这个函数需要"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:47:85a239281311","translation":"AVX2 特性（如 [Intel 的文档][intel-dox] 所述），所以要正确地调用"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:48:53c3877cead6","translation":"这个函数，我们需要 (a) 保证只在 `x86`/`x86_64` 上调用它，"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:49:25c93d2a3cbb","translation":"并且 (b) 确保这个 CPU 特性是可用的。"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:51:35d9f8dff446","translation":"[intel-dox]: https://www.intel.com/content/www/us/en/docs/intrinsics-guide/index.html#text=_mm256_add_epi64&expand=100"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:53:d3168b392518","translation":"## 静态的 CPU 特性检测"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:55:3c05201d6d00","translation":"我们的第一种选择是通过"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:56:dae90af25d95","translation":"`#[cfg]` 属性有条件地编译代码。CPU 特性对应于 `target_feature` 这个 cfg，"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:57:3ecfcefa2f8a","translation":"可以像这样使用："}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:78:0079db5e1f33","translation":"这里我们用 `#[cfg(target_feature = \"avx2\")]` 来有条件地编译"}

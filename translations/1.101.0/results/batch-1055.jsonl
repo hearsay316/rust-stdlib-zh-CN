@@ -1,0 +1,30 @@
+{"id":"library/core/src/process.rs:10:055ffe11f022","translation":"/// 当前栈上或任何其他线程的栈上的析构函数都不会"}
+{"id":"library/core/src/process.rs:11:59e4f2c67826","translation":"/// 被运行，Rust 的 IO 缓冲区（例如来自 `BufWriter` 的）不会被刷新，"}
+{"id":"library/core/src/process.rs:12:1a0756075cd2","translation":"/// C 的 stdio 缓冲区也不会被刷新。"}
+{"id":"library/core/src/process.rs:14:d112b37c68fd","translation":"/// 和 [`abort`](../../std/process/fn.abort.html) 不同，`crash` 不试图"}
+{"id":"library/core/src/process.rs:15:532f01aaf9b1","translation":"/// 匹配 C 的 `abort()`，也不以其他方式执行“干净的”中止。相反，它会生成"}
+{"id":"library/core/src/process.rs:16:1c79da8de0a9","translation":"/// 一些代码，以尽可能小的开销让进程崩溃，例如"}
+{"id":"library/core/src/process.rs:17:1857b9f634dc","translation":"/// 一条“停下来并着火”（halt and catch fire）风格的指令。通常你应该"}
+{"id":"library/core/src/process.rs:18:61fb555ff6ee","translation":"/// 优先使用 `abort`，除非有"}
+{"id":"library/core/src/process.rs:19:5d929be93f8b","translation":"/// 要求绝对最小开销的需要。"}
+{"id":"library/core/src/process.rs:21:e9a4fe8095d9","translation":"/// # 平台特有的行为"}
+{"id":"library/core/src/process.rs:23:f030bfedb576","translation":"/// 在*大多数*架构上，`crash` 会降级为一条陷阱指令；在一些"}
+{"id":"library/core/src/process.rs:24:8612dd150323","translation":"/// 架构上它只是降级为调用未改名（unmangled）的 `abort` 函数。确切的"}
+{"id":"library/core/src/process.rs:25:c33140c7322c","translation":"/// 行为取决于架构和系统。"}
+{"id":"library/core/src/process.rs:27:bc20f2698dd6","translation":"/// 在裸机（没有操作系统）系统上，陷阱指令通常会引发一个*硬件*"}
+{"id":"library/core/src/process.rs:28:9492963aa0a6","translation":"/// 异常，并且是以*同步*的方式；硬件"}
+{"id":"library/core/src/process.rs:29:9b369c027562","translation":"/// 异常和 C++ 异常没有任何关系，在语义上更接近"}
+{"id":"library/core/src/process.rs:30:ca382ffef785","translation":"/// POSIX 信号。"}
+{"id":"library/core/src/process.rs:32:a757e42b948f","translation":"/// 在有宿主的应用程序（在操作系统下运行的应用程序）上，陷阱"}
+{"id":"library/core/src/process.rs:33:2a3f4c33695b","translation":"/// 指令*通常*会终止整个进程，退出码"}
+{"id":"library/core/src/process.rs:34:34f721b11f38","translation":"/// 对应于 `SIGILL` 或等价的信号，*除非*这个信号被处理了。"}
+{"id":"library/core/src/process.rs:35:71473ef6d303","translation":"/// 也可能产生其他信号，例如 `SIGABRT`、`SIGTRAP`、`SIGSEGV` 和 `SIGBUS`，"}
+{"id":"library/core/src/process.rs:36:849944822e7e","translation":"/// 这取决于具体情况。这不是一个详尽的列表。"}
+{"id":"library/core/src/process.rs:38:2a590f24aeb0","translation":"/// # 示例"}
+{"id":"library/core/src/process.rs:54:85b6590bd13b","translation":"/// `crash` 函数会终止进程，所以在下面的例子中析构函数不会"}
+{"id":"library/core/src/process.rs:55:0da5da631c60","translation":"/// 被运行："}
+{"id":"library/core/src/process.rs:87:111a117efa9f","translation":"/// 触发一个调试器断点，如果可能的话暂停执行。"}
+{"id":"library/core/src/process.rs:89:b196b51f5911","translation":"/// 这会通知环境：如果附加了调试器，就暂停执行，并把控制权交给"}
+{"id":"library/core/src/process.rs:90:10cb8a96113e","translation":"/// 调试器。之后，控制调试器的用户可以中止或继续执行。"}
+{"id":"library/core/src/process.rs:92:c22b732d3ab1","translation":"/// 如果可能，这会产生一个指令序列，让调试器能够在断点*之后*恢复"}
+{"id":"library/core/src/process.rs:93:e3a82f582afe","translation":"/// 执行，而不是在断点*处*恢复；不过，确切的行为是"}

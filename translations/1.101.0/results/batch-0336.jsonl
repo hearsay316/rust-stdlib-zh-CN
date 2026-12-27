@@ -1,0 +1,33 @@
+{"id":"library/core/src/array/ascii.rs:35:43726782d99b","translation":"    /// 数组中的每一个字节都必须在 `0..=127` 之内，否则这就是未定义行为（UB，Rust 不规定会发生什么）。"}
+{"id":"library/core/src/array/drain.rs:6:2b865c81a7ed","translation":"    /// 这个函数会返回一个函数，让你可以在 const 代码（编译时就能运行的代码）里按索引访问给定的数组。"}
+{"id":"library/core/src/array/drain.rs:7:743be2e669ba","translation":"    /// 按现在的写法，它能得到比迭代器更好的优化，而且可以变成 const 的。"}
+{"id":"library/core/src/array/drain.rs:8:36c112680c08","translation":"    /// 它的作用有点像守卫（拥有数组所有权的对象）和迭代器的结合体；之所以能做到这一点，"}
+{"id":"library/core/src/array/drain.rs:9:f4d4279ca377","translation":"    /// 是因为它是一个实现了 const fn 的结构体。"}
+{"id":"library/core/src/array/drain.rs:10:d2876bdb5d05","translation":"    /// 你真正被允许调用的方法只有 `next()`，"}
+{"id":"library/core/src/array/drain.rs:11:2490c6ed6e33","translation":"    /// 调用其他任何方法都或多或少属于未定义行为（UB，Rust 不规定会发生什么），所以这个函数是 unsafe 的。"}
+{"id":"library/core/src/array/drain.rs:12:9068506adea1","translation":"    /// 被移走的元素不会被丢弃（drop，运行它们的清理代码）。"}
+{"id":"library/core/src/array/drain.rs:13:702ef4c14b51","translation":"    /// 它实际上也不会把这个数组存起来。"}
+{"id":"library/core/src/array/drain.rs:15:4c3298988efc","translation":"    /// 安全性：只能调用 `N` 次。也不许丢弃这个数组。"}
+{"id":"library/core/src/array/drain.rs:35:59cb57a3bf32","translation":"/// 见 [`Drain::new`]；这是我们冒充的迭代器。"}
+{"id":"library/core/src/array/drain.rs:39:4a72f8fecd12","translation":"    /// 指向下一个要返回的元素的指针；如果排空器已经空了，"}
+{"id":"library/core/src/array/drain.rs:40:227554ad9b75","translation":"    /// 就指向末尾再往后一格的位置。"}
+{"id":"library/core/src/array/drain.rs:42:bd9d1b8e6a84","translation":"    /// 所有 ZST（大小为零的类型）元素都会使用这同一个地址，它从不改变。"}
+{"id":"library/core/src/array/drain.rs:43:968e9255ff8f","translation":"    /// 因为我们“拥有”这个数组，所以不需要存储任何生命周期。"}
+{"id":"library/core/src/array/drain.rs:45:8457b18fb2c0","translation":"    /// 对于非 ZST 的类型，它是指向末尾再往后一格位置的非空指针（值不是空地址的指针）。"}
+{"id":"library/core/src/array/drain.rs:46:265de33d644b","translation":"    /// 对于 ZST，它表示尚未处理的元素个数。"}
+{"id":"library/core/src/array/drain.rs:61:58457bb632d3","translation":"    /// 这个实现没有用处。"}
+{"id":"library/core/src/array/iter.rs:1:1abf9c1d02e0","translation":"//! 定义数组用的 `IntoIter` 迭代器，它会取得数组元素的所有权。"}
+{"id":"library/core/src/array/iter.rs:15:72deed3f00d4","translation":"/// 一个按值（取得所有权）迭代的[数组][array]迭代器。"}
+{"id":"library/core/src/array/iter.rs:48:e8298f985e03","translation":"    /// 创建一个消耗型迭代器（会取得数组里所有元素的所有权），也就是说，它会把每个值从"}
+{"id":"library/core/src/array/iter.rs:49:6f0736135e3c","translation":"    /// 数组里移出来（从开头到结尾）。"}
+{"id":"library/core/src/array/iter.rs:51:4a50606f074d","translation":"    /// 调用这个方法后，数组就不能再使用了，除非 `T` 实现了"}
+{"id":"library/core/src/array/iter.rs:52:f205e717bfe9","translation":"    /// `Copy`；如果实现了，整个数组会被复制一份。"}
+{"id":"library/core/src/array/iter.rs:54:34339709a780","translation":"    /// 在 2021 版（edition）之前，调用 `.into_iter()` 时数组有一些特殊行为，"}
+{"id":"library/core/src/array/iter.rs:55:8a4d86f4c86f","translation":"    /// 更多信息请看[数组][array]文档中的“版本（Editions）”一节。"}
+{"id":"library/core/src/array/iter.rs:57:b44319094cd9","translation":"    /// [array]: prim@array"}
+{"id":"library/core/src/array/iter.rs:82:233d1e243245","translation":"    /// 创建一个迭代器，遍历给定的 `array`。"}
+{"id":"library/core/src/array/iter.rs:89:4015bd49e926","translation":"    /// 为一个部分初始化的缓冲区中的元素创建迭代器。"}
+{"id":"library/core/src/array/iter.rs:91:2639e61118ed","translation":"    /// 如果你有一个完全初始化好的数组，请改用 [`IntoIterator`]。"}
+{"id":"library/core/src/array/iter.rs:92:64dfbbfa5424","translation":"    /// 但这个方法很适合在 unsafe 代码里返回部分结果。"}
+{"id":"library/core/src/array/iter.rs:94:6f1a20eda046","translation":"    /// # 安全要求"}
+{"id":"library/core/src/array/iter.rs:96:d7cbcbf603c7","translation":"    /// - `buffer[initialized]` 这些元素必须全部已经初始化。"}

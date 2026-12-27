@@ -1,0 +1,27 @@
+{"id": "library/core/src/arch.rs:71:2aded0a90a20", "translation": "/// 程序的执行；也不是所有的操作系统和运行环境都保证这样的"}
+{"id": "library/core/src/arch.rs:72:4947bb7e50cd", "translation": "/// 中断会中止当前进程。在那些允许应用程序改写这种中断的行为的操作系统上"}
+{"id": "library/core/src/arch.rs:73:e6e0e98fbf83", "translation": "/// （例如通过 SIGTRAP 信号处理函数，也就是系统发来 SIGTRAP 信号时会调用的函数），应用程序*应该*确保仍然中止进程。"}
+{"id": "library/core/src/arch.rs:74:00d4c95556c8", "translation": "/// 然而，不能完全掌控这种应用程序状态的代码（例如信号处理函数），"}
+{"id": "library/core/src/arch.rs:75:13ee6524dc4a", "translation": "/// 并不总能为了健全性（内存安全）而依赖这一点。"}
+{"id": "library/core/src/arch.rs:76:84ac004bc6f7", "translation": "/// 如果你确实依赖这一点，也就是说，你的代码的健全性要求应用程序不能从你的"}
+{"id": "library/core/src/arch.rs:77:351f94aeb2f8", "translation": "/// 断点处继续执行，请为你的用户把这一点写进文档。"}
+{"id": "library/core/src/arch.rs:79:648f72d29a92", "translation": "/// 只有在下面这些目标平台上，具体会生成哪条指令才是有保证的："}
+{"id": "library/core/src/arch.rs:80:47caadefde0e", "translation": "/// - 在 x86 目标平台上，这会生成 `int3` 指令。"}
+{"id": "library/core/src/arch.rs:81:0d316ce5bc5d", "translation": "/// - 在 aarch64 目标平台上，这会生成 `brk #0xf000` 指令。"}
+{"id": "library/core/src/arch.rs:92:f221240fee24", "translation": "/// `core::arch::return_address!()` 宏会返回一个指针，它的地址对应当前函数的调用者，也就是调用了“使用了 `return_address!()` 宏的那个函数”的一方。"}
+{"id": "library/core/src/arch.rs:93:5128b87e64a8", "translation": "/// 这个指针没有来源信息（provenance，指针自带的“它来自哪块内存”的信息），就像它是用 `core::ptr::without_provenance` 创建的一样。它不能用来读取内存，除非读的是 ZST（大小为零的类型）。"}
+{"id": "library/core/src/arch.rs:95:2f89478d9cfb", "translation": "/// 这个宏返回的值在很大程度上取决于 CPU 架构和编译器（包括所设置的任何选项）。"}
+{"id": "library/core/src/arch.rs:96:830ebe226009", "translation": "/// 特别是，它允许是错的（尤其是涉及内联的时候；内联指把函数体直接展开到调用处），甚至可能装着一个毫无意义的值。"}
+{"id": "library/core/src/arch.rs:97:a1db37e3b3b9", "translation": "/// 绝不能把这个宏的结果用于保证健全性或正确性，它只能用于调试。"}
+{"id": "library/core/src/arch.rs:99:f69682648acf", "translation": "/// 作为一种尽力而为的做法，如果无法确定一个有用的值（例如，由于当前代码生成存在限制），"}
+{"id": "library/core/src/arch.rs:100:6e9a4d269ac4", "translation": "/// 这个宏会试着返回空指针（地址为零的指针），而不是返回一个毫无意义的值（不过，这一点在正确性上也不能依赖）。"}
+{"id": "library/core/src/arch.rs:102:c6b6e2d0cba3", "translation": "/// 正式地说，这个函数返回的是一个地址不确定（每次可能不同）、并且没有来源信息的指针。"}
+{"id": "library/core/src/arch.rs:104:2cf0f792dbbe", "translation": "/// 它等同于 gcc 的内在函数（intrinsic，由编译器直接实现的函数）`__builtin_return_address(0)`（这个intrinsic的其他形式不受支持）。"}
+{"id": "library/core/src/arch.rs:105:2703b5913e4d", "translation": "/// 因为编译器总是能完成这个操作，不会崩溃，也不会导致未定义行为（Rust 不规定会发生什么），所以调用这个宏是一种安全操作。"}
+{"id": "library/core/src/arch.rs:107:8af2af84ada8", "translation": "/// ## 示例"}
+{"id": "library/core/src/array/ascii.rs:4:bbf29619611f", "translation": "    /// 把这个字节数组转换成 ASCII 字符（编号从 0 到 127 的基本英文字符）数组，"}
+{"id": "library/core/src/array/ascii.rs:5:c2ad35aa3f76", "translation": "    /// 如果其中任何一个字符不是 ASCII 字符，就返回 `None`。"}
+{"id": "library/core/src/array/ascii.rs:7:5bce8138b92a", "translation": "    /// # 示例"}
+{"id": "library/core/src/array/ascii.rs:30:3fa697427f74", "translation": "    /// 把这个字节数组转换成 ASCII 字符数组，"}
+{"id": "library/core/src/array/ascii.rs:31:494804ac57bb", "translation": "    /// 不检查这些字符是否合法。"}
+{"id": "library/core/src/array/ascii.rs:33:84a70b73a530", "translation": "    /// # 安全要求"}

@@ -1,0 +1,28 @@
+{"id":"library/std/src/os/unix/process.rs:101:b23a0377969c","translation":"    /// 当这个闭包运行时，标准 I/O 文件描述符和"}
+{"id":"library/std/src/os/unix/process.rs:102:57864a181607","translation":"    /// 工作目录之类的东西已经被成功修改了，所以输出到这些"}
+{"id":"library/std/src/os/unix/process.rs:103:299dba2da62e","translation":"    /// 地方的内容可能不会出现在你期望的位置。"}
+{"id": "library/std/src/os/unix/process.rs:105:b823b69591da", "translation": "    /// [POSIX fork() specification]:"}
+{"id": "library/std/src/os/unix/process.rs:106:51768f369894", "translation": "    ///     https://pubs.opengroup.org/onlinepubs/9799919799/functions/fork.html"}
+{"id":"library/std/src/os/unix/process.rs:107:b13b5251d42f","translation":"    /// [`std::env`]: mod@crate::env"}
+{"id":"library/std/src/os/unix/process.rs:108:56b819eb4d6e","translation":"    /// [`Error::new`]: ../../../io/struct.Error.html#method.new"}
+{"id":"library/std/src/os/unix/process.rs:109:46ed8893cf6e","translation":"    /// [`Error::other`]: ../../../io/struct.Error.html#method.other"}
+{"id":"library/std/src/os/unix/process.rs:115:ce0b915dee97","translation":"    /// 安排一个闭包，在 `exec` 函数被"}
+{"id":"library/std/src/os/unix/process.rs:116:5e574ae495f8","translation":"    /// 调用之前运行。"}
+{"id":"library/std/src/os/unix/process.rs:118:9028f233a65c","translation":"    /// `before_exec` 以前是一个安全的方法，但它必须是 unsafe 的，因为这个闭包只能"}
+{"id":"library/std/src/os/unix/process.rs:119:1ee23c3dbec5","translation":"    /// 执行*异步信号安全*的操作。因此它被弃用了，取而代之的是"}
+{"id":"library/std/src/os/unix/process.rs:120:07bebd8a0864","translation":"    /// unsafe 的 [`pre_exec`]。与此同时，Rust 获得了在新版次（edition）中把现有的安全方法"}
+{"id":"library/std/src/os/unix/process.rs:121:47af933ee8bc","translation":"    /// 变成完全 unsafe 的能力，`before_exec` 就是这样变成 `unsafe` 的。它仍然"}
+{"id":"library/std/src/os/unix/process.rs:122:d2c02922aa24","translation":"    /// 处于弃用状态；应该改用 `pre_exec`。"}
+{"id":"library/std/src/os/unix/process.rs:124:3e281439e001","translation":"    /// [`pre_exec`]: CommandExt::pre_exec"}
+{"id":"library/std/src/os/unix/process.rs:135:ed9d3f86ba1f","translation":"    /// 执行这个 `Command` 所要求的全部设置，然后调用"}
+{"id":"library/std/src/os/unix/process.rs:136:13e221f68f9f","translation":"    /// `execvp` 系统调用。"}
+{"id":"library/std/src/os/unix/process.rs:138:1d959522ff3a","translation":"    /// 成功时这个函数不会返回；否则它会返回"}
+{"id":"library/std/src/os/unix/process.rs:139:47ed3f6bbfaf","translation":"    /// 一个错误，说明 exec（或者设置"}
+{"id":"library/std/src/os/unix/process.rs:140:3a2550f0d2b5","translation":"    /// `Command` 的其他部分）失败的原因。"}
+{"id":"library/std/src/os/unix/process.rs:142:dd46331a2cff","translation":"    /// `exec` 不返回的含义和调用"}
+{"id":"library/std/src/os/unix/process.rs:143:c15b3961e8ea","translation":"    /// [`process::exit`] 相同——当前栈或者任何其他"}
+{"id":"library/std/src/os/unix/process.rs:144:97e3d1a34e0b","translation":"    /// 线程的栈上的析构函数都不会运行。因此，建议只在"}
+{"id":"library/std/src/os/unix/process.rs:145:d1356aa1d22d","translation":"    /// 不运行任何析构函数也没问题的地方调用 `exec`。注意，"}
+{"id":"library/std/src/os/unix/process.rs:146:49db96130612","translation":"    /// `execvp` 系统调用独立地保证所有内存都会被"}
+{"id":"library/std/src/os/unix/process.rs:147:bc3e48081616","translation":"    /// 释放，所有带 `CLOEXEC` 选项的文件描述符（标准库打开的"}
+{"id":"library/std/src/os/unix/process.rs:148:df275677ed02","translation":"    /// 所有文件描述符默认都带这个选项）都会被关闭。"}

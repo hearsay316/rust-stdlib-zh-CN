@@ -1,0 +1,27 @@
+{"id":"library/core/src/pin.rs:99:6ed0cfb839fc","translation":"//! 常见的智能指针类型，例如 [`Box<T>`] 和 [`&mut T`]，也允许*移动*它们指向的"}
+{"id":"library/core/src/pin.rs:100:5132f71a63c9","translation":"//! 底层*值*：你可以从一个 [`Box<T>`] 中移出，或者用 [`mem::replace`]"}
+{"id":"library/core/src/pin.rs:101:686060aa6d53","translation":"//! 把一个 `T` 从一个 [`&mut T`] 中移出。因此，把一个值（例如上面的 `tracker`）放在一个"}
+{"id":"library/core/src/pin.rs:102:2fce5dabaaad","translation":"//! 指针后面，本身并不足以确保它的地址不变。"}
+{"id":"library/core/src/pin.rs:104:c5818bf2be05","translation":"//! # 什么是“固定”？"}
+{"id":"library/core/src/pin.rs:105:36a7aa4e7ea9","translation":"//! [what-is-pinning]: self#what-is-pinning"}
+{"id":"library/core/src/pin.rs:107:d75517480928","translation":"//! 当一个值被置于一种保证"}
+{"id":"library/core/src/pin.rs:108:795cad55026a","translation":"//! *位于内存中同一个地方*的状态时，从它被固定起直到它的"}
+{"id":"library/core/src/pin.rs:109:3ca8bc7082d3","translation":"//! [`drop`] 被调用，我们就说它被*固定*了。"}
+{"id":"library/core/src/pin.rs:111:648d7181fdc7","translation":"//! ## 地址敏感的值，也就是“我们什么时候需要固定”"}
+{"id":"library/core/src/pin.rs:112:1704f3631555","translation":"//! [address-sensitive-values]: self#address-sensitive-values-aka-when-we-need-pinning"}
+{"id":"library/core/src/pin.rs:114:35b30dab8ba7","translation":"//! Rust 中的大多数值完全不介意被随意*移动*。"}
+{"id":"library/core/src/pin.rs:115:a0cb2520618e","translation":"//! 对于那些*任何*值都*总是*可以"}
+{"id":"library/core/src/pin.rs:116:1d0330771586","translation":"//! 被随意*移动*的类型，应该实现 [`Unpin`]，我们会在[下面][self#unpin]更多地讨论它。"}
+{"id":"library/core/src/pin.rs:118:d268d4db8982","translation":"//! [`Pin`] 专门针对的是允许在"}
+{"id":"library/core/src/pin.rs:119:b7caa87e3d07","translation":"//! 某些类型周围实现*安全接口*，这些类型有某种状态，在这种状态下它们变得“地址敏感”。处于这种"}
+{"id":"library/core/src/pin.rs:120:e98d13a5d4a9","translation":"//! “地址敏感”状态的值*不*接受被随意*移动*。这样一个值在"}
+{"id":"library/core/src/pin.rs:121:e3517a629f93","translation":"//! 它生命期的地址敏感部分必须保持*未被移动*且有效，因为某些"}
+{"id":"library/core/src/pin.rs:122:300c57698899","translation":"//! 接口依赖这些不变量成立才能使它的实现是健全的。"}
+{"id":"library/core/src/pin.rs:124:191de884fe6a","translation":"//! 作为一种可能变得地址敏感的类型的例子，考虑一个"}
+{"id":"library/core/src/pin.rs:125:b7e3d502ca5b","translation":"//! 包含指向它自己另一部分数据的指针的类型，*也就是*“自引用”类型。为了让"}
+{"id":"library/core/src/pin.rs:126:0056172d7ba6","translation":"//! 这样的类型被健全地实现，指向 `self` 数据内部的指针必须在"}
+{"id":"library/core/src/pin.rs:127:ebadaf84cdb9","translation":"//! 每次被访问时都被证明有效。但如果那个值被*移动*了，这个指针仍然"}
+{"id":"library/core/src/pin.rs:128:f73af06b44af","translation":"//! 指向这个值原来所在的旧地址，而不是指向 `self` 的新位置，"}
+{"id":"library/core/src/pin.rs:129:2d368870b946","translation":"//! 因而变得无效。这种自引用类型的一个关键例子是"}
+{"id":"library/core/src/pin.rs:130:5d83f5349e37","translation":"//! 编译器为 `async fn` 生成的实现 [`Future`] 的状态机。"}
+{"id":"library/core/src/pin.rs:132:07a3c813cecf","translation":"//! 有*地址敏感*状态的类型通常遵循一个生命周期，"}

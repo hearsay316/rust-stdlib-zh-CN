@@ -1,0 +1,33 @@
+{"id":"library/std/src/io/stdio.rs:284:ec3eb7248aec","translation":"/// 创建一个新的句柄，指向当前进程的标准输入。"}
+{"id":"library/std/src/io/stdio.rs:286:4e2407978150","translation":"/// 返回的每个句柄都是一个共享的全局缓冲区的引用，"}
+{"id":"library/std/src/io/stdio.rs:287:c824159ed7ff","translation":"/// 对它的访问通过一个互斥锁来同步。如果你需要更明确地"}
+{"id":"library/std/src/io/stdio.rs:288:45d9598ca92e","translation":"/// 控制加锁，请参阅 [`Stdin::lock`] 方法。"}
+{"id":"library/std/src/io/stdio.rs:290:5b83f7836f3c","translation":"/// ### 注意：Windows 上的可移植性考虑"}
+{"id":"library/std/src/io/stdio.rs:292:b084117c1abc","translation":"/// 在控制台中运行时，这个流的 Windows 实现不支持"}
+{"id":"library/std/src/io/stdio.rs:293:282f7532f736","translation":"/// 非 UTF-8 的字节序列。尝试读取不是有效 UTF-8 的字节会返回"}
+{"id":"library/std/src/io/stdio.rs:294:e9ffbff85133","translation":"/// 一个错误。"}
+{"id":"library/std/src/io/stdio.rs:296:2307a9aca22e","translation":"/// 在一个没有附加控制台的进程中（例如使用了"}
+{"id":"library/std/src/io/stdio.rs:297:8bac2fe5e715","translation":"/// `#![windows_subsystem = \"windows\"]` 的进程），或者在由这样的进程派生的子进程中，"}
+{"id":"library/std/src/io/stdio.rs:298:f7e5edb2ef1a","translation":"/// 所包含的句柄会是 null。在这种情况下，标准库的 `Read` 和"}
+{"id":"library/std/src/io/stdio.rs:299:eaae948e5fe5","translation":"/// `Write` 什么也不做，并悄悄地成功。所有其他的 I/O 操作，无论是通过"}
+{"id":"library/std/src/io/stdio.rs:300:1355e854bc36","translation":"/// 标准库还是通过直接的 Windows API 调用，都会失败。"}
+{"id":"library/std/src/io/stdio.rs:302:1d0678ee2b67","translation":"/// # 示例"}
+{"id":"library/std/src/io/stdio.rs:304:c081e2bd480e","translation":"/// 使用隐式同步："}
+{"id":"library/std/src/io/stdio.rs:316:773b12bea00c","translation":"/// 使用显式同步："}
+{"id":"library/std/src/io/stdio.rs:342:756e3bd8c8e8","translation":"    /// 锁定这个标准输入流的句柄，返回一个可读的"}
+{"id":"library/std/src/io/stdio.rs:343:f8830126f06b","translation":"    /// 守卫。"}
+{"id":"library/std/src/io/stdio.rs:345:d62fdfb897d0","translation":"    /// 返回的锁离开作用域时，锁就会被释放。"}
+{"id":"library/std/src/io/stdio.rs:346:791c8aed17d7","translation":"    /// 返回的守卫也实现了 [`Read`] 和 [`BufRead`] trait，"}
+{"id":"library/std/src/io/stdio.rs:347:2192bd05ebff","translation":"    /// 可以用来访问底层的数据。"}
+{"id":"library/std/src/io/stdio.rs:349:cd59445a2f90","translation":"    /// # 示例"}
+{"id":"library/std/src/io/stdio.rs:370:d1caa77dcdbb","translation":"    /// 锁定这个句柄并读取一行输入，把它追加到指定的缓冲区里。"}
+{"id":"library/std/src/io/stdio.rs:372:ca92a5a7f6f4","translation":"    /// 关于这个方法的详细语义，请参阅"}
+{"id":"library/std/src/io/stdio.rs:373:4ccf21da5426","translation":"    /// [`BufRead::read_line`] 的文档。特别是："}
+{"id":"library/std/src/io/stdio.rs:374:b1212862e002","translation":"    /// * 缓冲区里原来的内容会被保留。要避免"}
+{"id":"library/std/src/io/stdio.rs:375:281ff96db818","translation":"    ///   追加到缓冲区，你需要先 [`clear`] 它。"}
+{"id":"library/std/src/io/stdio.rs:376:8b2206ce1a63","translation":"    /// * 如果有末尾的换行符，它也会被包含在缓冲区里。"}
+{"id":"library/std/src/io/stdio.rs:378:8f6cf3683bda","translation":"    /// [`clear`]: String::clear"}
+{"id":"library/std/src/io/stdio.rs:380:ba3ca7e49d2d","translation":"    /// # 示例"}
+{"id":"library/std/src/io/stdio.rs:395:785effeb8166","translation":"    /// 这个例子可以用两种方式之一来运行："}
+{"id":"library/std/src/io/stdio.rs:397:9bc6b88cdb1f","translation":"    /// - 通过管道把一些文本传给它，例如 `printf foo | path/to/executable`"}
+{"id":"library/std/src/io/stdio.rs:398:175054a63c64","translation":"    /// - 直接运行这个可执行文件，以交互方式给它文本，"}

@@ -1,0 +1,35 @@
+{"id":"library/alloc/src/rcs/arc.rs:4516:469ad1d63d16","translation":"/// 引用的操作都会失败，除非它们所指向的 `UniqueArc` 已经被转换成普通的 `Arc`。"}
+{"id":"library/alloc/src/rcs/arc.rs:4518:d414b591551e","translation":"/// 因为它是被独占持有的，所以 `UniqueArc` 里的内容可以随意修改。一种常见的"}
+{"id":"library/alloc/src/rcs/arc.rs:4519:5fbfeb55dd60","translation":"/// 用法是：让一个对象在初始化阶段可以修改，之后让它变成"}
+{"id":"library/alloc/src/rcs/arc.rs:4520:d8c92234b8e6","translation":"/// 不可变的，并转换成普通的 `Arc`。"}
+{"id":"library/alloc/src/rcs/arc.rs:4522:10585fe20b09","translation":"/// 可以用它作为一种灵活的方式来创建有环的数据结构（引用之间绕成一个圈），就像下面的例子那样。"}
+{"id":"library/alloc/src/rcs/arc.rs:4543:7609a088bde9","translation":"/// 用 `UniqueArc` 而不是 [`Arc::new_cyclic`] 来构建有环的数据结构，有一个好处："}
+{"id":"library/alloc/src/rcs/arc.rs:4544:0bf2397bb050","translation":"/// [`Arc::new_cyclic`] 的 `data_fn` 参数不能是异步的，也不能返回 [`Result`]。正如下面的"}
+{"id":"library/alloc/src/rcs/arc.rs:4545:04b0de15a0e9","translation":"/// 例子所示，`UniqueArc` 让你在构建有环数据时更灵活，"}
+{"id":"library/alloc/src/rcs/arc.rs:4546:a4fee1b8f44c","translation":"/// 包括可以使用可能失败的或异步的构造函数（创建对象时执行的那段代码）。"}
+{"id":"library/alloc/src/rcs/arc.rs:4641:93567f4c65ff","translation":"    /// 判断两个 `UniqueArc` 是否相等。"}
+{"id":"library/alloc/src/rcs/arc.rs:4643:97f2e892e845","translation":"    /// 如果两个 `UniqueArc` 的内部值相等，它们就相等。"}
+{"id":"library/alloc/src/rcs/arc.rs:4645:067976c6d4bf","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/arc.rs:4663:0a8c7c6a42a6","translation":"    /// 对两个 `UniqueArc` 做部分比较（有些值之间可能比不出大小）。"}
+{"id":"library/alloc/src/rcs/arc.rs:4665:0c1c1971de59","translation":"    /// 比较这两个值时，会对它们的内部值调用 `partial_cmp()`。"}
+{"id":"library/alloc/src/rcs/arc.rs:4667:a6c353be4179","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/arc.rs:4683:5a49ac7310e7","translation":"    /// 对两个 `UniqueArc` 做小于比较。"}
+{"id":"library/alloc/src/rcs/arc.rs:4685:44e1e8a586ea","translation":"    /// 比较这两个值时，会对它们的内部值调用 `<`。"}
+{"id":"library/alloc/src/rcs/arc.rs:4687:3acf04722a9f","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/arc.rs:4702:0ba53894ef92","translation":"    /// 对两个 `UniqueArc` 做小于等于比较。"}
+{"id":"library/alloc/src/rcs/arc.rs:4704:060f501ca718","translation":"    /// 比较这两个值时，会对它们的内部值调用 `<=`。"}
+{"id":"library/alloc/src/rcs/arc.rs:4706:fa9b6cdb3e62","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/arc.rs:4721:4f9cb422b930","translation":"    /// 对两个 `UniqueArc` 做大于比较。"}
+{"id":"library/alloc/src/rcs/arc.rs:4723:cdd72907ef52","translation":"    /// 比较这两个值时，会对它们的内部值调用 `>`。"}
+{"id":"library/alloc/src/rcs/arc.rs:4725:daf028adaec6","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/arc.rs:4740:647136b6a709","translation":"    /// 对两个 `UniqueArc` 做大于等于比较。"}
+{"id":"library/alloc/src/rcs/arc.rs:4742:cde93c0e81e7","translation":"    /// 比较这两个值时，会对它们的内部值调用 `>=`。"}
+{"id":"library/alloc/src/rcs/arc.rs:4744:9fd68ae6d150","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/arc.rs:4762:d895b46e7074","translation":"    /// 对两个 `UniqueArc` 做比较。"}
+{"id":"library/alloc/src/rcs/arc.rs:4764:57a93786c699","translation":"    /// 比较这两个值时，会对它们的内部值调用 `cmp()`。"}
+{"id":"library/alloc/src/rcs/arc.rs:4766:0f8d79369256","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/arc.rs:4794:014e86fb3f4f","translation":"    /// 创建一个新的 `UniqueArc`。"}
+{"id":"library/alloc/src/rcs/arc.rs:4796:45f5688086d6","translation":"    /// 可以用 [`UniqueArc::downgrade`] 创建指向这个 `UniqueArc` 的弱引用。把这些弱引用升级的操作，"}
+{"id":"library/alloc/src/rcs/arc.rs:4797:dbf6e90ed61f","translation":"    /// 在 `UniqueArc` 被转换成 [`Arc`] 之前都会失败。"}
+{"id":"library/alloc/src/rcs/arc.rs:4798:6e928ee0bba0","translation":"    /// 把 `UniqueArc` 转换成 [`Arc`] 之后，事先创建的弱引用都会"}
+{"id":"library/alloc/src/rcs/arc.rs:4799:873171b32df2","translation":"    /// 指向新的 [`Arc`]。"}

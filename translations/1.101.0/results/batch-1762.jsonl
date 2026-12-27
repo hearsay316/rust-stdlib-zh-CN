@@ -1,0 +1,25 @@
+{"id":"library/std/src/sys/io/kernel_copy/linux.rs:2:469ffbea6d40","translation":"//! 类型（`File`、`TcpStream` 等），比起 `read(2)` 和 `write(2)` 更高效。"}
+{"id":"library/std/src/sys/io/kernel_copy/linux.rs:4:e404384173d3","translation":"//! 特化只应用于完全由标准库拥有的类型，这样用户代码就观察不到"}
+{"id":"library/std/src/sys/io/kernel_copy/linux.rs:5:56f7e50fa36a","translation":"//! `Read` 和 `Write` 这两个 trait 其实没有被使用。"}
+{"id":"library/std/src/sys/io/kernel_copy/linux.rs:7:0c1da4b581fb","translation":"//! 由于一次复制操作涉及读和写两侧，每一侧都可能由不同的类型组成，"}
+{"id":"library/std/src/sys/io/kernel_copy/linux.rs:8:15b82bd15548","translation":"//! 而且还可能带有泛型包装器（例如 `Take`、`BufReader`），所以针对"}
+{"id":"library/std/src/sys/io/kernel_copy/linux.rs:9:da37edb4b045","translation":"//! 所有可能的组合去特化同一个方法并不现实。"}
+{"id":"library/std/src/sys/io/kernel_copy/linux.rs:11:4335ac39ea84","translation":"//! 作为替代，读方和写方分别由 `CopyRead` 和 `CopyWrite` 这两个特化"}
+{"id":"library/std/src/sys/io/kernel_copy/linux.rs:12:926f08e992cd","translation":"//! trait 来处理，然后再由 `Copier::copy` 方法针对它们进行特化。"}
+{"id":"library/std/src/sys/io/kernel_copy/linux.rs:14:078babbdf45c","translation":"//! `Copier` 使用这些特化 trait 来取出底层的文件描述符，"}
+{"id":"library/std/src/sys/io/kernel_copy/linux.rs:15:fb5ba346ccbf","translation":"//! 以及包装类型所带来的额外前提条件和限制。"}
+{"id":"library/std/src/sys/io/kernel_copy/linux.rs:17:be49939d6c95","translation":"//! 一旦它拿到了所有必要的部分，并把各个包装类型带到了一个"}
+{"id":"library/std/src/sys/io/kernel_copy/linux.rs:18:dde441cc49d4","translation":"//! 可以被安全绕过的状态，它就会尝试使用 `copy_file_range(2)`、"}
+{"id":"library/std/src/sys/io/kernel_copy/linux.rs:19:7b76536449bb","translation":"//! `sendfile(2)` 或 `splice(2)` 系统调用在文件描述符之间直接搬运数据。"}
+{"id":"library/std/src/sys/io/kernel_copy/linux.rs:20:4eb0f379fb36","translation":"//! 由于这些系统调用有一些无法事先完全检查的要求，它会"}
+{"id":"library/std/src/sys/io/kernel_copy/linux.rs:21:e70d16bbf3b2","translation":"//! （在提示的指引下）一个接一个地尝试使用它们，弄清楚哪一个可行；"}
+{"id":"library/std/src/sys/io/kernel_copy/linux.rs:22:9aac5455d0c7","translation":"//! 如果没有一个可行，就退回到通用的读写复制循环。"}
+{"id":"library/std/src/sys/io/kernel_copy/linux.rs:23:2e058ea5d3cd","translation":"//! 一旦为某一对文件描述符找到了可行的系统调用，就会在循环里反复调用它，"}
+{"id":"library/std/src/sys/io/kernel_copy/linux.rs:24:cc57567b5ab9","translation":"//! 直到复制操作完成。"}
+{"id":"library/std/src/sys/io/kernel_copy/linux.rs:26:315cc332c322","translation":"//! 使用这些系统调用的优点："}
+{"id":"library/std/src/sys/io/kernel_copy/linux.rs:28:cf7d76ba1191","translation":"//! * 上下文切换更少，因为读和写被合并成了一次系统调用，"}
+{"id":"library/std/src/sys/io/kernel_copy/linux.rs:29:b47dae8c96ef","translation":"//!   每次系统调用传输的字节更多。这带来了更高的吞吐量"}
+{"id":"library/std/src/sys/io/kernel_copy/linux.rs:30:47fc1ded4b5c","translation":"//!   和更少的 CPU 周期，至少对于大到足以摊销最初探测开销的传输来说是如此。"}
+{"id":"library/std/src/sys/io/kernel_copy/linux.rs:31:48a7f1dcb228","translation":"//! * `copy_file_range` 在写时复制（CoW）文件系统上会创建 reflink 副本，因此移动的数据更少，"}
+{"id":"library/std/src/sys/io/kernel_copy/linux.rs:32:058f5729e117","translation":"//!   占用的磁盘空间也更少"}
+{"id":"library/std/src/sys/io/kernel_copy/linux.rs:33:4474c446c847","translation":"//! * `sendfile` 和 `splice` 在某些情况下可以执行零拷贝 I/O，而"}

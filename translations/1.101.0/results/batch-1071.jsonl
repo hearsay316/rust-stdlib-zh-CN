@@ -1,0 +1,29 @@
+{"id":"library/core/src/ptr/metadata.rs:140:ad120a070263","translation":"/// 它表示操纵存储在 trait 对象内部的"}
+{"id":"library/core/src/ptr/metadata.rs:141:2490ad17cc60","translation":"/// 具体类型所需的全部信息。"}
+{"id":"library/core/src/ptr/metadata.rs:142:b4487d1060f6","translation":"/// 值得注意的是，虚表包含："}
+{"id":"library/core/src/ptr/metadata.rs:144:8a0ad0728423","translation":"/// * 类型的大小"}
+{"id":"library/core/src/ptr/metadata.rs:145:826b68508ebf","translation":"/// * 类型的对齐"}
+{"id":"library/core/src/ptr/metadata.rs:146:e147887da6a9","translation":"/// * 一个指向该类型的 `drop_in_place` 实现的指针（对于纯旧数据可能是空操作）"}
+{"id":"library/core/src/ptr/metadata.rs:147:246ccd9e7165","translation":"/// * 指向该类型对这个 trait 的实现的所有方法的指针"}
+{"id":"library/core/src/ptr/metadata.rs:149:02164dcb68bb","translation":"/// 注意前三项很特殊，因为分配、丢弃"}
+{"id":"library/core/src/ptr/metadata.rs:150:5a684b9c8b99","translation":"/// 和释放任何 trait 对象都需要它们。"}
+{"id":"library/core/src/ptr/metadata.rs:152:260599f17607","translation":"/// 可以用一个不是 `dyn` trait 对象的类型参数来命名这个结构体"}
+{"id":"library/core/src/ptr/metadata.rs:153:2b8543760099","translation":"/// （例如 `DynMetadata<u64>`），但不能获得这个结构体的有意义的值。"}
+{"id":"library/core/src/ptr/metadata.rs:155:2d6fb7302d76","translation":"/// 注意，虽然这个类型实现了 `PartialEq`，但比较虚表指针是不可靠的："}
+{"id":"library/core/src/ptr/metadata.rs:156:0c498fc3a4bd","translation":"/// 指向同一个类型对同一个 trait 的虚表的指针可能比较出不相等（因为虚表会在"}
+{"id":"library/core/src/ptr/metadata.rs:157:ae03ab9fcdd2","translation":"/// 多个代码生成单元中重复出现），而指向*不同*类型/trait 的虚表的指针可能"}
+{"id":"library/core/src/ptr/metadata.rs:158:f6dee4de0433","translation":"/// 比较出相等（因为相同的虚表可以在一个代码生成单元内被去重）。"}
+{"id":"library/core/src/ptr/metadata.rs:166:7d0b2a00a1d2","translation":"    /// 用于访问虚表的不透明类型。"}
+{"id":"library/core/src/ptr/metadata.rs:168:18d956d6f323","translation":"    /// `DynMetadata::size_of` 等的私有实现细节。"}
+{"id":"library/core/src/ptr/metadata.rs:169:c5317ae7dfa1","translation":"    /// 从概念上讲，这个指针后面实际上并没有任何抽象机内存。"}
+{"id":"library/core/src/ptr/metadata.rs:174:8b0ffa4f9ae4","translation":"    /// 当 `DynMetadata` 作为宽指针的元数据字段出现时，rustc_middle 的布局"}
+{"id":"library/core/src/ptr/metadata.rs:175:3ac3131f0ecb","translation":"    /// 计算会做一些神奇的事，得到的布局*不是* `FieldsShape::Aggregate`，而是"}
+{"id":"library/core/src/ptr/metadata.rs:176:5e09cf28acbd","translation":"    /// 一个 `FieldsShape::Primitive`。这意味着同一个类型可以有不同的布局，"}
+{"id":"library/core/src/ptr/metadata.rs:177:51355b1b2798","translation":"    /// 取决于它是作为宽指针的元数据字段出现，还是作为一个独立的"}
+{"id":"library/core/src/ptr/metadata.rs:178:5bfdcfecba70","translation":"    /// 类型出现，这理所当然地会让代码生成感到困惑，并在试图投影到"}
+{"id":"library/core/src/ptr/metadata.rs:179:8fdbc4b37ef5","translation":"    /// `DynMetadata` 的某个字段时导致 ICE（内部编译器错误）。为了绕过这个问题，我们用 `transmute`，"}
+{"id":"library/core/src/ptr/metadata.rs:180:6ed4e17e31b3","translation":"    /// 而不是用字段投影。"}
+{"id":"library/core/src/ptr/metadata.rs:188:fcb6fa1435e5","translation":"    /// 返回和这个虚表关联的类型的大小。"}
+{"id":"library/core/src/ptr/metadata.rs:198:8267733c74ad","translation":"    /// 返回和这个虚表关联的类型的对齐。"}
+{"id":"library/core/src/ptr/metadata.rs:205:1558042801f7","translation":"    /// 把大小和对齐一起作为一个 `Layout` 返回"}
+{"id":"library/core/src/ptr/mod.rs:1:993c8ea37340","translation":"//! 通过裸指针手动管理内存。"}

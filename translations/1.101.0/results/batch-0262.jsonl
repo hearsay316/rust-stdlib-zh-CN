@@ -1,0 +1,27 @@
+{"id":"library/alloc/src/vec/in_place_collect.rs:22:041ce9bd7631","translation":"//! trait [`AsVecIntoIter`]，目的是隐藏一个实现细节：别的集合在内部可能会用"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:23:c9dd044a390d","translation":"//! `vec::IntoIter`。"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:25:5072c497f1c2","translation":"//! 原地迭代依赖于好几个 unsafe（不安全）trait 之间的相互配合，还依赖于"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:26:97afe0107fd7","translation":"//! 迭代器流水线（pipeline，数据依次经过的一连串处理步骤）中多个部分的实现细节，而且常常要把"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:27:f8045cda58d0","translation":"//! 多个结构体放在一起整体推理。这是因为迭代器是各个部分相互配合着执行的，"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:28:db6d3d92f3d5","translation":"//! 而不是由一个中央的求值器/访问者结构体来执行所有的迭代器部件。"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:30:2e16200b2e48","translation":"//! # 在同一块已分配的内存上读写"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:32:548f07aa5ffe","translation":"//! 原地收集天生就意味着，迭代器的读取一方和写入一方"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:33:0779b0baefc9","translation":"//! 用的是同一块已分配的内存。由于 `try_fold()`（[`SpecInPlaceCollect`] 里用到了它）在整个迭代期间都持有迭代器的一个引用，"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:34:04399b4e91f8","translation":"//! 这就意味着，我们不能把下面这两步交错进行："}
+{"id":"library/alloc/src/vec/in_place_collect.rs:35:a1eddd528cdc","translation":"//! 读出一个值，以及取得一个用来写入的引用。所以，读取一方和写入一方都必须"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:36:60feeb2dbe57","translation":"//! 使用裸指针（raw pointer，不受安全检查约束的指针）。"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:38:fee1214efedc","translation":"//! “写入永远不会覆盖还没读到的元素”这一点，是由 [`InPlaceIterable`] 的各项要求保证的。"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:40:271c8a56ec2b","translation":"//! # 布局约束"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:42:8706e8355963","translation":"//! 在不同的类型之间复用一块已分配的内存时，我们必须遵守 [`Allocator`] 的约定，"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:43:2ea599581efa","translation":"//! 也就是说，输入和输出的布局（Layout，数据在内存里的大小和排列方式）必须“对得上”。"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:45:2f483c745e94","translation":"//! 让事情更复杂的是，`InPlaceIterable` 还支持把元素拆成更小的，或者合并成"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:46:ef0bccf24b44","translation":"//! 更大的，以便能够把数组拆散或合并。"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:48:c59dc32ebcc2","translation":"//! 归根结底，迭代器的每一步都必须在源数据里释放出足够多的*字节*，来腾出空间"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:49:91b61a435eca","translation":"//! 存放下一个要输出的元素。"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:50:d1793212c992","translation":"//! 如果 `T` 和 `U` 大小相同，就不需要做任何修正。"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:51:6147dd1132eb","translation":"//! 如果 `T` 的大小是 `U` 的整数倍，我们可以相应地把容量乘上一个数来补足。"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:52:ecea1c29669e","translation":"//! 否则，以字节计算的输入容量（也就是布局）可能没法用输出的"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:53:c98dd13fbbf1","translation":"//! `Vec<U>` 来表示。在这种情况下，会用 `alloc.shrink()` 来更新这块内存的布局。"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:55:e148cc55f2a9","translation":"//! `T` 的对齐要求必须不小于 `U` 的对齐要求。由于对齐要求总是 2 的幂，"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:56:4280e534979b","translation":"//! 所以 _更大_ 就意味着 _是它的整数倍_。"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:58:2771e90830d7","translation":"//! 当前的具体条件请看 `in_place_collectible()`。"}

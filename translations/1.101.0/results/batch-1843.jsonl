@@ -1,0 +1,32 @@
+{"id": "library/std/src/thread/functions.rs:140:c0d7824b26b5", "translation": "/// 在循环里反复让出 CPU 有一个缺点：如果操作系统没有别的"}
+{"id": "library/std/src/thread/functions.rs:141:da53f429fc7c", "translation": "/// 已就绪的线程可以在当前 CPU 上运行，那么这个线程实际上是在"}
+{"id": "library/std/src/thread/functions.rs:142:e3ab75cf3143", "translation": "/// 忙等（不停地空转等待），这会浪费 CPU 时间和电能。"}
+{"id": "library/std/src/thread/functions.rs:144:813b10665670", "translation": "/// 因此，在等待关心的事件时，程序员首先"}
+{"id": "library/std/src/thread/functions.rs:145:e3a26fc64abe", "translation": "/// 应该选择使用同步工具，比如 [`channel`]（通道）、"}
+{"id": "library/std/src/thread/functions.rs:146:e8bd60395d2b", "translation": "/// [`Condvar`]（条件变量）、[`Mutex`]（互斥锁）或者 [`join`]，因为这些原语是"}
+{"id": "library/std/src/thread/functions.rs:147:8c3c64f8c133", "translation": "/// 以阻塞方式实现的，会一直让出 CPU，直到"}
+{"id": "library/std/src/thread/functions.rs:148:6550a3b542f7", "translation": "/// 关心的事件发生，这就避免了反复让出 CPU。"}
+{"id": "library/std/src/thread/functions.rs:150:98f9e6510cf7", "translation": "/// 所以 `yield_now` 应该很少使用，主要用在这样的情况下："}
+{"id": "library/std/src/thread/functions.rs:151:f2e6d76bd2a8", "translation": "/// 因为没有别的合适办法知道"}
+{"id": "library/std/src/thread/functions.rs:152:5296a6432a94", "translation": "/// 关心的事件什么时候发生，所以需要反复轮询（不停地查看）。"}
+{"id": "library/std/src/thread/functions.rs:154:49f2e66ed690", "translation": "/// # 示例"}
+{"id": "library/std/src/thread/functions.rs:162:d9ec8e84c9bf", "translation": "/// [`channel`]: crate::sync::mpsc"}
+{"id": "library/std/src/thread/functions.rs:163:719cc25ab611", "translation": "/// [`join`]: JoinHandle::join"}
+{"id": "library/std/src/thread/functions.rs:164:bc4d88d4fc75", "translation": "/// [`Condvar`]: crate::sync::Condvar"}
+{"id": "library/std/src/thread/functions.rs:165:2d9a6ead6de9", "translation": "/// [`Mutex`]: crate::sync::Mutex"}
+{"id": "library/std/src/thread/functions.rs:171:314715942e46", "translation": "/// 判断当前线程是否正在 panic（程序报错并中止）。"}
+{"id": "library/std/src/thread/functions.rs:173:72ae10cf03a5", "translation": "/// 不管线程是因为 panic 而在进行栈回退展开（unwind），它都返回 `true`；"}
+{"id": "library/std/src/thread/functions.rs:174:31e7b419e0d6", "translation": "/// 在执行 panic 钩子时也是如此。注意，后一种情况在"}
+{"id": "library/std/src/thread/functions.rs:175:89c7e5a7e28a", "translation": "/// 设置了 `panic=abort` 时仍然会发生。"}
+{"id": "library/std/src/thread/functions.rs:177:fdb8b22a75a6", "translation": "/// 这个功能的一个常见用途是：在编写 unsafe 代码时，"}
+{"id": "library/std/src/thread/functions.rs:178:357060592bf1", "translation": "/// 在调用 `drop` 时检查 `panicking`，据此把共享资源标记为“已中毒”（poison，表示它可能处于不一致的状态，不能再用）。"}
+{"id": "library/std/src/thread/functions.rs:180:e09b34b5a17c", "translation": "/// 在编写安全代码时通常不需要这样做，因为 [`Mutex`][Mutex]"}
+{"id": "library/std/src/thread/functions.rs:181:8fac4399cc61", "translation": "/// 在持有锁的线程 panic 时就已经会把自己标记为毒化。"}
+{"id": "library/std/src/thread/functions.rs:183:62e2a8b93d55", "translation": "/// 它也可以用在多线程程序里，用来给其他线程"}
+{"id": "library/std/src/thread/functions.rs:184:99b545e4e2f7", "translation": "/// 发消息，警告说有一个线程 panic 了（比如用于"}
+{"id": "library/std/src/thread/functions.rs:185:632e8fbb8abb", "translation": "/// 监控）。"}
+{"id": "library/std/src/thread/functions.rs:187:2afd9ae6de5b", "translation": "/// # 示例"}
+{"id": "library/std/src/thread/functions.rs:216:ad212c69133e", "translation": "/// [Mutex]: crate::sync::Mutex"}
+{"id": "library/std/src/thread/functions.rs:224:e1aa43bcee3c", "translation": "/// 用的是 [`sleep`]。"}
+{"id": "library/std/src/thread/functions.rs:226:444b23745c31", "translation": "/// 让当前线程至少睡眠指定的时间。"}
+{"id": "library/std/src/thread/functions.rs:228:e98ee85ca523", "translation": "/// 线程可能睡得比指定的时长更久，这是由于调度"}

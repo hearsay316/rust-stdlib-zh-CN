@@ -1,0 +1,30 @@
+{"id":"library/core/src/mem/manually_drop.rs:20:31789d2497fd","translation":"/// # `ManuallyDrop` 与销毁顺序"}
+{"id":"library/core/src/mem/manually_drop.rs:22:1de753788407","translation":"/// Rust 对值的[销毁顺序][drop order]（各个值被清理的先后次序）有明确规定。要想让字段或"}
+{"id":"library/core/src/mem/manually_drop.rs:23:8317b1fc9c8a","translation":"/// 局部变量按你指定的顺序销毁，就调整它们的声明位置，使得"}
+{"id":"library/core/src/mem/manually_drop.rs:24:12b2dee0369f","translation":"/// 自动确定的销毁顺序恰好是正确的。"}
+{"id":"library/core/src/mem/manually_drop.rs:26:2d1a2e0c4704","translation":"/// 用 `ManuallyDrop` 来控制销毁顺序是可行的，但这"}
+{"id":"library/core/src/mem/manually_drop.rs:27:b798adf28bf2","translation":"/// 需要写 unsafe 代码（含有不安全操作的代码），而且一旦涉及"}
+{"id":"library/core/src/mem/manually_drop.rs:28:ff52e5a8e47f","translation":"/// 栈展开（发生 panic，也就是程序报错时，逐层退出函数并清理），就很难写对。"}
+{"id":"library/core/src/mem/manually_drop.rs:30:5104ccff0ff2","translation":"/// 例如，如果你想确保某个特定字段在其他字段之后再"}
+{"id":"library/core/src/mem/manually_drop.rs:31:8fa07412c01f","translation":"/// 销毁，就把它写成结构体的最后一个字段："}
+{"id":"library/core/src/mem/manually_drop.rs:44:7f930d4621a8","translation":"/// # 把 `ManuallyDrop` 存进结构体或枚举时的安全隐患。"}
+{"id":"library/core/src/mem/manually_drop.rs:46:49101caece9c","translation":"/// 当下面这些条件全部满足时，需要特别小心："}
+{"id":"library/core/src/mem/manually_drop.rs:47:b163e1a6df36","translation":"/// * 某个结构体或枚举里含有 `ManuallyDrop`。"}
+{"id":"library/core/src/mem/manually_drop.rs:48:cfa96e402a1c","translation":"/// * 这个 `ManuallyDrop` 不在 `union`（联合体，多个字段共用同一块内存）里面。"}
+{"id":"library/core/src/mem/manually_drop.rs:49:98d14132db8e","translation":"/// * 这个结构体或枚举属于公开 API（对外提供的接口），或者被存放在另一个"}
+{"id":"library/core/src/mem/manually_drop.rs:50:82e36913742b","translation":"///   结构体或枚举里，而那一个也属于公开 API。"}
+{"id":"library/core/src/mem/manually_drop.rs:51:6572c542cf0b","translation":"/// * 有一个*安全*函数（不需要 unsafe 就能调用），它会销毁 `ManuallyDrop` 字段"}
+{"id":"library/core/src/mem/manually_drop.rs:52:af164392702f","translation":"///   里的内容，而且在这个结构体或枚举的 `Drop` 实现之外也能调用它。"}
+{"id":"library/core/src/mem/manually_drop.rs:54:5f2b574e5325","translation":"/// 特别是，给这个结构体或枚举派生 `Debug`、`Clone`、`PartialEq`、`PartialOrd`、`Ord`、"}
+{"id":"library/core/src/mem/manually_drop.rs:55:7d3f7cab9cf8","translation":"/// `Hash`，可能是不健全的（不再保证内存安全），因为这些 trait 的派生实现"}
+{"id":"library/core/src/mem/manually_drop.rs:56:3ebe0eeadf1a","translation":"/// 会访问 `ManuallyDrop` 字段。"}
+{"id":"library/core/src/mem/manually_drop.rs:58:7e68b920e637","translation":"/// 例如，在下面的代码里，`derive(Debug)` 和另一处调用组合起来是不健全的，"}
+{"id":"library/core/src/mem/manually_drop.rs:59:70950ec536a5","translation":"/// 那处调用就是 `Foo::new` 里的 `ManuallyDrop::drop`："}
+{"id":"library/core/src/mem/manually_drop.rs:82:f83972cd024a","translation":"/// 因为这样一来，就可以借助 `Debug` 的实现，访问一个已经被销毁的"}
+{"id":"library/core/src/mem/manually_drop.rs:83:1cfc874c6a69","translation":"/// 字段："}
+{"id":"library/core/src/mem/manually_drop.rs:90:3b695f452afd","translation":"/// 注意，不用 `derive` 也可能出现类似的不健全问题。造成不健全的"}
+{"id":"library/core/src/mem/manually_drop.rs:91:df60a6f89233","translation":"/// 原因，是有些公开 API 允许访问一个已经被销毁的值，"}
+{"id":"library/core/src/mem/manually_drop.rs:92:ca0cc79da5e0","translation":"/// 而这个值就在 `ManuallyDrop` 里面。"}
+{"id":"library/core/src/mem/manually_drop.rs:94:bfec7fa521e6","translation":"/// # `1.96` 之前与 `Box` 的相互影响"}
+{"id":"library/core/src/mem/manually_drop.rs:96:eede9277a2f6","translation":"/// 在 Rust `1.96.0` 之前，如果你有一个 `ManuallyDrop<T>`，而其中的类型 `T`"}
+{"id":"library/core/src/mem/manually_drop.rs:97:0603664f457a","translation":"/// 是一个 `Box`，或者里面含有 `Box`，那么先销毁这个 `T`，接着再"}

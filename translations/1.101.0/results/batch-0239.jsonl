@@ -1,0 +1,39 @@
+{"id":"library/alloc/src/str.rs:880:520524a93006","translation":"    /// 都换成了它对应的 ASCII 小写形式。"}
+{"id":"library/alloc/src/str.rs:882:e1b2dd51f9dc","translation":"    /// ASCII 字母 'A' 到 'Z' 会换成 'a' 到 'z'，"}
+{"id":"library/alloc/src/str.rs:883:47ec2a8511a8","translation":"    /// 但非 ASCII 的字母保持不变。"}
+{"id":"library/alloc/src/str.rs:885:7fdc433933b3","translation":"    /// 要想就地改成小写（直接修改原来的值，而不是复制一份），请使用 [`make_ascii_lowercase`]。"}
+{"id":"library/alloc/src/str.rs:887:4beb8c4b8b7b","translation":"    /// 如果除了 ASCII 字符之外，还想把非 ASCII 字符也改成小写，请使用"}
+{"id":"library/alloc/src/str.rs:888:a1260a4866fe","translation":"    /// [`to_lowercase`]。"}
+{"id":"library/alloc/src/str.rs:890:736758b19778","translation":"    /// # 示例"}
+{"id":"library/alloc/src/str.rs:898:2801c964fe17","translation":"    /// [`make_ascii_lowercase`]: str::make_ascii_lowercase"}
+{"id":"library/alloc/src/str.rs:899:f3eabada223d","translation":"    /// [`to_lowercase`]: #method.to_lowercase"}
+{"id":"library/alloc/src/str.rs:913:6ea0793f9447","translation":"/// 把一个盒装的字节切片转换成盒装的字符串切片，不检查"}
+{"id":"library/alloc/src/str.rs:914:647123b9a084","translation":"/// 这个字符串是不是有效的 UTF-8。"}
+{"id":"library/alloc/src/str.rs:916:ecd37e610007","translation":"/// # 安全要求"}
+{"id":"library/alloc/src/str.rs:918:3acbb9d28143","translation":"/// * 传入的字节必须是有效的 UTF-8 序列。"}
+{"id":"library/alloc/src/str.rs:920:6d809deb3f73","translation":"/// # 示例"}
+{"id":"library/alloc/src/str.rs:936:5c06e643f08b","translation":"/// 内部使用；和 `from_boxed_utf8_unchecked` 相同，但适用于任何分配器。这个名字"}
+{"id":"library/alloc/src/str.rs:937:97f16a849aef","translation":"/// 如果原样公开（设为 `pub`），多半不太合适。"}
+{"id":"library/alloc/src/str.rs:949:e887a03eaad1","translation":"/// 通过调用 `convert` 函数，转换 `s` 开头的 ASCII 字节。"}
+{"id":"library/alloc/src/str.rs:951:22a882f3d0e1","translation":"/// 为了获得更好的平均性能，转换是分块进行的，每块有 `2*size_of::<usize>()` 个字节。"}
+{"id":"library/alloc/src/str.rs:953:f86558c5b26c","translation":"/// 返回一个元组（把几个值打包成一组），里面是转换过的前缀，以及从"}
+{"id":"library/alloc/src/str.rs:954:d7cbfcd9254b","translation":"/// 第一个非 ASCII 字符开始的剩余部分。"}
+{"id":"library/alloc/src/str.rs:956:3366a5ee04e8","translation":"/// 这个函数之所以是公开的，只是为了能在代码生成测试（codegen test，检查编译器实际生成出来的代码）里验证它，"}
+{"id":"library/alloc/src/str.rs:957:67f115c549c4","translation":"/// 见 `issue-123712-str-to-lower-autovectorization.rs`。"}
+{"id":"library/alloc/src/str.rs:959:7e96b372546f","translation":"/// # 安全要求"}
+{"id":"library/alloc/src/str.rs:961:02c89c1c56b8","translation":"/// 对于每一个 ASCII 输入字节，`convert` 都必须返回一个 ASCII 字节。"}
+{"id":"library/alloc/src/str.rs:1041:47a13086dbac","translation":"/// 在把 ASCII 字符替换成 ASCII 字符的情况下，这是一种更快的字符串替换实现。"}
+{"id":"library/alloc/src/str.rs:1042:d479eca36f72","translation":"/// 它应该能生成快速的向量化代码（一条指令同时处理多个数据）。"}
+{"id":"library/alloc/src/str.rs:1044:0da6dbab848a","translation":"/// # 安全要求"}
+{"id":"library/alloc/src/str.rs:1046:a4840be78d02","translation":"/// * `utf8_bytes` 必须包含有效的 UTF-8。"}
+{"id":"library/alloc/src/str.rs:1047:e0cbe252abbf","translation":"/// * `from` 和 `to` 都必须是 ASCII 字节（最大为 `0x7F`）。"}
+{"id":"library/alloc/src/string.rs:1:6fd0ae689ee0","translation":"//! 一种按 UTF-8 编码、可以增长的字符串。"}
+{"id":"library/alloc/src/string.rs:3:89d11fa9f30b","translation":"//! 这个模块包含 [`String`] 类型、用来把别的值转换成字符串的 [`ToString`] trait（规定类型需提供哪些能力的约定），以及几种"}
+{"id":"library/alloc/src/string.rs:4:faa542d28459","translation":"//! 可能在使用"}
+{"id":"library/alloc/src/string.rs:5:c4f00a90fd1f","translation":"//! [`String`] 时产生的错误类型。"}
+{"id":"library/alloc/src/string.rs:7:2a021616d90a","translation":"//! # 示例"}
+{"id":"library/alloc/src/string.rs:9:eec52e16d70e","translation":"//! 用字符串字面量（直接写在代码里的字符串文本）创建新的 [`String`] 有多种方法："}
+{"id":"library/alloc/src/string.rs:18:18619d471f05","translation":"//! 你可以用拼接的办法，从一个已有的 [`String`] 创建出一个新的字符串，拼接时要用"}
+{"id":"library/alloc/src/string.rs:19:b8ea439d9c7e","translation":"//! `+` 运算符："}
+{"id":"library/alloc/src/string.rs:27:d5ec407e66e4","translation":"//! 如果你有一个装着有效 UTF-8 字节的向量，就可以用它做出一个 [`String`]。"}
+{"id":"library/alloc/src/string.rs:28:b5a4ffdaaa6c","translation":"//! 反过来做也可以。"}

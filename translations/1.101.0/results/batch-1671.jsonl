@@ -1,0 +1,31 @@
+{"id":"library/std/src/random.rs:6:9ef15d064369","translation":"//!   用户。它提供了 [`fill_bytes`](Rng::fill_bytes) 方法，用来把"}
+{"id":"library/std/src/random.rs:7:7b790b764751","translation":"//!   一个 [`u8`] 缓冲区填满新生成的随机数据。"}
+{"id":"library/std/src/random.rs:8:4d22523de2e1","translation":"//! * [`SystemRng`] 实现 [`Rng`] trait 的方式是，在每次调用时"}
+{"id":"library/std/src/random.rs:9:42f8e4b1eb5e","translation":"//!   向操作系统请求密码学安全的随机数据，调用的是"}
+{"id":"library/std/src/random.rs:10:e9f52a46c651","translation":"//!   `fill_bytes`。"}
+{"id":"library/std/src/random.rs:12:040e873feb9c","translation":"//! 将来，这个模块可能会加入更高层的接口，例如从分布中"}
+{"id":"library/std/src/random.rs:13:042b6516f97c","translation":"//! 采样。在那之前，`fill_bytes` 的使用者应该"}
+{"id":"library/std/src/random.rs:14:430e69fabaf8","translation":"//! 注意，在用填充好的字节缓冲区创建"}
+{"id":"library/std/src/random.rs:15:9b50b4d289e7","translation":"//! 另一个类型的实例时，避免采样偏差。特别是，取模运算**并不**"}
+{"id":"library/std/src/random.rs:16:a99cbb18b0b5","translation":"//! 适合用来约束一个无约束数字的范围："}
+{"id":"library/std/src/random.rs:25:0cd03e392bf4","translation":"//! # 示例"}
+{"id":"library/std/src/random.rs:27:98313f40391b","translation":"//! 生成一个以文本表示的 [版本 4/变体 1 UUID][version 4/variant 1 UUID]："}
+{"id":"library/std/src/random.rs:49:d67451578186","translation":"//! [version 4/variant 1 UUID]: https://en.wikipedia.org/wiki/Universally_unique_identifier#Version_4_(random)"}
+{"id":"library/std/src/random.rs:56:bf531c772e58","translation":"/// 系统随机数生成器。"}
+{"id":"library/std/src/random.rs:58:4318f66a6a7a","translation":"/// 它向系统请求适合用于密码学目的的随机数据，"}
+{"id":"library/std/src/random.rs:59:a17e0ec0f9a5","translation":"/// 例如密钥生成。如果你关心安全性，请查阅下面的平台"}
+{"id":"library/std/src/random.rs:60:94ffc98b6657","translation":"/// 文档，了解你的目标平台提供的具体保证。"}
+{"id":"library/std/src/random.rs:62:3825fca02f79","translation":"/// 这个来源提供的随机性质量很高，这意味着"}
+{"id":"library/std/src/random.rs:63:f9a2fd8e1b8b","translation":"/// 它在某些目标平台上可能相当慢。如果你需要大量的随机数，"}
+{"id":"library/std/src/random.rs:64:f8746a903c84","translation":"/// 而又不关心安全性，你可能需要考虑使用另一个"}
+{"id":"library/std/src/random.rs:65:15d4641c55d5","translation":"/// 随机数生成器。话虽如此，`std` 会尝试使用系统上"}
+{"id":"library/std/src/random.rs:66:1f13f62f8136","translation":"/// 能提供强安全性的最快来源。自定义的随机"}
+{"id":"library/std/src/random.rs:67:03d92d490106","translation":"/// 数生成器在几乎所有情况下安全属性都比"}
+{"id":"library/std/src/random.rs:68:d02a7c25821c","translation":"/// `SystemRng` 弱。"}
+{"id":"library/std/src/random.rs:70:28984a2eba54","translation":"/// # 阻塞"}
+{"id":"library/std/src/random.rs:72:fca117b25e39","translation":"/// 底层的系统调用可能会阻塞调用它的线程，直到系统中"}
+{"id":"library/std/src/random.rs:73:73d1362a38a8","translation":"/// 有足够的[熵][entropy]来给一个过程式随机数"}
+{"id":"library/std/src/random.rs:74:1cd3f9d9e2f5","translation":"/// 生成器播种。这通常只在程序紧接着"}
+{"id":"library/std/src/random.rs:75:addd4f869048","translation":"/// 系统启动之后就运行时才需要担心。"}
+{"id":"library/std/src/random.rs:77:22a3a675cff2","translation":"/// # 可能引发 panic 的情况"}
+{"id":"library/std/src/random.rs:79:e7f40958f1be","translation":"/// 调用 `fill_bytes` 会 panic，如果系统无法提供所需的"}

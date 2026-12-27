@@ -1,0 +1,24 @@
+{"id":"library/std/src/sys/pal/sgx/abi/usercalls/alloc.rs:17:4381a3218742","translation":"/// 读写时需要满足的具体要求（并不完整）："}
+{"id":"library/std/src/sys/pal/sgx/abi/usercalls/alloc.rs:18:c4205629de5e","translation":"/// * **类型实现了 `Copy`**（因此也没有实现 `Drop`）。从用户空间复制进、复制出时"}
+{"id":"library/std/src/sys/pal/sgx/abi/usercalls/alloc.rs:19:309e89b42196","translation":"///   会产生副本。析构函数不会被调用。"}
+{"id":"library/std/src/sys/pal/sgx/abi/usercalls/alloc.rs:20:8bc39656b175","translation":"/// * **不能包含引用或 Rust 风格的拥有型指针**（`Vec`、`Arc` 等）。从"}
+{"id":"library/std/src/sys/pal/sgx/abi/usercalls/alloc.rs:21:d153c44bc48c","translation":"///   用户空间读取时，不得创建指向飞地内存的"}
+{"id":"library/std/src/sys/pal/sgx/abi/usercalls/alloc.rs:22:ffcddb554a56","translation":"///   引用。另外，只有飞地内存才被视为受 Rust"}
+{"id":"library/std/src/sys/pal/sgx/abi/usercalls/alloc.rs:23:3623579926f4","translation":"///   编译器静态分析的管理。从用户空间读取时，无法"}
+{"id":"library/std/src/sys/pal/sgx/abi/usercalls/alloc.rs:24:281e06325542","translation":"///   保证这个值完全符合该"}
+{"id":"library/std/src/sys/pal/sgx/abi/usercalls/alloc.rs:25:8f10785bb404","translation":"///   类型所期望的形式。向用户空间写入时，飞地"}
+{"id":"library/std/src/sys/pal/sgx/abi/usercalls/alloc.rs:26:bf01234819a3","translation":"///   内存中数据的地址不得泄漏出去，这是出于保密的考虑。出于同样的原因，`User` 和"}
+{"id":"library/std/src/sys/pal/sgx/abi/usercalls/alloc.rs:27:9c31a1ac7df2","translation":"///   `UserRef` 也不允许。"}
+{"id":"library/std/src/sys/pal/sgx/abi/usercalls/alloc.rs:28:06c4eb451007","translation":"/// * **不能包含胖指针。** 从用户空间读取时，其中的大小信息或虚表"}
+{"id":"library/std/src/sys/pal/sgx/abi/usercalls/alloc.rs:29:4e5994e187c1","translation":"///   指针可能会被代码自动解释并使用。向"}
+{"id":"library/std/src/sys/pal/sgx/abi/usercalls/alloc.rs:30:22f667c8a7f4","translation":"///   用户空间写入时，不得出于保密的考虑泄漏飞地内存中数据的地址（比如"}
+{"id":"library/std/src/sys/pal/sgx/abi/usercalls/alloc.rs:31:c1a2eb58c090","translation":"///   虚表指针）。"}
+{"id":"library/std/src/sys/pal/sgx/abi/usercalls/alloc.rs:33:617232b7e54c","translation":"/// 从用户空间读取时需要满足的具体要求（并不完整）："}
+{"id":"library/std/src/sys/pal/sgx/abi/usercalls/alloc.rs:34:391e0d74bcd6","translation":"/// * **任何位模式对这个类型都是合法的**（也就是说不能是 `enum`）。无法"}
+{"id":"library/std/src/sys/pal/sgx/abi/usercalls/alloc.rs:35:528613cab15d","translation":"///   保证这个值完全符合该"}
+{"id":"library/std/src/sys/pal/sgx/abi/usercalls/alloc.rs:36:7e5186cc01c3","translation":"///   类型所期望的形式，所以任何值都必须是这个类型的合法值。"}
+{"id":"library/std/src/sys/pal/sgx/abi/usercalls/alloc.rs:38:082dc70a3264","translation":"/// 向用户空间写入时需要满足的具体要求（并不完整）："}
+{"id":"library/std/src/sys/pal/sgx/abi/usercalls/alloc.rs:39:707d9f9e949c","translation":"/// * **不能包含指向飞地内存的指针。** 出于保密的考虑，不得泄漏飞地"}
+{"id":"library/std/src/sys/pal/sgx/abi/usercalls/alloc.rs:40:1a3ee8dd57b7","translation":"///   内存中数据的地址。"}
+{"id":"library/std/src/sys/pal/sgx/abi/usercalls/alloc.rs:41:7638a8d0f479","translation":"/// * **不能包含内部填充。** 填充部分可能包含先前存放在那个内存位置上的、已经初始化过的"}
+{"id":"library/std/src/sys/pal/sgx/abi/usercalls/alloc.rs:42:f7921e86a1b8","translation":"///   秘密数据，出于"}

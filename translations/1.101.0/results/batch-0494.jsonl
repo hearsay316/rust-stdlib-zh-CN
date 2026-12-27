@@ -1,0 +1,33 @@
+{"id":"library/core/src/hash/sip.rs:39:7028ec5608c5","translation":"/// （和 Spooky、City 这两种哈希函数不相上下），并且支持强大的 _带密钥_"}
+{"id":"library/core/src/hash/sip.rs:40:9848b9bfd96c","translation":"/// 哈希。这让你可以用一个强随机数生成器（RNG）为哈希表设置密钥，例如"}
+{"id":"library/core/src/hash/sip.rs:41:8d92f7843e42","translation":"/// [`rand::os::OsRng`](https://docs.rs/rand/latest/rand/rngs/struct.OsRng.html)。"}
+{"id":"library/core/src/hash/sip.rs:43:31270b73e0d2","translation":"/// 虽然 SipHash 算法通常被认为相当强，"}
+{"id":"library/core/src/hash/sip.rs:44:8f9ae367047f","translation":"/// 但它并不是为密码学（研究加密的学问）用途设计的。因此，"}
+{"id":"library/core/src/hash/sip.rs:45:9c9162971e60","translation":"/// _强烈不建议_ 把这个实现用于任何密码学用途。"}
+{"id":"library/core/src/hash/sip.rs:96:b1f42e41fd13","translation":"/// 按小端字节序（LE，低位字节在前）从字节流中读出一个指定类型的整数。它使用"}
+{"id":"library/core/src/hash/sip.rs:97:cc134c0b7147","translation":"/// `copy_nonoverlapping`，让编译器生成效率最高的方式，"}
+{"id":"library/core/src/hash/sip.rs:98:f3d7721c9f81","translation":"/// 以便从一个可能未对齐（地址不满足类型要求的倍数）的地址加载它。"}
+{"id":"library/core/src/hash/sip.rs:100:c5d34c71a42e","translation":"/// 安全要求：这里对 `$buf` 做了不做检查的下标访问，范围是"}
+{"id":"library/core/src/hash/sip.rs:101:ed75f9f12abd","translation":"/// `$i..$i+size_of::<$int_ty>()`，所以这个范围必须没有越界。"}
+{"id":"library/core/src/hash/sip.rs:115:e690d274051e","translation":"/// 用字节切片中最多 7 个字节加载出一个 u64。它看起来笨拙，但其中发生的"}
+{"id":"library/core/src/hash/sip.rs:116:f54bb5e62dd4","translation":"/// `copy_nonoverlapping` 调用（通过 `load_int_le!`）全都是固定"}
+{"id":"library/core/src/hash/sip.rs:117:2c164e45e74e","translation":"/// 大小的，并且避免了调用 `memcpy`，这对速度有好处。"}
+{"id":"library/core/src/hash/sip.rs:119:174b56a5baea","translation":"/// 安全要求：这里对 `buf` 做了不做检查的下标访问，范围是 `start..start+len`，所以"}
+{"id":"library/core/src/hash/sip.rs:120:48b5162a6786","translation":"/// 这个范围必须没有越界。"}
+{"id":"library/core/src/hash/sip.rs:147:7259e3454432","translation":"    /// 创建一个新的 `SipHasher`，它的两个初始密钥都设为 0。"}
+{"id":"library/core/src/hash/sip.rs:156:9fcc024fdd74","translation":"    /// 创建一个以提供的密钥为密钥的 `SipHasher`。"}
+{"id":"library/core/src/hash/sip.rs:167:19671e609962","translation":"    /// 创建一个新的 `SipHasher13`，它的两个初始密钥都设为 0。"}
+{"id":"library/core/src/hash/sip.rs:175:2fbb20263ec7","translation":"    /// 创建一个以提供的密钥为密钥的 `SipHasher13`。"}
+{"id":"library/core/src/hash/sip.rs:344:bf0a8814f376","translation":"    /// 创建一个新的 `Hasher<S>`，它的两个初始密钥都设为 0。"}
+{"id":"library/core/src/hint.rs:3:e0bf88d7e1f7","translation":"//! 给编译器的提示，会影响代码应该怎样生成（产出机器指令）或优化（为了让程序跑得更快而做的改写）。"}
+{"id":"library/core/src/hint.rs:5:0812689eb1b5","translation":"//! 这些提示有的在编译期（编译程序的时候）起作用，有的在运行期（程序运行的时候）起作用。"}
+{"id":"library/core/src/hint.rs:11:daa0df2593aa","translation":"/// 告诉编译器：调用这个函数的那个位置是"}
+{"id":"library/core/src/hint.rs:12:a32d67b77c88","translation":"/// 不可能执行到的，这样也许能启用更多的优化。"}
+{"id":"library/core/src/hint.rs:14:738bf7d80b4d","translation":"/// # 安全要求"}
+{"id":"library/core/src/hint.rs:16:1aa1b894eb9f","translation":"/// 执行到这个函数属于 *未定义行为*（Undefined Behavior，Rust 不规定会发生什么）。"}
+{"id":"library/core/src/hint.rs:18:8106a5eaa5a6","translation":"/// 由于编译器假定任何形式的未定义行为都永远"}
+{"id":"library/core/src/hint.rs:19:b14beb699065","translation":"/// 不会发生，所以它会删掉周围代码中所有它能"}
+{"id":"library/core/src/hint.rs:20:3e518dc65a39","translation":"/// 判定必然会导致调用 `unreachable_unchecked()` 的分支。"}
+{"id":"library/core/src/hint.rs:22:1977c69ce91e","translation":"/// 如果使用这个函数时所暗含的假设其实是错的——"}
+{"id":"library/core/src/hint.rs:23:6af0f7a5d05a","translation":"/// 也就是说，如果调用 `unreachable_unchecked()` 的那个位置其实"}
+{"id":"library/core/src/hint.rs:24:e4b753386fcb","translation":"/// 在运行时是执行得到的——那么编译器可能已经为这种情况生成了莫名其妙的机器"}

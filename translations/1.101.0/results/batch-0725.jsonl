@@ -1,0 +1,27 @@
+{"id":"library/core/src/mem/maybe_uninit.rs:31:3c6e8a467dfd","translation":"/// 只能是 `true` 或 `false`。所以，创建未初始化的 `bool` 会触发未定义行为："}
+{"id":"library/core/src/mem/maybe_uninit.rs:42:9eba6f69f794","translation":"/// 未初始化的内存还有一点特殊：它没有固定值（这里说的“固定”，"}
+{"id":"library/core/src/mem/maybe_uninit.rs:43:64435a2cb42f","translation":"/// 意思是“不写入就不会变”）。反复读取同一个未初始化的字节，"}
+{"id":"library/core/src/mem/maybe_uninit.rs:44:d62f9511b087","translation":"/// 每次可能得到不同结果。因此，变量里含有"}
+{"id":"library/core/src/mem/maybe_uninit.rs:45:7e074b74d937","translation":"/// 未初始化的数据就是未定义行为，即使这个变量是整数类型。整数类型本来可以容纳"}
+{"id":"library/core/src/mem/maybe_uninit.rs:46:396297d7d55f","translation":"/// 任意*固定*的位模式（一串二进制位）："}
+{"id":"library/core/src/mem/maybe_uninit.rs:57:89b08ccbd584","translation":"/// 反过来，有时不必把 `MaybeUninit` 里的*所有*字节都初始化，"}
+{"id":"library/core/src/mem/maybe_uninit.rs:58:b7243d54a013","translation":"/// 就可以调用 `assume_init`。例如，不必初始化填充字节（为了对齐而留出的字节）。"}
+{"id":"library/core/src/mem/maybe_uninit.rs:59:aad665a9c4b6","translation":"/// 下面逐字段初始化结构体的例子就展示了这一点。"}
+{"id":"library/core/src/mem/maybe_uninit.rs:61:5cd43522070a","translation":"/// 另外，多数类型除了满足类型层面上的初始化条件，还得满足各自额外的条件。"}
+{"id":"library/core/src/mem/maybe_uninit.rs:62:a5d6d8ebbde8","translation":"/// 例如，用 `1` 填充初始化的 [`Vec<T>`]"}
+{"id":"library/core/src/mem/maybe_uninit.rs:63:17829e874279","translation":"/// 会被认为已经初始化（按当前实现如此，"}
+{"id":"library/core/src/mem/maybe_uninit.rs:64:7148bd540a58","translation":"/// 但这不构成稳定保证）。这是因为就编译器知道的条件而言，"}
+{"id":"library/core/src/mem/maybe_uninit.rs:65:bf582ebce4fe","translation":"/// 只要求数据指针不是空指针。造出这样的 `Vec<T>` 不会"}
+{"id":"library/core/src/mem/maybe_uninit.rs:66:3fba028dd6cd","translation":"/// *立刻*触发未定义行为，但对它进行大多数"}
+{"id":"library/core/src/mem/maybe_uninit.rs:67:b75d2534f229","translation":"/// 安全操作时（包括销毁它），就会触发未定义行为。"}
+{"id":"library/core/src/mem/maybe_uninit.rs:69:c683e4ed5a1f","translation":"/// [`Vec<T>`]: ../../std/vec/struct.Vec.html"}
+{"id":"library/core/src/mem/maybe_uninit.rs:71:b31e4da3d39a","translation":"/// # 示例"}
+{"id":"library/core/src/mem/maybe_uninit.rs:73:c05f8054a44d","translation":"/// `MaybeUninit<T>` 让不安全代码能处理未初始化的数据。"}
+{"id":"library/core/src/mem/maybe_uninit.rs:74:abae904ab21a","translation":"/// 它在告诉编译器：这里的数据可能*还没有*"}
+{"id":"library/core/src/mem/maybe_uninit.rs:75:1bc8e092bc57","translation":"/// 初始化："}
+{"id":"library/core/src/mem/maybe_uninit.rs:90:f8ef3831e4f8","translation":"/// 编译器知道这一点，就不会对这段代码作出错误的假设或据此进行优化。"}
+{"id":"library/core/src/mem/maybe_uninit.rs:92:66846f9ad30f","translation":"/// 可以把 `MaybeUninit<T>` 想象成有点像 `Option<T>`，但它"}
+{"id":"library/core/src/mem/maybe_uninit.rs:93:66b59527d4d2","translation":"/// 不会在运行时记录状态，也不做安全检查。"}
+{"id":"library/core/src/mem/maybe_uninit.rs:95:172ec6732d1d","translation":"/// ## 输出指针（指向用来存结果的位置）"}
+{"id":"library/core/src/mem/maybe_uninit.rs:97:6cd5ea6567c5","translation":"/// 可以用 `MaybeUninit<T>` 实现“输出指针”：函数不直接返回数据，"}
+{"id":"library/core/src/mem/maybe_uninit.rs:98:5187ad04a434","translation":"/// 而是接收一个指向某块未初始化内存的指针，把"}

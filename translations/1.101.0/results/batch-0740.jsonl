@@ -1,0 +1,39 @@
+{"id":"library/core/src/mem/mod.rs:218:bb959f8eb9c0","translation":"/// 更多信息请看 [#68304] 和 [#71170]。"}
+{"id":"library/core/src/mem/mod.rs:220:9571d95de084","translation":"/// [#111942]: https://github.com/rust-lang/rust/issues/111942"}
+{"id":"library/core/src/mem/mod.rs:221:02772234bf70","translation":"/// [#68304]: https://github.com/rust-lang/rust/issues/68304"}
+{"id":"library/core/src/mem/mod.rs:222:42e20f3f509e","translation":"/// [#71170]: https://github.com/rust-lang/rust/pull/71170"}
+{"id":"library/core/src/mem/mod.rs:229:7fe1eddccfb9","translation":"/// 返回某个类型的大小，单位是字节。"}
+{"id":"library/core/src/mem/mod.rs:231:b4aecb875ab8","translation":"/// 更具体地说，它是以这种类型为元素类型的数组里，相邻两个元素之间相隔的字节数，"}
+{"id":"library/core/src/mem/mod.rs:232:a3a7c9496961","translation":"/// 其中算上了为对齐（要求内存地址是某个数的倍数）而填充的字节。因此，对于任意"}
+{"id":"library/core/src/mem/mod.rs:233:e8d130a8f02e","translation":"/// 类型 `T` 和长度 `n`，`[T; n]` 的大小都等于 `n * size_of::<T>()`。"}
+{"id":"library/core/src/mem/mod.rs:235:3f0bc11c2e5b","translation":"/// 一般来说，一个类型的大小在不同的编译之间并不保持不变，"}
+{"id":"library/core/src/mem/mod.rs:236:e393b1c0e872","translation":"/// 但基本类型（primitive，语言里最基础的那几种类型）这类特定类型的大小是稳定的。"}
+{"id":"library/core/src/mem/mod.rs:238:7ab286eb7e17","translation":"/// 下表给出了基本类型的大小。"}
+{"id":"library/core/src/mem/mod.rs:240:fafccf310569","translation":"/// 类型 | `size_of::<Type>()`"}
+{"id":"library/core/src/mem/mod.rs:241:fc3f4813d4e1","translation":"/// ---- | ---------------"}
+{"id":"library/core/src/mem/mod.rs:242:e6e6e399f10f","translation":"/// () | 0"}
+{"id":"library/core/src/mem/mod.rs:243:e822cc6fb02e","translation":"/// bool | 1"}
+{"id":"library/core/src/mem/mod.rs:244:54b3b89fadee","translation":"/// u8 | 1"}
+{"id":"library/core/src/mem/mod.rs:245:631e93603f7d","translation":"/// u16 | 2"}
+{"id":"library/core/src/mem/mod.rs:246:077c162f7a7b","translation":"/// u32 | 4"}
+{"id":"library/core/src/mem/mod.rs:247:e41d7cfe115e","translation":"/// u64 | 8"}
+{"id":"library/core/src/mem/mod.rs:248:1765a1bc0b35","translation":"/// u128 | 16"}
+{"id":"library/core/src/mem/mod.rs:249:c5eb534d926a","translation":"/// i8 | 1"}
+{"id":"library/core/src/mem/mod.rs:250:0637630a3b70","translation":"/// i16 | 2"}
+{"id":"library/core/src/mem/mod.rs:251:c65f1b860a21","translation":"/// i32 | 4"}
+{"id":"library/core/src/mem/mod.rs:252:1abfc13408bf","translation":"/// i64 | 8"}
+{"id":"library/core/src/mem/mod.rs:253:072af06869b6","translation":"/// i128 | 16"}
+{"id":"library/core/src/mem/mod.rs:254:31bafd8404de","translation":"/// f32 | 4"}
+{"id":"library/core/src/mem/mod.rs:255:6dd8c3d7fb07","translation":"/// f64 | 8"}
+{"id":"library/core/src/mem/mod.rs:256:14c865fe1870","translation":"/// char | 4"}
+{"id":"library/core/src/mem/mod.rs:258:3ed3ab0026a6","translation":"/// 此外，`usize` 和 `isize` 的大小相同。"}
+{"id":"library/core/src/mem/mod.rs:260:353b17109d00","translation":"/// [`*const T`]、`&T`、[`Box<T>`]、[`Option<&T>`] 和 `Option<Box<T>>` 这几种类型的大小都"}
+{"id":"library/core/src/mem/mod.rs:261:d78fc3645199","translation":"/// 相同。如果 `T` 是 `Sized`，那么这些类型的大小都和 `usize` 一样。"}
+{"id":"library/core/src/mem/mod.rs:263:87b281ddbff0","translation":"/// 指针能不能修改它指向的数据（可变性），并不影响它的大小。所以 `&T` 和 `&mut T`"}
+{"id":"library/core/src/mem/mod.rs:264:803f003608cc","translation":"/// 的大小相同。`*const T` 和 `*mut T` 也是一样。"}
+{"id":"library/core/src/mem/mod.rs:266:9b87a221e293","translation":"/// # `#[repr(C)]` 项的大小"}
+{"id":"library/core/src/mem/mod.rs:268:af4091d525e6","translation":"/// 给项指定 `C` 表示法（决定数据在内存里如何排列）后，它的布局就是确定的。采用这种布局时，"}
+{"id":"library/core/src/mem/mod.rs:269:d77bfd6f2ec3","translation":"/// 只要所有字段的大小都稳定，项的大小也就稳定。"}
+{"id":"library/core/src/mem/mod.rs:271:27f3e3eb6ea3","translation":"/// ## 结构体的大小"}
+{"id":"library/core/src/mem/mod.rs:273:43356433a53f","translation":"/// 对于 `struct`（结构体），大小由下面的算法决定。"}
+{"id":"library/core/src/mem/mod.rs:275:09a0a925e2de","translation":"/// 按照声明的顺序，依次对结构体里的每个字段做如下操作："}

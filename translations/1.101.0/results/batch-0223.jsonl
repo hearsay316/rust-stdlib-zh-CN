@@ -1,0 +1,35 @@
+{"id":"library/alloc/src/rcs/rc.rs:3109:a2002a983a94","translation":"    /// 分配一个引用计数的字符串切片，并把 `v` 复制进去。"}
+{"id":"library/alloc/src/rcs/rc.rs:3111:4676c6413ff4","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/rc.rs:3129:35a95e942e3d","translation":"    /// 分配一个引用计数的字符串切片，并把 `v` 复制进去。"}
+{"id":"library/alloc/src/rcs/rc.rs:3131:49fe827187c2","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/rc.rs:3148:e96e6211de63","translation":"    /// 把一个装在箱子（Box）里的对象，搬到一块新分配的引用计数内存中。"}
+{"id":"library/alloc/src/rcs/rc.rs:3150:d45923585460","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/rc.rs:3167:8b4be0124aba","translation":"    /// 分配一个引用计数的切片，并把 `v` 里的元素搬进去。"}
+{"id":"library/alloc/src/rcs/rc.rs:3169:9884c5d1fc74","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/rc.rs:3201:27a71415c597","translation":"    /// 通过复制一个写时复制（clone-on-write）指针的内容，"}
+{"id":"library/alloc/src/rcs/rc.rs:3202:d666d220cdca","translation":"    /// 创建一个引用计数指针。"}
+{"id":"library/alloc/src/rcs/rc.rs:3204:5aef6b0281a0","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/rc.rs:3224:a7599aba0f58","translation":"    /// 把一个引用计数的字符串切片转换成字节切片。"}
+{"id":"library/alloc/src/rcs/rc.rs:3226:abdca1b1fc6f","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/rc.rs:3259:d6a376c2861e","translation":"    /// 取出 `Iterator` 里的每一个元素，把它们收集到一个 `Rc<[T]>` 里。"}
+{"id":"library/alloc/src/rcs/rc.rs:3261:008104c2af9e","translation":"    /// # 性能特点"}
+{"id":"library/alloc/src/rcs/rc.rs:3263:bd257dd89bde","translation":"    /// ## 一般情况"}
+{"id":"library/alloc/src/rcs/rc.rs:3265:575a2195b36e","translation":"    /// 在一般情况下，要收集到 `Rc<[T]>` 里，会先"}
+{"id":"library/alloc/src/rcs/rc.rs:3266:06d89a8bc108","translation":"    /// 收集到一个 `Vec<T>` 里。也就是说，当你写下面这段代码时："}
+{"id":"library/alloc/src/rcs/rc.rs:3274:c006fa9c36f3","translation":"    /// 它的行为就如同我们写的是："}
+{"id":"library/alloc/src/rcs/rc.rs:3284:29ba0d484751","translation":"    /// 为了构造 `Vec<T>`，需要分配多少次内存，它就会分配多少次；"}
+{"id":"library/alloc/src/rcs/rc.rs:3285:56685af68623","translation":"    /// 然后为了把 `Vec<T>` 变成 `Rc<[T]>`，它还会再分配一次。"}
+{"id":"library/alloc/src/rcs/rc.rs:3287:a35793ff05db","translation":"    /// ## 长度已知的迭代器"}
+{"id":"library/alloc/src/rcs/rc.rs:3289:de7e3e414786","translation":"    /// 当你的 `Iterator` 实现了 `TrustedLen`（可信长度）并且长度精确已知时，"}
+{"id":"library/alloc/src/rcs/rc.rs:3290:496b435e52e4","translation":"    /// 就只会为 `Rc<[T]>` 分配一次内存。例如："}
+{"id":"library/alloc/src/rcs/rc.rs:3302:fe1a4cb37dd0","translation":"/// 供收集到 `Rc<[T]>` 时使用的特化（specialization，为特定类型准备的专门实现）trait。"}
+{"id":"library/alloc/src/rcs/rc.rs:3340:2cbafddcdbd2","translation":"/// `Weak` 是 [`Rc`] 的一个版本，它持有的是一个不拥有数据的引用，指向"}
+{"id":"library/alloc/src/rcs/rc.rs:3341:8684dbfaaef5","translation":"/// 被管理的那块分配的内存。"}
+{"id":"library/alloc/src/rcs/rc.rs:3343:b508cc0dbe9b","translation":"/// 要访问这块内存，需要在 `Weak` 指针上调用 [`upgrade`]，"}
+{"id":"library/alloc/src/rcs/rc.rs:3344:4d7160176c45","translation":"/// 它会返回一个 <code>[Option]<[Rc]\\<T>></code>。"}
+{"id":"library/alloc/src/rcs/rc.rs:3346:9ea9d0696977","translation":"/// 由于 `Weak` 引用不计入所有权，它不会阻止"}
+{"id":"library/alloc/src/rcs/rc.rs:3347:bd61ae3680ad","translation":"/// 存放在这块内存里的值被销毁，而且 `Weak` 本身也不"}
+{"id":"library/alloc/src/rcs/rc.rs:3348:65da90c1b63a","translation":"/// 保证这个值还在。因此，弱指针升级时可能得到 [`None`]，"}
+{"id":"library/alloc/src/rcs/rc.rs:3349:61224867cd99","translation":"/// 升级指的就是调用 [`upgrade`]。不过要注意，`Weak` 引用 *确实* 能防止这块分配的内存"}
+{"id":"library/alloc/src/rcs/rc.rs:3350:6714f943efd6","translation":"/// 本身（背后存放数据的空间）被释放。"}
+{"id":"library/alloc/src/rcs/rc.rs:3352:425bbc08bc23","translation":"/// `Weak` 指针很有用：它可以临时引用一块分配的内存，而这块内存"}

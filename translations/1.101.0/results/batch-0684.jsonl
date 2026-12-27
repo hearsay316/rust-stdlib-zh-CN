@@ -1,0 +1,31 @@
+{"id":"library/core/src/keyword_docs.rs:2711:9d65326fa6a5","translation":"/// # 对联合体做模式匹配"}
+{"id":"library/core/src/keyword_docs.rs:2713:054488952cd0","translation":"/// 可以对 `union` 使用模式匹配。必须只写一个字段名，"}
+{"id":"library/core/src/keyword_docs.rs:2714:22aa12356da0","translation":"/// 而且它必须是这个 `union` 的某个字段的名字。"}
+{"id":"library/core/src/keyword_docs.rs:2715:2a5a3a1af530","translation":"/// 和读取 `union` 一样，对 `union` 做模式匹配也需要 `unsafe`。"}
+{"id":"library/core/src/keyword_docs.rs:2734:44124ebbb8fa","translation":"/// # 指向联合体字段的引用"}
+{"id":"library/core/src/keyword_docs.rs:2736:c4858d506b9a","translation":"/// `union` 的所有字段都在内存里的同一个位置，这意味着"}
+{"id":"library/core/src/keyword_docs.rs:2737:ad1a2b37df8d","translation":"/// 借用其中一个字段，就是借用了整个 `union`，并且生命周期相同："}
+{"id":"library/core/src/keyword_docs.rs:2756:8fc3d6d2033a","translation":"/// 想进一步了解 `union`，请参阅[参考手册][union]。"}
+{"id":"library/core/src/keyword_docs.rs:2758:df33f7fb92c8","translation":"/// [`struct`]: keyword.struct.html"}
+{"id":"library/core/src/keyword_docs.rs:2759:88a2e4432d59","translation":"/// [union]: ../reference/items/unions.html"}
+{"id":"library/core/src/lib.miri.rs:1:92fae9ede459","translation":"//! 在 bootstrap（构建 Rust 编译器用的代码）里搜索 `MIRI_REPLACE_LIBRS_IF_NOT_TEST`，就能知道这是怎么回事。"}
+{"id":"library/core/src/lib.rs:1:5f1dcee31d38","translation":"//! # Rust 核心库"}
+{"id":"library/core/src/lib.rs:3:2df83e8dc051","translation":"//! Rust 核心库是不依赖任何其他库[^free]的基础，整个 [Rust"}
+{"id":"library/core/src/lib.rs:4:6d2ca91bd8b6","translation":"//! 标准库](../std/index.html)都建立在它上面。它是可移植的胶水层，"}
+{"id":"library/core/src/lib.rs:5:1fbe33e6384c","translation":"//! 把语言本身和它的各个库粘在一起，定义了所有 Rust 代码都离不开的固有（intrinsic）和"}
+{"id":"library/core/src/lib.rs:6:18b094d54f52","translation":"//! 原始（primitive）的基础构件。它不链接任何"}
+{"id":"library/core/src/lib.rs:7:8a5a3b1761b2","translation":"//! 上游库，不链接任何系统库，也不链接 libc。"}
+{"id":"library/core/src/lib.rs:9:4b0009e8092c","translation":"//! [^free]: 严格来说（strictly speaking），有一些符号是需要的，"}
+{"id":"library/core/src/lib.rs:10:b00ab3b1f747","translation":"//!          但它们也不总是必需的。"}
+{"id":"library/core/src/lib.rs:12:49e32103f46b","translation":"//! 核心库是*最小化*的：它甚至不知道什么是堆分配（在程序运行时动态地申请内存），"}
+{"id":"library/core/src/lib.rs:13:1bad6f0075e2","translation":"//! 也不提供并发（同时做多件事）和输入/输出（I/O）。这些事情都需要"}
+{"id":"library/core/src/lib.rs:14:47e1fcf171c2","translation":"//! 和底层平台打交道，而这个库是不依赖任何具体平台的。"}
+{"id":"library/core/src/lib.rs:16:29b9ccb346a0","translation":"//! # 如何使用核心库"}
+{"id":"library/core/src/lib.rs:18:c2fb96b9562f","translation":"//! 请注意，下面这些细节目前都不算稳定。"}
+{"id":"library/core/src/lib.rs:21:fa82512e9e3e","translation":"//! 这个库是建立在“已经有下面这几个符号（链接时用来找到函数或数据的名字）”的假设上的："}
+{"id":"library/core/src/lib.rs:23:010b60469718","translation":"//! * `memcpy`、`memmove`、`memset`、`memcmp`、`bcmp`、`strlen`——这些是处理内存的核心例程，"}
+{"id":"library/core/src/lib.rs:24:1d2898d31b34","translation":"//!   它们由 Rust 的代码生成后端（codegen backend）生成。此外，这个库也会显式地"}
+{"id":"library/core/src/lib.rs:25:96e9b2e0e81f","translation":"//!   调用 `strlen`。它们的签名（参数和返回值的写法）和 C 语言里的一样，但对它们的行为（语义）"}
+{"id":"library/core/src/lib.rs:26:ab10580e778f","translation":"//!   多作了一些额外的假设：对于 `memcpy`、`memmove`、`memset`、`memcmp` 和 `bcmp`，如果"}
+{"id":"library/core/src/lib.rs:27:2dd06e0be71c","translation":"//!   `n` 参数是 0，就假定这个函数不会引发未定义行为（UB），即使指针是 NULL 或者"}
+{"id":"library/core/src/lib.rs:28:48d34964f52a","translation":"//!   悬垂的（指向已经失效的内存）。（注意，对这些函数多作一些假设在编译器中很常见："}

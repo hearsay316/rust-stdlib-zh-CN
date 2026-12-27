@@ -1,0 +1,32 @@
+{"id": "library/core/src/num/imp/dec2flt/mod.rs:138:acc165c5b681", "translation": "    /// 不会丢失精度，因为这个值总能"}
+{"id": "library/core/src/num/imp/dec2flt/mod.rs:139:356422092feb", "translation": "    /// 被精确表示，而这只有在值 <= Self::MAX_MANTISSA_FAST_PATH 时才成立。（译注：原文这里句子不完整，这里的意思是按上下文补全的）"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:200:922d269a1981","translation":"/// 把 `BiasedFp` 转换成最接近的机器浮点类型。"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:207:65a2dc9fc04d","translation":"/// 把十进制字符串转换成浮点数。"}
+{"id":"library/core/src/num/imp/dec2flt/parse.rs:1:68eb74118fbb","translation":"//! 用来解析浮点数的函数。"}
+{"id":"library/core/src/num/imp/dec2flt/parse.rs:10:a8b9c0d9410f","translation":"/// 解析 8 个数字，它们是按小端序以字节形式载入的。"}
+{"id": "library/core/src/num/imp/dec2flt/parse.rs:12:3e7be0331cce", "translation": "/// 这里用了一个技巧：每个数字都在 [0x030, 0x39] 范围内，"}
+{"id":"library/core/src/num/imp/dec2flt/parse.rs:13:97bc8a801c24","translation":"/// 所以只用 3 次乘法就能解析出来，比"}
+{"id":"library/core/src/num/imp/dec2flt/parse.rs:14:94b7e10f1782","translation":"/// 通常要用的 8 次快得多。"}
+{"id":"library/core/src/num/imp/dec2flt/parse.rs:16:6ac8cafd7238","translation":"/// 这里的做法基于《Fast numeric string to"}
+{"id":"library/core/src/num/imp/dec2flt/parse.rs:17:361df9d796bb","translation":"/// int》（快速把数字字符串转成整数）一文中描述的算法，可以在这里读到：<https://johnnylee-sde.github.io/Fast-numeric-string-to-int/>。"}
+{"id":"library/core/src/num/imp/dec2flt/parse.rs:29:21a01d03aa20","translation":"/// 一直解析数字，直到遇到一个不是数字的字符为止。"}
+{"id":"library/core/src/num/imp/dec2flt/parse.rs:50:a9a85777f845","translation":"/// 最多解析 19 个数字（这是 64 位整数能存下的最多位数）。"}
+{"id":"library/core/src/num/imp/dec2flt/parse.rs:72:f1f73bf592c8","translation":"/// 解析浮点数的科学记数法部分。"}
+{"id":"library/core/src/num/imp/dec2flt/parse.rs:100:54d156929798","translation":"/// 解析一个非特殊浮点数的一部分（partial）。"}
+{"id":"library/core/src/num/imp/dec2flt/parse.rs:102:a39cb524bf31","translation":"/// 这里会为这个浮点数建立一种表示，即"}
+{"id":"library/core/src/num/imp/dec2flt/parse.rs:103:8480c590353f","translation":"/// 有效数字和十进制指数。"}
+{"id":"library/core/src/num/imp/dec2flt/parse.rs:186:738377967f9f","translation":"/// 尝试解析一个非特殊的浮点数，"}
+{"id":"library/core/src/num/imp/dec2flt/parse.rs:187:8b7aca5eb5b0","translation":"/// 同时返回两个分别放着整数部分和小数部分的切片，"}
+{"id":"library/core/src/num/imp/dec2flt/parse.rs:188:f5451bf20994","translation":"/// 以及解析出来的指数。"}
+{"id":"library/core/src/num/imp/dec2flt/parse.rs:198:a7114b6f4832","translation":"/// 尝试解析一个特殊的、非有限的浮点数。"}
+{"id":"library/core/src/num/imp/dec2flt/slow.rs:1:949f49e6c55d","translation":"//! 慢速的后备算法，用于 Eisel-Lemire 算法无法完成舍入的情况。"}
+{"id":"library/core/src/num/imp/dec2flt/slow.rs:8:a84023e70be3","translation":"/// 解析一个浮点数的有效数字和带偏移的二进制指数。"}
+{"id":"library/core/src/num/imp/dec2flt/slow.rs:10:96386ee419cf","translation":"/// 这是一个后备算法，它用大整数来表示"}
+{"id":"library/core/src/num/imp/dec2flt/slow.rs:11:66cfb5f48895","translation":"/// 这个浮点数，所以比那些更快的"}
+{"id":"library/core/src/num/imp/dec2flt/slow.rs:12:ac9d8e78a3e6","translation":"/// 近似算法慢得多。不过，它总能确定该如何把"}
+{"id":"library/core/src/num/imp/dec2flt/slow.rs:13:3228d6068e01","translation":"/// 有效数字舍入到最近的机器浮点数，让我们"}
+{"id":"library/core/src/num/imp/dec2flt/slow.rs:14:8053111d3637","translation":"/// 能处理接近正中间的情况。"}
+{"id":"library/core/src/num/imp/dec2flt/slow.rs:16:6422249b8267","translation":"/// 接近正中间（near half-way）的情况，就是处在两个相邻机器浮点数正中间的情况。"}
+{"id":"library/core/src/num/imp/dec2flt/slow.rs:17:6fee1b363156","translation":"/// 例如，浮点数 `16777217.0` 的二进制表示是"}
+{"id":"library/core/src/num/imp/dec2flt/slow.rs:18:774f2cec6ad9","translation":"/// `100000000000000000000000 1`。把它舍入成单精度浮点数时，"}
+{"id":"library/core/src/num/imp/dec2flt/slow.rs:19:b55e2f01fc83","translation":"/// 末尾的 `1` 会被截掉。使用“就近舍入、平局取偶”（round-nearest, tie-even）时，任何"}

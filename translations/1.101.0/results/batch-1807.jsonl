@@ -1,0 +1,31 @@
+{"id":"library/std/src/sys/process/uefi.rs:951:2b35a3d8a147","translation":"/// 每项的格式：（旧值，新值）"}
+{"id":"library/std/src/sys/process/unix/common.rs:143:0b8365212a20","translation":"    /// 需要在 PATH 环境变量列出的目录中查找的程序（如 `ls`）。"}
+{"id":"library/std/src/sys/process/unix/common.rs:145:261933bd9533","translation":"    /// 相对路径（从当前目录出发的路径，如 `my-dir/foo`、`../foo`、`./foo`）。"}
+{"id":"library/std/src/sys/process/unix/common.rs:147:2512753e894b","translation":"    /// 绝对路径（从根目录出发的路径）。"}
+{"id":"library/std/src/sys/process/unix/common/cstring_array.rs:5:5e40b0a2e296","translation":"/// 这是一个辅助类型，用来管理 C 风格数组中字符串的所有权（谁负责在不用时释放它们）。"}
+{"id":"library/std/src/sys/process/unix/common/cstring_array.rs:7:1a07f8b53e44","translation":"/// 此类型管理一个 C 字符串指针数组（每个指针都指向一个字符串），以空指针"}
+{"id":"library/std/src/sys/process/unix/common/cstring_array.rs:8:e4c636aac8b6","translation":"/// （不指向任何对象的指针）结尾。指向这个数组的指针（由 `as_ptr` 返回）可作为"}
+{"id":"library/std/src/sys/process/unix/common/cstring_array.rs:9:e9d664083ad9","translation":"/// `argv` 或 `environ` 的值。"}
+{"id":"library/std/src/sys/process/unix/common/cstring_array.rs:15:aa5f6f881e6f","translation":"    /// 创建一个新的 `CStringArray`，预留 `capacity` 个元素的空间，"}
+{"id":"library/std/src/sys/process/unix/common/cstring_array.rs:16:b8ba9dead4cf","translation":"    /// 用来存放这些字符串。"}
+{"id":"library/std/src/sys/process/unix/common/cstring_array.rs:23:c4bca1fc8c43","translation":"    /// 替换索引（位置编号）为 `index` 的字符串。"}
+{"id":"library/std/src/sys/process/unix/common/cstring_array.rs:35:e443d91516c6","translation":"    /// 在数组末尾添加一个字符串。"}
+{"id":"library/std/src/sys/process/unix/common/cstring_array.rs:46:667ac3e09744","translation":"    /// 返回指向此类型所管理的 C 字符串数组的指针。"}
+{"id":"library/std/src/sys/process/unix/common/cstring_array.rs:51:023fc04701aa","translation":"    /// 返回一个迭代器（逐个取出元素的工具），用来遍历此数组中的所有 `CStr`。"}
+{"id":"library/std/src/sys/process/unix/common/cstring_array.rs:90:f0674cfdb348","translation":"/// 遍历 `CStringArray` 中所有 `CStr` 的迭代器。"}
+{"id":"library/std/src/sys/process/unix/fuchsia.rs:304:580c8363f9e7","translation":"/// 将原始的 `c_int` 包装成类型安全的 `ExitStatus`（用类型约束用法，防止混用），无须复制。"}
+{"id":"library/std/src/sys/process/unix/unix.rs:614:e4990f396435","translation":"        /// 获取一个函数指针（指向函数的地址），该函数添加 chdir 操作，"}
+{"id":"library/std/src/sys/process/unix/unix.rs:615:b0b6c8eb4984","translation":"        /// 将其放进 `posix_spawn_file_actions_t`。若存在此函数才获取，且假设 libc（C 标准库）是动态链接的（程序没有直接包含库的代码）。"}
+{"id":"library/std/src/sys/process/unix/unix.rs:617:2917b8f9371e","translation":"        /// 有些平台可以在创建进程时，通过"}
+{"id":"library/std/src/sys/process/unix/unix.rs:618:ae127954fb6b","translation":"        /// `posix_spawn` 设置新进程的工作目录。这里查找执行下列任务的函数指针："}
+{"id":"library/std/src/sys/process/unix/unix.rs:619:181b0e7551f4","translation":"        /// 向 `posix_spawn_file_actions_t` 结构体添加这项操作。"}
+{"id":"library/std/src/sys/process/unix/unix.rs:647:8dd6404d2b9f","translation":"        /// 查找用于添加 chdir 操作的函数指针，"}
+{"id":"library/std/src/sys/process/unix/unix.rs:648:e22c8b109abe","translation":"        /// 该函数把操作添加到 `posix_spawn_file_actions_t` 中。若存在此函数才获取，且只在"}
+{"id":"library/std/src/sys/process/unix/unix.rs:649:de6794c89aa7","translation":"        /// 已知有该函数的平台上使用这个实现。"}
+{"id":"library/std/src/sys/process/unix/unix.rs:651:f0cd6f7f427b","translation":"        /// 如果 libc 是静态链接的（库代码直接并入程序），就无法查找弱符号（允许不存在的名称）。因此，只要有可能用静态链接，"}
+{"id":"library/std/src/sys/process/unix/unix.rs:652:02935f3bede0","translation":"        /// 就得在编译时检查该符号是否存在，"}
+{"id":"library/std/src/sys/process/unix/unix.rs:653:34af5bc7f923","translation":"        /// 或者事先就知道它存在。"}
+{"id":"library/std/src/sys/process/unix/unix.rs:655:d3d17f7f70be","translation":"        /// Cygwin 不支持弱符号，所以直接链接该函数。"}
+{"id":"library/std/src/sys/process/unix/unix.rs:969:a77d0be205fb","translation":"/// 进程的唯一 ID（不应为负数）。"}
+{"id":"library/std/src/sys/process/unix/unix.rs:983:6c36f05ecf5b","translation":"    /// # 安全要求"}
+{"id":"library/std/src/sys/process/unix/unix.rs:985:bf969dccb212","translation":"    /// `pidfd` 必须是 -1（表示没有文件描述符），或是有效且独占拥有的文件"}

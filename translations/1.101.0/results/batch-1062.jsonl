@@ -1,0 +1,30 @@
+{"id": "library/core/src/ptr/const_ptr.rs:654:9be454cca68a", "translation": "    /// 计算的是同一个值，但多了一个前提条件：偏移量"}
+{"id": "library/core/src/ptr/const_ptr.rs:655:2ac05507120d", "translation": "    /// 保证是非负的。此方法等价于"}
+{"id": "library/core/src/ptr/const_ptr.rs:656:f5dcf1d5d30f", "translation": "    /// `usize::try_from(self.offset_from(origin)).unwrap_unchecked()`，"}
+{"id": "library/core/src/ptr/const_ptr.rs:657:7099cb07420d", "translation": "    /// 但它向优化器提供了稍多一点的信息，这"}
+{"id": "library/core/src/ptr/const_ptr.rs:658:e1e032661d48", "translation": "    /// 有时能让优化器在某些后端上优化得稍好一些。"}
+{"id": "library/core/src/ptr/const_ptr.rs:660:fee8dc2ca7e0", "translation": "    /// 可以把这个方法想成是找回传给某个方法的 `count`，这个方法就是"}
+{"id": "library/core/src/ptr/const_ptr.rs:661:3ebaac53f2e2", "translation": "    /// [`add`](#method.add)（或者把参数顺序反过来，就是"}
+{"id": "library/core/src/ptr/const_ptr.rs:662:d7cd60f6beb8", "translation": "    /// [`sub`](#method.sub)）。假设"}
+{"id": "library/core/src/ptr/const_ptr.rs:663:fc15b0863aa9", "translation": "    /// 它们的安全前提条件都满足，下面这些写法都是等价的："}
+{"id": "library/core/src/ptr/const_ptr.rs:674:4cd5b60c994c", "translation": "    /// # 安全要求"}
+{"id": "library/core/src/ptr/const_ptr.rs:676:6a9a61ec1f2f", "translation": "    /// - 两个指针之间的距离必须是非负的（`self >= origin`）"}
+{"id": "library/core/src/ptr/const_ptr.rs:678:d1037f11c22c", "translation": "    /// - [`offset_from`](#method.offset_from) 的*所有*安全条件"}
+{"id": "library/core/src/ptr/const_ptr.rs:679:556fdeb1f1bf", "translation": "    ///   也都适用于此方法；完整的细节请看它。"}
+{"id": "library/core/src/ptr/const_ptr.rs:681:5f9e3b376090", "translation": "    /// 重要的是，尽管此方法的返回类型能表示"}
+{"id": "library/core/src/ptr/const_ptr.rs:682:13c9642500d3", "translation": "    /// 更大的偏移量，但仍然*不允许*传入相差超过"}
+{"id": "library/core/src/ptr/const_ptr.rs:683:3fc7e14f95a7", "translation": "    /// `isize::MAX` *字节*的指针。因此，此方法的结果将"}
+{"id": "library/core/src/ptr/const_ptr.rs:684:59edb8229306", "translation": "    /// 总是小于或等于 `isize::MAX as usize`。"}
+{"id": "library/core/src/ptr/const_ptr.rs:686:eb28a7993e1b", "translation": "    /// # 可能引发 panic 的情况"}
+{"id": "library/core/src/ptr/const_ptr.rs:688:8ad2e1d56d7e", "translation": "    /// 如果 `T` 是零大小类型（“ZST”），此函数会 panic。"}
+{"id": "library/core/src/ptr/const_ptr.rs:690:35489b14ade9", "translation": "    /// # 示例"}
+{"id": "library/core/src/ptr/const_ptr.rs:741:6f2f7b507009", "translation": "    /// 计算同一次分配内两个指针之间的距离，*并且已知"}
+{"id": "library/core/src/ptr/const_ptr.rs:742:1a8970d2fc9f", "translation": "    /// `self` 大于或等于 `origin`*。返回的值以"}
+{"id": "library/core/src/ptr/const_ptr.rs:743:8d2d1812930a", "translation": "    /// **字节**为单位。"}
+{"id": "library/core/src/ptr/const_ptr.rs:745:b1a93c911a6a", "translation": "    /// 这只是为了方便：先把指针转换成 `u8` 指针，再"}
+{"id": "library/core/src/ptr/const_ptr.rs:746:dd87043f1179", "translation": "    /// 对它调用 [`offset_from_unsigned`][pointer::offset_from_unsigned]。"}
+{"id": "library/core/src/ptr/const_ptr.rs:748:3532efd66ddd", "translation": "    /// 对于指向非 `Sized` 类型（大小不固定）的指针，此操作只考虑数据指针，"}
+{"id": "library/core/src/ptr/const_ptr.rs:749:16ef93018f13", "translation": "    /// 忽略元数据。"}
+{"id": "library/core/src/ptr/const_ptr.rs:751:714ec4653ecc", "translation": "    /// # 安全要求"}
+{"id": "library/core/src/ptr/const_ptr.rs:753:e27bfbf6e9df", "translation": "    /// 文档和安全要求请看 [`offset_from_unsigned`][pointer::offset_from_unsigned]。"}
+{"id": "library/core/src/ptr/const_ptr.rs:763:72aaf0ae2f1c", "translation": "    /// 返回是否可以保证两个指针相等。"}

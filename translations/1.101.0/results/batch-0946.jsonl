@@ -1,0 +1,33 @@
+{"id":"library/core/src/ops/drop.rs:22:91699cd4eae3","translation":"/// 一旦这个类型的一个值不再被使用，它应该通过释放内存或"}
+{"id":"library/core/src/ops/drop.rs:23:364aaf131e4d","translation":"/// 关闭文件或套接字来“清理”它的资源。这是"}
+{"id":"library/core/src/ops/drop.rs:24:b1ec84af82df","translation":"/// 析构函数的工作，因此也是 `Drop::drop` 的工作。"}
+{"id":"library/core/src/ops/drop.rs:26:7e76e233731d","translation":"/// ## 示例"}
+{"id":"library/core/src/ops/drop.rs:28:22b7cc4bc1a5","translation":"/// 要看看析构函数的实际作用，让我们看看下面的程序："}
+{"id":"library/core/src/ops/drop.rs:56:33ee77e9c6b7","translation":"/// Rust 会先为 `_x` 调用 `Drop::drop`，然后为 `_x.one` 和 `_x.two` 都调用，"}
+{"id":"library/core/src/ops/drop.rs:57:ac9345153bea","translation":"/// 这意味着运行它会打印"}
+{"id":"library/core/src/ops/drop.rs:66:d9529d29a108","translation":"/// 即使我们移除 `HasTwoDrop` 的 `Drop` 实现，它的字段的析构函数仍然会被调用。"}
+{"id":"library/core/src/ops/drop.rs:67:fb8a67896ee5","translation":"/// 这会得到"}
+{"id":"library/core/src/ops/drop.rs:75:f4622a6233fc","translation":"/// ## 你不能自己调用 `Drop::drop`"}
+{"id":"library/core/src/ops/drop.rs:77:f2f6116e54e9","translation":"/// 因为 `Drop::drop` 是用来清理一个值的，在这个方法被调用"}
+{"id":"library/core/src/ops/drop.rs:78:5b8cc663d975","translation":"/// 之后使用这个值可能是危险的。由于 `Drop::drop` 不取得它的输入的所有权，"}
+{"id":"library/core/src/ops/drop.rs:79:086e36edbdc7","translation":"/// Rust 通过不允许你直接调用 `Drop::drop` 来防止误用。"}
+{"id":"library/core/src/ops/drop.rs:81:98c79d2228ab","translation":"/// 换句话说，如果你试图在上面的例子中显式调用 `Drop::drop`，你会得到一个编译器错误。"}
+{"id":"library/core/src/ops/drop.rs:83:3d2dd7041362","translation":"/// 如果你想显式调用一个值的析构函数，可以改用 [`mem::drop`]。"}
+{"id":"library/core/src/ops/drop.rs:85:2f59f4f2a563","translation":"/// [`mem::drop`]: drop"}
+{"id":"library/core/src/ops/drop.rs:87:16382479767a","translation":"/// ## 丢弃顺序"}
+{"id":"library/core/src/ops/drop.rs:89:01b4e64de84f","translation":"/// 不过，我们的两个 `HasDrop` 中哪个先被丢弃？对于结构体，这和"}
+{"id":"library/core/src/ops/drop.rs:90:2a7c567ee0b1","translation":"/// 它们声明的顺序相同：先是 `one`，然后是 `two`。如果你想自己"}
+{"id":"library/core/src/ops/drop.rs:91:27225532551c","translation":"/// 试试，可以把上面的 `HasDrop` 改成包含一些数据，例如一个"}
+{"id":"library/core/src/ops/drop.rs:92:922a4f3afb99","translation":"/// 整数，然后在 `Drop` 内部的 `println!` 中使用它。这个行为是由"}
+{"id":"library/core/src/ops/drop.rs:93:5ef3a4634080","translation":"/// 语言保证的。"}
+{"id":"library/core/src/ops/drop.rs:95:692654074e6b","translation":"/// 和结构体不同，局部变量按相反的顺序被丢弃："}
+{"id":"library/core/src/ops/drop.rs:120:c63363371547","translation":"/// 这会打印"}
+{"id":"library/core/src/ops/drop.rs:127:940077a935b2","translation":"/// 完整的规则请看[reference][the reference]。"}
+{"id":"library/core/src/ops/drop.rs:129:73208f50da6c","translation":"/// [the reference]: https://doc.rust-lang.org/reference/destructors.html"}
+{"id":"library/core/src/ops/drop.rs:131:1dc3f5aa9524","translation":"/// ## `Copy` 和 `Drop` 是互斥的"}
+{"id":"library/core/src/ops/drop.rs:133:db74bc43d21b","translation":"/// 你不能在同一个类型上同时实现 [`Copy`] 和 `Drop`。是"}
+{"id":"library/core/src/ops/drop.rs:134:22455be4644e","translation":"/// `Copy` 的类型会被编译器隐式复制，使得很"}
+{"id":"library/core/src/ops/drop.rs:135:df8bdeb2406e","translation":"/// 难预测析构函数何时以及多频繁地被执行。因此，"}
+{"id":"library/core/src/ops/drop.rs:136:f83268f86c93","translation":"/// 这些类型不能有析构函数。"}
+{"id":"library/core/src/ops/drop.rs:138:afefb525e837","translation":"/// ## Drop check"}
+{"id":"library/core/src/ops/drop.rs:140:e4b37682af63","translation":"/// 丢弃和借用检查器有一些微妙的交互：当一个类型 `T` 的某个变量离开作用域而被隐式"}

@@ -1,0 +1,27 @@
+{"id":"library/alloc/src/io/read.rs:92:d8a46b5d117f","translation":"    /// 等待数据；但如果某个对象需要为了读取而阻塞却做不到，"}
+{"id":"library/alloc/src/io/read.rs:93:9823e4f4eda4","translation":"    /// 它通常会通过返回 [`Err`] 来表明这一点。"}
+{"id":"library/alloc/src/io/read.rs:95:3cd924f8c017","translation":"    /// 如果这个方法的返回值是 [`Ok(n)`]，那么各实现必须"}
+{"id":"library/alloc/src/io/read.rs:96:f99d213631fa","translation":"    /// 保证 `0 <= n <= buf.len()`。`n` 不为零表示，"}
+{"id":"library/alloc/src/io/read.rs:97:c1f1384859df","translation":"    /// 缓冲区 `buf` 里已经填入了 `n` 个字节的数据，这些数据来自这个"}
+{"id":"library/alloc/src/io/read.rs:98:e3cacbeb4856","translation":"    /// 数据源。如果 `n` 是 `0`，那么它可能表示以下两种情况之一："}
+{"id":"library/alloc/src/io/read.rs:100:7961c28eb4cc","translation":"    /// 1. 这个读取器已经到了“文件末尾”，很可能无法再"}
+{"id":"library/alloc/src/io/read.rs:101:666006f22dd2","translation":"    ///    产生字节了。注意，这并不表示该"}
+{"id":"library/alloc/src/io/read.rs:102:2a5277bfa4e8","translation":"    ///    读取器 *永远* 不能再产生字节。举个例子，"}
+{"id":"library/alloc/src/io/read.rs:103:1a0b5deae3b4","translation":"    ///    在 Linux 上，对 `TcpStream` 来说，这个方法会调用 `recv` 系统调用，"}
+{"id":"library/alloc/src/io/read.rs:104:2463e60399ce","translation":"    ///    返回零表示连接已被正常关闭。然而，对"}
+{"id":"library/alloc/src/io/read.rs:105:dc522886be0f","translation":"    ///    `File` 来说，有可能已经到了文件末尾，于是得到的结果是零，"}
+{"id":"library/alloc/src/io/read.rs:106:30f92187c8bb","translation":"    ///    但如果之后又往文件里追加了数据，之后再调用 `read` 仍会返回"}
+{"id":"library/alloc/src/io/read.rs:107:90ac0ccf01d5","translation":"    ///    更多数据。"}
+{"id":"library/alloc/src/io/read.rs:108:18e05b32b7e0","translation":"    /// 2. 指定的缓冲区长度是 0 个字节。"}
+{"id":"library/alloc/src/io/read.rs:110:fc2b1795c56d","translation":"    /// 如果返回值 `n` 小于缓冲区的大小，这并不算错误，"}
+{"id":"library/alloc/src/io/read.rs:111:f87426bdd86d","translation":"    /// 即使读取器还没有到达流的末尾。"}
+{"id":"library/alloc/src/io/read.rs:112:0394f067255a","translation":"    /// 出现这种情况，可能是因为此刻实际能读到的字节更少"}
+{"id":"library/alloc/src/io/read.rs:113:9fd650e340b9","translation":"    /// （比如已经快到文件末尾），也可能是因为 read() 被信号（操作系统发给程序的通知）打断了。"}
+{"id":"library/alloc/src/io/read.rs:115:fa8cdd1ff09f","translation":"    /// 由于实现这个 trait 是安全操作，不安全代码里的调用者不能为了"}
+{"id":"library/alloc/src/io/read.rs:116:caa9c089affb","translation":"    /// 保证安全而依赖 `n <= buf.len()`。"}
+{"id":"library/alloc/src/io/read.rs:117:26ff7a89e053","translation":"    /// 用 `unsafe` 函数访问读到的字节时，要格外小心。"}
+{"id":"library/alloc/src/io/read.rs:118:2d5bc4ed2d99","translation":"    /// 调用者必须确保：即便出现"}
+{"id":"library/alloc/src/io/read.rs:119:9ada846a8aff","translation":"    /// `n > buf.len()` 的情况，也不可能发生未经检查的越界访问。"}
+{"id":"library/alloc/src/io/read.rs:121:628060a15acd","translation":"    /// 这个方法的 *实现* 不能对 `buf` 里原有的内容做任何假设，即使是在"}
+{"id":"library/alloc/src/io/read.rs:122:6dd91a6b6a83","translation":"    /// 调用这个函数时也是如此。建议各实现只往 `buf` 里写入数据，"}
+{"id":"library/alloc/src/io/read.rs:123:7aff849fe9ef","translation":"    /// 而不要读取它原有的内容。"}

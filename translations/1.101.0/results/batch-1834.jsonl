@@ -1,0 +1,29 @@
+{"id":"library/std/src/sys/thread_local/mod.rs:10:eddeb2004448","translation":"//! 每种实现都提供一个宏，它生成用来引用这个 TLS 变量的 `LocalKey` `const`"}
+{"id":"library/std/src/sys/thread_local/mod.rs:11:98c35aab373e","translation":"//! 以及一些必要的辅助结构体，"}
+{"id":"library/std/src/sys/thread_local/mod.rs:12:d4f2d74d185f","translation":"//! 用来跟踪这个变量的初始化和销毁状态。"}
+{"id":"library/std/src/sys/thread_local/mod.rs:14:a9c7b4b808dc","translation":"//! 此外，这个模块还包含对这些实现所用到的操作系统接口的"}
+{"id":"library/std/src/sys/thread_local/mod.rs:15:e5de55d3a333","translation":"//! 抽象。"}
+{"id":"library/std/src/sys/thread_local/mod.rs:60:a7ab027816f7","translation":"/// 原生 TLS 实现需要一种办法来为它的数据注册析构函数。"}
+{"id":"library/std/src/sys/thread_local/mod.rs:61:c469b8db4b42","translation":"/// 这个模块包含这种注册功能的各平台具体实现。"}
+{"id":"library/std/src/sys/thread_local/mod.rs:63:3dad76d77cc6","translation":"/// 然而事实证明，大多数平台都没有办法为每个变量分别注册"}
+{"id":"library/std/src/sys/thread_local/mod.rs:64:788ca95d6d50","translation":"/// 析构函数。在这些平台上，我们自己"}
+{"id":"library/std/src/sys/thread_local/mod.rs:65:47ed9b0e7d84","translation":"/// 跟踪各个析构函数，并且（通过 [`guard`] 模块）只注册"}
+{"id":"library/std/src/sys/thread_local/mod.rs:66:e64fd723e2f4","translation":"/// 一个回调，由它运行列表里的所有析构函数。"}
+{"id":"library/std/src/sys/thread_local/mod.rs:95:f8eb545e39be","translation":"/// 这个模块提供了一种办法，用来安排析构函数列表"}
+{"id":"library/std/src/sys/thread_local/mod.rs:96:a3265b7dcfb5","translation":"/// 和[运行时清理](crate::rt::thread_cleanup)函数的执行。调用 `enable`"}
+{"id":"library/std/src/sys/thread_local/mod.rs:97:3a988a4ee12f","translation":"/// 会对当前线程做好设置，确保这些函数在合适的时机被调用。"}
+{"id":"library/std/src/sys/thread_local/mod.rs:159:16f209ee70ef","translation":"/// 可以在 `const` 里创建的 TLS 键。"}
+{"id":"library/std/src/sys/thread_local/mod.rs:161:dcdedfeebf38","translation":"/// 大多数没有原生 TLS 的操作系统都会提供一种基于库的办法来创建 TLS"}
+{"id":"library/std/src/sys/thread_local/mod.rs:162:0abf196f7954","translation":"/// 存储。对每个 TLS 变量，我们都创建一个键，之后可以用它来"}
+{"id":"library/std/src/sys/thread_local/mod.rs:163:3d821e50b445","translation":"/// 引用线程本地表里的一个条目。这样，每个键就"}
+{"id":"library/std/src/sys/thread_local/mod.rs:164:0a26d2024bc2","translation":"/// 关联一个指针，我们可以获取和设置这个指针来存放数据。"}
+{"id":"library/std/src/sys/thread_local/mod.rs:220:02b4cb5c3e7d","translation":"/// 在一个不允许栈展开（unwind）的场景中运行一个回调（比如在用户 crate 里声明的 `extern \"C\""}
+{"id":"library/std/src/sys/thread_local/mod.rs:221:69ad601acb8c","translation":"/// fn`）。如果这个回调还是展开了，就"}
+{"id":"library/std/src/sys/thread_local/mod.rs:222:f198c0e1aed2","translation":"/// 调用 `rtabort`，并带上一条消息说明线程本地变量在 drop 时 panic 了。"}
+{"id":"library/std/src/sys/thread_local/native/eager.rs:25:f66cf53ae419","translation":"    /// 获取一个指向这个 TLS 值的指针。如果这个 TLS 变量已经被销毁，"}
+{"id":"library/std/src/sys/thread_local/native/eager.rs:26:16fa74e3aea6","translation":"    /// 就返回空指针。"}
+{"id":"library/std/src/sys/thread_local/native/eager.rs:28:e556a6a0b9e8","translation":"    /// 一旦线程已经被销毁，"}
+{"id":"library/std/src/sys/thread_local/native/eager.rs:29:73bf4313e86c","translation":"    /// 得到的这个指针就不能再使用了。"}
+{"id":"library/std/src/sys/thread_local/native/eager.rs:31:ae1ec6e0a83c","translation":"    /// # 安全要求"}
+{"id":"library/std/src/sys/thread_local/native/eager.rs:32:4b8485929239","translation":"    /// `self` 引用必须一直保持有效，直到 TLS 析构函数被运行。"}
+{"id":"library/std/src/sys/thread_local/native/eager.rs:63:fb6f940eafef","translation":"/// 把一个处于 `Alive` 状态的 TLS 变量转换到 `Destroyed` 状态，并丢弃（drop）它的"}

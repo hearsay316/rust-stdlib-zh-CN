@@ -1,0 +1,28 @@
+{"id":"library/core/src/contracts.rs:8:938bc2c07c89","translation":"/// 属性里省略返回值的类型。"}
+{"id":"library/core/src/contracts.rs:10:1b1a3bb33d81","translation":"/// 理想情况下，应该由 rustc（Rust 编译器）自己生成这个类型标注。"}
+{"id":"library/core/src/contracts.rs:11:6fb299883bef","translation":"/// 但现有的降级（lowering，把代码翻译成更底层的形式）逻辑让人很难加上显式的类型标注，"}
+{"id":"library/core/src/contracts.rs:12:f7b9b8becd5c","translation":"/// 而加一个函数调用则相当简单。"}
+{"id":"library/core/src/convert/mod.rs:1:6c94b2486625","translation":"//! 用于在类型之间进行转换的 trait。"}
+{"id":"library/core/src/convert/mod.rs:3:a8c8b1b6198f","translation":"//! 这个模块里的 trait（规定类型需提供哪些能力的约定）提供了一种把值从一种类型转换成另一种类型的方法。"}
+{"id":"library/core/src/convert/mod.rs:4:26e6898c8005","translation":"//! 每个 trait 各有各的用途："}
+{"id":"library/core/src/convert/mod.rs:6:453808ed4acd","translation":"//! - 实现 [`AsRef`] trait，用于开销很小的引用到引用的转换"}
+{"id":"library/core/src/convert/mod.rs:7:785076547d46","translation":"//! - 实现 [`AsMut`] trait，用于开销很小的可变引用到可变引用的转换"}
+{"id":"library/core/src/convert/mod.rs:8:40a8492b770e","translation":"//! - 实现 [`From`] trait，用于会消耗原值（原值被用掉）且不可能失败的值到值的转换。这样做"}
+{"id":"library/core/src/convert/mod.rs:9:757844dbd563","translation":"//!   会自动提供 [`Into`] 的一个实现"}
+{"id":"library/core/src/convert/mod.rs:10:e6b1ed680cdc","translation":"//! - 实现 [`TryFrom`] trait，用于会消耗原值且可能失败的值到值的转换。这样做"}
+{"id":"library/core/src/convert/mod.rs:11:f2217684589b","translation":"//!   会自动提供 [`TryInto`] 的一个实现"}
+{"id":"library/core/src/convert/mod.rs:13:fb9c8f1717de","translation":"//! 这个模块里的 trait 经常被用作泛型函数（能适用于多种类型的函数）的 trait 约束（要求传入的类型必须具备某种能力），这样"}
+{"id":"library/core/src/convert/mod.rs:14:86ea6024369d","translation":"//! 函数就能接受多种类型的参数。例子可以看各个 trait 的文档。"}
+{"id":"library/core/src/convert/mod.rs:16:1d5f0bc8e0d5","translation":"//! 作为库的作者，你应该始终优先实现 [`From<T>`][`From`] 或"}
+{"id":"library/core/src/convert/mod.rs:17:2ba57a3d3ee9","translation":"//! [`TryFrom<T>`][`TryFrom`]，而不是 [`Into<U>`][`Into`] 或 [`TryInto<U>`][`TryInto`]，"}
+{"id":"library/core/src/convert/mod.rs:18:e5fe8c694470","translation":"//! 因为 [`From`] 和 [`TryFrom`] 更灵活，而且会免费提供"}
+{"id":"library/core/src/convert/mod.rs:19:f900fd154eeb","translation":"//! 等价的 [`Into`] 或 [`TryInto`] 实现，这要归功于"}
+{"id":"library/core/src/convert/mod.rs:20:463dccbc2c99","translation":"//! 标准库里的一个通用实现（自动适用于一整类类型的实现）。在 Rust 1.41 之前的版本里，"}
+{"id":"library/core/src/convert/mod.rs:21:72d26ec60619","translation":"//! 有时就必须直接实现 [`Into`] 或 [`TryInto`]，也就是在把值转换成当前"}
+{"id":"library/core/src/convert/mod.rs:22:c4e0f7661cc2","translation":"//! crate 之外的一种类型的时候。"}
+{"id":"library/core/src/convert/mod.rs:24:2297575136c2","translation":"//! # 泛型实现"}
+{"id":"library/core/src/convert/mod.rs:26:525bdc7d0308","translation":"//! - 如果内部类型是引用，[`AsRef`] 和 [`AsMut`] 会自动解引用"}
+{"id":"library/core/src/convert/mod.rs:27:d13e9de73108","translation":"//!   （但一般不对所有[可解引用的类型][core::ops::Deref]都这样）"}
+{"id":"library/core/src/convert/mod.rs:28:5dbc282e3b41","translation":"//! - [`From`]`<U> for T` 意味着 [`Into`]`<T> for U`"}
+{"id":"library/core/src/convert/mod.rs:29:922b516ad21a","translation":"//! - [`TryFrom`]`<U> for T` 意味着 [`TryInto`]`<T> for U`"}
+{"id":"library/core/src/convert/mod.rs:30:33257de227d1","translation":"//! - [`From`] 和 [`Into`] 是自反的，意思是所有类型都可以"}

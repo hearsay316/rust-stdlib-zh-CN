@@ -1,0 +1,29 @@
+{"id":"library/core/src/cell.rs:13:b53c29b38fc5","translation":"//! 之所以需要可以共享的可变容器，是为了即使在存在别名的"}
+{"id":"library/core/src/cell.rs:14:c06b4c69cd91","translation":"//! 情况下，也能以受控的方式修改值。这个模块里的各种 cell（单元）类型只允许在单个"}
+{"id":"library/core/src/cell.rs:15:f9b6b65630b2","translation":"//! 线程中这样做（这是靠不实现 [`Sync`] 来保证的）。"}
+{"id":"library/core/src/cell.rs:16:b5ff8f962f1b","translation":"//! 如果你需要在多个线程之间共享并修改值，每种单元类型都有一个"}
+{"id":"library/core/src/cell.rs:17:cb7accf374a7","translation":"//! 对应的 [`std::sync`] 类型可以使用。另请参阅 [`atomic`] 类型，"}
+{"id":"library/core/src/cell.rs:18:77bbfff04d9a","translation":"//! 它们为基本类型提供了跨线程的共享可变性。"}
+{"id":"library/core/src/cell.rs:20:481bb0eb7749","translation":"//! 单元类型的值可以通过共享引用（也就是常见的 `&T`"}
+{"id":"library/core/src/cell.rs:21:871d94763dc7","translation":"//! 类型）来修改，而大多数 Rust 类型只能通过独占的（`&mut T`）引用来修改。"}
+{"id":"library/core/src/cell.rs:22:a7d3cc30b33c","translation":"//! 我们说这些单元类型提供了“内部可变性”（通过 `&T` 就能修改），与此相对，"}
+{"id":"library/core/src/cell.rs:23:b51de546f158","translation":"//! 典型的 Rust 类型表现出的是“继承可变性”（只能通过 `&mut T` 修改）。"}
+{"id":"library/core/src/cell.rs:25:1a5c59fa5fdf","translation":"//! 单元类型有四种：`Cell<T>`、`RefCell<T>`、`OnceCell<T>` 和"}
+{"id":"library/core/src/cell.rs:26:dad8d4971779","translation":"//! `LazyCell<T>`。它们各自提供了不同的方式来实现安全的内部可变性。"}
+{"id":"library/core/src/cell.rs:28:2f151fa42d4f","translation":"//! [`std::sync`]: ../sync/index.html"}
+{"id":"library/core/src/cell.rs:30:fd76496ac94e","translation":"//! ## `Cell<T>`"}
+{"id":"library/core/src/cell.rs:32:c1183ae04535","translation":"//! [`Cell<T>`] 通过把值移进、移出单元来实现内部可变性。也就是说，"}
+{"id":"library/core/src/cell.rs:33:86a22e939208","translation":"//! 永远拿不到指向内部值的 `&T`，而且不先把它换成别的值，就无法直接"}
+{"id":"library/core/src/cell.rs:34:06cdd30bf91b","translation":"//! 取出这个值本身。这个类型提供了下面的"}
+{"id":"library/core/src/cell.rs:35:301f705b4ce6","translation":"//! 方法："}
+{"id":"library/core/src/cell.rs:37:b32e679613cd","translation":"//!  - 对于实现了 [`Copy`] 的类型，[`get`](Cell::get) 方法通过复制一份来取出当前的"}
+{"id":"library/core/src/cell.rs:38:a11a3f70f08a","translation":"//!    内部值。"}
+{"id":"library/core/src/cell.rs:39:a36cd1126f00","translation":"//!  - 对于实现了 [`Default`] 的类型，[`take`](Cell::take) 方法会把当前的"}
+{"id":"library/core/src/cell.rs:40:985595106eff","translation":"//!    内部值替换成 [`Default::default()`]，并返回被替换掉的那个值。"}
+{"id":"library/core/src/cell.rs:41:1b857ab81902","translation":"//!  - 所有类型都有："}
+{"id":"library/core/src/cell.rs:42:f0bdcc46f226","translation":"//!    - [`replace`](Cell::replace)：替换当前的内部值，并返回被替换掉的"}
+{"id":"library/core/src/cell.rs:43:4e83f4317294","translation":"//!      值。"}
+{"id":"library/core/src/cell.rs:44:a72b97edaf7d","translation":"//!    - [`into_inner`](Cell::into_inner)：这个方法会消耗 `Cell<T>`，并返回"}
+{"id":"library/core/src/cell.rs:45:b91b532c82cf","translation":"//!      内部值。"}
+{"id":"library/core/src/cell.rs:46:5839487da0e9","translation":"//!    - [`set`](Cell::set)：这个方法会替换内部值，并丢弃被替换掉的值。"}
+{"id":"library/core/src/cell.rs:48:dbb32746718c","translation":"//! `Cell<T>` 通常用于比较简单的类型，对这些类型来说，复制或移动值不会太"}

@@ -1,0 +1,28 @@
+{"id":"library/std/src/sys/thread_local/key/xous.rs:14:050a94ca790b","translation":"//! Xous 没有运行析构函数的原生支持，所以我们自己管理一份"}
+{"id":"library/std/src/sys/thread_local/key/xous.rs:15:a29ba13faca8","translation":"//! 析构函数列表，用来记录怎样销毁各个键。当某个线程"}
+{"id":"library/std/src/sys/thread_local/key/xous.rs:16:fcb55412e15c","translation":"//! 或者进程退出时，会调用 `run_dtors`，它会遍历"}
+{"id":"library/std/src/sys/thread_local/key/xous.rs:17:ddf053a267d9","translation":"//! 这个列表并运行各个析构函数。"}
+{"id":"library/std/src/sys/thread_local/key/xous.rs:19:ee14675f4274","translation":"//! 目前不支持从这个列表里注销。析构函数可以"}
+{"id":"library/std/src/sys/thread_local/key/xous.rs:20:70e576237d24","translation":"//! 被注册，但不能被取消注册。这样做有各种简化方面的原因，"}
+{"id":"library/std/src/sys/thread_local/key/xous.rs:21:c6941a13e48d","translation":"//! 其中主要的几条是："}
+{"id":"library/std/src/sys/thread_local/key/xous.rs:23:faad3a1d8a94","translation":"//! 1. 目前我们甚至不支持释放 TLS 键，所以正常使用时"}
+{"id":"library/std/src/sys/thread_local/key/xous.rs:24:c9420f39d777","translation":"//!    不需要释放析构函数。"}
+{"id":"library/std/src/sys/thread_local/key/xous.rs:25:ba1a7f5d7b50","translation":"//! 2. 不存在一个我们确信可以取消注册析构函数的时间点，"}
+{"id":"library/std/src/sys/thread_local/key/xous.rs:26:168a4d63bb45","translation":"//!    因为它随时可能正在被某个远程线程运行。"}
+{"id":"library/std/src/sys/thread_local/key/xous.rs:28:708efe37ffc6","translation":"//! 通常，进程拥有的 TLS 键集合在编译时就已确定，而且相当"}
+{"id":"library/std/src/sys/thread_local/key/xous.rs:29:6bdeb0e0f79e","translation":"//! 小，而且说实在的，我们本来也想让这块内存在整个进程期间"}
+{"id":"library/std/src/sys/thread_local/key/xous.rs:30:9db3385c38d7","translation":"//! 都保持有效。"}
+{"id":"library/std/src/sys/thread_local/key/xous.rs:32:e8558b8b35d9","translation":"//! 也许有一天，我们可以把这里的 `Box` 并入一块静态分配的内存，"}
+{"id":"library/std/src/sys/thread_local/key/xous.rs:33:49adeca00c34","translation":"//! 把 `LazyKey` 结构扩展成不仅包含一个存放 TLS"}
+{"id":"library/std/src/sys/thread_local/key/xous.rs:34:27e17db0d535","translation":"//! 键的槽位，还包含一个存放 Windows 上析构函数队列的槽位。这是留给"}
+{"id":"library/std/src/sys/thread_local/key/xous.rs:35:cc90c6fd8986","translation":"//! 将来某一天做的优化！"}
+{"id":"library/std/src/sys/thread_local/key/xous.rs:53:e78dff21858b","translation":"/// TLS 键从 `1` 开始。索引 `0` 没有被使用"}
+{"id":"library/std/src/sys/thread_local/key/xous.rs:83:52e76d4708bc","translation":"/// 创建一块每个线程各自独有的内存区域。这块区域将"}
+{"id":"library/std/src/sys/thread_local/key/xous.rs:84:6b877e3809e2","translation":"/// 包含所有的线程本地指针。"}
+{"id":"library/std/src/sys/thread_local/mod.rs:1:9a08b7b9cb78","translation":"//! `thread_local` 宏的实现。"}
+{"id":"library/std/src/sys/thread_local/mod.rs:3:b24786bf1e26","translation":"//! 线程本地存储有三种不同的实现："}
+{"id":"library/std/src/sys/thread_local/mod.rs:4:de6aef062dab","translation":"//! * 有些目标平台不支持多线程，因此只有一个线程，所以"}
+{"id":"library/std/src/sys/thread_local/mod.rs:5:fa6c88673ef7","translation":"//!   TLS 数据存放在一个普通的 `static` 里。"}
+{"id":"library/std/src/sys/thread_local/mod.rs:6:821d1d57e0b0","translation":"//! * 有些目标平台通过动态链接器和 C 运行时原生支持 TLS。"}
+{"id":"library/std/src/sys/thread_local/mod.rs:7:e010f6cc44bd","translation":"//! * 在有些目标平台上，操作系统提供基于库的 TLS 实现。"}
+{"id":"library/std/src/sys/thread_local/mod.rs:8:8c2b2cd685b6","translation":"//!   TLS 数据在堆上分配，并通过一个 TLS 键来引用。"}

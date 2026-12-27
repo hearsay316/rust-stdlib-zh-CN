@@ -1,0 +1,33 @@
+{"id":"library/core/src/cmp.rs:97:f6b9a7d810fe","translation":"/// == T == V1 == ...`，那么出现在 `T` 右边的所有类型，都必须是"}
+{"id":"library/core/src/cmp.rs:98:0cfe064bd44c","translation":"/// 定义 `T` 的 crate 已经认识的类型。这样就排除了这样的传递链：下游 crate（依赖你这个 crate 的 crate）"}
+{"id":"library/core/src/cmp.rs:99:cc337e48a39e","translation":"/// 能通过添加新的 `impl`，把外部类型之间的比较“拼接”起来，而且拼出来的结果违反了"}
+{"id":"library/core/src/cmp.rs:100:7ddc01f5fe93","translation":"/// 传递性。"}
+{"id":"library/core/src/cmp.rs:102:3cb903faf66f","translation":"/// 不写这种针对外部类型的 `impl`，还能避免向前兼容（别处的改动不会弄坏现有代码）方面的问题：否则某个 crate"}
+{"id":"library/core/src/cmp.rs:103:402e071fe408","translation":"/// 多加几个 `PartialEq` 实现，就可能让下游 crate 构建失败。"}
+{"id":"library/core/src/cmp.rs:105:18b78ff3c114","translation":"/// ## 可派生"}
+{"id":"library/core/src/cmp.rs:107:69b551c8f630","translation":"/// 这个 trait 可以配合 `#[derive]` 使用。在结构体上用 `derive` 派生它时，两个"}
+{"id":"library/core/src/cmp.rs:108:cf186b7b3b80","translation":"/// 实例相等的条件是所有字段都相等；只要有任何一个"}
+{"id":"library/core/src/cmp.rs:109:39c19f482ced","translation":"/// 字段不相等，它们就不相等。在枚举上用 `derive` 派生它时，如果两个实例"}
+{"id":"library/core/src/cmp.rs:110:3c53f1a37e7b","translation":"/// 是同一个变体（枚举的一种取值），并且所有字段都相等，那么它们相等。"}
+{"id":"library/core/src/cmp.rs:112:c3db6ead1186","translation":"/// ## 如何实现 `PartialEq`？"}
+{"id":"library/core/src/cmp.rs:114:5bc8b68b9e7c","translation":"/// 下面是一个示例实现，在这个应用场景中，只要两本书的 ISBN 相同，"}
+{"id":"library/core/src/cmp.rs:115:6b89eb981135","translation":"/// 就把它们看作同一本书，哪怕它们的格式不同："}
+{"id":"library/core/src/cmp.rs:143:8780c1641c48","translation":"/// ## 如何比较两个不同的类型？"}
+{"id":"library/core/src/cmp.rs:145:babdfbae4af6","translation":"/// 能拿来比较的类型由 `PartialEq` 的类型参数控制。"}
+{"id":"library/core/src/cmp.rs:146:04403049e53e","translation":"/// 例如，我们把前面的代码稍微改一下："}
+{"id":"library/core/src/cmp.rs:182:9bf1ef3ec81f","translation":"/// 把 `impl PartialEq for Book` 改成 `impl PartialEq<BookFormat> for Book`，"}
+{"id":"library/core/src/cmp.rs:183:b010f9544000","translation":"/// 就允许 `BookFormat` 类型的值和 `Book` 类型的值互相比较。"}
+{"id":"library/core/src/cmp.rs:185:049623850a98","translation":"/// 上面这种比较忽略了结构体的某些字段，"}
+{"id":"library/core/src/cmp.rs:186:c760222b1c45","translation":"/// 可能有危险。它很容易在不经意间违反"}
+{"id":"library/core/src/cmp.rs:187:8683af598cfa","translation":"/// 部分等价关系的要求。例如，如果我们保留"}
+{"id":"library/core/src/cmp.rs:188:0695bcaaf9ab","translation":"/// 上面为 `BookFormat` 实现的 `PartialEq<Book>`，并且再添加一个"}
+{"id":"library/core/src/cmp.rs:189:5b321ed24caa","translation":"/// 为 `Book` 实现的 `PartialEq<Book>`（无论是通过 `#[derive]`，"}
+{"id":"library/core/src/cmp.rs:190:fdb23ea9a792","translation":"/// 还是使用第一个例子里的手动写法），那么结果就会"}
+{"id":"library/core/src/cmp.rs:191:3cb03b9f1951","translation":"/// 违反传递性："}
+{"id":"library/core/src/cmp.rs:231:73f50fba3f50","translation":"/// # 示例"}
+{"id":"library/core/src/cmp.rs:241:4bcecbb79325","translation":"/// [`eq`]: PartialEq::eq"}
+{"id":"library/core/src/cmp.rs:242:b45f9840219b","translation":"/// [`ne`]: PartialEq::ne"}
+{"id":"library/core/src/cmp.rs:254:996d1ee6b7e9","translation":"    /// 相等运算符 `==`。"}
+{"id":"library/core/src/cmp.rs:256:ce968cbb28b7","translation":"    /// “等于”运算符 `==` 的实现："}
+{"id":"library/core/src/cmp.rs:257:37b86193387b","translation":"    /// 检查它的两个参数是否相等。"}
+{"id":"library/core/src/cmp.rs:263:5b0eddb28f64","translation":"    /// 不等运算符 `!=`。"}

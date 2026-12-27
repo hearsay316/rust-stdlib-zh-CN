@@ -1,0 +1,28 @@
+{"id":"library/core/src/slice/mod.rs:3154:c20d8221cb96","translation":"    /// [`Ord`] 的自反性要求。通过换用另一种比较函数，"}
+{"id":"library/core/src/slice/mod.rs:3155:06e6ae0224ae","translation":"    /// 配合 `slice::sort_unstable_by` 使用，比如 [`f32::total_cmp`] 或 [`f64::total_cmp`]，它们定义了"}
+{"id":"library/core/src/slice/mod.rs:3156:12459b721040","translation":"    /// [全序][total order]，用户就可以对包含浮点值的切片排序。另外，如果"}
+{"id":"library/core/src/slice/mod.rs:3157:6f147dc1ae25","translation":"    /// 切片中的所有值都保证属于某个子集，在这个子集上 [`PartialOrd::partial_cmp`]"}
+{"id":"library/core/src/slice/mod.rs:3158:764f26ad1839","translation":"    /// 构成[全序][total order]，那么就可以用 `sort_unstable_by(|a, b|"}
+{"id":"library/core/src/slice/mod.rs:3159:8c0d9cc0bb53","translation":"    /// a.partial_cmp(b).unwrap())` 对切片排序。"}
+{"id":"library/core/src/slice/mod.rs:3161:95640ec60b50","translation":"    /// # 当前的实现"}
+{"id":"library/core/src/slice/mod.rs:3163:16a37032ee36","translation":"    /// 目前的实现基于 Lukas Bergdoll 和 Orson Peters 的 [ipnsort]，它"}
+{"id":"library/core/src/slice/mod.rs:3164:979c73b6991d","translation":"    /// 把快速排序的平均快速情况和堆排序的最坏快速情况结合起来，"}
+{"id":"library/core/src/slice/mod.rs:3165:6867633824f7","translation":"    /// 在完全有序和完全逆序的输入上达到线性时间。对于有 k 个不同元素的输入，"}
+{"id":"library/core/src/slice/mod.rs:3166:5c3b0794dd23","translation":"    /// 期望的排序时间是 *O*(*n* \\* log(*k*))。"}
+{"id":"library/core/src/slice/mod.rs:3168:096b0c9dfbf9","translation":"    /// 它通常比稳定排序更快，除了少数特殊情况，例如当"}
+{"id":"library/core/src/slice/mod.rs:3169:c0ea302f4b59","translation":"    /// 切片已经部分有序时。"}
+{"id":"library/core/src/slice/mod.rs:3171:04b961792ba9","translation":"    /// # 可能引发 panic 的情况"}
+{"id":"library/core/src/slice/mod.rs:3173:9329468f9248","translation":"    /// 如果 `T` 的 [`Ord`] 实现没有实现[全序][total order]，或者"}
+{"id":"library/core/src/slice/mod.rs:3174:e3130744c623","translation":"    /// [`Ord`] 实现会 panic，可能会 panic。"}
+{"id":"library/core/src/slice/mod.rs:3176:e31674569121","translation":"    /// # 示例"}
+{"id":"library/core/src/slice/mod.rs:3185:836954b0dc46","translation":"    /// [ipnsort]: https://github.com/Voultapher/sort-research-rs/tree/main/ipnsort"}
+{"id":"library/core/src/slice/mod.rs:3186:c41d2d71fdaf","translation":"    /// [total order]: https://en.wikipedia.org/wiki/Total_order"}
+{"id":"library/core/src/slice/mod.rs:3196:08daac87457b","translation":"    /// 用一个比较函数对切片进行升序排序，**不**保持"}
+{"id":"library/core/src/slice/mod.rs:3197:e2ca870b322f","translation":"    /// 相等元素的初始顺序。"}
+{"id":"library/core/src/slice/mod.rs:3199:3e8e93f0f956","translation":"    /// 这个排序是不稳定的（也就是说，可能重排相等的元素），是原地的（也就是说，不"}
+{"id":"library/core/src/slice/mod.rs:3200:3e500cf77fe6","translation":"    /// 分配内存），最坏情况为 *O*(*n* \\* log(*n*))。"}
+{"id":"library/core/src/slice/mod.rs:3202:4c2efdd36ad3","translation":"    /// 如果比较函数 `compare` 没有实现[全序][total order]，这个函数"}
+{"id":"library/core/src/slice/mod.rs:3203:22f1e5bc24c4","translation":"    /// 可能会 panic；即使函数正常退出，切片中元素的结果顺序"}
+{"id":"library/core/src/slice/mod.rs:3204:dc71d1116dda","translation":"    /// 也是未指定的。另请参阅下面关于 panic 的说明。"}
+{"id":"library/core/src/slice/mod.rs:3206:01a789fcfb29","translation":"    /// 例如，`|a, b| (a - b).cmp(a)` 是一个比较函数，它既不满足传递性，"}
+{"id":"library/core/src/slice/mod.rs:3207:7fcea3e6f6f7","translation":"    /// 也不满足自反性，也不满足全序：`a < b < c < a`，其中 `a = 1, b = 2, c = 3`。更多信息"}

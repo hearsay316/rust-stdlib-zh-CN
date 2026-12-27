@@ -1,0 +1,31 @@
+{"id":"library/core/src/ptr/mod.rs:68:21fee392e451","translation":"//! 有几条规则必须遵守："}
+{"id":"library/core/src/ptr/mod.rs:70:a79ca5970382","translation":"//! * 这个指针必须正确对齐。"}
+{"id":"library/core/src/ptr/mod.rs:72:07b805a10f38","translation":"//! * 它必须是非空的。"}
+{"id":"library/core/src/ptr/mod.rs:74:f9ee636c1694","translation":"//! * 按照上面定义的含义，它必须是“可解引用的”。"}
+{"id":"library/core/src/ptr/mod.rs:76:0b3974fef74f","translation":"//! * 这个指针必须指向一个类型为 `T` 的[有效值][valid value]。"}
+{"id":"library/core/src/ptr/mod.rs:78:95fd662722e8","translation":"//! * 你必须遵守 Rust 的别名规则。确切的别名规则还没有确定，所以"}
+{"id":"library/core/src/ptr/mod.rs:79:d71dade015a5","translation":"//!   我们这里只给出一个粗略的概述。这些规则还取决于要创建的是可变引用还是"}
+{"id":"library/core/src/ptr/mod.rs:80:05c58a670c52","translation":"//!   共享引用。"}
+{"id":"library/core/src/ptr/mod.rs:81:a5cfebd2e4a4","translation":"//!   * 创建可变引用时，只要这个引用还存在，它指向的内存就"}
+{"id":"library/core/src/ptr/mod.rs:82:c0847a1d0b53","translation":"//!     不能通过任何不是从这个引用派生的其他指针或引用"}
+{"id":"library/core/src/ptr/mod.rs:83:184335bdd3b2","translation":"//!     被访问（读取或写入）。"}
+{"id":"library/core/src/ptr/mod.rs:84:6fcad98b423d","translation":"//!   * 创建共享引用时，只要这个引用还存在，它指向的内存就"}
+{"id":"library/core/src/ptr/mod.rs:85:983b46c89adb","translation":"//!     不能被修改（在 `UnsafeCell` 内部除外）。"}
+{"id":"library/core/src/ptr/mod.rs:87:0aec88a67b60","translation":"//! 如果一个指针遵守了所有这些规则，就说它"}
+{"id":"library/core/src/ptr/mod.rs:88:c382a260daf0","translation":"//! *可以转换为（可变或共享）引用*。"}
+{"id":"library/core/src/ptr/mod.rs:94:3a6ae5caeea5","translation":"//! 即使结果没有被使用，这些规则也适用！"}
+{"id":"library/core/src/ptr/mod.rs:95:c5e29329c8f9","translation":"//! （关于必须已初始化的那部分还没有完全确定，但在"}
+{"id":"library/core/src/ptr/mod.rs:96:f8b89dbbd9b6","translation":"//! 确定之前，唯一安全的做法是确保它们确实是已初始化的。）"}
+{"id":"library/core/src/ptr/mod.rs:98:a30431f7d354","translation":"//! 上面这些规则的一个推论的例子是，像"}
+{"id":"library/core/src/ptr/mod.rs:99:bd78db8214f3","translation":"//! `unsafe { &*(0 as *const u8) }` 这样的表达式是立即的未定义行为。"}
+{"id":"library/core/src/ptr/mod.rs:101:ab1eda5665ed","translation":"//! [valid value]: ../../reference/behavior-considered-undefined.html#invalid-values"}
+{"id":"library/core/src/ptr/mod.rs:103:c113f991f1af","translation":"//! ## 分配"}
+{"id":"library/core/src/ptr/mod.rs:105:e725179c6508","translation":"//! <a id=\"allocated-object\"></a> <!-- 保持旧 URL 可用 -->"}
+{"id":"library/core/src/ptr/mod.rs:107:9ab8b19c5730","translation":"//! *分配*是程序内存的一个子集，它可以从"}
+{"id":"library/core/src/ptr/mod.rs:108:88a77ea1a36d","translation":"//! Rust 寻址，并且在其中可以进行指针算术。"}
+{"id":"library/core/src/ptr/mod.rs:109:a07853bf1e41","translation":"//! 分配的例子包括堆分配、栈上分配的变量、"}
+{"id":"library/core/src/ptr/mod.rs:110:29ac29eaf7ee","translation":"//! 静态变量和常量。一些 Rust 操作（-"}
+{"id":"library/core/src/ptr/mod.rs:111:ab36a819c29c","translation":"//! 例如 `offset` 和字段投影（`expr.field`））的安全前提条件，是"}
+{"id":"library/core/src/ptr/mod.rs:112:1596207bd76e","translation":"//! 用它们所操作的分配来定义的。"}
+{"id":"library/core/src/ptr/mod.rs:114:74408aa4af40","translation":"//! 一次分配有一个基地址、一个大小，以及一个内存"}
+{"id":"library/core/src/ptr/mod.rs:115:ad5ce0aaf824","translation":"//! 地址集合。一次分配的大小可以是零，但"}

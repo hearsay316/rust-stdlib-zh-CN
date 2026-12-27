@@ -1,0 +1,33 @@
+{"id":"library/std/src/process.rs:122:843537204ad6","translation":"//! `cmd.exe` 和 `.bat` 文件使用非标准的参数解析方式，尤其"}
+{"id":"library/std/src/process.rs:123:4d2969a66263","translation":"//! 容易受到恶意输入的攻击，因为它们可能被用来运行任意的 shell"}
+{"id":"library/std/src/process.rs:124:012b7bf1f1df","translation":"//! 命令。不受信任的参数应该尽可能加以限制。"}
+{"id":"library/std/src/process.rs:125:e77b7c536bd6","translation":"//! 关于如何处理这种情况的示例，请参阅 [`raw_arg`]。"}
+{"id":"library/std/src/process.rs:127:458b0d23653a","translation":"//! ### 批处理文件的特殊处理"}
+{"id":"library/std/src/process.rs:129:54f4350b1181","translation":"//! 在 Windows 上，`Command` 使用 Windows API 函数 [`CreateProcessW`] 来"}
+{"id":"library/std/src/process.rs:130:d62e9b69e197","translation":"//! 启动新进程。这个函数有一个没有写进文档的特性："}
+{"id":"library/std/src/process.rs:131:90c61244bcba","translation":"//! 当给它一个 `.bat` 文件作为要运行的应用程序时，它会自动"}
+{"id":"library/std/src/process.rs:132:715bd9b38dc7","translation":"//! 把它转换成运行 `cmd.exe /c`，并把批处理文件作为下一个参数。"}
+{"id":"library/std/src/process.rs:134:98bf10ef0539","translation":"//! 由于历史原因，Rust 目前保留了这个行为，在使用"}
+{"id":"library/std/src/process.rs:135:0ba372819276","translation":"//! [`Command::new`] 时，并按照 `cmd.exe` 的规则对参数进行转义。"}
+{"id":"library/std/src/process.rs:136:8c16a67212d7","translation":"//! 由于 `cmd.exe` 的参数处理很复杂，可能无法"}
+{"id":"library/std/src/process.rs:137:1737cef85eb1","translation":"//! 安全地转义某些特殊字符，使用它们会导致"}
+{"id":"library/std/src/process.rs:138:dd439bdd00a7","translation":"//! 在启动进程时返回一个错误。无法转义的"}
+{"id":"library/std/src/process.rs:139:4072ecc69d16","translation":"//! 特殊字符的集合在不同版本之间可能会有变化。"}
+{"id":"library/std/src/process.rs:141:8c4507a4f5b6","translation":"//! 还要注意，以这种方式运行批处理脚本将来可能会被移除，"}
+{"id":"library/std/src/process.rs:142:f7a89760a60b","translation":"//! 所以不应该依赖它。"}
+{"id":"library/std/src/process.rs:144:505d1ebfdb67","translation":"//! [`spawn`]: Command::spawn"}
+{"id":"library/std/src/process.rs:145:fc6853477e8b","translation":"//! [`output`]: Command::output"}
+{"id":"library/std/src/process.rs:147:2fc87c87436a","translation":"//! [`stdout`]: Command::stdout"}
+{"id":"library/std/src/process.rs:148:b4af9a54883d","translation":"//! [`stdin`]: Command::stdin"}
+{"id":"library/std/src/process.rs:149:ce2817b6625d","translation":"//! [`stderr`]: Command::stderr"}
+{"id":"library/std/src/process.rs:151:28ec3400fdd7","translation":"//! [`Write`]: io::Write"}
+{"id":"library/std/src/process.rs:152:bb8c62bef613","translation":"//! [`Read`]: io::Read"}
+{"id":"library/std/src/process.rs:154:293a576fb1ea","translation":"//! [`arg`]: Command::arg"}
+{"id":"library/std/src/process.rs:155:467aaf48b01f","translation":"//! [`args`]: Command::args"}
+{"id":"library/std/src/process.rs:156:70f9567dff60","translation":"//! [`raw_arg`]: crate::os::windows::process::CommandExt::raw_arg"}
+{"id":"library/std/src/process.rs:158:a552109f64ba","translation":"//! [`CreateProcessW`]: https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-createprocessw"}
+{"id":"library/std/src/process.rs:187:782f34398f10","translation":"/// 对一个正在运行或已经退出的子进程的表示。"}
+{"id":"library/std/src/process.rs:189:31d889eba9f5","translation":"/// 这个结构用来表示和管理子进程。子"}
+{"id":"library/std/src/process.rs:190:f5321248daaa","translation":"/// 进程是通过 [`Command`] 结构创建的，它配置"}
+{"id":"library/std/src/process.rs:191:cd9cd8d98dc4","translation":"/// 启动进程的过程，并且它本身可以用建造者（builder）风格的"}
+{"id":"library/std/src/process.rs:192:6de381fb3f7c","translation":"/// 接口来构造。"}

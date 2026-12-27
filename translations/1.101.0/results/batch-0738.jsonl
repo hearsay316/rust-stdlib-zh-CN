@@ -1,0 +1,31 @@
+{"id":"library/core/src/mem/mod.rs:82:e382a0fd9bf1","translation":"/// * 如果你想妥善地处理掉一个值，也就是运行它的析构函数，请看"}
+{"id":"library/core/src/mem/mod.rs:83:9312248093f9","translation":"///   [`mem::drop`]。"}
+{"id":"library/core/src/mem/mod.rs:85:12f477abe2f0","translation":"/// # 安全要求"}
+{"id":"library/core/src/mem/mod.rs:87:62302df93523","translation":"/// `forget` 没有被标成 `unsafe`，这是因为 Rust 的安全保证"}
+{"id":"library/core/src/mem/mod.rs:88:068d00d974bc","translation":"/// 并不包含“析构函数一定会运行”这一条。例如，"}
+{"id":"library/core/src/mem/mod.rs:89:24d1bcc5cd63","translation":"/// 程序可以用 [`Rc`][rc] 制造出引用环（几个引用绕成一圈，互相指着对方），也可以调用"}
+{"id":"library/core/src/mem/mod.rs:90:b9a66aa2ef95","translation":"/// [`process::exit`][exit] 直接退出，不运行任何析构函数。所以，允许"}
+{"id":"library/core/src/mem/mod.rs:91:c0a7ad1c0311","translation":"/// 在安全代码里使用 `mem::forget`，并不会从根本上改变 Rust 的安全"}
+{"id":"library/core/src/mem/mod.rs:92:1a330013e231","translation":"/// 保证。"}
+{"id":"library/core/src/mem/mod.rs:94:aa79930430b9","translation":"/// 话虽如此，泄漏内存、I/O（输入/输出）对象之类的资源，通常并不是我们想要的。"}
+{"id":"library/core/src/mem/mod.rs:95:1b0a44dc4953","translation":"/// 只有在 FFI（外部函数接口，让程序能调用其他语言写的函数）或不安全代码的一些专门用法里，才需要它；不过"}
+{"id":"library/core/src/mem/mod.rs:96:11bf5b84382c","translation":"/// 即使在那种时候，通常也更推荐用 [`ManuallyDrop`]。"}
+{"id":"library/core/src/mem/mod.rs:98:e3e7599f4df5","translation":"/// 由于“忘掉”一个值是允许的，你写的任何 `unsafe` 代码都必须"}
+{"id":"library/core/src/mem/mod.rs:99:8d0b2df1c827","translation":"/// 把这种可能性考虑进去。你不能返回一个值，就指望"}
+{"id":"library/core/src/mem/mod.rs:100:31aded2091ad","translation":"/// 调用者一定会运行这个值的析构函数。"}
+{"id":"library/core/src/mem/mod.rs:102:ac27b9581d05","translation":"/// [rc]: ../../std/rc/struct.Rc.html"}
+{"id":"library/core/src/mem/mod.rs:103:7bf1659f1ecc","translation":"/// [exit]: ../../std/process/fn.exit.html"}
+{"id":"library/core/src/mem/mod.rs:105:da2082129345","translation":"/// # 示例"}
+{"id":"library/core/src/mem/mod.rs:107:3f38c8fb5ab3","translation":"/// `mem::forget` 最典型的安全用法，是绕过某个值的析构函数，"}
+{"id":"library/core/src/mem/mod.rs:108:1e279bf9bc23","translation":"/// 也就是由 `Drop` trait 实现的那个函数。例如，下面的代码会泄漏一个 `File`："}
+{"id":"library/core/src/mem/mod.rs:109:9326400cc71e","translation":"/// 也就是说，变量占用的空间被收回了，但底层的系统资源却永远不会被关闭："}
+{"id":"library/core/src/mem/mod.rs:119:8176d2afccc8","translation":"/// 如果底层资源的所有权（负责管理它的资格）之前已经"}
+{"id":"library/core/src/mem/mod.rs:120:670b3ef38434","translation":"/// 转交给了 Rust 之外的代码，这样做就很有用。例如，把原始的"}
+{"id":"library/core/src/mem/mod.rs:121:11a2b0314df3","translation":"/// 文件描述符（系统给打开的文件分配的整数编号）传给了 C 代码。"}
+{"id":"library/core/src/mem/mod.rs:123:a5d52af1c00f","translation":"/// # 与 `ManuallyDrop` 的关系"}
+{"id":"library/core/src/mem/mod.rs:125:09a18c39ade2","translation":"/// 虽然 `mem::forget` 也可以用来转移*内存*的所有权，但这样做很容易出错。"}
+{"id":"library/core/src/mem/mod.rs:126:ae365a5d0a6c","translation":"/// 这时应该改用 [`ManuallyDrop`]。比如，看看下面这段代码："}
+{"id":"library/core/src/mem/mod.rs:140:77ef0227710d","translation":"/// 上面这个例子有两个问题："}
+{"id":"library/core/src/mem/mod.rs:142:e7bbff9c40a7","translation":"/// * 如果在创建 `String` 和调用"}
+{"id":"library/core/src/mem/mod.rs:143:16e27d11a163","translation":"///   `mem::forget()` 之间还加了别的代码，那么其中的 panic（程序报错并中止）就会导致重复释放（同一块内存被释放两次），因为同一块内存"}
+{"id":"library/core/src/mem/mod.rs:144:04ba4b93e8b5","translation":"///   同时归 `v` 和 `s` 管理。"}

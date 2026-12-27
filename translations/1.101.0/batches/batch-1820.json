@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "batch_id": "1820",
+  "model": "zai-api/GLM-5.4",
+  "reasoning_effort": "max",
+  "output_format": "JSONL，每行一个对象：{\"id\":\"原条目编号\",\"translation\":\"保留注释前缀的中文译文\"}",
+  "items": [
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:37:cd9062cdc4aa",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 37,
+      "source": "//! [usync]: https://crates.io/crates/usync",
+      "context_before": [
+        "//! [SRWLOCK]: https://learn.microsoft.com/en-us/windows/win32/sync/slim-reader-writer--srw--locks"
+      ],
+      "context_after": [
+        "//!"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:39:2018ce12f9a3",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 39,
+      "source": "//! # Implementation",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//!"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:41:c6c22e72b323",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 41,
+      "source": "//! ## State",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//!"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:43:2b41313b5f25",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 43,
+      "source": "//! A single [`AtomicPtr`] is used as state variable. The lowest four bits are used to indicate the",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//! meaning of the remaining bits:"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:44:33dad6722a23",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 44,
+      "source": "//! meaning of the remaining bits:",
+      "context_before": [
+        "//! A single [`AtomicPtr`] is used as state variable. The lowest four bits are used to indicate the"
+      ],
+      "context_after": [
+        "//!"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:46:5ab1f8d17dc2",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 46,
+      "source": "//! | [`LOCKED`] | [`QUEUED`] | [`QUEUE_LOCKED`] | [`DOWNGRADED`] | Remaining    |                                                                                                                             |",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//! |------------|:-----------|:-----------------|:---------------|:-------------|:----------------------------------------------------------------------------------------------------------------------------|"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:47:f74c67a29aaa",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 47,
+      "source": "//! |------------|:-----------|:-----------------|:---------------|:-------------|:----------------------------------------------------------------------------------------------------------------------------|",
+      "context_before": [
+        "//! | [`LOCKED`] | [`QUEUED`] | [`QUEUE_LOCKED`] | [`DOWNGRADED`] | Remaining    |                                                                                                                             |"
+      ],
+      "context_after": [
+        "//! | 0          | 0          | 0                | 0              | 0            | The lock is unlocked, no threads are waiting                                                                                |"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:48:a18092ffbbc3",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 48,
+      "source": "//! | 0          | 0          | 0                | 0              | 0            | The lock is unlocked, no threads are waiting                                                                                |",
+      "context_before": [
+        "//! |------------|:-----------|:-----------------|:---------------|:-------------|:----------------------------------------------------------------------------------------------------------------------------|"
+      ],
+      "context_after": [
+        "//! | 1          | 0          | 0                | 0              | 0            | The lock is write-locked, no threads waiting                                                                                |"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:49:86be0fcb6244",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 49,
+      "source": "//! | 1          | 0          | 0                | 0              | 0            | The lock is write-locked, no threads waiting                                                                                |",
+      "context_before": [
+        "//! | 0          | 0          | 0                | 0              | 0            | The lock is unlocked, no threads are waiting                                                                                |"
+      ],
+      "context_after": [
+        "//! | 1          | 0          | 0                | 0              | n > 0        | The lock is read-locked with n readers                                                                                      |"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:50:5de1a130ee8b",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 50,
+      "source": "//! | 1          | 0          | 0                | 0              | n > 0        | The lock is read-locked with n readers                                                                                      |",
+      "context_before": [
+        "//! | 1          | 0          | 0                | 0              | 0            | The lock is write-locked, no threads waiting                                                                                |"
+      ],
+      "context_after": [
+        "//! | 0          | 1          | *                | 0              | `*mut Node`  | The lock is unlocked, but some threads are waiting. Only writers may lock the lock                                          |"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:51:a77dfb806943",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 51,
+      "source": "//! | 0          | 1          | *                | 0              | `*mut Node`  | The lock is unlocked, but some threads are waiting. Only writers may lock the lock                                          |",
+      "context_before": [
+        "//! | 1          | 0          | 0                | 0              | n > 0        | The lock is read-locked with n readers                                                                                      |"
+      ],
+      "context_after": [
+        "//! | 1          | 1          | *                | *              | `*mut Node`  | The lock is locked, but some threads are waiting. If the lock is read-locked, the last queue node contains the reader count |"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:52:42fc0e080ac0",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 52,
+      "source": "//! | 1          | 1          | *                | *              | `*mut Node`  | The lock is locked, but some threads are waiting. If the lock is read-locked, the last queue node contains the reader count |",
+      "context_before": [
+        "//! | 0          | 1          | *                | 0              | `*mut Node`  | The lock is unlocked, but some threads are waiting. Only writers may lock the lock                                          |"
+      ],
+      "context_after": [
+        "//!"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:54:7e8c6178d5bb",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 54,
+      "source": "//! ## Waiter Queue",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//!"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:56:e69105985863",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 56,
+      "source": "//! When threads are waiting on the lock (the `QUEUE` bit is set), the lock state points to a queue",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//! of waiters, which is implemented as a linked list of nodes stored on the stack to avoid memory"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:57:c514b67e86ea",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 57,
+      "source": "//! of waiters, which is implemented as a linked list of nodes stored on the stack to avoid memory",
+      "context_before": [
+        "//! When threads are waiting on the lock (the `QUEUE` bit is set), the lock state points to a queue"
+      ],
+      "context_after": [
+        "//! allocation."
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:58:42646d0aaa1b",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 58,
+      "source": "//! allocation.",
+      "context_before": [
+        "//! of waiters, which is implemented as a linked list of nodes stored on the stack to avoid memory"
+      ],
+      "context_after": [
+        "//!"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:60:4987cd0d0770",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 60,
+      "source": "//! To enable lock-free enqueuing of new nodes to the queue, the linked list is singly-linked upon",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//! creation."
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:61:850eeca31cee",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 61,
+      "source": "//! creation.",
+      "context_before": [
+        "//! To enable lock-free enqueuing of new nodes to the queue, the linked list is singly-linked upon"
+      ],
+      "context_after": [
+        "//!"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:63:8a50652dc495",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 63,
+      "source": "//! When the lock is read-locked, the lock count (number of readers) is stored in the last link of",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//! the queue. Threads have to traverse the queue to find the last element upon releasing the lock."
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:64:927a232b3a7a",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 64,
+      "source": "//! the queue. Threads have to traverse the queue to find the last element upon releasing the lock.",
+      "context_before": [
+        "//! When the lock is read-locked, the lock count (number of readers) is stored in the last link of"
+      ],
+      "context_after": [
+        "//! To avoid having to traverse the entire list every time we want to access the reader count, a"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:65:2d644ad3727b",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 65,
+      "source": "//! To avoid having to traverse the entire list every time we want to access the reader count, a",
+      "context_before": [
+        "//! the queue. Threads have to traverse the queue to find the last element upon releasing the lock."
+      ],
+      "context_after": [
+        "//! pointer to the found tail is cached in the (current) first element of the queue."
+      ]
+    }
+  ]
+}

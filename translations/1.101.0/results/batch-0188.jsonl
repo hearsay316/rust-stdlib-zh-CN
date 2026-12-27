@@ -1,0 +1,34 @@
+{"id": "library/alloc/src/rcs/arc.rs:811:a12e9193e010", "translation": "    /// # 可能引发 panic 的情况"}
+{"id": "library/alloc/src/rcs/arc.rs:813:d3125c80e1f9", "translation": "    /// 如果 `data_fn` 触发 panic（程序遇到错误而停止当前操作），这个 panic 会传给调用者，"}
+{"id": "library/alloc/src/rcs/arc.rs:814:4b05ab6e6662", "translation": "    /// 而临时的 [`Weak<T>`] 会照常被丢弃。"}
+{"id": "library/alloc/src/rcs/arc.rs:816:82707b356782", "translation": "    /// # 示例"}
+{"id": "library/alloc/src/rcs/arc.rs:818:62f8cbff0a44", "translation": "    /// 见 [`new_cyclic`]"}
+{"id": "library/alloc/src/rcs/arc.rs:820:92110029dad2", "translation": "    /// [`new_cyclic`]: Arc::new_cyclic"}
+{"id": "library/alloc/src/rcs/arc.rs:821:ec70c0370be0", "translation": "    /// [`upgrade`]: Weak::upgrade"}
+{"id": "library/alloc/src/rcs/arc.rs:883:64ef1468f897", "translation": "    /// 用指定的分配器（申请和归还内存的部件）创建一个新的 `Pin<Arc<T, A>>`。如果 `T` 没有实现 `Unpin`（即使固定后也允许移动的标记），"}
+{"id": "library/alloc/src/rcs/arc.rs:884:59e6f89488c2", "translation": "    /// 那么 `data` 就会被固定（留在内存中的同一个位置），不能再移走。"}
+{"id": "library/alloc/src/rcs/arc.rs:896:f3a4c7c8ad19", "translation": "    /// 用指定的分配器（申请和归还内存的部件）创建一个新的 `Pin<Arc<T, A>>`，如果分配内存"}
+{"id": "library/alloc/src/rcs/arc.rs:897:5c24467237bb", "translation": "    /// 失败，就返回错误。"}
+{"id": "library/alloc/src/rcs/arc.rs:908:8484ff7c444d", "translation": "    /// 用指定的分配器（申请和归还内存的部件）创建一个新的 `Arc<T, A>`，如果分配内存失败就返回错误。"}
+{"id": "library/alloc/src/rcs/arc.rs:910:5e28503a1c6e", "translation": "    /// # 示例"}
+{"id": "library/alloc/src/rcs/arc.rs:939:3662b42df4ec", "translation": "    /// 用指定的分配器（申请和归还内存的部件）创建一个新的 `Arc`，里面的内容还没有初始化（还不能当作有效值来读），如果分配内存"}
+{"id": "library/alloc/src/rcs/arc.rs:940:f72c4ccd377e", "translation": "    /// 失败，就返回错误。"}
+{"id": "library/alloc/src/rcs/arc.rs:942:d926140460c2", "translation": "    /// # 示例"}
+{"id": "library/alloc/src/rcs/arc.rs:979:579d27bca5b1", "translation": "    /// 用指定的分配器（申请和归还内存的部件）创建一个新的 `Arc`，里面的内容还没有初始化（还不能当作有效值来读），"}
+{"id": "library/alloc/src/rcs/arc.rs:980:ebcf704411db", "translation": "    /// 并且内存的每个字节都填成了 `0`。如果分配内存"}
+{"id": "library/alloc/src/rcs/arc.rs:981:e43fa1008d6f", "translation": "    /// 失败，就返回错误。"}
+{"id": "library/alloc/src/rcs/arc.rs:983:177287b63fe4", "translation": "    /// 想知道这个方法怎么用才对、哪些用法不对，可以看 [`MaybeUninit::zeroed`][zeroed]"}
+{"id": "library/alloc/src/rcs/arc.rs:984:8210d6c8a880", "translation": "    /// 文档里的例子。"}
+{"id": "library/alloc/src/rcs/arc.rs:986:1336e1332b23", "translation": "    /// # 示例"}
+{"id": "library/alloc/src/rcs/arc.rs:1001:ec348ed7220d", "translation": "    /// [zeroed]: mem::MaybeUninit::zeroed"}
+{"id": "library/alloc/src/rcs/arc.rs:1017:be34334b65b5", "translation": "    /// 如果这个 `Arc` 恰好只有一个强引用，就返回里面的值。"}
+{"id": "library/alloc/src/rcs/arc.rs:1019:33b8b79fff8e", "translation": "    /// 否则，它会返回一个 [`Err`]，里面装的 `Arc`"}
+{"id": "library/alloc/src/rcs/arc.rs:1020:b568d4966f43", "translation": "    /// 就是你传进来的那一个。"}
+{"id": "library/alloc/src/rcs/arc.rs:1022:3bc3ab7e7081", "translation": "    /// 即使还有弱引用存在，这个操作也会成功。"}
+{"id": "library/alloc/src/rcs/arc.rs:1024:b5a81762d6f0", "translation": "    /// 强烈建议你改用 [`Arc::into_inner`]，如果你在"}
+{"id": "library/alloc/src/rcs/arc.rs:1025:a4d602e3128b", "translation": "    /// [`Err`] 的情况下并不保留那个 `Arc`。"}
+{"id": "library/alloc/src/rcs/arc.rs:1026:a1ce20f12f1f", "translation": "    /// 立刻丢弃 [`Err`] 值（表达式"}
+{"id": "library/alloc/src/rcs/arc.rs:1027:12d7fb0e6941", "translation": "    /// `Arc::try_unwrap(this).ok()` 就是这么做的），可能会让强引用计数"}
+{"id": "library/alloc/src/rcs/arc.rs:1028:f8ba7e25c59c", "translation": "    /// 降到零，导致 `Arc` 里面的值也被丢弃。"}
+{"id": "library/alloc/src/rcs/arc.rs:1029:2d073b0a5b70", "translation": "    /// 例如，如果两个线程同时执行这样一个表达式，"}
+{"id": "library/alloc/src/rcs/arc.rs:1030:d3663c1ccf34", "translation": "    /// 就会出现竞态条件（结果取决于两个线程谁先谁后），不过这不会带来内存不安全："}

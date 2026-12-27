@@ -1,0 +1,29 @@
+{"id":"library/core/src/async_iter/mod.rs:68:49fa781a1dd2","translation":"//! 我们来做一个名为 `Counter` 的异步迭代器，让它从 `1` 数到 `5`："}
+{"id":"library/core/src/async_iter/mod.rs:113:d21b92357207","translation":"//! # 惰性"}
+{"id":"library/core/src/async_iter/mod.rs:115:f6cee3ee395f","translation":"//! 异步迭代器是*惰性*（lazy，不催就不动）的。这意味着，仅仅创建一个异步迭代器"}
+{"id":"library/core/src/async_iter/mod.rs:116:a88ff47f7bf7","translation":"//! _并不会真的做什么_。在你调用 `poll_next` 之前，什么事都不会真正发生。如果你创建"}
+{"id":"library/core/src/async_iter/mod.rs:117:fba50b1840f4","translation":"//! 异步迭代器只是为了它的副作用（side effect，除了给出元素之外顺带造成的其他影响），"}
+{"id":"library/core/src/async_iter/mod.rs:118:65080804bac5","translation":"//! 这一点有时会让人困惑。编译器会对这种行为发出警告："}
+{"id":"library/core/src/attribute_docs.rs:3:34de905042ba","translation":"/// 当某个值被忽略时发出警告。"}
+{"id":"library/core/src/attribute_docs.rs:5:cd91c0f3c014","translation":"/// `must_use` 属性（贴在代码上的标记）用在这样的值上：只是创建或返回它们"}
+{"id":"library/core/src/attribute_docs.rs:6:84328a10be23","translation":"/// 往往还不够。如果一个标了 `#[must_use]` 的值被创建出来，之后又被忽略，"}
+{"id":"library/core/src/attribute_docs.rs:7:9530868a55d4","translation":"/// 编译器就会通过 [`unused_must_use`] 这条 lint（编译器用来检查代码、发现问题就发出警告的规则）发出警告。"}
+{"id":"library/core/src/attribute_docs.rs:9:139459cc696f","translation":"/// 这种属性最常出现在表示重要状态或结果的类型上。例如，"}
+{"id":"library/core/src/attribute_docs.rs:10:4824fbf2c490","translation":"/// [`Result`] 就标了 `#[must_use]`，因为忽略一个错误值可能会让一次失败的操作被悄悄掩盖。"}
+{"id":"library/core/src/attribute_docs.rs:11:a5e2bb79411c","translation":"/// 在下面的例子里，返回的 [`Result`] 是唯一能看出“写出消息”这个操作"}
+{"id":"library/core/src/attribute_docs.rs:12:6e73b114c040","translation":"/// 可能失败的迹象："}
+{"id":"library/core/src/attribute_docs.rs:24:19cdea376317","translation":"/// 忽略这个 [`Result`] 就会触发下面的警告："}
+{"id":"library/core/src/attribute_docs.rs:33:12f201a08dca","translation":"/// future（代表一次异步计算的对象，结果要等它完成后才能拿到）类型的值也标了 `#[must_use]`：创建一个 future 并不会让它开始运行，所以忽略它往往"}
+{"id":"library/core/src/attribute_docs.rs:34:db78a86ce8d7","translation":"/// 意味着原本想做的异步工作根本没有发生。"}
+{"id":"library/core/src/attribute_docs.rs:36:b78ea4af33e3","translation":"/// 你也可以把 `#[must_use]` 放在函数、方法或 trait（规定类型需提供哪些能力的约定）的声明上。放在函数或"}
+{"id":"library/core/src/attribute_docs.rs:37:0fd6f41b3a36","translation":"/// 方法上时，如果忽略了那次调用的返回值，就会发出警告："}
+{"id":"library/core/src/attribute_docs.rs:50:6de0416f8eaf","translation":"/// 放在 trait 上时，如果函数返回的是不透明类型（opaque type，只告诉你它实现了哪些 trait、不告诉你具体是什么类型，写作 `impl Trait`）或者 trait"}
+{"id":"library/core/src/attribute_docs.rs:51:79e23951c39d","translation":"/// 对象（trait object，写作 `dyn Trait`），并且它的约束（要求它必须实现哪些 trait）里包含这个 trait，就会发出警告。你创建了一个 future"}
+{"id":"library/core/src/attribute_docs.rs:52:edbc4873a3fe","translation":"/// 却从不去轮询（poll，主动问它好了没有）或 await 它时会收到警告，原因就在这里：`async fn` 返回的是一个实现了 [`Future`] 的不透明类型。"}
+{"id":"library/core/src/attribute_docs.rs:54:cb6f4ac918ed","translation":"/// 这个属性还可以带一条消息，用来说明调用者应该怎么处理这个值："}
+{"id":"library/core/src/attribute_docs.rs:66:a4138ba8db2e","translation":"/// 如果有意忽略这个值才是正确的做法，可以把它绑定到 `_`，或者调用 [`drop`]："}
+{"id":"library/core/src/attribute_docs.rs:77:a416aaf90a1c","translation":"/// 这个属性只是一个发出警告的工具，并不是类型系统（编译器用来检查值和操作是否匹配的一套规则）里的规定。代码仍然可以明确地丢弃一个"}
+{"id":"library/core/src/attribute_docs.rs:78:89ad1739ad6f","translation":"/// 标有 `#[must_use]` 的值，编译器也并不要求调用者一定去检查这个值"}
+{"id":"library/core/src/attribute_docs.rs:79:7819153926dd","translation":"/// 或者对它做别的处理。"}
+{"id":"library/core/src/attribute_docs.rs:81:07507d5d3518","translation":"/// 更多信息请看 Rust 参考手册（Reference）里关于 [`must_use` 属性][the `must_use` attribute] 的说明。"}
+{"id":"library/core/src/attribute_docs.rs:83:6727dccd1903","translation":"/// [`unused_must_use`]: ../rustc/lints/listing/warn-by-default.html#unused-must-use"}

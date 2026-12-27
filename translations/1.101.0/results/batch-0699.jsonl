@@ -1,0 +1,29 @@
+{"id":"library/core/src/macros/mod.rs:1463:81f502e5aeca","translation":"    /// `#[doc = include_str!(\"...\")]`（用在项的层级），用来从纯文本"}
+{"id":"library/core/src/macros/mod.rs:1464:cfab7f09e19a","translation":"    /// 或 Markdown 文件里引入文档。"}
+{"id":"library/core/src/macros/mod.rs:1466:93ce967e55bc","translation":"    /// # 示例"}
+{"id":"library/core/src/macros/mod.rs:1468:0bc863bb18c0","translation":"    /// 假设同一目录下有两个文件，内容如下："}
+{"id":"library/core/src/macros/mod.rs:1470:02471d863dd5","translation":"    /// 文件 'monkeys.in'："}
+{"id":"library/core/src/macros/mod.rs:1480:372d2c51ed4d","translation":"    /// 文件 'main.rs'："}
+{"id":"library/core/src/macros/mod.rs:1490:bb449e022a21","translation":"    /// 编译 'main.rs' 并运行得到的可执行文件，会打印"}
+{"id":"library/core/src/macros/mod.rs:1491:9ecd0368142b","translation":"    /// \"🙈🙊🙉🙈🙊🙉\"。"}
+{"id":"library/core/src/macros/mod.rs:1500:8ea3c4bf5da3","translation":"    /// 此宏使用前向模式自动微分（forward-mode automatic differentiation，让程序自动算出导数的办法）来生成一个新函数。"}
+{"id":"library/core/src/macros/mod.rs:1501:7b0a4e750f33","translation":"    /// 它只能用在函数上。新函数会计算"}
+{"id":"library/core/src/macros/mod.rs:1502:0aad1585fd3b","translation":"    /// 这个宏所作用的那个函数的导数。"}
+{"id":"library/core/src/macros/mod.rs:1504:d65224b8a6e3","translation":"    /// 预期的用法如下："}
+{"id":"library/core/src/macros/mod.rs:1505:9bccb7090267","translation":"    /// `#[autodiff_forward(NAME, INPUT_ACTIVITIES, OUTPUT_ACTIVITY)]`"}
+{"id":"library/core/src/macros/mod.rs:1507:ba64c310dfae","translation":"    /// - `NAME`：一个字符串，表示一个合法的函数名。"}
+{"id":"library/core/src/macros/mod.rs:1508:3eaea2402897","translation":"    /// - `INPUT_ACTIVITIES`：为每个输入参数各指定一种合法的活动性（activity，用来标明是否要计算该参数的导数）。"}
+{"id":"library/core/src/macros/mod.rs:1509:44995aa8d9b2","translation":"    /// - `OUTPUT_ACTIVITY`：如果函数隐式地什么都不返回"}
+{"id":"library/core/src/macros/mod.rs:1510:773875083121","translation":"    ///   （或者显式地返回 `-> ()`），就不能设置它。否则，必须把它设为允许的活动性之一。"}
+{"id":"library/core/src/macros/mod.rs:1512:ac845757c77c","translation":"    /// ACTIVITIES（活动性）可以是 `Dual` 或 `Const`，以后会提供更多选项。"}
+{"id":"library/core/src/macros/mod.rs:1514:82ad6338bc8f","translation":"    /// `Const` 应该用在非浮点数的参数上；也可以用在浮点数参数上，作为一种优化手段，"}
+{"id":"library/core/src/macros/mod.rs:1515:33adf971d7b7","translation":"    /// 前提是我们不想计算关于这个参数的导数。"}
+{"id":"library/core/src/macros/mod.rs:1517:1ad508df2bb3","translation":"    /// `Dual` 可以用于浮点标量值，也可以用于引用、裸指针（不带普通引用的安全保证的指针）或其他"}
+{"id":"library/core/src/macros/mod.rs:1518:7d59a6f894be","translation":"    /// 间接的输入参数。它还可以用在标量浮点返回值上。"}
+{"id":"library/core/src/macros/mod.rs:1519:aa6357729e7c","translation":"    /// 如果用在返回值上，生成的函数会返回一个由两个浮点标量组成的元组（把几个值按顺序打包在一起的东西）。"}
+{"id":"library/core/src/macros/mod.rs:1520:2238b3869896","translation":"    /// 如果用在输入参数上，就会新建一个同类型的影子参数（shadow argument），"}
+{"id":"library/core/src/macros/mod.rs:1521:4a83a0c5c02c","translation":"    /// 紧跟在原来的参数后面。"}
+{"id":"library/core/src/macros/mod.rs:1523:51ffa8cad74d","translation":"    /// ### 用法示例："}
+{"id":"library/core/src/macros/mod.rs:1553:90edff09fb82","translation":"    /// 我们可能想追踪一个输入浮点数如何影响一个或多个输出浮点数。在这种情况下，"}
+{"id":"library/core/src/macros/mod.rs:1554:c4ac7bdae185","translation":"    /// 应该把其中一个输入的影子参数初始化为 `1.0`，而其他"}
+{"id":"library/core/src/macros/mod.rs:1555:f4feeb734457","translation":"    /// 输入的影子参数应该初始化为 `0.0`。输出的影子参数应该初始化为"}

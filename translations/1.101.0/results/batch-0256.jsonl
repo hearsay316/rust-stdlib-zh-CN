@@ -1,0 +1,37 @@
+{"id":"library/alloc/src/string.rs:2880:2f5e8b81bfa1","translation":"/// 因为那样的话，靠一次次反复拼接来构造一个 *n* 字节的字符串时，运行时间就会达到 *O*(*n*^2)，"}
+{"id":"library/alloc/src/string.rs:2881:6172892f36eb","translation":"/// 也就是平方级的时间。"}
+{"id":"library/alloc/src/string.rs:2883:f558c47ec681","translation":"/// 右边的字符串只是被借用（临时引用，不拿走所有权）；它的内容会被复制到返回的"}
+{"id":"library/alloc/src/string.rs:2884:3a40da256c75","translation":"/// `String` 里。"}
+{"id":"library/alloc/src/string.rs:2886:3510bf2fdbc2","translation":"/// # 示例"}
+{"id":"library/alloc/src/string.rs:2888:2e7cdd166699","translation":"/// 拼接两个 `String` 时，第一个是按值取得（它的所有权被拿走）的，第二个只是被借用："}
+{"id":"library/alloc/src/string.rs:2897:331d9ff39c56","translation":"/// 如果你还想继续使用第一个 `String`，可以先克隆它，然后改为往克隆出来的那一个后面追加："}
+{"id":"library/alloc/src/string.rs:2906:5ef8bbfc2fb7","translation":"/// 要拼接 `&str` 切片，可以把第一个转换成 `String` 再拼接："}
+{"id":"library/alloc/src/string.rs:2925:37ec05770ec6","translation":"/// 实现 `+=` 运算符，用来往一个 `String` 后面追加内容。"}
+{"id":"library/alloc/src/string.rs:2927:bc8177dd55b4","translation":"/// 它的行为和 [`push_str`][String::push_str] 方法相同。"}
+{"id":"library/alloc/src/string.rs:2982:9483a928a354","translation":"/// [`!`] 的类型别名（给一个类型起的另一个名字）。"}
+{"id":"library/alloc/src/string.rs:2984:e100a20ae666","translation":"/// 保留这个别名是为了向后兼容（让旧代码继续可用），将来可能会被弃用（标记为不建议再用）。"}
+{"id":"library/alloc/src/string.rs:2998:f39a91ba883c","translation":"/// 一个 trait（特征，规定一类事情该怎么做），用来把值转换成 `String`。"}
+{"id":"library/alloc/src/string.rs:3000:340564d45bd3","translation":"/// 任何类型只要实现了"}
+{"id":"library/alloc/src/string.rs:3001:941622d5872e","translation":"/// [`Display`] trait，系统就会自动为它实现这个 trait。因此，不应该直接实现 `ToString`："}
+{"id":"library/alloc/src/string.rs:3002:1fa80455b2b9","translation":"/// 应该改为实现 [`Display`]，这样你就能免费得到 `ToString` 的"}
+{"id":"library/alloc/src/string.rs:3003:ae72a65a58f2","translation":"/// 实现。"}
+{"id":"library/alloc/src/string.rs:3005:dcc8daa6eb42","translation":"/// [`Display`]: fmt::Display"}
+{"id":"library/alloc/src/string.rs:3009:b03ce2808d14","translation":"    /// 把给定的值转换成 `String`。"}
+{"id":"library/alloc/src/string.rs:3011:618cae234b9c","translation":"    /// # 示例"}
+{"id":"library/alloc/src/string.rs:3025:47d0277b08f3","translation":"/// # 可能引发 panic 的情况"}
+{"id":"library/alloc/src/string.rs:3027:116b8e3ca9e9","translation":"/// 在这个实现中，`to_string` 方法会 panic（程序报错并中止），"}
+{"id":"library/alloc/src/string.rs:3028:6c31474662db","translation":"/// 条件是 `Display` 的实现返回了错误。"}
+{"id":"library/alloc/src/string.rs:3029:61dc76642cbb","translation":"/// 这说明 `Display` 的实现不正确，"}
+{"id":"library/alloc/src/string.rs:3030:7e108e4f98db","translation":"/// 因为 `fmt::Write for String` 本身从不返回错误。"}
+{"id":"library/alloc/src/string.rs:3247:e0df4639876a","translation":"            /// 确保有 N 字节的空闲容量（已经分配好、还没用上的空间），然后把它作为一个 MaybeUninit 切片"}
+{"id":"library/alloc/src/string.rs:3248:c51c5674f2d3","translation":"            /// 传给一个闭包（作为参数传入的一段代码），由闭包返回写入了多少字节，然后"}
+{"id":"library/alloc/src/string.rs:3249:245a3ee4f43c","translation":"            /// 更新长度。"}
+{"id":"library/alloc/src/string.rs:3251:11825e5a0c08","translation":"            /// # 安全要求："}
+{"id":"library/alloc/src/string.rs:3253:b265124398aa","translation":"            /// 调用者必须初始化闭包返回的那个字节数那么多的字节（给它们写入有效的值）。"}
+{"id":"library/alloc/src/string.rs:3371:12be7ff18688","translation":"    /// 把 `&str` 转换成 [`String`]。"}
+{"id":"library/alloc/src/string.rs:3373:ef6d64366665","translation":"    /// 结果分配在堆（heap，程序运行时可以动态申请的内存区域）上。"}
+{"id":"library/alloc/src/string.rs:3383:d2c51cf5e5db","translation":"    /// 把 `&mut str` 转换成 [`String`]。"}
+{"id":"library/alloc/src/string.rs:3385:a7f5c557e608","translation":"    /// 结果分配在堆（heap，程序运行时可以动态申请的内存区域）上。"}
+{"id":"library/alloc/src/string.rs:3395:ad1c637cf204","translation":"    /// 把 `&String` 转换成 [`String`]。"}
+{"id":"library/alloc/src/string.rs:3397:89b585f5c82d","translation":"    /// 这会克隆 `s`，并返回克隆出来的那一份。"}
+{"id":"library/alloc/src/string.rs:3407:72daf5216c0a","translation":"    /// 把给定的装箱（boxed，放在堆上的）`str` 切片转换成 [`String`]。"}

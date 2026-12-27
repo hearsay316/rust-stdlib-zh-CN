@@ -1,0 +1,27 @@
+{"id":"library/std/src/os/unix/process.rs:344:6b7ada90b2d4","translation":"    /// 状态。下面的例子依赖这个惯例，因此不保证"}
+{"id":"library/std/src/os/unix/process.rs:345:31fb4024acea","translation":"    /// 在每个目标上都成立："}
+{"id":"library/std/src/os/unix/process.rs:362:6c01ea478007","translation":"    /// 生成一个带有给定退出码（0-255）的 [`ExitStatus`] 是和系统有关的。"}
+{"id":"library/std/src/os/unix/process.rs:363:a11f3c295854","translation":"    /// [`ExitStatus::code`] 返回的值被规定为来自对"}
+{"id":"library/std/src/os/unix/process.rs:364:f75f3384178c","translation":"    /// [`WEXITSTATUS`][`wait`] 宏的应用，但是没有 POSIX 规定的构造函数，位"}
+{"id":"library/std/src/os/unix/process.rs:365:f43e86624994","translation":"    /// 布局也没有被规定。几乎所有的 Unix libc 都按照"}
+{"id":"library/std/src/os/unix/process.rs:366:b6bc05002958","translation":"    /// 普遍的惯例把 8 位退出码存在第 8..16 位里，所以用 `(code & 0xff) << 8` 构造的状态通常"}
+{"id":"library/std/src/os/unix/process.rs:367:ada2d171aaac","translation":"    /// 能往返转换回原来的退出码："}
+{"id":"library/std/src/os/unix/process.rs:381:49ec9d986d60","translation":"    /// # 可能引发 panic 的情况"}
+{"id":"library/std/src/os/unix/process.rs:383:d961ef3ab244","translation":"    /// - `ExitStatusError::from_raw` 在试图创建一个 [`ExitStatusError`] 时会 panic，前提是"}
+{"id":"library/std/src/os/unix/process.rs:384:13aa1cfd59a4","translation":"    ///    用来创建的 [`wait`] 状态为 `0`。"}
+{"id":"library/std/src/os/unix/process.rs:385:51b9a9654336","translation":"    /// - `ExitStatus::from_raw` 总是成功，永远不会 panic。"}
+{"id":"library/std/src/os/unix/process.rs:387:5d0160133289","translation":"    /// [`wait`]: https://pubs.opengroup.org/onlinepubs/9799919799/functions/wait.html"}
+{"id":"library/std/src/os/unix/process.rs:391:9a74497effd5","translation":"    /// 如果进程是被信号终止的，就返回那个信号。"}
+{"id":"library/std/src/os/unix/process.rs:393:3f5879819fc4","translation":"    /// 换句话说，如果 [`WIFSIGNALED`][`wait`]，这就返回 [`WTERMSIG`][`wait`]。对于这样的状态，"}
+{"id":"library/std/src/os/unix/process.rs:394:ba6a3733d44e","translation":"    /// [`ExitStatus::code`] 返回 `None`："}
+{"id":"library/std/src/os/unix/process.rs:408:bd7c51bd497f","translation":"    /// 一个收到信号的进程可能捕获并处理它，然后带着"}
+{"id":"library/std/src/os/unix/process.rs:409:f507cf78a018","translation":"    /// 退出码正常退出。这时，`signal` 返回 `None`。"}
+{"id":"library/std/src/os/unix/process.rs:411:27b2cf0e5e8f","translation":"    /// Rust 不会通过 shell（例如 `bash` 和 `sh`）来运行命令，但"}
+{"id":"library/std/src/os/unix/process.rs:412:15df1e36a797","translation":"    /// 可以手动这样做。调用 shell 时，信号值表示"}
+{"id":"library/std/src/os/unix/process.rs:413:a7b5fcd4ab40","translation":"    /// 顶层 shell 本身是否收到了终止信号。相反，如果是被调用的 shell *内部*的"}
+{"id":"library/std/src/os/unix/process.rs:414:0255d805f055","translation":"    /// 一个命令收到了终止信号，许多 shell 会把信号编号加上"}
+{"id":"library/std/src/os/unix/process.rs:415:79bd91450b64","translation":"    /// 128 转换成退出码。例如，在 `sh` 下运行的一个命令收到了"}
+{"id":"library/std/src/os/unix/process.rs:416:eef6b141adac","translation":"    /// [`SIGTERM`]，按惯例 shell 会报告退出码 `15 + 128`，也就是 `143`。"}
+{"id":"library/std/src/os/unix/process.rs:418:ac332565dec3","translation":"    /// [`SIGTERM`]: https://pubs.opengroup.org/onlinepubs/9799919799/utilities/kill.html"}
+{"id":"library/std/src/os/unix/process.rs:419:cc0ebf0ca998","translation":"    /// [`wait`]: https://pubs.opengroup.org/onlinepubs/9799919799/functions/wait.html"}
+{"id":"library/std/src/os/unix/process.rs:423:241eb29655cb","translation":"    /// 如果进程是被信号终止的，说明它是否转储了核心（core dump）。"}

@@ -1,0 +1,30 @@
+{"id":"library/core/src/convert/mod.rs:135:8cc00f0682d1","translation":"/// `Box::new(foo).as_ref()` 一样。许多智能指针（替你看管一个值的类型）改为提供一种 `as_ref` 实现，它"}
+{"id":"library/core/src/convert/mod.rs:136:591d982f9d7a","translation":"/// 只是简单地返回一个指向[它所指的那个值][pointed-to value]的引用（并不会对这个值做开销很小的"}
+{"id":"library/core/src/convert/mod.rs:137:6a56174360f4","translation":"/// 引用到引用的转换）。不过，不应该只为了解引用就使用 [`AsRef::as_ref`]；这时可以改用"}
+{"id":"library/core/src/convert/mod.rs:138:f765bf0d5292","translation":"/// [`Deref` 强制转换]['`Deref` coercion']："}
+{"id":"library/core/src/convert/mod.rs:140:5d84ecf28f6d","translation":"/// [dereferenceable types]: core::ops::Deref"}
+{"id":"library/core/src/convert/mod.rs:141:2595768b730a","translation":"/// [pointed-to value]: core::ops::Deref::Target"}
+{"id":"library/core/src/convert/mod.rs:142:845acc2dd1e3","translation":"/// ['`Deref` coercion']: core::ops::Deref#deref-coercion"}
+{"id":"library/core/src/convert/mod.rs:152:e95c0de96f12","translation":"/// 实现了 [`Deref`] 的类型，可以考虑按下面的方式实现 `AsRef<T>`："}
+{"id":"library/core/src/convert/mod.rs:154:ff95aec6727c","translation":"/// [`Deref`]: core::ops::Deref"}
+{"id":"library/core/src/convert/mod.rs:176:c4be0e0ae597","translation":"/// # 自反性"}
+{"id":"library/core/src/convert/mod.rs:178:72e2d1bf0c14","translation":"/// 理想情况下，`AsRef` 应该是自反的，也就是说，应该有一个 `impl<T: ?Sized> AsRef<T> for T`"}
+{"id":"library/core/src/convert/mod.rs:179:1e2d61cd9a1b","translation":"/// 其中的 [`as_ref`] 只是原样返回自己的参数。"}
+{"id":"library/core/src/convert/mod.rs:180:36074f7f88d7","translation":"/// 由于 Rust 类型系统在技术上的限制，目前*没有*提供这样的通用实现（自动适用于一整类类型的实现）："}
+{"id":"library/core/src/convert/mod.rs:181:590b45cded48","translation":"/// 它会和另一个已有的通用实现重叠（两种实现会同时适用于同一个类型），那个实现是为"}
+{"id":"library/core/src/convert/mod.rs:182:ef132eb20911","translation":"/// `&T where T: AsRef<U>` 准备的，它让 `AsRef` 能够自动解引用，参见上文“泛型实现”"}
+{"id":"library/core/src/convert/mod.rs:183:5b129870b9bf","translation":"/// 一节。"}
+{"id":"library/core/src/convert/mod.rs:185:349622d041cb","translation":"/// [`as_ref`]: AsRef::as_ref"}
+{"id":"library/core/src/convert/mod.rs:187:6d71b5b6ce94","translation":"/// 在需要或希望这样做的地方，必须为具体的类型 `T` 显式添加一个简单的 `AsRef<T> for T` 实现。"}
+{"id":"library/core/src/convert/mod.rs:188:163249f8c6a9","translation":"/// 不过要注意，`std` 里并不是所有类型都带有"}
+{"id":"library/core/src/convert/mod.rs:189:64cb23134c04","translation":"/// 这样的实现，而由于孤儿规则（orphan rule，不允许外部代码为外部类型添加 trait 实现），这些实现也没法由外部代码添加。"}
+{"id":"library/core/src/convert/mod.rs:191:66644c98f4fb","translation":"/// # 示例"}
+{"id":"library/core/src/convert/mod.rs:193:2b7b995d48b4","translation":"/// 借助 trait 约束（要求传入的类型必须具备某种能力），我们可以接受不同类型的参数，只要它们能"}
+{"id":"library/core/src/convert/mod.rs:194:6e129161b04a","translation":"/// 转换成指定的类型 `T`。"}
+{"id":"library/core/src/convert/mod.rs:196:cccca857f655","translation":"/// 例如：创建一个接受 `AsRef<str>` 的泛型函数（能适用于多种类型的函数），就表明我们"}
+{"id":"library/core/src/convert/mod.rs:197:9ae08aab1e3d","translation":"/// 想接受所有能转换成 [`&str`] 的引用作为参数。"}
+{"id":"library/core/src/convert/mod.rs:198:697b62a64ff5","translation":"/// 由于 [`String`] 和 [`&str`] 都实现了 `AsRef<str>`，所以这两种类型我们都能作为输入参数接受。"}
+{"id":"library/core/src/convert/mod.rs:200:04facf08e83b","translation":"/// [`&str`]: primitive@str"}
+{"id":"library/core/src/convert/mod.rs:201:f1609926a643","translation":"/// [`Borrow`]: crate::borrow::Borrow"}
+{"id":"library/core/src/convert/mod.rs:202:89ef74844cbd","translation":"/// [`Eq`]: crate::cmp::Eq"}
+{"id":"library/core/src/convert/mod.rs:203:837c1cc99e3d","translation":"/// [`Ord`]: crate::cmp::Ord"}

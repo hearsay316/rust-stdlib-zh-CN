@@ -1,0 +1,31 @@
+{"id":"library/std/src/os/windows/io/raw.rs:214:8adb59b6f773","translation":"    ///   - 是一个[拥有的套接字][io-safety]；特别是，它必须是打开的。"}
+{"id":"library/std/src/os/windows/io/raw.rs:215:f76a8d434c2a","translation":"    ///   - 是一个可以通过 [`closesocket`] 释放的套接字。"}
+{"id":"library/std/src/os/windows/io/raw.rs:217:9772a6ab5cb9","translation":"    /// [`closesocket`]: https://docs.microsoft.com/en-us/windows/win32/api/winsock2/nf-winsock2-closesocket"}
+{"id":"library/std/src/os/windows/io/raw.rs:218:934ceff3a62e","translation":"    /// [io-safety]: io#io-safety"}
+{"id":"library/std/src/os/windows/io/raw.rs:223:3840dcd6879f","translation":"/// 一个 trait，用来表达一种能力：消费一个对象并获得"}
+{"id":"library/std/src/os/windows/io/raw.rs:224:24ddcf2b3b26","translation":"/// 它的原始 `SOCKET` 的所有权。"}
+{"id":"library/std/src/os/windows/io/raw.rs:227:a3f771fe2826","translation":"    /// 消费这个对象，返回底层的原始套接字。"}
+{"id":"library/std/src/os/windows/io/raw.rs:229:ed8283f90a8f","translation":"    /// 这个函数通常用来把底层套接字的**所有权转移**给"}
+{"id":"library/std/src/os/windows/io/raw.rs:230:ee7ef91ad093","translation":"    /// 调用者。这样使用时，调用者就是这个套接字的唯一"}
+{"id":"library/std/src/os/windows/io/raw.rs:231:b243a9fbe575","translation":"    /// 所有者，一旦不再需要它，就必须把它关闭。"}
+{"id":"library/std/src/os/windows/io/raw.rs:233:3ecd0d35a025","translation":"    /// 不过，并不严格要求转移所有权。请用一个"}
+{"id":"library/std/src/os/windows/io/raw.rs:234:550189c57d0d","translation":"    /// `Into<OwnedSocket>::into` 实现，来表示一个严格"}
+{"id":"library/std/src/os/windows/io/raw.rs:235:6cbc4a404d98","translation":"    /// 转移所有权的 API。"}
+{"id":"library/std/src/os/windows/io/socket.rs:1:c8881cfdfc46","translation":"//! 拥有的和借用的操作系统套接字。"}
+{"id":"library/std/src/os/windows/io/socket.rs:17:a90803830293","translation":"/// 一个借用的套接字。"}
+{"id":"library/std/src/os/windows/io/socket.rs:19:220d31e126a4","translation":"/// 它有一个生命周期参数，用来把它和某个拥有"}
+{"id":"library/std/src/os/windows/io/socket.rs:20:e5d8a10c7d73","translation":"/// 这个套接字的东西的生命周期绑定在一起。"}
+{"id":"library/std/src/os/windows/io/socket.rs:22:df3ae54e4a9f","translation":"/// 它使用 `repr(transparent)`，具有主机套接字的表示方式，"}
+{"id":"library/std/src/os/windows/io/socket.rs:23:ddcdc9501343","translation":"/// 所以可以用在 FFI 中把套接字作为参数传递的地方，"}
+{"id":"library/std/src/os/windows/io/socket.rs:24:8f81ac22df15","translation":"/// 只要它不会被捕获或消费，并且它的值永远不是"}
+{"id":"library/std/src/os/windows/io/socket.rs:25:541c0ccced3d","translation":"/// `INVALID_SOCKET`。"}
+{"id":"library/std/src/os/windows/io/socket.rs:27:b7a226dc8d8b","translation":"/// 这个类型的 `.to_owned()` 实现返回的是另一个 `BorrowedSocket`，"}
+{"id":"library/std/src/os/windows/io/socket.rs:28:7668dcbfe321","translation":"/// 而不是 `OwnedSocket`。它只是对原始"}
+{"id":"library/std/src/os/windows/io/socket.rs:29:760a7ec0796e","translation":"/// 套接字做一次平凡的复制，然后在相同的生命周期下借用它。"}
+{"id":"library/std/src/os/windows/io/socket.rs:39:7e559aec1ec3","translation":"/// 一个拥有的套接字。"}
+{"id":"library/std/src/os/windows/io/socket.rs:41:1a49a2d74f3a","translation":"/// 它在 drop 时关闭这个套接字。"}
+{"id":"library/std/src/os/windows/io/socket.rs:43:5194140b5703","translation":"/// 它使用 `repr(transparent)`，具有主机套接字的表示方式，"}
+{"id":"library/std/src/os/windows/io/socket.rs:44:d851528014ae","translation":"/// 所以可以用在 FFI 中把套接字作为被消费的参数传递、"}
+{"id":"library/std/src/os/windows/io/socket.rs:45:f6dc244a59bb","translation":"/// 或者作为拥有的值返回的地方，并且它的值永远不是"}
+{"id":"library/std/src/os/windows/io/socket.rs:46:af4677fa67ff","translation":"/// `INVALID_SOCKET`。"}
+{"id":"library/std/src/os/windows/io/socket.rs:55:9e7dc7706d7f","translation":"    /// 返回一个持有给定原始套接字的 `BorrowedSocket`。"}

@@ -1,0 +1,25 @@
+{"id":"library/core/src/ub_checks.rs:17:65fc68f486f9","translation":"/// 这里的“直接”是按照 Rust 抽象机来说的。当这里防范的是违反一个有文档说明的库前置条件时，选择 `check_library_ub`，"}
+{"id":"library/core/src/ub_checks.rs:18:f655001623a3","translation":"/// 前提是它*不会立刻*导致语言 UB。"}
+{"id":"library/core/src/ub_checks.rs:20:0a4c3ca2f4f2","translation":"/// 如果用了 `check_library_ub`，但这个检查实际上防范的是语言 UB，这个检查会"}
+{"id":"library/core/src/ub_checks.rs:21:2cebeaf718a3","translation":"/// 让常量求值/Miri 变慢，我们会得到 panic 消息，而不是解释器给出的友好的"}
+{"id":"library/core/src/ub_checks.rs:22:20d579ca525f","translation":"/// 诊断信息，但我们检测 UB 的能力不变。"}
+{"id":"library/core/src/ub_checks.rs:23:8a97ba7bf1f6","translation":"/// 但如果用了 `check_language_ub`，而这个检查实际上是为了库 UB，这个检查"}
+{"id":"library/core/src/ub_checks.rs:24:3dde15191517","translation":"/// 在常量求值/Miri 中会被省略，于是 UB 可能发生了却没被发现。即使我们最终执行了"}
+{"id":"library/core/src/ub_checks.rs:25:d8050485657c","translation":"/// 依赖于这个库 UB 的语言 UB，Miri 报告的回溯也可能离"}
+{"id":"library/core/src/ub_checks.rs:26:b52cbb768db0","translation":"/// 最初的原因很远。"}
+{"id":"library/core/src/ub_checks.rs:28:b5024a028569","translation":"/// 这些检查位于一个条件的后面，这个条件是在代码生成时求值的，而不是像"}
+{"id":"library/core/src/ub_checks.rs:29:5209b5f05c5d","translation":"/// [`debug_assert`] 那样在宏展开时求值。这意味着，一个在开启优化、关闭调试"}
+{"id":"library/core/src/ub_checks.rs:30:47772a012e02","translation":"/// 断言的条件下构建的标准库，会在它的单态化版本里把这些检查优化掉，但如果"}
+{"id":"library/core/src/ub_checks.rs:31:9f1d1144a62e","translation":"/// 标准库的某个调用者启用了调试断言，并且单态化了"}
+{"id":"library/core/src/ub_checks.rs:32:47cfb6dcf85d","translation":"/// 这个宏的一次展开，那个单态化版本就会包含这个检查。"}
+{"id":"library/core/src/ub_checks.rs:34:f8c36785035d","translation":"/// 由于这些检查在 MIR 里无法被优化掉，所以在调用和"}
+{"id":"library/core/src/ub_checks.rs:35:6a2c18b80105","translation":"/// 实现两边都必须小心，以减轻它们带来的编译期开销。对这个宏的调用总是展开成"}
+{"id":"library/core/src/ub_checks.rs:36:1d1dd3cf3dd3","translation":"/// 这样的结构："}
+{"id":"library/core/src/ub_checks.rs:42:8b81e523c81b","translation":"/// 其中 `precondition_check` 是单态的，带有 `#[rustc_nounwind]`、`#[inline]` 和"}
+{"id":"library/core/src/ub_checks.rs:43:70ce9a0f0b66","translation":"/// `#[rustc_no_mir_inline]` 这些属性。这组属性确保实际的检查逻辑"}
+{"id":"library/core/src/ub_checks.rs:44:434b69a70a74","translation":"/// 只会被编译一次，并且生成的 IR 最少，因为这个检查不能在"}
+{"id":"library/core/src/ub_checks.rs:45:271afd48c899","translation":"/// MIR 中被内联，但*可以*被代码生成后端内联并完全优化。"}
+{"id":"library/core/src/ub_checks.rs:47:82b5b0aa90f6","translation":"/// 调用者应该避免引入任何其他的 `let` 绑定，或者在宏之外写任何代码"}
+{"id":"library/core/src/ub_checks.rs:48:7138bf78888d","translation":"/// 来调用它。由于预编译的标准库是带完整调试信息构建的，而这些"}
+{"id":"library/core/src/ub_checks.rs:49:65896dc71e6b","translation":"/// 变量在 MIR 里无法被优化掉，一个看起来无害的 `let` 产生的"}
+{"id":"library/core/src/ub_checks.rs:50:bcf461e24ef8","translation":"/// 调试信息就可能多到让调试构建的编译时间受到可测量的影响。"}

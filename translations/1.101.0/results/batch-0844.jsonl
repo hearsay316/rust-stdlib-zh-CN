@@ -1,0 +1,27 @@
+{"id":"library/core/src/num/imp/dec2flt/lemire.rs:22:6e83cbb8fdce","translation":"/// 这个算法在《Daniel Lemire, Number Parsing"}
+{"id":"library/core/src/num/imp/dec2flt/lemire.rs:23:7820872d94f3","translation":"/// at a Gigabyte per Second》（Daniel Lemire 写的《每秒解析 1 GB 的数字》）一文的第 5 节“Fast Algorithm”（快速算法）和"}
+{"id":"library/core/src/num/imp/dec2flt/lemire.rs:24:e5570fdfbfef","translation":"/// 第 6 节“Exact Numbers And Ties》（精确数与平局）里有详细说明，这篇文章在网上可以读到："}
+{"id":"library/core/src/num/imp/dec2flt/lemire.rs:25:dc2c9c8433e6","translation":"/// <https://arxiv.org/abs/2101.11408.pdf>。"}
+{"id":"library/core/src/num/imp/dec2flt/lemire.rs:116:a01d77da7ef2","translation":"/// 根据十进制指数算出以 2 为底的指数。"}
+{"id":"library/core/src/num/imp/dec2flt/lemire.rs:117:5fdd5091ad8f","translation":"/// 这里用的是事先算好的"}
+{"id":"library/core/src/num/imp/dec2flt/lemire.rs:118:906987201d0a","translation":"/// log2(10) 的整数近似值，其中 217706 / 2^16 在"}
+{"id": "library/core/src/num/imp/dec2flt/lemire.rs:119:2a3ec53a98ef", "translation": "/// 整个可能出现的十进制指数范围内都是准确的。（译注：原文写作 non-finite，直译是“非有限的十进制指数”，这里应是指有限小数所能出现的全部指数）"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:1:c682e4f85550","translation":"//! 把十进制字符串转换成 IEEE 754 二进制浮点数。"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:3:1453b88324f7","translation":"//! # 问题描述"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:5:4530702baa68","translation":"//! 给定一个十进制字符串，比如 `12.34e56`。这个字符串由整数部分（`12`）、"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:6:d907a4819a1d","translation":"//! 小数部分（`34`）和指数部分（`56`）组成。所有部分都可以省略，省略时"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:7:db23cf8663b3","translation":"//! 就按默认值（1 或 0）来理解。"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:9:d56d7f693beb","translation":"//! 我们要找的是离这个十进制"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:10:92c9d2216646","translation":"//! 字符串的精确值最近的那个 IEEE 754 浮点数。众所周知，很多十进制字符串用二进制表示时小数位写不完（没有有限表示），"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:11:37cc65830452","translation":"//! 所以我们舍入到最末一位（last place）的 0.5 个单位以内（换句话说，已经尽可能精确了）。"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:12:48a4198d7594","translation":"//! 平局（ties，即某个十进制值正好落在两个相邻浮点数的正中间）的情况，用"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:13:6f4e2ee29ee7","translation":"//! “一半取偶”（half-to-even）策略来解决，这种策略也叫银行家舍入法（banker's rounding）。"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:15:8cd93edb8e23","translation":"//! 不用说，这是相当难的：既难在实现的复杂度上，也难在"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:16:3ca19e306caf","translation":"//! 它要花掉多少 CPU 周期上。"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:18:11dd40ff284d","translation":"//! # 实现"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:20:eeb10f14200f","translation":"//! 首先，我们不管正负号。更准确地说，我们在转换过程的"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:21:1f6ef6dfecbe","translation":"//! 一开始把它去掉，到最后再把它加回来。这在所有边界情况（edge cases，也就是那些特殊、极端的情况）下都成立，因为 IEEE"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:22:e47517c0b1b3","translation":"//! 浮点数关于零对称，把一个浮点数取负只是把它的第一位翻转一下。"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:24:37402d3b26a3","translation":"//! 然后，我们通过调整指数来去掉小数点：从概念上讲，`12.34e56` 变成"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:25:014dd11e419c","translation":"//! `1234e54`，我们用一个正整数 `f = 1234` 和一个整数 `e = 54` 来描述它。"}
+{"id":"library/core/src/num/imp/dec2flt/mod.rs:26:47f82e05e4c3","translation":"//! 解析阶段之后的几乎所有代码用的都是 `(f, e)` 这种表示。"}

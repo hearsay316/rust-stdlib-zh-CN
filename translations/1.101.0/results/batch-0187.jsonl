@@ -1,0 +1,33 @@
+{"id":"library/alloc/src/rcs/arc.rs:618:e616f64c37b5","translation":"    /// 创建一个新的 `Arc`，里面的内容还没有初始化（还不能当作有效值来读），如果分配内存"}
+{"id":"library/alloc/src/rcs/arc.rs:619:4992b21a8732","translation":"    /// 失败，就返回错误。"}
+{"id":"library/alloc/src/rcs/arc.rs:621:49b215b90c93","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/arc.rs:650:38bc3302ef30","translation":"    /// 创建一个新的 `Arc`，里面的内容还没有初始化（还不能当作有效值来读），不过内存"}
+{"id":"library/alloc/src/rcs/arc.rs:651:b3e5816b03f7","translation":"    /// 的每个字节都填成了 `0`。如果分配内存失败，就返回错误。"}
+{"id":"library/alloc/src/rcs/arc.rs:653:f7d908884a67","translation":"    /// 想知道这个方法怎么用才对、哪些用法不对，可以看 [`MaybeUninit::zeroed`][zeroed]"}
+{"id":"library/alloc/src/rcs/arc.rs:654:1fa6ab2844e6","translation":"    /// 文档里的例子。"}
+{"id":"library/alloc/src/rcs/arc.rs:656:98bfe9f57c95","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/arc.rs:670:b4aab3d17da4","translation":"    /// [zeroed]: mem::MaybeUninit::zeroed"}
+{"id":"library/alloc/src/rcs/arc.rs:685:61f22080e702","translation":"    /// 用指定的分配器（申请和归还内存的部件）创建一个新的 `Arc<T>`。"}
+{"id":"library/alloc/src/rcs/arc.rs:687:4698e6071d81","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/arc.rs:716:4eb106e1173d","translation":"    /// 用指定的分配器（申请和归还内存的部件）创建一个新的 `Arc`，里面的内容还没有初始化（还不能当作有效值来读）。"}
+{"id":"library/alloc/src/rcs/arc.rs:718:6576d11bd1c5","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/arc.rs:755:eee9e27dab41","translation":"    /// 用指定的分配器（申请和归还内存的部件）创建一个新的 `Arc`，里面的内容还没有初始化（还不能当作有效值来读），"}
+{"id":"library/alloc/src/rcs/arc.rs:756:56e4b1a5d51c","translation":"    /// 并且内存的每个字节都填成了 `0`。"}
+{"id":"library/alloc/src/rcs/arc.rs:758:4599d70eea06","translation":"    /// 想知道这个方法怎么用才对、哪些用法不对，可以看 [`MaybeUninit::zeroed`][zeroed]"}
+{"id":"library/alloc/src/rcs/arc.rs:759:bb1e920a10a8","translation":"    /// 文档里的例子。"}
+{"id":"library/alloc/src/rcs/arc.rs:761:72431a13bf0c","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/arc.rs:775:d93055f377e2","translation":"    /// [zeroed]: mem::MaybeUninit::zeroed"}
+{"id":"library/alloc/src/rcs/arc.rs:793:a2914886ef96","translation":"    /// 用指定的分配器（申请和归还内存的部件）创建一个新的 `Arc<T, A>`，同时交给你一个指向这块内存的 `Weak<T, A>`，"}
+{"id":"library/alloc/src/rcs/arc.rs:794:b4cd43f2b956","translation":"    /// 这样你就能构造出一个 `T`，它里面存着一个指向自己的弱指针。"}
+{"id":"library/alloc/src/rcs/arc.rs:796:18295e8bdc36","translation":"    /// 一般来说，一个直接或间接引用自身的结构体，不应该"}
+{"id":"library/alloc/src/rcs/arc.rs:797:5646d5559eff","translation":"    /// 持有指向自己的强引用，以免造成内存泄漏（该归还的内存没归还）。"}
+{"id":"library/alloc/src/rcs/arc.rs:798:729699f347dd","translation":"    /// 用这个函数，你可以在初始化"}
+{"id":"library/alloc/src/rcs/arc.rs:799:0c254e18373a","translation":"    /// `T` 期间、在 `Arc<T, A>` 创建之前就拿到那个弱指针，这样你就能"}
+{"id":"library/alloc/src/rcs/arc.rs:800:b607b47a8051","translation":"    /// 克隆它，并把它存进 `T` 里。"}
+{"id":"library/alloc/src/rcs/arc.rs:802:d3e93f04dcd3","translation":"    /// `new_cyclic_in` 会先为 `Arc<T, A>` 分配它要管理的那块内存，"}
+{"id":"library/alloc/src/rcs/arc.rs:803:5e22c5db7111","translation":"    /// 然后调用你的闭包（可以当作值传递的函数），把指向这块内存的 `Weak<T, A>` 交给它，"}
+{"id":"library/alloc/src/rcs/arc.rs:804:b87de09b03c7","translation":"    /// 只有在这之后，它才完成 `Arc<T, A>` 的构造，办法是把你的闭包返回的"}
+{"id":"library/alloc/src/rcs/arc.rs:805:4ad200230266","translation":"    /// `T` 放进这块内存。"}
+{"id":"library/alloc/src/rcs/arc.rs:807:bb8579049f33","translation":"    /// 因为新的 `Arc<T, A>` 要等到 `Arc<T, A>::new_cyclic_in`"}
+{"id":"library/alloc/src/rcs/arc.rs:808:86dd541c7fdf","translation":"    /// 返回之后才算完全构造好，所以在你的闭包里对这个弱引用调用 [`upgrade`]"}
+{"id":"library/alloc/src/rcs/arc.rs:809:1416f2ca34fe","translation":"    /// 会失败，得到一个 `None` 值。"}

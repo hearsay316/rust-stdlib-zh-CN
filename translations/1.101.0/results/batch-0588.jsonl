@@ -1,0 +1,31 @@
+{"id":"library/core/src/io/write.rs:200:234b3b3585ef","translation":"    /// # 示例"}
+{"id":"library/core/src/io/write.rs:228:eb7792843791","translation":"    /// 尝试把多个缓冲区写进这个写入器。"}
+{"id":"library/core/src/io/write.rs:230:c85b33734e84","translation":"    /// 这个方法会不断地调用 [`write_vectored`]，直到没有"}
+{"id":"library/core/src/io/write.rs:231:6244ad9261dc","translation":"    /// 更多数据可写，或者返回了一个不属于 [`ErrorKind::Interrupted`]"}
+{"id":"library/core/src/io/write.rs:232:e24d95b1c0ae","translation":"    /// 这一种的错误。在所有缓冲区都成功写完或者发生这种错误之前，"}
+{"id":"library/core/src/io/write.rs:233:40a286d8f3f4","translation":"    /// 这个方法不会返回。由这个方法产生的错误里，第一个"}
+{"id":"library/core/src/io/write.rs:234:6b442b50f094","translation":"    /// 不属于 [`ErrorKind::Interrupted`] 这一种的错误"}
+{"id":"library/core/src/io/write.rs:235:1a3d0f6ec501","translation":"    /// 会被返回。"}
+{"id":"library/core/src/io/write.rs:237:be88425e649f","translation":"    /// [`ErrorKind::Interrupted`]: crate::io::ErrorKind::Interrupted"}
+{"id":"library/core/src/io/write.rs:239:fe4f1dcae2b0","translation":"    /// 如果缓冲区里没有数据，这个方法绝不会调用 [`write_vectored`]。"}
+{"id":"library/core/src/io/write.rs:241:4abaeb792064","translation":"    /// # 注意"}
+{"id":"library/core/src/io/write.rs:243:5c2e9dfc8ef5","translation":"    /// 和 [`write_vectored`] 不同，这个方法接收的是一个*可变*引用，它指向"}
+{"id":"library/core/src/io/write.rs:244:65ae92ad2b84","translation":"    /// 一个由 [`IoSlice`] 组成的切片，而不是不可变引用。这是因为我们需要"}
+{"id":"library/core/src/io/write.rs:245:62cb3ed6944b","translation":"    /// 修改这个切片，来记下已经写出去了哪些字节。"}
+{"id":"library/core/src/io/write.rs:247:3bead770e854","translation":"    /// 这个函数一旦返回，`bufs` 里的内容就是不确定的，因为"}
+{"id":"library/core/src/io/write.rs:248:4d67d0c18b79","translation":"    /// 这取决于需要调用多少次 [`write_vectored`]。最好把这个函数"}
+{"id":"library/core/src/io/write.rs:249:17e63fcd3846","translation":"    /// 理解为拿走了 `bufs` 的所有权（之后由它负责），"}
+{"id":"library/core/src/io/write.rs:250:c7c2465b625a","translation":"    /// 之后不要再用 `bufs`。那些底层缓冲区（各个"}
+{"id":"library/core/src/io/write.rs:251:c399a1fa170e","translation":"    /// [`IoSlice`] 指向它们，但说的不是 [`IoSlice`] 本身）没有变化，"}
+{"id":"library/core/src/io/write.rs:252:9c48cc7404c0","translation":"    /// 可以重复使用。"}
+{"id":"library/core/src/io/write.rs:254:9b731f7cb5ac","translation":"    /// [`write_vectored`]: Write::write_vectored"}
+{"id":"library/core/src/io/write.rs:256:7ff999753978","translation":"    /// # 示例"}
+{"id":"library/core/src/io/write.rs:295:6b79bee42969","translation":"    /// 把一个格式化好的字符串写进这个写入器，并返回过程中"}
+{"id":"library/core/src/io/write.rs:296:8eb6646df2fd","translation":"    /// 遇到的任何错误。"}
+{"id":"library/core/src/io/write.rs:298:858f8b942286","translation":"    /// 这个方法主要是用来配合"}
+{"id":"library/core/src/io/write.rs:299:89a161b4a6e8","translation":"    /// [`format_args!()`] 宏使用的，很少需要显式地"}
+{"id":"library/core/src/io/write.rs:300:a64ec0a73791","translation":"    /// 调用它。要调用这个方法，更应该选用 [`write!()`] 宏，"}
+{"id":"library/core/src/io/write.rs:301:459a68036e56","translation":"    /// 而不是自己直接调用。"}
+{"id":"library/core/src/io/write.rs:303:0eb026836067","translation":"    /// 这个函数内部用的是这个 trait 上的 [`write_all`] 方法，"}
+{"id":"library/core/src/io/write.rs:304:ee481a997f9c","translation":"    /// 所以只要没有收到错误，它就会一直写数据。"}
+{"id":"library/core/src/io/write.rs:305:33cdbcefda1a","translation":"    /// 这也意味着，只写了一部分的情况不会在这个"}

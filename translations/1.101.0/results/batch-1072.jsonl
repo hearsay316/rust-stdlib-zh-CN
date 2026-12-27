@@ -1,0 +1,25 @@
+{"id": "library/core/src/ptr/mod.rs:3:ef0f7e5011f5", "translation": "//! *[另请参阅指针的原始类型](pointer)。*"}
+{"id": "library/core/src/ptr/mod.rs:5:501a86ef3d11", "translation": "//! # 安全要求"}
+{"id": "library/core/src/ptr/mod.rs:7:711c6816c2aa", "translation": "//! 这个模块中的很多函数接受裸指针作为参数，并且从它们读取或者向它们写入。要"}
+{"id": "library/core/src/ptr/mod.rs:8:2fbdc3b10449", "translation": "//! 让这样做是安全的，这些指针必须对给定的访问*有效*。一个指针是否有效"}
+{"id": "library/core/src/ptr/mod.rs:9:81c1e4258330", "translation": "//! 取决于它被用于的操作（读还是写），以及被访问的内存的"}
+{"id": "library/core/src/ptr/mod.rs:10:23441b5c64fb", "translation": "//! 范围（也就是读/写了多少字节）——问“这个指针"}
+{"id": "library/core/src/ptr/mod.rs:11:289eaf73bd3d", "translation": "//! 有效吗”是没有意义的；必须问“这个指针对给定的访问有效吗”。大多数函数用 `*mut T`"}
+{"id": "library/core/src/ptr/mod.rs:12:fa03b4e85502", "translation": "//! 和 `*const T` 只访问一个值，在这种情况下文档会省略大小，并"}
+{"id": "library/core/src/ptr/mod.rs:13:13d0d9830e21", "translation": "//! 隐式假定它是 `size_of::<T>()` 个字节。"}
+{"id": "library/core/src/ptr/mod.rs:15:8ba8d881db50", "translation": "//! 关于有效性的精确规则还没有确定。目前"}
+{"id": "library/core/src/ptr/mod.rs:16:884343ae421d", "translation": "//! 提供的保证是非常少的："}
+{"id": "library/core/src/ptr/mod.rs:18:42afeaf36785", "translation": "//! * [空][null]指针*永远*对读/写无效。"}
+{"id": "library/core/src/ptr/mod.rs:19:51a2a870218a", "translation": "//! * 对于[大小为零][zst]的内存访问，*每个*非空指针对读/写都有效。"}
+{"id": "library/core/src/ptr/mod.rs:20:44b2d7f1acc6", "translation": "//!   下面几点只关心非零大小的访问。"}
+{"id": "library/core/src/ptr/mod.rs:21:9f965ee60178", "translation": "//! * 一个指针对读/写有效，必要（但并不总是充分）的条件是"}
+{"id": "library/core/src/ptr/mod.rs:22:2ce5333eeb5f", "translation": "//!   这个指针*可解引用*。这个指针的[来源信息][provenance]用来确定它是从哪次"}
+{"id": "library/core/src/ptr/mod.rs:23:f559f588e373", "translation": "//!   [分配][allocation]派生的；如果从该指针开始的、给定"}
+{"id": "library/core/src/ptr/mod.rs:24:05ca310315f4", "translation": "//!   大小的内存范围完全包含在那次分配的边界之内，这个指针就是可解引用的。注意"}
+{"id": "library/core/src/ptr/mod.rs:25:f21f754adcac", "translation": "//!   在 Rust 中，每个（栈上分配的）变量都被视为一次单独的分配。"}
+{"id": "library/core/src/ptr/mod.rs:26:1805e1f92e90", "translation": "//! * 这个模块中的函数执行的所有访问都是*非原子的*，这是就"}
+{"id": "library/core/src/ptr/mod.rs:27:df68a1466ad9", "translation": "//!   用于线程间同步的[原子操作][atomic operations]而言的。这意味着"}
+{"id": "library/core/src/ptr/mod.rs:28:331324fa1c7e", "translation": "//!   从不同的线程对同一个位置执行两个并发访问是"}
+{"id": "library/core/src/ptr/mod.rs:29:9023fb517da6", "translation": "//!   未定义行为，除非这两个访问都只从内存读取。"}
+{"id": "library/core/src/ptr/mod.rs:30:5cf0a8cb9984", "translation": "//! * 把引用转换成指针的结果对读/写有效，只要"}
+{"id": "library/core/src/ptr/mod.rs:31:d95566a7e719", "translation": "//!   底层分配还活着，并且没有引用（只有裸指针）被用来"}

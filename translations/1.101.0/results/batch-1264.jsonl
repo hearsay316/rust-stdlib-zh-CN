@@ -1,0 +1,26 @@
+{"id":"library/core/src/sync/atomic.rs:159:3ac038ccbf48","translation":"//! 以及针对指针大小原子类型的 \"ptr\"。"}
+{"id":"library/core/src/sync/atomic.rs:161:78b2e4c69558","translation":"//! [lock-free]: https://en.wikipedia.org/wiki/Non-blocking_algorithm"}
+{"id":"library/core/src/sync/atomic.rs:163:becceca33758","translation":"//! # 对只读内存的原子访问"}
+{"id":"library/core/src/sync/atomic.rs:165:890921908860","translation":"//! 一般来说，对只读内存的*所有*原子访问都是未定义行为。例如，尝试"}
+{"id":"library/core/src/sync/atomic.rs:166:7041eeade8c1","translation":"//! 做一个注定会失败的 `compare_exchange`（从概念上讲这是一个只读"}
+{"id":"library/core/src/sync/atomic.rs:167:516c60a07881","translation":"//! 操作），如果底层内存页被映射为只读，仍然可能导致段错误。由于"}
+{"id":"library/core/src/sync/atomic.rs:168:19b46cee8e6d","translation":"//! 原子 `load` 可能是用“比较并交换”操作实现的，所以即使是 `load` 也能"}
+{"id":"library/core/src/sync/atomic.rs:169:2c9716395624","translation":"//! 在只读内存上出错。"}
+{"id":"library/core/src/sync/atomic.rs:171:a0d47881ef6a","translation":"//! 在本节中，“只读内存”被定义为在"}
+{"id":"library/core/src/sync/atomic.rs:172:5eaf8ad98cca","translation":"//! 底层目标上是只读的内存，也就是说，这些页是用只读标志映射的，任何写入的尝试"}
+{"id":"library/core/src/sync/atomic.rs:173:79b1102a0d30","translation":"//! 都会导致页错误。特别是，一个指向按可读写方式映射的内存的 `&u128` 引用，"}
+{"id":"library/core/src/sync/atomic.rs:174:b5b3335d6ea8","translation":"//! *不*被认为是指向“只读内存”的。在 Rust 中，几乎所有内存"}
+{"id":"library/core/src/sync/atomic.rs:175:02e6305af447","translation":"//! 都是可读写的；唯一的例外是由 `const` 项或没有内部可变性的 `static` 项创建的内存，"}
+{"id":"library/core/src/sync/atomic.rs:176:8b11f06a0508","translation":"//! 以及操作系统通过平台特有的 API"}
+{"id":"library/core/src/sync/atomic.rs:177:9e5e0b55fcd8","translation":"//! 专门标记为只读的内存。"}
+{"id":"library/core/src/sync/atomic.rs:179:b922184493d0","translation":"//! 作为上述一般规则的一个例外，“足够小”的原子加载（使用"}
+{"id":"library/core/src/sync/atomic.rs:180:4058ac9cf80f","translation":"//! `Ordering::Relaxed`）的实现方式是能在只读内存上工作的，因此不是"}
+{"id":"library/core/src/sync/atomic.rs:181:e13fcdf03dfb","translation":"//! 未定义行为。什么样的加载算“足够小”，其确切的大小限制"}
+{"id":"library/core/src/sync/atomic.rs:182:7382cff10330","translation":"//! 取决于目标："}
+{"id":"library/core/src/sync/atomic.rs:184:3ba389758cac","translation":"//! | `target_arch` | 大小限制 |"}
+{"id":"library/core/src/sync/atomic.rs:185:0739819d9e1a","translation":"//! |---------------|---------|"}
+{"id":"library/core/src/sync/atomic.rs:186:e767a3bbfc66","translation":"//! | `x86`, `arm`, `loongarch32`, `mips`, `mips32r6`, `powerpc`, `riscv32`, `sparc`, `hexagon` | 4 字节 |"}
+{"id":"library/core/src/sync/atomic.rs:187:df47dc26a790","translation":"//! | `x86_64`, `aarch64`, `loongarch64`, `mips64`, `mips64r6`, `powerpc64`, `riscv64`, `sparc64`, `s390x` | 8 字节 |"}
+{"id":"library/core/src/sync/atomic.rs:189:63174bf4bdfa","translation":"//! 大于这个限制的原子加载，以及使用其他顺序的原子加载，"}
+{"id":"library/core/src/sync/atomic.rs:190:1cd40d8cf2fb","translation":"//! 即顺序不是 `Relaxed` 的，以及表中未列出的目标上的*所有*原子加载，在某些条件下可能仍然能在"}
+{"id":"library/core/src/sync/atomic.rs:191:5b48287bd848","translation":"//! 只读内存上工作，但这不是一个稳定的保证，不应该依赖"}

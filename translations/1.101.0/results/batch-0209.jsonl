@@ -1,0 +1,30 @@
+{"id":"library/alloc/src/rcs/rc.rs:88:3f5e6079b939","translation":"//! 并且只要还有任何 `Gadget` 指向 `Owner`，它占用的内存就一直不会被释放。"}
+{"id":"library/alloc/src/rcs/rc.rs:142:b2132ef99a84","translation":"//! 如果我们的需求变了，还需要能从"}
+{"id":"library/alloc/src/rcs/rc.rs:143:e80ce325010b","translation":"//! `Owner` 走到 `Gadget`，就会出问题。用 [`Rc`] 指针从 `Owner`"}
+{"id":"library/alloc/src/rcs/rc.rs:144:acc8bd998028","translation":"//! 指向 `Gadget`，就形成了循环引用（指针绕成一圈，互相指向）。这意味着它们的"}
+{"id":"library/alloc/src/rcs/rc.rs:145:aeefcc1dc225","translation":"//! 引用计数永远到不了 0，分配出来的那块内存也就永远不会被销毁："}
+{"id":"library/alloc/src/rcs/rc.rs:146:19fee5854d30","translation":"//! 这就是内存泄漏（该归还的内存一直没归还）。为了绕开这个问题，我们可以用 [`Weak`]"}
+{"id":"library/alloc/src/rcs/rc.rs:147:f048d2316bcc","translation":"//! 指针。"}
+{"id":"library/alloc/src/rcs/rc.rs:149:7a8cc29e24df","translation":"//! 实际上，Rust 本身就让这种循环很难在一开始"}
+{"id":"library/alloc/src/rcs/rc.rs:150:ccbd2c489744","translation":"//! 就被造出来。要想让两个值互相指向，它们当中必须有一个"}
+{"id":"library/alloc/src/rcs/rc.rs:151:2b15e6b756c7","translation":"//! 是可以修改的。这很难做到，因为 [`Rc`] 要保证"}
+{"id":"library/alloc/src/rcs/rc.rs:152:f23e70230311","translation":"//! 内存安全，所以只会交出指向它所包裹的值的共享引用（只读、可以同时有多个的引用），"}
+{"id":"library/alloc/src/rcs/rc.rs:153:5f4da8301544","translation":"//! 而这种引用不允许直接修改。我们需要把值里面"}
+{"id":"library/alloc/src/rcs/rc.rs:154:6b878a5e651b","translation":"//! 想修改的那部分包在 [`RefCell`] 里，它提供了*内部"}
+{"id":"library/alloc/src/rcs/rc.rs:155:3bdcc84d5c13","translation":"//! 可变性*：也就是一种通过共享引用来修改数据的方法。"}
+{"id":"library/alloc/src/rcs/rc.rs:156:194ff1cfa4ba","translation":"//! [`RefCell`] 会在程序运行时强制执行 Rust 的借用规则（使用引用时必须遵守的安全规定）。"}
+{"id":"library/alloc/src/rcs/rc.rs:231:e1583d342c88","translation":"//! [clone]: Clone::clone"}
+{"id":"library/alloc/src/rcs/rc.rs:232:30b9c71187e0","translation":"//! [`Cell`]: core::cell::Cell"}
+{"id":"library/alloc/src/rcs/rc.rs:233:246b9072f2d5","translation":"//! [`RefCell`]: core::cell::RefCell"}
+{"id":"library/alloc/src/rcs/rc.rs:234:087c3be69a20","translation":"//! [arc]: crate::sync::Arc"}
+{"id":"library/alloc/src/rcs/rc.rs:235:c59ea2aae9bc","translation":"//! [`Deref`]: core::ops::Deref"}
+{"id":"library/alloc/src/rcs/rc.rs:236:3575fa5f47ad","translation":"//! [downgrade]: Rc::downgrade"}
+{"id":"library/alloc/src/rcs/rc.rs:237:a3431ae396c6","translation":"//! [upgrade]: Weak::upgrade"}
+{"id":"library/alloc/src/rcs/rc.rs:238:c2e7b4be123d","translation":"//! [mutability]: core::cell#introducing-mutability-inside-of-something-immutable"}
+{"id":"library/alloc/src/rcs/rc.rs:239:5c852ad148a1","translation":"//! [fully qualified syntax]: https://doc.rust-lang.org/book/ch19-03-advanced-traits.html#fully-qualified-syntax-for-disambiguation-calling-methods-with-the-same-name"}
+{"id":"library/alloc/src/rcs/rc.rs:291:f87aa95fc4c8","translation":"/// 根据里面值的布局（数据在内存中的大小和排列方式）来计算 `RcInner<T>` 的布局"}
+{"id":"library/alloc/src/rcs/rc.rs:304:bdb002bd97d6","translation":"/// 一种单线程的引用计数（记录有多少个指针指向同一个值）指针。“Rc”是“Reference Counted”（引用计数）的缩写。"}
+{"id":"library/alloc/src/rcs/rc.rs:306:b8a8a9827098","translation":"/// 更多细节请看[模块级文档](./index.html)。"}
+{"id":"library/alloc/src/rcs/rc.rs:308:1e4d52fe9d09","translation":"/// `Rc` 的固有方法（类型自己定义的方法）全都是关联函数（要通过类型名来调用的函数）。也就是说，"}
+{"id":"library/alloc/src/rcs/rc.rs:309:5c49b54232e6","translation":"/// 调用时必须写成例如 [`Rc::get_mut(&mut value)`][get_mut]，而不是"}
+{"id":"library/alloc/src/rcs/rc.rs:310:9cfd42c803ac","translation":"/// `value.get_mut()`。这样做可以避免和内部类型 `T` 的方法冲突。"}

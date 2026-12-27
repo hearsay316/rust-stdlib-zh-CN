@@ -1,0 +1,29 @@
+{"id":"library/core/src/alloc/mod.rs:403:851259825c83","translation":"    /// 现在，新返回的指针是唯一可以用来访问这块内存的有效指针；所有权（负责管理这块内存的资格）"}
+{"id":"library/core/src/alloc/mod.rs:404:687de762e7ea","translation":"    /// 也经由它转交，并且对应的是更新后的布局（记录内存块大小和对齐要求的信息）。"}
+{"id":"library/core/src/alloc/mod.rs:406:dab33d0ac419","translation":"    /// 旧内存块开头 `old_layout.size()` 个字节里的内容会被搬进新的内存块，"}
+{"id":"library/core/src/alloc/mod.rs:407:79faed7d8c86","translation":"    /// 这项搬运由分配器（负责分配和释放内存的部件）完成。超出这个范围的那部分内存，内容是不确定的，应当"}
+{"id":"library/core/src/alloc/mod.rs:408:732bbe63d1db","translation":"    /// 当作尚未初始化（里面还没有写入有用的数据）；想把新增的字节全部清零，请用 [`grow_zeroed`]。"}
+{"id":"library/core/src/alloc/mod.rs:410:0dbbba0adb34","translation":"    /// 如果这个方法返回 `Err`，调用方（调用这个方法的代码）会重新取得整块内存的所有权。"}
+{"id":"library/core/src/alloc/mod.rs:411:610fc676809f","translation":"    /// 内存里的内容保持原样，`ptr` 仍然可以用来对这块内存进行读取和写入。"}
+{"id":"library/core/src/alloc/mod.rs:413:a02f5173272d","translation":"    /// # 安全要求"}
+{"id":"library/core/src/alloc/mod.rs:415:24e3e0306075","translation":"    /// * `ptr` 必须指向一块从当前这个分配器（或者一个等价的分配器）那里取得的内存，"}
+{"id":"library/core/src/alloc/mod.rs:416:33aff5b44339","translation":"    /// * `old_layout` 必须[*适合*][*fit*]这块内存（`new_layout` 这个参数不需要适合它），"}
+{"id":"library/core/src/alloc/mod.rs:417:13225d496774","translation":"    /// * `new_layout.size()` 必须大于或等于 `old_layout.size()`，并且"}
+{"id":"library/core/src/alloc/mod.rs:418:3216cca3c250","translation":"    /// * 必须遵守分配器关于所有权的约定。"}
+{"id":"library/core/src/alloc/mod.rs:420:f3d5788642e3","translation":"    /// 注意，`new_layout.align()` 可以和 `old_layout.align()` 不一样。"}
+{"id":"library/core/src/alloc/mod.rs:422:1cceea0c207c","translation":"    /// # 错误"}
+{"id":"library/core/src/alloc/mod.rs:424:83a63807e2e0","translation":"    /// 在下面的情况下返回 `Err`：新布局不满足分配器对大小和"}
+{"id":"library/core/src/alloc/mod.rs:425:b0642784d9e4","translation":"    /// 对齐（要求内存地址是某个数的倍数）的限制，或者扩大内存块因为别的原因失败了。"}
+{"id":"library/core/src/alloc/mod.rs:427:a1d907e58025","translation":"    /// 建议各个实现在内存耗尽时返回 `Err`，而不是"}
+{"id":"library/core/src/alloc/mod.rs:428:d79da919ac0c","translation":"    /// 中止程序，但这并不是硬性要求。（具体来说，*允许*基于"}
+{"id":"library/core/src/alloc/mod.rs:429:cb1443db3741","translation":"    /// 一个底层的原生分配库（系统或运行环境自带的那一层分配库）来实现这个 trait（规定类型需要提供哪些能力的约定），即使那个库在内存耗尽时会中止程序。）"}
+{"id":"library/core/src/alloc/mod.rs:431:ca4cee9c98b0","translation":"    /// 如果调用方想在遇到分配错误时停止后续的计算，建议"}
+{"id":"library/core/src/alloc/mod.rs:432:372e6b457cd9","translation":"    /// 调用 [`handle_alloc_error`] 函数，而不是直接调用 `panic!` 或类似的东西。"}
+{"id":"library/core/src/alloc/mod.rs:435:b3c0a451a00e","translation":"    /// # 示例"}
+{"id":"library/core/src/alloc/mod.rs:474:b39c0169814c","translation":"    /// [`handle_alloc_error`]: ../../alloc/alloc/fn.handle_alloc_error.html"}
+{"id":"library/core/src/alloc/mod.rs:475:086b523a09e5","translation":"    /// [*fit*]: #memory-fitting"}
+{"id":"library/core/src/alloc/mod.rs:476:cf4089507ad0","translation":"    /// [*ownership*]: #memory-ownership"}
+{"id":"library/core/src/alloc/mod.rs:477:577f1bbda75a","translation":"    /// [`grow_zeroed`]: Allocator::grow_zeroed"}
+{"id":"library/core/src/alloc/mod.rs:505:2e7c59a7facc","translation":"    /// 行为和 [`grow`] 一样，但它还会保证新增的内容在"}
+{"id":"library/core/src/alloc/mod.rs:506:911139e48103","translation":"    /// 返回之前都被设成零。"}
+{"id":"library/core/src/alloc/mod.rs:508:026fea365f9c","translation":"    /// 这个方法和 [`grow`] 有相同的约定，另外还多了下面几点："}

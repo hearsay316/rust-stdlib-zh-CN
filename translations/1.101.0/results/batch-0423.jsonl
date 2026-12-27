@@ -1,0 +1,32 @@
+{"id":"library/core/src/clone.rs:482:71dd166149c5","translation":"/// 你正在实现这样的容器，或者在以其他方式显式地管理某块已分配的内存，"}
+{"id":"library/core/src/clone.rs:483:177a5e733667","translation":"/// 或者正在实现 `CloneToUninit` 本身。"}
+{"id":"library/core/src/clone.rs:485:b6ceea469ac7","translation":"/// # 安全要求"}
+{"id":"library/core/src/clone.rs:487:cac39e9763c1","translation":"/// 各个实现必须保证：当 `.clone_to_uninit(dest)` 正常返回、而不是"}
+{"id":"library/core/src/clone.rs:488:d3f6ab99cc37","translation":"/// 引发 panic（程序因出错而中止正常流程）时，`*dest` 总是被留在一个已初始化的状态，里面是一个类型为 `Self` 的有效值。"}
+{"id":"library/core/src/clone.rs:490:9ec944c65eb0","translation":"/// # 示例"}
+{"id":"library/core/src/clone.rs:495:8a7e0cfe9cc8","translation":"/// 如果你在定义一个 trait，可以把 `CloneToUninit` 加为父 trait（supertrait，要实现某个 trait 就必须先实现的那种 trait），这样"}
+{"id":"library/core/src/clone.rs:496:0eb6acaa4f91","translation":"/// 你的 trait 的 `dyn` 值就可以被克隆了："}
+{"id":"library/core/src/clone.rs:525:4395132d631b","translation":"/// 下面是一个为自定义 DST（动态大小类型）实现 `CloneToUninit` 的例子。"}
+{"id":"library/core/src/clone.rs:526:0a009f7b1a53","translation":"/// （它本质上是一种简化版，模拟了 `derive(CloneToUninit)` 会做的事，"}
+{"id":"library/core/src/clone.rs:527:005be030ece8","translation":"/// 如果真有这样的派生宏的话。）"}
+{"id":"library/core/src/clone.rs:596:7de37854e8d1","translation":"/// # 另请参阅"}
+{"id":"library/core/src/clone.rs:598:1a49ab64344c","translation":"/// * [`Clone::clone_from`] 是一个安全的函数，当 [`Self: Sized`](Sized)"}
+{"id":"library/core/src/clone.rs:599:224a2028a364","translation":"///   且目标位置已经初始化时，可以用它来代替；它也许能复用"}
+{"id":"library/core/src/clone.rs:600:a029ab9d9543","translation":"///   目标位置已经拥有的内存分配，而 `clone_to_uninit` 做不到，因为它的目标位置被假定是"}
+{"id":"library/core/src/clone.rs:601:31e823563bd7","translation":"///   未初始化的。"}
+{"id":"library/core/src/clone.rs:602:9ecacfc8eb09","translation":"/// * [`ToOwned`]，它会分配一个新的目标容器。"}
+{"id":"library/core/src/clone.rs:604:efbf916967db","translation":"/// [`ToOwned`]: ../../std/borrow/trait.ToOwned.html"}
+{"id":"library/core/src/clone.rs:605:06b09c6cc757","translation":"/// [DST]: https://doc.rust-lang.org/reference/dynamically-sized-types.html"}
+{"id":"library/core/src/clone.rs:606:b41e67353e74","translation":"/// [trait object]: https://doc.rust-lang.org/reference/types/trait-object.html"}
+{"id":"library/core/src/clone.rs:609:9be140d05a50","translation":"    /// 执行从 `self` 到 `dest` 的复制赋值（copy-assignment，把一个值复制过来，赋给目标）。"}
+{"id":"library/core/src/clone.rs:611:031963d3e752","translation":"    /// 这类似于 `std::ptr::write(dest.cast(), self.clone())`，"}
+{"id":"library/core/src/clone.rs:612:d9e796b06a68","translation":"    /// 区别在于 `Self` 可以是动态大小类型（[`!Sized`](Sized)）。"}
+{"id":"library/core/src/clone.rs:614:545388a3e6b2","translation":"    /// 在调用这个函数之前，`dest` 可以指向未初始化（还不能当作有效值来读）的内存。"}
+{"id":"library/core/src/clone.rs:615:4fd712b0f3da","translation":"    /// 调用这个函数之后，`dest` 将指向已初始化的内存；此时"}
+{"id":"library/core/src/clone.rs:616:8341ae1e8267","translation":"    /// 用这个指针再配上[指针元数据][pointer metadata]（pointer metadata，胖指针里除了地址以外附带的信息）来创建一个 `&Self` 引用，是健全的（不会造成未定义行为），这些元数据取自"}
+{"id":"library/core/src/clone.rs:617:4f508266b4dc","translation":"    /// `self`。"}
+{"id":"library/core/src/clone.rs:619:ea5fd3b792c3","translation":"    /// # 安全要求"}
+{"id":"library/core/src/clone.rs:621:16229cb561e4","translation":"    /// 如果违反了下面任何一个条件，行为就是未定义的："}
+{"id":"library/core/src/clone.rs:623:1ef75368b5bd","translation":"    /// * `dest` 必须对写入[有效][valid]，范围是 `size_of_val(self)` 个字节。"}
+{"id":"library/core/src/clone.rs:624:2fec5e1d5e5e","translation":"    /// * `dest` 必须按 `align_of_val(self)` 正确对齐。"}
+{"id":"library/core/src/clone.rs:626:58f57da0089f","translation":"    /// [valid]: crate::ptr#safety"}

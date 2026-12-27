@@ -1,0 +1,28 @@
+{"id":"library/std/src/sys/platform_version/darwin/public_extern.rs:51:59bf01230230","translation":"//! 由 `libxpc` 提供的 `_availability_version_check` 可查询版本（它同时面向两个平台，因此"}
+{"id":"library/std/src/sys/platform_version/darwin/public_extern.rs:52:966c267a37f5","translation":"//! 需要用平台参数区分 macOS 和 Mac Catalyst）。不过，"}
+{"id":"library/std/src/sys/platform_version/darwin/public_extern.rs:53:309b993eb37e","translation":"//! 使用它可能不太安全，见："}
+{"id":"library/std/src/sys/platform_version/darwin/public_extern.rs:54:e17d9e623bb6","translation":"//! - <https://reviews.llvm.org/D150397>"}
+{"id":"library/std/src/sys/platform_version/darwin/public_extern.rs:55:31b2763653b2","translation":"//! - <https://github.com/llvm/llvm-project/issues/64227>"}
+{"id":"library/std/src/sys/platform_version/darwin/public_extern.rs:57:47e781787122","translation":"//! 此外，为了支持旧版系统，无论如何都得实现通过 PList 查询版本的办法。"}
+{"id":"library/std/src/sys/platform_version/darwin/public_extern.rs:58:1fc769b20347","translation":"//! 所以不如所有版本都用这套办法（函数内联，也就是把函数体展开到调用处之后，还能进一步优化）。"}
+{"id":"library/std/src/sys/platform_version/darwin/public_extern.rs:64:b9b0070af43a","translation":"/// 判断当前平台的操作系统版本是否不低于给定版本。"}
+{"id":"library/std/src/sys/platform_version/darwin/public_extern.rs:66:8373bd470ab7","translation":"/// 第一个参数是调用方二进制文件的 _基础_ Mach-O（可执行文件格式）平台（例如 `PLATFORM_MACOS`、`PLATFORM_IOS` 等，"}
+{"id":"library/std/src/sys/platform_version/darwin/public_extern.rs:67:4976e278a551","translation":"/// 但不包括 `PLATFORM_IOSSIMULATOR` 或 `PLATFORM_MACCATALYST`）。"}
+{"id":"library/std/src/sys/platform_version/darwin/public_extern.rs:69:2a18a91b3bd5","translation":"/// Clang 在编译时就确定了这些参数。借助 LTO（链接时优化）做内联，应该能把版本号的各部分"}
+{"id":"library/std/src/sys/platform_version/darwin/public_extern.rs:70:5338d257892a","translation":"/// 合并到一个 `u32` 中，让比较更快，也应该能让"}
+{"id":"library/std/src/sys/platform_version/darwin/public_extern.rs:71:89057858c252","translation":"/// 对 `BASE_TARGET_PLATFORM` 的检查无需实际执行。"}
+{"id":"library/std/src/sys/platform_version/darwin/public_extern.rs:149:a9feb07c74c6","translation":"/// 旧版的可用性检查入口。使用较旧版本的 Clang 编译时会用到。"}
+{"id":"library/std/src/sys/platform_version/darwin/tests.rs:65:a0184aa4d78b","translation":"/// 用实际收集到的多种 PList 测试解析功能。这是为了确认："}
+{"id":"library/std/src/sys/platform_version/darwin/tests.rs:66:014b6a02b4cf","translation":"/// 如果将来改为不借助 CoreFoundation 来解析，"}
+{"id":"library/std/src/sys/platform_version/darwin/tests.rs:67:89403e4a2b36","translation":"/// 即使在旧平台上也仍能正常工作。"}
+{"id":"library/std/src/sys/platform_version/mod.rs:1:f322ce5465ea","translation":"//! 在运行时查询操作系统或平台的版本。"}
+{"id":"library/std/src/sys/platform_version/mod.rs:3:f25451615357","translation":"//! 参见 [RFC 3750](https://github.com/rust-lang/rfcs/pull/3750), 它讨论的是"}
+{"id":"library/std/src/sys/platform_version/mod.rs:4:91c8f8c8eaf9","translation":"//! 在编译时检测版本。"}
+{"id":"library/std/src/sys/platform_version/mod.rs:6:ca85b40b08d9","translation":"//! 另见 `os_info` crate。"}
+{"id":"library/std/src/sys/process/env.rs:6:bf019a7d168f","translation":"/// 记录对环境变量的一组改动。"}
+{"id":"library/std/src/sys/process/env.rs:117:7d3f5d029b38","translation":"/// 遍历所有最终确定的环境变量的迭代器（逐个取出元素的工具）。"}
+{"id":"library/std/src/sys/process/env.rs:119:3796ae011a40","translation":"/// 这个结构体由"}
+{"id":"library/std/src/sys/process/env.rs:120:bf92da7e0831","translation":"/// [`Command::get_resolved_envs`][crate::process::Command::get_resolved_envs] 创建。详情请见该方法的"}
+{"id":"library/std/src/sys/process/env.rs:121:854db38de732","translation":"/// 文档。"}
+{"id":"library/std/src/sys/process/uefi.rs:948:dd88e45ac8db","translation":"/// 创建一张记录环境变量改动的映射表（按键查值的表）。这样就能高效地"}
+{"id":"library/std/src/sys/process/uefi.rs:949:e475f3203eb6","translation":"/// 设置或撤销对环境变量的改动。"}

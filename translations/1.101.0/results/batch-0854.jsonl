@@ -1,0 +1,30 @@
+{"id":"library/core/src/num/imp/fmt.rs:30:2bbc79774761","translation":"    /// 把一个部分写入调用者提供的缓冲区。"}
+{"id":"library/core/src/num/imp/fmt.rs:31:7b7bdd799512","translation":"    /// 返回写入的字节数；如果缓冲区不够大，则返回 `None`。"}
+{"id":"library/core/src/num/imp/fmt.rs:32:c2f53ffb4e75","translation":"    /// （这时缓冲区里可能已经留下一部分写了一半的内容；不要依赖这一点。）"}
+{"id":"library/core/src/num/imp/fmt.rs:59:8a69353b28d6","translation":"/// 格式化结果，包含一个或多个部分。"}
+{"id":"library/core/src/num/imp/fmt.rs:60:ca933a3e316b","translation":"/// 可以把它写入字节缓冲区，或者转换成堆上分配的字符串。"}
+{"id":"library/core/src/num/imp/fmt.rs:64:3ffa769abe76","translation":"    /// 表示符号的字节切片，可能是 `\"\"`、`\"-\"` 或 `\"+\"`。"}
+{"id":"library/core/src/num/imp/fmt.rs:66:36c5f8e665bb","translation":"    /// 格式化后的各个部分，输出时排在符号和可选的补零之后。"}
+{"id":"library/core/src/num/imp/fmt.rs:71:7c937d32d6e1","translation":"    /// 返回合并后的格式化结果的字节长度。"}
+{"id":"library/core/src/num/imp/fmt.rs:73:4a99752a293f","translation":"    /// 如果实际长度更大，结果就停在 `usize::MAX`（饱和：到了最大值就不再增加）。"}
+{"id":"library/core/src/num/imp/fmt.rs:75:970c6f0218ce","translation":"    /// 这一点在 16 位目标平台上是有实际意义的：在那里，指数形式的格式化可能超出"}
+{"id":"library/core/src/num/imp/fmt.rs:76:8d0dfca5d7e6","translation":"    /// `usize::MAX`，因为它要输出 `u16::MAX` 个结尾的零，再加上 `\"1.\"` / `\"e0\"`。"}
+{"id":"library/core/src/num/imp/fmt.rs:81:7c9323eb78b4","translation":"    /// 把所有格式化后的部分写入调用者提供的缓冲区。"}
+{"id":"library/core/src/num/imp/fmt.rs:82:c280a7dcab75","translation":"    /// 返回写入的字节数；如果缓冲区不够大，则返回 `None`。"}
+{"id":"library/core/src/num/imp/fmt.rs:83:e2bf57789e65","translation":"    /// （这时缓冲区里可能已经留下一部分写了一半的内容；不要依赖这一点。）"}
+{"id":"library/core/src/num/imp/int_bits.rs:1:717b1df0ea71","translation":"//! `uN::extract_bits` 和 `uN::deposit_bits` 的实现"}
+{"id":"library/core/src/num/imp/int_bits.rs:3:6591b606b8c5","translation":"//! 就这个实现而言，可以把这两个操作想成"}
+{"id":"library/core/src/num/imp/int_bits.rs:4:e6710da98ee3","translation":"//! 把输入的各个位当作一个列表来处理，并从最低"}
+{"id":"library/core/src/num/imp/int_bits.rs:5:c4f82e497e22","translation":"//! 有效位（最右边、代表最小数值的那一位）开始。提取（extraction）就像 `Vec::retain`，它会删掉"}
+{"id":"library/core/src/num/imp/int_bits.rs:6:6b596efed4a0","translation":"//! 掩码（mask，用来标记保留哪些位的一串 0 和 1）中为 0 的位置上的位。沉积（deposition）则像反过来做，"}
+{"id":"library/core/src/num/imp/int_bits.rs:7:5547edd629f6","translation":"//! 做法是把提取本来会删掉的那些零插回去。"}
+{"id":"library/core/src/num/imp/int_bits.rs:9:7f278b57f279","translation":"//! 关键观察：每一个被提取或沉积的位都需要移动一定的位数，这个数等于"}
+{"id":"library/core/src/num/imp/int_bits.rs:10:7b4b90d2de99","translation":"//! 掩码里从开头数到与它对应的那一位为止，零的个数。"}
+{"id":"library/core/src/num/imp/int_bits.rs:12:682d970422fa","translation":"//! 想到了这一点，总体思路就是把操作拆成"}
+{"id":"library/core/src/num/imp/int_bits.rs:13:2465fe85f4d3","translation":"//! `0..log2(BITS)` 范围内的一连串阶段，每个阶段把一部分"}
+{"id":"library/core/src/num/imp/int_bits.rs:14:7f61a5933505","translation":"//! 位移动 `n = 1 << stage` 这么多格。每个阶段用的掩码是"}
+{"id":"library/core/src/num/imp/int_bits.rs:15:9f92c8a4315a","translation":"//! 通过对掩码中的零做前缀计数（从头累加到每个位置）算出来的。"}
+{"id":"library/core/src/num/imp/int_bits.rs:17:3d6cd3811023","translation":"//! # 提取"}
+{"id":"library/core/src/num/imp/int_bits.rs:19:2565f44445e4","translation":"//! 把输入看成一段段连续的数据（位串 A,B,C,...），"}
+{"id":"library/core/src/num/imp/int_bits.rs:20:6cb1b0b56766","translation":"//! 它们被固定宽度的零组（用 '.' 表示）隔开，一开始宽度为 `n = 1`。"}
+{"id":"library/core/src/num/imp/int_bits.rs:21:02ceec1e669b","translation":"//! 数着零组的个数，每个阶段把奇数编号的那些数据段"}

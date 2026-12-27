@@ -1,0 +1,31 @@
+{"id":"library/core/src/num/bfloat.rs:164:8478c44008b9","translation":"    /// * 在所有受支持的平台上，浮点数和整数的字节序（endianness，多字节数据里各个字节排列的先后顺序）都相同。"}
+{"id":"library/core/src/num/bfloat.rs:165:3d2d4dd41ddf","translation":"    /// * IEEE 754 非常精确地规定了浮点数的位布局（各个二进制位怎样排列）。"}
+{"id":"library/core/src/num/bfloat.rs:167:7e56492ca143","translation":"    /// 不过有一点要注意：在 2008 版的 IEEE 754 之前，"}
+{"id":"library/core/src/num/bfloat.rs:168:06fd930b45e4","translation":"    /// NaN 的信号位（signaling bit）该怎么解释，其实并没有规定。大多数平台"}
+{"id":"library/core/src/num/bfloat.rs:169:c4d43432b88c","translation":"    /// （尤其是 x86 和 ARM）选择了后来最终在 2008 年"}
+{"id":"library/core/src/num/bfloat.rs:170:075d096f634f","translation":"    /// 被定为标准的那种解释，但有些平台没有这样做（尤其是 MIPS）。结果是，"}
+{"id":"library/core/src/num/bfloat.rs:171:3ba399beb12a","translation":"    /// MIPS 上的信号 NaN（signaling NaN）在 x86 上全都是静默 NaN（quiet NaN），反过来也一样。"}
+{"id":"library/core/src/num/bfloat.rs:173:614685bb31a5","translation":"    /// 与其设法让“是不是信号 NaN”这一性质在各个平台上都保持不变，这个"}
+{"id":"library/core/src/num/bfloat.rs:174:22bec6866221","translation":"    /// 实现更愿意原样保留每一个二进制位。这意味着，"}
+{"id":"library/core/src/num/bfloat.rs:175:0b71800abaf0","translation":"    /// NaN 里编码的任何载荷（payload）都会被保留，即使这个方法的结果"}
+{"id":"library/core/src/num/bfloat.rs:176:362889056f47","translation":"    /// 通过网络从一台 x86 机器发到了 MIPS 机器上。"}
+{"id":"library/core/src/num/bfloat.rs:178:8f8c463501ef","translation":"    /// 如果这个方法的结果只由生成它的同一种"}
+{"id":"library/core/src/num/bfloat.rs:179:2e70489e9ebb","translation":"    /// 处理器架构（architecture，这里指 CPU 的类型）来处理，那就没有可移植性（换到别的平台上还能不能正常工作）方面的问题。"}
+{"id":"library/core/src/num/bfloat.rs:181:06ab277a92db","translation":"    /// 如果输入不是 NaN，那就没有可移植性方面的问题。"}
+{"id":"library/core/src/num/bfloat.rs:183:3e271321c249","translation":"    /// 如果你不关心“是不是信号 NaN”（很可能你并不关心），那就没有"}
+{"id":"library/core/src/num/bfloat.rs:184:e4b44bd4d85d","translation":"    /// 可移植性方面的问题。"}
+{"id":"library/core/src/num/bfloat.rs:186:28c97ba9d61e","translation":"    /// 注意，这个函数和 `as` 转换不一样：后者试图"}
+{"id":"library/core/src/num/bfloat.rs:187:0b0d4186f1e6","translation":"    /// 保留的是*数值*，而不是二进制位。"}
+{"id":"library/core/src/num/bfloat.rs:206:cfe0b64ef248","translation":"    /// 按位重解释（直接把内存里的二进制位当作另一种类型来看，不做数值转换）为 `u16`。"}
+{"id":"library/core/src/num/bfloat.rs:208:f8fb9c0604fa","translation":"    /// 目前在所有平台上，这都与 `transmute::<f16b, u16>(self)` 完全相同。"}
+{"id":"library/core/src/num/bfloat.rs:210:bc750834383f","translation":"    /// 关于这个操作的可移植性（换到别的平台上还能不能正常工作）有一些讨论，请参见 [`from_bits`](#method.from_bits)；"}
+{"id":"library/core/src/num/bfloat.rs:211:db8777a45134","translation":"    /// 其实这方面几乎没有任何问题。"}
+{"id":"library/core/src/num/bfloat.rs:213:b2bc0be60e59","translation":"    /// 注意，这个函数和 `as` 转换不一样：后者试图"}
+{"id":"library/core/src/num/bfloat.rs:214:420ecdb29e7e","translation":"    /// 保留的是*数值*，而不是二进制位。"}
+{"id":"library/core/src/num/complex.rs:4:f7eb82b8e7fc","translation":"/// 以直角坐标形式（rectangular form，也就是写成“实部 + 虚部”的形式）表示的[复数][complex number]。"}
+{"id":"library/core/src/num/complex.rs:6:d62d180cbcfe","translation":"/// # 基本运算"}
+{"id":"library/core/src/num/complex.rs:8:e8502f7749fa","translation":"/// 当 `T` 支持加法、减法和取负时，`Complex<T>` 也支持这些运算。求共轭（conjugation，也就是把虚部的正负号反过来）"}
+{"id":"library/core/src/num/complex.rs:9:f96235d5d4da","translation":"/// 则要求 `T` 支持取负。"}
+{"id":"library/core/src/num/complex.rs:36:60057ef6dcad","translation":"/// # 浮点复数的乘法和除法"}
+{"id":"library/core/src/num/complex.rs:38:c106cb465899","translation":"/// 乘法和除法按照教科书上的公式来做，只是它们会试图"}
+{"id":"library/core/src/num/complex.rs:39:eb693409ba59","translation":"/// 修正计算过程中间步骤的溢出（结果超出了能表示的范围）。"}

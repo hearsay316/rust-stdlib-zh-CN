@@ -1,0 +1,26 @@
+{"id":"library/std/src/sys/process/windows/child_pipe.rs:38:bb888e264756","translation":"/// 和子进程通信的管道。于是这个函数改用 NT API（Windows 的底层接口）"}
+{"id":"library/std/src/sys/process/windows/child_pipe.rs:39:e76fdfaf8549","translation":"/// 来创建管道：一端的句柄（`ours`）是异步的，另一端的句柄"}
+{"id":"library/std/src/sys/process/windows/child_pipe.rs:40:d0233fdc7f45","translation":"/// 是同步的，可以由子进程继承并用作控制台句柄"}
+{"id":"library/std/src/sys/process/windows/child_pipe.rs:41:dfb0997b57bc","translation":"/// （`theirs`）。"}
+{"id":"library/std/src/sys/process/windows/child_pipe.rs:43:1180666eb349","translation":"/// 管道的两端（ours 和 theirs）都 *没有* 固定为读端或写端。"}
+{"id":"library/std/src/sys/process/windows/child_pipe.rs:44:66441811893b","translation":"/// 每一端只支持读或只支持写；哪端读、哪端写，取决于"}
+{"id":"library/std/src/sys/process/windows/child_pipe.rs:45:e4794c88ce25","translation":"/// 传入的布尔标志（只有真、假两种取值）。如果 `ours_readable` 为 `true`，则 `ours` 可读，"}
+{"id":"library/std/src/sys/process/windows/child_pipe.rs:46:f1d1b1880dde","translation":"/// `theirs` 可写。反过来，如果 `ours_readable` 为 `false`，则 `ours`"}
+{"id":"library/std/src/sys/process/windows/child_pipe.rs:47:a363a8fb6ed2","translation":"/// 可写，而 `theirs` 可读。"}
+{"id":"library/std/src/sys/process/windows/child_pipe.rs:49:3a7ab1727321","translation":"/// 另外，`ours` 这一端的句柄总是以重叠 I/O 模式（支持异步读写）打开。"}
+{"id":"library/std/src/sys/process/windows/child_pipe.rs:50:ec3c7d12ba4c","translation":"/// 严格来说，它只能配合"}
+{"id":"library/std/src/sys/process/windows/child_pipe.rs:51:400a479c2696","translation":"/// `OVERLAPPED` 实例使用。不过，只要保证同一时刻只发起一次操作，"}
+{"id":"library/std/src/sys/process/windows/child_pipe.rs:52:2601d2fd275a","translation":"/// 不这样用也能正常工作（这里确实保证了这一点）。"}
+{"id":"library/std/src/sys/process/windows/child_pipe.rs:192:3fcd7e59b512","translation":"/// 接收一条异步源管道，返回一条同步管道，"}
+{"id":"library/std/src/sys/process/windows/child_pipe.rs:193:25a02e935414","translation":"/// 以便交给子进程。"}
+{"id":"library/std/src/sys/process/windows/child_pipe.rs:195:4e151b6da90a","translation":"/// 做法是新建一套管道，再启动一个线程（程序中的一条执行路线），"}
+{"id":"library/std/src/sys/process/windows/child_pipe.rs:196:b3e821d335c8","translation":"/// 在源管道和同步管道之间转发消息。"}
+{"id":"library/std/src/sys/process/windows/child_pipe.rs:325:5b0fa80e0f73","translation":"    /// 等待本模块创建的匿名管道上的异步读写完成。"}
+{"id":"library/std/src/sys/process/windows/child_pipe.rs:327:b0e6ad798d59","translation":"    /// 此函数封装了 [`ReadFileEx`] 或 [`WriteFileEx`]，"}
+{"id":"library/std/src/sys/process/windows/child_pipe.rs:328:27a6fea25565","translation":"    /// 用[异步过程调用][Asynchronous Procedure Call]（APC：在操作完成时安排线程执行一段代码）等待读写完成。"}
+{"id":"library/std/src/sys/process/windows/child_pipe.rs:330:c29737177eec","translation":"    /// 注意：不要对不是由我们创建的句柄使用这个函数。"}
+{"id":"library/std/src/sys/process/windows/child_pipe.rs:332:9956ed5b8ccc","translation":"    /// # 安全要求"}
+{"id":"library/std/src/sys/process/windows/child_pipe.rs:334:5ea4b4d6cb39","translation":"    /// `buf` 必须指向一块可以读取或写入的缓冲区（临时存放数据的内存），"}
+{"id":"library/std/src/sys/process/windows/child_pipe.rs:335:bff7022badb7","translation":"    /// 且最多读写 `len` 字节。`AlertableIoFn` 必须是 `ReadFileEx` 或 `WriteFileEx`。"}
+{"id":"library/std/src/sys/process/windows/child_pipe.rs:337:32110699bf7b","translation":"    /// [`ReadFileEx`]: https://docs.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-readfileex"}
+{"id":"library/std/src/sys/process/windows/child_pipe.rs:338:0446e5e53f12","translation":"    /// [`WriteFileEx`]: https://docs.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-writefileex"}

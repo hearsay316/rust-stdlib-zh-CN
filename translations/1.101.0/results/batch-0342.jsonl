@@ -1,0 +1,36 @@
+{"id":"library/core/src/array/mod.rs:934:81f61b391a5f","translation":"/// 数组初始化完成后，用 `mem::forget` 解除这个守卫（让它不再起作用）。"}
+{"id":"library/core/src/array/mod.rs:936:bfd3a6274cf6","translation":"/// # 安全要求"}
+{"id":"library/core/src/array/mod.rs:938:b82c6be517b3","translation":"/// 对这个结构体的所有写访问都是 unsafe（不安全操作，编译器不会帮你检查），并且必须保证"}
+{"id":"library/core/src/array/mod.rs:939:6aab72999deb","translation":"/// `initialized`（已初始化元素的个数）的计数是正确的。"}
+{"id":"library/core/src/array/mod.rs:941:1c50d0e1e84f","translation":"/// 为了尽量减少间接层（多绕一道弯的访问方式），这些字段仍然是 pub（公开）的，"}
+{"id":"library/core/src/array/mod.rs:942:d71c4cb724c7","translation":"/// 但调用者至少应该使用 `push_unchecked`，以此表明这里正在做不安全的事情。"}
+{"id":"library/core/src/array/mod.rs:944:b15859b54996","translation":"    /// 要被初始化的那个数组。"}
+{"id":"library/core/src/array/mod.rs:946:d6886838cda3","translation":"    /// 到目前为止已经初始化的元素个数。"}
+{"id":"library/core/src/array/mod.rs:951:f6c8a2ede5f7","translation":"    /// 往数组里添加一个元素，并更新“已初始化元素”的计数器。"}
+{"id":"library/core/src/array/mod.rs:953:02c02e81e8fe","translation":"    /// # 安全要求"}
+{"id":"library/core/src/array/mod.rs:955:1492adf0630d","translation":"    /// 已初始化的元素不能超过 N 个。"}
+{"id":"library/core/src/array/mod.rs:981:eaa93d1906c7","translation":"/// 在数组从后往前增量初始化期间起保护作用的 panic 守卫。"}
+{"id":"library/core/src/array/mod.rs:983:a9c8b9c8818d","translation":"/// 数组的元素是从末尾开始、朝着开头的方向逐个填入的。"}
+{"id":"library/core/src/array/mod.rs:984:b49562a37f09","translation":"/// 数组完全初始化之后，用 `mem::forget` 让守卫失效。"}
+{"id":"library/core/src/array/mod.rs:986:409216c6eab1","translation":"/// # 安全要求"}
+{"id":"library/core/src/array/mod.rs:988:8295ec8dce9e","translation":"/// 对这个结构体的所有写访问都是 unsafe，并且必须保证"}
+{"id":"library/core/src/array/mod.rs:989:fbd72397bd85","translation":"/// `initialized` 元素的计数是正确的。"}
+{"id":"library/core/src/array/mod.rs:991:6a71add677d5","translation":"    /// 要被初始化的那个数组（会从末尾开始填充）。"}
+{"id":"library/core/src/array/mod.rs:993:4e1534707d35","translation":"    /// 到目前为止已经初始化的元素个数。"}
+{"id":"library/core/src/array/mod.rs:998:0f58c0fe16c6","translation":"    /// 往数组里添加一个元素，并更新“已初始化元素”的计数器。"}
+{"id":"library/core/src/array/mod.rs:1000:fb3e872668d6","translation":"    /// # 安全要求"}
+{"id":"library/core/src/array/mod.rs:1002:32e92dfcebed","translation":"    /// 已初始化的元素不能超过 N 个。"}
+{"id":"library/core/src/array/mod.rs:1029:414c6aae469e","translation":"/// 从 `iter` 中取出 `N` 个元素，把它们作为一个数组返回。如果迭代器"}
+{"id":"library/core/src/array/mod.rs:1030:e09793fb2b81","translation":"/// 产出的元素少于 `N` 个，则返回 `Err`，其中包含一个迭代器，"}
+{"id":"library/core/src/array/mod.rs:1031:e5f88e84fadf","translation":"/// 它能遍历那些已经产出的元素。"}
+{"id":"library/core/src/array/mod.rs:1033:51cbf3f1d07d","translation":"/// 由于迭代器是以可变引用的方式传入的，而且这个函数最多只调用"}
+{"id":"library/core/src/array/mod.rs:1034:825235cdf3ad","translation":"/// `next` `N` 次，所以之后仍然可以继续使用这个迭代器，"}
+{"id":"library/core/src/array/mod.rs:1035:00ae96d86e95","translation":"/// 取出剩下的元素。"}
+{"id":"library/core/src/array/mod.rs:1037:d613bfc4721e","translation":"/// 如果 `iter.next()` 引发了 panic，迭代器已经产出的所有元素都会"}
+{"id":"library/core/src/array/mod.rs:1038:3e698e9ffd34","translation":"/// 被丢弃（drop）。"}
+{"id":"library/core/src/array/mod.rs:1040:d899fe9140d1","translation":"/// 用于 [`Iterator::next_chunk`]。"}
+{"id":"library/core/src/array/mod.rs:1107:8e596ee0a4c3","translation":"/// [`iter_next_chunk`] 的一个版本，它使用调用者传入的切片，以免"}
+{"id":"library/core/src/array/mod.rs:1108:c84b0b3f736b","translation":"/// 每遇到一种数组长度都要重新单态化（为每种具体类型单独生成一份代码）。"}
+{"id":"library/core/src/array/mod.rs:1110:fed4d782e51d","translation":"/// 遗憾的是，这个循环有两个退出条件：缓冲区被填满，"}
+{"id":"library/core/src/array/mod.rs:1111:7bdb6e282d49","translation":"/// 或者迭代器的元素用完了，这导致它往往难以被很好地优化。"}
+{"id":"library/core/src/array/mod.rs:1137:723d5ea1afe6","translation":"/// 从 `iter` 的末尾取出 `N` 个元素，把它们作为一个数组返回。"}

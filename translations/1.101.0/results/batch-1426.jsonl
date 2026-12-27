@@ -1,0 +1,31 @@
+{"id":"library/std/src/fs.rs:3593:ede651416ae0","translation":"/// 限于这些情况："}
+{"id":"library/std/src/fs.rs:3595:45972d5c9eca","translation":"/// * `path` 不存在。"}
+{"id":"library/std/src/fs.rs:3596:d34a2a27bf1e","translation":"/// * `path` 不是一个目录。"}
+{"id":"library/std/src/fs.rs:3597:8124cf2098a7","translation":"/// * 用户没有删除提供的 `path` 处的目录的权限。"}
+{"id":"library/std/src/fs.rs:3598:1141d2945b77","translation":"/// * 这个目录不是空的。"}
+{"id":"library/std/src/fs.rs:3600:069d2c4443d1","translation":"/// 这个函数只会返回 `NotFound` 类型的错误，前提是给定的"}
+{"id":"library/std/src/fs.rs:3601:5b6a3120c91d","translation":"/// 路径不存在。注意，反过来不成立，"}
+{"id":"library/std/src/fs.rs:3602:dd2d55755b1f","translation":"/// 也就是说，如果某个路径不存在，删除它也可能因为"}
+{"id":"library/std/src/fs.rs:3603:fdb75d9a587c","translation":"/// 一些原因而失败，例如权限不足。"}
+{"id":"library/std/src/fs.rs:3605:2cdce9ab5635","translation":"/// # 示例"}
+{"id":"library/std/src/fs.rs:3622:1f823e62a935","translation":"/// 删除这个路径下的一个目录，在此之前会先删除它的所有内容。请"}
+{"id":"library/std/src/fs.rs:3623:4f8d7935d916","translation":"/// 小心使用！"}
+{"id":"library/std/src/fs.rs:3625:9a521d073c5f","translation":"/// 这个函数**不会**跟随符号链接，它会直接删除"}
+{"id":"library/std/src/fs.rs:3626:373f91e75fba","translation":"/// 符号链接本身。如果 `path` 本身是一个指向目录的符号链接，它会被"}
+{"id":"library/std/src/fs.rs:3627:7fdea351e4ad","translation":"/// 删除。如果它是一个指向文件的符号链接，行为取决于平台："}
+{"id":"library/std/src/fs.rs:3628:dc8c8d2f9f5d","translation":"/// 目前，在类 Unix 系统上它会被删除，但在 Windows 上不会。"}
+{"id":"library/std/src/fs.rs:3630:7852ea6a70fd","translation":"/// # 平台特有的行为"}
+{"id":"library/std/src/fs.rs:3632:996f5cff76d0","translation":"/// 这些实现细节[将来可能会变][changes]。"}
+{"id":"library/std/src/fs.rs:3634:8f251e058077","translation":"/// - “类 Unix”：默认情况下，这个函数目前对应于"}
+{"id":"library/std/src/fs.rs:3635:37f07b8f121b","translation":"/// `openat`、`fdopendir`、`unlinkat` 和 `lstat`，"}
+{"id":"library/std/src/fs.rs:3636:ad37ced7a12d","translation":"/// 用在 Unix 系列平台上，除非另有说明。"}
+{"id":"library/std/src/fs.rs:3637:ddd52ae873b7","translation":"/// - “Windows”：这个函数目前对应于 `CreateFileW`、"}
+{"id":"library/std/src/fs.rs:3638:c7f8f6792465","translation":"/// `GetFileInformationByHandleEx`、`SetFileInformationByHandle` 和 `NtCreateFile`。"}
+{"id":"library/std/src/fs.rs:3640:ab0042d329f5","translation":"/// ## 检查时间到使用时间（TOCTOU）竞态条件"}
+{"id":"library/std/src/fs.rs:3641:cea4bc469790","translation":"/// 请参阅[模块级的 TOCTOU 说明](self#time-of-check-to-time-of-use-toctou)。"}
+{"id":"library/std/src/fs.rs:3643:40aa39cbfaa2","translation":"/// 在大多数平台上，`fs::remove_dir_all` 默认会防止符号链接的 TOCTOU 竞态。"}
+{"id":"library/std/src/fs.rs:3644:3410555dc91a","translation":"/// 不过，在以下平台上，不提供这种保护，因此不应该"}
+{"id":"library/std/src/fs.rs:3645:ae5b4e592af5","translation":"/// 在对安全敏感的场景中使用这个函数："}
+{"id":"library/std/src/fs.rs:3646:c14565a5acce","translation":"/// - **Miri**：即使在模拟那些底层实现会防止"}
+{"id":"library/std/src/fs.rs:3647:796d8fc17c7d","translation":"///   TOCTOU 竞态的目标时，Miri 也不会这样做。"}
+{"id":"library/std/src/fs.rs:3648:91ce5ff14f33","translation":"/// - **ESP-IDF**、**Horizon**、**PS Vita**、**QNX**、**Redox OS**、**VxWorks**：这个函数"}

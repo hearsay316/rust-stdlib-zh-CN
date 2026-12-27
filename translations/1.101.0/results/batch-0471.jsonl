@@ -1,0 +1,33 @@
+{"id":"library/core/src/fmt/mod.rs:635:1e20ff5cfc1b","translation":"    /// 用给定的 [`FormattingOptions`] 创建一个新的格式化器。"}
+{"id":"library/core/src/fmt/mod.rs:637:299c48a90c44","translation":"    /// 如果 `write` 是某个格式化器的引用，建议改用"}
+{"id":"library/core/src/fmt/mod.rs:638:e55db1623b25","translation":"    /// [`Formatter::with_options`]，因为它可以借用底层的"}
+{"id":"library/core/src/fmt/mod.rs:639:32b510f8d275","translation":"    /// `write`，从而省去一层间接（不必再多经过一道中转）。"}
+{"id":"library/core/src/fmt/mod.rs:641:66c052114bb2","translation":"    /// 或者，也可以使用 [`FormattingOptions::create_formatter()`]。"}
+{"id":"library/core/src/fmt/mod.rs:647:4fa6d6984598","translation":"    /// 基于当前这个格式化器，用给定的 [`FormattingOptions`] 创建一个新的格式化器。"}
+{"id":"library/core/src/fmt/mod.rs:654:b2bbe5e469a8","translation":"/// 这个结构体表示把格式字符串（规定输出长什么样的字符串）和它的各个参数"}
+{"id":"library/core/src/fmt/mod.rs:655:75caaf677bbb","translation":"/// 安全地预编译（提前编译好）之后得到的版本。它无法在程序运行时生成，因为这样做"}
+{"id":"library/core/src/fmt/mod.rs:656:e0fd03c5b3f5","translation":"/// 无法保证安全，所以不提供构造函数（创建实例的方法），字段也都是私有的（外面访问不到），"}
+{"id":"library/core/src/fmt/mod.rs:657:957180aebb84","translation":"/// 以防止被修改。"}
+{"id":"library/core/src/fmt/mod.rs:659:f587d2b58713","translation":"/// [`format_args!`] 宏会安全地创建这个结构体的实例。"}
+{"id":"library/core/src/fmt/mod.rs:660:61f0b9838a14","translation":"/// 这个宏会在编译时（把源代码变成可运行程序的那一步）检查格式字符串，因此可以安全地使用"}
+{"id":"library/core/src/fmt/mod.rs:661:73aef00e9207","translation":"/// [`write()`] 和 [`format()`] 函数。"}
+{"id":"library/core/src/fmt/mod.rs:663:55ed467ea256","translation":"/// [`format_args!`] 返回的 `Arguments<'a>` 可以用在 `Debug`"}
+{"id":"library/core/src/fmt/mod.rs:664:cc2a1e73aa1e","translation":"/// 和 `Display` 两种场合，如下面的示例所示。这个示例还说明，`Debug`"}
+{"id":"library/core/src/fmt/mod.rs:665:d68f1a3b453c","translation":"/// 和 `Display` 格式化出来的结果相同：都是把参数填进去之后得到的、"}
+{"id":"library/core/src/fmt/mod.rs:666:ea0eb58c3887","translation":"/// `format_args!` 里的那个格式字符串。"}
+{"id": "library/core/src/fmt/mod.rs:675:d283bc420fcd", "translation": "/// [`format()`]: ../../std/fmt/fn.format.html"}
+{"id":"library/core/src/fmt/mod.rs:788:85bc772499e7","translation":"/// format_args!() 宏用它来创建 fmt::Arguments 对象。"}
+{"id":"library/core/src/fmt/mod.rs:816:4e587a477d96","translation":"    /// 估算格式化后文本的长度。"}
+{"id":"library/core/src/fmt/mod.rs:818:4d44e4ba55e7","translation":"    /// 这个值是用来给 `String` 设置初始容量（一开始预留的空间）的，"}
+{"id":"library/core/src/fmt/mod.rs:819:2cd8ce13ab36","translation":"    /// 使用 `format!` 时就会用到它。注意：这个值既不是下限，也不是上限。"}
+{"id":"library/core/src/fmt/mod.rs:877:13e3c43f01ed","translation":"    /// 为一个静态字符串（直接写在程序里、固定不变的字符串）创建 `fmt::Arguments` 对象。"}
+{"id":"library/core/src/fmt/mod.rs:879:60cb458fca6c","translation":"    /// 对这个 `fmt::Arguments` 进行格式化，只会原样输出这段字符串。"}
+{"id":"library/core/src/fmt/mod.rs:892:a2de8c22bec6","translation":"    /// 如果没有需要在程序运行时格式化的参数，就获取格式化后的字符串。"}
+{"id":"library/core/src/fmt/mod.rs:894:5dfb82d010cf","translation":"    /// 在某些情况下，可以用它来避免分配内存（申请新的内存空间）。"}
+{"id":"library/core/src/fmt/mod.rs:896:73a9ef8082cd","translation":"    /// # 保证"}
+{"id":"library/core/src/fmt/mod.rs:898:65e35a613b01","translation":"    /// 对于 `format_args!(\"just a literal\")`，这个函数保证"}
+{"id":"library/core/src/fmt/mod.rs:899:97adaf879d82","translation":"    /// 返回 `Some(\"just a literal\")`。"}
+{"id":"library/core/src/fmt/mod.rs:901:67ada92268e0","translation":"    /// 在大多数带占位符（格式字符串里等着被参数替换的位置）的情况下，这个函数会返回 `None`。"}
+{"id":"library/core/src/fmt/mod.rs:903:0f42b6e32761","translation":"    /// 不过，编译器可能会做一些优化（自动改写代码，让它更高效），导致即使格式字符串含有"}
+{"id":"library/core/src/fmt/mod.rs:904:262e5022ded0","translation":"    /// 占位符，这个函数也会返回 `Some(_)`。"}
+{"id":"library/core/src/fmt/mod.rs:905:415e4747ed94","translation":"    /// 例如，`format_args!(\"Hello, {}!\", \"world\")` 可能会被"}

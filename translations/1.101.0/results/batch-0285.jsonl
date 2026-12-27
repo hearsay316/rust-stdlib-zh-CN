@@ -1,0 +1,37 @@
+{"id":"library/alloc/src/vec/mod.rs:2062:a1eebba07924","translation":"    /// [`truncate`]、[`resize`]、[`extend`] 或 [`clear`]。"}
+{"id":"library/alloc/src/vec/mod.rs:2064:c4f32a367f5a","translation":"    /// [`truncate`]: Vec::truncate"}
+{"id":"library/alloc/src/vec/mod.rs:2065:e21358621c5b","translation":"    /// [`resize`]: Vec::resize"}
+{"id":"library/alloc/src/vec/mod.rs:2066:e2408175e195","translation":"    /// [`extend`]: Extend::extend"}
+{"id":"library/alloc/src/vec/mod.rs:2067:35ca22f35cba","translation":"    /// [`clear`]: Vec::clear"}
+{"id":"library/alloc/src/vec/mod.rs:2069:74900a9f065d","translation":"    /// # 安全要求"}
+{"id":"library/alloc/src/vec/mod.rs:2071:bb957c922b4c","translation":"    /// - `new_len` 必须小于或等于 [`capacity()`]。"}
+{"id":"library/alloc/src/vec/mod.rs:2072:5ae11aac73c3","translation":"    /// - `old_len..new_len` 范围内的元素必须已经初始化（已经放好了有效的值）。"}
+{"id":"library/alloc/src/vec/mod.rs:2074:ec71b5ea7f7f","translation":"    /// [`capacity()`]: Vec::capacity"}
+{"id":"library/alloc/src/vec/mod.rs:2076:29b51ba0866d","translation":"    /// # 示例"}
+{"id":"library/alloc/src/vec/mod.rs:2078:58170637708d","translation":"    /// [`spare_capacity_mut()`] 里有一个示例，示范了怎样安全地"}
+{"id":"library/alloc/src/vec/mod.rs:2079:030bcd6a90b7","translation":"    /// 初始化多余容量里的元素，并使用这个方法。"}
+{"id":"library/alloc/src/vec/mod.rs:2081:655b01d181fa","translation":"    /// 在向量被用作其他代码的缓冲区（临时存放数据的地方）时，`set_len()` 可能很有用，"}
+{"id":"library/alloc/src/vec/mod.rs:2082:9e4c0bd36af2","translation":"    /// 在通过 FFI（外部函数接口，也就是和别的编程语言写的代码打交道的接口）时尤其如此："}
+{"id":"library/alloc/src/vec/mod.rs:2121:4d534b2ad111","translation":"    /// 虽然下面这个示例在内存安全上是正确的，但它存在内存泄漏（用完的内存没有归还），因为"}
+{"id":"library/alloc/src/vec/mod.rs:2122:076b4d920113","translation":"    /// 在调用 `set_len` 之前，里面的那些内层向量并没有被释放："}
+{"id":"library/alloc/src/vec/mod.rs:2139:b0ed7bc25cfe","translation":"    /// 在这种情况下，通常应该改用 [`clear`]，这样才能正确地丢弃"}
+{"id":"library/alloc/src/vec/mod.rs:2140:cf3d60dba946","translation":"    /// 里面的内容，也就不会泄漏内存了。"}
+{"id":"library/alloc/src/vec/mod.rs:2142:5b0d317cdb79","translation":"    /// [`spare_capacity_mut()`]: Vec::spare_capacity_mut"}
+{"id":"library/alloc/src/vec/mod.rs:2156:e4294fcc8b8c","translation":"    /// 从向量中移除一个元素并把它返回。"}
+{"id":"library/alloc/src/vec/mod.rs:2158:b06fdde2e14b","translation":"    /// 被移除的元素原来的位置，由向量的最后一个元素填补。"}
+{"id":"library/alloc/src/vec/mod.rs:2160:45b1fb23fc21","translation":"    /// 这样做不会保持剩余元素原来的顺序，不过用时是 *O*(1)（不随元素个数变化）。"}
+{"id":"library/alloc/src/vec/mod.rs:2161:37eccee0f635","translation":"    /// 如果需要保持元素的顺序，请改用 [`remove`]。"}
+{"id":"library/alloc/src/vec/mod.rs:2163:7c81398731dd","translation":"    /// [`remove`]: Vec::remove"}
+{"id":"library/alloc/src/vec/mod.rs:2165:9eb9304aa42e","translation":"    /// # 可能引发 panic 的情况"}
+{"id":"library/alloc/src/vec/mod.rs:2167:6eba4a36b8da","translation":"    /// 如果 `index` 越界（下标超出了元素个数的范围），就会引发 panic（程序报错并中止）。"}
+{"id":"library/alloc/src/vec/mod.rs:2169:98136fa7345c","translation":"    /// # 示例"}
+{"id":"library/alloc/src/vec/mod.rs:2207:c28505036194","translation":"    /// 在向量的 `index` 位置插入一个元素，把位置之后的所有"}
+{"id":"library/alloc/src/vec/mod.rs:2208:db8864eef836","translation":"    /// 元素都向右挪动。"}
+{"id":"library/alloc/src/vec/mod.rs:2210:70bf5053ac85","translation":"    /// # 可能引发 panic 的情况"}
+{"id":"library/alloc/src/vec/mod.rs:2212:5fd5a6fec399","translation":"    /// 如果 `index > len`，就会引发 panic（程序报错并中止）。"}
+{"id":"library/alloc/src/vec/mod.rs:2214:ceb02972c623","translation":"    /// # 示例"}
+{"id":"library/alloc/src/vec/mod.rs:2224:4241bc0f425c","translation":"    /// # 时间复杂度"}
+{"id":"library/alloc/src/vec/mod.rs:2226:33d9ef0699f3","translation":"    /// 需要 *O*([`Vec::len`]) 的时间（和元素个数成正比）。插入位置之后的所有元素都必须"}
+{"id":"library/alloc/src/vec/mod.rs:2227:c9a2e84e9c6e","translation":"    /// 向右挪动。最坏的情况下，所有元素都要挪动，也就是"}
+{"id":"library/alloc/src/vec/mod.rs:2228:72628b97ed22","translation":"    /// 插入位置为 0 的时候。"}
+{"id":"library/alloc/src/vec/mod.rs:2236:445d8f4b499c","translation":"    /// 在向量的 `index` 位置插入一个元素，把位置之后的所有"}

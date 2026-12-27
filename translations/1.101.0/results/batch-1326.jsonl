@@ -1,0 +1,30 @@
+{"id":"library/std/src/alloc.rs:61:11152eca372e","translation":"//! [^system-alloc]: 注意，Rust 标准库的内部在必要时仍然可能"}
+{"id":"library/std/src/alloc.rs:62:a14140807322","translation":"//! 直接调用 [`System`]（例如用于实现全局分配器通常需要的运行时"}
+{"id":"library/std/src/alloc.rs:63:5bae0b593b1d","translation":"//! 支持；关于 [`GlobalAlloc`] 的[重入][re-entrance]说明里有"}
+{"id":"library/std/src/alloc.rs:64:9f468d3c4a1e","translation":"//! 更多细节）。"}
+{"id":"library/std/src/alloc.rs:66:748289509c61","translation":"//! [re-entrance]: trait.GlobalAlloc.html#re-entrance"}
+{"id":"library/std/src/alloc.rs:80:f48de0457641","translation":"/// 由操作系统提供的默认内存分配器。"}
+{"id":"library/std/src/alloc.rs:82:f8d899c7957e","translation":"/// 它在 Unix 平台上基于 `malloc`，在 Windows 上基于 `HeapAlloc`，"}
+{"id":"library/std/src/alloc.rs:83:123cd5ab3e28","translation":"/// 再加上一些相关的函数。不过，把底层系统分配器的使用和"}
+{"id":"library/std/src/alloc.rs:84:07edc9457f41","translation":"/// `System` 混合起来是不对的，因为这个实现可能会包含额外的工作，"}
+{"id":"library/std/src/alloc.rs:85:b293570b34b2","translation":"/// 比如满足大于底层系统分配器直接提供的"}
+{"id":"library/std/src/alloc.rs:86:b043d9b409e9","translation":"/// 对齐的对齐请求。"}
+{"id":"library/std/src/alloc.rs:88:316c10092c23","translation":"/// 这个类型实现了 [`GlobalAlloc`] trait。目前，默认的"}
+{"id":"library/std/src/alloc.rs:89:96f9f97e4e36","translation":"/// 全局分配器是未指定的。不过，像 `cdylib` 和"}
+{"id":"library/std/src/alloc.rs:90:512a08f4cec8","translation":"/// `staticlib` 这样的库保证默认使用 [`System`]，所以"}
+{"id":"library/std/src/alloc.rs:91:c63c576fd716","translation":"/// 它们的效果就好像有下面这样的定义："}
+{"id":"library/std/src/alloc.rs:105:33e79ec0efe6","translation":"/// 注意，这*不*意味着你可以释放用 [`Global`] 做出的分配，"}
+{"id":"library/std/src/alloc.rs:106:739763767d8d","translation":"/// 然后用 [`System`] 去释放（反过来也不行），因为 [`Global`] 分配器在"}
+{"id":"library/std/src/alloc.rs:107:4bc380edd7ee","translation":"/// 编译器里是特殊的。更多细节请参阅关于"}
+{"id":"library/std/src/alloc.rs:108:08aefbe5252a","translation":"/// [`#[global_allocator]`][global_allocator] 的相关文档。"}
+{"id":"library/std/src/alloc.rs:110:049a6b86249a","translation":"/// 如果你愿意，你也可以定义自己包装 `System` 的类型，比如"}
+{"id":"library/std/src/alloc.rs:111:3e75d12e392e","translation":"/// 记录所有分配的字节总数（注意，由于"}
+{"id":"library/std/src/alloc.rs:112:039fb4bf706f","translation":"/// 优化，这个数可能不准确）："}
+{"id":"library/std/src/alloc.rs:145:468bced5c39d","translation":"/// 也可以直接用它来分配内存，独立于 Rust 程序"}
+{"id":"library/std/src/alloc.rs:146:d84116e9d407","translation":"/// 选用的全局分配器。例如，如果一个 Rust"}
+{"id":"library/std/src/alloc.rs:147:48fd12310b41","translation":"/// 程序选择使用 jemalloc 作为全局分配器，`System` 仍然会"}
+{"id":"library/std/src/alloc.rs:148:54505a18667f","translation":"/// 使用 `malloc` 和 `HeapAlloc` 来分配内存。"}
+{"id":"library/std/src/alloc.rs:150:c36b99384c3a","translation":"/// [global_allocator]: GlobalAlloc#the-global_allocator-attribute"}
+{"id":"library/std/src/alloc.rs:319:bef87092d1cc","translation":"/// 注册一个自定义的分配错误钩子（hook），替换之前注册的任何钩子。"}
+{"id":"library/std/src/alloc.rs:321:007d8bb0a693","translation":"/// 分配错误钩子会在一个不会失败的内存分配失败时被调用——也就是"}
+{"id":"library/std/src/alloc.rs:322:ae89dba77f2f","translation":"/// 因为调用了 [`handle_alloc_error`]——在运行时中止之前。"}

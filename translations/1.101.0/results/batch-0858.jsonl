@@ -1,0 +1,29 @@
+{"id":"library/core/src/num/imp/traits.rs:118:18ba4edae141","translation":"    /// 于是 (2m+1)×5^−q < 2^64。我们有 2m+1 > 2^53（64 位情况），"}
+{"id":"library/core/src/num/imp/traits.rs:119:7d6647e65a7e","translation":"    /// 或者 2m+1 > 2^24（32 位情况）。因此，我们必须有 2^53×5^−q < 2^64"}
+{"id":"library/core/src/num/imp/traits.rs:120:0624406b99d1","translation":"    /// （64 位），以及 2^24×5^−q < 2^64（32 位）。因此我们有 5^−q < 2^11"}
+{"id":"library/core/src/num/imp/traits.rs:121:63856e54d57d","translation":"    /// 或者 q ≥ −4（64 位情况），以及 5^−q < 2^40 或者 q ≥ −17（32 位情况）。"}
+{"id":"library/core/src/num/imp/traits.rs:123:905d43dd02a9","translation":"    /// 由此可知，我们只需要在下面的情况下才把正好落在中间的值舍入到偶数："}
+{"id": "library/core/src/num/imp/traits.rs:124:99d0eb453808", "translation": "    /// 也就是 q ∈ \\[−4,23\\]（64 位情况），或者 q∈[−17,10]"}
+{"id":"library/core/src/num/imp/traits.rs:125:4bbb046a2e48","translation":"    /// （32 位情况）。在这两种情况下，5 的幂（5^|q|）"}
+{"id":"library/core/src/num/imp/traits.rs:126:5faf41a43bb5","translation":"    /// 都放得进一个 64 位的字（word）里。"}
+{"id":"library/core/src/num/imp/traits.rs:130:2a9baa2825e9","translation":"    /// 非无穷大的值所能有的最大十进制指数。"}
+{"id":"library/core/src/num/imp/traits.rs:132:852bb0f25a11","translation":"    /// 这是把二进制下的最大指数换算成十进制下的最大指数。这样一来，就可以对任何大于"}
+{"id":"library/core/src/num/imp/traits.rs:133:a5b8b632e86d","translation":"    /// `10^LARGEST_POWER_OF_TEN` 的值走快速路径（fast path，省去完整计算的捷径），这些值会舍入成无穷大。"}
+{"id":"library/core/src/num/imp/traits.rs:139:a30f0cbaedc2","translation":"    /// 非零的值所能有的最小十进制指数。这样一来，就可以对任何小于"}
+{"id":"library/core/src/num/imp/traits.rs:140:3728f58956a1","translation":"    /// `10^SMALLEST_POWER_OF_TEN` 的值走快速路径（省去完整计算的捷径），这些值会舍入成零。"}
+{"id":"library/core/src/num/imp/traits.rs:142:d577195f4b20","translation":"    /// 最小的 10 的幂由 `⌊log10(2^-n / (2^64 - 1))⌋` 给出，其中 `n` 是"}
+{"id":"library/core/src/num/imp/traits.rs:143:589ad42a0975","translation":"    /// 最小的 2 的幂。分母 `2^64 - 1)` 来自"}
+{"id":"library/core/src/num/imp/traits.rs:144:bb3befbd0017","translation":"    /// 中间存储格式所能表示的值的个数。我其实并不知道*为什么*"}
+{"id":"library/core/src/num/imp/traits.rs:145:79b1a91198a4","translation":"    /// 这里会牵涉到存储格式。"}
+{"id":"library/core/src/num/imp/traits.rs:147:36eb82eb47f5","translation":"    /// 这些值可以用上面的公式算出来。可惜我们没法在"}
+{"id":"library/core/src/num/imp/traits.rs:148:9f987b66f8bf","translation":"    /// 编译期算出它们，因为计算的中间结果超出了 `f64` 能表示的范围。"}
+{"id":"library/core/src/num/imp/traits.rs:151:81adad2c2f8d","translation":"    /// 返回这个数所属的类别。"}
+{"id":"library/core/src/num/imp/traits.rs:154:d07bc197eed2","translation":"    /// 按位转成整数表示形式（transmute，把同样的二进制位当作另一种类型来读）"}
+{"id":"library/core/src/num/imp/traits.rs:158:ca4e19385a60","translation":"/// 这些项按理说应该放在 `Float` 上，但它们并不适用于所有浮点类型，因为它们"}
+{"id":"library/core/src/num/imp/traits.rs:159:4d87519f7773","translation":"/// 依赖“尾数能装进一个 `u64`”这一点（而对 `f128` 来说并非如此）。"}
+{"id":"library/core/src/num/imp/traits.rs:162:101756e45de6","translation":"    /// 从整数做一次原样的按位重新解释（transmute）。"}
+{"id":"library/core/src/num/imp/traits.rs:165:431a5dec041b","translation":"    /// 以整数形式返回尾数、指数和符号。"}
+{"id":"library/core/src/num/imp/traits.rs:167:2f2ff9a3bc4b","translation":"    /// 它返回 `(m, p, s)`，使得 `s * m * 2^p` 就表示原来的浮点数。对于 0，"}
+{"id":"library/core/src/num/imp/traits.rs:168:c1960ecec434","translation":"    /// 指数会是 `-(EXP_BIAS + SIG_BITS)`，也就是次正规数（subnormal）中最小的那个幂次。对于"}
+{"id":"library/core/src/num/imp/traits.rs:169:99ee3a6be569","translation":"    /// 无穷大或 NaN，指数会是 `EXP_SAT - EXP_BIAS - SIG_BITS`。"}
+{"id":"library/core/src/num/imp/traits.rs:171:924cd761eef1","translation":"    /// 如果是次正规数，尾数会向左移一位。否则，返回的尾数"}

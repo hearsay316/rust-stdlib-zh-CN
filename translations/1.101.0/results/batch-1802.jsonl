@@ -1,0 +1,27 @@
+{"id":"library/std/src/sys/personality/gcc.rs:297:9ad583a520b5","translation":"                /// 不过展开处理程序的数据（也叫 LSDA）使用的是 GCC 兼容的编码"}
+{"id":"library/std/src/sys/personality/gcc.rs:299:efd25a69dbf1","translation":"                /// [windows-eh]: https://learn.microsoft.com/en-us/cpp/cpp/structured-exception-handling-c-cpp?view=msvc-170"}
+{"id":"library/std/src/sys/personality/gcc.rs:323:e3708a25b69f","translation":"                /// personality 函数，它由 [Itanium C++ ABI 异常处理][itanium-eh] 规定"}
+{"id":"library/std/src/sys/personality/gcc.rs:325:8d290f3ae62c","translation":"                /// 大多数非 Windows 目标使用的 personality 例程。它会被"}
+{"id":"library/std/src/sys/personality/gcc.rs:326:d9232b52bbe6","translation":"                /// 栈展开库调用："}
+{"id":"library/std/src/sys/personality/gcc.rs:327:ef8787a9b823","translation":"                /// - “在搜索阶段，框架会反复调用 personality 例程，"}
+{"id":"library/std/src/sys/personality/gcc.rs:328:2fbe68e60604","translation":"                ///   传入下面描述的 _UA_SEARCH_PHASE 标志，先是对当前的 PC"}
+{"id":"library/std/src/sys/personality/gcc.rs:329:8811d3f61cb4","translation":"                ///   和寄存器状态调用，然后每一步展开一个栈帧、得到新的 PC 再调用……”"}
+{"id":"library/std/src/sys/personality/gcc.rs:330:e6c1e9dc9803","translation":"                /// - “如果搜索阶段报告成功，框架会重新开始，进入清理"}
+{"id":"library/std/src/sys/personality/gcc.rs:331:c8993a11bcfe","translation":"                ///    阶段。同样，它会反复调用 personality 例程，传入"}
+{"id":"library/std/src/sys/personality/gcc.rs:332:c3ad703790e5","translation":"                ///   下面描述的 _UA_CLEANUP_PHASE 标志，先是对当前的 PC 和"}
+{"id":"library/std/src/sys/personality/gcc.rs:333:73251c3cd3a1","translation":"                ///   寄存器状态调用，然后每一步展开一个栈帧、得到新的 PC 再调用……”"}
+{"id":"library/std/src/sys/personality/gcc.rs:335:fb7c5a7971b5","translation":"                /// [itanium-eh]: https://itanium-cxx-abi.github.io/cxx-abi/abi-eh.html"}
+{"id":"library/std/src/sys/personality/mod.rs:1:655752c024d6","translation":"//! 这个模块包含 `eh_personality` 语言项的实现。"}
+{"id":"library/std/src/sys/personality/mod.rs:3:f209050bd911","translation":"//! 具体的实现很大程度上取决于目标平台，因为 Rust"}
+{"id":"library/std/src/sys/personality/mod.rs:4:c714db7d4c4d","translation":"//! 会尽可能尝试使用平台原生的栈展开机制。"}
+{"id":"library/std/src/sys/personality/mod.rs:6:75c7ae04d997","translation":"//! 在使用 `-C panic=abort` 时仍然需要这个 personality 函数，因为"}
+{"id":"library/std/src/sys/personality/mod.rs:7:e4d2ed0ca59f","translation":"//! 要用它来捕捉来自 `extern \"C-unwind\"` 的外来异常，并"}
+{"id":"library/std/src/sys/personality/mod.rs:8:0de650c01604","translation":"//! 把它们变成程序中止。"}
+{"id":"library/std/src/sys/personality/mod.rs:10:a86e1d695cae","translation":"//! 此外，ARM EHABI 在生成"}
+{"id":"library/std/src/sys/personality/mod.rs:11:a20936e62061","translation":"//! 回溯（backtrace）时也会用到这个 personality 函数。"}
+{"id":"library/std/src/sys/platform_version/darwin/core_foundation.rs:1:9b05677958db","translation":"//! 用来和动态加载的 CoreFoundation 打交道的一些最基本的工具。"}
+{"id":"library/std/src/sys/platform_version/darwin/core_foundation.rs:32:4c2edd2b344f","translation":"/// 一个指向已动态加载的 CoreFoundation 框架的打开句柄。"}
+{"id":"library/std/src/sys/platform_version/darwin/core_foundation.rs:34:d6f488634119","translation":"/// 它是用 `dlopen` 打开的，之后再用 `dlclose` 关闭。这样做是为了尽量避免"}
+{"id":"library/std/src/sys/platform_version/darwin/core_foundation.rs:35:0ff5d826d507","translation":"/// 在用户自己没有链接 CoreFoundation 的情况下，把 CoreFoundation 的符号"}
+{"id":"library/std/src/sys/platform_version/darwin/core_foundation.rs:36:7408a090e797","translation":"/// “泄漏”给这个用户二进制文件里的其余部分。"}
+{"id":"library/std/src/sys/platform_version/darwin/core_foundation.rs:38:9cf9462d7ea3","translation":"/// 另外，直接通过这个句柄查找符号更快，相比之下用"}

@@ -1,0 +1,30 @@
+{"id":"library/core/src/primitive_docs.rs:444:ddb1c94262cf","translation":"/// 整个块）的值为 `()`。例如，"}
+{"id":"library/core/src/primitive_docs.rs:476:f291f98dd54b","translation":"/// 裸的、不安全的指针，`*const T` 和 `*mut T`。"}
+{"id":"library/core/src/primitive_docs.rs:478:0ea942af20d1","translation":"/// *[另请参阅 `std::ptr` 模块](ptr)。*"}
+{"id":"library/core/src/primitive_docs.rs:480:bd9f828b3387","translation":"/// 在 Rust 中使用裸指针并不常见，通常只限于少数几种模式。裸指针"}
+{"id":"library/core/src/primitive_docs.rs:481:ee9091f63bb0","translation":"/// 可以是越界的、未对齐的，或者[`null`]。不过，从裸"}
+{"id":"library/core/src/primitive_docs.rs:482:f2d9fe5f2829","translation":"/// 指针加载或向它存储时，它必须对给定的访问[有效][valid]并且对齐。当在裸指针上使用字段表达式、"}
+{"id":"library/core/src/primitive_docs.rs:483:64af327cab54","translation":"/// 元组索引表达式或数组/切片索引表达式时，它遵循"}
+{"id":"library/core/src/primitive_docs.rs:484:49829962c3de","translation":"/// [边界内指针算术][`offset`]的规则。"}
+{"id":"library/core/src/primitive_docs.rs:486:b2f365e95911","translation":"/// 用 `*ptr = data` 通过裸指针存储会对旧值调用 `drop`，所以"}
+{"id":"library/core/src/primitive_docs.rs:487:7ed5c1245cd9","translation":"/// 如果类型有丢弃胶水（drop glue）并且内存还没有被初始化，就必须用 [`write`]——"}
+{"id":"library/core/src/primitive_docs.rs:488:c2e0a66228d5","translation":"/// 否则会对未初始化的内存调用 `drop`。"}
+{"id":"library/core/src/primitive_docs.rs:490:9a0365584dfd","translation":"/// 用 [`null`] 和 [`null_mut`] 函数创建空指针，用"}
+{"id":"library/core/src/primitive_docs.rs:491:a0b32d0a9aba","translation":"/// `*const T` 和 `*mut T` 类型的 [`is_null`] 方法检查是否为空。"}
+{"id":"library/core/src/primitive_docs.rs:492:c1c996fb247e","translation":"/// `*const T` 和 `*mut T` 类型还定义了 [`offset`] 方法，用于"}
+{"id":"library/core/src/primitive_docs.rs:493:24ed47f64694","translation":"/// 指针运算。"}
+{"id":"library/core/src/primitive_docs.rs:495:a716e51cbe68","translation":"/// # 创建裸指针的常见方式"}
+{"id":"library/core/src/primitive_docs.rs:497:aabfd1a49817","translation":"/// ## 1. 把引用（`&T`）或可变引用（`&mut T`）强制转换。"}
+{"id":"library/core/src/primitive_docs.rs:506:3b0c35ca6174","translation":"/// 要得到一个指向装箱值的指针，解引用这个 box："}
+{"id":"library/core/src/primitive_docs.rs:515:7d46eb405007","translation":"/// 这不会取得原来那次分配的所有权，"}
+{"id":"library/core/src/primitive_docs.rs:516:8a17e6bf4f22","translation":"/// 之后也不需要管理资源，"}
+{"id":"library/core/src/primitive_docs.rs:517:5e7d8fda9ab6","translation":"/// 但在这个指针的生命周期结束后你不能再用它。"}
+{"id":"library/core/src/primitive_docs.rs:519:0544cb4ee49c","translation":"/// ## 2. 消费一个 box（`Box<T>`）。"}
+{"id":"library/core/src/primitive_docs.rs:521:80187c568168","translation":"/// [`into_raw`] 函数消费一个 box 并返回"}
+{"id":"library/core/src/primitive_docs.rs:522:4ea0a5bc88ef","translation":"/// 裸指针。它不会销毁 `T`，也不会释放任何内存。"}
+{"id":"library/core/src/primitive_docs.rs:535:3779a7fa861c","translation":"/// 注意这里调用 [`drop`] 是为了清楚起见——它表明"}
+{"id":"library/core/src/primitive_docs.rs:536:2c66ebaa0b28","translation":"/// 我们已经用完了这个值，它应该被销毁。"}
+{"id":"library/core/src/primitive_docs.rs:538:b72c9aaa7d8a","translation":"/// ## 3. 用 `&raw` 创建它"}
+{"id":"library/core/src/primitive_docs.rs:540:46d821163e21","translation":"/// 除了把引用强制转换为裸指针，你还可以使用裸借用"}
+{"id":"library/core/src/primitive_docs.rs:541:a688b49e7cf7","translation":"/// 运算符 `&raw const`（用于 `*const T`）和 `&raw mut`（用于 `*mut T`）。"}
+{"id":"library/core/src/primitive_docs.rs:542:078e5545af5e","translation":"/// 这些运算符让你能创建指向某些字段的裸指针，这些字段你无法"}

@@ -1,0 +1,28 @@
+{"id": "library/alloc/src/slice.rs:218:b06894ad1698", "translation": "    /// 再长的切片，分配的量最多就是 `self.len() / 2`。"}
+{"id": "library/alloc/src/slice.rs:220:9a3244eeb391", "translation": "    /// # 可能引发 panic 的情况"}
+{"id": "library/alloc/src/slice.rs:222:c7f3406df56c", "translation": "    /// 如果 `K` 的 [`Ord`] 实现没有做到[全序][total order]（任何两个值都能比较出大小或者相等），或者"}
+{"id": "library/alloc/src/slice.rs:223:e0e97251f436", "translation": "    /// [`Ord`] 的实现或键函数 `f` 引发了 panic（程序出错并中止当前操作），这个函数就可能 panic。"}
+{"id": "library/alloc/src/slice.rs:225:0e9eacc64b04", "translation": "    /// 切片上的所有安全函数都遵守一条始终成立的规则：即使函数引发了 panic，所有"}
+{"id": "library/alloc/src/slice.rs:226:d7f58779727d", "translation": "    /// 原来的元素也仍然留在切片里，而且通过内部可变性（通过共享引用也能修改内部数据）做出的任何修改，"}
+{"id": "library/alloc/src/slice.rs:227:39b41e58416e", "translation": "    /// 都会在输入中体现出来。这保证了用来做恢复处理的代码（例如在"}
+{"id": "library/alloc/src/slice.rs:228:999f9463693b", "translation": "    /// `Drop` 的实现里面，或者在 `catch_unwind` 之后）仍然能访问所有原来的"}
+{"id": "library/alloc/src/slice.rs:229:33287584dee1", "translation": "    /// 元素。比如说，如果这个切片属于某个 `Vec`，那么 `Vec::drop` 方法就能"}
+{"id": "library/alloc/src/slice.rs:230:7b01134d7fea", "translation": "    /// 把其中包含的所有元素都清理掉。"}
+{"id": "library/alloc/src/slice.rs:232:11faa836fb6b", "translation": "    /// # 示例"}
+{"id": "library/alloc/src/slice.rs:241:b0f9d5a132d6", "translation": "    /// [driftsort]: https://github.com/Voultapher/driftsort"}
+{"id": "library/alloc/src/slice.rs:242:c9207cca342a", "translation": "    /// [total order]: https://en.wikipedia.org/wiki/Total_order"}
+{"id": "library/alloc/src/slice.rs:255:b10cc51264e1", "translation": "    /// 用键提取函数（从每个元素里取出用来比较大小的值）给切片排序，使它按从小到大的顺序排列，并保持相等元素"}
+{"id": "library/alloc/src/slice.rs:256:24c2ddcc1ae3", "translation": "    /// 原本的先后顺序。"}
+{"id": "library/alloc/src/slice.rs:258:c7621c39f0ba", "translation": "    /// 这种排序是稳定的（也就是说，不会改变相等元素之间的先后顺序），最坏情况下的时间复杂度是 *O*(*m* \\* *n* + *n* \\*"}
+{"id": "library/alloc/src/slice.rs:259:2ac341a0ff2d", "translation": "    /// log(*n*))，其中键函数的时间复杂度是 *O*(*m*)。"}
+{"id": "library/alloc/src/slice.rs:261:900718efcdcd", "translation": "    /// 排序过程中，每个元素最多只会调用一次键函数，因为实现会用临时"}
+{"id": "library/alloc/src/slice.rs:262:f7950f79dedc", "translation": "    /// 存储空间记住算出来的键。至于调用键函数的"}
+{"id": "library/alloc/src/slice.rs:263:2da07d0fe13d", "translation": "    /// 先后顺序，则没有明确规定，在以后版本的标准库中可能会改变。"}
+{"id": "library/alloc/src/slice.rs:265:e201f63c2fe8", "translation": "    /// 如果 `K` 的 [`Ord`] 实现没有做到[全序][total order]（任何两个值都能比较出大小或者相等），这个函数"}
+{"id": "library/alloc/src/slice.rs:266:d7e05fd8a453", "translation": "    /// 就可能 panic（程序出错并中止当前操作）；即使函数正常结束，切片中元素最终排成的"}
+{"id": "library/alloc/src/slice.rs:267:c1791fa03475", "translation": "    /// 顺序也没有明确规定。另见下文关于 panic 的说明。"}
+{"id": "library/alloc/src/slice.rs:269:72c2aea85382", "translation": "    /// 对于简单的键函数（例如只是读取某个属性，或者只做基本运算的函数），"}
+{"id": "library/alloc/src/slice.rs:270:84df6ecc03c8", "translation": "    /// [`sort_by_key`](slice::sort_by_key) 可能会更快。"}
+{"id": "library/alloc/src/slice.rs:272:84d236d9d0b5", "translation": "    /// # 当前的实现"}
+{"id": "library/alloc/src/slice.rs:274:996d5aa4332e", "translation": "    /// 当前的实现基于 Lukas Bergdoll 的[指令并行网络排序][ipnsort]，"}
+{"id": "library/alloc/src/slice.rs:275:b51cc9caaf44", "translation": "    /// 它结合了随机化快速排序在平均情况下速度快的优点，以及堆排序在最坏"}

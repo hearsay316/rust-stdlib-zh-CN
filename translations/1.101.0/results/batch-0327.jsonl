@@ -1,0 +1,31 @@
+{"id":"library/core/src/alloc/mod.rs:1008:19809c82dfbf","translation":"/// 注意，这个 trait 将来*一定*会被删除，不过"}
+{"id":"library/core/src/alloc/mod.rs:1009:af3f2a98cf07","translation":"/// 下游分配器（使用这个库的外部代码里的分配器）仍然可以放心地在 nightly 上实现它，"}
+{"id":"library/core/src/alloc/mod.rs:1010:f02ca8336570","translation":"/// 好让它们的分配器能够用上所有不稳定的分配器 API。"}
+{"id":"library/core/src/alloc/mod.rs:1014:4787c0bad787","translation":"/// 这个 trait（规定类型需要提供哪些能力的约定）的实现还不稳定，只能在 nightly（每日构建的开发版）上配合 `feature(allocator_ext)` 使用。"}
+{"id":"library/core/src/alloc/mod.rs:1019:36193468fdeb","translation":"/// 这个 trait（规定类型需要提供哪些能力的约定）的实现还不稳定，只能在 nightly（每日构建的开发版）上配合 `feature(allocator_ext)` 使用。"}
+{"id":"library/core/src/any.rs:1:4a9b279fcf82","translation":"//! 用于动态类型（程序运行时才处理值的类型）或类型反射（程序运行时查看值的类型信息）的工具。"}
+{"id":"library/core/src/any.rs:3:60147c27e136","translation":"//! # `Any` 和 `TypeId`"}
+{"id":"library/core/src/any.rs:5:5a9426e6c4e9","translation":"//! `Any` 本身可以用来获取 `TypeId`；把它当作 trait 对象（像 dyn Trait 这样，只说明值满足哪些约定的类型）来用时，"}
+{"id":"library/core/src/any.rs:6:58dd664b3fa5","translation":"//! 它还有更多功能。作为 `&dyn Any`（借来的 trait 对象），它有 `is`"}
+{"id":"library/core/src/any.rs:7:8d80a960e11e","translation":"//! 和 `downcast_ref` 这两个方法，用来判断里面装的值是不是某个给定的类型，"}
+{"id":"library/core/src/any.rs:8:1588d30088e4","translation":"//! 以及按指定的类型取得指向里面那个值的引用。作为 `&mut dyn Any`，还"}
+{"id":"library/core/src/any.rs:9:0aca1959d3c7","translation":"//! 有 `downcast_mut` 方法，用来取得指向里面那个值的可变引用。"}
+{"id":"library/core/src/any.rs:10:f461a2a83c80","translation":"//! `Box<dyn Any>` 则多了一个 `downcast` 方法，它尝试把盒子"}
+{"id":"library/core/src/any.rs:11:d26e49d1a1e8","translation":"//! 转换成 `Box<T>`。完整的细节请看 [`Box`] 的文档。"}
+{"id":"library/core/src/any.rs:13:22b6f237a137","translation":"//! 注意，`&dyn Any` 只能判断一个值是不是某个指定的"}
+{"id":"library/core/src/any.rs:14:5be8470efe6c","translation":"//! 具体类型（确切是哪个类型），不能用来判断某个类型是否实现了某个 trait。"}
+{"id":"library/core/src/any.rs:16:7b34e3086998","translation":"//! [`Box`]: ../../std/boxed/struct.Box.html"}
+{"id":"library/core/src/any.rs:18:866dd9b2eca2","translation":"//! # 智能指针和 `dyn Any`"}
+{"id":"library/core/src/any.rs:20:1c2cf3116b73","translation":"//! 把 `Any` 当作 trait 对象来用时，有一点行为要记住，"}
+{"id":"library/core/src/any.rs:21:7dd4d1762de3","translation":"//! 尤其是用 `Box<dyn Any>` 或 `Arc<dyn Any>` 这样的类型时：如果只是简单地"}
+{"id":"library/core/src/any.rs:22:71cc13d896a1","translation":"//! 对值调用 `.type_id()`，得到的是 `TypeId`，但那是"}
+{"id":"library/core/src/any.rs:23:dd341bf1ccf3","translation":"//! *容器*的，不是里面那个 trait 对象的。想避免这一点，可以"}
+{"id":"library/core/src/any.rs:24:8f1e54aac912","translation":"//! 改为把智能指针（能访问数据，还能处理额外任务的指针）转换成 `&dyn Any`，这样返回的"}
+{"id":"library/core/src/any.rs:25:dcec104739a3","translation":"//! 就是对象自己的 `TypeId`。例如："}
+{"id":"library/core/src/any.rs:41:0f311d538799","translation":"//! ## 示例"}
+{"id":"library/core/src/any.rs:43:9760a5f6cf4b","translation":"//! 设想这样一种情况：我们想把传给某个函数的值记录到日志里。"}
+{"id":"library/core/src/any.rs:44:890015552cb3","translation":"//! 我们知道手头这个值实现了 `Debug`，但不知道它的"}
+{"id":"library/core/src/any.rs:45:2a371a061e21","translation":"//! 具体类型（确切是哪个类型）。我们想对某些类型做特殊处理：在这个例子中，"}
+{"id":"library/core/src/any.rs:46:51c00a78f843","translation":"//! 就是在打印 `String` 值本身之前，先打印出它的长度。"}
+{"id":"library/core/src/any.rs:47:55de3098a320","translation":"//! 我们在编译时并不知道这个值的具体类型，所以需要"}
+{"id":"library/core/src/any.rs:48:8a6e77d49108","translation":"//! 改用运行时反射（程序运行时查看值的类型信息）。"}

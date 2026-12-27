@@ -1,0 +1,31 @@
+{"id":"library/core/src/autodiff.md:1:0e32071edb89","translation":"这个模块提供自动微分（automatic differentiation，让程序自动算出导数）的支持。要想确切了解"}
+{"id":"library/core/src/autodiff.md:2:5b82abd7ff86","translation":"`autodiff_forward` 和 `autodiff_reverse` 这两个宏有什么区别，以及怎样"}
+{"id":"library/core/src/autodiff.md:3:5b8eb3cda16b","translation":"使用它们，请看它们各自的文档。"}
+{"id":"library/core/src/autodiff.md:5:7a7071334503","translation":"## 一般用法"}
+{"id":"library/core/src/autodiff.md:7:a0f07c95fb32","translation":"自动微分宏几乎可以用在所有函数定义上，示例见下文。"}
+{"id":"library/core/src/autodiff.md:8:009ad679078d","translation":"它们可以用在参数为结构体（把相关数据放在一起的类型）、数组、切片（连续的一段数据）、向量、元组等的函数上。"}
+{"id":"library/core/src/autodiff.md:10:7aca53b58b3c","translation":"同一个函数上可以套用多个自动微分宏。举个例子，这样可以"}
+{"id":"library/core/src/autodiff.md:11:bba1d40bc2f1","translation":"方便地分别计算关于 `x` 和 `y` 的偏导数（把其他变量看成不变，只看某一个变量变化时函数值的变化率）："}
+{"id":"library/core/src/autodiff.md:21:f889f3eb2e09","translation":"我们也支持对带泛型参数（不限定某一种具体类型）的函数做自动微分："}
+{"id":"library/core/src/autodiff.md:29:8c9f109f6789","translation":"或者对嵌套函数（定义在另一个函数里面的函数）做自动微分："}
+{"id":"library/core/src/autodiff.md:43:3a2cd30881fb","translation":"生成的函数和被求导的那个函数处在同一个作用域（名字能被使用的范围）里，"}
+{"id":"library/core/src/autodiff.md:44:93c47eef4d00","translation":"可访问性（private 私有 / pub 公开）也和它相同。"}
+{"id":"library/core/src/autodiff.md:46:e46c502f8f5b","translation":"## trait（接口）和 impl（实现）"}
+{"id":"library/core/src/autodiff.md:47:9d2d4bcaae5e","translation":"自动微分宏可以和 trait 以多种方式组合使用："}
+{"id":"library/core/src/autodiff.md:70:65df34530cdb","translation":"在这种情况下，`df` 就是提供这个 trait 的库所给出的默认实现。"}
+{"id":"library/core/src/autodiff.md:71:5c11ac9fcdf7","translation":"实现了 `MyTrait` 的用户接着可以决定：是沿用默认实现，也就是"}
+{"id":"library/core/src/autodiff.md:72:e9aee15a8d8e","translation":"`df` 的那个实现，还是用自定义的实现覆盖它，这相当于给出了“自定义的导数”。"}
+{"id":"library/core/src/autodiff.md:74:644822f46b79","translation":"另一方面，由任意一个自动微分宏生成的函数，也可以拿来满足某个"}
+{"id":"library/core/src/autodiff.md:75:89c9563005ac","translation":"trait 的实现要求："}
+{"id":"library/core/src/autodiff.md:94:9f591595624f","translation":"不带 trait 的普通 `impl` 块（实现块）也支持。这时如果想对被实现的那个结构体本身求导，"}
+{"id":"library/core/src/autodiff.md:95:c3b6bbec6ff4","translation":"就需要用一个“影子结构体”（shadow struct），里面存放结构体各个字段的"}
+{"id":"library/core/src/autodiff.md:96:6b6d0a619999","translation":"导数："}
+{"id":"library/core/src/autodiff.md:121:8c227b37fdde","translation":"## 高阶导数"}
+{"id":"library/core/src/autodiff.md:122:a1c73b554b02","translation":"最后，还可以生成高阶导数（例如黑塞矩阵（Hessian），由二阶偏导数排成的矩阵），办法是"}
+{"id":"library/core/src/autodiff.md:123:e88d162311ca","translation":"通过一层薄薄的包装函数，把自动微分宏套到一个已经由自动微分宏生成的函数上。"}
+{"id":"library/core/src/autodiff.md:124:8b841bafbce5","translation":"下面的例子是在 Reverse（反向）模式的外面再套一层 Forward（前向）模式"}
+{"id":"library/core/src/autodiff.md:153:f0f2b2c3a3bd","translation":"## 目前的限制："}
+{"id":"library/core/src/autodiff.md:155:38a4b7f35c52","translation":"- 目前不支持对参数类型是 `dyn Trait`（trait 对象）的函数求导。"}
+{"id":"library/core/src/autodiff.md:156:55f9f9f74074","translation":"- 还不支持没有开启 `lto=\"fat\"` 的构建。"}
+{"id":"library/core/src/autodiff.md:157:4513b9128fca","translation":"- 以调试模式（debug mode）构建时，目前更容易编译失败。"}
+{"id":"library/core/src/convert/num.rs:149:b967628c1d16","translation":"            #[doc = concat!(\"把 [`\", stringify!($small), \"`] 无损地转换成 [`\", stringify!($large), \"`]。\")]"}

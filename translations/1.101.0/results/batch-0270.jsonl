@@ -1,0 +1,26 @@
+{"id":"library/alloc/src/vec/mod.rs:385:a99cefa20c20","translation":"/// 够用。但如果执行 [`push`] 和 [`insert`] 时有"}
+{"id":"library/alloc/src/vec/mod.rs:386:1fd8b9f7ce00","translation":"/// <code>[len] == [capacity]</code>，它们就*一定*会（重新）分配内存。也就是说，报告出来的容量是完全"}
+{"id":"library/alloc/src/vec/mod.rs:387:9b5764e66114","translation":"/// 准确的，可以放心信赖。只要愿意，甚至可以用它来手动释放"}
+{"id":"library/alloc/src/vec/mod.rs:388:47307b9a96dd","translation":"/// `Vec` 分配的内存。批量插入的方法*可能*会重新分配内存，"}
+{"id":"library/alloc/src/vec/mod.rs:389:e371c80afa86","translation":"/// 即使并没有必要。"}
+{"id":"library/alloc/src/vec/mod.rs:391:5bcc56d42c40","translation":"/// `Vec` 不保证在装满后重新分配内存时采用某种特定的增长策略（每次扩容时把容量扩大多少），"}
+{"id":"library/alloc/src/vec/mod.rs:392:584ff5e481f3","translation":"/// 在调用 [`reserve`] 时也不保证。目前的策略很基本，"}
+{"id":"library/alloc/src/vec/mod.rs:393:54cb4f8a823c","translation":"/// 而且以后也许会改用不是固定倍数的增长方式。不过无论"}
+{"id":"library/alloc/src/vec/mod.rs:394:63283b069d68","translation":"/// 用的是哪种策略，都当然会保证 [`push`] 均摊下来是 *O*(1)。"}
+{"id":"library/alloc/src/vec/mod.rs:396:6127e842a4fd","translation":"/// 为了尊重程序员的意图，有一点是有保证的："}
+{"id":"library/alloc/src/vec/mod.rs:397:f3e74c25cda3","translation":"/// `vec![e_1, e_2, ..., e_n]`、`vec![x; n]` 以及 [`Vec::with_capacity(n)`] 得到的 `Vec`，"}
+{"id":"library/alloc/src/vec/mod.rs:398:db0e4fd7c903","translation":"/// 都会向分配器申请恰好够放 `n` 个元素的大小的内存，"}
+{"id":"library/alloc/src/vec/mod.rs:399:d9610c9bceb7","translation":"/// 而不是别的大小（比如向上取整到最近的 2 的幂的大小）。"}
+{"id":"library/alloc/src/vec/mod.rs:400:f20e7fef8181","translation":"/// 分配器返回的内存至少有所申请的那么大，但也可能更大。"}
+{"id":"library/alloc/src/vec/mod.rs:402:9f6859a7aa1d","translation":"/// 有保证的是，[`Vec::capacity`] 方法返回的值至少是你请求的容量，"}
+{"id":"library/alloc/src/vec/mod.rs:403:1040606b465a","translation":"/// 并且不超过实际分配到的容量。"}
+{"id":"library/alloc/src/vec/mod.rs:405:c7018d37a597","translation":"/// [`Vec::shrink_to_fit`] 方法会尝试丢掉分配器多给 `Vec` 的那部分容量。"}
+{"id":"library/alloc/src/vec/mod.rs:406:3d8974d0c68b","translation":"/// 如果 <code>[len] == [capacity]</code>，那么一个 `Vec<T>` 可以转换成"}
+{"id":"library/alloc/src/vec/mod.rs:407:c64c57281486","translation":"/// [`Box<[T]>`][owned slice]（装在盒子里的切片），也可以从它转换回来，期间不会重新分配内存，也不会移动元素。"}
+{"id":"library/alloc/src/vec/mod.rs:408:702ebcf1f224","translation":"/// `Vec` 在实现常见的转换时，会尽可能合理地利用这一事实，"}
+{"id":"library/alloc/src/vec/mod.rs:409:fc67efe749e2","translation":"/// 比如 [`into_boxed_slice`]。"}
+{"id":"library/alloc/src/vec/mod.rs:411:566db6665c3b","translation":"/// `Vec` 不会特意去覆盖从它里面移除的数据，"}
+{"id":"library/alloc/src/vec/mod.rs:412:136e37bae3cf","translation":"/// 但也不会特意保留这些数据。它那些尚未初始化的内存相当于"}
+{"id":"library/alloc/src/vec/mod.rs:413:cc6803982335","translation":"/// 草稿纸，它想怎么用就怎么用。它一般只会"}
+{"id":"library/alloc/src/vec/mod.rs:414:b3b85083f1a3","translation":"/// 采用效率最高或者实现起来最简单的做法。不要指望"}
+{"id":"library/alloc/src/vec/mod.rs:415:156010f018bf","translation":"/// 被移除的数据会出于安全目的而被擦除。即使你 drop（丢弃）了一个 `Vec`，它的"}

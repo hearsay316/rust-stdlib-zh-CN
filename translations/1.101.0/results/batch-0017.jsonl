@@ -1,0 +1,31 @@
+{"id":"library/alloc/src/boxed.rs:1472:ff5528cc2d76","translation":"    /// 这个函数是不安全的（调用者要自己保证安全条件），因为用错了可能引发"}
+{"id":"library/alloc/src/boxed.rs:1473:faf9ef7a080e","translation":"    /// 内存问题。其中一种是重复释放（同一块内存被释放两次）。"}
+{"id":"library/alloc/src/boxed.rs:1474:11ee5a3f3cab","translation":"    /// 拿同一个 `NonNull` 指针调用这个函数两次，就可能出现这种情况。"}
+{"id":"library/alloc/src/boxed.rs:1476:6010e55d5ae5","translation":"    /// 详细的安全要求见[内存布局][memory layout]一节。那一节还"}
+{"id":"library/alloc/src/boxed.rs:1477:7a5e5a404e4a","translation":"    /// 给出了碰到内存分配大小为零这种特殊情况时"}
+{"id":"library/alloc/src/boxed.rs:1478:3dacce018cac","translation":"    /// 该怎么正确处理的建议。"}
+{"id":"library/alloc/src/boxed.rs:1480:63306128c631","translation":"    /// 特别要注意：如果 [`size_of_val`] 给出的所指值大小"}
+{"id":"library/alloc/src/boxed.rs:1481:610d693ba9c4","translation":"    /// 不为零，裸指针（不带普通引用的安全保证的指针）就必须指向下面这个分配器分配的内存块："}
+{"id":"library/alloc/src/boxed.rs:1482:99b794279c8d","translation":"    /// [`Global`] 全局分配器（为整个程序分配和释放内存的部件）。"}
+{"id":"library/alloc/src/boxed.rs:1483:3f56f37e735a","translation":"    /// 如果所指的值大小为零，那么裸指针可以是任意一个"}
+{"id":"library/alloc/src/boxed.rs:1484:bfee02f7a9c1","translation":"    /// 满足对齐要求（地址必须是指定数的倍数）的指针，比如 [`NonNull::dangling`] 给出的指针。"}
+{"id":"library/alloc/src/boxed.rs:1486:c5ee61b48430","translation":"    /// 注意，[不安全代码的注意事项][considerations for unsafe code]适用于所有 `Box<T>` 值。"}
+{"id":"library/alloc/src/boxed.rs:1488:5ec3cdc4e359","translation":"    /// # 示例"}
+{"id":"library/alloc/src/boxed.rs:1490:3b66c9821676","translation":"    /// 把先前转成 `NonNull` 指针的 `Box` 重新建起来。"}
+{"id":"library/alloc/src/boxed.rs:1491:0ca64289b587","translation":"    /// 这里先用 [`Box::into_non_null`] 把盒子转成这种指针："}
+{"id":"library/alloc/src/boxed.rs:1497:1dfb14054de6","translation":"    /// 用全局分配器从头手动创建一个 `Box`："}
+{"id":"library/alloc/src/boxed.rs:1512:44f730de2d78","translation":"    /// [memory layout]: self#memory-layout"}
+{"id":"library/alloc/src/boxed.rs:1513:85d615dcbe95","translation":"    /// [considerations for unsafe code]: self#considerations-for-unsafe-code"}
+{"id":"library/alloc/src/boxed.rs:1522:78a58e9335fd","translation":"    /// 消耗 `Box`（调用后不能再用原来的盒子），并返回盒子原先包着的裸指针（不带普通引用的安全保证的指针）。"}
+{"id":"library/alloc/src/boxed.rs:1524:2ef3a3583275","translation":"    /// 返回的指针满足对齐要求（地址必须是指定数的倍数），也不是空指针。"}
+{"id":"library/alloc/src/boxed.rs:1526:bc661446ed4b","translation":"    /// 调用这个函数后，要由调用者负责管理"}
+{"id":"library/alloc/src/boxed.rs:1527:cbeb5e9e51e2","translation":"    /// 先前由 `Box` 管理的内存。具体来说，"}
+{"id":"library/alloc/src/boxed.rs:1528:1c6affde8b72","translation":"    /// 调用者应该正确销毁 `T` 并释放内存。这时要按"}
+{"id":"library/alloc/src/boxed.rs:1529:ee1557355fe9","translation":"    /// `Box` 使用的[内存布局][memory layout]（数据在内存里的摆放方式）来处理。最省事的做法"}
+{"id":"library/alloc/src/boxed.rs:1530:a88dc0232af3","translation":"    /// 是把裸指针转回一个 `Box`。可以用"}
+{"id":"library/alloc/src/boxed.rs:1531:b268e29d9375","translation":"    /// [`Box::from_raw`] 函数来转换，再由 `Box` 的析构函数（销毁值时负责清理的函数）"}
+{"id":"library/alloc/src/boxed.rs:1532:e881971b1929","translation":"    /// 完成清理工作。"}
+{"id":"library/alloc/src/boxed.rs:1534:b45fceb9f64a","translation":"    /// 也可以通过 [`deallocate`] 手动释放指针所指的内存，"}
+{"id":"library/alloc/src/boxed.rs:1535:f6f41606e0e3","translation":"    /// 但只有指针所指的值大小不为零时才能这样做。这个大小要用"}
+{"id":"library/alloc/src/boxed.rs:1536:8b45597aca79","translation":"    /// [`size_of_val`] 来确认。如果大小为零，`Box` 可能是悬空指针（不指向可用内存的指针）。"}
+{"id":"library/alloc/src/boxed.rs:1537:cb4838f4096a","translation":"    /// 详细说明见[内存布局][memory layout]一节。"}

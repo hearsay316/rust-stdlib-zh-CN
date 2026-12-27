@@ -1,0 +1,33 @@
+{"id":"library/std/src/sync/mpmc/mod.rs:820:20c40ba5b35b","translation":"/// 一个对 [`Receiver`] 上的消息进行迭代的拥有型迭代器，"}
+{"id":"library/std/src/sync/mpmc/mod.rs:821:725cfbe3599c","translation":"/// 由 [`into_iter`] 创建。"}
+{"id":"library/std/src/sync/mpmc/mod.rs:823:38822d4b3bd6","translation":"/// 每当调用 [`next`]"}
+{"id":"library/std/src/sync/mpmc/mod.rs:824:fc5447a114d9","translation":"/// 时，这个迭代器都会阻塞，等待一条新消息，并且会返回 [`None`]，"}
+{"id":"library/std/src/sync/mpmc/mod.rs:825:c669cf376d0f","translation":"/// 如果对应的通道挂断了。"}
+{"id":"library/std/src/sync/mpmc/mod.rs:827:bf886b04e45a","translation":"/// [`into_iter`]: Receiver::into_iter"}
+{"id":"library/std/src/sync/mpmc/mod.rs:828:743adff098cb","translation":"/// [`next`]: Iterator::next"}
+{"id":"library/std/src/sync/mpmc/mod.rs:830:c63684fa8e9f","translation":"/// # 示例"}
+{"id":"library/std/src/sync/mpmc/mod.rs:902:ce3b07271ad1","translation":"/// 接收者的变体。"}
+{"id":"library/std/src/sync/mpmc/mod.rs:904:783a23b4e7be","translation":"    /// 基于一个预分配数组的有界通道。"}
+{"id":"library/std/src/sync/mpmc/mod.rs:907:3e1e23244609","translation":"    /// 用链表实现的无界通道。"}
+{"id":"library/std/src/sync/mpmc/mod.rs:910:7bbe8748c5ea","translation":"    /// 零容量通道。"}
+{"id":"library/std/src/sync/mpmc/mod.rs:925:2830b7825041","translation":"    /// 尝试在不阻塞的情况下从通道接收一条消息。"}
+{"id":"library/std/src/sync/mpmc/mod.rs:927:355a5eeab8b6","translation":"    /// 这个方法永远不会为了等待数据变得"}
+{"id":"library/std/src/sync/mpmc/mod.rs:928:3530f0b0e604","translation":"    /// 可用而阻塞调用者。相反，它总是会立即返回，"}
+{"id":"library/std/src/sync/mpmc/mod.rs:929:99a69cf0eb68","translation":"    /// 可能带着通道上的待处理数据。（[`std::sync`] 里有关于阻塞的精确"}
+{"id":"library/std/src/sync/mpmc/mod.rs:930:79d51e18ed12","translation":"    /// 保证。）"}
+{"id":"library/std/src/sync/mpmc/mod.rs:932:dd3e730c2851","translation":"    /// 如果在零容量通道上调用，只有碰巧在通道另一侧同时"}
+{"id":"library/std/src/sync/mpmc/mod.rs:933:5f8929375d71","translation":"    /// 有一个发送操作时，这个方法才会收到一条消息。"}
+{"id":"library/std/src/sync/mpmc/mod.rs:935:7aec88a0fdeb","translation":"    /// 这对于在决定阻塞在接收者上之前"}
+{"id":"library/std/src/sync/mpmc/mod.rs:936:61b50eb8d5a4","translation":"    /// 做一种“乐观检查”（optimistic check）很有用。"}
+{"id":"library/std/src/sync/mpmc/mod.rs:938:90da69506e17","translation":"    /// 和 [`recv`] 相比，这个函数有两种失败情况，而不是一种"}
+{"id":"library/std/src/sync/mpmc/mod.rs:939:f1de611e1487","translation":"    /// （一种是断开连接，一种是缓冲区为空）。"}
+{"id":"library/std/src/sync/mpmc/mod.rs:941:cb7ec41b4be0","translation":"    /// [`recv`]: Self::recv"}
+{"id":"library/std/src/sync/mpmc/mod.rs:942:b8932e63572b","translation":"    /// [`std::sync`]: ../index.html#blocking-guarantees"}
+{"id":"library/std/src/sync/mpmc/mod.rs:944:36a8480d727b","translation":"    /// # 示例"}
+{"id":"library/std/src/sync/mpmc/mod.rs:964:1c6e925a74a2","translation":"    /// 尝试在这个接收者上等待一个值，如果"}
+{"id":"library/std/src/sync/mpmc/mod.rs:965:472135c135f2","translation":"    /// 对应的通道已经挂断，就返回一个错误。"}
+{"id":"library/std/src/sync/mpmc/mod.rs:967:5c9cc5c5711a","translation":"    /// 如果没有数据"}
+{"id":"library/std/src/sync/mpmc/mod.rs:968:b24ac2d01f7b","translation":"    /// 可用，而且还可以发送更多数据（至少还有一个发送者"}
+{"id":"library/std/src/sync/mpmc/mod.rs:969:4c9af31c717a","translation":"    /// 存在），这个函数总是会阻塞当前线程。一旦向对应的 [`Sender`]"}
+{"id":"library/std/src/sync/mpmc/mod.rs:970:592ba3cb5060","translation":"    /// 发送了一条消息，这个接收者就会醒来并返回那条消息。"}
+{"id":"library/std/src/sync/mpmc/mod.rs:972:e6e9c4f63c54","translation":"    /// 如果对应的 [`Sender`] 已经断开了连接，或者它在"}

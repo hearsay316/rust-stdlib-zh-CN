@@ -1,0 +1,30 @@
+{"id":"library/std/src/ffi/os_str.rs:1685:f55a7feb9b74","translation":"/// 一个 [`OsStr`] 可能包含非 Unicode 的数据。这个 `struct` 实现"}
+{"id":"library/std/src/ffi/os_str.rs:1686:598744e42bc8","translation":"/// [`Display`] trait 的方式能减轻这个问题。它是由"}
+{"id":"library/std/src/ffi/os_str.rs:1687:d2ac93e9fd84","translation":"/// [`display`](OsStr::display) 方法创建的，这个方法在 [`OsStr`] 上。它可能会进行有损"}
+{"id":"library/std/src/ffi/os_str.rs:1688:fcdc01a7970f","translation":"/// 转换，取决于平台。如果你想要一个"}
+{"id":"library/std/src/ffi/os_str.rs:1689:efd8b5340be7","translation":"/// 会对 [`OsStr`] 做转义的实现，请改用 [`Debug`]。"}
+{"id":"library/std/src/ffi/os_str.rs:1691:479753d1bfb3","translation":"/// # 示例"}
+{"id":"library/std/src/ffi/os_str.rs:1700:90f55e78599d","translation":"/// [`Display`]: fmt::Display"}
+{"id":"library/std/src/ffi/os_str.rs:1701:cabf4dcde175","translation":"/// [`format!`]: crate::format"}
+{"id":"library/std/src/fs.rs:1:8a4f66f56e15","translation":"//! 文件系统操作。"}
+{"id":"library/std/src/fs.rs:3:33a30c512f8b","translation":"//! 这个模块包含一些操作本地文件系统内容的"}
+{"id":"library/std/src/fs.rs:4:90ceea423247","translation":"//! 基本方法。这个模块里的所有方法都代表跨平台的文件系统"}
+{"id":"library/std/src/fs.rs:5:239ce7b9ead3","translation":"//! 操作。额外的平台特有功能可以在"}
+{"id":"library/std/src/fs.rs:6:6f55f63aaa22","translation":"//! `std::os::$platform` 的扩展 trait 里找到。"}
+{"id":"library/std/src/fs.rs:8:fe6b5385e5c8","translation":"//! # 检查时间到使用时间（Time of Check to Time of Use，TOCTOU）"}
+{"id":"library/std/src/fs.rs:10:fd2c6e061304","translation":"//! 许多文件系统操作都受一种叫“检查时间到使用时间”"}
+{"id":"library/std/src/fs.rs:11:40c6bc39ae4a","translation":"//! （TOCTOU）的竞争条件的影响。当程序检查了一个条件（比如文件是否存在、有什么权限），"}
+{"id":"library/std/src/fs.rs:12:5a55ff51297a","translation":"//! 然后用这次检查的结果来做决定，但条件可能在检查"}
+{"id":"library/std/src/fs.rs:13:c0c96ab03af3","translation":"//! 和使用之间已经改变了，这时就会发生这种问题。"}
+{"id":"library/std/src/fs.rs:15:26deaba4478e","translation":"//! 例如，先检查一个文件是否存在、不存在就创建它，这种做法很容易受到"}
+{"id":"library/std/src/fs.rs:16:243c3f43aa5a","translation":"//! TOCTOU 的影响——另一个进程可能会在你的检查和创建尝试之间创建这个文件。"}
+{"id":"library/std/src/fs.rs:18:a1639292f671","translation":"//! 另一个例子和符号链接有关：删除一个目录时，如果另一个进程"}
+{"id":"library/std/src/fs.rs:19:0342f55a26e3","translation":"//! 在检查和删除操作之间把这个目录换成了一个符号链接，那么删除操作"}
+{"id":"library/std/src/fs.rs:20:df59869fc181","translation":"//! 可能会影响到错误的位置。这就是为什么像 [`remove_dir_all`] 这样的操作需要使用"}
+{"id":"library/std/src/fs.rs:21:9dc3ae99b9bc","translation":"//! 原子操作来防止这类竞争条件。"}
+{"id":"library/std/src/fs.rs:23:9c1cd7f5cf79","translation":"//! 要避免 TOCTOU 问题："}
+{"id":"library/std/src/fs.rs:24:8f44418543e0","translation":"//! - 要知道元数据操作（比如 [`metadata`] 或 [`symlink_metadata`]）可能会受到"}
+{"id":"library/std/src/fs.rs:25:b81a2fc12f87","translation":"//! 其他进程所做的改变的影响。"}
+{"id":"library/std/src/fs.rs:26:e09277817a24","translation":"//! - 尽可能使用原子操作（比如用 [`File::create_new`]，而不是先检查是否存在再创建）。"}
+{"id":"library/std/src/fs.rs:27:baf58a324527","translation":"//! - 在操作进行期间保持文件处于打开状态。"}
+{"id":"library/std/src/fs.rs:59:e879e7a3847a","translation":"/// 一个提供对文件系统中已打开文件的访问的对象。"}

@@ -1,0 +1,31 @@
+{"id":"library/core/src/iter/range.rs:44:011e3b985b5a","translation":"    /// * `steps_between(&a, &b) == (n, Some(n))` 当且仅当 `Step::forward_checked(&a, n) == Some(b)`"}
+{"id":"library/core/src/iter/range.rs:45:7de6913ccb52","translation":"    /// * `steps_between(&a, &b) == (n, Some(n))` 当且仅当 `Step::backward_checked(&b, n) == Some(a)`"}
+{"id":"library/core/src/iter/range.rs:46:02e9ce951315","translation":"    /// * `steps_between(&a, &b) == (n, Some(n))` 仅当 `a <= b` 时才成立"}
+{"id":"library/core/src/iter/range.rs:47:206bfbd5e1f3","translation":"    ///   * 推论：`steps_between(&a, &b) == (0, Some(0))` 当且仅当 `a == b`"}
+{"id":"library/core/src/iter/range.rs:48:488c48dc1a82","translation":"    /// * 如果 `a > b`，那么 `steps_between(&a, &b) == (0, None)`"}
+{"id":"library/core/src/iter/range.rs:51:c637e3ae98fb","translation":"    /// 返回把*后继*操作"}
+{"id":"library/core/src/iter/range.rs:52:fa8da91fdaf4","translation":"    /// 对 `self` 执行 `count` 次之后得到的值。"}
+{"id":"library/core/src/iter/range.rs:54:08153de1efd6","translation":"    /// 如果这样会超出 `Self` 能表示的取值范围（溢出），就返回 `None`。"}
+{"id":"library/core/src/iter/range.rs:56:cfa6f1706f75","translation":"    /// # 不变量"}
+{"id":"library/core/src/iter/range.rs:58:e3fde8173753","translation":"    /// 对于任意的 `a`、`n` 和 `m`："}
+{"id":"library/core/src/iter/range.rs:60:aa916d40e2a6","translation":"    /// * `Step::forward_checked(a, n).and_then(|x| Step::forward_checked(x, m)) == Step::forward_checked(a, m).and_then(|x| Step::forward_checked(x, n))`"}
+{"id":"library/core/src/iter/range.rs:61:e6b829f82d32","translation":"    /// * `Step::forward_checked(a, n).and_then(|x| Step::forward_checked(x, m)) == try { Step::forward_checked(a, n.checked_add(m)) }`"}
+{"id":"library/core/src/iter/range.rs:63:4caf8cf7bfef","translation":"    /// 对于任意的 `a` 和 `n`："}
+{"id":"library/core/src/iter/range.rs:65:24e6e1ab415b","translation":"    /// * `Step::forward_checked(a, n) == (0..n).try_fold(a, |x, _| Step::forward_checked(&x, 1))`"}
+{"id":"library/core/src/iter/range.rs:66:5be6f717ca03","translation":"    ///   * 推论：`Step::forward_checked(a, 0) == Some(a)`"}
+{"id":"library/core/src/iter/range.rs:69:834de90a4d23","translation":"    /// 返回把*后继*操作"}
+{"id":"library/core/src/iter/range.rs:70:d9fc4b5afccb","translation":"    /// 对 `self` 执行 `count` 次之后得到的值，外加一个布尔值（只有真、假两种取值的值），用来记录有没有"}
+{"id":"library/core/src/iter/range.rs:71:0a4e77011b15","translation":"    /// 发生溢出。"}
+{"id":"library/core/src/iter/range.rs:73:9b3c91b946ad","translation":"    /// 如果这样会超出 `Self` 能表示的取值范围（溢出），那么"}
+{"id":"library/core/src/iter/range.rs:74:36e2aaa21970","translation":"    /// 返回的值是没有明确规定的，不应该依赖它；不过，"}
+{"id":"library/core/src/iter/range.rs:75:c13e88323481","translation":"    /// 通常来说，采用绕回（modular arithmetic，即模运算：超出范围后从另一头接着算）是最有利于"}
+{"id":"library/core/src/iter/range.rs:76:5c5e586120c4","translation":"    /// 实现优化的做法。"}
+{"id":"library/core/src/iter/range.rs:78:1e804689b135","translation":"    /// # 不变量"}
+{"id":"library/core/src/iter/range.rs:80:3f2fc15d4650","translation":"    /// 对于任意的 `a`、`n` 和 `m`，在没有发生溢出的情况下："}
+{"id":"library/core/src/iter/range.rs:82:101451d54b49","translation":"    /// * `Step::forward_overflowing(Step::forward_overflowing(a, n).0, m) == Step::forward_overflowing(a, n + m)`"}
+{"id":"library/core/src/iter/range.rs:84:68c8cec4458e","translation":"    /// 对于任意的 `a` 和 `n`，在没有发生溢出的情况下："}
+{"id":"library/core/src/iter/range.rs:86:005d2dc98cb5","translation":"    /// * `Step::forward_overflowing(a, n) == (Step::forward_checked(a, n).unwrap(), false)`"}
+{"id":"library/core/src/iter/range.rs:88:a9c0e9b1a150","translation":"    /// 对于任意的 `a` 和 `n`："}
+{"id":"library/core/src/iter/range.rs:90:f29fdec634f5","translation":"    /// * `Step::forward_overflowing(a, n) == (0..n).fold((a, false), |(x, y), _| { let (s, o) = Step::forward_overflowing(x, 1); (s, y || o) })`"}
+{"id":"library/core/src/iter/range.rs:91:83487d1c56ba","translation":"    ///   * 推论：`Step::forward_overflowing(a, 0) == (a, false)`"}
+{"id":"library/core/src/iter/range.rs:94:ca488c5eb373","translation":"    /// 返回把*后继*操作"}

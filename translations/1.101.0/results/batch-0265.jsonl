@@ -1,0 +1,33 @@
+{"id":"library/alloc/src/vec/in_place_collect.rs:424:e22a7a950eca","translation":"/// [`binary_heap::IntoIter`]: crate::collections::binary_heap::IntoIter"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:426:0b31247f5987","translation":"/// # 安全要求"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:428:2d31f5a1e94b","translation":"/// 原地迭代（直接在原来的那块内存上一边读一边写）依赖 `vec::IntoIter` 的一些实现细节，其中最要紧的是："}
+{"id":"library/alloc/src/vec/in_place_collect.rs:429:d1e751a6a5ca","translation":"/// 它在迭代过程中不会创建指向整块已分配内存的引用，只会用到裸指针（不带普通引用的安全保证的指针）"}
+{"id":"library/alloc/src/vec/into_iter.rs:34:9bc940a9c2cd","translation":"/// 把元素逐个移出向量的迭代器（逐个提供元素的工具）。"}
+{"id":"library/alloc/src/vec/into_iter.rs:36:388d9a4b5ef4","translation":"/// 这个 `struct` 由 [`Vec`](super::Vec) 上的 `into_iter` 方法创建，"}
+{"id":"library/alloc/src/vec/into_iter.rs:37:ba54b405e72c","translation":"/// 该方法由 [`IntoIterator`] trait（规定类型需提供哪些能力的约定）提供。"}
+{"id":"library/alloc/src/vec/into_iter.rs:39:be46e9928a0d","translation":"/// # 示例"}
+{"id":"library/alloc/src/vec/into_iter.rs:58:42688462e4d2","translation":"    /// 如果 T 是 ZST（零大小类型，也就是不占内存的类型），这里存的其实是 ptr+len。之所以选这种存法，是为了让"}
+{"id":"library/alloc/src/vec/into_iter.rs:59:d79e34bfd086","translation":"    /// ptr == end 成为判断迭代器是否为空的快速检查，而且这个检查"}
+{"id":"library/alloc/src/vec/into_iter.rs:60:fb8adde42864","translation":"    /// 对 ZST 和非 ZST 都适用。"}
+{"id":"library/alloc/src/vec/into_iter.rs:61:ce7b8bf4afc1","translation":"    /// 对于非 ZST，这个指针按 `NonNull<T>` 对待"}
+{"id":"library/alloc/src/vec/into_iter.rs:78:985624e132f4","translation":"    /// 以切片（连续的一段数据）的形式返回这个迭代器里剩下的元素。"}
+{"id":"library/alloc/src/vec/into_iter.rs:80:118238e8a9b7","translation":"    /// # 示例"}
+{"id":"library/alloc/src/vec/into_iter.rs:95:21d8f1f0e710","translation":"    /// 以可变切片的形式返回这个迭代器里剩下的元素。"}
+{"id":"library/alloc/src/vec/into_iter.rs:97:05b47f39fd35","translation":"    /// # 示例"}
+{"id":"library/alloc/src/vec/into_iter.rs:114:6336747e184b","translation":"    /// 返回对底层分配器（申请和归还内存的部件）的引用。"}
+{"id":"library/alloc/src/vec/into_iter.rs:125:ca560f5b4b7a","translation":"    /// 丢弃（drop，即运行它们的清理代码）剩下的元素，并归还底层那块已分配的内存。"}
+{"id":"library/alloc/src/vec/into_iter.rs:127:cb2277e5ba7a","translation":"    /// 这个方法保证：在归还底层那块"}
+{"id":"library/alloc/src/vec/into_iter.rs:128:ab171d649f93","translation":"    /// 已分配内存之前，它不会 panic（异常中断）。"}
+{"id":"library/alloc/src/vec/into_iter.rs:130:6531e43f4394","translation":"    /// 它和下面这段代码的作用大致相同，只是效率更高"}
+{"id":"library/alloc/src/vec/into_iter.rs:144:413027f495a7","translation":"    /// 原地迭代会用到这个方法；想了解整体情况，请看 vec::in_place_collect 的"}
+{"id":"library/alloc/src/vec/into_iter.rs:145:e48fbf17e0a3","translation":"    /// 文档，那里有概览。"}
+{"id":"library/alloc/src/vec/into_iter.rs:166:43a347bced1a","translation":"    /// 把剩下的元素忘掉（forget，即不做 drop 清理），但底层那块内存仍然可以被释放。"}
+{"id":"library/alloc/src/vec/into_iter.rs:168:2fff862c1b58","translation":"    /// 这个方法不会消耗 `self`（不会把它拿走），而是把释放内存的工作留给 `impl Drop for IntoIter`。"}
+{"id":"library/alloc/src/vec/into_iter.rs:169:1971330f32e6","translation":"    /// 如果可以消耗 `self`，请考虑改用"}
+{"id":"library/alloc/src/vec/into_iter.rs:170:cf85ac32e7a8","translation":"    /// [`Self::forget_remaining_elements_and_dealloc()`]。"}
+{"id":"library/alloc/src/vec/into_iter.rs:177:8652c6aac7ea","translation":"    /// 把剩下的元素忘掉（不做 drop 清理），并释放底层那块内存。"}
+{"id":"library/alloc/src/vec/into_iter.rs:178:7ec634df29fa","translation":"    /// 这是 [`Self::forget_remaining_elements()`] 的消耗版本（会拿走 self）。"}
+{"id":"library/alloc/src/vec/into_iter.rs:180:f12c80083559","translation":"    /// 如果已知 `self` 已经耗尽（元素都已取完），可以用它来代替 `drop(self)`，"}
+{"id":"library/alloc/src/vec/into_iter.rs:181:158247922263","translation":"    /// 这样就不会多生成一次没有必要的 `drop_in_place::<[T]>()` 调用。"}
+{"id":"library/alloc/src/vec/into_iter.rs:191:a6ed7b372409","translation":"    /// 只释放那块内存，不做任何检查，也不丢弃（drop）别的东西。"}
+{"id":"library/alloc/src/vec/into_iter.rs:193:314d635e8710","translation":"    /// 这个方法的安全版本是 [`Self::forget_remaining_elements_and_dealloc()`]。"}

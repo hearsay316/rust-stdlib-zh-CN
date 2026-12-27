@@ -1,0 +1,29 @@
+{"id":"library/std/src/sys/personality/gcc.rs:13:4b8e190b3826","translation":"//! 异常处理分两个阶段进行：搜索阶段和清理"}
+{"id":"library/std/src/sys/personality/gcc.rs:14:c7fade72e0f8","translation":"//! 阶段。"}
+{"id":"library/std/src/sys/personality/gcc.rs:16:e814ae5c94eb","translation":"//! 在这两个阶段中，展开器（unwinder）都会自上而下地遍历各个栈帧，使用的是"}
+{"id":"library/std/src/sys/personality/gcc.rs:17:49d66002ef44","translation":"//! 当前进程各个模块的栈帧展开段里的信息"}
+{"id":"library/std/src/sys/personality/gcc.rs:18:20c4624bf17e","translation":"//! （这里的“模块”指的是操作系统层面的模块，也就是可执行文件或者"}
+{"id":"library/std/src/sys/personality/gcc.rs:19:6bd33b3819f4","translation":"//! 动态库）。"}
+{"id":"library/std/src/sys/personality/gcc.rs:21:d9fd58303abf","translation":"//! 对每个栈帧，它会调用与之关联的“personality 例程”，它的"}
+{"id":"library/std/src/sys/personality/gcc.rs:22:4a2ab90f407d","translation":"//! 地址也存放在展开信息段里。"}
+{"id":"library/std/src/sys/personality/gcc.rs:24:4dd1b9500d35","translation":"//! 在搜索阶段，personality 例程的任务是检查"}
+{"id":"library/std/src/sys/personality/gcc.rs:25:42908ab36988","translation":"//! 正被抛出的异常对象，并决定是否应该在这个"}
+{"id":"library/std/src/sys/personality/gcc.rs:26:cb1dc4cebbe8","translation":"//! 栈帧处捕获它。一旦确定了处理它的栈帧，清理阶段"}
+{"id":"library/std/src/sys/personality/gcc.rs:27:da697cd9d0ff","translation":"//! 就开始了。"}
+{"id":"library/std/src/sys/personality/gcc.rs:29:d9827aac096e","translation":"//! 在清理阶段，展开器会再次调用每个 personality 例程。"}
+{"id":"library/std/src/sys/personality/gcc.rs:30:6ba97f47ddff","translation":"//! 这一次它要决定需要为"}
+{"id":"library/std/src/sys/personality/gcc.rs:31:e04787a40215","translation":"//! 当前栈帧运行哪些清理代码（如果有的话）。如果需要，控制权就会转移到函数体里的一个"}
+{"id":"library/std/src/sys/personality/gcc.rs:32:f412965d225c","translation":"//! 特殊分支，也就是“着陆垫”（landing pad），由它调用析构函数、"}
+{"id":"library/std/src/sys/personality/gcc.rs:33:3eabb228a57f","translation":"//! 释放内存等等。在着陆垫的末尾，控制权会被转移"}
+{"id":"library/std/src/sys/personality/gcc.rs:34:ae886d587d01","translation":"//! 回展开器，展开过程继续进行。"}
+{"id":"library/std/src/sys/personality/gcc.rs:36:b520657ee491","translation":"//! 一旦栈已经展开到处理异常的那个栈帧所在的层级，展开就会停止，"}
+{"id":"library/std/src/sys/personality/gcc.rs:37:67030d2f116c","translation":"//! 最后那个 personality 例程会把控制权转移到 catch 块。"}
+{"id":"library/std/src/sys/personality/gcc.rs:98:c6ea421bb1fd","translation":"        /// personality 函数，它由 [ARM EHABI][armeabi-eh] 规定"}
+{"id":"library/std/src/sys/personality/gcc.rs:100:d6fd3728d25e","translation":"        /// iOS、tvOS、watchOS 上的 32 位 ARM 不使用 ARM EHABI，而是使用"}
+{"id":"library/std/src/sys/personality/gcc.rs:101:c62b24c580c7","translation":"        /// “setjmp-longjmp”展开或者 DWARF CFI 展开，这"}
+{"id":"library/std/src/sys/personality/gcc.rs:102:dc4d22992681","translation":"        /// 由默认的例程来处理。"}
+{"id":"library/std/src/sys/personality/gcc.rs:104:858e6980e911","translation":"        /// [armeabi-eh]: https://web.archive.org/web/20190728160938/https://infocenter.arm.com/help/topic/com.arm.doc.ihi0038b/IHI0038B_ehabi.pdf"}
+{"id":"library/std/src/sys/personality/gcc.rs:240:8a3ca7a46948","translation":"        /// 默认的 personality 例程，在大多数目标上直接使用，"}
+{"id":"library/std/src/sys/personality/gcc.rs:241:df2fc85d7e47","translation":"        /// 在 Windows x86_64 和 AArch64 上则通过 SEH 间接使用。"}
+{"id":"library/std/src/sys/personality/gcc.rs:294:1d7b15d905fc","translation":"                /// personality 函数，它由 [Windows 结构化异常处理][windows-eh] 规定"}
+{"id":"library/std/src/sys/personality/gcc.rs:296:151a73b19142","translation":"                /// 在 x86_64 和 AArch64 的 MinGW 目标上，展开机制是 SEH，"}

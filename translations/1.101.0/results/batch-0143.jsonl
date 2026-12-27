@@ -1,0 +1,33 @@
+{"id":"library/alloc/src/intrinsics.rs:1:c24a8aa18e2f","translation":"//! 这些内在函数（intrinsic，由编译器直接实现的函数）不能移到 `core` 里，因为它们依赖 `alloc` 的类型。"}
+{"id":"library/alloc/src/intrinsics.rs:8:372f96a0679a","translation":"/// 把 `x` 写入 `b`。"}
+{"id":"library/alloc/src/intrinsics.rs:10:cb192a096f36","translation":"/// 之所以需要它，是为了 `vec!`：这个宏不能多复制参数（否则调试版构建"}
+{"id":"library/alloc/src/intrinsics.rs:11:dda1302acbdc","translation":"/// 的性能会退化），必须完全写成一串链式调用、不使用 `let`（否则会破坏类型推断，也就是编译器自动判断类型的过程，比如"}
+{"id":"library/alloc/src/intrinsics.rs:12:23ba0ae48e42","translation":"/// unsizing 强制转换（把固定大小的类型转成大小不固定的类型）时的推断），也不能用 `unsafe` 块，因为那样会把"}
+{"id":"library/alloc/src/intrinsics.rs:13:b7c4a5d20770","translation":"/// 用户提供的 `$x` 也包进去。"}
+{"id":"library/alloc/src/io/buf_read.rs:7:88c2b8fe890d","translation":"/// `BufRead` 是一种带有内部缓冲区（暂时存放数据的内存）的 [`Read`] 读取器，这让它"}
+{"id":"library/alloc/src/io/buf_read.rs:8:82844f698fe1","translation":"/// 能多出一些读取方式。"}
+{"id":"library/alloc/src/io/buf_read.rs:10:4e9bd694f740","translation":"/// 例如，如果不用缓冲区，一行一行地读取效率很低，所以"}
+{"id":"library/alloc/src/io/buf_read.rs:11:13817169c77b","translation":"/// 如果你想按行读取，就需要 `BufRead`，它提供了"}
+{"id":"library/alloc/src/io/buf_read.rs:12:1478755a6a17","translation":"/// [`read_line`] 方法，还有一个 [`lines`] 迭代器（逐个给出元素的工具）。"}
+{"id":"library/alloc/src/io/buf_read.rs:14:a3a69bde1e7a","translation":"/// # 示例"}
+{"id":"library/alloc/src/io/buf_read.rs:16:2f07f13d5839","translation":"/// 加锁后的标准输入实现了 `BufRead`："}
+{"id":"library/alloc/src/io/buf_read.rs:29:6066cbbb2b6c","translation":"/// 如果你有一个实现了 [`Read`] 的东西，可以用 `BufReader`"}
+{"id":"library/alloc/src/io/buf_read.rs:30:7af8491e9241","translation":"/// 类型把它变成一个 `BufRead`。"}
+{"id":"library/alloc/src/io/buf_read.rs:32:4fb23e18cf73","translation":"/// 例如，`File` 实现了 [`Read`]，但没有实现 `BufRead`。"}
+{"id":"library/alloc/src/io/buf_read.rs:33:c760caa11f38","translation":"/// 这时就轮到 `BufReader` 出场了！"}
+{"id":"library/alloc/src/io/buf_read.rs:35:f97cd5763951","translation":"/// [`read_line`]: BufRead::read_line"}
+{"id":"library/alloc/src/io/buf_read.rs:36:597fc3814e37","translation":"/// [`lines`]: BufRead::lines"}
+{"id":"library/alloc/src/io/buf_read.rs:59:4b38d3e0da37","translation":"    /// 返回内部缓冲区的内容。如果缓冲区是空的，会先调用 [`Read`] 的方法，用更多数据把它填满。"}
+{"id":"library/alloc/src/io/buf_read.rs:61:c7b055082aff","translation":"    /// 这是一个偏底层的方法，需要和 [`consume`] 配合使用，"}
+{"id":"library/alloc/src/io/buf_read.rs:62:95a1cd3dd4e4","translation":"    /// 可以用它标记一些字节，让之后调用 `read` 时不再返回它们。"}
+{"id":"library/alloc/src/io/buf_read.rs:64:292401b08613","translation":"    /// [`consume`]: BufRead::consume"}
+{"id":"library/alloc/src/io/buf_read.rs:66:3e1075bb8f0b","translation":"    /// 当流到达 EOF（文件结尾，没有更多数据了）时，返回空的缓冲区。"}
+{"id":"library/alloc/src/io/buf_read.rs:68:4a9f828b6059","translation":"    /// # 错误"}
+{"id":"library/alloc/src/io/buf_read.rs:70:c5d2d22ae084","translation":"    /// 如果调用了某个 [`Read`] 方法、而它返回了错误，这个函数就会返回一个 I/O（输入/输出）错误。"}
+{"id":"library/alloc/src/io/buf_read.rs:72:0f436b168041","translation":"    /// # 示例"}
+{"id":"library/alloc/src/io/buf_read.rs:74:048f7f61f289","translation":"    /// 加锁后的标准输入实现了 `BufRead`："}
+{"id":"library/alloc/src/io/buf_read.rs:96:8f0cb12ef490","translation":"    /// 把内部缓冲区中另外指定 `amount` 个字节标记为已读。"}
+{"id":"library/alloc/src/io/buf_read.rs:97:9f991c7cbd04","translation":"    /// 之后调用 `read` 时，只会返回还没有被标记为已读的字节。"}
+{"id":"library/alloc/src/io/buf_read.rs:99:9bd2a8a846b8","translation":"    /// 这是一个偏底层的方法，需要和 [`fill_buf`] 配合使用，"}
+{"id":"library/alloc/src/io/buf_read.rs:100:b819f40511e2","translation":"    /// 后者可以通过 [`Read`] 的方法来填充内部缓冲区。"}
+{"id":"library/alloc/src/io/buf_read.rs:102:ac200f9e4d9d","translation":"    /// 如果 `amount` 超过了内部缓冲区里未读字节的个数（这个个数由 [`fill_buf`] 返回），这就是一个逻辑错误。"}

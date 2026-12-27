@@ -1,0 +1,35 @@
+{"id": "library/std/src/os/unix/net/ancillary.rs:369:8cfb0d0c8b9c", "translation": "    /// 设置 UID。"}
+{"id": "library/std/src/os/unix/net/ancillary.rs:375:ddacfd6a6aaf", "translation": "    /// 获取当前的 UID。"}
+{"id": "library/std/src/os/unix/net/ancillary.rs:382:416d2fc83e09", "translation": "    /// 设置 GID。"}
+{"id": "library/std/src/os/unix/net/ancillary.rs:388:931989b55ddf", "translation": "    /// 获取当前的 GID。"}
+{"id": "library/std/src/os/unix/net/ancillary.rs:396:8175bb128d9d", "translation": "/// 这条控制消息包含文件描述符。"}
+{"id": "library/std/src/os/unix/net/ancillary.rs:398:a132ebdcd369", "translation": "/// 它的 level 等于 `SOL_SOCKET`，type 等于 `SCM_RIGHTS`。"}
+{"id": "library/std/src/os/unix/net/ancillary.rs:422:853eb99e1316", "translation": "/// 这条控制消息包含 unix 凭据。"}
+{"id": "library/std/src/os/unix/net/ancillary.rs:424:ae6ce227d432", "translation": "/// 它的 level 等于 `SOL_SOCKET`，type 等于 `SCM_CREDENTIALS` 或 `SCM_CREDS`。"}
+{"id": "library/std/src/os/unix/net/ancillary.rs:454:79840092697e", "translation": "/// 解析控制消息的类型时返回的错误类型。"}
+{"id": "library/std/src/os/unix/net/ancillary.rs:462:b218113ea73f", "translation": "/// 这个枚举表示一条类型可变的控制消息。"}
+{"id": "library/std/src/os/unix/net/ancillary.rs:478:8cf4d3f18750", "translation": "    /// 创建一个 `AncillaryData::ScmRights` 变体。"}
+{"id": "library/std/src/os/unix/net/ancillary.rs:480:fa20726b3379", "translation": "    /// # 安全要求"}
+{"id": "library/std/src/os/unix/net/ancillary.rs:482:563df606257d", "translation": "    /// `data` 必须包含一条有效的控制消息，而且这条控制消息的 type 必须是"}
+{"id": "library/std/src/os/unix/net/ancillary.rs:483:ebaed7ecd3ce", "translation": "    /// `SOL_SOCKET`，level 必须是 `SCM_RIGHTS`。"}
+{"id": "library/std/src/os/unix/net/ancillary.rs:490:322ae663a6e1", "translation": "    /// 创建一个 `AncillaryData::ScmCredentials` 变体。"}
+{"id": "library/std/src/os/unix/net/ancillary.rs:492:0ab5966ce16f", "translation": "    /// # 安全要求"}
+{"id": "library/std/src/os/unix/net/ancillary.rs:494:46c2a75ad674", "translation": "    /// `data` 必须包含一条有效的控制消息，而且这条控制消息的 type 必须是"}
+{"id": "library/std/src/os/unix/net/ancillary.rs:495:c98505223842", "translation": "    /// `SOL_SOCKET`，level 必须是 `SCM_CREDENTIALS` 或 `SCM_CREDS`。"}
+{"id": "library/std/src/os/unix/net/ancillary.rs:539:9c77e8324327", "translation": "/// 这个结构用来遍历控制消息。"}
+{"id": "library/std/src/os/unix/net/ancillary.rs:582:2a34365f4f0c", "translation": "/// 一个 Unix 套接字的辅助数据（Ancillary data）结构。"}
+{"id": "library/std/src/os/unix/net/ancillary.rs:584:f2c38156b5a8", "translation": "/// # 示例"}
+{"id": "library/std/src/os/unix/net/ancillary.rs:594:809533acf826", "translation": "/// #![feature(unix_socket_ancillary_data)]"}
+{"id": "library/std/src/os/unix/net/ancillary.rs:595:ec5a953e3144", "translation": "/// use std::os::unix::net::{UnixStream, SocketAncillary, AncillaryData};"}
+{"id": "library/std/src/os/unix/net/ancillary.rs:596:fccf7a1c4fbf", "translation": "/// use std::io::IoSliceMut;"}
+{"id": "library/std/src/os/unix/net/ancillary.rs:598:049b8448943b", "translation": "/// fn main() -> std::io::Result<()> {"}
+{"id": "library/std/src/os/unix/net/ancillary.rs:599:ff199d9f75a3", "translation": "///     let sock = UnixStream::connect(\"/tmp/sock\")?;"}
+{"id": "library/std/src/os/unix/net/ancillary.rs:601:1b61a7b9d711", "translation": "///     let mut fds = [0; 8];"}
+{"id": "library/std/src/os/unix/net/ancillary.rs:602:a0c41cfd2caf", "translation": "///     let mut ancillary_buffer = [0; 128];"}
+{"id": "library/std/src/os/unix/net/ancillary.rs:603:d9ee6085daf4", "translation": "///     let mut ancillary = SocketAncillary::new(&mut ancillary_buffer[..]);"}
+{"id": "library/std/src/os/unix/net/ancillary.rs:605:9acb246dc86c", "translation": "///     let mut buf = [1; 8];"}
+{"id": "library/std/src/os/unix/net/ancillary.rs:606:e40c1ff982e0", "translation": "///     let mut bufs = &mut [IoSliceMut::new(&mut buf[..])][..];"}
+{"id": "library/std/src/os/unix/net/ancillary.rs:607:3b0d17c85477", "translation": "///     sock.recv_vectored_with_ancillary(bufs, &mut ancillary)?;"}
+{"id": "library/std/src/os/unix/net/ancillary.rs:609:d62df5d0db9b", "translation": "///     for ancillary_result in ancillary.messages() {"}
+{"id": "library/std/src/os/unix/net/ancillary.rs:610:834ec34d762f", "translation": "///         if let AncillaryData::ScmRights(scm_rights) = ancillary_result.unwrap() {"}
+{"id": "library/std/src/os/unix/net/ancillary.rs:611:0587fcba7317", "translation": "///             for fd in scm_rights {"}

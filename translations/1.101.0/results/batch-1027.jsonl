@@ -1,0 +1,29 @@
+{"id":"library/core/src/primitive_docs.rs:152:d006d1f8b28d","translation":"/// [`Err`][str::FromStr::Err] 选一个类型。而由于把字符串转换成字符串永远不会产生"}
+{"id":"library/core/src/primitive_docs.rs:153:168b40960c8a","translation":"/// 错误，我们想向调用者保证永远不会返回 [`Err(_)`][Err]。"}
+{"id":"library/core/src/primitive_docs.rs:155:374d008b324a","translation":"/// 一种做法是把错误类型设为 `!`。由于 never 类型没有任何值，"}
+{"id":"library/core/src/primitive_docs.rs:156:d53f9385ad2f","translation":"/// [`Result<T, !>`] 的 [`Err`] 变体也无法被构造。而且，编译器"}
+{"id":"library/core/src/primitive_docs.rs:157:6a1aa177e51f","translation":"/// 能认出这个事实，不要求你处理 [`Err`] 的情况："}
+{"id":"library/core/src/primitive_docs.rs:165:69525141addf","translation":"/// 同样的做法对任何枚举都有效，不只是 [`Result`]，对任何无值类型也都有效，不只是"}
+{"id":"library/core/src/primitive_docs.rs:166:eee583ed3391","translation":"/// `!`："}
+{"id":"library/core/src/primitive_docs.rs:195:cbce751b5d52","translation":"/// [`FromStr`]: str::FromStr"}
+{"id":"library/core/src/primitive_docs.rs:196:69a3a17f2f83","translation":"/// [`String`]: ../std/string/struct.String.html"}
+{"id":"library/core/src/primitive_docs.rs:197:0b56ae391d2b","translation":"/// [`Ok(_)`]: Ok"}
+{"id":"library/core/src/primitive_docs.rs:199:a7e43bbf0e87","translation":"/// # 为 `!` 实现 trait"}
+{"id":"library/core/src/primitive_docs.rs:201:4b1af1911578","translation":"/// 乍一看，没有理由为 `!` 实现任何 trait。很多 trait 方法"}
+{"id":"library/core/src/primitive_docs.rs:202:dd104458bb95","translation":"/// 接受 `self` 作为参数，所以不可能在 `!` 上调用它们。"}
+{"id":"library/core/src/primitive_docs.rs:204:e5f7bfb5c7e1","translation":"/// 不过，当 `!` 被用作泛型参数时，它仍然必须满足施加在"}
+{"id":"library/core/src/primitive_docs.rs:205:32d3e62b99c5","translation":"/// 它身上的任何 trait 约束。例如，如果 `T` 和 `E` 都实现了 [`Clone`]，`Result<T, E>` 就实现它。"}
+{"id":"library/core/src/primitive_docs.rs:206:91990c5cbf28","translation":"/// 为了让 `Result<T, !>` 实现 `Clone`，`!` 也必须实现它。"}
+{"id":"library/core/src/primitive_docs.rs:208:2cfb55d7c920","translation":"/// 一般来说，如果一个 trait 只有接受 `self` 参数（或 `&self`，或"}
+{"id":"library/core/src/primitive_docs.rs:209:25da826a1516","translation":"/// `Self` 类型的参数等）的方法，请考虑为 `!` 实现它。在这种情况下，实现是"}
+{"id":"library/core/src/primitive_docs.rs:210:4681367756ca","translation":"/// 平凡的，多亏了 never 到任何类型的强制转换。例如，拿 [`Debug`] trait 来说："}
+{"id":"library/core/src/primitive_docs.rs:226:05e9f15e5b59","translation":"/// 另一方面，一个不适合为 `!` 实现的 trait 是 [`Default`]："}
+{"id":"library/core/src/primitive_docs.rs:234:631890da1760","translation":"/// 由于 `!` 没有任何值，它也没有默认值。没有有意义的"}
+{"id":"library/core/src/primitive_docs.rs:235:f00340634203","translation":"/// `default` 实现，因为它必须返回 `!`——换句话说，它需要永不返回。"}
+{"id":"library/core/src/primitive_docs.rs:236:74dbfee522f3","translation":"/// 虽然*可以*用 `panic!` 或无限循环之类的"}
+{"id":"library/core/src/primitive_docs.rs:237:c3e17e3b9ddb","translation":"/// 东西写一个实现，但那没有什么用。"}
+{"id":"library/core/src/primitive_docs.rs:239:c077376550b3","translation":"/// [`Debug`]: fmt::Debug"}
+{"id":"library/core/src/primitive_docs.rs:240:b99365d5f384","translation":"/// [`default()`]: Default::default"}
+{"id":"library/core/src/primitive_docs.rs:242:449105d7019d","translation":"/// # 把 `!` 用作 `impl Trait`"}
+{"id":"library/core/src/primitive_docs.rs:244:d1093de0c09f","translation":"/// 在给函数做原型时，可以用 [`todo!`]（它的类型是 `!`）让不完整的"}
+{"id":"library/core/src/primitive_docs.rs:245:0420677d1e91","translation":"/// 代码通过类型检查："}

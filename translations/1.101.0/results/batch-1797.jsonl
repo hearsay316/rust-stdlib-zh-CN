@@ -1,0 +1,33 @@
+{"id":"library/std/src/sys/pal/xous/params.rs:102:f9a60818d2cc","translation":"/// 命令行参数列表"}
+{"id":"library/std/src/sys/pal/xous/params.rs:105:c521b98439bd","translation":"/// 一个魔数，表示加载器已经传入了应用程序参数"}
+{"id":"library/std/src/sys/pal/zkvm/abi.rs:1:46e91c5db4a3","translation":"//! risc0-zkvm-platform 导出的符号的 ABI 定义。"}
+{"id":"library/std/src/sys/pal/zkvm/abi.rs:13:5c5060e153d2","translation":"/// 标准输入输出的文件描述符，供 sys_read 和 sys_write 使用。"}
+{"id":"library/std/src/sys/pal/zkvm/mod.rs:1:5f256b64cdc6","translation":"//! risc0 zkvm 平台的系统绑定"}
+{"id":"library/std/src/sys/pal/zkvm/mod.rs:3:382a611f4b75","translation":"//! 这个模块里是 zkvm 的操作系统层面功能的门面（也就是平台相关的）"}
+{"id":"library/std/src/sys/pal/zkvm/mod.rs:4:e6de44e463e3","translation":"//! 实现。"}
+{"id":"library/std/src/sys/pal/zkvm/mod.rs:6:9b1533a811ad","translation":"//! 这些东西都还处于非常早期的实验阶段，实际上并不是"}
+{"id":"library/std/src/sys/pal/zkvm/mod.rs:7:49c126ca5c6f","translation":"//! 为了广泛使用或生产环境而设计的，它们仍然都属于实验性内容。"}
+{"id":"library/std/src/sys/pal/zkvm/mod.rs:8:8c01caa0b8cc","translation":"//! 以后很可能会不断变化。"}
+{"id":"library/std/src/sys/path/cygwin.rs:10:e2e0c32242e9","translation":"/// Cygwin 总是更偏向 `/` 而不是 `\\`，而且它总是把所有的 `/` 都转换成 `\\`"}
+{"id":"library/std/src/sys/path/cygwin.rs:11:ab1841e7cb56","translation":"/// （在内部调用 Win32 API 的时候）。因此，对于路径"}
+{"id":"library/std/src/sys/path/cygwin.rs:12:6344242ba291","translation":"/// `\\\\?\\UNC\\localhost/share` 来说，它的服务器部分在 Win32 上是 `localhost/share`，但 `localhost` 只是"}
+{"id":"library/std/src/sys/path/cygwin.rs:13:22d5e7ff5aee","translation":"/// Cygwin 上的写法。"}
+{"id":"library/std/src/sys/path/cygwin.rs:42:527ff431f013","translation":"/// 把 POSIX 路径变成绝对路径。"}
+{"id":"library/std/src/sys/path/uefi.rs:30:2299eba382e0","translation":"/// UEFI 路径可以有 4 种类型："}
+{"id":"library/std/src/sys/path/uefi.rs:32:4c636dd43555","translation":"/// 1. 绝对 Shell 路径：使用 Shell 映射（例如 `FS0:`）。如果不存在 UEFI Shell，这种路径也就不存在。"}
+{"id":"library/std/src/sys/path/uefi.rs:33:06418a7b6804","translation":"///    可以通过 `:` 来识别它。"}
+{"id":"library/std/src/sys/path/uefi.rs:34:1edbedb2e860","translation":"///    例如：FS0:\\abc\\run.efi"}
+{"id":"library/std/src/sys/path/uefi.rs:36:473753979751","translation":"/// 2. 绝对设备路径：这正是我们想要的"}
+{"id":"library/std/src/sys/path/uefi.rs:37:5613ad6f3a2a","translation":"///    可以通过 `/` 来识别它。"}
+{"id":"library/std/src/sys/path/uefi.rs:38:6b961e756634","translation":"///    例如：PciRoot(0x0)/Pci(0x1,0x1)/Ata(Secondary,Slave,0x0)/\\abc\\run.efi"}
+{"id":"library/std/src/sys/path/uefi.rs:40:130516a6e81f","translation":"/// 3: 相对根路径（Relative root）：相对于当前卷的路径。"}
+{"id":"library/std/src/sys/path/uefi.rs:41:909553854f71","translation":"///    它以 `\\` 开头。"}
+{"id":"library/std/src/sys/path/uefi.rs:42:dac28a178ea7","translation":"///    例如：\\abc\\run.efi"}
+{"id":"library/std/src/sys/path/uefi.rs:44:d8648e8673af","translation":"/// 4: 相对路径"}
+{"id":"library/std/src/sys/path/uefi.rs:45:b3442d9f1270","translation":"///    例如：run.efi"}
+{"id":"library/std/src/sys/path/uefi.rs:47:aaffa2fb1130","translation":"/// 这个算法大部分取自 edk2 的 UEFI Shell 实现，"}
+{"id":"library/std/src/sys/path/uefi.rs:48:9ddfc01fe2d3","translation":"/// 相当简单：按顺序检查路径属于哪一种类型。"}
+{"id":"library/std/src/sys/path/uefi.rs:50:7f7907cff9af","translation":"/// 绝对 Shell 路径里的卷映射（不包括路径的其余部分）可以转换成设备"}
+{"id":"library/std/src/sys/path/uefi.rs:51:c42d278a4c25","translation":"/// 路径协议（Device Path Protocol），方法是使用 `EFI_SHELL->GetDevicePathFromMap`。路径的其余部分（相对根"}
+{"id":"library/std/src/sys/path/uefi.rs:52:ebde7bb4c5ca","translation":"/// 路径），直接追加到剩下的路径后面就行了。"}
+{"id":"library/std/src/sys/path/uefi.rs:54:6cc17fa43817","translation":"/// 对于相对根路径（Relative root），我们获取当前卷（它要么是 Shell 映射，要么是设备路径协议（Device Path Protocol"}

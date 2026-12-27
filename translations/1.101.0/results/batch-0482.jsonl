@@ -1,0 +1,31 @@
+{"id":"library/core/src/future/async_drop.rs:14:bd8209797e56","translation":"/// 一个值不再被需要，最常见的原因是它离开了作用域（它在代码中有效的范围）。"}
+{"id":"library/core/src/future/async_drop.rs:15:e103732405cc","translation":"/// 不过在别的情况下，析构函数也可能运行；这里的示例只关注离开作用域这一种情况。"}
+{"id":"library/core/src/future/async_drop.rs:16:ae2306a60585","translation":"/// 想了解其他那些情况，"}
+{"id":"library/core/src/future/async_drop.rs:17:a4f5821615b4","translation":"/// 请看[参考文档][the reference]里讲析构函数的部分。"}
+{"id":"library/core/src/future/async_drop.rs:19:2beb4c0432a6","translation":"/// [the reference]: https://doc.rust-lang.org/reference/destructors.html"}
+{"id":"library/core/src/future/async_drop.rs:21:cbccd45cdb6a","translation":"/// ## `Copy` 和 ([`Drop`]|`AsyncDrop`) 互斥（不能同时实现）"}
+{"id":"library/core/src/future/async_drop.rs:23:303f94924fd6","translation":"/// 你不能在同一个类型上同时实现 [`Copy`] 和 ([`Drop`]|`AsyncDrop`)。"}
+{"id":"library/core/src/future/async_drop.rs:24:c1bc3640af74","translation":"/// 那些实现了 `Copy` 的类型，编译器会悄悄地复制它的值，"}
+{"id":"library/core/src/future/async_drop.rs:25:bdb26bf4ba02","translation":"/// 这就让人很难预测析构函数会在什么时候运行、运行多少次。"}
+{"id":"library/core/src/future/async_drop.rs:26:098344d95779","translation":"/// 因此，这些类型不能有析构函数。"}
+{"id":"library/core/src/future/async_drop.rs:30:0da834d18291","translation":"    /// 执行这个类型的异步析构函数。"}
+{"id":"library/core/src/future/async_drop.rs:32:656f5d977385","translation":"    /// 当值离开作用域时，这个方法会被隐式（不用你写代码去调用）调用，"}
+{"id":"library/core/src/future/async_drop.rs:33:231859024dca","translation":"    /// 而且不能显式（在代码里直接写出来）调用。"}
+{"id":"library/core/src/future/async_drop.rs:35:d3e27a0fca88","translation":"    /// 这个方法被调用时，`self` 还没有被释放（占用的内存还没有归还）。"}
+{"id":"library/core/src/future/async_drop.rs:36:6d1d5fdc3eb8","translation":"    /// 要等这个方法结束之后，才会释放。"}
+{"id":"library/core/src/future/async_drop.rs:38:821511df43b7","translation":"    /// # 可能引发 panic 的情况"}
+{"id":"library/core/src/future/async_drop.rs:43:25a357a135a3","translation":"/// 异步 drop（以异步的方式销毁值）。"}
+{"id":"library/core/src/future/async_drop.rs:45:208dfa6fac46","translation":"/// # 安全要求"}
+{"id":"library/core/src/future/async_drop.rs:47:229cbce77ccf","translation":"/// 指针 `_to_drop` 必须既能用来读、又能用来写，"}
+{"id":"library/core/src/future/async_drop.rs:48:1a8a54d0ce10","translation":"/// 而且不只是在这个函数调用期间要这样，"}
+{"id":"library/core/src/future/async_drop.rs:49:ecadb63e17a2","translation":"/// 还要一直保持到返回的 future（代表一次异步计算的值）完成为止。"}
+{"id":"library/core/src/future/async_drop.rs:50:ce9ff67472bf","translation":"/// 其他安全方面需要注意的地方，请看 [ptr::drop_in_place]。"}
+{"id":"library/core/src/future/async_drop.rs:52:f083663d6c6d","translation":"/// [ptr::drop_in_place]: crate::ptr::drop_in_place()"}
+{"id":"library/core/src/future/future.rs:7:33529d800679","translation":"/// future 代表一次异步计算（等待结果时不必停住整个程序，可以先去做别的事），通常通过"}
+{"id":"library/core/src/future/future.rs:8:04940648ee7c","translation":"/// [`async`] 来创建。"}
+{"id":"library/core/src/future/future.rs:10:15576b18de87","translation":"/// future 是一种可能还没算完的值。"}
+{"id":"library/core/src/future/future.rs:11:2ae1642c648c","translation":"/// 这种“异步值”让线程可以一边等待这个值准备好，"}
+{"id":"library/core/src/future/future.rs:12:d4f3f3ea202a","translation":"/// 一边继续做有用的工作。"}
+{"id":"library/core/src/future/future.rs:14:3f688854dcfa","translation":"/// # `poll` 方法"}
+{"id":"library/core/src/future/future.rs:16:07eb94a84dec","translation":"/// future 的核心方法 `poll`（轮询，也就是主动去问一句“算好了没”）会*尝试*求得这个 future 的最终值。"}
+{"id":"library/core/src/future/future.rs:17:ac6223462f8a","translation":"/// 如果值还没准备好，这个方法不会阻塞（停在那里干等）。相反，"}

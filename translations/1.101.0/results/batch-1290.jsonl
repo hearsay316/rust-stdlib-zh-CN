@@ -1,0 +1,29 @@
+{"id":"library/core/src/sync/atomic.rs:3271:d795aa248417","translation":"            /// 如果 `order` 是 [`Acquire`] 或 [`AcqRel`]，就会触发 panic。"}
+{"id":"library/core/src/sync/atomic.rs:3284:6e1022c78257","translation":"            /// 把一个值存入这个原子整数，并返回之前的值。"}
+{"id":"library/core/src/sync/atomic.rs:3286:1f71962581b5","translation":"            /// `swap` 接收一个 [`Ordering`] 参数，用来描述此次操作的"}
+{"id":"library/core/src/sync/atomic.rs:3287:ecf6a1baea70","translation":"            /// 内存顺序。所有顺序模式都可以用。注意，使用"}
+{"id":"library/core/src/sync/atomic.rs:3288:f6651335675e","translation":"            /// [`Acquire`] 会让这次操作的写入部分采用 [`Relaxed`]，"}
+{"id":"library/core/src/sync/atomic.rs:3289:8cc52e5726aa","translation":"            /// 而使用 [`Release`] 会让读取部分采用 [`Relaxed`]。"}
+{"id":"library/core/src/sync/atomic.rs:3291:d112374e5b8e","translation":"            /// **注意**：只有支持对下列类型进行原子操作的平台才提供此方法："}
+{"id":"library/core/src/sync/atomic.rs:3294:e9e71faa35eb","translation":"            /// # 示例"}
+{"id":"library/core/src/sync/atomic.rs:3315:41a00094e364","translation":"            /// 如果当前值和"}
+{"id":"library/core/src/sync/atomic.rs:3316:73cfa0c0f24d","translation":"            /// `current` 值相同，就把一个值存入这个原子整数。"}
+{"id":"library/core/src/sync/atomic.rs:3318:87c54d6c512e","translation":"            /// 返回值总是之前的值。如果它等于 `current`，那么"}
+{"id":"library/core/src/sync/atomic.rs:3319:3e16222ee004","translation":"            /// 值就已经被更新了。"}
+{"id":"library/core/src/sync/atomic.rs:3321:63d32ff29e1b","translation":"            /// `compare_and_swap` 也接收一个 [`Ordering`] 参数，用来描述此次操作的"}
+{"id":"library/core/src/sync/atomic.rs:3322:80c241bba5ba","translation":"            /// 内存顺序。注意，即使使用的是 [`AcqRel`]，这次操作"}
+{"id":"library/core/src/sync/atomic.rs:3323:d23ab453e1a0","translation":"            /// 也可能失败，于是只执行一次 `Acquire` 读取，而不具有 `Release` 语义。"}
+{"id":"library/core/src/sync/atomic.rs:3324:33fc58fb6b36","translation":"            /// 如果发生了更新，使用 [`Acquire`] 会让这次操作的写入部分采用 [`Relaxed`]，"}
+{"id":"library/core/src/sync/atomic.rs:3325:2c8d40cb1cc6","translation":"            /// 而使用 [`Release`] 会让读取部分采用 [`Relaxed`]。"}
+{"id":"library/core/src/sync/atomic.rs:3327:4d6128e5ebd4","translation":"            /// **注意**：只有支持对下列类型进行原子操作的平台才提供此方法："}
+{"id":"library/core/src/sync/atomic.rs:3330:71987efff060","translation":"            /// # 迁移到 `compare_exchange` 和 `compare_exchange_weak`"}
+{"id":"library/core/src/sync/atomic.rs:3332:4f4978d22c41","translation":"            /// `compare_and_swap` 等价于 `compare_exchange`，只是内存顺序"}
+{"id":"library/core/src/sync/atomic.rs:3333:9a8b135302f3","translation":"            /// 要按下面的方式映射："}
+{"id":"library/core/src/sync/atomic.rs:3335:bf353ddc76a0","translation":"            /// 原来的顺序 | 成功时 | 失败时"}
+{"id":"library/core/src/sync/atomic.rs:3336:e89e7bc8a107","translation":"            /// -------- | ------- | -------"}
+{"id":"library/core/src/sync/atomic.rs:3337:6abd62a53d6c","translation":"            /// Relaxed  | Relaxed | Relaxed"}
+{"id":"library/core/src/sync/atomic.rs:3338:65d361ee8084","translation":"            /// Acquire  | Acquire | Acquire"}
+{"id":"library/core/src/sync/atomic.rs:3339:a362bab58bfb","translation":"            /// Release  | Release | Relaxed"}
+{"id":"library/core/src/sync/atomic.rs:3340:84fdb735d49a","translation":"            /// AcqRel   | AcqRel  | Acquire"}
+{"id":"library/core/src/sync/atomic.rs:3341:e0072e2af658","translation":"            /// SeqCst   | SeqCst  | SeqCst"}
+{"id":"library/core/src/sync/atomic.rs:3343:f83cac214005","translation":"            /// `compare_and_swap` 和 `compare_exchange` 的返回类型也不同。你可以用"}

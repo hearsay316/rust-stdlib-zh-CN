@@ -1,0 +1,28 @@
+{"id":"library/std/src/os/windows/ffi.rs:8:7efe5b8762e4","translation":"//! 点][ill-formed-utf-16]。"}
+{"id":"library/std/src/os/windows/ffi.rs:9:817ddb225514","translation":"//! Unicode 标准要求代理码点（U+D800 到"}
+{"id":"library/std/src/os/windows/ffi.rs:10:f2f00bdd1e5d","translation":"//! U+DFFF 范围内的那些）总是*成对出现*，因为在 UTF-16"}
+{"id":"library/std/src/os/windows/ffi.rs:11:eb5161a443d7","translation":"//! 编码中，一个*代理码元对*被用来编码单个"}
+{"id":"library/std/src/os/windows/ffi.rs:12:35d63ec7d05b","translation":"//! 字符。为了和那些不强制"}
+{"id":"library/std/src/os/windows/ffi.rs:13:8c5e451386c9","translation":"//! 这种配对的代码兼容，Windows 也不强制它们。"}
+{"id":"library/std/src/os/windows/ffi.rs:15:5ec0f4ad9741","translation":"//! 虽然并不总是能把这样的字符串无损地转换成"}
+{"id":"library/std/src/os/windows/ffi.rs:16:6d35309e68c4","translation":"//! 一个有效的 UTF-16 字符串（甚至 UTF-8），但人们常常希望能够"}
+{"id":"library/std/src/os/windows/ffi.rs:17:4db3b101665e","translation":"//! 让这样的字符串在 Windows API 之间"}
+{"id":"library/std/src/os/windows/ffi.rs:18:a8b1ed54f592","translation":"//! 无损地往返。例如，某些 Rust 代码可能在把一些"}
+{"id":"library/std/src/os/windows/ffi.rs:19:f78c48754ea2","translation":"//! Windows API“桥接”在一起，只是在这些 API 之间传递 `WCHAR` 字符串，"}
+{"id":"library/std/src/os/windows/ffi.rs:20:01ebe533bd17","translation":"//! 从不真正查看字符串的内容。"}
+{"id":"library/std/src/os/windows/ffi.rs:22:dfe830baf52e","translation":"//! 如果 Rust 代码*确实*需要查看这些字符串，它"}
+{"id":"library/std/src/os/windows/ffi.rs:23:f8a6ba67f6cb","translation":"//! 可以把它们转换成有效的 UTF-8（可能是有损的），做法是把"}
+{"id":"library/std/src/os/windows/ffi.rs:24:f0f86415955b","translation":"//! 无效的序列换成 [`U+FFFD REPLACEMENT CHARACTER`][U+FFFD]，这也是"}
+{"id":"library/std/src/os/windows/ffi.rs:25:316547207daa","translation":"//! 其他处理字符串"}
+{"id":"library/std/src/os/windows/ffi.rs:26:f47806997f93","translation":"//! 编码的 Rust API 中惯常的做法。"}
+{"id":"library/std/src/os/windows/ffi.rs:28:00ede4a3f189","translation":"//! # `OsStringExt` 和 `OsStrExt`"}
+{"id":"library/std/src/os/windows/ffi.rs:30:b967d7259d8c","translation":"//! [`OsString`] 是 Rust 中对拥有的字符串的包装，采用的是操作系统"}
+{"id":"library/std/src/os/windows/ffi.rs:31:63bf314bd1b2","translation":"//! 首选的表示形式。在 Windows 上，"}
+{"id":"library/std/src/os/windows/ffi.rs:32:293acebc1ac9","translation":"//! 这个结构体增加了"}
+{"id":"library/std/src/os/windows/ffi.rs:33:d0a34adcb169","translation":"//! [`OsStringExt`] trait 的一个实现，它有一个 [`OsStringExt::from_wide`] 方法。这"}
+{"id":"library/std/src/os/windows/ffi.rs:34:e2d5dc6ad469","translation":"//! 让你能用一个 `&[u16]` 切片创建一个 [`OsString`]；这个切片"}
+{"id":"library/std/src/os/windows/ffi.rs:35:adbdab1dcd3c","translation":"//! 大概是从某个 `WCHAR` Windows API 那里得到的。"}
+{"id":"library/std/src/os/windows/ffi.rs:37:0df12fecaa9d","translation":"//! 类似地，[`OsStr`] 是 Rust 中对借用的字符串的包装，采用的是"}
+{"id":"library/std/src/os/windows/ffi.rs:38:66cadb2ea548","translation":"//! 操作系统首选的表示形式。在 Windows 上，"}
+{"id":"library/std/src/os/windows/ffi.rs:39:cc0be8c43897","translation":"//! [`OsStrExt`] trait 提供了 [`OsStrExt::encode_wide`] 方法，它"}
+{"id":"library/std/src/os/windows/ffi.rs:40:175a11b9aacd","translation":"//! 输出一个 [`EncodeWide`] 迭代器。你可以把它 [`collect`]"}

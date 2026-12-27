@@ -1,0 +1,30 @@
+{"id":"library/std/src/sys/sync/unsafe_list.rs:81:16c1ae30fa61","translation":"/// 访问它，直到这个条目被从列表里移除为止。`UnsafeList::push`"}
+{"id":"library/std/src/sys/sync/unsafe_list.rs:82:585f953b1901","translation":"/// 返回一个借用了这个条目的引用，而 `UnsafeList::remove`"}
+{"id":"library/std/src/sys/sync/unsafe_list.rs:83:120ac408be30","translation":"/// 会独占地重新借用它，所以对于安全的"}
+{"id":"library/std/src/sys/sync/unsafe_list.rs:84:54b7c89bacd9","translation":"/// 访问来说，借用检查器会强制执行这条规则。"}
+{"id":"library/std/src/sys/sync/unsafe_list.rs:112:8f8fc6567414","translation":"    /// 创建一个新列表。"}
+{"id":"library/std/src/sys/sync/unsafe_list.rs:114:2acf4ec1f967","translation":"    /// 在使用之前，列表必须被放到它最终的位置，并且"}
+{"id":"library/std/src/sys/sync/unsafe_list.rs:115:cfb16f2429b0","translation":"    /// 用 `init` 初始化，使它成为自引用的；从那以后"}
+{"id":"library/std/src/sys/sync/unsafe_list.rs:116:0379aafa6baa","translation":"    /// 它就不能再被移动，只能通过"}
+{"id":"library/std/src/sys/sync/unsafe_list.rs:117:d2071f1de93d","translation":"    /// `Pin<&mut Self>` 来操作（参见文件开头的 `Pinning` 说明，"}
+{"id":"library/std/src/sys/sync/unsafe_list.rs:118:fda13d30c9db","translation":"    /// 就在最前面）。`WaitVariable::new` 执行的就是这一串步骤。"}
+{"id":"library/std/src/sys/sync/unsafe_list.rs:120:6f2332108ce9","translation":"    /// # 安全要求"}
+{"id":"library/std/src/sys/sync/unsafe_list.rs:122:3445b204d108","translation":"    /// 在做任何其他使用之前，调用者必须先用 `init` 初始化这个列表，"}
+{"id":"library/std/src/sys/sync/unsafe_list.rs:123:42ef92fa8401","translation":"    /// 包括丢弃（drop）它之前也要先初始化。"}
+{"id":"library/std/src/sys/sync/unsafe_list.rs:134:80a6de51ea26","translation":"    /// 使列表成为自引用的：列表必须处于它的最终"}
+{"id":"library/std/src/sys/sync/unsafe_list.rs:135:004ef76632fa","translation":"    /// 位置，并且之后永远不能被移动。每个列表恰好调用一次，"}
+{"id":"library/std/src/sys/sync/unsafe_list.rs:136:a561cbb4c913","translation":"    /// 是在构造期间调用的（`WaitVariable::new`），所以列表"}
+{"id":"library/std/src/sys/sync/unsafe_list.rs:137:939787707cb2","translation":"    /// 在使用之前总是已经初始化好了。"}
+{"id":"library/std/src/sys/sync/unsafe_list.rs:166:9eb808b25e97","translation":"    /// 把一个条目压入列表的尾部。"}
+{"id":"library/std/src/sys/sync/unsafe_list.rs:168:24bb83a9eff3","translation":"    /// # 安全要求"}
+{"id":"library/std/src/sys/sync/unsafe_list.rs:170:cb577236d721","translation":"    /// 这个条目必须一直保持已分配的状态，直到它被从列表里移除，"}
+{"id":"library/std/src/sys/sync/unsafe_list.rs:171:6a9e944b9a18","translation":"    /// 并且弹出它的那个调用者也用完了它为止。在"}
+{"id":"library/std/src/sys/sync/unsafe_list.rs:172:555dec44ddfe","translation":"    /// `push` 的调用者那里需要特别小心，确保栈展开（unwind）不会"}
+{"id":"library/std/src/sys/sync/unsafe_list.rs:173:ae6c6e6270e5","translation":"    /// 销毁包含这个条目的栈帧。当这个条目还在"}
+{"id":"library/std/src/sys/sync/unsafe_list.rs:174:58fa7abb7167","translation":"    /// 列表里的时候，不能访问它，除非通过这里"}
+{"id":"library/std/src/sys/sync/unsafe_list.rs:175:575def267f74","translation":"    /// 返回的引用，或者把这个条目传给 `remove`。"}
+{"id":"library/std/src/sys/sync/unsafe_list.rs:210:585ac2e1ea54","translation":"    /// 从列表的头部弹出一个条目。"}
+{"id":"library/std/src/sys/sync/unsafe_list.rs:212:3d9b577c63db","translation":"    /// # 安全要求"}
+{"id":"library/std/src/sys/sync/unsafe_list.rs:214:c7a475794f00","translation":"    /// 调用者必须确保“结束对返回值的借用”"}
+{"id":"library/std/src/sys/sync/unsafe_list.rs:215:d043cb353928","translation":"    /// 和“释放包含该返回值的条目”这两件事是同步的。"}
+{"id":"library/std/src/sys/sync/unsafe_list.rs:254:77af95090a2e","translation":"    /// 从列表里移除一个条目。"}

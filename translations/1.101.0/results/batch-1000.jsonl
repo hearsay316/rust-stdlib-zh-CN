@@ -1,0 +1,27 @@
+{"id":"library/core/src/pin.rs:270:bb009f0ff679","translation":"//! [`Pin<Ptr>`] 还使用 [`<Ptr as Deref>::Target`][Target] 类型信息来修改"}
+{"id":"library/core/src/pin.rs:271:01d592d87d29","translation":"//! 它被允许提供的、用于和那份数据交互的接口（例如，当一个"}
+{"id":"library/core/src/pin.rs:272:321987c7807d","translation":"//! 固定指针指向实现了 [`Unpin`] 的固定数据时，如"}
+{"id":"library/core/src/pin.rs:273:121ca08f571e","translation":"//! [下面所讨论][self#unpin]的那样）。"}
+{"id":"library/core/src/pin.rs:275:53b45bb6121f","translation":"//! [`Pin<Ptr>`] 要求 `Ptr` 上的 [`Deref`] 和 [`DerefMut`] 实现"}
+{"id":"library/core/src/pin.rs:276:e150d2d312e9","translation":"//! 返回一个直接指向固定数据的指针，并且在实现过程中不从 `self` 参数中*移出*，"}
+{"id":"library/core/src/pin.rs:277:420a2d6f4d01","translation":"//! 即在 [`DerefMut::deref_mut`] 的实现中。[`unsafe`] 代码包装带有这种"}
+{"id":"library/core/src/pin.rs:278:2d2a3ed32ef4","translation":"//! “恶意”[`Deref`] 实现的指针类型是不健全的；请看 [`Pin<Ptr>::new_unchecked`]"}
+{"id":"library/core/src/pin.rs:279:ec4f64d7dead","translation":"//! 了解细节。"}
+{"id":"library/core/src/pin.rs:281:3329b22b33da","translation":"//! ## 修复 `AddrTracker`"}
+{"id":"library/core/src/pin.rs:283:2872152ab0e5","translation":"//! 稳定地址的保证是让我们的 `AddrTracker` 例子工作所必需的。当"}
+{"id":"library/core/src/pin.rs:284:f52dbe98d2b4","translation":"//! `check_for_move` 看到一个 <code>[Pin]<&mut AddrTracker></code> 时，它可以安全地假定那个值"}
+{"id":"library/core/src/pin.rs:285:d49e27ba060f","translation":"//! 会存在于同一个地址，直到那个值离开作用域，因此多次调用"}
+{"id":"library/core/src/pin.rs:286:ba8a2e7c693c","translation":"//! 它*不可能* panic。"}
+{"id":"library/core/src/pin.rs:332:891e550875a4","translation":"//! 注意，这个不变量是通过让调用会"}
+{"id":"library/core/src/pin.rs:333:35d3d21dffbd","translation":"//! 对固定值执行移动的代码变得不可能来强制执行的。之所以如此，是因为访问那个固定"}
+{"id":"library/core/src/pin.rs:334:738718e4a88c","translation":"//! 值的唯一方式是通过固定 <code>[Pin]<[&mut] T></code>，而它反过来限制了我们的访问。"}
+{"id":"library/core/src/pin.rs:336:92da29f68760","translation":"//! ## [`Unpin`]"}
+{"id":"library/core/src/pin.rs:338:8a7fe8df0207","translation":"//! 绝大多数 Rust 类型没有地址敏感状态。这些类型"}
+{"id":"library/core/src/pin.rs:339:c6d6280ffd7a","translation":"//! 实现 [`Unpin`] 自动 trait，它取消了"}
+{"id":"library/core/src/pin.rs:340:cca20c6dace3","translation":"//! [`Pin`] 在*被指向的*类型 `T` 是 [`Unpin`] 时的限制效果。当 [`T: Unpin`][Unpin] 时，"}
+{"id":"library/core/src/pin.rs:341:ee71564a11df","translation":"//! <code>[Pin]<[Box]\\<T>></code> 的功能和一个非固定的 [`Box<T>`] 完全相同；类似地，"}
+{"id":"library/core/src/pin.rs:342:023c8a287355","translation":"//! <code>[Pin]<[&mut] T></code> 不会施加超出普通"}
+{"id":"library/core/src/pin.rs:343:938c17fcb731","translation":"//! [`&mut T`] 的额外限制。"}
+{"id":"library/core/src/pin.rs:345:89fb13c10ece","translation":"//! 这个 trait 的想法是缓解某些 API 降低了的人体工程学，这些 API 为了某些类型的"}
+{"id":"library/core/src/pin.rs:346:5183d52c6d4b","translation":"//! 健全性要求使用 [`Pin`]，但也想被其他"}
+{"id":"library/core/src/pin.rs:347:d250203ecbbb","translation":"//! 不关心固定的类型使用。这种 API 的典型例子是 [`Future::poll`]。有很多"}

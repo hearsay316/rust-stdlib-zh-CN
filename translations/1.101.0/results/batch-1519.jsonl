@@ -1,0 +1,33 @@
+{"id": "library/std/src/os/fd/mod.rs:4:acffec52cdf5", "translation": "//! 类似的文件描述符系统来引用操作系统资源。"}
+{"id": "library/std/src/os/fd/owned.rs:1:64e3719efa5b", "translation": "//! 拥有（owned）和借用（borrowed）的类 Unix 文件描述符。"}
+{"id": "library/std/src/os/fd/owned.rs:29:a54686423ff4", "translation": "/// 一个借用的文件描述符。"}
+{"id": "library/std/src/os/fd/owned.rs:31:4d2f879d046a", "translation": "/// 它有一个生命周期参数，把它和拥有这个文件"}
+{"id": "library/std/src/os/fd/owned.rs:32:6e96e31ce71d", "translation": "/// 描述符的某个东西的生命周期绑在一起。在这个生命周期内，保证没有人会关闭这个文件"}
+{"id": "library/std/src/os/fd/owned.rs:33:44f0934785d9", "translation": "/// 描述符。"}
+{"id": "library/std/src/os/fd/owned.rs:35:8b8e410c5737", "translation": "/// 它使用 `repr(transparent)`，内存表示和宿主（host）的文件"}
+{"id": "library/std/src/os/fd/owned.rs:36:e70fa425cb2e", "translation": "/// 描述符相同，所以在 FFI 中，凡是把文件描述符"}
+{"id": "library/std/src/os/fd/owned.rs:37:4cf3481cdef9", "translation": "/// 当作参数传递（不会被保存，也不会被消耗）的地方都可以使用它，而且它的值永远不会是"}
+{"id": "library/std/src/os/fd/owned.rs:38:514835f151ce", "translation": "/// `-1`。"}
+{"id": "library/std/src/os/fd/owned.rs:40:7f7f4d387c07", "translation": "/// 这个类型没有 [`ToOwned`][crate::borrow::ToOwned]"}
+{"id": "library/std/src/os/fd/owned.rs:41:aeb044811297", "translation": "/// 实现。在一个这种类型的变量上调用 `.to_owned()`，实际上是在"}
+{"id": "library/std/src/os/fd/owned.rs:42:bd6b9271f51d", "translation": "/// `&BorrowedFd` 上调用它，并像 `ToOwned` 一直做的那样使用 `Clone::clone()`，对所有"}
+{"id": "library/std/src/os/fd/owned.rs:43:d1841d3e9f3c", "translation": "/// 实现了 `Clone` 的类型都是如此。得到的结果是一个在"}
+{"id": "library/std/src/os/fd/owned.rs:44:3ad830cd3ac2", "translation": "/// 同一个生命周期下借用的描述符。"}
+{"id": "library/std/src/os/fd/owned.rs:46:2ee55ec70df9", "translation": "/// 要得到一个 [`OwnedFd`]，你可以使用 [`BorrowedFd::try_clone_to_owned`]，"}
+{"id": "library/std/src/os/fd/owned.rs:47:804d3d532779", "translation": "/// 但这并非在所有平台上都受支持。"}
+{"id": "library/std/src/os/fd/owned.rs:57:ff36b0c87719", "translation": "/// 一个拥有的文件描述符。"}
+{"id": "library/std/src/os/fd/owned.rs:59:4abdfc00c510", "translation": "/// 它在 drop 时会关闭这个文件描述符。保证不会有别人关闭这个文件"}
+{"id": "library/std/src/os/fd/owned.rs:60:563af50db890", "translation": "/// 描述符。"}
+{"id": "library/std/src/os/fd/owned.rs:62:523ba102bbe8", "translation": "/// 它使用 `repr(transparent)`，内存表示和宿主（host）的文件"}
+{"id": "library/std/src/os/fd/owned.rs:63:160ab2e32160", "translation": "/// 描述符相同，所以在 FFI 中，凡是把文件描述符"}
+{"id": "library/std/src/os/fd/owned.rs:64:e5b51f5266cd", "translation": "/// 当作被消耗的参数传递，或者当作拥有的值返回的地方都可以使用它，而且它永远"}
+{"id": "library/std/src/os/fd/owned.rs:65:5328e0f30d2f", "translation": "/// 不会有 `-1` 这个值。"}
+{"id": "library/std/src/os/fd/owned.rs:67:2d14708295f8", "translation": "/// 你可以使用 [`AsFd::as_fd`] 来得到一个 [`BorrowedFd`]。"}
+{"id": "library/std/src/os/fd/owned.rs:76:fb71b66ed297", "translation": "    /// 返回一个持有给定原始文件描述符的 `BorrowedFd`。"}
+{"id": "library/std/src/os/fd/owned.rs:78:f91ff4118b60", "translation": "    /// # 安全要求"}
+{"id": "library/std/src/os/fd/owned.rs:80:5ac1665b226b", "translation": "    /// `fd` 所指向的资源在这个"}
+{"id": "library/std/src/os/fd/owned.rs:81:acc32a6b230a", "translation": "    /// 返回的 `BorrowedFd` 存续期间必须保持打开。"}
+{"id": "library/std/src/os/fd/owned.rs:83:fee6885d8504", "translation": "    /// # 可能引发 panic 的情况"}
+{"id": "library/std/src/os/fd/owned.rs:85:56a777df341f", "translation": "    /// 如果原始文件描述符的值是 `-1`，就会 panic。"}
+{"id": "library/std/src/os/fd/owned.rs:94:5b664490312e", "translation": "    /// 把一个 `BorrowedFd` 转换成指向一个类文件类型的引用。"}
+{"id": "library/std/src/os/fd/owned.rs:117:be28358d6948", "translation": "    /// 创建一个新的 `OwnedFd` 实例，它共享同一个底层文件"}

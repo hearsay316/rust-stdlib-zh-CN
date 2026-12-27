@@ -1,0 +1,30 @@
+{"id":"library/core/src/mem/maybe_dangling.rs:55:9f1707358f0d","translation":"/// 装在 `MaybeDangling` 里的悬垂引用返回给安全代码。不过，"}
+{"id":"library/core/src/mem/maybe_dangling.rs:56:27cb048bf213","translation":"/// 可以把这种值安全地留在自己的代码内部。没有这个类型，"}
+{"id":"library/core/src/mem/maybe_dangling.rs:57:925efe580a47","translation":"/// 就做不到这一点。别的类型也可以借它达到同样的效果；例如，"}
+{"id":"library/core/src/mem/maybe_dangling.rs:58:febd2417a38f","translation":"/// [`ManuallyDrop`] 将使用 `MaybeDangling`。"}
+{"id":"library/core/src/mem/maybe_dangling.rs:60:ebaa0b81f91d","translation":"/// 注意，`MaybeDangling` 不会阻止析构函数运行。如果"}
+{"id":"library/core/src/mem/maybe_dangling.rs:61:c89d7a303852","translation":"/// 析构时碰到悬垂的值，就可能触发 UB。想阻止析构的话，请用 [`ManuallyDrop`]"}
+{"id":"library/core/src/mem/maybe_dangling.rs:62:7497fcac59eb","translation":"/// 来代替它。"}
+{"id":"library/core/src/mem/maybe_dangling.rs:64:8a0763a5395d","translation":"/// [references]: prim@reference"}
+{"id":"library/core/src/mem/maybe_dangling.rs:65:101832808bf2","translation":"/// [boxes]: ../../std/boxed/struct.Box.html"}
+{"id":"library/core/src/mem/maybe_dangling.rs:66:820617fe9302","translation":"/// [`into_inner`]: MaybeDangling::into_inner"}
+{"id":"library/core/src/mem/maybe_dangling.rs:67:fde910c3da22","translation":"/// [`as_ref`]: MaybeDangling::as_ref"}
+{"id":"library/core/src/mem/maybe_dangling.rs:68:640051474bb0","translation":"/// [`ManuallyDrop`]: crate::mem::ManuallyDrop"}
+{"id":"library/core/src/mem/maybe_dangling.rs:76:f6d6337b7f69","translation":"    /// 把值包进 `MaybeDangling`，允许它悬垂。"}
+{"id":"library/core/src/mem/maybe_dangling.rs:85:0341ad1ac9c4","translation":"    /// 返回指向内部值的引用。"}
+{"id":"library/core/src/mem/maybe_dangling.rs:87:385fe1422c9d","translation":"    /// 注意：如果内部值此时已经悬垂，这会触发未定义行为（UB）。"}
+{"id":"library/core/src/mem/maybe_dangling.rs:92:0e1e54facdd6","translation":"    /// 返回指向内部值的可变引用（可以通过它修改值）。"}
+{"id":"library/core/src/mem/maybe_dangling.rs:94:f17dfef009b9","translation":"    /// 注意：如果内部值此时已经悬垂，这会触发未定义行为（UB）。"}
+{"id":"library/core/src/mem/maybe_dangling.rs:99:8b0f9ba6bca2","translation":"    /// 从 `MaybeDangling` 容器中取出值。"}
+{"id":"library/core/src/mem/maybe_dangling.rs:101:ba58aa9c834d","translation":"    /// 注意：如果内部值此时已经悬垂，这会触发未定义行为（UB）。"}
+{"id":"library/core/src/mem/maybe_uninit.rs:7:bc969f107b99","translation":"/// 这是个包装类型（把另一个类型的值包起来的类型），可用来构造未初始化（尚未设好初始值）的 `T` 实例。"}
+{"id":"library/core/src/mem/maybe_uninit.rs:9:ba247314ad1e","translation":"/// # 初始化不变条件（初始化必须一直满足的条件）"}
+{"id":"library/core/src/mem/maybe_uninit.rs:11:8eeb07eaaf8e","translation":"/// 通常，编译器会假定变量已经[正确初始化，也就是“有效”][validity]。"}
+{"id":"library/core/src/mem/maybe_uninit.rs:12:9aa1fbd5d6d7","translation":"/// 具体要求由变量的类型决定。例如，"}
+{"id":"library/core/src/mem/maybe_uninit.rs:13:dfddcad6c636","translation":"/// 引用类型的变量必须对齐（地址符合类型要求），也不能是空指针。这条不变条件"}
+{"id":"library/core/src/mem/maybe_uninit.rs:14:c34c2276e108","translation":"/// *始终*要满足，即使是在不安全代码里。因此，如果用全零来初始化一个"}
+{"id":"library/core/src/mem/maybe_uninit.rs:15:9566fd45ce94","translation":"/// 引用类型的变量，就会立刻触发未定义行为（程序不再保证按预期运行），"}
+{"id":"library/core/src/mem/maybe_uninit.rs:16:acfb65a0b049","translation":"/// 无论之后有没有用这个引用访问内存："}
+{"id":"library/core/src/mem/maybe_uninit.rs:27:182e0f4d5ddf","translation":"/// 编译器会利用这条规则来做各种优化，比如省去"}
+{"id":"library/core/src/mem/maybe_uninit.rs:28:91ce7adc6ed2","translation":"/// 运行时检查（程序运行时才做的检查），以及改进 `enum` 的内存布局（各部分在内存中的排法）。"}
+{"id":"library/core/src/mem/maybe_uninit.rs:30:8acb89adc5ad","translation":"/// 同样，完全未初始化的内存里可以有任意内容，而 `bool`"}

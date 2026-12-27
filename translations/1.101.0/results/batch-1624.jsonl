@@ -1,0 +1,33 @@
+{"id":"library/std/src/panic.rs:371:e19bad1f3d54","translation":"/// panic 是这样实现的话，这个函数会中止进程，"}
+{"id":"library/std/src/panic.rs:372:7a4ba69024ff","translation":"/// 而不是触发展开。"}
+{"id":"library/std/src/panic.rs:374:7839ae4f0e1b","translation":"/// # 示例"}
+{"id":"library/std/src/panic.rs:394:526d51eec54a","translation":"/// 让之后所有的 panic 都直接中止，不运行 panic 钩子，也不展开。"}
+{"id":"library/std/src/panic.rs:396:b86c7f97ca9b","translation":"/// 没有办法撤销这一点；这个效果会持续到进程退出或者"}
+{"id":"library/std/src/panic.rs:397:fb63b009be36","translation":"/// exec（或者等价的操作）为止。"}
+{"id":"library/std/src/panic.rs:399:dac314d7b707","translation":"/// # 在 fork 之后使用"}
+{"id":"library/std/src/panic.rs:401:15b7c7079d95","translation":"/// 这个函数特别适合在 `libc::fork` 之后调用。在多线程程序中，`fork` 之后"}
+{"id":"library/std/src/panic.rs:402:f83eb88a7c2d","translation":"/// （在许多平台上）调用分配器是不安全的。"}
+{"id":"library/std/src/panic.rs:403:69f6bc049835","translation":"/// 让展开越过 `fork` 一般也是极不可取的，因为那样展开会"}
+{"id":"library/std/src/panic.rs:404:29e5240b5a40","translation":"/// 传播到一些原本只希望在父进程中运行的代码里。"}
+{"id":"library/std/src/panic.rs:406:55dca8fa4bf0","translation":"/// `panic::always_abort()` 有助于避免这两个问题。它直接避免了任何进一步的展开，"}
+{"id":"library/std/src/panic.rs:407:0feb5734d04c","translation":"/// 而且如果发生 panic，只要 panic 的参数能"}
+{"id":"library/std/src/panic.rs:408:d444b81af4b1","translation":"/// 在不分配内存的情况下被格式化，中止就不会分配内存。"}
+{"id":"library/std/src/panic.rs:410:c67d2d925266","translation":"/// 示例"}
+{"id":"library/std/src/panic.rs:430:14b0c9c2f3d8","translation":"/// 关于默认 panic 钩子是否以及如何捕获"}
+{"id":"library/std/src/panic.rs:431:b27fd98b8d26","translation":"/// 并显示回溯（backtrace）的配置。"}
+{"id":"library/std/src/panic.rs:436:3b8751e075a8","translation":"    /// 打印一份更简短的回溯，理想情况下只包含相关的"}
+{"id":"library/std/src/panic.rs:437:81649f28a211","translation":"    /// 信息。"}
+{"id":"library/std/src/panic.rs:439:b02d823ff411","translation":"    /// 打印一份包含所有可能信息的回溯。"}
+{"id":"library/std/src/panic.rs:441:5ded1824c101","translation":"    /// 禁用回溯的收集和显示。"}
+{"id":"library/std/src/panic.rs:474:d20008e5bd4d","translation":"/// 配置默认 panic 钩子是否捕获并显示"}
+{"id":"library/std/src/panic.rs:475:b537f8d29f9f","translation":"/// 回溯。"}
+{"id":"library/std/src/panic.rs:477:aeaac4ab0a7c","translation":"/// 这个设置的默认值可以由 `RUST_BACKTRACE`"}
+{"id":"library/std/src/panic.rs:478:8563f8abf30f","translation":"/// 环境变量设置；细节请参阅 [`get_backtrace_style`]。"}
+{"id":"library/std/src/panic.rs:487:55b05a673f43","translation":"/// 检查标准库的 panic 钩子是否会捕获并打印"}
+{"id":"library/std/src/panic.rs:488:08ae80effb9c","translation":"/// 回溯。"}
+{"id":"library/std/src/panic.rs:490:8911e8994494","translation":"/// 如果没有通过"}
+{"id":"library/std/src/panic.rs:491:e0963ee30727","translation":"/// [`set_backtrace_style`] 设置回溯风格，这个函数会读取环境变量 `RUST_BACKTRACE` 来"}
+{"id":"library/std/src/panic.rs:492:1b77046d3bb6","translation":"/// 决定回溯格式的一个默认值："}
+{"id":"library/std/src/panic.rs:494:43cf27d93a5e","translation":"/// 对 `get_backtrace_style` 的第一次调用可能会读取 `RUST_BACKTRACE`"}
+{"id":"library/std/src/panic.rs:495:2b97b6011cd0","translation":"/// 环境变量，如果没有调用 `set_backtrace_style` 来"}
+{"id":"library/std/src/panic.rs:496:2820f0c4a1a1","translation":"/// 覆盖默认值的话。在调用 `set_backtrace_style` 或"}

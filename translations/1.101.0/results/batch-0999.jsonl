@@ -1,0 +1,27 @@
+{"id":"library/core/src/pin.rs:234:212945b22a0e","translation":"//! 但 Rust 仍然认为所有值本身从根本上都是可移动的，*例如*通过"}
+{"id":"library/core/src/pin.rs:235:991cb252c5e1","translation":"//! 赋值或 [`mem::replace`]。"}
+{"id":"library/core/src/pin.rs:237:d8c6f0f6aaaa","translation":"//! [^noalias]: 这里有一点细微的差别还在决定中，即"}
+{"id":"library/core/src/pin.rs:238:ac0e7352834c","translation":"//! `Pin<&mut T>` 的别名语义应该是什么，但截至目前这是对的。"}
+{"id":"library/core/src/pin.rs:240:f52597732398","translation":"//! ### [`Pin`] 如何防止在安全代码中误用"}
+{"id":"library/core/src/pin.rs:242:2be75ed2ebc3","translation":"//! 为了实现固定被指向的值这个目标，[`Pin<Ptr>`] 在安全代码中限制了对"}
+{"id":"library/core/src/pin.rs:243:583ea7aeb50f","translation":"//! 被包装的 `Ptr` 类型的访问。具体来说，[`Pin`] 不允许"}
+{"id":"library/core/src/pin.rs:244:61a2245fcad5","translation":"//! 以会让用户*移动*底层被指向的值的方式访问"}
+{"id":"library/core/src/pin.rs:245:3c99d7ff19fd","translation":"//! 被包装的指针，或者在不使用 [`unsafe`] 的情况下把那块内存重用于其他东西。例如，"}
+{"id":"library/core/src/pin.rs:246:099fccbf5f47","translation":"//! [`Pin<&mut T>`] 让安全地得到被包装的 <code>[&mut] T</code> 变得不可能，因为"}
+{"id":"library/core/src/pin.rs:247:03307a1789ab","translation":"//! 通过那个 <code>[&mut] T</code>，可以*移动*底层值，把它移出"}
+{"id":"library/core/src/pin.rs:248:f92e6177c3a8","translation":"//! 这个指针，用的是 [`mem::replace`] 等。"}
+{"id":"library/core/src/pin.rs:250:ff77f8f06314","translation":"//! 如上所述，这个承诺必须由 [`unsafe`] 代码手动维持，这些代码"}
+{"id":"library/core/src/pin.rs:251:00e0d0dbc514","translation":"//! 和 [`Pin<Ptr>`] 交互，这样其他 [`unsafe`] 代码才能依赖被指向的值"}
+{"id":"library/core/src/pin.rs:252:3fcf2f1f5c6c","translation":"//! *未被移动*且有效。对处于地址敏感状态的值进行操作的接口"}
+{"id":"library/core/src/pin.rs:253:4f1cda551939","translation":"//! 会接受一个像 <code>[Pin]<[&mut] T></code> 或 <code>[Pin]<[Box]\\<T>></code> 这样的参数，来"}
+{"id":"library/core/src/pin.rs:254:62309a9f06d3","translation":"//! 向调用者表明这个契约。"}
+{"id":"library/core/src/pin.rs:256:8658e018f11f","translation":"//! [如下面所讨论][drop-guarantee]的，在地址敏感类型的接口中选择使用固定保证，"}
+{"id":"library/core/src/pin.rs:257:7de4dfddb1ab","translation":"//! 对该类型上一些安全 trait 的实现"}
+{"id":"library/core/src/pin.rs:258:56bbbb7bec5c","translation":"//! 也有影响。"}
+{"id":"library/core/src/pin.rs:260:94573e22f71e","translation":"//! ## [`Deref`] 和 [`Pin<Ptr>`] 之间的交互"}
+{"id":"library/core/src/pin.rs:262:4b7b0f758518","translation":"//! 由于 [`Pin<Ptr>`] 可以包装任何指针类型，它使用 [`Deref`] 和 [`DerefMut`] 来"}
+{"id":"library/core/src/pin.rs:263:7b818acaadb2","translation":"//! 识别被固定数据（被指向的东西）的类型，并提供（受限的）对它的访问。"}
+{"id":"library/core/src/pin.rs:265:51ca91c3b592","translation":"//! 一个 [`Pin<Ptr>`]，其中 [`Ptr: Deref`][Deref]，是一个“`Ptr` 风格”的指向已固定的"}
+{"id":"library/core/src/pin.rs:266:f7a846c0458a","translation":"//! [`Ptr::Target`][Target] 的固定指针——所以，<code>[Pin]<[Box]\\<T>></code> 是一个指向"}
+{"id":"library/core/src/pin.rs:267:6a9fdbb889ec","translation":"//! 已固定的 `T` 的拥有的固定指针，而 <code>[Pin]<[Rc]\\<T>></code> 是一个指向"}
+{"id":"library/core/src/pin.rs:268:73df3448ed28","translation":"//! 已固定的 `T` 的引用计数固定指针。"}

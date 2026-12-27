@@ -1,0 +1,29 @@
+{"id":"library/std/src/sys/fs/windows.rs:1670:796d836025e9","translation":"/// [`GetLogicalDrives`]: https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-getlogicaldrives"}
+{"id":"library/std/src/sys/fs/windows.rs:1671:89102463ed59","translation":"/// [`QueryDosDeviceW`]: https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-querydosdevicew"}
+{"id":"library/std/src/sys/fs/windows/dir.rs:27:be114b659e94","translation":"/// 对原始 NtCreateFile 调用的一层封装。"}
+{"id":"library/std/src/sys/fs/windows/dir.rs:29:4e51718d16bd","translation":"/// 这并不是完全安全的，因为 `OBJECT_ATTRIBUTES` 里含有裸指针。"}
+{"id":"library/std/src/sys/fs/windows/dir.rs:31:74e95db6d6a5","translation":"/// 不执行 `nofollow` 检查！如果设置了 `opts.nofollow`，会打开"}
+{"id":"library/std/src/sys/fs/windows/dir.rs:32:33a9071bbe49","translation":"/// 重解析点本身，而不是跟随它。"}
+{"id":"library/std/src/sys/fs/windows/dir.rs:173:fe38c1400766","translation":"    /// 不执行 `nofollow` 检查！如果设置了 `opts.nofollow`，会打开"}
+{"id":"library/std/src/sys/fs/windows/dir.rs:174:5c0b40da8490","translation":"    /// 重解析点本身，而不是跟随它。"}
+{"id":"library/std/src/sys/fs/windows/remove_dir_all.rs:1:fb77b384cfc1","translation":"//! std::fs::remove_dir_all 在 Windows 上的实现。"}
+{"id":"library/std/src/sys/fs/windows/remove_dir_all.rs:3:3e1eadc859fa","translation":"//! 它需要解决两个问题："}
+{"id":"library/std/src/sys/fs/windows/remove_dir_all.rs:5:a5680e2f1a2e","translation":"//! - 不能让人把它骗去删除父目录"}
+{"id":"library/std/src/sys/fs/windows/remove_dir_all.rs:6:826b01096dbc","translation":"//!   之外的文件（参见 CVE-2022-21658）。"}
+{"id":"library/std/src/sys/fs/windows/remove_dir_all.rs:7:39a3fdedad22","translation":"//! - 如果很多线程或者进程对同一个路径调用 `remove_dir_all`，"}
+{"id":"library/std/src/sys/fs/windows/remove_dir_all.rs:8:f9fbb0f9a0b9","translation":"//!   它不应该失败。"}
+{"id":"library/std/src/sys/fs/windows/remove_dir_all.rs:10:6a53c308ea85","translation":"//! 第一个问题是通过使用低层的 `NtOpenFile` API 来打开文件"}
+{"id":"library/std/src/sys/fs/windows/remove_dir_all.rs:11:f70a47765c27","translation":"//! （相对于某个父目录）来解决的。"}
+{"id":"library/std/src/sys/fs/windows/remove_dir_all.rs:13:93ea873f5429","translation":"//! 第二个问题更棘手。删除文件的做法是把它的“处置（disposition）”"}
+{"id":"library/std/src/sys/fs/windows/remove_dir_all.rs:14:5ab0b2898a82","translation":"//! 设置为删除。不过，要等到文件被关闭，它才真正被删除。"}
+{"id":"library/std/src/sys/fs/windows/remove_dir_all.rs:15:f3d8bf8d1224","translation":"//! 在这两个事件之间的空档里，文件处于一种类似“悬而未决”的"}
+{"id":"library/std/src/sys/fs/windows/remove_dir_all.rs:16:23b46fa71aba","translation":"//! 状态：它仍然存在于文件系统里，但任何试图打开"}
+{"id":"library/std/src/sys/fs/windows/remove_dir_all.rs:17:b43793a230f0","translation":"//! 它的操作都会因出错而失败。"}
+{"id":"library/std/src/sys/fs/windows/remove_dir_all.rs:19:7692d6b87142","translation":"//! 我们在这里采取的缓解措施是："}
+{"id":"library/std/src/sys/fs/windows/remove_dir_all.rs:21:a44de71114aa","translation":"//! - 在尝试打开文件时，我们把 ERROR_DELETE_PENDING 当作"}
+{"id":"library/std/src/sys/fs/windows/remove_dir_all.rs:22:c34b8106ba75","translation":"//!   删除成功。"}
+{"id":"library/std/src/sys/fs/windows/remove_dir_all.rs:23:6a28512dcfdb","translation":"//! - 如果到了我们尝试删除父目录的时候，文件仍然没有从文件系统里"}
+{"id":"library/std/src/sys/fs/windows/remove_dir_all.rs:24:a11436a15bcb","translation":"//!   被移除，我们就试着等它完成。"}
+{"id":"library/std/src/sys/fs/windows/remove_dir_all.rs:25:4994c01a22a7","translation":"//!   不过我们不能无限期地等下去，所以在自旋若干次之后，我们就会"}
+{"id":"library/std/src/sys/fs/windows/remove_dir_all.rs:26:46c766a38751","translation":"//!   放弃并返回一个错误。"}
+{"id":"library/std/src/sys/fs/windows/remove_dir_all.rs:28:a9bdc6211a7e","translation":"//! 简而言之，如果发生"}

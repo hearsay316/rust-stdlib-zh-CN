@@ -1,0 +1,29 @@
+{"id":"library/std/src/sync/poison/mutex.rs:890:475719720be8","translation":"    /// `MutexGuard` 里的内容上通过 `Deref` 使用的同名方法产生干扰。"}
+{"id":"library/std/src/sync/poison/mutex.rs:912:94b632e4a425","translation":"    /// 为借来的数据中的某个部分创建一个 [`MappedMutexGuard`]。"}
+{"id":"library/std/src/sync/poison/mutex.rs:913:f72dbcff7751","translation":"    /// 原来的守卫会作为 `Err(...)` 返回，前提是闭包返回了"}
+{"id":"library/std/src/sync/poison/mutex.rs:914:cf63b1525bac","translation":"    /// `None`。"}
+{"id":"library/std/src/sync/poison/mutex.rs:916:076662d1693c","translation":"    /// 这把 `Mutex` 已经锁定了，所以这不可能失败。"}
+{"id":"library/std/src/sync/poison/mutex.rs:918:ff49eba46e58","translation":"    /// 这是一个关联函数，需要像下面这样使用："}
+{"id":"library/std/src/sync/poison/mutex.rs:919:bbafc72aff88","translation":"    /// `MappedMutexGuard::filter_map(...)`。如果把它做成方法，就会和"}
+{"id":"library/std/src/sync/poison/mutex.rs:920:0cf440ad4658","translation":"    /// `MutexGuard` 里的内容上通过 `Deref` 使用的同名方法产生干扰。"}
+{"id":"library/std/src/sync/poison/rwlock.rs:10:2dcfe73685d6","translation":"/// 读写锁"}
+{"id":"library/std/src/sync/poison/rwlock.rs:12:cbc4a9700b1e","translation":"/// 这种锁允许在任意时刻有多个读者，或者最多一个写者。"}
+{"id":"library/std/src/sync/poison/rwlock.rs:13:58fd0a350c9a","translation":"/// 这种锁的写入部分通常允许修改"}
+{"id":"library/std/src/sync/poison/rwlock.rs:14:c8bec87ab7da","translation":"/// 底层的数据（独占访问），而读取部分通常"}
+{"id":"library/std/src/sync/poison/rwlock.rs:15:3eab2df40303","translation":"/// 允许只读访问（共享访问）。"}
+{"id":"library/std/src/sync/poison/rwlock.rs:17:0190e3f7913a","translation":"/// 相比之下，[`Mutex`] 不区分获取锁的是读者"}
+{"id":"library/std/src/sync/poison/rwlock.rs:18:be326197f71d","translation":"/// 还是写者，所以会阻塞（停下来等待）所有等待这把锁"}
+{"id":"library/std/src/sync/poison/rwlock.rs:19:e1114f79d05f","translation":"/// 变得可用的线程。而 `RwLock` 会允许多个读者"}
+{"id":"library/std/src/sync/poison/rwlock.rs:20:c4d84b2a5143","translation":"/// 获取这把锁，只要没有写者持有它。"}
+{"id":"library/std/src/sync/poison/rwlock.rs:22:ecbc5ca0f469","translation":"/// 这把锁的优先级策略取决于底层操作系统"}
+{"id":"library/std/src/sync/poison/rwlock.rs:23:9f98b2184104","translation":"/// 的实现，这个类型不保证"}
+{"id":"library/std/src/sync/poison/rwlock.rs:24:e472153f6b8f","translation":"/// 会使用某种特定的策略。特别地，一个正在等待通过"}
+{"id":"library/std/src/sync/poison/rwlock.rs:25:397b2e6201b5","translation":"/// `write` 获取这把锁的写者，可能会也可能不会阻塞并发的"}
+{"id":"library/std/src/sync/poison/rwlock.rs:26:97c638a3ff1f","translation":"/// `read` 调用，例如："}
+{"id":"library/std/src/sync/poison/rwlock.rs:28:53e32f4f8f8c","translation":"/// <details><summary>可能导致死锁的例子</summary>"}
+{"id":"library/std/src/sync/poison/rwlock.rs:39:38f446138ed0","translation":"/// </details>"}
+{"id":"library/std/src/sync/poison/rwlock.rs:41:92f32d660bbb","translation":"/// 类型参数 `T` 代表这把锁所保护的数据。要求"}
+{"id":"library/std/src/sync/poison/rwlock.rs:42:595c546dca3b","translation":"/// `T` 满足 [`Send`]，这样才能跨线程共享，并且满足"}
+{"id":"library/std/src/sync/poison/rwlock.rs:43:41fbb7ebb175","translation":"/// [`Sync`]，这样才能允许读者并发访问。由加锁方法"}
+{"id":"library/std/src/sync/poison/rwlock.rs:44:69703722f161","translation":"/// 返回的 RAII 守卫实现了 [`Deref`]（以及 [`DerefMut`]，"}
+{"id":"library/std/src/sync/poison/rwlock.rs:45:9dbe2b8e826b","translation":"/// 用于 `write` 方法），用来允许访问锁里的内容。"}

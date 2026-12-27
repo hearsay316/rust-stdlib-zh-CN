@@ -1,0 +1,28 @@
+{"id":"library/core/src/mem/mod.rs:145:3869862b353d","translation":"/// * 在调用 `v.as_mut_ptr()`、把这份数据的所有权转交给 `s` 之后，"}
+{"id":"library/core/src/mem/mod.rs:146:5b23cc3eb474","translation":"///   `v` 这个值就已经无效了。即使只是把一个值移动给 `mem::forget`（它并不会"}
+{"id":"library/core/src/mem/mod.rs:147:de08efa318bb","translation":"///   检查这个值），有些类型对自己的值也有很严格的要求："}
+{"id":"library/core/src/mem/mod.rs:148:21cffd8ed0f5","translation":"///   值一旦悬空（指向的内存已经不能再用）或者不再被任何人拥有，就算无效。以任何"}
+{"id":"library/core/src/mem/mod.rs:149:f4e5cb3c50bc","translation":"///   方式使用无效的值（包括把它传给函数，或者从函数返回它），都属于"}
+{"id":"library/core/src/mem/mod.rs:150:8fab42b57c22","translation":"///   未定义行为（这时编译器不对程序的行为做任何保证），还可能破坏编译器原先的假设。"}
+{"id":"library/core/src/mem/mod.rs:152:4dc39edd3692","translation":"/// 改用 `ManuallyDrop` 就能避开这两个问题："}
+{"id":"library/core/src/mem/mod.rs:169:83b0f7243284","translation":"/// `ManuallyDrop` 能稳妥地防止重复释放，因为我们先禁用了 `v` 的析构函数，"}
+{"id":"library/core/src/mem/mod.rs:170:cbc2274bb0ed","translation":"/// 然后才做别的。`mem::forget()` 做不到这一点，因为它会消耗掉自己的"}
+{"id":"library/core/src/mem/mod.rs:171:0083f884e08e","translation":"/// 参数，所以我们只能先从 `v` 里取出需要的一切，然后才能调用它。即使"}
+{"id":"library/core/src/mem/mod.rs:172:3fff75c33871","translation":"/// 在创建 `ManuallyDrop` 和构建"}
+{"id":"library/core/src/mem/mod.rs:173:fd40ae2ebd58","translation":"/// 字符串之间真的出现了 panic（按上面展示的代码，这不可能发生），结果也只是一次泄漏，而不是"}
+{"id":"library/core/src/mem/mod.rs:174:a87e491fb505","translation":"/// 重复释放。换句话说，`ManuallyDrop` 犯错时宁可错在泄漏这一边，也"}
+{"id":"library/core/src/mem/mod.rs:175:d0840bfdfb61","translation":"/// 不愿错在（重复）析构那一边。"}
+{"id":"library/core/src/mem/mod.rs:177:08f272982b3c","translation":"/// 另外，`ManuallyDrop` 让我们不必再去“碰” `v`——哪怕是在转移"}
+{"id":"library/core/src/mem/mod.rs:178:f2ee380616c4","translation":"/// 所有权给 `s` 之后，为了销毁 `v` 而又不运行它的"}
+{"id":"library/core/src/mem/mod.rs:179:ade4facf68bf","translation":"/// 析构函数，最后还得跟它打一次交道。这最后一步现在完全免了。"}
+{"id":"library/core/src/mem/mod.rs:181:7de05d5292c8","translation":"/// [`Box`]: ../../std/boxed/struct.Box.html"}
+{"id":"library/core/src/mem/mod.rs:182:1e7348f6148d","translation":"/// [`Box::leak`]: ../../std/boxed/struct.Box.html#method.leak"}
+{"id":"library/core/src/mem/mod.rs:183:c0aaaf8026d4","translation":"/// [`Box::into_raw`]: ../../std/boxed/struct.Box.html#method.into_raw"}
+{"id":"library/core/src/mem/mod.rs:184:17d06cb5dab2","translation":"/// [`mem::drop`]: drop"}
+{"id":"library/core/src/mem/mod.rs:185:6a4572d1b4da","translation":"/// [ub]: ../../reference/behavior-considered-undefined.html"}
+{"id":"library/core/src/mem/mod.rs:195:5edef573aa3b","translation":"/// 和 [`forget`] 类似，但它还能接受未定大小（unsized，编译时不知道占多少空间）的值。"}
+{"id":"library/core/src/mem/mod.rs:197:cb643793245b","translation":"/// 自从 [#111942] 把未定大小的局部变量从 Rust 中移除之后，Rust 就不再允许这样的局部变量了，不过"}
+{"id":"library/core/src/mem/mod.rs:198:b77ef6af8cf6","translation":"/// 仍然可以用未定大小的值来调用函数，只要这个值来自函数参数"}
+{"id":"library/core/src/mem/mod.rs:199:7af3883d49af","translation":"/// 或者位置表达式（表示内存里某个位置的表达式）。"}
+{"id":"library/core/src/mem/mod.rs:216:cffaeac54e0b","translation":"/// 这样能行得通，是因为编译器会改动这些函数，让它们改为按引用传递"}
+{"id":"library/core/src/mem/mod.rs:217:14c8b73159ce","translation":"/// 参数。要支持 `Box<dyn FnOnce()>: FnOnce()`，就必须用这一招。"}

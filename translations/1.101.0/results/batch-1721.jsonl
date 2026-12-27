@@ -1,0 +1,35 @@
+{"id":"library/std/src/sync/once.rs:365:bc1c6c4d98c5","translation":"    /// # 示例"}
+{"id":"library/std/src/sync/once.rs:367:5106c7a5541a","translation":"    /// 一个被毒化的 [`Once`]："}
+{"id":"library/std/src/sync/once.rs:386:1270726d2c74","translation":"    /// 一个没有被毒化的 [`Once`]："}
+{"id":"library/std/src/sync/once.rs:402:e9277bd6ee66","translation":"    /// 不通过显式地发生 panic 来让关联的 [`Once`] 被毒化。"}
+{"id":"library/std/src/sync/once_lock.rs:9:baedb62d23df","translation":"/// 一种同步原语，名义上只能被写入一次。"}
+{"id":"library/std/src/sync/once_lock.rs:11:c3fb21d1b876","translation":"/// 这个类型是线程安全的 [`OnceCell`]，可以用在静态变量里。"}
+{"id":"library/std/src/sync/once_lock.rs:12:b292d3c61ebb","translation":"/// 在很多简单的情况下，你可以改用 [`LazyLock<T, F>`]，用更少的努力获得这个类型的好处："}
+{"id":"library/std/src/sync/once_lock.rs:13:8cbf5c9a448f","translation":"/// `LazyLock<T, F>` “看起来就像” `&T`，因为它在解引用时用 `F` 进行初始化！"}
+{"id":"library/std/src/sync/once_lock.rs:14:f7050f7e94d0","translation":"/// OnceLock 的用武之地在于 LazyLock 太简单、应付不了的场合，因为 LazyLock"}
+{"id":"library/std/src/sync/once_lock.rs:15:e3530b3a8074","translation":"/// 在你调用 [`LazyLock::new(|| ...)`] 之后，不允许再给它的函数传入额外的输入。"}
+{"id":"library/std/src/sync/once_lock.rs:17:70cfd1cae9bd","translation":"/// `OnceLock` 可以看作是对未初始化数据的一种安全抽象，这些数据一旦被写入，"}
+{"id":"library/std/src/sync/once_lock.rs:18:f8ddc81db58e","translation":"/// 就变成已初始化的了。"}
+{"id":"library/std/src/sync/once_lock.rs:20:3932a188421c","translation":"/// 和 [`Mutex`](crate::sync::Mutex) 不同，`OnceLock` 在发生 panic 时永远不会被毒化。"}
+{"id":"library/std/src/sync/once_lock.rs:22:b89b60e1f875","translation":"/// [`OnceCell`]: crate::cell::OnceCell"}
+{"id":"library/std/src/sync/once_lock.rs:23:5f4320871b2b","translation":"/// [`LazyLock<T, F>`]: crate::sync::LazyLock"}
+{"id":"library/std/src/sync/once_lock.rs:24:54bf9fd23930","translation":"/// [`LazyLock::new(|| ...)`]: crate::sync::LazyLock::new"}
+{"id":"library/std/src/sync/once_lock.rs:26:80923424ec2e","translation":"/// # 示例"}
+{"id":"library/std/src/sync/once_lock.rs:28:9ed9ba02c498","translation":"/// 在另一个线程里往一个 `OnceLock` 写入："}
+{"id":"library/std/src/sync/once_lock.rs:53:72494f579794","translation":"/// 你可以用 `OnceLock` 来实现一个需要“只追加”逻辑的类型："}
+{"id":"library/std/src/sync/once_lock.rs:114:32be490b9d7d","translation":"    /// `PhantomData`，用来确保 dropck（丢弃检查）知道我们在自己的 Drop 实现里丢弃了 T。"}
+{"id":"library/std/src/sync/once_lock.rs:135:a6eecde8a0c5","translation":"    /// 创建一个新的未初始化的单元。"}
+{"id":"library/std/src/sync/once_lock.rs:148:19ba567c4cfe","translation":"    /// 创建一个新的已初始化的单元。"}
+{"id":"library/std/src/sync/once_lock.rs:150:b717f0e288b6","translation":"    /// 这等价于 `OnceLock::from(value)`，但它可以用在"}
+{"id":"library/std/src/sync/once_lock.rs:151:3275d8ebc3dc","translation":"    /// const 上下文里，而 `From` 实现不行。"}
+{"id":"library/std/src/sync/once_lock.rs:153:6e29a70c4d39","translation":"    /// # 示例"}
+{"id":"library/std/src/sync/once_lock.rs:177:f3bf40026ee4","translation":"    /// 获取指向底层值的引用。"}
+{"id":"library/std/src/sync/once_lock.rs:179:5d766bf7d5ce","translation":"    /// 如果这个单元没有初始化，或者正在初始化，就返回 `None`。"}
+{"id":"library/std/src/sync/once_lock.rs:180:0ffefb6e3418","translation":"    /// 这个方法永远不会阻塞（停下来等待）。"}
+{"id":"library/std/src/sync/once_lock.rs:193:48f2c519220b","translation":"    /// 获取指向底层值的可变引用。"}
+{"id":"library/std/src/sync/once_lock.rs:195:a71f1bfd3469","translation":"    /// 如果这个单元没有初始化，就返回 `None`。"}
+{"id":"library/std/src/sync/once_lock.rs:197:0cc8bcb60849","translation":"    /// 这个方法永远不会阻塞（停下来等待）。由于它是可变地借用 `OnceLock`，"}
+{"id":"library/std/src/sync/once_lock.rs:198:2a9fb10f1fef","translation":"    /// 所以从静态上保证了不存在任何对 `OnceLock` 的"}
+{"id":"library/std/src/sync/once_lock.rs:199:5ea0161dea07","translation":"    /// 活跃借用，包括来自其他线程的。"}
+{"id":"library/std/src/sync/once_lock.rs:211:e3588714a0f8","translation":"    /// 阻塞（停下来等待）当前线程，直到这个单元被初始化。"}
+{"id":"library/std/src/sync/once_lock.rs:213:bd8e732561b6","translation":"    /// # 示例"}

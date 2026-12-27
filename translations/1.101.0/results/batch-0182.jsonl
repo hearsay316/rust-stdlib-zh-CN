@@ -1,0 +1,31 @@
+{"id":"library/alloc/src/raw_vec/mod.rs:853:9bac2d604231","translation":"    /// `vec-shrink-panic` 代码生成测试失败，此时 `shrink_to_fit` 已经变得太大，"}
+{"id":"library/alloc/src/raw_vec/mod.rs:854:7913663001c7","translation":"    /// LLVM 不愿意再把它内联。"}
+{"id":"library/alloc/src/raw_vec/mod.rs:856:0f90d5e93c34","translation":"    /// # 安全要求"}
+{"id":"library/alloc/src/raw_vec/mod.rs:857:523c73af8ab0","translation":"    /// - `cap <= self.capacity()`"}
+{"id":"library/alloc/src/raw_vec/mod.rs:858:6bddc4d978f0","translation":"    /// - `elem_layout` 必须对 `self` 有效。"}
+{"id":"library/alloc/src/raw_vec/mod.rs:902:95cfcdd2ce11","translation":"    /// # 安全要求"}
+{"id":"library/alloc/src/raw_vec/mod.rs:904:8ef1d3fb76b1","translation":"    /// 这个函数会释放它拥有的那块内存，但不会更新 `ptr` 或 `cap`，"}
+{"id":"library/alloc/src/raw_vec/mod.rs:905:73f54435a9bc","translation":"    /// 所以无法防止重复释放（同一块内存释放两次）或释放后使用（内存已释放还去用）。简单说，在这个函数返回之后，"}
+{"id":"library/alloc/src/raw_vec/mod.rs:906:5f53c22fd95c","translation":"    /// 不要再对调用者做任何操作。"}
+{"id":"library/alloc/src/raw_vec/mod.rs:907:6f9f880241cf","translation":"    /// 理想情况下，这个函数应该按值取得 `self`（把它移动进来），但它做不到，因为它存在的目的就是"}
+{"id":"library/alloc/src/raw_vec/mod.rs:908:6bdf4bbc9c89","translation":"    /// 从 `Drop` 的实现中被调用。"}
+{"id":"library/alloc/src/rcs/arc.rs:38:3a628ef0f19a","translation":"/// 对一个 `Arc` 能创建多少个引用的软限制（不是硬性上限）。"}
+{"id":"library/alloc/src/rcs/arc.rs:40:8b33028c2db6","translation":"/// 超过这个限制会让程序中止（不过不一定会"}
+{"id":"library/alloc/src/rcs/arc.rs:41:9e8ec1583647","translation":"/// 恰好在 `MAX_REFCOUNT + 1` 个引用时发生）。"}
+{"id":"library/alloc/src/rcs/arc.rs:42:a75c17b7e0a5","translation":"/// 试图超过它时，可能会触发 `panic`（如果实际上并没有超过的话）。"}
+{"id":"library/alloc/src/rcs/arc.rs:44:15039f0acdd0","translation":"/// 这是一个全局的不变条件（整个程序都必须一直满足的规则），在使用比较并交换（compare-exchange）循环时也同样适用。"}
+{"id":"library/alloc/src/rcs/arc.rs:46:5bb5b75c490e","translation":"/// 见 `Arc::clone` 中的注释。"}
+{"id":"library/alloc/src/rcs/arc.rs:74:fe502310eda9","translation":"/// 一种线程安全（多个线程同时使用也符合安全规则）的引用计数指针。“Arc”代表“Atomically"}
+{"id":"library/alloc/src/rcs/arc.rs:75:c684515e0cef","translation":"/// Reference Counted”（原子引用计数：用不可被其他线程打断的原子操作，统计有多少个指针指向同一个值）。"}
+{"id":"library/alloc/src/rcs/arc.rs:77:d76c8e62280c","translation":"/// `Arc<T>` 类型提供对一个 `T` 类型值的共享所有权（多个指针共同拥有它），这个值"}
+{"id":"library/alloc/src/rcs/arc.rs:78:4d702ae2dc99","translation":"/// 分配在堆（按需申请内存的区域）上。对 `Arc` 调用 [`clone`][clone] 会产生"}
+{"id":"library/alloc/src/rcs/arc.rs:79:8c255b7f213a","translation":"/// 一个新的 `Arc` 实例，它指向堆上的同一块已分配内存，也就是"}
+{"id":"library/alloc/src/rcs/arc.rs:80:516e65a36966","translation":"/// 源 `Arc` 所指向的那块，同时引用计数会加一。当指向某块已分配内存的最后一个 `Arc`"}
+{"id":"library/alloc/src/rcs/arc.rs:81:69b7c5b5f1ed","translation":"/// 指针被销毁时，那块内存里存放的值（通常"}
+{"id":"library/alloc/src/rcs/arc.rs:82:be57dc4f85e8","translation":"/// 称为“内部值”）也会被 drop（销毁并清理）。"}
+{"id":"library/alloc/src/rcs/arc.rs:84:c6223dc12106","translation":"/// 在 Rust 中，共享引用默认不允许修改，`Arc` 也不例外："}
+{"id":"library/alloc/src/rcs/arc.rs:85:1f0f179c42ba","translation":"/// 你通常无法获得一个可变引用，指向"}
+{"id":"library/alloc/src/rcs/arc.rs:86:e0cbcd7f5db1","translation":"/// `Arc` 内部的东西。如果你确实需要通过 `Arc` 修改数据，有几种办法："}
+{"id":"library/alloc/src/rcs/arc.rs:88:95aa58c99ba4","translation":"/// 1. 使用内部可变性（通过共享引用也能改内部数据），并配合同步原语（用来协调多个线程的工具），比如 [`Mutex`][mutex]、"}
+{"id":"library/alloc/src/rcs/arc.rs:89:a40a4d31bfd3","translation":"///    [`RwLock`][rwlock] 或某一种 [`Atomic`][atomic] 类型。"}
+{"id":"library/alloc/src/rcs/arc.rs:91:555c018f0809","translation":"/// 2. 配合 [`Arc::make_mut`] 使用写时复制（clone-on-write，要修改时才复制）的做法，它能高效地修改数据，"}

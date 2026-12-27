@@ -1,0 +1,353 @@
+{
+  "schema_version": 1,
+  "batch_id": "0713",
+  "model": "zai-api/GLM-5.4",
+  "reasoning_effort": "max",
+  "output_format": "JSONL，每行一个对象：{\"id\":\"原条目编号\",\"translation\":\"保留注释前缀的中文译文\"}",
+  "items": [
+    {
+      "id": "library/core/src/marker.rs:970:55481d7b296b",
+      "file": "library/core/src/marker.rs",
+      "line": 970,
+      "source": "/// `&mut T`, not just when `T: Unpin`).",
+      "context_before": [
+        "/// moves `!Unpin` data, which would be immovable when pinned ([`mem::replace`] works for any"
+      ],
+      "context_after": [
+        "///"
+      ]
+    },
+    {
+      "id": "library/core/src/marker.rs:972:e3474e2b20e0",
+      "file": "library/core/src/marker.rs",
+      "line": 972,
+      "source": "/// *However*, you cannot use [`mem::replace`] on `!Unpin` data which is *pinned* by being wrapped",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "/// inside a [`Pin<Ptr>`] pointing at it. This is because you cannot (safely) use a"
+      ]
+    },
+    {
+      "id": "library/core/src/marker.rs:973:fc48322ab57c",
+      "file": "library/core/src/marker.rs",
+      "line": 973,
+      "source": "/// inside a [`Pin<Ptr>`] pointing at it. This is because you cannot (safely) use a",
+      "context_before": [
+        "/// *However*, you cannot use [`mem::replace`] on `!Unpin` data which is *pinned* by being wrapped"
+      ],
+      "context_after": [
+        "/// [`Pin<Ptr>`] to get a `&mut T` to its pointee value, which you would need to call"
+      ]
+    },
+    {
+      "id": "library/core/src/marker.rs:974:9ea9956e9504",
+      "file": "library/core/src/marker.rs",
+      "line": 974,
+      "source": "/// [`Pin<Ptr>`] to get a `&mut T` to its pointee value, which you would need to call",
+      "context_before": [
+        "/// inside a [`Pin<Ptr>`] pointing at it. This is because you cannot (safely) use a"
+      ],
+      "context_after": [
+        "/// [`mem::replace`], and *that* is what makes this system work."
+      ]
+    },
+    {
+      "id": "library/core/src/marker.rs:975:65cf6804a57c",
+      "file": "library/core/src/marker.rs",
+      "line": 975,
+      "source": "/// [`mem::replace`], and *that* is what makes this system work.",
+      "context_before": [
+        "/// [`Pin<Ptr>`] to get a `&mut T` to its pointee value, which you would need to call"
+      ],
+      "context_after": [
+        "///"
+      ]
+    },
+    {
+      "id": "library/core/src/marker.rs:977:05874fd3691d",
+      "file": "library/core/src/marker.rs",
+      "line": 977,
+      "source": "/// So this, for example, can only be done on types implementing `Unpin`:",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "///"
+      ]
+    },
+    {
+      "id": "library/core/src/marker.rs:993:eb77d75c9d44",
+      "file": "library/core/src/marker.rs",
+      "line": 993,
+      "source": "/// This trait is automatically implemented for almost every type. The compiler is free",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "/// to take the conservative stance of marking types as [`Unpin`] so long as all of the types that"
+      ]
+    },
+    {
+      "id": "library/core/src/marker.rs:994:695228e0b239",
+      "file": "library/core/src/marker.rs",
+      "line": 994,
+      "source": "/// to take the conservative stance of marking types as [`Unpin`] so long as all of the types that",
+      "context_before": [
+        "/// This trait is automatically implemented for almost every type. The compiler is free"
+      ],
+      "context_after": [
+        "/// compose its fields are also [`Unpin`]. This is because if a type implements [`Unpin`], then it"
+      ]
+    },
+    {
+      "id": "library/core/src/marker.rs:995:723fa2ffc040",
+      "file": "library/core/src/marker.rs",
+      "line": 995,
+      "source": "/// compose its fields are also [`Unpin`]. This is because if a type implements [`Unpin`], then it",
+      "context_before": [
+        "/// to take the conservative stance of marking types as [`Unpin`] so long as all of the types that"
+      ],
+      "context_after": [
+        "/// is unsound for that type's implementation to rely on pinning-related guarantees for soundness,"
+      ]
+    },
+    {
+      "id": "library/core/src/marker.rs:996:a92f5cbe3cb0",
+      "file": "library/core/src/marker.rs",
+      "line": 996,
+      "source": "/// is unsound for that type's implementation to rely on pinning-related guarantees for soundness,",
+      "context_before": [
+        "/// compose its fields are also [`Unpin`]. This is because if a type implements [`Unpin`], then it"
+      ],
+      "context_after": [
+        "/// *even* when viewed through a \"pinning\" pointer! It is the responsibility of the implementor of"
+      ]
+    },
+    {
+      "id": "library/core/src/marker.rs:997:7df81ba2ba3f",
+      "file": "library/core/src/marker.rs",
+      "line": 997,
+      "source": "/// *even* when viewed through a \"pinning\" pointer! It is the responsibility of the implementor of",
+      "context_before": [
+        "/// is unsound for that type's implementation to rely on pinning-related guarantees for soundness,"
+      ],
+      "context_after": [
+        "/// a type that relies upon pinning for soundness to ensure that type is *not* marked as [`Unpin`]"
+      ]
+    },
+    {
+      "id": "library/core/src/marker.rs:998:6be9d7c923ae",
+      "file": "library/core/src/marker.rs",
+      "line": 998,
+      "source": "/// a type that relies upon pinning for soundness to ensure that type is *not* marked as [`Unpin`]",
+      "context_before": [
+        "/// *even* when viewed through a \"pinning\" pointer! It is the responsibility of the implementor of"
+      ],
+      "context_after": [
+        "/// by adding [`PhantomPinned`] field. For more details, see the [`pin` module] docs."
+      ]
+    },
+    {
+      "id": "library/core/src/marker.rs:999:4b831032131e",
+      "file": "library/core/src/marker.rs",
+      "line": 999,
+      "source": "/// by adding [`PhantomPinned`] field. For more details, see the [`pin` module] docs.",
+      "context_before": [
+        "/// a type that relies upon pinning for soundness to ensure that type is *not* marked as [`Unpin`]"
+      ],
+      "context_after": [
+        "///"
+      ]
+    },
+    {
+      "id": "library/core/src/marker.rs:1001:f89a08aee1cb",
+      "file": "library/core/src/marker.rs",
+      "line": 1001,
+      "source": "/// [`mem::replace`]: crate::mem::replace \"mem replace\"",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "/// [`Future`]: crate::future::Future \"Future\""
+      ]
+    },
+    {
+      "id": "library/core/src/marker.rs:1002:43e36b2bb3f6",
+      "file": "library/core/src/marker.rs",
+      "line": 1002,
+      "source": "/// [`Future`]: crate::future::Future \"Future\"",
+      "context_before": [
+        "/// [`mem::replace`]: crate::mem::replace \"mem replace\""
+      ],
+      "context_after": [
+        "/// [`Future::poll`]: crate::future::Future::poll \"Future poll\""
+      ]
+    },
+    {
+      "id": "library/core/src/marker.rs:1003:9aac3783075d",
+      "file": "library/core/src/marker.rs",
+      "line": 1003,
+      "source": "/// [`Future::poll`]: crate::future::Future::poll \"Future poll\"",
+      "context_before": [
+        "/// [`Future`]: crate::future::Future \"Future\""
+      ],
+      "context_after": [
+        "/// [`Pin`]: crate::pin::Pin \"Pin\""
+      ]
+    },
+    {
+      "id": "library/core/src/marker.rs:1004:604bd645d7b6",
+      "file": "library/core/src/marker.rs",
+      "line": 1004,
+      "source": "/// [`Pin`]: crate::pin::Pin \"Pin\"",
+      "context_before": [
+        "/// [`Future::poll`]: crate::future::Future::poll \"Future poll\""
+      ],
+      "context_after": [
+        "/// [`Pin<Ptr>`]: crate::pin::Pin \"Pin\""
+      ]
+    },
+    {
+      "id": "library/core/src/marker.rs:1005:ba7609bd4fe4",
+      "file": "library/core/src/marker.rs",
+      "line": 1005,
+      "source": "/// [`Pin<Ptr>`]: crate::pin::Pin \"Pin\"",
+      "context_before": [
+        "/// [`Pin`]: crate::pin::Pin \"Pin\""
+      ],
+      "context_after": [
+        "/// [`pin` module]: crate::pin \"pin module\""
+      ]
+    },
+    {
+      "id": "library/core/src/marker.rs:1006:f0dfc7a397c1",
+      "file": "library/core/src/marker.rs",
+      "line": 1006,
+      "source": "/// [`pin` module]: crate::pin \"pin module\"",
+      "context_before": [
+        "/// [`Pin<Ptr>`]: crate::pin::Pin \"Pin\""
+      ],
+      "context_after": [
+        "/// [section about `Unpin`]: crate::pin#unpin \"pin module docs about unpin\""
+      ]
+    },
+    {
+      "id": "library/core/src/marker.rs:1007:4749d6a56e68",
+      "file": "library/core/src/marker.rs",
+      "line": 1007,
+      "source": "/// [section about `Unpin`]: crate::pin#unpin \"pin module docs about unpin\"",
+      "context_before": [
+        "/// [`pin` module]: crate::pin \"pin module\""
+      ],
+      "context_after": [
+        "/// [`unsafe`]: ../../std/keyword.unsafe.html \"keyword unsafe\""
+      ]
+    },
+    {
+      "id": "library/core/src/marker.rs:1008:a47f091a7aa9",
+      "file": "library/core/src/marker.rs",
+      "line": 1008,
+      "source": "/// [`unsafe`]: ../../std/keyword.unsafe.html \"keyword unsafe\"",
+      "context_before": [
+        "/// [section about `Unpin`]: crate::pin#unpin \"pin module docs about unpin\""
+      ],
+      "context_after": []
+    },
+    {
+      "id": "library/core/src/marker.rs:1017:e37c08b17cb4",
+      "file": "library/core/src/marker.rs",
+      "line": 1017,
+      "source": "/// A marker type which does not implement `Unpin`.",
+      "context_before": [],
+      "context_after": [
+        "///"
+      ]
+    },
+    {
+      "id": "library/core/src/marker.rs:1019:7b1a1b11e876",
+      "file": "library/core/src/marker.rs",
+      "line": 1019,
+      "source": "/// If a type contains a `PhantomPinned`, it will not implement `Unpin` by default.",
+      "context_before": [
+        "///"
+      ],
+      "context_after": []
+    },
+    {
+      "id": "library/core/src/marker.rs:1054:31780e04b9a7",
+      "file": "library/core/src/marker.rs",
+      "line": 1054,
+      "source": "/// A marker for types that can be dropped.",
+      "context_before": [],
+      "context_after": [
+        "///"
+      ]
+    },
+    {
+      "id": "library/core/src/marker.rs:1056:4f147f7b65a7",
+      "file": "library/core/src/marker.rs",
+      "line": 1056,
+      "source": "/// This should be used for `[const]` bounds,",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "/// as non-const bounds will always hold for every type."
+      ]
+    },
+    {
+      "id": "library/core/src/marker.rs:1057:9a0840ac01d4",
+      "file": "library/core/src/marker.rs",
+      "line": 1057,
+      "source": "/// as non-const bounds will always hold for every type.",
+      "context_before": [
+        "/// This should be used for `[const]` bounds,"
+      ],
+      "context_after": []
+    },
+    {
+      "id": "library/core/src/marker.rs:1066:5460605eacb3",
+      "file": "library/core/src/marker.rs",
+      "line": 1066,
+      "source": "/// A marker for tuple types.",
+      "context_before": [],
+      "context_after": [
+        "///"
+      ]
+    },
+    {
+      "id": "library/core/src/marker.rs:1068:d44fb022a0fe",
+      "file": "library/core/src/marker.rs",
+      "line": 1068,
+      "source": "/// The implementation of this trait is built-in and cannot be implemented",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "/// for any user type."
+      ]
+    },
+    {
+      "id": "library/core/src/marker.rs:1069:b68555f12fc3",
+      "file": "library/core/src/marker.rs",
+      "line": 1069,
+      "source": "/// for any user type.",
+      "context_before": [
+        "/// The implementation of this trait is built-in and cannot be implemented"
+      ],
+      "context_after": []
+    },
+    {
+      "id": "library/core/src/marker.rs:1083:113b77b334f5",
+      "file": "library/core/src/marker.rs",
+      "line": 1083,
+      "source": "/// Creates a new style directly represented const argument.",
+      "context_before": [],
+      "context_after": [
+        "/// ```ignore (cannot test this from within core yet)"
+      ]
+    }
+  ]
+}

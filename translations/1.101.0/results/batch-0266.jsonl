@@ -1,0 +1,32 @@
+{"id":"library/alloc/src/vec/into_iter.rs:194:912555309eae","translation":"    /// 这个函数只是为了在那个方法和 `impl Drop` 之间共用代码而存在的。"}
+{"id":"library/alloc/src/vec/into_iter.rs:196:83f52ea70cb7","translation":"    /// # 安全要求"}
+{"id":"library/alloc/src/vec/into_iter.rs:198:143f60312630","translation":"    /// 这个函数只能传入一个之后不会被 drop 的 [`IntoIter`]，"}
+{"id":"library/alloc/src/vec/into_iter.rs:199:c45933b948c8","translation":"    /// 并且之后也不能再以任何方式使用它：要么它会被忘掉（forget），要么它的 `Drop`"}
+{"id":"library/alloc/src/vec/into_iter.rs:200:a06c3c4ef69a","translation":"    /// 已经在执行中；否则就会发生重复释放（double-free，同一块内存被释放两次），而且如果还有剩余的元素，"}
+{"id":"library/alloc/src/vec/into_iter.rs:201:09e926d709ec","translation":"    /// 还可能读到已经被释放的内存。"}
+{"id":"library/alloc/src/vec/into_iter.rs:563:97dd04da01c7","translation":"    /// 创建一个空的 `vec::IntoIter`。"}
+{"id":"library/alloc/src/vec/is_zero.rs:8:357b9c4f0d78","translation":"    /// 这个值在内存里的表示是否全是零，"}
+{"id":"library/alloc/src/vec/is_zero.rs:9:b4907e665bca","translation":"    /// 或者能不能用全零来表示。"}
+{"id":"library/alloc/src/vec/mod.rs:1:78bfc9ba4261","translation":"//! 一种连续的、可以增长的数组类型，它的内容存放在堆（按需申请内存的区域）里，"}
+{"id":"library/alloc/src/vec/mod.rs:2:226826875c7c","translation":"//! 写作 `Vec<T>`。"}
+{"id":"library/alloc/src/vec/mod.rs:4:808629fa9f85","translation":"//! 向量支持 *O*(1)（用时固定，不随元素个数变化）的按下标（位置编号）访问；在末尾 push（添加）元素均摊（把偶尔较慢的一次分摊到很多次操作上再平均）下来是 *O*(1)，"}
+{"id":"library/alloc/src/vec/mod.rs:5:b66a03393db6","translation":"//! 从末尾 pop（取出）元素也是 *O*(1)。"}
+{"id":"library/alloc/src/vec/mod.rs:7:168fc0b241b6","translation":"//! 向量保证自己分配的内存绝不会超过 `isize::MAX` 字节。"}
+{"id":"library/alloc/src/vec/mod.rs:9:0060f9bfbbca","translation":"//! # 示例"}
+{"id":"library/alloc/src/vec/mod.rs:11:8302dda93517","translation":"//! 可以显式地创建一个 [`Vec`]，用的就是 [`Vec::new`]："}
+{"id":"library/alloc/src/vec/mod.rs:17:f3b838c104a3","translation":"//! ……或者使用 [`vec!`] 宏（在编译时展开成代码的写法）来创建："}
+{"id":"library/alloc/src/vec/mod.rs:27:2ba820b5552d","translation":"//! 可以用 [`push`] 把值添加到向量的末尾（向量会按需要随之"}
+{"id":"library/alloc/src/vec/mod.rs:28:c468d7eabac4","translation":"//! 变大）："}
+{"id":"library/alloc/src/vec/mod.rs:36:18890490d24a","translation":"//! 取出（pop）值的做法也基本一样："}
+{"id":"library/alloc/src/vec/mod.rs:44:67515d6c3526","translation":"//! 向量也支持下标访问（通过 [`Index`] 和 [`IndexMut`] 这两个 trait，也就是规定类型要提供哪些能力的约定）："}
+{"id":"library/alloc/src/vec/mod.rs:52:e9a05a3d5f21","translation":"//! # 内存布局"}
+{"id":"library/alloc/src/vec/mod.rs:54:32fc6a5cf806","translation":"//! 从概念上讲，一个 [`Vec`] 由下面几部分组成：指向已分配内存起点的裸指针（不带普通引用的安全保证的指针）`ptr`、"}
+{"id":"library/alloc/src/vec/mod.rs:55:0bcfaddb3380","translation":"//! 长度 `len`、容量 `cap`，以及一个分配器（申请和归还内存的部件）`alloc`。"}
+{"id":"library/alloc/src/vec/mod.rs:56:bcedb955285d","translation":"//! 虽然具体有哪些字段、字段按什么顺序排列都没有明确规定，但可以用下面这些方法把 [`Vec`] 拆成"}
+{"id":"library/alloc/src/vec/mod.rs:57:16dee250c6be","translation":"//! 上面这几部分，或者从这几部分还原出它：[`Vec::into_raw_parts_with_allocator`]、[`Vec::from_raw_parts_in`]、"}
+{"id":"library/alloc/src/vec/mod.rs:58:a29ba2864647","translation":"//! [`Vec::into_raw_parts`] 和 [`Vec::from_raw_parts`]，以及它们基于 [`NonNull`] 的"}
+{"id":"library/alloc/src/vec/mod.rs:59:9f6007359c7d","translation":"//! 版本。"}
+{"id":"library/alloc/src/vec/mod.rs:61:310a2dce464f","translation":"//! [`Vec`] 的各个部分必须满足下面这些不变量（任何时候都必须成立的规则）："}
+{"id":"library/alloc/src/vec/mod.rs:63:432d9d77ee20","translation":"//! * 如果 [`size_of::<T>()`](size_of) 和 `cap` 都不为零，那么："}
+{"id":"library/alloc/src/vec/mod.rs:64:63a1cdd8b40f","translation":"//!   - `ptr` 必须指向用 `alloc` 分配出来的一块内存的起点；这块内存由向量接管"}
+{"id":"library/alloc/src/vec/mod.rs:65:0b2643763419","translation":"//!     所有权（也就是说，向量负责管理它）。"}

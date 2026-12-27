@@ -1,0 +1,30 @@
+{"id":"library/core/src/mem/mod.rs:1102:9f3fb86ce237","translation":"/// 还有额外的不变量（必须始终满足的条件）。例如，一个用 `1` 初始化出来的 [`Vec<T>`]"}
+{"id":"library/core/src/mem/mod.rs:1103:026b3325d834","translation":"/// 算作已初始化（按目前的实现来看是这样；但这并不构成"}
+{"id":"library/core/src/mem/mod.rs:1104:180dcc1afc00","translation":"/// 稳定的保证），因为编译器对它唯一知道的要求，"}
+{"id":"library/core/src/mem/mod.rs:1105:f6316190c3ef","translation":"/// 就是数据指针不能为空。创建这样一个 `Vec<T>` 不会"}
+{"id":"library/core/src/mem/mod.rs:1106:c70242578ccc","translation":"/// *立即*造成未定义行为（UB，Rust 不规定会发生什么），但在执行大多数安全操作时"}
+{"id":"library/core/src/mem/mod.rs:1107:2eab6f824afd","translation":"/// （包括丢弃它）都会造成未定义行为。"}
+{"id":"library/core/src/mem/mod.rs:1109:72d5cff529a7","translation":"/// [valid]: ../../reference/behavior-considered-undefined.html#r-undefined.validity"}
+{"id":"library/core/src/mem/mod.rs:1110:a20468caa784","translation":"/// [`Vec<T>`]: ../../std/vec/struct.Vec.html"}
+{"id":"library/core/src/mem/mod.rs:1112:f0ea1ecefd28","translation":"/// # 示例"}
+{"id":"library/core/src/mem/mod.rs:1173:1a5c46bfc116","translation":"/// 类似于 [`transmute`]，但它只初始化目标值的“公共前缀”，也就是前"}
+{"id":"library/core/src/mem/mod.rs:1174:64c4dd15b843","translation":"/// `min(size_of::<Src>(), size_of::<Dst>())` 个字节，内容取自源值中"}
+{"id":"library/core/src/mem/mod.rs:1175:d0e37ea2c0a6","translation":"/// 对应的字节。"}
+{"id":"library/core/src/mem/mod.rs:1177:b980b36617d0","translation":"/// 这相当于借助一个带 `#[repr(C)]` 的 `union`（联合体，让几种类型共用同一块内存）来做一次“联合体转换”（union cast）。"}
+{"id":"library/core/src/mem/mod.rs:1179:6f289fa831e2","translation":"/// 这意味着有些大小不一致的情况并不算 UB（未定义行为），比如从 `[T; 2]` 转成 `[T; 1]`。"}
+{"id":"library/core/src/mem/mod.rs:1180:80ab29eb0687","translation":"/// 把类型变大时，通常会由于初始化得不够充分而导致 UB——比如"}
+{"id":"library/core/src/mem/mod.rs:1181:fcfa8eeb2daa","translation":"/// 从 `u8` 转成 `u32`——但也并不总是这样。  例如，从 `u8` 转成"}
+{"id":"library/core/src/mem/mod.rs:1182:be2e13959f26","translation":"/// `#[repr(C, align(4))] AlignedU8(u8);` 就是健全的（不会造成未定义行为）。"}
+{"id":"library/core/src/mem/mod.rs:1184:8714e041f110","translation":"/// 能用普通的 `transmute` 时就尽量用它，因为它会多做一些检查；"}
+{"id":"library/core/src/mem/mod.rs:1185:95568b96137e","translation":"/// 毕竟只要两者都能编译通过，它们在运行时做的事情就完全一样。"}
+{"id":"library/core/src/mem/mod.rs:1187:299de3ebde0e","translation":"/// # 安全要求"}
+{"id":"library/core/src/mem/mod.rs:1189:f4798b6435fd","translation":"/// 如果 `size_of::<Src>() >= size_of::<Dst>()`，那么开头的前 `size_of::<Dst>()` 个字节"}
+{"id":"library/core/src/mem/mod.rs:1190:e68933f77052","translation":"/// （也就是 `src` 的这一部分）在当作 `Dst` 解释时必须是*有效的*。  （在这种情况下，"}
+{"id":"library/core/src/mem/mod.rs:1191:38d69fe52016","translation":"/// 前置条件和 `transmute_copy(&ManuallyDrop::new(src))` 的一样。）"}
+{"id":"library/core/src/mem/mod.rs:1193:dc31f6044a04","translation":"/// 如果 `size_of::<Src>() <= size_of::<Dst>()`，那么 `src` 的各个字节在后面"}
+{"id":"library/core/src/mem/mod.rs:1194:7d2b94bdd87e","translation":"/// 用未初始化的字节补齐，直到总大小达到 `size_of::<Dst>()`，"}
+{"id":"library/core/src/mem/mod.rs:1195:d935259809d1","translation":"/// 这样得到的整体在当作 `Dst` 解释时必须是*有效的*。"}
+{"id":"library/core/src/mem/mod.rs:1197:415fdd89e392","translation":"/// 在这两种情况下，`Dst` 类型自身的所有安全前提条件也都必须满足。"}
+{"id":"library/core/src/mem/mod.rs:1199:68f047063fa8","translation":"/// # 示例"}
+{"id":"library/core/src/mem/mod.rs:1241:dd471f1d277e","translation":"/// 新版的 `transmute`，用这个名字单独提供出来，这样就能对它反复改进，"}
+{"id":"library/core/src/mem/mod.rs:1242:11f477463fd9","translation":"/// 而不用冒破坏那些使用“真正的” transmute 的代码的风险。"}

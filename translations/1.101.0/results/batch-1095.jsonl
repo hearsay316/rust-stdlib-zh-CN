@@ -1,0 +1,32 @@
+{"id": "library/core/src/ptr/mod.rs:1980:9ce8a010924b", "translation": "/// 和 [`write()`] 不同，这里指针可以是不对齐的。"}
+{"id": "library/core/src/ptr/mod.rs:1982:6b40dee02efb", "translation": "/// `write_unaligned` 不会丢弃 `dst` 的内容。这是安全的，但它"}
+{"id": "library/core/src/ptr/mod.rs:1983:be3495eb7fa3", "translation": "/// 可能泄漏分配或资源，所以要小心不要覆盖"}
+{"id": "library/core/src/ptr/mod.rs:1984:99f94ea12349", "translation": "/// 一个应该被丢弃的对象。"}
+{"id": "library/core/src/ptr/mod.rs:1986:1e5e003d7abd", "translation": "/// 此外，它不会丢弃 `src`。在语义上，`src` 被移动到了"}
+{"id": "library/core/src/ptr/mod.rs:1987:8263048c2133", "translation": "/// `dst` 所指向的位置。"}
+{"id": "library/core/src/ptr/mod.rs:1989:dab09c0b00a1", "translation": "/// 这适合用来初始化未初始化的内存，或者覆盖"}
+{"id": "library/core/src/ptr/mod.rs:1990:0c3154de2b75", "translation": "/// 之前已经用 [`read_unaligned`] 读取过的内存。"}
+{"id": "library/core/src/ptr/mod.rs:1992:fccf4c55df86", "translation": "/// # 安全要求"}
+{"id": "library/core/src/ptr/mod.rs:1994:dded6e8d07eb", "translation": "/// 如果违反了下面任何一个条件，行为就是未定义的："}
+{"id": "library/core/src/ptr/mod.rs:1996:59802d31d9ad", "translation": "/// * `dst` 必须对写入[有效][valid]。"}
+{"id": "library/core/src/ptr/mod.rs:1998:9f59d927a417", "translation": "/// [valid]: self#safety"}
+{"id": "library/core/src/ptr/mod.rs:2000:d215ac3cf9ed", "translation": "/// ## 关于 `packed` 结构体"}
+{"id": "library/core/src/ptr/mod.rs:2002:daf4acfb9628", "translation": "/// 试图创建一个指向结构体中 `unaligned` 字段的裸指针，所用"}
+{"id": "library/core/src/ptr/mod.rs:2003:36e49254e77c", "translation": "/// 的表达式像 `&packed.unaligned as *const FieldType`，这会创建一个"}
+{"id": "library/core/src/ptr/mod.rs:2004:bd333e573d98", "translation": "/// 中间的未对齐引用，然后才把它转换为裸指针。"}
+{"id": "library/core/src/ptr/mod.rs:2005:7c23aa19598b", "translation": "/// 这个引用是临时的并且立刻就被转换了，这并不重要，"}
+{"id": "library/core/src/ptr/mod.rs:2006:b78de3ccf846", "translation": "/// 因为编译器总是期望引用是正确对齐的。"}
+{"id": "library/core/src/ptr/mod.rs:2007:3b1d9471cffb", "translation": "/// 因此，使用 `&packed.unaligned as *const FieldType` 会在你的程序中"}
+{"id": "library/core/src/ptr/mod.rs:2008:a1ff39707cab", "translation": "/// 立即导致*未定义行为*。"}
+{"id": "library/core/src/ptr/mod.rs:2010:dd13dfa37963", "translation": "/// 作为替代，你必须用 `&raw mut` 语法来创建这个指针。"}
+{"id": "library/core/src/ptr/mod.rs:2011:78adeddb894b", "translation": "/// 你可以把这样构造的指针和这个函数一起使用。"}
+{"id": "library/core/src/ptr/mod.rs:2013:7f6c3025b9b1", "translation": "/// 下面是一个例子，说明怎么做，以及这和 `write_unaligned` 的关系："}
+{"id": "library/core/src/ptr/mod.rs:2033:3b40d2b17886", "translation": "/// 不过，直接访问未对齐的字段，例如用 `packed.unaligned`，是安全的"}
+{"id": "library/core/src/ptr/mod.rs:2034:8a879307ebe0", "translation": "/// （正如上面 `assert_eq!` 中可以看到的那样）。"}
+{"id": "library/core/src/ptr/mod.rs:2036:637e48b4d6cc", "translation": "/// # 示例"}
+{"id": "library/core/src/ptr/mod.rs:2038:54c9a3f7c611", "translation": "/// 把一个 `usize` 值写入一个字节缓冲区："}
+{"id": "library/core/src/ptr/mod.rs:2069:084d98478ef2", "translation": "/// 对 `src` 中的值执行易变读取（volatile 读取），但不移动它。"}
+{"id": "library/core/src/ptr/mod.rs:2071:6ca89c335bb2", "translation": "/// 易变操作（volatile 操作）用于访问 I/O 内存。因此，它们被认为是外部"}
+{"id": "library/core/src/ptr/mod.rs:2072:44c2fd35709f", "translation": "/// 可观察的事件（就像系统调用一样，只是没那么不透明），并且保证不会被编译器"}
+{"id": "library/core/src/ptr/mod.rs:2073:1cd9ebfdf133", "translation": "/// 省略，也不会被编译器调换到其他外部可观察的事件之外。记住这一点，需要"}
+{"id": "library/core/src/ptr/mod.rs:2074:4b86eb406822", "translation": "/// 区分两种用法："}

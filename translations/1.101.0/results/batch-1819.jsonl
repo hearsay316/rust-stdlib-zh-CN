@@ -1,0 +1,27 @@
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:1:5428b1cab987","translation":"//! 不使用 `pthread_rwlock_t` 的高效读写锁。"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:3:a99e84804db1","translation":"//! `pthread` 库提供的读写锁有不少问题，使得它"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:4:dd28abeb867a","translation":"//! 对 `std` 来说并不是一个理想的选择："}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:6:033543da254b","translation":"//! * 它不能被移动，所以需要把它分配出来（而且要延迟分配，为的是让构造函数成为 `const`）。"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:7:a51c983144d0","translation":"//! * `pthread` 是一个外部库，这意味着获取一把没有竞争的锁的快速路径"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:8:f3b65aad44c4","translation":"//! 无法被内联。"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:9:8e381c8873ec","translation":"//! * 有些平台（至少 2.25 之前的 glibc）的实现有 bug，如果没有妥善防范，"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:10:5574048cd8ff","translation":"//! 很容易让安全的 Rust 代码出现未定义行为。"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:11:d96406043d8a","translation":"//! * 在有些平台上（比如 macOS），这把锁非常慢。"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:13:5c4156742ce6","translation":"//! 因此，我们自己实现了 [`RwLock`]！想得简单的话，人们可能会选自旋锁，但"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:14:ec824c48efa9","translation":"//! 在锁有竞争的时候，自旋锁可能相当[有问题][problematic]。"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:16:da4aadb6dcf2","translation":"//! 相反，这个 [`RwLock`] 的实现策略照搬了 Windows 的 [SRWLOCK] 和"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:17:2f0b0ed32083","translation":"//! [usync] 库的实现。"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:19:c97871e2e2ce","translation":"//! 快速路径仍然使用自旋，但自旋是有上限的：自旋失败之后，线程会"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:20:d4685d29ee30","translation":"//! 以无锁的方式把一个信息结构（[`Node`]，里面含有一个 [`Thread`] 句柄）加入一个"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:21:35912a72afc1","translation":"//! 和这把锁关联的等待者队列。锁的持有者在释放锁时会扫描"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:22:76b5b73e8ab1","translation":"//! 整个队列，并适当地唤醒线程，被唤醒的线程随后会"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:23:305009f64d81","translation":"//! 自己尝试获取这把锁。"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:25:b5d8a2fd89f0","translation":"//! 这样得到的 [`RwLock`]："}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:27:83d3fce60638","translation":"//! * 是自适应的，因为它会先自旋，然后才去做重量级的 park 操作"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:28:470aeae8ebf9","translation":"//! * 不需要分配内存，除了每个线程都有的 [`Thread`] 句柄之外；这个句柄在使用"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:29:af7d73b6e8ed","translation":"//! 由 `std` 创建的线程时，反正都会被分配"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:30:bf76e3e5ad69","translation":"//! * 偏向写者，尽管有些读者仍可能钻空子"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:31:d65294ea5640","translation":"//! * 不公平的，这减少了上下文切换，从而大幅提升了性能"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:33:f4e37bd47440","translation":"//! 而且在大多数情况下也相当快。"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:35:45d3b9c08827","translation":"//! [problematic]: https://matklad.github.io/2020/01/02/spinlocks-considered-harmful.html"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:36:c82dafc88f91","translation":"//! [SRWLOCK]: https://learn.microsoft.com/en-us/windows/win32/sync/slim-reader-writer--srw--locks"}

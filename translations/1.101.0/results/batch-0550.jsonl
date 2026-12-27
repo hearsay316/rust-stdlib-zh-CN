@@ -1,0 +1,30 @@
+{"id": "library/core/src/intrinsics/mod.rs:3289:167913734016", "translation": "/// - `f`：要卸载的核函数。"}
+{"id": "library/core/src/intrinsics/mod.rs:3290:5104a9fc4605", "translation": "/// - `workgroup_dim`：一个三维尺寸，指定要启动多少个工作组（workgroup，一起执行的一组线程）。"}
+{"id": "library/core/src/intrinsics/mod.rs:3291:92bdf8404728", "translation": "/// - `thread_dim`：一个三维尺寸，指定每个工作组里有多少个线程（程序里独立运行的一条执行流程）。"}
+{"id": "library/core/src/intrinsics/mod.rs:3292:7aa53abe2b88", "translation": "/// - `dyn_cache`：要为核函数申请多少动态共享内存（dynamic shared memory）。"}
+{"id": "library/core/src/intrinsics/mod.rs:3293:bc69282c58b8", "translation": "/// - `device_id`：要把计算卸载到哪个设备。用 `-1` 表示选择默认设备。"}
+{"id": "library/core/src/intrinsics/mod.rs:3294:25058f38fb16", "translation": "/// - `args`：转发给 `f` 的参数组成的元组。"}
+{"id": "library/core/src/intrinsics/mod.rs:3296:11cd0f2bb2de", "translation": "/// 用法示例（伪代码，也就是示意用的、不一定能直接运行的代码）："}
+{"id": "library/core/src/intrinsics/mod.rs:3315:f0b176131f75", "translation": "/// 供参考，可以看 Clang 文档里关于卸载（offloading）的说明："}
+{"id": "library/core/src/intrinsics/mod.rs:3316:21665a74800f", "translation": "/// <https://clang.llvm.org/docs/OffloadingDesign.html>。"}
+{"id": "library/core/src/intrinsics/mod.rs:3328:890c0a1e9ca9", "translation": "/// 返回系统上可用的卸载设备（offload device）数量。"}
+{"id": "library/core/src/intrinsics/mod.rs:3330:cf946cdd041e", "translation": "/// 可以用它来查明哪些 `device_id` 值是可以传给"}
+{"id": "library/core/src/intrinsics/mod.rs:3331:6ef3c1c7e1eb", "translation": "/// [`offload`] 的有效值。设备的编号从 `0` 开始，到返回值减一为止。"}
+{"id": "library/core/src/intrinsics/mod.rs:3333:6f9508442c77", "translation": "/// 如果没有可用于卸载的设备，就返回 `0`。"}
+{"id": "library/core/src/intrinsics/mod.rs:3338:874dfc53f394", "translation": "/// 告诉 Miri（Rust 的解释器，用来检查未定义行为）：某个指针肯定具有某个对齐值。"}
+{"id": "library/core/src/intrinsics/mod.rs:3343:e05de22bc407", "translation": "        /// 由 Miri 提供的外部函数（extern function），用来承诺某个指针已经正确对齐，以便进行"}
+{"id": "library/core/src/intrinsics/mod.rs:3344:c545017f7f93", "translation": "        /// “符号化”（symbolic）的对齐检查。如果这个指针实际上并没有对齐，或者 `align`"}
+{"id": "library/core/src/intrinsics/mod.rs:3345:1f5984231e4b", "translation": "        /// 不是 2 的幂，它就会失败。当对齐检查采用具体（concrete）方式时（这是默认情况），它没有任何效果。"}
+{"id": "library/core/src/intrinsics/mod.rs:3362:eda825cd3b23", "translation": "/// 从 `va_list`（可变参数列表）`ap` 里读取一个类型为 `T` 的参数，并把"}
+{"id": "library/core/src/intrinsics/mod.rs:3363:fa737abacd57", "translation": "/// `ap` 所指向的参数往后推进一个。"}
+{"id": "library/core/src/intrinsics/mod.rs:3365:c07e42d153fa", "translation": "/// # 安全要求"}
+{"id": "library/core/src/intrinsics/mod.rs:3367:032ac1841e2f", "translation": "/// 只有在满足下列条件时，调用这个函数才是健全（sound，不会导致未定义行为）的："}
+{"id": "library/core/src/intrinsics/mod.rs:3369:43ecca4c6be7", "translation": "/// - 还有下一个可变参数可用。"}
+{"id": "library/core/src/intrinsics/mod.rs:3370:0bbb8e914d38", "translation": "/// - 下一个参数的类型必须和类型 `T` ABI 兼容（ABI 是程序在机器层面的调用规则，兼容表示能按同样的方式传递）。"}
+{"id": "library/core/src/intrinsics/mod.rs:3371:503c6416370c", "translation": "/// - 下一个参数必须持有一个类型为 `T`、已经正确初始化的值。"}
+{"id": "library/core/src/intrinsics/mod.rs:3373:c6ca86f20266", "translation": "/// 如果用了不兼容的类型或无效的值来调用这个函数，或者在"}
+{"id": "library/core/src/intrinsics/mod.rs:3374:d11c5358e8ba", "translation": "/// 已经没有更多可变参数的时候调用它，都是不健全的（可能导致未定义行为）。"}
+{"id": "library/core/src/intrinsics/mod.rs:3380:992a726ef538", "translation": "/// 复制一份可变参数列表。返回的列表一开始和"}
+{"id": "library/core/src/intrinsics/mod.rs:3381:63f37477932d", "translation": "/// `src` 里的那个列表处在同一个位置，但之后可以各自独立地往后推进。"}
+{"id": "library/core/src/intrinsics/mod.rs:3383:8a63d845c8b4", "translation": "/// 代码生成后端（codegen backend，编译器里负责生成机器码的部分）不应该为这个内在函数（intrinsic，由编译器直接实现的函数）定制特殊行为，而应该始终使用"}
+{"id": "library/core/src/intrinsics/mod.rs:3384:fa611b049b95", "translation": "/// 这个后备实现（fallback，兜底用的通用做法）。这个intrinsic*不*对应 LLVM 的 `va_copy` intrinsic。"}

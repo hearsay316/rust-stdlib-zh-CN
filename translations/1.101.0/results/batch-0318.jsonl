@@ -1,0 +1,28 @@
+{"id":"library/core/src/alloc/mod.rs:232:0dc7cc75429e","translation":"/// 直到实现者收回这块内存的[*所有权*][*ownership*]为止。注意，调整内存大小的"}
+{"id":"library/core/src/alloc/mod.rs:233:43fe92ad8db7","translation":"/// 方法（比如 [`grow`]）只是暂时拿走这块内存的所有权，"}
+{"id":"library/core/src/alloc/mod.rs:234:52be3d012b6c","translation":"/// 这种情况只在调整大小失败时出现；此时这块内存必须仍然有效。"}
+{"id":"library/core/src/alloc/mod.rs:236:566b37cec7c3","translation":"/// 实现者还必须保证，不通过分配器等价关系来破坏 `Allocator` 的任何"}
+{"id":"library/core/src/alloc/mod.rs:237:af9cf3e1f1f9","translation":"/// 不变量（任何时候都必须成立的规则），只要这些等价关系是实现者自己能控制的。"}
+{"id":"library/core/src/alloc/mod.rs:239:9af08f5983d2","translation":"/// 此外，分配器返回的任何内存块都必须"}
+{"id":"library/core/src/alloc/mod.rs:240:bffda39f6665","translation":"/// 满足 `core::ptr` 中描述的分配不变量（分配出的内存必须满足的条件）。"}
+{"id":"library/core/src/alloc/mod.rs:241:f3d59a3ebc0b","translation":"/// 具体来说，如果某个内存块的起始地址是 `p`、大小是 `n`，"}
+{"id":"library/core/src/alloc/mod.rs:242:cbf5a9f0c9db","translation":"/// 那么必须满足 `p as usize + n <= usize::MAX`。"}
+{"id":"library/core/src/alloc/mod.rs:243:d6ffe9211bc3","translation":"/// 这样才能保证在内存块内部做指针运算（比如 `ptr.add(len)`）时不会"}
+{"id":"library/core/src/alloc/mod.rs:244:8afa52ed3754","translation":"/// 超出地址空间（所有可用地址的范围）。"}
+{"id":"library/core/src/alloc/mod.rs:246:6732783cdf77","translation":"/// 所有分配方法和释放方法都不允许发生栈展开（unwind，发生 panic 后逐层退出函数并清理）。这个限制"}
+{"id":"library/core/src/alloc/mod.rs:247:de1df0c68d68","translation":"/// 将来可能会取消，办法是保证从分配函数里向外展开时总是"}
+{"id":"library/core/src/alloc/mod.rs:248:8afad4c24ba0","translation":"/// 直接中止程序。如果 `Allocator` 的实现者还带有 drop 胶水（drop glue，销毁值时自动生成的清理代码），或者直接实现了 `Drop`，"}
+{"id":"library/core/src/alloc/mod.rs:249:54f6d3a66c05","translation":"/// 那么丢弃这个分配器也不能引发栈展开。"}
+{"id":"library/core/src/alloc/mod.rs:250:2bcb96943c28","translation":"/// 不过要注意，使用 `Allocator` API 的一方如果用"}
+{"id":"library/core/src/alloc/mod.rs:251:81c106eaf2b7","translation":"/// [`handle_alloc_error`] 来处理错误，将来仍然可能发生栈展开。"}
+{"id":"library/core/src/alloc/mod.rs:253:eb2679741a3c","translation":"/// 这个 trait 上的方法必须是*正确的*；具体来说，所有权和有效性"}
+{"id":"library/core/src/alloc/mod.rs:254:f8ca1b03a115","translation":"/// 必须按文档说的方式处理，必须遵守所请求的布局，如果文档有要求，调用时必须把"}
+{"id":"library/core/src/alloc/mod.rs:255:0fd1b647f3e8","translation":"/// 内存清零；重新分配内存的方法如果返回 `AllocError`，"}
+{"id":"library/core/src/alloc/mod.rs:256:7c191f90a5b2","translation":"/// 就必须保证把所有权交还给调用者；而释放/重新分配的"}
+{"id":"library/core/src/alloc/mod.rs:257:042daea3abaf","translation":"/// 调用必须接受各自文档所定义范围内的布局。"}
+{"id":"library/core/src/alloc/mod.rs:259:cd5ecfb1d0c4","translation":"/// 实现者还必须遵守前面几节所描述的 `Allocator` 总体"}
+{"id":"library/core/src/alloc/mod.rs:260:77c0f9feb15a","translation":"/// 约定（contract，双方都要遵守的规则）。"}
+{"id":"library/core/src/alloc/mod.rs:262:64343c042e7b","translation":"/// [`allocate`]: Allocator::allocate"}
+{"id":"library/core/src/alloc/mod.rs:263:c60f40981904","translation":"/// [`allocate_zeroed`]: Allocator::allocate_zeroed"}
+{"id":"library/core/src/alloc/mod.rs:264:a003db37c2ae","translation":"/// [`dealloc`]: ../../alloc/alloc/fn.dealloc.html"}
+{"id":"library/core/src/alloc/mod.rs:265:fe3d1d828c37","translation":"/// [`deallocate`]: Allocator::deallocate"}

@@ -1,0 +1,28 @@
+{"id":"library/core/src/cmp.rs:61:e69b23fd269c","translation":"/// 如果也为 `Self` 和 `Rhs` 实现了 [`PartialOrd`] 或 [`Ord`]，那么它们的方法也必须"}
+{"id":"library/core/src/cmp.rs:62:66a724d3223b","translation":"/// 与 `PartialEq` 保持一致（确切的要求请看这两个 trait 的"}
+{"id":"library/core/src/cmp.rs:63:da7b0349dc30","translation":"/// 文档）。只派生（让编译器自动生成实现）其中一部分 trait、却手动实现另一部分时，"}
+{"id":"library/core/src/cmp.rs:64:65fc14cc2520","translation":"/// 很容易不小心让它们互相矛盾。"}
+{"id":"library/core/src/cmp.rs:66:22fe4ca97a19","translation":"/// 相等关系 `==` 必须满足下面这些条件"}
+{"id":"library/core/src/cmp.rs:67:0b54db5e458c","translation":"/// （对所有类型为 `A`、`B`、`C` 的 `a`、`b`、`c` 都成立）："}
+{"id":"library/core/src/cmp.rs:69:5072943f340f","translation":"/// - **对称性**：如果 `A: PartialEq<B>` 且 `B: PartialEq<A>`，那么 **`a == b`"}
+{"id":"library/core/src/cmp.rs:70:b593539bf31c","translation":"///   就能推出 `b == a`**；并且"}
+{"id":"library/core/src/cmp.rs:72:81521131313e","translation":"/// - **传递性**：如果 `A: PartialEq<B>`、`B: PartialEq<C>`，并且 `A:"}
+{"id":"library/core/src/cmp.rs:73:9ce6c39eaf1f","translation":"///   PartialEq<C>`，那么 **`a == b` 且 `b == c` 就能推出 `a == c`**。"}
+{"id":"library/core/src/cmp.rs:74:c6fb8266fd3f","translation":"///   这一点对更长的链也必须成立，例如当 `A: PartialEq<B>`、`B: PartialEq<C>`、"}
+{"id":"library/core/src/cmp.rs:75:9cf4ce388987","translation":"///   `C: PartialEq<D>` 以及 `A: PartialEq<D>` 都存在时。"}
+{"id":"library/core/src/cmp.rs:77:09db24cdc4fb","translation":"/// 注意，`B: PartialEq<A>`（对应对称性）和 `A: PartialEq<C>`"}
+{"id":"library/core/src/cmp.rs:78:131138d3ea36","translation":"/// （对应传递性）这些实现并不是必须存在的，但只要它们确实存在，"}
+{"id":"library/core/src/cmp.rs:79:b70ef2f5d2da","translation":"/// 这些要求就对它们适用。"}
+{"id":"library/core/src/cmp.rs:81:efcb2357bc1e","translation":"/// 违反这些要求属于逻辑错误（程序的做法不符合规则）。逻辑错误会导致什么行为并没有"}
+{"id":"library/core/src/cmp.rs:82:0b58c4f1f28a","translation":"/// 明确规定，但使用这个 trait 的人必须保证这样的逻辑错误*不会*导致"}
+{"id":"library/core/src/cmp.rs:83:cc342091c89c","translation":"/// 未定义行为（Rust 不规定会发生什么）。这意味着 `unsafe` 代码**不得**依赖这些"}
+{"id":"library/core/src/cmp.rs:84:38a09c3ea1ab","translation":"/// 方法的正确性。"}
+{"id":"library/core/src/cmp.rs:86:a719a08d15b0","translation":"/// ## 跨 crate 的注意事项"}
+{"id":"library/core/src/cmp.rs:88:e1f850260aed","translation":"/// 当一个 crate（包）为另一个 crate 的类型实现 `PartialEq` 时（也就是说，想让自己的一种类型能和"}
+{"id":"library/core/src/cmp.rs:89:9d1af0199ede","translation":"/// 另一个 crate 里的类型比较，比如和标准库里的类型比较），要遵守上面这些要求就会变得比较棘手。"}
+{"id":"library/core/src/cmp.rs:90:cd96ef815b7f","translation":"/// 我们的建议是：永远不要为外部类型（不是你自己 crate 里定义的类型）实现这个 trait。也就是说，这样的 crate 应该"}
+{"id":"library/core/src/cmp.rs:91:465cdff19557","translation":"/// 写 `impl PartialEq<ForeignType> for LocalType`，但"}
+{"id":"library/core/src/cmp.rs:92:b8b99a445204","translation":"/// *不应该*写 `impl PartialEq<LocalType> for ForeignType`。"}
+{"id":"library/core/src/cmp.rs:94:e9f63f4c550e","translation":"/// 这样就避免了传递链（一环扣一环的比较关系）来回跨越 crate 边界所带来的问题：对于所有本地"}
+{"id":"library/core/src/cmp.rs:95:e47bca8bc56c","translation":"/// 类型 `T`，你都可以假定：不会有别的 crate 添加能用来比较 `T == U` 的 `impl`。"}
+{"id":"library/core/src/cmp.rs:96:c5173b22ca3b","translation":"/// 换句话说，如果别的 crate 添加了 `impl`，使得能搭出更长的传递链 `U1 == ..."}

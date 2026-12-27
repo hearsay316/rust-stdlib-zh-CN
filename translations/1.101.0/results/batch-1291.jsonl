@@ -1,0 +1,25 @@
+{"id":"library/core/src/sync/atomic.rs:3344:0e96db1a3efd","translation":"            /// `compare_exchange(...).unwrap_or_else(|x| x)` 来还原 `compare_and_swap` 的行为，"}
+{"id":"library/core/src/sync/atomic.rs:3345:17a8c3e18001","translation":"            /// 但在大多数情况下，更地道的做法是检查返回值是 `Ok` 还是 `Err`，"}
+{"id":"library/core/src/sync/atomic.rs:3346:e083496b1b8e","translation":"            /// 而不是根据读到的值来推断成功还是失败。"}
+{"id":"library/core/src/sync/atomic.rs:3348:d438d136f3fc","translation":"            /// 迁移时，请考虑改用 `compare_exchange_weak` 是否更合适。"}
+{"id":"library/core/src/sync/atomic.rs:3349:438e4da7ca35","translation":"            /// 即使比较成功，`compare_exchange_weak` 也允许虚假地失败，"}
+{"id":"library/core/src/sync/atomic.rs:3350:b4ea20b4ddee","translation":"            /// 这让编译器在“比较并交换”被用于循环中时"}
+{"id":"library/core/src/sync/atomic.rs:3351:db03ccc4339e","translation":"            /// 能生成更好的汇编代码。"}
+{"id":"library/core/src/sync/atomic.rs:3353:7db8dc2c7e22","translation":"            /// # 示例"}
+{"id":"library/core/src/sync/atomic.rs:3390:a8e87ff8755c","translation":"            /// 如果当前值和"}
+{"id":"library/core/src/sync/atomic.rs:3391:a5f6bc4b71ae","translation":"            /// `current` 值相同，就把一个值存入这个原子整数。"}
+{"id":"library/core/src/sync/atomic.rs:3393:f2a93ebed751","translation":"            /// 返回值是一个结果，它表明新值是否已经写入，并"}
+{"id":"library/core/src/sync/atomic.rs:3394:8f560a28629a","translation":"            /// 包含之前的值。成功时，这个值保证等于"}
+{"id":"library/core/src/sync/atomic.rs:3395:cf891731e8ee","translation":"            /// `current`。"}
+{"id":"library/core/src/sync/atomic.rs:3397:a5abdebf9670","translation":"            /// `compare_exchange` 接收两个 [`Ordering`] 参数，用来描述此次操作的"}
+{"id":"library/core/src/sync/atomic.rs:3398:c2442e9b5f2d","translation":"            /// 内存顺序。`success` 描述的是在比较成功时"}
+{"id":"library/core/src/sync/atomic.rs:3399:a3d88a3a1d73","translation":"            /// 所执行的“读取-修改-写入”操作要求的顺序，这里说的比较是和 `current` 进行比较。"}
+{"id":"library/core/src/sync/atomic.rs:3400:cdaa27ed73a4","translation":"            /// `failure` 描述的是比较失败时"}
+{"id":"library/core/src/sync/atomic.rs:3401:0a3db173fe7b","translation":"            /// 所执行的读取操作要求的顺序。使用 [`Acquire`] 作为成功时的顺序，会让这次操作的写入部分"}
+{"id":"library/core/src/sync/atomic.rs:3402:d1ba7cbcc5fa","translation":"            /// 采用 [`Relaxed`]，而使用 [`Release`] 会让成功时的读取"}
+{"id":"library/core/src/sync/atomic.rs:3403:ce571327fa6a","translation":"            /// 采用 [`Relaxed`]。失败时的顺序只能是 [`SeqCst`]、[`Acquire`] 或 [`Relaxed`]。"}
+{"id":"library/core/src/sync/atomic.rs:3405:11083bd8863e","translation":"            /// **注意**：只有支持对下列类型进行原子操作的平台才提供此方法："}
+{"id":"library/core/src/sync/atomic.rs:3408:2d180a4cbd16","translation":"            /// # 示例"}
+{"id":"library/core/src/sync/atomic.rs:3429:292516085a27","translation":"            /// # 注意事项"}
+{"id":"library/core/src/sync/atomic.rs:3431:f2cc48896e88","translation":"            /// `compare_exchange` 是一种[比较并交换操作][compare-and-swap operation]，因此有 CAS 操作"}
+{"id":"library/core/src/sync/atomic.rs:3432:4c0e34348900","translation":"            /// 常见的缺点。尤其是，先读取这个值，再进行一次成功的"}

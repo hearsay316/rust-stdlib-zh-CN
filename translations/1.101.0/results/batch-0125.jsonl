@@ -1,0 +1,30 @@
+{"id":"library/alloc/src/ffi/c_str.rs:19:8b3eb95eb1c7","translation":"/// 一种类型，表示一个自己拥有的、与 C 兼容的字符串。它以 nul 字节（值为 0 的字节）结尾，中间"}
+{"id":"library/alloc/src/ffi/c_str.rs:20:c2286f26ce09","translation":"/// 没有 nul 字节。"}
+{"id":"library/alloc/src/ffi/c_str.rs:22:748ea4befae9","translation":"/// 这个类型的作用，是让你能够安全地生成一个"}
+{"id":"library/alloc/src/ffi/c_str.rs:23:be08dfb0d0cb","translation":"/// 与 C 兼容的字符串，来源可以是 Rust 的字节切片（一段连续字节的视图）或向量。这个类型的一个值"}
+{"id":"library/alloc/src/ffi/c_str.rs:24:7185179b0166","translation":"/// 就代表一项静态保证（由类型本身保证、不用在运行时检查）：它底层的字节里，中间没有 0"}
+{"id":"library/alloc/src/ffi/c_str.rs:25:4d34c29c0a86","translation":"/// 字节（即“nul 字符”），而且最后一个字节一定是 0（即“nul 结尾符”）。"}
+{"id":"library/alloc/src/ffi/c_str.rs:27:aeba179da2eb","translation":"/// `CString` 和 <code>&[CStr]</code> 的关系，跟 [`String`] 和 <code>&[str]</code> 的关系一样：每一对里，前一个"}
+{"id":"library/alloc/src/ffi/c_str.rs:28:a843c8d6f31d","translation":"/// 是自己拥有的字符串，后一个则是借来的"}
+{"id":"library/alloc/src/ffi/c_str.rs:29:1d6efd854f63","translation":"/// 引用。"}
+{"id":"library/alloc/src/ffi/c_str.rs:31:434b45aa541a","translation":"/// # 创建 `CString`"}
+{"id":"library/alloc/src/ffi/c_str.rs:33:fa04de49aa34","translation":"/// `CString` 可以用字节切片或字节向量创建，"}
+{"id":"library/alloc/src/ffi/c_str.rs:34:2916302291da","translation":"/// 也可以用任何实现了 <code>[Into]<[Vec]<[u8]>></code> 的类型。比如，"}
+{"id":"library/alloc/src/ffi/c_str.rs:35:5c0b730f8af7","translation":"/// 你可以直接用一个 [`String`] 来构建 `CString`，也可以"}
+{"id":"library/alloc/src/ffi/c_str.rs:36:b332f974ab90","translation":"/// 用一个 <code>&[str]</code>，因为这两者都实现了那个 trait（规定类型需提供哪些能力的约定）。"}
+{"id":"library/alloc/src/ffi/c_str.rs:37:460458a7c710","translation":"/// 你可以用 `CString::from(c\"Text\")` 从字面量创建一个 `CString`。"}
+{"id":"library/alloc/src/ffi/c_str.rs:39:28118fe30521","translation":"/// [`CString::new`] 方法会真的去检查传入的 <code>&[[u8]]</code>"}
+{"id":"library/alloc/src/ffi/c_str.rs:40:5a381c86d468","translation":"/// 中间有没有 0 字节；如果"}
+{"id":"library/alloc/src/ffi/c_str.rs:41:1736fda256d6","translation":"/// 找到了，就返回一个错误。"}
+{"id":"library/alloc/src/ffi/c_str.rs:43:86ffec311882","translation":"/// # 取出指向整个 C 字符串的裸指针"}
+{"id":"library/alloc/src/ffi/c_str.rs:45:25c5dca4a92b","translation":"/// `CString` 通过 [`Deref`] trait（规定类型需提供哪些能力的约定）实现了 [`as_ptr`][`CStr::as_ptr`] 方法。这个方法"}
+{"id":"library/alloc/src/ffi/c_str.rs:46:f3a35e359c92","translation":"/// 会给你一个 `*const c_char`，它是一个裸指针（不带普通引用那样的安全保证）；你可以"}
+{"id":"library/alloc/src/ffi/c_str.rs:47:c9e429088ee0","translation":"/// 把它直接传给那些期望参数是以 nul 结尾的"}
+{"id":"library/alloc/src/ffi/c_str.rs:48:411bd4e4ff3d","translation":"/// 字符串的外部函数（extern 函数，也就是用 C 等语言写的函数），比如 C 语言的 `strdup()`。注意，[`as_ptr`][`CStr::as_ptr`] 返回的是"}
+{"id":"library/alloc/src/ffi/c_str.rs:49:9b349972b6a8","translation":"/// 只读指针；如果 C 代码往里面写数据，就会导致"}
+{"id":"library/alloc/src/ffi/c_str.rs:50:9c9056e13b33","translation":"/// 未定义行为（Rust 不规定会发生什么）。"}
+{"id":"library/alloc/src/ffi/c_str.rs:52:95b8cdd0b6ad","translation":"/// # 取出整个 C 字符串的切片"}
+{"id":"library/alloc/src/ffi/c_str.rs:54:5b3965e60b3b","translation":"/// 另外，也可以得到一个 <code>&[[u8]]</code> 切片，它来自某个"}
+{"id":"library/alloc/src/ffi/c_str.rs:55:56e5f119108c","translation":"/// `CString`，做法是调用 [`CString::as_bytes`] 方法。用这种方式得到的"}
+{"id":"library/alloc/src/ffi/c_str.rs:56:151d270bff56","translation":"/// 切片*不*包含结尾的 nul 结尾符。这一点很有用，"}
+{"id":"library/alloc/src/ffi/c_str.rs:57:4e7d95de4896","translation":"/// 比如当你要调用的外部函数带有一个 `*const"}

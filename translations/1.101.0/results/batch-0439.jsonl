@@ -1,0 +1,32 @@
+{"id":"library/core/src/convert/mod.rs:31:d16437e606f9","translation":"//!   通过 `into` 得到自身，也可以通过 `from` 从自身得到自身"}
+{"id":"library/core/src/convert/mod.rs:33:2f79f15bc193","translation":"//! 用法示例请看各个 trait 的文档。"}
+{"id":"library/core/src/convert/mod.rs:48:0724a48cb9b6","translation":"/// 恒等函数（传进去什么，就原样返回什么）。"}
+{"id":"library/core/src/convert/mod.rs:50:c300be44e003","translation":"/// 关于这个函数，有两点很重要："}
+{"id":"library/core/src/convert/mod.rs:52:175b3daadf1b","translation":"/// - 它并不总是等价于 `|x| x` 这样的闭包（能像值一样传来传去的小函数），因为这个"}
+{"id":"library/core/src/convert/mod.rs:53:84b8dd3df353","translation":"///   闭包可能会把 `x` 强制转换成另一种类型。"}
+{"id":"library/core/src/convert/mod.rs:55:ca88e469b303","translation":"/// - 它会移动（拿走）传给这个函数的输入值 `x`。"}
+{"id":"library/core/src/convert/mod.rs:57:bb58bc78417b","translation":"/// 虽然一个只把输入原样返回的函数看起来很奇怪，"}
+{"id":"library/core/src/convert/mod.rs:58:4ca10afbd9e0","translation":"/// 但它有一些有趣的用法。"}
+{"id":"library/core/src/convert/mod.rs:60:4fc7982eccb1","translation":"/// # 示例"}
+{"id":"library/core/src/convert/mod.rs:62:43b611b35051","translation":"/// 用 `identity` 在一串别的有趣的函数中间"}
+{"id":"library/core/src/convert/mod.rs:63:273d801cc5ba","translation":"/// 充当“什么都不做”的那一步："}
+{"id":"library/core/src/convert/mod.rs:76:26333380502a","translation":"/// 在条件判断里，把 `identity` 当作“什么都不做”的兜底选择："}
+{"id":"library/core/src/convert/mod.rs:92:a1c8d0199afa","translation":"/// 用 `identity` 保留 `Option<T>` 迭代器中的 `Some` 变体："}
+{"id":"library/core/src/convert/mod.rs:109:e5c93b5c4b4b","translation":"/// 用于开销很小的引用到引用的转换。"}
+{"id":"library/core/src/convert/mod.rs:111:5e0f1c53ce3f","translation":"/// 这个 trait 和 [`AsMut`] 类似，后者用于在可变引用之间进行转换。"}
+{"id":"library/core/src/convert/mod.rs:112:42ce978652d3","translation":"/// 如果需要做的转换开销很大，更好的做法是实现 [`From`]，把类型写成"}
+{"id":"library/core/src/convert/mod.rs:113:1fe126f568df","translation":"/// `&T`，或者干脆自己写一个专门的函数。"}
+{"id":"library/core/src/convert/mod.rs:115:d8ed790d779b","translation":"/// # 与 `Borrow` 的关系"}
+{"id":"library/core/src/convert/mod.rs:117:c97490150134","translation":"/// `AsRef` 和 [`Borrow`] 的签名（参数和返回值的写法）相同，但 [`Borrow`] 在几个方面有所不同："}
+{"id":"library/core/src/convert/mod.rs:119:f17d35cee6ee","translation":"/// - 和 `AsRef` 不同，[`Borrow`] 对任何类型 `T` 都有一个通用实现（自动适用于一整类类型的实现），所以既能接受"}
+{"id":"library/core/src/convert/mod.rs:120:36e213ee61c9","translation":"///   引用，也能接受值。（另见下文关于 `AsRef` 自反性的说明。）"}
+{"id":"library/core/src/convert/mod.rs:121:0d4fece1c35c","translation":"/// - [`Borrow`] 还要求：对借来的值使用 [`Hash`]、[`Eq`] 和 [`Ord`]，"}
+{"id":"library/core/src/convert/mod.rs:122:9c749b59d844","translation":"///   结果必须和对其拥有所有权的原值使用时等价。因此，如果你只想"}
+{"id":"library/core/src/convert/mod.rs:123:993b758696c7","translation":"///   借用结构体的某一个字段，可以实现 `AsRef`，但不能实现 [`Borrow`]。"}
+{"id":"library/core/src/convert/mod.rs:125:9bde188c5c5a","translation":"/// **注意：这个 trait 绝不能失败**。如果转换可能失败，就请写一个"}
+{"id":"library/core/src/convert/mod.rs:126:6b4cd28a84bf","translation":"/// 专门的方法，让它返回 [`Option<T>`] 或 [`Result<T, E>`]。"}
+{"id":"library/core/src/convert/mod.rs:128:9913a6a900bc","translation":"/// # 泛型实现"}
+{"id":"library/core/src/convert/mod.rs:130:d0a2e9238a12","translation":"/// 如果内部类型是引用或可变引用，`AsRef` 会自动解引用"}
+{"id":"library/core/src/convert/mod.rs:131:ab7aed2fccc7","translation":"/// （例如：不管 `foo` 的类型是 `&mut Foo` 还是 `&&mut Foo`，`foo.as_ref()` 的效果都一样）。"}
+{"id":"library/core/src/convert/mod.rs:133:fd2619d95210","translation":"/// 注意，由于历史原因，上面这一点目前并不是对所有"}
+{"id":"library/core/src/convert/mod.rs:134:356a2c12c314","translation":"/// [可解引用的类型][dereferenceable types]都成立，例如 `foo.as_ref()` 的效果就*不会*和"}

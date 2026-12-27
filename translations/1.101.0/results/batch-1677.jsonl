@@ -1,0 +1,33 @@
+{"id": "library/std/src/sync/lazy_lock.rs:413:f7ec1bdc0a6e", "translation": "    /// [`new()`]: LazyLock::new"}
+{"id": "library/std/src/sync/lazy_lock.rs:414:dfb0beaae0c8", "translation": "    /// [`force()`]: LazyLock::force"}
+{"id": "library/std/src/sync/lazy_lock.rs:423:0208598a1cfe", "translation": "    /// # 可能引发 panic 的情况"}
+{"id": "library/std/src/sync/lazy_lock.rs:425:ec331ea2fdbd", "translation": "    /// 如果初始化闭包（传给 [`new()`] 方法的那个）panic 了，"}
+{"id": "library/std/src/sync/lazy_lock.rs:426:29c59573f86a", "translation": "    /// 这个 panic 会被传播给调用者，锁会被毒化。这会让之后所有"}
+{"id": "library/std/src/sync/lazy_lock.rs:427:3c95db77836d", "translation": "    /// 对这把锁的访问（通过 [`force()`] 或解引用）都 panic。"}
+{"id": "library/std/src/sync/lazy_lock.rs:429:68a465b8c032", "translation": "    /// [`new()`]: LazyLock::new"}
+{"id": "library/std/src/sync/lazy_lock.rs:430:89e5d38bccae", "translation": "    /// [`force()`]: LazyLock::force"}
+{"id": "library/std/src/sync/lazy_lock.rs:440:fbc699ac45be", "translation": "    /// 用 `Default` 作为初始化函数，创建一个新的惰性值。"}
+{"id": "library/std/src/sync/lazy_lock.rs:461:07423e6d0fd8", "translation": "    /// 构造一个 `LazyLock`，它一开始就已经"}
+{"id": "library/std/src/sync/lazy_lock.rs:462:fec6fc2ca2f4", "translation": "    /// 用提供的值初始化好了。"}
+{"id": "library/std/src/sync/mod.rs:1:2709384a7bc5", "translation": "//! 有用的同步原语。"}
+{"id": "library/std/src/sync/mod.rs:3:e4340585bfc6", "translation": "//! ## 为什么需要同步"}
+{"id": "library/std/src/sync/mod.rs:5:137c8a76b5b1", "translation": "//! 从概念上讲，一个 Rust 程序是一系列将在"}
+{"id": "library/std/src/sync/mod.rs:6:2b915f5f1920", "translation": "//! 计算机上执行的操作。程序中"}
+{"id": "library/std/src/sync/mod.rs:7:482e496f370e", "translation": "//! 发生的事件的时间线和代码中操作的顺序是一致的。"}
+{"id": "library/std/src/sync/mod.rs:9:61ba8a94d9c1", "translation": "//! 考虑下面这段对一些全局 static 变量进行操作的代码："}
+{"id": "library/std/src/sync/mod.rs:31:5dc8c4d7160b", "translation": "//! 看起来就像内存里存的一些变量被改变了，做了一次"}
+{"id": "library/std/src/sync/mod.rs:32:0cf5015c9803", "translation": "//! 加法，结果被存进了 `A`，而变量 `C` 被"}
+{"id": "library/std/src/sync/mod.rs:33:7cda0c2b9004", "translation": "//! 修改了两次。"}
+{"id": "library/std/src/sync/mod.rs:35:014fb04576ff", "translation": "//! 当只涉及单个线程时，结果和预期的一样："}
+{"id": "library/std/src/sync/mod.rs:36:d9f0f2e9899a", "translation": "//! 会打印 `7 4 4` 这一行。"}
+{"id": "library/std/src/sync/mod.rs:38:1d12c6bbf2f6", "translation": "//! 至于幕后发生了什么，当启用优化时，"}
+{"id": "library/std/src/sync/mod.rs:39:565e83954f1e", "translation": "//! 最终生成的机器代码可能和这段代码看起来非常不同："}
+{"id": "library/std/src/sync/mod.rs:41:9051f46d4064", "translation": "//! - 对 `C` 的第一次存储可能被移到对 `A` 或 `B` 的存储之前，"}
+{"id": "library/std/src/sync/mod.rs:42:d6274a6dd3b2", "translation": "//!   *就好像*我们写的是 `C = 4; A = 3; B = 4`。"}
+{"id": "library/std/src/sync/mod.rs:44:0db2a5b4f96c", "translation": "//! - 把 `A + B` 赋值给 `A` 可能被去掉，因为这个和可以"}
+{"id": "library/std/src/sync/mod.rs:45:ae8696b634d1", "translation": "//!   存在一个临时位置里，直到它被打印出来，而全局变量"}
+{"id": "library/std/src/sync/mod.rs:46:15798b7b8fee", "translation": "//!   从来不会被更新。"}
+{"id": "library/std/src/sync/mod.rs:48:e82450cf98b7", "translation": "//! - 最终的结果可以只通过在编译时"}
+{"id": "library/std/src/sync/mod.rs:49:f94e61f9eaa6", "translation": "//!   看代码就确定下来，所以[常量折叠][constant folding]可能把整个"}
+{"id": "library/std/src/sync/mod.rs:50:cdc14760f7b6", "translation": "//!   代码块变成一句简单的 `println!(\"7 4 4\")`。"}
+{"id": "library/std/src/sync/mod.rs:52:11e264790777", "translation": "//! 编译器被允许执行这些"}

@@ -1,0 +1,31 @@
+{"id":"library/core/src/marker.rs:219:2ed384481815","translation":"///   - `Field<T1, ..., Tn>: Unsize<Field<U1, ..., Un>>`，其中 `Field<...>` 表示结构体"}
+{"id":"library/core/src/marker.rs:220:d51421b49581","translation":"///     最后一个字段的实际类型。"}
+{"id":"library/core/src/marker.rs:222:958c2f56ccae","translation":"/// `Unsize` 要和 [`ops::CoerceUnsized`] 配合使用，才能让"}
+{"id":"library/core/src/marker.rs:223:91ab4bca155e","translation":"/// [`Rc`] 这类“用户自定义”的容器装得下动态大小"}
+{"id":"library/core/src/marker.rs:224:5199802976fe","translation":"/// 类型（DST，大小要到运行时才知道的类型）。更多细节请看 [DST 强制转换 RFC（改进提案文档）][RFC982] 和 [Nomicon 中讲强制转换（coercion，即自动换成相容的类型）的条目][nomicon-coerce]，"}
+{"id":"library/core/src/marker.rs:225:a168090808fd","translation":"/// 那里有更详细的说明。"}
+{"id":"library/core/src/marker.rs:227:cd32bdadd426","translation":"/// [`ops::CoerceUnsized`]: crate::ops::CoerceUnsized"}
+{"id":"library/core/src/marker.rs:228:a05dd898a867","translation":"/// [`Rc`]: ../../std/rc/struct.Rc.html"}
+{"id":"library/core/src/marker.rs:229:1cb235b31172","translation":"/// [RFC982]: https://rust-lang.github.io/rfcs/0982-dst-coercion.html"}
+{"id":"library/core/src/marker.rs:230:2a56757ece60","translation":"/// [nomicon-coerce]: ../../nomicon/coercions.html"}
+{"id":"library/core/src/marker.rs:231:bbe505390a34","translation":"/// [^1]: 以前叫做*对象安全*（object safe）。"}
+{"id":"library/core/src/marker.rs:240:761600a783cf","translation":"/// 在模式匹配中使用常量时，其类型必须实现的 trait（规定一个类型要具备哪些能力的约定）。"}
+{"id":"library/core/src/marker.rs:242:78d2fbbd5251","translation":"/// 常量只有在同时满足下面两个条件时才能用作模式：(a) 常量的类型实现了"}
+{"id":"library/core/src/marker.rs:243:1b44ac1d8a5e","translation":"/// `PartialEq`；(b) 把常量的值当成模式来解释时，效果"}
+{"id":"library/core/src/marker.rs:244:e88b27d76fcc","translation":"/// 等价于调用 `PartialEq`。这样才能保证，用作模式的常量不会"}
+{"id":"library/core/src/marker.rs:245:8ad245bc1fe6","translation":"/// 以出人意料的方式暴露内部实现细节，也"}
+{"id":"library/core/src/marker.rs:246:c219f8ce5f6d","translation":"/// 不会带来 semver（语义化版本兼容性）方面的隐患。"}
+{"id":"library/core/src/marker.rs:248:6705f8086f01","translation":"/// 这个 trait 保证了条件 (b)。"}
+{"id":"library/core/src/marker.rs:249:d2398a4a301e","translation":"/// 任何用 derive（派生，让编译器自动生成实现代码）得到 `PartialEq` 实现的类型，都会自动实现这个 trait。"}
+{"id":"library/core/src/marker.rs:251:378a94df6b1f","translation":"/// 这个 trait 目前还不稳定。实现它，是类型的作者用来明确允许"}
+{"id":"library/core/src/marker.rs:252:e47570209d3e","translation":"/// 比较该类型的常量值的一种办法；这种比较会递归地（一层层往下）比较所有字段，"}
+{"id":"library/core/src/marker.rs:253:5ce9ad6b0b62","translation":"/// 包括私有字段，哪怕这样做的行为和 `PartialEq` 不一样。这就会让"}
+{"id":"library/core/src/marker.rs:254:bb8bd8e8030c","translation":"/// 以后再给类型添加新的私有字段，变成破坏 semver 兼容性的改动。"}
+{"id":"library/core/src/marker.rs:276:822563469283","translation":"/// 这样一类类型：它的值只要照抄一遍二进制位（bit），就能复制出一份来。"}
+{"id":"library/core/src/marker.rs:278:193818c9c8d7","translation":"/// 默认情况下，变量绑定具有“移动语义”（move semantics）。"}
+{"id":"library/core/src/marker.rs:279:104d1f5212a5","translation":"/// 换句话说："}
+{"id":"library/core/src/marker.rs:294:d836b91ca850","translation":"/// 不过，如果一个类型实现了 `Copy`，它就改为具有“复制语义”（copy semantics）："}
+{"id":"library/core/src/marker.rs:311:16d0224025ec","translation":"/// 有一点很重要：在这两个例子里，唯一的区别就是赋值之后"}
+{"id":"library/core/src/marker.rs:312:2c047018cb5d","translation":"/// 还允不允许你访问 `x`。在底层，复制和移动"}
+{"id":"library/core/src/marker.rs:313:a7cbe22e62ef","translation":"/// 都可能导致内存里的位被复制一遍，不过这一步有时会被优化掉（编译器直接省去）。"}
+{"id":"library/core/src/marker.rs:315:309818333859","translation":"/// ## 我该如何实现 `Copy`？"}

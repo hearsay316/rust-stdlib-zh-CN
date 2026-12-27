@@ -1,0 +1,28 @@
+{"id":"library/core/src/panic/unwind_safe.rs:78:3d7157cce73b","translation":"/// ## 什么时候应该用 `UnwindSafe`？"}
+{"id":"library/core/src/panic/unwind_safe.rs:80:a733ee0e3fc7","translation":"/// 大多数类型或函数都不需要担心这个 trait，这不是它们的本意。"}
+{"id":"library/core/src/panic/unwind_safe.rs:81:833d112f52ef","translation":"/// 它只被用作 `catch_unwind` 函数的一个约束，而且如上所述，"}
+{"id":"library/core/src/panic/unwind_safe.rs:82:62998cece928","translation":"/// 它不是 `unsafe` 的意味着它主要是一个建议。"}
+{"id":"library/core/src/panic/unwind_safe.rs:83:9782adee260e","translation":"/// [`AssertUnwindSafe`] 包装结构体可以用来强制这个 trait 为"}
+{"id":"library/core/src/panic/unwind_safe.rs:84:8fc1ce23fc2c","translation":"/// 任何传给 `catch_unwind` 的被捕获变量实现。"}
+{"id":"library/core/src/panic/unwind_safe.rs:93:8967a7dd3a59","translation":"/// 一个标记 trait，表示那些其共享引用被认为是"}
+{"id":"library/core/src/panic/unwind_safe.rs:94:273c02f17b66","translation":"/// 展开安全的类型。"}
+{"id":"library/core/src/panic/unwind_safe.rs:96:ff38800bde82","translation":"/// 值得注意的是，这个 trait 没有被 [`UnsafeCell`] 实现，而它是一切"}
+{"id":"library/core/src/panic/unwind_safe.rs:97:72fb7dbe50fc","translation":"/// 内部可变性的根源。"}
+{"id":"library/core/src/panic/unwind_safe.rs:99:d1f8c1c62610","translation":"/// 这是一个“辅助标记 trait”，用来为"}
+{"id":"library/core/src/panic/unwind_safe.rs:100:fdffd68a4a44","translation":"/// [`UnwindSafe`] trait 提供实现块，更多信息请看那个文档。"}
+{"id":"library/core/src/panic/unwind_safe.rs:111:c748c0041f53","translation":"/// 一个简单的包装类型，用来断言一个类型是展开安全的。"}
+{"id":"library/core/src/panic/unwind_safe.rs:113:891693a9306e","translation":"/// 使用 [`catch_unwind`] 时，可能有某些被捕获的"}
+{"id":"library/core/src/panic/unwind_safe.rs:114:69533db59d25","translation":"/// 变量不是展开安全的。例如，如果捕获了 `&mut T`，"}
+{"id":"library/core/src/panic/unwind_safe.rs:115:8d89497b7d76","translation":"/// 编译器会生成一条警告，指出它不是展开安全的。不过，"}
+{"id":"library/core/src/panic/unwind_safe.rs:116:b9413d737b3f","translation":"/// 如果特别考虑了展开安全性，这可能实际上并不是一个问题，"}
+{"id":"library/core/src/panic/unwind_safe.rs:117:8a0ccfd4b449","translation":"/// 因为 [`catch_unwind`] 的具体用法可能并不受影响。这个包装结构体对于"}
+{"id":"library/core/src/panic/unwind_safe.rs:118:ac571693b177","translation":"/// 快速而轻量地"}
+{"id":"library/core/src/panic/unwind_safe.rs:119:be6917a256a9","translation":"/// 标注一个变量确实是展开安全的很有用。"}
+{"id":"library/core/src/panic/unwind_safe.rs:121:25952fd1ab82","translation":"/// [`catch_unwind`]: ../../std/panic/fn.catch_unwind.html"}
+{"id":"library/core/src/panic/unwind_safe.rs:123:45e6c4fc62c2","translation":"/// # 示例"}
+{"id":"library/core/src/panic/unwind_safe.rs:125:58e9266cce82","translation":"/// 使用 `AssertUnwindSafe` 的一种方式是断言整个闭包"}
+{"id":"library/core/src/panic/unwind_safe.rs:126:98e26e8c70c8","translation":"/// 本身是展开安全的，绕过对所有变量的所有检查："}
+{"id":"library/core/src/panic/unwind_safe.rs:147:debc31bc1b6a","translation":"/// 包装整个闭包等于笼统地断言所有被捕获的"}
+{"id":"library/core/src/panic/unwind_safe.rs:148:b51d6a62e62c","translation":"/// 变量都是展开安全的。这样做的缺点是，如果将来添加了新的捕获，"}
+{"id":"library/core/src/panic/unwind_safe.rs:149:6ce2659a28e7","translation":"/// 它们也会被认为是展开安全的。因此，"}
+{"id":"library/core/src/panic/unwind_safe.rs:150:13eb9923da44","translation":"/// 你可能更愿意只包装单个捕获，如下所示。这需要"}

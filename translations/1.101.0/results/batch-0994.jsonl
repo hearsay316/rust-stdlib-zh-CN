@@ -1,0 +1,28 @@
+{"id":"library/core/src/pin.rs:35:9daefea0a47c","translation":"//! 本文档的其余部分是为了作为 [`Pin<Ptr>`] 用户的权威信息来源，这些用户"}
+{"id":"library/core/src/pin.rs:36:d160195749be","translation":"//! 正在实现一个为了有效性而依赖固定的接口的 [`unsafe`] 部分；"}
+{"id":"library/core/src/pin.rs:37:bb707a6ae487","translation":"//! 在安全代码中使用 [`Pin<Ptr>`] 的用户不需要详细阅读它。"}
+{"id":"library/core/src/pin.rs:39:1e6f84715fe9","translation":"//! 本文档有好几个部分："}
+{"id":"library/core/src/pin.rs:41:574593ca8ca7","translation":"//! * [什么是“*移动*”？][what-is-moving]"}
+{"id":"library/core/src/pin.rs:42:d288aa943e15","translation":"//! * [什么是“固定”？][what-is-pinning]"}
+{"id":"library/core/src/pin.rs:43:a67cc1a0a305","translation":"//! * [地址敏感性，也就是“我们什么时候需要固定？”][address-sensitive-values]"}
+{"id":"library/core/src/pin.rs:44:525baba67a62","translation":"//! * [有地址敏感状态的类型的例子][address-sensitive-examples]"}
+{"id":"library/core/src/pin.rs:45:bd2d57119432","translation":"//!   * [自引用结构体][self-ref]"}
+{"id":"library/core/src/pin.rs:46:004a81c15b36","translation":"//!   * [侵入式双向链表][linked-list]"}
+{"id":"library/core/src/pin.rs:47:f001f8736ea0","translation":"//! * [微妙细节和 `Drop` 保证][subtle-details]"}
+{"id":"library/core/src/pin.rs:49:50432ff7aa63","translation":"//! # 什么是“*移动*”？"}
+{"id":"library/core/src/pin.rs:50:4ccaee3b5e39","translation":"//! [what-is-moving]: self#what-is-moving"}
+{"id":"library/core/src/pin.rs:52:c2fb77794534","translation":"//! 当我们说一个值被*移动*了，我们的意思是编译器把它逐字节地"}
+{"id":"library/core/src/pin.rs:53:316eb930e254","translation":"//! 从一个位置复制到另一个位置。在纯机械的意义上，这和"}
+{"id":"library/core/src/pin.rs:54:c0204d482029","translation":"//! 把一个值从内存中的一个地方 [`Copy`] 到另一个地方是一样的。在 Rust 中，“移动”带有"}
+{"id":"library/core/src/pin.rs:55:3fd7255096e9","translation":"//! 从一个变量到另一个变量的所有权转移的语义，这是"}
+{"id":"library/core/src/pin.rs:56:9ff21dfab543","translation":"//! [`Copy`] 和移动之间的关键区别。不过，就本模块的文档而言，当我们"}
+{"id":"library/core/src/pin.rs:57:ebaeeb336ac7","translation":"//! 用斜体写*移动*时，我们*专门*指的是这个值在"}
+{"id":"library/core/src/pin.rs:58:58f89d7cf321","translation":"//! 位于内存中一个新位置的机械意义上*移动*了。"}
+{"id":"library/core/src/pin.rs:60:6e8d8a9946c3","translation":"//! Rust 中的所有值都是平凡的*可移动*的。这意味着一个值所在的"}
+{"id":"library/core/src/pin.rs:61:87d6c5753d5a","translation":"//! 地址在两次借用之间不一定是稳定的。编译器被允许*移动*一个值"}
+{"id":"library/core/src/pin.rs:62:d8505f4b455a","translation":"//! 到一个新地址，而不运行任何代码来通知那个值它的地址"}
+{"id":"library/core/src/pin.rs:63:f7fa86af8e9d","translation":"//! 变了。虽然编译器不会在没有发生语义移动的地方插入内存*移动*，"}
+{"id":"library/core/src/pin.rs:64:6d7ee6540892","translation":"//! 但有很多地方一个值*可能*被移动。例如，在做"}
+{"id":"library/core/src/pin.rs:65:14e8be9c909a","translation":"//! 赋值或把一个值传进一个函数时。"}
+{"id":"library/core/src/pin.rs:96:c70b2d29ff25","translation":"//! 在这个意义上，Rust 不保证 `check_for_move()` 永远不会 panic，因为"}
+{"id":"library/core/src/pin.rs:97:70b85856afe2","translation":"//! 编译器被允许在许多情况下*移动* `tracker`。"}

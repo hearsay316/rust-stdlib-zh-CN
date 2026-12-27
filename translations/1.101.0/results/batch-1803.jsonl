@@ -1,0 +1,30 @@
+{"id":"library/std/src/sys/platform_version/darwin/core_foundation.rs:39:8a660602becd","translation":"/// `RTLD_DEFAULT`。"}
+{"id":"library/std/src/sys/platform_version/darwin/core_foundation.rs:74:3ca06d18ed1d","translation":"    /// 链接到 CoreFoundation 这个动态库（dylib），并从它里面查找符号。"}
+{"id":"library/std/src/sys/platform_version/darwin/mod.rs:19:3a05516fd7b7","translation":"/// 操作系统的版本。"}
+{"id":"library/std/src/sys/platform_version/darwin/mod.rs:21:e49cbf2ec39f","translation":"/// 我们在这里用一个打包过的 u32，以便快速比较，并且和 Mach-O 的 `LC_BUILD_VERSION` 保持一致。"}
+{"id":"library/std/src/sys/platform_version/darwin/mod.rs:24:2a21be1be255","translation":"/// 把版本的各个部分合并成一个 [`OSVersion`]。"}
+{"id":"library/std/src/sys/platform_version/darwin/mod.rs:26:97960f78eb12","translation":"/// 各个部分的大小天然受到 Mach-O 的 `LC_BUILD_VERSION` 的限制。"}
+{"id":"library/std/src/sys/platform_version/darwin/mod.rs:33:9180b12ea890","translation":"/// 和 [`pack_os_version`] 相同，但接收 `i32` 并且采用饱和处理。"}
+{"id":"library/std/src/sys/platform_version/darwin/mod.rs:35:55ac3cbb7c0d","translation":"/// 而不是用像 `major as u16` 这种会截断的写法。"}
+{"id":"library/std/src/sys/platform_version/darwin/mod.rs:44:b5242737f893","translation":"/// 获取当前的操作系统版本，并按照 [`pack_os_version`] 的方式打包。"}
+{"id":"library/std/src/sys/platform_version/darwin/mod.rs:46:0e4b0c4874cf","translation":"/// # 语义"}
+{"id":"library/std/src/sys/platform_version/darwin/mod.rs:48:6dfb7a439482","translation":"/// 在 macOS 上，如果这个二进制文件的 SDK 版本低于 11.0，报告出来的版本可能是 10.16。"}
+{"id":"library/std/src/sys/platform_version/darwin/mod.rs:49:7ae9f2022e80","translation":"/// 这是苹果为了对付那些以为 macOS 版本号永远以"}
+{"id":"library/std/src/sys/platform_version/darwin/mod.rs:50:799bbd1bfa4d","translation":"/// “10”开头的应用程序而实现的一种变通做法，参见："}
+{"id":"library/std/src/sys/platform_version/darwin/mod.rs:51:faf7fad823c2","translation":"/// <https://github.com/apple-oss-distributions/xnu/blob/xnu-11215.81.4/libsyscall/wrappers/system-version-compat.c>"}
+{"id":"library/std/src/sys/platform_version/darwin/mod.rs:53:c9d061f151a7","translation":"/// 不管二进制文件的 SDK 版本是什么，都*有可能*拿到真实的版本，下面是"}
+{"id":"library/std/src/sys/platform_version/darwin/mod.rs:54:508877cee94f","translation":"/// Zig 的做法："}
+{"id":"library/std/src/sys/platform_version/darwin/mod.rs:55:14b1b9931f97","translation":"/// <https://github.com/ziglang/zig/blob/0.13.0/lib/std/zig/system/darwin/macos.zig>"}
+{"id":"library/std/src/sys/platform_version/darwin/mod.rs:57:25e45ce21610","translation":"/// 我们选择不这么做，而是在这里遵循苹果的行为，用较旧的 SDK"}
+{"id":"library/std/src/sys/platform_version/darwin/mod.rs:58:e278cba41c91","translation":"/// 编译时返回 10.16；用户应该转而升级自己的工具链。"}
+{"id":"library/std/src/sys/platform_version/darwin/mod.rs:60:1ee714b072de","translation":"/// 注意：`rustc` 目前在使用 ld64 进行链接时没有设置正确的 SDK 版本，所以在 x86_64 上"}
+{"id":"library/std/src/sys/platform_version/darwin/mod.rs:61:6581546797bb","translation":"/// 使用 `-Clinker=ld` 时这里的行为会是错的。不过那是 `rustc` 的一个 bug："}
+{"id":"library/std/src/sys/platform_version/darwin/mod.rs:62:cf2c2c8984d5","translation":"/// <https://github.com/rust-lang/rust/issues/129432>"}
+{"id":"library/std/src/sys/platform_version/darwin/mod.rs:86:d5941f52d6cf","translation":"/// 查找操作系统的版本。"}
+{"id":"library/std/src/sys/platform_version/darwin/mod.rs:88:7fa6e4bdc5f9","translation":"/// # 程序中止的情况"}
+{"id":"library/std/src/sys/platform_version/darwin/mod.rs:90:1292f14594e8","translation":"/// 如果读取或解析版本失败（或者系统内存不足），程序就会中止。"}
+{"id":"library/std/src/sys/platform_version/darwin/mod.rs:92:5db056548dac","translation":"/// 我们是有意选择让程序中止的，因为如果这里悄悄地返回一个无效的操作系统版本，"}
+{"id":"library/std/src/sys/platform_version/darwin/mod.rs:93:c69c668e04a8","translation":"/// 用户根本没法调试。"}
+{"id":"library/std/src/sys/platform_version/darwin/mod.rs:107:98ab228e9a72","translation":"/// 从 `kern.osproductversion` 或者 `kern.iossupportversion` 读取版本。"}
+{"id":"library/std/src/sys/platform_version/darwin/mod.rs:109:8bbade219663","translation":"/// 这比 `version_from_plist` 更快，因为它不需要调用 `dlsym`。"}
+{"id":"library/std/src/sys/platform_version/darwin/mod.rs:181:9a7656aaab96","translation":"/// 从 `/System/Library/CoreServices/SystemVersion.plist` 查找当前的操作系统版本。"}

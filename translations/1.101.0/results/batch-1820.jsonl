@@ -1,0 +1,21 @@
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:37:cd9062cdc4aa","translation":"//! [usync]: https://crates.io/crates/usync"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:39:2018ce12f9a3","translation":"//! # 实现"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:41:c6c22e72b323","translation":"//! ## 状态"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:43:2b41313b5f25","translation":"//! 用一个 [`AtomicPtr`] 作为状态变量。最低的四位用来表示"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:44:33dad6722a23","translation":"//! 其余各位的含义："}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:46:5ab1f8d17dc2","translation":"//! | [`LOCKED`] | [`QUEUED`] | [`QUEUE_LOCKED`] | [`DOWNGRADED`] | 其余部分 | |"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:47:f74c67a29aaa","translation":"//! |------------|:-----------|:-----------------|:---------------|:-------------|:----------------------------------------------------------------------------------------------------------------------------|"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:48:a18092ffbbc3","translation":"//! | 0 | 0 | 0 | 0 | 0 | 锁没有被锁住，没有线程在等待 |"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:49:86be0fcb6244","translation":"//! | 1 | 0 | 0 | 0 | 0 | 锁处于写锁定状态，没有线程在等待 |"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:50:5de1a130ee8b","translation":"//! | 1 | 0 | 0 | 0 | n > 0 | 锁处于读锁定状态，有 n 个读者 |"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:51:a77dfb806943","translation":"//! | 0 | 1 | * | 0 | `*mut Node` | 锁没有被锁住，但有一些线程在等待。只有写者可以锁住这把锁 |"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:52:42fc0e080ac0","translation":"//! | 1 | 1 | * | * | `*mut Node` | 锁被锁住了，但有一些线程在等待。如果锁处于读锁定状态，队列的最后一个节点里存着读者数量 |"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:54:7e8c6178d5bb","translation":"//! ## 等待者队列"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:56:e69105985863","translation":"//! 当有线程在锁上等待时（`QUEUE` 位被置位），锁状态指向一个"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:57:c514b67e86ea","translation":"//! 等待者队列，它实现为一个链表，其中的节点存放在栈上，以避免"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:58:42646d0aaa1b","translation":"//! 内存分配。"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:60:4987cd0d0770","translation":"//! 为了让新节点能够无锁地加入队列，这个链表在"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:61:850eeca31cee","translation":"//! 创建时是单向链接的。"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:63:8a50652dc495","translation":"//! 当锁处于读锁定状态时，锁计数（读者的数量）存放在队列的最后一个"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:64:927a232b3a7a","translation":"//! 链接节点里。线程在释放锁时必须遍历队列，找到最后一个元素。"}
+{"id":"library/std/src/sys/sync/rwlock/queue.rs:65:2d644ad3727b","translation":"//! 为了避免每次想访问读者数量时都得遍历整个链表，有一个"}

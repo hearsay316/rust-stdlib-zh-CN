@@ -1,0 +1,32 @@
+{"id":"library/alloc/src/vec/mod.rs:485:6a6d3da289eb","translation":"    /// *容量*（capacity），但向量的*长度*（length）会是零。关于"}
+{"id":"library/alloc/src/vec/mod.rs:486:427a9960cc3a","translation":"    /// 长度和容量有什么区别，讲解请看"}
+{"id":"library/alloc/src/vec/mod.rs:487:1c1d0facf7c3","translation":"    /// *[容量与重新分配][Capacity and reallocation]*。"}
+{"id":"library/alloc/src/vec/mod.rs:489:f85121efc452","translation":"    /// 如果确切知道一个 `Vec` 实际分配到的容量很重要，"}
+{"id":"library/alloc/src/vec/mod.rs:490:b025585d99e8","translation":"    /// 就一定要在创建之后调用 [`capacity`] 方法。"}
+{"id":"library/alloc/src/vec/mod.rs:492:3b1a53224896","translation":"    /// 对于 `T` 是零大小类型（ZST，不占内存的类型）的 `Vec<T>`，这个向量"}
+{"id":"library/alloc/src/vec/mod.rs:493:87727b4dccc4","translation":"    /// [不会分配内存][will not allocate]，并且容量永远是 `usize::MAX`。"}
+{"id":"library/alloc/src/vec/mod.rs:495:2075664634a8","translation":"    /// [Capacity and reallocation]: #capacity-and-reallocation"}
+{"id":"library/alloc/src/vec/mod.rs:496:0424155725ec","translation":"    /// [`capacity`]: Vec::capacity"}
+{"id":"library/alloc/src/vec/mod.rs:497:999ce8af18bc","translation":"    /// [will not allocate]: self#memory-layout"}
+{"id":"library/alloc/src/vec/mod.rs:499:f11b66403134","translation":"    /// # 可能引发 panic 的情况"}
+{"id":"library/alloc/src/vec/mod.rs:501:28fdb37264bb","translation":"    /// 如果新容量超过 `isize::MAX` *字节*，就会 panic（异常中断）。"}
+{"id":"library/alloc/src/vec/mod.rs:503:95cd5e0725ca","translation":"    /// # 示例"}
+{"id":"library/alloc/src/vec/mod.rs:539:354193bafeeb","translation":"    /// 构造一个新的、空的 `Vec<T>`，它的容量至少是指定的大小。"}
+{"id":"library/alloc/src/vec/mod.rs:541:699808b76a6b","translation":"    /// 这个向量不重新分配内存就能放下至少 `capacity` 个元素。"}
+{"id":"library/alloc/src/vec/mod.rs:542:59198bf65322","translation":"    /// 这个方法允许分配的内存比实际需要的更多，能放下的元素多于"}
+{"id":"library/alloc/src/vec/mod.rs:543:4df4328e61b4","translation":"    /// `capacity` 个。如果 `capacity` 为零，向量[不会分配内存][will not allocate]。"}
+{"id":"library/alloc/src/vec/mod.rs:545:e6cdc4f742df","translation":"    /// # 错误"}
+{"id":"library/alloc/src/vec/mod.rs:547:0e45f446d551","translation":"    /// 如果容量超过 `isize::MAX` *字节*，"}
+{"id":"library/alloc/src/vec/mod.rs:548:0946a4c0f2ee","translation":"    /// 或者分配器报告内存分配失败，就返回一个错误。"}
+{"id":"library/alloc/src/vec/mod.rs:550:7e35a38aeb8b","translation":"    /// [will not allocate]: self#memory-layout"}
+{"id":"library/alloc/src/vec/mod.rs:557:2a3f1e57574d","translation":"    /// 直接用一个指针、一个长度和一个容量来创建 `Vec<T>`。"}
+{"id":"library/alloc/src/vec/mod.rs:559:fde2a5c4caf9","translation":"    /// # 安全要求"}
+{"id":"library/alloc/src/vec/mod.rs:561:74692e907053","translation":"    /// 这几个部分必须满足[内存布局][memory layout]一节中描述的那些不变量，"}
+{"id":"library/alloc/src/vec/mod.rs:562:0d6967fd2f3a","translation":"    /// 使用的分配器是 [`Global`]。"}
+{"id":"library/alloc/src/vec/mod.rs:564:ea75326fb6dd","translation":"    /// 违反这些条件可能引发问题，比如破坏分配器"}
+{"id":"library/alloc/src/vec/mod.rs:565:b94d3b9a432a","translation":"    /// 内部的数据结构。举个例子：通常这样做**不**安全——用一个指向 C 语言"}
+{"id":"library/alloc/src/vec/mod.rs:566:d65787aa81fe","translation":"    /// `char` 数组的指针来构建 `Vec<u8>`，这个数组的长度是"}
+{"id":"library/alloc/src/vec/mod.rs:567:49f40c867703","translation":"    /// `size_t`；只有当这个数组最初是由"}
+{"id":"library/alloc/src/vec/mod.rs:568:965ae6e97b70","translation":"    /// `Vec` 或 `String` 分配的，这样做才是安全的。"}
+{"id":"library/alloc/src/vec/mod.rs:569:0b3972830802","translation":"    /// 同样，从一个 `Vec<u16>` 和它的长度来构建这样的向量也不安全，因为"}
+{"id":"library/alloc/src/vec/mod.rs:570:8bd49584958e","translation":"    /// 分配器在意对齐方式，而这两个类型的"}

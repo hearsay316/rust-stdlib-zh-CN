@@ -1,0 +1,31 @@
+{"id":"library/alloc/src/io/read.rs:202:1df80ff13fa0","translation":"    /// `buf` 里。这个函数会不断调用 [`read()`]，把更多数据追加到"}
+{"id":"library/alloc/src/io/read.rs:203:2797e1a7a06e","translation":"    /// `buf`，直到 [`read()`] 返回 [`Ok(0)`]，或者返回一个"}
+{"id":"library/alloc/src/io/read.rs:204:9e7209c0532a","translation":"    /// [`ErrorKind::Interrupted`] 以外类型的错误为止。"}
+{"id":"library/alloc/src/io/read.rs:206:5b4645574091","translation":"    /// 如果成功，这个函数会返回读取的总字节数。"}
+{"id":"library/alloc/src/io/read.rs:208:c504e4a929b9","translation":"    /// # 错误"}
+{"id":"library/alloc/src/io/read.rs:210:7cb7965b6a8c","translation":"    /// 如果这个函数遇到属于"}
+{"id":"library/alloc/src/io/read.rs:211:40de8efb94fa","translation":"    /// [`ErrorKind::Interrupted`] 类型的错误，就会忽略这个错误，继续"}
+{"id":"library/alloc/src/io/read.rs:212:1d25bdee90dd","translation":"    /// 执行这次操作。"}
+{"id":"library/alloc/src/io/read.rs:214:608f6039030f","translation":"    /// 如果遇到任何其他读取错误，这个函数会立即"}
+{"id":"library/alloc/src/io/read.rs:215:b11b745b33a4","translation":"    /// 返回。已经读到的所有字节都会被追加到"}
+{"id":"library/alloc/src/io/read.rs:216:93260fe95c2a","translation":"    /// `buf`。"}
+{"id":"library/alloc/src/io/read.rs:218:33a7da26c59d","translation":"    /// # 示例"}
+{"id":"library/alloc/src/io/read.rs:220:ae4d759c35ea","translation":"    /// `File` 实现了 `Read`："}
+{"id":"library/alloc/src/io/read.rs:222:f5d90824248e","translation":"    /// [`Ok(0)`]: Ok"}
+{"id":"library/alloc/src/io/read.rs:223:2f864fcf739e","translation":"    /// [`ErrorKind::Interrupted`]: crate::io::ErrorKind::Interrupted"}
+{"id":"library/alloc/src/io/read.rs:224:e337046cfa20","translation":"    /// [`read()`]: Read::read"}
+{"id":"library/alloc/src/io/read.rs:241:f80de4795d9e","translation":"    /// （另见便捷函数 `std::fs::read`，它用来读取"}
+{"id":"library/alloc/src/io/read.rs:242:40000d625c6e","translation":"    /// 文件。）"}
+{"id":"library/alloc/src/io/read.rs:244:2303d9c0e382","translation":"    /// ## 实现 `read_to_end`"}
+{"id":"library/alloc/src/io/read.rs:246:ac99afa0aa4c","translation":"    /// 实现 `io::Read` trait 时，建议"}
+{"id":"library/alloc/src/io/read.rs:247:7f808d94437e","translation":"    /// 用 [`Vec::try_reserve`] 来分配内存。不过，并不保证"}
+{"id":"library/alloc/src/io/read.rs:248:47169f226786","translation":"    /// 所有实现都会这样做，而且 `read_to_end` 未必能妥善处理内存不足"}
+{"id":"library/alloc/src/io/read.rs:249:1438e2955097","translation":"    /// （out-of-memory）的情况。"}
+{"id":"library/alloc/src/io/read.rs:276:0f500df6fc91","translation":"    /// # 用法说明"}
+{"id":"library/alloc/src/io/read.rs:278:d6a2384a8d21","translation":"    /// `read_to_end` 会尝试一直读取数据源，直到 EOF（数据末尾），但许多数据源是连续的流，"}
+{"id":"library/alloc/src/io/read.rs:279:c38c6704b6a0","translation":"    /// 它们不会发出 EOF。在这些情况下，`read_to_end` 会无限期地阻塞（一直等下去）。标准输入"}
+{"id":"library/alloc/src/io/read.rs:280:fb8859573f54","translation":"    /// 就是这样一个流：如果通过管道接入，它可能是有限的，但通常是不间断的。例如，"}
+{"id":"library/alloc/src/io/read.rs:281:a2bce5d30e2e","translation":"    /// `cat file | my-rust-program` 会正确地结束，因为 cat 关闭时会送来 `EOF`。"}
+{"id":"library/alloc/src/io/read.rs:282:cf9b57f163dc","translation":"    /// 读取用户输入，或者运行一直不关闭的程序，则永远不会有"}
+{"id":"library/alloc/src/io/read.rs:283:415f717c28fa","translation":"    /// `EOF` 来结束这个流（例如 `yes | my-rust-program`）。"}
+{"id":"library/alloc/src/io/read.rs:285:5c3177bed690","translation":"    /// 在 `BufReader` 上使用 `.lines()`，或者使用 [`read`]，都可以提供更好的解决方案"}

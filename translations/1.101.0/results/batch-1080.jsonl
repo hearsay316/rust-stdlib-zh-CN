@@ -1,0 +1,28 @@
+{"id":"library/core/src/ptr/mod.rs:285:1a39de96a00f","translation":"//! 注意，指针*可以*表示一个 `usize`（通过 [`without_provenance`]），所以在"}
+{"id":"library/core/src/ptr/mod.rs:286:fea3e2fdd461","translation":"//! 一个值“有时是指针有时是裸 `usize`”的情况下，正确使用的类型是"}
+{"id":"library/core/src/ptr/mod.rs:287:dc1f4b4d69b0","translation":"//! 指针类型。"}
+{"id":"library/core/src/ptr/mod.rs:289:07b668dbdf2d","translation":"//! ## 严格的来源信息"}
+{"id":"library/core/src/ptr/mod.rs:291:871d13f9a051","translation":"//! “严格的来源信息”指的是一组 API，它们被设计用来让处理来源信息更加"}
+{"id":"library/core/src/ptr/mod.rs:292:9b0f845710c6","translation":"//! 明确。它们旨在替代把指针转换成整数再转回来的做法。"}
+{"id":"library/core/src/ptr/mod.rs:294:073aef7cae14","translation":"//! 完全避免整数到指针的转换，就成功地避开了"}
+{"id":"library/core/src/ptr/mod.rs:295:c8e826691947","translation":"//! 那个操作固有的歧义。这有利于编译器优化，而且它基本上是"}
+{"id":"library/core/src/ptr/mod.rs:296:9ff7bed73a58","translation":"//! 使用 [Miri] 这样的工具和 [CHERI] 这样的架构的前提，它们的目标是检测和诊断指针"}
+{"id":"library/core/src/ptr/mod.rs:297:358d3f68c833","translation":"//! 的误用。"}
+{"id":"library/core/src/ptr/mod.rs:299:c8792d61d085","translation":"//! 让*完全不*用整数到指针转换的编程变得可行的关键洞察是"}
+{"id":"library/core/src/ptr/mod.rs:300:58dc397466c5","translation":"//! [`with_addr`] 方法："}
+{"id":"library/core/src/ptr/mod.rs:314:39e404b6ff25","translation":"//! 所以你仍然可以下降到地址表示，做任何"}
+{"id":"library/core/src/ptr/mod.rs:315:1788febb2d7d","translation":"//! 你想做的聪明的位运算技巧，*只要*你能留着一个指针，"}
+{"id":"library/core/src/ptr/mod.rs:316:97777ae26836","translation":"//! 它指向你关心的那次分配，能“重新构成”来源信息。"}
+{"id":"library/core/src/ptr/mod.rs:317:b9bcdf679964","translation":"//! 通常这很容易，因为你只是拿到一个指针，折腾一下地址，"}
+{"id":"library/core/src/ptr/mod.rs:318:b892f45aeda6","translation":"//! 然后立刻转换回指针。为了让这个用法更符合人体工学，"}
+{"id":"library/core/src/ptr/mod.rs:319:d8f5f5da0b06","translation":"//! 我们提供了 [`map_addr`] 方法。"}
+{"id":"library/core/src/ptr/mod.rs:321:4fbc5e56ab47","translation":"//! 为了帮助表明代码“遵循”严格来源信息语义，我们还提供了"}
+{"id":"library/core/src/ptr/mod.rs:322:0ee3a477ebc9","translation":"//! [`addr`] 方法，它承诺返回的地址不会是"}
+{"id":"library/core/src/ptr/mod.rs:323:362881bc1e92","translation":"//! 指针-整数-指针往返的一部分。将来我们可能会为指针<->整数"}
+{"id":"library/core/src/ptr/mod.rs:324:8235f7342469","translation":"//! 转换提供一个 lint，帮助你审查代码是否符合严格来源信息。"}
+{"id":"library/core/src/ptr/mod.rs:326:2fb94a570810","translation":"//! ### 使用严格的来源信息"}
+{"id":"library/core/src/ptr/mod.rs:328:04e79e2b6805","translation":"//! 大多数代码不需要改动就能符合严格来源信息，因为唯一真正令人担心的"}
+{"id":"library/core/src/ptr/mod.rs:329:d12cdf3f747d","translation":"//! 操作是从 `usize` 到指针的转换。对于*确实*把 `usize` 转换成指针的代码，"}
+{"id":"library/core/src/ptr/mod.rs:330:3b1ffc7d25c8","translation":"//! 改动的范围取决于你具体在做什么。"}
+{"id":"library/core/src/ptr/mod.rs:332:5f93c5304f82","translation":"//! 一般来说，你只需要确保：如果你想把一个 `usize` 地址转换成"}
+{"id":"library/core/src/ptr/mod.rs:333:4455fb74e72d","translation":"//! 指针，然后用这个指针读/写内存，你就需要留着一个指针，它"}

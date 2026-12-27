@@ -1,0 +1,27 @@
+{"id":"library/core/src/alloc/mod.rs:128:4e1eb3004f29","translation":"/// * 所有 `System` 分配器的实例（这种类型的具体值）都彼此等价。"}
+{"id":"library/core/src/alloc/mod.rs:130:40e1b9c59f30","translation":"/// ### 内存所有权"}
+{"id":"library/core/src/alloc/mod.rs:132:a4950fa02966","translation":"/// 分配器要想交出一块内存，就必须先拥有这块内存的*所有权*（负责管理它的资格）。"}
+{"id":"library/core/src/alloc/mod.rs:133:b90aba29ba5c","translation":"/// 从某个分配方法把指向这块内存的指针返回出去，这个动作"}
+{"id":"library/core/src/alloc/mod.rs:134:a8cbcbd56d23","translation":"/// 会把这块内存的所有权转移给调用者。"}
+{"id":"library/core/src/alloc/mod.rs:136:76820d9c11fd","translation":"/// 所有权是独占的。对于分配器已经交出所有权的内存块，去读取、写入、让它失效（使它不能再合法使用），"}
+{"id":"library/core/src/alloc/mod.rs:137:81f2de26891d","translation":"/// 或者把它再返回出去，都属于未定义行为（Rust 不规定会发生什么），直到分配器重新拿回所有权为止。"}
+{"id":"library/core/src/alloc/mod.rs:138:958eaa47ac59","translation":"/// 这块内存归调用者所有；分配器不能碰它，也不能重用它。"}
+{"id":"library/core/src/alloc/mod.rs:140:3c62aede107a","translation":"/// 出现下面任何一种情况时，分配器就重新拿回了一块内存的所有权："}
+{"id":"library/core/src/alloc/mod.rs:141:c08e4a5af7d9","translation":"/// * 这块内存被释放了。具体发生在：这块内存"}
+{"id":"library/core/src/alloc/mod.rs:142:cc34ff88fde8","translation":"///   被当作参数传给了 [`deallocate`] 调用，或者被当作参数"}
+{"id":"library/core/src/alloc/mod.rs:143:ad162939a6e9","translation":"///   传给了返回 `Ok` 的 [`grow`]、[`grow_zeroed`] 或 [`shrink`] 调用。"}
+{"id":"library/core/src/alloc/mod.rs:144:55e14a6788bd","translation":"/// * 对于这个分配器的所有等价实例，下面几件事中至少发生了一件："}
+{"id":"library/core/src/alloc/mod.rs:145:e45c2108abae","translation":"///   * 分配器的析构函数（销毁值时负责清理的函数）运行了。"}
+{"id":"library/core/src/alloc/mod.rs:146:159f736dc021","translation":"///   * 分配器通过某个接收 `&mut` 访问的公开 API（或者别的不可信的 API）被修改了。"}
+{"id":"library/core/src/alloc/mod.rs:147:5b92d47fd4d3","translation":"///   * 分配器类型中，借用检查器（检查引用使用是否合法的编译器部分）管理的某个生命周期（引用允许使用的时间范围）到期了。"}
+{"id":"library/core/src/alloc/mod.rs:149:c3dda0a09a75","translation":"/// 所有权只能交还给当初提供这块内存的那个分配器（或者"}
+{"id":"library/core/src/alloc/mod.rs:150:2622f3eede2b","translation":"/// 与它等价的分配器）。如果这个分配器的内存是从某个内层分配器那里拿来的，你就不能"}
+{"id":"library/core/src/alloc/mod.rs:151:716bea92e909","translation":"/// “跳过”它，直接用内层的那个分配器来释放内存。"}
+{"id":"library/core/src/alloc/mod.rs:153:fe03ee5bd162","translation":"/// 分配器重新拿回一块内存的所有权之后，使用方就不能再使用这块内存了；只有"}
+{"id":"library/core/src/alloc/mod.rs:154:45be893c02ee","translation":"/// 分配器可以碰它。"}
+{"id":"library/core/src/alloc/mod.rs:156:81b1d8ac8d6d","translation":"/// 注意，在某些情况下，有些分配器可能会选择不收回内存块。"}
+{"id":"library/core/src/alloc/mod.rs:157:53fa66f0f9f7","translation":"/// 这时，分配器可以在文档里写明：所有权仍归使用方。"}
+{"id":"library/core/src/alloc/mod.rs:158:dde60ca0980b","translation":"/// 例如，`Arc<Global>` 是一个带析构函数的分配器，但这个析构函数"}
+{"id":"library/core/src/alloc/mod.rs:159:a23134c4c017","translation":"/// 并没有做任何与 `Allocator` API 相关的事情，因为 `Global` 没有析构函数；"}
+{"id":"library/core/src/alloc/mod.rs:160:2ce851962b81","translation":"/// 所以，当这个分配器自己离开作用域时，不会有任何内存被收回。"}
+{"id":"library/core/src/alloc/mod.rs:162:f0b4566ea8be","translation":"/// #### 集合"}

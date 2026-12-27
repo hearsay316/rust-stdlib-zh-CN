@@ -1,0 +1,37 @@
+{"id":"library/alloc/src/rcs/arc.rs:3584:7a2426b9969d","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/arc.rs:3617:d1a048456b51","translation":"    /// 构造一个新的 `Weak<T>`，不会分配内存。"}
+{"id":"library/alloc/src/rcs/arc.rs:3618:571235dcb8d2","translation":"    /// 对返回值调用 [`upgrade`] 总是"}
+{"id":"library/alloc/src/rcs/arc.rs:3619:df0e0a5da297","translation":"    /// 得到 [`None`]。"}
+{"id":"library/alloc/src/rcs/arc.rs:3621:3f1c47ecf185","translation":"    /// [`upgrade`]: Weak::upgrade"}
+{"id":"library/alloc/src/rcs/arc.rs:3623:de0b1908da82","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/arc.rs:3638:56a624392b97","translation":"    /// 丢弃这个 `Weak` 指针。"}
+{"id":"library/alloc/src/rcs/arc.rs:3640:53346d23b3ec","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/arc.rs:3710:82dc1f418d8a","translation":"/// 我们在这里做这种特化（针对特定类型单独写的实现），而没有把它做成对 `&T` 更通用的优化，因为这"}
+{"id":"library/alloc/src/rcs/arc.rs:3711:e91f11274807","translation":"/// 否则会给所有针对引用的相等检查增加开销。我们假设 `Arc` 是用来"}
+{"id":"library/alloc/src/rcs/arc.rs:3712:c8d45b612699","translation":"/// 存放很大的值，这些值克隆起来很慢，判断是否相等也很费事，所以这笔"}
+{"id":"library/alloc/src/rcs/arc.rs:3713:38940148f688","translation":"/// 开销更容易回本。另外，出现两个指向同一个值的 `Arc` 克隆的可能性，也比出现两个"}
+{"id":"library/alloc/src/rcs/arc.rs:3714:fd71639d71bb","translation":"/// `&T` 更大。"}
+{"id":"library/alloc/src/rcs/arc.rs:3716:9b183493e634","translation":"/// 只有当 `T: Eq` 时才能这么做，因为 `PartialEq` 可能是故意不自反的（也就是让一个值和它自己比，结果是不相等）。"}
+{"id":"library/alloc/src/rcs/arc.rs:3732:0ebdd0f20296","translation":"    /// 判断两个 `Arc` 是否相等。"}
+{"id":"library/alloc/src/rcs/arc.rs:3734:7d5fcf4e0db8","translation":"    /// 如果两个 `Arc` 的内部值相等，它们就相等，即使它们"}
+{"id":"library/alloc/src/rcs/arc.rs:3735:0ae9186c1046","translation":"    /// 存放在不同的已分配内存里。"}
+{"id":"library/alloc/src/rcs/arc.rs:3737:a9b11f242e20","translation":"    /// 如果 `T` 还实现了 `Eq`（这意味着相等关系是自反的，也就是每个值都和它自己相等），"}
+{"id":"library/alloc/src/rcs/arc.rs:3738:d56585f31044","translation":"    /// 那么指向同一块已分配内存的两个 `Arc` 就总是相等的。"}
+{"id":"library/alloc/src/rcs/arc.rs:3740:eb7ec01be30f","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/arc.rs:3754:eff5c63477b9","translation":"    /// 判断两个 `Arc` 是否不相等。"}
+{"id":"library/alloc/src/rcs/arc.rs:3756:9c37c29c73b1","translation":"    /// 如果两个 `Arc` 的内部值不相等，它们就不相等。"}
+{"id":"library/alloc/src/rcs/arc.rs:3758:e908a8db1185","translation":"    /// 如果 `T` 还实现了 `Eq`（这意味着相等关系是自反的，也就是每个值都和它自己相等），"}
+{"id":"library/alloc/src/rcs/arc.rs:3759:9aff1d84c1f7","translation":"    /// 那么指向同一个值的两个 `Arc` 就总是相等的。"}
+{"id":"library/alloc/src/rcs/arc.rs:3761:a31843ae033f","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/arc.rs:3778:51c8c25679f7","translation":"    /// 对两个 `Arc` 做部分比较（有些值之间可能比不出大小）。"}
+{"id":"library/alloc/src/rcs/arc.rs:3780:9df4d0b4a450","translation":"    /// 比较这两个值时，会对它们的内部值调用 `partial_cmp()`。"}
+{"id":"library/alloc/src/rcs/arc.rs:3782:04cbb7b1d2d7","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/arc.rs:3796:e7314952b866","translation":"    /// 对两个 `Arc` 做小于比较。"}
+{"id":"library/alloc/src/rcs/arc.rs:3798:2fbbeb0fc39d","translation":"    /// 比较这两个值时，会对它们的内部值调用 `<`。"}
+{"id":"library/alloc/src/rcs/arc.rs:3800:c1ad809167fb","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/arc.rs:3813:b3bc37740a4a","translation":"    /// 对两个 `Arc` 做小于等于比较。"}
+{"id":"library/alloc/src/rcs/arc.rs:3815:6849b89a10f8","translation":"    /// 比较这两个值时，会对它们的内部值调用 `<=`。"}
+{"id":"library/alloc/src/rcs/arc.rs:3817:1b9ffed2cc8a","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/arc.rs:3830:82f100438e5b","translation":"    /// 对两个 `Arc` 做大于比较。"}
+{"id":"library/alloc/src/rcs/arc.rs:3832:463b328ca980","translation":"    /// 比较这两个值时，会对它们的内部值调用 `>`。"}
+{"id":"library/alloc/src/rcs/arc.rs:3834:e6bc5c8aec33","translation":"    /// # 示例"}

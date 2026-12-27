@@ -1,0 +1,31 @@
+{"id":"library/alloc/src/io/buf_read.rs:213:b527d28d7828","translation":"    /// 遇到分隔符或 EOF（数据末尾）为止。"}
+{"id":"library/alloc/src/io/buf_read.rs:215:0ba274cc6f45","translation":"    /// 如果成功，这个函数会返回一共读取了多少字节，"}
+{"id":"library/alloc/src/io/buf_read.rs:216:c858a6cdfee7","translation":"    /// 其中包括分隔符字节（如果找到了的话）。"}
+{"id":"library/alloc/src/io/buf_read.rs:218:6c626fcb5c89","translation":"    /// 这个函数很适合用来高效地跳过某些数据，例如二进制文件格式里"}
+{"id":"library/alloc/src/io/buf_read.rs:219:a208d62848d8","translation":"    /// 以 NUL 字节（值为 0 的字节）结尾的字符串，而且跳过时不需要缓冲。"}
+{"id":"library/alloc/src/io/buf_read.rs:221:a0d5daa24bd1","translation":"    /// 这个函数会阻塞（停下来一直等到有结果），使用时要小心：攻击者有可能"}
+{"id":"library/alloc/src/io/buf_read.rs:222:6029c598a680","translation":"    /// 不停地发送字节，却一直不发送分隔符"}
+{"id":"library/alloc/src/io/buf_read.rs:223:fee64d0198f8","translation":"    /// 或 EOF。"}
+{"id":"library/alloc/src/io/buf_read.rs:225:ec7b24dbd553","translation":"    /// # 错误"}
+{"id":"library/alloc/src/io/buf_read.rs:227:7b989a13d23b","translation":"    /// 这个函数会忽略所有 [`ErrorKind::Interrupted`]（操作被打断的错误），"}
+{"id":"library/alloc/src/io/buf_read.rs:228:d7ce8d8d237f","translation":"    /// 除此之外，[`fill_buf`] 返回的错误都会原样返回。"}
+{"id":"library/alloc/src/io/buf_read.rs:230:486ad42dca8b","translation":"    /// 如果遇到了 I/O 错误（读写数据时出的错），那么到目前为止读到的所有字节"}
+{"id":"library/alloc/src/io/buf_read.rs:231:ce026642cfbc","translation":"    /// 都会保存在 `buf` 里，它的长度也已经相应地调整好了。"}
+{"id":"library/alloc/src/io/buf_read.rs:233:2edb08f91471","translation":"    /// [`fill_buf`]: BufRead::fill_buf"}
+{"id":"library/alloc/src/io/buf_read.rs:235:828f229d1315","translation":"    /// # 示例"}
+{"id":"library/alloc/src/io/buf_read.rs:237:03b5d38d44a6","translation":"    /// [`std::io::Cursor`][`Cursor`] 是一种实现了 `BufRead` 的类型。在这个"}
+{"id":"library/alloc/src/io/buf_read.rs:238:27775aafac07","translation":"    /// 例子里，我们用 [`Cursor`] 从一段二进制字符串里读取一些关于 Ferris 的、以 NUL 字节结尾的信息，"}
+{"id":"library/alloc/src/io/buf_read.rs:239:dbb92848f75f","translation":"    /// 并跳过其中的趣味小知识："}
+{"id":"library/alloc/src/io/buf_read.rs:241:62e77f9dbc53","translation":"    /// [`Cursor`]: crate::io::Cursor"}
+{"id":"library/alloc/src/io/buf_read.rs:277:153f432334eb","translation":"    /// 读取所有的字节，直到遇到换行符（字节 `0xA`）为止，"}
+{"id":"library/alloc/src/io/buf_read.rs:278:55584844b74d","translation":"    /// 并把它们追加到给定的 [`String`] 缓冲区里。"}
+{"id":"library/alloc/src/io/buf_read.rs:280:039043643477","translation":"    /// 缓冲区里原有的内容会保留下来。如果不想把读到的内容追加到"}
+{"id":"library/alloc/src/io/buf_read.rs:281:b70f66778437","translation":"    /// 缓冲区的末尾，需要先调用 [`clear`] 把它清空。"}
+{"id":"library/alloc/src/io/buf_read.rs:283:31ff5cef57fc","translation":"    /// 这个函数会从底层流中读取字节，直到"}
+{"id":"library/alloc/src/io/buf_read.rs:284:d859143ff2e7","translation":"    /// 遇到换行分隔符（字节 `0xA`）或 EOF（数据末尾）。找到之后，"}
+{"id":"library/alloc/src/io/buf_read.rs:285:237a69533a15","translation":"    /// 直到分隔符为止的全部字节（如果找到了分隔符，也包括它）都会被追加到"}
+{"id":"library/alloc/src/io/buf_read.rs:286:a7404ebb0486","translation":"    /// `buf` 里。"}
+{"id":"library/alloc/src/io/buf_read.rs:288:c87b14302745","translation":"    /// 如果成功，这个函数会返回一共读取了多少字节。"}
+{"id":"library/alloc/src/io/buf_read.rs:290:147e0a9be344","translation":"    /// 如果这个函数返回 [`Ok(0)`]，说明流已经到了 EOF。"}
+{"id":"library/alloc/src/io/buf_read.rs:292:e5b6be61f42a","translation":"    /// 这个函数会阻塞（停下来一直等到有结果），使用时要小心：攻击者有可能"}
+{"id":"library/alloc/src/io/buf_read.rs:293:1f6e0323edc6","translation":"    /// 不停地发送字节，却一直不发送换行符"}

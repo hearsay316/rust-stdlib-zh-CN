@@ -1,0 +1,33 @@
+{"id":"library/alloc/src/vec/sve_retain.rs:3:2d1ea450e845","translation":"//! 每个 64 个元素的块（chunk）都按两阶段算法处理："}
+{"id":"library/alloc/src/vec/sve_retain.rs:4:41fca0ec6efd","translation":"//! - 阶段 A（标量，即不用向量指令、一次处理一个元素）：按顺序对每个元素恰好求值一次判断函数（predicate，用来判断元素是否该保留的函数），把结果写进一个布尔掩码（bool mask，由 true/false 组成的标记表）。"}
+{"id":"library/alloc/src/vec/sve_retain.rs:5:05a666a0a181","translation":"//! - 阶段 B（SVE）：使用 `COMPACT` 指令把要保留的元素压紧排在一起。"}
+{"id":"library/alloc/src/vec/sve_retain.rs:19:6c40bf7af311","translation":"/// SVE 版 retain 路径所用的守卫（guard，负责在出事时收拾局面的对象）。发生 panic（程序出错中止）时，这个守卫会："}
+{"id":"library/alloc/src/vec/sve_retain.rs:20:7a1450af7803","translation":"/// 1. 用标量方式（逐个处理）把当前块中已经判定过的前缀部分压紧。"}
+{"id":"library/alloc/src/vec/sve_retain.rs:21:17875ec28dbf","translation":"/// 2. 把没有动过的尾部向前复制。"}
+{"id":"library/alloc/src/vec/sve_retain.rs:22:77b98f67c3bf","translation":"/// 3. 设置 Vec 的长度。"}
+{"id":"library/alloc/src/vec/sve_retain.rs:25:d19bd647ead4","translation":"    /// 当前块在 Vec 中的起始下标。"}
+{"id":"library/alloc/src/vec/sve_retain.rs:27:9d7266166f51","translation":"    /// 写入游标（由前面各个块累计得到）。"}
+{"id":"library/alloc/src/vec/sve_retain.rs:29:58b05243f2d6","translation":"    /// 当前块中有多少个元素已经被判断函数判定过了。"}
+{"id":"library/alloc/src/vec/sve_retain.rs:33:3ccc61aa90ff","translation":"    /// Vec 原来的长度。"}
+{"id":"library/alloc/src/vec/sve_retain.rs:74:9c87cbf838f2","translation":"/// # 安全要求"}
+{"id":"library/alloc/src/vec/sve_retain.rs:76:52d7980770a6","translation":"/// - `size_of::<T>() == 1/2/4/8`"}
+{"id":"library/alloc/src/vec/sve_retain.rs:77:f8aa2dfad2bc","translation":"/// - 在 aarch64 + SVE 目标平台上调用。"}
+{"id":"library/alloc/src/vec/sve_retain.rs:170:079156b08437","translation":"        /// SVE 压缩内核（kernel，一小段核心计算代码）：把要保留的元素从 `src` 压紧挪到 `dst`，"}
+{"id":"library/alloc/src/vec/sve_retain.rs:171:cf06947492a8","translation":"        /// 保留哪些由 `mask` 决定。返回保留下来的元素个数。"}
+{"id":"library/alloc/src/vec/sve_retain.rs:173:140fd41afb36","translation":"        /// # 安全要求"}
+{"id":"library/alloc/src/vec/sve_retain.rs:175:334897801ed4","translation":"        /// - `src` 有效，可以从中读取 `chunk_len` 个 `T`；`dst` 有效，可以进行 `chunk_len` 次"}
+{"id":"library/alloc/src/vec/sve_retain.rs:176:fb159a1d1838","translation":"        ///   写入；`mask` 有效，可以进行 `chunk_len` 次 bool 读取。"}
+{"id":"library/alloc/src/vec/sve_retain.rs:177:d7e8a569bc43","translation":"        /// - `size_of::<T>()` 等于这个内核的通道宽度（lane width），以字节计。"}
+{"id":"library/alloc/src/wtf8/mod.rs:1:87ffb135a852","translation":"//! 与 core 的 `wtf8` 模块相对应、但数据分配在堆上的版本。"}
+{"id":"library/alloc/src/wtf8/mod.rs:34:33dcd4cde717","translation":"/// 一个自己拥有数据、可以增长的字符串，内容是[格式正确（well-formed）的 WTF-8](https://wtf-8.codeberg.page/#well-formed)数据。"}
+{"id":"library/alloc/src/wtf8/mod.rs:36:48a8a83f0c70","translation":"/// 和 `String` 类似，但还能额外包含代理码元（surrogate，UTF-16 中需要成对使用的特殊值），"}
+{"id":"library/alloc/src/wtf8/mod.rs:37:ac357edaf479","translation":"/// 前提是它们没有组成代理对（surrogate pair）。"}
+{"id":"library/alloc/src/wtf8/mod.rs:43:7ceae722f063","translation":"    /// 我们是否确知 `bytes` 里存的是合法的 UTF-8 编码？有一种情况很容易"}
+{"id":"library/alloc/src/wtf8/mod.rs:44:7f6b46d82c19","translation":"    /// 确认这一点：我们是由 `String` 或 `&str` 构造出来的。"}
+{"id":"library/alloc/src/wtf8/mod.rs:46:49cb46774378","translation":"    /// `bytes` 里也可能是合法的 UTF-8，但这个标记并没有被设置，比如我们在拼接多个"}
+{"id":"library/alloc/src/wtf8/mod.rs:47:1548cd170d21","translation":"    /// `&Wtf8`，而其中的代理码元恰好配成了对的时候——因为我们不会费事去重新扫描整个"}
+{"id":"library/alloc/src/wtf8/mod.rs:48:d02f155b53d5","translation":"    /// 字符串。"}
+{"id":"library/alloc/src/wtf8/mod.rs:66:0ea410c1560b","translation":"/// 把字符串格式化（按一定规则转成文字），两端加上双引号，其中的字符按照"}
+{"id":"library/alloc/src/wtf8/mod.rs:67:94701decb66e","translation":"/// [`char::escape_debug`] 的规则转义，没有配对的代理码元则写成 `\\u{xxxx}`，"}
+{"id":"library/alloc/src/wtf8/mod.rs:68:e2199e69cdd2","translation":"/// 其中每个 `x` 都是一个十六进制数字。"}
+{"id":"library/alloc/src/wtf8/mod.rs:70:5a639d574c3a","translation":"/// 例如，码元（code unit，编码的基本单位）[U+0061, U+D800, U+000A] 会被格式化成"}

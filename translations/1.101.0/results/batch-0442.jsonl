@@ -1,0 +1,30 @@
+{"id":"library/core/src/convert/mod.rs:295:d12d1e966406","translation":"/// 实现”一节）。"}
+{"id":"library/core/src/convert/mod.rs:297:4f7ee3dd5181","translation":"/// [`as_mut`]: AsMut::as_mut"}
+{"id":"library/core/src/convert/mod.rs:299:408b57b535e1","translation":"/// `AsMut<T> for T` 这样一个简单的实现，在需要或想要它的地方，必须针对具体的类型 `T` 明确地写出来。"}
+{"id":"library/core/src/convert/mod.rs:300:61478d6cc931","translation":"/// 不过要注意，`std` 里并不是所有类型都带有这样的"}
+{"id":"library/core/src/convert/mod.rs:301:a1b3b3c74565","translation":"/// 实现，而受孤儿规则（impl 涉及的 trait 和类型，至少有一个必须是当前 crate 里定义的）限制，外部代码没法给它们补上。"}
+{"id":"library/core/src/convert/mod.rs:303:2b5c8d70ce8a","translation":"/// # 示例"}
+{"id":"library/core/src/convert/mod.rs:305:7d25234eb073","translation":"/// 把 `AsMut` 用作泛型函数（能适用于多种类型的函数）的 trait 约束（要求传入的类型必须具备某种能力），我们就能接受所有"}
+{"id":"library/core/src/convert/mod.rs:306:826fa91063b9","translation":"/// 能转换成 `&mut T` 类型的可变引用。和[解引用][dereference]（用引用取到它指向的值）不一样：解引用只有单一的[目标类型][target type]，"}
+{"id":"library/core/src/convert/mod.rs:307:601d4e0854c6","translation":"/// 而一个类型可以有多份 `AsMut` 的实现。特别是，`Vec<T>` 同时实现了"}
+{"id":"library/core/src/convert/mod.rs:308:2f6c57cd9b8e","translation":"/// `AsMut<Vec<T>>` 和 `AsMut<[T]>`。"}
+{"id":"library/core/src/convert/mod.rs:310:1d457b8cc475","translation":"/// 在下面的例子里，示例函数 `caesar` 和 `null_terminate` 提供了一个泛型"}
+{"id":"library/core/src/convert/mod.rs:311:cd9826831ee8","translation":"/// 接口：只要一个类型能通过开销很小的“可变引用到可变引用”转换，分别变成"}
+{"id":"library/core/src/convert/mod.rs:312:fbd94a01c308","translation":"/// 字节切片（`[u8]`）或字节向量（`Vec<u8>`），这个接口就能用。"}
+{"id":"library/core/src/convert/mod.rs:314:677cc737df5c","translation":"/// [dereference]: core::ops::DerefMut"}
+{"id":"library/core/src/convert/mod.rs:315:d588f60a16fd","translation":"/// [target type]: core::ops::Deref::Target"}
+{"id":"library/core/src/convert/mod.rs:367:b0dfb43ef138","translation":"/// 不过要注意，API（供别人调用的接口）并不一定非得是泛型的。很多时候，直接接收 `&mut [u8]` 或"}
+{"id":"library/core/src/convert/mod.rs:368:04a084c0f2a7","translation":"/// `&mut Vec<u8>` 这样的类型反而是更好的选择（这时调用者需要传入正确的类型）。"}
+{"id":"library/core/src/convert/mod.rs:373:d4ecdb3c9f8b","translation":"    /// 把这个类型转换为输入类型（通常会自动推断）的可变引用（可以通过它修改数据的引用）。"}
+{"id":"library/core/src/convert/mod.rs:378:2ece85376386","translation":"/// 一种“值到值”的转换，会消耗（拿走）输入的值。它是"}
+{"id":"library/core/src/convert/mod.rs:379:9ab1c69e1dc0","translation":"/// [`From`] 的反向操作。"}
+{"id":"library/core/src/convert/mod.rs:381:76d706336e03","translation":"/// 应该避免自己去实现 [`Into`]，转而实现 [`From`]。"}
+{"id":"library/core/src/convert/mod.rs:382:ff204e27f27c","translation":"/// 实现了 [`From`]，就自动有了一份 [`Into`] 的实现，"}
+{"id":"library/core/src/convert/mod.rs:383:cc65590c24f7","translation":"/// 这要归功于标准库里的通用实现（自动适用于一整类类型的实现）。"}
+{"id":"library/core/src/convert/mod.rs:385:d6bd336fc102","translation":"/// 给泛型函数（能适用于多种类型的函数）指定 trait 约束（要求传入的类型必须具备某种能力）时，优先用 [`Into`] 而不是 [`From`]，"}
+{"id":"library/core/src/convert/mod.rs:386:d027a753b97d","translation":"/// 这样才能保证只实现了 [`Into`] 的类型也可以使用。"}
+{"id":"library/core/src/convert/mod.rs:388:b9c681401036","translation":"/// **注意：这个 trait 的实现绝不能失败**。如果转换可能失败，请用 [`TryInto`]。"}
+{"id":"library/core/src/convert/mod.rs:390:1376b0e68752","translation":"/// # 泛型实现"}
+{"id":"library/core/src/convert/mod.rs:392:6ccb1f1a7fda","translation":"/// - [`From`]`<T> for U` 成立就意味着 `Into<U> for T` 成立"}
+{"id":"library/core/src/convert/mod.rs:393:c085fdc2758a","translation":"/// - [`Into`] 是自反的，也就是说 `Into<T> for T` 是有实现的"}
+{"id":"library/core/src/convert/mod.rs:395:0df71d24af2d","translation":"/// # 在旧版本的 Rust 里，为了转换到外部类型而实现 [`Into`]"}

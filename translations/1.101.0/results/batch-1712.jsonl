@@ -1,0 +1,30 @@
+{"id":"library/std/src/sync/nonpoison/rwlock.rs:144:28c9291a4c7d","translation":"    /// `&'rwlock T`，为的是避免违反 `noalias`，因为 `MappedRwLockReadGuard` 实例的不可变性"}
+{"id":"library/std/src/sync/nonpoison/rwlock.rs:145:61f0a8a1e025","translation":"    /// 只保持到它被丢弃为止，而不是贯穿它的整个作用域。"}
+{"id":"library/std/src/sync/nonpoison/rwlock.rs:146:cca1166ed8c1","translation":"    /// 用 `NonNull` 而不用 `*const T`，是为了能做小生境优化（niche optimization，利用永远不会出现的值来省空间）。`NonNull` 还"}
+{"id":"library/std/src/sync/nonpoison/rwlock.rs:147:6a7a4bd3410c","translation":"    /// 对 `T` 是协变的，就像 `&T` 那样。"}
+{"id":"library/std/src/sync/nonpoison/rwlock.rs:149:89b87fcd3843","translation":"    /// 指向内部的 [`sys::RwLock`] 的引用，我们已经为读取锁定了它。"}
+{"id":"library/std/src/sync/nonpoison/rwlock.rs:161:6dbb083bb16c","translation":"/// 一种 RAII 结构，被丢弃时用来放开一把锁的独占写入权限，"}
+{"id":"library/std/src/sync/nonpoison/rwlock.rs:162:0c968d882e71","translation":"/// 它可以指向受保护数据的某个子字段。"}
+{"id":"library/std/src/sync/nonpoison/rwlock.rs:164:1b7bed4dc126","translation":"/// 这个结构是由 [`map`] 和 [`filter_map`] 方法创建的，这些方法"}
+{"id":"library/std/src/sync/nonpoison/rwlock.rs:165:978acebb3b80","translation":"/// 在 [`RwLockWriteGuard`] 上。"}
+{"id":"library/std/src/sync/nonpoison/rwlock.rs:167:98f9f064fe2f","translation":"/// [`map`]: RwLockWriteGuard::map"}
+{"id":"library/std/src/sync/nonpoison/rwlock.rs:168:7b7f674d0963","translation":"/// [`filter_map`]: RwLockWriteGuard::filter_map"}
+{"id":"library/std/src/sync/nonpoison/rwlock.rs:180:004a7f67fb7b","translation":"    /// 指向 `RwLock` 所保护的数据的指针。注意，这里我们用的是指针，而不是"}
+{"id":"library/std/src/sync/nonpoison/rwlock.rs:181:f680b3667d85","translation":"    /// `&'rwlock T`，为的是避免违反 `noalias`，因为 `MappedRwLockWriteGuard` 实例的唯一性"}
+{"id":"library/std/src/sync/nonpoison/rwlock.rs:182:dbff94d1dd48","translation":"    /// 只保持到它被丢弃为止，而不是贯穿它的整个作用域。"}
+{"id":"library/std/src/sync/nonpoison/rwlock.rs:183:9af6bc1e4567","translation":"    /// 用 `NonNull` 而不用 `*const T`，是为了能做小生境优化。"}
+{"id":"library/std/src/sync/nonpoison/rwlock.rs:185:572d4183918f","translation":"    /// `NonNull` 对 `T` 是协变的，所以我们在这里加了一个 `PhantomData<&'rwlock mut T>` 字段，用来"}
+{"id":"library/std/src/sync/nonpoison/rwlock.rs:186:9404b11303df","translation":"    /// 强制对 `T` 保持正确的不变性（invariance，既不协变也不逆变）。"}
+{"id":"library/std/src/sync/nonpoison/rwlock.rs:188:61d310f9b6fe","translation":"    /// 指向内部的 [`sys::RwLock`] 的引用，我们已经为写入锁定了它。"}
+{"id":"library/std/src/sync/nonpoison/rwlock.rs:205:6e7b5d178b79","translation":"    /// 创建一个新的 `RwLock<T>` 实例，它处于未锁定状态。"}
+{"id":"library/std/src/sync/nonpoison/rwlock.rs:207:433a45acab4d","translation":"    /// # 示例"}
+{"id":"library/std/src/sync/nonpoison/rwlock.rs:222:9e24822d811b","translation":"    /// 通过克隆来返回里面保存的值。"}
+{"id":"library/std/src/sync/nonpoison/rwlock.rs:224:ff56ae58102a","translation":"    /// # 示例"}
+{"id":"library/std/src/sync/nonpoison/rwlock.rs:245:754716fab2f6","translation":"    /// 设置里面保存的值。"}
+{"id":"library/std/src/sync/nonpoison/rwlock.rs:247:efff94c16e16","translation":"    /// # 示例"}
+{"id":"library/std/src/sync/nonpoison/rwlock.rs:273:ee896f903deb","translation":"    /// 把里面保存的值替换成 `value`，并返回原来保存的旧值。"}
+{"id":"library/std/src/sync/nonpoison/rwlock.rs:275:58eeeabe4794","translation":"    /// # 示例"}
+{"id":"library/std/src/sync/nonpoison/rwlock.rs:297:279d99821699","translation":"    /// 以共享的读取权限锁定这把 `RwLock`，在此过程中阻塞（停下来等待）当前线程，"}
+{"id":"library/std/src/sync/nonpoison/rwlock.rs:298:7938d93a470b","translation":"    /// 直到能够获取到这把锁。"}
+{"id":"library/std/src/sync/nonpoison/rwlock.rs:300:0d3141ee6205","translation":"    /// 调用这个方法的线程会被阻塞（停下来等待），直到"}
+{"id":"library/std/src/sync/nonpoison/rwlock.rs:301:4083b47fc6b1","translation":"    /// 不再有写者持有这把锁。当这个方法返回时，锁里可能"}

@@ -1,0 +1,32 @@
+{"id":"library/alloc/src/vec/drain.rs:43:c66f09b64ceb","translation":"    /// 以切片的形式返回这个迭代器剩下的元素。"}
+{"id":"library/alloc/src/vec/drain.rs:45:5eec47791b34","translation":"    /// # 示例"}
+{"id":"library/alloc/src/vec/drain.rs:60:5c00eb506e09","translation":"    /// 返回一个指向底层分配器（申请和归还内存的部件）的引用。"}
+{"id":"library/alloc/src/vec/drain.rs:68:748798cb4e60","translation":"    /// 把还没被取走的元素留在原来的 `Vec` 里。"}
+{"id":"library/alloc/src/vec/drain.rs:70:0f9a9f1b7926","translation":"    /// # 示例"}
+{"id":"library/alloc/src/vec/drain.rs:178:ebb03c94f4f6","translation":"        /// 把还没被 `Drain` 取走的元素移回去，恢复原来的 `Vec`。"}
+{"id":"library/alloc/src/vec/extract_if.rs:7:ef750c11d6d9","translation":"/// 一个迭代器（逐个提供元素的工具），它用一个闭包（可以当作值传来传去的函数）来判断某个元素该不该移除。"}
+{"id":"library/alloc/src/vec/extract_if.rs:9:d3f1a41a9eed","translation":"/// 这个结构体是由 [`Vec::extract_if`] 创建的。"}
+{"id":"library/alloc/src/vec/extract_if.rs:10:800378974758","translation":"/// 更多内容请看它的文档。"}
+{"id":"library/alloc/src/vec/extract_if.rs:12:648fcbf79a04","translation":"/// # 示例"}
+{"id":"library/alloc/src/vec/extract_if.rs:28:d1d413672292","translation":"    /// 下一次调用 `next` 时要检查的那个元素的索引。"}
+{"id":"library/alloc/src/vec/extract_if.rs:30:fe7bd46ff68d","translation":"    /// 从这个位置起（包括这个位置）的元素都会被保留。它必须小于或等于 `old_len`。"}
+{"id":"library/alloc/src/vec/extract_if.rs:32:c57872da6856","translation":"    /// 到目前为止已经取出（移除）的元素个数。"}
+{"id":"library/alloc/src/vec/extract_if.rs:34:5fa17a623c12","translation":"    /// `vec` 在开始取出元素之前的原始长度。"}
+{"id":"library/alloc/src/vec/extract_if.rs:36:e926c93723ad","translation":"    /// 过滤时用的判断函数。"}
+{"id":"library/alloc/src/vec/extract_if.rs:53:d6e9a1b1e050","translation":"    /// 返回一个指向底层分配器（申请和归还内存的部件）的引用。"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:1:3f5588e686a1","translation":"//! 针对 `Vec` 的“原地迭代并收集”特化（specialization，针对特定类型专门写的实现）"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:3:2469729b0da5","translation":"//! 注意：这里讲的是 Vec 的内部细节。下面有一些小节解释的是实现"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:4:b15917e68b86","translation":"//! 细节，最好对照这个模块的源代码一起读。"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:6:984ce63c65fa","translation":"//! 这个模块里的特化适用于如下形式的迭代器："}
+{"id":"library/alloc/src/vec/in_place_collect.rs:7:a3c506037141","translation":"//! `source.adapter().adapter().adapter().collect::<Vec<U>>()`，"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:8:91d5891b3d6a","translation":"//! 其中 `source` 是一个拥有数据的迭代器，它来自 [`Vec<T>`]、[`Box<[T]>`][box]（先转换成 `Vec`）"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:9:de71259026ba","translation":"//! 或 [`BinaryHeap<T>`]；这些适配器（adapter，套在迭代器外面、改变它行为的工具）保证每一步都消耗足够多的元素，腾出空间"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:10:d3b275b3fa72","translation":"//! 来存放结果（这一点由 [`InPlaceIterable`] 表示），并且能穿过它们一路访问到 `source`"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:11:a2afdfccd6b4","translation":"//! （通过 [`SourceIter`]），从而也能访问到底层分配的那块内存。"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:12:e0d559a14d3b","translation":"//! 最后，还要考虑对齐要求（数据在内存里的起始位置必须是某个数的倍数）和大小方面的限制；目前这是靠"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:13:2765ffc42e5b","translation":"//! const eval（编译期求值，在编译时就算出结果）来保证的，而不是在特化的 [`SpecFromIter`] 实现里用 trait（规定类型需要提供哪些能力的约定）约束来保证。"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:15:bd75f47b8172","translation":"//! [`BinaryHeap<T>`]: crate::collections::BinaryHeap"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:16:bf04f059a895","translation":"//! [box]: crate::boxed::Box"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:18:3336eb4deba9","translation":"//! 由此，还有一些别的集合（用来装多个值的数据结构）也能从中受益，它们在内部使用了 `collect::<Vec<_>>()`，"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:19:90a08450c54a","translation":"//! 具体是在它们的 `FromIterator` 实现里。"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:21:c1872dfbdbb1","translation":"//! 要访问底层的源迭代器，还得再经过一层间接的转手，也就是通过一个私有的"}

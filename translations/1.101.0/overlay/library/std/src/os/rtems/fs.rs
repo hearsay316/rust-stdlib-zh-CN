@@ -1,0 +1,390 @@
+#![stable(feature = "metadata_ext", since = "1.1.0")]
+
+use crate::fs::Metadata;
+use crate::sys::AsInner;
+
+/// 对 [`fs::Metadata`] 的操作系统特有扩展。
+///
+/// [`fs::Metadata`]: crate::fs::Metadata
+#[stable(feature = "metadata_ext", since = "1.1.0")]
+pub trait MetadataExt {
+    /// 返回这个文件所在的设备 ID。
+    ///
+    /// # <a id="examples"></a>示例
+    ///
+    #[cfg_attr(target_os = "rtems", doc = "```no_run")]
+    #[cfg_attr(not(target_os = "rtems"), doc = "```ignore (needs rtems)")]
+    /// use std::fs;
+    /// use std::io;
+    /// use std::os::rtems::fs::MetadataExt;
+    ///
+    /// fn main() -> io::Result<()> {
+    ///     let meta = fs::metadata("some_file")?;
+    ///     println!("{}", meta.st_dev());
+    ///     Ok(())
+    /// }
+    /// ```
+    #[stable(feature = "metadata_ext2", since = "1.8.0")]
+    fn st_dev(&self) -> u64;
+
+    /// 返回 inode（索引节点）编号。
+    ///
+    /// # <a id="examples"></a>示例
+    ///
+    #[cfg_attr(target_os = "rtems", doc = "```no_run")]
+    #[cfg_attr(not(target_os = "rtems"), doc = "```ignore (needs rtems)")]
+    /// use std::fs;
+    /// use std::io;
+    /// use std::os::rtems::fs::MetadataExt;
+    ///
+    /// fn main() -> io::Result<()> {
+    ///     let meta = fs::metadata("some_file")?;
+    ///     println!("{}", meta.st_ino());
+    ///     Ok(())
+    /// }
+    /// ```
+    #[stable(feature = "metadata_ext2", since = "1.8.0")]
+    fn st_ino(&self) -> u64;
+
+    /// 返回文件类型和模式。
+    ///
+    /// # <a id="examples"></a>示例
+    ///
+    #[cfg_attr(target_os = "rtems", doc = "```no_run")]
+    #[cfg_attr(not(target_os = "rtems"), doc = "```ignore (needs rtems)")]
+    /// use std::fs;
+    /// use std::io;
+    /// use std::os::rtems::fs::MetadataExt;
+    ///
+    /// fn main() -> io::Result<()> {
+    ///     let meta = fs::metadata("some_file")?;
+    ///     println!("{}", meta.st_mode());
+    ///     Ok(())
+    /// }
+    /// ```
+    #[stable(feature = "metadata_ext2", since = "1.8.0")]
+    fn st_mode(&self) -> u32;
+
+    /// 返回指向这个文件的硬链接数量。
+    ///
+    /// # <a id="examples"></a>示例
+    ///
+    #[cfg_attr(target_os = "rtems", doc = "```no_run")]
+    #[cfg_attr(not(target_os = "rtems"), doc = "```ignore (needs rtems)")]
+    /// use std::fs;
+    /// use std::io;
+    /// use std::os::rtems::fs::MetadataExt;
+    ///
+    /// fn main() -> io::Result<()> {
+    ///     let meta = fs::metadata("some_file")?;
+    ///     println!("{}", meta.st_nlink());
+    ///     Ok(())
+    /// }
+    /// ```
+    #[stable(feature = "metadata_ext2", since = "1.8.0")]
+    fn st_nlink(&self) -> u64;
+
+    /// 返回文件所有者的用户 ID。
+    ///
+    /// # <a id="examples"></a>示例
+    ///
+    #[cfg_attr(target_os = "rtems", doc = "```no_run")]
+    #[cfg_attr(not(target_os = "rtems"), doc = "```ignore (needs rtems)")]
+    /// use std::fs;
+    /// use std::io;
+    /// use std::os::rtems::fs::MetadataExt;
+    ///
+    /// fn main() -> io::Result<()> {
+    ///     let meta = fs::metadata("some_file")?;
+    ///     println!("{}", meta.st_uid());
+    ///     Ok(())
+    /// }
+    /// ```
+    #[stable(feature = "metadata_ext2", since = "1.8.0")]
+    fn st_uid(&self) -> u32;
+
+    /// 返回文件所有者的组 ID。
+    ///
+    /// # <a id="examples"></a>示例
+    ///
+    #[cfg_attr(target_os = "rtems", doc = "```no_run")]
+    #[cfg_attr(not(target_os = "rtems"), doc = "```ignore (needs rtems)")]
+    /// use std::fs;
+    /// use std::io;
+    /// use std::os::rtems::fs::MetadataExt;
+    ///
+    /// fn main() -> io::Result<()> {
+    ///     let meta = fs::metadata("some_file")?;
+    ///     println!("{}", meta.st_gid());
+    ///     Ok(())
+    /// }
+    /// ```
+    #[stable(feature = "metadata_ext2", since = "1.8.0")]
+    fn st_gid(&self) -> u32;
+
+    /// 返回这个文件所代表的设备 ID。只对特殊文件有意义。
+    ///
+    /// # <a id="examples"></a>示例
+    ///
+    #[cfg_attr(target_os = "rtems", doc = "```no_run")]
+    #[cfg_attr(not(target_os = "rtems"), doc = "```ignore (needs rtems)")]
+    /// use std::fs;
+    /// use std::io;
+    /// use std::os::rtems::fs::MetadataExt;
+    ///
+    /// fn main() -> io::Result<()> {
+    ///     let meta = fs::metadata("some_file")?;
+    ///     println!("{}", meta.st_rdev());
+    ///     Ok(())
+    /// }
+    /// ```
+    #[stable(feature = "metadata_ext2", since = "1.8.0")]
+    fn st_rdev(&self) -> u64;
+
+    /// 返回文件的大小，以字节为单位（如果它是普通文件或符号链接）。
+    ///
+    /// 符号链接的大小是它所包含的路径名的长度，
+    /// 不包括结尾的空字节（null byte）。
+    ///
+    /// # <a id="examples"></a>示例
+    ///
+    #[cfg_attr(target_os = "rtems", doc = "```no_run")]
+    #[cfg_attr(not(target_os = "rtems"), doc = "```ignore (needs rtems)")]
+    /// use std::fs;
+    /// use std::io;
+    /// use std::os::rtems::fs::MetadataExt;
+    ///
+    /// fn main() -> io::Result<()> {
+    ///     let meta = fs::metadata("some_file")?;
+    ///     println!("{}", meta.st_size());
+    ///     Ok(())
+    /// }
+    /// ```
+    #[stable(feature = "metadata_ext2", since = "1.8.0")]
+    fn st_size(&self) -> u64;
+
+    /// 返回文件的最后访问时间，以自 Unix 纪元（Unix Epoch）以来的秒数计。
+    ///
+    /// # <a id="examples"></a>示例
+    ///
+    #[cfg_attr(target_os = "rtems", doc = "```no_run")]
+    #[cfg_attr(not(target_os = "rtems"), doc = "```ignore (needs rtems)")]
+    /// use std::fs;
+    /// use std::io;
+    /// use std::os::rtems::fs::MetadataExt;
+    ///
+    /// fn main() -> io::Result<()> {
+    ///     let meta = fs::metadata("some_file")?;
+    ///     println!("{}", meta.st_atime());
+    ///     Ok(())
+    /// }
+    /// ```
+    #[stable(feature = "metadata_ext2", since = "1.8.0")]
+    fn st_atime(&self) -> i64;
+
+    /// 返回文件的最后访问时间，以自 [`st_atime`] 以来的纳秒数计。
+    ///
+    /// [`st_atime`]: Self::st_atime
+    ///
+    /// # <a id="examples"></a>示例
+    ///
+    #[cfg_attr(target_os = "rtems", doc = "```no_run")]
+    #[cfg_attr(not(target_os = "rtems"), doc = "```ignore (needs rtems)")]
+    /// use std::fs;
+    /// use std::io;
+    /// use std::os::rtems::fs::MetadataExt;
+    ///
+    /// fn main() -> io::Result<()> {
+    ///     let meta = fs::metadata("some_file")?;
+    ///     println!("{}", meta.st_atime_nsec());
+    ///     Ok(())
+    /// }
+    /// ```
+    #[stable(feature = "metadata_ext2", since = "1.8.0")]
+    fn st_atime_nsec(&self) -> i64;
+
+    /// 返回文件的最后修改时间，以自 Unix 纪元以来的秒数计。
+    ///
+    /// # <a id="examples"></a>示例
+    ///
+    #[cfg_attr(target_os = "rtems", doc = "```no_run")]
+    #[cfg_attr(not(target_os = "rtems"), doc = "```ignore (needs rtems)")]
+    /// use std::fs;
+    /// use std::io;
+    /// use std::os::rtems::fs::MetadataExt;
+    ///
+    /// fn main() -> io::Result<()> {
+    ///     let meta = fs::metadata("some_file")?;
+    ///     println!("{}", meta.st_mtime());
+    ///     Ok(())
+    /// }
+    /// ```
+    #[stable(feature = "metadata_ext2", since = "1.8.0")]
+    fn st_mtime(&self) -> i64;
+
+    /// 返回文件的最后修改时间，以自 [`st_mtime`] 以来的纳秒数计。
+    ///
+    /// [`st_mtime`]: Self::st_mtime
+    ///
+    /// # <a id="examples"></a>示例
+    ///
+    #[cfg_attr(target_os = "rtems", doc = "```no_run")]
+    #[cfg_attr(not(target_os = "rtems"), doc = "```ignore (needs rtems)")]
+    /// use std::fs;
+    /// use std::io;
+    /// use std::os::rtems::fs::MetadataExt;
+    ///
+    /// fn main() -> io::Result<()> {
+    ///     let meta = fs::metadata("some_file")?;
+    ///     println!("{}", meta.st_mtime_nsec());
+    ///     Ok(())
+    /// }
+    /// ```
+    #[stable(feature = "metadata_ext2", since = "1.8.0")]
+    fn st_mtime_nsec(&self) -> i64;
+
+    /// 返回文件的最后状态改变时间，以自 Unix 纪元以来的秒数计。
+    ///
+    /// # <a id="examples"></a>示例
+    ///
+    #[cfg_attr(target_os = "rtems", doc = "```no_run")]
+    #[cfg_attr(not(target_os = "rtems"), doc = "```ignore (needs rtems)")]
+    /// use std::fs;
+    /// use std::io;
+    /// use std::os::rtems::fs::MetadataExt;
+    ///
+    /// fn main() -> io::Result<()> {
+    ///     let meta = fs::metadata("some_file")?;
+    ///     println!("{}", meta.st_ctime());
+    ///     Ok(())
+    /// }
+    /// ```
+    #[stable(feature = "metadata_ext2", since = "1.8.0")]
+    fn st_ctime(&self) -> i64;
+
+    /// 返回文件的最后状态改变时间，以自 [`st_ctime`] 以来的纳秒数计。
+    ///
+    /// [`st_ctime`]: Self::st_ctime
+    ///
+    /// # <a id="examples"></a>示例
+    ///
+    #[cfg_attr(target_os = "rtems", doc = "```no_run")]
+    #[cfg_attr(not(target_os = "rtems"), doc = "```ignore (needs rtems)")]
+    /// use std::fs;
+    /// use std::io;
+    /// use std::os::rtems::fs::MetadataExt;
+    ///
+    /// fn main() -> io::Result<()> {
+    ///     let meta = fs::metadata("some_file")?;
+    ///     println!("{}", meta.st_ctime_nsec());
+    ///     Ok(())
+    /// }
+    /// ```
+    #[stable(feature = "metadata_ext2", since = "1.8.0")]
+    fn st_ctime_nsec(&self) -> i64;
+
+    /// 返回进行高效文件系统 I/O 的“首选”块大小。
+    ///
+    /// # <a id="examples"></a>示例
+    ///
+    #[cfg_attr(target_os = "rtems", doc = "```no_run")]
+    #[cfg_attr(not(target_os = "rtems"), doc = "```ignore (needs rtems)")]
+    /// use std::fs;
+    /// use std::io;
+    /// use std::os::rtems::fs::MetadataExt;
+    ///
+    /// fn main() -> io::Result<()> {
+    ///     let meta = fs::metadata("some_file")?;
+    ///     println!("{}", meta.st_blksize());
+    ///     Ok(())
+    /// }
+    /// ```
+    #[stable(feature = "metadata_ext2", since = "1.8.0")]
+    fn st_blksize(&self) -> u64;
+
+    /// 返回分配给这个文件的块数，以 512 字节为单位。
+    ///
+    /// # <a id="examples"></a>示例
+    ///
+    #[cfg_attr(target_os = "rtems", doc = "```no_run")]
+    #[cfg_attr(not(target_os = "rtems"), doc = "```ignore (needs rtems)")]
+    /// use std::fs;
+    /// use std::io;
+    /// use std::os::rtems::fs::MetadataExt;
+    ///
+    /// fn main() -> io::Result<()> {
+    ///     let meta = fs::metadata("some_file")?;
+    ///     println!("{}", meta.st_blocks());
+    ///     Ok(())
+    /// }
+    /// ```
+    #[stable(feature = "metadata_ext2", since = "1.8.0")]
+    fn st_blocks(&self) -> u64;
+}
+
+#[stable(feature = "metadata_ext", since = "1.1.0")]
+impl MetadataExt for Metadata {
+    fn st_dev(&self) -> u64 {
+        self.as_inner().as_inner().st_dev as u64
+    }
+
+    fn st_ino(&self) -> u64 {
+        self.as_inner().as_inner().st_ino as u64
+    }
+
+    fn st_mode(&self) -> u32 {
+        self.as_inner().as_inner().st_mode as u32
+    }
+
+    fn st_nlink(&self) -> u64 {
+        self.as_inner().as_inner().st_nlink as u64
+    }
+
+    fn st_uid(&self) -> u32 {
+        self.as_inner().as_inner().st_uid as u32
+    }
+
+    fn st_gid(&self) -> u32 {
+        self.as_inner().as_inner().st_gid as u32
+    }
+
+    fn st_rdev(&self) -> u64 {
+        self.as_inner().as_inner().st_rdev as u64
+    }
+
+    fn st_size(&self) -> u64 {
+        self.as_inner().as_inner().st_size as u64
+    }
+
+    fn st_atime(&self) -> i64 {
+        self.as_inner().as_inner().st_atim.tv_sec as i64
+    }
+
+    fn st_atime_nsec(&self) -> i64 {
+        self.as_inner().as_inner().st_atim.tv_nsec as i64
+    }
+
+    fn st_mtime(&self) -> i64 {
+        self.as_inner().as_inner().st_mtim.tv_sec as i64
+    }
+
+    fn st_mtime_nsec(&self) -> i64 {
+        self.as_inner().as_inner().st_mtim.tv_nsec as i64
+    }
+
+    fn st_ctime(&self) -> i64 {
+        self.as_inner().as_inner().st_ctim.tv_sec as i64
+    }
+
+    fn st_ctime_nsec(&self) -> i64 {
+        self.as_inner().as_inner().st_ctim.tv_nsec as i64
+    }
+
+    fn st_blksize(&self) -> u64 {
+        self.as_inner().as_inner().st_blksize as u64
+    }
+
+    fn st_blocks(&self) -> u64 {
+        self.as_inner().as_inner().st_blocks as u64
+    }
+}

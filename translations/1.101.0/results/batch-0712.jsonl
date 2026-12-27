@@ -1,0 +1,27 @@
+{"id":"library/core/src/marker.rs:901:24367017f3f5","translation":"/// 这个 trait 是语言的核心组成部分，只是为了方便，才在 libcore 里把它写成了一个 trait。"}
+{"id":"library/core/src/marker.rs:902:45da59effdc9","translation":"/// *不要*为其他类型实现它。"}
+{"id":"library/core/src/marker.rs:921:d2b83c8b4077","translation":"/// 用来判断一个类型的内部是否含有 `UnsafePinned`（或 `PhantomPinned`），"}
+{"id":"library/core/src/marker.rs:922:bb670c0377f5","translation":"/// 但不包括隔着一次间接引用（indirection，要经过指针或引用才能到达）的情况。例如，这会影响我们是否生成带 `noalias` 标记的元数据（metadata，附在类型上的额外信息），"}
+{"id":"library/core/src/marker.rs:923:1aa35b6a4d7b","translation":"/// 用在 `&mut T` 上。"}
+{"id":"library/core/src/marker.rs:925:fab590bcd1ef","translation":"/// 它是 [RFC 3467](https://rust-lang.github.io/rfcs/3467-unsafe-pinned.html)（RFC，即改进提案文档）的一部分，相关的进展"}
+{"id":"library/core/src/marker.rs:926:740acb20d432","translation":"/// 记录在 [#125735](https://github.com/rust-lang/rust/issues/125735)。"}
+{"id":"library/core/src/marker.rs:945:ef72bda0710c","translation":"/// 不需要任何“固定”（pinning）保证的类型。"}
+{"id":"library/core/src/marker.rs:947:b4cba7f99d08","translation":"/// 关于“固定”到底是什么，请看 [`pin` 模块][`pin` module] 的文档。"}
+{"id":"library/core/src/marker.rs:949:58b23dab3af4","translation":"/// 为 `T` 实现 `Unpin` trait，表明了这样一个事实：`T` 是与固定无关的（pinning-agnostic，固定不固定对它都一样）："}
+{"id":"library/core/src/marker.rs:950:5da8ef6c3766","translation":"/// 它既不应当对外提供任何固定保证，也不应当依赖任何固定保证。这又意味着，"}
+{"id":"library/core/src/marker.rs:951:80239f6759fd","translation":"/// 指向这种类型的、被 `Pin` 包裹的指针可以提供 *完全不受限制的* API。"}
+{"id":"library/core/src/marker.rs:952:b208bb483a55","translation":"/// 换句话说，如果 `T: Unpin`，一个类型为 `T` 的值 *不会* 受到那些不变量（invariants，必须始终成立的规则）的约束，"}
+{"id":"library/core/src/marker.rs:953:4a707935ea9e","translation":"/// 而这些不变量本来是固定所提供的，即使有 [`Pin<Ptr>`] 指向它、把它“固定”住了。"}
+{"id":"library/core/src/marker.rs:954:f07631cda463","translation":"/// 当一个类型为 `T` 的值被 [`Pin<Ptr>`] 指向时，[`Pin`] 不会像平时那样限制"}
+{"id":"library/core/src/marker.rs:955:b1b9ea905c96","translation":"/// 对被指向的那个值的访问，因此用户可以做任何"}
+{"id":"library/core/src/marker.rs:956:594844793c47","translation":"/// 平时用没有被 [`Pin`] 包裹的 `Ptr` 指向该值时能做的事情。"}
+{"id":"library/core/src/marker.rs:958:8c156c87a1f4","translation":"/// 设计这个 trait，是为了减轻某一类 API 用起来不够顺手的毛病：这类 API 为了对某些类型保持健全（sound，不破坏内存安全），"}
+{"id":"library/core/src/marker.rs:959:7630a7fd916c","translation":"/// 要求使用 [`Pin`]，但同时又希望别的类型也能使用它，而那些类型"}
+{"id":"library/core/src/marker.rs:960:da4ebe0ebaf3","translation":"/// 并不在乎固定。这类 API 最典型的例子是 [`Future::poll`]。有许多"}
+{"id":"library/core/src/marker.rs:961:f8c731bc1326","translation":"/// [`Future`] 类型并不在乎固定。这些 future 可以实现 `Unpin`，"}
+{"id":"library/core/src/marker.rs:962:15104002e3b1","translation":"/// 因此能绕开 API 里和固定有关的限制，同时仍然允许"}
+{"id":"library/core/src/marker.rs:963:9fce5fe3272d","translation":"/// 那些 *确实* 需要固定的 [`Future`] 被健全地实现。"}
+{"id":"library/core/src/marker.rs:965:34feed587c04","translation":"/// 关于 [`Unpin`] 在更大的范围内，也就是整个固定"}
+{"id":"library/core/src/marker.rs:966:bd6780ea04a2","translation":"/// 系统之中会带来什么后果，还有更多的讨论，请看 [`pin` 模块][`pin` module] 中的[关于 `Unpin` 的小节][section about `Unpin`]。"}
+{"id":"library/core/src/marker.rs:968:03cb69ef16bd","translation":"/// `Unpin` 对没有被固定的数据完全没有影响。特别地，[`mem::replace`] 照样可以"}
+{"id":"library/core/src/marker.rs:969:10c676b73ebf","translation":"/// 移动 `!Unpin` 的数据，而这些数据一旦被固定就不能移动了（[`mem::replace`] 对任何"}

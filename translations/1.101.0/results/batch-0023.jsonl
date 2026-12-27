@@ -1,0 +1,30 @@
+{"id":"library/alloc/src/boxed.rs:1975:0dba187f2a24","translation":"    /// [`as_mut_ptr`]: Self::as_mut_ptr"}
+{"id":"library/alloc/src/boxed.rs:1976:8554c84cad75","translation":"    /// [`as_ptr`]: Self::as_ptr"}
+{"id":"library/alloc/src/boxed.rs:1977:5f5f52421ac6","translation":"    /// [`as_non_null`]: Self::as_non_null"}
+{"id":"library/alloc/src/boxed.rs:1989:6c7a39b5b7eb","translation":"    /// 返回一个指向 `Box` 内容的 `NonNull` 指针（保证不是空地址的指针）。"}
+{"id":"library/alloc/src/boxed.rs:1991:b20866b4f771","translation":"    /// 调用者必须保证 `Box` 的存活时间比这个函数返回的指针更长，"}
+{"id":"library/alloc/src/boxed.rs:1992:2a4bda2580d9","translation":"    /// 否则指针会变成悬空指针（不再指向可用内存的指针）。"}
+{"id":"library/alloc/src/boxed.rs:1994:06f3aa354744","translation":"    /// 按别名模型（多个引用或指针访问同一份数据时的规则），本方法保证"}
+{"id":"library/alloc/src/boxed.rs:1995:3e927711203c","translation":"    /// 不会为底层内存创建引用，所以返回的指针"}
+{"id":"library/alloc/src/boxed.rs:1996:87141f57a29a","translation":"    /// 和 [`as_ptr`]、[`as_mut_ptr`]、[`as_non_null`] 的其他调用交替使用时，仍然有效。"}
+{"id":"library/alloc/src/boxed.rs:1997:cf58f23304ac","translation":"    /// 注意，调用其他会为这块内存创建引用的方法"}
+{"id":"library/alloc/src/boxed.rs:1998:3e0ac833a808","translation":"    /// 仍可能让这个指针失效。"}
+{"id":"library/alloc/src/boxed.rs:1999:8d0ad2940cdb","translation":"    /// 下面的示例说明怎样利用这个保证。"}
+{"id":"library/alloc/src/boxed.rs:2001:f57b1b3886d9","translation":"    /// # 示例"}
+{"id":"library/alloc/src/boxed.rs:2003:40280ecfdca2","translation":"    /// 因为有上述别名保证，下面的代码是合法的："}
+{"id":"library/alloc/src/boxed.rs:2019:716902f1fed2","translation":"    /// [`as_mut_ptr`]: Self::as_mut_ptr"}
+{"id":"library/alloc/src/boxed.rs:2020:4a1e6cc0b617","translation":"    /// [`as_ptr`]: Self::as_ptr"}
+{"id":"library/alloc/src/boxed.rs:2021:7c7a2845d027","translation":"    /// [`as_non_null`]: Self::as_non_null"}
+{"id":"library/alloc/src/boxed.rs:2031:76e90fba3e9f","translation":"    /// 返回一个指向底层分配器（负责申请和归还内存的部件）的引用。"}
+{"id":"library/alloc/src/boxed.rs:2033:dcad14d80ae3","translation":"    /// 注意：这里用的是关联函数（通过类型名来调用的函数），所以要写成"}
+{"id":"library/alloc/src/boxed.rs:2034:cdda3b8ca58b","translation":"    /// `Box::allocator(&b)`，而不能写成 `b.allocator()`。这样做是为了"}
+{"id":"library/alloc/src/boxed.rs:2035:50f74c5e5bfa","translation":"    /// 避免和里面的数据类型的方法冲突。"}
+{"id":"library/alloc/src/boxed.rs:2042:acf117b9750f","translation":"    /// 消耗并泄漏 `Box`（不再自动释放它的内存），然后返回一个可变引用（可以通过它修改数据），"}
+{"id":"library/alloc/src/boxed.rs:2043:3eed1439fe63","translation":"    /// 类型为 `&'a mut T`。"}
+{"id":"library/alloc/src/boxed.rs:2045:b6e4eed80743","translation":"    /// 注意：`T` 的存活时间必须长于选定的生命周期（引用允许使用的时间范围）`'a`。如果这个类型"}
+{"id":"library/alloc/src/boxed.rs:2046:1d4ea922fde7","translation":"    /// 只含有静态引用（整个程序运行期间都有效的引用），或者完全不含引用，就可以把生命周期选为"}
+{"id":"library/alloc/src/boxed.rs:2047:049223335dd2","translation":"    /// `'static`（整个程序运行期间都有效）。"}
+{"id":"library/alloc/src/boxed.rs:2049:ba42596f6026","translation":"    /// 这个函数主要用于那些会一直保留到程序结束的数据，"}
+{"id":"library/alloc/src/boxed.rs:2050:9bcd92572e29","translation":"    /// 也就是有意让其内存泄漏的情况。如果以后要释放内存，建议改用"}
+{"id":"library/alloc/src/boxed.rs:2051:73b028d66361","translation":"    /// [`Box::into_raw`] 或 [`Box::into_non_null`]。要把这里返回的可变引用重新变回 `Box`（也就是“取消泄漏”），"}
+{"id":"library/alloc/src/boxed.rs:2052:40bd97a98f7b","translation":"    /// 把可变引用重新还原（例如调用 [`Box::from_raw`]），只有在分配器满足下述条件时才可行："}

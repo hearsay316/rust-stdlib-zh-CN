@@ -1,0 +1,29 @@
+{"id": "library/alloc/src/slice.rs:101:722c2fa6969b", "translation": "    /// 不需要分配额外内存；中等长度的切片会分配 `self.len()` 这么多，再长的切片"}
+{"id": "library/alloc/src/slice.rs:102:180ab56abdb5", "translation": "    /// 最多只分配 `self.len() / 2`。"}
+{"id": "library/alloc/src/slice.rs:104:7ccc198bc6fa", "translation": "    /// # 可能引发 panic 的情况"}
+{"id": "library/alloc/src/slice.rs:106:972ac7b7e7c9", "translation": "    /// 如果为 `T` 实现的 [`Ord`] 并不满足[全序][total order]（任意两个值都能比出先后），或者"}
+{"id": "library/alloc/src/slice.rs:107:b99c4abd79eb", "translation": "    /// [`Ord`] 的实现本身会 panic，那么这个函数就可能 panic。"}
+{"id": "library/alloc/src/slice.rs:109:a42447f0faf9", "translation": "    /// 所有针对切片的安全函数都遵守一条始终成立的规则：即使函数发生了 panic，所有"}
+{"id": "library/alloc/src/slice.rs:110:c65d1041fae8", "translation": "    /// 原来的元素仍然会留在切片里，并且通过内部可变性（通过共享引用也能修改内部数据）"}
+{"id": "library/alloc/src/slice.rs:111:45dd03ef7fae", "translation": "    /// 做出的任何可能的修改，都会体现在输入里。这保证了用于恢复的代码（例如在"}
+{"id": "library/alloc/src/slice.rs:112:52c86388cd61", "translation": "    /// `Drop` 里面，或者紧跟在 `catch_unwind` 之后）仍然能访问所有原来的"}
+{"id": "library/alloc/src/slice.rs:113:e69df0c9a3c6", "translation": "    /// 元素。例如，如果这个切片属于某个 `Vec`，`Vec::drop` 方法就能"}
+{"id": "library/alloc/src/slice.rs:114:ad3b7205814c", "translation": "    /// 把里面包含的所有元素都清理掉。"}
+{"id": "library/alloc/src/slice.rs:116:f8701bbd9a9c", "translation": "    /// # 示例"}
+{"id": "library/alloc/src/slice.rs:125:1691b26673a3", "translation": "    /// [driftsort]: https://github.com/Voultapher/driftsort"}
+{"id": "library/alloc/src/slice.rs:126:4a9a67aaf86e", "translation": "    /// [total order]: https://en.wikipedia.org/wiki/Total_order"}
+{"id": "library/alloc/src/slice.rs:138:93a2c297db19", "translation": "    /// 用一个比较函数给切片按升序（从小到大）排序，并保持"}
+{"id": "library/alloc/src/slice.rs:139:fb48e6f2c43b", "translation": "    /// 相等元素原来的先后顺序。"}
+{"id": "library/alloc/src/slice.rs:141:42dec15b5f2c", "translation": "    /// 这种排序是稳定的（也就是说，不会改变相等元素的先后顺序），并且最坏情况下"}
+{"id": "library/alloc/src/slice.rs:142:4a605f455a5b", "translation": "    /// 所花的时间是 *O*(*n* \\* log(*n*)) 这个量级。"}
+{"id": "library/alloc/src/slice.rs:144:f7377d24b894", "translation": "    /// 如果比较函数 `compare` 并不满足[全序][total order]（任意两个值都能比出先后），这个函数"}
+{"id": "library/alloc/src/slice.rs:145:0295ecacbe18", "translation": "    /// 可能会 panic（程序报错并中断）；即使函数正常结束，切片里的元素最终"}
+{"id": "library/alloc/src/slice.rs:146:b665b2bc6645", "translation": "    /// 排成什么顺序也没有明确规定。另见下面关于 panic 的说明。"}
+{"id": "library/alloc/src/slice.rs:148:faff5260e5d1", "translation": "    /// 例如，`|a, b| (a - b).cmp(a)` 就是一个比较函数，它既没有传递性（若 a 小于 b 且 b 小于 c，则 a 小于 c），"}
+{"id": "library/alloc/src/slice.rs:149:9c89162f189f", "translation": "    /// 也没有自反性（每个值都等于它自己）和完全性（任意两个值都能比出先后）：`a < b < c < a`，其中 `a = 1, b = 2, c = 3`。"}
+{"id": "library/alloc/src/slice.rs:150:d3afaa9a32c9", "translation": "    /// 更多信息和其他例子请看 [`Ord`] 的文档。"}
+{"id": "library/alloc/src/slice.rs:152:18ff65558ba3", "translation": "    /// # 当前的实现"}
+{"id": "library/alloc/src/slice.rs:154:82ce900903ad", "translation": "    /// 目前的实现基于 Orson Peters 和 Lukas Bergdoll 的 [driftsort]，它"}
+{"id": "library/alloc/src/slice.rs:155:b091b7512af8", "translation": "    /// 结合了快速排序（quicksort）平均情况下速度快的优点，以及归并排序（mergesort）最坏情况下"}
+{"id": "library/alloc/src/slice.rs:156:9212d175c4e1", "translation": "    /// 速度快、能检测出部分已排好序的连续片段的优点。对于完全排好序或完全倒序的输入，"}
+{"id": "library/alloc/src/slice.rs:157:43c314c03f2c", "translation": "    /// 它能达到线性时间（所花时间和数据量成正比）。如果输入中有 k 个不同的元素，排序所需时间的期望值是 *O*(*n* \\* log(*k*))。"}

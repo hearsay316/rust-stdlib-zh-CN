@@ -1,0 +1,24 @@
+{"id":"library/std/src/io/mod.rs:243:420353567d4b","translation":"//! Rust 遵循一种 I/O 安全纪律，它可以和 Rust 的内存安全纪律相提并论。这"}
+{"id":"library/std/src/io/mod.rs:244:e832d86ac7b0","translation":"//! 意味着文件描述符可以被*独占拥有*。（这里的“文件描述符”旨在"}
+{"id":"library/std/src/io/mod.rs:245:7dd8be883675","translation":"//! 涵盖各种操作系统里存在的类似概念，即使它们可能"}
+{"id":"library/std/src/io/mod.rs:246:2d8c02eb8e53","translation":"//! 使用不同的名字，例如“句柄”。）一个被独占拥有的文件描述符是指"}
+{"id":"library/std/src/io/mod.rs:247:d0232752ec29","translation":"//! 不允许任何其他代码以任何方式访问，但拥有者可以随时访问它，甚至"}
+{"id":"library/std/src/io/mod.rs:248:990a30f69691","translation":"//! 关闭它。拥有自己文件描述符的类型通常应该在它的 `drop`"}
+{"id":"library/std/src/io/mod.rs:249:4df4c6e51601","translation":"//! 函数里关闭它。像 [`File`] 这样的类型拥有自己的文件描述符。类似地，文件描述符"}
+{"id":"library/std/src/io/mod.rs:250:0765a41ba086","translation":"//! 可以被*借用*，授予对这个文件描述符执行操作的临时权利。"}
+{"id":"library/std/src/io/mod.rs:251:ec5c740f28b2","translation":"//! 这表明在借用期间文件描述符不会被关闭，但"}
+{"id":"library/std/src/io/mod.rs:252:20648e1b7058","translation":"//! 它*不*意味着有任何关闭这个文件描述符的权利，因为它很可能被"}
+{"id":"library/std/src/io/mod.rs:253:b543943daad8","translation":"//! 别人拥有。"}
+{"id":"library/std/src/io/mod.rs:255:3125a26ca8d8","translation":"//! Rust 标准库中针对特定平台的部分提供了一些反映这些"}
+{"id":"library/std/src/io/mod.rs:256:38ace5b805e3","translation":"//! 概念的类型，请参阅 [`os::unix`] 和 [`os::windows`]。"}
+{"id":"library/std/src/io/mod.rs:258:d414446adae9","translation":"//! 要维护 I/O 安全，关键在于没有任何代码对它不拥有或"}
+{"id":"library/std/src/io/mod.rs:259:0c85da9f353d","translation":"//! 未借用的文件描述符进行操作，也没有任何代码关闭它不拥有的文件描述符。换句话说，一个"}
+{"id":"library/std/src/io/mod.rs:260:2156ec63084b","translation":"//! 接受一个普通整数、把它当作文件描述符并对它进行操作的安全函数是*不健全的*（unsound）。"}
+{"id":"library/std/src/io/mod.rs:262:abaefe6c39c9","translation":"//! 不维护 I/O 安全、在没有所有权证明的情况下对文件描述符进行操作，可能导致"}
+{"id":"library/std/src/io/mod.rs:263:62e7a8800644","translation":"//! 依赖文件描述符所有权的代码行为异常，甚至出现未定义行为（Undefined Behavior）："}
+{"id":"library/std/src/io/mod.rs:264:659c35eb5665","translation":"//! 一个被关闭的文件描述符可能被重新分配，于是那个文件"}
+{"id":"library/std/src/io/mod.rs:265:93c628d941c1","translation":"//! 描述符原来的拥有者现在操作的就是错误的文件了。有些代码甚至可能依赖"}
+{"id":"library/std/src/io/mod.rs:266:db1dc009da8e","translation":"//! 把自己的文件描述符完全封装起来，程序的任何其他部分都不对它进行操作。"}
+{"id":"library/std/src/io/mod.rs:268:65f18bc1b2c4","translation":"//! 注意，独占拥有一个文件描述符*不*意味着独占拥有"}
+{"id":"library/std/src/io/mod.rs:269:afa3236f53bf","translation":"//! 这个文件描述符所引用的底层内核对象（在某些操作系统上也叫“打开文件描述”，"}
+{"id":"library/std/src/io/mod.rs:270:d81109b69f0b","translation":"//! open file description）。文件描述符的工作方式基本上和 [`Arc`] 一样：当你收到一个拥有的"}

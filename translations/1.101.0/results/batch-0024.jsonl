@@ -1,0 +1,35 @@
+{"id":"library/alloc/src/boxed.rs:2053:5f3fd8907690","translation":"    /// 分配器必须是 `Global`。即使如此，这仍有些含糊（只有在特定情况下可行，"}
+{"id":"library/alloc/src/boxed.rs:2054:88830da07856","translation":"    /// 但许多看似无害的做法其实会导致未定义行为），所以"}
+{"id":"library/alloc/src/boxed.rs:2055:4c3e4eab55c2","translation":"    /// 应该避免这种做法。"}
+{"id":"library/alloc/src/boxed.rs:2057:4e0053aa16db","translation":"    /// 注意：这里用的是关联函数（通过类型名来调用的函数），所以要写成"}
+{"id":"library/alloc/src/boxed.rs:2058:a24665331757","translation":"    /// `Box::leak(b)`，而不能写成 `b.leak()`。这样做是为了"}
+{"id":"library/alloc/src/boxed.rs:2059:d300b93203ea","translation":"    /// 避免和里面的数据类型的方法冲突。"}
+{"id":"library/alloc/src/boxed.rs:2061:0be0ace23c0d","translation":"    /// # 示例"}
+{"id":"library/alloc/src/boxed.rs:2063:bbeb05535ea7","translation":"    /// 简单用法："}
+{"id":"library/alloc/src/boxed.rs:2075:027b5fa934e1","translation":"    /// 未确定大小的数据："}
+{"id":"library/alloc/src/boxed.rs:2098:818352dea7df","translation":"    /// 把 `Box<T>` 转成 `Pin<Box<T>>`。如果 `T` 没有实现 [`Unpin`]（即使固定后也允许移动的标记），"}
+{"id":"library/alloc/src/boxed.rs:2099:35e515e81ac8","translation":"    /// `*boxed` 就会被固定在内存中的同一个位置，不能再移动。"}
+{"id":"library/alloc/src/boxed.rs:2101:a22a900ba2d3","translation":"    /// 这个转换不会在堆上分配内存，而且会在原处完成。"}
+{"id":"library/alloc/src/boxed.rs:2103:852db78be7de","translation":"    /// 也可以通过 [`From`] 来完成这种转换。"}
+{"id":"library/alloc/src/boxed.rs:2105:bd5bcba91b23","translation":"    /// 创建并固定一个 `Box`，也可以写成 <code>Box::into_pin([Box::new]\\(x))</code>"}
+{"id":"library/alloc/src/boxed.rs:2106:a6dbf07b9aff","translation":"    /// 还可以用更简短的写法 <code>[Box::pin]\\(x)</code>。"}
+{"id":"library/alloc/src/boxed.rs:2107:0ed3523ff7b9","translation":"    /// `into_pin` 方法适用于已经有一个 `Box<T>`，或者想"}
+{"id":"library/alloc/src/boxed.rs:2108:90a5e734787e","translation":"    /// 用不同于 [`Box::new`] 的方式创建并固定一个 `Box`。"}
+{"id":"library/alloc/src/boxed.rs:2110:69ea77499ccf","translation":"    /// # 注意"}
+{"id":"library/alloc/src/boxed.rs:2112:98ed96a1fa03","translation":"    /// 不建议 crate（Rust 代码包）添加类似 `From<Box<T>> for Pin<T>` 的实现，"}
+{"id":"library/alloc/src/boxed.rs:2113:7a764ba7f815","translation":"    /// 因为调用 `Pin::from` 时会出现歧义（不清楚该选哪个实现）。"}
+{"id":"library/alloc/src/boxed.rs:2114:9d51bebf6cef","translation":"    /// 下面展示了这种不合适的实现。"}
+{"id":"library/alloc/src/boxed.rs:2166:e2ab604d423b","translation":"    /// 创建一个 `Box<T>`，里面放 `T` 的 `Default` 值（默认值）。"}
+{"id":"library/alloc/src/boxed.rs:2188:42e55c4b8174","translation":"    /// 在 `Box` 里创建一个空的 `[T]`。"}
+{"id":"library/alloc/src/boxed.rs:2233:1ba249fd494a","translation":"    /// 创建一个新的盒子，把当前盒子里的内容用 `clone()` 克隆（复制）一份放进去。"}
+{"id":"library/alloc/src/boxed.rs:2235:9358325514e2","translation":"    /// # 示例"}
+{"id":"library/alloc/src/boxed.rs:2258:c745e6838ff2","translation":"    /// 把 `source` 的内容复制到 `self` 中，不会分配新的内存。"}
+{"id":"library/alloc/src/boxed.rs:2260:0e6b8fe593de","translation":"    /// # 示例"}
+{"id":"library/alloc/src/boxed.rs:2289:f3368b1d802e","translation":"    /// 把 `source` 的内容复制到 `self` 中，不会分配新的内存，"}
+{"id":"library/alloc/src/boxed.rs:2290:984bda00e5e1","translation":"    /// 前提是两者的长度相同。"}
+{"id":"library/alloc/src/boxed.rs:2292:07efa6525b1d","translation":"    /// # 示例"}
+{"id":"library/alloc/src/boxed.rs:2716:d9127bc92f0b","translation":"/// 这个 trait（规定类型需提供哪些能力的约定）的实现尚不稳定，只能在 nightly 版（Rust 的测试版）中配合 `feature(allocator_ext)` 使用。"}
+{"id":"library/alloc/src/boxed/convert.rs:19:3b8a76820361","translation":"    /// 把一个 `T` 转成 `Box<T>`。"}
+{"id":"library/alloc/src/boxed/convert.rs:21:1fbba761a689","translation":"    /// 转换时会在堆（按需申请内存的区域）上分配内存，并把 `t` 从栈"}
+{"id":"library/alloc/src/boxed/convert.rs:22:84ec32e67c44","translation":"    /// 移进去。"}
+{"id":"library/alloc/src/boxed/convert.rs:24:8fedd691d17f","translation":"    /// # 示例"}

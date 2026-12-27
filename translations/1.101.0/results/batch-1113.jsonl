@@ -1,0 +1,30 @@
+{"id": "library/core/src/ptr/mut_ptr.rs:747:9015e0beee23", "translation": "    /// 是由边界内的要求以及任何分配都不能大于"}
+{"id": "library/core/src/ptr/mut_ptr.rs:748:da209d551788", "translation": "    /// `isize::MAX` 字节这一事实推出的。"}
+{"id": "library/core/src/ptr/mut_ptr.rs:750:afa0fe7eab2f", "translation": "    /// 要求指针派生自同一次分配，主要是"}
+{"id": "library/core/src/ptr/mut_ptr.rs:751:225ded084323", "translation": "    /// 为了 `const` 兼容性：指向*不同*已分配"}
+{"id": "library/core/src/ptr/mut_ptr.rs:752:6bd06d4f07d7", "translation": "    /// 对象的指针之间的距离在编译期是不知道的。不过，这个要求在"}
+{"id": "library/core/src/ptr/mut_ptr.rs:753:01d5b8b105ad", "translation": "    /// 运行时也同样存在，并且可能被优化利用。如果你想计算两个"}
+{"id": "library/core/src/ptr/mut_ptr.rs:754:b7d8f20cc1bd", "translation": "    /// 不保证来自同一次分配的指针之间的差，请使用"}
+{"id": "library/core/src/ptr/mut_ptr.rs:755:cb61c0613f25", "translation": "    /// `(self.addr() as isize - origin.addr() as isize) / size_of::<T>()`。"}
+{"id": "library/core/src/ptr/mut_ptr.rs:757:bda3d38f05b7", "translation": "    /// [`add`]: #method.add"}
+{"id": "library/core/src/ptr/mut_ptr.rs:758:8b74eef2553c", "translation": "    /// [allocation]: crate::ptr#allocation"}
+{"id": "library/core/src/ptr/mut_ptr.rs:760:6b388225b95f", "translation": "    /// # 可能引发 panic 的情况"}
+{"id": "library/core/src/ptr/mut_ptr.rs:762:bd898327ec3c", "translation": "    /// 如果 `T` 是零大小类型（“ZST”），此函数会 panic。"}
+{"id": "library/core/src/ptr/mut_ptr.rs:764:2af66a197197", "translation": "    /// # 示例"}
+{"id": "library/core/src/ptr/mut_ptr.rs:766:6e48a1998a03", "translation": "    /// 基本用法："}
+{"id": "library/core/src/ptr/mut_ptr.rs:780:23fc5bfade54", "translation": "    /// *不正确*的用法："}
+{"id": "library/core/src/ptr/mut_ptr.rs:808:a13e28be9c81", "translation": "    /// 计算同一次分配内两个指针之间的距离。返回的值以"}
+{"id": "library/core/src/ptr/mut_ptr.rs:809:4b277e515901", "translation": "    /// **字节**为单位。"}
+{"id": "library/core/src/ptr/mut_ptr.rs:811:8eba932f14e3", "translation": "    /// 这只是为了方便：先把指针转换成 `u8` 指针，再"}
+{"id": "library/core/src/ptr/mut_ptr.rs:812:fde85f146861", "translation": "    /// 对它调用 [`offset_from`][pointer::offset_from]。"}
+{"id": "library/core/src/ptr/mut_ptr.rs:814:676c0d296d1a", "translation": "    /// 对于指向非 `Sized` 类型（大小不固定）的指针，此操作只考虑数据指针，"}
+{"id": "library/core/src/ptr/mut_ptr.rs:815:e67acc1d93ce", "translation": "    /// 忽略元数据。"}
+{"id": "library/core/src/ptr/mut_ptr.rs:817:764d2bafe83c", "translation": "    /// # 安全要求"}
+{"id": "library/core/src/ptr/mut_ptr.rs:819:36fdce177759", "translation": "    /// 文档和安全要求请看 [`offset_from`][pointer::offset_from]。"}
+{"id": "library/core/src/ptr/mut_ptr.rs:829:fa8bbb0499f6", "translation": "    /// 计算同一次分配内两个指针之间的距离，*并且已知"}
+{"id": "library/core/src/ptr/mut_ptr.rs:830:5a26f60f076c", "translation": "    /// `self` 大于或等于 `origin`*。返回的值以"}
+{"id": "library/core/src/ptr/mut_ptr.rs:831:5be542494a8f", "translation": "    /// T 为单位：字节距离除以了 `size_of::<T>()`。"}
+{"id": "library/core/src/ptr/mut_ptr.rs:833:31fed1676367", "translation": "    /// 这和 [`offset_from`](#method.offset_from)"}
+{"id": "library/core/src/ptr/mut_ptr.rs:834:e929c875b676", "translation": "    /// 计算的是同一个值，但多了一个前提条件：偏移量"}
+{"id": "library/core/src/ptr/mut_ptr.rs:835:c4fdee785df4", "translation": "    /// 保证是非负的。此方法等价于"}
+{"id": "library/core/src/ptr/mut_ptr.rs:836:be90efffea5c", "translation": "    /// `usize::try_from(self.offset_from(origin)).unwrap_unchecked()`，"}

@@ -1,0 +1,36 @@
+{"id":"library/std/src/env.rs:526:2d8b8abe6f45","translation":"/// 从 `unparsed` 借来的 [`Path`]。它会返回 `None`，如果所在的平台可能"}
+{"id":"library/std/src/env.rs:527:7dd3ac7e8cbd","translation":"/// 需要分配内存才能处理 `PATH` 拆分约定的话。"}
+{"id":"library/std/src/env.rs:529:c20cbe40b9f2","translation":"/// # 平台特有的行为"}
+{"id":"library/std/src/env.rs:531:48acd928d270","translation":"/// 在 Unix 平台上返回 `Some`，在所有其他平台上返回 `None`。"}
+{"id":"library/std/src/env.rs:532:6fc1e506e0d8","translation":"/// 注意，这一点[将来可能会变][changes]。"}
+{"id":"library/std/src/env.rs:534:29767072b82f","translation":"/// [changes]: io#platform-specific-behavior"}
+{"id":"library/std/src/env.rs:558:a6cf3478d85f","translation":"/// 对 `PATH` 变量进行操作时可能出现的错误的类型。可能由"}
+{"id":"library/std/src/env.rs:559:0f6963fff32f","translation":"/// [`env::join_paths()`] 返回。"}
+{"id":"library/std/src/env.rs:561:285f3517b099","translation":"/// [`env::join_paths()`]: join_paths"}
+{"id":"library/std/src/env.rs:568:b78f094ce931","translation":"/// 把一组 [`Path`] 适当地连接起来，以便用在 `PATH`"}
+{"id":"library/std/src/env.rs:569:c16881eec9f5","translation":"/// 环境变量里。"}
+{"id":"library/std/src/env.rs:571:dbe10a4bc7ea","translation":"/// # 错误"}
+{"id":"library/std/src/env.rs:573:137cc7656e3a","translation":"/// 在下面的情况下返回一个 [`Err`]（其中包含一条错误消息）：输入的"}
+{"id":"library/std/src/env.rs:574:7cb3237ac0b7","translation":"/// 某个 [`Path`] 含有不能用来构造 `PATH`"}
+{"id":"library/std/src/env.rs:575:9a1086a6841a","translation":"/// 变量的无效字符（在 Windows 上是双引号，在 Unix 上是冒号，在"}
+{"id":"library/std/src/env.rs:576:024f87fb793d","translation":"/// UEFI 上是分号），或者系统没有类似 `PATH` 的变量（比如 WASI）。"}
+{"id":"library/std/src/env.rs:578:d07fce8cb349","translation":"/// # 示例"}
+{"id":"library/std/src/env.rs:580:94f8dfed8a33","translation":"/// 在类 Unix 平台上连接路径："}
+{"id":"library/std/src/env.rs:597:c63078381a1a","translation":"/// 在类 Unix 平台上连接一个含有冒号的路径会"}
+{"id":"library/std/src/env.rs:598:29968aee2f5c","translation":"/// 导致一个错误："}
+{"id":"library/std/src/env.rs:610:8fd1c031a660","translation":"/// 把 `env::join_paths()` 和 [`env::split_paths()`] 一起用来向"}
+{"id":"library/std/src/env.rs:611:0c65a30211d5","translation":"/// `PATH` 环境变量追加一项："}
+{"id":"library/std/src/env.rs:629:ca8dffc5715a","translation":"/// [`env::split_paths()`]: split_paths"}
+{"id":"library/std/src/env.rs:654:9b70041e2bc7","translation":"/// 如果知道当前用户的主目录，就返回它的路径。"}
+{"id":"library/std/src/env.rs:656:82315a58d60b","translation":"/// 如果获取这个目录失败，或者这个平台没有用户主目录，它可能返回 `None`。"}
+{"id":"library/std/src/env.rs:658:69e367c8e7af","translation":"/// 对于存储用户数据和配置，通常更好的做法是使用更具体的目录。"}
+{"id":"library/std/src/env.rs:659:8ecca392bea7","translation":"/// 例如，Unix 上的 [XDG 基础目录][XDG Base Directories]，或者 Windows 上的 `LOCALAPPDATA` 和 `APPDATA` 环境变量。"}
+{"id":"library/std/src/env.rs:661:b673b771c5c6","translation":"/// [XDG Base Directories]: https://specifications.freedesktop.org/basedir-spec/latest/"}
+{"id":"library/std/src/env.rs:663:c2950c8272f3","translation":"/// # Unix"}
+{"id":"library/std/src/env.rs:665:a751dd299ee1","translation":"/// - 如果 'HOME' 环境变量已经设置"}
+{"id":"library/std/src/env.rs:666:c51f757f0fe8","translation":"///   （并且不是空字符串），就返回它的值。"}
+{"id":"library/std/src/env.rs:667:eb8ba3d3cdd7","translation":"/// - 否则，它会尝试调用 `getpwuid_r` 函数来确定主目录，"}
+{"id":"library/std/src/env.rs:668:00eedf568324","translation":"///   用的是当前用户的 UID。从"}
+{"id":"library/std/src/env.rs:669:86a48dda15b3","translation":"///   `getpwuid_r` 函数返回的空主目录字段会被视为一个有效的值。"}
+{"id":"library/std/src/env.rs:670:e374dae05aa1","translation":"/// - 如果当前用户在 /etc/passwd 文件里没有条目，就返回 `None`。"}
+{"id":"library/std/src/env.rs:672:7cf1f1163f35","translation":"/// # Windows"}

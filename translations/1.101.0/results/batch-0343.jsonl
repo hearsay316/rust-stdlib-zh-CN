@@ -1,0 +1,34 @@
+{"id":"library/core/src/array/mod.rs:1138:0d5b6886c0c6","translation":"/// 如果迭代器产出的元素少于 `N` 个，则返回 `Err`，其中包含一个迭代器，"}
+{"id":"library/core/src/array/mod.rs:1139:d08f5c65caee","translation":"/// 它能遍历那些已经产出的元素。"}
+{"id":"library/core/src/array/mod.rs:1141:8336469f5978","translation":"/// 由于迭代器是以可变引用的方式传入的，而且这个函数最多只调用"}
+{"id":"library/core/src/array/mod.rs:1142:383cd24fb157","translation":"/// `next_back` `N` 次，所以之后仍然可以继续使用这个迭代器，"}
+{"id":"library/core/src/array/mod.rs:1143:5def668772ac","translation":"/// 取出剩下的元素。"}
+{"id":"library/core/src/array/mod.rs:1145:a93897c1a2d7","translation":"/// 如果 `iter.next_back()` 引发了 panic，迭代器已经产出的所有元素都会"}
+{"id":"library/core/src/array/mod.rs:1146:bfd253026101","translation":"/// 被丢弃（drop）。"}
+{"id":"library/core/src/array/mod.rs:1148:bf9ad9adc6da","translation":"/// 用于 [`DoubleEndedIterator::next_chunk_back`]。"}
+{"id":"library/core/src/array/mod.rs:1216:9160085e3770","translation":"/// [`iter_next_chunk_back`] 的一个版本，它使用调用者传入的切片，"}
+{"id":"library/core/src/array/mod.rs:1217:1110fe7166af","translation":"/// 这样就不必每遇到一种数组长度都重新单态化（为每种具体类型单独生成一份代码）。"}
+{"id":"library/core/src/array/mod.rs:1219:83f501ff2598","translation":"/// 遗憾的是，这个循环有两个退出条件：缓冲区被填满，"}
+{"id":"library/core/src/array/mod.rs:1220:58cc7d5635c2","translation":"/// 或者迭代器的元素用完了，这导致它往往难以被很好地优化。"}
+{"id":"library/core/src/ascii.rs:1:91cb8d53e6c9","translation":"//! 针对 ASCII 字符串和字符的操作。"}
+{"id":"library/core/src/ascii.rs:3:9ec6a18049b6","translation":"//! Rust 中的大部分字符串操作都是针对 UTF-8 字符串的。不过有时候，"}
+{"id":"library/core/src/ascii.rs:4:a1fed6078a46","translation":"//! 对某个具体的操作来说，只考虑 ASCII 字符集（英文字母、数字和常用符号）"}
+{"id":"library/core/src/ascii.rs:5:247c3df5a8dd","translation":"//! 反而更合理。"}
+{"id":"library/core/src/ascii.rs:7:aba6d2d3c1fb","translation":"//! [`escape_default`] 函数会返回一个迭代器，它逐个给出"}
+{"id":"library/core/src/ascii.rs:8:a2e39fccee1a","translation":"//! 给定字符经过转义（把特殊字符改写成普通字符组成的写法）之后的字节。"}
+{"id":"library/core/src/ascii.rs:22:d2db73ad33ab","translation":"/// 一个迭代器，遍历某个字节转义后的结果。"}
+{"id":"library/core/src/ascii.rs:24:f57d0b9791ae","translation":"/// 这个 `struct` 是由 [`escape_default`] 函数创建的。更多信息"}
+{"id":"library/core/src/ascii.rs:25:63fa32e69154","translation":"/// 请看它的文档。"}
+{"id":"library/core/src/ascii.rs:31:3dd3f18195fd","translation":"/// 返回一个迭代器，它产出一个 `u8` 转义后的结果。"}
+{"id":"library/core/src/ascii.rs:33:e1730f1c733a","translation":"/// 默认的转义方式倾向于生成在多种语言中都合法的字面量（直接写在代码里的值），"}
+{"id":"library/core/src/ascii.rs:34:093a89b6e24b","translation":"/// 这些语言包括 C++11 和类似的 C 语系"}
+{"id":"library/core/src/ascii.rs:35:1c9383c6404e","translation":"/// 语言。具体的规则如下："}
+{"id":"library/core/src/ascii.rs:37:07f0bc05163b","translation":"/// * 制表符（Tab）被转义成 `\\t`。"}
+{"id":"library/core/src/ascii.rs:38:b462ed93f73a","translation":"/// * 回车符被转义成 `\\r`。"}
+{"id":"library/core/src/ascii.rs:39:9a45142c50ed","translation":"/// * 换行符被转义成 `\\n`。"}
+{"id":"library/core/src/ascii.rs:40:df0d14e69f82","translation":"/// * 单引号被转义成 `\\'`。"}
+{"id":"library/core/src/ascii.rs:41:7d4ad14ead90","translation":"/// * 双引号被转义成 `\\\"`。"}
+{"id":"library/core/src/ascii.rs:42:7e092ef6ae67","translation":"/// * 反斜杠被转义成 `\\\\`。"}
+{"id":"library/core/src/ascii.rs:43:86845b7f9d6c","translation":"/// * 任何处于“可打印 ASCII”范围 `0x20` .. `0x7e` 之内的字符（包括两端）"}
+{"id":"library/core/src/ascii.rs:44:ca686e586b83","translation":"///   都不会被转义。"}
+{"id":"library/core/src/ascii.rs:45:c1e270994723","translation":"/// * 其他所有字符都会用形如 '\\xNN' 的十六进制转义来表示。"}

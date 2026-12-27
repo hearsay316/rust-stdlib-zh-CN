@@ -1,0 +1,30 @@
+{"id":"library/core/src/macros/mod.rs:1621:13c2d778918c","translation":"    /// 应该把那个可变输入标记为 duplicated，并把它的影子参数初始化为 `0.0`。而"}
+{"id":"library/core/src/macros/mod.rs:1622:8eb080f9f6cf","translation":"    /// 输出的影子参数则应该标记为 active 或 duplicated，并初始化为 `1.0`。调用"}
+{"id":"library/core/src/macros/mod.rs:1623:ae325ad53351","translation":"    /// 生成的函数之后，各个输入的影子参数会包含导数。各个"}
+{"id":"library/core/src/macros/mod.rs:1624:a9ade05b9c96","translation":"    /// 输出的影子参数（“种子”）会被重置为零。"}
+{"id":"library/core/src/macros/mod.rs:1625:828f0ea197e6","translation":"    /// 如果函数里有不止一个输出浮点数被标记为 active 或 duplicated，用户可能想"}
+{"id":"library/core/src/macros/mod.rs:1626:dc1a8d549d33","translation":"    /// 把其中一个设为 `1.0`，其余的设为 `0.0`，以此来计算偏导数（只针对其中一个输入计算的导数）。"}
+{"id":"library/core/src/macros/mod.rs:1627:685e615b6cc8","translation":"    /// 和前向模式不同，调用生成的函数并不会重置"}
+{"id":"library/core/src/macros/mod.rs:1628:7c244bee6e06","translation":"    /// 输入的影子参数。"}
+{"id":"library/core/src/macros/mod.rs:1629:a3a2d234de44","translation":"    /// 一般来说，如果 active/duplicated 的输入浮点数比"}
+{"id":"library/core/src/macros/mod.rs:1630:3146c1a384bf","translation":"    /// 输出浮点数多，反向模式的效率就更高。"}
+{"id":"library/core/src/macros/mod.rs:1632:3cf0918a19b9","translation":"    /// 用“雅可比-向量积”（Jacobian-Vector Product，JVP）这个术语，也能搜到相关的资料。"}
+{"id":"library/core/src/macros/mod.rs:1641:255511b284fe","translation":"    /// `offload_kernel` 宏用在函数上，会生成两个分开的"}
+{"id":"library/core/src/macros/mod.rs:1642:bf3ff6f82462","translation":"    /// 定义：一个是主机端（host，发出调用的一侧）用来分发的包装函数（wrapper，内部只负责转去调用别的函数），另一个是设备端（device，实际执行计算的一侧）的内核（kernel，一小段核心计算代码）。"}
+{"id":"library/core/src/macros/mod.rs:1644:a70716940ff8","translation":"    /// 这个宏本身并不执行卸载（offload，把计算任务交给别的设备去运行）。它生成"}
+{"id":"library/core/src/macros/mod.rs:1645:f6da004fce86","translation":"    /// 编译器的卸载机制所需要的代码。"}
+{"id":"library/core/src/macros/mod.rs:1647:8d0a16f4d681","translation":"    /// ### 用法示例："}
+{"id":"library/core/src/macros/mod.rs:1656:a900be813aa9","translation":"    /// 它会展开成下面这个主机端的函数："}
+{"id":"library/core/src/macros/mod.rs:1666:79f0fad42e2f","translation":"    /// 以及下面这个设备端的内核："}
+{"id":"library/core/src/macros/mod.rs:1683:7984f6358ddc","translation":"    /// 在运行时断言某个布尔表达式为 `true`。"}
+{"id":"library/core/src/macros/mod.rs:1685:08d7c155e1f7","translation":"    /// 此宏会调用 [`panic!`] 宏（也就是让程序 panic：报错并中止），条件是给定的表达式在运行时无法"}
+{"id":"library/core/src/macros/mod.rs:1686:8b1971d48456","translation":"    /// 计算为 `true`。"}
+{"id":"library/core/src/macros/mod.rs:1688:d5f31d991b68","translation":"    /// # 用途"}
+{"id":"library/core/src/macros/mod.rs:1690:001174c3a1a7","translation":"    /// 无论是调试构建还是发布构建，都会检查断言，而且不能"}
+{"id":"library/core/src/macros/mod.rs:1691:cb88c572a986","translation":"    /// 关闭。请参见 [`debug_assert!`]，了解那些默认在"}
+{"id":"library/core/src/macros/mod.rs:1692:176101861dbd","translation":"    /// 发布构建中不启用的断言。"}
+{"id":"library/core/src/macros/mod.rs:1694:4b8abd98ec9b","translation":"    /// 不安全代码可能依靠 `assert!` 来强制维持运行时的不变量（任何时候都必须成立的规则）；如果"}
+{"id":"library/core/src/macros/mod.rs:1695:fced6bba8c79","translation":"    /// 不变量被破坏，就可能导致不安全性。"}
+{"id":"library/core/src/macros/mod.rs:1697:bc911adff0f4","translation":"    /// `assert!` 的其他用途包括测试，以及在安全代码中强制维持"}
+{"id":"library/core/src/macros/mod.rs:1698:5fd2ffd455b8","translation":"    /// 运行时的不变量（即使不变量被破坏，也不会导致不安全性）。"}
+{"id":"library/core/src/macros/mod.rs:1700:9004cc4b0337","translation":"    /// # 自定义消息"}

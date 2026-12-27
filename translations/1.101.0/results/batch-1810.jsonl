@@ -1,0 +1,29 @@
+{"id":"library/std/src/sys/process/windows/child_pipe.rs:339:e20803059a6f","translation":"    /// [Asynchronous Procedure Call]: https://docs.microsoft.com/en-us/windows/win32/sync/asynchronous-procedure-calls"}
+{"id":"library/std/src/sys/process/windows/child_pipe.rs:492:ac7071c9f7a8","translation":"    /// 发起一次重叠读取（可异步完成的读取）。"}
+{"id":"library/std/src/sys/process/windows/child_pipe.rs:494:4ceed09fe5db","translation":"    /// 调用时不能有正在进行的读取。返回值表明管道当前"}
+{"id":"library/std/src/sys/process/windows/child_pipe.rs:495:c7bba4fa4024","translation":"    /// 是否已到 EOF（数据末尾）。如果还没到 EOF，之后必须调用 `result()`"}
+{"id":"library/std/src/sys/process/windows/child_pipe.rs:496:276351792bd2","translation":"    /// 来完成读取（可能会阻塞，也就是让当前线程等待）。但如果已到 EOF，"}
+{"id":"library/std/src/sys/process/windows/child_pipe.rs:497:3e248367a59d","translation":"    /// 就不能调用 `result()`，否则会一直卡住。"}
+{"id":"library/std/src/sys/process/windows/child_pipe.rs:523:ae6605a3886f","translation":"    /// 等待先前发起的重叠操作给出结果。"}
+{"id":"library/std/src/sys/process/windows/child_pipe.rs:525:a2893d518b0d","translation":"    /// 参数 `wait` 指定了在有人从这条管道读取时，"}
+{"id":"library/std/src/sys/process/windows/child_pipe.rs:526:de39a5777288","translation":"    /// 此函数是否应该等到读取完成才返回。"}
+{"id":"library/std/src/sys/process/windows/child_pipe.rs:528:86d88ea8db62","translation":"    /// 返回值："}
+{"id":"library/std/src/sys/process/windows/child_pipe.rs:530:ed1d4fc42ea1","translation":"    /// * `true`：已完成所有尚未结束的读取，管道未到 EOF（应"}
+{"id":"library/std/src/sys/process/windows/child_pipe.rs:531:bf2447ec8b92","translation":"    ///            继续读取）。"}
+{"id":"library/std/src/sys/process/windows/child_pipe.rs:532:3c59bcbed3ea","translation":"    /// * `false`：已完成所有尚未结束的读取，管道已到 EOF（应停止"}
+{"id":"library/std/src/sys/process/windows/child_pipe.rs:533:371e4f03c1e3","translation":"    ///             发起读取）。"}
+{"id":"library/std/src/sys/process/windows/child_pipe.rs:548:fbaf8ea738ee","translation":"    /// 把管道里余下的数据全部读完。"}
+{"id":"library/std/src/sys/process/windows/child_pipe.rs:550:ec2b7984fd45","translation":"    /// 等待已经安排但还没完成的读取，然后视需要调用 `read_to_end`，"}
+{"id":"library/std/src/sys/process/windows/child_pipe.rs:551:623892d763ca","translation":"    /// 读出余下的全部数据。"}
+{"id":"library/std/src/sys/process/windows/tests.rs:241:d6ccab0355e5","translation":"/// 测试重叠 I/O（可异步完成的输入输出操作）在必要时改用同步读写的做法。"}
+{"id":"library/std/src/sys/process/windows/tests.rs:243:0f0da1391135","translation":"/// 严格来说，测的是 `Handle` 的功能。把测试放在这个模块里，"}
+{"id":"library/std/src/sys/process/windows/tests.rs:244:0508fccd6ea8","translation":"/// 是因为这样更容易访问 `ChildPipe`。"}
+{"id":"library/std/src/sys/random/apple.rs:1:8d34b5cb080c","translation":"//! Apple 平台上的随机数据。"}
+{"id":"library/std/src/sys/random/apple.rs:3:05a327556667","translation":"//! `CCRandomGenerateBytes` 会以 `kCCRandomDefault` 为参数调用 `CCRandomCopyBytes`。"}
+{"id":"library/std/src/sys/random/apple.rs:4:a38c50848e64","translation":"//! `CCRandomCopyBytes` 管理一个 CSPRNG（能产生难以预测数据的伪随机数生成器），其种子（生成数据的起点）来自内核的 CSPRNG。"}
+{"id":"library/std/src/sys/random/apple.rs:5:b22573bcda99","translation":"//! 我们用 `CCRandomGenerateBytes` 而不是 `SecCopyBytes`，因为前者可以通过"}
+{"id":"library/std/src/sys/random/apple.rs:6:5d2f30d73371","translation":"//! `libSystem`（libc）调用，后者则需要链接 `Security.framework`。"}
+{"id":"library/std/src/sys/random/apple.rs:8:235e044064e2","translation":"//! 其实也可以用 `arc4random_buf`，但它调用的还是"}
+{"id":"library/std/src/sys/random/apple.rs:9:c17839ff99ee","translation":"//! 同一个系统服务，而且 `CCRandomGenerateBytes` 已经确认"}
+{"id":"library/std/src/sys/random/apple.rs:10:81104e2c913e","translation":"//! 符合 App Store 的要求。"}
+{"id":"library/std/src/sys/random/arc4random.rs:1:47fb2d5fe703","translation":"//! 用 `arc4random_buf` 生成随机数据。"}

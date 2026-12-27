@@ -1,0 +1,35 @@
+{"id":"library/core/src/mem/mod.rs:277:846bdbd9ae52","translation":"/// 1. 把这个字段的大小加到总大小上。"}
+{"id":"library/core/src/mem/mod.rs:278:f94ac2e597e7","translation":"/// 2. 把当前的大小向上取整，凑成下一个字段的[对齐][alignment]值的倍数。"}
+{"id":"library/core/src/mem/mod.rs:280:73e0736780ac","translation":"/// 最后，把结构体的大小向上取整，凑成它的[对齐][alignment]值的倍数。"}
+{"id":"library/core/src/mem/mod.rs:281:5f2f7a0bb9d4","translation":"/// 结构体的对齐值通常就是它所有"}
+{"id":"library/core/src/mem/mod.rs:282:395aeb52aa86","translation":"/// 字段的对齐值中最大的那一个；使用 `repr(align(N))` 可以改变它。"}
+{"id":"library/core/src/mem/mod.rs:284:0cae9f314aaf","translation":"/// 和 `C` 不同，大小为零的结构体的大小不会被向上取整到 1 个字节。"}
+{"id":"library/core/src/mem/mod.rs:286:34e2a8554da2","translation":"/// ## 枚举的大小"}
+{"id":"library/core/src/mem/mod.rs:288:f508b7d4499b","translation":"/// 除了判别值（discriminant，用来区分各个变体的那个值）之外不带任何数据的枚举，大小和 C 语言的枚举一样，"}
+{"id":"library/core/src/mem/mod.rs:289:0ed2fe9f2ea8","translation":"/// 这里比较的是编译时所面向的那个平台上的大小。"}
+{"id":"library/core/src/mem/mod.rs:291:4194a7ce70c3","translation":"/// ## 联合体（union）的大小"}
+{"id":"library/core/src/mem/mod.rs:293:c71b474390df","translation":"/// 联合体的大小等于它最大字段的大小，再向上取整，凑成联合体的"}
+{"id":"library/core/src/mem/mod.rs:294:608c5b30c2e6","translation":"/// 对齐值（也就是它所有字段的对齐值中最大的那个）的倍数。"}
+{"id":"library/core/src/mem/mod.rs:296:06a654b0a98c","translation":"/// 和 `C` 不同，大小为零的联合体的大小不会被向上取整到 1 个字节。"}
+{"id":"library/core/src/mem/mod.rs:298:4507aa4f3907","translation":"/// # 示例"}
+{"id":"library/core/src/mem/mod.rs:319:1e38d229efd0","translation":"/// 使用 `#[repr(C)]`。"}
+{"id":"library/core/src/mem/mod.rs:365:c23be985b20c","translation":"/// [alignment]: align_of"}
+{"id":"library/core/src/mem/mod.rs:366:58db96379149","translation":"/// [`*const T`]: primitive@pointer"}
+{"id":"library/core/src/mem/mod.rs:367:28f86fa77bc6","translation":"/// [`Box<T>`]: ../../std/boxed/struct.Box.html"}
+{"id":"library/core/src/mem/mod.rs:368:a0484a0fe5e1","translation":"/// [`Option<&T>`]: crate::option::Option"}
+{"id":"library/core/src/mem/mod.rs:387:6c30fdef6233","translation":"/// 返回指针所指向的值的大小，单位是字节。"}
+{"id":"library/core/src/mem/mod.rs:389:46f3aa0f9c92","translation":"/// 它通常和 [`size_of::<T>()`] 相同。不过，如果 `T` *确实*没有"}
+{"id":"library/core/src/mem/mod.rs:390:678429490db9","translation":"/// 编译时就已知的大小，例如切片 [`[T]`][slice] 或 [trait 对象][trait object]，"}
+{"id":"library/core/src/mem/mod.rs:391:4d9425365d19","translation":"/// 那么可以用 `size_of_val` 得到它在运行时才知道的大小。"}
+{"id":"library/core/src/mem/mod.rs:393:2123a1959fed","translation":"/// [trait object]: ../../book/ch17-02-trait-objects.html"}
+{"id":"library/core/src/mem/mod.rs:395:efda62a01bb7","translation":"/// # 示例"}
+{"id":"library/core/src/mem/mod.rs:405:f5d1e73aa37a","translation":"/// [`size_of::<T>()`]: size_of"}
+{"id":"library/core/src/mem/mod.rs:416:d667d2e9c81c","translation":"/// 返回指针所指向的值的大小，单位是字节。"}
+{"id":"library/core/src/mem/mod.rs:418:8180dcba004d","translation":"/// 它通常和 [`size_of::<T>()`] 相同。不过，如果 `T` *确实*没有"}
+{"id":"library/core/src/mem/mod.rs:419:f1f431029a9d","translation":"/// 编译时就已知的大小，例如切片 [`[T]`][slice] 或 [trait 对象][trait object]，"}
+{"id":"library/core/src/mem/mod.rs:420:53f5b7ddbb69","translation":"/// 那么可以用 `size_of_val_raw` 得到它在运行时才知道的大小。"}
+{"id":"library/core/src/mem/mod.rs:422:6f5310d2126a","translation":"/// # 安全要求"}
+{"id":"library/core/src/mem/mod.rs:424:88833281e07a","translation":"/// 如果把这个指针重新借用（reborrow，转成另一种引用来使用）为 `&T` 是安全的，那么调用这个函数就是安全的"}
+{"id":"library/core/src/mem/mod.rs:425:007c9135546c","translation":"/// （这种情况下你也可以直接调用 [`size_of_val`]）。"}
+{"id":"library/core/src/mem/mod.rs:426:cdf83982334d","translation":"/// 否则，必须满足下面的条件："}
+{"id":"library/core/src/mem/mod.rs:428:f3c126c09a67","translation":"/// - 如果 `T` 是 `Sized`，调用这个函数总是安全的。"}

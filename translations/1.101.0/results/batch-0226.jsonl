@@ -1,0 +1,37 @@
+{"id":"library/alloc/src/rcs/rc.rs:3637:4e92b008b042","translation":"    /// 这个弱引用目前以裸指针的形式存在（这次操作不会改动"}
+{"id":"library/alloc/src/rcs/rc.rs:3638:11127da9d9e6","translation":"    /// 弱引用计数），因此它必须和之前的一次"}
+{"id":"library/alloc/src/rcs/rc.rs:3639:7b8ead9e599e","translation":"    /// [`into_raw`] 调用配对使用。"}
+{"id":"library/alloc/src/rcs/rc.rs:3641:5e6f477c393f","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/rc.rs:3662:45114df35af5","translation":"    /// [`into_raw`]: Weak::into_raw"}
+{"id":"library/alloc/src/rcs/rc.rs:3663:48db288e393b","translation":"    /// [`upgrade`]: Weak::upgrade"}
+{"id":"library/alloc/src/rcs/rc.rs:3664:ebffefdf5fc1","translation":"    /// [`new`]: Weak::new"}
+{"id":"library/alloc/src/rcs/rc.rs:3686:9496061f5bad","translation":"    /// 尝试把这个 `Weak` 指针升级为 [`Rc`]；如果成功，就能让里面的值"}
+{"id":"library/alloc/src/rcs/rc.rs:3687:9d8a87a7f99b","translation":"    /// 晚一点再被丢弃（drop，销毁值并做清理）。"}
+{"id":"library/alloc/src/rcs/rc.rs:3689:0c57d9b75504","translation":"    /// 在下面这些情况下返回 [`None`]："}
+{"id":"library/alloc/src/rcs/rc.rs:3691:2e82003590e7","translation":"    /// 1. 里面的值已经被丢弃，或者已经被移走了。"}
+{"id":"library/alloc/src/rcs/rc.rs:3693:a9ec8081785e","translation":"    /// 2. 这个 `Weak` 没有指向任何分配出来的内存。"}
+{"id":"library/alloc/src/rcs/rc.rs:3695:8dfb3fa9c67b","translation":"    /// 3. 与这个 `Weak` 关联的、拥有那个值的引用，要么还没有完全构造好，要么不允许升级。"}
+{"id":"library/alloc/src/rcs/rc.rs:3697:fa7ef6e86537","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/rc.rs:3735:0c9fa741c711","translation":"    /// 获取指向这块已分配内存的强指针（也就是 `Rc`）的个数。"}
+{"id":"library/alloc/src/rcs/rc.rs:3737:f34ded4c94ec","translation":"    /// 如果 `self` 是用 [`Weak::new`] 创建的，这里会返回 0。"}
+{"id":"library/alloc/src/rcs/rc.rs:3744:760a56a6a465","translation":"    /// 获取指向这块已分配内存的 `Weak` 指针的个数。"}
+{"id":"library/alloc/src/rcs/rc.rs:3746:df75b22745cc","translation":"    /// 如果已经没有任何强指针了，这里会返回 0。"}
+{"id":"library/alloc/src/rcs/rc.rs:3761:8bb8873b4026","translation":"    /// 当指针悬空（不指向可用的内存）、也没有分配出来的 `RcInner` 时，返回 `None`"}
+{"id":"library/alloc/src/rcs/rc.rs:3762:2d86a30cbcd0","translation":"    /// （也就是说，这个 `Weak` 是用 `Weak::new` 创建的）。"}
+{"id":"library/alloc/src/rcs/rc.rs:3779:832735c6337a","translation":"    /// 在下面两种情况下返回 `true`：两个 `Weak` 指向同一块已分配的内存（比较方式和 [`ptr::addr_eq`] 相似）；或者"}
+{"id":"library/alloc/src/rcs/rc.rs:3780:6970f3aa5765","translation":"    /// 两者都不指向任何已分配的内存（因为它们是用 `Weak::new()` 创建的）。"}
+{"id":"library/alloc/src/rcs/rc.rs:3782:1bc7c6e54787","translation":"    /// 不过，这个函数会忽略宽指针的元数据（宽指针是除了地址还附带额外信息的指针，元数据就是那份额外信息）。"}
+{"id":"library/alloc/src/rcs/rc.rs:3784:8d2206d62e00","translation":"    /// # 注意"}
+{"id":"library/alloc/src/rcs/rc.rs:3786:0e3414f648f8","translation":"    /// 因为这里比较的是指针，所以用 `Weak::new()` 创建的各个值彼此相等，"}
+{"id":"library/alloc/src/rcs/rc.rs:3787:70734c3afd37","translation":"    /// 尽管它们并不指向任何已分配的内存。"}
+{"id":"library/alloc/src/rcs/rc.rs:3789:4e4891946102","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/rc.rs:3806:10ac24e84702","translation":"    /// 比较用 `Weak::new` 创建的值。"}
+{"id":"library/alloc/src/rcs/rc.rs:3829:ee9e9880b32c","translation":"    /// 丢弃这个 `Weak` 指针。"}
+{"id":"library/alloc/src/rcs/rc.rs:3831:fa7e0c5a47e2","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/rc.rs:3870:bd4bc54d22d0","translation":"    /// 克隆这个 `Weak` 指针，得到一个指向同一块已分配内存的新弱指针。"}
+{"id":"library/alloc/src/rcs/rc.rs:3872:fbe461af5da4","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/rc.rs:3902:00eadb370618","translation":"    /// 构造一个新的 `Weak<T>`，不分配任何内存。"}
+{"id":"library/alloc/src/rcs/rc.rs:3903:a2a0b123cef7","translation":"    /// 对返回值调用 [`upgrade`]，得到的总是 [`None`]。"}
+{"id":"library/alloc/src/rcs/rc.rs:3905:9521ae690e31","translation":"    /// [`upgrade`]: Weak::upgrade"}
+{"id":"library/alloc/src/rcs/rc.rs:3907:0bf444b32724","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/rc.rs:4042:2f6419d7eb6a","translation":"/// 求出指针所指的数据在 `RcInner` 里的偏移量（距离开头有多少个字节）。"}

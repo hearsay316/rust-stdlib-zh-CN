@@ -1,0 +1,31 @@
+{"id":"library/alloc/src/string.rs:192:3716c5e50c40","translation":"/// 并返回一个按 UTF-8 编码的 `&str`。这种做法也叫“字符串切片”（string slicing）。"}
+{"id":"library/alloc/src/string.rs:193:66d9692ade2e","translation":"/// 注意：如果给出的字节索引（按字节计数的位置编号）不是字符"}
+{"id":"library/alloc/src/string.rs:194:63241a944d21","translation":"/// 边界（字符在字节序列里开始或结束的位置），就会发生 panic（程序报错并中断操作）。详情见 [`is_char_boundary`]。关于字符串切片的更多细节，请看为"}
+{"id":"library/alloc/src/string.rs:195:9c0ab4312849","translation":"/// [`SliceIndex<str>`] 提供的那些实现。想要不会 panic 的"}
+{"id":"library/alloc/src/string.rs:196:3c2cc92789b1","translation":"/// 字符串切片版本，请用 [`get`]。"}
+{"id":"library/alloc/src/string.rs:198:d0f554e86675","translation":"/// [`OsString`]: ../../std/ffi/struct.OsString.html \"ffi::OsString\""}
+{"id":"library/alloc/src/string.rs:199:272688dbdbc8","translation":"/// [`SliceIndex<str>`]: core::slice::SliceIndex"}
+{"id":"library/alloc/src/string.rs:200:761614084bb4","translation":"/// [`as_bytes()`]: str::as_bytes"}
+{"id":"library/alloc/src/string.rs:201:82977ec049b1","translation":"/// [`get`]: str::get"}
+{"id":"library/alloc/src/string.rs:202:58fae0333c7e","translation":"/// [`is_char_boundary`]: str::is_char_boundary"}
+{"id":"library/alloc/src/string.rs:204:df62c79f9e0a","translation":"/// [`bytes`] 和 [`chars`] 这两个方法返回的都是迭代器（能一个一个取出元素的东西），分别用来遍历字符串的"}
+{"id":"library/alloc/src/string.rs:205:21e99def8e86","translation":"/// 字节和码点（Unicode 给每个字符分配的编号，可以粗略地当成一个字符）。如果想连同"}
+{"id":"library/alloc/src/string.rs:206:2c606c04f476","translation":"/// 字节索引一起遍历码点，请用 [`char_indices`]。"}
+{"id":"library/alloc/src/string.rs:208:21c56013233a","translation":"/// [`bytes`]: str::bytes"}
+{"id":"library/alloc/src/string.rs:209:81de4c0ff8c8","translation":"/// [`chars`]: str::chars"}
+{"id":"library/alloc/src/string.rs:210:209ae7740cc7","translation":"/// [`char_indices`]: str::char_indices"}
+{"id":"library/alloc/src/string.rs:212:8ebe04ec131c","translation":"/// # Deref（解引用）"}
+{"id":"library/alloc/src/string.rs:214:0ad5878d4143","translation":"/// `String` 实现了 <code>[Deref]<Target = [str]></code>，所以继承了 [`str`] 的全部"}
+{"id":"library/alloc/src/string.rs:215:8b6db1e1574f","translation":"/// 方法。此外，这意味着你可以把 `String` 传给一个"}
+{"id":"library/alloc/src/string.rs:216:0db096aa461d","translation":"/// 接受 [`&str`] 的函数，只要在前面加上一个和号（`&`）："}
+{"id":"library/alloc/src/string.rs:226:c0280f6fb121","translation":"/// 这样会从这个 `String` 创建出一个 [`&str`]，并把它传进去。这种"}
+{"id":"library/alloc/src/string.rs:227:bebc20b8c2d1","translation":"/// 转换的开销非常小，所以一般来说，函数都会接受"}
+{"id":"library/alloc/src/string.rs:228:d12eb2707e4d","translation":"/// [`&str`] 作为参数，除非它们需要 `String`，而且是出于某种具体的"}
+{"id":"library/alloc/src/string.rs:229:fad9b46f8033","translation":"/// 理由。"}
+{"id":"library/alloc/src/string.rs:231:b60aee61fe8a","translation":"/// 在某些情况下，Rust 没有足够的信息来完成这种"}
+{"id":"library/alloc/src/string.rs:232:7900041ff2f1","translation":"/// 转换，这种转换叫作 [`Deref`] 强制转换（解引用强制转换：编译器自动帮你顺着引用取出它指向的值，把一种引用变成另一种引用）。在下面的例子中，一个字符串"}
+{"id":"library/alloc/src/string.rs:233:094c4e07953f","translation":"/// 切片 [`&'a str`][`&str`] 实现了 `TraitExample` 这个 trait（接口，规定了一组方法），而函数"}
+{"id":"library/alloc/src/string.rs:234:c0d9f73c71c0","translation":"/// `example_func` 接受任何实现了这个 trait 的东西。在这个例子中，Rust"}
+{"id":"library/alloc/src/string.rs:235:f97ecb4c2b34","translation":"/// 需要做两次隐式（不用你写出来、自动进行的）转换，而 Rust 没有办法"}
+{"id":"library/alloc/src/string.rs:236:d4f1a16e08c7","translation":"/// 做到这一点。因此，下面的例子无法通过编译。"}
+{"id":"library/alloc/src/string.rs:249:b1b5af1b9248","translation":"/// 有两种行得通的替代做法。第一种是把"}

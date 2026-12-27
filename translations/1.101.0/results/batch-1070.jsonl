@@ -1,0 +1,34 @@
+{"id":"library/core/src/ptr/metadata.rs:36:d24bd39e6954","translation":"/// # `Pointee` trait"}
+{"id":"library/core/src/ptr/metadata.rs:38:cfdb04d172b7","translation":"/// 这个 trait 的要点是它的 `Metadata` 关联类型，"}
+{"id":"library/core/src/ptr/metadata.rs:39:46499c01f3d5","translation":"/// 如上所述，它是 `()`、`usize` 或 `DynMetadata<_>`。"}
+{"id":"library/core/src/ptr/metadata.rs:40:f28480970fde","translation":"/// 它会为每个类型自动实现。"}
+{"id":"library/core/src/ptr/metadata.rs:41:766037b7457b","translation":"/// 在泛型上下文中可以假定它已实现，即使没有对应的约束。"}
+{"id":"library/core/src/ptr/metadata.rs:44:996c5b972433","translation":"/// # 用法"}
+{"id":"library/core/src/ptr/metadata.rs:46:554074d67ad5","translation":"/// 裸指针可以分解为数据指针部分和元数据部分，"}
+{"id":"library/core/src/ptr/metadata.rs:47:bcb731b00261","translation":"/// 用的是它们的 [`to_raw_parts`] 方法。"}
+{"id":"library/core/src/ptr/metadata.rs:49:b7c77c57befa","translation":"/// 或者，可以只用 [`metadata`] 函数提取元数据。"}
+{"id":"library/core/src/ptr/metadata.rs:50:b2092b2f7106","translation":"/// 可以把一个引用传给 [`metadata`]，它会被隐式强制转换。"}
+{"id":"library/core/src/ptr/metadata.rs:52:a682749a8305","translation":"/// 一个（可能是宽的）指针可以从它的数据指针和元数据"}
+{"id":"library/core/src/ptr/metadata.rs:53:c4104fd5dfdc","translation":"/// 用 [`from_raw_parts`] 或 [`from_raw_parts_mut`] 重新拼装起来。"}
+{"id":"library/core/src/ptr/metadata.rs:55:a86704cea107","translation":"/// [`to_raw_parts`]: *const::to_raw_parts"}
+{"id":"library/core/src/ptr/metadata.rs:60:7ff446a91459","translation":"    /// 指向 `Self` 的指针和引用中元数据的类型。"}
+{"id":"library/core/src/ptr/metadata.rs:70:1d366d86b330","translation":"/// 指向实现了这个 trait 别名的类型的指针是“瘦”的。"}
+{"id":"library/core/src/ptr/metadata.rs:72:73019361726a","translation":"/// 这包括静态 `Sized` 的类型和 `extern` 类型。"}
+{"id":"library/core/src/ptr/metadata.rs:74:5326c1ffd78c","translation":"/// # 示例"}
+{"id":"library/core/src/ptr/metadata.rs:87:8d58cdfa9fd2","translation":"/// 提取指针的元数据部分。"}
+{"id":"library/core/src/ptr/metadata.rs:89:48d29b3f6000","translation":"/// `*mut T`、`&T` 或 `&mut T` 类型的值可以直接传给这个函数，"}
+{"id":"library/core/src/ptr/metadata.rs:90:5d43ec36fc91","translation":"/// 因为它们会隐式强制转换为 `*const T`。"}
+{"id":"library/core/src/ptr/metadata.rs:92:877eac44f579","translation":"/// # 示例"}
+{"id":"library/core/src/ptr/metadata.rs:104:9ff8b8a0842d","translation":"/// 用一个数据指针和元数据构成一个（可能是[宽][wide]的）裸指针。"}
+{"id":"library/core/src/ptr/metadata.rs:106:ad2cd8fecae5","translation":"/// 这个函数是安全的，但返回的指针不一定能安全地解引用。"}
+{"id":"library/core/src/ptr/metadata.rs:107:0e6071782c70","translation":"/// 对于切片，安全要求请看 [`slice::from_raw_parts`] 的文档。"}
+{"id":"library/core/src/ptr/metadata.rs:108:1f062e8fc497","translation":"/// 对于 trait 对象，元数据必须来自指向同一个底层被擦除类型的指针。"}
+{"id":"library/core/src/ptr/metadata.rs:110:307f366c198f","translation":"/// 如果你试图在泛型上下文中拆解一个 DST，以便以后重新构造，"}
+{"id":"library/core/src/ptr/metadata.rs:111:6f4d8565f7d8","translation":"/// 总是可以把 `*const T` 转换为 `*const ()` 来得到一个瘦指针。"}
+{"id":"library/core/src/ptr/metadata.rs:113:74d28e6506cb","translation":"/// [`slice::from_raw_parts`]: crate::slice::from_raw_parts"}
+{"id":"library/core/src/ptr/metadata.rs:114:1d8fbbde85fb","translation":"/// [wide]: core::ptr#thin-and-wide-pointers"}
+{"id":"library/core/src/ptr/metadata.rs:124:9282ed242f04","translation":"/// 和 [`from_raw_parts`] 的功能相同，只是"}
+{"id":"library/core/src/ptr/metadata.rs:125:649f410c4cde","translation":"/// 返回的是裸 `*mut` 指针，而不是裸 `*const` 指针。"}
+{"id":"library/core/src/ptr/metadata.rs:127:8de22bb46d22","translation":"/// 更多细节请看 [`from_raw_parts`] 的文档。"}
+{"id":"library/core/src/ptr/metadata.rs:137:130b49d8588a","translation":"/// `Dyn = dyn SomeTrait` 这种 trait 对象类型的元数据。"}
+{"id":"library/core/src/ptr/metadata.rs:139:f3e2803f644f","translation":"/// 它是一个指向虚表（virtual call table，虚调用表）的指针，"}

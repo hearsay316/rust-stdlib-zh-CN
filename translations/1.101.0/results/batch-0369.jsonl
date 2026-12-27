@@ -1,0 +1,30 @@
+{"id":"library/core/src/borrow.rs:45:1b145f355ae8","translation":"/// [`Rc<T>`]: ../../std/rc/struct.Rc.html"}
+{"id":"library/core/src/borrow.rs:46:ae7480d7b263","translation":"/// [`String`]: ../../std/string/struct.String.html"}
+{"id":"library/core/src/borrow.rs:47:8982929ac341","translation":"/// [`borrow`]: Borrow::borrow"}
+{"id":"library/core/src/borrow.rs:49:256e9a75e4a9","translation":"/// # 示例"}
+{"id":"library/core/src/borrow.rs:51:1dadec75638a","translation":"/// [`HashMap<K, V>`] 是一种存放数据的集合，键和值都归它所有。如果"}
+{"id":"library/core/src/borrow.rs:52:535f84d684ee","translation":"/// 键的实际数据被包在某种起管理作用的类型里，那么"}
+{"id":"library/core/src/borrow.rs:53:6d357e0d590f","translation":"/// 仍然应该可以只拿着一个引用去查找值，这个引用指向的是"}
+{"id":"library/core/src/borrow.rs:54:0a0e852b5fd5","translation":"/// 键的数据。举个例子，如果键是字符串，那么"}
+{"id":"library/core/src/borrow.rs:55:537855a2a779","translation":"/// 它多半会以 [`String`] 的形式存放在哈希表（按键快速查找数据的表）里，而查找时"}
+{"id":"library/core/src/borrow.rs:56:4903e0638887","translation":"/// 应该可以用 [`&str`][`str`] 来进行。因此，`insert` 需要处理的是"}
+{"id":"library/core/src/borrow.rs:57:df0c8d87715c","translation":"/// `String`，而 `get` 需要能使用 `&str`。"}
+{"id":"library/core/src/borrow.rs:59:3f26905adb7f","translation":"/// 稍微简化一下，`HashMap<K, V>` 中相关的部分看起来像"}
+{"id":"library/core/src/borrow.rs:60:c4818a48e7f0","translation":"/// 下面这样："}
+{"id":"library/core/src/borrow.rs:90:d111b2987655","translation":"/// 整个哈希表对键的类型 `K` 是泛型的（可以让同一份代码适用于多种类型）。由于这些键"}
+{"id":"library/core/src/borrow.rs:91:9b2d5aa58586","translation":"/// 要存放在哈希表里，所以这个类型必须拥有键的数据。"}
+{"id":"library/core/src/borrow.rs:92:db29b8198f5f","translation":"/// 插入键值对时，哈希表会拿到一个这样的 `K`，它需要"}
+{"id":"library/core/src/borrow.rs:93:584fadb68c75","translation":"/// 找到正确的哈希桶（哈希表里的小格子，数据该放在哪一格由它的哈希值决定），并检查这个键是否已经存在，"}
+{"id":"library/core/src/borrow.rs:94:c28bbfc6519d","translation":"/// 检查时依据的就是那个 `K`。因此它要求 `K: Hash + Eq`。"}
+{"id":"library/core/src/borrow.rs:96:0c6ea2d112e8","translation":"/// 然而，在哈希表里查找值时，如果必须提供一个"}
+{"id":"library/core/src/borrow.rs:97:f4cba729ae66","translation":"/// `K` 的引用作为要查找的键，就意味着每次都得先"}
+{"id":"library/core/src/borrow.rs:98:7f74e094a434","translation":"/// 创建这样一个拥有所有权的值。对于字符串键，这意味着只为了查找就得创建一个 `String`"}
+{"id":"library/core/src/borrow.rs:99:963f67fc565b","translation":"/// 值，哪怕手头有的只是一个"}
+{"id":"library/core/src/borrow.rs:100:aa7a9b59159b","translation":"/// `str`。"}
+{"id":"library/core/src/borrow.rs:102:fbfa18944dbe","translation":"/// 取而代之，`get` 方法对底层键数据的类型是泛型的，"}
+{"id":"library/core/src/borrow.rs:103:a88502e2f473","translation":"/// 这个类型在上面的方法签名里叫作 `Q`。它表明 `K`"}
+{"id":"library/core/src/borrow.rs:104:bc631475a327","translation":"/// 可以借用为 `Q`，做法是要求 `K: Borrow<Q>`。此外，再"}
+{"id":"library/core/src/borrow.rs:105:1b02621d44bd","translation":"/// 要求 `Q: Hash + Eq`，这就表明了一项要求：`K` 和 `Q`"}
+{"id":"library/core/src/borrow.rs:106:f4fce6a1709e","translation":"/// 对 `Hash` 和 `Eq` 这两个 trait（特征，用来规定一组方法的接口）的实现必须产生完全相同的"}
+{"id":"library/core/src/borrow.rs:107:547298818d68","translation":"/// 结果。"}
+{"id":"library/core/src/borrow.rs:109:ad07c6ff2ead","translation":"/// `get` 的实现尤其依赖于完全一致的"}

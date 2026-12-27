@@ -1,0 +1,28 @@
+{"id":"library/core/src/pin.rs:805:ca651bb17db3","translation":"//!     <code>self: [Pin]\\<[`&mut Self`]></code>，作为替代。"}
+{"id":"library/core/src/pin.rs:807:4b1a09a4c279","translation":"//!     因此，这个结构体*不能*是 [`#[repr(packed)]`][packed]。"}
+{"id":"library/core/src/pin.rs:809:a8b25ea45600","translation":"//! 3.  *结构化的销毁通知。*你必须维持"}
+{"id":"library/core/src/pin.rs:810:8f217a3041c5","translation":"//!     [`Drop` 保证][drop-guarantee]：一旦你的结构体被固定，这个结构体的存储不能"}
+{"id":"library/core/src/pin.rs:811:e24d0139d56d","translation":"//!     在不调用结构化固定字段的析构函数的情况下被重用。"}
+{"id":"library/core/src/pin.rs:813:594f2df84b41","translation":"//!     这可能很棘手，[`VecDeque<T>`] 就是一个例子：如果某个析构函数 panic 了，[`VecDeque<T>`] 的"}
+{"id":"library/core/src/pin.rs:814:f415a2bc7460","translation":"//!     析构函数可能无法对所有元素调用 [`drop`]。这违反了"}
+{"id":"library/core/src/pin.rs:815:b1ca117121f9","translation":"//!     [`Drop` 保证][drop-guarantee]，因为它可能导致元素被释放"}
+{"id":"library/core/src/pin.rs:816:6bd754fb4b92","translation":"//!     而没有调用它们的析构函数。"}
+{"id":"library/core/src/pin.rs:818:289c2de9bcee","translation":"//!     [`VecDeque<T>`] 没有固定投影，所以它的析构函数是健全的。如果它想"}
+{"id":"library/core/src/pin.rs:819:302619d4ac5e","translation":"//!     提供这样的结构化固定，它的析构函数就需要在有任何"}
+{"id":"library/core/src/pin.rs:820:0f8c10ed6b2b","translation":"//!     析构函数 panic 时中止进程。"}
+{"id":"library/core/src/pin.rs:822:f9cb57bc2336","translation":"//! 4.  你不能提供任何其他可能导致数据从结构化字段中被*移出*的操作，"}
+{"id":"library/core/src/pin.rs:823:919ca1b9c691","translation":"//!     当你的类型被固定时。例如，如果结构体包含一个"}
+{"id":"library/core/src/pin.rs:824:c3455e591dc9","translation":"//!     [`Option<T>`]，并且有一个类似 [`take`][Option::take] 的操作，类型为"}
+{"id":"library/core/src/pin.rs:825:73c3ee8fdcc5","translation":"//!     <code>fn([Pin]<[&mut Struct\\<T>][&mut]>) -> [`Option<T>`]</code>，"}
+{"id":"library/core/src/pin.rs:826:2d8284d848e2","translation":"//!     那么这个操作可以用来把一个 `T` 从一个已固定的 `Struct<T>` 中移出——这"}
+{"id":"library/core/src/pin.rs:827:054e85d421bb","translation":"//!     意味着对于保存这个数据的字段，固定不能是结构化的。"}
+{"id":"library/core/src/pin.rs:829:0e6dc021da88","translation":"//!     关于从已固定的类型中移出数据的一个更复杂的例子，"}
+{"id":"library/core/src/pin.rs:830:147fabe24073","translation":"//!     想象 [`RefCell<T>`] 有一个方法"}
+{"id":"library/core/src/pin.rs:831:e6d279d8dea5","translation":"//!     <code>fn get_pin_mut(self: [Pin]<[`&mut Self`]>) -> [Pin]<[`&mut T`]></code>。"}
+{"id":"library/core/src/pin.rs:832:f7e7c6cd60dc","translation":"//!     那么我们可以这样做："}
+{"id":"library/core/src/pin.rs:844:75025496e6c3","translation":"//!     这是灾难性的：它意味着我们可以先固定"}
+{"id":"library/core/src/pin.rs:845:71c6a13a4e4c","translation":"//!     [`RefCell<T>`] 的内容（使用 <code>[RefCell]::get_pin_mut</code>），然后用"}
+{"id":"library/core/src/pin.rs:846:ef80afe29b31","translation":"//!     我们后来得到的可变引用移动那个内容。"}
+{"id":"library/core/src/pin.rs:848:050ce8dff0c4","translation":"//! ### 结构化固定的例子"}
+{"id":"library/core/src/pin.rs:850:507febcfec94","translation":"//! 对于像 [`Vec<T>`] 这样的类型，两种可能（结构化固定或不固定）都"}
+{"id":"library/core/src/pin.rs:851:a27f12fc71c7","translation":"//! 有意义。一个有结构化固定的 [`Vec<T>`] 可以有 `get_pin`/`get_pin_mut`"}

@@ -1,0 +1,35 @@
+{"id": "library/alloc/src/rcs/rc.rs:2157:764267cec2fb", "translation": "    /// [`ptr::addr_eq`]。这个函数会忽略宽指针（除了地址还带着额外信息的指针）中的元数据（那部分额外信息）。"}
+{"id": "library/alloc/src/rcs/rc.rs:2159:2509f65e87ec", "translation": "    /// # 示例"}
+{"id": "library/alloc/src/rcs/rc.rs:2180:5b89e065f392", "translation": "    /// 创建一个指向给定 `Rc` 内部数据的可变引用。"}
+{"id": "library/alloc/src/rcs/rc.rs:2182:6c15cb3511e7", "translation": "    /// 如果还有其他 `Rc` 指针指向同一块分配的内存，那么 `make_mut` 会"}
+{"id": "library/alloc/src/rcs/rc.rs:2183:72e7672d0f64", "translation": "    /// 把内部的值 [`clone`] 到一块新分配的内存里，以保证对它的所有权是独有的。这种做法也"}
+{"id": "library/alloc/src/rcs/rc.rs:2184:b4db627ac2c5", "translation": "    /// 叫做写时复制（clone-on-write）。"}
+{"id": "library/alloc/src/rcs/rc.rs:2186:e6ee9f956ecc", "translation": "    /// 不过，如果没有其他 `Rc` 指针指向这块分配的内存，却有一些 [`Weak`]（弱指针）"}
+{"id": "library/alloc/src/rcs/rc.rs:2187:daf2a33a1caf", "translation": "    /// 指针，那么这些 [`Weak`] 指针就会和这块内存断开联系，内部的值也不会"}
+{"id": "library/alloc/src/rcs/rc.rs:2188:3bc22b1966db", "translation": "    /// 被克隆。"}
+{"id": "library/alloc/src/rcs/rc.rs:2190:9d2db3003452", "translation": "    /// 另请参见 [`get_mut`]，它会直接失败，而不是克隆内部的值"}
+{"id": "library/alloc/src/rcs/rc.rs:2191:531e9f27180c", "translation": "    /// 或者让 [`Weak`] 指针断开联系。"}
+{"id": "library/alloc/src/rcs/rc.rs:2193:4da8b8e1fa69", "translation": "    /// [`clone`]: Clone::clone"}
+{"id": "library/alloc/src/rcs/rc.rs:2194:22135bc95e63", "translation": "    /// [`get_mut`]: Rc::get_mut"}
+{"id": "library/alloc/src/rcs/rc.rs:2196:f0c61ed7dc08", "translation": "    /// # 示例"}
+{"id": "library/alloc/src/rcs/rc.rs:2214:f0bce25551b0", "translation": "    /// [`Weak`] 指针将会断开联系："}
+{"id": "library/alloc/src/rcs/rc.rs:2280:50b5590a0a60", "translation": "    /// 如果这是指向 `T` 的唯一引用，就把它取出来并返回。"}
+{"id": "library/alloc/src/rcs/rc.rs:2281:aec50bf77dd7", "translation": "    /// 否则，就克隆 `T`，并返回克隆出来的那份。"}
+{"id": "library/alloc/src/rcs/rc.rs:2283:be63683c5549", "translation": "    /// 假设 `rc_t` 的类型是 `Rc<T>`，这个函数在效果上等同于"}
+{"id": "library/alloc/src/rcs/rc.rs:2284:513b1aec94f8", "translation": "    /// `(*rc_t).clone()`，但会尽可能避免克隆内部的值。"}
+{"id": "library/alloc/src/rcs/rc.rs:2286:0d7af162b1d4", "translation": "    /// # 示例"}
+{"id": "library/alloc/src/rcs/rc.rs:2316:d35e3f35ca76", "translation": "    /// 尝试把 `Rc<dyn Any>` 向下转型（downcast，转回它本来的具体类型）。"}
+{"id": "library/alloc/src/rcs/rc.rs:2318:747e56002c32", "translation": "    /// # 示例"}
+{"id": "library/alloc/src/rcs/rc.rs:2348:8bc94d0c61be", "translation": "    /// 把 `Rc<dyn Any>` 向下转型（转回它本来的具体类型）。"}
+{"id": "library/alloc/src/rcs/rc.rs:2350:00d526fcb227", "translation": "    /// 想用安全的版本，请看 [`downcast`]。"}
+{"id": "library/alloc/src/rcs/rc.rs:2352:7bc82dd9b36a", "translation": "    /// # 示例"}
+{"id": "library/alloc/src/rcs/rc.rs:2367:071363d7aaf5", "translation": "    /// # 安全要求"}
+{"id": "library/alloc/src/rcs/rc.rs:2369:c1f8003d4749", "translation": "    /// 里面装的值必须是 `T` 类型。用错误的类型"}
+{"id": "library/alloc/src/rcs/rc.rs:2370:e4c5f20d6db2", "translation": "    /// 调用这个方法属于*未定义行为*（Rust 不规定会发生什么）。"}
+{"id": "library/alloc/src/rcs/rc.rs:2372:1a80ca57f97c", "translation": "    /// [`downcast`]: Self::downcast"}
+{"id": "library/alloc/src/rcs/rc.rs:2385:05c019ca1ab3", "translation": "    /// 分配一个 `RcInner<T>`，为内部值留出足够的空间；"}
+{"id": "library/alloc/src/rcs/rc.rs:2386:1473d7916847", "translation": "    /// 这个内部值可能大小不定，它的内存布局（数据在内存中的排列方式）由参数提供。"}
+{"id": "library/alloc/src/rcs/rc.rs:2388:785d13b7a4d5", "translation": "    /// 会用数据指针作为参数调用函数 `mem_to_rc_inner`，"}
+{"id": "library/alloc/src/rcs/rc.rs:2389:cec9e003ecbb", "translation": "    /// 它必须返回一个指向 `RcInner<T>` 的指针（可能是宽指针，即带额外信息的指针）。"}
+{"id": "library/alloc/src/rcs/rc.rs:2404:949d62e33fcf", "translation": "    /// 分配一个 `RcInner<T>`，为内部值留出足够的空间；"}
+{"id": "library/alloc/src/rcs/rc.rs:2405:c5094c9b0167", "translation": "    /// 这个内部值可能大小不定，它的内存布局（数据在内存中的排列方式）由参数提供，"}

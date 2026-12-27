@@ -1,0 +1,30 @@
+{"id": "library/core/src/pin.rs:1163:89ce328749e1", "translation": "    /// 和 `Pin::new_unchecked` 不同，这个方法是安全的，因为这个指针"}
+{"id": "library/core/src/pin.rs:1164:0f529ecf799d", "translation": "    /// `Ptr` 解引用到一个 [`Unpin`] 类型，这取消了固定保证。"}
+{"id": "library/core/src/pin.rs:1166:ff122aeff884", "translation": "    /// # 示例"}
+{"id": "library/core/src/pin.rs:1187:5963192cd8cc", "translation": "    /// 解包这个 `Pin<Ptr>`，返回底层的指针。"}
+{"id": "library/core/src/pin.rs:1189:eab80e59914d", "translation": "    /// 要安全地执行这个操作，要求这个固定指针"}
+{"id": "library/core/src/pin.rs:1190:a9bf137cfa73", "translation": "    /// 指向的数据实现 [`Unpin`]，这样我们在解包它时就可以忽略固定不变量。"}
+{"id": "library/core/src/pin.rs:1192:1be5f8cff327", "translation": "    /// # 示例"}
+{"id": "library/core/src/pin.rs:1216:86c535019324", "translation": "    /// 围绕一个指向某种类型的数据的引用构造一个新的 `Pin<Ptr>`，这个类型"}
+{"id": "library/core/src/pin.rs:1217:fcb9137eb699", "translation": "    /// 可能实现也可能不实现 [`Unpin`]。"}
+{"id": "library/core/src/pin.rs:1219:108153d17143", "translation": "    /// 如果 `pointer` 解引用到一个 [`Unpin`] 类型，就应该用 [`Pin::new`] 来"}
+{"id": "library/core/src/pin.rs:1220:36e1525c9808", "translation": "    /// 代替。"}
+{"id": "library/core/src/pin.rs:1222:14af595b4dbb", "translation": "    /// # 安全要求"}
+{"id": "library/core/src/pin.rs:1224:c82bde745501", "translation": "    /// 这个构造函数是不安全的，因为我们无法保证"}
+{"id": "library/core/src/pin.rs:1225:69d2007ddc97", "translation": "    /// `pointer` 所指向的数据是固定的。固定一个值的核心含义是做出"}
+{"id": "library/core/src/pin.rs:1226:8f64284d39a7", "translation": "    /// 这样的保证：这个值的数据不会被移动，它的存储也不会失效，直到"}
+{"id": "library/core/src/pin.rs:1227:92777967ab72", "translation": "    /// 它被丢弃。关于固定更详尽的解释，请看 [`pin` 模块文档][`pin` module docs]。"}
+{"id": "library/core/src/pin.rs:1229:3e10f4db62c2", "translation": "    /// 如果构造这个 `Pin<Ptr>` 的调用者没有确保 `Ptr`"}
+{"id": "library/core/src/pin.rs:1230:e6836c0ac81a", "translation": "    /// 所指向的数据是固定的，那就违反了 API 契约，并可能在之后的"}
+{"id": "library/core/src/pin.rs:1231:b25e9e1195d7", "translation": "    /// （甚至是安全的）操作中导致未定义行为。"}
+{"id": "library/core/src/pin.rs:1233:a39faffaf080", "translation": "    /// 使用这个方法时，你还对几个 trait 实现做出了"}
+{"id": "library/core/src/pin.rs:1234:666cbb6897df", "translation": "    /// 承诺（如果 `Ptr` 自身有的话）。最重要的是，它们"}
+{"id": "library/core/src/pin.rs:1235:c11b98dea050", "translation": "    /// 不能从它们的 `self` 参数中移出：`Pin::as_mut` 和"}
+{"id": "library/core/src/pin.rs:1236:6607c422f904", "translation": "    /// `Pin::as_ref` 会调用 `DerefMut::deref_mut` 和 `Deref::deref`，*在"}
+{"id": "library/core/src/pin.rs:1237:2bb611a87f6b", "translation": "    /// 指针类型 `Ptr` 上*，并期望这些方法维持固定"}
+{"id": "library/core/src/pin.rs:1238:3faaa6e3a454", "translation": "    /// 不变量。这些要求在"}
+{"id": "library/core/src/pin.rs:1239:d8b2fb1be187", "translation": "    /// [`PinSafePointer`] trait 上有更详细的说明，`Ptr` 必须遵守"}
+{"id": "library/core/src/pin.rs:1240:3f19c1c26a5f", "translation": "    /// 那个 trait 的安全要求。"}
+{"id": "library/core/src/pin.rs:1242:1a4e93d30532", "translation": "    /// 此外，调用这个方法时你承诺 `Ptr`"}
+{"id": "library/core/src/pin.rs:1243:da19a891effc", "translation": "    /// 解引用到的引用不会再被移出；特别是，"}
+{"id": "library/core/src/pin.rs:1244:9a7142b0ac1a", "translation": "    /// 必须不可能得到一个 `&mut Ptr::Target`，然后"}

@@ -1,0 +1,31 @@
+{"id":"library/std/src/sys/pal/windows/api.rs:145:f57460d51c71","translation":"/// 上运行。"}
+{"id":"library/std/src/sys/pal/windows/api.rs:161:8c9582780447","translation":"/// `SetFileInformationByHandle` 函数接收一个泛型参数的方式是"}
+{"id":"library/std/src/sys/pal/windows/api.rs:162:54f369f63d7c","translation":"/// 让用户指定类型（类 class）、一个指向数据的指针以及数据的"}
+{"id":"library/std/src/sys/pal/windows/api.rs:163:d58a5771fa73","translation":"/// 大小。这个 trait 让我们能够把这些信息附加到一个 Rust 类型上，这样"}
+{"id":"library/std/src/sys/pal/windows/api.rs:164:9615facad8d9","translation":"/// 就可以安全地调用 [`set_file_information_by_handle`] 了。"}
+{"id":"library/std/src/sys/pal/windows/api.rs:166:47298dc21fca","translation":"/// 这个 trait 在设计上可以支持大小可变的类型。"}
+{"id":"library/std/src/sys/pal/windows/api.rs:167:6ec35140665d","translation":"/// 不过，目前 Rust 的标准库只使用大小固定的结构。"}
+{"id":"library/std/src/sys/pal/windows/api.rs:169:a4c1c9169dd4","translation":"/// # 安全要求"}
+{"id":"library/std/src/sys/pal/windows/api.rs:171:a5efb103fcea","translation":"/// * `as_ptr` 必须返回一个指针，它指向的内存最多可以有 `size` 个字节可读。"}
+{"id":"library/std/src/sys/pal/windows/api.rs:172:4af39c6fac9f","translation":"/// * `CLASS` 必须准确地反映 `as_ptr` 所指向的类型。例如，"}
+{"id":"library/std/src/sys/pal/windows/api.rs:173:0bdf57188fb2","translation":"/// `FILE_BASIC_INFO` 结构对应的类是 `FileBasicInfo`。"}
+{"id":"library/std/src/sys/pal/windows/api.rs:175:de8dfdb8e705","translation":"    /// 要设置的信息的类型。"}
+{"id":"library/std/src/sys/pal/windows/api.rs:177:b9166feb09b3","translation":"    /// 一个指针，指向要设置的文件信息。"}
+{"id":"library/std/src/sys/pal/windows/api.rs:179:38c4fbaddf9d","translation":"    /// `as_ptr` 所指向的类型的大小。"}
+{"id":"library/std/src/sys/pal/windows/api.rs:182:b34bc8cce83d","translation":"/// 辅助 trait，用来为静态确定大小的类型实现 `SetFileInformation`。"}
+{"id":"library/std/src/sys/pal/windows/api.rs:239:d8bd1439fccc","translation":"/// 获取最近一个函数产生的错误。"}
+{"id":"library/std/src/sys/pal/windows/api.rs:240:64aca8ad3901","translation":"/// 必须在设置这个错误的函数之后立刻调用它，"}
+{"id":"library/std/src/sys/pal/windows/api.rs:241:593f11a7caa8","translation":"/// 以免被另一个函数覆盖掉。"}
+{"id":"library/std/src/sys/pal/windows/api.rs:247:7ecca28fd6e2","translation":"/// 一个错误码，也就是 [`get_last_error`] 返回的那种。"}
+{"id":"library/std/src/sys/pal/windows/api.rs:249:ecee65a1d695","translation":"/// 它通常是一个 16 位的 Win32 错误码，但也可能是一个 32 位的 HRESULT 或 NTSTATUS。"}
+{"id":"library/std/src/sys/pal/windows/api.rs:250:56e5361de281","translation":"/// 至于可能出现的错误，请查阅所调用的 Windows API 函数的文档。"}
+{"id":"library/std/src/sys/pal/windows/api.rs:268:e43b6bc156f2","translation":"    /// 成功不是错误。"}
+{"id":"library/std/src/sys/pal/windows/api.rs:269:9c64f7184de2","translation":"    /// 有些 Windows API 确实会用它来区分“返回零表示成功”和“返回值表示错误”，"}
+{"id":"library/std/src/sys/pal/windows/api.rs:270:2c3a340f095c","translation":"    /// 但我们绝不应该把它当作错误返回给用户。"}
+{"id":"library/std/src/sys/pal/windows/api.rs:296:8dec8ec795eb","translation":"/// 对 UNICODE_STRING 的一种封装，它等同于 `&[u16]`。"}
+{"id":"library/std/src/sys/pal/windows/api.rs:298:16d1e04df28b","translation":"/// 最好使用 `unicode_str!` 宏，因为针对 #143078 的缓解措施都在它里面。"}
+{"id":"library/std/src/sys/pal/windows/api.rs:300:086f8cd4be6b","translation":"/// 如果底层 UNICODE_STRING 的 MaximumLength 字段大于"}
+{"id":"library/std/src/sys/pal/windows/api.rs:301:32aca4e3edde","translation":"/// Length 字段，那么你可以通过查看字符串后面紧跟的"}
+{"id":"library/std/src/sys/pal/windows/api.rs:302:de2155559917","translation":"/// 那个 u16 来检验这个字符串是否以空字符结尾。除此之外，你不能指望它以空字符结尾。"}
+{"id":"library/std/src/sys/pal/windows/api.rs:336:2c1c2ff1e239","translation":"    /// 返回一个指针，指向底层的 UNICODE_STRING"}
+{"id":"library/std/src/sys/pal/windows/api.rs:342:d6a4f5650101","translation":"/// 从一个字符串字面量或一个 u16 数组创建 UnicodeStringRef。"}

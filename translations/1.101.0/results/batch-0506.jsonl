@@ -1,0 +1,30 @@
+{"id":"library/core/src/intrinsics/mir.rs:60:dd2d605f4aac","translation":"//!       各种语句和终止语句的写法，都设计得尽可能接近"}
+{"id":"library/core/src/intrinsics/mir.rs:61:b8fe4c711ec9","translation":"//!       Rust 本身类似概念的语法。完整列表见下文。"}
+{"id":"library/core/src/intrinsics/mir.rs:63:997868b2a1c6","translation":"//! # 示例"}
+{"id":"library/core/src/intrinsics/mir.rs:148:3c16ca8e6287","translation":"//! 我们也能触发那种要到编译器足够靠后的阶段才会出现的"}
+{"id":"library/core/src/intrinsics/mir.rs:149:3ff415d2c4c9","translation":"//! 编译失败："}
+{"id":"library/core/src/intrinsics/mir.rs:206:4c34e27096f2","translation":"//! # 语法"}
+{"id":"library/core/src/intrinsics/mir.rs:208:5fda94a3d4a1","translation":"//! 下面的列表完整地说明了各种 MIR 结构可以怎样创建。"}
+{"id":"library/core/src/intrinsics/mir.rs:209:e108d8cad770","translation":"//! 列表里没有的东西，都应当当作不支持；欢迎大家提交 PR（拉取请求，也就是请求把自己的代码合并进项目）。"}
+{"id":"library/core/src/intrinsics/mir.rs:211:d8c2ae5cf055","translation":"//! #### 局部变量"}
+{"id":"library/core/src/intrinsics/mir.rs:213:b6d23a71941f","translation":"//!  - 返回值所在的局部变量 `_0` 总是可以通过 `RET` 来访问。"}
+{"id":"library/core/src/intrinsics/mir.rs:214:d2dee37f8256","translation":"//!  - 函数参数可以用它们原本的名字来访问。"}
+{"id":"library/core/src/intrinsics/mir.rs:215:6ca3a27eaff0","translation":"//!  - 其余所有局部变量都需要先在某个地方用 `let` 声明，之后就能按名字访问。"}
+{"id":"library/core/src/intrinsics/mir.rs:217:0ee124a5a6eb","translation":"//! #### 位置（Place）"}
+{"id":"library/core/src/intrinsics/mir.rs:218:40f4e94e1cec","translation":"//!  - 局部变量会隐式地（也就是自动地，不用额外写代码）转换成位置。"}
+{"id":"library/core/src/intrinsics/mir.rs:219:7f8a8cf1dbf7","translation":"//!  - 访问字段、解引用（顺着指针取出它指向的东西）和索引都按平常的写法用。"}
+{"id":"library/core/src/intrinsics/mir.rs:220:1034af9a930b","translation":"//!  - 要访问枚举变体（variant，枚举的某一种取值）里的字段，可以用 [`Variant`] 和 [`Field`] 这两个关联函数，"}
+{"id":"library/core/src/intrinsics/mir.rs:221:129e473ff634","translation":"//!    详情请看它们的文档。"}
+{"id":"library/core/src/intrinsics/mir.rs:223:f47804aed62b","translation":"//! #### 操作数（Operand）"}
+{"id":"library/core/src/intrinsics/mir.rs:224:1749b8d8c53b","translation":"//!  - 位置会隐式地转换成 `Copy`（复制）操作数。"}
+{"id":"library/core/src/intrinsics/mir.rs:225:29b4c7079a88","translation":"//!  - `Move`（移动）操作数可以用 [`Move`] 来创建。"}
+{"id":"library/core/src/intrinsics/mir.rs:226:62d3f368aa3e","translation":"//!  - 常量代码块、字面量（直接写在代码里的值）、具名常量和常量参数都能直接使用。"}
+{"id":"library/core/src/intrinsics/mir.rs:227:e09439794a90","translation":"//!  - [`Static`] 和 [`StaticMut`] 可以用来创建指向静态变量的 `&T` 和 `*mut T`。它们在 MIR 里是"}
+{"id":"library/core/src/intrinsics/mir.rs:228:d8807ac6c593","translation":"//!    常量，也是访问静态变量的唯一方式。"}
+{"id":"library/core/src/intrinsics/mir.rs:230:4863398eaac2","translation":"//! #### 语句"}
+{"id":"library/core/src/intrinsics/mir.rs:231:63a57c16bd6b","translation":"//!  - 赋值语句就用 Rust 平常的赋值写法。"}
+{"id":"library/core/src/intrinsics/mir.rs:232:d963bf255f9f","translation":"//!  - [`StorageLive`]、[`StorageDead`]、[`StorageAlloc`] 这几种语句都有对应的关联函数。"}
+{"id":"library/core/src/intrinsics/mir.rs:234:8c8a5511332e","translation":"//! #### 右值（Rvalue）"}
+{"id":"library/core/src/intrinsics/mir.rs:236:1cc808bfddaf","translation":"//!  - 操作数会隐式地转换成 `Use`（使用）右值。"}
+{"id":"library/core/src/intrinsics/mir.rs:237:2d14883d865a","translation":"//!  - `&`、`&mut`、`addr_of!` 和 `addr_of_mut!` 都可以用来创建各自对应的右值。"}
+{"id":"library/core/src/intrinsics/mir.rs:238:3d42b7f333da","translation":"//!  - [`CastTransmute`]、[`CastPtrToPtr`]、[`CastUnsize`] 和 [`Discriminant`]"}

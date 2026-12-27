@@ -1,0 +1,31 @@
+{"id": "library/core/src/intrinsics/mod.rs:2273:bf28810446bf", "translation": "/// 这个intrinsic的安全版本，可以通过整数基本类型上的"}
+{"id": "library/core/src/intrinsics/mod.rs:2274:8153fe7e4d04", "translation": "/// `funnel_shl` 方法使用。例如 [`u32::funnel_shl`]。"}
+{"id": "library/core/src/intrinsics/mod.rs:2284:6a7a44ae4c0d", "translation": "/// 漏斗式右移（funnel shift，把两个数拼接成一个更宽的数再移位，最后只取其中一半）。"}
+{"id": "library/core/src/intrinsics/mod.rs:2286:e9e1f994e097", "translation": "/// 把 `a` 和 `b` 拼接起来（`a` 放在高的一半，也就是最高有效的那一半），"}
+{"id": "library/core/src/intrinsics/mod.rs:2287:eac2a3e0c41b", "translation": "/// 得到一个宽度加倍的整数。然后把这个整数向右移位，"}
+{"id": "library/core/src/intrinsics/mod.rs:2288:3b464802ef38", "translation": "/// 移的位数是 `shift`（先对 `T` 的位宽取模，也就是先求余数），再取出结果中"}
+{"id": "library/core/src/intrinsics/mod.rs:2289:7da3622ee800", "translation": "/// 低的一半。如果 `a` 和 `b` 相同，这个操作就等价于"}
+{"id": "library/core/src/intrinsics/mod.rs:2290:f162f6636db3", "translation": "/// 循环右移（rotate right）操作。"}
+{"id": "library/core/src/intrinsics/mod.rs:2292:60277c511dd7", "translation": "/// 如果 `shift` 大于或等于"}
+{"id": "library/core/src/intrinsics/mod.rs:2293:7bedd22904fa", "translation": "/// `T` 的位宽，就是未定义行为（Rust 不规定会发生什么）。"}
+{"id": "library/core/src/intrinsics/mod.rs:2295:e256ed190005", "translation": "/// 这个intrinsic更安全的版本，可以通过整数基本类型上的"}
+{"id": "library/core/src/intrinsics/mod.rs:2296:c6bdf5124f42", "translation": "/// `funnel_shr` 方法使用。例如 [`u32::funnel_shr`]。"}
+{"id": "library/core/src/intrinsics/mod.rs:2306:688e309fa4e0", "translation": "/// 无进位乘法（carryless multiply，像普通乘法一样逐位相乘，但加起来时不进位）。"}
+{"id": "library/core/src/intrinsics/mod.rs:2308:aa6f5967bac5", "translation": "/// 这个intrinsic的安全版本，可以通过整数基本类型上的"}
+{"id": "library/core/src/intrinsics/mod.rs:2309:43cbb61b9ef2", "translation": "/// `carryless_mul` 方法使用。例如 [`u32::carryless_mul`]。"}
+{"id": "library/core/src/intrinsics/mod.rs:2318:3d8d1e09078b", "translation": "/// 这是 [`core::ptr::read`] 的实现细节（内部处理方式），不应该"}
+{"id": "library/core/src/intrinsics/mod.rs:2319:a7a58de57ffc", "translation": "/// 在其他任何地方使用。它为什么存在，请看它的注释。"}
+{"id": "library/core/src/intrinsics/mod.rs:2321:89bf3fbdba1e", "translation": "/// 这个intrinsic *只能* 在指针是一个局部变量、并且不带投影（projection，比如在它上面再取字段）时调用，"}
+{"id": "library/core/src/intrinsics/mod.rs:2322:6e3f73fd9c10", "translation": "/// 也就是写成 `read_via_copy(ptr)`，而不是 `read_via_copy(*ptr)`；这样它"}
+{"id": "library/core/src/intrinsics/mod.rs:2323:f7d72d350f94", "translation": "/// 就自然满足运行时 MIR（编译器内部的一种中间表示）中关于操作数里解引用（deref，通过指针取值）的规则。"}
+{"id": "library/core/src/intrinsics/mod.rs:2329:6d9fb819f0e5", "translation": "/// 这是 [`core::ptr::write`] 的实现细节（内部处理方式），不应该"}
+{"id": "library/core/src/intrinsics/mod.rs:2330:986c964db229", "translation": "/// 在其他任何地方使用。它为什么存在，请看它的注释。"}
+{"id": "library/core/src/intrinsics/mod.rs:2332:b6f12d2be49a", "translation": "/// 这个intrinsic *只能* 在指针是一个局部变量、并且不带投影（projection，比如在它上面再取字段）时调用，"}
+{"id": "library/core/src/intrinsics/mod.rs:2333:bd5eccd27db2", "translation": "/// 也就是写成 `write_via_move(ptr, x)`，而不是 `write_via_move(*ptr, x)`；这样"}
+{"id": "library/core/src/intrinsics/mod.rs:2334:6bdac4023df7", "translation": "/// 它就自然满足运行时 MIR（编译器内部的一种中间表示）中关于操作数里解引用（deref，通过指针取值）的规则。"}
+{"id": "library/core/src/intrinsics/mod.rs:2340:d8d4c5c20a68", "translation": "/// 返回 'v' 里那个变体（variant，枚举的一种可能取值）对应的判别值（discriminant，用来区分不同变体的编号）；"}
+{"id": "library/core/src/intrinsics/mod.rs:2341:226e22a3f3f0", "translation": "/// 如果 `T` 没有判别值，就返回 `0`。"}
+{"id": "library/core/src/intrinsics/mod.rs:2343:840c7b16abdd", "translation": "/// 注意，和大多数intrinsic不同，调用它是安全的；"}
+{"id": "library/core/src/intrinsics/mod.rs:2344:b71ce6d72891", "translation": "/// 它不需要放在 `unsafe` 块里。"}
+{"id": "library/core/src/intrinsics/mod.rs:2345:6e4f5cda271b", "translation": "/// 因此，具体实现不能要求用户去维持"}
+{"id": "library/core/src/intrinsics/mod.rs:2346:fea10548f7e4", "translation": "/// 任何安全不变量（为了安全必须始终满足的条件）。"}

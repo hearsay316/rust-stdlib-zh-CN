@@ -1,0 +1,27 @@
+{"id":"library/core/src/sync/atomic.rs:127:5141be04a1ff","translation":"//! 更大尺寸的原子类型来实现的。例如，有些平台用 4 字节的原子"}
+{"id":"library/core/src/sync/atomic.rs:128:f38fa3ccc836","translation":"//! 指令来实现 `AtomicI8`。注意，这种模拟不应该"}
+{"id":"library/core/src/sync/atomic.rs:129:edf5f58071ab","translation":"//! 影响代码的正确性，只是需要知道有这么回事。"}
+{"id":"library/core/src/sync/atomic.rs:131:d7afa1e06f38","translation":"//! 这个模块里的原子类型可能并不是在所有平台上都可用。不过，"}
+{"id":"library/core/src/sync/atomic.rs:132:3bc604f0d802","translation":"//! 这里的原子类型都是广泛可用的，一般"}
+{"id":"library/core/src/sync/atomic.rs:133:899fde249d22","translation":"//! 可以认为它们存在。一些值得注意的例外是："}
+{"id":"library/core/src/sync/atomic.rs:135:a3b6c30559a2","translation":"//! * 使用 32 位指针的 PowerPC 和 MIPS 平台没有 `AtomicU64` 或"}
+{"id":"library/core/src/sync/atomic.rs:136:4584ba51d1db","translation":"//!   `AtomicI64` 类型。"}
+{"id":"library/core/src/sync/atomic.rs:137:178c81e4f2fb","translation":"//! * 像 ARMv4T 和 ARMv5TE 这样的老式 ARM 平台对原子的硬件"}
+{"id":"library/core/src/sync/atomic.rs:138:a7b315b6bc1b","translation":"//!   支持非常有限。裸机目标完全禁用了这个模块，"}
+{"id":"library/core/src/sync/atomic.rs:139:33b90567087c","translation":"//!   但 Linux 目标会[借助内核][use the kernel]来协助（这会"}
+{"id":"library/core/src/sync/atomic.rs:140:a81dd96a87e7","translation":"//!   带来性能损失）。直到 ARMv6K 及之后，ARM CPU 才"}
+{"id":"library/core/src/sync/atomic.rs:141:66ada2e28cf0","translation":"//!   在硬件上支持加载/存储和“比较并交换”（CAS）原子操作。"}
+{"id":"library/core/src/sync/atomic.rs:142:779453a66b63","translation":"//! * ARMv6-M 目标（`thumbv6m-*`）只提供 `load` 和 `store` 操作，不"}
+{"id":"library/core/src/sync/atomic.rs:143:f690e1129285","translation":"//!   支持“比较并交换”（CAS）操作，比如 `swap`、"}
+{"id":"library/core/src/sync/atomic.rs:144:297cbd2dd834","translation":"//!   `fetch_add` 等。完整的 CAS 支持在 ARMv7-M 和 ARMv8-M"}
+{"id":"library/core/src/sync/atomic.rs:145:b34fce2e33d7","translation":"//!   （`thumbv7m-*`、`thumbv7em*`、`thumbv8m.base-*` 和 `thumbv8m.main-*`）上是可用的。"}
+{"id":"library/core/src/sync/atomic.rs:147:aa440b2655a6","translation":"//! [use the kernel]: https://www.kernel.org/doc/Documentation/arm/kernel_user_helpers.txt"}
+{"id":"library/core/src/sync/atomic.rs:149:208bae9a901e","translation":"//! 注意，将来可能会加入一些同样不支持"}
+{"id":"library/core/src/sync/atomic.rs:150:d4c8d12fb1b7","translation":"//! 某些原子操作的平台。要写出可移植性最高的代码，就需要小心"}
+{"id":"library/core/src/sync/atomic.rs:151:dedda33b8417","translation":"//! 选择所用的原子类型。`AtomicUsize` 和 `AtomicIsize` 通常"}
+{"id":"library/core/src/sync/atomic.rs:152:fccebd065c3b","translation":"//! 是可移植性最好的，但即使如此，它们也不是在所有地方都可用。"}
+{"id":"library/core/src/sync/atomic.rs:153:bc383c93dabc","translation":"//! 作为参考，`std` 库要求有 `AtomicBool` 和指针大小的原子类型，而"}
+{"id":"library/core/src/sync/atomic.rs:154:7f6d8030e60d","translation":"//! `core` 不要求。"}
+{"id":"library/core/src/sync/atomic.rs:156:a922483777b5","translation":"//! `#[cfg(target_has_atomic)]` 属性可以用来根据"}
+{"id":"library/core/src/sync/atomic.rs:157:36e992570c08","translation":"//! 目标支持的位宽有条件地编译。它是一个键值"}
+{"id":"library/core/src/sync/atomic.rs:158:606ca1e42ae7","translation":"//! 选项，对每个支持的大小都设置一个，值是 \"8\"、\"16\"、\"32\"、\"64\"、"}

@@ -1,0 +1,29 @@
+{"id":"library/std/src/process.rs:2492:d9f1007857aa","translation":"    /// 分别使用 `stdout(Stdio::piped())` 或 `stderr(Stdio::piped())`。"}
+{"id":"library/std/src/process.rs:2494:e7f2230d0ad6","translation":"    /// # 示例"}
+{"id":"library/std/src/process.rs:2538:3bd3f5509151","translation":"/// 用指定的退出码终止当前进程。"}
+{"id":"library/std/src/process.rs:2540:ae3baf1b2bc2","translation":"/// 这个函数永远不会返回，它会立即终止当前"}
+{"id":"library/std/src/process.rs:2541:840cbd57546b","translation":"/// 进程。退出码会被传给底层操作系统，"}
+{"id":"library/std/src/process.rs:2542:217a7064c16f","translation":"/// 可以被另一个进程使用。"}
+{"id":"library/std/src/process.rs:2544:dda8675fd79f","translation":"/// 注意，因为这个函数永远不会返回，而且它会终止"}
+{"id":"library/std/src/process.rs:2545:e849346e08c0","translation":"/// 进程，所以当前栈或者任何其他线程的栈上的析构函数"}
+{"id":"library/std/src/process.rs:2546:6d70b5a90cbb","translation":"/// 都不会运行。如果需要干净地关闭，建议只在一个"}
+{"id":"library/std/src/process.rs:2547:e4e2d345a4e5","translation":"/// 已知的、不再有析构函数需要运行的点调用这个函数；"}
+{"id":"library/std/src/process.rs:2548:1ff1845e33d9","translation":"/// 或者更好的做法是，直接返回一个实现了 [`Termination`]"}
+{"id":"library/std/src/process.rs:2549:38e6548f5ee0","translation":"/// 的类型（例如 [`ExitCode`] 或 `Result`），从 `main` 函数返回，并完全避免使用这个"}
+{"id":"library/std/src/process.rs:2550:dccf99a0c88c","translation":"/// 函数："}
+{"id":"library/std/src/process.rs:2560:2ae60dc1b257","translation":"/// 在目前的实现中，这个函数会执行用 `atexit` 登记的退出处理函数，"}
+{"id":"library/std/src/process.rs:2561:7391b9775f66","translation":"/// 以及其他平台特有的退出处理函数（例如 ELF 共享对象的 `fini` 节）。"}
+{"id":"library/std/src/process.rs:2562:2619197c26ec","translation":"/// 这意味着 Rust 要求所有退出处理函数在任何时候都能安全地执行。"}
+{"id":"library/std/src/process.rs:2563:b726d973a7a0","translation":"/// 特别是，如果某个退出处理函数会清理一些可能被其他"}
+{"id":"library/std/src/process.rs:2564:b574a1348cdd","translation":"/// 线程并发访问的状态，就要求这个退出处理函数和那些"}
+{"id":"library/std/src/process.rs:2565:726545624bf6","translation":"/// 线程做适当的同步。（如果不提这个要求，另一种做法就是完全不运行退出处理函数，"}
+{"id":"library/std/src/process.rs:2566:fcb5978a2def","translation":"/// 而这被认为是不可取的。注意，从 `main` 返回也会调用 `exit`，所以把 `exit` 变成一个"}
+{"id":"library/std/src/process.rs:2567:919e9549a119","translation":"/// unsafe 操作也不是一个选项。）"}
+{"id":"library/std/src/process.rs:2569:623610bbe630","translation":"/// ## 平台特有的行为"}
+{"id":"library/std/src/process.rs:2571:0288ace7ee92","translation":"/// **Unix**：在类 Unix 平台上，检查退出码的父进程不太可能看到 `exit`"}
+{"id":"library/std/src/process.rs:2572:58b9ea90f509","translation":"/// 的全部 32 位。在大多数"}
+{"id":"library/std/src/process.rs:2573:45084517dca5","translation":"/// 类 Unix 平台上，只考虑最低的 8 位。"}
+{"id":"library/std/src/process.rs:2575:225e1ec5ec7d","translation":"/// 例如，这个例子的退出码在 Linux 上会是 `0`，但 `256`"}
+{"id":"library/std/src/process.rs:2576:29c4471d859a","translation":"/// 是在 Windows 上："}
+{"id":"library/std/src/process.rs:2584:43f4e2b184fd","translation":"/// ### 和 C 代码安全地互操作"}
+{"id":"library/std/src/process.rs:2586:0cb1f392f7a0","translation":"/// 在 Unix 上，这个函数目前是用 C 函数 `exit` [`exit`][C-exit] 实现的。截至"}

@@ -1,0 +1,24 @@
+{"id":"library/core/src/alloc/global.rs:108:247b1dce5746","translation":"///   传给 [`GlobalAlloc`] 上的底层方法是不允许的。在下面这几个函数"}
+{"id":"library/core/src/alloc/global.rs:109:d9a601512849","translation":"///   中的某一个被调用之前，用任何不是由这个函数的返回值派生出来的指针去访问这块分配背后的内存，"}
+{"id":"library/core/src/alloc/global.rs:110:c4ca6811aeff","translation":"///   都属于未定义行为（undefined behavior，Rust 不保证会发生什么），例如使用"}
+{"id":"library/core/src/alloc/global.rs:111:e1b9dd2b55e3","translation":"///   分配器可能自己留着的内部指针去访问。"}
+{"id":"library/core/src/alloc/global.rs:112:65a918f50a01","translation":"/// - 传给 [`dealloc`] 或 [`realloc`] 的指针，必须是通过调用 [`alloc`]、"}
+{"id":"library/core/src/alloc/global.rs:113:621c78f498ed","translation":"///   [`alloc_zeroed`] 或 [`realloc`] 得到的。特别是，不允许传入由底层的"}
+{"id":"library/core/src/alloc/global.rs:114:f31f1350c2c7","translation":"///   [`GlobalAlloc`] 上的方法返回的指针。"}
+{"id":"library/core/src/alloc/global.rs:115:c78a1492ba9c","translation":"/// - [`alloc`] 在把这块分配交给用户之前，会先把它的内容标记为未初始化（de-initialize，里面的值不能当作有效数据）。所以，即使"}
+{"id":"library/core/src/alloc/global.rs:116:f32a2d58eb7b","translation":"///   底层分配器由你掌控，而且你知道它已经明确地初始化过这块内存，"}
+{"id":"library/core/src/alloc/global.rs:117:ee2faa2f9680","translation":"///   你也不能指望它是已初始化的。对于会把分配变大的 [`realloc`]，这一条适用于"}
+{"id":"library/core/src/alloc/global.rs:118:e9f51b311fa6","translation":"///   新分配出来的那一部分。"}
+{"id":"library/core/src/alloc/global.rs:119:5034f5025f8e","translation":"/// - [`dealloc`] 会先把这块分配的内容标记为未初始化，再把它交给分配器。"}
+{"id":"library/core/src/alloc/global.rs:120:2bef44b3a69b","translation":"///   所以，即使你知道程序之前已经初始化过这块内存，分配器也"}
+{"id":"library/core/src/alloc/global.rs:121:10ae7058bec7","translation":"///   不能指望它是已初始化的。对于会把分配变小的 [`realloc`]，这一条适用于"}
+{"id":"library/core/src/alloc/global.rs:122:35625d5b17a7","translation":"///   被去掉的那一部分。"}
+{"id":"library/core/src/alloc/global.rs:124:6778b6e35bc5","translation":"/// [`alloc`]: ../../std/alloc/fn.alloc.html"}
+{"id":"library/core/src/alloc/global.rs:125:5fe858df2dc9","translation":"/// [`alloc_zeroed`]: ../../std/alloc/fn.alloc_zeroed.html"}
+{"id":"library/core/src/alloc/global.rs:126:9309708496f8","translation":"/// [`dealloc`]: ../../std/alloc/fn.dealloc.html"}
+{"id":"library/core/src/alloc/global.rs:127:530c9ed66195","translation":"/// [`realloc`]: ../../std/alloc/fn.realloc.html"}
+{"id":"library/core/src/alloc/global.rs:129:a1bdf3805342","translation":"/// 第一点意味着，你不能指望全局分配真的会发生，即使"}
+{"id":"library/core/src/alloc/global.rs:130:d9d98328b554","translation":"/// 源代码里明确写了全局分配。优化器可能会发现一些没用处的全局"}
+{"id":"library/core/src/alloc/global.rs:131:c1d90cc17570","translation":"/// 分配，然后把它们完全删掉，或者挪到栈上，这样一来就根本不会调用"}
+{"id":"library/core/src/alloc/global.rs:132:c9f8d4abaade","translation":"/// 全局分配器。优化器还可以进一步假定分配永远不会失败（infallible），于是，那些"}
+{"id":"library/core/src/alloc/global.rs:133:e42e6116eae9","translation":"/// 原本会因为分配器失败而失败的代码，现在可能突然就能正常工作了，因为优化器想办法绕开了"}

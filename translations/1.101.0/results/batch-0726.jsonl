@@ -1,0 +1,27 @@
+{"id": "library/core/src/mem/maybe_uninit.rs:99:c6752e36cd12", "translation": "/// 结果写到那里。如果调用者需要决定"}
+{"id": "library/core/src/mem/maybe_uninit.rs:100:8f74c5e189b6", "translation": "/// 存放结果的内存怎么分配，而且希望省掉"}
+{"id": "library/core/src/mem/maybe_uninit.rs:101:cd991f58d47c", "translation": "/// 不必要的移动，这个办法就有用。"}
+{"id": "library/core/src/mem/maybe_uninit.rs:119:ed9ef38263b0", "translation": "/// ## 逐个元素初始化数组"}
+{"id": "library/core/src/mem/maybe_uninit.rs:121:80bd92654090", "translation": "/// 可以用 `MaybeUninit<T>` 逐个初始化大型数组中的元素："}
+{"id": "library/core/src/mem/maybe_uninit.rs:144:2422bed2916c", "translation": "/// 也可以使用只初始化了一部分元素的数组。"}
+{"id": "library/core/src/mem/maybe_uninit.rs:145:872a0e134a61", "translation": "/// 这类数组可能出现在底层数据结构里。"}
+{"id": "library/core/src/mem/maybe_uninit.rs:166:d549c137513b", "translation": "/// ## 逐个字段初始化结构体"}
+{"id": "library/core/src/mem/maybe_uninit.rs:168:20091ab788b2", "translation": "/// 可以使用 `MaybeUninit<T>` 和 [`&raw mut`] 语法，逐个初始化结构体的字段："}
+{"id": "library/core/src/mem/maybe_uninit.rs:204:464ee73f7b60", "translation": "/// [`&raw mut`]: https://doc.rust-lang.org/reference/types/pointer.html#r-type.pointer.raw.constructor"}
+{"id": "library/core/src/mem/maybe_uninit.rs:205:dc286ee51177", "translation": "/// [validity]: ../../reference/behavior-considered-undefined.html#r-undefined.validity"}
+{"id": "library/core/src/mem/maybe_uninit.rs:207:c5d3965f7d4a", "translation": "/// 注意，这里没初始化填充字节（为了对齐留下的字节）。这没关系，因为它们不用"}
+{"id": "library/core/src/mem/maybe_uninit.rs:208:827d0db84b27", "translation": "/// 初始化。事实上，就算初始化了 `uninit` 的填充字节，复制结果时也会丢掉这些字节："}
+{"id": "library/core/src/mem/maybe_uninit.rs:209:dfcd3a61b353", "translation": "/// 无论 `uninit` 的填充字节里原来是什么，"}
+{"id": "library/core/src/mem/maybe_uninit.rs:210:95d641a994e1", "translation": "/// 它们在 `foo` 中都会是未初始化的。"}
+{"id": "library/core/src/mem/maybe_uninit.rs:212:1791bfe51a1a", "translation": "/// # 布局"}
+{"id": "library/core/src/mem/maybe_uninit.rs:214:1acd96b79723", "translation": "/// `MaybeUninit<T>` 保证与 `T` 有着相同的大小、对齐要求和 ABI（程序的二进制接口约定）："}
+{"id": "library/core/src/mem/maybe_uninit.rs:222:1700256a0154", "translation": "/// 不过，*包含* `MaybeUninit<T>` 的类型不一定保持原有的"}
+{"id": "library/core/src/mem/maybe_uninit.rs:223:8fbc7c6f98fb", "translation": "/// 内存布局（各部分在内存中的排法）。通常，Rust 不保证 `Foo<T>` 的字段顺序与"}
+{"id": "library/core/src/mem/maybe_uninit.rs:224:91acfee62d34", "translation": "/// `Foo<U>` 相同，即使 `T` 和 `U` 的大小和对齐要求都相同。另外，任何"}
+{"id": "library/core/src/mem/maybe_uninit.rs:225:ecc4bed1eb94", "translation": "/// 位值对 `MaybeUninit<T>` 都有效，因此编译器不能利用非零保证或空位填充（利用类型原本用不到的位模式）"}
+{"id": "library/core/src/mem/maybe_uninit.rs:226:e0585c59ca02", "translation": "/// 来优化。这可能会使类型变大："}
+{"id": "library/core/src/mem/maybe_uninit.rs:234:0a2712ab1c63", "translation": "/// 如果 `T` 可以安全地用于 FFI（让不同语言编写的代码互相调用的接口），`MaybeUninit<T>` 也可以。"}
+{"id": "library/core/src/mem/maybe_uninit.rs:236:0cfa5e826917", "translation": "/// 虽然 `MaybeUninit` 带有 `#[repr(transparent)]`（表明其大小、"}
+{"id": "library/core/src/mem/maybe_uninit.rs:237:461dec87b42c", "translation": "/// 对齐要求和 ABI 与 `T` 相同），上面提到的限制*仍然*成立。`Option<T>` 和"}
+{"id": "library/core/src/mem/maybe_uninit.rs:238:7e88bd9a90d1", "translation": "/// `Option<MaybeUninit<T>>` 的大小还是可能不同。含有一个"}
+{"id": "library/core/src/mem/maybe_uninit.rs:239:cb3a58722a77", "translation": "/// `T` 类型字段的类型，其布局和大小也可能不同于将该字段换成 `MaybeUninit<T>` 后的情况。"}

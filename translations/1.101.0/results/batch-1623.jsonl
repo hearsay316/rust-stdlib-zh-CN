@@ -1,0 +1,32 @@
+{"id":"library/std/src/panic.rs:309:9803bf389dad","translation":"/// 确保所有被捕获的变量都可以安全地跨越这个边界。这个"}
+{"id":"library/std/src/panic.rs:310:76cf0220b733","translation":"/// 约束的目的是在类型系统中编码[异常安全][rfc]的概念。大多数"}
+{"id":"library/std/src/panic.rs:311:b85308a0f399","translation":"/// 对这个函数的使用都不需要担心"}
+{"id":"library/std/src/panic.rs:312:5f9a1a04eb41","translation":"/// 这个约束，因为不含 `unsafe` 代码的程序天然就是展开安全的。如果"}
+{"id":"library/std/src/panic.rs:313:97f2e5ba2bc6","translation":"/// 它成了问题，可以用 [`AssertUnwindSafe`] 包装结构"}
+{"id":"library/std/src/panic.rs:314:f116c37bdb8f","translation":"/// 来快速断言这里的使用确实是展开安全的。"}
+{"id":"library/std/src/panic.rs:316:d07e97830ec0","translation":"/// [rfc]: https://rust-lang.github.io/rfcs/1236-stabilize-catch-panic.html"}
+{"id":"library/std/src/panic.rs:318:ac0203293a3a","translation":"/// # 注意"}
+{"id":"library/std/src/panic.rs:320:d7ca821e89ed","translation":"/// 这个函数**可能不会捕获所有的 Rust panic**。Rust panic"}
+{"id":"library/std/src/panic.rs:321:14ce1cb85fbe","translation":"/// 并不总是通过展开来实现的，也可以通过中止"}
+{"id":"library/std/src/panic.rs:322:ed00714309cc","translation":"/// 进程来实现。这个函数*只*捕获展开式 panic，不捕获"}
+{"id":"library/std/src/panic.rs:323:9aadf3ede74b","translation":"/// 那些中止进程的 panic。"}
+{"id":"library/std/src/panic.rs:325:53075a1648e0","translation":"/// 如果设置了自定义的 panic 钩子，它会在 panic 被捕获之前"}
+{"id":"library/std/src/panic.rs:326:dfee831daa64","translation":"/// 被调用，也就是在展开之前。"}
+{"id":"library/std/src/panic.rs:328:627f0c530d31","translation":"/// 虽然允许把外来异常展开进 Rust 代码（例如"}
+{"id":"library/std/src/panic.rs:329:f1f8703f8f02","translation":"/// 从 C++ 代码抛出的异常，或者用不同运行时编译或链接的 Rust 代码中的 `panic!`），"}
+{"id":"library/std/src/panic.rs:330:c5a992de9c77","translation":"/// 通过合适的 ABI（例如 `\"C-unwind\"`），"}
+{"id":"library/std/src/panic.rs:331:408ca00d726c","translation":"/// 但是用这个函数捕获这样的异常会有以下"}
+{"id":"library/std/src/panic.rs:332:8afbeb669966","translation":"/// 两种行为之一，而且具体是哪一种是未指定的："}
+{"id":"library/std/src/panic.rs:334:f722940c3e7f","translation":"/// * 在执行完 `f` 及其调用的函数的所有析构函数之后，"}
+{"id":"library/std/src/panic.rs:335:53eb0333b7ea","translation":"///   进程中止。"}
+{"id":"library/std/src/panic.rs:336:e334ce41ef68","translation":"/// * 函数返回一个 `Result::Err`，里面是一个不透明类型。"}
+{"id":"library/std/src/panic.rs:338:a4dd9e067de8","translation":"/// 最后，**一定要小心处理这个函数返回值的 drop**。如果它"}
+{"id":"library/std/src/panic.rs:339:adb3b4f9ae15","translation":"/// 是 `Err`，它就包含 panic 载荷，而 drop 它又可能"}
+{"id":"library/std/src/panic.rs:340:b7a6f4b4d01e","translation":"/// 引发 panic！"}
+{"id":"library/std/src/panic.rs:342:5c07bd816fd6","translation":"/// # 示例"}
+{"id":"library/std/src/panic.rs:362:c88947e5f6c9","translation":"/// 不调用 panic 钩子就触发一次 panic。"}
+{"id":"library/std/src/panic.rs:364:a773d3f0827f","translation":"/// 它的设计目的是和 [`catch_unwind`] 配合使用，例如"}
+{"id":"library/std/src/panic.rs:365:86cb67d73a2b","translation":"/// 把一次 panic 带过一层 C 代码。"}
+{"id":"library/std/src/panic.rs:367:9d7d3415f879","translation":"/// # 注意"}
+{"id":"library/std/src/panic.rs:369:a998ac7bebe0","translation":"/// 注意，Rust 中的 panic 并不总是通过展开来实现的，"}
+{"id":"library/std/src/panic.rs:370:208c9513f7a6","translation":"/// 也可能通过中止进程来实现。如果在"}

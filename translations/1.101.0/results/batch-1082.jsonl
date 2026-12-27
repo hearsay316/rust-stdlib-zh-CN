@@ -1,0 +1,23 @@
+{"id":"library/core/src/ptr/mod.rs:391:62574735b397","translation":"//! 暴露的来源信息由 [`expose_provenance`] 和 [`with_exposed_provenance`] 方法提供，"}
+{"id":"library/core/src/ptr/mod.rs:392:a9daea4c7555","translation":"//! 它们等价于指针和整数之间的 `as` 转换。"}
+{"id":"library/core/src/ptr/mod.rs:393:ed27cceab31f","translation":"//! - [`expose_provenance`] 很像 [`addr`]，但它还把这个"}
+{"id":"library/core/src/ptr/mod.rs:394:17926c94ab37","translation":"//!   指针的来源信息加到一个全局的“已暴露”来源信息列表里。（这个列表纯粹是概念上的，它的存在"}
+{"id":"library/core/src/ptr/mod.rs:395:2a95a4f9b6fc","translation":"//!   只是为了规范 Rust，在实际执行中并不真实存在，除了在"}
+{"id":"library/core/src/ptr/mod.rs:396:bccbdfdc2a55","translation":"//!   [Miri] 这样的工具中。）"}
+{"id":"library/core/src/ptr/mod.rs:397:7071f4eff0ff","translation":"//!   不受 Rust 抽象机控制的内存（例如 MMIO 寄存器）"}
+{"id":"library/core/src/ptr/mod.rs:398:a087373abe70","translation":"//!   总是被认为是已暴露的，只要这块内存和"}
+{"id":"library/core/src/ptr/mod.rs:399:f2b59dfe653f","translation":"//!   抽象机会使用的内存（例如栈、堆和静态变量）不相交。"}
+{"id":"library/core/src/ptr/mod.rs:400:9f04104a27f5","translation":"//! - [`with_exposed_provenance`] 可以用来构造一个带有这些之前"}
+{"id":"library/core/src/ptr/mod.rs:401:9a09faf85940","translation":"//!   “已暴露”的来源信息之一的指针。[`with_exposed_provenance`] 只接受 `addr: usize` 作为参数，所以"}
+{"id":"library/core/src/ptr/mod.rs:402:0d5533910a44","translation":"//!   和 [`with_addr`] 不同，没有任何信息表明返回的"}
+{"id":"library/core/src/ptr/mod.rs:403:2bd91e3bf937","translation":"//!   指针正确的来源信息是什么——而这正是让整数到指针的转换如此难以严格"}
+{"id":"library/core/src/ptr/mod.rs:404:16ff3ce490f7","translation":"//!   规范的原因！编译器会尽最大努力为你选取正确的来源信息但目前我们"}
+{"id":"library/core/src/ptr/mod.rs:405:e15577c262d3","translation":"//!   无法对得到的指针会有哪个来源信息提供任何保证。只有一件"}
+{"id":"library/core/src/ptr/mod.rs:406:6d5e1552f7a5","translation":"//!   事是清楚的：如果*没有*之前“已暴露”的来源信息能为"}
+{"id":"library/core/src/ptr/mod.rs:407:c2f83468edf0","translation":"//!   返回的指针的使用方式提供依据，程序就有未定义行为。"}
+{"id":"library/core/src/ptr/mod.rs:409:bc96ca07dda6","translation":"//! 只要有可能，我们就鼓励把代码移植到 [Strict Provenance] API 上，从而避免"}
+{"id":"library/core/src/ptr/mod.rs:410:48f0f50511aa","translation":"//! 需要暴露的来源信息。最大化这类代码的数量，对于避免"}
+{"id":"library/core/src/ptr/mod.rs:411:7fb285b96a1c","translation":"//! 规范的复杂性以及推广 [CHERI] 和 [Miri] 这样的工具是一个重大的胜利，它们可以"}
+{"id":"library/core/src/ptr/mod.rs:412:c252ee7f4ee2","translation":"//! 大大有助于提高人们对（不安全的）Rust 代码的信心。然而我们承认，这"}
+{"id":"library/core/src/ptr/mod.rs:413:f63c5409a301","translation":"//! 并不总是可能的，所以提供暴露的来源信息，作为一种明确地“选择退出”严格来源信息的"}
+{"id":"library/core/src/ptr/mod.rs:414:8bf9c466ead9","translation":"//! 定义良好的语义、“选择加入”定义不明确的"}

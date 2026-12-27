@@ -1,0 +1,35 @@
+{"id":"library/alloc/src/rcs/arc.rs:2193:c2ea64706a20","translation":"    /// [from_raw_in]: Arc::from_raw_in"}
+{"id":"library/alloc/src/rcs/arc.rs:2195:f96a649822c9","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/arc.rs:2251:c80601ec9574","translation":"    /// 如果两个 `Arc` 指向同一块已分配的内存，就返回 `true`，其思路类似于"}
+{"id":"library/alloc/src/rcs/arc.rs:2252:65aca47fa6a1","translation":"    /// [`ptr::addr_eq`]。这个函数会忽略宽指针（自身还附带元数据的指针）的元数据。"}
+{"id":"library/alloc/src/rcs/arc.rs:2254:ba3a911e08e5","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/arc.rs:2267:eb74c3af29b3","translation":"    /// [`ptr::eq`]: core::ptr::eq \"ptr::eq\""}
+{"id":"library/alloc/src/rcs/arc.rs:2277:b54ea6719d2f","translation":"    /// 分配一个 `ArcInner<T>`，为内部值留出足够的空间；这个内部值"}
+{"id":"library/alloc/src/rcs/arc.rs:2278:e3acaf0a14f1","translation":"    /// 可能是不固定大小的类型，它采用给定的内存布局（数据在内存里的排列方式）。"}
+{"id":"library/alloc/src/rcs/arc.rs:2280:3f85bc9d5c36","translation":"    /// 函数 `mem_to_arcinner` 会被调用，调用时传入的是数据指针，它"}
+{"id":"library/alloc/src/rcs/arc.rs:2281:72812773991f","translation":"    /// 必须返回指向 `ArcInner<T>` 的指针（这个指针可能是宽指针）。"}
+{"id":"library/alloc/src/rcs/arc.rs:2296:71b2bffd2ab4","translation":"    /// 分配一个 `ArcInner<T>`，为内部值留出足够的空间；这个内部值"}
+{"id":"library/alloc/src/rcs/arc.rs:2297:584de1461230","translation":"    /// 可能是不固定大小的类型，它采用给定的内存布局（数据在内存里的排列方式），"}
+{"id":"library/alloc/src/rcs/arc.rs:2298:183986abc1f4","translation":"    /// 如果分配失败，就返回一个错误。"}
+{"id":"library/alloc/src/rcs/arc.rs:2300:b6428570fe7d","translation":"    /// 函数 `mem_to_arcinner` 会被调用，调用时传入的是数据指针，它"}
+{"id":"library/alloc/src/rcs/arc.rs:2301:272e8fb5f025","translation":"    /// 必须返回指向 `ArcInner<T>` 的指针（这个指针可能是宽指针）。"}
+{"id":"library/alloc/src/rcs/arc.rs:2337:b2cd14851e2e","translation":"    /// 分配一个 `ArcInner<T>`，为一个不固定大小的内部值留出足够的空间。"}
+{"id":"library/alloc/src/rcs/arc.rs:2377:1df7770a3a43","translation":"    /// 分配一个具有给定长度的 `ArcInner<[T]>`。"}
+{"id":"library/alloc/src/rcs/arc.rs:2390:69fcf975dcd8","translation":"    /// 把切片（一段连续数据的视图）中的元素复制到新分配的 `Arc<[T]>` 中。"}
+{"id":"library/alloc/src/rcs/arc.rs:2392:79bbe2e59521","translation":"    /// 这个函数是 unsafe（不安全的，正确性要由调用者自己保证）的，因为调用者必须接管这些元素的所有权，或者要求 `T: Copy`，"}
+{"id":"library/alloc/src/rcs/arc.rs:2393:ce08fea9ca5e","translation":"    /// 或者要求 `T: TrivialClone`。"}
+{"id":"library/alloc/src/rcs/arc.rs:2406:9defdccf38d3","translation":"    /// 用一个已知元素个数的迭代器（用来逐个产出元素的对象）构建 `Arc<[T]>`。"}
+{"id":"library/alloc/src/rcs/arc.rs:2408:c399c9271810","translation":"    /// 如果元素个数是错的，行为就是未定义的（编译器不做任何保证，什么都可能发生）。"}
+{"id":"library/alloc/src/rcs/arc.rs:2459:a029980f020b","translation":"    /// 分配一个具有给定长度的 `ArcInner<[T]>`。"}
+{"id":"library/alloc/src/rcs/arc.rs:2474:37ef5410f18d","translation":"/// 用于 `From<&[T]>` 的特化（为特定类型提供专门实现的机制）trait。"}
+{"id":"library/alloc/src/rcs/arc.rs:2501:2caff898f724","translation":"    /// 克隆这个 `Arc` 指针。"}
+{"id":"library/alloc/src/rcs/arc.rs:2503:972d3f8c39e1","translation":"    /// 这会创建另一个指向同一块已分配内存的指针，并让"}
+{"id":"library/alloc/src/rcs/arc.rs:2504:6688de59005c","translation":"    /// 强引用计数增加。"}
+{"id":"library/alloc/src/rcs/arc.rs:2506:b1d9aa7f038f","translation":"    /// # 示例"}
+{"id":"library/alloc/src/rcs/arc.rs:2589:c305d336a7d0","translation":"    /// 为给定的 `Arc` 生成一个可变引用。"}
+{"id":"library/alloc/src/rcs/arc.rs:2591:cd3dbeba5489","translation":"    /// 如果还有其他 `Arc` 指针指向同一块已分配的内存，那么 `make_mut` 会"}
+{"id":"library/alloc/src/rcs/arc.rs:2592:3b3d606db021","translation":"    /// 把内部的值 [`clone`] 到一块新分配的内存里，以保证你是它唯一的主人。这种做法也"}
+{"id":"library/alloc/src/rcs/arc.rs:2593:c11d01bdfe9d","translation":"    /// 叫做写时复制（clone-on-write）。"}
+{"id":"library/alloc/src/rcs/arc.rs:2595:577c0603b2eb","translation":"    /// 不过，如果没有其他 `Arc` 指针指向这块内存，只存在一些 [`Weak`]"}
+{"id":"library/alloc/src/rcs/arc.rs:2596:401190277790","translation":"    /// 指针，那么这些 [`Weak`] 指针会被断开关联，内部的值不会"}
+{"id":"library/alloc/src/rcs/arc.rs:2597:9c7671f19180","translation":"    /// 被克隆。"}

@@ -1,0 +1,33 @@
+{"id":"library/core/src/pin.rs:1890:44ed0d00134b","translation":"/// 例如，当一个 `Pin<&T>` 被克隆时，得到的 `&T` 指向"}
+{"id":"library/core/src/pin.rs:1891:fea8661a4082","translation":"/// 同一个值。这个值已知是固定的，因为存在一个指向它的 `Pin<&T>`，"}
+{"id":"library/core/src/pin.rs:1892:b09fe4658943","translation":"/// 所以把 `clone` 返回的 `&T` 包进 `Pin` 是安全的。"}
+{"id":"library/core/src/pin.rs:1894:e5007edfa0fc","translation":"/// [`deref`]: Deref::deref"}
+{"id":"library/core/src/pin.rs:1895:fc9d08fde53f","translation":"/// [`deref_mut`]: DerefMut::deref_mut"}
+{"id":"library/core/src/pin.rs:1896:4d548370f61b","translation":"/// [`clone`]: Clone::clone"}
+{"id":"library/core/src/pin.rs:1897:fbedefc1603f","translation":"/// [`Arc`]: ../../std/sync/struct.Arc.html \"Arc\""}
+{"id":"library/core/src/pin.rs:1898:17247bec865e","translation":"/// [`Arc::get_mut`]: ../../std/sync/struct.Arc.html#method.get_mut \"Arc::get_mut\""}
+{"id":"library/core/src/pin.rs:1973:e16dcb914439","translation":"/// 通过就地固定一个 `value: T`，构造一个 <code>[Pin]<[&mut] T></code>。"}
+{"id":"library/core/src/pin.rs:1975:d07673b8d684","translation":"/// 和 [`Box::pin`] 不同，这不会创建新的堆分配。不过，如下面"}
+{"id":"library/core/src/pin.rs:1976:22887598a470","translation":"/// 所解释的，这个元素仍然可能最终在堆上。"}
+{"id":"library/core/src/pin.rs:1978:bc050d596bc9","translation":"/// 这个宏执行的局部固定通常被称为“栈”固定。"}
+{"id":"library/core/src/pin.rs:1979:23040954254d","translation":"/// 在 `async` 上下文之外，局部变量确实存储在栈上。但在"}
+{"id":"library/core/src/pin.rs:1980:f931cde72c21","translation":"/// `async` 函数或块中，任何跨越 `.await` 点的局部变量"}
+{"id":"library/core/src/pin.rs:1981:460b1e5949af","translation":"/// 都是 `Future` 捕获的状态的一部分，会使用"}
+{"id":"library/core/src/pin.rs:1982:7dac50c76634","translation":"/// 它们的存储。那个存储可以在堆上，也可以在栈上。因此，"}
+{"id":"library/core/src/pin.rs:1983:3f5da4569904","translation":"/// 局部固定是一个更准确的说法。"}
+{"id":"library/core/src/pin.rs:1985:ffdaf26d6aca","translation":"/// 如果给定值的类型没有实现 [`Unpin`]，那么这个宏"}
+{"id":"library/core/src/pin.rs:1986:52252307ec08","translation":"/// 会以一种阻止移动的方式把这个值固定在内存中。另一方面，"}
+{"id":"library/core/src/pin.rs:1987:d676ce810b21","translation":"/// 如果这个类型确实实现了 [`Unpin`]，<code>[Pin]<[&mut] T></code> 的行为"}
+{"id":"library/core/src/pin.rs:1988:a97369320275","translation":"/// 就像 <code>[&mut] T</code> 一样，像"}
+{"id":"library/core/src/pin.rs:1989:b20db65cb762","translation":"/// [`mem::replace()`][crate::mem::replace] 或 [`mem::take()`](crate::mem::take) 这样的操作"}
+{"id":"library/core/src/pin.rs:1990:ba096f955ce4","translation":"/// 会允许移动这个值。"}
+{"id":"library/core/src/pin.rs:1991:6b948257fcf0","translation":"/// 细节请看[`pin` 模块的 `Unpin` 一节][self#unpin]。"}
+{"id":"library/core/src/pin.rs:1993:e4c5b4dc4ba5","translation":"/// ## 示例"}
+{"id":"library/core/src/pin.rs:1995:f20c3de36fce","translation":"/// ### 基本用法"}
+{"id":"library/core/src/pin.rs:2012:5f7d19a287b9","translation":"/// ### 手动轮询一个 `Future`（没有 `Unpin` 约束）"}
+{"id":"library/core/src/pin.rs:2050:92f0686ca0d2","translation":"/// ### 和 `Coroutine` 一起使用"}
+{"id":"library/core/src/pin.rs:2089:92b1d331e0da","translation":"/// ## 备注"}
+{"id":"library/core/src/pin.rs:2091:8a8d0587e0ca","translation":"/// 正是因为值被固定到了局部存储，得到的 <code>[Pin]<[&mut] T></code>"}
+{"id":"library/core/src/pin.rs:2092:e22562602999","translation":"/// 引用最终借用了和那个块绑定的局部变量：它不能逃出那个块。"}
+{"id":"library/core/src/pin.rs:2094:5184408eae0e","translation":"/// 例如，下面的代码编译不过："}
+{"id":"library/core/src/pin.rs:2107:21f600d671a5","translation":"/// <details><summary>错误信息</summary>"}

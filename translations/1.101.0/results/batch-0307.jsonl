@@ -1,0 +1,31 @@
+{"id":"library/core/src/alloc/global.rs:284:97531b265843","translation":"    /// 如果本方法返回的是非空指针，那么这块内存的"}
+{"id":"library/core/src/alloc/global.rs:285:a58b54c6ee83","translation":"    /// 所有权（也就是由谁负责使用和释放它）就已经转交给了这个分配器；这块内存由 `ptr` 指向。"}
+{"id":"library/core/src/alloc/global.rs:286:a07561ccabbd","translation":"    /// 任何对旧 `ptr` 的访问都是未定义行为（Rust 不规定会发生什么），即使"}
+{"id":"library/core/src/alloc/global.rs:287:f54fff67ff6d","translation":"    /// 这块内存没有搬家、还留在原来的位置。现在，新返回的指针是唯一"}
+{"id":"library/core/src/alloc/global.rs:288:6547c61fc144","translation":"    /// 能用来访问这块内存的有效指针。"}
+{"id":"library/core/src/alloc/global.rs:290:519fab32944a","translation":"    /// 新的内存块是按 `layout` 分配的，"}
+{"id":"library/core/src/alloc/global.rs:291:87ecc35dc2d0","translation":"    /// 只是把其中的 `size`（大小）改成了 `new_size`，单位是字节。"}
+{"id":"library/core/src/alloc/global.rs:292:5bfed24a0805","translation":"    /// 之后用 `dealloc` 释放这块新内存时，必须使用这个新的布局。"}
+{"id":"library/core/src/alloc/global.rs:293:02747ebf0f52","translation":"    /// 新内存块中 `0..min(layout.size(), new_size)` 这个范围内的内容"}
+{"id":"library/core/src/alloc/global.rs:294:ca9711320f9b","translation":"    /// 保证与原来那块内存中的值相同。"}
+{"id":"library/core/src/alloc/global.rs:296:bdfacd52a2ec","translation":"    /// 如果本方法返回 null，那么这块内存的"}
+{"id":"library/core/src/alloc/global.rs:297:375e13aeadd7","translation":"    /// 所有权就没有转交给这个分配器，并且"}
+{"id":"library/core/src/alloc/global.rs:298:44cd5892acc2","translation":"    /// 这块内存里的内容没有发生任何改变。"}
+{"id":"library/core/src/alloc/global.rs:300:4e9ee3ba5f77","translation":"    /// # 安全要求"}
+{"id":"library/core/src/alloc/global.rs:302:f307c4830bd1","translation":"    /// 调用方必须保证："}
+{"id":"library/core/src/alloc/global.rs:304:a55aca5d87ae","translation":"    /// * `ptr` 是通过这个分配器分配出来的，"}
+{"id":"library/core/src/alloc/global.rs:306:535f91387057","translation":"    /// * `layout` 与当初分配那块内存"}
+{"id":"library/core/src/alloc/global.rs:307:938e817cfa03","translation":"    ///   时使用的布局相同，"}
+{"id":"library/core/src/alloc/global.rs:309:f8937443df75","translation":"    /// * `new_size` 大于零。"}
+{"id":"library/core/src/alloc/global.rs:311:bb714a1a04b6","translation":"    /// * `new_size` 向上取整到 `layout.align()` 最接近的倍数后，"}
+{"id":"library/core/src/alloc/global.rs:312:d439a046a9c4","translation":"    ///   不会溢出 `isize`（即超出它能表示的范围；也就是说，取整后的值必须小于或"}
+{"id":"library/core/src/alloc/global.rs:313:e0150d53e54f","translation":"    ///   等于 `isize::MAX`）。"}
+{"id":"library/core/src/alloc/global.rs:315:f0a7af67b6e7","translation":"    /// 如果不遵守这些要求，行为就是未定义的。"}
+{"id":"library/core/src/alloc/global.rs:317:a10af7c14829","translation":"    /// （扩展这个 trait 的子 trait 可能会对"}
+{"id":"library/core/src/alloc/global.rs:318:4837ec122973","translation":"    /// 行为给出更具体的限定，例如保证在收到大小为零的分配请求时"}
+{"id":"library/core/src/alloc/global.rs:319:fe7b64a5eb02","translation":"    /// 返回一个哨兵地址（专门用来表示某种特殊情况的地址）或空指针。）"}
+{"id":"library/core/src/alloc/global.rs:321:ab9afa448660","translation":"    /// # 错误"}
+{"id":"library/core/src/alloc/global.rs:323:1a91ff0dac03","translation":"    /// 如果新的布局不满足分配器对大小"}
+{"id":"library/core/src/alloc/global.rs:324:c744b3d71b6b","translation":"    /// 和对齐的要求，或者重新分配因为其他原因"}
+{"id":"library/core/src/alloc/global.rs:325:4e051cdaad4c","translation":"    /// 失败，就返回 null。"}
+{"id":"library/core/src/alloc/global.rs:327:0e4933d10db7","translation":"    /// 我们鼓励各实现在内存"}

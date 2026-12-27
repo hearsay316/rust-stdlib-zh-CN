@@ -1,0 +1,31 @@
+{"id":"library/core/src/mem/mod.rs:548:66df483e7835","translation":"/// 返回 `val` 所指向的值的类型的 [ABI] 要求的最小对齐值，"}
+{"id":"library/core/src/mem/mod.rs:549:041ebe275c46","translation":"/// 单位是字节。"}
+{"id":"library/core/src/mem/mod.rs:551:a950d67027bc","translation":"/// 只要 <code>T: [Sized]</code> 成立，这个函数就和 [`align_of::<T>()`][align_of] 完全一样，"}
+{"id":"library/core/src/mem/mod.rs:552:4d1b35895395","translation":"/// 不过它还能确定 `dyn Trait` 值所要求的对齐值，也就是"}
+{"id":"library/core/src/mem/mod.rs:553:894005af2309","translation":"/// 它背后那个具体类型（concrete type，实际的那种类型）的对齐值。"}
+{"id":"library/core/src/mem/mod.rs:555:43ebb6b59003","translation":"/// [ABI]: https://en.wikipedia.org/wiki/Application_binary_interface"}
+{"id":"library/core/src/mem/mod.rs:557:cffebe69e1c1","translation":"/// # 示例"}
+{"id":"library/core/src/mem/mod.rs:563:b06a2c3734f6","translation":"/// （注意：`i32` 的对齐值是 `4` 这一点[并没有保证][type-layout]；"}
+{"id":"library/core/src/mem/mod.rs:564:65eba915fbfe","translation":"/// 也就是说，例子里这条断言并不是在所有平台上都能通过。）"}
+{"id":"library/core/src/mem/mod.rs:566:3997345a2509","translation":"/// `dyn` 类型的不同值可能有不同的对齐值；"}
+{"id":"library/core/src/mem/mod.rs:567:770c9eaf9cbe","translation":"/// 可以用 `align_of_val` 查出这些对齐值："}
+{"id":"library/core/src/mem/mod.rs:577:fc48c5aeca77","translation":"/// [type-layout]: ../../reference/type-layout.html#r-layout.primitive"}
+{"id":"library/core/src/mem/mod.rs:587:a0462e403413","translation":"/// 返回 `val` 所指向的值的类型的 [ABI] 要求的最小对齐值，"}
+{"id":"library/core/src/mem/mod.rs:588:0392138ff82b","translation":"/// 单位是字节。"}
+{"id":"library/core/src/mem/mod.rs:590:568e2a55e0b5","translation":"/// 这个函数和 [`align_of_val()`] 完全一样，只是它可以直接用于裸指针（raw pointer，没有安全保证的指针），"}
+{"id":"library/core/src/mem/mod.rs:591:e0c5b4868b1f","translation":"/// 适用于某些场合：在这些场合，把指针转换"}
+{"id":"library/core/src/mem/mod.rs:592:352318a19c4d","translation":"/// 成 [`&` 引用][primitive@reference] 并因此受别名规则（aliasing rules，限制哪些引用可以同时使用同一块内存）约束，是不健全（可能破坏 Rust 的安全保证）的，或者并不合适。"}
+{"id":"library/core/src/mem/mod.rs:594:84048dd43373","translation":"/// [ABI]: https://en.wikipedia.org/wiki/Application_binary_interface"}
+{"id":"library/core/src/mem/mod.rs:596:e579a190b1f0","translation":"/// # 安全要求"}
+{"id":"library/core/src/mem/mod.rs:598:9b4d89128c7d","translation":"/// 如果把这个指针重新借用（reborrow，转成另一种引用来使用）为 `&T` 是安全的，那么调用这个函数就是安全的"}
+{"id":"library/core/src/mem/mod.rs:599:fa52e811c593","translation":"/// （这种情况下你也可以直接调用 [`align_of_val`]）。"}
+{"id":"library/core/src/mem/mod.rs:600:13eb7666a5b5","translation":"/// 否则，必须满足下面的条件："}
+{"id":"library/core/src/mem/mod.rs:602:fa1d491596df","translation":"/// - 如果 `T` 是 `Sized`，调用这个函数总是安全的。"}
+{"id":"library/core/src/mem/mod.rs:603:d0c92f2d2e85","translation":"/// - 如果 `T` 的未定大小尾部是："}
+{"id":"library/core/src/mem/mod.rs:604:34346ad30360","translation":"///     - [切片][slice] `[U]`、`str`，或者 [trait 对象][trait object] `dyn Trait`，那么*整个值*的大小"}
+{"id":"library/core/src/mem/mod.rs:605:662d85d0a8d3","translation":"///       （动态的尾部长度 + 大小固定的前缀）必须能装进 `isize` 能表示的范围里。"}
+{"id":"library/core/src/mem/mod.rs:606:319d9594105a","translation":"///       有一种特殊情况：如果动态尾部的长度是 0，这个函数"}
+{"id":"library/core/src/mem/mod.rs:607:caa29c259f3b","translation":"///       调用起来就是安全的。"}
+{"id":"library/core/src/mem/mod.rs:612:ebc544ee2414","translation":"///     - 目前不存在其他种类的未定大小尾部能满足这个"}
+{"id":"library/core/src/mem/mod.rs:613:e0969d36785b","translation":"///       函数的 trait 约束。如果将来引入了更多种类的未定大小尾部，必须先扩充这个"}
+{"id":"library/core/src/mem/mod.rs:614:22a7dc8589e7","translation":"///       函数的文档，然后才能把它用在这些类型上。"}

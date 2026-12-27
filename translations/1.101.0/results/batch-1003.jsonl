@@ -1,0 +1,28 @@
+{"id":"library/core/src/pin.rs:479:879e1d3cde43","translation":"//! 在那个栈帧离开作用域之前。"}
+{"id":"library/core/src/pin.rs:481:13593f53e249","translation":"//! 要让这样的侵入式数据结构工作，每个元素都在自己的数据中存储指向它的前驱"}
+{"id":"library/core/src/pin.rs:482:2854922c3f40","translation":"//! 和后继的指针，而不是由列表结构本身管理那些"}
+{"id":"library/core/src/pin.rs:483:a82b42656c1a","translation":"//! 指针。正是在这个意义上，这个结构是“侵入式”的：元素在更大的结构中如何"}
+{"id":"library/core/src/pin.rs:484:283543f3796d","translation":"//! 存储的细节“侵入”了元素"}
+{"id":"library/core/src/pin.rs:485:3eab1bd146e1","translation":"//! 类型本身的实现！"}
+{"id":"library/core/src/pin.rs:487:155ef07aa969","translation":"//! 这种数据结构的完整实现细节不在本文档的"}
+{"id":"library/core/src/pin.rs:488:fa472bc3fb56","translation":"//! 范围之内，但我们会讨论 [`Pin`] 如何能帮助做到这一点。"}
+{"id":"library/core/src/pin.rs:490:179466f6c724","translation":"//! 使用这样的侵入式模式，元素只有被固定后才能添加。如果我们想想"}
+{"id":"library/core/src/pin.rs:491:a68b1658da0f","translation":"//! 把未固定的值添加到这样的列表中会有什么后果，这一点就很清楚了："}
+{"id":"library/core/src/pin.rs:493:33f5f4251e8b","translation":"//! *移动*一个元素的数据或以其他方式使它失效，会让指回它的指针失效，"}
+{"id":"library/core/src/pin.rs:494:6659f4f0766c","translation":"//! 这些指针存储在它前面和后面的元素中。因此，为了健全地解引用"}
+{"id":"library/core/src/pin.rs:495:8d72dac5d910","translation":"//! 存储的指向下一个和上一个元素的指针，我们必须满足这个保证："}
+{"id":"library/core/src/pin.rs:496:0f45a22ff3d9","translation":"//! 没有任何东西使这些指针（它们指向我们不拥有的数据）失效。"}
+{"id":"library/core/src/pin.rs:498:a9609204a0fc","translation":"//! 此外，每个元素的 [`Drop`][Drop] 实现必须以某种方式通知它的"}
+{"id":"library/core/src/pin.rs:499:14e8c3c1bffe","translation":"//! 前驱和后继元素，在它被完全"}
+{"id":"library/core/src/pin.rs:500:61ebdd87e1e7","translation":"//! 销毁之前它应该从列表中被移除，否则指回它的指针会再次失效。"}
+{"id":"library/core/src/pin.rs:502:a95656bac776","translation":"//! 关键是，这意味着我们必须能够依赖 [`drop`] 总是在一个"}
+{"id":"library/core/src/pin.rs:503:24f28093a4de","translation":"//! 元素失效之前被调用。如果一个元素可以在没有"}
+{"id":"library/core/src/pin.rs:504:781e24fac3a3","translation":"//! 调用 [`drop`] 的情况下被释放或以其他方式失效，那么它的相邻元素中存储的指向它的指针就会"}
+{"id":"library/core/src/pin.rs:505:974c5707d79c","translation":"//! 变得无效，这会破坏这个数据结构。"}
+{"id":"library/core/src/pin.rs:507:69af677dd969","translation":"//! 因此，固定数据还附带[“`Drop` 保证”][drop-guarantee]。"}
+{"id":"library/core/src/pin.rs:509:da1bd38ce6d1","translation":"//! # 微妙细节和 `Drop` 保证"}
+{"id":"library/core/src/pin.rs:510:96db3baa1863","translation":"//! [subtle-details]: self#subtle-details-and-the-drop-guarantee"}
+{"id":"library/core/src/pin.rs:511:f9be78e6f8c3","translation":"//! [drop-guarantee]: self#subtle-details-and-the-drop-guarantee"}
+{"id":"library/core/src/pin.rs:513:3fdf7245bec1","translation":"//! 固定的目的*不仅仅*是防止一个值被*移动*，而是更"}
+{"id":"library/core/src/pin.rs:514:735506c92ddf","translation":"//! 一般地，能够依赖这个固定的值*保持有效**在一个特定位置***，在"}
+{"id":"library/core/src/pin.rs:515:83cf1e2d395f","translation":"//! 内存中。"}

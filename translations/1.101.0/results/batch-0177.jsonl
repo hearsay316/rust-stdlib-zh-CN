@@ -1,0 +1,32 @@
+{"id": "library/alloc/src/raw_vec/mod.rs:71:a10e36d78826", "translation": "/// 释放它占用的内存，但*不会*尝试对内容做 drop（销毁并清理）。至于 `RawVec`"}
+{"id": "library/alloc/src/raw_vec/mod.rs:72:dbdbc91d638f", "translation": "/// 里实际*存放*的东西，就要由 `RawVec` 的使用者自己负责了。"}
+{"id": "library/alloc/src/raw_vec/mod.rs:74:bc090e46151c", "translation": "/// 注意，零大小类型（不占内存的类型）的多余容量总是无限大，所以 `capacity()` 总是返回"}
+{"id": "library/alloc/src/raw_vec/mod.rs:75:6edfc37a1b74", "translation": "/// `usize::MAX`。因此，把这个类型先转成别的类型再转回来时要小心，也就是和"}
+{"id": "library/alloc/src/raw_vec/mod.rs:76:2aeda0576a16", "translation": "/// `Box<[T]>` 互转时，因为这时 `capacity()` 给出的不会是长度。"}
+{"id": "library/alloc/src/raw_vec/mod.rs:83:ad3e37675290", "translation": "/// 和 `RawVec` 类似，但它的泛型参数只有分配器（申请和归还内存的部件），没有元素类型。"}
+{"id": "library/alloc/src/raw_vec/mod.rs:85:c2c276a20e59", "translation": "/// 因此，所有方法都需要把内存布局（类型的大小和对齐方式）作为参数传进来。"}
+{"id": "library/alloc/src/raw_vec/mod.rs:87:281256f9dc29", "translation": "/// 这样分开以后，需要单态化（为每种具体类型单独生成一份代码）的代码量就少了，"}
+{"id": "library/alloc/src/raw_vec/mod.rs:88:ff851fac9c97", "translation": "/// 因为大多数操作并不需要实际的类型，只需要它的内存布局。"}
+{"id": "library/alloc/src/raw_vec/mod.rs:92:635f4c838837", "translation": "    /// 从不用于 ZST（零大小类型）；那种情况下，由 `capacity()` 负责返回 usize::MAX。"}
+{"id": "library/alloc/src/raw_vec/mod.rs:94:dc9a875123a9", "translation": "    /// # 安全要求"}
+{"id": "library/alloc/src/raw_vec/mod.rs:96:58e99b424173", "translation": "    /// `cap` 必须在 `0..=isize::MAX` 范围内。"}
+{"id": "library/alloc/src/raw_vec/mod.rs:107:3a456934a4fd", "translation": "    /// 创建容量尽可能大的 `RawVec`（在系统堆上，即程序动态分配内存的地方），"}
+{"id": "library/alloc/src/raw_vec/mod.rs:108:42d628268872", "translation": "    /// 而不分配内存。如果 `T` 的大小大于零，这会创建一个容量为"}
+{"id": "library/alloc/src/raw_vec/mod.rs:109:c99ea677fedb", "translation": "    /// `0` 的 `RawVec`。如果 `T` 是零大小类型，那么这会创建一个容量为"}
+{"id": "library/alloc/src/raw_vec/mod.rs:110:665d93bfa018", "translation": "    /// `usize::MAX` 的 `RawVec`。这个方法适合用来实现"}
+{"id": "library/alloc/src/raw_vec/mod.rs:111:3025acccba9b", "translation": "    /// 延迟分配（等到真正需要时才分配内存）。"}
+{"id": "library/alloc/src/raw_vec/mod.rs:117:05fce8b43230", "translation": "    /// 创建一个 `RawVec`（在系统堆上），它恰好具有"}
+{"id": "library/alloc/src/raw_vec/mod.rs:118:a3216d98f870", "translation": "    /// `[T; capacity]` 所需的容量和对齐要求。这个方法"}
+{"id": "library/alloc/src/raw_vec/mod.rs:119:d27d40f45830", "translation": "    /// 等价于调用 `RawVec::new`，条件是 `capacity` 为 `0`，或者 `T` 是"}
+{"id": "library/alloc/src/raw_vec/mod.rs:120:d97acea1affb", "translation": "    /// 零大小类型。注意，如果 `T` 是零大小类型，这意味着你得到的*不会*是"}
+{"id": "library/alloc/src/raw_vec/mod.rs:121:0bcf0037c8f4", "translation": "    /// 一个具有所请求容量的 `RawVec`。"}
+{"id": "library/alloc/src/raw_vec/mod.rs:123:8d3853bcfa46", "translation": "    /// `try_with_capacity` 的不会失败的版本"}
+{"id": "library/alloc/src/raw_vec/mod.rs:125:bb017ec67058", "translation": "    /// # 可能引发 panic 的情况"}
+{"id": "library/alloc/src/raw_vec/mod.rs:127:6b125a965dd4", "translation": "    /// 如果请求的容量超过 `isize::MAX` 字节，就会 panic（异常中断）。"}
+{"id": "library/alloc/src/raw_vec/mod.rs:129:bfc1797042b9", "translation": "    /// # 程序中止的情况"}
+{"id": "library/alloc/src/raw_vec/mod.rs:131:07f1b312ccd0", "translation": "    /// 内存不足（OOM）时中止程序。"}
+{"id": "library/alloc/src/raw_vec/mod.rs:139:2b565d970136", "translation": "    /// 和 `with_capacity` 类似，但保证缓冲区全部清零。"}
+{"id": "library/alloc/src/raw_vec/mod.rs:181:98b2f0a74255", "translation": "    /// 和 `with_capacity` 类似，但可以通过参数选择"}
+{"id": "library/alloc/src/raw_vec/mod.rs:182:e5110f27d626", "translation": "    /// 返回的 `RawVec` 使用哪个分配器。"}
+{"id": "library/alloc/src/raw_vec/mod.rs:192:0a04d8ff8d92", "translation": "    /// `self.reserve(len, 1)` 的一个专门版本，它要求调用者"}
+{"id": "library/alloc/src/raw_vec/mod.rs:193:74ad4a21ee2b", "translation": "    /// 保证 `len == self.capacity()`。"}

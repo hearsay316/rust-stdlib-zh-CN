@@ -1,0 +1,31 @@
+{"id":"library/core/src/ops/try_trait.rs:225:81bdffd41aee","translation":"/// `Residual` 类型重建，但也可以有额外的 `FromResidual` 实现，"}
+{"id":"library/core/src/ops/try_trait.rs:226:051af5fbaee6","translation":"/// 以支持和其他 `Try` 类型的相互转换。"}
+{"id":"library/core/src/ops/try_trait.rs:311:c3ace66ca377","translation":"    /// 从一个兼容的 `Residual` 类型构造这个类型。"}
+{"id":"library/core/src/ops/try_trait.rs:313:b47ef8803802","translation":"    /// 这个方法的实现应该和 `branch` 方法保持一致，"}
+{"id":"library/core/src/ops/try_trait.rs:314:24e476a3f955","translation":"    /// 使得应用 `?` 运算符会得到一个等价的残留值："}
+{"id":"library/core/src/ops/try_trait.rs:315:929d5c773b2a","translation":"    /// `FromResidual::from_residual(r).branch() --> ControlFlow::Break(r)`。"}
+{"id":"library/core/src/ops/try_trait.rs:316:37c1e9d529f9","translation":"    /// （当涉及相互转换时，并不要求残留值*完全相同*。）"}
+{"id":"library/core/src/ops/try_trait.rs:318:30c85206451f","translation":"    /// # 示例"}
+{"id":"library/core/src/ops/try_trait.rs:352:93f515a5c371","translation":"/// 允许取出以这个类型作为残留值的、实现了 [`Try`] 的规范类型，"}
+{"id":"library/core/src/ops/try_trait.rs:353:0c7d46ebaca3","translation":"/// 并且允许它持有一个 `O` 作为它的输出。"}
+{"id":"library/core/src/ops/try_trait.rs:355:a7e12f7ee886","translation":"/// 如果你把 `Try` trait 想成把一个类型拆分成它的 [`Try::Output`]"}
+{"id":"library/core/src/ops/try_trait.rs:356:d3fb6e854d93","translation":"/// 和 [`Try::Residual`] 两个部分，这就允许把它们重新组合起来。"}
+{"id":"library/core/src/ops/try_trait.rs:358:4770bb14da4e","translation":"/// 例如，"}
+{"id":"library/core/src/ops/try_trait.rs:359:6e45acca5c47","translation":"/// `Result<T, E>: Try<Output = T, Residual = Result<!, E>>`,"}
+{"id":"library/core/src/ops/try_trait.rs:360:64f248dfbddd","translation":"/// 而在另一个方向，"}
+{"id":"library/core/src/ops/try_trait.rs:361:3d7ca9fb9661","translation":"/// `<Result<!, E> as Residual<T>>::TryType = Result<T, E>`."}
+{"id":"library/core/src/ops/try_trait.rs:365:af86c395988b","translation":"    /// 这个元函数的“返回”类型。"}
+{"id":"library/core/src/ops/try_trait.rs:371:8cb3c79916cd","translation":"/// 在 `try {}` 块中使用，使得 `?` 脱糖时产生的类型"}
+{"id":"library/core/src/ops/try_trait.rs:372:ebca6785d8df","translation":"/// 取决于残留类型 `R` 和块的输出类型 `O`，"}
+{"id":"library/core/src/ops/try_trait.rs:373:188461983ca2","translation":"/// 但重要的是不取决于上下文类型，而如果我们"}
+{"id":"library/core/src/ops/try_trait.rs:374:718936757abe","translation":"/// 直接调用 `<_ as FromResidual>::from_residual(r)` 就会取决于它。"}
+{"id":"library/core/src/ops/try_trait.rs:392:27a2cd203fa7","translation":"/// 一个适配器，用来通过 `Try` 实现来实现非 try 的方法。"}
+{"id":"library/core/src/ops/try_trait.rs:394:284ed3a57ba0","translation":"/// 概念上和 `Result<T, !>` 相同，但在 trait"}
+{"id":"library/core/src/ops/try_trait.rs:395:bd7b2d154980","translation":"/// 求解和 inhabited 检查等方面需要的工作更少，因为它是一个明显的新类型"}
+{"id":"library/core/src/ops/try_trait.rs:396:355fe4dc77ba","translation":"/// （newtype），并且没有 `From` 约束散落在各处。"}
+{"id":"library/core/src/ops/try_trait.rs:398:c5acba9c7236","translation":"/// 目前没有计划公开暴露，所以只是 `pub(crate)`。"}
+{"id":"library/core/src/ops/try_trait.rs:403:e768e2efb720","translation":"    /// 包装一个一元函数，产生一个把输出包进 `NeverShortCircuit` 的函数。"}
+{"id":"library/core/src/ops/try_trait.rs:405:ef63ba30d2f3","translation":"    /// 这对于用 `try_` 方法实现不会失败的函数很有用，"}
+{"id":"library/core/src/ops/try_trait.rs:406:d1f378c7dedb","translation":"    /// 而不会在闭包中意外捕获额外的泛型参数。"}
+{"id":"library/core/src/ops/try_trait.rs:459:7d6b3314f0c6","translation":"/// 在你的类型上实现 `FromResidual<Yeet<T>>`，以在"}
+{"id":"library/core/src/ops/try_trait.rs:460:d5fd96e57347","translation":"/// 返回你的类型的函数中启用 `do yeet expr` 语法。"}

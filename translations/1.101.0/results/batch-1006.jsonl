@@ -1,0 +1,28 @@
+{"id": "library/core/src/pin.rs:607:50ce2ceb967a", "translation": "//! 你就必须把 [`Drop`][Drop] 当作隐式地接受 <code>self: [Pin]<[&mut] Self></code>。"}
+{"id": "library/core/src/pin.rs:609:a5acb1a4c38d", "translation": "//! 你应该像下面这样实现 [`Drop`]："}
+{"id": "library/core/src/pin.rs:626:96be220fbc99", "translation": "//! 函数 `inner_drop` 的签名就是 [`drop`] 在这种情况下*应该*有的签名。"}
+{"id": "library/core/src/pin.rs:627:18fab4d2c241", "translation": "//! 这确保你不会意外地以某种方式使用 `self`/`this`，"}
+{"id": "library/core/src/pin.rs:628:bea0529adb78", "translation": "//! 而这种方式和固定不变量相冲突。"}
+{"id": "library/core/src/pin.rs:630:88beed1f3f49", "translation": "//! 此外，如果你的类型是 [`#[repr(packed)]`][packed] 的，编译器会自动"}
+{"id": "library/core/src/pin.rs:631:2a35ca3d9eae", "translation": "//! 移动字段以便能丢弃它们。它甚至可能对"}
+{"id": "library/core/src/pin.rs:632:a985969b2cb3", "translation": "//! 碰巧对齐得足够好的字段这样做。因此，你不能"}
+{"id": "library/core/src/pin.rs:633:d478317160bc", "translation": "//! 对 [`#[repr(packed)]`][packed] 类型使用固定。"}
+{"id": "library/core/src/pin.rs:635:b2d45b469ece", "translation": "//! ### 为将用作 [`Pin`] 固定指针的指针类型实现 [`Drop`]"}
+{"id": "library/core/src/pin.rs:637:124c4d2d2f4b", "translation": "//! 还应该注意，创建某种类型 `Ptr` 的固定指针*也*"}
+{"id": "library/core/src/pin.rs:638:f475d063f922", "translation": "//! 对 `Ptr` 类型必须如何实现 [`Drop`]"}
+{"id": "library/core/src/pin.rs:639:65cfe22573c8", "translation": "//! （以及 [`Deref`] 和 [`DerefMut`]）有影响！在实现一个可能被用作"}
+{"id": "library/core/src/pin.rs:640:7b387b1b1dfd", "translation": "//! 固定指针的指针类型时，你也必须像上面描述的那样小心，不要在"}
+{"id": "library/core/src/pin.rs:641:3db18bb00040", "translation": "//! [`Drop`]、[`Deref`] 或 [`DerefMut`] 的"}
+{"id": "library/core/src/pin.rs:642:31c1f045eccd", "translation": "//! 实现中*移动*或以其他方式使被指向的东西失效。"}
+{"id": "library/core/src/pin.rs:644:c9b48aced6ab", "translation": "//! ## “赋值”已固定的数据"}
+{"id": "library/core/src/pin.rs:646:7daa72292753", "translation": "//! 虽然一般来说，通过一个 [`Pin<Ptr>`] 交换数据或赋值是无效的，原因和"}
+{"id": "library/core/src/pin.rs:647:927f7f780f2e", "translation": "//! 重用一个已固定对象的内存是无效的原因相同，但如果在实现时针对"}
+{"id": "library/core/src/pin.rs:648:ad8ed104b646", "translation": "//! 被修改的那个具体数据结构的需要特别小心，就可以有效地做到。"}
+{"id": "library/core/src/pin.rs:649:70f21a7c4160", "translation": "//! 例如，赋值函数必须知道如何更新所有对已固定"}
+{"id": "library/core/src/pin.rs:650:a6a52ad031d5", "translation": "//! 地址的使用（以及任何其他为满足该类型有效性所必需的不变量）。对于"}
+{"id": "library/core/src/pin.rs:651:dd3c76dc2bdc", "translation": "//! [`Unmovable`]（来自上面的例子），我们可以像这样写一个赋值函数："}
+{"id": "library/core/src/pin.rs:687:5b136f90f8bd", "translation": "//! 虽然我们不能让编译器替我们做赋值，但可以为"}
+{"id": "library/core/src/pin.rs:688:04bdb4c33782", "translation": "//! 可能需要它的类型编写这样的专门函数。"}
+{"id": "library/core/src/pin.rs:690:f1282209ff54", "translation": "//! 注意，*确实*可以通过 [`Pin::set()`] 泛型地通过一个 [`Pin<Ptr>`] 赋值。"}
+{"id": "library/core/src/pin.rs:691:a58f18288cd6", "translation": "//! 这不会违反任何保证，因为它会先对被指向的值运行 [`drop`]，然后"}
+{"id": "library/core/src/pin.rs:692:6051e2d87b2a", "translation": "//! 再赋新值。因此，[`drop`] 实现仍然有机会在"}

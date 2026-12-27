@@ -1,0 +1,30 @@
+{"id":"library/core/src/ops/range.rs:1263:916d11b79300","translation":"/// 从 `RangeBounds::start_bound` 或 `RangeBounds::end_bound` 其中之一。"}
+{"id":"library/core/src/ops/range.rs:1267:62ee54a4dbb5","translation":"    /// 一个仅供内部使用的辅助函数，为 `split_off` 和"}
+{"id":"library/core/src/ops/range.rs:1268:ac7d139b5c12","translation":"    /// `split_off_mut` 返回这个单侧范围的边界。"}
+{"id":"library/core/src/ops/try_trait.rs:4:cf31f7c484fb","translation":"/// `?` 运算符和 `try {}` 块。"}
+{"id":"library/core/src/ops/try_trait.rs:6:054084be318c","translation":"/// `try_*` 方法通常涉及一个实现了这个 trait 的类型。例如，"}
+{"id":"library/core/src/ops/try_trait.rs:7:e7f31e8d7ea7","translation":"/// 传给 [`Iterator::try_fold`] 和"}
+{"id":"library/core/src/ops/try_trait.rs:8:29442e4cfac0","translation":"/// [`Iterator::try_for_each`] 的闭包必须返回这样一个类型。"}
+{"id":"library/core/src/ops/try_trait.rs:10:783340ddb148","translation":"/// `Try` 类型通常是那些包含两类或更多类值的类型，"}
+{"id":"library/core/src/ops/try_trait.rs:11:7962fe87a0b3","translation":"/// 其中某个子集如此经常通过提前返回来处理，以至于"}
+{"id":"library/core/src/ops/try_trait.rs:12:c1dd01ed0525","translation":"/// 值得提供一种简洁（但仍然可见）的语法来让这件事变得容易。"}
+{"id":"library/core/src/ops/try_trait.rs:14:ded12f044962","translation":"/// 这最常见于用 [`Result`] 和 [`Option`] 进行错误处理。"}
+{"id":"library/core/src/ops/try_trait.rs:15:519c1f89487e","translation":"/// 这个 trait 最典型的实现是在 [`ControlFlow`] 上。"}
+{"id":"library/core/src/ops/try_trait.rs:17:f3c479773bc5","translation":"/// # 在泛型代码中使用 `Try`"}
+{"id":"library/core/src/ops/try_trait.rs:19:fb406ecd04d9","translation":"/// `Iterator::try_fold` 在 Rust 1.27 中被稳定下来供调用，但"}
+{"id":"library/core/src/ops/try_trait.rs:20:93a14edcbce1","translation":"/// 这个 trait 要新得多。为了说明各种关联类型和"}
+{"id":"library/core/src/ops/try_trait.rs:21:e13f8f94b2f1","translation":"/// 方法，让我们实现我们自己的版本。"}
+{"id":"library/core/src/ops/try_trait.rs:23:39091a093b07","translation":"/// 提醒一下，一个不会失败的 fold 版本看起来大致像这样："}
+{"id":"library/core/src/ops/try_trait.rs:37:06f231fc63ac","translation":"/// 所以 `f` 不能只返回一个 `A`，我们需要它返回某个其他"}
+{"id":"library/core/src/ops/try_trait.rs:38:0467fe9a331d","translation":"/// 类型，这个类型在“不短路”的路径上产生一个 `A`。方便的是，"}
+{"id":"library/core/src/ops/try_trait.rs:39:dc99cc4fe428","translation":"/// 这也是我们需要从这个函数返回的类型。"}
+{"id":"library/core/src/ops/try_trait.rs:41:eaa67fe07f4c","translation":"/// 让我们为那个类型添加一个新的泛型参数 `R`，并把它约束到"}
+{"id":"library/core/src/ops/try_trait.rs:42:9285979a9d6d","translation":"/// 我们想要的输出类型："}
+{"id":"library/core/src/ops/try_trait.rs:55:ecd0e865d621","translation":"/// 如果我们遍历完了整个迭代器，就需要把累加器"}
+{"id":"library/core/src/ops/try_trait.rs:56:2567bc0f492c","translation":"/// 用 [`Try::from_output`] 包装成返回类型："}
+{"id":"library/core/src/ops/try_trait.rs:76:5b9441f53c29","translation":"/// 我们还需要 [`FromResidual::from_residual`] 来把残留值转换回"}
+{"id":"library/core/src/ops/try_trait.rs:77:53d5040b127e","translation":"/// 原来的类型。但因为它是 `Try` 的超 trait，我们不"}
+{"id":"library/core/src/ops/try_trait.rs:78:c5e193667311","translation":"/// 需要在约束中提到它。所有实现了 `Try` 的类型都可以"}
+{"id":"library/core/src/ops/try_trait.rs:79:34b64b8ede5f","translation":"/// 从它们对应的残留值重建，所以我们直接调用它："}
+{"id":"library/core/src/ops/try_trait.rs:99:97d42f62fc13","translation":"/// 但这个“调用 `branch`，然后对它 `match`，并且 `return`，如果它是"}
+{"id":"library/core/src/ops/try_trait.rs:100:3ded4c948b38","translation":"/// 一个 `Break`”正是 `?` 运算符内部发生的事情。所以与其"}

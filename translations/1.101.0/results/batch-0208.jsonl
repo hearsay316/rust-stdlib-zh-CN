@@ -1,0 +1,29 @@
+{"id":"library/alloc/src/rcs/rc.rs:23:d842192e430b","translation":"//! [`Weak`] 指针。[`Weak`] 指针可以被[`upgrade`][upgrade]（升级）"}
+{"id":"library/alloc/src/rcs/rc.rs:24:eae1f9b7e6ee","translation":"//! 成一个 [`Rc`]，但如果那块已分配内存里存放的值已经被丢弃，这次调用会返回 [`None`]。"}
+{"id":"library/alloc/src/rcs/rc.rs:25:561fc1ebcab2","translation":"//! 换句话说，`Weak` 指针不会让那块内存里的值"}
+{"id":"library/alloc/src/rcs/rc.rs:26:b0e8dc61943a","translation":"//! 一直存活；不过，它们*确实*会让那块已分配的内存"}
+{"id":"library/alloc/src/rcs/rc.rs:27:5df158172293","translation":"//! （也就是存放内部值的那块后备存储空间）一直存活。"}
+{"id":"library/alloc/src/rcs/rc.rs:29:b1c2938db263","translation":"//! 由 [`Rc`] 指针构成的环（循环引用）永远不会被释放。因此，"}
+{"id":"library/alloc/src/rcs/rc.rs:30:ae4d7b7cb47a","translation":"//! 人们用 [`Weak`] 来打破环。举个例子，一棵树可以用强"}
+{"id":"library/alloc/src/rcs/rc.rs:31:c4439ee19757","translation":"//! [`Rc`] 指针从父节点指向子节点，同时用 [`Weak`] 指针从"}
+{"id":"library/alloc/src/rcs/rc.rs:32:772bad413125","translation":"//! 子节点指回它们的父节点。"}
+{"id":"library/alloc/src/rcs/rc.rs:34:8b164208cdf9","translation":"//! `Rc<T>` 会自动解引用（自动转到它所指向的值）为 `T`（这是通过 [`Deref`] trait 实现的），"}
+{"id":"library/alloc/src/rcs/rc.rs:35:c53e985bac79","translation":"//! 所以你可以在 [`Rc<T>`][`Rc`] 类型的值上调用 `T` 的方法。为了避免"}
+{"id":"library/alloc/src/rcs/rc.rs:36:ca6b845077b4","translation":"//! 和 `T` 的方法重名，[`Rc<T>`][`Rc`] 自己的方法都是关联"}
+{"id":"library/alloc/src/rcs/rc.rs:37:58e5a5e5983c","translation":"//! 函数（通过类型名调用的函数），调用时要用[完全限定语法][fully qualified syntax]："}
+{"id":"library/alloc/src/rcs/rc.rs:46:fba71351b84f","translation":"//! `Rc<T>` 对 `Clone` 这类 trait 的实现也可以用"}
+{"id":"library/alloc/src/rcs/rc.rs:47:2622ea94ca61","translation":"//! 完全限定语法来调用。有些人更喜欢用完全限定语法，"}
+{"id":"library/alloc/src/rcs/rc.rs:48:6b808dbdee2a","translation":"//! 另一些人则更喜欢用方法调用的写法。"}
+{"id":"library/alloc/src/rcs/rc.rs:60:baac3197a0ba","translation":"//! [`Weak<T>`][`Weak`] 不会自动解引用为 `T`，因为里面的值可能"}
+{"id":"library/alloc/src/rcs/rc.rs:61:d0765f9ed609","translation":"//! 已经被丢弃了。"}
+{"id":"library/alloc/src/rcs/rc.rs:63:310544e83143","translation":"//! # 克隆引用"}
+{"id":"library/alloc/src/rcs/rc.rs:65:4eeff21c2734","translation":"//! 要新建一个引用，让它和已有的引用计数指针指向同一块已分配内存，"}
+{"id":"library/alloc/src/rcs/rc.rs:66:65e9d5fdaef6","translation":"//! 需要使用为 [`Rc<T>`][`Rc`] 和 [`Weak<T>`][`Weak`] 实现的 `Clone` trait。"}
+{"id":"library/alloc/src/rcs/rc.rs:78:0f7156081c20","translation":"//! `Rc::clone(&from)` 这种写法是最地道的（最符合 Rust 习惯），因为它更明确地表达了"}
+{"id":"library/alloc/src/rcs/rc.rs:79:fc51260b3c25","translation":"//! 代码的含义。在上面的例子中，这种写法让人更容易看出："}
+{"id":"library/alloc/src/rcs/rc.rs:80:fc2bfb9f2ee6","translation":"//! 这段代码是在创建一个新的引用，而不是把 foo 的整个内容复制一遍。"}
+{"id":"library/alloc/src/rcs/rc.rs:82:e1380e463902","translation":"//! # 示例"}
+{"id":"library/alloc/src/rcs/rc.rs:84:d2785540a592","translation":"//! 设想这样一个场景：有一组 `Gadget`（小工具），它们都归某个 `Owner`（所有者）拥有。"}
+{"id":"library/alloc/src/rcs/rc.rs:85:cf77cb95d8c3","translation":"//! 我们希望这些 `Gadget` 能指向它们的 `Owner`。用"}
+{"id":"library/alloc/src/rcs/rc.rs:86:941e47762bb0","translation":"//! 独占所有权是做不到的，因为同一个"}
+{"id":"library/alloc/src/rcs/rc.rs:87:f359a3bd5f6f","translation":"//! `Owner` 可能拥有不止一个小工具。[`Rc`] 让我们能在多个 `Gadget` 之间共享同一个 `Owner`，"}

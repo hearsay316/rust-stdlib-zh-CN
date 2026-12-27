@@ -1,0 +1,33 @@
+{"id":"library/core/src/mem/maybe_uninit.rs:1637:0534ccc1f1ed","translation":"    /// 调用者必须保证，切片里的每个 `MaybeUninit<T>`"}
+{"id":"library/core/src/mem/maybe_uninit.rs:1638:1fc025c7a94b","translation":"    /// 都确实处于已初始化的状态。例如，不能用 `.assume_init_mut()`"}
+{"id":"library/core/src/mem/maybe_uninit.rs:1639:3ea8173426b3","translation":"    /// 来初始化一个 `MaybeUninit` 切片。"}
+{"id":"library/core/src/mem/maybe_uninit.rs:1651:bfe35b1d59fa","translation":"    /// 把 `MaybeUninit<[T; N]>` 转置（调换两层包装的里外顺序）成 `[MaybeUninit<T>; N]`。"}
+{"id":"library/core/src/mem/maybe_uninit.rs:1653:e2f1b81ce885","translation":"    /// # 示例"}
+{"id":"library/core/src/mem/maybe_uninit.rs:1720:412ae36b8bec","translation":"    /// 把 `[MaybeUninit<T>; N]` 转置（调换两层包装的里外顺序）成 `MaybeUninit<[T; N]>`。"}
+{"id":"library/core/src/mem/maybe_uninit.rs:1722:724439171a9a","translation":"    /// # 示例"}
+{"id":"library/core/src/mem/mod.rs:1:ecb7803b2d20","translation":"//! 用来处理内存、值和类型的一些基础函数。"}
+{"id":"library/core/src/mem/mod.rs:3:a6660427c6a3","translation":"//! 这个模块里的内容可以分成几大类："}
+{"id":"library/core/src/mem/mod.rs:5:ae1f7a65b9b2","translation":"//! * [`drop`]、[`replace`]、[`swap`] 和 [`take`]"}
+{"id":"library/core/src/mem/mod.rs:6:4c7accfb1591","translation":"//!   是安全函数，用来按特定的方式移动值。"}
+{"id":"library/core/src/mem/mod.rs:7:65ef38c53a02","translation":"//!   在日常的 Rust 代码里很实用。"}
+{"id":"library/core/src/mem/mod.rs:9:164c1c7d1512","translation":"//! * [`size_of`]、[`size_of_val`]、[`align_of`]、[`align_of_val`] 和 [`offset_of`]"}
+{"id":"library/core/src/mem/mod.rs:10:602e9883a9b9","translation":"//!   给出值在内存中如何存放（值的内存表示）的信息。"}
+{"id":"library/core/src/mem/mod.rs:12:5cb5f8ccccb4","translation":"//! * [`discriminant`] 可以在忽略字段的情况下"}
+{"id":"library/core/src/mem/mod.rs:13:585ad30c6046","translation":"//!   比较 [`enum`] 值属于哪个变体（enum 的某一种取值）。"}
+{"id":"library/core/src/mem/mod.rs:15:8ce2a18e6f5a","translation":"//! * [`DropGuard`] 可以按需添加析构函数（销毁值时负责清理的函数）；"}
+{"id":"library/core/src/mem/mod.rs:16:f40500af05da","translation":"//!   [`forget`] 和 [`ManuallyDrop`] 用来阻止析构函数运行，"}
+{"id":"library/core/src/mem/mod.rs:17:7694a04afc3d","translation":"//!   某些种类的所有权（负责管理一个值的资格）转移会用到这一点；还有，"}
+{"id":"library/core/src/mem/mod.rs:18:e3e47f2ee894","translation":"//!   [`needs_drop`] 告诉你某个类型的析构函数到底会不会做点事情。"}
+{"id":"library/core/src/mem/mod.rs:20:379bcb2b51e8","translation":"//! * [`transmute`]、[`transmute_copy`]、[`MaybeUninit`] 和 [`conjure_zst`]"}
+{"id":"library/core/src/mem/mod.rs:21:d91930470afe","translation":"//!   用 [`unsafe`] 的方式转换和构造值。"}
+{"id":"library/core/src/mem/mod.rs:23:5f88a746545a","translation":"//! 更多针对内存的底层操作，可以看看 [`alloc`] 和 [`ptr`] 模块。"}
+{"id":"library/core/src/mem/mod.rs:26:41a7101c51f8","translation":"//! [`alloc`]: ../../std/alloc/index.html"}
+{"id":"library/core/src/mem/mod.rs:27:dc4589f3b81a","translation":"//! [`enum`]: ../../std/keyword.enum.html"}
+{"id":"library/core/src/mem/mod.rs:28:979ad8a4f50c","translation":"//! [`ptr`]: crate::ptr"}
+{"id":"library/core/src/mem/mod.rs:29:74d0ed3e8dc3","translation":"//! [`unsafe`]: ../../std/keyword.unsafe.html"}
+{"id":"library/core/src/mem/mod.rs:74:fb7225e34e5a","translation":"/// 接管值的所有权（负责管理这个值的资格），然后把这个值“忘掉”，**不运行它的析构函数**（销毁值时负责清理的函数）。"}
+{"id":"library/core/src/mem/mod.rs:76:2ee9a5b3f254","translation":"/// 这个值管理的各种资源，比如堆内存（堆是按需申请内存的区域）或文件句柄（代表一个打开的文件的编号），都会"}
+{"id":"library/core/src/mem/mod.rs:77:665f8a2e5712","translation":"/// 永远留在没人能访问到的状态。不过，它并不保证指向这块"}
+{"id":"library/core/src/mem/mod.rs:78:85acdcc838ef","translation":"/// 内存的指针仍然有效。"}
+{"id":"library/core/src/mem/mod.rs:80:b087e5261c7b","translation":"/// * 如果你想让内存泄漏（该释放的内存没有释放），请看 [`Box::leak`]。"}
+{"id":"library/core/src/mem/mod.rs:81:f41fa3f00be8","translation":"/// * 如果你想拿到指向这块内存的裸指针（不带普通引用的安全保证的指针），请看 [`Box::into_raw`]。"}

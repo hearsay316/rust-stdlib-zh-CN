@@ -1,0 +1,30 @@
+{"id":"library/core/src/hint.rs:368:a1ad43521f12","translation":"/// - `contains` 的结果没有被用到：把这个函数调用整个删掉"}
+{"id":"library/core/src/hint.rs:369:904744d1934a","translation":"/// - `benchmark` 现在没有任何用处了：把这个函数删掉"}
+{"id":"library/core/src/hint.rs:371:4e0da1e02184","translation":"/// 上面这些优化不太可能全部发生，但编译器肯定能做出其中一些，"}
+{"id":"library/core/src/hint.rs:372:4e3f43145d4c","translation":"/// 让基准测试的结果非常不准确。这时候就该让 `black_box` 出场了。"}
+{"id":"library/core/src/hint.rs:373:e165e575a9ed","translation":"/// 请看："}
+{"id":"library/core/src/hint.rs:398:975be651c69b","translation":"/// 这实际上是在告诉编译器：优化不许“跨过”任何一次对 `black_box` 的调用。所以，"}
+{"id":"library/core/src/hint.rs:399:5039e11516ac","translation":"/// 它现在会："}
+{"id":"library/core/src/hint.rs:401:0546aad42972","translation":"/// - 把传给 `contains` 的两个参数都看成无法预测的：于是 `contains` 的函数体就不能再"}
+{"id":"library/core/src/hint.rs:402:a79e4ad3b6d4","translation":"///   根据参数的值来优化"}
+{"id":"library/core/src/hint.rs:403:51aae2f920ef","translation":"/// - 把对 `contains` 的调用及其结果看成是易变的（每次都必须真的执行）：`benchmark` 的函数体"}
+{"id":"library/core/src/hint.rs:404:243709001b6d","translation":"///   不能把它优化掉"}
+{"id":"library/core/src/hint.rs:406:a00b48d681d2","translation":"/// 这样，我们的基准测试就更接近这个函数实际被使用时的情况。在实际使用中，"}
+{"id":"library/core/src/hint.rs:407:31a2323c5063","translation":"/// 参数通常在编译时并不知道，而且结果也会以某种方式被用到。"}
+{"id":"library/core/src/hint.rs:409:05386b38287e","translation":"/// # 怎么使用"}
+{"id":"library/core/src/hint.rs:411:545f572b6d9a","translation":"/// 在实际使用中，`black_box` 有两个用途："}
+{"id":"library/core/src/hint.rs:413:fea3b5fd20ae","translation":"/// 1. 它阻止编译器针对 `black_box` 返回的值做优化"}
+{"id":"library/core/src/hint.rs:414:1e650bf2bcbc","translation":"/// 2. 它强制把传给 `black_box` 的值计算出来，即使 `black_box` 的返回值没有被用到"}
+{"id":"library/core/src/hint.rs:432:963ad1157bd0","translation":"/// 虽然大多数情况不会像上面的例子这样一目了然，但它仍然说明了"}
+{"id":"library/core/src/hint.rs:433:53a72437dd21","translation":"/// `black_box` 可以怎么用。给一个函数做基准测试时，你通常想把它的输入包在"}
+{"id":"library/core/src/hint.rs:434:4243ae8ff624","translation":"/// `black_box` 里，这样编译器就无法做出那些在真实"}
+{"id":"library/core/src/hint.rs:435:607750349240","translation":"/// 使用中不可能出现的优化。"}
+{"id":"library/core/src/hint.rs:457:dfa8c1486394","translation":"/// 可能还有别的情况，你想把一个函数的结果包在"}
+{"id":"library/core/src/hint.rs:458:43344114ed15","translation":"/// `black_box` 里，强迫它执行。不过这要看具体情况，而且可能没有任何效果"}
+{"id":"library/core/src/hint.rs:459:26618cbbbd08","translation":"/// （比如当这个函数返回的是零大小类型（大小为 0、不占内存的类型），例如 [`()` 单元类型][unit]）。"}
+{"id":"library/core/src/hint.rs:461:cbbb40315d0a","translation":"/// 注意，`black_box` 不会影响它的输入被怎样处理，只会影响它的输出。因此，"}
+{"id":"library/core/src/hint.rs:462:9414c5da1f3c","translation":"/// 传给 `black_box` 的表达式仍然可能被优化："}
+{"id":"library/core/src/hint.rs:475:7c50be6a7cd2","translation":"/// 在上面的例子中，`5 * 10` 这个表达式被看成和 `black_box` 调用无关，"}
+{"id":"library/core/src/hint.rs:476:5fe4a00178d5","translation":"/// 所以编译器仍然会优化它。要避免这一点，你可以把乘法运算"}
+{"id":"library/core/src/hint.rs:477:51076478bbee","translation":"/// 移到 `black_box` 外面："}
+{"id":"library/core/src/hint.rs:486:99680f7c2986","translation":"/// 在常量求值（在编译时直接算出值的阶段）期间，`black_box` 被当成空操作（什么都不做）。"}

@@ -1,0 +1,31 @@
+{"id":"library/core/src/mem/mod.rs:1722:50e1e57b7ce1","translation":"/// 需要布局保持稳定，可以考虑使用[显式的 `repr` 属性][explicit `repr` attribute]。"}
+{"id":"library/core/src/mem/mod.rs:1724:273b8c63d7f6","translation":"/// Rust 保证：在程序运行的整个期间，某个给定类型中某个给定字段的偏移量"}
+{"id":"library/core/src/mem/mod.rs:1725:a5541b81bea5","translation":"/// 不会改变。不过，同一个程序经过两次不同的编译，"}
+{"id":"library/core/src/mem/mod.rs:1726:0425781ab66d","translation":"/// 可能得到不同的布局。另外，即使在同一次"}
+{"id":"library/core/src/mem/mod.rs:1727:1353379489bc","translation":"/// 程序运行过程中，对于那些*相似*但"}
+{"id":"library/core/src/mem/mod.rs:1728:840cde1528ec","translation":"/// 并非*完全相同*的类型，也不做任何保证，例如："}
+{"id":"library/core/src/mem/mod.rs:1753:0cea413f64e8","translation":"/// [explicit `repr` attribute]: https://doc.rust-lang.org/reference/type-layout.html#representations"}
+{"id":"library/core/src/mem/mod.rs:1755:d7b88e6fae0c","translation":"/// # 不稳定特性"}
+{"id":"library/core/src/mem/mod.rs:1757:60e15fe6eb88","translation":"/// 下面这些不稳定特性扩展了 `offset_of!` 的功能："}
+{"id":"library/core/src/mem/mod.rs:1759:32c971983ba9","translation":"/// * [`offset_of_enum`]——允许像访问字段那样访问 `enum` 的变体。"}
+{"id":"library/core/src/mem/mod.rs:1760:8a6387bf08ea","translation":"/// * [`offset_of_slice`]——允许取得 `[T]` 类型中某个字段的偏移量。"}
+{"id":"library/core/src/mem/mod.rs:1762:171009e3abd3","translation":"/// # 示例"}
+{"id":"library/core/src/mem/mod.rs:1788:c0d85ec7fdac","translation":"/// [dynamically sized]: https://doc.rust-lang.org/reference/dynamically-sized-types.html"}
+{"id":"library/core/src/mem/mod.rs:1789:1407494b6d6a","translation":"/// [`offset_of_enum`]: https://doc.rust-lang.org/nightly/unstable-book/language-features/offset-of-enum.html"}
+{"id":"library/core/src/mem/mod.rs:1790:6089fc4b40ea","translation":"/// [`offset_of_slice`]: https://doc.rust-lang.org/nightly/unstable-book/language-features/offset-of-slice.html"}
+{"id":"library/core/src/mem/mod.rs:1802:8a5830880406","translation":"/// 为有值的 ZST 类型 `T`（inhabited ZST，也就是至少能存在一个值、并且不占内存的类型）创建一个全新的实例。"}
+{"id":"library/core/src/mem/mod.rs:1804:f051fb3e77a6","translation":"/// 在下面这种地方，请优先用它，而不是 [`zeroed`]、[`uninitialized`] 或 [`transmute_copy`]："}
+{"id":"library/core/src/mem/mod.rs:1805:027d5ef82258","translation":"/// 你知道 `T` 是零大小类型，却没有"}
+{"id":"library/core/src/mem/mod.rs:1806:3712f946f412","translation":"/// （像 [`Default`] 这样的）能让你用安全代码创建出实例的约束。"}
+{"id":"library/core/src/mem/mod.rs:1808:c503fac8c749","translation":"/// 如果你不确定 `T` 是不是有值的 ZST，那就应该"}
+{"id":"library/core/src/mem/mod.rs:1809:325e91725bce","translation":"/// 使用 [`MaybeUninit`]，而不是这个函数。"}
+{"id":"library/core/src/mem/mod.rs:1811:425e58498b48","translation":"/// # 可能引发 panic 的情况"}
+{"id":"library/core/src/mem/mod.rs:1813:911ef8fd2501","translation":"/// 当 `size_of::<T>() != 0` 时。"}
+{"id":"library/core/src/mem/mod.rs:1815:683cd1710988","translation":"/// # 安全要求"}
+{"id":"library/core/src/mem/mod.rs:1817:d40091a0e5de","translation":"/// - `T` 必须是*[有值的][inhabited]*（inhabited），也就是说，要能构造出它的值。这意味着，"}
+{"id":"library/core/src/mem/mod.rs:1818:f261d566b012","translation":"///   像没有任何变体的枚举和 [`!`] 这样的类型，凭空变出它们的值是不健全的（unsound，会破坏 Rust 的安全保证）。"}
+{"id":"library/core/src/mem/mod.rs:1819:bc5f04fc743b","translation":"/// - 你使用这个值的方式，不能违反该类型的任何*安全性*"}
+{"id":"library/core/src/mem/mod.rs:1820:f2d1e8e10f9a","translation":"///   不变量。"}
+{"id":"library/core/src/mem/mod.rs:1822:a95e3eec8006","translation":"/// 虽然为一个有值的 ZST 创建一个*有效的*实例很容易，因为在它的表示形式里"}
+{"id":"library/core/src/mem/mod.rs:1823:ef0e59a94b0c","translation":"/// 没有任何位（bit），这就意味着它只可能有一个值，但这"}
+{"id":"library/core/src/mem/mod.rs:1824:fde9743beff9","translation":"/// 并不表示这样做永远是*健全*的。"}

@@ -1,0 +1,35 @@
+{"id":"library/core/src/task/wake.rs:196:73e7d559b5d2","translation":"    /// 以及它关联的任务。"}
+{"id":"library/core/src/task/wake.rs:216:f6007689c6f2","translation":"/// 一个异步任务的上下文。"}
+{"id":"library/core/src/task/wake.rs:218:918dce650515","translation":"/// 目前，`Context` 只是用来提供对一个 [`&Waker`](Waker) 的访问，"}
+{"id":"library/core/src/task/wake.rs:219:af0343e4dd22","translation":"/// 可以用它来唤醒当前任务。"}
+{"id":"library/core/src/task/wake.rs:237:7e63f31ac612","translation":"    /// 用一个 [`&Waker`](Waker) 创建一个新的 `Context`。"}
+{"id":"library/core/src/task/wake.rs:246:a293d4274815","translation":"    /// 返回一个指向当前任务的 [`Waker`] 的引用。"}
+{"id":"library/core/src/task/wake.rs:255:b49614ba4c2b","translation":"    /// 返回一个指向当前任务的 [`LocalWaker`] 的引用。"}
+{"id":"library/core/src/task/wake.rs:262:90a4cb07d687","translation":"    /// 返回一个指向当前任务的扩展数据的引用。"}
+{"id":"library/core/src/task/wake.rs:282:4e29fb21f4f7","translation":"/// 一个构建器，用来构造一个 `Context` 实例，"}
+{"id":"library/core/src/task/wake.rs:283:dc9e1846dbad","translation":"/// 并支持 `LocalWaker`。"}
+{"id":"library/core/src/task/wake.rs:285:15b547b94bee","translation":"/// # 示例"}
+{"id":"library/core/src/task/wake.rs:320:5390f0784270","translation":"    /// 用一个 Waker 创建一个 ContextBuilder。"}
+{"id":"library/core/src/task/wake.rs:335:f4ad3cc4691c","translation":"    /// 用一个已有的 Context 创建一个 ContextBuilder。"}
+{"id":"library/core/src/task/wake.rs:352:5af260a9d243","translation":"    /// 设置 `Context` 上的 waker。"}
+{"id":"library/core/src/task/wake.rs:359:a3eafa3e8d7d","translation":"    /// 设置 `Context` 上的本地 waker。"}
+{"id":"library/core/src/task/wake.rs:366:b016a1199a7f","translation":"    /// 设置 `Context` 上的扩展数据。"}
+{"id":"library/core/src/task/wake.rs:373:ee88d07bfc77","translation":"    /// 构建这个 `Context`。"}
+{"id":"library/core/src/task/wake.rs:382:2bcdbf82eeed","translation":"/// `Waker` 是一个用来唤醒任务的句柄，方式是通知任务的执行器："}
+{"id":"library/core/src/task/wake.rs:383:76406e01e4da","translation":"/// 它已经准备好可以运行了。"}
+{"id":"library/core/src/task/wake.rs:385:aa21c1d129da","translation":"/// 这个句柄封装了一个 [`RawWaker`] 实例，它定义了"}
+{"id":"library/core/src/task/wake.rs:386:d68e8cf848de","translation":"/// 执行器特有的唤醒行为。"}
+{"id":"library/core/src/task/wake.rs:388:123bf00d48c1","translation":"/// 一个 `Waker` 的典型生命周期是这样的：它由执行器构造，被包进一个"}
+{"id":"library/core/src/task/wake.rs:389:72a071d543a6","translation":"/// [`Context`] 里，然后被传给 [`Future::poll()`]。之后，如果这个 future（异步计算）选择返回"}
+{"id":"library/core/src/task/wake.rs:390:55d86b8e2902","translation":"/// [`Poll::Pending`]，它就必须想办法把这个 waker 存起来，并在适当的时候调用 [`Waker::wake()`]，"}
+{"id":"library/core/src/task/wake.rs:391:f56d6225e3e2","translation":"/// 也就是在这个 future 应该再次被轮询的时候。"}
+{"id":"library/core/src/task/wake.rs:393:165fb6f4e9d9","translation":"/// 它实现了 [`Clone`]、[`Send`] 和 [`Sync`]；因此，一个 waker 可以"}
+{"id":"library/core/src/task/wake.rs:394:d10c94797efd","translation":"/// 从任何线程被调用，包括那些完全不受执行器管理的线程。例如，"}
+{"id":"library/core/src/task/wake.rs:395:5c5a26de8617","translation":"/// 当一个阻塞的函数调用在另一个线程上完成时，"}
+{"id":"library/core/src/task/wake.rs:396:a7b983431ac1","translation":"/// 可能会这样做来唤醒一个 future。"}
+{"id":"library/core/src/task/wake.rs:398:60159808794b","translation":"/// 注意，最好使用 `waker.clone_from(&new_waker)`，而不是"}
+{"id":"library/core/src/task/wake.rs:399:7a1d7b53e441","translation":"/// `*waker = new_waker.clone()`，因为如果两个 waker"}
+{"id":"library/core/src/task/wake.rs:400:33d78bad9197","translation":"/// [唤醒的是同一个任务](Self::will_wake)，前者会避免不必要的 waker 克隆。"}
+{"id":"library/core/src/task/wake.rs:402:dea3b65052a8","translation":"/// 从一个 [`RawWaker`] 构造一个 `Waker` 是不安全的。"}
+{"id":"library/core/src/task/wake.rs:403:8ef294e28c6b","translation":"/// 实现 [`Wake`] trait 是一种安全的替代方案，但它需要分配内存。"}
+{"id":"library/core/src/task/wake.rs:405:830a5ff2ff43","translation":"/// [`Future::poll()`]: core::future::Future::poll"}

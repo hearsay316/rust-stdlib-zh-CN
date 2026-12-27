@@ -1,0 +1,28 @@
+{"id":"library/core/src/pin.rs:133:1858ed4082b4","translation":"//! 它看起来大致像这样："}
+{"id":"library/core/src/pin.rs:135:85c47d9513b4","translation":"//! 1. 创建一个可以自由移动的值。"}
+{"id":"library/core/src/pin.rs:136:5c7e9ffc68f0","translation":"//!     * 例如调用一个异步函数，它返回一个实现 [`Future`] 的状态机"}
+{"id":"library/core/src/pin.rs:137:5dc12f577831","translation":"//! 2. 某个操作使这个值依赖于它自己的地址不变"}
+{"id":"library/core/src/pin.rs:138:60bb5cd2641d","translation":"//!     * 例如第一次对产生的 [`Future`] 调用 [`poll`]"}
+{"id":"library/core/src/pin.rs:139:d5c61f21037b","translation":"//! 3. 这个类型的安全接口的更多部分使用内部 [`unsafe`] 操作，"}
+{"id":"library/core/src/pin.rs:140:8833ea0dbec2","translation":"//!    它们假定这个值的地址是稳定的"}
+{"id":"library/core/src/pin.rs:141:014f941a4782","translation":"//!     * 例如之后对 [`poll`] 的调用"}
+{"id":"library/core/src/pin.rs:142:ee42aacd8d88","translation":"//! 4. 在这个值失效（例如被释放）之前，它会被*丢弃*，给它一个机会"}
+{"id":"library/core/src/pin.rs:143:9496516641f8","translation":"//!    通知所有持有指向它自己的指针的东西，这些指针将失效"}
+{"id":"library/core/src/pin.rs:144:6f887e21e6a0","translation":"//!     * 例如 [`drop`] 这个 [`Future`] [^pin-drop-future]"}
+{"id":"library/core/src/pin.rs:146:e77653f99871","translation":"//! 有两种可能的方式可以确保上面第 2 点和第 3 点要求的不变量（它们"}
+{"id":"library/core/src/pin.rs:147:fb1165acbd36","translation":"//! 适用于任何地址敏感类型，不只是自引用类型）不被打破。"}
+{"id":"library/core/src/pin.rs:149:a4822a49ae42","translation":"//! 1. 让这个值检测它何时被移动，并更新所有指向它自己的指针。"}
+{"id":"library/core/src/pin.rs:150:2c6cb19a2495","translation":"//! 2. 保证在指向它的指针预期有效、"}
+{"id":"library/core/src/pin.rs:151:a88d4baf8b96","translation":"//!    可解引用的期间，这个值的地址不改变（并且那块内存不被"}
+{"id":"library/core/src/pin.rs:152:e77bff6c17ba","translation":"//!    重用于任何其他东西）。"}
+{"id":"library/core/src/pin.rs:154:b600f59442d1","translation":"//! 由于如我们所讨论的，Rust 可以在不通知值它们被移动的情况下移动值，"}
+{"id":"library/core/src/pin.rs:155:26f00a400f8d","translation":"//! 第一个选择被排除了。"}
+{"id":"library/core/src/pin.rs:157:061311c635d6","translation":"//! 为了实现第二个选择，我们必须以某种方式强制执行它的关键不变量，"}
+{"id":"library/core/src/pin.rs:158:c9dd97e9b190","translation":"//! *也就是*防止这个值被*移动*或以其他方式失效（你可能注意到这"}
+{"id":"library/core/src/pin.rs:159:52630ec0eb15","translation":"//! 听起来非常像*固定*一个值的定义）。在 Rust 中有几种方式"}
+{"id":"library/core/src/pin.rs:160:5f9918b31ee5","translation":"//! 可能可以强制执行这个不变量："}
+{"id":"library/core/src/pin.rs:162:b799cc2d7bbf","translation":"//! 1. 提供一个完全 `unsafe` 的 API 来和这个对象交互，从而要求每个调用者"}
+{"id":"library/core/src/pin.rs:163:db354cced936","translation":"//!    自己维持这个不变量"}
+{"id":"library/core/src/pin.rs:164:b60cc278e657","translation":"//! 2. 把不能被移动的值存储在一个由对象内部仔细管理的指针"}
+{"id":"library/core/src/pin.rs:165:db8fa8b8c6e0","translation":"//!    之后"}
+{"id":"library/core/src/pin.rs:166:216e7b541d13","translation":"//! 3.  利用类型系统，通过呈现一个受限的"}

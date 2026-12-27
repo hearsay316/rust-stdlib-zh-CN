@@ -1,0 +1,30 @@
+{"id":"library/alloc/src/fmt.rs:386:f01f1f6b29f6","translation":"//! * `x` ⇒ [`LowerHex`]"}
+{"id":"library/alloc/src/fmt.rs:387:6f61fa41b61a","translation":"//! * `X` ⇒ [`UpperHex`]"}
+{"id":"library/alloc/src/fmt.rs:388:43278c93995b","translation":"//! * `p` ⇒ [`Pointer`]"}
+{"id":"library/alloc/src/fmt.rs:389:5b2b5bb0b457","translation":"//! * `b` ⇒ [`Binary`]"}
+{"id":"library/alloc/src/fmt.rs:390:7421472bfbeb","translation":"//! * `e` ⇒ [`LowerExp`]"}
+{"id":"library/alloc/src/fmt.rs:391:ccba7db97260","translation":"//! * `E` ⇒ [`UpperExp`]"}
+{"id":"library/alloc/src/fmt.rs:393:58de38aff6a1","translation":"//! 这意味着，任何实现了"}
+{"id":"library/alloc/src/fmt.rs:394:7a0d250f501c","translation":"//! [`fmt::Binary`][`Binary`] trait 的参数类型，都可以用 `{:b}` 来格式化。此外，"}
+{"id":"library/alloc/src/fmt.rs:395:8df1e0457215","translation":"//! 标准库也为许多基本类型（语言自带的最基础的类型）提供了这些 trait 的实现。"}
+{"id":"library/alloc/src/fmt.rs:396:34b2640392a4","translation":"//! 如果没有指定格式（比如 `{}` 或 `{:6}`），"}
+{"id":"library/alloc/src/fmt.rs:397:f861c2d86783","translation":"//! 那么用的格式化 trait 就是 [`Display`] trait。"}
+{"id":"library/alloc/src/fmt.rs:399:620b70c156e5","translation":"//! 给你自己的类型实现格式化 trait 时，你必须"}
+{"id":"library/alloc/src/fmt.rs:400:a29d283f0a23","translation":"//! 实现一个具有下面这个签名（方法的参数和返回类型的写法）的方法："}
+{"id":"library/alloc/src/fmt.rs:412:1a8bdc1fc79d","translation":"//! 你的类型会通过引用作为 `self` 传进来，然后这个函数"}
+{"id":"library/alloc/src/fmt.rs:413:12a1171c5586","translation":"//! 应该把输出写到实现了 `fmt::Write` 的 Formatter（格式化器）`f` 里。至于是否"}
+{"id":"library/alloc/src/fmt.rs:414:a217d5afa1d9","translation":"//! 正确遵守所要求的格式化参数，就要靠每个格式化 trait 的实现了。"}
+{"id":"library/alloc/src/fmt.rs:415:8ff37cc00865","translation":"//! 这些参数的值可以通过"}
+{"id":"library/alloc/src/fmt.rs:416:d70f9c87512c","translation":"//! [`Formatter`] 结构体的方法来访问。为了帮助做到这一点，[`Formatter`] 结构体还"}
+{"id":"library/alloc/src/fmt.rs:417:abbf219a2e99","translation":"//! 提供了一些辅助方法。"}
+{"id":"library/alloc/src/fmt.rs:419:05f45925d1c1","translation":"//! 另外，这个函数的返回值是 [`fmt::Result`]，它是"}
+{"id":"library/alloc/src/fmt.rs:420:5e1e42a10d4c","translation":"//! <code>[Result]<(), [std::fmt::Error]></code> 的类型别名（给已有类型另起的另一个名字）。格式化的实现"}
+{"id":"library/alloc/src/fmt.rs:421:641797773d82","translation":"//! 应该确保把来自 [`Formatter`] 的错误传递出去（例如，在"}
+{"id":"library/alloc/src/fmt.rs:422:c8e081fdd127","translation":"//! 调用 [`write!`] 时）。不过，它们绝不应该无缘无故地返回错误。也就是说，"}
+{"id":"library/alloc/src/fmt.rs:423:cd3da75fb0f7","translation":"//! 格式化的实现必须、且只有在"}
+{"id":"library/alloc/src/fmt.rs:424:516f45b94bd7","translation":"//! 传入的 [`Formatter`] 返回错误时，才返回错误。这是因为，与函数签名可能给人的印象相反，"}
+{"id":"library/alloc/src/fmt.rs:425:4a8fc91afa42","translation":"//! 字符串格式化其实是一种不会失败的操作。这个函数返回"}
+{"id":"library/alloc/src/fmt.rs:426:5f2b79c1705e","translation":"//! [`Result`]，只是因为写入底层数据流可能失败，它必须提供一种方式，把"}
+{"id":"library/alloc/src/fmt.rs:427:631fc2502cab","translation":"//! “发生了错误”这件事沿着调用栈（一层层调用上来的那些函数）"}
+{"id":"library/alloc/src/fmt.rs:428:f893611de066","translation":"//! 往回传。"}
+{"id":"library/alloc/src/fmt.rs:430:b2d23f9ac86d","translation":"//! 实现这些格式化 trait 的例子看起来会"}

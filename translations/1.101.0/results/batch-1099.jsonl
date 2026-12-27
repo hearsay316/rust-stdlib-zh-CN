@@ -1,0 +1,31 @@
+{"id": "library/core/src/ptr/mod.rs:2221:e1ce7c234d5f", "translation": "/// 分配或资源，所以在 Rust 内存上操作时，要小心不要覆盖一个应该被"}
+{"id": "library/core/src/ptr/mod.rs:2222:0a7c5a116349", "translation": "/// 丢弃的对象。此外，它不会丢弃 `src`。在语义上，`src`"}
+{"id": "library/core/src/ptr/mod.rs:2223:772b29b86abf", "translation": "/// 被移动到了 `dst` 所指向的位置。"}
+{"id": "library/core/src/ptr/mod.rs:2225:3800cc808073", "translation": "/// 在 const 求值期间调用时，它的行为就像一次普通的写入。特别是，这种"}
+{"id": "library/core/src/ptr/mod.rs:2226:54a180c1c89e", "translation": "/// 读取必须总是属于上面两种情况中的第一种。"}
+{"id": "library/core/src/ptr/mod.rs:2228:ce7a0b6c2c06", "translation": "/// [allocation]: crate::ptr#allocated-object"}
+{"id": "library/core/src/ptr/mod.rs:2229:d2b0f507935c", "translation": "/// [atomic]: crate::sync::atomic#memory-model-for-atomic-accesses"}
+{"id": "library/core/src/ptr/mod.rs:2231:25de63462d97", "translation": "/// # 存储的拆分"}
+{"id": "library/core/src/ptr/mod.rs:2233:8111bcad956c", "translation": "/// 这个函数究竟执行哪些硬件存储，通常高度依赖于目标平台。"}
+{"id": "library/core/src/ptr/mod.rs:2235:d49f6351cf30", "translation": "/// 对于一个简单的标量，例如当 `T` 是瘦指针时，这通常是一次存储，前提是"}
+{"id": "library/core/src/ptr/mod.rs:2236:78dacbc719a3", "translation": "/// 你的目标平台支持正好那种大小和对齐的存储。"}
+{"id": "library/core/src/ptr/mod.rs:2238:4bd82d7ce6b3", "translation": "/// 对于其他任何东西，它会以某种未指定的方式拆分成多次存储。"}
+{"id": "library/core/src/ptr/mod.rs:2239:2f3187f2d8b8", "translation": "/// 这甚至可能发生在标量上：特别是，在许多平台上存储一个 `u128` 仍然需要拆分，"}
+{"id": "library/core/src/ptr/mod.rs:2240:f165e3d5ca4d", "translation": "/// 尽管它是“一个”标量。在许多平台上，存储任何比指针大的东西都需要拆分。"}
+{"id": "library/core/src/ptr/mod.rs:2241:372f1c97b2b6", "translation": "/// 在所有当前的目标平台上，大于 64 字节的存储都需要拆分。"}
+{"id": "library/core/src/ptr/mod.rs:2242:3b08ce8537e7", "translation": "/// 任何大小不是 2 的幂的存储也几乎肯定需要拆分。"}
+{"id": "library/core/src/ptr/mod.rs:2244:616ab3cb8bb3", "translation": "/// 对于拆分如何发生，没有任何稳定性保证。它随时可能改变。"}
+{"id": "library/core/src/ptr/mod.rs:2246:46fae6237319", "translation": "/// # 安全要求"}
+{"id": "library/core/src/ptr/mod.rs:2248:13d8e0b7bcc1", "translation": "/// 如果违反了下面任何一个条件，行为就是未定义的："}
+{"id": "library/core/src/ptr/mod.rs:2250:87602c25c387", "translation": "/// * `dst` 必须对写入[有效][valid]，或者 `T` 必须是 ZST（零大小类型），或者 `dst` 必须指向"}
+{"id": "library/core/src/ptr/mod.rs:2251:695b9070bad2", "translation": "///   所有 Rust 分配之外的内存，并且写入这块内存不能导致任何"}
+{"id": "library/core/src/ptr/mod.rs:2252:9228b5d117cc", "translation": "///   Rust 分配内部的内存被修改。"}
+{"id": "library/core/src/ptr/mod.rs:2254:0511272c1322", "translation": "/// * `dst` 必须正确对齐。"}
+{"id": "library/core/src/ptr/mod.rs:2256:66cf6a2c5b7d", "translation": "/// 注意，即使 `T` 的大小是 `0`，这个指针也必须正确对齐。"}
+{"id": "library/core/src/ptr/mod.rs:2258:25dddb1d5198", "translation": "/// [valid]: self#safety"}
+{"id": "library/core/src/ptr/mod.rs:2260:7ecdf648c79e", "translation": "/// # 示例"}
+{"id": "library/core/src/ptr/mod.rs:2262:90c300252c4c", "translation": "/// 基本用法："}
+{"id": "library/core/src/ptr/mod.rs:2274:4885b69c5567", "translation": "/// 通过把这个类型包在一个 packed 结构体里，可以进行未对齐的写入："}
+{"id": "library/core/src/ptr/mod.rs:2308:d9d0113ecb98", "translation": "/// 执行一系列易变写入（volatile 写入），把 `count * size_of::<T>()` 个字节的内存"}
+{"id": "library/core/src/ptr/mod.rs:2309:ac8367fd471b", "translation": "/// （从 `dst` 开始）设置为 `val`。"}
+{"id": "library/core/src/ptr/mod.rs:2311:39dacb7aaab3", "translation": "/// 易变操作被认为是外部可观察的事件（就像系统调用一样），并且"}

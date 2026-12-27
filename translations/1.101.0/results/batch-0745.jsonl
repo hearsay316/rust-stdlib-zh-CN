@@ -1,0 +1,32 @@
+{"id":"library/core/src/mem/mod.rs:672:8f6a7c4cda43","translation":"/// # 示例"}
+{"id":"library/core/src/mem/mod.rs:674:fbcf77cc4ac2","translation":"/// 下面举例说明一个集合可以怎样使用 `needs_drop`："}
+{"id":"library/core/src/mem/mod.rs:711:0a234b487682","translation":"/// 返回全零字节模式（每个字节都是 0）所代表的 `T` 类型的值。"}
+{"id":"library/core/src/mem/mod.rs:713:7d45559f8f6a","translation":"/// 这意味着，举例来说，`(u8, u16)` 里的填充字节（padding，为了对齐而补上的字节）并不"}
+{"id":"library/core/src/mem/mod.rs:714:795543dd9188","translation":"/// 一定是零。"}
+{"id":"library/core/src/mem/mod.rs:716:f3738f127069","translation":"/// 它的效果和 [`MaybeUninit::zeroed().assume_init()`][zeroed] 相同。"}
+{"id":"library/core/src/mem/mod.rs:717:324e9eb526b8","translation":"/// 它在 FFI（外部函数接口，让程序能调用其他语言写的函数）中有时很有用，但一般应当避免使用。"}
+{"id":"library/core/src/mem/mod.rs:720:98cb6fbbacc7","translation":"/// # 安全要求"}
+{"id":"library/core/src/mem/mod.rs:722:fadec016b0b9","translation":"/// 全零字节模式必须能表示 `T` 类型的一个合法值。"}
+{"id":"library/core/src/mem/mod.rs:723:be20465cf7e0","translation":"/// 例如，它对引用类型（`&T`、`&mut T`）或函数指针"}
+{"id":"library/core/src/mem/mod.rs:724:53becdee2077","translation":"/// 来说就不合法。在这些类型上使用 `zeroed` 会立刻导致[未定义行为][ub]（Rust 不规定会发生什么），"}
+{"id":"library/core/src/mem/mod.rs:725:94c4b8167500","translation":"/// 因为 [Rust 编译器假定][inv]，在它认为已经初始化的"}
+{"id":"library/core/src/mem/mod.rs:726:ba6f56515e0c","translation":"/// 变量里总是存着一个合法的值。"}
+{"id":"library/core/src/mem/mod.rs:728:d66c6c46f130","translation":"/// [zeroed]: MaybeUninit::zeroed"}
+{"id":"library/core/src/mem/mod.rs:729:ef3fab661293","translation":"/// [ub]: ../../reference/behavior-considered-undefined.html"}
+{"id":"library/core/src/mem/mod.rs:730:406473ee6287","translation":"/// [inv]: MaybeUninit#initialization-invariant"}
+{"id":"library/core/src/mem/mod.rs:732:524fb4758304","translation":"/// # 示例"}
+{"id":"library/core/src/mem/mod.rs:734:3f10b6237bfe","translation":"/// 正确用法：用零初始化一个整数。"}
+{"id":"library/core/src/mem/mod.rs:743:cf987fcb508f","translation":"/// *错误*用法：用零初始化一个引用。"}
+{"id":"library/core/src/mem/mod.rs:766:18562eab6a3e","translation":"/// 绕过 Rust 对“内存是否已初始化”的常规检查：它假装要"}
+{"id":"library/core/src/mem/mod.rs:767:0164b7853f9f","translation":"/// 生成一个 `T` 类型的值，实际上却什么都没做。"}
+{"id":"library/core/src/mem/mod.rs:769:09543d5479c4","translation":"/// **这个函数已弃用（不再推荐使用）。** 请改用 [`MaybeUninit<T>`]。"}
+{"id":"library/core/src/mem/mod.rs:770:02d1613d1de5","translation":"/// 另外，由于专门加了一些防范措施，它可能比使用 `MaybeUninit<T>` 更慢；加这些措施是为了"}
+{"id":"library/core/src/mem/mod.rs:771:4744dcef5a43","translation":"/// 限制旧代码错误使用这个函数时可能造成的危害。"}
+{"id":"library/core/src/mem/mod.rs:773:131ad8fd493f","translation":"/// 之所以弃用它，是因为这个函数基本上没法"}
+{"id":"library/core/src/mem/mod.rs:774:6a20c3885674","translation":"/// 用对：它的效果和 [`MaybeUninit::uninit().assume_init()`][uninit] 一样。"}
+{"id":"library/core/src/mem/mod.rs:775:38a6c5594d49","translation":"/// 正如 [`assume_init` 的文档][assume_init] 所解释的，"}
+{"id":"library/core/src/mem/mod.rs:776:26bf70eac131","translation":"/// [Rust 编译器假定][inv]任何值都已经正确初始化了。"}
+{"id":"library/core/src/mem/mod.rs:778:3db991b36d48","translation":"/// 像这里返回的那样真正未初始化的内存"}
+{"id":"library/core/src/mem/mod.rs:779:378086da8144","translation":"/// 有一个特别之处：编译器知道它的值并不固定。"}
+{"id":"library/core/src/mem/mod.rs:780:65753b3cbdb5","translation":"/// 正因如此，变量里只要有未初始化的数据，就是未定义行为（Rust 不规定会发生什么），哪怕"}
+{"id":"library/core/src/mem/mod.rs:781:6444d6c986d2","translation":"/// 这个变量是整数类型。"}

@@ -1,0 +1,29 @@
+{"id": "library/core/src/ptr/non_null.rs:725:b3b8479f95a6", "translation": "    /// 不同，只是它有很多更多的机会导致未定义行为（UB），换来的是编译器"}
+{"id": "library/core/src/ptr/non_null.rs:726:316f6d118c44", "translation": "    /// 能更好地理解你在做什么。"}
+{"id": "library/core/src/ptr/non_null.rs:728:0c7b04e7dffa", "translation": "    /// 此方法的主要动机是计算一个数组/切片的 `len`，这个数组/切片"}
+{"id": "library/core/src/ptr/non_null.rs:729:43ff1a2dcffd", "translation": "    /// 是 `T` 的，目前用一个“start”指针和一个“end”指针"}
+{"id": "library/core/src/ptr/non_null.rs:730:8b71540095bb", "translation": "    /// 表示（“end”是数组的“末尾再往后一个位置”）。"}
+{"id": "library/core/src/ptr/non_null.rs:731:fc5f4d9bf754", "translation": "    /// 在这种情况下，`end.offset_from(start)` 就能给你数组的长度。"}
+{"id": "library/core/src/ptr/non_null.rs:733:1fec7a50ac42", "translation": "    /// 对于这个用法，下面所有的安全要求都自然满足。"}
+{"id": "library/core/src/ptr/non_null.rs:735:cdec575d4cbd", "translation": "    /// [`offset`]: #method.offset"}
+{"id": "library/core/src/ptr/non_null.rs:737:ea9895a09350", "translation": "    /// # 安全要求"}
+{"id": "library/core/src/ptr/non_null.rs:739:877965429b90", "translation": "    /// 如果违反了下面任何一个条件，行为就是未定义的："}
+{"id": "library/core/src/ptr/non_null.rs:741:70292bdb86df", "translation": "    /// * `self` 和 `origin` 必须满足以下之一："}
+{"id": "library/core/src/ptr/non_null.rs:743:c41d055ae2cd", "translation": "    ///   * 指向同一个地址，或者"}
+{"id": "library/core/src/ptr/non_null.rs:744:9797eb3a7f3a", "translation": "    ///   * 都*派生自*指向同一个[分配][allocation]的指针，并且两个指针"}
+{"id": "library/core/src/ptr/non_null.rs:745:da7edb849e62", "translation": "    ///     之间的内存范围必须在那个对象的边界之内。（示例见下文。）"}
+{"id": "library/core/src/ptr/non_null.rs:747:2fd71d82b7d5", "translation": "    /// * 两个指针之间的距离（以字节计）必须是"}
+{"id": "library/core/src/ptr/non_null.rs:748:1e589e1d4bfd", "translation": "    ///   `T` 的大小的整数倍。"}
+{"id": "library/core/src/ptr/non_null.rs:750:9e3d1938e388", "translation": "    /// 因此，两个指针之间的绝对距离（以字节计），用"}
+{"id": "library/core/src/ptr/non_null.rs:751:f4c0d18b667b", "translation": "    /// 数学整数（不“回绕”）计算时，不可能溢出 `isize`。这"}
+{"id": "library/core/src/ptr/non_null.rs:752:5adac075162d", "translation": "    /// 是由边界内的要求以及任何分配都不能大于"}
+{"id": "library/core/src/ptr/non_null.rs:753:e9fe93dffd72", "translation": "    /// `isize::MAX` 字节这一事实推出的。"}
+{"id": "library/core/src/ptr/non_null.rs:755:ba3cf6f3ab9e", "translation": "    /// 要求指针派生自同一次分配，主要是"}
+{"id": "library/core/src/ptr/non_null.rs:756:abc18d53c44f", "translation": "    /// 为了 `const` 兼容性：指向*不同*已分配"}
+{"id": "library/core/src/ptr/non_null.rs:757:f77f8160106d", "translation": "    /// 对象的指针之间的距离在编译期是不知道的。不过，这个要求在"}
+{"id": "library/core/src/ptr/non_null.rs:758:f000d52cd3d9", "translation": "    /// 运行时也同样存在，并且可能被优化利用。如果你想计算两个"}
+{"id": "library/core/src/ptr/non_null.rs:759:b091a87f65c2", "translation": "    /// 不保证来自同一次分配的指针之间的差，请使用"}
+{"id": "library/core/src/ptr/non_null.rs:760:bce0c7486a9a", "translation": "    /// `(self.addr() as isize - origin.addr() as isize) / size_of::<T>()`。"}
+{"id": "library/core/src/ptr/non_null.rs:762:21df837991b8", "translation": "    /// [`add`]: #method.add"}
+{"id": "library/core/src/ptr/non_null.rs:763:cb2bdbb1af46", "translation": "    /// [allocation]: crate::ptr#allocation"}
+{"id": "library/core/src/ptr/non_null.rs:765:061af3b1b3d3", "translation": "    /// # 可能引发 panic 的情况"}

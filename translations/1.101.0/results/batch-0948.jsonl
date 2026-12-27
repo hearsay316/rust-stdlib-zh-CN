@@ -1,0 +1,28 @@
+{"id":"library/core/src/ops/drop.rs:192:f42f3d911ff5","translation":"///   必须是活的。"}
+{"id":"library/core/src/ops/drop.rs:194:eab3f70b1ef2","translation":"/// 在上面的例子中，最后一条意味着当 `S<'a>` 被丢弃时 `'a` 必须是活的，"}
+{"id":"library/core/src/ops/drop.rs:195:84e87a12ceca","translation":"/// 因此这个例子被拒绝。如果我们移除 `impl Drop`，这个存活要求"}
+{"id":"library/core/src/ops/drop.rs:196:6c5ba830987e","translation":"/// 就消失了，这个例子就被接受。"}
+{"id":"library/core/src/ops/drop.rs:198:f2f9d0517049","translation":"/// 有一种不稳定的方式可以让一个类型退出最后一条；这叫作“drop"}
+{"id":"library/core/src/ops/drop.rs:199:d90fbb964019","translation":"/// check eyepatch”或者 `may_dangle`。关于这个仅限 nightly 的特性的更多细节，请看"}
+{"id":"library/core/src/ops/drop.rs:200:1fd5d8e4c278","translation":"/// [Nomicon 中的讨论][nomicon]。"}
+{"id":"library/core/src/ops/drop.rs:202:1fbd724acfc1","translation":"/// [`ManuallyDrop`]: crate::mem::ManuallyDrop"}
+{"id":"library/core/src/ops/drop.rs:203:791e9472d651","translation":"/// [`PhantomData`]: crate::marker::PhantomData"}
+{"id":"library/core/src/ops/drop.rs:204:dcfbad20e851","translation":"/// [drop check]: ../../nomicon/dropck.html"}
+{"id":"library/core/src/ops/drop.rs:205:bffb896d15a8","translation":"/// [nomicon]: ../../nomicon/phantom-data.html#an-exception-the-special-case-of-the-standard-library-and-its-unstable-may_dangle"}
+{"id":"library/core/src/ops/drop.rs:210:a5702dda8e02","translation":"    /// 为这个类型执行析构函数。"}
+{"id":"library/core/src/ops/drop.rs:212:0eda59a758d4","translation":"    /// 当这个值离开作用域时，这个方法会被隐式调用，"}
+{"id":"library/core/src/ops/drop.rs:213:84c3c1f91299","translation":"    /// 并且不能被显式调用（这是编译器错误 [E0040]）。"}
+{"id":"library/core/src/ops/drop.rs:214:559610f06a99","translation":"    /// 不过，prelude 中的 [`mem::drop`] 函数可以"}
+{"id":"library/core/src/ops/drop.rs:215:affda2f7f5c6","translation":"    /// 用来调用参数的 `Drop` 实现。"}
+{"id":"library/core/src/ops/drop.rs:217:74bece5a309a","translation":"    /// 当这个方法被调用时，`self` 还没有被释放。"}
+{"id":"library/core/src/ops/drop.rs:218:81f91aeb28a7","translation":"    /// 那只会在这个方法结束之后发生。"}
+{"id":"library/core/src/ops/drop.rs:219:dc9f9ee5ab15","translation":"    /// 如果不是这样，`self` 就会是一个悬垂引用。"}
+{"id":"library/core/src/ops/drop.rs:221:4d006c2f0d25","translation":"    /// # 可能引发 panic 的情况"}
+{"id":"library/core/src/ops/drop.rs:223:c9b7a0577016","translation":"    /// 实现通常应该避免 [`panic!`]，因为 `drop()` 本身可能"}
+{"id":"library/core/src/ops/drop.rs:224:720e9e4cee70","translation":"    /// 在由于 panic 而展开的过程中被调用，如果 `drop()` 在这种情况下 panic（“双重"}
+{"id":"library/core/src/ops/drop.rs:225:e8b7dff46d5a","translation":"    /// panic”），这很可能会中止程序。可以先检查 [`panicking()`]，"}
+{"id":"library/core/src/ops/drop.rs:226:f8287caf0e69","translation":"    /// 对于一个正在报告“你在它被丢弃之前还没有用完它”这类 bug 的 `Drop` 实现来说，"}
+{"id":"library/core/src/ops/drop.rs:227:0f55872f6245","translation":"    /// 这可能是可取的；但大多数类型应该只是清理"}
+{"id":"library/core/src/ops/drop.rs:228:04e900af0fa5","translation":"    /// 它们拥有的分配或其他资源，并从 `drop()` 正常返回，无论"}
+{"id":"library/core/src/ops/drop.rs:229:af26127953ec","translation":"    /// 它们处于什么状态。"}
+{"id":"library/core/src/ops/drop.rs:231:91993d236a63","translation":"    /// 注意，即使它 panic 了，这个值也被认为是已丢弃的；"}

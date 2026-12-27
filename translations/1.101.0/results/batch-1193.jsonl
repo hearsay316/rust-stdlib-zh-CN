@@ -1,0 +1,32 @@
+{"id":"library/core/src/slice/mod.rs:3521:eebcf2960eaa","translation":"    /// 这个重排是不稳定的（也就是说，任何和第 n 个元素相等的元素都可能"}
+{"id":"library/core/src/slice/mod.rs:3522:f377a9120b7f","translation":"    /// 落到那个位置），是原地的（也就是说，不分配内存），并且运行时间为 *O*(*n*)。这个"}
+{"id":"library/core/src/slice/mod.rs:3523:f0708ae78132","translation":"    /// 函数在其他库中也叫作“第 k 个元素”（kth element）。"}
+{"id":"library/core/src/slice/mod.rs:3525:66c3cb5075e9","translation":"    /// 返回一个三元组，把重排后的切片分成三部分："}
+{"id":"library/core/src/slice/mod.rs:3527:87284b06969b","translation":"    /// * `index` 之前的未排序子切片，它的元素都满足 `x <= self[index]`。"}
+{"id":"library/core/src/slice/mod.rs:3529:bafb137b48d7","translation":"    /// * `index` 处的元素。"}
+{"id":"library/core/src/slice/mod.rs:3531:a4fd8ede5a0b","translation":"    /// * `index` 之后的未排序子切片，它的元素都满足 `x >= self[index]`。"}
+{"id":"library/core/src/slice/mod.rs:3533:204b16f4e641","translation":"    /// # 当前的实现"}
+{"id":"library/core/src/slice/mod.rs:3535:195c245b4f8b","translation":"    /// 目前的算法是一个 introselect 实现，它基于 Lukas Bergdoll 和 Orson Peters 提出的 [ipnsort]，"}
+{"id":"library/core/src/slice/mod.rs:3536:e9866aae5e6c","translation":"    /// 它也是 [`sort_unstable`] 的基础。后备算法是"}
+{"id":"library/core/src/slice/mod.rs:3537:f77660e51f90","translation":"    /// “中位数的中位数”，用 Tukey 的 Ninther 来选择枢轴，它保证对所有输入"}
+{"id":"library/core/src/slice/mod.rs:3538:3ad0ff2f6903","translation":"    /// 都是线性运行时间。"}
+{"id":"library/core/src/slice/mod.rs:3540:b9b67dd0db4a","translation":"    /// [`sort_unstable`]: slice::sort_unstable"}
+{"id":"library/core/src/slice/mod.rs:3542:576783e2d826","translation":"    /// # 可能引发 panic 的情况"}
+{"id":"library/core/src/slice/mod.rs:3544:e67dc1c30f86","translation":"    /// 当 `index >= len()` 时会 panic，所以在空切片上总是会 panic。"}
+{"id":"library/core/src/slice/mod.rs:3546:06e752d8ef12","translation":"    /// 如果 `T` 的 [`Ord`] 实现没有实现[全序][total order]，可能会 panic。"}
+{"id":"library/core/src/slice/mod.rs:3548:b57011bb2f06","translation":"    /// # 示例"}
+{"id":"library/core/src/slice/mod.rs:3568:afe3ee8f2e43","translation":"    /// [ipnsort]: https://github.com/Voultapher/sort-research-rs/tree/main/ipnsort"}
+{"id":"library/core/src/slice/mod.rs:3569:7ee9caaf9df1","translation":"    /// [total order]: https://en.wikipedia.org/wiki/Total_order"}
+{"id":"library/core/src/slice/mod.rs:3579:c18bb4761966","translation":"    /// 用一个比较函数重新排列切片，使得 `index` 处的元素位于一个"}
+{"id":"library/core/src/slice/mod.rs:3580:e202459812d4","translation":"    /// 符合排序顺序的位置。按照这个比较函数，`index` 之前的所有元素都 `<=` 这个值，"}
+{"id":"library/core/src/slice/mod.rs:3581:563c7e4c61f0","translation":"    /// 之后的所有元素都 `>=` 它。"}
+{"id":"library/core/src/slice/mod.rs:3583:6732f5ef4b35","translation":"    /// 这个重排是不稳定的（也就是说，任何和第 n 个元素相等的元素都可能"}
+{"id":"library/core/src/slice/mod.rs:3584:ede1093ab4c0","translation":"    /// 落到那个位置），是原地的（也就是说，不分配内存），并且运行时间为 *O*(*n*)。这个"}
+{"id":"library/core/src/slice/mod.rs:3585:261d5c114a29","translation":"    /// 函数在其他库中也叫作“第 k 个元素”（kth element）。"}
+{"id":"library/core/src/slice/mod.rs:3587:bd93af7d1873","translation":"    /// 返回一个三元组，把重排后的切片分成三部分："}
+{"id":"library/core/src/slice/mod.rs:3589:1a8fbaecb2b1","translation":"    /// * `index` 之前的未排序子切片，它的元素都满足"}
+{"id":"library/core/src/slice/mod.rs:3590:edd3d0c5ac35","translation":"    ///   `compare(x, self[index]).is_le()`。"}
+{"id":"library/core/src/slice/mod.rs:3592:dc55ddeef286","translation":"    /// * `index` 处的元素。"}
+{"id":"library/core/src/slice/mod.rs:3594:79f5a3358bc9","translation":"    /// * `index` 之后的未排序子切片，它的元素都满足"}
+{"id":"library/core/src/slice/mod.rs:3595:9c7e249ab7cd","translation":"    ///   `compare(x, self[index]).is_ge()`。"}
+{"id":"library/core/src/slice/mod.rs:3597:0d2b9b05a50e","translation":"    /// # 当前的实现"}

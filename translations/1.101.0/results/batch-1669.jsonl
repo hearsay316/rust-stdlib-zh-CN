@@ -1,0 +1,27 @@
+{"id":"library/std/src/process.rs:2587:2b66bb6813c4","translation":"/// C23，C 标准并不允许多个线程并发地调用 `exit`。Rust"}
+{"id":"library/std/src/process.rs:2588:ac1bb89fc2c8","translation":"/// 用一把锁来缓解这个问题，但如果 C 代码调用 `exit`，仍然可能导致未定义行为。"}
+{"id":"library/std/src/process.rs:2589:6f46e9b6f572","translation":"/// 注意，从 `main` 返回等价于调用 `exit`。"}
+{"id":"library/std/src/process.rs:2591:5fcd73360c73","translation":"/// 因此，让两个并发线程在没有同步的情况下"}
+{"id":"library/std/src/process.rs:2592:062d17da576a","translation":"/// 做下面这些事情，是未定义行为："}
+{"id":"library/std/src/process.rs:2593:19571d515327","translation":"/// - 一个线程调用 Rust 的 `exit` 函数，或者从 Rust 的 `main` 函数返回"}
+{"id":"library/std/src/process.rs:2594:a147493cabcd","translation":"/// - 另一个线程调用 C 函数 `exit` 或 `quick_exit`，或者从 C 的 `main` 函数返回"}
+{"id":"library/std/src/process.rs:2596:edd02ea98da6","translation":"/// 注意，如果一个二进制文件包含 Rust 运行时的多个副本（例如，"}
+{"id":"library/std/src/process.rs:2597:8ba3070ff54d","translation":"/// 组合多个 `cdylib` 或 `staticlib` 时），它们各自有自己单独的锁，所以从"}
+{"id":"library/std/src/process.rs:2598:d03a08112b38","translation":"/// 在其中一个 Rust 运行时里运行的代码的角度看，“外面的” Rust 代码基本上就是 C"}
+{"id":"library/std/src/process.rs:2599:2230fbcbfd98","translation":"/// 代码，并发的 `exit` 同样会导致未定义行为。"}
+{"id":"library/std/src/process.rs:2601:9f9d7c699bee","translation":"/// 个别 C 实现可能提供比标准更多的保证，允许并发"}
+{"id":"library/std/src/process.rs:2602:dd1ff66aad9b","translation":"/// 调用 `exit`；详情请查阅你所用的 C 实现的文档。"}
+{"id":"library/std/src/process.rs:2604:9bf9726cc1d6","translation":"/// 关于让 `exit` 在 C 中线程安全化的一些正在进行的讨论，请参阅："}
+{"id":"library/std/src/process.rs:2605:173b2c77118e","translation":"/// - [Rust 的 issue #126600](https://github.com/rust-lang/rust/issues/126600)"}
+{"id":"library/std/src/process.rs:2606:3347c7091cb4","translation":"/// - [Austin Group 的 Bugzilla（针对 POSIX）](https://austingroupbugs.net/view.php?id=1845)"}
+{"id":"library/std/src/process.rs:2607:f0e532ebdb40","translation":"/// - [GNU C 库的 Bugzilla](https://sourceware.org/bugzilla/show_bug.cgi?id=31997)"}
+{"id":"library/std/src/process.rs:2609:124df9b7ad1a","translation":"/// [C-exit]: https://en.cppreference.com/w/c/program/exit"}
+{"id":"library/std/src/process.rs:2617:0096e3668287","translation":"/// 以一种反常的方式终止进程。"}
+{"id":"library/std/src/process.rs:2619:05e2dae09b63","translation":"/// 这个函数永远不会返回，它会立即以一种平台特有的“反常”方式终止当前"}
+{"id":"library/std/src/process.rs:2620:110d8db6533d","translation":"/// 进程。因此，"}
+{"id":"library/std/src/process.rs:2621:4bccffd5c6b9","translation":"/// 当前栈或者任何其他线程的栈上的析构函数"}
+{"id":"library/std/src/process.rs:2622:246a3acfc209","translation":"/// 都不会运行，Rust 的 I/O 缓冲区（例如来自 `BufWriter` 的）不会被刷新，"}
+{"id":"library/std/src/process.rs:2623:90e9071474c2","translation":"/// C 的 stdio 缓冲区（在大多数平台上）也不会被刷新。"}
+{"id":"library/std/src/process.rs:2625:c95a3da83ea9","translation":"/// 这和 [`panic!`] 的默认行为不同，后者会展开"}
+{"id":"library/std/src/process.rs:2626:100c8487e9bb","translation":"/// 当前线程的栈，并调用所有的析构函数。"}
+{"id":"library/std/src/process.rs:2627:4086a885d601","translation":"/// 当设置了 `panic=\"abort\"` 时（无论是作为 `rustc` 的参数，还是在"}

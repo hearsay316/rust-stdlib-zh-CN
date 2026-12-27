@@ -1,0 +1,31 @@
+{"id":"library/core/src/iter/adapters/map_windows.rs:40:ab060f19cb88","translation":"/// `self.buffer[self.start..self.start + N]` 必须已经初始化（已经填入了有效的值），"}
+{"id":"library/core/src/iter/adapters/map_windows.rs:41:034154390028","translation":"/// 其他所有元素都必须是未初始化的。这也"}
+{"id":"library/core/src/iter/adapters/map_windows.rs:42:fb477f61f0b3","translation":"/// 意味着 `self.start <= N`。"}
+{"id":"library/core/src/iter/adapters/map_windows.rs:137:74bf9166fabe","translation":"    /// 把新元素 `next` 放到末尾，并把最前面的那个元素弹出（取走）。"}
+{"id":"library/core/src/iter/adapters/map_windows.rs:139:ae7989aed8e7","translation":"    /// 当往后放元素的操作到达"}
+{"id":"library/core/src/iter/adapters/map_windows.rs:140:9e6fff8edbbf","translation":"    /// 末尾时，所有元素都会被整体挪到开头。"}
+{"id":"library/core/src/iter/adapters/mod.rs:64:a20d99b71750","translation":"/// 这个 trait（接口，规定了一组方法）让你能一层层穿过迭代器适配器流水线，访问它最开始的源头。流水线就是把若干适配器包在迭代器（逐个提供元素的工具）外面、一层层串起来得到的一串东西。前提是"}
+{"id":"library/core/src/iter/adapters/mod.rs:65:bdfa7246d5b7","translation":"/// 要满足以下条件："}
+{"id":"library/core/src/iter/adapters/mod.rs:66:277e5800f43d","translation":"/// * 迭代器的源头 `S` 自己实现了 `SourceIter<Source = S>`"}
+{"id":"library/core/src/iter/adapters/mod.rs:67:d8ef12968b98","translation":"/// * 对于流水线里的每一个适配器，都有这个 trait 的一种委托式实现（实现里只是把调用转交给它包着的下一层）；这些适配器位于"}
+{"id":"library/core/src/iter/adapters/mod.rs:68:8090a19f5f67","translation":"///   源头和流水线使用者之间。"}
+{"id":"library/core/src/iter/adapters/mod.rs:70:15b8dc6d7849","translation":"/// 当源头是一个自己拥有元素的迭代器结构体（元素归它所有，而不是借用别处的；这种结构体通常叫做 `IntoIter`）时，那么"}
+{"id":"library/core/src/iter/adapters/mod.rs:71:cb3b0797302a","translation":"/// 这可以用来给 [`FromIterator`] 的实现做特化（针对特定类型选用专门的做法），或者在迭代器被用掉一部分后取回"}
+{"id":"library/core/src/iter/adapters/mod.rs:72:66e71a818a3f","translation":"/// 剩下的元素。"}
+{"id":"library/core/src/iter/adapters/mod.rs:74:382581082016","translation":"/// 注意，各实现并不一定要让你访问到一条流水线"}
+{"id":"library/core/src/iter/adapters/mod.rs:75:cb1d0b11b793","translation":"/// 最里层的源头。一个带状态的中间适配器可能会急切地（提前，而不是等到需要时）算出流水线的一部分，"}
+{"id":"library/core/src/iter/adapters/mod.rs:76:514a7d311fcc","translation":"/// 并把它自己的内部存储当作源头提供出来。"}
+{"id":"library/core/src/iter/adapters/mod.rs:78:06bf2810c49f","translation":"/// 这个 trait 是 unsafe（不安全）的，因为实现它的人必须额外保证一些安全性质。"}
+{"id":"library/core/src/iter/adapters/mod.rs:79:b7c93323c277","translation":"/// 详情见 [`as_inner`]。"}
+{"id":"library/core/src/iter/adapters/mod.rs:81:871dea27a259","translation":"/// 这个 trait 主要用在原地迭代（直接在原来的存储位置上遍历，而不是遍历一份副本）上。更多信息请参考 [`vec::in_place_collect`]"}
+{"id":"library/core/src/iter/adapters/mod.rs:82:9f998e2c3ffa","translation":"/// 模块的文档。"}
+{"id": "library/core/src/iter/adapters/mod.rs:84:42a44d21b2a5", "translation": "/// [`vec::in_place_collect`]: ../../../../alloc/vec/in_place_collect/index.html"}
+{"id":"library/core/src/iter/adapters/mod.rs:86:0cfadb45f673","translation":"/// # 示例"}
+{"id":"library/core/src/iter/adapters/mod.rs:88:6fa74b29d13e","translation":"/// 取回一个已经被用掉一部分的源头："}
+{"id":"library/core/src/iter/adapters/mod.rs:100:9e6609c0fe97","translation":"/// [`FromIterator`]: crate::iter::FromIterator"}
+{"id":"library/core/src/iter/adapters/mod.rs:101:7cea257a8cd4","translation":"/// [`as_inner`]: SourceIter::as_inner"}
+{"id":"library/core/src/iter/adapters/mod.rs:106:7a02aa2a7114","translation":"    /// 迭代器流水线中的源头阶段（整条流水线最开始的那一段）。"}
+{"id":"library/core/src/iter/adapters/mod.rs:109:ad46f9873554","translation":"    /// 取出迭代器流水线的源头。"}
+{"id":"library/core/src/iter/adapters/mod.rs:111:886b5a7446e7","translation":"    /// # 安全要求"}
+{"id":"library/core/src/iter/adapters/mod.rs:113:bef8923f8880","translation":"    /// 在各自的存活期内，实现必须始终返回同一个可变引用，除非"}
+{"id":"library/core/src/iter/adapters/mod.rs:114:ae252452fe35","translation":"    /// 调用方替换了它。"}

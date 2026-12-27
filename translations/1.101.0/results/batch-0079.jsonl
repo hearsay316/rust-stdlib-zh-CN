@@ -1,0 +1,28 @@
+{"id": "library/alloc/src/collections/btree/search.rs:201:ba84f3f47863", "translation": "    /// 在当前节点里查找给定的键，不用递归（不调用自身到下一层继续找）。"}
+{"id": "library/alloc/src/collections/btree/search.rs:202:ab3a39bd1051", "translation": "    /// 找到就返回 `Found`，带上对应键值对（配在一起的键和值）的句柄（用来定位的标记）。否则，"}
+{"id": "library/alloc/src/collections/btree/search.rs:203:c4cba271e7ce", "translation": "    /// 返回 `GoDown`，带上这样一条边的句柄："}
+{"id": "library/alloc/src/collections/btree/search.rs:204:c531d053bfb3", "translation": "    /// 如果当前是内部节点（有子节点的节点），可能顺着这条边找到键；否则，这里就是能插入该键的位置。"}
+{"id": "library/alloc/src/collections/btree/search.rs:206:e457b53ec519", "translation": "    /// 只有树里的项目按键排序时，结果才有意义。"}
+{"id": "library/alloc/src/collections/btree/search.rs:207:bdc03950b14e", "translation": "    /// `BTreeMap` 里的树就是按键排序的。"}
+{"id": "library/alloc/src/collections/btree/search.rs:225:71041dfc189b", "translation": "    /// 如果找到了这个键（或与它等价的键），就返回它在节点中的键值对索引（位置编号）。"}
+{"id": "library/alloc/src/collections/btree/search.rs:226:d4d0f99a7979", "translation": "    /// 否则就返回这个键应放在的边索引。整个查找从给定的索引开始。"}
+{"id": "library/alloc/src/collections/btree/search.rs:228:799ceee397e2", "translation": "    /// 只有树里的项目按键排序时，结果才有意义。"}
+{"id": "library/alloc/src/collections/btree/search.rs:229:c32021413b62", "translation": "    /// `BTreeMap` 里的树就是按键排序的。"}
+{"id": "library/alloc/src/collections/btree/search.rs:231:1da74e9a6f14", "translation": "    /// # 安全要求"}
+{"id": "library/alloc/src/collections/btree/search.rs:232:3bc9019d7fd6", "translation": "    /// `start_index` 必须是这个节点中有效的边索引。"}
+{"id": "library/alloc/src/collections/btree/search.rs:252:09153e8cb177", "translation": "    /// 找到节点中确定范围下界（起点这一侧的限制）的边，返回它的索引。"}
+{"id": "library/alloc/src/collections/btree/search.rs:253:93ee0d241aa4", "translation": "    /// 同时返回继续查找要用的下界；如果"}
+{"id": "library/alloc/src/collections/btree/search.rs:254:7890b505ce02", "translation": "    /// `self` 是内部节点，就用这个下界去对应的子节点中查找。"}
+{"id": "library/alloc/src/collections/btree/search.rs:256:ed124cddb059", "translation": "    /// 只有树里的项目按键排序时，结果才有意义。"}
+{"id": "library/alloc/src/collections/btree/search.rs:281:5ead60c62c7a", "translation": "    /// 这个方法与 `find_lower_bound_index` 对应，不过查的是上界（终点这一侧的限制），"}
+{"id": "library/alloc/src/collections/btree/search.rs:282:ee1a14883f2e", "translation": "    /// 而且多了一个参数，用来跳过键数组（按位置排成一列的键）中的一段。"}
+{"id": "library/alloc/src/collections/btree/search.rs:284:8c75b91ce585", "translation": "    /// # 安全要求"}
+{"id": "library/alloc/src/collections/btree/search.rs:285:e8514fd785d3", "translation": "    /// `start_index` 必须是这个节点中有效的边索引。"}
+{"id": "library/alloc/src/collections/btree/set.rs:21:43b7d8affdc4", "translation": "/// 这是基于 B 树（节点能按顺序存放多个元素的树）的有序集合（元素不重复，并按顺序排列）。"}
+{"id": "library/alloc/src/collections/btree/set.rs:23:284abad4178d", "translation": "/// 想细看这种集合的性能（运行效率），可以读 [`BTreeMap`] 的文档。"}
+{"id": "library/alloc/src/collections/btree/set.rs:24:08112e039303", "translation": "/// 里面详细讲了它在性能上的优点和缺点。"}
+{"id": "library/alloc/src/collections/btree/set.rs:26:5e743870300a", "translation": "/// 元素还在集合里时，如果修改它，导致它和其他任意元素的先后顺序发生变化，"}
+{"id": "library/alloc/src/collections/btree/set.rs:27:e89dfebfe72d", "translation": "/// 就犯了逻辑错误（程序的做法不符合规则）。这个顺序由 [`Ord`] 特征（规定怎样比较大小的规则）决定。"}
+{"id": "library/alloc/src/collections/btree/set.rs:28:f3a0fe46bbeb", "translation": "/// 通常只有通过 [`Cell`]（有共享引用时也能换掉里面的值）、[`RefCell`]（允许改共享的数据，但会在运行时检查借用）、全局状态（程序各处都能访问的状态）、I/O（输入和输出）或不安全代码，才可能发生这种事。"}
+{"id": "library/alloc/src/collections/btree/set.rs:29:fa877a3e93c6", "translation": "/// 碰到这种逻辑错误，具体会发生什么并没有规定。不过，受影响的只有"}
+{"id": "library/alloc/src/collections/btree/set.rs:30:ec1d0fb659d3", "translation": "/// 遇到这个错误的 `BTreeSet`，不会出现未定义行为（Rust 不再保证程序会怎样运行）。可能出现的情况有："}

@@ -1,0 +1,33 @@
+{"id":"library/alloc/src/string.rs:74:f121fc3fd108","translation":"/// 一种按 UTF-8 编码、可以增长的字符串。"}
+{"id":"library/alloc/src/string.rs:76:b9a07bdbf422","translation":"/// `String` 是最常见的字符串类型。它拥有字符串内容的"}
+{"id":"library/alloc/src/string.rs:77:e5e63feaceba","translation":"/// 所有权，这些内容存放在堆（程序运行时动态分配的内存区域）里的一块缓冲区中（参见[表示方式](#representation)）。"}
+{"id":"library/alloc/src/string.rs:78:551884b907bf","translation":"/// 它和与它对应的借用形式，也就是基本类型 [`str`]，关系非常密切。"}
+{"id":"library/alloc/src/string.rs:80:c5f6e3b2eacc","translation":"/// # 示例"}
+{"id":"library/alloc/src/string.rs:82:f5a75c13abc0","translation":"/// 对于[字面量字符串][`&str`]，可以用 [`String::from`] 创建一个 `String`："}
+{"id":"library/alloc/src/string.rs:84:c1e7d337f4af","translation":"/// [`String::from`]: From::from"}
+{"id":"library/alloc/src/string.rs:90:e782cf00a973","translation":"/// 可以给 `String` 追加一个 [`char`]，用的是 [`push`] 方法；"}
+{"id":"library/alloc/src/string.rs:91:4d26797c76f0","translation":"/// 也可以追加一段 [`&str`]，用的是 [`push_str`] 方法："}
+{"id":"library/alloc/src/string.rs:100:dbe60e091352","translation":"/// [`push`]: String::push"}
+{"id":"library/alloc/src/string.rs:101:f021eb1965d0","translation":"/// [`push_str`]: String::push_str"}
+{"id":"library/alloc/src/string.rs:103:e6ca4b6a6201","translation":"/// 如果你有一个装着 UTF-8 字节的向量，就可以用它创建一个 `String`，用的是"}
+{"id":"library/alloc/src/string.rs:104:a8009c866027","translation":"/// [`from_utf8`] 方法："}
+{"id":"library/alloc/src/string.rs:116:658685442b4e","translation":"/// [`from_utf8`]: String::from_utf8"}
+{"id":"library/alloc/src/string.rs:118:3cf34f35f8bb","translation":"/// # UTF-8"}
+{"id":"library/alloc/src/string.rs:120:64faea3ed788","translation":"/// `String` 总是有效的 UTF-8。如果你需要不是 UTF-8 的字符串，可以考虑"}
+{"id":"library/alloc/src/string.rs:121:e8bef7b8f430","translation":"/// [`OsString`]。两者类似，只是没有必须满足 UTF-8 的限制。由于 UTF-8"}
+{"id":"library/alloc/src/string.rs:122:7f703a0fd9db","translation":"/// 是一种宽度可变的编码（每个字符占用的字节数不同），所以 `String` 通常比"}
+{"id":"library/alloc/src/string.rs:123:b5c3f4c504d6","translation":"/// 由相同的 `char` 组成的数组更小："}
+{"id":"library/alloc/src/string.rs:146:88db2763802d","translation":"/// 这就引出了一些有意思的问题：`s[i]` 应该怎样工作？"}
+{"id":"library/alloc/src/string.rs:147:baf491016cf9","translation":"/// 这里的 `i` 应该是什么？有几种选择，包括字节索引（按字节的位置编号），以及"}
+{"id":"library/alloc/src/string.rs:148:7bdba7f11769","translation":"/// `char` 索引；不过，因为是 UTF-8 编码，只有字节索引"}
+{"id":"library/alloc/src/string.rs:149:3077c352faa0","translation":"/// 才能做到常数时间的索引（花的时间不随字符串长度而变）。例如，要取得第 `i` 个 `char`，"}
+{"id":"library/alloc/src/string.rs:150:87e94af1cc96","translation":"/// 可以用 [`chars`]："}
+{"id":"library/alloc/src/string.rs:162:f3417107f0f4","translation":"/// 接下来，`s[i]` 应该返回什么？由于索引返回的是指向"}
+{"id":"library/alloc/src/string.rs:163:680ec7f171f1","translation":"/// 底层数据的引用，所以它可能返回 `&u8`、`&[u8]`，或者类似的东西。"}
+{"id":"library/alloc/src/string.rs:164:d7807d5bac04","translation":"/// 由于我们只提供了一个索引，返回 `&u8` 是最合理的，但这"}
+{"id":"library/alloc/src/string.rs:165:408e37f26628","translation":"/// 可能不是用户期望的结果，而且这个结果本来就可以明确地通过"}
+{"id":"library/alloc/src/string.rs:166:b0db3e38a82d","translation":"/// [`as_bytes()`] 得到："}
+{"id":"library/alloc/src/string.rs:180:8dbe48685d59","translation":"/// 由于有这些含糊之处和限制，用 `usize` 做索引干脆就被"}
+{"id":"library/alloc/src/string.rs:181:e44b89478f2f","translation":"/// 禁止了："}
+{"id":"library/alloc/src/string.rs:190:68d8f864eead","translation":"/// 不过，`&s[i..j]` 应该怎么工作就比较清楚了（也就是"}
+{"id":"library/alloc/src/string.rs:191:e72f9475af6e","translation":"/// 用范围做索引）。它应该接受字节索引（这样才能是常数时间），"}

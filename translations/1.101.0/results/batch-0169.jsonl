@@ -1,0 +1,34 @@
+{"id":"library/alloc/src/io/read.rs:433:2f32867ff1ed","translation":"    /// [`ErrorKind::UnexpectedEof`]: crate::io::ErrorKind::UnexpectedEof"}
+{"id":"library/alloc/src/io/read.rs:440:8ac61b16ce67","translation":"    /// 为这个 `Read` 实例创建一个“按引用”（by reference）使用的适配器（adapter，套在别的类型外面、改变其行为的类型）。"}
+{"id":"library/alloc/src/io/read.rs:442:bbd1ffde882f","translation":"    /// 返回的适配器同样实现了 `Read`，它只是借用（暂时使用，不拿走所有权）当前的"}
+{"id":"library/alloc/src/io/read.rs:443:738541def2a7","translation":"    /// 读取器（reader，提供数据的一方）。"}
+{"id":"library/alloc/src/io/read.rs:445:05bb0401d4a0","translation":"    /// # 示例"}
+{"id":"library/alloc/src/io/read.rs:447:80a88720e064","translation":"    /// `File` 实现了 `Read`："}
+{"id":"library/alloc/src/io/read.rs:480:ecaf6a93bdad","translation":"    /// 把这个 `Read` 实例转换成一个 [`Iterator`]（迭代器，逐个提供元素的工具），用来逐个访问它里面的字节。"}
+{"id":"library/alloc/src/io/read.rs:482:2fbdcf98c2a3","translation":"    /// 返回的类型实现了 [`Iterator`]，它的 [`Item`] 是"}
+{"id":"library/alloc/src/io/read.rs:483:27d1104ac3c6","translation":"    /// <code>[Result]<[u8], [io::Error]></code>。"}
+{"id":"library/alloc/src/io/read.rs:484:427a8865ef02","translation":"    /// 成功读到一个字节时，给出的项是 [`Ok`]，否则是 [`Err`]。"}
+{"id":"library/alloc/src/io/read.rs:485:75cc3fcb2fa6","translation":"    /// 遇到 EOF（数据末尾，表示没有更多数据了）时，这个迭代器会返回 [`None`]。"}
+{"id":"library/alloc/src/io/read.rs:487:66dee37dbc9e","translation":"    /// 默认实现每读一个字节都要调用一次 `read`，"}
+{"id":"library/alloc/src/io/read.rs:488:67e612344524","translation":"    /// 对于不在内存里的数据来说，这可能非常低效，"}
+{"id":"library/alloc/src/io/read.rs:489:c119237f8981","translation":"    /// 比如 `File`。这种情况下，可以考虑改用 `BufReader`（带缓冲的读取器）。"}
+{"id":"library/alloc/src/io/read.rs:491:83e22133a831","translation":"    /// # 错误"}
+{"id":"library/alloc/src/io/read.rs:493:5f06f2687351","translation":"    /// 当调用返回的迭代器的 [`Iterator::next`] 时，"}
+{"id":"library/alloc/src/io/read.rs:494:c167f0d1b61c","translation":"    /// 如果遇到的错误属于 [`ErrorKind::Interrupted`] 这一类，"}
+{"id":"library/alloc/src/io/read.rs:495:f6206d5f2c3e","translation":"    /// 那么这个错误会被忽略，它会再试着读一次这个字节。"}
+{"id":"library/alloc/src/io/read.rs:497:cbbe42157f1a","translation":"    /// [`ErrorKind::Interrupted`]: crate::io::ErrorKind::Interrupted"}
+{"id":"library/alloc/src/io/read.rs:499:a6f267911733","translation":"    /// # 示例"}
+{"id":"library/alloc/src/io/read.rs:501:caa0477ee09a","translation":"    /// `File` 实现了 `Read`："}
+{"id":"library/alloc/src/io/read.rs:503:e337c0841b27","translation":"    /// [`Item`]: Iterator::Item"}
+{"id":"library/alloc/src/io/read.rs:504:e26413b89b40","translation":"    /// [Result]: core::result::Result \"Result\""}
+{"id":"library/alloc/src/io/read.rs:505:fd8567cd1970","translation":"    /// [io::Error]: crate::io::Error \"io::Error\""}
+{"id":"library/alloc/src/io/read.rs:530:4fe85cbd3936","translation":"    /// 创建一个适配器（adapter，套在别的类型外面、改变其行为的类型），把当前这个流和另一个流串接起来。"}
+{"id":"library/alloc/src/io/read.rs:532:72ffe247ec23","translation":"    /// 返回的 `Read` 实例会先读出这个对象里的全部字节，"}
+{"id":"library/alloc/src/io/read.rs:533:f1ce4cf0cfa8","translation":"    /// 直到遇到 EOF（数据末尾，表示没有更多数据了）。此后，它的输出就等同于"}
+{"id":"library/alloc/src/io/read.rs:534:29846d40208c","translation":"    /// `next` 的输出。"}
+{"id":"library/alloc/src/io/read.rs:536:54cb5ecbcc8d","translation":"    /// # 示例"}
+{"id":"library/alloc/src/io/read.rs:538:0352ac766f4c","translation":"    /// `File` 实现了 `Read`："}
+{"id":"library/alloc/src/io/read.rs:566:2f4fc589652f","translation":"    /// 创建一个适配器（adapter，套在别的类型外面、改变其行为的类型），它最多从中读取 `limit` 个字节。"}
+{"id":"library/alloc/src/io/read.rs:568:21e82bf9e4d5","translation":"    /// 这个函数返回一个新的 `Read` 实例，它最多读取"}
+{"id":"library/alloc/src/io/read.rs:569:fcff482d4cdb","translation":"    /// `limit` 个字节，读够之后，它就一直返回 EOF（数据末尾），也就是 [`Ok(0)`]。任何"}
+{"id":"library/alloc/src/io/read.rs:570:c1f788952471","translation":"    /// 读取错误都不会计入已读取的字节数，之后的"}

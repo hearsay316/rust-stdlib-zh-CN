@@ -1,0 +1,29 @@
+{"id":"library/alloc/src/io/buffered/linewritershim.rs:234:6b1f545179da","translation":"    /// 写入器，所以如果现有缓冲区里含有"}
+{"id":"library/alloc/src/io/buffered/linewritershim.rs:235:089a779005f6","translation":"    /// 换行符，它也会把缓冲区刷出去。"}
+{"id":"library/alloc/src/io/buffered/linewritershim.rs:237:a89cb97ef3cf","translation":"    /// 因为在一个 `IoSlice`（一段缓冲数据的引用）数组里逐段梳理可能有点绕，"}
+{"id":"library/alloc/src/io/buffered/linewritershim.rs:238:792534ba5b2a","translation":"    /// 这个方法与 write 的不同之处如下："}
+{"id":"library/alloc/src/io/buffered/linewritershim.rs:240:a93b3745d373","translation":"    /// - 它会尝试把所有缓冲区（直到并"}
+{"id":"library/alloc/src/io/buffered/linewritershim.rs:241:9fe00f707fdd","translation":"    ///   包括含有最后一个换行符的那个）的全部内容写出去。这意味着它"}
+{"id":"library/alloc/src/io/buffered/linewritershim.rs:242:ce300daf1ab3","translation":"    ///   可能会尝试写出一个不完整的行，因为那个缓冲区在换行符之后"}
+{"id":"library/alloc/src/io/buffered/linewritershim.rs:243:33a5fcd1d417","translation":"    ///   还有数据。"}
+{"id":"library/alloc/src/io/buffered/linewritershim.rs:244:4efe05a20c33","translation":"    /// - 如果写入只报告了部分成功，它不会试图"}
+{"id":"library/alloc/src/io/buffered/linewritershim.rs:245:79e42edf9951","translation":"    ///   找出已写字节的确切位置并把剩下的缓冲起来。"}
+{"id":"library/alloc/src/io/buffered/linewritershim.rs:247:9c7c3c7a2e0a","translation":"    /// 如果底层写入器不支持分散写入（vectored writing，一次写入多个缓冲区），我们就改为"}
+{"id":"library/alloc/src/io/buffered/linewritershim.rs:248:f70dec0ebab6","translation":"    /// 只用 `write` 写出第一个非空的缓冲区。这样，我们"}
+{"id":"library/alloc/src/io/buffered/linewritershim.rs:249:8440fdb80f91","translation":"    /// 既能得到更细致地处理不完整行的好处，又不会在效率上"}
+{"id":"library/alloc/src/io/buffered/linewritershim.rs:250:93fa546fd947","translation":"    /// 有任何损失。"}
+{"id":"library/alloc/src/io/buffered/linewritershim.rs:289:0a74d42c0420","translation":"    /// 按行缓冲的方式，把一些数据写进这个 BufWriter。"}
+{"id":"library/alloc/src/io/buffered/linewritershim.rs:291:5324b0677300","translation":"    /// 这意味着，如果数据里有换行符，那么直到最后一个换行符为止"}
+{"id":"library/alloc/src/io/buffered/linewritershim.rs:292:20f2f1bcff39","translation":"    /// 的数据会直接送给底层写入器，而它之后的数据"}
+{"id":"library/alloc/src/io/buffered/linewritershim.rs:293:9e85b2921a7f","translation":"    /// 会被缓冲起来。"}
+{"id":"library/alloc/src/io/buffered/linewritershim.rs:295:cb72ce971810","translation":"    /// 因为这个函数会尝试把已经完整的行送到底层"}
+{"id":"library/alloc/src/io/buffered/linewritershim.rs:296:a7e1f55e9190","translation":"    /// 写入器，所以如果现有缓冲区里含有"}
+{"id":"library/alloc/src/io/buffered/linewritershim.rs:297:f9401a360922","translation":"    /// 换行符，它也会把缓冲区刷出去，即使新来的数据里不含任何换行符。"}
+{"id":"library/alloc/src/io/buffered/mod.rs:1:0a55dc31dccf","translation":"//! 给 I/O（输入/输出）trait 用的带缓冲的包装器"}
+{"id":"library/alloc/src/io/buffered/mod.rs:17:17f961b30a2c","translation":"/// [`BufWriter::into_inner`] 返回的一种错误，它把写出缓冲区时"}
+{"id":"library/alloc/src/io/buffered/mod.rs:18:fcb08c40e568","translation":"/// 发生的错误和带缓冲的写入器对象"}
+{"id":"library/alloc/src/io/buffered/mod.rs:19:debb588a5bd0","translation":"/// 放在一起，后者可以用来从这个状况中恢复。"}
+{"id":"library/alloc/src/io/buffered/mod.rs:21:0ff23992067c","translation":"/// # 示例"}
+{"id":"library/alloc/src/io/buffered/mod.rs:47:be3c1dc1fda8","translation":"    /// 构造一个新的 IntoInnerError"}
+{"id":"library/alloc/src/io/buffered/mod.rs:52:4923ace2c04b","translation":"    /// 用来构造新的 IntoInnerError 的辅助函数；目的是帮助那些"}
+{"id":"library/alloc/src/io/buffered/mod.rs:53:d64958cf502b","translation":"    /// 包装了其他适配器（adapter，套在别的类型外面、改变其行为的类型）的适配器"}

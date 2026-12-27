@@ -1,0 +1,31 @@
+{"id":"library/core/src/hash/mod.rs:103:aea0ddd201c9","translation":"/// 如果所有字段都实现了 `Hash`，你就可以用 `#[derive(Hash)]` 派生（让编译器自动生成实现）`Hash`。"}
+{"id":"library/core/src/hash/mod.rs:104:8a707f9ad8e5","translation":"/// 得到的哈希值，是把各个字段分别调用"}
+{"id":"library/core/src/hash/mod.rs:105:17d9b3d5ade6","translation":"/// [`hash`] 得到的值组合起来的结果。"}
+{"id":"library/core/src/hash/mod.rs:115:a7c198609180","translation":"/// 如果你想更多地控制一个值怎样被计算哈希值，当然也可以"}
+{"id":"library/core/src/hash/mod.rs:116:8f57d17427f1","translation":"/// 自己实现 `Hash` trait："}
+{"id":"library/core/src/hash/mod.rs:135:85770d69e8e7","translation":"/// ## `Hash` 和 `Eq`"}
+{"id":"library/core/src/hash/mod.rs:137:cf2896bd57ff","translation":"/// 同时实现 `Hash` 和 [`Eq`] 时，必须保证下面这条性质成立，"}
+{"id":"library/core/src/hash/mod.rs:138:3671586c7551","translation":"/// 这一点很重要："}
+{"id":"library/core/src/hash/mod.rs:144:f073515642be","translation":"/// 换句话说，如果两个键相等，它们的哈希值也必须相等。"}
+{"id":"library/core/src/hash/mod.rs:145:2f135be7c4d0","translation":"/// [`HashMap`] 和 [`HashSet`] 都依赖这一行为。"}
+{"id":"library/core/src/hash/mod.rs:147:631b9fe6f0a5","translation":"/// 好在，在下面这种情况下，你不用操心怎样维持这条性质："}
+{"id":"library/core/src/hash/mod.rs:148:08cfe0644f9e","translation":"/// 用 `#[derive(PartialEq, Eq, Hash)]` 同时派生 [`Eq`] 和 `Hash` 的时候。"}
+{"id":"library/core/src/hash/mod.rs:150:9e28006507f1","translation":"/// 违反这条性质属于逻辑错误（程序本身的错误）。"}
+{"id":"library/core/src/hash/mod.rs:151:6114bcdc9cd0","translation":"/// 逻辑错误会导致什么行为并没有明确规定，但 trait 的使用者必须确保这类逻辑错误*不会*导致"}
+{"id":"library/core/src/hash/mod.rs:152:97bf2ecc62c4","translation":"/// 未定义行为（Rust 不规定会发生什么）。这就是说，`unsafe` 代码**绝不能**指望下面这一点："}
+{"id":"library/core/src/hash/mod.rs:153:e28e6693cd35","translation":"/// 这些方法总是正确的。"}
+{"id":"library/core/src/hash/mod.rs:155:f8f564426f9d","translation":"/// ## 前缀冲突"}
+{"id":"library/core/src/hash/mod.rs:157:3b86a951705a","translation":"/// `hash` 的实现应该保证："}
+{"id":"library/core/src/hash/mod.rs:158:e20afdec0cd5","translation":"/// 传给 `Hasher` 的数据是“无前缀的”（prefix-free）。也就是说，"}
+{"id":"library/core/src/hash/mod.rs:159:78f4eef1c781","translation":"/// 不相等的值应当写出两串不同的值序列，"}
+{"id":"library/core/src/hash/mod.rs:160:3a4d3d0dbf36","translation":"/// 而且这两串序列中的任何一串都不应该是另一串的前缀。"}
+{"id":"library/core/src/hash/mod.rs:162:fe400cc50308","translation":"/// 举个例子，[`&str` 的 `Hash` 标准实现][impl]会额外传一个"}
+{"id":"library/core/src/hash/mod.rs:163:8745dd918989","translation":"/// `0xFF` 字节给 `Hasher`，使得 `(\"ab\", \"c\")` 和 `(\"a\","}
+{"id":"library/core/src/hash/mod.rs:164:d32f0370958d","translation":"/// \"bc\")` 这两个值算出的哈希值不同。"}
+{"id":"library/core/src/hash/mod.rs:166:8281764d4232","translation":"/// ## 可移植性"}
+{"id":"library/core/src/hash/mod.rs:168:7aa455abf099","translation":"/// 由于字节序（endianness，多字节数据中各个字节的排列顺序）和类型大小存在差异，`Hash` 传给 `Hasher` 的数据"}
+{"id":"library/core/src/hash/mod.rs:169:6bfd0d543f01","translation":"/// 不应该被看作是可以跨平台移植的。此外，大多数标准库类型传出的数据，"}
+{"id":"library/core/src/hash/mod.rs:170:a5d68e7c7792","translation":"/// 也不应该被看作在不同编译器版本之间保持稳定。"}
+{"id":"library/core/src/hash/mod.rs:172:977a5ee3d716","translation":"/// 这意味着，测试不应该去检查写死的哈希值，或者传给 `Hasher` 的数据，"}
+{"id":"library/core/src/hash/mod.rs:173:0cb09e9852c3","translation":"/// 而应该检查与 `Eq` 的一致性（相等的值要有相等的哈希值）。"}
+{"id":"library/core/src/hash/mod.rs:175:9a571798ea57","translation":"/// 如果一种序列化格式（把数据转成能保存或传输的形式的格式）想要做到跨平台或跨编译器版本都可移植，就应该"}

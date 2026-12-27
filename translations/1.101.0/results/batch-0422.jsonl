@@ -1,0 +1,31 @@
+{"id":"library/core/src/clone.rs:323:116c2c97e932","translation":"/// 底层资源的别名。`share` 方法是 final（定死的，不能重写）的，所以实现者应该"}
+{"id":"library/core/src/clone.rs:324:d8cc74e1243e","translation":"/// 通过 [`Clone::clone`] 来定义这个操作，而且只在下述情况下才实现 `Share`："}
+{"id":"library/core/src/clone.rs:325:12ebb8df7dab","translation":"/// 这种克隆的语义本来就是“克隆即得到别名”的语义。"}
+{"id":"library/core/src/clone.rs:327:34ddc5d5d8e2","translation":"/// # 示例"}
+{"id":"library/core/src/clone.rs:383:9d090aec8e44","translation":"    /// 创建指向同一个底层资源或共享状态的另一个别名。"}
+{"id":"library/core/src/clone.rs:385:24ccc3784a34","translation":"    /// 这和调用 [`Clone::clone`] 是等效的。在调用的地方使用 `share`，"}
+{"id":"library/core/src/clone.rs:386:02353c36bfb8","translation":"    /// 是为了把“要的是别名”这个意图明确写出来；实现者应该"}
+{"id":"library/core/src/clone.rs:387:97b80d33fae8","translation":"    /// 通过 [`Clone::clone`] 来定义这个操作，而不是通过重写这个方法。"}
+{"id":"library/core/src/clone.rs:394:692ed3914bd2","translation":"/// 这个 trait（规定类型需提供哪些能力的约定）适用于这样的对象：它们的 [`Clone`] 实现很轻量（例如采用引用计数）"}
+{"id":"library/core/src/clone.rs:396:8090dfe3795c","translation":"/// 一般来说，克隆一个实现了这个 trait 的对象应该做到："}
+{"id":"library/core/src/clone.rs:397:fee568887516","translation":"/// - 无论对象管理的数据有多少，都只花 O(1)（常数）时间，"}
+{"id":"library/core/src/clone.rs:398:766aa0b1cf94","translation":"/// - 不需要分配内存，"}
+{"id":"library/core/src/clone.rs:399:63822f9d640a","translation":"/// - 需要复制的数据量不超过大约 64 字节（一条缓存行通常就这么大），"}
+{"id":"library/core/src/clone.rs:400:af1e53c31dae","translation":"/// - 不阻塞（不让线程停下来干等）当前线程，"}
+{"id":"library/core/src/clone.rs:401:e8d8ca250014","translation":"/// - 不产生任何语义上的副作用（side effect，顺带造成的其他影响，例如占用一个文件描述符），并且"}
+{"id":"library/core/src/clone.rs:402:60d9253ea9b8","translation":"/// - 额外开销不超过几次原子操作。"}
+{"id":"library/core/src/clone.rs:404:82fc3b2c07bb","translation":"/// `UseCloned` trait 不提供任何方法；它的作用是指明"}
+{"id":"library/core/src/clone.rs:405:2ecb7819c04f","translation":"/// `Clone::clone` 是轻量的，并允许使用 `.use` 语法。"}
+{"id":"library/core/src/clone.rs:407:21db08b4fa96","translation":"/// ## .use 后缀语法"}
+{"id":"library/core/src/clone.rs:409:a16058a4d28e","translation":"/// 只要给你想要使用的值加上 `.use` 后缀，就可以对这个值做 `.use` 操作。"}
+{"id":"library/core/src/clone.rs:421:13c0cecc5297","translation":"/// ## use 闭包"}
+{"id":"library/core/src/clone.rs:423:b42a35e5a854","translation":"/// use 闭包（closure，可以捕获周围变量的函数值）可以让被捕获的值自动被 use。"}
+{"id":"library/core/src/clone.rs:424:6af2aef6e941","translation":"/// 这类似于有一个闭包，你会对其中每个被捕获的值调用 `.use`。"}
+{"id":"library/core/src/clone.rs:472:c635dd256b5a","translation":"/// 把 [`Clone`] 的做法推广到存放在任意容器（用来存放一批值的类型）里的[动态大小类型][DST]（dynamically sized type，大小要到运行时才知道的类型）。"}
+{"id":"library/core/src/clone.rs:474:d3bba20f7456","translation":"/// 所有实现了 [`Clone`] 的类型，以及由这些类型构成的[切片](slice)，"}
+{"id":"library/core/src/clone.rs:475:f00530451792","translation":"/// 还有标准库里的其他动态大小类型，都实现了这个 trait。"}
+{"id":"library/core/src/clone.rs:476:64fc15b1307e","translation":"/// 你也可以实现这个 trait，让自己定制的 DST（动态大小类型）能够被克隆"}
+{"id":"library/core/src/clone.rs:477:6485c063bf94","translation":"/// （也就是含有动态大小字段的结构体）；或者把它用作父 trait（supertrait，要实现某个 trait 就必须先实现的那种 trait），让"}
+{"id":"library/core/src/clone.rs:478:b659554c042b","translation":"/// [trait 对象][trait object]可以被克隆。"}
+{"id":"library/core/src/clone.rs:480:797623dbb5c4","translation":"/// 这个 trait 通常是通过支持 DST 的容器类型上的操作来使用的，"}
+{"id":"library/core/src/clone.rs:481:6faaf89babca","translation":"/// 所以一般你不需要显式调用 `.clone_to_uninit()`，除非"}

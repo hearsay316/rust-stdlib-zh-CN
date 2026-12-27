@@ -1,0 +1,29 @@
+{"id":"library/std/src/sys/sync/thread_parking/darwin.rs:1:f005536d184d","translation":"//! 基于 Darwin 的系统上的线程 park（让线程停下来等待）。"}
+{"id":"library/std/src/sys/sync/thread_parking/darwin.rs:3:69ab2db3f9a3","translation":"//! Darwin 其实有 futex 系统调用（`__ulock_wait`/`__ulock_wake`），但"}
+{"id":"library/std/src/sys/sync/thread_parking/darwin.rs:4:0a4e4cc742ae","translation":"//! 它们不能在 `std` 里使用，因为它们不是公开的（使用它们会导致"}
+{"id":"library/std/src/sys/sync/thread_parking/darwin.rs:5:01cda731f796","translation":"//! 应用被 App Store 拒绝）。"}
+{"id":"library/std/src/sys/sync/thread_parking/darwin.rs:7:171c04a68b80","translation":"//! 因此，我们需要寻找别的同步原语。幸运的是，Darwin"}
+{"id":"library/std/src/sys/sync/thread_parking/darwin.rs:8:7d92cbe14dab","translation":"//! 支持信号量，它让我们只用"}
+{"id":"library/std/src/sys/sync/thread_parking/darwin.rs:9:ef9c1511ba6d","translation":"//! 一种原语就能实现我们需要的行为（不像别处要用互斥锁加条件变量这一对）。我们使用"}
+{"id":"library/std/src/sys/sync/thread_parking/darwin.rs:10:24f50798a605","translation":"//! libdispatch 提供的信号量，因为底层的 Mach 信号量算不算公开"}
+{"id":"library/std/src/sys/sync/thread_parking/darwin.rs:11:969500280fd9","translation":"//! 是很成问题的。"}
+{"id":"library/std/src/sys/sync/thread_parking/futex.rs:39:70967399822c","translation":"    /// 构造 futex parker（让线程停下等待的工具）。UNIX 的 parker 实现"}
+{"id":"library/std/src/sys/sync/thread_parking/futex.rs:40:f7cab0158713","translation":"    /// 要求这一步就地（in-place）进行。"}
+{"id":"library/std/src/sys/sync/thread_parking/id.rs:1:b235551145a3","translation":"//! 使用线程 id 来实现线程 park。"}
+{"id":"library/std/src/sys/sync/thread_parking/id.rs:3:923318b6e8c4","translation":"//! 有些平台（尤其是 NetBSD）有线程 park 原语，它们的语义"}
+{"id":"library/std/src/sys/sync/thread_parking/id.rs:4:48be5e879712","translation":"//! 和 `thread::park` 提供的语义一致，区别只在于要被 unpark（唤醒）"}
+{"id":"library/std/src/sys/sync/thread_parking/id.rs:5:ebcc9a003222","translation":"//! 的线程是用一个平台特有的线程 id 来指代的。由于线程"}
+{"id":"library/std/src/sys/sync/thread_parking/id.rs:6:4e638f242aea","translation":"//! parker 是在那个 id 还不知道的时候构造的，所以要用一个原子状态变量"}
+{"id":"library/std/src/sys/sync/thread_parking/id.rs:7:29319b82c1e7","translation":"//! 来管理 park 状态并传递线程 id。这也避免了在"}
+{"id":"library/std/src/sys/sync/thread_parking/id.rs:8:15c881146022","translation":"//! `unpark` 先于 `park` 被调用的情况下进行平台调用。"}
+{"id":"library/std/src/sys/sync/thread_parking/id.rs:31:552655e0a1ec","translation":"    /// 创建一个新的线程 parker。UNIX 要求这一步就地进行。"}
+{"id":"library/std/src/sys/sync/thread_parking/id.rs:36:7bfdaacea17d","translation":"    /// # 安全要求"}
+{"id":"library/std/src/sys/sync/thread_parking/id.rs:37:31d120c6096a","translation":"    /// * 必须始终从同一个线程调用"}
+{"id":"library/std/src/sys/sync/thread_parking/id.rs:38:e1512eae5ba3","translation":"    /// * 必须在状态被设为 PARKED 之前调用"}
+{"id":"library/std/src/sys/sync/thread_parking/pthread.rs:1:679e9dd59171","translation":"//! 不使用 `futex`，而是用 `pthread` 同步原语来实现线程 park。"}
+{"id":"library/std/src/sys/sync/thread_parking/pthread.rs:20:eecc689653cc","translation":"    /// 就地构造 UNIX parker。"}
+{"id":"library/std/src/sys/sync/thread_parking/pthread.rs:22:3c1259ccb171","translation":"    /// # 安全要求"}
+{"id":"library/std/src/sys/sync/thread_parking/pthread.rs:23:1d40939de51f","translation":"    /// 构造出来的 parker 绝不能被移动。"}
+{"id":"library/std/src/sys/sync/thread_parking/windows7.rs:97:63cc4cef37ec","translation":"    /// 构造 Windows parker。UNIX 的 parker 实现"}
+{"id":"library/std/src/sys/sync/thread_parking/windows7.rs:98:4ed608c4ef6d","translation":"    /// 要求这一步就地进行。"}
+{"id":"library/std/src/sys/sync/unsafe_list.rs:1:67b9fbe73cbc","translation":"//! 一个双向链表，其中列表里各个节点的"}

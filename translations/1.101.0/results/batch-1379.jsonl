@@ -1,0 +1,28 @@
+{"id":"library/std/src/ffi/mod.rs:63:e0a53137f80a","translation":"//! * **从 Rust 到 C：** [`CString`] 表示一个拥有所有权的、对 C 友好的"}
+{"id":"library/std/src/ffi/mod.rs:64:d6b28cacff62","translation":"//! 字符串：它以 nul 结尾，并且内部没有 nul 字符。"}
+{"id":"library/std/src/ffi/mod.rs:65:d234a0092dd1","translation":"//! Rust 代码可以用一个普通字符串创建一个 [`CString`]（前提是"}
+{"id":"library/std/src/ffi/mod.rs:66:a1827c2f16dc","translation":"//! 这个字符串中间没有 nul 字符），"}
+{"id":"library/std/src/ffi/mod.rs:67:dc0f5f16226e","translation":"//! 然后用各种方法得到一个原始的 <code>\\*mut [u8]</code>，"}
+{"id":"library/std/src/ffi/mod.rs:68:b74e050259e2","translation":"//! 再把它作为参数传给那些使用 C"}
+{"id":"library/std/src/ffi/mod.rs:69:bf9389974f5d","translation":"//! 字符串约定的函数。"}
+{"id":"library/std/src/ffi/mod.rs:71:5b94e2ab9edd","translation":"//! * **从 C 到 Rust：** [`CStr`] 表示一个借来的 C 字符串；它"}
+{"id":"library/std/src/ffi/mod.rs:72:87a132ecc15f","translation":"//! 就是你会用来包装一个从 C 函数得到的原始 <code>\\*const [u8]</code> 的东西。"}
+{"id":"library/std/src/ffi/mod.rs:73:5bc1379b0dbd","translation":"//! 一个 [`CStr`] 保证是一个以 nul 结尾的字节"}
+{"id":"library/std/src/ffi/mod.rs:74:d36cec54cf84","translation":"//! 数组。一旦你有了一个 [`CStr`]，就可以把它转换成一个 Rust"}
+{"id":"library/std/src/ffi/mod.rs:75:62c386066501","translation":"//! <code>&[str]</code>（如果它是有效的 UTF-8），或者通过添加"}
+{"id":"library/std/src/ffi/mod.rs:76:9837601f9546","translation":"//! 替换字符来有损地转换它。"}
+{"id":"library/std/src/ffi/mod.rs:78:63e44d7b1b68","translation":"//! [`OsString`] 和 [`OsStr`] 在你需要传递"}
+{"id":"library/std/src/ffi/mod.rs:79:4f75cdf19b3e","translation":"//! 字符串给操作系统本身或从它那里传回来，或者在捕获"}
+{"id":"library/std/src/ffi/mod.rs:80:e42ee85b3cc1","translation":"//! 外部命令的输出时很有用。[`OsString`]、"}
+{"id":"library/std/src/ffi/mod.rs:81:225e070e1851","translation":"//! [`OsStr`] 和 Rust 字符串之间的转换，和 [`CString`]"}
+{"id":"library/std/src/ffi/mod.rs:82:df213aa8172a","translation":"//! 和 [`CStr`] 之间的转换类似。"}
+{"id":"library/std/src/ffi/mod.rs:84:07b2331415bc","translation":"//! * [`OsString`] 无损地表示一个拥有所有权的平台字符串。不过，这个"}
+{"id":"library/std/src/ffi/mod.rs:85:6e46b660ea19","translation":"//! 表示不一定是该平台原生的形式。"}
+{"id":"library/std/src/ffi/mod.rs:86:a59098b730b2","translation":"//! 在 Rust 标准库中，各种在操作系统和程序之间传递字符串的"}
+{"id":"library/std/src/ffi/mod.rs:87:e5cdffb1d36b","translation":"//! API 都使用 [`OsString`] 而不是普通字符串。例如，"}
+{"id":"library/std/src/ffi/mod.rs:88:3bdf9a50649d","translation":"//! [`env::var_os()`] 用来查询环境变量；它"}
+{"id":"library/std/src/ffi/mod.rs:89:103ed82a0568","translation":"//! 返回一个 <code>[Option]<[OsString]></code>。如果这个环境变量"}
+{"id":"library/std/src/ffi/mod.rs:90:a7216d30602f","translation":"//! 存在，你就会得到一个 <code>[Some]\\(os_string)</code>，你可以"}
+{"id":"library/std/src/ffi/mod.rs:91:6a87646484c5","translation":"//! *然后*再尝试把它转换成一个 Rust 字符串。这会得到一个 [`Result`]，这样"}
+{"id":"library/std/src/ffi/mod.rs:92:4049da32e1a4","translation":"//! 你的代码就能检测到错误，以防这个环境变量实际上"}
+{"id":"library/std/src/ffi/mod.rs:93:b5ef0145f94d","translation":"//! 并不包含有效的 Unicode 数据。"}

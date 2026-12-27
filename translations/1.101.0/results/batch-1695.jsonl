@@ -1,0 +1,33 @@
+{"id":"library/std/src/sync/mpsc.rs:12:73a6328109eb","translation":"//! 同时向一个接收者发送数据（单消费者）。"}
+{"id":"library/std/src/sync/mpsc.rs:14:06d347e8c00d","translation":"//! 这些通道有两种变体："}
+{"id":"library/std/src/sync/mpsc.rs:16:13adb4139001","translation":"//! 1. 异步的、无限缓冲的通道。[`channel`] 函数"}
+{"id":"library/std/src/sync/mpsc.rs:17:3c93fe4afcc5","translation":"//!    会返回一个 `(Sender, Receiver)` 元组，其中所有的发送都是"}
+{"id":"library/std/src/sync/mpsc.rs:18:242781ac3a56","translation":"//!    **异步的**（它们永远不会为了等待空间可用而阻塞；"}
+{"id":"library/std/src/sync/mpsc.rs:19:e93398d7960a","translation":"//!    关于阻塞的精确保证，请参阅 [`std::sync`]。）这个通道"}
+{"id":"library/std/src/sync/mpsc.rs:20:a971ae9be19c","translation":"//!    在概念上有一个无限的缓冲区。"}
+{"id":"library/std/src/sync/mpsc.rs:22:c0b40e55ee47","translation":"//! 2. 同步的、有界的通道。[`sync_channel`] 函数"}
+{"id":"library/std/src/sync/mpsc.rs:23:713018a6fbad","translation":"//!    会返回一个 `(SyncSender, Receiver)` 元组，其中存放"}
+{"id":"library/std/src/sync/mpsc.rs:24:2441869c2f2a","translation":"//!    待处理消息的存储是一个固定大小的预分配缓冲区。所有的发送都是"}
+{"id":"library/std/src/sync/mpsc.rs:25:0be22c028010","translation":"//!    **同步的**，会阻塞直到有缓冲区空间可用。注意"}
+{"id":"library/std/src/sync/mpsc.rs:26:34064fe2dc4b","translation":"//!    上界为 0 是允许的，这会让通道变成一个“会合”"}
+{"id":"library/std/src/sync/mpsc.rs:27:6c7d08798eb0","translation":"//!    （rendezvous）通道，每个发送者把一条消息原子地交给一个接收者。"}
+{"id":"library/std/src/sync/mpsc.rs:29:93753beef9ad","translation":"//! [`send`]: Sender::send"}
+{"id":"library/std/src/sync/mpsc.rs:30:5469af0c6777","translation":"//! [`std::sync`]: ../index.html#blocking-guarantees"}
+{"id":"library/std/src/sync/mpsc.rs:32:d9722a3a6252","translation":"//! ## 断开连接"}
+{"id":"library/std/src/sync/mpsc.rs:34:526aec62f5dc","translation":"//! 通道上的发送和接收操作都会返回一个 [`Result`]，"}
+{"id":"library/std/src/sync/mpsc.rs:35:f30f80df3a24","translation":"//! 表明操作是否成功。一次不成功的操作"}
+{"id":"library/std/src/sync/mpsc.rs:36:65565f393dab","translation":"//! 通常意味着通道的另一半已经“挂断”了，"}
+{"id":"library/std/src/sync/mpsc.rs:37:7f3689542f2a","translation":"//! 也就是在它所在的线程里被 drop 了。"}
+{"id":"library/std/src/sync/mpsc.rs:39:018c64f5b903","translation":"//! 一旦通道的一半被释放了，大多数操作就不能"}
+{"id":"library/std/src/sync/mpsc.rs:40:5fe2c6490e70","translation":"//! 再继续取得进展，所以会返回 [`Err`]。许多"}
+{"id":"library/std/src/sync/mpsc.rs:41:a1686c09eac7","translation":"//! 应用程序会继续 [`unwrap`] 这个模块返回的结果，"}
+{"id":"library/std/src/sync/mpsc.rs:42:3da64116764b","translation":"//! 这样如果一个线程意外死掉，失败就会在线程之间传播。"}
+{"id":"library/std/src/sync/mpsc.rs:44:f7a57f2199f1","translation":"//! [`unwrap`]: Result::unwrap"}
+{"id":"library/std/src/sync/mpsc.rs:46:a264b9f0614b","translation":"//! # 示例"}
+{"id":"library/std/src/sync/mpsc.rs:48:7100dfac960d","translation":"//! 简单用法："}
+{"id":"library/std/src/sync/mpsc.rs:62:e961f1cda6b4","translation":"//! 共享用法："}
+{"id":"library/std/src/sync/mpsc.rs:85:64afc21d1288","translation":"//! 传播 panic："}
+{"id":"library/std/src/sync/mpsc.rs:97:1d0db02e6b2a","translation":"//! 同步通道："}
+{"id":"library/std/src/sync/mpsc.rs:111:86b2e94cac11","translation":"//! 无界的接收循环："}
+{"id":"library/std/src/sync/mpsc.rs:153:e484bf23e86c","translation":"/// Rust 的 [`channel`]（或 [`sync_channel`]）类型的接收端那一半。"}
+{"id":"library/std/src/sync/mpsc.rs:154:3de2e6d2dae9","translation":"/// 这一半只能由一个线程拥有。"}

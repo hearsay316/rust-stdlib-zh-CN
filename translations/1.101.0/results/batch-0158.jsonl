@@ -1,0 +1,33 @@
+{"id": "library/alloc/src/io/copy.rs:40:19f2dcf4310b", "translation": "/// 手头用的是文件系统路径，请看 [`fs::copy`] 函数。"}
+{"id": "library/alloc/src/io/copy.rs:43:8671ccfb090f", "translation": "/// [`fs::copy`]: ../../std/fs/fn.copy.html"}
+{"id": "library/alloc/src/io/copy.rs:45:bf4a2a9bedcf", "translation": "/// # 错误"}
+{"id": "library/alloc/src/io/copy.rs:47:6ba2300510fe", "translation": "/// 只要有任何一次对 [`read`] 或"}
+{"id": "library/alloc/src/io/copy.rs:48:8f1f8ff34d24", "translation": "/// [`write`] 的调用返回错误，这个函数就会立即返回错误。所有 [`ErrorKind::Interrupted`] 都会"}
+{"id": "library/alloc/src/io/copy.rs:49:91f6a31e9885", "translation": "/// 由这个函数处理，并重试底层的操作。"}
+{"id": "library/alloc/src/io/copy.rs:51:cea04f0f6c4b", "translation": "/// [`read`]: Read::read"}
+{"id": "library/alloc/src/io/copy.rs:52:73fd260f23c1", "translation": "/// [`write`]: Write::write"}
+{"id": "library/alloc/src/io/copy.rs:53:1de26c313850", "translation": "/// [`ErrorKind::Interrupted`]: crate::io::ErrorKind::Interrupted"}
+{"id": "library/alloc/src/io/copy.rs:55:ed21c1025a9a", "translation": "/// # 示例"}
+{"id": "library/alloc/src/io/copy.rs:71:8aa7cf7d6585", "translation": "/// # 平台特有的行为"}
+{"id": "library/alloc/src/io/copy.rs:73:e11a03cb5ad1", "translation": "/// 在 Linux（包括 Android）上，这个函数会使用 `copy_file_range(2)`、"}
+{"id": "library/alloc/src/io/copy.rs:74:355dd9ac56e5", "translation": "/// `sendfile(2)` 或 `splice(2)` 系统调用（syscall，请操作系统代做的请求），在文件"}
+{"id": "library/alloc/src/io/copy.rs:75:213a022d76ce", "translation": "/// 描述符之间直接搬动数据（如果做得到的话）。"}
+{"id": "library/alloc/src/io/copy.rs:77:afce0637580c", "translation": "/// 注意，平台相关的行为将来可能会改变。"}
+{"id": "library/alloc/src/io/copy/generic.rs:13:56a09dfbc0c4", "translation": "/// `io::copy` 的“读写循环”实现（反复读一块、再写一块），运行在用户态（userspace，也就是在普通程序里，而不是在操作系统内核里）。当"}
+{"id": "library/alloc/src/io/copy/generic.rs:14:3b3f96c20a0e", "translation": "/// 针对特定操作系统的复制卸载（copy offloading，把复制工作交给系统去做）特化版本不可用或不适用时，就使用它。"}
+{"id": "library/alloc/src/io/copy/generic.rs:16:1cbbfc338c03", "translation": "/// 这个函数能够根据"}
+{"id": "library/alloc/src/io/copy/generic.rs:17:6ff7a5a807ef", "translation": "/// `reader` 和 `writer` 缓冲区的大小（如果它们有的话）做一点轻微的特化。"}
+{"id": "library/alloc/src/io/copy/generic.rs:19:a2871f0a2085", "translation": "/// * 如果 `reader` 的缓冲区足够大（[`>=DEFAULT_BUF_SIZE`](DEFAULT_BUF_SIZE)），"}
+{"id": "library/alloc/src/io/copy/generic.rs:20:3efb4f5e806d", "translation": "///   _并且_ 它比 `writer` 的缓冲区更大，那么复制就由 `R` 来控制。"}
+{"id": "library/alloc/src/io/copy/generic.rs:21:4835c7b796f4", "translation": "/// * 否则，复制就由 `writer` 来控制。"}
+{"id": "library/alloc/src/io/copy/generic.rs:23:927ae75c6a98", "translation": "/// 目前，针对 `[u8]`、`Vec<u8>`、`VecDeque<u8>`、`BufReader<T>` 和 `BufWriter<T>`"}
+{"id": "library/alloc/src/io/copy/generic.rs:24:70b702469d3e", "translation": "/// 做了特化。"}
+{"id": "library/alloc/src/io/copy/generic.rs:40:a47248088d47", "translation": "/// [`generic_copy`] 用它来决定是使用 [`BufferedReaderSpec::copy_to`]"}
+{"id": "library/alloc/src/io/copy/generic.rs:41:24134b4e382f", "translation": "/// 还是 [`BufferedWriterSpec::copy_from`]。"}
+{"id": "library/alloc/src/io/copy/generic.rs:44:a3111bf40ccb", "translation": "/// 不带缓冲的读取器和写入器优先级最低。"}
+{"id": "library/alloc/src/io/copy/generic.rs:47:47a5f6c382ac", "translation": "/// 整个内容都在自己手里的读取器和写入器优先级最高。"}
+{"id": "library/alloc/src/io/copy/generic.rs:50:58e1c49c6629", "translation": "/// 对 [`generic_copy`] 中读写循环的一种特化，它复用"}
+{"id": "library/alloc/src/io/copy/generic.rs:51:e28f19a930b7", "translation": "/// [`BufReader`] 的内部缓冲区。如果没有缓冲区，那就应该改用写入器"}
+{"id": "library/alloc/src/io/copy/generic.rs:52:4b18af2f2b20", "translation": "/// 这一侧。"}
+{"id": "library/alloc/src/io/copy/generic.rs:142:ee46149a7ee1", "translation": "/// 对 `generic_copy` 中读写循环的一种特化，它要么使用"}
+{"id": "library/alloc/src/io/copy/generic.rs:143:5acd8dfb3217", "translation": "/// 栈上的缓冲区（放在函数调用栈上的临时内存），要么复用 [`BufWriter`] 的内部缓冲区。"}

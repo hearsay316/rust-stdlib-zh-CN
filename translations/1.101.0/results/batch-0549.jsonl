@@ -1,0 +1,32 @@
+{"id": "library/core/src/intrinsics/mod.rs:3172:555c5a5a2f9c", "translation": "/// 任何安全不变量（为了安全必须始终满足的条件）。"}
+{"id": "library/core/src/intrinsics/mod.rs:3190:f4a881810221", "translation": "/// 返回两个浮点数中较大的那个，并传播 NaN（Not a Number，表示“不是有效数字”的特殊值）。"}
+{"id": "library/core/src/intrinsics/mod.rs:3192:f59f42fa6016", "translation": "/// 它的行为和 IEEE 754-2019（一种浮点数标准）里的 maximum（取最大数的操作）一样。具体来说："}
+{"id": "library/core/src/intrinsics/mod.rs:3193:7daa6b834681", "translation": "/// 如果两个参数中有一个是 NaN，就会按通常的 NaN 传播（propagation，让 NaN 作为结果传出去）规则返回一个 NaN。"}
+{"id": "library/core/src/intrinsics/mod.rs:3194:619a64ba0838", "translation": "/// 在这个操作中，-0.0 被认为严格小于 +0.0。"}
+{"id": "library/core/src/intrinsics/mod.rs:3196:0d8a53cb1a59", "translation": "/// 注意，和大多数内在函数（intrinsic，由编译器直接实现的函数）不同，调用它是安全的；"}
+{"id": "library/core/src/intrinsics/mod.rs:3197:13e69c0a8b71", "translation": "/// 它不需要放在 `unsafe` 块里。"}
+{"id": "library/core/src/intrinsics/mod.rs:3198:7ac6c468d6af", "translation": "/// 因此，具体实现不能要求用户去维持"}
+{"id": "library/core/src/intrinsics/mod.rs:3199:c107c08e5143", "translation": "/// 任何安全不变量（为了安全必须始终满足的条件）。"}
+{"id": "library/core/src/intrinsics/mod.rs:3217:18beb90ddc12", "translation": "/// 返回一个浮点数的绝对值。"}
+{"id": "library/core/src/intrinsics/mod.rs:3219:8ba5b086827f", "translation": "/// 这个内在函数（intrinsic，由编译器直接实现的函数）的稳定版本可以在浮点"}
+{"id": "library/core/src/intrinsics/mod.rs:3220:bd8d294e89ee", "translation": "/// 原始类型（Rust 自带的基本浮点数类型）上通过 `abs` 方法使用。例如 [`f32::abs`]。"}
+{"id": "library/core/src/intrinsics/mod.rs:3230:793e8ee3284e", "translation": "/// 对浮点数做这样的操作：把 `y` 的符号复制给 `x`。"}
+{"id": "library/core/src/intrinsics/mod.rs:3232:1b71c966a070", "translation": "/// 这个内在函数（intrinsic，由编译器直接实现的函数）的稳定版本可以在浮点"}
+{"id": "library/core/src/intrinsics/mod.rs:3233:e56a107c16ec", "translation": "/// 原始类型（Rust 自带的基本浮点数类型）上通过 `copysign` 方法使用。例如 [`f32::copysign`]。"}
+{"id": "library/core/src/intrinsics/mod.rs:3244:7115cdf43860", "translation": "/// 使用 Enzyme 生成 LLVM 函数体，用来对 `f` 做自动微分（automatic differentiation，让程序自动算出导数），"}
+{"id": "library/core/src/intrinsics/mod.rs:3245:868272d0ed12", "translation": "/// 其中 `df` 是导函数（求导之后得到的函数），`args` 是传给它的参数。"}
+{"id": "library/core/src/intrinsics/mod.rs:3247:c6cdfe51224d", "translation": "/// 内部会用它作为 `df` 的函数体，这是在展开 `#[autodiff_forward]`"}
+{"id": "library/core/src/intrinsics/mod.rs:3248:cc3a65100d9e", "translation": "/// 和 `#[autodiff_reverse]` 属性宏（attribute macro，写在 # 后面的方括号里、由编译器先展开的宏）时做的。"}
+{"id": "library/core/src/intrinsics/mod.rs:3250:cad1f7c7b1e4", "translation": "/// 类型参数："}
+{"id": "library/core/src/intrinsics/mod.rs:3251:8c73161debee", "translation": "/// - `F`：要求导的原始函数。必须是一个函数项（function item，也就是直接写出函数名所得到的值）。"}
+{"id": "library/core/src/intrinsics/mod.rs:3252:2f8a8e8f56b9", "translation": "/// - `G`：导函数。必须是一个函数项。"}
+{"id": "library/core/src/intrinsics/mod.rs:3253:c71a23ef238f", "translation": "/// - `T`：传给 `df` 的参数组成的元组（tuple，把多个值打包成一个值）。"}
+{"id": "library/core/src/intrinsics/mod.rs:3254:afb240b4eaf0", "translation": "/// - `R`：导函数的返回类型。"}
+{"id": "library/core/src/intrinsics/mod.rs:3256:a04a79f458dd", "translation": "/// 下面的例子展示了在宏展开的过程中，`autodiff` intrinsic是用在哪里："}
+{"id": "library/core/src/intrinsics/mod.rs:3265:62ab770837e6", "translation": "/// 会展开成："}
+{"id": "library/core/src/intrinsics/mod.rs:3281:4e861210540a", "translation": "/// 生成一个包装函数（wrapper，内部只负责转去调用别的函数）的 LLVM 函数体，用来把 `f` 这个核函数（kernel，交给别的设备去执行的函数）卸载（offload，把计算任务交给别的设备去运行）。"}
+{"id": "library/core/src/intrinsics/mod.rs:3283:a411d9c28d93", "translation": "/// 类型参数："}
+{"id": "library/core/src/intrinsics/mod.rs:3284:683a98efa83d", "translation": "/// - `F`：要卸载的核函数。必须是一个函数项（function item，也就是直接写出函数名所得到的值）。"}
+{"id": "library/core/src/intrinsics/mod.rs:3285:d4d1f098ab0f", "translation": "/// - `T`：传给 `f` 的参数组成的元组（tuple，把多个值打包成一个值）。"}
+{"id": "library/core/src/intrinsics/mod.rs:3286:65ad0c1f20dc", "translation": "/// - `R`：核函数的返回类型。"}
+{"id": "library/core/src/intrinsics/mod.rs:3288:8d51cac6622d", "translation": "/// 参数："}

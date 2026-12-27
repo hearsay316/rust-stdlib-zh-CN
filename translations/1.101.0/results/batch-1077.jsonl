@@ -1,0 +1,26 @@
+{"id":"library/core/src/ptr/mod.rs:187:011b44989f7c","translation":"//! 并且被释放的内存在你的读/写之前被重新分配了（事实上这是"}
+{"id":"library/core/src/ptr/mod.rs:188:e3a7e897f030","translation":"//! 最坏的情况，如果不发生这种情况，释放后使用（UAF）就不那么令人担心了！）。"}
+{"id":"library/core/src/ptr/mod.rs:189:78fd07d95bef","translation":"//! 再举一个例子，考虑 [`wrapping_offset`] 的文档说它会“记住”"}
+{"id":"library/core/src/ptr/mod.rs:190:5074ac90c95d","translation":"//! 原来的指针所指向的那次分配，即使它被偏移到了"}
+{"id":"library/core/src/ptr/mod.rs:191:974619709769","translation":"//! 那次分配所占用的内存范围之外很远的地方。"}
+{"id":"library/core/src/ptr/mod.rs:192:274e3dbc0961","translation":"//! 为了给这样的说法一个合理的解释，指针必须在某种程度上*不止*是它们的地址："}
+{"id":"library/core/src/ptr/mod.rs:193:18f7b891655c","translation":"//! 它们必须具有**来源信息（provenance）**。"}
+{"id":"library/core/src/ptr/mod.rs:195:08d67c6db62a","translation":"//! 在 Rust 中，一个指针值在语义上包含以下信息："}
+{"id":"library/core/src/ptr/mod.rs:197:86f5b4c77bf4","translation":"//! * 它指向的**地址**，可以用一个 `usize` 表示。"}
+{"id":"library/core/src/ptr/mod.rs:198:b3fcbb10ffc9","translation":"//! * 它具有的**来源信息**，定义了它有权限访问的内存。来源信息可以"}
+{"id":"library/core/src/ptr/mod.rs:199:9f4f5dd5e3b8","translation":"//!   是缺失的，在这种情况下这个指针没有权限访问任何内存。"}
+{"id":"library/core/src/ptr/mod.rs:201:e934476d61b9","translation":"//! 来源信息的确切结构尚未指定，但一个"}
+{"id":"library/core/src/ptr/mod.rs:202:4a2b02134ba0","translation":"//! 指针的来源信息所定义的权限有一个*空间*部分、一个*时间*部分和一个*可变性*"}
+{"id":"library/core/src/ptr/mod.rs:203:040011a2f901","translation":"//! 部分："}
+{"id":"library/core/src/ptr/mod.rs:205:462bd2961297","translation":"//! * 空间：这个指针被允许访问的内存地址集合。"}
+{"id":"library/core/src/ptr/mod.rs:206:394385b31bec","translation":"//! * 时间：这个指针被允许访问那些内存地址的时间段。"}
+{"id":"library/core/src/ptr/mod.rs:207:0edf35a077b9","translation":"//! * 可变性：这个指针是只可以读取这块内存，还是也可以"}
+{"id":"library/core/src/ptr/mod.rs:208:1466ababed3a","translation":"//!   写入它。注意这可能和其他部分相互作用，例如一个指针可能只允许"}
+{"id":"library/core/src/ptr/mod.rs:209:133e28d88c6d","translation":"//!   对地址的一个子集进行修改，或者只对它的最大时间段的一个子集进行修改。"}
+{"id":"library/core/src/ptr/mod.rs:211:6ea9f33314e0","translation":"//! 当一个[分配][allocation]被创建时，它有一个唯一的原始指针。对于 alloc"}
+{"id":"library/core/src/ptr/mod.rs:212:acda8f4f863d","translation":"//! API 来说，这就是调用返回的那个指针，而对于局部变量和静态变量来说，"}
+{"id":"library/core/src/ptr/mod.rs:213:f274f7427db1","translation":"//! 这就是变量/静态变量的名字。（为了简洁/便于说明，这里稍微"}
+{"id":"library/core/src/ptr/mod.rs:214:57dd51a9945c","translation":"//! 重载了“指针”这个词。）"}
+{"id":"library/core/src/ptr/mod.rs:216:0252833e4a98","translation":"//! 一次分配的原始指针所具有的来源信息把这个指针的*空间*"}
+{"id":"library/core/src/ptr/mod.rs:217:15a8040cc56f","translation":"//! 权限限制为这次分配的内存范围，并把*时间*"}
+{"id":"library/core/src/ptr/mod.rs:218:207da0150381","translation":"//! 权限限制为这次分配的生命周期。来源信息会被所有"}

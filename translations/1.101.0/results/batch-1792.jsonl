@@ -1,0 +1,30 @@
+{"id":"library/std/src/sys/pal/windows/api.rs:344:81b5d61f8d41","translation":"/// 为了缓解 #143078，使用字符串字面量时，创建出来的 UNICODE_STRING"}
+{"id":"library/std/src/sys/pal/windows/api.rs:345:26ada0f4ab6c","translation":"/// 会以空字符结尾。UNICODE_STRING 的 MaximumLength 字段会"}
+{"id":"library/std/src/sys/pal/windows/api.rs:346:045d883c70a7","translation":"/// 被设置得比 Length 字段大，用来表示可能存在一个空字符。"}
+{"id":"library/std/src/sys/pal/windows/api.rs:348:045b9a7cc3a4","translation":"/// 如果使用 u16 数组，这个数组会原样使用，你不能"}
+{"id":"library/std/src/sys/pal/windows/api.rs:349:9d7f8ca679dc","translation":"/// 指望这个字符串以空字符结尾。"}
+{"id":"library/std/src/sys/pal/windows/api.rs:350:216b7e98a7e9","translation":"/// 一般来说，它应该用于来自操作系统的字符串。"}
+{"id":"library/std/src/sys/pal/windows/api.rs:352:d9402e01bf57","translation":"/// **注意：**我们没有 UNICODE_STRING 的构建器（builder）类型，因为目前"}
+{"id":"library/std/src/sys/pal/windows/api.rs:353:2aed4a6557c5","translation":"/// 还用不上它。如果需要动态地构建 UNICODE_STRING，构建器"}
+{"id":"library/std/src/sys/pal/windows/api.rs:354:f3e136085766","translation":"/// 应该设法保证在字符串末尾再往后一个位置处有一个空字符。"}
+{"id":"library/std/src/sys/pal/windows/api.rs:368:35405ed20618","translation":"/// 返回启用的驱动器号列表。"}
+{"id":"library/std/src/sys/pal/windows/api.rs:370:8411bb12f12c","translation":"/// 这是对 [`GetLogicalDrives`] 的封装。"}
+{"id":"library/std/src/sys/pal/windows/api.rs:371:7b1823d40ee4","translation":"/// 每个字母都作为一个 ASCII 字节返回。"}
+{"id":"library/std/src/sys/pal/windows/api.rs:373:0fdff7194d96","translation":"/// [`GetLogicalDrives`]: (https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-getlogicaldrives)"}
+{"id":"library/std/src/sys/pal/windows/api.rs:380:666769635fb3","translation":"/// 获取一个设备名所指向的 NT 路径。"}
+{"id":"library/std/src/sys/pal/windows/api.rs:382:ae091b5db16c","translation":"/// # 安全要求"}
+{"id":"library/std/src/sys/pal/windows/api.rs:384:1a4f78b843fc","translation":"/// `device_name` 必须以空字符结尾。"}
+{"id":"library/std/src/sys/pal/windows/c.rs:1:759e49e84607","translation":"//! libnative 用到、但不属于 liblibc 的 C 定义"}
+{"id":"library/std/src/sys/pal/windows/c.rs:329:4227b462f66e","translation":"/// 注意：请小心使用！一般来说，把它当作引用来使用，很可能会把"}
+{"id":"library/std/src/sys/pal/windows/c.rs:330:ccd08b7aed93","translation":"/// `rest` 字段的来源（provenance）搞错！"}
+{"id":"library/std/src/sys/pal/windows/c.rs:339:abf1c58cb715","translation":"/// 注意：请小心使用！一般来说，把它当作引用来使用，很可能会把"}
+{"id":"library/std/src/sys/pal/windows/c.rs:340:9bb978cc180e","translation":"/// `PathBuffer` 字段的来源（provenance）搞错！"}
+{"id":"library/std/src/sys/pal/windows/compat.rs:1:14589076053a","translation":"//! 一个用来支持旧版本 Windows 的“兼容层”"}
+{"id":"library/std/src/sys/pal/windows/compat.rs:3:b873e40c6155","translation":"//! 标准库用到了一些 Windows API 函数，它们在"}
+{"id":"library/std/src/sys/pal/windows/compat.rs:4:1db57c6be946","translation":"//! 旧版本 Windows 上并不存在。（注意，Rust 支持的最旧的 Windows"}
+{"id":"library/std/src/sys/pal/windows/compat.rs:5:f2baf39879bb","translation":"//! 版本是 Windows 7（客户端）和 Windows Server 2008（服务器）。）"}
+{"id":"library/std/src/sys/pal/windows/compat.rs:6:a06c086a1b94","translation":"//! 这个模块实现了一种延迟绑定 DLL 导入的机制，"}
+{"id":"library/std/src/sys/pal/windows/compat.rs:7:5feb42735a9c","translation":"//! 它使用 `GetModuleHandle` 和 `GetProcAddress` 在"}
+{"id":"library/std/src/sys/pal/windows/compat.rs:8:cbc87d1cb811","translation":"//! 运行时查找 DLL 的入口点。"}
+{"id":"library/std/src/sys/pal/windows/compat.rs:10:7fe21f2cc138","translation":"//! 它的实现很简单：把一个函数指针存放在一个原子变量里。"}
+{"id":"library/std/src/sys/pal/windows/compat.rs:11:03269cab895d","translation":"//! 加载并调用这个函数，和调用其他任何动态导入的函数"}

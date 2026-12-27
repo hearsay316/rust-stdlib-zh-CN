@@ -1,0 +1,32 @@
+{"id": "library/core/src/slice/raw.rs:116:7331db408398", "translation": "/// [valid]: ptr#safety"}
+{"id": "library/core/src/slice/raw.rs:117:46624bc3a6f7", "translation": "/// [`NonNull::dangling()`]: ptr::NonNull::dangling"}
+{"id": "library/core/src/slice/raw.rs:143:ff3346a860a7", "translation": "/// 和 [`from_raw_parts`] 的功能相同，只不过返回的是"}
+{"id": "library/core/src/slice/raw.rs:144:7c48e252c2cb", "translation": "/// 一个可变切片。"}
+{"id": "library/core/src/slice/raw.rs:146:b04c16b098a8", "translation": "/// # 安全要求"}
+{"id": "library/core/src/slice/raw.rs:148:392de95f875b", "translation": "/// 如果违反了下面任何一个条件，行为就是未定义的："}
+{"id": "library/core/src/slice/raw.rs:150:b68088be840f", "translation": "/// * `data` 必须非空，对 `len * size_of::<T>()` 个字节的读取和写入都[有效][valid]，"}
+{"id": "library/core/src/slice/raw.rs:151:1b736465ae07", "translation": "///   并且必须正确对齐。这特别意味着："}
+{"id": "library/core/src/slice/raw.rs:153:1b10ed1ef343", "translation": "///     * 这个切片的整个内存范围必须包含在单次分配之内！"}
+{"id": "library/core/src/slice/raw.rs:154:5cd8e5758659", "translation": "///       切片永远不能跨越多次分配。"}
+{"id": "library/core/src/slice/raw.rs:155:b3938638ffc1", "translation": "///     * 即使是零长度切片或 ZST 的切片，`data` 也必须非空且对齐。"}
+{"id": "library/core/src/slice/raw.rs:156:9e7f8bbd2366", "translation": "///       这样要求的一个原因是，枚举布局优化可能依赖引用"}
+{"id": "library/core/src/slice/raw.rs:157:b4e555c00d97", "translation": "///       （包括任意长度的切片）是对齐且非空的来区分"}
+{"id": "library/core/src/slice/raw.rs:158:a479303a8d68", "translation": "///       它们和其他数据。对于零长度切片，你可以取得一个可以用作 `data`"}
+{"id": "library/core/src/slice/raw.rs:159:2c3db6a81d85", "translation": "///       的指针，方法是用 [`NonNull::dangling()`]。"}
+{"id": "library/core/src/slice/raw.rs:161:43f6fbfa82f3", "translation": "/// * `data` 必须指向 `len` 个连续的、类型为 `T` 的正确初始化的值。"}
+{"id": "library/core/src/slice/raw.rs:163:3bfcb7aacc2d", "translation": "/// * 返回的切片所引用的内存，不能通过任何其他指针"}
+{"id": "library/core/src/slice/raw.rs:164:715c8a01a57a", "translation": "///   （不是从返回值派生出来的）来访问，在整个生命周期 `'a` 期间。"}
+{"id": "library/core/src/slice/raw.rs:165:c1b49937fdb2", "translation": "///   禁止读访问和写访问。"}
+{"id": "library/core/src/slice/raw.rs:167:bbe970b802cd", "translation": "/// * 这个切片的总大小 `len * size_of::<T>()` 不能大于 `isize::MAX`，"}
+{"id": "library/core/src/slice/raw.rs:168:1b8ef1fb5466", "translation": "///   并且把这个大小加到 `data` 上不能在地址空间里“绕回”。"}
+{"id": "library/core/src/slice/raw.rs:169:476cc87b1a5a", "translation": "///   请参阅 [`pointer::offset`] 的安全文档。"}
+{"id": "library/core/src/slice/raw.rs:171:a5f3b006adc1", "translation": "/// [valid]: ptr#safety"}
+{"id": "library/core/src/slice/raw.rs:172:64785db82330", "translation": "/// [`NonNull::dangling()`]: ptr::NonNull::dangling"}
+{"id": "library/core/src/slice/raw.rs:198:857ab365e4fe", "translation": "/// 把一个指向 T 的引用转换成一个长度为 1 的切片（不进行复制）。"}
+{"id": "library/core/src/slice/raw.rs:207:9825e4ed55af", "translation": "/// 把一个指向 T 的引用转换成一个长度为 1 的切片（不进行复制）。"}
+{"id": "library/core/src/slice/raw.rs:215:102ac2b20318", "translation": "/// 用一个指针范围构成一个切片。"}
+{"id": "library/core/src/slice/raw.rs:217:7be7e1794351", "translation": "/// 这个函数对于和外部接口打交道很有用，那些接口"}
+{"id": "library/core/src/slice/raw.rs:218:af236bab5ac0", "translation": "/// 用两个指针来表示内存中的一个元素范围，"}
+{"id": "library/core/src/slice/raw.rs:219:2d43a43fab0a", "translation": "/// 这在 C++ 中很常见。"}
+{"id": "library/core/src/slice/raw.rs:221:c23cf80fb9b5", "translation": "/// # 安全要求"}
+{"id": "library/core/src/slice/raw.rs:223:93b11a8adf67", "translation": "/// 如果违反了下面任何一个条件，行为就是未定义的："}

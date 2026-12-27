@@ -1,0 +1,32 @@
+{"id":"library/alloc/src/fmt.rs:320:ca06682379aa","translation":"//! 配置，在所有系统上都会得到相同的结果。"}
+{"id":"library/alloc/src/fmt.rs:322:fea718919833","translation":"//! 例如，下面这段代码总是会打印 `1.5`，即使系统的"}
+{"id":"library/alloc/src/fmt.rs:323:6a643648c73a","translation":"//! 区域设置（locale）使用的小数分隔符不是句点。"}
+{"id":"library/alloc/src/fmt.rs:329:8619fe2b9e9b","translation":"//! # 转义"}
+{"id":"library/alloc/src/fmt.rs:331:65bfcd2ea444","translation":"//! 要在字符串里写出 `{` 和 `}` 这两个字符本身，可以在它们前面"}
+{"id":"library/alloc/src/fmt.rs:332:2c29e953d167","translation":"//! 再加一个同样的字符。例如，要转义 `{` 字符，就写成"}
+{"id":"library/alloc/src/fmt.rs:333:9f2c9fed0250","translation":"//! `{{`；要转义 `}` 字符，就写成 `}}`。"}
+{"id":"library/alloc/src/fmt.rs:340:aa6cd3b1ce85","translation":"//! # 语法"}
+{"id":"library/alloc/src/fmt.rs:342:9fe2f4d19982","translation":"//! 下面总结一下：这里是格式化字符串的完整语法规则。"}
+{"id":"library/alloc/src/fmt.rs:343:c1605c7c0d05","translation":"//! 这里用的格式化语言，语法借鉴自其他语言，"}
+{"id":"library/alloc/src/fmt.rs:344:0067e010485e","translation":"//! 所以应该不会太陌生。参数的写法类似 Python："}
+{"id":"library/alloc/src/fmt.rs:345:1b1276cea62c","translation":"//! 参数用 `{}` 括起来，而不是像 C 语言那样"}
+{"id":"library/alloc/src/fmt.rs:346:544a523806b8","translation":"//! 用 `%`。格式化语法的实际语法规则是："}
+{"id":"library/alloc/src/fmt.rs:364:812402bc831a","translation":"//! 在上面的语法规则中，"}
+{"id":"library/alloc/src/fmt.rs:365:3427fd8d8cef","translation":"//! - `text` 不能包含 `'{'` 或 `'}'` 字符，"}
+{"id":"library/alloc/src/fmt.rs:366:0d9e6c46942e","translation":"//! - `ws` 是任何让 [`char::is_whitespace`] 返回 `true` 的字符，它没有任何"}
+{"id":"library/alloc/src/fmt.rs:367:0246398f2696","translation":"//!   含义，而且完全可以省略，"}
+{"id":"library/alloc/src/fmt.rs:368:614e501d603b","translation":"//! - `integer` 是一个十进制整数，可以带前导零，必须能放进 `usize` 里，并且"}
+{"id":"library/alloc/src/fmt.rs:369:5ffef9b9f796","translation":"//! - `identifier` 是一个 `IDENTIFIER_OR_KEYWORD`（不是 `IDENTIFIER`），其定义见"}
+{"id":"library/alloc/src/fmt.rs:370:176915b173bc","translation":"//!   [Rust 语言"}
+{"id":"library/alloc/src/fmt.rs:371:e5b7156324ba","translation":"//!   参考](https://doc.rust-lang.org/reference/identifiers.html), 但"}
+{"id":"library/alloc/src/fmt.rs:372:5d44b3433d2f","translation":"//!   单独一个 `_` 除外。"}
+{"id":"library/alloc/src/fmt.rs:374:67c809a7e15b","translation":"//! # 格式化 trait"}
+{"id":"library/alloc/src/fmt.rs:376:c3ce895bb7a2","translation":"//! 当你要求用某个特定类型来格式化一个参数时，你"}
+{"id":"library/alloc/src/fmt.rs:377:63b053adca74","translation":"//! 实际上是在要求这个参数实现某个特定的 trait（接口，规定了一组共同的行为）。"}
+{"id":"library/alloc/src/fmt.rs:378:3fa8adb035f9","translation":"//! 这样一来，多种实际的类型都可以通过 `{:x}` 来格式化（比如 [`i8`]，"}
+{"id":"library/alloc/src/fmt.rs:379:2b4dc19b4099","translation":"//! 还有 [`isize`]）。目前类型到 trait 的对应关系是："}
+{"id":"library/alloc/src/fmt.rs:381:6f96bcebe8d9","translation":"//! * *什么也不写* ⇒ [`Display`]"}
+{"id":"library/alloc/src/fmt.rs:382:f8aa6bf60dab","translation":"//! * `?` ⇒ [`Debug`]"}
+{"id":"library/alloc/src/fmt.rs:383:9a83db8e26a7","translation":"//! * `x?` ⇒ [`Debug`]，整数用小写的十六进制（用 0-9 和 a-f 表示的记数法）"}
+{"id":"library/alloc/src/fmt.rs:384:b1ad2234cc5a","translation":"//! * `X?` ⇒ [`Debug`]，整数用大写的十六进制"}
+{"id":"library/alloc/src/fmt.rs:385:0e614d1e459d","translation":"//! * `o` ⇒ [`Octal`]"}

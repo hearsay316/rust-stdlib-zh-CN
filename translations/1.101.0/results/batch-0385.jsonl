@@ -1,0 +1,33 @@
+{"id":"library/core/src/cell.rs:2225:1aa902d0c99b","translation":"/// 把 `Outer<T>` 里嵌套的 `T` 换成包装后的类型时，要格外小心。"}
+{"id":"library/core/src/cell.rs:2226:63669079619c","translation":"/// 如果 `Outer<T>` 使用了[空位][niche]优化，转成 `Outer<UnsafeCell<T>>` 就不符合安全要求。"}
+{"id":"library/core/src/cell.rs:2227:0ff96f77fe67","translation":"/// 空位优化会利用本来无效的比特组合来表示其他状态。例如，`Option<NonNull<u8>>` 在"}
+{"id":"library/core/src/cell.rs:2228:71283d95dce5","translation":"/// 64 位平台上通常占 8 字节，但 `Option<UnsafeCell<NonNull<u8>>>` 却占 16 字节。"}
+{"id":"library/core/src/cell.rs:2229:6fd3ceb8a2ec","translation":"/// 所以即使 `NonNull<u8>` 和 `UnsafeCell<NonNull<u8>>>`"}
+{"id":"library/core/src/cell.rs:2230:8b80ea07b52a","translation":"/// 在内存中的布局相同，这种转换也不成立。这是因为 `UnsafeCell` 会禁用空位优化，"}
+{"id":"library/core/src/cell.rs:2231:836ef0ea47a4","translation":"/// 防止内部可变性（通过共享引用也能改内部数据）从 `T` 扩散到 `Outer` 类型。"}
+{"id":"library/core/src/cell.rs:2232:508eae10d32e","translation":"/// 因此，在这种情况下，类型的大小可能会改变。"}
+{"id":"library/core/src/cell.rs:2234:fdaf7a951c66","translation":"/// 下面的例子用到了上述保证："}
+{"id":"library/core/src/cell.rs:2256:7549ed97b114","translation":"/// [niche]: https://rust-lang.github.io/unsafe-code-guidelines/glossary.html#niche"}
+{"id":"library/core/src/cell.rs:2258:a7a53d304148","translation":"/// # 示例"}
+{"id":"library/core/src/cell.rs:2260:66e16e1edbd6","translation":"/// 下面演示怎样在不破坏安全规则的前提下修改 `UnsafeCell<_>` 的内容，"}
+{"id":"library/core/src/cell.rs:2261:dd49490e58fe","translation":"/// 即使有多个引用指向同一个单元："}
+{"id":"library/core/src/cell.rs:2287:60bc43f144e4","translation":"/// 下面的例子说明，如果能独占访问 `UnsafeCell<T>`，"}
+{"id":"library/core/src/cell.rs:2288:5cdb0e627647","translation":"/// 也就能独占访问它里面的 `T`："}
+{"id":"library/core/src/cell.rs:2321:de0ce8cc9fc9","translation":"    /// 创建一个新的 `UnsafeCell`，用它包住指定的"}
+{"id":"library/core/src/cell.rs:2322:e35d3faf9222","translation":"    /// 值。"}
+{"id":"library/core/src/cell.rs:2324:005da794160b","translation":"    /// 凡是通过 `&UnsafeCell<T>` 访问内部值，都必须使用 `unsafe` 代码。"}
+{"id":"library/core/src/cell.rs:2326:36d0f421435b","translation":"    /// # 示例"}
+{"id":"library/core/src/cell.rs:2340:a33f46a9c2bd","translation":"    /// 取出里面的值，同时消耗这个单元（取完后不能再使用原单元）。"}
+{"id":"library/core/src/cell.rs:2342:fe2788e2684d","translation":"    /// # 示例"}
+{"id":"library/core/src/cell.rs:2359:23a32df7c8f3","translation":"    /// 替换这个 `UnsafeCell` 里的值，并返回旧值。"}
+{"id":"library/core/src/cell.rs:2361:23f2292e1660","translation":"    /// # 安全要求"}
+{"id":"library/core/src/cell.rs:2363:6499fb471917","translation":"    /// 调用者要避免别名（多个引用指向同一数据）和数据竞争（同时访问同一内存，至少一方在写且没有同步）。"}
+{"id":"library/core/src/cell.rs:2365:529cad1207bb","translation":"    /// - 如果调用与对内部值的任何其他访问发生竞争，"}
+{"id":"library/core/src/cell.rs:2366:bb94b64fa92f","translation":"    ///   就会产生未定义行为（Rust 不保证会发生什么）。"}
+{"id":"library/core/src/cell.rs:2367:6d3e7872c3a2","translation":"    /// - 如果调用时还有任何其他指向内部值的引用"}
+{"id":"library/core/src/cell.rs:2368:423ef4e3f369","translation":"    ///   仍然有效，也会产生未定义行为。"}
+{"id":"library/core/src/cell.rs:2370:b334e59fbcde","translation":"    /// # 示例"}
+{"id":"library/core/src/cell.rs:2391:3336f3d7cd17","translation":"    /// 将 `&mut T` 转换为 `&mut UnsafeCell<T>`。"}
+{"id":"library/core/src/cell.rs:2393:881ec97149ba","translation":"    /// # 示例"}
+{"id":"library/core/src/cell.rs:2412:fc3cdd38167b","translation":"    /// 获取指向内部值的可变指针（可用来读写该值）。"}
+{"id":"library/core/src/cell.rs:2414:83adb36b74ba","translation":"    /// 这个指针可以转成任何种类的指针。创建共享引用或可变引用时，"}

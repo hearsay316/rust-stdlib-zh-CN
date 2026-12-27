@@ -1,0 +1,35 @@
+{"id":"library/alloc/src/ffi/c_str.rs:423:e36b8c6b74e7","translation":"    /// 消耗这个 `CString`（调用后不能再用原来的字符串），并把它的所有权（由谁负责释放它）交给 C 代码的调用方。"}
+{"id":"library/alloc/src/ffi/c_str.rs:425:f340457e18be","translation":"    /// 这个函数返回的指针必须交还给 Rust，并用"}
+{"id":"library/alloc/src/ffi/c_str.rs:426:f5174dd42de6","translation":"    /// [`CString::from_raw`] 重新还原，才能正确释放内存。具体来说，"}
+{"id":"library/alloc/src/ffi/c_str.rs:427:695becc1d40a","translation":"    /// *不应*使用 C 标准库的 `free()` 函数来释放"}
+{"id":"library/alloc/src/ffi/c_str.rs:428:243d3dc47a86","translation":"    /// 这个字符串。"}
+{"id":"library/alloc/src/ffi/c_str.rs:430:9973e6e0f953","translation":"    /// 如果没有调用 [`CString::from_raw`]，就会造成内存泄漏（用完的内存没有归还）。"}
+{"id":"library/alloc/src/ffi/c_str.rs:432:380d7ae62aef","translation":"    /// 在字符串交回 Rust 之前，C 代码那一侧**不得**修改它的长度（比如在字符串"}
+{"id":"library/alloc/src/ffi/c_str.rs:433:deb4b2c7cd24","translation":"    /// 中间的某个位置写入一个 NUL 字节，或者删掉末尾那个 NUL 字节）。交回时用的是"}
+{"id":"library/alloc/src/ffi/c_str.rs:434:d2833e4701d8","translation":"    /// [`CString::from_raw`]。安全要求部分请看"}
+{"id":"library/alloc/src/ffi/c_str.rs:435:d46720f9a67d","translation":"    /// [`CString::from_raw`] 的文档。"}
+{"id":"library/alloc/src/ffi/c_str.rs:437:db61dca58c7e","translation":"    /// # 示例"}
+{"id":"library/alloc/src/ffi/c_str.rs:463:ae244385ab01","translation":"    /// 如果这个 `CString` 里是有效的 UTF-8 数据，就把它转换成 [`String`]。"}
+{"id":"library/alloc/src/ffi/c_str.rs:465:1035b7c78349","translation":"    /// 如果转换失败，原来的 `CString` 的所有权会原样返回。"}
+{"id":"library/alloc/src/ffi/c_str.rs:467:93cb160ee1b2","translation":"    /// # 示例"}
+{"id":"library/alloc/src/ffi/c_str.rs:490:7c7964d25037","translation":"    /// 消耗这个 `CString`（调用后不能再用原来的字符串），并返回它底层的字节缓冲区（存放字节的内存块）。"}
+{"id":"library/alloc/src/ffi/c_str.rs:492:0d2265f04d14","translation":"    /// 返回的缓冲区**不**包含末尾的 NUL"}
+{"id":"library/alloc/src/ffi/c_str.rs:493:a6a6dd8a1609","translation":"    /// 终止符，而且保证中间没有任何 NUL"}
+{"id":"library/alloc/src/ffi/c_str.rs:494:5d63a6c58259","translation":"    /// 字节。"}
+{"id":"library/alloc/src/ffi/c_str.rs:496:842f7b0ae9e6","translation":"    /// # 示例"}
+{"id":"library/alloc/src/ffi/c_str.rs:514:48fd7089e1c3","translation":"    /// 这个方法与 [`CString::into_bytes()`] 等价，区别只在于"}
+{"id":"library/alloc/src/ffi/c_str.rs:515:6d7cb9771b4d","translation":"    /// 返回的向量（可以动态增长的一排元素）包含末尾的 NUL 终止符。"}
+{"id":"library/alloc/src/ffi/c_str.rs:517:9e25de5b8ef9","translation":"    /// # 示例"}
+{"id":"library/alloc/src/ffi/c_str.rs:532:29092fca9b5f","translation":"    /// 以字节切片（一段连续字节的视图）的形式返回这个 `CString` 的内容。"}
+{"id":"library/alloc/src/ffi/c_str.rs:534:0f543a5793f4","translation":"    /// 返回的切片**不**包含末尾的 NUL"}
+{"id":"library/alloc/src/ffi/c_str.rs:535:4e0fa461757c","translation":"    /// 终止符，而且保证中间没有任何 NUL"}
+{"id":"library/alloc/src/ffi/c_str.rs:536:194262b3955d","translation":"    /// 字节。如果你需要末尾的 NUL 终止符，请改用"}
+{"id":"library/alloc/src/ffi/c_str.rs:537:da7cf642b92b","translation":"    /// [`CString::as_bytes_with_nul`]。"}
+{"id":"library/alloc/src/ffi/c_str.rs:539:9344f75c4822","translation":"    /// # 示例"}
+{"id":"library/alloc/src/ffi/c_str.rs:556:1c0edf4d5855","translation":"    /// 这个方法与 [`CString::as_bytes()`] 等价，区别只在于"}
+{"id":"library/alloc/src/ffi/c_str.rs:557:384f32ad6f77","translation":"    /// 返回的切片包含末尾的 NUL 终止符。"}
+{"id":"library/alloc/src/ffi/c_str.rs:559:d1817877894e","translation":"    /// # 示例"}
+{"id":"library/alloc/src/ffi/c_str.rs:575:9d3013d3d8bd","translation":"    /// 提取一个包含整个字符串的 [`CStr`] 切片。"}
+{"id":"library/alloc/src/ffi/c_str.rs:577:0fb1a92d3c4a","translation":"    /// # 示例"}
+{"id":"library/alloc/src/ffi/c_str.rs:596:a9dbb6c2c070","translation":"    /// 把这个 `CString` 转换成盒装的 [`CStr`]（放在堆上、由盒子管理的值）。"}
+{"id":"library/alloc/src/ffi/c_str.rs:598:0560b20a9575","translation":"    /// # 示例"}

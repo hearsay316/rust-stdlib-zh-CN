@@ -1,0 +1,30 @@
+{"id":"library/core/src/ops/try_trait.rs:101:6b32d5be94b9","translation":"/// 手动做这一切，我们可以直接用 `?` 代替："}
+{"id":"library/core/src/ops/try_trait.rs:134:41df85b9f9ce","translation":"    /// *不*短路时 `?` 产生的值的类型。"}
+{"id":"library/core/src/ops/try_trait.rs:138:e78c2b2743a5","translation":"    /// 短路时传给 [`FromResidual::from_residual`] 的值的类型，"}
+{"id":"library/core/src/ops/try_trait.rs:139:c557d2fe7400","translation":"    /// 这是 `?` 的一部分。"}
+{"id":"library/core/src/ops/try_trait.rs:141:1417e7fdc07e","translation":"    /// 它表示 `Self` 类型中*没有*被"}
+{"id":"library/core/src/ops/try_trait.rs:142:c2fc57f79c54","translation":"    /// `Output` 类型表示的那些可能的值。"}
+{"id":"library/core/src/ops/try_trait.rs:144:e909c45517db","translation":"    /// # 给实现者的说明"}
+{"id":"library/core/src/ops/try_trait.rs:146:dc7d206816e2","translation":"    /// 这个类型的选择对相互转换至关重要。"}
+{"id":"library/core/src/ops/try_trait.rs:147:c08d555d6d7a","translation":"    /// 和 `Output` 类型不同（它通常是一个裸的泛型类型），"}
+{"id":"library/core/src/ops/try_trait.rs:148:1b8f58ccb4b6","translation":"    /// 这个类型通常是某种新类型，用来给这个类型“着色”，"}
+{"id":"library/core/src/ops/try_trait.rs:149:ce4838516668","translation":"    /// 使它和其他类型的残留值可以区分开。"}
+{"id":"library/core/src/ops/try_trait.rs:151:ecb143a89a99","translation":"    /// 这就是为什么 `Result<T, E>::Residual` 不是 `E`，而是 `Result<!, E>`。"}
+{"id":"library/core/src/ops/try_trait.rs:152:17ed7161a04a","translation":"    /// 这样，例如它就和 `ControlFlow<E>::Residual` 不同，"}
+{"id":"library/core/src/ops/try_trait.rs:153:33a64a505f14","translation":"    /// 因此 `ControlFlow` 上的 `?` 不能用在返回 `Result` 的方法中。"}
+{"id":"library/core/src/ops/try_trait.rs:155:7f92230a7a17","translation":"    /// 如果你正在创建一个实现 `Try<Output = T>` 的泛型类型 `Foo<T>`，"}
+{"id":"library/core/src/ops/try_trait.rs:156:0a34da9e16c4","translation":"    /// 那么通常你可以用 `Foo<!>` 作为它的 `Residual`"}
+{"id":"library/core/src/ops/try_trait.rs:157:500f2547f650","translation":"    /// 类型：这个类型会在正确的位置有一个“洞”，并且会保持"}
+{"id":"library/core/src/ops/try_trait.rs:158:ed0355249655","translation":"    /// 残留值的“foo 性”，所以其他类型需要选择加入相互转换。"}
+{"id":"library/core/src/ops/try_trait.rs:162:509558e5597a","translation":"    /// 从它的 `Output` 类型构造这个类型。"}
+{"id":"library/core/src/ops/try_trait.rs:164:428d003396a6","translation":"    /// 这个方法的实现应该和 `branch` 方法保持一致，"}
+{"id":"library/core/src/ops/try_trait.rs:165:d444ebd332cb","translation":"    /// 使得应用 `?` 运算符会得到原来的值："}
+{"id":"library/core/src/ops/try_trait.rs:166:9ecb5c5dde40","translation":"    /// `Try::from_output(x).branch() --> ControlFlow::Continue(x)`。"}
+{"id":"library/core/src/ops/try_trait.rs:168:74e7d7e2ffe3","translation":"    /// # 示例"}
+{"id":"library/core/src/ops/try_trait.rs:194:2a80cc965f62","translation":"    /// 在 `?` 中用来决定这个运算符应该产生一个值"}
+{"id":"library/core/src/ops/try_trait.rs:195:775c63c66cfb","translation":"    /// （因为这返回了 [`ControlFlow::Continue`]）"}
+{"id":"library/core/src/ops/try_trait.rs:196:e6ec18e7ce13","translation":"    /// 还是把一个值传播回调用者"}
+{"id":"library/core/src/ops/try_trait.rs:197:ded2fcc8e0c9","translation":"    /// （因为这返回了 [`ControlFlow::Break`]）。"}
+{"id":"library/core/src/ops/try_trait.rs:199:d0cd72eef79b","translation":"    /// # 示例"}
+{"id":"library/core/src/ops/try_trait.rs:222:3693ae761ae5","translation":"/// 用来指定哪些残留值可以转换成哪些 [`crate::ops::Try`] 类型。"}
+{"id":"library/core/src/ops/try_trait.rs:224:8f5abc79806a","translation":"/// 每个 `Try` 类型都需要能从它自己的关联"}

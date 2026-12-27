@@ -1,0 +1,28 @@
+{"id":"library/std/src/sys/thread_local/key/windows.rs:12:04c7d8d4d6e4","translation":"//! 我们在循环里这样做几次，以便基本符合 Unix 的语义。如果"}
+{"id":"library/std/src/sys/thread_local/key/windows.rs:13:9be4d517fde0","translation":"//! 过了一小会儿还没到达一个不动点（状态不再变化），那我们就不可避免地"}
+{"id":"library/std/src/sys/thread_local/key/windows.rs:14:1569a69f8c32","translation":"//! 会漏掉（泄漏）一些东西。"}
+{"id":"library/std/src/sys/thread_local/key/windows.rs:16:d6005b26dacc","translation":"//! 这个列表实现为一个由 `LazyKey` 组成的原子单链表，"}
+{"id":"library/std/src/sys/thread_local/key/windows.rs:17:872cd1f5f397","translation":"//! 不支持取消注册。遗憾的是，这意味着我们不能"}
+{"id":"library/std/src/sys/thread_local/key/windows.rs:18:f8e12f31e92a","translation":"//! 对 `LazyKey` 里键的创建使用有竞争的初始化，因为那可能"}
+{"id":"library/std/src/sys/thread_local/key/windows.rs:19:fabb274bc703","translation":"//! 导致析构函数被漏掉。因此，我们通过"}
+{"id":"library/std/src/sys/thread_local/key/windows.rs:20:055a2181b232","translation":"//! [`INIT_ONCE`](c::INIT_ONCE) 来同步“键的创建”和“析构函数”（`std` 自己的"}
+{"id":"library/std/src/sys/thread_local/key/windows.rs:21:0682d9ac400c","translation":"//! [`Once`](crate::sync::Once) 不能用，因为它自己可能要用到 TLS）。"}
+{"id":"library/std/src/sys/thread_local/key/windows.rs:22:147c7b894c34","translation":"//! 对于没有析构函数的键，用有竞争的初始化就足够了。"}
+{"id":"library/std/src/sys/thread_local/key/windows.rs:38:ce6ebcdc38b8","translation":"    /// 键的值加上一之后的结果。由于 TLS_OUT_OF_INDEXES == u32::MAX"}
+{"id":"library/std/src/sys/thread_local/key/windows.rs:39:5a1bbdd0fa20","translation":"    /// 不是一个合法的键值，这让我们可以把零用作哨兵值（用来表示“特殊状态”的值），"}
+{"id":"library/std/src/sys/thread_local/key/windows.rs:40:dd1eb7e94f41","translation":"    /// 而不会有溢出的风险。"}
+{"id":"library/std/src/sys/thread_local/key/windows.rs:44:639600e10e55","translation":"    /// 目前，析构函数不能被取消注册，所以我们不能对键使用"}
+{"id":"library/std/src/sys/thread_local/key/windows.rs:45:ff80de03b9cb","translation":"    /// 有竞争的初始化。相反，我们需要同步地进行初始化。"}
+{"id":"library/std/src/sys/thread_local/key/windows.rs:46:bf6327479702","translation":"    /// 请使用 Windows 提供的 `Once`，因为它不需要 TLS。"}
+{"id":"library/std/src/sys/thread_local/key/windows.rs:166:aa26ca7b4f38","translation":"/// 每个键只应调用一次，否则链表里可能"}
+{"id":"library/std/src/sys/thread_local/key/windows.rs:167:9518cb9026e2","translation":"/// 出现环或者断开。"}
+{"id":"library/std/src/sys/thread_local/key/windows.rs:182:49413c749398","translation":"/// 这将会、也必须只由 [`guard`] 里的析构回调来运行。"}
+{"id":"library/std/src/sys/thread_local/key/xous.rs:1:f90e7257086d","translation":"//! 线程本地存储"}
+{"id":"library/std/src/sys/thread_local/key/xous.rs:3:4ec1b3549656","translation":"//! 目前，我们最多只能有 1023 个 TLS 条目。这些条目"}
+{"id":"library/std/src/sys/thread_local/key/xous.rs:4:ab8dcadce65d","translation":"//! 位于一块每个进程各自独有的一页内存中，它"}
+{"id":"library/std/src/sys/thread_local/key/xous.rs:5:c384eec7eb30","translation":"//! 保存在 `$tp` 寄存器里。如果这个寄存器是 0，说明"}
+{"id":"library/std/src/sys/thread_local/key/xous.rs:6:00d8e3fd4616","translation":"//! TLS 还没有被初始化，可以跳过线程清理。"}
+{"id":"library/std/src/sys/thread_local/key/xous.rs:8:efb6564acda1","translation":"//! 在这个寄存器里查找用的下标就是 `key`。这个键在"}
+{"id":"library/std/src/sys/thread_local/key/xous.rs:9:d3c01f33a9c3","translation":"//! 所有线程之间都是相同的，但它在这个"}
+{"id":"library/std/src/sys/thread_local/key/xous.rs:10:c56be20f160a","translation":"//! 指针里索引到的偏移量各不相同。"}
+{"id":"library/std/src/sys/thread_local/key/xous.rs:12:6c25dc57d9c7","translation":"//! # 析构函数注册（照搬自 Windows）"}

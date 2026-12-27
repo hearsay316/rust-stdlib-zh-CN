@@ -1,0 +1,33 @@
+{"id":"library/core/src/hint.rs:494:2aa7e267d132","translation":"/// 这是一个恒等函数（传进去什么，就原样返回什么）。如果调用者没有使用给出的值，它就会触发 `unused_must_use` 警告。"}
+{"id":"library/core/src/hint.rs:495:22928fc0a7d9","translation":"/// 这里说的“使用”，例如把值返回、存进变量、"}
+{"id":"library/core/src/hint.rs:496:fa28cb117fe6","translation":"/// 等等。"}
+{"id":"library/core/src/hint.rs:498:911b89246cc4","translation":"/// 它主要是给宏（一种能自动生成代码的写法）生成的代码用的。在那样的代码里，"}
+{"id":"library/core/src/hint.rs:499:3d177db90e37","translation":"/// 不管是把 [`#[must_use]` 属性][must_use] 加在类型上还是加在函数上，都"}
+{"id":"library/core/src/hint.rs:500:7d4bea2ac1e3","translation":"/// 不方便。"}
+{"id":"library/core/src/hint.rs:502:ef4965a4bbfc","translation":"/// [must_use]: https://doc.rust-lang.org/reference/attributes/diagnostics.html#the-must_use-attribute"}
+{"id":"library/core/src/hint.rs:504:acf10f78655e","translation":"/// # 示例"}
+{"id":"library/core/src/hint.rs:541:375994b45d36","translation":"/// 在上面的例子中，我们希望 `unused_must_use` 这条 lint（编译器用来检查代码、发现问题就发出警告的规则）能作用于"}
+{"id":"library/core/src/hint.rs:542:ddad7174869b","translation":"/// 由 `make_error!` 创建的值。然而，在这里把 `#[must_use]` 加在结构体上，"}
+{"id":"library/core/src/hint.rs:543:aabb14b120e1","translation":"/// 或者把 `#[must_use]` 加在函数上，都不合适，所以这个宏展开出来的代码"}
+{"id":"library/core/src/hint.rs:544:4ea8e606653d","translation":"/// 改用了 `core::hint::must_use`。"}
+{"id":"library/core/src/hint.rs:546:9f9e3695a285","translation":"/// - 我们不想在 `struct Error` 上加 `#[must_use]`，因为那样会让下面这段本来没有问题的代码"}
+{"id":"library/core/src/hint.rs:547:d3ca75fac4f3","translation":"///   触发警告："}
+{"id":"library/core/src/hint.rs:563:f16f55d8c8c8","translation":"/// - 在 `fn make_error` 上加 `#[must_use]` 也行不通，因为它的返回值"}
+{"id":"library/core/src/hint.rs:564:86f9bdeb1a29","translation":"///   其实*是*被用到了：它就是 `let` 语句等号右边的那部分。这条 `let`"}
+{"id":"library/core/src/hint.rs:565:83ec1eb90cac","translation":"///   语句看起来没什么用，但实际上是必需的，目的是确保"}
+{"id":"library/core/src/hint.rs:566:15b94a6c1451","translation":"///   `format_args` 展开后产生的临时值（用完就丢的中间结果）不会一直存活到"}
+{"id":"library/core/src/hint.rs:567:d99571ecd840","translation":"///   `Error` 创建之后，因为让它们活过那个时刻，可能会在异步代码中"}
+{"id":"library/core/src/hint.rs:568:086947486c4b","translation":"///   引发自动 trait（满足条件就会自动实现的约定）方面的问题："}
+{"id":"library/core/src/hint.rs:617:257626d2d392","translation":"/// 向编译器（把源代码转成可运行程序的工具）提示：某个分支条件很可能为真。"}
+{"id":"library/core/src/hint.rs:618:edcfdc141a1b","translation":"/// 返回传给它的值。"}
+{"id":"library/core/src/hint.rs:620:9c632cd30e5d","translation":"/// 它可以和 `if` 或者布尔值（只有真、假两种取值的类型）的 `match` 表达式一起使用。"}
+{"id":"library/core/src/hint.rs:622:f20b014634b2","translation":"/// 如果用在分支条件之外，它仍然可能影响附近的一个分支，但"}
+{"id":"library/core/src/hint.rs:623:a5cd943e3970","translation":"/// 很可能不会起任何作用。"}
+{"id":"library/core/src/hint.rs:625:ea63eee69dbd","translation":"/// 它也可以用在表达式的一部分上，例如 `likely(a) && unlikely(b)`，或者用在"}
+{"id":"library/core/src/hint.rs:626:da122105fa9c","translation":"/// 复合表达式（由几个较小的表达式组合成的表达式）上，例如 `likely(a && b)`。用在复合表达式上时，它的"}
+{"id":"library/core/src/hint.rs:627:180730794996","translation":"/// 效果如下："}
+{"id":"library/core/src/hint.rs:634:7826e84d555f","translation":"/// 另请参阅函数 [`cold_path()`]，对于地道的 Rust 代码来说，它可能更合适。"}
+{"id":"library/core/src/hint.rs:636:f01f0d212429","translation":"/// # 示例"}
+{"id":"library/core/src/hint.rs:667:84f394125d36","translation":"/// 向编译器（把源代码转成可运行程序的工具）提示：某个分支条件不太可能为真。"}
+{"id":"library/core/src/hint.rs:668:dc65d2c0cc54","translation":"/// 返回传给它的值。"}
+{"id":"library/core/src/hint.rs:670:efbc447adf8d","translation":"/// 它可以和 `if` 或者布尔值（只有真、假两种取值的类型）的 `match` 表达式一起使用。"}

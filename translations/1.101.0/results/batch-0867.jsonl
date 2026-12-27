@@ -1,0 +1,35 @@
+{"id":"library/core/src/num/int_macros.rs:1361:4dbcfef47875","translation":"        /// 唯一会出现这种溢出的情况，是在有符号类型上计算 `MIN / -1` 的余数 `x % y`（其中"}
+{"id":"library/core/src/num/int_macros.rs:1362:a7227c717bc5","translation":"        /// [`MIN`](Self::MIN) 是该类型的最小负值）；由于实现上的一些副作用，这个余数是无效的。"}
+{"id":"library/core/src/num/int_macros.rs:1364:ec941ef0516a","translation":"        /// # 示例"}
+{"id":"library/core/src/num/int_macros.rs:1370:100285b75cce","translation":"        /// 下面这段代码会因为除以零而 panic："}
+{"id":"library/core/src/num/int_macros.rs:1376:cd17f52fd0ea","translation":"        /// 下面这段代码会因为溢出而 panic："}
+{"id":"library/core/src/num/int_macros.rs:1392:7751f30efe26","translation":"        /// 不相交的按位或（disjoint bitwise or）。计算 `self | rhs`，前提是没有哪一位在两个值里同时是 1。"}
+{"id":"library/core/src/num/int_macros.rs:1394:5f1b2044f328","translation":"        /// 实际上，这要求 `self | rhs`、`self ^ rhs` 和 `self + rhs` 都"}
+{"id":"library/core/src/num/int_macros.rs:1395:225e312e3aac","translation":"        /// 得到相同的结果，这样在代码生成（codegen，编译器生成机器码的阶段）时，这三种里输出哪一种都可以，"}
+{"id":"library/core/src/num/int_macros.rs:1396:129de144477c","translation":"        /// 具体选哪一种，看哪一种最省。"}
+{"id":"library/core/src/num/int_macros.rs:1398:fb236a10df0d","translation":"        /// # 示例"}
+{"id":"library/core/src/num/int_macros.rs:1410:35ec8f05e14a","translation":"        /// # 安全要求"}
+{"id":"library/core/src/num/int_macros.rs:1412:fc4e75974321","translation":"        /// 如果 `self` 和 `rhs` 有任何一位在两个值里都是 1，结果就是未定义行为（Rust 不规定会发生什么）；"}
+{"id":"library/core/src/num/int_macros.rs:1413:fde9214c2007","translation":"        /// 也就是说，`lhs & rhs` 必须为零（译注：原文这里的 lhs 指的就是 self）。"}
+{"id":"library/core/src/num/int_macros.rs:1415:d8cff910e0a1","translation":"        /// 特别要注意，这就使得两个值不能同时是负数。"}
+{"id":"library/core/src/num/int_macros.rs:1435:8793b16c26ce","translation":"        /// 检查式（checked）取相反数。计算 `-self`，如果 `self == MIN`，就返回 `None`。"}
+{"id":"library/core/src/num/int_macros.rs:1437:ed7c8bc93398","translation":"        /// # 示例"}
+{"id":"library/core/src/num/int_macros.rs:1453:da43f23f68c9","translation":"        /// 不带检查的取相反数。计算 `-self`，前提是不会发生溢出。"}
+{"id":"library/core/src/num/int_macros.rs:1455:50d67d2f5dbe","translation":"        /// # 安全要求"}
+{"id":"library/core/src/num/int_macros.rs:1457:d4f450a2b6bd","translation":"        /// 在下面的情况时，结果就是未定义行为（Rust 不规定会发生什么）：当"}
+{"id":"library/core/src/num/int_macros.rs:1459:66ea99381de0","translation":"        /// 也就是当 [`checked_neg`] 会返回 `None` 的时候。"}
+{"id":"library/core/src/num/int_macros.rs:1483:86674bfaaa5e","translation":"        /// 严格（strict）取相反数。计算 `-self`，如果 `self == MIN`，就会 panic（程序报错并中止）。"}
+{"id":"library/core/src/num/int_macros.rs:1485:9244c43cc40d","translation":"        /// # 可能引发 panic 的情况"}
+{"id":"library/core/src/num/int_macros.rs:1487:3287528ccd7a","translation":"        /// ## 溢出时的行为"}
+{"id":"library/core/src/num/int_macros.rs:1489:c6f0ac8ce704","translation":"        /// 发生溢出（结果超出该类型能表示的范围）时，这个函数总是会 panic，不管有没有启用溢出检查。"}
+{"id":"library/core/src/num/int_macros.rs:1491:febc2b57d921","translation":"        /// # 示例"}
+{"id":"library/core/src/num/int_macros.rs:1497:aba920ad6a11","translation":"        /// 下面这段代码会因为溢出而 panic："}
+{"id":"library/core/src/num/int_macros.rs:1513:8d1f10386585","translation":"        /// 检查式（checked）左移。计算 `self << rhs`，在下面的情况下返回 `None`：`rhs`"}
+{"id":"library/core/src/num/int_macros.rs:1514:b9357aef84eb","translation":"        /// 大于或等于 `self` 的位数。"}
+{"id":"library/core/src/num/int_macros.rs:1516:8fefaf057fde","translation":"        /// # 示例"}
+{"id":"library/core/src/num/int_macros.rs:1538:1a018fdbfebf","translation":"        /// 严格（strict）左移。计算 `self << rhs`，如果 `rhs`"}
+{"id":"library/core/src/num/int_macros.rs:1539:55c293d9f24f","translation":"        /// 大于或等于 `self` 的位数，就会 panic（程序报错并中止）。"}
+{"id":"library/core/src/num/int_macros.rs:1541:5292e4256cc0","translation":"        /// # 可能引发 panic 的情况"}
+{"id":"library/core/src/num/int_macros.rs:1543:c2b137e2728f","translation":"        /// ## 溢出时的行为"}
+{"id":"library/core/src/num/int_macros.rs:1545:129135c0e7d5","translation":"        /// 发生溢出（结果超出该类型能表示的范围）时，这个函数总是会 panic，不管有没有启用溢出检查。"}
+{"id":"library/core/src/num/int_macros.rs:1547:c9889804bbc7","translation":"        /// # 示例"}

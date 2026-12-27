@@ -1,0 +1,29 @@
+{"id":"library/core/src/cell.rs:49:6cfe5d64a327","translation":"//! 耗费资源（比如数字）；只要有可能，通常应该优先选它而不是其他单元类型。"}
+{"id":"library/core/src/cell.rs:50:bc917ca7f67f","translation":"//! 对于比较大的、不能复制的类型，`RefCell` 更有优势。"}
+{"id":"library/core/src/cell.rs:52:0cf1c8b50e51","translation":"//! ## `RefCell<T>`"}
+{"id":"library/core/src/cell.rs:54:385f271a17a2","translation":"//! [`RefCell<T>`] 利用 Rust 的生命周期（引用有效的期限）来实现“动态借用”，这个过程让人可以"}
+{"id":"library/core/src/cell.rs:55:0d08600be492","translation":"//! 临时取得对内部值的独占、可变的访问权。对 `RefCell<T>` 的借用是在"}
+{"id":"library/core/src/cell.rs:56:5fba4059ac90","translation":"//! _运行时_ 追踪的，而 Rust 自带的引用类型则完全是在编译时"}
+{"id":"library/core/src/cell.rs:57:26254abb90ce","translation":"//! 静态追踪的。"}
+{"id":"library/core/src/cell.rs:59:f70db12721d0","translation":"//! 想要取得指向 `RefCell` 内部值的不可变引用（`&T`），可以用"}
+{"id":"library/core/src/cell.rs:60:8ec95ae10b3f","translation":"//! [`borrow`](`RefCell::borrow`)；想要取得可变借用（`&mut T`），可以用"}
+{"id":"library/core/src/cell.rs:61:6643a896da7c","translation":"//! [`borrow_mut`](`RefCell::borrow_mut`)。调用这些函数时，它们会先确认"}
+{"id":"library/core/src/cell.rs:62:5838cf7a27f3","translation":"//! Rust 的借用规则能够得到满足：允许有任意多个不可变借用，或者"}
+{"id":"library/core/src/cell.rs:63:09b78e3d060b","translation":"//! 只有一个可变借用，但两者绝不能同时存在。如果尝试进行的借用会违反"}
+{"id":"library/core/src/cell.rs:64:200ec2d2c1f5","translation":"//! 这些规则，线程就会 panic（程序报错并中断执行）。"}
+{"id":"library/core/src/cell.rs:66:0a6b2b915256","translation":"//! 与 `RefCell<T>` 对应的 [`Sync`] 版本是 [`RwLock<T>`]。"}
+{"id":"library/core/src/cell.rs:68:ef6384d9ad4b","translation":"//! ## `OnceCell<T>`"}
+{"id":"library/core/src/cell.rs:70:bbadbcbb1aa6","translation":"//! [`OnceCell<T>`] 有点像是 `Cell` 和 `RefCell` 的混合体，它适用于那些"}
+{"id":"library/core/src/cell.rs:71:2fb0e073dcea","translation":"//! 通常只需要设置一次的值。这意味着可以取得引用 `&T`，既不用移动或复制内部值"}
+{"id":"library/core/src/cell.rs:72:da509435c164","translation":"//! （这一点不同于 `Cell`），也不用做运行时检查（这一点不同于"}
+{"id":"library/core/src/cell.rs:73:cf3e685fb813","translation":"//! `RefCell`）。不过，一旦设置好，它的值就不能再更新，除非你持有"}
+{"id":"library/core/src/cell.rs:74:0a10ac477374","translation":"//! 指向这个 `OnceCell` 的可变引用。"}
+{"id":"library/core/src/cell.rs:76:63919ffdd3d7","translation":"//! `OnceCell` 提供了以下方法："}
+{"id":"library/core/src/cell.rs:78:006f05b583ec","translation":"//! - [`get`](OnceCell::get)：取得指向内部值的引用"}
+{"id":"library/core/src/cell.rs:79:1b2b5d57bb24","translation":"//! - [`set`](OnceCell::set)：如果内部值还没有设置，就设置它（返回一个 `Result`）"}
+{"id":"library/core/src/cell.rs:80:9817a3ce1d91","translation":"//! - [`get_or_init`](OnceCell::get_or_init)：返回内部值，必要时先初始化"}
+{"id":"library/core/src/cell.rs:81:2c26e5fea68c","translation":"//! - [`get_mut`](OnceCell::get_mut)：提供指向内部值的可变引用，只有当你持有"}
+{"id":"library/core/src/cell.rs:82:d942c369de6a","translation":"//!   指向这个单元本身的可变引用时才可用。"}
+{"id":"library/core/src/cell.rs:84:de97178c48d2","translation":"//! 与 `OnceCell<T>` 对应的 [`Sync`] 版本是 [`OnceLock<T>`]。"}
+{"id":"library/core/src/cell.rs:86:13c0b1842f93","translation":"//! ## `LazyCell<T, F>`"}
+{"id":"library/core/src/cell.rs:88:552ab9c4fe33","translation":"//! 使用 OnceCell 时有一种常见的写法：对于某个给定的 OnceCell，每次调用"}

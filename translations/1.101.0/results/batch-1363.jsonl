@@ -1,0 +1,28 @@
+{"id":"library/std/src/collections/mod.rs:267:2e4843b24889","translation":"//! 在需要的时候把这个序列“灌进”任何集合。否则，这个序列"}
+{"id":"library/std/src/collections/mod.rs:268:684e20658898","translation":"//! 可以用 `for` 循环来遍历。迭代器也可以"}
+{"id":"library/std/src/collections/mod.rs:269:92cb7d0265b3","translation":"//! 在只用了部分之后就被丢弃，这样就不会计算那些用不到的项。"}
+{"id":"library/std/src/collections/mod.rs:271:7e847f28193a","translation":"//! ## 条目"}
+{"id":"library/std/src/collections/mod.rs:273:799cbe9efd94","translation":"//! `entry` API 的目的是提供一种高效的机制，"}
+{"id":"library/std/src/collections/mod.rs:274:997f0f19e039","translation":"//! 让人能根据某个键存在与否有条件地"}
+{"id":"library/std/src/collections/mod.rs:275:b61fe04fd195","translation":"//! 操作映射的内容。促成它的主要用例是提供高效的"}
+{"id":"library/std/src/collections/mod.rs:276:ce8583ab4a47","translation":"//! 累加映射。例如，如果想维护一个计数，记录每个键"}
+{"id":"library/std/src/collections/mod.rs:277:5fa5ed7336d8","translation":"//! 被看到的次数，就得执行一些"}
+{"id":"library/std/src/collections/mod.rs:278:4e3a32d6b145","translation":"//! 条件逻辑，判断这是不是第一次看到这个键。"}
+{"id":"library/std/src/collections/mod.rs:279:70ba750aa3a7","translation":"//! 通常，这需要先 `find` 再 `insert`，"}
+{"id":"library/std/src/collections/mod.rs:280:e372435cca8e","translation":"//! 实际上在每次插入时都把查找的工作做了两遍。"}
+{"id":"library/std/src/collections/mod.rs:282:8209fdb7d77c","translation":"//! 当用户调用 `map.entry(key)` 时，映射会查找这个键，"}
+{"id":"library/std/src/collections/mod.rs:283:8e992a6ae09d","translation":"//! 然后产出 `Entry` 枚举的一个变体。"}
+{"id":"library/std/src/collections/mod.rs:285:29c33b0f8831","translation":"//! 如果产出的是一个 `Vacant(entry)`，那就说明*没有*找到这个键。在这种情况下，"}
+{"id":"library/std/src/collections/mod.rs:286:c1200f5ad196","translation":"//! 唯一有效的操作是向这个条目 `insert` 一个值。这样做"}
+{"id":"library/std/src/collections/mod.rs:287:d82d285005bc","translation":"//! 之后，这个空条目就被消费掉，并转换成一个可变引用，指向"}
+{"id":"library/std/src/collections/mod.rs:288:ede1f03d4281","translation":"//! 被插入的那个值。这让人们可以在查找本身的生命周期之外"}
+{"id":"library/std/src/collections/mod.rs:289:40579531fdf8","translation":"//! 继续操作这个值。如果需要对值执行复杂的"}
+{"id":"library/std/src/collections/mod.rs:290:81b70ddbc0dc","translation":"//! 逻辑，而不管这个值是不是刚刚才"}
+{"id":"library/std/src/collections/mod.rs:291:99749264a345","translation":"//! 插入的，这就很有用。"}
+{"id":"library/std/src/collections/mod.rs:293:114c3b3912ea","translation":"//! 如果产出的是一个 `Occupied(entry)`，那就说明*找到了*这个键。在这种情况下，"}
+{"id":"library/std/src/collections/mod.rs:294:2bfe8d18f9f5","translation":"//! 用户有好几个选择：可以对这个被占用的条目的值执行 `get`、`insert` 或 `remove`。"}
+{"id":"library/std/src/collections/mod.rs:295:343ae280a917","translation":"//! 此外，他们可以把这个被占用的"}
+{"id":"library/std/src/collections/mod.rs:296:0f51f3279dd2","translation":"//! 条目转换成一个指向它的值的可变引用，这和空条目的"}
+{"id":"library/std/src/collections/mod.rs:297:b7a9d97b2a79","translation":"//! `insert` 情况是对称的。"}
+{"id":"library/std/src/collections/mod.rs:299:23126e5074fe","translation":"//! ### 示例"}
+{"id":"library/std/src/collections/mod.rs:301:b187085328c2","translation":"//! 下面是 `entry` 的两种主要用法。首先是一个简单的"}

@@ -1,0 +1,317 @@
+{
+  "schema_version": 1,
+  "batch_id": "1825",
+  "model": "zai-api/GLM-5.4",
+  "reasoning_effort": "max",
+  "output_format": "JSONL，每行一个对象：{\"id\":\"原条目编号\",\"translation\":\"保留注释前缀的中文译文\"}",
+  "items": [
+    {
+      "id": "library/std/src/sys/sync/unsafe_list.rs:2:c1976457b0fc",
+      "file": "library/std/src/sys/sync/unsafe_list.rs",
+      "line": 2,
+      "source": "//! of the nodes in the list.",
+      "context_before": [
+        "//! A doubly-linked list where callers are in charge of memory allocation"
+      ],
+      "context_after": [
+        "//!"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/unsafe_list.rs:4:bae5463a7b08",
+      "file": "library/std/src/sys/sync/unsafe_list.rs",
+      "line": 4,
+      "source": "//! # Safety",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//!"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/unsafe_list.rs:6:d8798158bb9a",
+      "file": "library/std/src/sys/sync/unsafe_list.rs",
+      "line": 6,
+      "source": "//! `UnsafeList` itself does not synchronize any of its memory accesses, so",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//! callers must serialize all operations on a list, e.g. with a lock."
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/unsafe_list.rs:7:aa2a74dddc9e",
+      "file": "library/std/src/sys/sync/unsafe_list.rs",
+      "line": 7,
+      "source": "//! callers must serialize all operations on a list, e.g. with a lock.",
+      "context_before": [
+        "//! `UnsafeList` itself does not synchronize any of its memory accesses, so"
+      ],
+      "context_after": [
+        "//!"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/unsafe_list.rs:9:c36480190ae6",
+      "file": "library/std/src/sys/sync/unsafe_list.rs",
+      "line": 9,
+      "source": "//! While an entry passed to `push` is in the list, it must not be invalidated,",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//! with one exception explained below. Invalidation of the entry, by creating a new"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/unsafe_list.rs:10:43dfcb9b6383",
+      "file": "library/std/src/sys/sync/unsafe_list.rs",
+      "line": 10,
+      "source": "//! with one exception explained below. Invalidation of the entry, by creating a new",
+      "context_before": [
+        "//! While an entry passed to `push` is in the list, it must not be invalidated,"
+      ],
+      "context_after": [
+        "//! exclusive reference to it, would invalidate the pointers to the entry stored"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/unsafe_list.rs:11:b46bbd7c2a8b",
+      "file": "library/std/src/sys/sync/unsafe_list.rs",
+      "line": 11,
+      "source": "//! exclusive reference to it, would invalidate the pointers to the entry stored",
+      "context_before": [
+        "//! with one exception explained below. Invalidation of the entry, by creating a new"
+      ],
+      "context_after": [
+        "//! in the list. The entry goes through one of two flows (see also each operation's"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/unsafe_list.rs:12:c00461af9414",
+      "file": "library/std/src/sys/sync/unsafe_list.rs",
+      "line": 12,
+      "source": "//! in the list. The entry goes through one of two flows (see also each operation's",
+      "context_before": [
+        "//! exclusive reference to it, would invalidate the pointers to the entry stored"
+      ],
+      "context_after": [
+        "//! safety documentation):"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/unsafe_list.rs:13:18d766cab2de",
+      "file": "library/std/src/sys/sync/unsafe_list.rs",
+      "line": 13,
+      "source": "//! safety documentation):",
+      "context_before": [
+        "//! in the list. The entry goes through one of two flows (see also each operation's"
+      ],
+      "context_after": [
+        "//!"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/unsafe_list.rs:15:a12d7046b9a4",
+      "file": "library/std/src/sys/sync/unsafe_list.rs",
+      "line": 15,
+      "source": "//! * `push` -> `pop`, usually with `pop` on another thread: the entry pointer",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//!   stored in the list keeps its `push`-time provenance. As mentioned, for it to"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/unsafe_list.rs:16:1c045da25c1d",
+      "file": "library/std/src/sys/sync/unsafe_list.rs",
+      "line": 16,
+      "source": "//!   stored in the list keeps its `push`-time provenance. As mentioned, for it to",
+      "context_before": [
+        "//! * `push` -> `pop`, usually with `pop` on another thread: the entry pointer"
+      ],
+      "context_after": [
+        "//!   still be valid to dereference in `pop`, the pushing caller must not access"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/unsafe_list.rs:17:b4d6bc9bed6d",
+      "file": "library/std/src/sys/sync/unsafe_list.rs",
+      "line": 17,
+      "source": "//!   still be valid to dereference in `pop`, the pushing caller must not access",
+      "context_before": [
+        "//!   stored in the list keeps its `push`-time provenance. As mentioned, for it to"
+      ],
+      "context_after": [
+        "//!   the entry in between. After `pop`, the references into `value` returned by"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/unsafe_list.rs:18:bbbcd13d7b0f",
+      "file": "library/std/src/sys/sync/unsafe_list.rs",
+      "line": 18,
+      "source": "//!   the entry in between. After `pop`, the references into `value` returned by",
+      "context_before": [
+        "//!   still be valid to dereference in `pop`, the pushing caller must not access"
+      ],
+      "context_after": [
+        "//!   `push` and `pop` are held concurrently, possibly by two threads. This is"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/unsafe_list.rs:19:4af35549d43a",
+      "file": "library/std/src/sys/sync/unsafe_list.rs",
+      "line": 19,
+      "source": "//!   `push` and `pop` are held concurrently, possibly by two threads. This is",
+      "context_before": [
+        "//!   the entry in between. After `pop`, the references into `value` returned by"
+      ],
+      "context_after": [
+        "//!   valid as they are shared references, but mutating `value` requires interior"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/unsafe_list.rs:20:f0347f13e864",
+      "file": "library/std/src/sys/sync/unsafe_list.rs",
+      "line": 20,
+      "source": "//!   valid as they are shared references, but mutating `value` requires interior",
+      "context_before": [
+        "//!   `push` and `pop` are held concurrently, possibly by two threads. This is"
+      ],
+      "context_after": [
+        "//!   mutability and synchronization. That synchronization must also ensure the"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/unsafe_list.rs:21:1cbf6e0d712f",
+      "file": "library/std/src/sys/sync/unsafe_list.rs",
+      "line": 21,
+      "source": "//!   mutability and synchronization. That synchronization must also ensure the",
+      "context_before": [
+        "//!   valid as they are shared references, but mutating `value` requires interior"
+      ],
+      "context_after": [
+        "//!   entry is only deallocated after the popping thread's last access to it."
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/unsafe_list.rs:22:e5c62db064db",
+      "file": "library/std/src/sys/sync/unsafe_list.rs",
+      "line": 22,
+      "source": "//!   entry is only deallocated after the popping thread's last access to it.",
+      "context_before": [
+        "//!   mutability and synchronization. That synchronization must also ensure the"
+      ],
+      "context_after": [
+        "//! * `push` -> `remove`, on the thread that pushed: the caller reclaims a pushed"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/unsafe_list.rs:23:92033a97ac02",
+      "file": "library/std/src/sys/sync/unsafe_list.rs",
+      "line": 23,
+      "source": "//! * `push` -> `remove`, on the thread that pushed: the caller reclaims a pushed",
+      "context_before": [
+        "//!   entry is only deallocated after the popping thread's last access to it."
+      ],
+      "context_after": [
+        "//!   entry by passing a reference to the entry to `remove`. The entry must still"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/unsafe_list.rs:24:3455714edb0a",
+      "file": "library/std/src/sys/sync/unsafe_list.rs",
+      "line": 24,
+      "source": "//!   entry by passing a reference to the entry to `remove`. The entry must still",
+      "context_before": [
+        "//! * `push` -> `remove`, on the thread that pushed: the caller reclaims a pushed"
+      ],
+      "context_after": [
+        "//!   be in the list. The caller of `remove` must create a new exclusive reference"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/unsafe_list.rs:25:bc80ce4d17fd",
+      "file": "library/std/src/sys/sync/unsafe_list.rs",
+      "line": 25,
+      "source": "//!   be in the list. The caller of `remove` must create a new exclusive reference",
+      "context_before": [
+        "//!   entry by passing a reference to the entry to `remove`. The entry must still"
+      ],
+      "context_after": [
+        "//!   to the entry, which invalidates the pointers to the entry stored in the list."
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/unsafe_list.rs:26:1fdd47d7c46d",
+      "file": "library/std/src/sys/sync/unsafe_list.rs",
+      "line": 26,
+      "source": "//!   to the entry, which invalidates the pointers to the entry stored in the list.",
+      "context_before": [
+        "//!   be in the list. The caller of `remove` must create a new exclusive reference"
+      ],
+      "context_after": [
+        "//!   This is fine in this case because `remove` only overwrites those pointers,"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/unsafe_list.rs:27:f7dc7d775941",
+      "file": "library/std/src/sys/sync/unsafe_list.rs",
+      "line": 27,
+      "source": "//!   This is fine in this case because `remove` only overwrites those pointers,",
+      "context_before": [
+        "//!   to the entry, which invalidates the pointers to the entry stored in the list."
+      ],
+      "context_after": [
+        "//!   and never dereferences them."
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/unsafe_list.rs:28:35696d2586ee",
+      "file": "library/std/src/sys/sync/unsafe_list.rs",
+      "line": 28,
+      "source": "//!   and never dereferences them.",
+      "context_before": [
+        "//!   This is fine in this case because `remove` only overwrites those pointers,"
+      ],
+      "context_after": []
+    },
+    {
+      "id": "library/std/src/sys/sync/unsafe_list.rs:77:25bac6eba343",
+      "file": "library/std/src/sys/sync/unsafe_list.rs",
+      "line": 77,
+      "source": "/// A caller-allocated list entry.",
+      "context_before": [],
+      "context_after": [
+        "///"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/unsafe_list.rs:79:0b8ae2dc9743",
+      "file": "library/std/src/sys/sync/unsafe_list.rs",
+      "line": 79,
+      "source": "/// While the entry is in a list, the list holds a pointer derived from the",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "/// exclusive reference passed to `UnsafeList::push`, so the caller must not"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/unsafe_list.rs:80:0d70ac6e710b",
+      "file": "library/std/src/sys/sync/unsafe_list.rs",
+      "line": 80,
+      "source": "/// exclusive reference passed to `UnsafeList::push`, so the caller must not",
+      "context_before": [
+        "/// While the entry is in a list, the list holds a pointer derived from the"
+      ],
+      "context_after": [
+        "/// access the entry until it is removed from the list. `UnsafeList::push`"
+      ]
+    }
+  ]
+}

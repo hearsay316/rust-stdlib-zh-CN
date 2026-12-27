@@ -1,0 +1,29 @@
+{"id":"library/core/src/sync/atomic.rs:2634:380e8e88aecb","translation":"    /// 这相当于用 [`map_addr`] 以原子方式（中间过程不会被其他线程看到）执行"}
+{"id":"library/core/src/sync/atomic.rs:2635:729d0753187a","translation":"    /// `ptr = ptr.map_addr(|a| a & val)`。用带标记的指针（用地址中的几位存放标记）时，"}
+{"id":"library/core/src/sync/atomic.rs:2636:2741d4135b30","translation":"    /// 可以这样以原子方式清除标记位。"}
+{"id":"library/core/src/sync/atomic.rs:2638:e1521b2d0229","translation":"    /// **注意**：此操作返回的是原来的值。如果想算出写入后的值，"}
+{"id":"library/core/src/sync/atomic.rs:2639:cd7b83b58e3b","translation":"    /// 又不丢失来源信息（指针来自哪块内存），可以用 [`map_addr`]。例如："}
+{"id":"library/core/src/sync/atomic.rs:2640:ea491708ffbb","translation":"    /// `a.fetch_and(val).map_addr(|a| a & val)`。"}
+{"id":"library/core/src/sync/atomic.rs:2642:160d681b8f49","translation":"    /// `fetch_and` 接收一个 [`Ordering`] 参数，用来指定此次操作的内存顺序"}
+{"id":"library/core/src/sync/atomic.rs:2643:15a65fac55b4","translation":"    /// （规定不同线程如何看到读写的先后）。所有顺序都可用。注意，"}
+{"id":"library/core/src/sync/atomic.rs:2644:beadadeb969d","translation":"    /// 使用 [`Acquire`] 会让操作的写入部分采用 [`Relaxed`]，"}
+{"id":"library/core/src/sync/atomic.rs:2645:1381347ea49e","translation":"    /// 使用 [`Release`] 则会让读取部分采用 [`Relaxed`]。"}
+{"id":"library/core/src/sync/atomic.rs:2647:31975e530268","translation":"    /// **注意**：只有支持对下列类型进行原子操作的平台才提供此方法："}
+{"id":"library/core/src/sync/atomic.rs:2648:da35c814b3ba","translation":"    /// [`AtomicPtr`]。"}
+{"id":"library/core/src/sync/atomic.rs:2650:27d588129497","translation":"    /// 这个 API（供程序调用的接口）及其声明的行为属于严格来源（Strict Provenance）实验的一部分。"}
+{"id":"library/core/src/sync/atomic.rs:2651:a5d65e1158ae","translation":"    /// 请看 [`ptr` 的模块文档][crate::ptr]，"}
+{"id":"library/core/src/sync/atomic.rs:2652:4dacdbf8c0db","translation":"    /// 了解详情。"}
+{"id":"library/core/src/sync/atomic.rs:2654:299a99686c74","translation":"    /// [`map_addr`]: pointer::map_addr"}
+{"id":"library/core/src/sync/atomic.rs:2656:3172124dce6b","translation":"    /// # 示例"}
+{"id":"library/core/src/sync/atomic.rs:2680:31f40937dc40","translation":"    /// 对当前指针的地址做按位异或（逐位比较，两位不同时结果为 1），"}
+{"id":"library/core/src/sync/atomic.rs:2681:2ee5b6a64e7b","translation":"    /// 另一个运算数是参数 `val`。操作会写入一个新指针，"}
+{"id":"library/core/src/sync/atomic.rs:2682:985f796b6c64","translation":"    /// 它保留当前指针的来源信息，地址则换成运算结果。"}
+{"id":"library/core/src/sync/atomic.rs:2684:062d6c9b3d85","translation":"    /// 这相当于用 [`map_addr`] 以原子方式执行"}
+{"id":"library/core/src/sync/atomic.rs:2685:f38e2d39f5bb","translation":"    /// `ptr = ptr.map_addr(|a| a ^ val)`。用带标记的指针时，"}
+{"id":"library/core/src/sync/atomic.rs:2686:1c3026ce3efd","translation":"    /// 可以这样以原子方式翻转标记位。"}
+{"id":"library/core/src/sync/atomic.rs:2688:a3a7db799b4c","translation":"    /// **注意**：此操作返回的是原来的值。如果想算出写入后的值，"}
+{"id":"library/core/src/sync/atomic.rs:2689:1a84eda47874","translation":"    /// 又不丢失来源信息，可以用 [`map_addr`]。例如："}
+{"id":"library/core/src/sync/atomic.rs:2690:cf9c44193ae4","translation":"    /// `a.fetch_xor(val).map_addr(|a| a ^ val)`。"}
+{"id":"library/core/src/sync/atomic.rs:2692:81bbfceae8c3","translation":"    /// `fetch_xor` 接收一个 [`Ordering`] 参数，用来指定此次操作的"}
+{"id":"library/core/src/sync/atomic.rs:2693:c88d928bb48e","translation":"    /// 内存顺序。所有顺序都可用。注意，"}
+{"id":"library/core/src/sync/atomic.rs:2694:1febab1ab1de","translation":"    /// 使用 [`Acquire`] 会让操作的写入部分采用 [`Relaxed`]，"}

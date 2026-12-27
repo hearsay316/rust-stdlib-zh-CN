@@ -1,0 +1,28 @@
+{"id": "library/std/src/sync/poison/mutex.rs:24:98a6a6b1fc10", "translation": "/// 互斥锁一旦毒化，其他线程默认就不能访问其中的数据，因为"}
+{"id": "library/std/src/sync/poison/mutex.rs:25:466c5ca60ca8", "translation": "/// 数据可能已被破坏（某项必须一直成立的规则可能不再成立）。对于"}
+{"id": "library/std/src/sync/poison/mutex.rs:26:4b771174a1b5", "translation": "/// 互斥锁来说，这表示 [`lock`] 和 [`try_lock`] 方法会返回一个"}
+{"id": "library/std/src/sync/poison/mutex.rs:27:2312d4398db6", "translation": "/// [`Result`]，用来说明互斥锁是否已毒化。大多数"}
+{"id": "library/std/src/sync/poison/mutex.rs:28:e5a72291eae2", "translation": "/// 互斥锁的用法都会直接对这些结果调用 [`unwrap()`]，让 panic"}
+{"id": "library/std/src/sync/poison/mutex.rs:29:8844297baf7d", "translation": "/// 传到其他线程，避免它们看到可能已经失效的规则。"}
+{"id": "library/std/src/sync/poison/mutex.rs:31:9c16d3ccb7b7", "translation": "/// 毒化标记只供参考：[`PoisonError`] 类型提供了 [`into_inner`]"}
+{"id": "library/std/src/sync/poison/mutex.rs:32:96f8d4c1b72a", "translation": "/// 方法，会返回本来在成功获取锁时会得到的守卫。"}
+{"id": "library/std/src/sync/poison/mutex.rs:33:6d73fd4cd1b7", "translation": "/// 这样，即使锁已经"}
+{"id": "library/std/src/sync/poison/mutex.rs:34:1ee62a5c5a15", "translation": "/// 毒化，也仍然可以访问数据。"}
+{"id": "library/std/src/sync/poison/mutex.rs:36:dc1960d67670", "translation": "/// 此外，panic 检测并不完美，所以即使互斥锁没有毒化，也"}
+{"id": "library/std/src/sync/poison/mutex.rs:37:52329bbce4fa", "translation": "/// 要小心使用，因为有些 panic 可能没有被检测到。"}
+{"id": "library/std/src/sync/poison/mutex.rs:38:e7bd9b3c171c", "translation": "/// 以下列出一些可能发生这种情况的情形（并非完整列表）："}
+{"id": "library/std/src/sync/poison/mutex.rs:40:e6636290e12f", "translation": "/// - panic 已经发生时仍获取互斥锁，例如在 [`Drop`]"}
+{"id": "library/std/src/sync/poison/mutex.rs:41:2b5627896ad1", "translation": "///   实现或 [panic 钩子][panic hook] 中；若持锁时再次 panic，"}
+{"id": "library/std/src/sync/poison/mutex.rs:42:03ae8c7a37ed", "translation": "///   互斥锁就不会毒化。注意，虽然连续发生两次 panic"}
+{"id": "library/std/src/sync/poison/mutex.rs:43:2f356c7e68e6", "translation": "///   通常会终止程序，但 [`catch_unwind`] 可以阻止这种情况。"}
+{"id": "library/std/src/sync/poison/mutex.rs:45:2deef7f5458e", "translation": "/// - 在不同的 panic 状态之间获取和释放互斥锁，例如"}
+{"id": "library/std/src/sync/poison/mutex.rs:46:059eb95eff53", "translation": "///   在 [`Drop::drop`] 中把守卫存入 [`Cell`]，再在外部访问它，"}
+{"id": "library/std/src/sync/poison/mutex.rs:47:bc4c8f6f3cb7", "translation": "///   或者反过来；这可能以意想不到的方式影响毒化状态。"}
+{"id": "library/std/src/sync/poison/mutex.rs:49:9b512401d5de", "translation": "/// - 外部异常目前不会触发毒化，即使没有发生"}
+{"id": "library/std/src/sync/poison/mutex.rs:50:8b8e86e10b42", "translation": "///   其他 panic 也是如此。"}
+{"id": "library/std/src/sync/poison/mutex.rs:52:a11e1f40d10f", "translation": "/// 虽然现实代码中很少遇到这种情况，但 `unsafe` 代码不能依赖"}
+{"id": "library/std/src/sync/poison/mutex.rs:53:6ab24e3a398f", "translation": "/// 毒化来保证安全，因为毒化行为可能取决于"}
+{"id": "library/std/src/sync/poison/mutex.rs:54:1cb46eb86853", "translation": "/// 外部环境。下面是一个**错误**使用毒化机制的例子："}
+{"id": "library/std/src/sync/poison/mutex.rs:85:a2f5c6da7a31", "translation": "/// [`new`]: Self::new"}
+{"id": "library/std/src/sync/poison/mutex.rs:86:56b8dc1f0ba4", "translation": "/// [`lock`]: Self::lock"}
+{"id": "library/std/src/sync/poison/mutex.rs:87:210bd8f07882", "translation": "/// [`try_lock`]: Self::try_lock"}

@@ -1,0 +1,35 @@
+{"id":"library/core/src/cell.rs:2592:82a2a27a639a","translation":"/// 这是支持 [`Sync`]（表示共享引用可以安全跨线程使用）的一版 [`UnsafeCell`]。"}
+{"id":"library/core/src/cell.rs:2594:8a495c655c23","translation":"/// 它和 `UnsafeCell` 一样，唯一区别是它会实现 `Sync`，"}
+{"id":"library/core/src/cell.rs:2595:cfb01797e25b","translation":"/// 但前提是 `T` 本身实现了 `Sync`。"}
+{"id":"library/core/src/cell.rs:2597:34debccbefd6","translation":"/// `UnsafeCell` 不实现 `Sync`，是为了防止不小心用错。"}
+{"id":"library/core/src/cell.rs:2598:01dbca781845","translation":"/// 如果你确定需要跨线程共享，可以用 `SyncUnsafeCell` 代替 `UnsafeCell`。"}
+{"id":"library/core/src/cell.rs:2599:2b4ed1e9be9f","translation":"/// 这样，不同线程（各自执行代码的路线）就能共享同一个单元。"}
+{"id":"library/core/src/cell.rs:2600:1dc8cff5ae35","translation":"/// 用户仍然要自己做好同步（协调各线程的访问），"}
+{"id":"library/core/src/cell.rs:2601:2ece777b8b18","translation":"/// 所以使用这个类型并不会比用原类型更安全。"}
+{"id":"library/core/src/cell.rs:2603:efab6848d9c8","translation":"/// 详细说明见 [`UnsafeCell`]。"}
+{"id":"library/core/src/cell.rs:2617:a5c7c1937376","translation":"    /// 创建一个新的 `SyncUnsafeCell`，用它包住指定的值。"}
+{"id":"library/core/src/cell.rs:2623:b08842a16228","translation":"    /// 取出里面的值，同时消耗这个单元（取完后不能再使用原单元）。"}
+{"id":"library/core/src/cell.rs:2633:07f69dc28641","translation":"    /// 获取指向内部值的可变指针（可用来读写该值）。"}
+{"id":"library/core/src/cell.rs:2635:8a6667df5cee","translation":"    /// 这个指针可以转成任何种类的指针。"}
+{"id":"library/core/src/cell.rs:2636:ad1ae69ef8b6","translation":"    /// 先保证访问是独占的（不能有还有效的引用，无论可变还是不可变），"}
+{"id":"library/core/src/cell.rs:2637:6c2b17ed9920","translation":"    /// 再转成 `&mut T`。只有在没有人修改数据，且"}
+{"id":"library/core/src/cell.rs:2638:f8f77285f44c","translation":"    /// 没有可变别名（指向同一数据的另一个可变引用或指针）时，才可以转成 `&T`。"}
+{"id":"library/core/src/cell.rs:2647:da50d92e7dce","translation":"    /// 返回指向内部数据的可变引用（可读写的引用）。"}
+{"id":"library/core/src/cell.rs:2649:9968da40fc84","translation":"    /// 这个调用会对 `SyncUnsafeCell` 进行可变借用。编译器在编译时检查借用，"}
+{"id":"library/core/src/cell.rs:2650:c5a599a70e94","translation":"    /// 保证我们拿到的是唯一的引用。"}
+{"id":"library/core/src/cell.rs:2656:78634ab8d3c8","translation":"    /// 获取指向内部值的可变指针（可用来读写该值）。"}
+{"id":"library/core/src/cell.rs:2658:9e59b8c1a7f8","translation":"    /// 详细说明见 [`UnsafeCell::get`]。"}
+{"id":"library/core/src/cell.rs:2671:6a5952190443","translation":"    /// 创建一个 `SyncUnsafeCell`，里面放入 T 由 `Default` 提供的默认值。"}
+{"id":"library/core/src/cell.rs:2680:0d1447606cfd","translation":"    /// 创建一个新的 `SyncUnsafeCell<T>`，里面放入给定的值。"}
+{"id":"library/core/src/cell/covariant_unsafe_cell.rs:6:0c8d733d2641","translation":"/// [`UnsafeCell`] 的**协**变版本（类型参数能按某个方向替换时，包起来后仍能按同一方向替换）。"}
+{"id":"library/core/src/cell/covariant_unsafe_cell.rs:26:0b70bb28abe2","translation":"    /// 创建一个新的 `CovariantUnsafeCell`，用它包住指定的值。"}
+{"id":"library/core/src/cell/covariant_unsafe_cell.rs:28:4052cdafd4ac","translation":"    /// 凡是通过 `&CovariantUnsafeCell<T>` 访问内部值，都必须使用 `unsafe` 代码。"}
+{"id":"library/core/src/cell/covariant_unsafe_cell.rs:30:50fd1a42ab47","translation":"    /// # 示例"}
+{"id":"library/core/src/cell/covariant_unsafe_cell.rs:45:0fef169bb9a7","translation":"    /// 取出里面的值，同时消耗这个单元（取完后不能再使用原单元）。"}
+{"id":"library/core/src/cell/covariant_unsafe_cell.rs:47:13ce91cd0fa7","translation":"    /// # 示例"}
+{"id":"library/core/src/cell/covariant_unsafe_cell.rs:66:3647df6fa3e5","translation":"    /// 获取指向内部值的可变非空指针（不能是空地址，可用来读写该值）。"}
+{"id":"library/core/src/cell/covariant_unsafe_cell.rs:68:fb661a27b86e","translation":"    /// 这个指针可以转成任何种类的指针。创建共享引用或可变引用时，"}
+{"id":"library/core/src/cell/covariant_unsafe_cell.rs:69:ea6dec94d6b8","translation":"    /// 必须遵守别名规则（哪些引用或指针能指向同一份数据）。请看 [`UnsafeCell` 类型文档][the `UnsafeCell` type-level docs]，"}
+{"id":"library/core/src/cell/covariant_unsafe_cell.rs:70:9bcf7d6e9f0d","translation":"    /// 其中有更多说明和注意事项。"}
+{"id":"library/core/src/cell/covariant_unsafe_cell.rs:72:2fe9d5122c48","translation":"    /// [the `UnsafeCell` type-level docs]: super::UnsafeCell#aliasing-rules"}
+{"id":"library/core/src/cell/covariant_unsafe_cell.rs:74:6f879d699169","translation":"    /// # 示例"}

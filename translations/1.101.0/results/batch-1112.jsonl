@@ -1,0 +1,28 @@
+{"id": "library/core/src/ptr/mut_ptr.rs:699:2be433679f68", "translation": "    /// 靠这个函数的结果来保证健全性。建议只在这样的性能优化中使用这个函数："}
+{"id": "library/core/src/ptr/mut_ptr.rs:700:1b7de8b897d8", "translation": "    /// 这个函数偶尔错误地返回 `None` 并不影响结果，"}
+{"id": "library/core/src/ptr/mut_ptr.rs:701:1137a5e3b5f8", "translation": "    /// 只影响性能。"}
+{"id": "library/core/src/ptr/mut_ptr.rs:702:8a12488b0e49", "translation": "    /// 用这个方法让运行时（程序运行时）和编译时（编译程序时）的代码表现"}
+{"id": "library/core/src/ptr/mut_ptr.rs:703:a03b04031453", "translation": "    /// 不同会带来什么后果，目前还没有研究清楚。不要用这个方法引入这种"}
+{"id": "library/core/src/ptr/mut_ptr.rs:704:6d7d0c675193", "translation": "    /// 差异，在我们对这个问题有更好的理解之前，"}
+{"id": "library/core/src/ptr/mut_ptr.rs:705:f2a4540fce32", "translation": "    /// 也不应该把它稳定下来。"}
+{"id": "library/core/src/ptr/mut_ptr.rs:716:f3eae2856019", "translation": "    /// 计算同一次分配内两个指针之间的距离。返回的值以"}
+{"id": "library/core/src/ptr/mut_ptr.rs:717:a8d6cc6e2008", "translation": "    /// T 为单位：字节距离除以了 `size_of::<T>()`。"}
+{"id": "library/core/src/ptr/mut_ptr.rs:719:cbf8d9d13ad7", "translation": "    /// 这等价于 `(self as isize - origin as isize) / (size_of::<T>() as isize)`，"}
+{"id": "library/core/src/ptr/mut_ptr.rs:720:291de423fe4d", "translation": "    /// 不同，只是它有很多更多的机会导致未定义行为（UB），换来的是编译器"}
+{"id": "library/core/src/ptr/mut_ptr.rs:721:53cd4a0abd66", "translation": "    /// 能更好地理解你在做什么。"}
+{"id": "library/core/src/ptr/mut_ptr.rs:723:44a9f6dbb134", "translation": "    /// 此方法的主要动机是计算一个数组/切片的 `len`，这个数组/切片"}
+{"id": "library/core/src/ptr/mut_ptr.rs:724:3133dab14b6b", "translation": "    /// 是 `T` 的，目前用一个“start”指针和一个“end”指针"}
+{"id": "library/core/src/ptr/mut_ptr.rs:725:fffa50637d61", "translation": "    /// 表示（“end”是数组的“末尾再往后一个位置”）。"}
+{"id": "library/core/src/ptr/mut_ptr.rs:726:ed1b3095a170", "translation": "    /// 在这种情况下，`end.offset_from(start)` 就能给你数组的长度。"}
+{"id": "library/core/src/ptr/mut_ptr.rs:728:b0656c8a3aa9", "translation": "    /// 对于这个用法，下面所有的安全要求都自然满足。"}
+{"id": "library/core/src/ptr/mut_ptr.rs:730:fdfafca41052", "translation": "    /// [`offset`]: pointer#method.offset-1"}
+{"id": "library/core/src/ptr/mut_ptr.rs:732:dbdbc1555b92", "translation": "    /// # 安全要求"}
+{"id": "library/core/src/ptr/mut_ptr.rs:734:441dce8065cd", "translation": "    /// 如果违反了下面任何一个条件，结果就是未定义行为："}
+{"id": "library/core/src/ptr/mut_ptr.rs:736:97a5f94a69c3", "translation": "    /// * `self` 和 `origin` 必须满足以下之一："}
+{"id": "library/core/src/ptr/mut_ptr.rs:738:a7624f46e27e", "translation": "    ///   * 指向同一个地址，或者"}
+{"id": "library/core/src/ptr/mut_ptr.rs:739:7bb4107978eb", "translation": "    ///   * 都[派生自][crate::ptr#provenance]指向同一个[分配][allocation]的指针，并且两个指针"}
+{"id": "library/core/src/ptr/mut_ptr.rs:740:585548cd2837", "translation": "    ///     之间的内存范围必须在那个对象的边界之内。（示例见下文。）"}
+{"id": "library/core/src/ptr/mut_ptr.rs:742:15740b5c9849", "translation": "    /// * 两个指针之间的距离（以字节计）必须是"}
+{"id": "library/core/src/ptr/mut_ptr.rs:743:3da9c015f389", "translation": "    ///   `T` 的大小的整数倍。"}
+{"id": "library/core/src/ptr/mut_ptr.rs:745:c5515fd47c98", "translation": "    /// 因此，两个指针之间的绝对距离（以字节计），用"}
+{"id": "library/core/src/ptr/mut_ptr.rs:746:377752850677", "translation": "    /// 数学整数（不“回绕”）计算时，不可能溢出 `isize`。这"}

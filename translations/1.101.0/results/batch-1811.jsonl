@@ -1,0 +1,27 @@
+{"id":"library/std/src/sys/random/arc4random.rs:3:bc19a3439200","translation":"//! 和它的名字相反，`arc4random` 实际上已经不再使用那个漏洞百出的"}
+{"id":"library/std/src/sys/random/arc4random.rs:4:420f927d8cee","translation":"//! RC4 密码算法了，至少在现代系统上不再使用，而是使用类似"}
+{"id":"library/std/src/sys/random/arc4random.rs:5:fb35aa181cfc","translation":"//! ChaCha20 这样的算法，并不断地从操作系统获取新的种子。这使它成为"}
+{"id":"library/std/src/sys/random/arc4random.rs:6:b5c14ee162c1","translation":"//! 大量获取密码学安全数据的理想来源，而这"}
+{"id":"library/std/src/sys/random/arc4random.rs:7:cafe34bde559","translation":"//! 正是我们为 `SystemRng` 所需要的。遗憾的是，并不是所有"}
+{"id":"library/std/src/sys/random/arc4random.rs:8:fd2650cc1d97","translation":"//! UNIX 系统上都有它，最突出的是 Linux（直到最近才有，而它只是"}
+{"id":"library/std/src/sys/random/arc4random.rs:9:94c1d2aaeac2","translation":"//! `getrandom` 的一层包装。既然我们反正都需要直接接入 `getrandom`，"}
+{"id":"library/std/src/sys/random/arc4random.rs:10:025e2dfb8607","translation":"//! `HashMap` 的键也是这样，所以我们就保留了自己的版本）。"}
+{"id":"library/std/src/sys/random/fuchsia.rs:1:c0c85704f5e1","translation":"//! 使用 Zircon 内核生成随机数据。"}
+{"id":"library/std/src/sys/random/fuchsia.rs:3:97b7333fb94d","translation":"//! Fuchsia 一如既往地很贴心，恰好提供了我们需要的接口："}
+{"id":"library/std/src/sys/random/fuchsia.rs:4:2a3a8b81e56c","translation":"//! <https://fuchsia.dev/reference/syscalls/cprng_draw>。"}
+{"id":"library/std/src/sys/random/getentropy.rs:1:f3ea581fbbd9","translation":"//! 通过 `getentropy` 生成随机数据。"}
+{"id":"library/std/src/sys/random/getentropy.rs:3:0b2af2d8b210","translation":"//! 从第 8 版（2024 年）开始，POSIX 规范要求必须提供"}
+{"id":"library/std/src/sys/random/getentropy.rs:4:68ec173b8335","translation":"//! `getentropy` 函数，它往一个切片里填入随机数据（最多 `GETENTROPY_MAX` 字节，"}
+{"id":"library/std/src/sys/random/getentropy.rs:5:5798fedf176f","translation":"//! 在所有已知平台上都是 256）。遗憾的是，它"}
+{"id":"library/std/src/sys/random/getentropy.rs:6:b719a1ec4b9b","translation":"//! 只是用来给别的 CPRNG 提供种子的，而我们没有 CPRNG，所以我们只在"}
+{"id":"library/std/src/sys/random/getentropy.rs:7:2d043f86c8f8","translation":"//! `arc4random_buf` 及其同类函数不可用或者不安全的地方使用它（目前"}
+{"id":"library/std/src/sys/random/getentropy.rs:8:f673a5cae644","translation":"//! 只有 Emscripten 是这种情况）。"}
+{"id":"library/std/src/sys/random/linux.rs:1:ae3ae60c1d7b","translation":"//! 使用 Linux 内核生成随机数据。"}
+{"id":"library/std/src/sys/random/linux.rs:3:6877996d3c90","translation":"//! Linux 上最早引入的随机数据接口是"}
+{"id":"library/std/src/sys/random/linux.rs:4:6d3fcb6a4293","translation":"//! `/dev/random` 和 `/dev/urandom` 这两个特殊文件。由于在 chroot 环境里路径可能变得"}
+{"id":"library/std/src/sys/random/linux.rs:5:484755d0d69f","translation":"//! 无法访问，文件描述符也可能用完，"}
+{"id":"library/std/src/sys/random/linux.rs:6:34b4fb87e423","translation":"//! 所以光靠它们还不足以给用户空间提供一个可靠的随机源；"}
+{"id":"library/std/src/sys/random/linux.rs:7:01d555124d10","translation":"//! 因此当 OpenBSD 5.6 引入 `getentropy` 系统调用时，Linux 3.17 也"}
+{"id":"library/std/src/sys/random/linux.rs:8:98a77ffa8807","translation":"//! 推出了自己的 `getrandom` 系统调用来与之对应。[^1] 遗憾的是，即使我们"}
+{"id":"library/std/src/sys/random/linux.rs:9:57197661ca92","translation":"//! 支持的最低版本已经足够高，我们仍然不能依赖"}
+{"id":"library/std/src/sys/random/linux.rs:10:fccd7ff30575","translation":"//! 这个系统调用一定可用，因为它在 `seccomp` 里默认是被屏蔽的。"}

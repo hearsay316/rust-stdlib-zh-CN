@@ -1,0 +1,30 @@
+{"id":"library/std/src/sys/pal/windows/api.rs:11:4c9abc74c283","translation":"//! ## 封装函数的编写准则"}
+{"id":"library/std/src/sys/pal/windows/api.rs:13:09a00d6ab17f","translation":"//! 这里的项的命名应该和对应的原始 Windows API 名字相近，"}
+{"id":"library/std/src/sys/pal/windows/api.rs:14:1eeb9e632e8d","translation":"//! 只是要遵循 Rust 的大小写惯例。例如，函数名用"}
+{"id":"library/std/src/sys/pal/windows/api.rs:15:2894ece8d3fa","translation":"//! 小写蛇形（lower_snake_case）。这样做的用意是，Windows"}
+{"id":"library/std/src/sys/pal/windows/api.rs:16:f9d0e46f7455","translation":"//! 的 C/C++ 程序员应该很容易认出被封装的那个底层函数，"}
+{"id":"library/std/src/sys/pal/windows/api.rs:17:da30c26d959d","translation":"//! 同时它在 Rust 代码里又不至于显得太突兀。"}
+{"id":"library/std/src/sys/pal/windows/api.rs:19:b2e3e3c5f08e","translation":"//! 每一处使用 `unsafe` 块的地方都必须有一条对应的 SAFETY（安全说明）注释，哪怕"}
+{"id":"library/std/src/sys/pal/windows/api.rs:20:2ee4a712f6c3","translation":"//! 它显然是安全的（例如参见 `get_last_error`）。公开的 unsafe"}
+{"id":"library/std/src/sys/pal/windows/api.rs:21:d9252fc692f2","translation":"//! 函数必须写明调用者要怎样才能安全地调用它们。"}
+{"id":"library/std/src/sys/pal/windows/api.rs:23:e1c8f9cedb4e","translation":"//! 避免未经检查的 `as` 强制转换。对于整数，要么断言这个整数"}
+{"id":"library/std/src/sys/pal/windows/api.rs:24:06b569e26d53","translation":"//! 在范围内，要么改用 `try_into`。对于指针，尽量"}
+{"id":"library/std/src/sys/pal/windows/api.rs:25:55e82f35c73c","translation":"//! 在可能的时候使用 `ptr.cast::<Type>()`。"}
+{"id":"library/std/src/sys/pal/windows/api.rs:27:f819b7ba68c5","translation":"//! 这个模块只能依赖 core，不能依赖 std 的类型，因为我们最终"}
+{"id":"library/std/src/sys/pal/windows/api.rs:28:aa58d720d14e","translation":"//! 希望的是让 std 依赖 sys，而不是反过来。"}
+{"id":"library/std/src/sys/pal/windows/api.rs:29:4953912cc819","translation":"//! 不过，目前可能还是需要一些粘合代码，所以这类代码"}
+{"id":"library/std/src/sys/pal/windows/api.rs:30:6a16c4ac3090","translation":"//! 应该放在 sys/pal/windows/mod.rs 里，而不是这里。例子可以看 `IoResult`。"}
+{"id":"library/std/src/sys/pal/windows/api.rs:37:90c1760e00a0","translation":"/// 从一个 str 创建一个以空字符结尾的 UTF-16 字符串。"}
+{"id":"library/std/src/sys/pal/windows/api.rs:47:a800d5426704","translation":"/// 从一个 str 创建一个 UTF-16 字符串，不以空字符结尾。"}
+{"id":"library/std/src/sys/pal/windows/api.rs:58:f60910052f03","translation":"/// 获取一个 UTF-8 字符串的 UTF-16 长度，供 wide_str 宏使用。"}
+{"id":"library/std/src/sys/pal/windows/api.rs:78:3352b960b872","translation":"/// 在常量上下文里把 UTF-8 转换成 UTF-16，供 wide_str 宏使用。"}
+{"id":"library/std/src/sys/pal/windows/api.rs:80:a86f31d4545f","translation":"/// 注意，它是为在 const 上下文里使用而设计的，所以没有做优化。"}
+{"id":"library/std/src/sys/pal/windows/api.rs:133:41a5e7c11dc3","translation":"/// 辅助方法，用来获取 `T` 的大小，以 u32 表示。"}
+{"id":"library/std/src/sys/pal/windows/api.rs:134:2490d68b3a5b","translation":"/// 如果大小会溢出，就在编译时报错。"}
+{"id":"library/std/src/sys/pal/windows/api.rs:136:ca90b3bf8920","translation":"/// 虽然大于 u32::MAX 的类型不太可能出现，但由于 bug 之类的缘故，这仍是可能的。"}
+{"id":"library/std/src/sys/pal/windows/api.rs:137:36db8af30c11","translation":"/// 不过，这个函数的一个主要动机是避免人们忍不住"}
+{"id":"library/std/src/sys/pal/windows/api.rs:138:75a55c3e322a","translation":"/// 频繁地使用 `as` 强制转换。这很危险，因为它们太强大了。"}
+{"id":"library/std/src/sys/pal/windows/api.rs:139:b5fdf42f3238","translation":"/// 例如，下面这行代码如今是能编译通过的："}
+{"id":"library/std/src/sys/pal/windows/api.rs:141:64cdf0027a4c","translation":"/// `size_of::<u64> as u32`"}
+{"id":"library/std/src/sys/pal/windows/api.rs:143:88e9ef78c7b1","translation":"/// 注意，`size_of` 其实从来没有被调用，被转换成"}
+{"id":"library/std/src/sys/pal/windows/api.rs:144:2000493e324c","translation":"/// `u32` 的是一个函数指针。Clippy 会对这种情况发出警告，但遗憾的是，它并没有在标准库"}

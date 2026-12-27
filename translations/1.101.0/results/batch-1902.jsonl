@@ -1,0 +1,25 @@
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:145:35a0ea69b77d","translation":"  指定的特性。在这个例子中，这个宏会展开成一个布尔"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:146:3df9e7f58a11","translation":"  表达式，求值的结果就是本地 CPU 到底是有 AVX2 特性，"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:147:bd09d6f4480b","translation":"  还是没有。"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:149:5d4d35acd43b","translation":"  注意，这个宏和 `arch` 模块一样，是针对特定平台的。"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:150:cdd3780e0eeb","translation":"  例如，在 ARM 上调用 `is_x86_feature_detected!(\"avx2\")` 会是一个"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:151:05721cbac763","translation":"  编译时错误。为了确保不会遇到这个错误，这里用了一个语句级的"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:152:b2979f3d0680","translation":"  `#[cfg]`，让这个宏只在 `x86`/`x86_64` 上被编译使用。"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:154:78da40a30557","translation":"* 接下来我们看到启用了 AVX2 的函数 `foo_avx2`。这个函数"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:155:b54b58ad16fc","translation":"  带有 `#[target_feature]` 属性，这个属性只为这一个函数"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:156:02b99d8ed4b9","translation":"  启用一项 CPU 特性。使用像 `-C"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:157:20ad5b78fcad","translation":"  target-feature=+avx2` 这样的编译器标志会为整个程序启用 AVX2，而使用"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:158:e21177d6a888","translation":"  属性只会为这一个函数启用它。目前，使用"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:159:c6a320cd3d57","translation":"  `#[target_feature]` 属性要求函数同时是"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:160:7e0ca097ea48","translation":"  `unsafe` 的，就像这里看到的那样。这是因为这个函数只能在"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:161:6f746dd63b31","translation":"  具有 AVX2 的系统上被正确地调用（和内置函数"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:162:e8ed4fdd98b5","translation":"  本身一样）。"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:164:d6670c39fc76","translation":"做完这些，我们应该就得到了一个能工作的程序！这个程序能在"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:165:1c64aaac509d","translation":"所有机器上运行，并且在"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:166:88584662d1e5","translation":"检测到支持 AVX2 的机器上使用优化过的 AVX2 实现。"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:168:fca00d953a72","translation":"# 和纯硬件行为的差别"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:170:18ab5924c24f","translation":"虽然这个模块里的内置函数是为了暴露底层硬件的特定指令，但"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:171:e6efe3abee9b","translation":"它们并非都*完全*表现得和对应的指令一样。"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:173:c8d815bfae13","translation":"* 浮点运算遵循 Rust 通常的 [关于 NaN"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:174:0802586f91b9","translation":"  值的语义][nan]。"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:175:a4aafe14f747","translation":"* 读写浮点状态寄存器的操作，一般无法有意义地"}

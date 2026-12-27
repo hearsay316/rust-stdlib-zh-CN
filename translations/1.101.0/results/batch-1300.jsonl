@@ -1,0 +1,26 @@
+{"id":"library/core/src/sync/atomic.rs:4775:10918df1ba8d","translation":"/// 一个具有 [`SeqCst`] 顺序的栅栏，除了同时具有 [`Acquire`] 和 [`Release`]"}
+{"id":"library/core/src/sync/atomic.rs:4776:5d5892dda997","translation":"/// 语义之外，还参与其他 [`SeqCst`] 操作和/或"}
+{"id":"library/core/src/sync/atomic.rs:4777:f837e1c07524","translation":"/// 栅栏的全局程序顺序。"}
+{"id":"library/core/src/sync/atomic.rs:4779:a67f3ba6c18d","translation":"/// 接受 [`Acquire`]、[`Release`]、[`AcqRel`] 和 [`SeqCst`] 这几种顺序。"}
+{"id":"library/core/src/sync/atomic.rs:4781:1e339fd7cec5","translation":"/// # 可能引发 panic 的情况"}
+{"id":"library/core/src/sync/atomic.rs:4783:6992288fd337","translation":"/// 如果 `order` 是 [`Relaxed`]，就会触发 panic。"}
+{"id":"library/core/src/sync/atomic.rs:4785:6be97530fbc7","translation":"/// # 示例"}
+{"id":"library/core/src/sync/atomic.rs:4839:2245295dbe3c","translation":"/// 一个用于在单个线程内部进行同步的原子栅栏。"}
+{"id":"library/core/src/sync/atomic.rs:4841:1d433ffb26c2","translation":"/// 和 [`fence`] 一样，这个函数会和其他原子操作以及"}
+{"id":"library/core/src/sync/atomic.rs:4842:9d68ad0d462c","translation":"/// 栅栏建立同步。不过，和 [`fence`] 不同的是，`compiler_fence` 只和"}
+{"id":"library/core/src/sync/atomic.rs:4843:4afde0ca2b39","translation":"/// *同一个线程内*的操作建立同步。这乍一听可能没什么用，因为一个线程内的"}
+{"id":"library/core/src/sync/atomic.rs:4844:6c3a389f8a5d","translation":"/// 代码通常已经是有全序的了，不需要任何进一步的同步。"}
+{"id":"library/core/src/sync/atomic.rs:4845:ae580769009a","translation":"/// 不过，确实有同一线程上的代码在没有同步的情况下运行的情况："}
+{"id":"library/core/src/sync/atomic.rs:4846:d28ddb41eae6","translation":"/// - 最常见的情况是*信号处理函数*（signal handler）：信号处理函数运行在"}
+{"id":"library/core/src/sync/atomic.rs:4847:d0837b0857c1","translation":"///   被它中断的代码所在的同一个线程里，但它并没有和那段代码同步。可以用 `compiler_fence`"}
+{"id":"library/core/src/sync/atomic.rs:4848:0cc80d731b55","translation":"///   在一个线程和它的信号处理函数之间建立同步，"}
+{"id":"library/core/src/sync/atomic.rs:4849:89a71b118f09","translation":"///   就像可以用 `fence` 跨线程建立同步那样。"}
+{"id":"library/core/src/sync/atomic.rs:4850:9a3e0bc11f11","translation":"/// - 类似的情况也可能出现在嵌入式编程的中断处理函数中，或者在自定义的"}
+{"id":"library/core/src/sync/atomic.rs:4851:0eacd530bd5e","translation":"///   抢占式绿色线程（green thread）实现中。一般来说，`compiler_fence` 可以和"}
+{"id":"library/core/src/sync/atomic.rs:4852:69990079122f","translation":"///   保证运行在同一个硬件 CPU 上的代码建立同步。"}
+{"id":"library/core/src/sync/atomic.rs:4854:b0db193d5343","translation":"/// 关于如何用栅栏来实现同步，请参阅 [`fence`]。注意，就像"}
+{"id":"library/core/src/sync/atomic.rs:4855:4d7a708f511f","translation":"/// [`fence`] 一样，同步仍然要求两个线程都使用原子操作——"}
+{"id":"library/core/src/sync/atomic.rs:4856:0315a08fb07f","translation":"/// 不可能只靠栅栏和非原子操作来完成同步。"}
+{"id":"library/core/src/sync/atomic.rs:4858:f952980a0b3e","translation":"/// `compiler_fence` 不会生成任何机器码。不过，注意 `compiler_fence` 也"}
+{"id":"library/core/src/sync/atomic.rs:4859:73b885f0a5bd","translation":"/// *不是*一个“编译器屏障”。把 `compiler_fence` 想成是阻止编译器围绕它"}
+{"id":"library/core/src/sync/atomic.rs:4860:5a889d4ce712","translation":"/// 重新排列某些类型的内存操作，会有助于理解，但这只是一个简化的"}

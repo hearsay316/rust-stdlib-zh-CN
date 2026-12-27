@@ -1,0 +1,35 @@
+{"id":"library/alloc/src/task.rs:35:d9e366060bae","translation":"/// <!-- 理想情况下，我们会链接到 `From` 的那个实现，但 rustdoc 不会在"}
+{"id":"library/alloc/src/task.rs:36:1cd0541ce0d8","translation":"///      `alloc` 里为它生成任何页面，因为 `alloc` 既没有定义，也没有重新导出（原样转手拿出来）`From` 或 `Waker`；而且我们也不能"}
+{"id":"library/alloc/src/task.rs:37:cde836706d3f","translation":"///      链接 ../../std/task/struct.Waker.html#impl-From%3CArc%3CW,+Global%3E%3E-for-Waker，"}
+{"id":"library/alloc/src/task.rs:38:da9b9d7701a4","translation":"///      否则会在 CI（持续集成，自动检查代码的服务）里触发链接检查错误。 -->"}
+{"id":"library/alloc/src/task.rs:40:c82d8fcf0eaa","translation":"/// # 内存顺序"}
+{"id":"library/alloc/src/task.rs:42:c6434fe4438b","translation":"/// 为了避免漏掉唤醒（任务该被叫醒却没被叫醒），所有执行器都必须遵守 [`Waker::wake`] 的文档里说明的要求。"}
+{"id":"library/alloc/src/task.rs:44:525b295a4742","translation":"/// # 示例"}
+{"id":"library/alloc/src/task.rs:46:844714d81db0","translation":"/// 一个基本的 `block_on` 函数：它接收一个 future（代表一项异步任务，结果要到以后才拿得到），并让它在"}
+{"id":"library/alloc/src/task.rs:47:1f7de939a285","translation":"/// 当前线程上一直运行到完成。"}
+{"id":"library/alloc/src/task.rs:49:80d5e5f18c58","translation":"/// **注意：**这个示例为了简单而牺牲了正确性。要防止"}
+{"id":"library/alloc/src/task.rs:50:1a1fe2e6c392","translation":"/// 死锁（各方互相等待，谁也动不了），正式产品级的实现还需要处理"}
+{"id":"library/alloc/src/task.rs:51:f0a0d77ea287","translation":"/// 中途调用 `thread::unpark` 的情况，以及嵌套调用的情况。"}
+{"id":"library/alloc/src/task.rs:96:4d3973bb3687","translation":"    /// 唤醒这个任务。"}
+{"id":"library/alloc/src/task.rs:100:a78842507241","translation":"    /// 唤醒这个任务，但不消耗唤醒器。"}
+{"id":"library/alloc/src/task.rs:102:cd45fffad62a","translation":"    /// 如果执行器支持一种开销更小的唤醒方式，又不需要消耗"}
+{"id":"library/alloc/src/task.rs:103:298cb4887645","translation":"    /// 唤醒器，就应该重写这个方法（换成自己的实现）。默认情况下，它会克隆"}
+{"id":"library/alloc/src/task.rs:104:b0a2df322503","translation":"    /// [`Arc`]，再对克隆出来的那一份调用 [`wake`]。"}
+{"id":"library/alloc/src/task.rs:106:57ec2332d8c1","translation":"    /// [`wake`]: Wake::wake"}
+{"id":"library/alloc/src/task.rs:115:a05d825607e0","translation":"    /// 把一个实现了 [`Wake`] 的类型当作 `Waker` 使用。"}
+{"id":"library/alloc/src/task.rs:117:4bea53248b38","translation":"    /// 这个转换不会在堆（按需申请内存的区域）上分配内存，也不会做原子（整个操作一次完成，不会只做一半）操作。"}
+{"id":"library/alloc/src/task.rs:127:b92b22e06fc1","translation":"    /// 把一个实现了 `Wake` 的类型当作 `RawWaker` 使用。"}
+{"id":"library/alloc/src/task.rs:129:ba626322f8c0","translation":"    /// 这个转换不会在堆（按需申请内存的区域）上分配内存，也不会做原子（整个操作一次完成，不会只做一半）操作。"}
+{"id":"library/alloc/src/task.rs:135:404c01a5a65c","translation":"/// 把一个闭包（可以当作值传来传去的函数）转成 [`Waker`]。"}
+{"id":"library/alloc/src/task.rs:137:686a2468bdb4","translation":"/// 每次唤醒这个唤醒器时，都会调用这个闭包。"}
+{"id":"library/alloc/src/task.rs:139:f1a2adaa7b62","translation":"/// # 示例"}
+{"id":"library/alloc/src/task.rs:226:f77edb50f274","translation":"/// 一个和 `Wake` 类似的 trait，只不过它用来构造 `LocalWaker`。"}
+{"id":"library/alloc/src/task.rs:228:58296b00390c","translation":"/// 这个 API 的用法和 `Wake` 完全一样，"}
+{"id":"library/alloc/src/task.rs:229:79824aad9a8f","translation":"/// 只不过它用的是 `Rc` 而不是 `Arc`，"}
+{"id":"library/alloc/src/task.rs:230:ef37f23a6279","translation":"/// 得到的结果是 `LocalWaker`，而不是 `Waker`。"}
+{"id":"library/alloc/src/task.rs:232:2b3e6525b719","translation":"/// 用 `LocalWaker` 而不用 `Waker` 的好处是：它允许本地的唤醒器"}
+{"id":"library/alloc/src/task.rs:233:956b1a95f604","translation":"/// 持有没有实现 `Send` 和 `Sync` 的数据。此外，它还省去了"}
+{"id":"library/alloc/src/task.rs:234:cbaef5d78235","translation":"/// 对 `Arc::clone` 的调用，而这种调用需要做原子同步（靠原子操作来协调各个线程）。"}
+{"id":"library/alloc/src/task.rs:237:e3c792b8ba62","translation":"/// # 示例"}
+{"id":"library/alloc/src/task.rs:239:61c2a87313e6","translation":"/// 这是一个简化过的示例，里面有 `spawn` 和 `block_on` 两个函数。`spawn` 函数"}
+{"id":"library/alloc/src/task.rs:240:af3d54c6e561","translation":"/// 用来把新任务压入运行队列（等待运行的任务排成的队），而 block on 函数会把它们取出来，"}

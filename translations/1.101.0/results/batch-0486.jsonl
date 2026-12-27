@@ -1,0 +1,33 @@
+{"id":"library/core/src/future/join.rs:13:a377972b0e18","translation":"/// `join!` 会同时轮询这两个 future，因此效率更高。"}
+{"id":"library/core/src/future/join.rs:15:38800554d377","translation":"/// # 示例"}
+{"id":"library/core/src/future/join.rs:31:c49bdc0ce300","translation":"/// `join!` 是可变参数的（variadic，参数个数不限），所以你可以传入任意多个 future："}
+{"id":"library/core/src/future/join.rs:59:895f568d122b","translation":"/// 为了能*指名*拿到元组里的第 i 个 future（比如说我们想要第 4 个），"}
+{"id":"library/core/src/future/join.rs:60:c474976e3c81","translation":"/// 会使用下面这个小技巧：`let (_, _, _, _, it, ..) = tuple;`"}
+{"id":"library/core/src/future/join.rs:61:0404648ef720","translation":"/// 为了做到这一点，我们需要生成一段由 `i` 个 `_` 组成的重复序列，"}
+{"id":"library/core/src/future/join.rs:62:823b5b48ffe2","translation":"/// 每个第 i 个 future 都对应这样一段。因此这里采用了递归“咀嚼机”（recursive muncher，宏每一步只处理一项，再让剩下的部分进入下一步）的办法。"}
+{"id":"library/core/src/future/join.rs:148:1a4430e6cb96","translation":"/// 供 `join!` 使用的 future，它会把输出保存起来，"}
+{"id":"library/core/src/future/join.rs:149:d51413473c02","translation":"/// 以便之后取走；而且在就绪（ready）之后再次被轮询也不会 panic。"}
+{"id":"library/core/src/future/join.rs:151:cd11a922b9ae","translation":"/// 这个类型放在一个私有模块里，但本身是公开的，供宏使用。"}
+{"id":"library/core/src/future/mod.rs:3:4e98c9eb41b4","translation":"//! 用于异步编程的基础功能。"}
+{"id":"library/core/src/future/mod.rs:5:c1ef0f3d6b94","translation":"//! 请看最基本的 [`async`] 和 [`await`] 关键字，以及[异步书（async book）][async book]，"}
+{"id":"library/core/src/future/mod.rs:6:6c27cda239b6","translation":"//! 来了解 Rust 中异步编程的更多信息。"}
+{"id":"library/core/src/future/mod.rs:8:dc22a8a21311","translation":"//! [`async`]: ../../std/keyword.async.html"}
+{"id":"library/core/src/future/mod.rs:9:0927cc48122c","translation":"//! [`await`]: ../../std/keyword.await.html"}
+{"id":"library/core/src/future/mod.rs:10:5fb200ed6f94","translation":"//! [async book]: https://rust-lang.github.io/async-book/"}
+{"id":"library/core/src/future/mod.rs:39:a1c0ba7d6a7d","translation":"/// 之所以需要这个类型，是因为："}
+{"id":"library/core/src/future/mod.rs:41:102ca41e98e2","translation":"/// a) 协程（coroutine，可以暂停、之后再继续执行的函数）无法实现 `for<'a, 'b> Coroutine<&'a mut Context<'b>>`，所以我们需要传递"}
+{"id":"library/core/src/future/mod.rs:42:45d6c4479c4e","translation":"///    一个裸指针（raw pointer，见 <https://github.com/rust-lang/rust/issues/68923>）。"}
+{"id":"library/core/src/future/mod.rs:43:b9b16662c81c","translation":"/// b) 裸指针和 `NonNull` 都不是 `Send` 或 `Sync`，那样的话每一个 future"}
+{"id":"library/core/src/future/mod.rs:44:fb4cf38f3913","translation":"///    也会跟着变成非 Send/Sync 的，而我们不希望这样。"}
+{"id":"library/core/src/future/mod.rs:46:df692d6989b7","translation":"/// 它还简化了 `.await` 的 HIR 降级（HIR lowering，把代码翻译成编译器内部的一种中间表示）。"}
+{"id":"library/core/src/future/pending.rs:7:3fa57812d370","translation":"/// 创建一个永远不会得出结果的 future，"}
+{"id":"library/core/src/future/pending.rs:8:facbd1752abe","translation":"/// 它代表一项永远不会结束的计算。"}
+{"id":"library/core/src/future/pending.rs:10:1f1319cb62a1","translation":"/// 这个 `struct` 由 [`pending()`] 创建。"}
+{"id":"library/core/src/future/pending.rs:11:641cc253e423","translation":"/// 更多信息请看它的文档。"}
+{"id":"library/core/src/future/pending.rs:18:b314e0127d4f","translation":"/// 创建一个永远不会得出结果的 future，"}
+{"id":"library/core/src/future/pending.rs:19:4ed212c6c775","translation":"/// 它代表一项永远不会结束的计算。"}
+{"id":"library/core/src/future/pending.rs:21:84123d8c427b","translation":"/// # 示例"}
+{"id":"library/core/src/future/poll_fn.rs:6:4e96ae47a56b","translation":"/// 创建一个 future，它包装了一个返回 [`Poll`] 的函数。"}
+{"id":"library/core/src/future/poll_fn.rs:8:564626633aa1","translation":"/// 对这个 future 进行轮询时，实际干活的是被包装的那个函数。如果返回的 future 被固定（pin，固定后不再在内存中移动），那么"}
+{"id":"library/core/src/future/poll_fn.rs:9:3e0622f42d8f","translation":"/// 被包装的函数所捕获（从外面带进来用）的环境也会就地固定；所以，只要这个闭包（closure，能使用外部变量的匿名函数）"}
+{"id":"library/core/src/future/poll_fn.rs:10:18f9a290aa60","translation":"/// 不把它捕获的内容移走，它就可以安全地为这些内容创建固定引用。"}

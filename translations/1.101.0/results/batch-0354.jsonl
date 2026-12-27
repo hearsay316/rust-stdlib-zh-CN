@@ -1,0 +1,30 @@
+{"id":"library/core/src/async_iter/mod.rs:17:32d89c44f2cb","translation":"//! * 函数提供了一些实用的方法，可以用来创建一些基础的异步迭代器。"}
+{"id":"library/core/src/async_iter/mod.rs:18:54fd065fb8c5","translation":"//! * 结构体（struct，把若干数据打包在一起的自定义类型）经常是这个"}
+{"id":"library/core/src/async_iter/mod.rs:19:ec83eab33e16","translation":"//!   模块里各个 trait 的方法所返回的类型。你通常应该去看创建"}
+{"id":"library/core/src/async_iter/mod.rs:20:1bad05fd2c46","translation":"//!   `struct` 的那个方法，而不是去看 `struct` 本身。想详细了解原因，"}
+{"id":"library/core/src/async_iter/mod.rs:21:c70a6f8364e0","translation":"//!   请看“[实现异步迭代器](#implementing-async-iterator)”。"}
+{"id":"library/core/src/async_iter/mod.rs:23:78e3a4044efe","translation":"//! [Traits]: #traits"}
+{"id":"library/core/src/async_iter/mod.rs:25:c6abf337dc47","translation":"//! 就是这些！下面我们来深入了解异步迭代器。"}
+{"id":"library/core/src/async_iter/mod.rs:27:f158ca4ff953","translation":"//! # 异步迭代器"}
+{"id":"library/core/src/async_iter/mod.rs:29:e0d9db835af8","translation":"//! 这个模块的核心与灵魂就是 [`AsyncIterator`] trait。"}
+{"id":"library/core/src/async_iter/mod.rs:30:4389981ae8b9","translation":"//! [`AsyncIterator`] 的核心部分看起来是这样的："}
+{"id":"library/core/src/async_iter/mod.rs:41:8d40ea5be323","translation":"//! 和 `Iterator` 不同，`AsyncIterator` 区分了下面两个方法：一个是 [`poll_next`]"}
+{"id":"library/core/src/async_iter/mod.rs:42:69967b7b1bdf","translation":"//! 方法，实现 `AsyncIterator` 时会用到它；另一个是（尚待实现的）"}
+{"id":"library/core/src/async_iter/mod.rs:43:26cd32c38568","translation":"//! `next` 方法，在使用（消费）异步迭代器时会用到它。`AsyncIterator` 的使用者"}
+{"id":"library/core/src/async_iter/mod.rs:44:7a2e04c1d27c","translation":"//! 只需要关心 `next`：调用它时，它会返回一个 future（代表一次异步计算的对象，结果要等它完成才能拿到），这个 future"}
+{"id":"library/core/src/async_iter/mod.rs:45:095ca0b09fc0","translation":"//! 会产出 `Option<AsyncIterator::Item>`。"}
+{"id":"library/core/src/async_iter/mod.rs:47:00cc730a2bbf","translation":"//! 只要还有元素，`next` 返回的 future 就会产出 `Some(Item)`；"}
+{"id":"library/core/src/async_iter/mod.rs:48:9da2faca0a2f","translation":"//! 而一旦元素全部取完，它就会产出 `None`，用来表示"}
+{"id":"library/core/src/async_iter/mod.rs:49:1c67f93999c7","translation":"//! 迭代已经结束。如果我们在等某个异步操作"}
+{"id":"library/core/src/async_iter/mod.rs:50:4727b138c6a6","translation":"//! 完成，这个 future 就会一直等到异步迭代器能够再次产出元素为止。"}
+{"id":"library/core/src/async_iter/mod.rs:52:6dd928b3e448","translation":"//! 每个异步迭代器都可以自己选择要不要恢复迭代，因此之后再次调用 `next`"}
+{"id":"library/core/src/async_iter/mod.rs:53:85b178a95301","translation":"//! 时，可能会在某个时刻再次产出 `Some(Item)`，也可能不会。"}
+{"id":"library/core/src/async_iter/mod.rs:55:677315d6088e","translation":"//! [`AsyncIterator`] 的完整定义里还包括一些其他方法，"}
+{"id":"library/core/src/async_iter/mod.rs:56:db73e98972de","translation":"//! 但它们都是默认方法（不用自己写就自带的方法），是在 [`poll_next`] 的基础上实现的，所以你"}
+{"id":"library/core/src/async_iter/mod.rs:57:653c278addf3","translation":"//! 不用额外做什么就能直接用上它们。"}
+{"id":"library/core/src/async_iter/mod.rs:59:bcd6892ef007","translation":"//! [`Poll`]: super::task::Poll"}
+{"id":"library/core/src/async_iter/mod.rs:60:95b40261b269","translation":"//! [`poll_next`]: AsyncIterator::poll_next"}
+{"id":"library/core/src/async_iter/mod.rs:62:3a04a6db47cd","translation":"//! # 实现异步迭代器"}
+{"id":"library/core/src/async_iter/mod.rs:64:a95a39a2732a","translation":"//! 创建你自己的异步迭代器需要两步：先创建一个 `struct`，用它"}
+{"id":"library/core/src/async_iter/mod.rs:65:9ab4bbf8e664","translation":"//! 保存异步迭代器的状态；然后再为这个结构体实现 [`AsyncIterator`]，"}
+{"id":"library/core/src/async_iter/mod.rs:66:1a577fb7e76f","translation":"//! 也就是为刚才那个 `struct`。"}

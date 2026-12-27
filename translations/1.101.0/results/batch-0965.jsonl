@@ -1,0 +1,25 @@
+{"id":"library/core/src/ops/unsize.rs:80:bc4a1e77e5a8","translation":"/// 想象我们有一个 trait 对象 `t`，它的类型是 `&dyn Tr`，其中 `Tr` 是某个 trait，它有一个方法"}
+{"id":"library/core/src/ops/unsize.rs:81:ad539017342f","translation":"/// `m`，定义为 `fn m(&self);`。当调用 `t.m()` 时，接收者 `t` 是一个宽指针，但"}
+{"id":"library/core/src/ops/unsize.rs:82:61138ab21c04","translation":"/// `m` 的实现会期望一个窄指针作为 `&self`（一个指向具体"}
+{"id":"library/core/src/ops/unsize.rs:83:e78e1e8ad8b3","translation":"/// 类型的引用）。编译器必须生成一个从 trait 对象/宽指针到"}
+{"id":"library/core/src/ops/unsize.rs:84:d95f6df23aab","translation":"/// 具体引用/窄指针的隐式转换。实现 `DispatchFromDyn` 表明这个"}
+{"id":"library/core/src/ops/unsize.rs:85:8e36b430a1d9","translation":"/// 转换是被允许的，因此实现 `DispatchFromDyn` 的类型可以安全地用作"}
+{"id":"library/core/src/ops/unsize.rs:86:960d2f77e6c8","translation":"/// 一个 dyn 兼容方法中的 self 类型。（在上面的例子中，编译器会要求"}
+{"id":"library/core/src/ops/unsize.rs:87:a65e60fe6fe8","translation":"/// `DispatchFromDyn` 为 `&'a U` 实现）。"}
+{"id":"library/core/src/ops/unsize.rs:89:7c6ad58a16ad","translation":"/// `DispatchFromDyn` 并没有指定从宽指针到窄指针的转换；这个"}
+{"id":"library/core/src/ops/unsize.rs:90:f44e59c8680c","translation":"/// 转换是硬编码在编译器里的。要让这个转换能工作，下面的"}
+{"id":"library/core/src/ops/unsize.rs:91:7820a970d84a","translation":"/// 性质必须成立（也就是说，只为具有这些性质的类型实现 `DispatchFromDyn`"}
+{"id":"library/core/src/ops/unsize.rs:92:9fc8002365b8","translation":"/// 才是安全的，这些性质也会被编译器检查）："}
+{"id":"library/core/src/ops/unsize.rs:94:ea2cd7d97f9a","translation":"/// * 要么 `Self` 和 `T` 要么都是引用，要么都是裸指针；无论哪种情况，都有"}
+{"id":"library/core/src/ops/unsize.rs:95:5753b89cd2cf","translation":"///   相同的可变性。"}
+{"id":"library/core/src/ops/unsize.rs:96:6dc3a3c48ee6","translation":"/// * 要么，下面所有条件都成立"}
+{"id":"library/core/src/ops/unsize.rs:97:4ee61b39a3e0","translation":"///   - `Self` 和 `T` 必须有相同的类型构造器，并且只在一个类型参数"}
+{"id":"library/core/src/ops/unsize.rs:98:809fe7f68483","translation":"///     形式上不同（即*被强制转换的类型*，例如，`impl DispatchFromDyn<Rc<T>> for Rc<U>` 是可以的，这个"}
+{"id":"library/core/src/ops/unsize.rs:99:303fc452f88b","translation":"///     单一类型参数（用 `T` 或 `U` 实例化）就是被强制转换的类型，"}
+{"id":"library/core/src/ops/unsize.rs:100:aaa2ed504044","translation":"///     `impl DispatchFromDyn<Arc<T>> for Rc<U>` 是不可以的）。"}
+{"id":"library/core/src/ops/unsize.rs:101:f1dbb8f68127","translation":"///   - `Self` 的定义必须是一个结构体。"}
+{"id":"library/core/src/ops/unsize.rs:102:ef6b4c1d674d","translation":"///   - `Self` 的定义不能是 `#[repr(packed)]` 或 `#[repr(C)]`。"}
+{"id":"library/core/src/ops/unsize.rs:103:a38ccc9bc331","translation":"///   - 除了对齐为 1 的零大小字段外，`Self` 的定义必须恰好有一个"}
+{"id":"library/core/src/ops/unsize.rs:104:41e9e7988382","translation":"///     字段，并且那个字段的类型必须是被强制转换的类型。此外，`Self` 的字段类型必须"}
+{"id":"library/core/src/ops/unsize.rs:105:3aed61e16478","translation":"///     实现 `DispatchFromDyn<F>`，其中 `F` 是 `T` 的字段类型所在的类型。"}
+{"id":"library/core/src/ops/unsize.rs:107:3ec4a311a872","translation":"/// 这个 trait 的一个实现例子："}

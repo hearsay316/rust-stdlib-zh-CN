@@ -1,0 +1,25 @@
+{"id":"library/core/src/alloc/global.rs:15:9219296004ae","translation":"///   例如 `alloc`，并且"}
+{"id":"library/core/src/alloc/global.rs:17:39d5b12a14ff","translation":"/// * 这块内存后来一直没有被释放。所谓“释放”，是指"}
+{"id":"library/core/src/alloc/global.rs:18:b490e5615f75","translation":"///   内存块或者被传给某个释放"}
+{"id":"library/core/src/alloc/global.rs:19:c326b757e1b3","translation":"///   方法（例如 `dealloc`），或者被"}
+{"id":"library/core/src/alloc/global.rs:20:7d812259043a","translation":"///   传给某个会返回非空指针的重分配（realloc）方法。"}
+{"id":"library/core/src/alloc/global.rs:22:ff1017ae541b","translation":"/// # 示例"}
+{"id":"library/core/src/alloc/global.rs:87:4c82f5feb6a7","translation":"/// # `#[global_allocator]` 属性"}
+{"id":"library/core/src/alloc/global.rs:89:5a9c27fa57bc","translation":"/// 正如上面的例子所展示的，可以用 `#[global_allocator]` 属性来注册一个"}
+{"id":"library/core/src/alloc/global.rs:90:e6e640f6125f","translation":"/// 具体类型的 `static`（实现这个 trait 的类型），让它成为*唯一的*全局分配器，"}
+{"id":"library/core/src/alloc/global.rs:91:0a98fc2cff85","translation":"/// 供当前程序使用。可以通过下面这些函数来调用这个全局分配器（即 [`alloc`]、"}
+{"id":"library/core/src/alloc/global.rs:92:eecdbae36969","translation":"/// [`alloc_zeroed`]、[`dealloc`] 和 [`realloc`]）。不过要注意，调用这些函数"}
+{"id":"library/core/src/alloc/global.rs:93:5e4f99e51cd9","translation":"/// *并不*等同于直接调用所声明的全局分配器上的那些底层方法！"}
+{"id":"library/core/src/alloc/global.rs:94:1618781fb53a","translation":"/// 使用全局分配器的人不能对分配器内部做了什么做任何假定（即使他们知道用的是哪个分配器），"}
+{"id":"library/core/src/alloc/global.rs:95:1db07b97306f","translation":"/// 而实现分配器的人也不能对程序做了什么做任何假定（即使他们知道分配器是怎么被使用的）。"}
+{"id":"library/core/src/alloc/global.rs:96:2642c86459af","translation":"/// 双方都只能假定这份约定（contract，双方都同意遵守的规则）中对另一方写明的要求。"}
+{"id":"library/core/src/alloc/global.rs:97:ad38829ffbc9","translation":"/// 这意味着："}
+{"id":"library/core/src/alloc/global.rs:99:4f4a0ad83f48","translation":"/// - 分配函数有可能完全跳过底层的分配器，而且是否跳过并不固定，例如当"}
+{"id":"library/core/src/alloc/global.rs:100:a68bf64b411a","translation":"///   编译器能够证明这次分配可以换成一个栈上的变量时。编译器也"}
+{"id":"library/core/src/alloc/global.rs:101:d596627176ed","translation":"///   可以把多次分配操作合并成一次，前提是它也能相应地调整所有"}
+{"id":"library/core/src/alloc/global.rs:102:74ae89d1210f","translation":"///   对应的释放操作。"}
+{"id":"library/core/src/alloc/global.rs:103:d4123816c77f","translation":"/// - 通过调用 [`alloc`]、[`alloc_zeroed`] 或 [`realloc`] 创建的分配，恰好具有"}
+{"id":"library/core/src/alloc/global.rs:104:23fd9b76219b","translation":"///   `layout` 所规定的大小和最小对齐（alignment，对内存地址的倍数要求），即使底层分配器给出了"}
+{"id":"library/core/src/alloc/global.rs:105:3956b552d136","translation":"///   更强的承诺。"}
+{"id":"library/core/src/alloc/global.rs:106:b3fb7e98b275","translation":"/// - 通过调用 [`alloc`]、[`alloc_zeroed`] 或 [`realloc`] 创建的分配，只能"}
+{"id":"library/core/src/alloc/global.rs:107:dc94c9160231","translation":"///   通过调用 [`dealloc`] 或 [`realloc`] 来释放。特别是，把指向这样一块已分配内存的指针直接"}

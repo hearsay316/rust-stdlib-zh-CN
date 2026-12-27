@@ -1,0 +1,32 @@
+{"id":"library/std/src/sync/nonpoison/mutex.rs:108:8366be068383","translation":"/// 在使用 POSIX 线程（通常称为 pthreads）的平台上，有一条要求："}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:109:b1a55fae6c53","translation":"/// 互斥锁必须在获取它的同一个线程上释放。"}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:110:94063e20cb2c","translation":"/// 因此，[`MutexGuard`] 不能实现 `Send`，以防止它在"}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:111:618a4589275d","translation":"/// 另一个线程上被 drop。"}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:115:014b87d66a60","translation":"/// `T` 必须是 `Sync`，[`MutexGuard<T>`] 才能是 `Sync`，"}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:116:658fc0ea573b","translation":"/// 因为可以从 `&MutexGuard` 得到一个 `&T`（通过 `Deref`）。"}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:120:a260bba92b7c","translation":"/// 一个由 `MutexGuard::map` 返回的 RAII 互斥锁守卫，它可以"}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:121:ae083c9efb74","translation":"/// 指向受保护数据的一个子字段。当这个结构被 drop（离开"}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:122:9c0f608c438a","translation":"/// 作用域）时，锁就会被解锁。"}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:124:23afcf800fc5","translation":"/// `MappedMutexGuard` 和 [`MutexGuard`] 的主要区别在于，"}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:125:380e6dcfeeef","translation":"/// 前者不能和 [`Condvar`] 一起使用，因为如果"}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:126:e7c5c388cc29","translation":"/// 在 `Mutex` 被解锁时，被锁住的对象被另一个线程修改了，这可能引入健全性问题。"}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:128:3f8e03039b46","translation":"/// 受互斥锁保护的数据可以通过这个守卫的"}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:129:07f6deb48456","translation":"/// [`Deref`] 和 [`DerefMut`] 实现来访问。"}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:131:32583344e357","translation":"/// 这个结构是由 [`map`] 和 [`filter_map`] 方法创建的，这些方法在"}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:132:92bceb2970f4","translation":"/// [`MutexGuard`] 上。"}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:134:e609a0ead0b9","translation":"/// [`map`]: MutexGuard::map"}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:135:3ec4152c27ff","translation":"/// [`filter_map`]: MutexGuard::filter_map"}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:136:063eeb9d6837","translation":"/// [`Condvar`]: crate::sync::nonpoison::Condvar"}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:165:789655634806","translation":"    /// 创建一个新的处于未锁定状态的互斥锁，可以直接使用。"}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:167:ff0d8f78c3df","translation":"    /// # 示例"}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:182:1bce371b6c78","translation":"    /// 消耗这个互斥锁，返回底层的数据。"}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:184:7f5409e88e8c","translation":"    /// # 示例"}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:199:fbe0a0869ce0","translation":"    /// 通过克隆返回包含的值。"}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:201:554e47efac8c","translation":"    /// # 示例"}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:222:c2afeb49f08c","translation":"    /// 设置包含的值。"}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:224:d9d654168e29","translation":"    /// # 示例"}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:250:bc3038a92696","translation":"    /// 用 `value` 替换包含的值，并返回原来包含的值。"}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:252:fee8772a3e44","translation":"    /// # 示例"}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:274:49b4ce30f84d","translation":"    /// 获取一个互斥锁，阻塞当前线程，直到它能够获取为止。"}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:276:8f515a99dd01","translation":"    /// 这个函数会阻塞本地线程，直到它可以获取"}
+{"id":"library/std/src/sync/nonpoison/mutex.rs:277:80695fde0a3d","translation":"    /// 这个互斥锁。返回时，这个线程是唯一持有这把锁的线程"}

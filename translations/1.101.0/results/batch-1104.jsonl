@@ -1,0 +1,29 @@
+{"id": "library/core/src/ptr/mod.rs:2823:b8dfb1c653c6", "translation": "/// `addr_of!` 内部也会像在其他地方一样被应用，这时会创建一个引用来调用 `Deref::deref` 或"}
+{"id": "library/core/src/ptr/mod.rs:2824:e52c80e4a547", "translation": "/// `Index::index`。上面的那些说法只在没有应用这类"}
+{"id": "library/core/src/ptr/mod.rs:2825:7299bb2068ad", "translation": "/// 强制转换时才成立。"}
+{"id": "library/core/src/ptr/mod.rs:2827:041cfc09c779", "translation": "/// [`offset`]: pointer::offset"}
+{"id": "library/core/src/ptr/mod.rs:2829:500e82cedb65", "translation": "/// # 示例"}
+{"id": "library/core/src/ptr/mod.rs:2831:c7c8ab6b941e", "translation": "/// **正确用法：创建一个指向未对齐数据的指针**"}
+{"id": "library/core/src/ptr/mod.rs:2848:2b750ce88627", "translation": "/// **不正确用法：越界的字段投影**"}
+{"id": "library/core/src/ptr/mod.rs:2863:d0a557e9ac3e", "translation": "/// 字段投影 `.field2` 会把指针偏移 4 个字节，"}
+{"id": "library/core/src/ptr/mod.rs:2864:7ea95406090a", "translation": "/// 但对于 4 个字节来说，这个指针并不在一次分配的边界之内，"}
+{"id": "library/core/src/ptr/mod.rs:2865:948689aed4c6", "translation": "/// 所以这个偏移是未定义行为。"}
+{"id": "library/core/src/ptr/mod.rs:2866:a7b993627cbd", "translation": "/// 关于边界内指针算术的完整要求列表，请看 [`offset`] 的文档；同样的"}
+{"id": "library/core/src/ptr/mod.rs:2867:b1c9ad8d1bc2", "translation": "/// 要求也适用于字段投影，即使是在 `addr_of!` 内部。（特别是，"}
+{"id": "library/core/src/ptr/mod.rs:2868:2dd8fd3c1bf1", "translation": "/// 指针是空的还是悬垂的都没有区别。）"}
+{"id": "library/core/src/ptr/mod.rs:2875:800c71bc9f7b", "translation": "/// 创建一个指向某个位置（place）的 `mut` 裸指针，不创建中间的引用。"}
+{"id": "library/core/src/ptr/mod.rs:2877:6c4f4c08721c", "translation": "/// `addr_of_mut!(expr)` 等价于 `&raw mut expr`。这个宏已经被*软弃用*；"}
+{"id": "library/core/src/ptr/mod.rs:2878:ba4c08424384", "translation": "/// 请改用 `&raw mut`。"}
+{"id": "library/core/src/ptr/mod.rs:2880:f96e31a40386", "translation": "/// 用 `&`/`&mut` 创建引用只有在该指针正确对齐"}
+{"id": "library/core/src/ptr/mod.rs:2881:f73eb797c77c", "translation": "/// 并且指向已初始化的数据时才被允许。对于不满足这些要求的情况，"}
+{"id": "library/core/src/ptr/mod.rs:2882:dd4c4bbdbba5", "translation": "/// 应该改用裸指针。不过，`&mut expr as *mut _` 会先创建一个引用，"}
+{"id": "library/core/src/ptr/mod.rs:2883:51406331e3c9", "translation": "/// 再把它转换为裸指针，而那个引用要遵守和"}
+{"id": "library/core/src/ptr/mod.rs:2884:0b932bc824b1", "translation": "/// 所有其他引用一样的规则。这个宏可以创建一个裸指针，*而不*先创建"}
+{"id": "library/core/src/ptr/mod.rs:2885:190b5095fb8e", "translation": "/// 引用。"}
+{"id": "library/core/src/ptr/mod.rs:2887:d478a62966c9", "translation": "/// # 安全要求"}
+{"id": "library/core/src/ptr/mod.rs:2889:ee3969cdfb81", "translation": "/// `addr_of_mut!(expr)` 中的 `expr` 会作为一个位置表达式来求值，但绝不会从那个"}
+{"id": "library/core/src/ptr/mod.rs:2890:2469c5979098", "translation": "/// 位置加载数据，也不要求那个位置可解引用。这意味着 `addr_of_mut!((*ptr).field)`"}
+{"id": "library/core/src/ptr/mod.rs:2891:b7d3f72ad5c8", "translation": "/// 仍然要求到 `field` 的投影在边界内，使用和 [`offset`] 相同的规则。"}
+{"id": "library/core/src/ptr/mod.rs:2892:368b7862c4e8", "translation": "/// 不过，即使 `ptr` 是空的、悬垂的或者没有对齐，`addr_of_mut!(*ptr)` 也是已定义的行为。"}
+{"id": "library/core/src/ptr/mod.rs:2894:74bc34e7b6f8", "translation": "/// 注意，`Deref`/`Index` 强制转换（以及它们的可变版本）在"}
+{"id": "library/core/src/ptr/mod.rs:2895:8c207517ff75", "translation": "/// `addr_of_mut!` 内部也会像在其他地方一样被应用，这时会创建一个引用来调用 `Deref::deref` 或"}

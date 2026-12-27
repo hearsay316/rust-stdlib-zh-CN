@@ -1,0 +1,25 @@
+{"id":"library/core/src/pin.rs:348:f56511682851","translation":"//! [`Future`] 类型不关心固定。这些 future 可以实现 [`Unpin`]，"}
+{"id":"library/core/src/pin.rs:349:d18910588139","translation":"//! 从而绕过 API 中和固定有关的限制，同时仍然允许"}
+{"id":"library/core/src/pin.rs:350:c9eadca2b857","translation":"//! *确实*需要固定的那部分 [`Future`] 被健全地实现。"}
+{"id":"library/core/src/pin.rs:352:a36fe18ff03a","translation":"//! 注意，[`Pin<Ptr>`] 和 [`Unpin`] 之间的交互是通过"}
+{"id":"library/core/src/pin.rs:353:6b1242d8ba41","translation":"//! **被指向的**值的类型 [`<Ptr as Deref>::Target`][Target] 进行的。`Ptr` 类型本身"}
+{"id":"library/core/src/pin.rs:354:26177156361b","translation":"//! 是否实现 [`Unpin`] 不影响 [`Pin<Ptr>`] 的行为。例如，无论"}
+{"id":"library/core/src/pin.rs:355:af8ebba00243","translation":"//! [`Box`] 是否是 [`Unpin`] 的，都对 <code>[Pin]<[Box]\\<T>></code> 的行为没有影响，因为"}
+{"id":"library/core/src/pin.rs:356:38de664cb3cb","translation":"//! `T` 是被指向的值的类型，而不是 [`Box`]。所以，`T` 是否实现 [`Unpin`] 才是"}
+{"id":"library/core/src/pin.rs:357:f53a947b7863","translation":"//! 影响 <code>[Pin]<[Box]\\<T>></code> 的行为的东西。"}
+{"id":"library/core/src/pin.rs:359:0996119c2f5f","translation":"//! 属于 [`Unpin`] 的内建类型包括所有原始类型，例如 [`bool`]、[`i32`]、"}
+{"id":"library/core/src/pin.rs:360:7a7886ff5b24","translation":"//! 和 [`f32`]，引用（<code>[&]T</code> 和 <code>[&mut] T</code>）等，以及许多"}
+{"id":"library/core/src/pin.rs:361:f5bdec51034e","translation":"//! core 和标准库类型，例如 [`Box<T>`]、[`String`] 等。"}
+{"id":"library/core/src/pin.rs:362:c9f2aa489951","translation":"//! 这些类型被标记为 [`Unpin`]，因为它们没有像我们"}
+{"id":"library/core/src/pin.rs:363:87bb040061a6","translation":"//! 上面讨论的那种地址敏感状态。如果它们确实有这样的状态，它们的接口中那些部分"}
+{"id":"library/core/src/pin.rs:364:96b93889d426","translation":"//! 如果不通过固定来表达就是不健全的，那它们就需要"}
+{"id":"library/core/src/pin.rs:365:9dc512deba9a","translation":"//! 不实现 [`Unpin`]。"}
+{"id":"library/core/src/pin.rs:367:d82c341ec936","translation":"//! 编译器可以自由地采取保守的立场把类型标记为 [`Unpin`]，只要"}
+{"id":"library/core/src/pin.rs:368:dfef20d4bb29","translation":"//! 组成它的字段的所有类型也都是 [`Unpin`] 的。这是因为如果一个类型"}
+{"id":"library/core/src/pin.rs:369:8437d1095849","translation":"//! 实现了 [`Unpin`]，那么这个类型的实现依赖"}
+{"id":"library/core/src/pin.rs:370:22cd0ef9f403","translation":"//! 固定相关的保证来保证健全性就是不健全的，*即使*是通过一个“固定”指针来看它！"}
+{"id":"library/core/src/pin.rs:371:f997227a73f5","translation":"//! 一个为了健全性而依赖固定的类型，其实现者有责任"}
+{"id":"library/core/src/pin.rs:372:d94ddfccdff9","translation":"//! 通过添加 [`PhantomPinned`] 字段来确保这个类型*没有*被标记为 [`Unpin`]。这"}
+{"id":"library/core/src/pin.rs:373:ddd62cf3293b","translation":"//! 正是我们在上面的 `AddrTracker` 例子中所做的。如果不这样做，你*绝不能*"}
+{"id":"library/core/src/pin.rs:374:834b8a10a28c","translation":"//! 依赖固定相关的保证适用于你的类型！"}
+{"id":"library/core/src/pin.rs:376:46d33f9a38a2","translation":"//! 如果你确实需要固定一个实现了 [`Unpin`] 的外部类型或内建类型的值，"}

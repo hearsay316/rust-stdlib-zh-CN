@@ -1,0 +1,25 @@
+{"id":"library/core/src/sync/atomic.rs:46:412f366db312","translation":"//! 非原子的。这里，如果两个访问影响的内存区域重叠，并且"}
+{"id":"library/core/src/sync/atomic.rs:47:b26d12a258cd","translation":"//! 其中至少有一个是写入，它们就是*冲突的*。（一个没有成功的 `compare_exchange` 或 `compare_exchange_weak`"}
+{"id":"library/core/src/sync/atomic.rs:48:640fd6b78401","translation":"//! 不算写入。）如果按照内存模型的“先发生于”顺序，它们"}
+{"id":"library/core/src/sync/atomic.rs:49:99f573a474be","translation":"//! 谁都不*先发生于*另一个，它们就是*未同步的*。"}
+{"id":"library/core/src/sync/atomic.rs:51:b3d4d906adf3","translation":"//! 在这个内存模型中，另一个可能导致未定义行为的原因是混合大小的访问：Rust"}
+{"id":"library/core/src/sync/atomic.rs:52:79d11d7adcaa","translation":"//! 继承了 C++ 的限制：未同步的原子访问不能部分重叠，"}
+{"id":"library/core/src/sync/atomic.rs:53:99ed757f82fa","translation":"//! 但有一个例外：只要所有访问都是读取，就允许混合大小的访问。换句"}
+{"id":"library/core/src/sync/atomic.rs:54:c88cffbf3741","translation":"//! 话说，每一对未同步的原子访问都必须要么互不相交，要么访问完全"}
+{"id":"library/core/src/sync/atomic.rs:55:551d350d9ece","translation":"//! 相同的内存（包括使用相同的访问大小），要么两者都是读取。这个访问"}
+{"id":"library/core/src/sync/atomic.rs:56:b0356647cb50","translation":"//! 自身会带来的任何同步，在判断这两个"}
+{"id":"library/core/src/sync/atomic.rs:57:bd788a8eeeb0","translation":"//! 访问是否同步时*不*被考虑：不同大小的访问之间的“从中读取”边永远不能增加"}
+{"id":"library/core/src/sync/atomic.rs:58:933045a5f13f","translation":"//! 新的同步，它只能由已经发生的同步来证明其合理性。"}
+{"id":"library/core/src/sync/atomic.rs:60:8c039756ea50","translation":"//! 每次原子访问都带有一个 [`Ordering`]，它定义了这次操作如何和"}
+{"id":"library/core/src/sync/atomic.rs:61:8c8bdedb9182","translation":"//! “先发生于”顺序交互。这些顺序的行为和对应的 [C++20 原子"}
+{"id":"library/core/src/sync/atomic.rs:62:c40928395c1e","translation":"//! 顺序][cpp_memory_order]相同。更多信息请参阅 [nomicon]。"}
+{"id":"library/core/src/sync/atomic.rs:64:41ea3ad99625","translation":"//! [cpp]: https://en.cppreference.com/w/cpp/atomic"}
+{"id":"library/core/src/sync/atomic.rs:65:46101e2c88e2","translation":"//! [cpp-intro.races]: https://timsong-cpp.github.io/cppwp/n4868/intro.multithread#intro.races"}
+{"id":"library/core/src/sync/atomic.rs:66:3d01a3155c27","translation":"//! [cpp_memory_order]: https://en.cppreference.com/w/cpp/atomic/memory_order"}
+{"id":"library/core/src/sync/atomic.rs:67:33ad1af36ff8","translation":"//! [nomicon]: ../../../nomicon/atomics.html"}
+{"id":"library/core/src/sync/atomic.rs:119:241ce0a14752","translation":"//! # 可移植性"}
+{"id":"library/core/src/sync/atomic.rs:121:8a0e7e413937","translation":"//! 这个模块里的所有原子类型，只要它们是可用的，就保证是[无锁的][lock-free]。这"}
+{"id":"library/core/src/sync/atomic.rs:122:8065bdc2354d","translation":"//! 意味着它们不会在内部获取一个全局互斥锁。原子"}
+{"id":"library/core/src/sync/atomic.rs:123:8fd0bd7220d7","translation":"//! 类型和操作不保证是无等待的（wait-free）。这意味着"}
+{"id":"library/core/src/sync/atomic.rs:124:141d44265947","translation":"//! 像 `fetch_or` 这样的操作可能是用一个“比较并交换”循环实现的。"}
+{"id":"library/core/src/sync/atomic.rs:126:6edae8642d22","translation":"//! 原子操作可能在指令层用"}

@@ -1,0 +1,26 @@
+{"id":"library/core/src/cell.rs:2157:ce1fb735e0c3","translation":"/// 注意，`UnsafeCell` 只影响共享引用的不可变保证。"}
+{"id":"library/core/src/cell.rs:2158:71b43cfa73db","translation":"/// 可变引用的唯一性保证不变。正如下文所说，"}
+{"id":"library/core/src/cell.rs:2159:930ea92bb4e8","translation":"/// 只要 `&mut` 还有效，就不能有指向同一数据的其他引用，也不能用其他指针访问"}
+{"id":"library/core/src/cell.rs:2160:efe09468db9d","translation":"/// 那片内存。即使使用 `UnsafeCell<T>`，这条规则也一样。"}
+{"id":"library/core/src/cell.rs:2162:0d87bce94892","translation":"/// `UnsafeCell` 不会防止数据竞争（同时访问同一内存，至少一方在写且没有同步）。这仍是未定义行为。如果有多个"}
+{"id":"library/core/src/cell.rs:2163:68f7fdb93659","translation":"/// 线程（各自执行代码的路线）能访问同一个 `UnsafeCell`，它们必须遵守"}
+{"id":"library/core/src/cell.rs:2164:45bf3c424510","translation":"/// [并发内存模型][concurrent memory model]（多线程访问内存的规则）：如果访问会冲突且没有同步，就必须使用"}
+{"id":"library/core/src/cell.rs:2165:637c78dfd51a","translation":"/// [`core::sync::atomic`] 中的 API。"}
+{"id":"library/core/src/cell.rs:2167:24776f1b5563","translation":"/// `UnsafeCell` 的 API 本身很简单：[`.get()`] 会给你一个指向内部数据的裸指针"}
+{"id":"library/core/src/cell.rs:2168:94ceb9b9a91f","translation":"/// `*mut T`。裸指针就是不受普通引用规则检查的指针。设计这层封装时，必须由*你*来确保"}
+{"id":"library/core/src/cell.rs:2169:d845c38cb8ae","translation":"/// 正确使用它。"}
+{"id":"library/core/src/cell.rs:2171:7d65058ee45e","translation":"/// [`.get()`]: `UnsafeCell::get`"}
+{"id":"library/core/src/cell.rs:2172:bb4d7ed796c0","translation":"/// [concurrent memory model]: ../sync/atomic/index.html#memory-model-for-atomic-accesses"}
+{"id":"library/core/src/cell.rs:2174:1d9d27edd598","translation":"/// # 别名规则"}
+{"id":"library/core/src/cell.rs:2176:c6396a47a35f","translation":"/// Rust 的别名规则还在调整，但下面这些要点没有争议："}
+{"id":"library/core/src/cell.rs:2178:5399d4ca16fa","translation":"/// - 如果你创建了生命周期（引用有效的时间）为 `'a` 的安全引用（`&T` 或 `&mut T`），"}
+{"id":"library/core/src/cell.rs:2179:a67623e9797d","translation":"///   就不能用与该引用冲突的方式访问数据。这条限制在整个"}
+{"id":"library/core/src/cell.rs:2180:75df09d20c29","translation":"///   `'a` 内都有效。你也不能创建与它冲突的引用。例如，"}
+{"id":"library/core/src/cell.rs:2181:b2120b50d5b6","translation":"///   若取出 `UnsafeCell<T>` 的 `*mut T` 并把它转成 `&T`，那么 `T` 中的数据必须"}
+{"id":"library/core/src/cell.rs:2182:91802ea8e3ef","translation":"///   保持不变（当然，`T` 内部由 `UnsafeCell` 包住的数据除外）。在该"}
+{"id":"library/core/src/cell.rs:2183:a435b6a75c15","translation":"///   引用的生命周期结束之前，也不能创建指向这些数据的 `&mut` 引用。同理，"}
+{"id":"library/core/src/cell.rs:2184:bef5ac970e34","translation":"///   如果创建了一个 `&mut T` 引用，就不能用其他指针或引用访问 `UnsafeCell` 中的数据，"}
+{"id":"library/core/src/cell.rs:2185:531e33aa0082","translation":"///   也不能创建指向这份数据的任何新引用，"}
+{"id":"library/core/src/cell.rs:2186:57669c99356d","translation":"///   直到这个可变引用失效。"}
+{"id":"library/core/src/cell.rs:2188:f341c8ffaca3","translation":"/// - 如果 `&T` 不含 `UnsafeCell<_>`，或者引用是 `&mut T`，也不能释放它指向的数据，"}
+{"id":"library/core/src/cell.rs:2189:7a899d18d736","translation":"///   直到引用失效。不过对 `&T` 有一个例外：如果它指向的某部分数据"}

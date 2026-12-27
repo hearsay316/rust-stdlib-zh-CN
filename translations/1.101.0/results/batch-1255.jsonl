@@ -1,0 +1,35 @@
+{"id":"library/core/src/str/pattern.rs:1012:a88f8cbb2f77","translation":"/// 对于模式 `\"\"`，它会在每个字符"}
+{"id":"library/core/src/str/pattern.rs:1013:685d46edf407","translation":"/// 边界处返回一个空匹配。"}
+{"id":"library/core/src/str/pattern.rs:1015:428acb313eaf","translation":"/// # 示例"}
+{"id":"library/core/src/str/pattern.rs:1028:7f5a29f0e69d","translation":"    /// 检查模式是否匹配 haystack 的开头。"}
+{"id":"library/core/src/str/pattern.rs:1034:e0dc51c15ac8","translation":"    /// 检查模式是否匹配 haystack 中的任何位置"}
+{"id":"library/core/src/str/pattern.rs:1064:514865c62e22","translation":"    /// 如果模式匹配 haystack 的开头，就把它从开头移除。"}
+{"id":"library/core/src/str/pattern.rs:1075:c7160b3425b0","translation":"    /// 检查模式是否匹配 haystack 的末尾。"}
+{"id":"library/core/src/str/pattern.rs:1084:33edb6870643","translation":"    /// 如果模式匹配 haystack 的末尾，就把它从末尾移除。"}
+{"id":"library/core/src/str/pattern.rs:1110:425eb7f020f5","translation":"/// `<&str as Pattern>::Searcher<'a>` 的关联类型。"}
+{"id":"library/core/src/str/pattern.rs:1135:9aff239e742b","translation":"/// 用 `memchr`/`memrchr` 实现的、针对单字节 needle 的快速搜索器。"}
+{"id":"library/core/src/str/pattern.rs:1139:0872050716fe","translation":"    /// 正向游标：`haystack[..position]` 已经被报告过了。"}
+{"id":"library/core/src/str/pattern.rs:1141:788614918127","translation":"    /// 反向游标：`haystack[end..]` 已经被报告过了。"}
+{"id":"library/core/src/str/pattern.rs:1407:e6e6413c513f","translation":"/// 双向（two-way）子串搜索算法的内部状态。"}
+{"id":"library/core/src/str/pattern.rs:1411:e9f732ffb6f4","translation":"    /// 关键分解下标（critical factorization index）"}
+{"id":"library/core/src/str/pattern.rs:1413:a2e4e8acd023","translation":"    /// 反转后的 needle 的关键分解下标"}
+{"id":"library/core/src/str/pattern.rs:1416:6e6d5eb52079","translation":"    /// `byteset` 是一个扩展（不是双向算法的一部分）；"}
+{"id":"library/core/src/str/pattern.rs:1417:0ff6b3daba7c","translation":"    /// 它是一个 64 位的“指纹”，其中每一个被置位的位 `j` 对应"}
+{"id":"library/core/src/str/pattern.rs:1418:1a5978856379","translation":"    /// needle 中出现的一个满足 (byte & 63) == j 的字节。"}
+{"id":"library/core/src/str/pattern.rs:1424:ae45b4971010","translation":"    /// needle 中一个下标，在它之前我们已经匹配过"}
+{"id":"library/core/src/str/pattern.rs:1426:0f4539af134a","translation":"    /// needle 中一个下标，在它之后我们已经匹配过"}
+{"id":"library/core/src/str/pattern.rs:1876:6c61a31a5104","translation":"/// 尽可能快地跳到匹配区间"}
+{"id":"library/core/src/str/pattern.rs:1896:b0efb38a04e2","translation":"/// 定期发出 Reject"}
+{"id":"library/core/src/str/pattern.rs:1916:ba979a11f3f5","translation":"/// 针对短 needle 的 SIMD 搜索，基于"}
+{"id":"library/core/src/str/pattern.rs:1917:3519cb62dd92","translation":"/// Wojciech Muła 的《SIMD-friendly algorithms for substring searching》[0]（面向 SIMD 的子串搜索算法）"}
+{"id":"library/core/src/str/pattern.rs:1919:83813f420c6d","translation":"/// 它每次迭代跳过一个向量宽度（而不是像双向算法那样跳过 needle 的长度），"}
+{"id":"library/core/src/str/pattern.rs:1920:2645dc2f5519","translation":"/// 方法是对 needle 的第一个和最后一个字节在整个向量宽度上进行探测，"}
+{"id":"library/core/src/str/pattern.rs:1921:66669150bb84","translation":"/// 只有当向量化探测表明可能匹配时，才进行完整的 needle 比较。"}
+{"id":"library/core/src/str/pattern.rs:1923:0675582a44af","translation":"/// 由于 x86_64 的基线只提供 SSE2，我们在这里只使用 u8x16。"}
+{"id":"library/core/src/str/pattern.rs:1924:9a0d21cc6b11","translation":"/// 如果我们将来为 x86-64-v3 发布 std，或者把这个算法改用于其他平台，那么应该"}
+{"id":"library/core/src/str/pattern.rs:1925:1f0151148b6d","translation":"/// 评估更宽的向量。"}
+{"id":"library/core/src/str/pattern.rs:1927:f8aac70d320c","translation":"/// 类似地，在 LoongArch 上，128 位的 LSX 向量扩展是基线，"}
+{"id":"library/core/src/str/pattern.rs:1928:75b013e36650","translation":"/// 所以我们在那里也使用 `u8x16`。将来可能会考虑为 LoongArch 的"}
+{"id":"library/core/src/str/pattern.rs:1929:4bffcb192462","translation":"/// 扩展（例如 LASX）使用更宽的向量。"}
+{"id":"library/core/src/str/pattern.rs:1931:99e167667dbd","translation":"/// 对于比向量大小加 needle 长度还要小的 haystack，它会回退到"}
+{"id":"library/core/src/str/pattern.rs:1932:db9886b9d014","translation":"/// 朴素的 O(n*m) 搜索，所以不应该对较长的 needle 调用这个实现。"}

@@ -1,0 +1,29 @@
+{"id":"library/core/src/task/wake.rs:406:51b92546275a","translation":"/// [`Poll::Pending`]: core::task::Poll::Pending"}
+{"id":"library/core/src/task/wake.rs:407:095cd7b33305","translation":"/// [`Wake`]: ../../alloc/task/trait.Wake.html"}
+{"id":"library/core/src/task/wake.rs:423:48d4ff979c2a","translation":"    /// 唤醒和这个 `Waker` 相关联的任务。"}
+{"id":"library/core/src/task/wake.rs:425:6bad78f1450b","translation":"    /// 只要执行器一直在运行，并且这个任务还没有结束，"}
+{"id":"library/core/src/task/wake.rs:426:081c8d0a0976","translation":"    /// 就能保证每次调用 [`wake()`](Self::wake)（或"}
+{"id":"library/core/src/task/wake.rs:427:5287a13dce67","translation":"    /// [`wake_by_ref()`](Self::wake_by_ref)）之后，至少会有一次"}
+{"id":"library/core/src/task/wake.rs:428:97a4539f8165","translation":"    /// 对这个 `Waker` 所属任务的 [`poll()`]，并且对"}
+{"id":"library/core/src/task/wake.rs:429:900e223e84bf","translation":"    /// [`wake()`](Self::wake)（或 [`wake_by_ref()`](Self::wake_by_ref)）的调用*先发生于*"}
+{"id":"library/core/src/task/wake.rs:430:12512bd8ca4f","translation":"    /// 这次 [`poll()`] 调用的开始。这使得在运行可能没有上限的处理循环时，"}
+{"id":"library/core/src/task/wake.rs:431:b36f861906d8","translation":"    /// 可以临时把执行权让给其他任务。"}
+{"id":"library/core/src/task/wake.rs:433:1b9f9ed03175","translation":"    /// 注意，上面这意味着多次唤醒可能会被"}
+{"id":"library/core/src/task/wake.rs:434:5dfff3ed0bb8","translation":"    /// 执行器合并成一次 [`poll()`] 调用。"}
+{"id":"library/core/src/task/wake.rs:436:38ca22ce225e","translation":"    /// 还要注意，让给其他竞争任务是没有保证的："}
+{"id":"library/core/src/task/wake.rs:437:b6ebb41bd735","translation":"    /// 运行哪个任务由执行器决定，执行器也可以选择再次运行"}
+{"id":"library/core/src/task/wake.rs:438:1f17b9644851","translation":"    /// 当前任务。"}
+{"id":"library/core/src/task/wake.rs:440:4618526b7320","translation":"    /// [`poll()`]: crate::future::Future::poll"}
+{"id":"library/core/src/task/wake.rs:456:c485cb5eecbd","translation":"    /// 唤醒和这个 `Waker` 相关联的任务，但不消费这个 `Waker`。"}
+{"id":"library/core/src/task/wake.rs:458:d17595aedd07","translation":"    /// 这个方法和 [`wake()`](Self::wake) 类似，但在"}
+{"id":"library/core/src/task/wake.rs:459:95d160a37e7b","translation":"    /// 已经拥有一个 `Waker` 的情况下，它可能稍微低效一点。相比"}
+{"id":"library/core/src/task/wake.rs:460:82332194ac07","translation":"    /// 调用 `waker.clone().wake()`，应该优先使用这个方法。"}
+{"id":"library/core/src/task/wake.rs:471:5192bb1e1790","translation":"    /// 如果这个 `Waker` 和另一个 `Waker` 会唤醒同一个任务，就返回 `true`。"}
+{"id":"library/core/src/task/wake.rs:473:a636a1e86857","translation":"    /// 这个函数是尽力而为的，即使"}
+{"id":"library/core/src/task/wake.rs:474:aed6431065d4","translation":"    /// 两个 `Waker` 会唤醒同一个任务，它也可能返回 false。不过，如果这个函数"}
+{"id":"library/core/src/task/wake.rs:475:87d218f200e9","translation":"    /// 返回 `true`，就能保证这两个 `Waker` 会唤醒同一个任务。"}
+{"id":"library/core/src/task/wake.rs:477:c6f91af8203e","translation":"    /// 这个函数主要用于优化——例如，"}
+{"id":"library/core/src/task/wake.rs:478:5c283f44ab4e","translation":"    /// 这个类型的 [`clone_from`](Self::clone_from) 实现用它来"}
+{"id":"library/core/src/task/wake.rs:479:52cf780085a7","translation":"    /// 在两个 waker 本来就会唤醒同一个任务时避免克隆 waker。"}
+{"id":"library/core/src/task/wake.rs:491:440d5ce78e7c","translation":"    /// 用给定的 `data` 指针和 `vtable` 创建一个新的 `Waker`。"}
+{"id":"library/core/src/task/wake.rs:493:96b2ec185fe1","translation":"    /// `data` 指针可以用来按照执行器的需要存储任意的数据。"}

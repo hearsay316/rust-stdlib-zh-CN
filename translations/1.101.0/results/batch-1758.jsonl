@@ -1,0 +1,30 @@
+{"id":"library/std/src/sys/fs/windows.rs:889:84843ec2cf51","translation":"    /// 之后，就没有任何人能再打开这个文件的新句柄了。"}
+{"id":"library/std/src/sys/fs/windows.rs:896:e499a289e213","translation":"    /// 用尽可能多的目录项填满给定的缓冲区。"}
+{"id":"library/std/src/sys/fs/windows.rs:897:72a01a515b57","translation":"    /// 它会记住自己的位置，并从上一次调用的地方继续，除非"}
+{"id":"library/std/src/sys/fs/windows.rs:898:37088a45e459","translation":"    /// `restart` 被设为 `true`。"}
+{"id":"library/std/src/sys/fs/windows.rs:900:106f7c7700dc","translation":"    /// 返回的布尔值表示是否还有更多的项。"}
+{"id":"library/std/src/sys/fs/windows.rs:901:0f53622922ba","translation":"    /// 只有当它返回 `true` 时，你才能遍历这个缓冲区！"}
+{"id":"library/std/src/sys/fs/windows.rs:902:8a5e296f0601","translation":"    /// 如果 `self` 不是一个目录，那就是一个错误。"}
+{"id":"library/std/src/sys/fs/windows.rs:904:de65dd6bf6a6","translation":"    /// # 符号链接和其他重解析点"}
+{"id":"library/std/src/sys/fs/windows.rs:906:1e6590d0efc6","translation":"    /// 在 Windows 上，一个文件要么是目录，要么不是目录。"}
+{"id":"library/std/src/sys/fs/windows.rs:907:2083562b502d","translation":"    /// 一个符号链接目录只不过是一个空目录，上面附加了一些“重解析（reparse）”元数据。"}
+{"id":"library/std/src/sys/fs/windows.rs:908:6718c674803f","translation":"    /// 所以如果你打开的是一个链接本身（而不是它的目标），然后遍历这个目录，"}
+{"id":"library/std/src/sys/fs/windows.rs:909:c60fccd3356e","translation":"    /// 那么不管目标是什么，你遍历的始终是一个空目录。"}
+{"id":"library/std/src/sys/fs/windows.rs:934:678e5085b48d","translation":"/// 一个用来存放目录项的缓冲区。"}
+{"id":"library/std/src/sys/fs/windows.rs:953:a4cc0ff0af78","translation":"    /// 返回一个 `DirBuffIter`。"}
+{"id":"library/std/src/sys/fs/windows.rs:964:527ffe7b9088","translation":"/// 一个用来遍历存放在 `DirBuff` 里的各项的迭代器。"}
+{"id":"library/std/src/sys/fs/windows.rs:966:0a11fd192f7f","translation":"/// 目前只返回文件名（UTF-16 编码）。"}
+{"id":"library/std/src/sys/fs/windows.rs:1651:b9e1b2264e5a","translation":"/// 在 `get_path_canonical` 失败时的后备方案。"}
+{"id":"library/std/src/sys/fs/windows.rs:1653:b68cbc55f012","translation":"/// 如果无法解析出 Win32 的驱动器名，`get_path_canonical` 就可能失败。"}
+{"id":"library/std/src/sys/fs/windows.rs:1654:2b942724e7d2","translation":"/// 在使用某些没有和挂载管理器"}
+{"id":"library/std/src/sys/fs/windows.rs:1655:b1e6f363da01","translation":"/// 集成的第三方驱动程序时，就会出现这种情况。"}
+{"id":"library/std/src/sys/fs/windows.rs:1657:e3e01b80df84","translation":"/// 这时我们改为手动做同样的事情：先获取 NT 路径，"}
+{"id":"library/std/src/sys/fs/windows.rs:1658:0824082b1bec","translation":"/// 然后找到指向该路径的某个前缀的"}
+{"id":"library/std/src/sys/fs/windows.rs:1659:a465f27bde45","translation":"/// 第一个驱动器号。有了它，我们就能构造出一个 Win32 路径。"}
+{"id":"library/std/src/sys/fs/windows.rs:1661:199cc92c2298","translation":"/// 它的实现方式是先获取 NT 路径，这一步应该总会成功。"}
+{"id":"library/std/src/sys/fs/windows.rs:1662:a37b42e4e4f3","translation":"/// 然后我们用 [`GetLogicalDrives`] 得到一个位图，表示 win32 的驱动器号"}
+{"id":"library/std/src/sys/fs/windows.rs:1663:d35f5aea536e","translation":"/// （从 'A' 到 'Z'）。如果对应的位被设置了，就表示那个驱动器存在。"}
+{"id":"library/std/src/sys/fs/windows.rs:1664:3825d7518220","translation":"/// 例如，第 2 位被设置表示存在 `C:` 驱动器。"}
+{"id":"library/std/src/sys/fs/windows.rs:1666:7659349aeac3","translation":"/// 然后对每个驱动器，我们用 [`QueryDosDeviceW`] 查看它解析到的 NT 路径。"}
+{"id":"library/std/src/sys/fs/windows.rs:1667:4060bf44e796","translation":"/// 如果那个路径是我们最初得到的路径的前缀，我们就把它当作规范的驱动器号。"}
+{"id":"library/std/src/sys/fs/windows.rs:1668:7517921f45c1","translation":"/// 所以，在不太可能出现的两个驱动器指向同一个设备的情况下，靠前的那个被认为是规范的。"}

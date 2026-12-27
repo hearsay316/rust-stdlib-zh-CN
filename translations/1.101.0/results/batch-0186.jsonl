@@ -1,0 +1,34 @@
+{"id": "library/alloc/src/rcs/arc.rs:426:72003273577b", "translation": "    /// 创建一个新的 `Arc<T>`。"}
+{"id": "library/alloc/src/rcs/arc.rs:428:06b9669f25d8", "translation": "    /// # 示例"}
+{"id": "library/alloc/src/rcs/arc.rs:450:6d4f9a12839d", "translation": "    /// 创建一个新的 `Arc<T>`，同时交给你一个指向这块内存的 `Weak<T>`，"}
+{"id": "library/alloc/src/rcs/arc.rs:451:9b118f6891ab", "translation": "    /// 这样你就能构造出一个 `T`，它里面存着一个指向自己的弱指针。"}
+{"id": "library/alloc/src/rcs/arc.rs:453:d79a5a498a27", "translation": "    /// 一般来说，一个直接或间接引用自身的结构体，不应该"}
+{"id": "library/alloc/src/rcs/arc.rs:454:26520820ee7c", "translation": "    /// 持有指向自己的强引用，以免造成内存泄漏（该归还的内存没归还）。"}
+{"id": "library/alloc/src/rcs/arc.rs:455:0be94e154819", "translation": "    /// 用这个函数，你可以在初始化"}
+{"id": "library/alloc/src/rcs/arc.rs:456:ccb1c8f840df", "translation": "    /// `T` 期间、在 `Arc<T>` 创建之前就拿到那个弱指针，这样你就能"}
+{"id": "library/alloc/src/rcs/arc.rs:457:5e2e26cb0300", "translation": "    /// 克隆它，并把它存进 `T` 里。"}
+{"id": "library/alloc/src/rcs/arc.rs:459:ff563e48b28e", "translation": "    /// `new_cyclic` 会先为 `Arc<T>` 分配它要管理的那块内存，"}
+{"id": "library/alloc/src/rcs/arc.rs:460:848f057ed31a", "translation": "    /// 然后调用你的闭包（可以当作值传递的函数），把指向这块内存的 `Weak<T>` 交给它，"}
+{"id": "library/alloc/src/rcs/arc.rs:461:4afe61ff10ba", "translation": "    /// 只有在这之后，它才完成 `Arc<T>` 的构造，办法是把你的闭包返回的"}
+{"id": "library/alloc/src/rcs/arc.rs:462:1aeb6a999783", "translation": "    /// `T` 放进这块内存。"}
+{"id": "library/alloc/src/rcs/arc.rs:464:53edaebf4737", "translation": "    /// 因为新的 `Arc<T>` 要等到 `Arc<T>::new_cyclic`"}
+{"id": "library/alloc/src/rcs/arc.rs:465:5950d00d0e2f", "translation": "    /// 返回之后才算完全构造好，所以在你的闭包里对这个弱引用调用 [`upgrade`]"}
+{"id": "library/alloc/src/rcs/arc.rs:466:88300ddf78f8", "translation": "    /// 会失败，得到一个 `None` 值。"}
+{"id": "library/alloc/src/rcs/arc.rs:468:a526947ba28b", "translation": "    /// # 可能引发 panic 的情况"}
+{"id": "library/alloc/src/rcs/arc.rs:470:a7f7b3ca8d73", "translation": "    /// 如果 `data_fn` 触发 panic（程序遇到错误而停止当前操作），这个 panic 会传给调用者，"}
+{"id": "library/alloc/src/rcs/arc.rs:471:4a7dd73c69de", "translation": "    /// 而临时的 [`Weak<T>`] 会照常被丢弃。"}
+{"id": "library/alloc/src/rcs/arc.rs:473:d18b5f0489fd", "translation": "    /// # 示例"}
+{"id": "library/alloc/src/rcs/arc.rs:500:73e4e5124ebf", "translation": "    /// [`upgrade`]: Weak::upgrade"}
+{"id": "library/alloc/src/rcs/arc.rs:511:b0ee6e5e8c18", "translation": "    /// 创建一个新的 `Arc`，里面的内容还没有初始化（还不能当作有效值来读）。"}
+{"id": "library/alloc/src/rcs/arc.rs:513:dc12765cc3d7", "translation": "    /// # 示例"}
+{"id": "library/alloc/src/rcs/arc.rs:542:1c3333719eec", "translation": "    /// 创建一个新的 `Arc`，里面的内容还没有初始化（还不能当作有效值来读），不过内存"}
+{"id": "library/alloc/src/rcs/arc.rs:543:67b6c518265b", "translation": "    /// 的每个字节都填成了 `0`。"}
+{"id": "library/alloc/src/rcs/arc.rs:545:7f59fecab7ac", "translation": "    /// 想知道这个方法怎么用才对、哪些用法不对，可以看 [`MaybeUninit::zeroed`][zeroed]"}
+{"id": "library/alloc/src/rcs/arc.rs:546:9b14af339c02", "translation": "    /// 文档里的例子。"}
+{"id": "library/alloc/src/rcs/arc.rs:548:6c0d4221534b", "translation": "    /// # 示例"}
+{"id": "library/alloc/src/rcs/arc.rs:559:fb55731e6c2a", "translation": "    /// [zeroed]: mem::MaybeUninit::zeroed"}
+{"id": "library/alloc/src/rcs/arc.rs:575:787e20030741", "translation": "    /// 创建一个新的 `Pin<Arc<T>>`。如果 `T` 没有实现 `Unpin`（即使固定后也允许移动的标记），"}
+{"id": "library/alloc/src/rcs/arc.rs:576:2c4736c563f3", "translation": "    /// 那么 `data` 就会被固定（留在内存中的同一个位置），不能再移走。"}
+{"id": "library/alloc/src/rcs/arc.rs:585:ecf188d36c63", "translation": "    /// 创建一个新的 `Pin<Arc<T>>`，如果分配内存失败就返回错误。"}
+{"id": "library/alloc/src/rcs/arc.rs:593:b88518762e08", "translation": "    /// 创建一个新的 `Arc<T>`，如果分配内存失败就返回错误。"}
+{"id": "library/alloc/src/rcs/arc.rs:595:4368125e5e29", "translation": "    /// # 示例"}

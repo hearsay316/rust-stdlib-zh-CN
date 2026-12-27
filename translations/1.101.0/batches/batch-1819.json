@@ -1,0 +1,331 @@
+{
+  "schema_version": 1,
+  "batch_id": "1819",
+  "model": "zai-api/GLM-5.4",
+  "reasoning_effort": "max",
+  "output_format": "JSONL，每行一个对象：{\"id\":\"原条目编号\",\"translation\":\"保留注释前缀的中文译文\"}",
+  "items": [
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:1:5428b1cab987",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 1,
+      "source": "//! Efficient read-write locking without `pthread_rwlock_t`.",
+      "context_before": [],
+      "context_after": [
+        "//!"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:3:a99e84804db1",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 3,
+      "source": "//! The readers-writer lock provided by the `pthread` library has a number of problems which make it",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//! a suboptimal choice for `std`:"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:4:dd28abeb867a",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 4,
+      "source": "//! a suboptimal choice for `std`:",
+      "context_before": [
+        "//! The readers-writer lock provided by the `pthread` library has a number of problems which make it"
+      ],
+      "context_after": [
+        "//!"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:6:033543da254b",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 6,
+      "source": "//! * It is non-movable, so it needs to be allocated (lazily, to make the constructor `const`).",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//! * `pthread` is an external library, meaning the fast path of acquiring an uncontended lock"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:7:a51c983144d0",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 7,
+      "source": "//! * `pthread` is an external library, meaning the fast path of acquiring an uncontended lock",
+      "context_before": [
+        "//! * It is non-movable, so it needs to be allocated (lazily, to make the constructor `const`)."
+      ],
+      "context_after": [
+        "//! cannot be inlined."
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:8:f3b65aad44c4",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 8,
+      "source": "//! cannot be inlined.",
+      "context_before": [
+        "//! * `pthread` is an external library, meaning the fast path of acquiring an uncontended lock"
+      ],
+      "context_after": [
+        "//! * Some platforms (at least glibc before version 2.25) have buggy implementations that can easily"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:9:8e381c8873ec",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 9,
+      "source": "//! * Some platforms (at least glibc before version 2.25) have buggy implementations that can easily",
+      "context_before": [
+        "//! cannot be inlined."
+      ],
+      "context_after": [
+        "//! lead to undefined behaviour in safe Rust code when not properly guarded against."
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:10:5574048cd8ff",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 10,
+      "source": "//! lead to undefined behaviour in safe Rust code when not properly guarded against.",
+      "context_before": [
+        "//! * Some platforms (at least glibc before version 2.25) have buggy implementations that can easily"
+      ],
+      "context_after": [
+        "//! * On some platforms (e.g. macOS), the lock is very slow."
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:11:d96406043d8a",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 11,
+      "source": "//! * On some platforms (e.g. macOS), the lock is very slow.",
+      "context_before": [
+        "//! lead to undefined behaviour in safe Rust code when not properly guarded against."
+      ],
+      "context_after": [
+        "//!"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:13:5c4156742ce6",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 13,
+      "source": "//! Therefore, we implement our own [`RwLock`]! Naively, one might reach for a spinlock, but those",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//! can be quite [problematic] when the lock is contended."
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:14:ec824c48efa9",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 14,
+      "source": "//! can be quite [problematic] when the lock is contended.",
+      "context_before": [
+        "//! Therefore, we implement our own [`RwLock`]! Naively, one might reach for a spinlock, but those"
+      ],
+      "context_after": [
+        "//!"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:16:da4aadb6dcf2",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 16,
+      "source": "//! Instead, this [`RwLock`] copies its implementation strategy from the Windows [SRWLOCK] and the",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//! [usync] library implementations."
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:17:2f0b0ed32083",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 17,
+      "source": "//! [usync] library implementations.",
+      "context_before": [
+        "//! Instead, this [`RwLock`] copies its implementation strategy from the Windows [SRWLOCK] and the"
+      ],
+      "context_after": [
+        "//!"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:19:c97871e2e2ce",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 19,
+      "source": "//! Spinning is still used for the fast path, but it is bounded: after spinning fails, threads will",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//! locklessly add an information structure ([`Node`]) containing a [`Thread`] handle into a queue"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:20:d4685d29ee30",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 20,
+      "source": "//! locklessly add an information structure ([`Node`]) containing a [`Thread`] handle into a queue",
+      "context_before": [
+        "//! Spinning is still used for the fast path, but it is bounded: after spinning fails, threads will"
+      ],
+      "context_after": [
+        "//! of waiters associated with the lock. The lock owner, upon releasing the lock, will scan through"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:21:35912a72afc1",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 21,
+      "source": "//! of waiters associated with the lock. The lock owner, upon releasing the lock, will scan through",
+      "context_before": [
+        "//! locklessly add an information structure ([`Node`]) containing a [`Thread`] handle into a queue"
+      ],
+      "context_after": [
+        "//! the queue and wake up threads as appropriate, and the newly-awoken threads will then try to"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:22:76b5b73e8ab1",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 22,
+      "source": "//! the queue and wake up threads as appropriate, and the newly-awoken threads will then try to",
+      "context_before": [
+        "//! of waiters associated with the lock. The lock owner, upon releasing the lock, will scan through"
+      ],
+      "context_after": [
+        "//! acquire the lock themselves."
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:23:305009f64d81",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 23,
+      "source": "//! acquire the lock themselves.",
+      "context_before": [
+        "//! the queue and wake up threads as appropriate, and the newly-awoken threads will then try to"
+      ],
+      "context_after": [
+        "//!"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:25:b5d8a2fd89f0",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 25,
+      "source": "//! The resulting [`RwLock`] is:",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//!"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:27:83d3fce60638",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 27,
+      "source": "//! * adaptive, since it spins before doing any heavyweight parking operations",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//! * allocation-free, modulo the per-thread [`Thread`] handle, which is allocated anyways when"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:28:470aeae8ebf9",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 28,
+      "source": "//! * allocation-free, modulo the per-thread [`Thread`] handle, which is allocated anyways when",
+      "context_before": [
+        "//! * adaptive, since it spins before doing any heavyweight parking operations"
+      ],
+      "context_after": [
+        "//! using threads created by `std`"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:29:af7d73b6e8ed",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 29,
+      "source": "//! using threads created by `std`",
+      "context_before": [
+        "//! * allocation-free, modulo the per-thread [`Thread`] handle, which is allocated anyways when"
+      ],
+      "context_after": [
+        "//! * writer-preferring, even if some readers may still slip through"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:30:bf76e3e5ad69",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 30,
+      "source": "//! * writer-preferring, even if some readers may still slip through",
+      "context_before": [
+        "//! using threads created by `std`"
+      ],
+      "context_after": [
+        "//! * unfair, which reduces context-switching and thus drastically improves performance"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:31:d65294ea5640",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 31,
+      "source": "//! * unfair, which reduces context-switching and thus drastically improves performance",
+      "context_before": [
+        "//! * writer-preferring, even if some readers may still slip through"
+      ],
+      "context_after": [
+        "//!"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:33:f4e37bd47440",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 33,
+      "source": "//! and also quite fast in most cases.",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//!"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:35:45d3b9c08827",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 35,
+      "source": "//! [problematic]: https://matklad.github.io/2020/01/02/spinlocks-considered-harmful.html",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//! [SRWLOCK]: https://learn.microsoft.com/en-us/windows/win32/sync/slim-reader-writer--srw--locks"
+      ]
+    },
+    {
+      "id": "library/std/src/sys/sync/rwlock/queue.rs:36:c82dafc88f91",
+      "file": "library/std/src/sys/sync/rwlock/queue.rs",
+      "line": 36,
+      "source": "//! [SRWLOCK]: https://learn.microsoft.com/en-us/windows/win32/sync/slim-reader-writer--srw--locks",
+      "context_before": [
+        "//! [problematic]: https://matklad.github.io/2020/01/02/spinlocks-considered-harmful.html"
+      ],
+      "context_after": [
+        "//! [usync]: https://crates.io/crates/usync"
+      ]
+    }
+  ]
+}

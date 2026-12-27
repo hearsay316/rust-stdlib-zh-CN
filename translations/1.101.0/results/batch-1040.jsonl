@@ -1,0 +1,25 @@
+{"id":"library/core/src/primitive_docs.rs:1231:6d8a71a3b8fe","translation":"/// - 一个载荷（payload），它构成了有效数字（significand，也就是尾数 mantissa）中除"}
+{"id":"library/core/src/primitive_docs.rs:1232:b614eef8c9e5","translation":"///   quiet 位以外的其余部分。"}
+{"id":"library/core/src/primitive_docs.rs:1234:3bdbaef85977","translation":"/// NaN 值的规则在*算术*运算和*非算术*（或“按位”）"}
+{"id":"library/core/src/primitive_docs.rs:1235:8ce3452dcf08","translation":"/// 运算之间是不同的。非算术运算有一元 `-`、`abs`、`copysign`、`signum`、"}
+{"id":"library/core/src/primitive_docs.rs:1236:0a468126551b","translation":"/// `{to,from}_bits`、`{to,from}_{be,le,ne}_bytes` 和 `is_sign_{positive,negative}`。这些"}
+{"id":"library/core/src/primitive_docs.rs:1237:5d15aea58379","translation":"/// 运算保证精确保留输入的位模式，只是可能会"}
+{"id":"library/core/src/primitive_docs.rs:1238:6899796fb7f2","translation":"/// 改变符号位。"}
+{"id":"library/core/src/primitive_docs.rs:1240:3e7e61e20db1","translation":"/// 当算术运算返回 NaN 值时，适用以下规则："}
+{"id":"library/core/src/primitive_docs.rs:1241:f80d2843076e","translation":"/// - 结果的符号是不确定的（non-deterministic）。"}
+{"id":"library/core/src/primitive_docs.rs:1242:dba5be6e403f","translation":"/// - quiet 位和载荷从下面的选项集合中"}
+{"id":"library/core/src/primitive_docs.rs:1243:0aff4361a1d1","translation":"///   不确定地选取："}
+{"id":"library/core/src/primitive_docs.rs:1245:05b166f8396f","translation":"///   - **首选 NaN**：quiet 位被置为 1，载荷全为零。"}
+{"id":"library/core/src/primitive_docs.rs:1246:0d79a257e15b","translation":"///   - **安静化 NaN 传播**：quiet 位被置为 1，载荷从任何"}
+{"id":"library/core/src/primitive_docs.rs:1247:632f368ab1d8","translation":"///     是 NaN 的输入操作数复制而来。如果输入和输出的载荷大小不同（也就是对于"}
+{"id":"library/core/src/primitive_docs.rs:1248:e272c22a4616","translation":"///     `as` 转换），那么"}
+{"id":"library/core/src/primitive_docs.rs:1249:204242465614","translation":"///     - 如果输出比输入小，载荷的低位会被丢弃。"}
+{"id":"library/core/src/primitive_docs.rs:1250:5b81d62e4ac3","translation":"///     - 如果输出比输入大，载荷的低位"}
+{"id":"library/core/src/primitive_docs.rs:1251:c8430364c0e5","translation":"///       会用 0 填充。"}
+{"id":"library/core/src/primitive_docs.rs:1252:0ec028b47995","translation":"///   - **不变 NaN 传播**：quiet 位和载荷从任何"}
+{"id":"library/core/src/primitive_docs.rs:1253:7b528e4d4e99","translation":"///     是 NaN 的输入操作数复制而来。如果输入和输出的大小不同（也就是对于 `as` 转换），"}
+{"id":"library/core/src/primitive_docs.rs:1254:29b27b652ae2","translation":"///     适用和“安静化 NaN 传播”相同的规则，但有一点需要注意：如果输出比"}
+{"id":"library/core/src/primitive_docs.rs:1255:1f17655dc434","translation":"///     输入小，丢弃低位可能导致载荷为 0；载荷为 0 对于"}
+{"id":"library/core/src/primitive_docs.rs:1256:c5a14b20a5d3","translation":"///     信号 NaN 来说是不可能的（全 0 的有效数字编码的是无穷大），所以对某些输入"}
+{"id":"library/core/src/primitive_docs.rs:1257:39bd8cdc3127","translation":"///     不可能发生不变 NaN 传播。"}
+{"id":"library/core/src/primitive_docs.rs:1258:ed8720f704fa","translation":"///   - **目标平台特有的 NaN**：quiet 位被置为 1，载荷从一个目标平台特有的"}

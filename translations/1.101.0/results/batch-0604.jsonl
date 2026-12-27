@@ -1,0 +1,32 @@
+{"id":"library/core/src/iter/mod.rs:78:32e6a96cce5a","translation":"//! 我们来做一个名为 `Counter` 的迭代器，让它从 `1` 数到 `5`："}
+{"id":"library/core/src/iter/mod.rs:129:a7e3f9750407","translation":"//! 像这样调用 [`next`] 实在很重复。Rust 有一种语法结构，可以"}
+{"id":"library/core/src/iter/mod.rs:130:ef8499eeea22","translation":"//! 替你对你的迭代器调用 [`next`]，直到它得到 `None`。接下来"}
+{"id":"library/core/src/iter/mod.rs:131:027583a09528","translation":"//! 我们就来讲讲它。"}
+{"id":"library/core/src/iter/mod.rs:133:c25568f6c6c1","translation":"//! 另外要注意，`Iterator` 为 `nth` 和 `fold` 这样的方法提供了默认实现，"}
+{"id":"library/core/src/iter/mod.rs:134:36a852d10156","translation":"//! 这些默认实现在内部会调用 `next`。不过，如果某个迭代器能够更高效地算出"}
+{"id":"library/core/src/iter/mod.rs:135:901c8fc27fd4","translation":"//! `nth` 和 `fold` 这类方法的结果，而不需要调用"}
+{"id":"library/core/src/iter/mod.rs:136:68694eda0853","translation":"//! `next`，那么也可以为它们编写自定义的实现。"}
+{"id":"library/core/src/iter/mod.rs:138:6bc278e8a04f","translation":"//! # `for` 循环与 `IntoIterator`"}
+{"id":"library/core/src/iter/mod.rs:140:32ba02627e17","translation":"//! Rust 的 `for` 循环语法其实是迭代器的语法糖（一种更简洁的写法，背后用的还是迭代器）。下面是"}
+{"id":"library/core/src/iter/mod.rs:141:58957e1689f4","translation":"//! 一个 `for` 的简单例子："}
+{"id":"library/core/src/iter/mod.rs:151:2af7ca723afe","translation":"//! 这段代码会打印 1 到 5 这几个数字，每个数字单独占一行。不过"}
+{"id":"library/core/src/iter/mod.rs:152:6dbdbe1f5bd4","translation":"//! 你会注意到一点：我们并没有对向量（vector，可以变长的数组）调用任何方法来"}
+{"id":"library/core/src/iter/mod.rs:153:5dd5fd94ad62","translation":"//! 得到迭代器。这是为什么呢？"}
+{"id":"library/core/src/iter/mod.rs:155:92c623c4d920","translation":"//! 标准库里有一个 trait，专门用来把某种东西转换成"}
+{"id":"library/core/src/iter/mod.rs:156:b7588126b9bb","translation":"//! 迭代器：它就是 [`IntoIterator`]。这个 trait 只有一个方法 [`into_iter`]，"}
+{"id":"library/core/src/iter/mod.rs:157:f1810cef972e","translation":"//! 它把实现了 [`IntoIterator`] 的那个东西转换成迭代器。"}
+{"id":"library/core/src/iter/mod.rs:158:be6c8e2f2fab","translation":"//! 我们再来看一下那个 `for` 循环，以及编译器把它转换"}
+{"id":"library/core/src/iter/mod.rs:159:c30d2fba0f30","translation":"//! 成了什么："}
+{"id":"library/core/src/iter/mod.rs:161:d5b4c9e14e70","translation":"//! [`into_iter`]: IntoIterator::into_iter"}
+{"id":"library/core/src/iter/mod.rs:171:36abb5111bbb","translation":"//! Rust 把这段语法糖展开之后是："}
+{"id":"library/core/src/iter/mod.rs:191:8fba697c9301","translation":"//! 首先，我们对这个值调用 `into_iter()`。然后，对它返回的迭代器做 match（按情况分支判断），"}
+{"id":"library/core/src/iter/mod.rs:192:62daa0a5be7e","translation":"//! 一次又一次地调用 [`next`]，直到看到 `None`。到"}
+{"id":"library/core/src/iter/mod.rs:193:24ca81884897","translation":"//! 那时候，我们就用 `break` 跳出循环，迭代就完成了。"}
+{"id":"library/core/src/iter/mod.rs:195:4a04efa0adcb","translation":"//! 这里还有一个细微的地方：标准库里有一个"}
+{"id":"library/core/src/iter/mod.rs:196:0fafaa9d1982","translation":"//! 很有意思的 [`IntoIterator`] 实现："}
+{"id":"library/core/src/iter/mod.rs:202:c22c7209926b","translation":"//! 换句话说，所有的 [`Iterator`] 都实现了 [`IntoIterator`]，实现方式就是"}
+{"id":"library/core/src/iter/mod.rs:203:762f15fd79af","translation":"//! 直接返回它们自己。这意味着两件事："}
+{"id":"library/core/src/iter/mod.rs:205:1424bff64023","translation":"//! 1. 如果你在写一个 [`Iterator`]，就可以把它用在 `for` 循环里。"}
+{"id":"library/core/src/iter/mod.rs:206:c1a8ce11e9a1","translation":"//! 2. 如果你在创建一种集合，为它实现 [`IntoIterator`]"}
+{"id":"library/core/src/iter/mod.rs:207:9f9537ff4473","translation":"//!    就能让你的集合用在 `for` 循环里。"}
+{"id":"library/core/src/iter/mod.rs:209:a3e83cb76f06","translation":"//! # 按引用迭代"}

@@ -1,0 +1,31 @@
+{"id": "library/core/src/intrinsics/mod.rs:58:afd1649dc920", "translation": "//! # 原子操作"}
+{"id": "library/core/src/intrinsics/mod.rs:60:cf90419b7a83", "translation": "//! 原子intrinsic提供针对机器字（计算机一次能处理的整数）的"}
+{"id": "library/core/src/intrinsics/mod.rs:61:aacb574a4e97", "translation": "//! 常见原子操作，并支持多种内存顺序（memory ordering）。详情请看"}
+{"id": "library/core/src/intrinsics/mod.rs:62:a6155c73b4b5", "translation": "//! [原子类型][atomic] 的文档。"}
+{"id": "library/core/src/intrinsics/mod.rs:64:b5b7f61c0b7b", "translation": "//! # 栈展开"}
+{"id": "library/core/src/intrinsics/mod.rs:66:8359c1527b8e", "translation": "//! 一般来说，Rust 的intrinsic可能会发生栈展开。如果某个intrinsic永远不会栈展开，就给它加上"}
+{"id": "library/core/src/intrinsics/mod.rs:67:f05bb9647368", "translation": "//! `#[rustc_nounwind]` 属性，这样编译器就能利用这一点。"}
+{"id": "library/core/src/intrinsics/mod.rs:69:60ac4b330565", "translation": "//! 不过，就算是可能栈展开的intrinsic，rustc 也假定 Rust 的intrinsic永远不会"}
+{"id": "library/core/src/intrinsics/mod.rs:70:befc43200a8e", "translation": "//! 发起外来的（非 Rust 的）栈展开，因此在 panic=abort 的情况下，我们总可以假定这些"}
+{"id": "library/core/src/intrinsics/mod.rs:71:a969ed87b059", "translation": "//! intrinsic不会栈展开。"}
+{"id": "library/core/src/intrinsics/mod.rs:103:4d39747a25c9", "translation": "/// 一种用做intrinsic原子顺序参数的类型。它被单独做成一种类型，和"}
+{"id": "library/core/src/intrinsics/mod.rs:104:2dbf96f66501", "translation": "/// `atomic::Ordering` 分开，这样我们就能让它成为 `ConstParamTy`，并且可以固定这里使用的值，而不会有"}
+{"id": "library/core/src/intrinsics/mod.rs:105:10dcd9c40406", "translation": "/// 把这些泄露到稳定代码里的风险。"}
+{"id": "library/core/src/intrinsics/mod.rs:110:31a2cc5679f9", "translation": "    /// [`Ordering::Relaxed`][`crate::sync::atomic::Ordering::Relaxed`]"}
+{"id": "library/core/src/intrinsics/mod.rs:112:f02d775ee1dc", "translation": "    /// [`Ordering::Release`][`crate::sync::atomic::Ordering::Release`]"}
+{"id": "library/core/src/intrinsics/mod.rs:114:8c0e3dcb67ec", "translation": "    /// [`Ordering::Acquire`][`crate::sync::atomic::Ordering::Acquire`]"}
+{"id": "library/core/src/intrinsics/mod.rs:116:1ee04ab0dd0e", "translation": "    /// [`Ordering::AcqRel`][`crate::sync::atomic::Ordering::AcqRel`]"}
+{"id": "library/core/src/intrinsics/mod.rs:118:a64b22fa63eb", "translation": "    /// [`Ordering::SeqCst`][`crate::sync::atomic::Ordering::SeqCst`]"}
+{"id": "library/core/src/intrinsics/mod.rs:125:7bb4ea9b3944", "translation": "/// 如果当前值与 `old` 值相同，就存入一个新值，"}
+{"id": "library/core/src/intrinsics/mod.rs:126:fbe3af834e96", "translation": "/// 返回的 `T` 是之前的值，返回的 `bool` 则表示"}
+{"id": "library/core/src/intrinsics/mod.rs:127:f5bfbd0ac584", "translation": "/// 这次交换是否成功。"}
+{"id": "library/core/src/intrinsics/mod.rs:128:7705e5ba5fec", "translation": "/// `T` 必须是整数类型或指针类型。"}
+{"id": "library/core/src/intrinsics/mod.rs:130:06a9034a396a", "translation": "/// # 安全要求"}
+{"id": "library/core/src/intrinsics/mod.rs:132:99d642bdc71e", "translation": "/// * 如果 `T` 是整数类型，这就等同于先调用 [`Atomic<T>::from_ptr`]，再调用 [`Atomic<T>::compare_exchange`]。"}
+{"id": "library/core/src/intrinsics/mod.rs:133:c0c20a92b39d", "translation": "///   安全方面的要求请看 [`Atomic<T>::from_ptr`] 的文档。"}
+{"id": "library/core/src/intrinsics/mod.rs:135:0ab8b472483d", "translation": "/// * 如果 `T` 是指针类型，这就等同于先调用 [`AtomicPtr<P>::from_ptr`]，再调用 [`AtomicPtr<P>::compare_exchange`]，"}
+{"id": "library/core/src/intrinsics/mod.rs:136:c4f3a5777016", "translation": "///   其中 `P` 是这个指针所指向的类型。"}
+{"id": "library/core/src/intrinsics/mod.rs:137:1e9f2b43f695", "translation": "///   安全方面的要求请看 [`AtomicPtr<P>::from_ptr`] 的文档。"}
+{"id": "library/core/src/intrinsics/mod.rs:139:2f5be940e07f", "translation": "/// 这个intrinsic的稳定版本，可以通过"}
+{"id": "library/core/src/intrinsics/mod.rs:140:db8f3b7ab0a9", "translation": "/// [`atomic`] 类型的 `compare_exchange` 方法来使用。"}
+{"id": "library/core/src/intrinsics/mod.rs:141:3b15db3f990f", "translation": "/// 例如 [`AtomicBool::compare_exchange`]。"}

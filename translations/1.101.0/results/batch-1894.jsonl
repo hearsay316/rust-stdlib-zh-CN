@@ -1,0 +1,33 @@
+{"id":"library/core/src/ptr/docs/is_null.md:17:2c85639c1a3d","translation":"此方法就会 panic。"}
+{"id":"library/core/src/ptr/docs/is_null.md:19:8ec60271c484","translation":"位于边界之内的指针永远不是空指针，所以对于"}
+{"id":"library/core/src/ptr/docs/is_null.md:20:50a2095fd705","translation":"这样的指针，这个方法永远不会 panic。"}
+{"id":"library/core/src/ptr/docs/offset.md:1:79b1506550aa","translation":"给指针增加一个有符号偏移量。"}
+{"id":"library/core/src/ptr/docs/offset.md:3:35b01e5dcab8","translation":"`count` 以 T 为单位；例如，`count` 为 3 表示指针的"}
+{"id":"library/core/src/ptr/docs/offset.md:4:f5948dac644d","translation":"偏移量是 `3 * size_of::<T>()` 字节。"}
+{"id":"library/core/src/ptr/docs/offset.md:6:a47d6efe663d","translation":"# 安全要求"}
+{"id":"library/core/src/ptr/docs/offset.md:8:e01dd7404a57","translation":"如果违反了下面任何一个条件，结果就是未定义行为："}
+{"id":"library/core/src/ptr/docs/offset.md:10:3ae383d5064f","translation":"* 以字节计的偏移量 `count * size_of::<T>()`，用数学整数（不"}
+{"id":"library/core/src/ptr/docs/offset.md:11:f0f7ea747f68","translation":"“回绕”）计算时，必须能放进 `isize`。"}
+{"id":"library/core/src/ptr/docs/offset.md:13:7887f7e233b6","translation":"* 设 `result` 为 `self.addr() + count * size_of::<T>()`，用数学整数计算。"}
+{"id":"library/core/src/ptr/docs/offset.md:14:728702494cdc","translation":"它必须能放进 `usize`。"}
+{"id":"library/core/src/ptr/docs/offset.md:16:c0ea33f7e27e","translation":"* 如果算出来的偏移量不是零，那么 `self` 必须[派生自][crate::ptr#provenance]指向某个"}
+{"id":"library/core/src/ptr/docs/offset.md:17:05067a7a5f14","translation":"[分配][allocation]的指针，并且 `self` 和 `result` 之间的整段内存"}
+{"id":"library/core/src/ptr/docs/offset.md:18:eef838546061","translation":"（也就是 `min(self.addr(), result)..max(self.addr(), result)`）"}
+{"id":"library/core/src/ptr/docs/offset.md:19:e2b20f3f2dd8","translation":"必须在那次分配的边界之内。"}
+{"id":"library/core/src/ptr/docs/offset.md:21:f16de02ae21d","translation":"分配永远不会大于 `isize::MAX` 字节，而且它们只能包含"}
+{"id":"library/core/src/ptr/docs/offset.md:22:5f68c3c7ce08","translation":"能用 `usize` 表示的地址，所以从技术上讲，最后一个条件已经包含了前两个。这意味着，"}
+{"id":"library/core/src/ptr/docs/offset.md:23:cf7e9b597fd8","translation":"举例来说，`vec.as_ptr().offset(vec.len() as isize)`（对 `vec: Vec<T>` 而言）总是安全的。"}
+{"id":"library/core/src/ptr/docs/offset.md:25:bed217e7d186","translation":"[allocation]: crate::ptr#allocation"}
+{"id":"library/core/src/ptr/docs/sub.md:1:ac4d1ca78a85","translation":"从指针减去一个无符号偏移量。"}
+{"id":"library/core/src/ptr/docs/sub.md:3:2f78a38f31d6","translation":"这只能让指针向后移动（或者不动）。如果你需要根据值的大小向前或"}
+{"id":"library/core/src/ptr/docs/sub.md:4:74f946d09596","translation":"向后移动，那么你可能想改用 [`offset`](#method.offset)，"}
+{"id":"library/core/src/ptr/docs/sub.md:5:0b35fcb3c070","translation":"它接受一个有符号的偏移量。"}
+{"id":"library/core/src/ptr/docs/sub.md:7:1a7d848462eb","translation":"`count` 以 T 为单位；例如，`count` 为 3 表示指针的"}
+{"id":"library/core/src/ptr/docs/sub.md:8:4ad8ccd018db","translation":"偏移量是 `3 * size_of::<T>()` 字节。"}
+{"id":"library/core/src/ptr/docs/sub.md:10:17acf02b8701","translation":"# 安全要求"}
+{"id":"library/core/src/ptr/docs/sub.md:12:54c5a9574e72","translation":"如果违反了下面任何一个条件，结果就是未定义行为："}
+{"id":"library/core/src/ptr/docs/sub.md:14:f81ba332f551","translation":"* 以字节计的偏移量 `count * size_of::<T>()`，用数学整数（不"}
+{"id":"library/core/src/ptr/docs/sub.md:15:5641d2cb9bb4","translation":"  “回绕”）计算时，必须能放进 `isize`。"}
+{"id":"library/core/src/ptr/docs/sub.md:17:6153e98d56af","translation":"* 设 `result` 为 `self.addr() - count * size_of::<T>()`，用数学整数计算。"}
+{"id":"library/core/src/ptr/docs/sub.md:18:3da812fe6815","translation":"它必须能放进 `usize`。"}
+{"id":"library/core/src/ptr/docs/sub.md:20:4c6093e68e00","translation":"* 如果算出来的偏移量不是零，那么 `self` 必须[派生自][crate::ptr#provenance]指向某个"}

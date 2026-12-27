@@ -1,0 +1,30 @@
+{"id":"library/std/src/time.rs:187:98f2a48b98a3","translation":"/// 或者操作系统的 bug。为了绕开这些 bug，以及绕开那些不提供单调时钟的平台，"}
+{"id":"library/std/src/time.rs:188:d1bad4aab9c9","translation":"/// [`duration_since`]、[`elapsed`] 和 [`sub`](#impl-Sub-for-Instant) 在溢出时会饱和到零。在较旧的"}
+{"id":"library/std/src/time.rs:189:89ffc4a5a103","translation":"/// Rust 版本里，这种情况会导致 panic（程序报错并中止）。[`checked_duration_since`] 可以用来发现"}
+{"id":"library/std/src/time.rs:190:037168b3e90d","translation":"/// 并处理两种情况：单调性被破坏，或者几个 `Instant` 相减的顺序不对。"}
+{"id":"library/std/src/time.rs:192:a90114f6962a","translation":"/// 这种变通做法会把“较早和较晚的时刻不小心"}
+{"id":"library/std/src/time.rs:193:20e7e3d861e5","translation":"/// 弄反了”这类编程错误掩盖掉。因此，将来的 Rust 版本可能会重新引入 panic（程序报错并中止）。"}
+{"id":"library/std/src/time.rs:195:fab176bcc02c","translation":"/// [tier 1]: https://doc.rust-lang.org/rustc/platform-support.html"}
+{"id":"library/std/src/time.rs:196:7002ada3f555","translation":"/// [`duration_since`]: Instant::duration_since"}
+{"id":"library/std/src/time.rs:197:41f78fd65de0","translation":"/// [`elapsed`]: Instant::elapsed"}
+{"id":"library/std/src/time.rs:198:4f1cc0940c8c","translation":"/// [`sub`]: Instant::sub"}
+{"id":"library/std/src/time.rs:199:e143c7b4e359","translation":"/// [`checked_duration_since`]: Instant::checked_duration_since"}
+{"id":"library/std/src/time.rs:209:6442d5b77285","translation":"/// 这是对系统时钟的一次读数，适合用来和"}
+{"id":"library/std/src/time.rs:210:18932b9600f8","translation":"/// 文件系统或者其他进程这样的“外部东西”打交道。"}
+{"id":"library/std/src/time.rs:212:115cb9b56816","translation":"/// 和 [`Instant`] 类型不同，这种时间读数**不是"}
+{"id":"library/std/src/time.rs:213:728e22147356","translation":"/// 单调的**。也就是说，你可以先往文件系统里保存一个文件，然后"}
+{"id":"library/std/src/time.rs:214:af5702959e5e","translation":"/// 再保存另一个文件，**而第二个文件的"}
+{"id":"library/std/src/time.rs:215:22c197de953b","translation":"/// `SystemTime` 读数却比第一个还早**。换句话说，一个操作"}
+{"id":"library/std/src/time.rs:216:6bc283bc140f","translation":"/// 在现实中发生在另一个操作之后，它记录的"}
+{"id":"library/std/src/time.rs:217:61df65ec8daa","translation":"/// `SystemTime` 却可能更早！"}
+{"id":"library/std/src/time.rs:219:5f1509bba523","translation":"/// 因此，比较两个 `SystemTime` 实例来了解它们之间的"}
+{"id":"library/std/src/time.rs:220:08d8d95ef610","translation":"/// 时间长度时，返回的是 [`Result`]，而不是不会出错的 [`Duration`]，"}
+{"id":"library/std/src/time.rs:221:aeb35326b64d","translation":"/// 为的是提醒你：这种时间漂移可能发生，需要处理好。"}
+{"id":"library/std/src/time.rs:223:3899566486a8","translation":"/// 虽然没法直接查看一个 `SystemTime` 里面是什么，但这个模块提供了 [`UNIX_EPOCH`]"}
+{"id":"library/std/src/time.rs:224:620f3876d260","translation":"/// 常量，作为时间上的一个基准点（锚点），用来了解"}
+{"id":"library/std/src/time.rs:225:c7fa89861f35","translation":"/// 某个 `SystemTime` 的信息。只要算出从"}
+{"id":"library/std/src/time.rs:226:518c2213339b","translation":"/// 这个固定的时刻开始经过的时长，就能把一个 `SystemTime` 换算成人能读懂的时间，"}
+{"id":"library/std/src/time.rs:227:484614554aa0","translation":"/// 或者换算成别的某种字符串表示形式。"}
+{"id":"library/std/src/time.rs:229:7860a656452b","translation":"/// `SystemTime` 结构体的大小可能不一样，具体取决于"}
+{"id":"library/std/src/time.rs:230:4e7d0917377f","translation":"/// 目标操作系统。"}
+{"id":"library/std/src/time.rs:232:a0e681d3bb18","translation":"/// `SystemTime` 不统计闰秒。"}

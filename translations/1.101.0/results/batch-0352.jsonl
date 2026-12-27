@@ -1,0 +1,27 @@
+{"id":"library/core/src/async_iter/async_iter.rs:32:1a3db20cabdc","translation":"    ///   当前任务。"}
+{"id":"library/core/src/async_iter/async_iter.rs:34:660ab417de93","translation":"    /// - `Poll::Ready(Some(val))` 表示这个异步迭代器已经成功地"}
+{"id":"library/core/src/async_iter/async_iter.rs:35:d76c2a7feacf","translation":"    ///   产出了一个值 `val`，并且在随后几次"}
+{"id":"library/core/src/async_iter/async_iter.rs:36:35f02390d3ac","translation":"    ///   调用 `poll_next` 时还可能产出更多的值。"}
+{"id":"library/core/src/async_iter/async_iter.rs:38:f5a044615736","translation":"    /// - `Poll::Ready(None)` 表示这个异步迭代器已经结束，"}
+{"id":"library/core/src/async_iter/async_iter.rs:39:7d3664112ad2","translation":"    ///   不应该再调用 `poll_next`。"}
+{"id":"library/core/src/async_iter/async_iter.rs:41:6d09076af220","translation":"    /// # 可能引发 panic 的情况"}
+{"id":"library/core/src/async_iter/async_iter.rs:43:ade827a7695a","translation":"    /// 异步迭代器一旦结束（也就是 `poll_next` 返回了 `Ready(None)`），再调用它的"}
+{"id":"library/core/src/async_iter/async_iter.rs:44:ca2ee573e3cf","translation":"    /// `poll_next` 方法可能引发 panic（程序报错并中断）、永远阻塞下去，或者造成其他种类的"}
+{"id":"library/core/src/async_iter/async_iter.rs:45:60fd0a023fce","translation":"    /// 问题；`AsyncIterator` trait（规定类型需要提供哪些能力的约定）对这样的调用"}
+{"id":"library/core/src/async_iter/async_iter.rs:46:ef509187a291","translation":"    /// 会产生什么影响没有任何要求。不过，由于 `poll_next` 方法没有标成 `unsafe`，"}
+{"id":"library/core/src/async_iter/async_iter.rs:47:7b4f7c1533da","translation":"    /// Rust 的一般规则仍然适用：调用绝不能导致未定义行为（Rust 不规定会发生什么）"}
+{"id":"library/core/src/async_iter/async_iter.rs:48:f93d45c591b3","translation":"    /// （比如内存损坏、不正确地使用 `unsafe` 函数之类），"}
+{"id":"library/core/src/async_iter/async_iter.rs:49:2d60414e1663","translation":"    /// 不管异步迭代器处于什么状态都是如此。"}
+{"id":"library/core/src/async_iter/async_iter.rs:53:90b17160b271","translation":"    /// 返回这个异步迭代器剩余长度的上下界。"}
+{"id":"library/core/src/async_iter/async_iter.rs:55:78e05924e5e2","translation":"    /// 具体来说，`size_hint()` 返回一个元组（tuple，把几个值按顺序打包在一起的东西），其中第一个元素"}
+{"id":"library/core/src/async_iter/async_iter.rs:56:233f91f35038","translation":"    /// 是下界，第二个元素是上界。"}
+{"id":"library/core/src/async_iter/async_iter.rs:58:079b0a703ee1","translation":"    /// 返回的元组的后半部分是一个 <code>[Option]<[usize]></code>。"}
+{"id":"library/core/src/async_iter/async_iter.rs:59:5c5a45c20e63","translation":"    /// 这里的 [`None`] 表示：要么没有已知的上界，要么"}
+{"id":"library/core/src/async_iter/async_iter.rs:60:2b4a6ca327e2","translation":"    /// 上界超过了 [`usize`] 能表示的范围。"}
+{"id":"library/core/src/async_iter/async_iter.rs:62:afa3c105d1dd","translation":"    /// # 实现说明"}
+{"id":"library/core/src/async_iter/async_iter.rs:64:7e086dd7c6e8","translation":"    /// 并不强制要求异步迭代器的实现一定产出"}
+{"id":"library/core/src/async_iter/async_iter.rs:65:ec32dcf58ba9","translation":"    /// 所声明的元素个数。有问题的异步迭代器产出的元素可能少于下界，"}
+{"id":"library/core/src/async_iter/async_iter.rs:66:fcc6fb65ea1a","translation":"    /// 也可能多于上界。"}
+{"id":"library/core/src/async_iter/async_iter.rs:68:6408f59d020e","translation":"    /// `size_hint()` 主要是为了用于优化，比如"}
+{"id":"library/core/src/async_iter/async_iter.rs:69:7ca0011b7ac7","translation":"    /// 为异步迭代器的元素预留空间，但不能"}
+{"id":"library/core/src/async_iter/async_iter.rs:70:940ffdcb9c34","translation":"    /// 被完全信任，例如不能靠它来省略 unsafe 代码中的边界检查。"}

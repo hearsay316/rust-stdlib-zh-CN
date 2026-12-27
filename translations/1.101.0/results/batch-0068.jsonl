@@ -1,0 +1,24 @@
+{"id": "library/alloc/src/collections/btree/node.rs:151:8d2beeb341dd", "translation": "///      树中多个指向值的可变引用（可以用来修改值的引用）同时存在。"}
+{"id": "library/alloc/src/collections/btree/node.rs:152:2bf838a3f6de", "translation": "///    - 如果是 `Mut<'a>`，`NodeRef` 的用法大致和 `&'a mut Node` 一样，"}
+{"id": "library/alloc/src/collections/btree/node.rs:153:ffbc95afe026", "translation": "///      但插入用的方法允许一个指向值的可变指针同时存在。"}
+{"id": "library/alloc/src/collections/btree/node.rs:154:d7203df9b24e", "translation": "///    - 如果是 `Owned`，`NodeRef` 的用法大致和 `Box<Node>` 一样，"}
+{"id": "library/alloc/src/collections/btree/node.rs:155:04d8ba81939c", "translation": "///      但没有析构函数（销毁时自动执行清理的函数），所以必须手动清理。"}
+{"id": "library/alloc/src/collections/btree/node.rs:156:45ebdc357991", "translation": "///    - 如果是 `Dying`，`NodeRef` 的用法还是大致和 `Box<Node>` 一样，"}
+{"id": "library/alloc/src/collections/btree/node.rs:157:11539da81e6d", "translation": "///      但有方法能一点点销毁这棵树。普通方法虽然"}
+{"id": "library/alloc/src/collections/btree/node.rs:158:a206d6530951", "translation": "///      没有标为不安全的方法，但用错了仍可能引发未定义行为（UB，Rust 不再保证程序会怎么运行）。"}
+{"id": "library/alloc/src/collections/btree/node.rs:159:d5b01f13d511", "translation": "///   任何 `NodeRef` 都能沿树找到其他节点。所以 `BorrowType`"}
+{"id": "library/alloc/src/collections/btree/node.rs:160:092dbd3a168c", "translation": "///   实际上管的是整棵树，而不只是当前节点。"}
+{"id": "library/alloc/src/collections/btree/node.rs:161:a54651fad583", "translation": "/// - `K` 和 `V`：分别是节点所存的键和值的类型。"}
+{"id": "library/alloc/src/collections/btree/node.rs:162:72a4753637e4", "translation": "/// - `Type`：可以是 `Leaf`、`Internal` 或 `LeafOrInternal`。具体来说，"}
+{"id": "library/alloc/src/collections/btree/node.rs:163:eeab7ac4baa5", "translation": "///   如果是 `Leaf`，`NodeRef` 指向叶节点；如果是 `Internal`，"}
+{"id": "library/alloc/src/collections/btree/node.rs:164:2343669c9a1e", "translation": "///   `NodeRef` 指向内部节点；如果是 `LeafOrInternal`，"}
+{"id": "library/alloc/src/collections/btree/node.rs:165:e215ba525abf", "translation": "///   `NodeRef` 就可能指向这两种节点中的任意一种。"}
+{"id": "library/alloc/src/collections/btree/node.rs:166:e2cf22fca513", "translation": "///   这个参数在 `NodeRef` 外使用时，名字从 `Type` 换成 `NodeType`。"}
+{"id": "library/alloc/src/collections/btree/node.rs:168:68b06855e8de", "translation": "/// 我们用 `BorrowType` 和 `NodeType` 限定可以实现哪些方法。"}
+{"id": "library/alloc/src/collections/btree/node.rs:169:f4a754681d36", "translation": "/// 这样就能利用静态类型安全（在编译时用类型检查挡住不合法的操作）。"}
+{"id": "library/alloc/src/collections/btree/node.rs:170:6464c04d2bb5", "translation": "/// 不过，这样限制也有做不到的地方："}
+{"id": "library/alloc/src/collections/btree/node.rs:171:cb18173a2d00", "translation": "/// - 对每种类型参数，一个方法要么定义成泛型（适用于多种类型），"}
+{"id": "library/alloc/src/collections/btree/node.rs:172:91ad7dc9d8f4", "translation": "///   要么只为某一种具体类型定义。比如，下面这个方法就不能两头兼顾："}
+{"id": "library/alloc/src/collections/btree/node.rs:173:f62f273fbf35", "translation": "///   我们不能为所有 `BorrowType` 泛型定义 `into_kv`，也不能只定义一次就让它适用于所有"}
+{"id": "library/alloc/src/collections/btree/node.rs:174:918ef76158f6", "translation": "///   带生命周期的类型，因为我们想让它返回 `&'a` 引用。"}
+{"id": "library/alloc/src/collections/btree/node.rs:175:d6d59c3a4c4b", "translation": "///   所以，我们只为能做的事最少的类型 `Immut<'a>` 定义这个方法。"}

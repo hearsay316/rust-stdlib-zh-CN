@@ -1,0 +1,28 @@
+{"id": "library/alloc/src/collections/btree/node.rs:176:0569185f82e2", "translation": "/// - 做不了隐式强制转换（让编译器自动把一种类型转成另一种），比如从 `Mut<'a>` 转成 `Immut<'a>`。"}
+{"id": "library/alloc/src/collections/btree/node.rs:177:06c2a673ce35", "translation": "///   所以，碰到可做更多操作的类型时，必须显式调用 `reborrow`（从已有的借用中临时再借一次）。"}
+{"id": "library/alloc/src/collections/btree/node.rs:178:6c86d22cc875", "translation": "///   这样才能借助得到的 `NodeRef` 使用 `into_kv` 这类方法。"}
+{"id": "library/alloc/src/collections/btree/node.rs:180:d05946e5cc06", "translation": "/// `NodeRef` 中会返回引用的方法，分两种："}
+{"id": "library/alloc/src/collections/btree/node.rs:181:218bcfb4814c", "translation": "/// - 按值接收 `self`（传入它本身）。返回的引用用的是 `BorrowType` 携带的生命周期。"}
+{"id": "library/alloc/src/collections/btree/node.rs:182:d092f4c0846a", "translation": "///   有时要先调用 `reborrow_mut` 才能用这种方法。"}
+{"id": "library/alloc/src/collections/btree/node.rs:183:1bee0f283a68", "translation": "/// - 按引用接收 `self`（只借用它）。返回的引用会自动沿用这个引用的"}
+{"id": "library/alloc/src/collections/btree/node.rs:184:7e2ae8bc66de", "translation": "///   生命周期，而不用 `BorrowType` 携带的生命周期。这样一来，"}
+{"id": "library/alloc/src/collections/btree/node.rs:185:e037934a6a53", "translation": "///   借用检查器（编译时检查借用是否合规的工具）就能保证 `NodeRef` 一直被借用，"}
+{"id": "library/alloc/src/collections/btree/node.rs:186:761fad0cc902", "translation": "///   直到返回的引用不再被使用。"}
+{"id": "library/alloc/src/collections/btree/node.rs:187:823d0897c220", "translation": "///   为了支持插入，有些方法不完全按这条规则来，而是返回裸指针，"}
+{"id": "library/alloc/src/collections/btree/node.rs:188:df5cef1bea00", "translation": "///   也就是不带生命周期标记的指针。"}
+{"id": "library/alloc/src/collections/btree/node.rs:190:6136f6111221", "translation": "    /// 这是节点离叶节点所在层的层数，也就是高度。对同一个节点来说，"}
+{"id": "library/alloc/src/collections/btree/node.rs:191:f6ecceef99db", "translation": "    /// 这个数是固定的。`Type` 无法完整表达这个数，"}
+{"id": "library/alloc/src/collections/btree/node.rs:192:7c77206d8f8b", "translation": "    /// 节点本身也不存这个数。只需要存下根节点的高度，"}
+{"id": "library/alloc/src/collections/btree/node.rs:193:6423f6850ac0", "translation": "    /// 就能算出其余所有节点的高度。"}
+{"id": "library/alloc/src/collections/btree/node.rs:194:11e7fe6a471d", "translation": "    /// 如果 `Type` 是 `Leaf`，高度必须是零；如果 `Type` 是 `Internal`，高度必须不为零。"}
+{"id": "library/alloc/src/collections/btree/node.rs:196:256503f286a1", "translation": "    /// 这个指针指向叶节点或内部节点。`InternalNode` 的定义"}
+{"id": "library/alloc/src/collections/btree/node.rs:197:1694fd3bd026", "translation": "    /// 保证了不管哪一种情况，指针都有效。"}
+{"id": "library/alloc/src/collections/btree/node.rs:202:17a50ea4cd8f", "translation": "/// 一棵自有树（归这里所有的树）的根节点。"}
+{"id": "library/alloc/src/collections/btree/node.rs:204:560653427aaa", "translation": "/// 注意，这里没有析构函数（销毁时自动执行清理的函数），所以必须手动清理。"}
+{"id": "library/alloc/src/collections/btree/node.rs:235:4cce10428fe8", "translation": "    /// 新建一个内部节点的 `NodeRef`（height > 0）。"}
+{"id": "library/alloc/src/collections/btree/node.rs:243:4dad5ad9f121", "translation": "    /// 用已有的内部节点创建一个新的 `NodeRef`（height > 0）。"}
+{"id": "library/alloc/src/collections/btree/node.rs:257:9c1940cd44f5", "translation": "    /// 解开被包装成 `NodeRef::parent` 的节点引用。"}
+{"id": "library/alloc/src/collections/btree/node.rs:265:a2bae2aeb883", "translation": "    /// 提供访问内部节点数据的方式。"}
+{"id": "library/alloc/src/collections/btree/node.rs:267:8c7be5c70e63", "translation": "    /// 返回裸指针（不带生命周期标记的指针），这样做是为了不让指向同一节点的其他引用失效。"}
+{"id": "library/alloc/src/collections/btree/node.rs:275:fa693afff7dc", "translation": "    /// 借用内部节点的数据，并独占访问它的权限。"}
+{"id": "library/alloc/src/collections/btree/node.rs:284:06a72eaad90b", "translation": "    /// 求节点的长度。这个长度就是键的个数，也等于值的个数。"}

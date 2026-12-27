@@ -1,0 +1,30 @@
+{"id":"library/core/src/any.rs:993:294e7f9730df","translation":"/// 已经总结出来了："}
+{"id":"library/core/src/any.rs:995:81cd617ae17b","translation":"/// ## 依赖生命周期的实现"}
+{"id":"library/core/src/any.rs:997:d819f16390bf","translation":"/// `try_as_dyn` 拿不到生命周期信息，所以它分不清"}
+{"id":"library/core/src/any.rs:998:53fcf17e8465","translation":"/// `'static` 和其他生命周期，也没法推断实现上的 outlives 约束（要求一个生命周期"}
+{"id":"library/core/src/any.rs:999:85303e6ab2fc","translation":"/// 比另一个更长的约束）。因此，凡是带有 `'static` 生命周期或任何种类 outlives 约束的实现，它都推断不了。"}
+{"id":"library/core/src/any.rs:1001:6fb910b35a0d","translation":"/// 下面这些实现是依赖生命周期的，把它们用于"}
+{"id":"library/core/src/any.rs:1002:670e316324cf","translation":"/// `try_as_dyn` 时会产生假阴性："}
+{"id":"library/core/src/any.rs:1021:b6c4c61aabf7","translation":"/// 如果一个实现里同一个泛型参数出现了不止一次，它就是依赖生命周期的，会产生"}
+{"id":"library/core/src/any.rs:1022:0f9711e77d93","translation":"/// 假阴性，即使它根本没有明确提到任何生命周期："}
+{"id":"library/core/src/any.rs:1030:1e27c1584fa5","translation":"/// 下面这个实现**不**依赖生命周期，因为尽管它*提到*了生命周期，"}
+{"id":"library/core/src/any.rs:1031:e6779dda2bff","translation":"/// 这个 trait 的实现却并不*以*生命周期*为条件*："}
+{"id":"library/core/src/any.rs:1039:86f05b6ee45c","translation":"/// 完全没有泛型参数的实现也不依赖生命周期，只要里面没有"}
+{"id":"library/core/src/any.rs:1040:354a91cf6228","translation":"/// `'static` 生命周期。"}
+{"id":"library/core/src/any.rs:1042:8376275bcf6f","translation":"/// ## 内建实现"}
+{"id":"library/core/src/any.rs:1044:d0d81a3ec1b9","translation":"/// 内建实现（比如 `impl Debug for dyn Debug`，或者编译器自动为类型实现的 `Send` 和"}
+{"id":"library/core/src/any.rs:1045:903aaa44fec0","translation":"/// `Sync`）有各种晦涩难懂的规则，而且往往不是完全泛型的。为了让“什么"}
+{"id":"library/core/src/any.rs:1046:045bf033113f","translation":"/// 允许、什么不允许”更容易推断，所有内建实现都会被拒绝，既不会直接、"}
+{"id":"library/core/src/any.rs:1047:15c90d2fa2d3","translation":"/// 也不会间接地让结果变成 `Some`。"}
+{"id":"library/core/src/any.rs:1049:ed08d1330e8b","translation":"/// # 编译时失败"}
+{"id":"library/core/src/any.rs:1050:eb7a18c45e4e","translation":"/// 要判断 `T` 能不能被强制转换（自动转换类型）为 dyn trait 类型 `U`，需要编译器做 trait 求解（找出哪些 trait 实现是成立的）。"}
+{"id":"library/core/src/any.rs:1051:8c61321935b1","translation":"/// 在某些情况下，这个求解过程可能超出递归层数上限，"}
+{"id":"library/core/src/any.rs:1052:576e4b90d619","translation":"/// 这时编译会失败，而不是这个函数返回 `None`。"}
+{"id":"library/core/src/any.rs:1054:3f6c6bbd12d6","translation":"/// 输入类型 `T` 的存活时间必须比 `dyn Trait + 'a` 里的生命周期 `'a` 更长。"}
+{"id":"library/core/src/any.rs:1055:38476b79e352","translation":"/// 这基本上就是那条禁止 `let x: &dyn Trait + 'static = &&some_local_variable;` 的规则。"}
+{"id":"library/core/src/any.rs:1056:18ae512d25ac","translation":"/// 所以，如果你在 `try_as_dyn` 附近看到借用检查（borrow check）报错，就想想：如果用的是"}
+{"id":"library/core/src/any.rs:1057:0d194c26f607","translation":"/// 具体类型，或者给输入类型加上了约束，那么普通的 unsizing 强制转换（把固定大小的类型转成大小不固定的类型）究竟行不行得通。"}
+{"id":"library/core/src/any.rs:1059:af4497d1b841","translation":"/// # 示例"}
+{"id":"library/core/src/any.rs:1061:6318c07f56dc","translation":"/// 用 `try_as_dyn` 来对某些类型按字节比较，而不是用 PartialEq，这和"}
+{"id":"library/core/src/any.rs:1062:cc2b3e639e44","translation":"/// 标准库对切片做的优化类似："}
+{"id":"library/core/src/any.rs:1118:b563b119197a","translation":"/// 用 `try_as_dyn` 来调试："}

@@ -1,0 +1,36 @@
+{"id": "library/alloc/src/rcs/rc.rs:2406:cea1d99fc82c", "translation": "    /// 如果分配失败，就返回一个错误。"}
+{"id": "library/alloc/src/rcs/rc.rs:2408:818b4a990647", "translation": "    /// 会用数据指针作为参数调用函数 `mem_to_rc_inner`，"}
+{"id": "library/alloc/src/rcs/rc.rs:2409:9b8fd42746ca", "translation": "    /// 它必须返回一个指向 `RcInner<T>` 的指针（可能是宽指针，即带额外信息的指针）。"}
+{"id": "library/alloc/src/rcs/rc.rs:2436:3016c0aa00d5", "translation": "    /// 分配一个 `RcInner<T>`，为一个大小不定的内部值留出足够的空间。"}
+{"id": "library/alloc/src/rcs/rc.rs:2475:d0eb4267f15e", "translation": "    /// 按给定的长度分配一个 `RcInner<[T]>`。"}
+{"id": "library/alloc/src/rcs/rc.rs:2488:10a3346aaef3", "translation": "    /// 把切片（一段连续的元素）里的元素复制到一个新分配的 `Rc<[T]>` 中。"}
+{"id": "library/alloc/src/rcs/rc.rs:2490:b4a08dbf6b5a", "translation": "    /// # 安全要求"}
+{"id": "library/alloc/src/rcs/rc.rs:2491:5ba0185e9516", "translation": "    /// 调用者必须接管所有权，或者给类型加上 `T: Copy` 约束，或者加上 `T: TrivialClone` 约束。"}
+{"id": "library/alloc/src/rcs/rc.rs:2502:18ede5b7639f", "translation": "    /// 用一个已知元素个数的迭代器（iterator，能一个一个取出元素的对象）构造 `Rc<[T]>`。"}
+{"id": "library/alloc/src/rcs/rc.rs:2504:c668de30e45a", "translation": "    /// # 安全要求"}
+{"id": "library/alloc/src/rcs/rc.rs:2505:c033b0d590b6", "translation": "    /// 如果指定的大小不对，就是未定义行为（Rust 不规定会发生什么）。"}
+{"id": "library/alloc/src/rcs/rc.rs:2556:fd8e2b96af50", "translation": "    /// 按给定的长度分配一个 `RcInner<[T]>`。"}
+{"id": "library/alloc/src/rcs/rc.rs:2571:a3628ad8606d", "translation": "/// 供 `From<&[T]>` 使用的特化（specialization，为特定类型准备的专门实现）trait。"}
+{"id": "library/alloc/src/rcs/rc.rs:2632:41d66291af23", "translation": "    /// 销毁（drop）这个 `Rc`。"}
+{"id": "library/alloc/src/rcs/rc.rs:2634:e87894feda7e", "translation": "    /// 这会让强引用计数（记录有多少个指针共同拥有这份数据）减一。如果强引用"}
+{"id": "library/alloc/src/rcs/rc.rs:2635:1c0e8c782b62", "translation": "    /// 计数降到零，说明剩下的其他引用（如果有的话）只可能是"}
+{"id": "library/alloc/src/rcs/rc.rs:2636:1efce18a9378", "translation": "    /// [`Weak`]（弱指针），所以我们就会 `drop` 内部的值。"}
+{"id": "library/alloc/src/rcs/rc.rs:2638:b7bcf054f9f0", "translation": "    /// # 示例"}
+{"id": "library/alloc/src/rcs/rc.rs:2671:1e91a64196eb", "translation": "    /// 克隆这个 `Rc` 指针。"}
+{"id": "library/alloc/src/rcs/rc.rs:2673:86cb0124bbc5", "translation": "    /// 这会创建另一个指向同一块分配的内存的指针，让强引用计数"}
+{"id": "library/alloc/src/rcs/rc.rs:2674:ca1eaf4aa2dd", "translation": "    /// 加一。"}
+{"id": "library/alloc/src/rcs/rc.rs:2676:f10522253107", "translation": "    /// # 示例"}
+{"id": "library/alloc/src/rcs/rc.rs:2702:7f292056a65b", "translation": "    /// 用 `T` 的 `Default`（默认）值创建一个新的 `Rc<T>`。"}
+{"id": "library/alloc/src/rcs/rc.rs:2704:ec782d770619", "translation": "    /// # 示例"}
+{"id": "library/alloc/src/rcs/rc.rs:2727:c0fe1797967f", "translation": "    /// 在一个 `Rc` 里创建一个空的 `str`。"}
+{"id": "library/alloc/src/rcs/rc.rs:2729:35b242b4d940", "translation": "    /// 它可能会、也可能不会和同一线程上的其他 Rc 共用同一块分配的内存。"}
+{"id": "library/alloc/src/rcs/rc.rs:2741:2886f994405f", "translation": "    /// 在一个 `Rc` 里创建一个空的 `[T]`。"}
+{"id": "library/alloc/src/rcs/rc.rs:2743:d2ea58d75d6f", "translation": "    /// 它可能会、也可能不会和同一线程上的其他 `Rc` 共用同一块分配的内存。"}
+{"id": "library/alloc/src/rcs/rc.rs:2790:9c955ee792cf", "translation": "/// 我们在这里做这种特化，而不是把它做成针对 `&T` 的更通用的优化，是因为那样"}
+{"id": "library/alloc/src/rcs/rc.rs:2791:ba2d8b25f3b6", "translation": "/// 会给所有针对引用的相等检查都增加开销。我们假设 `Rc` 一般用来"}
+{"id": "library/alloc/src/rcs/rc.rs:2792:9ddcfbb61b63", "translation": "/// 存放很大的值，这种值克隆起来慢，检查是否相等也很费事，这会让这笔开销"}
+{"id": "library/alloc/src/rcs/rc.rs:2793:267bea78243c", "translation": "/// 更容易赚回来。而且，更可能出现的情况是：有两个 `Rc` 克隆"}
+{"id": "library/alloc/src/rcs/rc.rs:2794:769bb5ced4d9", "translation": "/// 指向同一个值，而不是两个 `&T`。"}
+{"id": "library/alloc/src/rcs/rc.rs:2796:aecb9409a5e7", "translation": "/// 只有当 `T: Eq` 时我们才能这样做，因为 `PartialEq` 可能是故意不自反的（也就是允许一个值不等于它自己）。"}
+{"id": "library/alloc/src/rcs/rc.rs:2812:963f2d859a91", "translation": "    /// 比较两个 `Rc` 是否相等。"}
+{"id": "library/alloc/src/rcs/rc.rs:2814:682fcdeeb3aa", "translation": "    /// 两个 `Rc` 只要内部的值相等，它们就相等，即使它们"}

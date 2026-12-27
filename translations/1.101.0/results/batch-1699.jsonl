@@ -1,0 +1,33 @@
+{"id":"library/std/src/sync/mpsc.rs:568:15d74b8f2d82","translation":"/// [`SyncSender`] 可以被克隆，用来向同一个通道多次 [`send`]（发送），"}
+{"id":"library/std/src/sync/mpsc.rs:569:27b688b77428","translation":"/// 但只支持一个 [`Receiver`]（接收端）。"}
+{"id":"library/std/src/sync/mpsc.rs:571:5e1221718af9","translation":"/// 和异步通道一样，如果 [`Receiver`]（接收端）已经断开连接，而此时你"}
+{"id":"library/std/src/sync/mpsc.rs:572:66eddb03f164","translation":"/// 还想用 [`SyncSender`] 来 [`send`]（发送），那么 [`send`] 方法会返回一个"}
+{"id":"library/std/src/sync/mpsc.rs:573:55fe11934f9f","translation":"/// [`SendError`]。类似地，如果 [`SyncSender`] 已经断开连接，而此时你"}
+{"id":"library/std/src/sync/mpsc.rs:574:1b29b5d3ba1c","translation":"/// 想要 [`recv`]（接收），那么 [`recv`] 方法会返回一个 [`RecvError`]。"}
+{"id":"library/std/src/sync/mpsc.rs:576:e789b3fd4b4e","translation":"/// [`send`]: SyncSender::send"}
+{"id":"library/std/src/sync/mpsc.rs:577:b5bc9a534ed6","translation":"/// [`recv`]: Receiver::recv"}
+{"id":"library/std/src/sync/mpsc.rs:579:a47a377cdf73","translation":"/// # 示例"}
+{"id":"library/std/src/sync/mpsc.rs:610:4df4e303e066","translation":"    /// 尝试通过这个通道发送一个值，如果没能发送出去，就把这个值"}
+{"id":"library/std/src/sync/mpsc.rs:611:bad7bf77f85b","translation":"    /// 原样返回。"}
+{"id":"library/std/src/sync/mpsc.rs:613:13c31f39e8ae","translation":"    /// 当确定通道的另一端还没有断开时，发送就算成功。发送不成功的情况是"}
+{"id":"library/std/src/sync/mpsc.rs:614:b019b68800aa","translation":"    /// 对应的接收者已经被释放（从内存中回收）。"}
+{"id":"library/std/src/sync/mpsc.rs:615:59f37ec9d319","translation":"    /// 请注意："}
+{"id":"library/std/src/sync/mpsc.rs:616:64d8a212f9a9","translation":"    /// 返回值为 [`Err`] 表示数据永远不会被"}
+{"id":"library/std/src/sync/mpsc.rs:617:431f83192f6f","translation":"    /// 接收到，但返回值为 [`Ok`] 并*不*表示数据"}
+{"id":"library/std/src/sync/mpsc.rs:618:78c10d135df9","translation":"    /// 一定会被接收到。对应的接收者有可能"}
+{"id":"library/std/src/sync/mpsc.rs:619:f610a63a391b","translation":"    /// 在这个函数返回 [`Ok`] 之后立刻就断开连接。"}
+{"id":"library/std/src/sync/mpsc.rs:621:4e71972c3969","translation":"    /// 这个方法绝不会为了等待可用空间而阻塞（卡住）调用者。"}
+{"id":"library/std/src/sync/mpsc.rs:622:7393b4f1d329","translation":"    /// （关于阻塞的精确保证，请参见 [`std::sync`]。）"}
+{"id":"library/std/src/sync/mpsc.rs:624:09eb5fcddc40","translation":"    /// [`std::sync`]: ../index.html#blocking-guarantees"}
+{"id":"library/std/src/sync/mpsc.rs:626:bbed5e1d96ee","translation":"    /// # 示例"}
+{"id":"library/std/src/sync/mpsc.rs:645:79d8f819f337","translation":"    /// 如果通道已经断开连接，返回 `true`。"}
+{"id":"library/std/src/sync/mpsc.rs:647:fce81985438e","translation":"    /// 注意，返回值为 `false` 并不能保证通道会"}
+{"id":"library/std/src/sync/mpsc.rs:648:b0e646a4eaff","translation":"    /// 一直保持连接。通道可能在这个方法返回之后"}
+{"id":"library/std/src/sync/mpsc.rs:649:8f19e446cd90","translation":"    /// 立刻断开连接，所以之后调用 [`Sender::send`] 仍然可能失败并返回 [`SendError`]。"}
+{"id":"library/std/src/sync/mpsc.rs:651:f2da5b7abb98","translation":"    /// # 示例"}
+{"id":"library/std/src/sync/mpsc.rs:668:7e575bc983dd","translation":"    /// 如果通道是空的，返回 `true`。"}
+{"id":"library/std/src/sync/mpsc.rs:670:5fffaa2ee597","translation":"    /// 注意：容量为零的通道永远是空的。"}
+{"id":"library/std/src/sync/mpsc.rs:672:60d8de16123e","translation":"    /// # 示例"}
+{"id":"library/std/src/sync/mpsc.rs:700:02a25f30e312","translation":"    /// 返回通道中的消息数量。"}
+{"id":"library/std/src/sync/mpsc.rs:702:6824b0543b20","translation":"    /// # 示例"}
+{"id":"library/std/src/sync/mpsc.rs:731:ff070a4ec49b","translation":"    /// 克隆一个发送端，用来向其他线程发送消息。"}

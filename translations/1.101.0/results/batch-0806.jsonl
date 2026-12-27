@@ -1,0 +1,35 @@
+{"id":"library/core/src/num/f16.rs:1396:6ec9ab82e39c","translation":"    /// 不保证 NaN 的位模式（bit pattern，内存里的那串二进制位）在算术运算中保持不变，所以"}
+{"id":"library/core/src/num/f16.rs:1397:cb851cc612f7","translation":"    /// 当 `sign` 是 NaN 时，`copysign` 的结果可能出乎意料，或者"}
+{"id":"library/core/src/num/f16.rs:1398:107bda0f98b4","translation":"    /// 不可移植（换到别的机器上结果可能不同）。想了解更多，请看 [NaN 位模式的规定](primitive@f32#nan-bit-patterns)，那里有更多"}
+{"id":"library/core/src/num/f16.rs:1399:30fd84d21ec1","translation":"    /// 信息。"}
+{"id":"library/core/src/num/f16.rs:1401:fb33a9fc466b","translation":"    /// # 示例"}
+{"id":"library/core/src/num/f16.rs:1425:f4059909919a","translation":"    /// 高效且准确地计算 `self * 2.powi(exponent)`。"}
+{"id":"library/core/src/num/f16.rs:1427:f40480a16120","translation":"    /// 这个操作比 [`powi`] 快，也不会遇到浮点数精度"}
+{"id":"library/core/src/num/f16.rs:1428:56cd33df4f53","translation":"    /// 问题，所以在值为整数的情况下，用它可能比 `2.0.powi(n)` 或 `x.exp2()` 更好。"}
+{"id":"library/core/src/num/f16.rs:1430:e6cb96a70131","translation":"    /// 这个函数在边界情况（edge cases，即输入是特殊值的情况）下的行为如下："}
+{"id":"library/core/src/num/f16.rs:1432:30abc68e6279","translation":"    /// * `(±0.0).scalbn(n)` 原样返回这个零"}
+{"id":"library/core/src/num/f16.rs:1433:2a6452335537","translation":"    /// * `(±∞).scalbn(n)` 原样返回这个无穷大"}
+{"id":"library/core/src/num/f16.rs:1434:d4dbbcbd0cfd","translation":"    /// * `NaN.scalbn(n)` 返回 NaN"}
+{"id":"library/core/src/num/f16.rs:1435:6cb5d7b76dcb","translation":"    /// * `x.scalbn(0)` 返回 x"}
+{"id":"library/core/src/num/f16.rs:1437:b9e39d67e4d1","translation":"    /// 这个函数总是返回精确的结果。"}
+{"id":"library/core/src/num/f16.rs:1457:25cd2804777e","translation":"    /// [`powi`]: ../std/primitive.f16.html#method.powi"}
+{"id":"library/core/src/num/f16.rs:1467:890a5b12873d","translation":"    /// 提取输入值的无偏指数（unbiased exponent，指数的真实值，而不是存储时加了偏移量的那个数），并忽略符号。"}
+{"id":"library/core/src/num/f16.rs:1469:3bddcbf27ba8","translation":"    /// 当 `self` 是 NaN 时返回 `None`，当 `self` 是零时返回 [`i32::MIN`]，"}
+{"id":"library/core/src/num/f16.rs:1470:55a79c205c7f","translation":"    /// 当 `self` 是无穷大时返回 [`i32::MAX`]。"}
+{"id":"library/core/src/num/f16.rs:1472:6b21e56308b3","translation":"    /// 对于不是 NaN 的值，结果会接近 `x.abs().log2() as i32`（通常相差不超过 1），"}
+{"id":"library/core/src/num/f16.rs:1473:af5de2e3d2ae","translation":"    /// 不过由于 `log2` 本身不精确，这一点并不总能保证。"}
+{"id":"library/core/src/num/f16.rs:1508:b3c127906222","translation":"    /// 浮点加法，允许按代数规则（algebraic rules，比如交换律、结合律）做优化。"}
+{"id":"library/core/src/num/f16.rs:1510:022ad4cfb59a","translation":"    /// 更多信息请看[代数运算符](primitive@f32#algebraic-operators)。"}
+{"id":"library/core/src/num/f16.rs:1519:b101ecde5044","translation":"    /// 浮点减法，允许按代数规则做优化。"}
+{"id":"library/core/src/num/f16.rs:1521:6a81357c26f8","translation":"    /// 更多信息请看[代数运算符](primitive@f32#algebraic-operators)。"}
+{"id":"library/core/src/num/f16.rs:1530:88bb7f6b730e","translation":"    /// 浮点乘法，允许按代数规则做优化。"}
+{"id":"library/core/src/num/f16.rs:1532:ae7a310162ed","translation":"    /// 更多信息请看[代数运算符](primitive@f32#algebraic-operators)。"}
+{"id":"library/core/src/num/f16.rs:1541:9ca8fb3b7e10","translation":"    /// 浮点除法，允许按代数规则做优化。"}
+{"id":"library/core/src/num/f16.rs:1543:6887dffa65fc","translation":"    /// 更多信息请看[代数运算符](primitive@f32#algebraic-operators)。"}
+{"id":"library/core/src/num/f16.rs:1552:cc90641c3198","translation":"    /// 浮点取余（求余数）运算，允许按代数规则做优化。"}
+{"id":"library/core/src/num/f16.rs:1554:b819d06d6076","translation":"    /// 更多信息请看[代数运算符](primitive@f32#algebraic-operators)。"}
+{"id":"library/core/src/num/f16.rs:1563:1564db169334","translation":"    /// 如果这个值不是 NaN，就返回 `self`，否则返回 `replacement`，"}
+{"id":"library/core/src/num/f16.rs:1564:e1ebb1fa15bb","translation":"    /// 也就是当 `self` 是 NaN 时。"}
+{"id":"library/core/src/num/f16.rs:1566:ee0501e0c77f","translation":"    /// # 示例"}
+{"id":"library/core/src/num/f16.rs:1600:fc88afc08bf9","translation":"    /// 返回小于或等于 `self` 的最大整数。"}
+{"id":"library/core/src/num/f16.rs:1602:510c7ccdf34c","translation":"    /// 这个函数总是返回精确的结果。"}

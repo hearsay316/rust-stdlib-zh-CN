@@ -1,0 +1,30 @@
+{"id": "library/core/src/intrinsics/mod.rs:1007:30cd3cab604c", "translation": "/// 类型的大小、对齐方式，甚至 `TypeId`，在这种情况下，根本没办法在不"}
+{"id": "library/core/src/intrinsics/mod.rs:1008:1d4062eef7b8", "translation": "/// 破坏容器不变量的前提下做转换。"}
+{"id": "library/core/src/intrinsics/mod.rs:1045:7b5d8ee21cad", "translation": "/// [`from_raw_parts`]: ../../std/vec/struct.Vec.html#method.from_raw_parts"}
+{"id": "library/core/src/intrinsics/mod.rs:1047:060ebfe24e09", "translation": "/// 实现 `split_at_mut`："}
+{"id": "library/core/src/intrinsics/mod.rs:1110:1c376ec22651", "translation": "/// 和 [`transmute`] 类似，但在编译期做的检查更少：遇到"}
+{"id": "library/core/src/intrinsics/mod.rs:1111:2053b90df2c2", "translation": "/// `size_of::<Src>() != size_of::<Dst>()` 时，它不会报错，而是"}
+{"id": "library/core/src/intrinsics/mod.rs:1112:e89d2d8b1e8f", "translation": "/// 在运行时出现 **未定义行为**。"}
+{"id": "library/core/src/intrinsics/mod.rs:1114:714c789ae671", "translation": "/// 只要可以，就优先用普通的 `transmute`，因为它有额外的检查；既然两者都"}
+{"id": "library/core/src/intrinsics/mod.rs:1115:f9d2ca145522", "translation": "/// 能编译通过，那它们在运行时做的事就完全一样。"}
+{"id": "library/core/src/intrinsics/mod.rs:1117:e3847ac69df8", "translation": "/// 预期它不会直接暴露给用户，而是"}
+{"id": "library/core/src/intrinsics/mod.rs:1118:1e44a4fcd139", "translation": "/// 将来也许会通过某个限制更严的 API 暴露出来。"}
+{"id": "library/core/src/intrinsics/mod.rs:1124:76b713579112", "translation": "/// 如果作为 `T` 给出的实际类型需要 drop 胶水（drop glue，销毁值时自动生成的清理代码），就返回 `true`；"}
+{"id": "library/core/src/intrinsics/mod.rs:1125:fe17eb8acf67", "translation": "/// 如果为 `T` 提供的实际类型属于下面这种情况，就返回 `false`："}
+{"id": "library/core/src/intrinsics/mod.rs:1126:40264fde1d0f", "translation": "/// 它实现了 `Copy`。"}
+{"id": "library/core/src/intrinsics/mod.rs:1128:658d8ddeda50", "translation": "/// 如果实际类型既不需要 drop 胶水，也没有实现"}
+{"id": "library/core/src/intrinsics/mod.rs:1129:4bb0f1457276", "translation": "/// `Copy`，那么这个函数的返回值是未指定的。"}
+{"id": "library/core/src/intrinsics/mod.rs:1131:ee08728f6d1b", "translation": "/// 注意，和大多数intrinsic不同，它只能在编译期调用，"}
+{"id": "library/core/src/intrinsics/mod.rs:1132:1bc5a0505cc3", "translation": "/// 因为后端（编译器里生成机器码的部分）没有为它提供实现。唯一的调用者（也就是它"}
+{"id": "library/core/src/intrinsics/mod.rs:1133:d1dfaf4fe1ca", "translation": "/// 的稳定版本）把这个intrinsic调用包在一个 `const` 块里，这样"}
+{"id": "library/core/src/intrinsics/mod.rs:1134:5a4257e15bc4", "translation": "/// 后端只会看到一个已经求好值的常量。"}
+{"id": "library/core/src/intrinsics/mod.rs:1136:fcc76e352883", "translation": "/// 这个intrinsic的稳定版本是 [`core::mem::needs_drop`]。"}
+{"id": "library/core/src/intrinsics/mod.rs:1143:8bfc16fd00f8", "translation": "/// 以一个指针为基准计算偏移。"}
+{"id": "library/core/src/intrinsics/mod.rs:1145:2b81aa541a51", "translation": "/// 把它实现成intrinsic，是为了避免来回转换成"}
+{"id": "library/core/src/intrinsics/mod.rs:1146:fab8cb16f37e", "translation": "/// 整数，因为这种转换会丢掉别名信息（即哪些指针可能指向同一块内存的信息）。"}
+{"id": "library/core/src/intrinsics/mod.rs:1148:de7f5ffd5f61", "translation": "/// 这个函数只能在这样的情况下使用：`Ptr` 是裸指针类型（`*mut` 或 `*const`），"}
+{"id": "library/core/src/intrinsics/mod.rs:1149:71dbd1be06c2", "translation": "/// 指向的是 `Sized`（大小已知）的类型，并且 `Delta` 是 `usize` 或 `isize`。任何其他"}
+{"id": "library/core/src/intrinsics/mod.rs:1150:30fc156b7506", "translation": "/// 实例化（把泛型参数换成具体类型）都可能随意出错，而这 *不* 算编译器的 bug。"}
+{"id": "library/core/src/intrinsics/mod.rs:1152:3e8eb77d8b1f", "translation": "/// # 安全要求"}
+{"id": "library/core/src/intrinsics/mod.rs:1154:6fb6c820421f", "translation": "/// 如果算出的偏移量不为零，那么起始指针和结果指针都必须"}
+{"id": "library/core/src/intrinsics/mod.rs:1155:91d59a07a11c", "translation": "/// 处于某块已分配内存的范围之内，或者正好在它的末尾。如果其中任何一个指针超出了"}

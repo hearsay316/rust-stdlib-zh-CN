@@ -1,0 +1,27 @@
+{"id":"library/core/src/mem/transmutability.rs:71:6ed79567f677","translation":"/// 和 `Self` 的布局是确定的（deterministic，每次编译都一样；例如它们是 `repr(C)` 结构体），"}
+{"id":"library/core/src/mem/transmutability.rs:72:da4986eaede9","translation":"/// Rust 并没有规定它的基本整数类型（primitive integer type，内建的整数类型）的对齐（alignment，对内存地址的倍数要求），而且"}
+{"id":"library/core/src/mem/transmutability.rs:73:201fd6bf16e3","translation":"/// 凡是包含这些类型的布局，都可能随着工具链、目标平台或者"}
+{"id":"library/core/src/mem/transmutability.rs:74:cc4f562167fa","translation":"/// 不同次的编译而变化。"}
+{"id":"library/core/src/mem/transmutability.rs:76:16b6ebf35c85","translation":"/// ## 稳定性"}
+{"id":"library/core/src/mem/transmutability.rs:78:68fe80687d5d","translation":"/// 这个 trait 的实现不提供任何 SemVer（语义化版本号，版本号的变化用来表明兼容性有没有被破坏）"}
+{"id":"library/core/src/mem/transmutability.rs:79:730ed05d0add","translation":"/// 稳定性保证：定义 `Src` 和 `Self` 类型的 crate（代码包）换了版本之后，不能指望实现保持不变。"}
+{"id":"library/core/src/mem/transmutability.rs:80:ede3d98fb2ea","translation":"/// 如果 SemVer 稳定性对你的程序至关重要，你必须去查"}
+{"id":"library/core/src/mem/transmutability.rs:81:af77ff55042d","translation":"/// 定义 `Src` 和 `Self` 的那些 crate 的文档。注意，仅仅写了"}
+{"id":"library/core/src/mem/transmutability.rs:82:a08c75ce01db","translation":"/// `repr(C)`，并不代表它带有“SemVer 稳定”这条安全不变量。"}
+{"id":"library/core/src/mem/transmutability.rs:83:b2feac8561e9","translation":"/// 此外，稳定并不等于可移植。例如，"}
+{"id":"library/core/src/mem/transmutability.rs:84:9a3ead5d9acb","translation":"/// `usize` 的大小是稳定的，但不可移植。"}
+{"id":"library/core/src/mem/transmutability.rs:95:065cf2eaff70","translation":"    /// 把一个 `Src` 类型的值 transmute（按位重新解释）成 `Self`。"}
+{"id":"library/core/src/mem/transmutability.rs:97:807a4ea41ec6","translation":"    /// # 安全要求"}
+{"id":"library/core/src/mem/transmutability.rs:99:457d9e0682b2","translation":"    /// 调用者要承担哪些安全义务，取决于 `ASSUME` 的值："}
+{"id":"library/core/src/mem/transmutability.rs:100:103c1e7cd70a","translation":"    /// - 如果设置了 [`ASSUME.alignment`](Assume::alignment)，调用者必须保证："}
+{"id":"library/core/src/mem/transmutability.rs:101:a6e49a07d267","translation":"    ///   返回的 `Self` 里各个引用（reference，安全地指向另一个值的访问方式）的地址，都满足"}
+{"id":"library/core/src/mem/transmutability.rs:102:5d143886d397","translation":"    ///   它们所指向类型的对齐要求。"}
+{"id":"library/core/src/mem/transmutability.rs:103:9723ebc7d000","translation":"    /// - 如果设置了 [`ASSUME.lifetimes`](Assume::lifetimes)，调用者必须保证："}
+{"id":"library/core/src/mem/transmutability.rs:104:4a8ae842319b","translation":"    ///   返回的 `Self` 里的引用不会比"}
+{"id":"library/core/src/mem/transmutability.rs:105:6808e5992568","translation":"    ///   它们所指向的值活得更久。"}
+{"id":"library/core/src/mem/transmutability.rs:106:24da902d5160","translation":"    /// - 如果设置了 [`ASSUME.safety`](Assume::safety)，返回的值可能不"}
+{"id":"library/core/src/mem/transmutability.rs:107:5d9b325b4248","translation":"    ///   满足 `Self` 的库级安全不变量（library safety invariant，由写这个库的人规定的安全规则），所以调用者必须"}
+{"id":"library/core/src/mem/transmutability.rs:108:a5ee6572a033","translation":"    ///   保证：在使用"}
+{"id":"library/core/src/mem/transmutability.rs:109:ebfa30092320","translation":"    ///   返回的值时不会出现未定义行为（undefined behavior，Rust 不保证程序会怎样运行）。"}
+{"id":"library/core/src/mem/transmutability.rs:110:e972ccc12f2a","translation":"    /// - 如果设置了 [`ASSUME.validity`](Assume::validity)，调用者必须保证："}
+{"id":"library/core/src/mem/transmutability.rs:111:f8ee9e6e35d1","translation":"    ///   `src` 是一个比特层面合法（bit-valid）的 `Self` 实例。"}

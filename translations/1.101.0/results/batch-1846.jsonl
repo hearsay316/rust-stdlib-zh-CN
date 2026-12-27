@@ -1,0 +1,27 @@
+{"id":"library/std/src/thread/functions.rs:359:6b93a88d8980","translation":"/// 次尝试才会成功。使用 `sleep_until` 的话，这个"}
+{"id":"library/std/src/thread/functions.rs:360:9bc7433f01ac","translation":"/// 接口调用所花的时间就不会影响我们什么时候重试、什么时候放弃。"}
+{"id":"library/std/src/thread/functions.rs:398:765072bc0c6b","translation":"/// 用来确保 `park` 和 `park_timeout` 不会进行栈展开（unwind），因为如果处理不当，这可能"}
+{"id":"library/std/src/thread/functions.rs:399:ae00aa12944d","translation":"/// 导致未定义行为（背景见 #102398）。"}
+{"id":"library/std/src/thread/functions.rs:408:c9fe97ac23f7","translation":"/// 阻塞（停下来等待），除非或者直到当前线程的令牌变为可用。"}
+{"id":"library/std/src/thread/functions.rs:410:0b8dd18046fa","translation":"/// 调用 `park` 并不保证线程会一直停在那里，"}
+{"id":"library/std/src/thread/functions.rs:411:5b7e2eaf3779","translation":"/// 调用者应该对这种可能性有所准备。不过，"}
+{"id":"library/std/src/thread/functions.rs:412:7383176d4659","translation":"/// 可以保证这个函数不会 panic（程序报错并中止）（如果实现遇到了某些罕见的错误，它可能会"}
+{"id":"library/std/src/thread/functions.rs:413:0b23703ba0d0","translation":"/// 让进程中止）。"}
+{"id":"library/std/src/thread/functions.rs:415:e00e5d08115f","translation":"/// # `park` 和 `unpark`"}
+{"id":"library/std/src/thread/functions.rs:417:935915dbec5c","translation":"/// 每个线程都自带一些基础的底层阻塞支持（让线程停下来等待），通过"}
+{"id":"library/std/src/thread/functions.rs:418:df29c4674d91","translation":"/// [`thread::park`][`park`] 函数和 [`thread::Thread::unpark`][`unpark`]"}
+{"id":"library/std/src/thread/functions.rs:419:9fc91e989790","translation":"/// 方法来使用。[`park`] 会阻塞当前线程，之后可以在"}
+{"id":"library/std/src/thread/functions.rs:420:5bb3680360f3","translation":"/// 另一个线程里对被阻塞线程的句柄调用 [`unpark`] 方法，"}
+{"id":"library/std/src/thread/functions.rs:421:32b62572f5e6","translation":"/// 让它恢复运行。"}
+{"id":"library/std/src/thread/functions.rs:423:aeaddb079382","translation":"/// 从概念上讲，每个 [`Thread`] 句柄都关联着一个令牌，一开始"}
+{"id":"library/std/src/thread/functions.rs:424:308b56ad46ea","translation":"/// 这个令牌是不存在的："}
+{"id":"library/std/src/thread/functions.rs:426:c0c0bfbed3a1","translation":"/// * [`thread::park`][`park`] 函数会阻塞当前线程，除非或者"}
+{"id":"library/std/src/thread/functions.rs:427:24452a7f084c","translation":"///   直到它的线程句柄的令牌变为可用，到那时它会"}
+{"id":"library/std/src/thread/functions.rs:428:e371a1fc400a","translation":"///   以原子操作消耗掉这个令牌。它也可能*虚假地*返回，"}
+{"id":"library/std/src/thread/functions.rs:429:8877e220d4ff","translation":"///   而不消耗令牌。[`thread::park_timeout`] 做的是同样的事，但允许"}
+{"id":"library/std/src/thread/functions.rs:430:ae8fa59e00b7","translation":"///   指定线程被阻塞的最长时间。"}
+{"id":"library/std/src/thread/functions.rs:432:534d29b0e0f6","translation":"/// * [`Thread`] 上的 [`unpark`] 方法会以原子操作让令牌变为可用，"}
+{"id":"library/std/src/thread/functions.rs:433:4a71f7aa4c9d","translation":"///   如果它本来还不可用。因为线程即使当前没有停在那里，也可以持有令牌，"}
+{"id":"library/std/src/thread/functions.rs:434:17ed49f4d077","translation":"///   所以先调用 [`unpark`] 再调用 [`park`]，第二次调用会立即返回。"}
+{"id":"library/std/src/thread/functions.rs:435:9ac83bd8aa64","translation":"///   不过要注意，想依赖这个保证，你需要确保你的 `unpark` 发生在"}
+{"id":"library/std/src/thread/functions.rs:436:4f14afbe681b","translation":"///   其他数据结构可能执行的所有 `park` 之后！"}

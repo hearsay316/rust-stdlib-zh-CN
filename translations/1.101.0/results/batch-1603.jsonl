@@ -1,0 +1,32 @@
+{"id": "library/std/src/os/windows/io/handle.rs:387:2c16b5c0f09f", "translation": "    /// 对于某些 API，请改用 `HandleOrNull`，而不是 `HandleOrInvalid`，这些 API"}
+{"id": "library/std/src/os/windows/io/handle.rs:388:1624b38a2319", "translation": "    /// 用 null 表示失败。"}
+{"id": "library/std/src/os/windows/io/handle.rs:390:dcd024d2eba2", "translation": "    /// # 安全要求"}
+{"id": "library/std/src/os/windows/io/handle.rs:392:34b02b8073ae", "translation": "    /// 传入的 `handle` 值必须要么满足"}
+{"id": "library/std/src/os/windows/io/handle.rs:393:0df2ffa67569", "translation": "    /// [`FromRawHandle::from_raw_handle`] 的安全要求，要么是"}
+{"id": "library/std/src/os/windows/io/handle.rs:394:e57390ade0ed", "translation": "    /// `INVALID_HANDLE_VALUE`（-1）。注意，并不是所有 Windows API 都"}
+{"id": "library/std/src/os/windows/io/handle.rs:395:c8e780339388", "translation": "    /// 用 `INVALID_HANDLE_VALUE` 表示错误；完整的情况请参阅[这里][here]。"}
+{"id": "library/std/src/os/windows/io/handle.rs:397:52c7ea6eaba7", "translation": "    /// [here]: https://devblogs.microsoft.com/oldnewthing/20040302-00/?p=40443"}
+{"id": "library/std/src/os/windows/io/handle.rs:447:07944ee39dfa", "translation": "/// 一个从底层对象借用句柄的 trait。"}
+{"id": "library/std/src/os/windows/io/handle.rs:450:64bc04a82d64", "translation": "    /// 借用句柄。"}
+{"id": "library/std/src/os/windows/io/handle.rs:452:d7130d146a57", "translation": "    /// # 示例"}
+{"id": "library/std/src/os/windows/io/handle.rs:485:2dc14f14e62d", "translation": "/// 这个实现让我们可以在 Arc 上实现需要 `AsHandle` 的 trait。"}
+{"id": "library/std/src/os/windows/io/handle.rs:562:c45dbee5db9f", "translation": "    /// 接管一个 [`File`](fs::File) 的底层文件句柄的所有权。"}
+{"id": "library/std/src/os/windows/io/handle.rs:572:81304b4071f2", "translation": "    /// 返回一个 [`File`](fs::File)，它接管给定句柄的所有权。"}
+{"id": "library/std/src/os/windows/io/handle.rs:638:48b5145bef7c", "translation": "    /// 接管一个 [`ChildStdin`](crate::process::ChildStdin) 的文件句柄的所有权。"}
+{"id": "library/std/src/os/windows/io/handle.rs:655:914a9054216f", "translation": "    /// 接管一个 [`ChildStdout`](crate::process::ChildStdout) 的文件句柄的所有权。"}
+{"id": "library/std/src/os/windows/io/handle.rs:672:9c5209bc8298", "translation": "    /// 接管一个 [`ChildStderr`](crate::process::ChildStderr) 的文件句柄的所有权。"}
+{"id": "library/std/src/os/windows/io/handle.rs:720:7bded8fb2293", "translation": "/// 实现从 `BorrowedHandle` 到指定类型的 `AsRef<$t>` 转换。"}
+{"id": "library/std/src/os/windows/io/handle.rs:722:3795b20eb94b", "translation": "/// # 安全要求"}
+{"id": "library/std/src/os/windows/io/handle.rs:724:c05eb9981f73", "translation": "/// 把 `&BorrowedHandle` transmute 成 `&$t` 必须是健全的。"}
+{"id": "library/std/src/os/windows/io/handle.rs:726:a7bb7e799dca", "translation": "/// 这通常意味着："}
+{"id": "library/std/src/os/windows/io/handle.rs:728:8c8220bbfe84", "translation": "/// - $t 必须是一个包装类型，其中 `BorrowedHandle`、`OwnedHandle` 或 `RawHandle` 是唯一的非 ZST 字段。"}
+{"id": "library/std/src/os/windows/io/handle.rs:729:a9a7e9198fcf", "translation": "///   名义上它还要求 repr(transparent)，但 std 可以作弊，因为我们可以"}
+{"id": "library/std/src/os/windows/io/handle.rs:730:93c1160b38a0", "translation": "///   和 rustc 的布局实现细节保持同步。"}
+{"id": "library/std/src/os/windows/io/handle.rs:731:c1ec9287683c", "translation": "/// - `&$t` 不能有任何允许关闭文件描述符的方法。"}
+{"id": "library/std/src/os/windows/io/handle.rs:732:e8b6d663a9ec", "translation": "/// - `&$t` 的实现必须容忍实例从任何种类的文件描述符创建出来，而不"}
+{"id": "library/std/src/os/windows/io/handle.rs:733:83618f222af2", "translation": "///   经过某个专门的构造函数，类似于 `From<OwnedHandle>` 是一个空操作（noop）的"}
+{"id": "library/std/src/os/windows/io/handle.rs:734:d59367426080", "translation": "///   转换。"}
+{"id": "library/std/src/os/windows/io/mod.rs:1:31446723c15f", "translation": "//! 对通用 I/O 基本类型的 Windows 特有扩展。"}
+{"id": "library/std/src/os/windows/io/mod.rs:3:c63820f480e4", "translation": "//! 就像裸指针一样，原始的 Windows 句柄和套接字指向"}
+{"id": "library/std/src/os/windows/io/mod.rs:4:b613a82abd4b", "translation": "//! 生命周期是动态的资源，如果它们比所指向的资源"}
+{"id": "library/std/src/os/windows/io/mod.rs:5:91c8b3a22b8f", "translation": "//! 活得更久，它们就会悬空；如果它们是用无效的值创建的，就可能是伪造的。"}

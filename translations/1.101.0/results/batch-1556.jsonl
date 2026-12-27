@@ -1,0 +1,27 @@
+{"id":"library/std/src/os/unix/io/mod.rs:56:0320772d34c4","translation":"//! 指针，而且如果底层的存储被"}
+{"id":"library/std/src/os/unix/io/mod.rs:57:2f5605a733d8","translation":"//! 修改，它可能有未定义行为。修改可能来自其他进程，也可能来自同一个进程，"}
+{"id":"library/std/src/os/unix/io/mod.rs:58:be094b425549","translation":"//! 如果该 API 提供了 `BorrowedFd` 访问的话，因为如前所述，"}
+{"id":"library/std/src/os/unix/io/mod.rs:59:2a0ae746d582","translation":"//! `BorrowedFd` 值可以用在能够安全访问任何"}
+{"id":"library/std/src/os/unix/io/mod.rs:60:ee6dd1059ab2","translation":"//! 系统调用的 API 中。因此，使用 `mmap` 并对外提供安全 API 的代码必须"}
+{"id":"library/std/src/os/unix/io/mod.rs:61:a3eabaefa9fd","translation":"//! 承担全部责任，确保安全的 Rust 代码不能通过它"}
+{"id":"library/std/src/os/unix/io/mod.rs:62:2d1f5938bcc0","translation":"//! 引发未定义行为。"}
+{"id":"library/std/src/os/unix/io/mod.rs:64:9ba2ce79912b","translation":"//! 就像 `Arc` 一样，`OwnedFd` 值在概念上拥有对它所指向资源的一个引用，"}
+{"id":"library/std/src/os/unix/io/mod.rs:65:939c00c6ad08","translation":"//! 并在 drop 时（通过调用 `close`）把引用计数减一。"}
+{"id":"library/std/src/os/unix/io/mod.rs:66:f7012fe81623","translation":"//! 当引用计数降到 0 时，底层的打开文件描述会由"}
+{"id":"library/std/src/os/unix/io/mod.rs:67:404223bc168e","translation":"//! 内核释放。"}
+{"id":"library/std/src/os/unix/io/mod.rs:69:3d341c713f19","translation":"//! 关于 I/O 安全的一般性说明，请参阅 [`io` 模块的文档][io-safety]。"}
+{"id":"library/std/src/os/unix/io/mod.rs:71:9b83281b3272","translation":"//! ## `/proc/self/mem` 和类似的操作系统特性"}
+{"id":"library/std/src/os/unix/io/mod.rs:73:ff585f685867","translation":"//! 有些平台有一些特殊的文件，例如 `/proc/self/mem`，它们"}
+{"id":"library/std/src/os/unix/io/mod.rs:74:aacfd52ee7b8","translation":"//! 提供对进程内存的读写访问。这样的读取"}
+{"id":"library/std/src/os/unix/io/mod.rs:75:79e71b9ab24a","translation":"//! 和写入发生在 Rust 编译器的控制之外，所以它们不"}
+{"id":"library/std/src/os/unix/io/mod.rs:76:95bf60c4b02c","translation":"//! 维护 Rust 的内存安全保证。"}
+{"id":"library/std/src/os/unix/io/mod.rs:78:85f5de8290dc","translation":"//! 这并不意味着所有可能允许打开 `/proc/self/mem`"}
+{"id":"library/std/src/os/unix/io/mod.rs:79:fc9a58623dff","translation":"//! 并从中读取或向其中写入的 API 都必须是 `unsafe`。Rust 的安全保证"}
+{"id":"library/std/src/os/unix/io/mod.rs:80:379dfb3d0546","translation":"//! 只覆盖程序自己能做的事，而不覆盖程序之外的"}
+{"id":"library/std/src/os/unix/io/mod.rs:81:f0c9a6c9eb79","translation":"//! 实体能对它做的事。`/proc/self/mem` 被认为是这样的"}
+{"id":"library/std/src/os/unix/io/mod.rs:82:28511ff5cbb7","translation":"//! 外部实体，还有 `/proc/self/fd/*`、调试接口，以及能够物理"}
+{"id":"library/std/src/os/unix/io/mod.rs:83:799d13525779","translation":"//! 接触硬件的人。即使在程序控制着那个外部"}
+{"id":"library/std/src/os/unix/io/mod.rs:84:a6dbdf797c65","translation":"//! 实体的情况下也是如此。"}
+{"id":"library/std/src/os/unix/io/mod.rs:86:8d89693520fe","translation":"//! 如果你想全面地阻止程序伸出手去、"}
+{"id":"library/std/src/os/unix/io/mod.rs:87:d9b495174e1b","translation":"//! 让外部实体反过来侵犯内存安全，就"}
+{"id":"library/std/src/os/unix/io/mod.rs:88:95119e4da70d","translation":"//! 需要使用*沙盒*（sandboxing），这超出了 `std` 的范围。"}

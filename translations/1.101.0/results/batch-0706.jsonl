@@ -1,0 +1,31 @@
+{"id":"library/core/src/marker.rs:317:f0d9bcc7e93a","translation":"/// 给你的类型实现 `Copy` 有两种办法。最简单的一种是用 `derive`："}
+{"id":"library/core/src/marker.rs:324:094a0ffb6566","translation":"/// 你也可以手动实现 `Copy` 和 `Clone`："}
+{"id":"library/core/src/marker.rs:338:6b16fefa26f5","translation":"/// 这两种做法之间有一个小小的区别。用 `derive` 的方式还会给类型参数加上 `Copy`"}
+{"id":"library/core/src/marker.rs:339:b1d6e9738183","translation":"/// 约束（bound，也就是要求类型参数必须满足的条件）："}
+{"id":"library/core/src/marker.rs:348:196b627c6639","translation":"/// 但这并不总是你想要的。比如，共享引用（`&T`，可以同时存在多个的只读引用）不管"}
+{"id":"library/core/src/marker.rs:349:073f4644a6ce","translation":"/// `T` 是不是 `Copy` 都可以复制。同样，含有 [`PhantomData`] 这类标记的泛型结构体"}
+{"id":"library/core/src/marker.rs:350:3de550c2c5df","translation":"/// 也有可能通过按位复制来得到一份副本。"}
+{"id":"library/core/src/marker.rs:352:6946c53379be","translation":"/// ## `Copy` 和 `Clone` 有什么区别？"}
+{"id":"library/core/src/marker.rs:354:6060934d9df9","translation":"/// 复制是隐式发生的，比如作为赋值 `y = x` 的一部分。而"}
+{"id":"library/core/src/marker.rs:355:03ab199b5e51","translation":"/// `Copy` 的行为不能重载（不能由你自己改写它的做法）；它永远只是简单的按位复制。"}
+{"id":"library/core/src/marker.rs:357:106372c431a4","translation":"/// 克隆则是一个明确的动作：`x.clone()`。[`Clone`] 的实现"}
+{"id":"library/core/src/marker.rs:358:937500764739","translation":"/// 可以提供安全地复制值所需要的、针对具体类型的任何行为。例如，"}
+{"id":"library/core/src/marker.rs:359:37c12d678e49","translation":"/// 为 [`String`] 实现的 [`Clone`] 需要复制指针所指向的那个字符串"}
+{"id":"library/core/src/marker.rs:360:d2eb605cccb7","translation":"/// 缓冲区，它位于堆（程序运行时按需申请内存的区域）上。如果只是对 [`String`] 的值做简单的按位复制，那只会复制"}
+{"id":"library/core/src/marker.rs:361:6ca87984676c","translation":"/// 指针，日后就会导致重复释放（同一块内存被释放两次）。因为这个原因，[`String`] 实现了 [`Clone`]，"}
+{"id":"library/core/src/marker.rs:362:52a67f9a06ec","translation":"/// 但没有实现 `Copy`。"}
+{"id":"library/core/src/marker.rs:364:e5d945da089c","translation":"/// [`Clone`] 是 `Copy` 的父 trait（supertrait，要实现后者就必须先实现它），所以凡是 `Copy` 的类型都必须同时实现"}
+{"id":"library/core/src/marker.rs:365:bc95b71657b7","translation":"/// [`Clone`]。如果一个类型是 `Copy`，那么它的 [`Clone`] 实现只需要返回 `*self`"}
+{"id":"library/core/src/marker.rs:366:a8662040214f","translation":"/// （见上面的例子）。"}
+{"id":"library/core/src/marker.rs:368:a5b9c9e39d4f","translation":"/// ## 我的类型什么时候可以是 `Copy`？"}
+{"id":"library/core/src/marker.rs:370:64e04e7deea5","translation":"/// 如果一个类型的所有组成部分都实现了 `Copy`，这个类型就可以实现 `Copy`。比如，下面这个"}
+{"id":"library/core/src/marker.rs:371:1e3b76b3c646","translation":"/// 结构体就可以是 `Copy`："}
+{"id":"library/core/src/marker.rs:382:8cb8e3656fce","translation":"/// 结构体可以是 `Copy`，而 [`i32`] 是 `Copy`，所以 `Point` 有资格成为 `Copy`。"}
+{"id":"library/core/src/marker.rs:383:24b5abd4e914","translation":"/// 作为对比，再看看"}
+{"id":"library/core/src/marker.rs:393:c9722ca9d867","translation":"/// 结构体 `PointList` 不能实现 `Copy`，因为 [`Vec<T>`] 不是 `Copy`。如果我们"}
+{"id":"library/core/src/marker.rs:394:f03a0e1beebd","translation":"/// 试着用 derive（派生，让编译器自动生成实现代码）得到 `Copy` 的实现，就会得到一个错误："}
+{"id":"library/core/src/marker.rs:400:acdeee708881","translation":"/// 共享引用（`&T`）也是 `Copy`，所以一个类型可以是 `Copy`，即使它存放的是"}
+{"id":"library/core/src/marker.rs:401:96515372c06c","translation":"/// `T` 这种 *不是* `Copy` 的类型的共享引用。来看看下面这个结构体，"}
+{"id":"library/core/src/marker.rs:402:2c902d5d8ecb","translation":"/// 它可以实现 `Copy`，因为它只持有一个 *共享引用*，指向我们上面那个不是 `Copy` 的"}
+{"id":"library/core/src/marker.rs:403:938c40b3d0e7","translation":"/// 类型 `PointList`："}
+{"id":"library/core/src/marker.rs:414:d7f3b69774cc","translation":"/// ## 我的类型什么时候 *不能* 是 `Copy`？"}

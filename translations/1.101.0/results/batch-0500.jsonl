@@ -1,0 +1,32 @@
+{"id":"library/core/src/hint.rs:672:d7d3f010a5a6","translation":"/// 如果用在分支条件之外，它仍然可能影响附近的一个分支，但"}
+{"id":"library/core/src/hint.rs:673:3e54a2c2800a","translation":"/// 很可能不会起任何作用。"}
+{"id":"library/core/src/hint.rs:675:ec94fe305b54","translation":"/// 它也可以用在表达式的一部分上，例如 `likely(a) && unlikely(b)`，或者用在"}
+{"id":"library/core/src/hint.rs:676:bc347049d904","translation":"/// 复合表达式（由几个较小的表达式组合成的表达式）上，例如 `unlikely(a && b)`。用在复合表达式上时，它的"}
+{"id":"library/core/src/hint.rs:677:0834f4a16669","translation":"/// 效果如下："}
+{"id":"library/core/src/hint.rs:684:ffb64e0070b2","translation":"/// 另请参阅函数 [`cold_path()`]，对于地道的 Rust 代码来说，它可能更合适。"}
+{"id":"library/core/src/hint.rs:686:1aade264ebc0","translation":"/// # 示例"}
+{"id":"library/core/src/hint.rs:717:3c3b31876cfa","translation":"/// 向编译器（把源代码转成可运行程序的工具）提示：给定的路径是冷的（cold），也就是说，程序走到这条路径的可能性很小。编译器可能会"}
+{"id":"library/core/src/hint.rs:718:981bf513a7e2","translation":"/// 选择优先优化那些不冷的路径，而牺牲冷路径。"}
+{"id":"library/core/src/hint.rs:720:f89987ddee4c","translation":"/// 注意，和所有的提示一样，它对代码生成（编译器生成机器码的步骤）的确切效果并没有保证。如果这个分支被走到的次数比预想的多，使用 `cold_path` 反而"}
+{"id":"library/core/src/hint.rs:721:516032aeabf7","translation":"/// 可能*降低*性能。建议"}
+{"id":"library/core/src/hint.rs:722:c26c44595333","translation":"/// 做基准测试来判断这个函数到底有没有用。"}
+{"id":"library/core/src/hint.rs:724:461821bb4d0e","translation":"/// # 示例"}
+{"id":"library/core/src/hint.rs:748:14fc6ade6879","translation":"/// 它还可以用来实现 `likely` 和 `unlikely` 这两个辅助函数，这样提示的就是条件，"}
+{"id":"library/core/src/hint.rs:749:db32d467f8df","translation":"/// 而不是分支："}
+{"id":"library/core/src/hint.rs:788:a3f634e9b6e3","translation":"/// 返回 `true_val` 或 `false_val` 中的某一个，具体取决于"}
+{"id":"library/core/src/hint.rs:789:dee96dc4ee51","translation":"/// `condition` 的值；同时向编译器（把源代码转成可运行程序的工具）提示：这个 `condition` 很难被"}
+{"id":"library/core/src/hint.rs:790:56fa3d515423","translation":"/// CPU 的分支预测器（处理器里猜测程序接下来会走哪条分支的部件）猜对。"}
+{"id":"library/core/src/hint.rs:792:d44604151989","translation":"/// 这个方法在功能上等价于"}
+{"id":"library/core/src/hint.rs:798:79088aa0d791","translation":"/// 但生成的汇编代码（接近机器码、人能读懂的指令写法）可能不同。具体来说，在带有"}
+{"id":"library/core/src/hint.rs:799:ee298858e769","translation":"/// 条件移动或选择指令（比如 x86 上的 `cmov`，或者 ARM 上的 `csel`）"}
+{"id":"library/core/src/hint.rs:800:60c50572e2a5","translation":"/// 的平台上，优化器（编译器里负责改进代码性能的部分）可能会用这些指令来避免分支。"}
+{"id":"library/core/src/hint.rs:801:de28540d20d3","translation":"/// 如果分支预测器很难猜对"}
+{"id":"library/core/src/hint.rs:802:f2dbf9d0b56b","translation":"/// `condition`（比如在二分查找的实现里就会这样），这样做就能"}
+{"id":"library/core/src/hint.rs:803:eb4232169687","translation":"/// 提升性能。"}
+{"id":"library/core/src/hint.rs:805:21acae854cb6","translation":"/// 不过要注意，这种下降（lowering，把代码改写成更底层指令的做法）并不保证会发生（在任何平台上都是如此），"}
+{"id":"library/core/src/hint.rs:806:23131b8644a1","translation":"/// 在试图编写密码学上的恒定时间（运行时间不随输入而改变）代码时，不应该依赖它。"}
+{"id":"library/core/src/hint.rs:807:c9ba8a5c97a9","translation":"/// 另外要注意，如果"}
+{"id":"library/core/src/hint.rs:808:6b7211fbd75f","translation":"/// `condition` 很容易被预测，这种下降反而可能*降低*性能。建议"}
+{"id":"library/core/src/hint.rs:809:5f404f47c347","translation":"/// 做基准测试来判断这个函数到底有没有用。"}
+{"id":"library/core/src/hint.rs:811:bd933f7d179e","translation":"/// # 示例"}
+{"id":"library/core/src/hint.rs:813:e851125f4c4c","translation":"/// 把值均匀地分到两个桶里："}

@@ -1,0 +1,25 @@
+{"id":"library/core/src/ops/drop.rs:141:79795a514762","translation":"/// 丢弃时，借用检查器需要确保"}
+{"id":"library/core/src/ops/drop.rs:142:20df253f660b","translation":"/// 此刻调用 `T` 的析构函数是安全的。特别是，递归丢弃"}
+{"id":"library/core/src/ops/drop.rs:143:1c76e6d06278","translation":"/// `T` 的所有字段也必须是安全的。例如，像下面这样的代码"}
+{"id":"library/core/src/ops/drop.rs:144:e3ddd3ce77a0","translation":"/// 被拒绝是至关重要的："}
+{"id":"library/core/src/ops/drop.rs:170:4b84595b05d5","translation":"/// Nomicon 更详细地讨论了 [drop check 的必要性][drop check]。"}
+{"id":"library/core/src/ops/drop.rs:172:616e8a547baa","translation":"/// 为了拒绝这样的代码，“drop check”分析确定哪些类型和生命周期需要"}
+{"id":"library/core/src/ops/drop.rs:173:84989e212a78","translation":"/// 在 `T` 被丢弃时仍然是活的。这个分析的确切细节还没有"}
+{"id":"library/core/src/ops/drop.rs:174:b73b871427ea","translation":"/// 被稳定地保证，并且**可能改变**。目前，这个分析的工作方式如下："}
+{"id":"library/core/src/ops/drop.rs:175:9d0c47f96e70","translation":"/// - 如果 `T` 没有丢弃胶水，那么平凡地，不要求任何东西是活的。如果"}
+{"id":"library/core/src/ops/drop.rs:176:14dbd09418e5","translation":"///   `T` 和它的任何（递归的）字段都没有析构函数（`impl Drop`），就是这种情况。[`PhantomData`]、"}
+{"id":"library/core/src/ops/drop.rs:177:9cf8c6ea5d5f","translation":"///   长度为 0 的数组和 [`ManuallyDrop`] 被认为永远没有析构函数，无论"}
+{"id":"library/core/src/ops/drop.rs:178:3256071dfb84","translation":"///   它们的字段类型是什么。"}
+{"id":"library/core/src/ops/drop.rs:179:71093191354a","translation":"/// - 如果 `T` 有丢弃胶水，那么对于被 `T` 的任何字段*拥有*的所有类型 `U`，"}
+{"id":"library/core/src/ops/drop.rs:180:5cdd4119c2dc","translation":"///   递归地添加 `U` 被丢弃时需要是活的的类型和生命周期。"}
+{"id":"library/core/src/ops/drop.rs:181:be5e63baa8fd","translation":"///   拥有的类型集合是通过递归遍历 `T` 来确定的："}
+{"id":"library/core/src/ops/drop.rs:182:f9bc6f4d2c24","translation":"///   - 递归下降穿过 `PhantomData`、`Box`、元组和数组（不包括长度为"}
+{"id":"library/core/src/ops/drop.rs:183:8c986a8cb8e3","translation":"///     0 的数组）。"}
+{"id":"library/core/src/ops/drop.rs:184:6f70bcaa327a","translation":"///   - 在引用和裸指针类型以及函数指针和函数项处停下；"}
+{"id":"library/core/src/ops/drop.rs:185:11b590351b94","translation":"///     它们不拥有任何东西。"}
+{"id":"library/core/src/ops/drop.rs:186:0c23c9ea0e25","translation":"///   - 在非复合类型处停下（在当前语境中仍是泛型的类型参数，以及"}
+{"id":"library/core/src/ops/drop.rs:187:c1867334d3f2","translation":"///     像整数和 `bool` 这样的基本类型）；这些类型是被拥有的。"}
+{"id":"library/core/src/ops/drop.rs:188:bb4eee2c58fd","translation":"///   - 当遇到一个带有 `impl Drop` 的 ADT 时，在那里停下；这个类型是被拥有的。"}
+{"id":"library/core/src/ops/drop.rs:189:b414bd0976a5","translation":"///   - 当遇到一个没有 `impl Drop` 的 ADT 时，递归下降到它的字段。（对于 `enum`，"}
+{"id":"library/core/src/ops/drop.rs:190:74c6ba4a13cb","translation":"///     考虑所有变体的所有字段。）"}
+{"id":"library/core/src/ops/drop.rs:191:9ba6665b6368","translation":"/// - 此外，如果 `T` 实现了 `Drop`，那么 `T` 的所有泛型（生命周期和类型）参数都"}

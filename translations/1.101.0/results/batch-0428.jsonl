@@ -1,0 +1,33 @@
+{"id":"library/core/src/cmp.rs:265:6d9d5f51ee3d","translation":"    /// “不等于”运算符，或者说“不同于”运算符 `!=` 的实现："}
+{"id":"library/core/src/cmp.rs:266:54ceb40ee375","translation":"    /// 检查它的两个参数是否不同。"}
+{"id":"library/core/src/cmp.rs:268:77ca96dcd9fc","translation":"    /// # 默认实现"}
+{"id":"library/core/src/cmp.rs:269:8a6d8bb9f03a","translation":"    /// 不等运算符的默认实现只是"}
+{"id":"library/core/src/cmp.rs:270:8f692bdb1e48","translation":"    /// 调用相等运算符的实现，再把结果取反。"}
+{"id":"library/core/src/cmp.rs:272:fcc08c7ff5c4","translation":"    /// 没有好的理由，就不应该覆盖这个默认实现；"}
+{"id":"library/core/src/cmp.rs:273:a440c99fc18a","translation":"    /// 比如，需要把调用转发给另一个 PartialEq 实现的时候，才值得覆盖。"}
+{"id":"library/core/src/cmp.rs:283:f4dd6d775955","translation":"/// 派生宏（让编译器自动生成实现代码的宏），用于生成 [`PartialEq`] trait 的实现。"}
+{"id":"library/core/src/cmp.rs:284:9642f52b7090","translation":"/// 这个宏的行为在[这里](PartialEq#derivable)有详细说明。"}
+{"id":"library/core/src/cmp.rs:292:c3376b43815c","translation":"/// 为对应[等价关系]("}
+{"id":"library/core/src/cmp.rs:293:f25f61a2601c","translation":"/// https://en.wikipedia.org/wiki/Equivalence_relation)的比较而设的 trait。"}
+{"id":"library/core/src/cmp.rs:295:8e51bc655aa0","translation":"/// 它和 [`PartialEq`] 的主要区别在于多了一条自反性要求（每个值都必须等于它自己）。一个"}
+{"id":"library/core/src/cmp.rs:296:3c1bfe36963e","translation":"/// 实现了 [`PartialEq`] 的类型保证：对所有的 `a`、`b` 和 `c`："}
+{"id":"library/core/src/cmp.rs:298:b22fa736e95a","translation":"/// - 对称性：`a == b` 能推出 `b == a`"}
+{"id":"library/core/src/cmp.rs:299:5cd220c0cd08","translation":"/// - 传递性：`a == b` 且 `b == c` 能推出 `a == c`"}
+{"id":"library/core/src/cmp.rs:300:b433fd67b887","translation":"/// - 一致性：`a != b` 当且仅当 `!(a == b)`"}
+{"id":"library/core/src/cmp.rs:302:3b4d480e60b1","translation":"/// `Eq` 建立在 [`PartialEq`] 之上，它还意味着："}
+{"id":"library/core/src/cmp.rs:304:fe44a22a508d","translation":"/// - 自反性：`a == a`"}
+{"id":"library/core/src/cmp.rs:306:a5875de2dbd2","translation":"/// 这条性质编译器无法检查，所以 `Eq` 是一个没有任何方法的 trait。"}
+{"id":"library/core/src/cmp.rs:308:b5f1fb79630d","translation":"/// 违反这条性质属于逻辑错误（程序的做法不符合规则）。逻辑错误会导致什么行为并没有"}
+{"id":"library/core/src/cmp.rs:309:9a60396716b2","translation":"/// 明确规定，但使用这个 trait 的人必须保证这样的逻辑错误*不会*导致"}
+{"id":"library/core/src/cmp.rs:310:3e2e29b56225","translation":"/// 未定义行为（Rust 不规定会发生什么）。这意味着 `unsafe` 代码**不得**依赖这些"}
+{"id":"library/core/src/cmp.rs:311:3744a975e1bf","translation":"/// 方法的正确性。"}
+{"id":"library/core/src/cmp.rs:313:7f14b34c64f3","translation":"/// 像 [`f32`] 和 [`f64`] 这样的浮点类型只实现了 [`PartialEq`]，*没有*实现 `Eq`"}
+{"id":"library/core/src/cmp.rs:314:af185daaf691","translation":"/// 因为 `NaN` != `NaN`。"}
+{"id":"library/core/src/cmp.rs:316:8a2a93181803","translation":"/// ## 可派生"}
+{"id":"library/core/src/cmp.rs:318:17344a722118","translation":"/// 这个 trait 可以配合 `#[derive]` 使用。用 `derive` 派生它时，因为 `Eq` 没有额外的方法，"}
+{"id":"library/core/src/cmp.rs:319:dd486c6d51a7","translation":"/// 所以它只是在告诉编译器：这是一个等价关系，而不是"}
+{"id":"library/core/src/cmp.rs:320:e53c18383c84","translation":"/// 部分等价关系。注意，`derive` 这种做法要求所有字段都是 `Eq`，而这"}
+{"id":"library/core/src/cmp.rs:321:4d807b2e4d3f","translation":"/// 并不总是我们想要的。"}
+{"id":"library/core/src/cmp.rs:323:985641cec187","translation":"/// ## 如何实现 `Eq`？"}
+{"id":"library/core/src/cmp.rs:325:7eb2bdb3febb","translation":"/// 如果你不能用 `derive` 这种做法，就直接声明你的类型实现了 `Eq`（它没有"}
+{"id":"library/core/src/cmp.rs:326:de7e6ec10c79","translation":"/// 额外的方法）："}

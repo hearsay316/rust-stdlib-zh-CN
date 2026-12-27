@@ -1,0 +1,25 @@
+{"id":"library/portable-simd/crates/core_simd/src/core_simd_docs.md:32:1319cef9a49b","translation":"在某些情况下，`std::arch` 会提供一个更快的函数，但它的行为和 `std::simd` 里的对应功能稍有不同。"}
+{"id":"library/portable-simd/crates/core_simd/src/core_simd_docs.md:33:25cde8fab5a3","translation":"例如，`_mm_min_ps`[^1] 可能比 [`SimdFloat::simd_min`](`num::SimdFloat::simd_min`) 稍快一些，但它并不遵循 [`f32::min`] 也采用的 IEEE 标准。"}
+{"id":"library/portable-simd/crates/core_simd/src/core_simd_docs.md:34:532adf858cde","translation":"必要时，可以把 [`Simd<T, N>`] 转换成 `std::arch` 提供的类型，以便使用针对特定平台的函数。"}
+{"id":"library/portable-simd/crates/core_simd/src/core_simd_docs.md:36:0e2cf699f4b3","translation":"很多目标平台根本没有 SIMD，或者不支持对某种特定的元素类型使用 SIMD。"}
+{"id":"library/portable-simd/crates/core_simd/src/core_simd_docs.md:37:41c5b26fb328","translation":"在这些情况下，会改为生成普通的标量（scalar，一次只处理一个值）操作。"}
+{"id":"library/portable-simd/crates/core_simd/src/core_simd_docs.md:39:dc7756c67e1c","translation":"[^1]: `_mm_min_ps(x, y)` 等价于 `x.simd_lt(y).select(x, y)`"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:1:18ab609124b1","translation":"SIMD 和厂商内置函数（intrinsic，由编译器直接支持、通常对应一条机器指令的函数）模块。"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:3:251627aeaaf3","translation":"这个模块是用来进入针对特定架构的"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:4:ca841faed546","translation":"内置函数的入口，这些函数通常和 SIMD 有关（但不总是！）。Rust 能编译到的"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:5:1f82332561d9","translation":"每种架构都可以在这里有一个子模块，这"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:6:dbf9f5839dce","translation":"意味着这个模块不是可移植的！如果你在编写可移植的"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:7:c58203971153","translation":"库，使用这些 API 时要小心！"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:9:6362085af072","translation":"在这个模块下面，你会找到以架构命名的模块，例如"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:10:5d12f8c52b26","translation":"`x86_64`。Rust 能编译到的每种 `#[cfg(target_arch)]` 都可以在这里有一个"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:11:f4330df53983","translation":"模块条目，它只在对应的目标平台上出现。例如，"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:12:346e014ce438","translation":"`i686-pc-windows-msvc` 目标平台在这里会有一个 `x86` 模块，而"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:13:4757876ebae4","translation":"`x86_64-pc-windows-msvc` 有的是 `x86_64`。"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:15:cbc1d3380669","translation":"[rfc]: https://github.com/rust-lang/rfcs/pull/2325"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:16:9cdccaa25efa","translation":"[tracked]: https://github.com/rust-lang/rust/issues/48556"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:18:c4bcf4cf63c8","translation":"# 概述"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:20:e96fc478f2c5","translation":"这个模块提供厂商特有的内置函数，它们通常对应"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:21:c57873e87899","translation":"一条机器指令。这些内置函数不是可移植的：它们"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:22:96788ce920cf","translation":"是否可用取决于架构，而且并非该架构的"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:23:aacc6a58dc29","translation":"所有机器都提供这个内置函数。"}
+{"id":"library/stdarch/crates/core_arch/src/core_arch_docs.md:25:fda523eb88b9","translation":"`arch` 模块打算作为"}

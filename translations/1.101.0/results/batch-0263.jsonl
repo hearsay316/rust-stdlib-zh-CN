@@ -1,0 +1,26 @@
+{"id":"library/alloc/src/vec/in_place_collect.rs:60:6caa20637c8a","translation":"//! 此外，这个特化对 ZST（零大小类型，也就是不占任何字节的类型）来说没有意义：没有什么重新分配内存的操作需要"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:61:0661fa1be977","translation":"//! 避免，而且它还会让指针运算变得更麻烦。"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:63:d81184a99826","translation":"//! [`Allocator`]: core::alloc::Allocator"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:65:9c8ca4ee51d4","translation":"//! # 丢弃（Drop）安全和 panic 安全"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:67:a0899f289b62","translation":"//! 迭代过程可能发生 panic（程序报错并中止正常的执行流程），这就需要丢弃（drop，销毁并清理）已经写入的那部分，同时也要丢弃"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:68:b86b76a04df1","translation":"//! 源数据里剩下的部分。迭代还可能留下一些没被消耗的源元素，这些元素也必须被丢弃。"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:69:681948a30bf2","translation":"//! 而所有这些丢弃操作本身又可能发生 panic，碰到这种情况，只能让这块内存泄漏掉，或者让程序中止，以免"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:70:7abaaacd26e0","translation":"//! 发生重复丢弃（double-drop，同一个值被清理两次）。"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:72:875d3834a89b","translation":"//! 对于目标端（sink）的元素（`U`），这件事由 [`InPlaceDrop`] 守卫来处理；"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:73:dd322bb81a7f","translation":"//! 对于源数据里剩下的元素（`T`），则由 [`vec::IntoIter::forget_allocation_drop_remaining()`] 来处理。"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:75:7404765f3672","translation":"//! 如果丢弃任何一个剩下的源元素（`T`）时发生了 panic，那么 [`InPlaceDstDataSrcBufDrop`] 会负责丢弃"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:76:29b34b4df091","translation":"//! 已经收集好的目标端元素（`U`），并释放那块内存。"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:78:b7172495adca","translation":"//! [`vec::IntoIter::forget_allocation_drop_remaining()`]: super::IntoIter::forget_allocation_drop_remaining()"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:80:103ff50c1759","translation":"//! # O(1) 收集"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:82:1d3d964fed79","translation":"//! 主迭代本身还会得到进一步的特化，条件是迭代器实现了"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:83:0fc10d12d285","translation":"//! [`TrustedRandomAccessNoCoerce`]，这样优化器（编译器里负责让代码跑得更快的部分）就能看出这是一个计数循环，而且只带有单个"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:84:adda6854daab","translation":"//! [induction variable]（归纳变量）。这能把某些迭代器变成空操作（noop，什么都不用做），也就是把它们从 O(n) 降低到"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:85:f4ee028fde35","translation":"//! O(1)。这项优化不太稳定，并不总能奏效，见 [#79308]"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:87:3ca8c5051dfb","translation":"//! [#79308]: https://github.com/rust-lang/rust/issues/79308"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:88:079ae05d004d","translation":"//! [induction variable]: https://en.wikipedia.org/wiki/Induction_variable"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:90:df4312ffad57","translation":"//! 由于通过这个 trait 进行的无检查访问（unchecked，跳过安全检查）不会推进 `IntoIter` 的读指针，"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:91:acdb8a53a386","translation":"//! 这会和上面讲的“丢弃尾部”的要求发生不健全（unsound，可能破坏内存安全规则）的相互作用。"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:92:f4ab16483401","translation":"//! 不过，由于 `IntoIter` 通常的 `Drop` 实现也会有同样的问题，"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:93:2a5b87f5e91d","translation":"//! 所以只有当元素没有析构函数时，实现 `TrustedRandomAccessNoCoerce` 才是正确的。"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:94:2f527c0390f8","translation":"//! 因此，这个隐含的要求也让这个特化可以安全地用于"}
+{"id":"library/alloc/src/vec/in_place_collect.rs:95:60aacbfe6630","translation":"//! 原地收集。"}

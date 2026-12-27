@@ -1,0 +1,30 @@
+{"id":"library/core/src/mem/mod.rs:616:4a66f1a29c01","translation":"/// 这里的*未定大小尾部*指的是这样一个类型：沿着元组或结构体的最后一个"}
+{"id":"library/core/src/mem/mod.rs:617:4c31f65fb1c7","translation":"/// 字段一层层往下找，直到碰到内置的未定大小类型为止，最后得到的那个类型。"}
+{"id":"library/core/src/mem/mod.rs:619:0e58613caa72","translation":"/// 由这些规则可以推出：只要允许把 `val` 转换"}
+{"id":"library/core/src/mem/mod.rs:620:efb4588e8457","translation":"/// 成共享引用，就同样允许调用这个函数。"}
+{"id":"library/core/src/mem/mod.rs:622:89f0afcdf7c2","translation":"/// [trait object]: ../../book/ch17-02-trait-objects.html"}
+{"id":"library/core/src/mem/mod.rs:623:849d6a1d8546","translation":"/// [extern type]: ../../unstable-book/language-features/extern-types.html"}
+{"id":"library/core/src/mem/mod.rs:625:c48b910d4770","translation":"/// # 示例"}
+{"id":"library/core/src/mem/mod.rs:633:34e74d0e70b5","translation":"/// （注意：`i32` 的对齐值是 `4` 这一点[并没有保证][type-layout]；"}
+{"id":"library/core/src/mem/mod.rs:634:22a4608c5734","translation":"/// 也就是说，上面那条断言并不是在所有平台上都能通过。）"}
+{"id":"library/core/src/mem/mod.rs:636:e4728c3a0121","translation":"/// [type-layout]: ../../reference/type-layout.html#r-layout.primitive"}
+{"id":"library/core/src/mem/mod.rs:646:541d45c6693a","translation":"/// 如果丢弃（drop，也就是销毁值并运行它的析构函数）类型为 `T` 的值这件事有影响，就返回 `true`。"}
+{"id":"library/core/src/mem/mod.rs:648:3fe79f4382cc","translation":"/// 这个结果只是一个纯粹用于优化的提示，实现时可以偏保守："}
+{"id":"library/core/src/mem/mod.rs:649:2a3517559d24","translation":"/// 对于实际上并不需要丢弃的类型，它也可能返回 `true`。"}
+{"id":"library/core/src/mem/mod.rs:650:5071221e591c","translation":"/// 因此，永远返回 `true` 也可以是这个函数的一种合法实现。"}
+{"id":"library/core/src/mem/mod.rs:651:6ecb1a953d81","translation":"/// 不过，如果这个函数实际上返回了 `false`，那你"}
+{"id":"library/core/src/mem/mod.rs:652:ddb62d1b1865","translation":"/// 就可以肯定丢弃 `T` 不会有任何副作用。"}
+{"id":"library/core/src/mem/mod.rs:654:32d2e240b372","translation":"/// 像集合（collection，用来装很多值的容器）这样的东西，其底层实现需要手动"}
+{"id":"library/core/src/mem/mod.rs:655:22d596b6bc7d","translation":"/// 丢弃自己的数据，这时就应该用这个函数，免得不必要地"}
+{"id":"library/core/src/mem/mod.rs:656:ef6795ec1bec","translation":"/// 在自己被销毁时去尝试丢弃全部内容。这样做也许不会"}
+{"id":"library/core/src/mem/mod.rs:657:f064dff67176","translation":"/// 给发布构建（release build）带来区别（因为没有副作用的循环很容易被"}
+{"id":"library/core/src/mem/mod.rs:658:0736291e5043","translation":"/// 发现并删除），但对调试构建（debug build）来说往往是很大的收获。"}
+{"id":"library/core/src/mem/mod.rs:660:75ba6589f34e","translation":"/// 注意，[`drop_in_place`] 自己已经会做这项检查，所以如果你的工作"}
+{"id":"library/core/src/mem/mod.rs:661:0abaa4b5bd62","translation":"/// 可以归结为次数不多的几次 [`drop_in_place`] 调用，那就没必要再用这个函数。"}
+{"id":"library/core/src/mem/mod.rs:662:3af90638dfc1","translation":"/// 特别要注意，你可以对一个切片调用 [`drop_in_place`]，"}
+{"id":"library/core/src/mem/mod.rs:663:1f7492440dd1","translation":"/// 这样它对所有值只做一次 needs_drop 检查。"}
+{"id":"library/core/src/mem/mod.rs:665:bc8b42c28d9b","translation":"/// 所以，像 Vec 这样的类型只是直接 `drop_in_place(&mut self[..])`，并不显式使用"}
+{"id":"library/core/src/mem/mod.rs:666:a32899712607","translation":"/// `needs_drop`。而像 [`HashMap`] 这样的类型，则必须"}
+{"id":"library/core/src/mem/mod.rs:667:16ee4a6aaad5","translation":"/// 一次丢弃一个值，所以应该使用这个 API。"}
+{"id":"library/core/src/mem/mod.rs:669:91835540933e","translation":"/// [`drop_in_place`]: crate::ptr::drop_in_place"}
+{"id":"library/core/src/mem/mod.rs:670:5273d6315352","translation":"/// [`HashMap`]: ../../std/collections/struct.HashMap.html"}

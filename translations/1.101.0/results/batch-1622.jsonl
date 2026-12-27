@@ -1,0 +1,32 @@
+{"id":"library/std/src/panic.rs:137:1ea746d40833","translation":"    /// 如果有的话。"}
+{"id":"library/std/src/panic.rs:139:b0cefeab57d6","translation":"    /// 这个方法目前总是返回 [`Some`]，但这一点在"}
+{"id":"library/std/src/panic.rs:140:7f9804dd69c2","translation":"    /// 未来的版本中可能会改变。"}
+{"id":"library/std/src/panic.rs:142:6bdb70533534","translation":"    /// # 示例"}
+{"id":"library/std/src/panic.rs:169:a13941b1193f","translation":"    /// 返回是否允许 panic 处理函数从"}
+{"id":"library/std/src/panic.rs:170:09577984e692","translation":"    /// 发生 panic 的地方开始展开（unwind）栈。"}
+{"id":"library/std/src/panic.rs:172:9a3c551e339e","translation":"    /// 对于大多数种类的 panic，这都是 true，例外是"}
+{"id":"library/std/src/panic.rs:173:f3ae39927286","translation":"    /// 试图从 `Drop` 实现或者 ABI 不支持展开的函数中"}
+{"id":"library/std/src/panic.rs:174:ca76723a9421","translation":"    /// 展开出去所导致的 panic。"}
+{"id":"library/std/src/panic.rs:176:c4153ed30101","translation":"    /// 即使这个函数返回的是 false，panic 处理函数展开也是"}
+{"id":"library/std/src/panic.rs:177:9fb7cc97c095","translation":"    /// 安全的，不过这样做只会让 panic 处理函数"}
+{"id":"library/std/src/panic.rs:178:d7d3883f63bb","translation":"    /// 再被调用一次。"}
+{"id":"library/std/src/panic.rs:247:3c162743b1bd","translation":"/// 让当前线程 panic，并把给定的消息作为 panic 载荷。"}
+{"id":"library/std/src/panic.rs:249:2ff6d2b4df7e","translation":"/// 消息可以是任何（`Any + Send`）类型，不只是字符串。"}
+{"id":"library/std/src/panic.rs:251:44106cfa9744","translation":"/// 消息会被包装在一个 `Box<'static + Any + Send>` 里，之后"}
+{"id":"library/std/src/panic.rs:252:38fef9359d81","translation":"/// 可以用 [`PanicHookInfo::payload`] 访问它。"}
+{"id":"library/std/src/panic.rs:254:7d0ba2761599","translation":"/// 关于 panic 的更多信息，请参阅 [`panic!`] 宏。"}
+{"id":"library/std/src/panic.rs:290:305b8c96a2ef","translation":"/// 调用一个闭包，如果发生了展开式 panic，就捕获它的原因。"}
+{"id":"library/std/src/panic.rs:292:459ead3e1472","translation":"/// 如果闭包没有 panic，这个函数会返回 `Ok`，里面是闭包的结果；"}
+{"id":"library/std/src/panic.rs:293:b1026c36422c","translation":"/// 如果闭包 panic 了，就返回 `Err(cause)`。返回的 `cause`"}
+{"id":"library/std/src/panic.rs:294:daed80e7eb29","translation":"/// 就是最初调用 panic 时使用的那个对象。"}
+{"id":"library/std/src/panic.rs:296:ebd2edd7ffc3","translation":"/// 预期会被不支持展开的外部代码"}
+{"id":"library/std/src/panic.rs:297:1741d97b38e5","translation":"/// （例如用 `-fno-exceptions` 编译的 C 代码）调用的 Rust 函数，应该"}
+{"id":"library/std/src/panic.rs:298:ea1cca1c7be6","translation":"/// 用 `extern \"C\"` 定义，这能确保 Rust 代码 panic 时，它"}
+{"id":"library/std/src/panic.rs:299:1b46e64362d9","translation":"/// 会被自动捕获，进程被中止。如果这就是你想要的"}
+{"id":"library/std/src/panic.rs:300:7257411068d3","translation":"/// 行为，就没有必要显式使用 `catch_unwind`。当"}
+{"id":"library/std/src/panic.rs:301:20e0bee1255d","translation":"/// 需要更优雅的错误处理时，才应该使用这个函数。"}
+{"id":"library/std/src/panic.rs:303:26edceaecfd7","translation":"/// **不**建议把这个函数用作通用的 try/catch"}
+{"id":"library/std/src/panic.rs:304:172390cf35d9","translation":"/// 机制。对于可能经常失败的函数，用 [`Result`] 类型更"}
+{"id":"library/std/src/panic.rs:305:211367b4e551","translation":"/// 合适。另外，并不保证这个函数能捕获所有的"}
+{"id":"library/std/src/panic.rs:306:f8405f760a1d","translation":"/// panic，请参阅下面的“注意”部分。"}
+{"id":"library/std/src/panic.rs:308:b3a17910d2ff","translation":"/// 提供的闭包必须遵守 [`UnwindSafe`] trait，以"}

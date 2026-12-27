@@ -1,0 +1,31 @@
+{"id":"library/alloc/src/boxed/thin.rs:196:6aae41142937","translation":"/// 2. 一个指向有效 `T` 值的指针。在它指向的位置之前，紧挨着存有一个头部 `H`；"}
+{"id":"library/alloc/src/boxed/thin.rs:197:ec4353d3243b","translation":"///    这个头部里保存了类型信息。"}
+{"id":"library/alloc/src/boxed/thin.rs:201:d8c4ab356421","translation":"/// 用不透明的方式（不公开内部细节）表示 `WithHeader<H>`，是为了避免"}
+{"id":"library/alloc/src/boxed/thin.rs:202:a11452adfbe5","translation":"/// `<T as Pointee>::Metadata` 的投影不变性（通过类型投影得到的类型不能随意改变）。"}
+{"id":"library/alloc/src/boxed/thin.rs:277:45804fc6bcec","translation":"    /// 这是 `new` 的版本，遇到错误时不会触发 panic（程序异常中断）。"}
+{"id":"library/alloc/src/boxed/thin.rs:278:3717a7232314","translation":"    /// 遇到的错误会作为 `Err(core::alloc::AllocError)` 返回。"}
+{"id":"library/alloc/src/boxed/thin.rs:372:b44c5e4c128b","translation":"    /// # 安全要求"}
+{"id":"library/alloc/src/boxed/thin.rs:374:a6562d81d083","translation":"    /// `value` 必须指向一个还没被销毁、且由调用者拥有的 `T` 值；`self` 在调用后不能再被"}
+{"id":"library/alloc/src/boxed/thin.rs:375:efa2ee52ee48","translation":"    /// 访问。"}
+{"id":"library/alloc/src/byte_str.rs:1:6f157c64ce66","translation":"//! `ByteStr` 和 `ByteString` 类型，以及它们实现的 trait（规定类型需提供哪些能力的约定）。"}
+{"id":"library/alloc/src/byte_str.rs:28:85502dda0b42","translation":"/// 这是对 `Vec<u8>` 的封装，用来表示人能读懂的字符串。通常它是 UTF-8 编码，"}
+{"id":"library/alloc/src/byte_str.rs:29:d40601adcebc","translation":"/// 但不一定总是。"}
+{"id":"library/alloc/src/byte_str.rs:31:078ee8e1ccfd","translation":"/// 和 `String` 不同，这个类型允许内容不是 UTF-8 编码。因此它适合存放用户输入、"}
+{"id":"library/alloc/src/byte_str.rs:32:80e034cd9b3f","translation":"/// 非本机格式的文件名（`Path` 只支持本机格式的文件名），以及其他"}
+{"id":"library/alloc/src/byte_str.rs:33:0784a34fb812","translation":"/// 需要原样保留用户所给数据的用途。"}
+{"id":"library/alloc/src/byte_str.rs:35:0690bad629e2","translation":"/// `ByteString` 拥有自己的内容，能像 `Vec` 或 `String` 一样变长、变短。借用的字节字符串请看"}
+{"id":"library/alloc/src/byte_str.rs:36:35b74c1fa8a3","translation":"/// [`ByteStr`]。"}
+{"id":"library/alloc/src/byte_str.rs:38:919ac41c9bcf","translation":"/// `ByteString` 实现了 `Deref`，会把它看作 `&Vec<u8>`。因此，`&Vec<u8>` 上能用的方法"}
+{"id":"library/alloc/src/byte_str.rs:39:6f2a4edf8848","translation":"/// 也能用在 `ByteString` 上。同样，`ByteString` 实现了 `DerefMut`，会把它看作 `&mut Vec<u8>`，"}
+{"id":"library/alloc/src/byte_str.rs:40:991a85df4ed8","translation":"/// 所以你可以用 `&mut Vec<u8>` 上的任意方法来修改 `ByteString`。"}
+{"id":"library/alloc/src/byte_str.rs:42:aaaec820bc68","translation":"/// `ByteString` 的 `Debug` 和 `Display` 实现，和 `ByteStr` 的对应实现一样："}
+{"id":"library/alloc/src/byte_str.rs:43:729ee1e48f80","translation":"/// 无效的 UTF-8 会分别显示成十六进制转义符或 Unicode 替换字符。"}
+{"id":"library/alloc/src/byte_str.rs:65:38747765ecc3","translation":"    /// 如果 `&ByteString` 的内容是有效的 UTF-8，就尝试把它转换成 `String`"}
+{"id":"library/alloc/src/byte_str.rs:66:c3c297f36e5d","translation":"    /// 表示的字符串。"}
+{"id":"library/alloc/src/byte_str.rs:68:4debb3190473","translation":"    /// 这个方法叫 `to_string()`，是因为我们希望 `ByteString` 能"}
+{"id":"library/alloc/src/byte_str.rs:69:77577dab1b8c","translation":"    /// 实现 `Display`，而 `ToString` trait（把值转成字符串的约定）有一个通用实现，"}
+{"id":"library/alloc/src/byte_str.rs:70:f3065c9d082c","translation":"    /// 适用于所有实现 `Display` 的类型。而 trait 版本"}
+{"id":"library/alloc/src/byte_str.rs:71:24e739473b64","translation":"    /// 会用 Unicode 替换字符，而不是返回一个"}
+{"id":"library/alloc/src/byte_str.rs:72:f6fc92cfea6b","translation":"    /// `Result`（表示成功或失败的结果），这样就能容许内容不是 UTF-8。"}
+{"id":"library/alloc/src/byte_str.rs:693:8bad6ff8ef8b","translation":"    /// 如果 `&ByteStr` 的内容是有效的 UTF-8，就尝试把它转换成 `String` 表示的字符串。"}
+{"id":"library/alloc/src/byte_str.rs:694:3289ca891490","translation":"    /// 编码。"}

@@ -1,0 +1,33 @@
+{"id":"library/core/src/io/borrowed_buf.rs:21:d67224162ef4","translation":"/// 引用（`&mut`，同一时刻只能有一个的引用）。可以对这个 `BorrowedBuf` 做一些配置（例如使用 `clear` 或 `set_init`），但"}
+{"id":"library/core/src/io/borrowed_buf.rs:22:95b1f10151d6","translation":"/// 不能直接往里面写数据。要往缓冲区里写数据，请用 `unfilled` 创建一个"}
+{"id":"library/core/src/io/borrowed_buf.rs:23:cacc25632ae0","translation":"/// `BorrowedCursor`（游标）。这个游标对缓冲区里还没填充的那部分只有写的权限（你"}
+{"id":"library/core/src/io/borrowed_buf.rs:24:d24b2c685ad0","translation":"/// 可以把它想成一个只能写的迭代器）。"}
+{"id":"library/core/src/io/borrowed_buf.rs:26:2c9a8f8a835e","translation":"/// 生命周期（lifetime，引用保持有效的时间段）`'data` 是对底层元素存活时间的一个限制。"}
+{"id":"library/core/src/io/borrowed_buf.rs:28:1c2e9f2dd36d","translation":"/// 这个类型最常用来管理字节，但它也能管理任何类型的元素。"}
+{"id":"library/core/src/io/borrowed_buf.rs:30:9033f82713a4","translation":"    /// 缓冲区底层的元素。"}
+{"id":"library/core/src/io/borrowed_buf.rs:32:0d38f6387908","translation":"    /// `self.buf` 中已知已经被填充的元素个数。"}
+{"id":"library/core/src/io/borrowed_buf.rs:34:25d1bf99d102","translation":"    /// `self.buf` 中整个还没填充的部分是否已经被明确地初始化过。"}
+{"id":"library/core/src/io/borrowed_buf.rs:60:d10898ed6842","translation":"/// 用一个已经完全初始化的切片创建一个新的 `BorrowedBuf`。"}
+{"id":"library/core/src/io/borrowed_buf.rs:73:08bd33b893b2","translation":"/// 用一个没有初始化的缓冲区创建一个新的 `BorrowedBuf`。"}
+{"id":"library/core/src/io/borrowed_buf.rs:81:19e42be97ae6","translation":"/// 用一个游标创建一个新的 `BorrowedBuf`。"}
+{"id":"library/core/src/io/borrowed_buf.rs:83:090b56412223","translation":"/// 请改用 `BorrowedCursor::with_unfilled_buf`，它是更安全的选择。"}
+{"id":"library/core/src/io/borrowed_buf.rs:101:eb671091c464","translation":"    /// 返回缓冲区的总容量。"}
+{"id":"library/core/src/io/borrowed_buf.rs:107:2e1c798f16a2","translation":"    /// 返回缓冲区中已填充部分的长度。"}
+{"id":"library/core/src/io/borrowed_buf.rs:113:2efbbc25d1fc","translation":"    /// 如果缓冲区已经初始化，返回 `true`。"}
+{"id":"library/core/src/io/borrowed_buf.rs:122:b2a3ccabcec3","translation":"    /// 返回一个指向缓冲区已填充部分的共享引用。"}
+{"id":"library/core/src/io/borrowed_buf.rs:132:d8555d89b3d4","translation":"    /// 返回一个指向缓冲区已填充部分的可变引用。"}
+{"id":"library/core/src/io/borrowed_buf.rs:142:3e4ec80998f4","translation":"    /// 返回一个指向缓冲区已填充部分的共享引用，并保留它原本的生命周期。"}
+{"id":"library/core/src/io/borrowed_buf.rs:152:3d3992a42402","translation":"    /// 返回一个指向缓冲区已填充部分的可变引用，并保留它原本的生命周期。"}
+{"id":"library/core/src/io/borrowed_buf.rs:162:5dc9402415e6","translation":"    /// 返回一个用于访问缓冲区未填充部分的游标。"}
+{"id":"library/core/src/io/borrowed_buf.rs:169:c3c8fdb8fc97","translation":"    /// 清空缓冲区，把已填充的区域重置为空。"}
+{"id":"library/core/src/io/borrowed_buf.rs:171:22c559baebd1","translation":"    /// 缓冲区里的内容不会被修改。"}
+{"id":"library/core/src/io/borrowed_buf.rs:178:f8666e81726e","translation":"    /// 断言（assert，声明某件事一定成立，不成立就报错）缓冲区未填充的部分已经初始化。"}
+{"id":"library/core/src/io/borrowed_buf.rs:180:1a3d626b92db","translation":"    /// # 安全要求"}
+{"id":"library/core/src/io/borrowed_buf.rs:182:997bcc556620","translation":"    /// 缓冲区里的所有元素都必须已经初始化。"}
+{"id":"library/core/src/io/borrowed_buf.rs:191:25cb814c8498","translation":"/// 对 [`BorrowedBuf`] 中未填充部分的一种可写视图（view，也就是从另一个角度访问同一块数据的方式）。"}
+{"id":"library/core/src/io/borrowed_buf.rs:193:99506819eb10","translation":"/// 未填充的部分可能还没有初始化；详情见 [`BorrowedBuf`]。"}
+{"id":"library/core/src/io/borrowed_buf.rs:195:8116b0aba244","translation":"/// 可以用 [`append`](BorrowedCursor::append) 直接往游标里写数据，"}
+{"id":"library/core/src/io/borrowed_buf.rs:196:c777b28f37c0","translation":"/// 也可以间接地写：先取得游标的一部分或全部所对应的一个切片，再往这个切片里写。在后一种"}
+{"id":"library/core/src/io/borrowed_buf.rs:197:1319fc9bb84c","translation":"/// （间接的）做法中，调用者必须在写完后调用 [`advance`](BorrowedCursor::advance)，"}
+{"id":"library/core/src/io/borrowed_buf.rs:198:13d33f72b7bf","translation":"/// 告诉游标已经写入了多少个元素。"}
+{"id":"library/core/src/io/borrowed_buf.rs:200:a2fe9ceb4b61","translation":"/// 元素一旦写入了游标，它们就会成为它底下那个"}

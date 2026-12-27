@@ -1,0 +1,32 @@
+{"id": "library/core/src/intrinsics/mod.rs:1156:165b9cab4d65", "translation": "/// 范围，或者发生了算术溢出，那么这个操作就是未定义行为。"}
+{"id": "library/core/src/intrinsics/mod.rs:1158:ef1617d3aaa5", "translation": "/// 这个intrinsic的稳定版本是 [`pointer::offset`]。"}
+{"id": "library/core/src/intrinsics/mod.rs:1165:f5bf6178bea1", "translation": "/// 以一个指针为基准计算偏移，结果可能会回绕（wrap，超出范围后从另一头继续）。"}
+{"id": "library/core/src/intrinsics/mod.rs:1167:833224d0bcac", "translation": "/// 把它实现成intrinsic，是为了避免来回转换成"}
+{"id": "library/core/src/intrinsics/mod.rs:1168:df81d251b3a8", "translation": "/// 整数，因为这种转换会妨碍某些优化。"}
+{"id": "library/core/src/intrinsics/mod.rs:1170:bb507bf6e7f5", "translation": "/// # 安全要求"}
+{"id": "library/core/src/intrinsics/mod.rs:1172:cf9b48d7fdd3", "translation": "/// 和 `offset` intrinsic不同，这个intrinsic并不限制"}
+{"id": "library/core/src/intrinsics/mod.rs:1173:5cb4746a2120", "translation": "/// 结果指针一定要指向某个已分配对象的内部，"}
+{"id": "library/core/src/intrinsics/mod.rs:1174:6ec47eca7e3a", "translation": "/// 或者正好指向它的末尾；而且它会按补码（two's complement）算术回绕。得到的"}
+{"id": "library/core/src/intrinsics/mod.rs:1175:64c55fad196a", "translation": "/// 结果值不一定能真的用来访问内存。"}
+{"id": "library/core/src/intrinsics/mod.rs:1177:c577cac5d469", "translation": "/// 这个intrinsic的稳定版本是 [`pointer::wrapping_offset`]。"}
+{"id": "library/core/src/intrinsics/mod.rs:1184:f77c9286d42e", "translation": "/// 取出 `slice_ptr` 的第 `index` 个元素，并且指针种类和传入切片时"}
+{"id": "library/core/src/intrinsics/mod.rs:1185:83a1b9dfb2ff", "translation": "/// 相同——所以是 `&mut [T] → &mut T`、`&[T] → &T`、"}
+{"id": "library/core/src/intrinsics/mod.rs:1186:2b09212ae41c", "translation": "/// `*mut [T] → *mut T` 或 `*const [T] → *const T`——并且不做边界检查。"}
+{"id": "library/core/src/intrinsics/mod.rs:1188:f0b0bcb2f81c", "translation": "/// 它是通过 `<usize as SliceIndex>::get(_unchecked)(_mut)` 暴露出来的，"}
+{"id": "library/core/src/intrinsics/mod.rs:1189:3b0426034102", "translation": "/// 并不打算用在别的地方。"}
+{"id": "library/core/src/intrinsics/mod.rs:1191:228c60b12d8a", "translation": "/// 在 MIR（编译器的中间表示）里，它会展开成 `{&, &mut, &raw const, &raw mut} (*slice_ptr)[index]`，"}
+{"id": "library/core/src/intrinsics/mod.rs:1192:a8c2f3ff45ac", "translation": "/// 具体是哪一种取决于涉及的类型，所以不需要后端支持。"}
+{"id": "library/core/src/intrinsics/mod.rs:1194:96b710cfbe4c", "translation": "/// # 安全要求"}
+{"id": "library/core/src/intrinsics/mod.rs:1196:530fdee9a7e8", "translation": "/// - `index < PtrMetadata(slice_ptr)`，也就是说，这个下标没有超出切片的范围；"}
+{"id": "library/core/src/intrinsics/mod.rs:1197:be9427068583", "translation": "/// - 由此得到的偏移仍然落在那块已分配内存的范围之内，这一点"}
+{"id": "library/core/src/intrinsics/mod.rs:1198:4f85dfffb7a6", "translation": "///   对引用来说总是成立，但对裸指针需要手动保证"}
+{"id": "library/core/src/intrinsics/mod.rs:1210:acaecf9c806e", "translation": "/// 按照一个掩码（mask）把指针里的一些比特位清零。"}
+{"id": "library/core/src/intrinsics/mod.rs:1212:7d5eb11b7282", "translation": "/// 注意，和大多数intrinsic不同，调用它是安全的；"}
+{"id": "library/core/src/intrinsics/mod.rs:1213:f47931b9934e", "translation": "/// 它不需要放在 `unsafe` 块里。"}
+{"id": "library/core/src/intrinsics/mod.rs:1214:48dd9032f075", "translation": "/// 因此，具体实现不能要求用户去维持"}
+{"id": "library/core/src/intrinsics/mod.rs:1215:57f66723062b", "translation": "/// 任何安全不变量（为了安全必须始终满足的条件）。"}
+{"id": "library/core/src/intrinsics/mod.rs:1217:f2ac458ce8ff", "translation": "/// 请考虑改用 [`pointer::mask`]。"}
+{"id": "library/core/src/intrinsics/mod.rs:1222:c5a2332f2a61", "translation": "/// 等同于相应的 `llvm.memcpy.p0i8.0i8.*` intrinsic，大小为"}
+{"id": "library/core/src/intrinsics/mod.rs:1223:63935e1953b9", "translation": "/// `count` * `size_of::<T>()`，对齐为 `align_of::<T>()`。"}
+{"id": "library/core/src/intrinsics/mod.rs:1225:4c9bb83e7507", "translation": "/// 这个intrinsic没有对应的公开版本。"}
+{"id": "library/core/src/intrinsics/mod.rs:1229:03bfb5d3a044", "translation": "/// 等同于相应的 `llvm.memmove.p0i8.0i8.*` intrinsic，大小为"}

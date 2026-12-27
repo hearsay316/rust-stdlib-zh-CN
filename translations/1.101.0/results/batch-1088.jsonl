@@ -1,0 +1,28 @@
+{"id":"library/core/src/ptr/mod.rs:956:374881865ac0","translation":"/// 用无来源信息的指针进行非零大小的内存访问是未定义行为（UB）。无来源信息的指针"}
+{"id":"library/core/src/ptr/mod.rs:957:427a953e58b1","translation":"/// 只不过是一个伪装的 `usize` 地址。"}
+{"id":"library/core/src/ptr/mod.rs:959:2275e005d703","translation":"/// 这和 `addr as *mut T` 不同，后者创建的指针会选取一个之前"}
+{"id":"library/core/src/ptr/mod.rs:960:fae52916bebd","translation":"/// 暴露的来源信息。关于那个操作的更多细节，请看 [`with_exposed_provenance_mut`]。"}
+{"id":"library/core/src/ptr/mod.rs:962:9d3999e1f90f","translation":"/// 这是一个[严格的来源信息（Strict Provenance）][crate::ptr#strict-provenance] API。"}
+{"id":"library/core/src/ptr/mod.rs:978:e0e63a992394","translation":"/// 创建一个新指针，它是悬垂的，但非空并且满足对齐要求。"}
+{"id":"library/core/src/ptr/mod.rs:980:2d85b78a2cdc","translation":"/// 这对于初始化那些延迟分配内存的类型很有用，就像"}
+{"id":"library/core/src/ptr/mod.rs:981:982fe14525fe","translation":"/// `Vec::new` 所做的那样。"}
+{"id":"library/core/src/ptr/mod.rs:983:8e83c8c3b3fe","translation":"/// 注意，返回的指针的地址有可能"}
+{"id":"library/core/src/ptr/mod.rs:984:180692a6ef75","translation":"/// 是一个有效指针的地址，这意味着不能把它用作"}
+{"id":"library/core/src/ptr/mod.rs:985:c1819a98a81f","translation":"/// 表示“尚未初始化”的哨兵值。"}
+{"id":"library/core/src/ptr/mod.rs:986:eaf3bacec163","translation":"/// 延迟分配内存的类型必须用其他方式来跟踪初始化状态。"}
+{"id":"library/core/src/ptr/mod.rs:995:3e2f2a6ffb77","translation":"/// 把一个地址转换回指针，并带上一些之前“暴露”的"}
+{"id":"library/core/src/ptr/mod.rs:996:de63e75c7640","translation":"/// [来源信息][crate::ptr#provenance]。"}
+{"id":"library/core/src/ptr/mod.rs:998:577502bb4482","translation":"/// 这完全等价于 `addr as *const T`。返回的指针的来源信息是"}
+{"id":"library/core/src/ptr/mod.rs:999:cb22d782c927","translation":"/// *某个*之前被暴露过的指针的来源信息，暴露的方式是把它传给"}
+{"id":"library/core/src/ptr/mod.rs:1000:e176bdfb5902","translation":"/// [`expose_provenance`][pointer::expose_provenance]，或者做一个 `ptr as usize` 转换。此外，"}
+{"id":"library/core/src/ptr/mod.rs:1001:172d23b1abc8","translation":"/// 不受 Rust 抽象机控制的内存（例如 MMIO 寄存器）"}
+{"id":"library/core/src/ptr/mod.rs:1002:008feb71b4c9","translation":"/// 总是被认为可以用暴露的来源信息访问，只要这块内存和"}
+{"id":"library/core/src/ptr/mod.rs:1003:ea65eed84915","translation":"/// 抽象机会使用的内存（例如栈、堆和静态变量）不相交。"}
+{"id":"library/core/src/ptr/mod.rs:1005:f6c257e908b3","translation":"/// 究竟会选取哪个来源信息并未指定。编译器会尽最大努力为你选取"}
+{"id":"library/core/src/ptr/mod.rs:1006:eecf46921baf","translation":"/// “正确的”来源信息（不管它是什么），但目前我们无法提供任何"}
+{"id":"library/core/src/ptr/mod.rs:1007:debdb6c388fe","translation":"/// 关于得到的指针会有哪个来源信息的保证——因此也"}
+{"id":"library/core/src/ptr/mod.rs:1008:49893540a436","translation":"/// 没有明确的规范说明得到的指针可以访问哪些内存。"}
+{"id":"library/core/src/ptr/mod.rs:1010:38bffda05e87","translation":"/// 如果*没有*之前“暴露”的来源信息能为返回的指针的"}
+{"id":"library/core/src/ptr/mod.rs:1011:a47d75d17be7","translation":"/// 使用方式提供依据，程序就有未定义行为。特别是，别名规则仍然适用："}
+{"id":"library/core/src/ptr/mod.rs:1012:1c684e543566","translation":"/// 由于别名访问而失效的指针和引用不能再"}
+{"id":"library/core/src/ptr/mod.rs:1013:e06672900d44","translation":"/// 使用，即使它们已经被暴露过！"}

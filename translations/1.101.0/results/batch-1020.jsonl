@@ -1,0 +1,28 @@
+{"id": "library/core/src/pin.rs:1697:bbe347c3ec00", "translation": "    /// `Pin` 类型实现了不安全的 trait `PinSafePointer`，它本质上要求"}
+{"id": "library/core/src/pin.rs:1698:d80d150f7e18", "translation": "    /// 这个类型没有恶意的 `Deref` 或 `DerefMut` 实现。不过，如果没有这个"}
+{"id": "library/core/src/pin.rs:1699:625377c97507", "translation": "    /// 辅助模块，下游 crate 就能写 `impl DerefMut for Pin<LocalType>`，只要"}
+{"id": "library/core/src/pin.rs:1700:aa2324aab486", "translation": "    /// 它不和标准库提供的实现重叠。这是因为 `Pin` 是"}
+{"id": "library/core/src/pin.rs:1701:1bfe1cedd0d5", "translation": "    /// `#[fundamental]` 的，所以标准库承诺永远不会为 `Pin` 实现它今天没有"}
+{"id": "library/core/src/pin.rs:1702:df1eb6ec9802", "translation": "    /// 实现的 trait。"}
+{"id": "library/core/src/pin.rs:1704:57de597fb402", "translation": "    /// 不过，这是有问题的。下游 crate 可以为下面的东西实现 `DerefMut`："}
+{"id": "library/core/src/pin.rs:1705:26895ad10b50", "translation": "    /// `Pin<&LocalType>`，而且可以是恶意地实现。为了防止这一点，"}
+{"id": "library/core/src/pin.rs:1706:ab90218abfd7", "translation": "    /// `Pin` 的实现委托给了这个辅助模块。由于 `helper::Pin` 不是 `#[fundamental]` 的，"}
+{"id": "library/core/src/pin.rs:1707:135e1d20eb72", "translation": "    /// 孤儿规则假定标准库将来可能为 `helper::Pin<&_>` 实现 `helper::DerefMut`。"}
+{"id": "library/core/src/pin.rs:1708:6af08448c807", "translation": "    /// 因此，下游 crate 不能再为"}
+{"id": "library/core/src/pin.rs:1709:28e51be45d03", "translation": "    /// `Pin<&_>` 提供 `DerefMut` 的实现，因为它可能和一个 trait 实现重叠，而根据"}
+{"id": "library/core/src/pin.rs:1710:827d2ef7725c", "translation": "    /// 孤儿规则，标准库可以在将来的版本中不破坏兼容性地引入这个实现。"}
+{"id": "library/core/src/pin.rs:1712:8846baef9ebb", "translation": "    /// 这修复的问题见 <https://github.com/rust-lang/rust/issues/85099>。"}
+{"id": "library/core/src/pin.rs:1761:d7e1dda19629", "translation": "/// `Target` 类型被限制为 `Unpin` 类型，因为获得一个指向"}
+{"id": "library/core/src/pin.rs:1762:4bf9a6dbe7c6", "translation": "/// 已固定的值的可变引用是不安全的。"}
+{"id": "library/core/src/pin.rs:1764:a6dc7ec8c45b", "translation": "/// 出于健全性的原因，为 `Pin<T>` 实现 `DerefMut` 会被拒绝，即使 `T` 是"}
+{"id": "library/core/src/pin.rs:1765:76d4643f7b2f", "translation": "/// 这个 impl 块没有覆盖的本地类型。（由于 `Pin` 是 [fundamental] 的，这样的实现"}
+{"id": "library/core/src/pin.rs:1766:09938847e948", "translation": "/// 通常是可能的。）"}
+{"id": "library/core/src/pin.rs:1768:6bc82e66abaf", "translation": "/// [fundamental]: ../../reference/items/implementations.html#r-items.impl.trait.fundamental"}
+{"id": "library/core/src/pin.rs:1835:4b22d4ca83ba", "translation": "/// 一个 trait，表明这是一个和"}
+{"id": "library/core/src/pin.rs:1836:6d0c99a4b57a", "translation": "/// [`Pin`] 结合时不会行为不当的指针。"}
+{"id": "library/core/src/pin.rs:1838:8699b1d3284d", "translation": "/// 注意，出于向后兼容的原因，可以创建一个"}
+{"id": "library/core/src/pin.rs:1839:cc7a5302b5a9", "translation": "/// 没有实现这个 trait 的指针类型 `P` 的 [`Pin<P>`]。不过，"}
+{"id": "library/core/src/pin.rs:1840:962fb4a8a26b", "translation": "/// 只有当 `<P as Deref>::Target` 实现 `Unpin` 时，这样做才是安全的，"}
+{"id": "library/core/src/pin.rs:1841:8802d6d7f732", "translation": "/// 这意味着固定没有任何效果。"}
+{"id": "library/core/src/pin.rs:1843:4270ecd86464", "translation": "/// # 安全要求"}
+{"id": "library/core/src/pin.rs:1845:bfab16637b04", "translation": "/// 实现这个 trait 的类型不能对"}

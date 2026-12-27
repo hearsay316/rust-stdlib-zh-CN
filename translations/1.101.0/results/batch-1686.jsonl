@@ -1,0 +1,31 @@
+{"id":"library/std/src/sync/mpmc/mod.rs:41:b4cb61ddfd0f","translation":"//! 应用程序会继续 [`unwrap`] 这个模块返回的结果，"}
+{"id":"library/std/src/sync/mpmc/mod.rs:42:85770517517b","translation":"//! 这样如果一个线程意外死掉，失败就会在线程之间传播。"}
+{"id":"library/std/src/sync/mpmc/mod.rs:44:bc57c390745a","translation":"//! [`unwrap`]: Result::unwrap"}
+{"id":"library/std/src/sync/mpmc/mod.rs:46:3c5d2efb2195","translation":"//! # 示例"}
+{"id":"library/std/src/sync/mpmc/mod.rs:48:0415ffc824b2","translation":"//! 简单用法："}
+{"id":"library/std/src/sync/mpmc/mod.rs:64:e5acccf31b7e","translation":"//! 共享用法："}
+{"id":"library/std/src/sync/mpmc/mod.rs:99:8dc4808bd066","translation":"//! 传播 panic："}
+{"id":"library/std/src/sync/mpmc/mod.rs:158:c057ad43ee0f","translation":"/// 创建一个新的异步通道，返回发送者/接收者两半。"}
+{"id":"library/std/src/sync/mpmc/mod.rs:160:0dc55a8b413a","translation":"/// 在 [`Sender`] 上发送的所有数据都会在 [`Receiver`] 上"}
+{"id":"library/std/src/sync/mpmc/mod.rs:161:885081fa4d55","translation":"/// 变得可用，顺序和发送时相同，没有任何 [`send`] 会阻塞调用它的"}
+{"id":"library/std/src/sync/mpmc/mod.rs:162:778296bcf9d3","translation":"/// 线程（这个通道有一个“无限缓冲区”，这和 [`sync_channel`] 不同，"}
+{"id":"library/std/src/sync/mpmc/mod.rs:163:317ad2bf1c19","translation":"/// 后者在达到缓冲区上限后会阻塞）。[`recv`] 会阻塞，直到"}
+{"id":"library/std/src/sync/mpmc/mod.rs:164:74016b4b2b79","translation":"/// 有消息可用，只要至少还有一个 [`Sender`] 活着（包括克隆）。"}
+{"id":"library/std/src/sync/mpmc/mod.rs:166:33349c7f7d82","translation":"/// [`Sender`] 可以被克隆，以便多次 [`send`] 到同一个通道。"}
+{"id":"library/std/src/sync/mpmc/mod.rs:167:9aef3501582c","translation":"/// [`Receiver`] 也可以被克隆，从而有多个接收者。"}
+{"id":"library/std/src/sync/mpmc/mod.rs:169:09262a26b315","translation":"/// 如果 [`Receiver`] 断开了连接，而此时正在试图 [`send`]，用"}
+{"id":"library/std/src/sync/mpmc/mod.rs:170:32705e62e804","translation":"/// [`Sender`]，那么 [`send`] 方法会返回一个 [`SendError`]。类似地，如果"}
+{"id":"library/std/src/sync/mpmc/mod.rs:171:3bd7f4fe07c9","translation":"/// [`Sender`] 断开了连接，而此时正在试图 [`recv`]，那么 [`recv`] 方法会"}
+{"id":"library/std/src/sync/mpmc/mod.rs:172:941552268c2d","translation":"/// 返回一个 [`RecvError`]。"}
+{"id":"library/std/src/sync/mpmc/mod.rs:174:e87d9d7501d6","translation":"/// [`send`]: Sender::send"}
+{"id":"library/std/src/sync/mpmc/mod.rs:175:82d081a5e9dd","translation":"/// [`recv`]: Receiver::recv"}
+{"id":"library/std/src/sync/mpmc/mod.rs:177:674e2663a5a6","translation":"/// # 示例"}
+{"id":"library/std/src/sync/mpmc/mod.rs:207:2bf917405723","translation":"/// 创建一个新的同步的有界通道。"}
+{"id":"library/std/src/sync/mpmc/mod.rs:209:056b5eb4a1c5","translation":"/// 在 [`Sender`] 上发送的所有数据都会在 [`Receiver`] 上"}
+{"id":"library/std/src/sync/mpmc/mod.rs:210:f76768c32360","translation":"/// 变得可用，顺序和发送时相同。和异步的 [`channel`] 一样，"}
+{"id":"library/std/src/sync/mpmc/mod.rs:211:27e1ef0a8681","translation":"/// [`Receiver`] 会阻塞，直到有消息可用。不过 `sync_channel`"}
+{"id":"library/std/src/sync/mpmc/mod.rs:212:e4e00c1a8388","translation":"/// 在发送者的语义上有很大不同。"}
+{"id":"library/std/src/sync/mpmc/mod.rs:214:f0587b26cabb","translation":"/// 这个通道有一个内部缓冲区，消息会在其中排队。"}
+{"id":"library/std/src/sync/mpmc/mod.rs:215:697eef8cad5e","translation":"/// `bound` 指定缓冲区的大小。当内部缓冲区满了，"}
+{"id":"library/std/src/sync/mpmc/mod.rs:216:ad009fd34388","translation":"/// 之后的发送会*阻塞*，等待缓冲区腾出空间。注意"}
+{"id":"library/std/src/sync/mpmc/mod.rs:217:4ae19a2f85f0","translation":"/// 缓冲区大小为 0 是有效的，在这种情况下它变成“会合通道”"}

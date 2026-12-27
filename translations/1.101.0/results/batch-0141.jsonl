@@ -1,0 +1,33 @@
+{"id":"library/alloc/src/fmt.rs:431:42297b0600b7","translation":"//! 像下面这样："}
+{"id":"library/alloc/src/fmt.rs:477:3859c3cd93d9","translation":"//! ### `fmt::Display` 与 `fmt::Debug`"}
+{"id":"library/alloc/src/fmt.rs:479:630c25b67adb","translation":"//! 这两个格式化 trait 各有各的用途："}
+{"id":"library/alloc/src/fmt.rs:481:9b331423ec00","translation":"//! - 实现 [`fmt::Display`][`Display`]，意味着承诺这个类型在任何时候都能"}
+{"id":"library/alloc/src/fmt.rs:482:5131e9e14d5c","translation":"//!   被忠实地表示成一个 UTF-8 字符串。**并不**指望"}
+{"id":"library/alloc/src/fmt.rs:483:ab3606a94bc3","translation":"//!   所有类型都实现 [`Display`] trait。"}
+{"id":"library/alloc/src/fmt.rs:484:7afd273287ae","translation":"//! - **所有**公开类型都应该实现 [`fmt::Debug`][`Debug`]。"}
+{"id":"library/alloc/src/fmt.rs:485:1a81a6063629","translation":"//!   它的输出通常会尽可能忠实地反映内部状态。"}
+{"id":"library/alloc/src/fmt.rs:486:e715344ad925","translation":"//!   [`Debug`] trait 的目的是方便调试 Rust 代码。在"}
+{"id":"library/alloc/src/fmt.rs:487:b9b0ea2fdc64","translation":"//!   大多数情况下，用 `#[derive(Debug)]` 就足够了，也推荐这样做。"}
+{"id":"library/alloc/src/fmt.rs:489:2f2f97817c6d","translation":"//! 下面是这两个 trait 的输出的一些例子："}
+{"id":"library/alloc/src/fmt.rs:497:3a9ba434cea2","translation":"//! # 相关的宏"}
+{"id":"library/alloc/src/fmt.rs:499:6dd841a5234e","translation":"//! [`format!`] 家族里有一些相关的宏（macro，一种能自动生成代码的写法）。目前"}
+{"id":"library/alloc/src/fmt.rs:500:f973e48a72c3","translation":"//! 已经实现的有："}
+{"id":"library/alloc/src/fmt.rs:513:6e965bceb76a","translation":"//! ### `write!`"}
+{"id":"library/alloc/src/fmt.rs:515:74c5cee6f0ab","translation":"//! [`write!`] 和 [`writeln!`] 是两个宏，用来把格式化字符串"}
+{"id":"library/alloc/src/fmt.rs:516:5fb71bc4a0fa","translation":"//! 输出到指定的流（stream，可以连续写入数据的地方）。这样做是为了避免为"}
+{"id":"library/alloc/src/fmt.rs:517:6559d4888679","translation":"//! 格式化字符串做中间的内存分配，而是直接写出输出。在内部，这个"}
+{"id":"library/alloc/src/fmt.rs:518:d39a88bc6bde","translation":"//! 函数实际上调用的是 [`write_fmt`] 函数，它定义在"}
+{"id":"library/alloc/src/fmt.rs:519:f909b192ce1e","translation":"//! [`std::io::Write`] 和 [`std::fmt::Write`] trait 上。用法示例如下："}
+{"id":"library/alloc/src/fmt.rs:528:cf374dad5531","translation":"//! ### `print!`"}
+{"id":"library/alloc/src/fmt.rs:530:160c7e3f74e3","translation":"//! 这个宏和 [`println!`] 把输出写到标准输出（stdout）。和 [`write!`]"}
+{"id":"library/alloc/src/fmt.rs:531:c5d48b568ed5","translation":"//! 宏一样，这些宏的目标是避免在"}
+{"id":"library/alloc/src/fmt.rs:532:9e07d1ee3910","translation":"//! 打印输出时做中间的内存分配。用法示例如下："}
+{"id":"library/alloc/src/fmt.rs:538:21b5e09f3584","translation":"//! ### `eprint!`"}
+{"id":"library/alloc/src/fmt.rs:540:c28125e0873d","translation":"//! [`eprint!`] 和 [`eprintln!`] 这两个宏分别与"}
+{"id":"library/alloc/src/fmt.rs:541:4413a3c73473","translation":"//! [`print!`] 和 [`println!`] 完全相同，只是它们把"}
+{"id":"library/alloc/src/fmt.rs:542:ea5400bb94e2","translation":"//! 输出写到标准错误（stderr）。"}
+{"id":"library/alloc/src/fmt.rs:544:9d3e3464c518","translation":"//! ### `format_args!`"}
+{"id":"library/alloc/src/fmt.rs:546:b91ae2b2a0c9","translation":"//! [`format_args!`] 是一个有点特别的宏，用来安全地传递"}
+{"id":"library/alloc/src/fmt.rs:547:4e5a932fd32a","translation":"//! 一个描述格式化字符串的不透明（看不到内部实现）对象。这个对象"}
+{"id":"library/alloc/src/fmt.rs:548:598c404c0de1","translation":"//! 创建时不需要任何堆分配（在运行时向系统申请内存），它只"}
+{"id":"library/alloc/src/fmt.rs:549:8a880f7894de","translation":"//! 引用栈上（函数调用时临时使用的内存）的信息。在内部，所有的"}

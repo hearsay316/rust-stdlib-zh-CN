@@ -1,0 +1,33 @@
+{"id": "library/alloc/src/rcs/rc.rs:623:c2b3d952fbce", "translation": "    /// 并且这块内存都用 `0` 字节填满了；如果分配内存失败，就返回一个错误"}
+{"id": "library/alloc/src/rcs/rc.rs:625:2e7fa1e0db62", "translation": "    /// 请看 [`MaybeUninit::zeroed`][zeroed]，那里有这个方法的"}
+{"id": "library/alloc/src/rcs/rc.rs:626:5156569ec73e", "translation": "    /// 正确用法和错误用法的例子。"}
+{"id": "library/alloc/src/rcs/rc.rs:628:9bedb06f3a46", "translation": "    /// # 示例"}
+{"id": "library/alloc/src/rcs/rc.rs:642:fd24ca5265fa", "translation": "    /// [zeroed]: mem::MaybeUninit::zeroed"}
+{"id": "library/alloc/src/rcs/rc.rs:655:721c4014bbfc", "translation": "    /// 构造一个新的 `Pin<Rc<T>>`。如果 `T` 没有实现 [`Unpin`]，那么"}
+{"id": "library/alloc/src/rcs/rc.rs:656:8b22703573c5", "translation": "    /// `value` 就会被固定（钉住，pin）在内存里，不能再被移动。"}
+{"id": "library/alloc/src/rcs/rc.rs:667:cce4e4abba90", "translation": "    /// 用给定的分配器（申请和归还内存的部件）构造一个新的 `Rc`。"}
+{"id": "library/alloc/src/rcs/rc.rs:669:65b64810ca0d", "translation": "    /// # 示例"}
+{"id": "library/alloc/src/rcs/rc.rs:691:bd36169b6c9e", "translation": "    /// 用给定的分配器构造一个新的 `Rc`，里面的内容尚未初始化。"}
+{"id": "library/alloc/src/rcs/rc.rs:693:acf18cde1cf2", "translation": "    /// # 示例"}
+{"id": "library/alloc/src/rcs/rc.rs:730:0b363847c19c", "translation": "    /// 构造一个新的 `Rc`，里面的内容尚未初始化，"}
+{"id": "library/alloc/src/rcs/rc.rs:731:62d93ffb5921", "translation": "    /// 并且这块内存都用 `0` 字节填满了；使用的是给定的分配器。"}
+{"id": "library/alloc/src/rcs/rc.rs:733:ec8b2744a592", "translation": "    /// 请看 [`MaybeUninit::zeroed`][zeroed]，那里有这个方法的"}
+{"id": "library/alloc/src/rcs/rc.rs:734:c5ad282cb1c6", "translation": "    /// 正确用法和错误用法的例子。"}
+{"id": "library/alloc/src/rcs/rc.rs:736:b2a72bf4c51d", "translation": "    /// # 示例"}
+{"id": "library/alloc/src/rcs/rc.rs:750:6fabf15cb0b6", "translation": "    /// [zeroed]: mem::MaybeUninit::zeroed"}
+{"id": "library/alloc/src/rcs/rc.rs:768:26f74155cb7e", "translation": "    /// 用给定的分配器构造一个新的 `Rc<T, A>`，同时交给你一个指向这块已分配内存的 `Weak<T, A>`，"}
+{"id": "library/alloc/src/rcs/rc.rs:769:dfe64fa1a981", "translation": "    /// 这样你就能构造出一个 `T`，它里面保存着一个指向它自己的弱指针（不会让所指的值一直留在内存里的指针）。"}
+{"id": "library/alloc/src/rcs/rc.rs:771:6818fd2a65fe", "translation": "    /// 一般来说，一个直接或"}
+{"id": "library/alloc/src/rcs/rc.rs:772:5565ec051c4a", "translation": "    /// 间接引用自身的结构体，不应该持有指向自身的强引用（会让所指的值一直留在内存里的引用），以免造成内存泄漏（该归还的内存一直没归还）。"}
+{"id": "library/alloc/src/rcs/rc.rs:773:25e22b1dbb29", "translation": "    /// 用这个函数，你就能在初始化"}
+{"id": "library/alloc/src/rcs/rc.rs:774:486f2d2da3f7", "translation": "    /// `T` 的时候拿到这个弱指针，这时 `Rc<T, A>` 还没有创建出来，于是你就可以"}
+{"id": "library/alloc/src/rcs/rc.rs:775:828b118be88f", "translation": "    /// 克隆这个弱指针，并把它存进 `T` 里面。"}
+{"id": "library/alloc/src/rcs/rc.rs:777:82ccda50eee4", "translation": "    /// `new_cyclic_in` 会先为 `Rc<T, A>` 分配由它管理的那块内存，"}
+{"id": "library/alloc/src/rcs/rc.rs:778:6365bec17ce8", "translation": "    /// 然后调用你传入的闭包（可以当作值传来传去的函数），并把指向这块内存的 `Weak<T, A>` 交给它，"}
+{"id": "library/alloc/src/rcs/rc.rs:779:3211dbc90799", "translation": "    /// 这之后才完成 `Rc<T, A>` 的构造：它会把"}
+{"id": "library/alloc/src/rcs/rc.rs:780:be6a8ce5c09a", "translation": "    /// 你的闭包返回的 `T` 放进这块内存。"}
+{"id": "library/alloc/src/rcs/rc.rs:782:9a96131ea0fe", "translation": "    /// 因为在 `Rc<T, A>::new_cyclic_in` 返回之前，新的 `Rc<T, A>` 还没有完全构造好，"}
+{"id": "library/alloc/src/rcs/rc.rs:783:a2c034d4cdc5", "translation": "    /// 所以在你的闭包里对这个弱引用调用 [`upgrade`] 会"}
+{"id": "library/alloc/src/rcs/rc.rs:784:95143adedf48", "translation": "    /// 失败，得到一个 `None` 值。"}
+{"id": "library/alloc/src/rcs/rc.rs:786:55e1df6fcf5b", "translation": "    /// # 可能引发 panic 的情况"}
+{"id": "library/alloc/src/rcs/rc.rs:788:14dbf56c02b4", "translation": "    /// 如果 `data_fn` 发生了 panic（程序报错并中断当前操作），这个 panic 会接着传给调用者，而那个"}
