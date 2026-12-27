@@ -1401,7 +1401,7 @@ macro_rules! int_impl {
         /// #![feature(disjoint_bitor)]
         ///
         /// assert_eq!(
-        ///     // SAFETY: `1` and `-2` have no ones in common.
+        ///     // SAFETY: `1` 和 `-2` 没有共同为 1 的二进制位。
         #[doc = concat!("    unsafe { 1_", stringify!($SelfT), ".unchecked_disjoint_bitor(-2) },")]
         ///     -1,
         /// );
@@ -2691,7 +2691,7 @@ macro_rules! int_impl {
         ///
         /// ```
         /// #![feature(signed_bigint_helpers)]
-        /// // Only the most significant word is signed.
+        /// // 只有最高的那个字（word）带符号。
         /// //
         #[doc = concat!("//   10  MAX    (a = 10 × 2^", stringify!($BITS), " + 2^", stringify!($BITS), " - 1)")]
         #[doc = concat!("// + -5    9    (b = -5 × 2^", stringify!($BITS), " + 9)")]
@@ -2797,7 +2797,7 @@ macro_rules! int_impl {
         ///
         /// ```
         /// #![feature(signed_bigint_helpers)]
-        /// // Only the most significant word is signed.
+        /// // 只有最高的那个字（word）带符号。
         /// //
         #[doc = concat!("//    6    8    (a = 6 × 2^", stringify!($BITS), " + 8)")]
         #[doc = concat!("// - -5    9    (b = -5 × 2^", stringify!($BITS), " + 9)")]

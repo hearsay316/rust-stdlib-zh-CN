@@ -45,7 +45,7 @@ use crate::{array, ptr, ub_checks};
 /// ```
 /// use std::slice;
 ///
-/// // manifest a slice for a single element
+/// // 为单个元素构造一个切片
 /// let x = 42;
 /// let ptr = &x as *const _;
 /// let slice = unsafe { slice::from_raw_parts(ptr, 1) };
@@ -64,19 +64,19 @@ use crate::{array, ptr, ub_checks};
 ///     let snd_start = snd.as_ptr();
 ///     assert_eq!(fst_end, snd_start, "Slices must be contiguous!");
 ///     unsafe {
-///         // The assertion above ensures `fst` and `snd` are contiguous, but they might
-///         // still be contained within _different allocations_, in which case
-///         // creating this slice is undefined behavior.
+///         // 上面的断言保证了 `fst` 和 `snd` 是连续的，但它们仍可能
+///         // 分别位于*不同的分配*（不同的内存块）中，这种情况下
+///         // 创建这个切片就是未定义行为。
 ///         slice::from_raw_parts(fst.as_ptr(), fst.len() + snd.len())
 ///     }
 /// }
 ///
 /// fn main() {
-///     // `a` and `b` are different allocations...
+///     // `a` 和 `b` 属于不同的分配……
 ///     let a = 42;
 ///     let b = 27;
-///     // ... which may nevertheless be laid out contiguously in memory: | a | b |
-///     let _ = join_slices(slice::from_ref(&a), slice::from_ref(&b)); // UB
+///     // ……但它们在内存中仍然可能连续排列：| a | b |
+///     let _ = join_slices(slice::from_ref(&a), slice::from_ref(&b)); // 未定义行为
 /// }
 /// ```
 ///
@@ -89,26 +89,26 @@ use crate::{array, ptr, ub_checks};
 /// ```
 /// use std::slice;
 ///
-/// /// Sum the elements of an FFI slice.
+/// /// 把一个 FFI（外部函数接口）切片里的元素加起来。
 /// ///
-/// /// # Safety
+/// /// # 安全要求
 /// ///
-/// /// If ptr is not NULL, it must be correctly aligned and
-/// /// point to `len` initialized items of type `f32`.
+/// /// 如果 ptr 不是 NULL，它必须正确对齐，并且
+/// /// 指向 `len` 个类型为 `f32` 的已初始化的元素。
 /// unsafe extern "C" fn sum_slice(ptr: *const f32, len: usize) -> f32 {
 ///     let data = if ptr.is_null() {
-///         // `len` is assumed to be 0.
+///         // 这里假定 `len` 为 0。
 ///         &[]
 ///     } else {
-///         // SAFETY: see function docstring.
+///         // SAFETY: 见函数的文档注释。
 ///         unsafe { slice::from_raw_parts(ptr, len) }
 ///     };
 ///     data.into_iter().sum()
 /// }
 ///
-/// // This could be the result of C++'s std::vector::data():
+/// // 这可能是 C++ 的 std::vector::data() 返回的结果：
 /// let ptr = std::ptr::null();
-/// // And this could be std::vector::size():
+/// // 而这可能是 std::vector::size() 的结果：
 /// let len = 0;
 /// assert_eq!(unsafe { sum_slice(ptr, len) }, 0.0);
 /// ```

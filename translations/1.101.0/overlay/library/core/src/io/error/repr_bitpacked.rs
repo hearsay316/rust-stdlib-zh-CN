@@ -71,12 +71,12 @@
 //!
 //! ```ignore (exposition-only)
 //! union Repr {
-//!     // holds integer (Simple/Os) variants, and
-//!     // provides access to the tag bits.
+//!     // 存放整数（Simple/Os）类型的变体，并且
+//!     // 提供对标签位的访问。
 //!     bits: NonZero<u64>,
-//!     // Tag is 0, so this is stored untagged.
+//!     // 标签为 0，所以这个是不带标签存储的。
 //!     msg: &'static SimpleMessage,
-//!     // Tagged (offset) `Box<Custom>` pointer.
+//!     // 带标签的（带偏移的）`Box<Custom>` 指针。
 //!     tagged_custom: NonNull<()>,
 //! }
 //! ```

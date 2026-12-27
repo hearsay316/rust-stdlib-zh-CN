@@ -78,7 +78,7 @@ pub impl(self) trait OsStringExt {
     /// use std::ffi::OsString;
     /// use std::os::windows::prelude::*;
     ///
-    /// // UTF-16 encoding for "Unicode".
+    /// // "Unicode" 的 UTF-16 编码。
     /// let source = [0x0055, 0x006E, 0x0069, 0x0063, 0x006F, 0x0064, 0x0065];
     ///
     /// let string = OsString::from_wide(&source[..]);
@@ -112,7 +112,7 @@ pub impl(self) trait OsStrExt {
     /// use std::ffi::OsString;
     /// use std::os::windows::prelude::*;
     ///
-    /// // UTF-16 encoding for "Unicode".
+    /// // "Unicode" 的 UTF-16 编码。
     /// let source = [0x0055, 0x006E, 0x0069, 0x0063, 0x006F, 0x0064, 0x0065];
     ///
     /// let string = OsString::from_wide(&source[..]);

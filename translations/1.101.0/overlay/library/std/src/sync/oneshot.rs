@@ -18,19 +18,19 @@ use crate::{error, fmt};
 ///
 /// let (sender, receiver) = oneshot::channel();
 ///
-/// // Spawn off an expensive computation.
+/// // 另起一个线程，做一项很耗时的计算。
 /// thread::spawn(move || {
 /// #   fn expensive_computation() -> i32 { 42 }
 ///     sender.send(expensive_computation()).unwrap();
-///     // `sender` is consumed by `send`, so we cannot use it anymore.
+///     // `sender` 被 `send` 消耗掉了，所以我们不能再使用它了。
 /// });
 ///
 /// # fn do_other_work() -> i32 { 42 }
 /// do_other_work();
 ///
-/// // Let's see what that answer was...
+/// // 来看看刚才那个答案是什么……
 /// println!("{:?}", receiver.recv().unwrap());
-/// // `receiver` is consumed by `recv`, so we cannot use it anymore.
+/// // `receiver` 被 `recv` 消耗掉了，所以我们不能再使用它了。
 /// ```
 #[must_use]
 #[unstable(feature = "oneshot_channel", issue = "143674")]
@@ -107,7 +107,7 @@ impl<T> Sender<T> {
     /// let (tx, rx) = oneshot::channel();
     ///
     /// thread::spawn(move || {
-    ///     // Perform some computation.
+    ///     // 做一些计算。
     ///     let result = 2 + 2;
     ///     tx.send(result).unwrap();
     /// });
@@ -214,7 +214,7 @@ impl<T> Receiver<T> {
     ///     tx.send("Done!").unwrap();
     /// });
     ///
-    /// // This will block until the message arrives.
+    /// // 这里会阻塞（停下来等待），直到消息到来。
     /// println!("{}", rx.recv().unwrap());
     /// ```
     #[unstable(feature = "oneshot_channel", issue = "143674")]
@@ -273,7 +273,7 @@ impl<T> Receiver<T> {
     ///     sender.send(42).unwrap();
     /// });
     ///
-    /// // Keep trying until we get the message, doing other work in the process.
+    /// // 不断尝试，直到拿到消息为止，中间顺便做点别的工作。
     /// loop {
     ///     match receiver.try_recv() {
     ///         Ok(value) => {
@@ -281,7 +281,7 @@ impl<T> Receiver<T> {
     ///             break;
     ///         }
     ///         Err(oneshot::TryRecvError::Empty(rx)) => {
-    ///             // Retake ownership of the receiver.
+    ///             // 重新拿回接收端的所有权。
     ///             receiver = rx;
     /// #           fn do_other_work() { thread::sleep(Duration::from_millis(25)); }
     ///             do_other_work();
@@ -316,7 +316,7 @@ impl<T> Receiver<T> {
     ///     sender.send("Success!").unwrap();
     /// });
     ///
-    /// // Wait up to 1 second for the message
+    /// // 等待消息，最多等 1 秒
     /// match receiver.recv_timeout(Duration::from_secs(1)) {
     ///     Ok(msg) => println!("Received: {}", msg),
     ///     Err(oneshot::RecvTimeoutError::Timeout(_)) => println!("Timed out!"),
@@ -408,20 +408,20 @@ pub enum TryRecvError<T> {
 /// let (sender, receiver) = oneshot::channel();
 ///
 /// let send_failure = thread::spawn(move || {
-///     // Simulate a long computation that takes longer than our timeout.
+///     // 模拟一次很长的计算，它花的时间比我们设置的超时时间还长。
 ///     thread::sleep(Duration::from_millis(250));
 ///
-///     // This will likely fail to send because we drop the receiver in the main thread.
+///     // 这里的发送很可能会失败，因为我们在主线程里丢弃了接收端。
 ///     sender.send("Goodbye!".to_string()).unwrap();
 /// });
 ///
-/// // Try to receive the message with a short timeout.
+/// // 用一个较短的超时时间试着接收消息。
 /// match receiver.recv_timeout(Duration::from_millis(10)) {
 ///     Ok(msg) => println!("Received: {}", msg),
 ///     Err(RecvTimeoutError::Timeout(rx)) => {
 ///         println!("Timed out waiting for message!");
 ///
-///         // Note that you can reuse the receiver without dropping it.
+///         // 注意，你可以复用接收端，不需要丢弃它。
 ///         drop(rx);
 ///     },
 ///     Err(RecvTimeoutError::Disconnected) => println!("Sender dropped!"),

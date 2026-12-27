@@ -1,0 +1,30 @@
+{"id":"library/alloc/src/rcs/arc.rs:3276:ac8041172e97","translation":"    /// // 两者指向同一个对象"}
+{"id":"library/alloc/src/rcs/arc.rs:3278:393d8d902076","translation":"    /// // 这里的 strong 让它保持存活，所以我们仍然可以访问这个对象。"}
+{"id":"library/alloc/src/rcs/arc.rs:3282:d4f197d67170","translation":"    /// // 但现在不行了。我们还是可以写 weak.as_ptr()，但访问这个指针会导致"}
+{"id":"library/alloc/src/rcs/arc.rs:3283:380bee9a414b","translation":"    /// // 未定义行为（不保证结果的操作）。"}
+{"id":"library/alloc/src/rcs/arc.rs:3379:97e852490d35","translation":"    /// // 把最后的弱引用计数减 1。"}
+{"id":"library/alloc/src/rcs/arc.rs:3432:c88d46f6a714","translation":"    /// // 销毁所有强指针。"}
+{"id":"library/alloc/src/rcs/arc.rs:3657:c283e0b60f82","translation":"    /// drop(weak_foo);   // 不会打印任何东西"}
+{"id":"library/alloc/src/rcs/arc.rs:3658:d1d8a5b812d9","translation":"    /// drop(foo);        // 打印 \"dropped!\""}
+{"id":"library/alloc/src/rcs/arc.rs:4318:db3c7f8c5ed9","translation":"    ///     .collect::<Vec<_>>() // 第一组内存分配（申请内存）就发生在这里。"}
+{"id":"library/alloc/src/rcs/arc.rs:4319:d7746e202672","translation":"    ///     .into(); // 这里发生第二次分配，是为 `Arc<[T]>` 做的。"}
+{"id":"library/alloc/src/rcs/arc.rs:4333:f6005bf142a9","translation":"    /// let evens: Arc<[u8]> = (0..10).collect(); // 这里只发生一次分配。"}
+{"id":"library/alloc/src/rcs/rc.rs:54:28f39b13ab87","translation":"//! // 方法调用语法"}
+{"id":"library/alloc/src/rcs/rc.rs:56:dd8af0bc5491","translation":"//! // 完全限定语法（把路径写全）"}
+{"id":"library/alloc/src/rcs/rc.rs:72:ef9f7a4f8161","translation":"//! // 下面两种写法是等价的。"}
+{"id":"library/alloc/src/rcs/rc.rs:75:9d1498fa1677","translation":"//! // a 和 b 都指向与 foo 相同的内存位置。"}
+{"id":"library/alloc/src/rcs/rc.rs:105:4252b73a326f","translation":"//!     // 创建一个引用计数（记录有多少处共用同一个值）的 `Owner`。"}
+{"id":"library/alloc/src/rcs/rc.rs:112:0ebd8accee85","translation":"//!     // 创建属于 `gadget_owner` 的 `Gadget`。克隆 `Rc<Owner>`"}
+{"id":"library/alloc/src/rcs/rc.rs:113:4cbad3cf7d08","translation":"//!     // 会给我们一个指向同一块 `Owner` 内存的新指针，"}
+{"id":"library/alloc/src/rcs/rc.rs:114:251d3d416a20","translation":"//!     // 并在这个过程中让引用计数加 1。"}
+{"id":"library/alloc/src/rcs/rc.rs:124:18332422f858","translation":"//!     // 丢掉我们的局部变量 `gadget_owner`。"}
+{"id":"library/alloc/src/rcs/rc.rs:127:1f3ac89681f2","translation":"//!     // 尽管丢掉了 `gadget_owner`，我们仍然能打印出"}
+{"id":"library/alloc/src/rcs/rc.rs:128:5c755a26484b","translation":"//!     // 那些 `Gadget` 的 `Owner` 的名字。这是因为我们只丢掉了一个"}
+{"id":"library/alloc/src/rcs/rc.rs:129:83275384b979","translation":"//!     // `Rc<Owner>`，而没有丢掉它指向的 `Owner`。只要有"}
+{"id":"library/alloc/src/rcs/rc.rs:130:b90f1a9040db","translation":"//!     // 别的 `Rc<Owner>` 还指向同一块 `Owner` 内存，它就会"}
+{"id":"library/alloc/src/rcs/rc.rs:131:4d3df2ed0d61","translation":"//!     // 继续活着。字段访问 `gadget1.owner.name` 能用，是因为"}
+{"id":"library/alloc/src/rcs/rc.rs:132:403c07eb9a4e","translation":"//!     // `Rc<Owner>` 会自动解引用（自动跳到它指向的值）变成 `Owner`。"}
+{"id":"library/alloc/src/rcs/rc.rs:136:b39641543204","translation":"//!     // 在函数末尾，`gadget1` 和 `gadget2` 被销毁，"}
+{"id":"library/alloc/src/rcs/rc.rs:137:171c87b7f9d7","translation":"//!     // 随之消失的还有指向我们 `Owner` 的最后几个计数引用。Gadget Man 现在"}
+{"id":"library/alloc/src/rcs/rc.rs:138:14cfb8575994","translation":"//!     // 也被销毁了。"}
+{"id":"library/alloc/src/rcs/rc.rs:176:3acf6bc12dc9","translation":"//!     // 创建一个引用计数的 `Owner`。注意我们把 `Owner` 的"}

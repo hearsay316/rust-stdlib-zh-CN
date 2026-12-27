@@ -48,10 +48,10 @@ use crate::marker::ConstParamTy_;
 ///
 /// use core::mem::{Assume, TransmuteFrom};
 ///
-/// let src = 42u8; // size = 1
+/// let src = 42u8; // 大小 = 1
 ///
 /// #[repr(C, align(2))]
-/// struct Dst(u8); // size = 2
+/// struct Dst(u8); // 大小 = 2
 //
 /// let _ = unsafe {
 ///     <Dst as TransmuteFrom<u8, { Assume::SAFETY }>>::transmute(src)
@@ -161,7 +161,7 @@ pub struct Assume {
     ///
     /// let src: &[u8; 2] = &[0xFF, 0xFF];
     ///
-    /// // SAFETY: No safety obligations.
+    /// // SAFETY: 没有需要满足的安全义务。
     /// let dst: &u16 = unsafe {
     ///     <_ as TransmuteFrom<_>>::transmute(src)
     /// };
@@ -178,8 +178,8 @@ pub struct Assume {
     /// let src: &[u8; 2] = &[0xFF, 0xFF];
     ///
     /// let maybe_dst: Option<&u16> = if <*const _>::is_aligned_to(src, align_of::<u16>()) {
-    ///     // SAFETY: We have checked above that the address of `src` satisfies the
-    ///     // alignment requirements of `u16`.
+    ///     // SAFETY: 我们在上面已经检查过，`src` 的地址满足
+    ///     // `u16` 的对齐要求。
     ///     Some(unsafe {
     ///         <_ as TransmuteFrom<_, { Assume::ALIGNMENT }>>::transmute(src)
     ///     })
@@ -209,11 +209,11 @@ pub struct Assume {
     /// let src: u8 = 3;
     ///
     /// struct EvenU8 {
-    ///     // SAFETY: `val` must be an even number.
+    ///     // SAFETY: `val` 必须是偶数。
     ///     val: u8,
     /// }
     ///
-    /// // SAFETY: No safety obligations.
+    /// // SAFETY: 没有需要满足的安全义务。
     /// let dst: EvenU8 = unsafe {
     ///     <_ as TransmuteFrom<_>>::transmute(src)
     /// };
@@ -230,12 +230,12 @@ pub struct Assume {
     /// let src: u8 = 42;
     ///
     /// struct EvenU8 {
-    ///     // SAFETY: `val` must be an even number.
+    ///     // SAFETY: `val` 必须是偶数。
     ///     val: u8,
     /// }
     ///
     /// let maybe_dst: Option<EvenU8> = if src % 2 == 0 {
-    ///     // SAFETY: We have checked above that the value of `src` is even.
+    ///     // SAFETY: 我们在上面已经检查过 `src` 的值是偶数。
     ///     Some(unsafe {
     ///         <_ as TransmuteFrom<_, { Assume::SAFETY }>>::transmute(src)
     ///     })
@@ -257,7 +257,7 @@ pub struct Assume {
     ///
     /// let src: u8 = 3;
     ///
-    /// // SAFETY: No safety obligations.
+    /// // SAFETY: 没有需要满足的安全义务。
     /// let dst: bool = unsafe {
     ///     <_ as TransmuteFrom<_>>::transmute(src)
     /// };
@@ -274,8 +274,8 @@ pub struct Assume {
     /// let src: u8 = 1;
     ///
     /// let maybe_dst: Option<bool> = if src == 0 || src == 1 {
-    ///     // SAFETY: We have checked above that the value of `src` is a bit-valid
-    ///     // instance of `bool`.
+    ///     // SAFETY: 我们在上面已经检查过，`src` 的值是一个位模式有效（bit-valid）的
+    ///     // `bool` 实例。
     ///     Some(unsafe {
     ///         <_ as TransmuteFrom<_, { Assume::VALIDITY }>>::transmute(src)
     ///     })
@@ -339,23 +339,23 @@ impl Assume {
     /// #![allow(incomplete_features)]
     /// use core::mem::{Assume, TransmuteFrom};
     ///
-    /// /// Attempts to transmute `src` to `&Dst`.
+    /// /// 尝试把 `src` transmute（按位重新解释）成 `&Dst`。
     /// ///
-    /// /// Returns `None` if `src` violates the alignment requirements of `&Dst`.
+    /// /// 如果 `src` 不满足 `&Dst` 的对齐要求，就返回 `None`。
     /// ///
-    /// /// # Safety
+    /// /// # 安全要求
     /// ///
-    /// /// The caller guarantees that the obligations required by `ASSUME`, except
-    /// /// alignment, are satisfied.
+    /// /// 调用者保证 `ASSUME` 所要求的各项义务，
+    /// /// 除对齐之外，都已经满足。
     /// unsafe fn try_transmute_ref<'a, Src, Dst, const ASSUME: Assume>(src: &'a Src) -> Option<&'a Dst>
     /// where
     ///     &'a Dst: TransmuteFrom<&'a Src, { ASSUME.and(Assume::ALIGNMENT) }>,
     /// {
     ///     if <*const _>::is_aligned_to(src, align_of::<Dst>()) {
-    ///         // SAFETY: By the above dynamic check, we have ensured that the address
-    ///         // of `src` satisfies the alignment requirements of `&Dst`. By contract
-    ///         // on the caller, the safety obligations required by `ASSUME` have also
-    ///         // been satisfied.
+    ///         // SAFETY: 通过上面的动态检查，我们已经确保
+    ///         // `src` 的地址满足 `&Dst` 的对齐要求。根据调用者
+    ///         // 必须遵守的契约，`ASSUME` 所要求的安全义务也已经
+    ///         // 得到了满足。
     ///         Some(unsafe {
     ///             <_ as TransmuteFrom<_, { ASSUME.and(Assume::ALIGNMENT) }>>::transmute(src)
     ///         })
@@ -366,7 +366,7 @@ impl Assume {
     ///
     /// let src: &[u8; 2] = &[0xFF, 0xFF];
     ///
-    /// // SAFETY: No safety obligations.
+    /// // SAFETY: 没有需要满足的安全义务。
     /// let maybe_dst: Option<&u16> = unsafe {
     ///     try_transmute_ref::<_, _, { Assume::NOTHING }>(src)
     /// };

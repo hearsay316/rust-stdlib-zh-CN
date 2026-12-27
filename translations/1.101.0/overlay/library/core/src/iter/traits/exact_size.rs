@@ -36,7 +36,7 @@
 /// 基本用法：
 ///
 /// ```
-/// // a finite range knows exactly how many times it will iterate
+/// // 一个有限的范围确切知道自己会迭代多少次
 /// let five = 0..5;
 ///
 /// assert_eq!(5, five.len());
@@ -68,13 +68,13 @@
 /// #     }
 /// # }
 /// impl ExactSizeIterator for Counter {
-///     // We can easily calculate the remaining number of iterations.
+///     // 我们可以很容易地算出剩余的迭代次数。
 ///     fn len(&self) -> usize {
 ///         5 - self.count
 ///     }
 /// }
 ///
-/// // And now we can use it!
+/// // 现在我们可以使用它了！
 ///
 /// let mut counter = Counter::new();
 ///
@@ -104,7 +104,7 @@ pub trait ExactSizeIterator: Iterator {
     /// 基本用法：
     ///
     /// ```
-    /// // a finite range knows exactly how many times it will iterate
+    /// // 一个有限的范围确切知道自己会迭代多少次
     /// let mut range = 0..5;
     ///
     /// assert_eq!(5, range.len());

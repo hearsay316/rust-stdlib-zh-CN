@@ -19,9 +19,9 @@ use crate::{fmt, intrinsics, ptr, slice};
 /// # #![allow(invalid_value)]
 /// use std::mem::{self, MaybeUninit};
 ///
-/// let x: &i32 = unsafe { mem::zeroed() }; // undefined behavior! ⚠️
-/// // The equivalent code with `MaybeUninit<&i32>`:
-/// let x: &i32 = unsafe { MaybeUninit::zeroed().assume_init() }; // undefined behavior! ⚠️
+/// let x: &i32 = unsafe { mem::zeroed() }; // 未定义行为！⚠️
+/// // 使用 `MaybeUninit<&i32>` 的等价代码：
+/// let x: &i32 = unsafe { MaybeUninit::zeroed().assume_init() }; // 未定义行为！⚠️
 /// ```
 ///
 /// 编译器会利用这条规则来做各种优化，比如省去
@@ -34,9 +34,9 @@ use crate::{fmt, intrinsics, ptr, slice};
 /// # #![allow(invalid_value)]
 /// use std::mem::{self, MaybeUninit};
 ///
-/// let b: bool = unsafe { mem::uninitialized() }; // undefined behavior! ⚠️
-/// // The equivalent code with `MaybeUninit<bool>`:
-/// let b: bool = unsafe { MaybeUninit::uninit().assume_init() }; // undefined behavior! ⚠️
+/// let b: bool = unsafe { mem::uninitialized() }; // 未定义行为！⚠️
+/// // 使用 `MaybeUninit<bool>` 的等价代码：
+/// let b: bool = unsafe { MaybeUninit::uninit().assume_init() }; // 未定义行为！⚠️
 /// ```
 ///
 /// 未初始化的内存还有一点特殊：它没有固定值（这里说的“固定”，
@@ -49,9 +49,9 @@ use crate::{fmt, intrinsics, ptr, slice};
 /// # #![allow(invalid_value)]
 /// use std::mem::{self, MaybeUninit};
 ///
-/// let x: i32 = unsafe { mem::uninitialized() }; // undefined behavior! ⚠️
-/// // The equivalent code with `MaybeUninit<i32>`:
-/// let x: i32 = unsafe { MaybeUninit::uninit().assume_init() }; // undefined behavior! ⚠️
+/// let x: i32 = unsafe { mem::uninitialized() }; // 未定义行为！⚠️
+/// // 使用 `MaybeUninit<i32>` 的等价代码：
+/// let x: i32 = unsafe { MaybeUninit::uninit().assume_init() }; // 未定义行为！⚠️
 /// ```
 ///
 /// 反过来，有时不必把 `MaybeUninit` 里的*所有*字节都初始化，
@@ -77,13 +77,13 @@ use crate::{fmt, intrinsics, ptr, slice};
 /// ```rust
 /// use std::mem::MaybeUninit;
 ///
-/// // Create an explicitly uninitialized reference. The compiler knows that data inside
-/// // a `MaybeUninit<T>` may be invalid, and hence this is not UB:
+/// // 创建一个显式未初始化的引用。编译器知道，
+/// // `MaybeUninit<T>` 里面的数据可能是无效的，所以这不是未定义行为（UB）：
 /// let mut x = MaybeUninit::<&i32>::uninit();
-/// // Set it to a valid value.
+/// // 把它设成一个有效的值。
 /// x.write(&0);
-/// // Extract the initialized data -- this is only allowed *after* properly
-/// // initializing `x`!
+/// // 取出已经初始化的数据——这*只有*在正确地
+/// // 初始化 `x` 之后才允许！
 /// let x = unsafe { x.assume_init() };
 /// ```
 ///
@@ -104,14 +104,14 @@ use crate::{fmt, intrinsics, ptr, slice};
 /// use std::mem::MaybeUninit;
 ///
 /// unsafe fn make_vec(out: *mut Vec<i32>) {
-///     // `write` does not drop the old contents, which is important.
+///     // `write` 不会丢弃原来的内容，这一点很重要。
 ///     unsafe { out.write(vec![1, 2, 3]); }
 /// }
 ///
 /// let mut v = MaybeUninit::uninit();
 /// unsafe { make_vec(v.as_mut_ptr()); }
-/// // Now we know `v` is initialized! This also makes sure the vector gets
-/// // properly dropped.
+/// // 现在我们知道 `v` 已经初始化了！这也确保向量会被
+/// // 正确地丢弃。
 /// let v = unsafe { v.assume_init() };
 /// assert_eq!(&v, &[1, 2, 3]);
 /// ```
@@ -124,17 +124,17 @@ use crate::{fmt, intrinsics, ptr, slice};
 /// use std::mem::{self, MaybeUninit};
 ///
 /// let data = {
-///     // Create an uninitialized array of `MaybeUninit`.
+///     // 创建一个未初始化的 `MaybeUninit` 数组。
 ///     let mut data: [MaybeUninit<Vec<u32>>; 1000] = [const { MaybeUninit::uninit() }; 1000];
 ///
-///     // Dropping a `MaybeUninit` does nothing, so if there is a panic during this loop,
-///     // we have a memory leak, but there is no memory safety issue.
+///     // 丢弃一个 `MaybeUninit` 什么也不会做，所以如果这个循环中发生了 panic，
+///     // 会造成内存泄漏，但不会有内存安全问题。
 ///     for elem in &mut data[..] {
 ///         elem.write(vec![42]);
 ///     }
 ///
-///     // Everything is initialized. Transmute the array to the
-///     // initialized type.
+///     // 一切都已初始化。把这个数组 transmute（按位重新解释）成
+///     // 已初始化的类型。
 ///     unsafe { mem::transmute::<_, [Vec<u32>; 1000]>(data) }
 /// };
 ///
@@ -147,9 +147,9 @@ use crate::{fmt, intrinsics, ptr, slice};
 /// ```
 /// use std::mem::MaybeUninit;
 ///
-/// // Create an uninitialized array of `MaybeUninit`.
+/// // 创建一个未初始化的 `MaybeUninit` 数组。
 /// let mut data: [MaybeUninit<String>; 1000] = [const { MaybeUninit::uninit() }; 1000];
-/// // Count the number of elements we have assigned.
+/// // 统计我们已经赋值过的元素个数。
 /// let mut data_len: usize = 0;
 ///
 /// for elem in &mut data[0..500] {
@@ -157,7 +157,7 @@ use crate::{fmt, intrinsics, ptr, slice};
 ///     data_len += 1;
 /// }
 ///
-/// // For each item in the array, drop if we allocated it.
+/// // 对数组中的每个元素，如果是我们分配的，就丢弃它。
 /// for elem in &mut data[0..data_len] {
 ///     unsafe { elem.assume_init_drop(); }
 /// }
@@ -180,16 +180,16 @@ use crate::{fmt, intrinsics, ptr, slice};
 ///     let mut uninit: MaybeUninit<Foo> = MaybeUninit::uninit();
 ///     let ptr = uninit.as_mut_ptr();
 ///
-///     // Initializing the `name` field
-///     // Using `write` instead of assignment via `=` to not call `drop` on the
-///     // old, uninitialized value.
+///     // 初始化 `name` 字段
+///     // 这里用 `write` 而不是用 `=` 赋值，是为了不调用 `drop` 去
+///     // 丢弃旧的、未初始化的值。
 ///     unsafe { (&raw mut (*ptr).name).write("Bob".to_string()); }
 ///
-///     // Initializing the `list` field
-///     // If there is a panic here, then the `String` in the `name` field leaks.
+///     // 初始化 `list` 字段
+///     // 如果这里发生了 panic，那么 `name` 字段里的 `String` 就会泄漏。
 ///     unsafe { (&raw mut (*ptr).list).write(vec![0, 1, 2]); }
 ///
-///     // All the fields are initialized, so we call `assume_init` to get an initialized Foo.
+///     // 所有字段都初始化好了，所以我们调用 `assume_init` 来得到一个已初始化的 Foo。
 ///     unsafe { uninit.assume_init() }
 /// };
 ///
@@ -260,7 +260,7 @@ use crate::{fmt, intrinsics, ptr, slice};
 ///     let code = &mut code;
 ///     let code2 = unsound_transmute(code);
 ///     *code2 = MaybeUninit::uninit();
-///     std::process::exit(*code); // UB! Accessing uninitialized memory.
+///     std::process::exit(*code); // 未定义行为（UB）！访问了未初始化的内存。
 /// }
 /// ```
 ///
@@ -292,7 +292,7 @@ use crate::{fmt, intrinsics, ptr, slice};
 /// fn identity(t: T) -> T {
 ///     unsafe {
 ///         let u: MaybeUninit<[u8; size_of::<T>()]> = transmute(t);
-///         transmute(u) // OK.
+///         transmute(u) // 没问题。
 ///     }
 /// }
 /// ```
@@ -323,7 +323,7 @@ use crate::{fmt, intrinsics, ptr, slice};
 /// fn unsound_identity(t: T) -> T {
 ///     unsafe {
 ///         let u: MaybeUninit<U> = transmute(t);
-///         transmute(u) // UB.
+///         transmute(u) // 未定义行为（UB）。
 ///     }
 /// }
 /// ```
@@ -337,7 +337,7 @@ use crate::{fmt, intrinsics, ptr, slice};
 /// #[repr(C)] struct U(u8, u16);
 /// fn non_identity(t: T) -> T {
 ///     unsafe {
-///         // May lose an initialized byte.
+///         // 可能会丢失一个已初始化的字节。
 ///         let u: MaybeUninit<U> = transmute(t);
 ///         transmute(u)
 ///     }
@@ -469,8 +469,8 @@ impl<T> MaybeUninit<T> {
     ///
     /// let x = MaybeUninit::<(u8, NotZero)>::zeroed();
     /// let x = unsafe { x.assume_init() };
-    /// // Inside a pair, we create a `NotZero` that does not have a valid discriminant.
-    /// // This is undefined behavior. ⚠️
+    /// // 在这个 pair（一对值）里，我们创建了一个没有有效判别值（discriminant）的 `NotZero`。
+    /// // 这是未定义行为。⚠️
     /// ```
     #[inline]
     #[must_use]
@@ -514,11 +514,11 @@ impl<T> MaybeUninit<T> {
     ///
     /// {
     ///     let hello = x.write((&b"Hello, world!").to_vec());
-    ///     // Setting hello does not leak prior allocations, but drops them
+    ///     // 重新设置 hello 不会让之前分配的内存泄漏，而是会丢弃它们
     ///     *hello = (&b"Hello").to_vec();
     ///     hello[0] = 'h' as u8;
     /// }
-    /// // x is initialized now:
+    /// // 现在 x 已经初始化了：
     /// let s = unsafe { x.assume_init() };
     /// assert_eq!(b"hello", s.as_slice());
     /// ```
@@ -534,9 +534,9 @@ impl<T> MaybeUninit<T> {
     /// # // FIXME(https://github.com/rust-lang/miri/issues/3670):
     /// # // use -Zmiri-disable-leak-check instead of unleaking in tests meant to leak.
     /// # unsafe { MaybeUninit::assume_init_drop(&mut x); }
-    /// // This leaks the contained string:
+    /// // 这会让里面包含的字符串泄漏：
     /// x.write("hello".to_string());
-    /// // x is initialized now:
+    /// // 现在 x 已经初始化了：
     /// let s = unsafe { x.assume_init() };
     /// ```
     ///
@@ -591,7 +591,7 @@ impl<T> MaybeUninit<T> {
     ///
     /// let mut x = MaybeUninit::<Vec<u32>>::uninit();
     /// x.write(vec![0, 1, 2]);
-    /// // Create a reference into the `MaybeUninit<T>`. This is okay because we initialized it.
+    /// // 创建一个指向 `MaybeUninit<T>` 内部的引用。这没问题，因为我们已经初始化它了。
     /// let x_vec = unsafe { &*x.as_ptr() };
     /// assert_eq!(x_vec.len(), 3);
     /// # // Prevent leaks for Miri
@@ -605,7 +605,7 @@ impl<T> MaybeUninit<T> {
     ///
     /// let x = MaybeUninit::<Vec<u32>>::uninit();
     /// let x_vec = unsafe { &*x.as_ptr() };
-    /// // We have created a reference to an uninitialized vector! This is undefined behavior. ⚠️
+    /// // 我们创建了一个指向未初始化向量的引用！这是未定义行为。⚠️
     /// ```
     ///
     /// （注意：关于“指向未初始化数据的引用”的规则还没有最终确定，
@@ -631,8 +631,8 @@ impl<T> MaybeUninit<T> {
     ///
     /// let mut x = MaybeUninit::<Vec<u32>>::uninit();
     /// x.write(vec![0, 1, 2]);
-    /// // Create a reference into the `MaybeUninit<Vec<u32>>`.
-    /// // This is okay because we initialized it.
+    /// // 创建一个指向 `MaybeUninit<Vec<u32>>` 内部的引用。
+    /// // 这没问题，因为我们已经初始化它了。
     /// let x_vec = unsafe { &mut *x.as_mut_ptr() };
     /// x_vec.push(3);
     /// assert_eq!(x_vec.len(), 4);
@@ -647,7 +647,7 @@ impl<T> MaybeUninit<T> {
     ///
     /// let mut x = MaybeUninit::<Vec<u32>>::uninit();
     /// let x_vec = unsafe { &mut *x.as_mut_ptr() };
-    /// // We have created a reference to an uninitialized vector! This is undefined behavior. ⚠️
+    /// // 我们创建了一个指向未初始化向量的引用！这是未定义行为。⚠️
     /// ```
     ///
     /// （注意：关于“指向未初始化数据的引用”的规则还没有最终确定，
@@ -710,7 +710,7 @@ impl<T> MaybeUninit<T> {
     /// # #![allow(invalid_value)]
     /// use std::mem::MaybeUninit;
     ///
-    /// let x: i32 = unsafe { MaybeUninit::uninit().assume_init() }; // undefined behavior! ⚠️
+    /// let x: i32 = unsafe { MaybeUninit::uninit().assume_init() }; // 未定义行为！⚠️
     /// ```
     ///
     /// 更多示例可以看[类型文档][#examples]。
@@ -763,14 +763,14 @@ impl<T> MaybeUninit<T> {
     /// let mut x = MaybeUninit::<u32>::uninit();
     /// x.write(13);
     /// let x1 = unsafe { x.assume_init_read() };
-    /// // `u32` is `Copy`, so we may read multiple times.
+    /// // `u32` 是 `Copy`（可以按位复制的类型），所以我们可以多次读取。
     /// let x2 = unsafe { x.assume_init_read() };
     /// assert_eq!(x1, x2);
     ///
     /// let mut x = MaybeUninit::<Option<Vec<u32>>>::uninit();
     /// x.write(None);
     /// let x1 = unsafe { x.assume_init_read() };
-    /// // Duplicating a `None` value is okay, so we may read multiple times.
+    /// // 复制一个 `None` 值没有问题，所以我们可以多次读取。
     /// let x2 = unsafe { x.assume_init_read() };
     /// assert_eq!(x1, x2);
     /// ```
@@ -784,8 +784,8 @@ impl<T> MaybeUninit<T> {
     /// x.write(Some(vec![0, 1, 2]));
     /// let x1 = unsafe { x.assume_init_read() };
     /// let x2 = unsafe { x.assume_init_read() };
-    /// // We now created two copies of the same vector, leading to a double-free ⚠️ when
-    /// // they both get dropped!
+    /// // 现在我们创建了同一个向量的两份副本，于是当它们两个都被
+    /// // 丢弃时，就会发生重复释放（double-free）⚠️！
     /// ```
     #[stable(feature = "maybe_uninit_extra", since = "1.60.0")]
     #[rustc_const_stable(feature = "const_maybe_uninit_assume_init_read", since = "1.75.0")]
@@ -855,12 +855,12 @@ impl<T> MaybeUninit<T> {
     /// let mut x = MaybeUninit::<Vec<u32>>::uninit();
     /// # let mut x_mu = x;
     /// # let mut x = &mut x_mu;
-    /// // Initialize `x`:
+    /// // 初始化 `x`：
     /// x.write(vec![1, 2, 3]);
-    /// // Now that our `MaybeUninit<_>` is known to be initialized, it is okay to
-    /// // create a shared reference to it:
+    /// // 既然已经知道我们的 `MaybeUninit<_>` 初始化好了，就可以
+    /// // 创建一个指向它的共享引用：
     /// let x: &Vec<u32> = unsafe {
-    ///     // SAFETY: `x` has been initialized.
+    ///     // SAFETY: `x` 已经初始化了。
     ///     x.assume_init_ref()
     /// };
     /// assert_eq!(x, &vec![1, 2, 3]);
@@ -875,14 +875,14 @@ impl<T> MaybeUninit<T> {
     ///
     /// let x = MaybeUninit::<Vec<u32>>::uninit();
     /// let x_vec: &Vec<u32> = unsafe { x.assume_init_ref() };
-    /// // We have created a reference to an uninitialized vector! This is undefined behavior. ⚠️
+    /// // 我们创建了一个指向未初始化向量的引用！这是未定义行为。⚠️
     /// ```
     ///
     /// ```rust,no_run
     /// use std::{cell::Cell, mem::MaybeUninit};
     ///
     /// let b = MaybeUninit::<Cell<bool>>::uninit();
-    /// // Initialize the `MaybeUninit` using `Cell::set`:
+    /// // 使用 `Cell::set` 初始化这个 `MaybeUninit`：
     /// unsafe {
     ///     b.assume_init_ref().set(true);
     ///     //^^^^^^^^^^^^^^^ Reference to an uninitialized `Cell<bool>`: UB!
@@ -924,24 +924,24 @@ impl<T> MaybeUninit<T> {
     /// # unsafe extern "C" fn initialize_buffer(buf: *mut [u8; 1024]) { unsafe { *buf = [0; 1024] } }
     /// # #[cfg(FALSE)]
     /// extern "C" {
-    ///     /// Initializes *all* the bytes of the input buffer.
+    ///     /// 初始化输入缓冲区的*所有*字节。
     ///     fn initialize_buffer(buf: *mut [u8; 1024]);
     /// }
     ///
     /// let mut buf = MaybeUninit::<[u8; 1024]>::uninit();
     ///
-    /// // Initialize `buf`:
+    /// // 初始化 `buf`：
     /// unsafe { initialize_buffer(buf.as_mut_ptr()); }
-    /// // Now we know that `buf` has been initialized, so we could `.assume_init()` it.
-    /// // However, using `.assume_init()` may trigger a `memcpy` of the 1024 bytes.
-    /// // To assert our buffer has been initialized without copying it, we upgrade
-    /// // the `&mut MaybeUninit<[u8; 1024]>` to a `&mut [u8; 1024]`:
+    /// // 现在我们知道 `buf` 已经初始化了，所以可以对它调用 `.assume_init()`。
+    /// // 然而，使用 `.assume_init()` 可能会引发一次对这 1024 个字节的 `memcpy`（内存复制）。
+    /// // 为了在不复制缓冲区的情况下断言它已经初始化，我们把
+    /// // `&mut MaybeUninit<[u8; 1024]>` 升级为 `&mut [u8; 1024]`：
     /// let buf: &mut [u8; 1024] = unsafe {
-    ///     // SAFETY: `buf` has been initialized.
+    ///     // SAFETY: `buf` 已经初始化了。
     ///     buf.assume_init_mut()
     /// };
     ///
-    /// // Now we can use `buf` as a normal slice:
+    /// // 现在我们可以把 `buf` 当作普通切片使用：
     /// buf.sort_unstable();
     /// assert!(
     ///     buf.windows(2).all(|pair| pair[0] <= pair[1]),
@@ -959,8 +959,8 @@ impl<T> MaybeUninit<T> {
     /// let mut b = MaybeUninit::<bool>::uninit();
     /// unsafe {
     ///     *b.assume_init_mut() = true;
-    ///     // We have created a (mutable) reference to an uninitialized `bool`!
-    ///     // This is undefined behavior. ⚠️
+    ///     // 我们创建了一个指向未初始化 `bool` 的（可变）引用！
+    ///     // 这是未定义行为。⚠️
     /// }
     /// ```
     ///
@@ -976,8 +976,8 @@ impl<T> MaybeUninit<T> {
     ///     let mut buffer = MaybeUninit::<[u8; 64]>::uninit();
     ///     reader.read_exact(unsafe { buffer.assume_init_mut() })?;
     ///     //                         ^^^^^^^^^^^^^^^^^^^^^^^^
-    ///     // (mutable) reference to uninitialized memory!
-    ///     // This is undefined behavior.
+    ///     // 指向未初始化内存的（可变）引用！
+    ///     // 这是未定义行为。
     ///     Ok(unsafe { buffer.assume_init() })
     /// }
     /// ```
@@ -996,12 +996,12 @@ impl<T> MaybeUninit<T> {
     ///     let mut foo = MaybeUninit::<Foo>::uninit();
     ///     ptr::write(&mut foo.assume_init_mut().a as *mut u32, 1337);
     ///     //              ^^^^^^^^^^^^^^^^^^^^^
-    ///     // (mutable) reference to uninitialized memory!
-    ///     // This is undefined behavior.
+    ///     // 指向未初始化内存的（可变）引用！
+    ///     // 这是未定义行为。
     ///     ptr::write(&mut foo.assume_init_mut().b as *mut u8, 42);
     ///     //              ^^^^^^^^^^^^^^^^^^^^^
-    ///     // (mutable) reference to uninitialized memory!
-    ///     // This is undefined behavior.
+    ///     // 指向未初始化内存的（可变）引用！
+    ///     // 这是未定义行为。
     ///     foo.assume_init()
     /// };
     /// ```
@@ -1035,7 +1035,7 @@ impl<T> MaybeUninit<T> {
     /// array[1].write(1);
     /// array[2].write(2);
     ///
-    /// // SAFETY: Now safe as we initialised all elements
+    /// // SAFETY: 现在是安全的，因为我们已经初始化了所有元素
     /// let array = unsafe {
     ///     MaybeUninit::array_assume_init(array)
     /// };
@@ -1139,7 +1139,7 @@ impl<T> MaybeUninit<T> {
     /// let uninit = MaybeUninit::from_ref(&val);
     /// let bytes = uninit.as_bytes();
     ///
-    /// // All bytes of a u32 are initialized, so assume_init is sound here:
+    /// // u32 的所有字节都已初始化，所以这里调用 assume_init 是健全（sound）的：
     /// let byte_val = unsafe { bytes[0].assume_init() };
     /// assert_eq!(byte_val, val.to_ne_bytes()[0]);
     /// ```
@@ -1183,8 +1183,8 @@ impl<T> [MaybeUninit<T>] {
     ///
     /// vec.spare_capacity_mut()[..src.len()].write_copy_of_slice(&src);
     ///
-    /// // SAFETY: we have just copied all the elements of len into the spare capacity
-    /// // the first src.len() elements of the vec are valid now.
+    /// // SAFETY: 我们刚刚把全部 len 个元素复制进了空闲的容量里，
+    /// // 所以这个 vec 的前 src.len() 个元素现在是有效的。
     /// unsafe {
     ///     vec.set_len(src.len());
     /// }
@@ -1244,8 +1244,8 @@ impl<T> [MaybeUninit<T>] {
     ///
     /// vec.spare_capacity_mut()[..src.len()].write_clone_of_slice(&src);
     ///
-    /// // SAFETY: we have just cloned all the elements of len into the spare capacity
-    /// // the first src.len() elements of the vec are valid now.
+    /// // SAFETY: 我们刚刚把全部 len 个元素克隆进了空闲的容量里，
+    /// // 所以这个 vec 的前 src.len() 个元素现在是有效的。
     /// unsafe {
     ///     vec.set_len(src.len());
     /// }

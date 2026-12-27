@@ -39,7 +39,7 @@
 /// ```
 /// # #[allow(unused_imports)]
 /// use std::{mem as memory, net as network};
-/// // Now you can use the names `memory` and `network` to refer to `std::mem` and `std::net`.
+/// // 现在你可以用名字 `memory` 和 `network` 来指代 `std::mem` 和 `std::net`。
 /// ```
 ///
 /// # <a id="qualifying-paths"></a>给路径加限定
@@ -106,11 +106,11 @@ const _: () = ();
 ///     '_inner: for j in 1..=200 {
 ///         println!("    inner iteration (j): {j}");
 ///         if j >= 3 {
-///             // breaks from inner loop, lets outer loop continue.
+///             // 跳出内层循环，让外层循环继续。
 ///             break;
 ///         }
 ///         if i >= 2 {
-///             // breaks from outer loop, and directly to "Bye".
+///             // 跳出外层循环，直接跳到 "Bye"。
 ///             break 'outer;
 ///         }
 ///     }
@@ -133,7 +133,7 @@ const _: () = ();
 ///     a = b;
 ///     b = c;
 /// };
-/// // first number in Fibonacci sequence over 10:
+/// // 斐波那契数列（每一项是前两项之和）中第一个大于 10 的数：
 /// assert_eq!(result, 13);
 /// println!("{result}");
 /// ```
@@ -258,7 +258,7 @@ const _: () = ();
 /// 循环的开头，通常是接着进行下一轮迭代。
 ///
 /// ```rust
-/// // Printing odd numbers by skipping even ones
+/// // 跳过偶数来打印奇数
 /// for number in 1..=10 {
 ///     if number % 2 == 0 {
 ///         continue;
@@ -271,7 +271,7 @@ const _: () = ();
 /// 来指定受影响的是哪个循环。
 ///
 /// ```rust
-/// // Print Odd numbers under 30 with unit <= 5
+/// // 打印 30 以内、个位数 <= 5 的奇数
 /// 'tens: for ten in 0..3 {
 ///     '_units: for unit in 0..=9 {
 ///         if unit % 2 == 0 {
@@ -302,7 +302,7 @@ const _: () = ();
 /// ```rust ignore
 /// extern crate rand;
 /// extern crate my_crate as thing;
-/// extern crate std; // implicitly added to the root of every Rust project
+/// extern crate std; // 会被隐式地添加到每个 Rust 项目的根模块中
 /// ```
 ///
 /// 可以用 `as` 关键字改变这个 crate 在你的项目里的叫法。如果
@@ -449,8 +449,8 @@ const _: () = ();
 /// 都是正确的。如果它们不正确，使用这些项（item，代码里的一个单元）可能导致未定义行为（Rust 不规定会发生什么）。
 ///
 /// ```rust ignore
-/// // SAFETY: The function declarations given below are in
-/// // line with the header files of `my_c_library`.
+/// // SAFETY: 下面给出的函数声明
+/// // 与 `my_c_library` 的头文件是一致的。
 /// #[link(name = "my_c_library")]
 /// unsafe extern "C" {
 ///     fn my_c_function(x: i32) -> bool;
@@ -583,7 +583,7 @@ const _: () = ();
 ///
 /// for i in std::iter::repeat(5) {
 ///     println!("turns out {i} never stops being 5");
-///     break; // would loop forever otherwise
+///     break; // 否则会永远循环下去
 /// }
 ///
 /// 'outer: for x in 5..50 {
@@ -679,7 +679,7 @@ const _: () = ();
 ///     // code
 ///     # let _ = x;
 /// } else {
-///     // something else
+///     // 别的事情
 /// }
 ///
 /// match Some(123) {
@@ -688,7 +688,7 @@ const _: () = ();
 ///         # let _ = x;
 ///     },
 ///     _ => {
-///         // something else
+///         // 别的事情
 ///     },
 /// }
 /// ```
@@ -885,7 +885,7 @@ const _: () = ();
 /// let shadowing_example = 123.4;
 /// let shadowing_example = shadowing_example as u32;
 /// let mut shadowing_example = format!("cool! {shadowing_example}");
-/// shadowing_example += " something else!"; // not shadowing
+/// shadowing_example += " something else!"; // 这不是遮蔽
 /// ```
 ///
 /// `let` 关键字还会用在别的地方，比如和 [`if`] 一起用，写成 `if let`
@@ -973,7 +973,7 @@ const _: () = ();
 ///     Some(x) if x <= 5 => println!("0 to 5 num = {x}"),
 ///     Some(x @ 6..=10) => println!("6 to 10 num = {x}"),
 ///     None => panic!(),
-///     // all other numbers
+///     // 所有其他的数字
 ///     _ => panic!(),
 /// }
 /// ```
@@ -1040,7 +1040,7 @@ const _: () = ();
 /// let data = vec![1, 2, 3];
 /// let closure = move || println!("captured {data:?} by value");
 ///
-/// // data is no longer available, it is owned by the closure
+/// // data 不再可用，它由闭包自己拥有
 /// ```
 ///
 /// 注意：`move` 闭包仍然可能实现 [`Fn`] 或 [`FnMut`]，
@@ -1068,7 +1068,7 @@ const _: () = ();
 ///     println!("captured {data:?} by value")
 /// }).join().unwrap();
 ///
-/// // data was moved to the spawned thread, so we cannot use it here
+/// // data 被移动到了启动的线程里，所以我们在这里不能再用它
 /// ```
 ///
 /// `move` 也可以写在 async 块的前面。
@@ -1096,13 +1096,13 @@ const _: () = ();
 /// 例子：
 ///
 /// ```rust
-/// // A mutable variable in the parameter list of a function.
+/// // 函数参数列表中的一个可变变量。
 /// fn foo(mut x: u8, y: u8) -> u8 {
 ///     x += y;
 ///     x
 /// }
 ///
-/// // Modifying a mutable variable.
+/// // 修改一个可变变量。
 /// # #[allow(unused_assignments)]
 /// let mut a = 5;
 /// a = 6;
@@ -1116,14 +1116,14 @@ const _: () = ();
 /// 也不能同时拥有共享引用。
 ///
 /// ```rust
-/// // Taking a mutable reference.
+/// // 获取一个可变引用。
 /// fn push_two(v: &mut Vec<u8>) {
 ///     v.push(2);
 /// }
 ///
-/// // A mutable reference cannot be taken to a non-mutable variable.
+/// // 不能对一个不可变变量获取可变引用。
 /// let mut v = vec![0, 1];
-/// // Passing a mutable reference.
+/// // 传递一个可变引用。
 /// push_two(&mut v);
 ///
 /// assert_eq!(v, vec![0, 1, 2]);
@@ -1173,12 +1173,12 @@ const _: () = ();
 ///
 /// ```compile_fail,E0382
 /// let maybe_name = Some(String::from("Alice"));
-/// // The variable 'maybe_name' is consumed here ...
+/// // 变量 'maybe_name' 在这里被消费掉了……
 /// match maybe_name {
 ///     Some(n) => println!("Hello, {n}"),
 ///     _ => println!("Hello, world"),
 /// }
-/// // ... and is now unavailable.
+/// // ……现在它不可用了。
 /// println!("Hello again, {}", maybe_name.unwrap_or("world".into()));
 /// ```
 ///
@@ -1187,12 +1187,12 @@ const _: () = ();
 ///
 /// ```
 /// let maybe_name = Some(String::from("Alice"));
-/// // Using `ref`, the value is borrowed, not moved ...
+/// // 使用 `ref` 时，这个值是被借用，而不是被移动……
 /// match maybe_name {
 ///     Some(ref n) => println!("Hello, {n}"),
 ///     _ => println!("Hello, world"),
 /// }
-/// // ... so it's available here!
+/// // ……所以在这里它仍然可用！
 /// println!("Hello again, {}", maybe_name.unwrap_or("world".into()));
 /// ```
 ///
@@ -1301,8 +1301,8 @@ const _: () = ();
 ///
 /// fn fold<T: Copy, S>(slice: &[T], init: S, f: impl Fn(S, T) -> S) -> S {
 ///     match slice {
-///         // without `become`, on big inputs this could easily overflow the
-///         // stack. using a tail call guarantees that the stack will not grow unboundedly
+///         // 如果没有 `become`，在输入很大时这很容易让栈
+///         // 溢出。使用尾调用（在函数末尾调用另一个函数）可以保证栈不会无限增长
 ///         [first, rest @ ..] => become fold(rest, f(init, *first), f),
 ///         [] => init,
 ///     }
@@ -1319,10 +1319,10 @@ const _: () = ();
 /// fn example() {
 ///     let string = "meow".to_owned();
 ///     println!("{string}");
-///     return help(); // this is *not* the last thing that happens in `example`...
+///     return help(); // 这*不是* `example` 里最后发生的事……
 /// }
 ///
-/// // ... because it is desugared to this:
+/// // ……因为它会被脱糖（改写成更基础的写法）成这样：
 /// fn example_desugared() {
 ///     let string = "meow".to_owned();
 ///     println!("{string}");
@@ -1420,43 +1420,43 @@ const _: () = ();
 /// struct Foo(i32);
 ///
 /// impl Foo {
-///     // No `self`.
+///     // 没有 `self`。
 ///     fn new() -> Self {
 ///         Self(0)
 ///     }
 ///
-///     // Consuming `self`.
+///     // 消耗 `self`（按值拿走它）。
 ///     fn consume(self) -> Self {
 ///         Self(self.0 + 1)
 ///     }
 ///
-///     // Borrowing `self`.
+///     // 借用 `self`。
 ///     fn borrow(&self) -> &i32 {
 ///         &self.0
 ///     }
 ///
-///     // Borrowing `self` mutably.
+///     // 可变地借用 `self`。
 ///     fn borrow_mut(&mut self) -> &mut i32 {
 ///         &mut self.0
 ///     }
 /// }
 ///
-/// // This method must be called with a `Type::` prefix.
+/// // 调用这个方法时必须带上 `Type::` 前缀。
 /// let foo = Foo::new();
 /// assert_eq!(foo.0, 0);
 ///
-/// // Those two calls produces the same result.
+/// // 这两种调用方式得到的结果相同。
 /// let foo = Foo::consume(foo);
 /// assert_eq!(foo.0, 1);
 /// let foo = foo.consume();
 /// assert_eq!(foo.0, 2);
 ///
-/// // Borrowing is handled automatically with the second syntax.
+/// // 用第二种写法时，借用会自动处理。
 /// let borrow_1 = Foo::borrow(&foo);
 /// let borrow_2 = foo.borrow();
 /// assert_eq!(borrow_1, borrow_2);
 ///
-/// // Borrowing mutably is handled automatically too with the second syntax.
+/// // 用第二种写法时，可变借用也会自动处理。
 /// let mut foo = Foo::new();
 /// *Foo::borrow_mut(&mut foo) += 1;
 /// assert_eq!(foo.0, 1);
@@ -1486,7 +1486,7 @@ const _: () = ();
 /// # #![allow(dead_code)]
 /// struct Node {
 ///     elem: i32,
-///     // `Self` is a `Node` here.
+///     // 这里的 `Self` 就是 `Node`。
 ///     next: Option<Box<Self>>,
 /// }
 /// ```
@@ -1568,7 +1568,7 @@ const _: () = ();
 ///     v
 /// }
 ///
-/// // This line causes an error
+/// // 这一行会导致错误
 /// move_vec(VEC);
 /// ```
 ///
@@ -1584,9 +1584,9 @@ const _: () = ();
 ///
 /// let r1 = &FOO as *const _;
 /// let r2 = &FOO as *const _;
-/// // With a strictly read-only static, references will have the same address
+/// // 对于严格只读的 static，引用会有相同的地址
 /// assert_eq!(r1, r2);
-/// // A static item can be used just like a variable in many cases
+/// // 很多情况下，static 项可以像变量一样使用
 /// println!("{FOO:?}");
 /// ```
 ///
@@ -1748,7 +1748,7 @@ const _: () = ();
 /// }
 /// mod b {
 ///     pub fn foo() {
-///         super::a::foo(); // call a's foo function
+///         super::a::foo(); // 调用 a 的 foo 函数
 ///     }
 /// }
 /// ```
@@ -1849,7 +1849,7 @@ const _: () = ();
 ///     }
 /// }
 ///
-/// // u8_len_1, u8_len_2 and u8_len_3 are equivalent
+/// // u8_len_1、u8_len_2 和 u8_len_3 是等价的
 ///
 /// fn u8_len_1(val: impl Into<Vec<u8>>) -> usize {
 ///     val.into().len()
@@ -2005,7 +2005,7 @@ const _: () = ();
 ///
 /// ```rust
 /// trait Iterator {
-///     // associated type declaration
+///     // 关联类型（trait 里留给实现去指定的类型）的声明
 ///     type Item;
 ///     fn next(&mut self) -> Option<Self::Item>;
 /// }
@@ -2013,7 +2013,7 @@ const _: () = ();
 /// struct Once<T>(Option<T>);
 ///
 /// impl<T> Iterator for Once<T> {
-///     // associated type definition
+///     // 关联类型的定义
 ///     type Item = T;
 ///     fn next(&mut self) -> Option<Self::Item> {
 ///         self.0.take()
@@ -2140,17 +2140,17 @@ const _: () = ();
 /// 要安全地调用这个函数必须满足的约定。
 ///
 /// ```rust,ignore (stub-to-show-doc-example)
-/// /// Forces the length of the vector to `new_len`.
+/// /// 把向量的长度强制设为 `new_len`。
 /// ///
-/// /// This is a low-level operation that maintains none of the normal
-/// /// invariants of the type. Normally changing the length of a vector
-/// /// is done using one of the safe operations instead, such as
-/// /// `truncate`, `resize`, `extend`, or `clear`.
+/// /// 这是一个底层操作，它不会维护该类型通常应满足的任何
+/// /// 不变量（必须始终成立的规则）。通常，修改向量的长度
+/// /// 应该改用安全的操作来完成，例如
+/// /// `truncate`、`resize`、`extend` 或 `clear`。
 /// ///
-/// /// # Safety
+/// /// # 安全要求
 /// ///
-/// /// - `new_len` must be less than or equal to `capacity()`.
-/// /// - The elements at `old_len..new_len` must be initialized.
+/// /// - `new_len` 必须小于或等于 `capacity()`。
+/// /// - `old_len..new_len` 范围内的元素必须已经初始化。
 /// pub unsafe fn set_len(&mut self, new_len: usize)
 /// ```
 ///
@@ -2162,20 +2162,20 @@ const _: () = ();
 /// # #![allow(dead_code)]
 /// #![deny(unsafe_op_in_unsafe_fn)]
 ///
-/// /// Dereference the given pointer.
+/// /// 对给定的指针解引用（取出它指向的值）。
 /// ///
-/// /// # Safety
+/// /// # 安全要求
 /// ///
-/// /// `ptr` must be aligned and must not be dangling.
+/// /// `ptr` 必须是对齐的，且不能是悬垂（已经失效）指针。
 /// unsafe fn deref_unchecked(ptr: *const i32) -> i32 {
-///     // SAFETY: the caller is required to ensure that `ptr` is aligned and dereferenceable.
+///     // SAFETY: 调用者必须确保 `ptr` 是对齐的，并且可以解引用（能安全取值）。
 ///     unsafe { *ptr }
 /// }
 ///
 /// let a = 3;
 /// let b = &a as *const _;
-/// // SAFETY: `a` has not been dropped and references are always aligned,
-/// // so `b` is a valid address.
+/// // SAFETY: `a` 还没有被丢弃（drop），而且引用总是对齐的，
+/// // 所以 `b` 是一个有效的地址。
 /// unsafe { assert_eq!(*b, deref_unchecked(b)); };
 /// ```
 ///
@@ -2186,14 +2186,14 @@ const _: () = ();
 /// 例子来说明：
 ///
 /// ```rust
-/// /// # Safety
+/// /// # 安全要求
 /// ///
-/// /// `make_even` must return an even number.
+/// /// `make_even` 必须返回一个偶数。
 /// unsafe trait MakeEven {
 ///     fn make_even(&self) -> i32;
 /// }
 ///
-/// // SAFETY: Our `make_even` always returns something even.
+/// // SAFETY: 我们的 `make_even` 总是返回偶数。
 /// unsafe impl MakeEven for i32 {
 ///     fn make_even(&self) -> i32 {
 ///         self << 1
@@ -2202,8 +2202,8 @@ const _: () = ();
 ///
 /// fn use_make_even(x: impl MakeEven) {
 ///     if x.make_even() % 2 == 1 {
-///         // SAFETY: this can never happen, because all `MakeEven` implementations
-///         // ensure that `make_even` returns something even.
+///         // SAFETY: 这种情况永远不会发生，因为所有 `MakeEven` 的实现
+///         // 都确保 `make_even` 返回偶数。
 ///         unsafe { std::hint::unreachable_unchecked() };
 ///     }
 /// }
@@ -2224,52 +2224,52 @@ const _: () = ();
 /// trait Indexable {
 ///     const LEN: usize;
 ///
-///     /// # Safety
+///     /// # 安全要求
 ///     ///
-///     /// The caller must ensure that `idx < LEN`.
+///     /// 调用者必须确保 `idx < LEN`。
 ///     unsafe fn idx_unchecked(&self, idx: usize) -> i32;
 /// }
 ///
-/// // The implementation for `i32` doesn't need to do any contract reasoning.
+/// // `i32` 的实现不需要根据契约（调用方要遵守的约定）做任何推理。
 /// impl Indexable for i32 {
 ///     const LEN: usize = 1;
 ///
-///     /// See `Indexable` for the safety contract.
+///     /// 安全契约（调用前必须满足的条件）见 `Indexable`。
 ///     unsafe fn idx_unchecked(&self, idx: usize) -> i32 {
 ///         debug_assert_eq!(idx, 0);
 ///         *self
 ///     }
 /// }
 ///
-/// // The implementation for arrays exploits the function contract to
-/// // make use of `get_unchecked` on slices and avoid a run-time check.
+/// // 数组的实现利用函数契约，
+/// // 在切片上使用 `get_unchecked`，从而省去一次运行时检查。
 /// impl Indexable for [i32; 42] {
 ///     const LEN: usize = 42;
 ///
-///     /// See `Indexable` for the safety contract.
+///     /// 安全契约见 `Indexable`。
 ///     unsafe fn idx_unchecked(&self, idx: usize) -> i32 {
-///         // SAFETY: As per this trait's documentation, the caller ensures
-///         // that `idx < 42`.
+///         // SAFETY: 按照这个 trait 的文档，调用者确保
+///         // 即 `idx < 42`。
 ///         unsafe { *self.get_unchecked(idx) }
 ///     }
 /// }
 ///
-/// // The implementation for the never type declares a length of 0,
-/// // which means `idx_unchecked` can never be called.
+/// // never 类型（永远不会产生值的类型）的实现声明的长度是 0，
+/// // 这意味着 `idx_unchecked` 永远不可能被调用。
 /// impl Indexable for ! {
 ///     const LEN: usize = 0;
 ///
-///     /// See `Indexable` for the safety contract.
+///     /// 安全契约见 `Indexable`。
 ///     unsafe fn idx_unchecked(&self, idx: usize) -> i32 {
-///         // SAFETY: As per this trait's documentation, the caller ensures
-///         // that `idx < 0`, which is impossible, so this is dead code.
+///         // SAFETY: 按照这个 trait 的文档，调用者确保
+///         // 即 `idx < 0`，这不可能成立，所以这里是死代码（永远不会执行的代码）。
 ///         unsafe { std::hint::unreachable_unchecked() }
 ///     }
 /// }
 ///
 /// fn use_indexable<I: Indexable>(x: I, idx: usize) -> i32 {
 ///     if idx < I::LEN {
-///         // SAFETY: We have checked that `idx < I::LEN`.
+///         // SAFETY: 我们已经检查过 `idx < I::LEN`。
 ///         unsafe { x.idx_unchecked(idx) }
 ///     } else {
 ///         panic!("index out-of-bounds")
@@ -2357,10 +2357,10 @@ const _: () = ();
 ///
 /// use ExampleEnum::*;
 ///
-/// // Compiles.
+/// // 能编译。
 /// let _ = VariantA;
 ///
-/// // Does not compile!
+/// // 不能编译！
 /// let n = new();
 /// ```
 ///
@@ -2535,7 +2535,7 @@ const _: () = ();
 /// while i < 100 {
 ///     i *= 2;
 ///     if i == 64 {
-///         break; // Exit when `i` is 64.
+///         break; // 当 `i` 等于 64 时退出。
 ///     }
 /// }
 /// ```
@@ -2701,9 +2701,9 @@ const _: () = ();
 /// }
 ///
 /// let mut u = IntOrFloat { f: 1.0 };
-/// // Reading the fields of a union is always unsafe
+/// // 读取 union（联合体，各字段共用同一块内存）的字段总是不安全的
 /// assert_eq!(unsafe { u.i }, 1065353216);
-/// // Updating through any of the field will modify all of them
+/// // 通过任意一个字段更新，都会修改所有字段
 /// u.i = 1073741824;
 /// assert_eq!(unsafe { u.f }, 2.0);
 /// ```
@@ -2725,7 +2725,7 @@ const _: () = ();
 /// unsafe {
 ///     match u {
 ///         IntOrFloat { i: 10 } => println!("Found exactly ten!"),
-///         // Matching the field `f` provides an `f32`.
+///         // 匹配字段 `f` 会得到一个 `f32`。
 ///         IntOrFloat { f } => println!("Found f = {f} !"),
 ///     }
 /// }
@@ -2745,8 +2745,8 @@ const _: () = ();
 /// let mut u = IntOrFloat { f: 1.0 };
 ///
 /// let f = unsafe { &u.f };
-/// // This will not compile because the field has already been borrowed, even
-/// // if only immutably
+/// // 这不能编译，因为这个字段已经被借用了，即使
+/// // 只是不可变借用（只读的借用）也不行
 /// let i = unsafe { &mut u.i };
 ///
 /// *i = 10;

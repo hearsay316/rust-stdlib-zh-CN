@@ -195,19 +195,19 @@ impl<I: Iterator> Peekable<I> {
     ///
     /// let mut iter = xs.iter().peekable();
     ///
-    /// // peek() lets us see into the future
+    /// // peek() 让我们能预先看到接下来的值
     /// assert_eq!(iter.peek(), Some(&&1));
     /// assert_eq!(iter.next(), Some(&1));
     ///
     /// assert_eq!(iter.next(), Some(&2));
     ///
-    /// // The iterator does not advance even if we `peek` multiple times
+    /// // 即使我们多次调用 `peek`，迭代器也不会前进
     /// assert_eq!(iter.peek(), Some(&&3));
     /// assert_eq!(iter.peek(), Some(&&3));
     ///
     /// assert_eq!(iter.next(), Some(&3));
     ///
-    /// // After the iterator is finished, so is `peek()`
+    /// // 迭代器结束之后，`peek()` 也就结束了
     /// assert_eq!(iter.peek(), None);
     /// assert_eq!(iter.next(), None);
     /// ```
@@ -237,18 +237,18 @@ impl<I: Iterator> Peekable<I> {
     /// ```
     /// let mut iter = [1, 2, 3].iter().peekable();
     ///
-    /// // Like with `peek()`, we can see into the future without advancing the iterator.
+    /// // 和 `peek()` 一样，我们可以预先看到接下来的值，而不用推进迭代器。
     /// assert_eq!(iter.peek_mut(), Some(&mut &1));
     /// assert_eq!(iter.peek_mut(), Some(&mut &1));
     /// assert_eq!(iter.next(), Some(&1));
     ///
-    /// // Peek into the iterator and set the value behind the mutable reference.
+    /// // 窥视迭代器，并修改这个可变引用背后的值。
     /// if let Some(p) = iter.peek_mut() {
     ///     assert_eq!(*p, &2);
     ///     *p = &5;
     /// }
     ///
-    /// // The value we put in reappears as the iterator continues.
+    /// // 我们放进去的值在迭代器继续迭代时会再次出现。
     /// assert_eq!(iter.collect::<Vec<_>>(), vec![&5, &3]);
     /// ```
     #[inline]
@@ -267,20 +267,20 @@ impl<I: Iterator> Peekable<I> {
     /// 如果一个数等于 0，就取走它。
     /// ```
     /// let mut iter = (0..5).peekable();
-    /// // The first item of the iterator is 0; consume it.
+    /// // 迭代器的第一个元素是 0；把它消费掉。
     /// assert_eq!(iter.next_if(|&x| x == 0), Some(0));
-    /// // The next item returned is now 1, so `next_if` will return `None`.
+    /// // 现在下一个返回的元素是 1，所以 `next_if` 会返回 `None`。
     /// assert_eq!(iter.next_if(|&x| x == 0), None);
-    /// // `next_if` retains the next item if the predicate evaluates to `false` for it.
+    /// // 如果谓词（判断条件）对下一个元素的求值结果是 `false`，`next_if` 会保留这个元素。
     /// assert_eq!(iter.next(), Some(1));
     /// ```
     ///
     /// 取走任何小于 10 的数。
     /// ```
     /// let mut iter = (1..20).peekable();
-    /// // Consume all numbers less than 10
+    /// // 把所有小于 10 的数字都消费掉
     /// while iter.next_if(|&x| x < 10).is_some() {}
-    /// // The next value returned will be 10
+    /// // 接下来返回的值会是 10
     /// assert_eq!(iter.next(), Some(10));
     /// ```
     #[stable(feature = "peekable_next_if", since = "1.51.0")]
@@ -302,11 +302,11 @@ impl<I: Iterator> Peekable<I> {
     /// 如果一个数等于 0，就取走它。
     /// ```
     /// let mut iter = (0..5).peekable();
-    /// // The first item of the iterator is 0; consume it.
+    /// // 迭代器的第一个元素是 0；把它消费掉。
     /// assert_eq!(iter.next_if_eq(&0), Some(0));
-    /// // The next item returned is now 1, so `next_if_eq` will return `None`.
+    /// // 现在下一个返回的元素是 1，所以 `next_if_eq` 会返回 `None`。
     /// assert_eq!(iter.next_if_eq(&0), None);
-    /// // `next_if_eq` retains the next item if it was not equal to `expected`.
+    /// // 如果下一个元素不等于 `expected`，`next_if_eq` 会保留这个元素。
     /// assert_eq!(iter.next(), Some(1));
     /// ```
     #[stable(feature = "peekable_next_if", since = "1.51.0")]
@@ -357,15 +357,15 @@ impl<I: Iterator> Peekable<I> {
     ///     Blue(String),
     /// }
     ///
-    /// /// Combines all consecutive `Comment` nodes into a single one.
+    /// /// 把所有连续的 `Comment` 节点合并成一个。
     /// fn combine_comments(nodes: Vec<Node>) -> Vec<Node> {
     ///     let mut result = Vec::with_capacity(nodes.len());
     ///     let mut iter = nodes.into_iter().peekable();
     ///     let mut comment_text = None::<String>;
     ///     loop {
-    ///         // Typically the closure in .next_if_map() matches on the input,
-    ///         //  extracts the desired pattern into an `Ok`,
-    ///         //  and puts the rest into an `Err`.
+    ///         // 通常，.next_if_map() 里的闭包会对输入进行匹配，
+    ///         //  把想要的模式提取到一个 `Ok` 里，
+    ///         //  把其余的放进一个 `Err`。
     ///         while let Some(text) = iter.next_if_map(|node| match node {
     ///             Node::Comment(text) => Ok(text),
     ///             other => Err(other),

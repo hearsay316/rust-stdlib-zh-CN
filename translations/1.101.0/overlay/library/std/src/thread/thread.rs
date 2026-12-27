@@ -190,15 +190,15 @@ impl Thread {
     ///     })
     ///     .unwrap();
     ///
-    /// // Let some time pass for the thread to be spawned.
+    /// // 先过一小段时间，让那个线程被启动起来。
     /// thread::sleep(Duration::from_millis(10));
     ///
-    /// // Wait until the other thread is queued.
-    /// // This is crucial! It guarantees that the `unpark` below is not consumed
-    /// // by some other code in the parked thread (e.g. inside `println!`).
+    /// // 等到另一个线程排好队。
+    /// // 这一点很关键！它保证了下面的 `unpark` 不会
+    /// // 被停下等待中的线程里的其他代码（比如 `println!` 内部）消耗掉。
     /// while !QUEUED.load(Ordering::Acquire) {
-    ///     // Spinning is of course inefficient; in practice, this would more likely be
-    ///     // a dequeue where we have no work to do if there's nobody queued.
+    ///     // 空转当然效率不高；在实际中，这里更可能是一个
+    ///     // 出队（dequeue，从队列里取出任务）操作：如果没有人排队，我们就无事可做。
     ///     std::hint::spin_loop();
     /// }
     ///

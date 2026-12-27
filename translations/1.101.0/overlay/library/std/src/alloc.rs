@@ -32,7 +32,7 @@
 //! static GLOBAL: MyAllocator = MyAllocator;
 //!
 //! fn main() {
-//!     // This `Vec` will allocate memory through `GLOBAL` above
+//!     // 这个 `Vec` 会通过上面的 `GLOBAL` 来分配内存
 //!     let mut v = Vec::new();
 //!     v.push(1);
 //! }
@@ -97,7 +97,7 @@ use crate::{hint, mem, ptr};
 /// static A: System = System;
 ///
 /// fn main() {
-///     let a = Box::new(4); // Allocates from the system allocator.
+///     let a = Box::new(4); // 从系统分配器分配内存。
 ///     println!("{a}");
 /// }
 /// ```

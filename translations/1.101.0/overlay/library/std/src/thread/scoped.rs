@@ -24,7 +24,7 @@ pub struct Scope<'scope, 'env: 'scope> {
     /// std::thread::scope(|s| {
     ///     s.spawn(|| {
     ///         let a = String::from("abcd");
-    ///         s.spawn(|| println!("{a:?}")); // might run after `a` is dropped
+    ///         s.spawn(|| println!("{a:?}")); // 可能在 `a` 被丢弃之后才运行
     ///     });
     /// });
     /// ```
@@ -102,19 +102,19 @@ impl ScopeData {
 /// thread::scope(|s| {
 ///     s.spawn(|| {
 ///         println!("hello from the first scoped thread");
-///         // We can borrow `a` here.
+///         // 在这里我们可以借用（临时用一下，不拿走所有权）`a`。
 ///         dbg!(&a);
 ///     });
 ///     s.spawn(|| {
 ///         println!("hello from the second scoped thread");
-///         // We can even mutably borrow `x` here,
-///         // because no other threads are using it.
+///         // 在这里我们甚至可以可变地借用 `x`，
+///         // 因为没有别的线程在使用它。
 ///         x += a[0] + a[2];
 ///     });
 ///     println!("hello from the main thread");
 /// });
 ///
-/// // After the scope, we can modify and access our variables again:
+/// // 在这个作用域（scope）结束之后，我们又可以修改和访问我们的变量了：
 /// a.push(4);
 /// assert_eq!(x, a.len());
 /// ```
@@ -231,7 +231,7 @@ impl Builder {
     ///         .spawn_scoped(s, ||
     ///     {
     ///         println!("hello from the {:?} scoped thread", thread::current().name());
-    ///         // We can borrow `a` here.
+    ///         // 在这里我们可以借用 `a`。
     ///         dbg!(&a);
     ///     })
     ///     .unwrap();
@@ -240,15 +240,15 @@ impl Builder {
     ///         .spawn_scoped(s, ||
     ///     {
     ///         println!("hello from the {:?} scoped thread", thread::current().name());
-    ///         // We can even mutably borrow `x` here,
-    ///         // because no other threads are using it.
+    ///         // 在这里我们甚至可以可变地借用 `x`，
+    ///         // 因为没有别的线程在使用它。
     ///         x += a[0] + a[2];
     ///     })
     ///     .unwrap();
     ///     println!("hello from the main thread");
     /// });
     ///
-    /// // After the scope, we can modify and access our variables again:
+    /// // 在这个作用域结束之后，我们又可以修改和访问我们的变量了：
     /// a.push(4);
     /// assert_eq!(x, a.len());
     /// ```

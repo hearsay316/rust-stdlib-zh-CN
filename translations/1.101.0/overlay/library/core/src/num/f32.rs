@@ -24,11 +24,11 @@ use crate::{cfg_select, intrinsics, mem};
 /// # <a id="examples"></a>示例
 ///
 /// ```rust
-/// // deprecated way
+/// // 已弃用（不建议再用）的写法
 /// # #[allow(deprecated)]
 /// let r = std::f32::RADIX;
 ///
-/// // intended way
+/// // 推荐的写法
 /// let r = f32::RADIX;
 /// ```
 #[stable(feature = "rust1", since = "1.0.0")]
@@ -42,11 +42,11 @@ pub const RADIX: u32 = f32::RADIX;
 /// # <a id="examples"></a>示例
 ///
 /// ```rust
-/// // deprecated way
+/// // 已弃用（不建议再用）的写法
 /// # #[allow(deprecated)]
 /// let d = std::f32::MANTISSA_DIGITS;
 ///
-/// // intended way
+/// // 推荐的写法
 /// let d = f32::MANTISSA_DIGITS;
 /// ```
 #[stable(feature = "rust1", since = "1.0.0")]
@@ -63,11 +63,11 @@ pub const MANTISSA_DIGITS: u32 = f32::MANTISSA_DIGITS;
 /// # <a id="examples"></a>示例
 ///
 /// ```rust
-/// // deprecated way
+/// // 已弃用（不建议再用）的写法
 /// # #[allow(deprecated)]
 /// let d = std::f32::DIGITS;
 ///
-/// // intended way
+/// // 推荐的写法
 /// let d = f32::DIGITS;
 /// ```
 #[stable(feature = "rust1", since = "1.0.0")]
@@ -85,11 +85,11 @@ pub const DIGITS: u32 = f32::DIGITS;
 /// # <a id="examples"></a>示例
 ///
 /// ```rust
-/// // deprecated way
+/// // 已弃用（不建议再用）的写法
 /// # #[allow(deprecated)]
 /// let e = std::f32::EPSILON;
 ///
-/// // intended way
+/// // 推荐的写法
 /// let e = f32::EPSILON;
 /// ```
 #[stable(feature = "rust1", since = "1.0.0")]
@@ -103,11 +103,11 @@ pub const EPSILON: f32 = f32::EPSILON;
 /// # <a id="examples"></a>示例
 ///
 /// ```rust
-/// // deprecated way
+/// // 已弃用（不建议再用）的写法
 /// # #[allow(deprecated)]
 /// let min = std::f32::MIN;
 ///
-/// // intended way
+/// // 推荐的写法
 /// let min = f32::MIN;
 /// ```
 #[stable(feature = "rust1", since = "1.0.0")]
@@ -121,11 +121,11 @@ pub const MIN: f32 = f32::MIN;
 /// # <a id="examples"></a>示例
 ///
 /// ```rust
-/// // deprecated way
+/// // 已弃用（不建议再用）的写法
 /// # #[allow(deprecated)]
 /// let min = std::f32::MIN_POSITIVE;
 ///
-/// // intended way
+/// // 推荐的写法
 /// let min = f32::MIN_POSITIVE;
 /// ```
 #[stable(feature = "rust1", since = "1.0.0")]
@@ -142,11 +142,11 @@ pub const MIN_POSITIVE: f32 = f32::MIN_POSITIVE;
 /// # <a id="examples"></a>示例
 ///
 /// ```rust
-/// // deprecated way
+/// // 已弃用（不建议再用）的写法
 /// # #[allow(deprecated)]
 /// let max = std::f32::MAX;
 ///
-/// // intended way
+/// // 推荐的写法
 /// let max = f32::MAX;
 /// ```
 #[stable(feature = "rust1", since = "1.0.0")]
@@ -160,11 +160,11 @@ pub const MAX: f32 = f32::MAX;
 /// # <a id="examples"></a>示例
 ///
 /// ```rust
-/// // deprecated way
+/// // 已弃用（不建议再用）的写法
 /// # #[allow(deprecated)]
 /// let min = std::f32::MIN_EXP;
 ///
-/// // intended way
+/// // 推荐的写法
 /// let min = f32::MIN_EXP;
 /// ```
 #[stable(feature = "rust1", since = "1.0.0")]
@@ -178,11 +178,11 @@ pub const MIN_EXP: i32 = f32::MIN_EXP;
 /// # <a id="examples"></a>示例
 ///
 /// ```rust
-/// // deprecated way
+/// // 已弃用（不建议再用）的写法
 /// # #[allow(deprecated)]
 /// let max = std::f32::MAX_EXP;
 ///
-/// // intended way
+/// // 推荐的写法
 /// let max = f32::MAX_EXP;
 /// ```
 #[stable(feature = "rust1", since = "1.0.0")]
@@ -196,11 +196,11 @@ pub const MAX_EXP: i32 = f32::MAX_EXP;
 /// # <a id="examples"></a>示例
 ///
 /// ```rust
-/// // deprecated way
+/// // 已弃用（不建议再用）的写法
 /// # #[allow(deprecated)]
 /// let min = std::f32::MIN_10_EXP;
 ///
-/// // intended way
+/// // 推荐的写法
 /// let min = f32::MIN_10_EXP;
 /// ```
 #[stable(feature = "rust1", since = "1.0.0")]
@@ -214,11 +214,11 @@ pub const MIN_10_EXP: i32 = f32::MIN_10_EXP;
 /// # <a id="examples"></a>示例
 ///
 /// ```rust
-/// // deprecated way
+/// // 已弃用（不建议再用）的写法
 /// # #[allow(deprecated)]
 /// let max = std::f32::MAX_10_EXP;
 ///
-/// // intended way
+/// // 推荐的写法
 /// let max = f32::MAX_10_EXP;
 /// ```
 #[stable(feature = "rust1", since = "1.0.0")]
@@ -232,11 +232,11 @@ pub const MAX_10_EXP: i32 = f32::MAX_10_EXP;
 /// # <a id="examples"></a>示例
 ///
 /// ```rust
-/// // deprecated way
+/// // 已弃用（不建议再用）的写法
 /// # #[allow(deprecated)]
 /// let nan = std::f32::NAN;
 ///
-/// // intended way
+/// // 推荐的写法
 /// let nan = f32::NAN;
 /// ```
 #[stable(feature = "rust1", since = "1.0.0")]
@@ -250,11 +250,11 @@ pub const NAN: f32 = f32::NAN;
 /// # <a id="examples"></a>示例
 ///
 /// ```rust
-/// // deprecated way
+/// // 已弃用（不建议再用）的写法
 /// # #[allow(deprecated)]
 /// let inf = std::f32::INFINITY;
 ///
-/// // intended way
+/// // 推荐的写法
 /// let inf = f32::INFINITY;
 /// ```
 #[stable(feature = "rust1", since = "1.0.0")]
@@ -268,11 +268,11 @@ pub const INFINITY: f32 = f32::INFINITY;
 /// # <a id="examples"></a>示例
 ///
 /// ```rust
-/// // deprecated way
+/// // 已弃用（不建议再用）的写法
 /// # #[allow(deprecated)]
 /// let ninf = std::f32::NEG_INFINITY;
 ///
-/// // intended way
+/// // 推荐的写法
 /// let ninf = f32::NEG_INFINITY;
 /// ```
 #[stable(feature = "rust1", since = "1.0.0")]
@@ -509,7 +509,7 @@ impl f32 {
     /// assert!(!zero.is_subnormal());
     /// assert!(!f32::NAN.is_subnormal());
     /// assert!(!f32::INFINITY.is_subnormal());
-    /// // Values between `0` and `min` are Subnormal.
+    /// // 介于 `0` 和 `min` 之间的值都是次正规数（很小的数，精度会降低）。
     /// assert!(lower_than_min.is_subnormal());
     /// ```
     /// [subnormal]: https://en.wikipedia.org/wiki/Denormal_number
@@ -536,7 +536,7 @@ impl f32 {
     /// assert!(!zero.is_normal());
     /// assert!(!f32::NAN.is_normal());
     /// assert!(!f32::INFINITY.is_normal());
-    /// // Values between `0` and `min` are Subnormal.
+    /// // 介于 `0` 和 `min` 之间的值都是次正规数。
     /// assert!(!lower_than_min.is_normal());
     /// ```
     /// [subnormal]: https://en.wikipedia.org/wiki/Denormal_number
@@ -646,9 +646,9 @@ impl f32 {
     /// 是有限值时，`x == x.next_up().next_down()` 也成立。
     ///
     /// ```rust
-    /// // f32::EPSILON is the difference between 1.0 and the next number up.
+    /// // f32::EPSILON 是 1.0 和它上面一个数之间的差。
     /// assert_eq!(1.0f32.next_up(), 1.0 + f32::EPSILON);
-    /// // But not for most numbers.
+    /// // 但对大多数数字来说并不是这样。
     /// assert!(0.1f32.next_up() < 0.1 + f32::EPSILON);
     /// assert_eq!(16777216f32.next_up(), 16777218.0);
     /// ```
@@ -699,7 +699,7 @@ impl f32 {
     ///
     /// ```rust
     /// let x = 1.0f32;
-    /// // Clamp value into range [0, 1).
+    /// // 把值限制到 [0, 1) 范围内。
     /// let clamped = x.clamp(0.0, 1.0f32.next_down());
     /// assert!(clamped < 1.0);
     /// assert_eq!(clamped.next_up(), 1.0);
@@ -1098,7 +1098,7 @@ impl f32 {
     /// # <a id="examples"></a>示例
     ///
     /// ```
-    /// assert_ne!((1f32).to_bits(), 1f32 as u32); // to_bits() is not casting!
+    /// assert_ne!((1f32).to_bits(), 1f32 as u32); // to_bits() 不是类型转换！
     /// assert_eq!((12.5f32).to_bits(), 0x41480000);
     ///
     /// ```
@@ -1352,7 +1352,7 @@ impl f32 {
     ///
     /// bois.sort_by(|a, b| a.weight.total_cmp(&b.weight));
     ///
-    /// // `f32::NAN` could be positive or negative, which will affect the sort order.
+    /// // `f32::NAN` 可能是正的也可能是负的，这会影响排序的结果。
     /// if f32::NAN.is_sign_negative() {
     ///     assert!(bois.into_iter().map(|b| b.weight)
     ///         .zip([f32::NAN, -5.0, 0.1, 10.0, 99.0, f32::INFINITY].iter())
@@ -1420,10 +1420,10 @@ impl f32 {
     /// assert!((2.0f32).clamp(-2.0, 1.0) == 1.0);
     /// assert!((f32::NAN).clamp(-2.0, 1.0).is_nan());
     ///
-    /// // These always returns zero, but the sign (which is ignored by `==`) is non-deterministic.
+    /// // 这些总会返回零，但它的符号（`==` 会忽略符号）是不确定的。
     /// assert!((0.0f32).clamp(-0.0, -0.0) == 0.0);
     /// assert!((1.0f32).clamp(-0.0, 0.0) == 0.0);
-    /// // This is definitely a negative zero.
+    /// // 这个一定是负零。
     /// assert!((-1.0f32).clamp(-0.0, 1.0).is_sign_negative());
     /// ```
     #[must_use = "method returns a new number and does not mutate the original value"]
@@ -1751,10 +1751,10 @@ impl f32 {
     /// ```
     /// #![feature(float_mul_add_relaxed)]
     ///
-    /// // When the fused and unfused operations round differently, either
-    /// // result may be returned:
-    /// // - 5.2154064e-10 is the fused result (one rounding)
-    /// // - 9.313226e-10 is the unfused result (two roundings)
+    /// // 当融合运算和非融合运算的舍入结果不同时，
+    /// // 下面两个结果都有可能被返回：
+    /// // - 5.2154064e-10 是融合运算的结果（只舍入一次）
+    /// // - 9.313226e-10 是非融合运算的结果（舍入两次）
     /// let r = 0.1_f32.mul_add_relaxed(0.1_f32, -0.01_f32);
     /// assert!(r == 5.2154064e-10 || r == 9.313226e-10);
     /// ```
@@ -2007,12 +2007,12 @@ pub mod math {
     /// let one_minus_eps = 1.0_f32 - f32::EPSILON;
     /// let minus_one = -1.0_f32;
     ///
-    /// // The exact result (1 + eps) * (1 - eps) = 1 - eps * eps.
+    /// // 精确的结果是 (1 + eps) * (1 - eps) = 1 - eps * eps。
     /// assert_eq!(
     ///     f32::math::mul_add(one_plus_eps, one_minus_eps, minus_one),
     ///     -f32::EPSILON * f32::EPSILON
     /// );
-    /// // Different rounding with the non-fused multiply and add.
+    /// // 用不融合的乘法和加法时，舍入结果不同。
     /// assert_eq!(one_plus_eps * one_minus_eps + minus_one, 0.0);
     /// # }
     /// ```
@@ -2076,7 +2076,7 @@ pub mod math {
     /// assert_eq!(f32::math::rem_euclid(-a, b), 1.0);
     /// assert_eq!(f32::math::rem_euclid(a, -b), 3.0);
     /// assert_eq!(f32::math::rem_euclid(-a, -b), 1.0);
-    /// // limitation due to round-off error
+    /// // 由于舍入误差带来的限制
     /// assert!(f32::math::rem_euclid(-f32::EPSILON, 3.0) != 0.0);
     /// ```
     ///

@@ -159,12 +159,12 @@ macro_rules! assert_ne {
 /// assert_matches!(a, Some(345));
 /// assert_matches!(a, Some(345) | None);
 ///
-/// // assert_matches!(a, None); // panics
-/// // assert_matches!(b, Some(345)); // panics
-/// // assert_matches!(b, Some(345) | None); // panics
+/// // assert_matches!(a, None); // 会 panic
+/// // assert_matches!(b, Some(345)); // 会 panic
+/// // assert_matches!(b, Some(345) | None); // 会 panic
 ///
 /// assert_matches!(a, Some(x) if x > 100);
-/// // assert_matches!(a, Some(x) if x < 100); // panics
+/// // assert_matches!(a, Some(x) if x < 100); // 会 panic
 /// ```
 #[stable(feature = "assert_matches", since = "1.96.0")]
 #[rustc_diagnostic_item = "assert_matches_macro"]
@@ -266,17 +266,17 @@ pub macro cfg_select($($tt:tt)*) {
 /// # <a id="examples"></a>示例
 ///
 /// ```
-/// // the panic message for these assertions is the stringified value of the
-/// // expression given.
+/// // 这些断言的 panic 信息是所给表达式的
+/// // 字符串化（转成文字）之后的值。
 /// debug_assert!(true);
 ///
 /// fn some_expensive_computation() -> bool {
-///     // Some expensive computation here
+///     // 这里是一段开销很大的计算
 ///     true
 /// }
 /// debug_assert!(some_expensive_computation());
 ///
-/// // assert with a custom message
+/// // 断言时带上自定义的消息
 /// let x = true;
 /// debug_assert!(x, "x wasn't true!");
 ///
@@ -389,12 +389,12 @@ macro_rules! debug_assert_ne {
 /// debug_assert_matches!(a, Some(345));
 /// debug_assert_matches!(a, Some(345) | None);
 ///
-/// // debug_assert_matches!(a, None); // panics
-/// // debug_assert_matches!(b, Some(345)); // panics
-/// // debug_assert_matches!(b, Some(345) | None); // panics
+/// // debug_assert_matches!(a, None); // 会 panic
+/// // debug_assert_matches!(b, Some(345)); // 会 panic
+/// // debug_assert_matches!(b, Some(345) | None); // 会 panic
 ///
 /// debug_assert_matches!(a, Some(x) if x > 100);
-/// // debug_assert_matches!(a, Some(x) if x < 100); // panics
+/// // debug_assert_matches!(a, Some(x) if x < 100); // 会 panic
 /// ```
 #[stable(feature = "assert_matches", since = "1.96.0")]
 #[rustc_diagnostic_item = "debug_assert_matches_macro"]
@@ -478,21 +478,21 @@ macro_rules! matches {
 ///     }
 /// }
 ///
-/// // The preferred method of quick returning Errors
+/// // 快速返回错误的推荐写法
 /// fn write_to_file_question() -> Result<(), MyError> {
 ///     let mut file = File::create("my_best_friends.txt")?;
 ///     file.write_all(b"This is a list of my best friends.")?;
 ///     Ok(())
 /// }
 ///
-/// // The previous method of quick returning Errors
+/// // 以前快速返回错误的写法
 /// fn write_to_file_using_try() -> Result<(), MyError> {
 ///     let mut file = r#try!(File::create("my_best_friends.txt"));
 ///     r#try!(file.write_all(b"This is a list of my best friends."));
 ///     Ok(())
 /// }
 ///
-/// // This is equivalent to:
+/// // 这等价于：
 /// fn write_to_file_using_match() -> Result<(), MyError> {
 ///     let mut file = r#try!(File::create("my_best_friends.txt"));
 ///     match file.write_all(b"This is a list of my best friends.") {
@@ -692,7 +692,7 @@ macro_rules! writeln {
 ///     match x {
 ///         Some(n) if n >= 0 => println!("Some(Non-negative)"),
 ///         Some(n) if n <  0 => println!("Some(Negative)"),
-///         Some(_)           => unreachable!(), // compile error if commented out
+///         Some(_)           => unreachable!(), // 把这一行注释掉就会编译错误
 ///         None              => println!("None")
 ///     }
 /// }
@@ -702,7 +702,7 @@ macro_rules! writeln {
 ///
 /// ```
 /// # #[allow(dead_code)]
-/// fn divide_by_three(x: u32) -> u32 { // one of the poorest implementations of x/3
+/// fn divide_by_three(x: u32) -> u32 { // 最差的 x/3 实现之一
 ///     for i in 0.. {
 ///         if 3*i < i { panic!("u32 overflow"); }
 ///         if x < 3*i { return i-1; }
@@ -777,17 +777,17 @@ macro_rules! unreachable {
 ///     }
 ///
 ///     fn baz(&self) {
-///         // It makes no sense to `baz` a `MyStruct`, so we have no logic here
-///         // at all.
-///         // This will display "thread 'main' panicked at 'not implemented'".
+///         // 对 `MyStruct` 进行 `baz` 没有意义，所以这里完全没有
+///         // 任何逻辑。
+///         // 这会显示 "thread 'main' panicked at 'not implemented'"。
 ///         unimplemented!();
 ///     }
 ///
 ///     fn qux(&self) -> Result<u64, ()> {
-///         // We have some logic here,
-///         // We can add a message to unimplemented! to display our omission.
-///         // This will display:
-///         // "thread 'main' panicked at 'not implemented: MyStruct isn't quxable'".
+///         // 这里我们有一些逻辑，
+///         // 我们可以给 unimplemented! 加一条消息，指出还没实现的部分。
+///         // 这会显示：
+///         // "thread 'main' panicked at 'not implemented: MyStruct isn't quxable'"。
 ///         unimplemented!("MyStruct isn't quxable");
 ///     }
 /// }
@@ -859,14 +859,14 @@ macro_rules! unimplemented {
 ///     }
 ///
 ///     fn baz(&self) {
-///         // Let's not worry about implementing baz() for now
+///         // 我们暂时先不管 baz() 的实现
 ///         todo!();
 ///     }
 ///
 ///     fn qux(&self) -> Result<u64, ()> {
-///         // We can add a message to todo! to display our omission.
-///         // This will display:
-///         // "thread 'main' panicked at 'not yet implemented: MyStruct is not yet quxable'".
+///         // 我们可以给 todo! 加一条消息，指出还没实现的部分。
+///         // 这会显示：
+///         // "thread 'main' panicked at 'not yet implemented: MyStruct is not yet quxable'"。
 ///         todo!("MyStruct is not yet quxable");
 ///     }
 /// }
@@ -875,7 +875,7 @@ macro_rules! unimplemented {
 ///     let s = MyStruct;
 ///     s.bar();
 ///
-///     // We aren't even using baz() or qux(), so this is fine.
+///     // 我们根本没有用到 baz() 或 qux()，所以这样没问题。
 /// }
 /// ```
 #[macro_export]
@@ -1214,7 +1214,7 @@ pub(crate) mod builtin {
     /// ```
     /// let a = ("foobar", column!()).1;
     /// let b = ("人之初性本善", column!()).1;
-    /// let c = ("f̅o̅o̅b̅a̅r̅", column!()).1; // Uses combining overline (U+0305)
+    /// let c = ("f̅o̅o̅b̅a̅r̅", column!()).1; // 使用了组合上划线（U+0305）
     ///
     /// assert_eq!(a, b);
     /// assert_ne!(b, c);
@@ -1540,7 +1540,7 @@ pub(crate) mod builtin {
     ///   let x0 = rosenbrock(1.0, 3.0); // 400.0
     ///   let (x1, dx1) = rb_fwd1(1.0, 1.0, 3.0); // (400.0, -800.0)
     ///   let (x2, dy1) = rb_fwd2(1.0, 3.0, 1.0); // (400.0, 400.0)
-    ///   // When seeding both arguments at once the tangent return is the sum of both.
+    ///   // 两个参数同时设种子时，返回的切线（导数值）是两者之和。
     ///   let (x3, dxy) = rb_fwd3(1.0, 1.0, 3.0, 1.0); // (400.0, -400.0)
     ///
     ///   let mut out = 0.0;
@@ -1709,18 +1709,18 @@ pub(crate) mod builtin {
     /// # <a id="examples"></a>示例
     ///
     /// ```
-    /// // the panic message for these assertions is the stringified value of the
-    /// // expression given.
+    /// // 这些断言的 panic 信息是所给表达式的
+    /// // 字符串化（转成文字）之后的值。
     /// assert!(true);
     ///
     /// fn some_computation() -> bool {
-    ///     // Some expensive computation here
+    ///     // 这里是一段开销很大的计算
     ///     true
     /// }
     ///
     /// assert!(some_computation());
     ///
-    /// // assert with a custom message
+    /// // 断言时带上自定义的消息
     /// let x = true;
     /// assert!(x, "x wasn't true!");
     ///

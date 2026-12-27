@@ -323,7 +323,7 @@ impl<A: Default, B: Default> Default for Chain<A, B> {
     /// let slice: &[u8] = &[];
     /// let mut foo = Foo(slice.iter().chain(set.iter()));
     ///
-    /// // take requires `Default`
+    /// // take 需要 `Default`
     /// let _: Chain<_, _> = mem::take(&mut foo.0);
     /// ```
     fn default() -> Self {

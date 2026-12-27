@@ -1,0 +1,381 @@
+{
+  "schema_version": 1,
+  "batch_id": "1920",
+  "model": "zai-api/GLM-5.4",
+  "reasoning_effort": "max",
+  "output_format": "JSONL，每行一个对象：{\"id\":\"原条目编号\",\"translation\":\"保留注释前缀的中文译文\"}",
+  "items": [
+    {
+      "id": "library/alloc/src/rcs/rc.rs:1806:bf36ff92ab39",
+      "file": "library/alloc/src/rcs/rc.rs",
+      "line": 1806,
+      "source": "    ///     // Convert back to an `Rc` to prevent leak.",
+      "context_before": [
+        "    /// unsafe {"
+      ],
+      "context_after": [
+        "    ///     let x = Rc::from_raw_in(x_ptr, System);"
+      ]
+    },
+    {
+      "id": "library/alloc/src/rcs/rc.rs:1810:404a33fa0871",
+      "file": "library/alloc/src/rcs/rc.rs",
+      "line": 1810,
+      "source": "    ///     // Further calls to `Rc::from_raw(x_ptr)` would be memory-unsafe.",
+      "context_before": [
+        "    ///"
+      ],
+      "context_after": [
+        "    /// }"
+      ]
+    },
+    {
+      "id": "library/alloc/src/rcs/rc.rs:1813:9555283ed17a",
+      "file": "library/alloc/src/rcs/rc.rs",
+      "line": 1813,
+      "source": "    /// // The memory was freed when `x` went out of scope above, so `x_ptr` is now dangling!",
+      "context_before": [
+        "    ///"
+      ],
+      "context_after": [
+        "    /// ```"
+      ]
+    },
+    {
+      "id": "library/alloc/src/rcs/rc.rs:2020:93f64e666dfd",
+      "file": "library/alloc/src/rcs/rc.rs",
+      "line": 2020,
+      "source": "    /// // Weak references also count, because they could be upgraded at any time.",
+      "context_before": [
+        "    ///"
+      ],
+      "context_after": [
+        "    /// let z = Rc::downgrade(&x);"
+      ]
+    },
+    {
+      "id": "library/alloc/src/rcs/rc.rs:2124:18e5e7c999b1",
+      "file": "library/alloc/src/rcs/rc.rs",
+      "line": 2124,
+      "source": "    ///     // this is Undefined Behavior, because x's inner type is str, not [u8]",
+      "context_before": [
+        "    /// unsafe {"
+      ],
+      "context_after": [
+        "    ///     Rc::get_mut_unchecked(&mut y).fill(0xff); // 0xff is invalid in UTF-8"
+      ]
+    },
+    {
+      "id": "library/alloc/src/rcs/rc.rs:2125:620268825779",
+      "file": "library/alloc/src/rcs/rc.rs",
+      "line": 2125,
+      "source": "    ///     Rc::get_mut_unchecked(&mut y).fill(0xff); // 0xff is invalid in UTF-8",
+      "context_before": [
+        "    ///     // this is Undefined Behavior, because x's inner type is str, not [u8]"
+      ],
+      "context_after": [
+        "    /// }"
+      ]
+    },
+    {
+      "id": "library/alloc/src/rcs/rc.rs:2127:b4d7d1d61016",
+      "file": "library/alloc/src/rcs/rc.rs",
+      "line": 2127,
+      "source": "    /// println!(\"{}\", &*x); // Invalid UTF-8 in a str",
+      "context_before": [
+        "    /// }"
+      ],
+      "context_after": [
+        "    /// ```"
+      ]
+    },
+    {
+      "id": "library/alloc/src/rcs/rc.rs:2140:46f7f534d60a",
+      "file": "library/alloc/src/rcs/rc.rs",
+      "line": 2140,
+      "source": "    ///         // this is Undefined Behavior, because x's inner type",
+      "context_before": [
+        "    ///     unsafe {"
+      ],
+      "context_after": [
+        "    ///         // is &'long str, not &'short str"
+      ]
+    },
+    {
+      "id": "library/alloc/src/rcs/rc.rs:2141:686c08e78763",
+      "file": "library/alloc/src/rcs/rc.rs",
+      "line": 2141,
+      "source": "    ///         // is &'long str, not &'short str",
+      "context_before": [
+        "    ///         // this is Undefined Behavior, because x's inner type"
+      ],
+      "context_after": [
+        "    ///         *Rc::get_mut_unchecked(&mut y) = &s;"
+      ]
+    },
+    {
+      "id": "library/alloc/src/rcs/rc.rs:2145:ccac2f394136",
+      "file": "library/alloc/src/rcs/rc.rs",
+      "line": 2145,
+      "source": "    /// println!(\"{}\", &*x); // Use-after-free",
+      "context_before": [
+        "    /// }"
+      ],
+      "context_after": [
+        "    /// ```"
+      ]
+    },
+    {
+      "id": "library/alloc/src/rcs/rc.rs:2203:03da6717b0a3",
+      "file": "library/alloc/src/rcs/rc.rs",
+      "line": 2203,
+      "source": "    /// *Rc::make_mut(&mut data) += 1;         // Won't clone anything",
+      "context_before": [
+        "    ///"
+      ],
+      "context_after": [
+        "    /// let mut other_data = Rc::clone(&data); // Won't clone inner data"
+      ]
+    },
+    {
+      "id": "library/alloc/src/rcs/rc.rs:2204:1de9c80e28df",
+      "file": "library/alloc/src/rcs/rc.rs",
+      "line": 2204,
+      "source": "    /// let mut other_data = Rc::clone(&data); // Won't clone inner data",
+      "context_before": [
+        "    /// *Rc::make_mut(&mut data) += 1;         // Won't clone anything"
+      ],
+      "context_after": [
+        "    /// *Rc::make_mut(&mut data) += 1;         // Clones inner data"
+      ]
+    },
+    {
+      "id": "library/alloc/src/rcs/rc.rs:2205:8093561f9104",
+      "file": "library/alloc/src/rcs/rc.rs",
+      "line": 2205,
+      "source": "    /// *Rc::make_mut(&mut data) += 1;         // Clones inner data",
+      "context_before": [
+        "    /// let mut other_data = Rc::clone(&data); // Won't clone inner data"
+      ],
+      "context_after": [
+        "    /// *Rc::make_mut(&mut data) += 1;         // Won't clone anything"
+      ]
+    },
+    {
+      "id": "library/alloc/src/rcs/rc.rs:2206:47df8bc64749",
+      "file": "library/alloc/src/rcs/rc.rs",
+      "line": 2206,
+      "source": "    /// *Rc::make_mut(&mut data) += 1;         // Won't clone anything",
+      "context_before": [
+        "    /// *Rc::make_mut(&mut data) += 1;         // Clones inner data"
+      ],
+      "context_after": [
+        "    /// *Rc::make_mut(&mut other_data) *= 2;   // Won't clone anything"
+      ]
+    },
+    {
+      "id": "library/alloc/src/rcs/rc.rs:2207:3f27d86f2882",
+      "file": "library/alloc/src/rcs/rc.rs",
+      "line": 2207,
+      "source": "    /// *Rc::make_mut(&mut other_data) *= 2;   // Won't clone anything",
+      "context_before": [
+        "    /// *Rc::make_mut(&mut data) += 1;         // Won't clone anything"
+      ],
+      "context_after": [
+        "    ///"
+      ]
+    },
+    {
+      "id": "library/alloc/src/rcs/rc.rs:2209:cc459cbc506c",
+      "file": "library/alloc/src/rcs/rc.rs",
+      "line": 2209,
+      "source": "    /// // Now `data` and `other_data` point to different allocations.",
+      "context_before": [
+        "    ///"
+      ],
+      "context_after": [
+        "    /// assert_eq!(*data, 8);"
+      ]
+    },
+    {
+      "id": "library/alloc/src/rcs/rc.rs:2295:e4f1019f0e3c",
+      "file": "library/alloc/src/rcs/rc.rs",
+      "line": 2295,
+      "source": "    /// // The inner value was not cloned",
+      "context_before": [
+        "    /// let inner = Rc::unwrap_or_clone(rc);"
+      ],
+      "context_after": [
+        "    /// assert!(ptr::eq(ptr, inner.as_ptr()));"
+      ]
+    },
+    {
+      "id": "library/alloc/src/rcs/rc.rs:2301:5df211493233",
+      "file": "library/alloc/src/rcs/rc.rs",
+      "line": 2301,
+      "source": "    /// // Because there were 2 references, we had to clone the inner value.",
+      "context_before": [
+        "    /// let inner = Rc::unwrap_or_clone(rc);"
+      ],
+      "context_after": [
+        "    /// assert!(!ptr::eq(ptr, inner.as_ptr()));"
+      ]
+    },
+    {
+      "id": "library/alloc/src/rcs/rc.rs:2303:8b970184a075",
+      "file": "library/alloc/src/rcs/rc.rs",
+      "line": 2303,
+      "source": "    /// // `rc2` is the last reference, so when we unwrap it we get back",
+      "context_before": [
+        "    /// assert!(!ptr::eq(ptr, inner.as_ptr()));"
+      ],
+      "context_after": [
+        "    /// // the original `String`."
+      ]
+    },
+    {
+      "id": "library/alloc/src/rcs/rc.rs:2304:9c37fd998dd4",
+      "file": "library/alloc/src/rcs/rc.rs",
+      "line": 2304,
+      "source": "    /// // the original `String`.",
+      "context_before": [
+        "    /// // `rc2` is the last reference, so when we unwrap it we get back"
+      ],
+      "context_after": [
+        "    /// let inner = Rc::unwrap_or_clone(rc2);"
+      ]
+    },
+    {
+      "id": "library/alloc/src/rcs/rc.rs:2654:b70e140b1065",
+      "file": "library/alloc/src/rcs/rc.rs",
+      "line": 2654,
+      "source": "    /// drop(foo);    // Doesn't print anything",
+      "context_before": [
+        "    ///"
+      ],
+      "context_after": [
+        "    /// drop(foo2);   // Prints \"dropped!\""
+      ]
+    },
+    {
+      "id": "library/alloc/src/rcs/rc.rs:2655:75defcfaa99e",
+      "file": "library/alloc/src/rcs/rc.rs",
+      "line": 2655,
+      "source": "    /// drop(foo2);   // Prints \"dropped!\"",
+      "context_before": [
+        "    /// drop(foo);    // Doesn't print anything"
+      ],
+      "context_after": [
+        "    /// ```"
+      ]
+    },
+    {
+      "id": "library/alloc/src/rcs/rc.rs:3279:444d9a6f50d9",
+      "file": "library/alloc/src/rcs/rc.rs",
+      "line": 3279,
+      "source": "    ///     .collect::<Vec<_>>() // The first set of allocations happens here.",
+      "context_before": [
+        "    /// let evens: Rc<[u8]> = (0..10).filter(|&x| x % 2 == 0)"
+      ],
+      "context_after": [
+        "    ///     .into(); // A second allocation for `Rc<[T]>` happens here."
+      ]
+    },
+    {
+      "id": "library/alloc/src/rcs/rc.rs:3280:635403c96cea",
+      "file": "library/alloc/src/rcs/rc.rs",
+      "line": 3280,
+      "source": "    ///     .into(); // A second allocation for `Rc<[T]>` happens here.",
+      "context_before": [
+        "    ///     .collect::<Vec<_>>() // The first set of allocations happens here."
+      ],
+      "context_after": [
+        "    /// # assert_eq!(&*evens, &[0, 2, 4, 6, 8]);"
+      ]
+    },
+    {
+      "id": "library/alloc/src/rcs/rc.rs:3294:5420e7667ca5",
+      "file": "library/alloc/src/rcs/rc.rs",
+      "line": 3294,
+      "source": "    /// let evens: Rc<[u8]> = (0..10).collect(); // Just a single allocation happens here.",
+      "context_before": [
+        "    /// # use std::rc::Rc;"
+      ],
+      "context_after": [
+        "    /// # assert_eq!(&*evens, &*(0..10).collect::<Vec<_>>());"
+      ]
+    },
+    {
+      "id": "library/alloc/src/rcs/rc.rs:3485:8b95aeb31d06",
+      "file": "library/alloc/src/rcs/rc.rs",
+      "line": 3485,
+      "source": "    /// // Decrement the last weak count.",
+      "context_before": [
+        "    ///"
+      ],
+      "context_after": [
+        "    /// assert!(unsafe { Weak::from_raw(raw_2) }.upgrade().is_none());"
+      ]
+    },
+    {
+      "id": "library/alloc/src/rcs/rc.rs:3554:12217a145cb8",
+      "file": "library/alloc/src/rcs/rc.rs",
+      "line": 3554,
+      "source": "    /// // Both point to the same object",
+      "context_before": [
+        "    /// let weak = Rc::downgrade(&strong);"
+      ],
+      "context_after": [
+        "    /// assert!(ptr::eq(&*strong, weak.as_ptr()));"
+      ]
+    },
+    {
+      "id": "library/alloc/src/rcs/rc.rs:3556:bf019cbbfd7b",
+      "file": "library/alloc/src/rcs/rc.rs",
+      "line": 3556,
+      "source": "    /// // The strong here keeps it alive, so we can still access the object.",
+      "context_before": [
+        "    /// assert!(ptr::eq(&*strong, weak.as_ptr()));"
+      ],
+      "context_after": [
+        "    /// assert_eq!(\"hello\", unsafe { &*weak.as_ptr() });"
+      ]
+    },
+    {
+      "id": "library/alloc/src/rcs/rc.rs:3560:d4651dcbbe33",
+      "file": "library/alloc/src/rcs/rc.rs",
+      "line": 3560,
+      "source": "    /// // But not any more. We can do weak.as_ptr(), but accessing the pointer would lead to",
+      "context_before": [
+        "    /// drop(strong);"
+      ],
+      "context_after": [
+        "    /// // undefined behavior."
+      ]
+    },
+    {
+      "id": "library/alloc/src/rcs/rc.rs:3561:cf9a60a945e5",
+      "file": "library/alloc/src/rcs/rc.rs",
+      "line": 3561,
+      "source": "    /// // undefined behavior.",
+      "context_before": [
+        "    /// // But not any more. We can do weak.as_ptr(), but accessing the pointer would lead to"
+      ],
+      "context_after": [
+        "    /// // assert_eq!(\"hello\", unsafe { &*weak.as_ptr() });"
+      ]
+    },
+    {
+      "id": "library/alloc/src/rcs/rc.rs:3658:291cc9ab1310",
+      "file": "library/alloc/src/rcs/rc.rs",
+      "line": 3658,
+      "source": "    /// // Decrement the last weak count.",
+      "context_before": [
+        "    ///"
+      ],
+      "context_after": [
+        "    /// assert!(unsafe { Weak::from_raw(raw_2) }.upgrade().is_none());"
+      ]
+    }
+  ]
+}

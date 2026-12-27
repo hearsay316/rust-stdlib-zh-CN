@@ -19,7 +19,7 @@ use crate::ops::Try;
 /// ```
 /// use std::iter;
 ///
-/// // four of the number four:
+/// // 四个四：
 /// let mut four_fours = iter::repeat_n(4, 4);
 ///
 /// assert_eq!(Some(4), four_fours.next());
@@ -27,7 +27,7 @@ use crate::ops::Try;
 /// assert_eq!(Some(4), four_fours.next());
 /// assert_eq!(Some(4), four_fours.next());
 ///
-/// // no more fours
+/// // 没有更多的四了
 /// assert_eq!(None, four_fours.next());
 /// ```
 ///
@@ -40,18 +40,18 @@ use crate::ops::Try;
 /// let mut it = iter::repeat_n(v, 5);
 ///
 /// for i in 0..4 {
-///     // It starts by cloning things
+///     // 它一开始是靠克隆来产生元素的
 ///     let cloned = it.next().unwrap();
 ///     assert_eq!(cloned.len(), 0);
 ///     assert_eq!(cloned.capacity(), 0);
 /// }
 ///
-/// // ... but the last item is the original one
+/// // ……但最后一个元素是原来的那一个
 /// let last = it.next().unwrap();
 /// assert_eq!(last.len(), 0);
 /// assert_eq!(last.capacity(), 123);
 ///
-/// // ... and now we're done
+/// // ……现在就结束了
 /// assert_eq!(None, it.next());
 /// ```
 #[inline]

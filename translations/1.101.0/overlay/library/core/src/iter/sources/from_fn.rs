@@ -28,10 +28,10 @@ use crate::fmt;
 /// ```
 /// let mut count = 0;
 /// let counter = std::iter::from_fn(move || {
-///     // Increment our count. This is why we started at zero.
+///     // 把我们的计数加一。这就是我们从零开始的原因。
 ///     count += 1;
 ///
-///     // Check to see if we've finished counting or not.
+///     // 检查我们是否已经数完了。
 ///     if count < 6 {
 ///         Some(count)
 ///     } else {

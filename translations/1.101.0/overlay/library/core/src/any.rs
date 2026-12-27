@@ -29,9 +29,9 @@
 //!
 //! let boxed: Box<dyn Any> = Box::new(3_i32);
 //!
-//! // You're more likely to want this:
+//! // 你更可能想要的是这样：
 //! let actual_id = (&*boxed).type_id();
-//! // ... than this:
+//! // ……而不是这样：
 //! let boxed_id = boxed.type_id();
 //!
 //! assert_eq!(actual_id, TypeId::of::<i32>());
@@ -51,13 +51,13 @@
 //! use std::fmt::Debug;
 //! use std::any::Any;
 //!
-//! // Logger function for any type that implements `Debug`.
+//! // 适用于任何实现了 `Debug` 的类型的日志函数。
 //! fn log<T: Any + Debug>(value: &T) {
 //!     let value_any = value as &dyn Any;
 //!
-//!     // Try to convert our value to a `String`. If successful, we want to
-//!     // output the `String`'s length as well as its value. If not, it's a
-//!     // different type: just print it out unadorned.
+//!     // 试着把我们的值转换成 `String`。如果成功，我们想
+//!     // 输出这个 `String` 的长度和它的值。如果不成功，说明它是
+//!     // 另一种类型：那就直接把它不加修饰地打印出来。
 //!     match value_any.downcast_ref::<String>() {
 //!         Some(as_string) => {
 //!             println!("String ({}): {}", as_string.len(), as_string);
@@ -68,10 +68,10 @@
 //!     }
 //! }
 //!
-//! // This function wants to log its parameter out prior to doing work with it.
+//! // 这个函数想在着手处理参数之前，先把参数打印记录下来。
 //! fn do_work<T: Any + Debug>(value: &T) {
 //!     log(value);
-//!     // ...do some other work
+//!     // ……做一些其他的工作
 //! }
 //!
 //! fn main() {
@@ -657,11 +657,11 @@ impl dyn Any + Send + Sync {
 /// ```
 /// type SubType = fn(&());
 /// type SuperType = fn(&'static ());
-/// type CoVar<T> = Vec<T>; // imagine something more complicated
+/// type CoVar<T> = Vec<T>; // 想象它要更复杂一些
 ///
 /// let sub: CoVar<SubType> = CoVar::new();
-/// // we have a `CoVar<SuperType>` instance without
-/// // *ever* having called `CoVar::<SuperType>::new()`!
+/// // 我们手上有一个 `CoVar<SuperType>` 实例，但却
+/// // *从来没有*调用过 `CoVar::<SuperType>::new()`！
 /// let fake_super: CoVar<SuperType> = sub;
 /// ```
 ///
@@ -678,10 +678,10 @@ impl dyn Any + Send + Sync {
 ///
 ///     static ID_SET: Mutex<BTreeSet<TypeId>> = Mutex::new(BTreeSet::new());
 ///
-///     // TypeId has only covariant uses, which makes Unique covariant over TypeAsId 🚨
+///     // TypeId 只有协变（允许子类型当父类型用）的用法，这让 Unique 对 TypeAsId 也是协变的 🚨
 ///     #[derive(Debug, PartialEq)]
 ///     pub struct Unique<TypeAsId: 'static>(
-///         // private field prevents creation without `new` outside this module
+///         // 私有字段使得在本模块之外不通过 `new` 就无法创建
 ///         PhantomData<TypeAsId>,
 ///     );
 ///
@@ -702,7 +702,7 @@ impl dyn Any + Send + Sync {
 ///
 /// use unique::Unique;
 ///
-/// // `OtherRing` is a subtype of `TheOneRing`. Both are 'static, and thus have a TypeId.
+/// // `OtherRing` 是 `TheOneRing` 的子类型。两者都是 'static 的，因此都有 TypeId。
 /// type TheOneRing = fn(&'static ());
 /// type OtherRing = fn(&());
 ///
@@ -711,7 +711,7 @@ impl dyn Any + Send + Sync {
 ///     assert_eq!(Unique::<TheOneRing>::new(), None);
 ///
 ///     let other_ring: Unique<OtherRing> = Unique::new().unwrap();
-///     // Use that `Unique<OtherRing>` is a subtype of `Unique<TheOneRing>` 🚨
+///     // 利用 `Unique<OtherRing>` 是 `Unique<TheOneRing>` 的子类型这一点 🚨
 ///     let fake_one_ring: Unique<TheOneRing> = other_ring;
 ///     assert_eq!(fake_one_ring, the_one_ring);
 ///
@@ -1005,7 +1005,7 @@ pub trait TryAsDynCompatible<'a>: ptr::Pointee<Metadata = ptr::DynMetadata<Self>
 /// # trait Trait<'a, T> {}
 /// # struct Type<'b, U>(&'b U);
 /// # use std::fmt::{Debug, Display};
-/// // impl mentions a 'static lifetime
+/// // impl 提到了 'static 生命周期
 /// impl<'a, T: Debug, U: Display> Trait<'a, T> for Type<'static, U> {}
 /// ```
 ///
@@ -1013,7 +1013,7 @@ pub trait TryAsDynCompatible<'a>: ptr::Pointee<Metadata = ptr::DynMetadata<Self>
 /// # trait Trait<'a, T> {}
 /// # struct Type<'b, U>(&'b U);
 /// # use std::fmt::{Debug, Display};
-/// // impl contains an outlives bound
+/// // impl 里包含一个 outlives（比……活得久）约束
 /// impl<'a, 'b, T: Debug, U: Display> Trait<'a, T> for Type<'b, U>
 ///     where 'b: 'a {}
 /// ```
@@ -1023,7 +1023,7 @@ pub trait TryAsDynCompatible<'a>: ptr::Pointee<Metadata = ptr::DynMetadata<Self>
 ///
 /// ```rust
 /// # trait Trait<T> {}
-/// // impl mentions T more than once, creating an implied lifetime dependence
+/// // impl 提到 T 不止一次，造成了隐式的生命周期依赖
 /// impl<T> Trait<T> for T {}
 /// ```
 ///
@@ -1066,15 +1066,15 @@ pub trait TryAsDynCompatible<'a>: ptr::Pointee<Metadata = ptr::DynMetadata<Self>
 ///
 /// use core::any::try_as_dyn;
 ///
-/// /// Compares two objects for equality,
+/// /// 比较两个对象是否相等，
 /// fn eq<T: PartialEq + ?Sized>(x: &T, y: &T) -> bool {
 ///     if try_as_dyn::<T, dyn BytewiseEq>(&x).is_some() {
-///         // T implements BytewiseEq, so we cast the slices to u8 and compare their bytes
-///         // instead of calling PartialEq on each individual element.
+///         // T 实现了 BytewiseEq，所以我们把切片转换成 u8 并逐字节比较，
+///         // 而不是对每个元素分别调用 PartialEq。
 ///         unsafe {
-///             // SAFETY: x and y are valid for reads of size_of::<T>() bytes
-///             // BytewiseEq trait guarantees we can interperet these bytes as u8's
-///             // and compare them for equality
+///             // SAFETY: 对 x 和 y 读取 size_of::<T>() 个字节是有效的
+///             // BytewiseEq trait 保证我们可以把这些字节当作 u8 来解释，
+///             // 并比较它们是否相等
 ///             let x = &*core::ptr::slice_from_raw_parts(
 ///                 (&raw const *x).cast::<u8>(),
 ///                 core::mem::size_of_val(x),
@@ -1087,31 +1087,31 @@ pub trait TryAsDynCompatible<'a>: ptr::Pointee<Metadata = ptr::DynMetadata<Self>
 ///             x == y
 ///         }
 ///     } else {
-///         // T does not implement BytewiseEq, or try_as_dyn returned a false negative.
-///         // Fallback to PartialEq.
+///         // T 没有实现 BytewiseEq，或者 try_as_dyn 返回了假阴性（漏判）。
+///         // 退而使用 PartialEq。
 ///         //
-///         // BytewiseEq guarantees bytewise comparison and PartialEq will produce the same
-///         // results, so our code behaves correctly if try_as_dyn produces false negatives.
+///         // BytewiseEq 保证逐字节比较和 PartialEq 会得到相同的
+///         // 结果，所以即使 try_as_dyn 出现假阴性，我们的代码也能正确运行。
 ///         x == y
 ///     }
 /// }
 ///
-/// /// Marker trait for types that can be compared for equality
-/// /// using a bytewise comparison (i.e. memcmp).
+/// /// 标记 trait（自身不带方法的 trait），表示这类类型可以比较是否相等，
+/// /// 比较方式是逐字节比较（即 memcmp）。
 /// ///
-/// /// Implementations must ensure the type contains no uninitialized bytes,
-/// /// and that a bytewise comparison will produce the same result as PartialEq.
+/// /// 实现者必须保证这个类型里不包含未初始化的字节，
+/// /// 并且逐字节比较和 PartialEq 会得到相同的结果。
 /// unsafe trait BytewiseEq {}
 ///
 /// unsafe impl BytewiseEq for u8 {}
 /// unsafe impl BytewiseEq for u16 {}
 /// unsafe impl BytewiseEq for u32 {}
 ///
-/// // u16 implements BytewiseEq, so eq::<u16> will use bytewise comparison
-/// // (unless try_as_dyn returns a false negative)
+/// // u16 实现了 BytewiseEq，所以 eq::<u16> 会使用逐字节比较
+/// // （除非 try_as_dyn 返回了假阴性）
 /// assert!(eq(&5u16, &5u16));
 ///
-/// // f32 does not implement BytewiseEq, so eq::<f32> will use element-wise comparison
+/// // f32 没有实现 BytewiseEq，所以 eq::<f32> 会使用逐个元素比较
 /// assert!(eq(&5f32, &5f32));
 /// ```
 ///
@@ -1123,30 +1123,30 @@ pub trait TryAsDynCompatible<'a>: ptr::Pointee<Metadata = ptr::DynMetadata<Self>
 /// use core::any::{try_as_dyn, type_name};
 /// use core::fmt::Debug;
 ///
-/// /// Prints a value of type T, attempting to use its Debug implementation with try_as_dyn.
+/// /// 打印一个类型为 T 的值，会尝试借助 try_as_dyn 使用它的 Debug 实现。
 /// fn debug_println<T: ?Sized>(x: &T) {
 ///     if let Some(debug) = try_as_dyn::<T, dyn Debug>(x) {
 ///         println!("{:?}", debug);
 ///     } else {
-///         // T does not implement Debug, or try_as_dyn returned a false negative.
-///         // Print the name of the type instead.
+///         // T 没有实现 Debug，或者 try_as_dyn 返回了假阴性。
+///         // 改为打印类型名。
 ///         //
-///         // We're not relying on this for correctness; it's just for debugging,
-///         // so we can tolerate false negatives.
+///         // 我们并不靠它来保证正确性；它只是用于调试，
+///         // 所以我们可以容忍假阴性。
 ///         println!("<{}>", type_name::<T>());
 ///     }
 /// }
 ///
-/// /// This type does not implement Debug.
+/// /// 这个类型没有实现 Debug。
 /// struct NoDebug;
 ///
-/// // Prints "Hello, world!" unless try_as_dyn returns a false negative.
+/// // 打印 "Hello, world!"，除非 try_as_dyn 返回了假阴性。
 /// debug_println(&"Hello, world!");
 ///
-/// // Prints the name of the type, since it does not have a Debug implementation.
+/// // 打印类型名，因为它没有 Debug 实现。
 /// debug_println(&NoDebug);
 ///
-/// // The current implementation of try_as_dyn gives a false positive in this case!
+/// // 在这种情况下，try_as_dyn 目前的实现会给出假阳性（误判）！
 /// debug_println(&"Hello, world!" as &dyn Debug);
 /// ```
 #[must_use]

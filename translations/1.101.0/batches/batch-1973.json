@@ -1,0 +1,369 @@
+{
+  "schema_version": 1,
+  "batch_id": "1973",
+  "model": "zai-api/GLM-5.4",
+  "reasoning_effort": "max",
+  "output_format": "JSONL，每行一个对象：{\"id\":\"原条目编号\",\"translation\":\"保留注释前缀的中文译文\"}",
+  "items": [
+    {
+      "id": "library/core/src/pin.rs:1175:b54468b95c72",
+      "file": "library/core/src/pin.rs",
+      "line": 1175,
+      "source": "    /// // pinning guarantees are actually upheld.",
+      "context_before": [
+        "    /// // which will allow `val` to participate in `Pin`-bound apis  without checking that"
+      ],
+      "context_after": [
+        "    /// let mut pinned: Pin<&mut u8> = Pin::new(&mut val);"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:1200:e14ef69eb06c",
+      "file": "library/core/src/pin.rs",
+      "line": 1200,
+      "source": "    /// // Unwrap the pin to get the underlying mutable reference to the value. We can do",
+      "context_before": [
+        "    ///"
+      ],
+      "context_after": [
+        "    /// // this because `val` doesn't care about being moved, so the `Pin` was just"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:1201:8490ef70e89f",
+      "file": "library/core/src/pin.rs",
+      "line": 1201,
+      "source": "    /// // this because `val` doesn't care about being moved, so the `Pin` was just",
+      "context_before": [
+        "    /// // Unwrap the pin to get the underlying mutable reference to the value. We can do"
+      ],
+      "context_after": [
+        "    /// // a \"facade\" anyway."
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:1202:bbeb2c164635",
+      "file": "library/core/src/pin.rs",
+      "line": 1202,
+      "source": "    /// // a \"facade\" anyway.",
+      "context_before": [
+        "    /// // this because `val` doesn't care about being moved, so the `Pin` was just"
+      ],
+      "context_after": [
+        "    /// let r = Pin::into_inner(pinned);"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:1259:2768141e4304",
+      "file": "library/core/src/pin.rs",
+      "line": 1259,
+      "source": "    ///         // This should mean the pointee `a` can never move again.",
+      "context_before": [
+        "    ///         let p: Pin<&mut T> = Pin::new_unchecked(&mut a);"
+      ],
+      "context_after": [
+        "    ///     }"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:1261:85cf96035f2b",
+      "file": "library/core/src/pin.rs",
+      "line": 1261,
+      "source": "    ///     mem::swap(&mut a, &mut b); // Potential UB down the road ⚠️",
+      "context_before": [
+        "    ///     }"
+      ],
+      "context_after": [
+        "    ///     // The address of `a` changed to `b`'s stack slot, so `a` got moved even"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:1262:11fa79ead566",
+      "file": "library/core/src/pin.rs",
+      "line": 1262,
+      "source": "    ///     // The address of `a` changed to `b`'s stack slot, so `a` got moved even",
+      "context_before": [
+        "    ///     mem::swap(&mut a, &mut b); // Potential UB down the road ⚠️"
+      ],
+      "context_after": [
+        "    ///     // though we have previously pinned it! We have violated the pinning API contract."
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:1263:ba3498c73fb2",
+      "file": "library/core/src/pin.rs",
+      "line": 1263,
+      "source": "    ///     // though we have previously pinned it! We have violated the pinning API contract.",
+      "context_before": [
+        "    ///     // The address of `a` changed to `b`'s stack slot, so `a` got moved even"
+      ],
+      "context_after": [
+        "    /// }"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:1278:03c8d7961c24",
+      "file": "library/core/src/pin.rs",
+      "line": 1278,
+      "source": "    ///     // This should mean the pointee can never move again.",
+      "context_before": [
+        "    /// fn move_pinned_rc<T>(mut x: Rc<T>) {"
+      ],
+      "context_after": [
+        "    ///     let pin = unsafe { Pin::new_unchecked(Rc::clone(&x)) };"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:1286:f83596c003d3",
+      "file": "library/core/src/pin.rs",
+      "line": 1286,
+      "source": "    ///     let content = Rc::get_mut(&mut x).unwrap(); // Potential UB down the road ⚠️",
+      "context_before": [
+        "    ///"
+      ],
+      "context_after": [
+        "    ///     // Now, if `x` was the only reference, we have a mutable reference to"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:1287:931699ee92fe",
+      "file": "library/core/src/pin.rs",
+      "line": 1287,
+      "source": "    ///     // Now, if `x` was the only reference, we have a mutable reference to",
+      "context_before": [
+        "    ///     let content = Rc::get_mut(&mut x).unwrap(); // Potential UB down the road ⚠️"
+      ],
+      "context_after": [
+        "    ///     // data that we pinned above, which we could use to move it as we have"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:1288:fafd2ef4c809",
+      "file": "library/core/src/pin.rs",
+      "line": 1288,
+      "source": "    ///     // data that we pinned above, which we could use to move it as we have",
+      "context_before": [
+        "    ///     // Now, if `x` was the only reference, we have a mutable reference to"
+      ],
+      "context_after": [
+        "    ///     // seen in the previous example. We have violated the pinning API contract."
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:1289:07523c23150d",
+      "file": "library/core/src/pin.rs",
+      "line": 1289,
+      "source": "    ///     // seen in the previous example. We have violated the pinning API contract.",
+      "context_before": [
+        "    ///     // data that we pinned above, which we could use to move it as we have"
+      ],
+      "context_after": [
+        "    /// }"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:1305:ed1cd1889cb2",
+      "file": "library/core/src/pin.rs",
+      "line": 1305,
+      "source": "    ///     // Create a closure that moves `x`, and then internally uses it in a pinned way.",
+      "context_before": [
+        "    /// fn move_pinned_closure(mut x: impl Future, cx: &mut Context<'_>) {"
+      ],
+      "context_after": [
+        "    ///     let mut closure = move || unsafe {"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:1309:6aa9294db683",
+      "file": "library/core/src/pin.rs",
+      "line": 1309,
+      "source": "    ///     // Call the closure, so the future can assume it has been pinned.",
+      "context_before": [
+        "    ///     };"
+      ],
+      "context_after": [
+        "    ///     closure();"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:1311:410403a816d8",
+      "file": "library/core/src/pin.rs",
+      "line": 1311,
+      "source": "    ///     // Move the closure somewhere else. This also moves `x`!",
+      "context_before": [
+        "    ///     closure();"
+      ],
+      "context_after": [
+        "    ///     let mut moved = closure;"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:1313:39ef210ed6cf",
+      "file": "library/core/src/pin.rs",
+      "line": 1313,
+      "source": "    ///     // Calling it again means we polled the future from two different locations,",
+      "context_before": [
+        "    ///     let mut moved = closure;"
+      ],
+      "context_after": [
+        "    ///     // violating the pinning API contract."
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:1314:af017bb50fb1",
+      "file": "library/core/src/pin.rs",
+      "line": 1314,
+      "source": "    ///     // violating the pinning API contract.",
+      "context_before": [
+        "    ///     // Calling it again means we polled the future from two different locations,"
+      ],
+      "context_after": [
+        "    ///     moved(); // Potential UB ⚠️"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:1315:46ea8a87f0f3",
+      "file": "library/core/src/pin.rs",
+      "line": 1315,
+      "source": "    ///     moved(); // Potential UB ⚠️",
+      "context_before": [
+        "    ///     // violating the pinning API contract."
+      ],
+      "context_after": [
+        "    /// }"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:1331:9aaa659d963a",
+      "file": "library/core/src/pin.rs",
+      "line": 1331,
+      "source": "    ///     // Create a closure that captures `x: Pin<&mut _>`, which is safe to move.",
+      "context_before": [
+        "    ///     let mut x = pin!(x);"
+      ],
+      "context_after": [
+        "    ///     let mut closure = move || {"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:1335:47b695236c30",
+      "file": "library/core/src/pin.rs",
+      "line": 1335,
+      "source": "    ///     // Call the closure, so the future can assume it has been pinned.",
+      "context_before": [
+        "    ///     };"
+      ],
+      "context_after": [
+        "    ///     closure();"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:1337:892ef341d8e5",
+      "file": "library/core/src/pin.rs",
+      "line": 1337,
+      "source": "    ///     // Move the closure somewhere else.",
+      "context_before": [
+        "    ///     closure();"
+      ],
+      "context_after": [
+        "    ///     let mut moved = closure;"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:1339:c8d6fec637cc",
+      "file": "library/core/src/pin.rs",
+      "line": 1339,
+      "source": "    ///     // Calling it again here is fine (except that we might be polling a future that already",
+      "context_before": [
+        "    ///     let mut moved = closure;"
+      ],
+      "context_after": [
+        "    ///     // returned `Poll::Ready`, but that is a separate problem)."
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:1340:a3c84f35b580",
+      "file": "library/core/src/pin.rs",
+      "line": 1340,
+      "source": "    ///     // returned `Poll::Ready`, but that is a separate problem).",
+      "context_before": [
+        "    ///     // Calling it again here is fine (except that we might be polling a future that already"
+      ],
+      "context_after": [
+        "    ///     moved();"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:1400:2184e5651dcf",
+      "file": "library/core/src/pin.rs",
+      "line": 1400,
+      "source": "    ///         // do something",
+      "context_before": [
+        "    ///     fn method(self: Pin<&mut Self>) {"
+      ],
+      "context_after": [
+        "    ///     }"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:1404:8aea57fd318b",
+      "file": "library/core/src/pin.rs",
+      "line": 1404,
+      "source": "    ///         // `method` consumes `self`, so reborrow the `Pin<&mut Self>` via `as_mut`.",
+      "context_before": [
+        "    ///     fn call_method_twice(mut self: Pin<&mut Self>) {"
+      ],
+      "context_after": [
+        "    ///         self.as_mut().method();"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:2008:0436feff2751",
+      "file": "library/core/src/pin.rs",
+      "line": 2008,
+      "source": "/// // or, directly:",
+      "context_before": [
+        "/// stuff(pinned_foo);"
+      ],
+      "context_after": [
+        "/// stuff(pin!(Foo { /* … */ }));"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:2032:d6ad2c08c8fc",
+      "file": "library/core/src/pin.rs",
+      "line": 2032,
+      "source": "/// /// Runs a future to completion.",
+      "context_before": [
+        "/// #"
+      ],
+      "context_after": [
+        "/// fn block_on<Fut: Future>(fut: Fut) -> Fut::Output {"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:2037:cccae448aa1d",
+      "file": "library/core/src/pin.rs",
+      "line": 2037,
+      "source": "///     // Pin the future so it can be polled.",
+      "context_before": [
+        "///     let mut cx = Context::from_waker(&waker_that_unparks_thread);"
+      ],
+      "context_after": [
+        "///     let mut pinned_fut = pin!(fut);"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:2061:711b3df311c6",
+      "file": "library/core/src/pin.rs",
+      "line": 2061,
+      "source": "///  // Allow coroutine to be self-referential (not `Unpin`)",
+      "context_before": [
+        "/// fn coroutine_fn() -> impl Coroutine<Yield = usize, Return = ()> /* not Unpin */ {"
+      ],
+      "context_after": [
+        "///  // vvvvvv        so that locals can cross yield points."
+      ]
+    }
+  ]
+}

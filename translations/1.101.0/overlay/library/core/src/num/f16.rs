@@ -268,7 +268,7 @@ impl f16 {
     /// assert!(!zero.is_subnormal());
     /// assert!(!f16::NAN.is_subnormal());
     /// assert!(!f16::INFINITY.is_subnormal());
-    /// // Values between `0` and `min` are Subnormal.
+    /// // 介于 `0` 和 `min` 之间的值都是次正规数（很小的数，精度会降低）。
     /// assert!(lower_than_min.is_subnormal());
     /// # }
     /// ```
@@ -297,7 +297,7 @@ impl f16 {
     /// assert!(!zero.is_normal());
     /// assert!(!f16::NAN.is_normal());
     /// assert!(!f16::INFINITY.is_normal());
-    /// // Values between `0` and `min` are Subnormal.
+    /// // 介于 `0` 和 `min` 之间的值都是次正规数。
     /// assert!(!lower_than_min.is_normal());
     /// # }
     /// ```
@@ -416,9 +416,9 @@ impl f16 {
     /// #![feature(f16)]
     /// # #[cfg(target_has_reliable_f16)] {
     ///
-    /// // f16::EPSILON is the difference between 1.0 and the next number up.
+    /// // f16::EPSILON 是 1.0 和它上面一个数之间的差。
     /// assert_eq!(1.0f16.next_up(), 1.0 + f16::EPSILON);
-    /// // But not for most numbers.
+    /// // 但对大多数数字来说并不是这样。
     /// assert!(0.1f16.next_up() < 0.1 + f16::EPSILON);
     /// assert_eq!(4356f16.next_up(), 4360.0);
     /// # }
@@ -472,7 +472,7 @@ impl f16 {
     /// # #[cfg(target_has_reliable_f16)] {
     ///
     /// let x = 1.0f16;
-    /// // Clamp value into range [0, 1).
+    /// // 把值限制到 [0, 1) 范围内。
     /// let clamped = x.clamp(0.0, 1.0f16.next_down());
     /// assert!(clamped < 1.0);
     /// assert_eq!(clamped.next_up(), 1.0);
@@ -886,7 +886,7 @@ impl f16 {
     /// #![feature(f16)]
     /// # #[cfg(target_has_reliable_f16)] {
     ///
-    /// assert_ne!((1f16).to_bits(), 1f16 as u16); // to_bits() is not casting!
+    /// assert_ne!((1f16).to_bits(), 1f16 as u16); // to_bits() 不是类型转换！
     /// assert_eq!((12.5f16).to_bits(), 0x4a40);
     /// # }
     /// ```
@@ -1157,7 +1157,7 @@ impl f16 {
     ///
     /// bois.sort_by(|a, b| a.weight.total_cmp(&b.weight));
     ///
-    /// // `f16::NAN` could be positive or negative, which will affect the sort order.
+    /// // `f16::NAN` 可能是正的也可能是负的，这会影响排序的结果。
     /// if f16::NAN.is_sign_negative() {
     ///     bois.into_iter().map(|b| b.weight)
     ///         .zip([f16::NAN, -5.0, 0.1, 10.0, 99.0, f16::INFINITY].iter())
@@ -1229,10 +1229,10 @@ impl f16 {
     /// assert!((2.0f16).clamp(-2.0, 1.0) == 1.0);
     /// assert!((f16::NAN).clamp(-2.0, 1.0).is_nan());
     ///
-    /// // These always returns zero, but the sign (which is ignored by `==`) is non-deterministic.
+    /// // 这些总会返回零，但它的符号（`==` 会忽略符号）是不确定的。
     /// assert!((0.0f16).clamp(-0.0, -0.0) == 0.0);
     /// assert!((1.0f16).clamp(-0.0, 0.0) == 0.0);
-    /// // This is definitely a negative zero.
+    /// // 这个一定是负零。
     /// assert!((-1.0f16).clamp(-0.0, 1.0).is_sign_negative());
     /// # }
     /// ```
@@ -1805,9 +1805,9 @@ impl f16 {
     /// let one_minus_eps = 1.0_f16 - f16::EPSILON;
     /// let minus_one = -1.0_f16;
     ///
-    /// // The exact result (1 + eps) * (1 - eps) = 1 - eps * eps.
+    /// // 精确的结果是 (1 + eps) * (1 - eps) = 1 - eps * eps。
     /// assert_eq!(one_plus_eps.mul_add(one_minus_eps, minus_one), -f16::EPSILON * f16::EPSILON);
-    /// // Different rounding with the non-fused multiply and add.
+    /// // 用不融合的乘法和加法时，舍入结果不同。
     /// assert_eq!(one_plus_eps * one_minus_eps + minus_one, 0.0);
     /// # }
     /// ```
@@ -1839,10 +1839,10 @@ impl f16 {
     /// #![feature(float_mul_add_relaxed)]
     /// # #[cfg(target_has_reliable_f16)] {
     ///
-    /// // When the fused and unfused operations round differently, either
-    /// // result may be returned:
-    /// // - -7.03e-6 is the fused result (one rounding)
-    /// // - -7.6e-6 is the unfused result (two roundings)
+    /// // 当融合运算和非融合运算的舍入结果不同时，
+    /// // 下面两个结果都有可能被返回：
+    /// // - -7.03e-6 是融合运算的结果（只舍入一次）
+    /// // - -7.6e-6 是非融合运算的结果（舍入两次）
     /// let r = 0.1_f16.mul_add_relaxed(0.1_f16, -0.01_f16);
     /// assert!(r == -7.03e-6 || r == -7.6e-6);
     /// # }
@@ -1923,7 +1923,7 @@ impl f16 {
     /// assert_eq!((-a).rem_euclid(b), 1.0);
     /// assert_eq!(a.rem_euclid(-b), 3.0);
     /// assert_eq!((-a).rem_euclid(-b), 1.0);
-    /// // limitation due to round-off error
+    /// // 由于舍入误差带来的限制
     /// assert!((-f16::EPSILON).rem_euclid(3.0) != 0.0);
     /// # }
     /// ```

@@ -80,8 +80,8 @@ use crate::{fmt, ops, range, slice, str};
 ///
 /// fn my_string_safe() -> String {
 ///     let cstr = unsafe { CStr::from_ptr(my_string()) };
-///     // Get a copy-on-write Cow<'_, str>, then extract the
-///     // allocated String (or allocate a fresh one if needed).
+///     // 得到一个写时复制（要修改时才真正复制）的 Cow<'_, str>，然后取出它
+///     // 已分配的 String（如果需要的话，就新分配一个）。
 ///     cstr.to_string_lossy().into_owned()
 /// }
 ///
@@ -291,12 +291,12 @@ impl CStr {
     ///
     /// let mut buffer = [0u8; 16];
     /// unsafe {
-    ///     // Here we might call an unsafe C function that writes a string
-    ///     // into the buffer.
+    ///     // 这里我们可能会调用某个 unsafe 的 C 函数，让它把一个字符串
+    ///     // 写进缓冲区。
     ///     let buf_ptr = buffer.as_mut_ptr();
     ///     buf_ptr.write_bytes(b'A', 8);
     /// }
-    /// // Attempt to extract a C nul-terminated string from the buffer.
+    /// // 尝试从缓冲区中提取出一个以空字符（nul）结尾的 C 字符串。
     /// let c_str = CStr::from_bytes_until_nul(&buffer[..]).unwrap();
     /// assert_eq!(c_str.to_str().unwrap(), "AAAAAAAA");
     /// ```
@@ -448,24 +448,24 @@ impl CStr {
     /// # #![expect(dangling_pointers_from_temporaries)]
     /// use std::ffi::{CStr, CString};
     ///
-    /// // 💀 The meaning of this entire program is undefined,
-    /// // 💀 and nothing about its behavior is guaranteed,
-    /// // 💀 not even that its behavior resembles the code as written,
-    /// // 💀 just because it contains a single instance of undefined behavior!
+    /// // 💀 整个程序的含义都是未定义的，
+    /// // 💀 它的行为没有任何保证，
+    /// // 💀 甚至不保证它的行为和所写的代码差不多，
+    /// // 💀 而这仅仅是因为它包含了一处未定义行为！
     ///
-    /// // 🚨 creates a dangling pointer to a temporary `CString`
-    /// // 🚨 that is deallocated at the end of the statement
+    /// // 🚨 创建了一个指向临时 `CString` 的悬垂指针（指向已释放的内存），
+    /// // 🚨 而这个临时值在这条语句结束时就被释放了
     /// let ptr = CString::new("Hi!".to_uppercase()).unwrap().as_ptr();
     ///
-    /// // without undefined behavior, you would expect that `ptr` equals:
+    /// // 如果没有未定义行为，你会期望 `ptr` 等于：
     /// dbg!(CStr::from_bytes_with_nul(b"HI!\0").unwrap());
     ///
-    /// // 🙏 Possibly the program behaved as expected so far,
-    /// // 🙏 and this just shows `ptr` is now garbage..., but
-    /// // 💀 this violates `CStr::from_ptr`'s safety contract
-    /// // 💀 leading to a dereference of a dangling pointer,
-    /// // 💀 which is immediate undefined behavior.
-    /// // 💀 *BOOM*, you're dead, your entire program has no meaning.
+    /// // 🙏 到目前为止程序可能表现得符合预期，
+    /// // 🙏 而这里只是显示出 `ptr` 现在是垃圾数据……但是
+    /// // 💀 这违反了 `CStr::from_ptr` 的安全约定
+    /// // 💀 导致对悬垂指针进行解引用（读取它指向的内容），
+    /// // 💀 这就是直接的未定义行为。
+    /// // 💀 *砰*，你完了，你的整个程序已经没有任何意义。
     /// dbg!(unsafe { CStr::from_ptr(ptr) });
     /// ```
     ///

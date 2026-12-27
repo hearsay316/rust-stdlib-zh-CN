@@ -47,7 +47,7 @@
 //! ```no_run
 //! use std::process::{Command, Stdio};
 //!
-//! // stdout must be configured with `Stdio::piped` in order to use
+//! // 必须把 stdout 配置成 `Stdio::piped`，才能使用
 //! // `echo_child.stdout`
 //! let echo_child = Command::new("echo")
 //!     .arg("Oh no, a tpyo!")
@@ -55,8 +55,8 @@
 //!     .spawn()
 //!     .expect("echo command should start");
 //!
-//! // Note that `echo_child` is moved here, but we won't be needing
-//! // `echo_child` anymore
+//! // 注意，`echo_child` 在这里被移动（move）了，但我们之后不再需要
+//! // `echo_child` 了
 //! let echo_out = echo_child.stdout.expect("child stdout should open");
 //!
 //! let mut sed_child = Command::new("sed")
@@ -83,11 +83,11 @@
 //!     .spawn()
 //!     .expect("child should start");
 //!
-//! // If the child process fills its stdout buffer, it may end up
-//! // waiting until the parent reads the stdout, and not be able to
-//! // read stdin in the meantime, causing a deadlock.
-//! // Writing from another thread ensures that stdout is being read
-//! // at the same time, avoiding the problem.
+//! // 如果子进程（本程序启动的程序）填满了它的 stdout 缓冲区（临时存数据的地方），它最终可能会
+//! // 一直等着父进程来读取 stdout，同时却没法
+//! // 读取 stdin，从而造成死锁（互相等待，卡住不动）。
+//! // 从另一个线程（独立运行的执行流）来写入，就能保证 stdout 同时
+//! // 被读取，从而避免了这个问题。
 //! let mut stdin = child.stdin.take().expect("stdin should be able to be retrieved");
 //! std::thread::spawn(move || {
 //!     stdin.write_all(b"test").expect("writing to stdin should succeed");
@@ -590,15 +590,15 @@ impl fmt::Debug for ChildStderr {
 ///
 /// let mut list_dir = Command::new("ls");
 ///
-/// // Execute `ls` in the current directory of the program.
+/// // 在程序的当前目录中执行 `ls`。
 /// list_dir.status().expect("process should execute successfully");
 ///
 /// println!();
 ///
-/// // Change `ls` to execute in the root directory.
+/// // 改成在根目录中执行 `ls`。
 /// list_dir.current_dir("/");
 ///
-/// // And then execute `ls` again but in the root directory.
+/// // 然后再执行一次 `ls`，不过这次是在根目录中。
 /// list_dir.status().expect("process should execute successfully");
 /// ```
 #[stable(feature = "process", since = "1.0.0")]
@@ -691,7 +691,7 @@ impl Command {
     /// use std::process::Command;
     ///
     /// Command::new("ls")
-    ///     .arg("-l") // arg passed separately
+    ///     .arg("-l") // 参数单独传入
     ///     .spawn()
     ///     .expect("ls command should start");
     /// ```
@@ -1576,7 +1576,7 @@ impl Stdio {
     ///     .expect("process should execute successfully");
     ///
     /// assert_eq!(String::from_utf8_lossy(&output.stdout), "Hello, world!\n");
-    /// // Nothing echoed to console
+    /// // 没有任何内容回显到控制台
     /// ```
     ///
     /// 用 stdin 的情况：
@@ -1628,7 +1628,7 @@ impl Stdio {
     ///     .expect("process should execute successfully");
     ///
     /// assert_eq!(String::from_utf8_lossy(&output.stdout), "");
-    /// // "Hello, world!" echoed to console
+    /// // "Hello, world!" 回显到了控制台
     /// ```
     ///
     /// 用 stdin 的情况：
@@ -1669,7 +1669,7 @@ impl Stdio {
     ///     .expect("process should execute successfully");
     ///
     /// assert_eq!(String::from_utf8_lossy(&output.stdout), "");
-    /// // Nothing echoed to console
+    /// // 没有任何内容回显到控制台
     /// ```
     ///
     /// 用 stdin 的情况：
@@ -1684,7 +1684,7 @@ impl Stdio {
     ///     .expect("process should execute successfully");
     ///
     /// assert_eq!(String::from_utf8_lossy(&output.stdout), "");
-    /// // Ignores any piped-in input
+    /// // 忽略任何通过管道传进来的输入
     /// ```
     #[must_use]
     #[stable(feature = "process", since = "1.0.0")]
@@ -1740,11 +1740,11 @@ impl From<ChildStdin> for Stdio {
     ///
     /// let _echo = Command::new("echo")
     ///     .arg("Hello, world!")
-    ///     .stdout(reverse.stdin.unwrap()) // Converted into a Stdio here
+    ///     .stdout(reverse.stdin.unwrap()) // 在这里被转换成了 Stdio
     ///     .output()
     ///     .expect("echo command should execute successfully");
     ///
-    /// // "!dlrow ,olleH" echoed to console
+    /// // "!dlrow ,olleH" 回显到了控制台
     /// ```
     fn from(child: ChildStdin) -> Stdio {
         Stdio::from_inner(child.into_inner().into())
@@ -1769,7 +1769,7 @@ impl From<ChildStdout> for Stdio {
     ///     .expect("echo command should start");
     ///
     /// let reverse = Command::new("rev")
-    ///     .stdin(hello.stdout.unwrap())  // Converted into a Stdio here
+    ///     .stdin(hello.stdout.unwrap())  // 在这里被转换成了 Stdio
     ///     .output()
     ///     .expect("rev command should execute successfully");
     ///
@@ -1797,7 +1797,7 @@ impl From<ChildStderr> for Stdio {
     ///
     /// let cat = Command::new("cat")
     ///     .arg("-")
-    ///     .stdin(reverse.stderr.unwrap()) // Converted into a Stdio here
+    ///     .stdin(reverse.stderr.unwrap()) // 在这里被转换成了 Stdio
     ///     .output()
     ///     .expect("cat command should execute successfully");
     ///
@@ -1823,11 +1823,11 @@ impl From<fs::File> for Stdio {
     /// use std::fs::File;
     /// use std::process::Command;
     ///
-    /// // With the `foo.txt` file containing "Hello, world!"
+    /// // 其中 `foo.txt` 文件的内容是 "Hello, world!"
     /// let file = File::open("foo.txt")?;
     ///
     /// let reverse = Command::new("rev")
-    ///     .stdin(file)  // Implicit File conversion into a Stdio
+    ///     .stdin(file)  // 在这里隐式地把 File 转换成了 Stdio
     ///     .output()?;
     ///
     /// assert_eq!(reverse.stdout, b"!dlrow ,olleH");
@@ -2294,8 +2294,8 @@ impl ExitCode {
     /// # impl fmt::Display for UhOhError {
     /// #     fn fmt(&self, _: &mut fmt::Formatter<'_>) -> fmt::Result { unimplemented!() }
     /// # }
-    /// // there's no way to gracefully recover from an UhOhError, so we just
-    /// // print a message and exit
+    /// // 没有办法从 UhOhError 中优雅地恢复，所以我们只是
+    /// // 打印一条消息然后退出
     /// fn handle_unrecoverable_error(err: UhOhError) -> ! {
     ///     eprintln!("UH OH! {err}");
     ///     let code = match err {
@@ -2646,7 +2646,7 @@ pub fn exit(code: i32) -> ! {
 ///
 ///     process::abort();
 ///
-///     // execution never gets here
+///     // 程序的执行永远不会走到这里
 /// }
 /// ```
 ///
@@ -2667,7 +2667,7 @@ pub fn exit(code: i32) -> ! {
 /// fn main() {
 ///     let _x = HasDrop;
 ///     process::abort();
-///     // the destructor implemented for HasDrop will never get run
+///     // 为 HasDrop 实现的析构函数（值被销毁时运行的函数）永远不会被执行
 /// }
 /// ```
 ///
@@ -2738,7 +2738,7 @@ pub trait Termination {
     ///
     /// let result: Result<(), &'static str> = Err("uh oh!");
     ///
-    /// // Will also print 'Error: "uh oh!"' (including double quotes) to stderr
+    /// // 还会把 'Error: "uh oh!"'（包括双引号）打印到 stderr（标准错误）
     /// assert_eq!(ExitCode::FAILURE, result.report());
     /// ```
     #[stable(feature = "termination_trait_lib", since = "1.61.0")]

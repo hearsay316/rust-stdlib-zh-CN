@@ -268,7 +268,7 @@ impl char {
     ///
     /// assert_eq!(Some('4'), c);
     ///
-    /// // Decimal 11 is a single digit in base 16
+    /// // 十进制的 11 在十六进制里是一位数字
     /// let c = char::from_digit(11, 16);
     ///
     /// assert_eq!(Some('b'), c);
@@ -285,7 +285,7 @@ impl char {
     /// 传入过大的基数，触发panic：
     ///
     /// ```should_panic
-    /// // this panics
+    /// // 这会引发 panic
     /// let _c = char::from_digit(1, 37);
     /// ```
     #[stable(feature = "assoc_char_funcs", since = "1.52.0")]
@@ -333,14 +333,14 @@ impl char {
     /// 传入过大的基数，触发panic：
     ///
     /// ```should_panic
-    /// // this panics
+    /// // 这会引发 panic
     /// '1'.is_digit(37);
     /// ```
     ///
     /// 传入过小的基数，触发panic：
     ///
     /// ```should_panic
-    /// // this panics
+    /// // 这会引发 panic
     /// '1'.is_digit(1);
     /// ```
     #[stable(feature = "rust1", since = "1.0.0")]
@@ -391,13 +391,13 @@ impl char {
     /// 传入过大的基数，导致 panic：
     ///
     /// ```should_panic
-    /// // this panics
+    /// // 这会引发 panic
     /// let _ = '1'.to_digit(37);
     /// ```
     /// 传入过小的基数，导致 panic：
     ///
     /// ```should_panic
-    /// // this panics
+    /// // 这会引发 panic
     /// let _ = '1'.to_digit(1);
     /// ```
     #[stable(feature = "rust1", since = "1.0.0")]
@@ -639,23 +639,23 @@ impl char {
     /// `char` 时一共占多长，二是这些内容直接放在 `&str` 本身里时占多长：
     ///
     /// ```
-    /// // as chars
+    /// // 写成字符
     /// let eastern = '東';
     /// let capital = '京';
     ///
-    /// // both can be represented as three bytes
+    /// // 两者都能用三个字节表示
     /// assert_eq!(3, eastern.len_utf8());
     /// assert_eq!(3, capital.len_utf8());
     ///
-    /// // as a &str, these two are encoded in UTF-8
+    /// // 作为 &str 时，这两个字符是用 UTF-8 编码的
     /// let tokyo = "東京";
     ///
     /// let len = eastern.len_utf8() + capital.len_utf8();
     ///
-    /// // we can see that they take six bytes total...
+    /// // 可以看到它们一共占六个字节……
     /// assert_eq!(6, tokyo.len());
     ///
-    /// // ... just like the &str
+    /// // ……和 &str 一样
     /// assert_eq!(len, tokyo.len());
     /// ```
     #[stable(feature = "rust1", since = "1.0.0")]
@@ -725,7 +725,7 @@ impl char {
     /// ```should_panic
     /// let mut b = [0; 1];
     ///
-    /// // this panics
+    /// // 这会引发 panic
     /// 'ß'.encode_utf8(&mut b);
     /// ```
     #[stable(feature = "unicode_encode_char", since = "1.15.0")]
@@ -761,7 +761,7 @@ impl char {
     /// ```should_panic
     /// let mut b = [0; 1];
     ///
-    /// // this panics
+    /// // 这会引发 panic
     /// '𝕊'.encode_utf16(&mut b);
     /// ```
     #[stable(feature = "unicode_encode_char", since = "1.15.0")]
@@ -789,7 +789,7 @@ impl char {
     /// assert!('京'.is_alphabetic());
     ///
     /// let c = '💝';
-    /// // love is many things, but it is not alphabetic
+    /// // 爱可以是很多东西，但它不算字母
     /// assert!(!c.is_alphabetic());
     /// ```
     #[must_use]
@@ -885,7 +885,7 @@ impl char {
     /// assert!(!'A'.is_lowercase());
     /// assert!(!'Δ'.is_lowercase());
     ///
-    /// // The various Chinese scripts and punctuation do not have case, and so:
+    /// // 各种中文文字和标点都没有大小写之分，所以：
     /// assert!(!'中'.is_lowercase());
     /// assert!(!' '.is_lowercase());
     /// ```
@@ -960,7 +960,7 @@ impl char {
     /// assert!('A'.is_uppercase());
     /// assert!('Δ'.is_uppercase());
     ///
-    /// // The various Chinese scripts and punctuation do not have case, and so:
+    /// // 各种中文文字和标点都没有大小写之分，所以：
     /// assert!(!'中'.is_uppercase());
     /// assert!(!' '.is_uppercase());
     /// ```
@@ -1071,10 +1071,10 @@ impl char {
     /// ```
     /// assert!(' '.is_whitespace());
     ///
-    /// // line break
+    /// // 换行符
     /// assert!('\n'.is_whitespace());
     ///
-    /// // a non-breaking space
+    /// // 不换行空格
     /// assert!('\u{A0}'.is_whitespace());
     ///
     /// assert!(!'越'.is_whitespace());
@@ -1183,7 +1183,7 @@ impl char {
     /// ```
     /// assert!('\t'.is_control());
     /// assert!('\n'.is_control());
-    /// assert!('\u{9C}'.is_control()); // STRING TERMINATOR
+    /// assert!('\u{9C}'.is_control()); // 字符串终止符
     /// assert!(!'q'.is_control());
     /// ```
     #[must_use]
@@ -1240,11 +1240,11 @@ impl char {
     /// 基本用法：
     ///
     /// ```ignore(private)
-    /// assert!('\u{AD}'.is_format_control()); // SOFT HYPHEN
-    /// assert!('\u{200B}'.is_format_control()); // ZERO WIDTH SPACE
-    /// assert!('\u{E0041}'.is_format_control()); // TAG LATIN CAPITAL LETTER A
-    /// assert!('۝'.is_format_control()); // ARABIC END OF AYAH
-    /// assert!('𓐲'.is_format_control()); // EGYPTIAN HIEROGLYPH INSERT AT TOP START
+    /// assert!('\u{AD}'.is_format_control()); // 软连字符
+    /// assert!('\u{200B}'.is_format_control()); // 零宽空格
+    /// assert!('\u{E0041}'.is_format_control()); // 标签拉丁大写字母 A
+    /// assert!('۝'.is_format_control()); // 阿拉伯文阿亚结尾符
+    /// assert!('𓐲'.is_format_control()); // 埃及圣书体顶部起始插入符
     /// assert!(!'q'.is_format_control());
     /// ```
     #[must_use]
@@ -1281,11 +1281,11 @@ impl char {
     ///
     /// ```
     /// #![feature(char_unassigned_private_use)]
-    /// assert!('γ'.is_assigned()); // once a character is assigned, it stays assigned forever
-    /// assert!(!'\u{FFFE}'.is_assigned()); // noncharacter, will never be assigned
+    /// assert!('γ'.is_assigned()); // 一个字符一旦被分配，就永远是被分配的
+    /// assert!(!'\u{FFFE}'.is_assigned()); // 非字符，永远不会被分配
     ///
-    /// // Not currently assigned, but may be in the future,
-    /// // so we shouldn't rely on the current status
+    /// // 目前没有被分配，但将来可能会，
+    /// // 所以我们不应该依赖当前的状态
     /// /* assert!(!'\u{7AAAA}'.is_assigned()); */
     /// ```
     #[must_use]
@@ -1322,12 +1322,12 @@ impl char {
     ///
     /// ```
     /// #![feature(default_ignorable)]
-    /// assert!('\u{AD}'.is_default_ignorable()); // SOFT HYPHEN
-    /// assert!('\u{115F}'.is_default_ignorable()); // HANGUL CHOSEONG FILLER
-    /// assert!('\u{200B}'.is_default_ignorable()); // ZERO WIDTH SPACE
-    /// assert!('\u{E0041}'.is_default_ignorable()); // TAG LATIN CAPITAL LETTER A
-    /// assert!(!'۝'.is_default_ignorable()); // ARABIC END OF AYAH
-    /// assert!(!'𓐲'.is_default_ignorable()); // EGYPTIAN HIEROGLYPH INSERT AT TOP START
+    /// assert!('\u{AD}'.is_default_ignorable()); // 软连字符
+    /// assert!('\u{115F}'.is_default_ignorable()); // 谚文初声填充符
+    /// assert!('\u{200B}'.is_default_ignorable()); // 零宽空格
+    /// assert!('\u{E0041}'.is_default_ignorable()); // 标签拉丁大写字母 A
+    /// assert!(!'۝'.is_default_ignorable()); // 阿拉伯文阿亚结尾符
+    /// assert!(!'𓐲'.is_default_ignorable()); // 埃及圣书体顶部起始插入符
     /// assert!(!' '.is_default_ignorable());
     /// assert!(!'\n'.is_default_ignorable());
     /// assert!(!'\0'.is_default_ignorable());
@@ -1373,10 +1373,10 @@ impl char {
     ///
     /// ```
     /// assert!('.'.is_case_ignorable());
-    /// assert!('\u{AD}'.is_case_ignorable()); // SOFT HYPHEN
-    /// assert!('ʰ'.is_case_ignorable()); // MODIFIER LETTER SMALL H
-    /// assert!('\u{0300}'.is_case_ignorable()); // COMBINING GRAVE ACCENT
-    /// assert!('\u{0345}'.is_case_ignorable()); // COMBINING GREEK YPOGEGRAMMENI
+    /// assert!('\u{AD}'.is_case_ignorable()); // 软连字符
+    /// assert!('ʰ'.is_case_ignorable()); // 修饰字母小写 H
+    /// assert!('\u{0300}'.is_case_ignorable()); // 组合用重音符
+    /// assert!('\u{0345}'.is_case_ignorable()); // 组合用希腊文下标伊奥塔
     /// assert!(!'a'.is_case_ignorable());
     /// assert!(!' '.is_case_ignorable());
     /// assert!(!';'.is_case_ignorable());
@@ -1443,11 +1443,11 @@ impl char {
     /// ```
     /// assert_eq!('C'.to_lowercase().to_string(), "c");
     ///
-    /// // Sometimes the result is more than one character:
+    /// // 有时结果会多于一个字符：
     /// assert_eq!('İ'.to_lowercase().to_string(), "i\u{307}");
     ///
-    /// // Characters that do not have both uppercase and lowercase
-    /// // convert into themselves.
+    /// // 没有大小写两种形式的字符
+    /// // 会转换成它自己。
     /// assert_eq!('山'.to_lowercase().to_string(), "山");
     /// ```
     /// # <a id="notes-on-context-and-locale"></a>关于上下文和区域设置的说明
@@ -1575,11 +1575,11 @@ impl char {
     /// assert_eq!('ǆ'.to_titlecase().to_string(), "ǅ");
     /// assert_eq!('ᾨ'.to_titlecase().to_string(), "ᾨ");
     ///
-    /// // Sometimes the result is more than one character:
+    /// // 有时结果会多于一个字符：
     /// assert_eq!('ß'.to_titlecase().to_string(), "Ss");
     ///
-    /// // Characters that do not have separate cased forms
-    /// // convert into themselves.
+    /// // 没有各自独立的大小写形式的字符
+    /// // 会转换成它自己。
     /// assert_eq!('山'.to_titlecase().to_string(), "山");
     /// ```
     ///
@@ -1599,12 +1599,12 @@ impl char {
     /// 得到的是 mtavruli 形式，而 `to_titlecase()` 得到的是 mkhedruli 形式。
     ///
     /// ```
-    /// let ani = 'ა'; // First letter of the Georgian alphabet, in mkhedruli form
+    /// let ani = 'ა'; // 格鲁吉亚字母表的第一个字母，写成 mkhedruli（骑士体）
     ///
-    /// // Titlecasing mkhedruli maps it to itself...
+    /// // 把 mkhedruli 转成标题式大小写（titlecase）会映射回它自己……
     /// assert_eq!(ani.to_titlecase().to_string(), ani.to_string());
     ///
-    /// // but uppercasing it maps it to mtavruli
+    /// // 但把它转成大写会映射成 mtavruli
     /// assert_eq!(ani.to_uppercase().to_string(), "Ა");
     /// ```
     ///
@@ -1747,12 +1747,12 @@ impl char {
     /// assert_eq!('ა'.to_uppercase().to_string(), "Ა");
     /// assert_eq!('ǆ'.to_uppercase().to_string(), "Ǆ");
     ///
-    /// // Sometimes the result is more than one character:
+    /// // 有时结果会多于一个字符：
     /// assert_eq!('ﬅ'.to_uppercase().to_string(), "ST");
     /// assert_eq!('ᾨ'.to_uppercase().to_string(), "ὨΙ");
     ///
-    /// // Characters that do not have both uppercase and lowercase
-    /// // convert into themselves.
+    /// // 没有大小写两种形式的字符
+    /// // 会转换成它自己。
     /// assert_eq!('山'.to_uppercase().to_string(), "山");
     /// ```
     ///
@@ -1850,16 +1850,16 @@ impl char {
     ///
     /// ```rust
     /// #![feature(casefold)]
-    /// // These two characters are visually and semantically identical;
-    /// // Unicode considers them to be canonically equivalent.
+    /// // 这两个字符在外观和含义上都完全相同；
+    /// // Unicode 认为它们是规范化等价（canonically equivalent）的。
     /// let alpha_tonos = 'ά';
     /// let alpha_oxia = 'ά';
     ///
-    /// // However, they are different codepoints:
+    /// // 然而，它们是不同的码点：
     /// assert_eq!(alpha_tonos, '\u{03AC}');
     /// assert_eq!(alpha_oxia, '\u{1F71}');
     ///
-    /// // Their case-foldings are likewise unequal:
+    /// // 它们的大小写折叠（case-folding）结果也同样不相同：
     /// assert!(alpha_tonos.to_casefold_unnormalized().eq(['\u{03AC}']));
     /// assert!(alpha_oxia.to_casefold_unnormalized().eq(['\u{1F71}']));
     /// ```

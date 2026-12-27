@@ -32,7 +32,7 @@ use crate::{cmp, ptr};
 /// #[repr(C, align(4096))] // 4096 == MAX_SUPPORTED_ALIGN
 /// struct SimpleAllocator {
 ///     arena: UnsafeCell<[u8; ARENA_SIZE]>,
-///     remaining: AtomicUsize, // we allocate from the top, counting down
+///     remaining: AtomicUsize, // 从顶端开始分配，倒着往下数
 /// }
 ///
 /// #[global_allocator]
@@ -48,8 +48,8 @@ use crate::{cmp, ptr};
 ///         let size = layout.size();
 ///         let align = layout.align();
 ///
-///         // `Layout` contract forbids making a `Layout` with align=0, or align not power of 2.
-///         // So we can safely use a mask to ensure alignment without worrying about UB.
+///         // `Layout` 的约定禁止创建 align=0，或者 align 不是 2 的幂的 `Layout`。
+///         // 所以我们可以放心地用掩码来保证对齐，不必担心出现 UB（未定义行为）。
 ///         let align_mask_to_round_down = !(align - 1);
 ///
 ///         if align > MAX_SUPPORTED_ALIGN {

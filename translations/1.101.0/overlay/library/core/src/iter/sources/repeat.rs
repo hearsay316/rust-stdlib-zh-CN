@@ -29,7 +29,7 @@ use crate::num::NonZero;
 /// ```
 /// use std::iter;
 ///
-/// // the number four 4ever:
+/// // 数字四，4ever（永远）：
 /// let mut fours = iter::repeat(4);
 ///
 /// assert_eq!(Some(4), fours.next());
@@ -38,7 +38,7 @@ use crate::num::NonZero;
 /// assert_eq!(Some(4), fours.next());
 /// assert_eq!(Some(4), fours.next());
 ///
-/// // yup, still four
+/// // 没错，还是四
 /// assert_eq!(Some(4), fours.next());
 /// ```
 ///
@@ -47,7 +47,7 @@ use crate::num::NonZero;
 /// ```
 /// use std::iter;
 ///
-/// // that last example was too many fours. Let's only have four fours.
+/// // 上一个示例里四太多了。我们只来四个四。
 /// let mut four_fours = iter::repeat(4).take(4);
 ///
 /// assert_eq!(Some(4), four_fours.next());
@@ -55,7 +55,7 @@ use crate::num::NonZero;
 /// assert_eq!(Some(4), four_fours.next());
 /// assert_eq!(Some(4), four_fours.next());
 ///
-/// // ... and now we're done
+/// // ……现在就结束了
 /// assert_eq!(None, four_fours.next());
 /// ```
 #[inline]

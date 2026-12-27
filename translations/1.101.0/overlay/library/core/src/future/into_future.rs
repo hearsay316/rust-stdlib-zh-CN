@@ -33,25 +33,25 @@ use crate::future::Future;
 /// ```rust
 /// use std::future::{ready, Ready, IntoFuture};
 ///
-/// /// Eventually multiply two numbers
+/// /// 最终会把两个数相乘
 /// pub struct Multiply {
 ///     num: u16,
 ///     factor: u16,
 /// }
 ///
 /// impl Multiply {
-///     /// Constructs a new instance of `Multiply`.
+///     /// 构造一个新的 `Multiply` 实例。
 ///     pub fn new(num: u16, factor: u16) -> Self {
 ///         Self { num, factor }
 ///     }
 ///
-///     /// Set the number to multiply by the factor.
+///     /// 设置要乘以因数的那个数。
 ///     pub fn number(mut self, num: u16) -> Self {
 ///         self.num = num;
 ///         self
 ///     }
 ///
-///     /// Set the factor to multiply the number with.
+///     /// 设置用来乘那个数的因数。
 ///     pub fn factor(mut self, factor: u16) -> Self {
 ///         self.factor = factor;
 ///         self
@@ -67,13 +67,13 @@ use crate::future::Future;
 ///     }
 /// }
 ///
-/// // NOTE: Rust does not yet have an `async fn main` function, that functionality
-/// // currently only exists in the ecosystem.
+/// // 注意：Rust 目前还没有 `async fn main` 函数，这个功能
+/// // 目前只存在于生态系统（第三方库）中。
 /// async fn run() {
-///     let num = Multiply::new(0, 0)  // initialize the builder to number: 0, factor: 0
-///         .number(2)                 // change the number to 2
-///         .factor(2)                 // change the factor to 2
-///         .await;                    // convert to future and .await
+///     let num = Multiply::new(0, 0)  // 把构造器初始化为 number: 0, factor: 0
+///         .number(2)                 // 把 number 改成 2
+///         .factor(2)                 // 把 factor 改成 2
+///         .await;                    // 转换成 future 并 .await
 ///
 ///     assert_eq!(num, 4);
 /// }
@@ -89,7 +89,7 @@ use crate::future::Future;
 /// ```rust
 /// use std::future::IntoFuture;
 ///
-/// /// Converts the output of a future to a string.
+/// /// 把 future 的输出转换成字符串。
 /// async fn fut_to_string<Fut>(fut: Fut) -> String
 /// where
 ///     Fut: IntoFuture,

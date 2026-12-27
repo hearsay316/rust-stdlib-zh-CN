@@ -413,17 +413,17 @@ impl Layout {
     /// ```
     /// use std::alloc::Layout;
     ///
-    /// // All rust types have a size that's a multiple of their alignment.
+    /// // 所有 Rust 类型的大小都是其对齐值的整数倍。
     /// let normal = Layout::from_size_align(12, 4).unwrap();
     /// let repeated = normal.repeat(3).unwrap();
     /// assert_eq!(repeated, (Layout::from_size_align(36, 4).unwrap(), 12));
     ///
-    /// // But you can manually make layouts which don't meet that rule.
+    /// // 但你可以手动创建不满足这条规则的布局。
     /// let padding_needed = Layout::from_size_align(6, 4).unwrap();
     /// let repeated = padding_needed.repeat(3).unwrap();
     /// assert_eq!(repeated, (Layout::from_size_align(22, 4).unwrap(), 8));
     ///
-    /// // Repeating an element zero times has zero size, but keeps the alignment (like `[T; 0]`)
+    /// // 把一个元素重复零次，大小为零，但会保留对齐值（就像 `[T; 0]` 那样）
     /// let repeated = normal.repeat(0).unwrap();
     /// assert_eq!(repeated, (Layout::from_size_align(0, 4).unwrap(), 12));
     /// let repeated = padding_needed.repeat(0).unwrap();
@@ -483,7 +483,7 @@ impl Layout {
     ///         layout = new_layout;
     ///         offsets.push(offset);
     ///     }
-    ///     // Remember to finalize with `pad_to_align`!
+    ///     // 记得最后要用 `pad_to_align` 收尾！
     ///     Ok((layout.pad_to_align(), offsets))
     /// }
     /// # // test that it works

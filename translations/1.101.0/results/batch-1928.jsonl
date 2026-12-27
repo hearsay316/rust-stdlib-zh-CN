@@ -1,0 +1,31 @@
+{"id":"library/core/src/any.rs:1072:dd4c6c52dd3d","translation":"///         // T 实现了 BytewiseEq，所以我们把切片转换成 u8 并逐字节比较，"}
+{"id":"library/core/src/any.rs:1073:ed1da38ea41b","translation":"///         // 而不是对每个元素分别调用 PartialEq。"}
+{"id":"library/core/src/any.rs:1075:a0d667b2fff9","translation":"///             // SAFETY: 对 x 和 y 读取 size_of::<T>() 个字节是有效的"}
+{"id":"library/core/src/any.rs:1076:f207da53d0b0","translation":"///             // BytewiseEq trait 保证我们可以把这些字节当作 u8 来解释，"}
+{"id":"library/core/src/any.rs:1077:17dfd9e4a61a","translation":"///             // 并比较它们是否相等"}
+{"id":"library/core/src/any.rs:1090:05a6158d9147","translation":"///         // T 没有实现 BytewiseEq，或者 try_as_dyn 返回了假阴性（漏判）。"}
+{"id":"library/core/src/any.rs:1091:9f89b576ed0a","translation":"///         // 退而使用 PartialEq。"}
+{"id":"library/core/src/any.rs:1093:c72a9cc66d6d","translation":"///         // BytewiseEq 保证逐字节比较和 PartialEq 会得到相同的"}
+{"id":"library/core/src/any.rs:1094:acc8194a4287","translation":"///         // 结果，所以即使 try_as_dyn 出现假阴性，我们的代码也能正确运行。"}
+{"id":"library/core/src/any.rs:1099:2cb19492594e","translation":"/// /// 标记 trait（自身不带方法的 trait），表示这类类型可以比较是否相等，"}
+{"id":"library/core/src/any.rs:1100:e2f51eb2cb17","translation":"/// /// 比较方式是逐字节比较（即 memcmp）。"}
+{"id":"library/core/src/any.rs:1102:b9ef16d4d736","translation":"/// /// 实现者必须保证这个类型里不包含未初始化的字节，"}
+{"id":"library/core/src/any.rs:1103:f70a52a164d3","translation":"/// /// 并且逐字节比较和 PartialEq 会得到相同的结果。"}
+{"id":"library/core/src/any.rs:1110:28d740cd6572","translation":"/// // u16 实现了 BytewiseEq，所以 eq::<u16> 会使用逐字节比较"}
+{"id":"library/core/src/any.rs:1111:a99c1e6cf4cc","translation":"/// // （除非 try_as_dyn 返回了假阴性）"}
+{"id":"library/core/src/any.rs:1114:84111ab07cee","translation":"/// // f32 没有实现 BytewiseEq，所以 eq::<f32> 会使用逐个元素比较"}
+{"id":"library/core/src/any.rs:1126:b6af3bad6f21","translation":"/// /// 打印一个类型为 T 的值，会尝试借助 try_as_dyn 使用它的 Debug 实现。"}
+{"id":"library/core/src/any.rs:1131:466a7b78225a","translation":"///         // T 没有实现 Debug，或者 try_as_dyn 返回了假阴性。"}
+{"id":"library/core/src/any.rs:1132:1ed400544192","translation":"///         // 改为打印类型名。"}
+{"id":"library/core/src/any.rs:1134:951e1bb49443","translation":"///         // 我们并不靠它来保证正确性；它只是用于调试，"}
+{"id":"library/core/src/any.rs:1135:bc3049f74f65","translation":"///         // 所以我们可以容忍假阴性。"}
+{"id":"library/core/src/any.rs:1140:8978f1c52255","translation":"/// /// 这个类型没有实现 Debug。"}
+{"id":"library/core/src/any.rs:1143:24d262379cca","translation":"/// // 打印 \"Hello, world!\"，除非 try_as_dyn 返回了假阴性。"}
+{"id":"library/core/src/any.rs:1146:6f4a4d4ac152","translation":"/// // 打印类型名，因为它没有 Debug 实现。"}
+{"id":"library/core/src/any.rs:1149:5fc423ca5ff8","translation":"/// // 在这种情况下，try_as_dyn 目前的实现会给出假阳性（误判）！"}
+{"id":"library/core/src/array/iter.rs:127:1946264ec643","translation":"    ///                 // SAFETY: 我们已经初始化了前 `i` 项"}
+{"id":"library/core/src/array/iter.rs:135:7fa26091976c","translation":"    ///     // SAFETY: 我们已经初始化了全部 N 项"}
+{"id":"library/core/src/array/iter.rs:188:776470160927","translation":"    ///         [].into_iter() // error[E0308]: 类型不匹配"}
+{"id":"library/core/src/array/mod.rs:74:abe2bd5b46b7","translation":"/// // 这里是类型推断（编译器自动推出类型）帮了我们的忙：`from_fn` 知道要生成"}
+{"id":"library/core/src/array/mod.rs:75:ebee330c58b4","translation":"/// // 多少个元素，靠的是下面那个数组的长度：只有长度相等的"}
+{"id":"library/core/src/array/mod.rs:76:834ceb524d8f","translation":"/// // 数组才能相互比较，所以 const 泛型参数 `N` 会被"}

@@ -66,7 +66,7 @@ panic，例如 `"127.0.0.1".parse::<std::net::IpAddr>().unwrap()`，或者是在
 错误——它被看作一个缺陷。看下面这个例子：
 
 ```should_panic
-// Read environment variable, panic if it is not present
+// 读取环境变量，如果不存在就 panic
 let path = std::env::var("IMPORTANT_PATH").unwrap();
 ```
 

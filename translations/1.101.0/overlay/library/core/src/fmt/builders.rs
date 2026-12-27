@@ -139,11 +139,11 @@ impl<'a, 'b: 'a> DebugStruct<'a, 'b> {
     /// impl fmt::Debug for Bar {
     ///     fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
     ///         fmt.debug_struct("Bar")
-    ///            .field("bar", &self.bar) // We add `bar` field.
-    ///            .field("another", &self.another) // We add `another` field.
-    ///            // We even add a field which doesn't exist (because why not?).
+    ///            .field("bar", &self.bar) // 我们添加 `bar` 字段。
+    ///            .field("another", &self.another) // 我们添加 `another` 字段。
+    ///            // 我们甚至添加了一个并不存在的字段（为什么不呢？）。
     ///            .field("nonexistent_field", &1)
-    ///            .finish() // We're good to go!
+    ///            .finish() // 大功告成！
     ///     }
     /// }
     ///
@@ -197,7 +197,7 @@ impl<'a, 'b: 'a> DebugStruct<'a, 'b> {
     /// impl fmt::Debug for Bar {
     ///     fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
     ///         fmt.debug_struct("Bar")
-    ///            // Print `bar` as a hex value
+    ///            // 把 `bar` 打印成十六进制值
     ///            .field_with("bar", |fmt| write!(fmt, "{:#010x}", &self.bar))
     ///            .field("another", &self.another)
     ///            .finish()
@@ -235,7 +235,7 @@ impl<'a, 'b: 'a> DebugStruct<'a, 'b> {
     ///     fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
     ///         fmt.debug_struct("Bar")
     ///            .field("bar", &self.bar)
-    ///            .finish_non_exhaustive() // Show that some other field(s) exist.
+    ///            .finish_non_exhaustive() // 表明还存在其他字段。
     ///     }
     /// }
     ///
@@ -281,8 +281,8 @@ impl<'a, 'b: 'a> DebugStruct<'a, 'b> {
     ///         fmt.debug_struct("Bar")
     ///            .field("bar", &self.bar)
     ///            .field("baz", &self.baz)
-    ///            .finish() // You need to call it to "finish" the
-    ///                      // struct formatting.
+    ///            .finish() // 你需要调用它来“结束”
+    ///                      // 结构体（struct）的格式化。
     ///     }
     /// }
     ///
@@ -365,9 +365,9 @@ impl<'a, 'b: 'a> DebugTuple<'a, 'b> {
     /// impl fmt::Debug for Foo {
     ///     fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
     ///         fmt.debug_tuple("Foo")
-    ///            .field(&self.0) // We add the first field.
-    ///            .field(&self.1) // We add the second field.
-    ///            .finish() // We're good to go!
+    ///            .field(&self.0) // 我们添加第一个字段。
+    ///            .field(&self.1) // 我们添加第二个字段。
+    ///            .finish() // 大功告成！
     ///     }
     /// }
     ///
@@ -414,7 +414,7 @@ impl<'a, 'b: 'a> DebugTuple<'a, 'b> {
     /// impl fmt::Debug for Foo {
     ///     fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
     ///         fmt.debug_tuple("Foo")
-    ///             // Print the first field as a hex value
+    ///             // 把第一个字段打印成十六进制值
     ///             .field_with(|fmt| write!(fmt, "{:#010x}", &self.0))
     ///             .field(&self.1)
     ///             .finish()
@@ -448,7 +448,7 @@ impl<'a, 'b: 'a> DebugTuple<'a, 'b> {
     ///     fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
     ///         fmt.debug_tuple("Foo")
     ///            .field(&self.0)
-    ///            .finish_non_exhaustive() // Show that some other field(s) exist.
+    ///            .finish_non_exhaustive() // 表明还存在其他字段。
     ///     }
     /// }
     ///
@@ -491,8 +491,8 @@ impl<'a, 'b: 'a> DebugTuple<'a, 'b> {
     ///         fmt.debug_tuple("Foo")
     ///            .field(&self.0)
     ///            .field(&self.1)
-    ///            .finish() // You need to call it to "finish" the
-    ///                      // tuple formatting.
+    ///            .finish() // 你需要调用它来“结束”
+    ///                      // 元组的格式化。
     ///     }
     /// }
     ///
@@ -608,8 +608,8 @@ impl<'a, 'b: 'a> DebugSet<'a, 'b> {
     /// impl fmt::Debug for Foo {
     ///     fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
     ///         fmt.debug_set()
-    ///            .entry(&self.0) // Adds the first "entry".
-    ///            .entry(&self.1) // Adds the second "entry".
+    ///            .entry(&self.0) // 添加第一个“条目”。
+    ///            .entry(&self.1) // 添加第二个“条目”。
     ///            .finish()
     ///     }
     /// }
@@ -641,7 +641,7 @@ impl<'a, 'b: 'a> DebugSet<'a, 'b> {
     ///     fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
     ///         fmt.debug_set()
     ///            .entry(&self.0)
-    ///            // Print the second member as a set
+    ///            // 把第二个成员打印成一个集合
     ///            .entry_with(|fmt| fmt.debug_set().entries(&self.1).finish())
     ///            .finish()
     ///     }
@@ -673,8 +673,8 @@ impl<'a, 'b: 'a> DebugSet<'a, 'b> {
     /// impl fmt::Debug for Foo {
     ///     fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
     ///         fmt.debug_set()
-    ///            .entries(self.0.iter()) // Adds the first "entry".
-    ///            .entries(self.1.iter()) // Adds the second "entry".
+    ///            .entries(self.0.iter()) // 添加第一个“条目”。
+    ///            .entries(self.1.iter()) // 添加第二个“条目”。
     ///            .finish()
     ///     }
     /// }
@@ -708,7 +708,7 @@ impl<'a, 'b: 'a> DebugSet<'a, 'b> {
     ///
     /// impl fmt::Debug for Foo {
     ///     fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
-    ///         // Print at most two elements, abbreviate the rest
+    ///         // 最多打印两个元素，其余的简略表示
     ///         let mut f = fmt.debug_set();
     ///         let mut f = f.entries(self.0.iter().take(2));
     ///         if self.0.len() > 2 {
@@ -757,7 +757,7 @@ impl<'a, 'b: 'a> DebugSet<'a, 'b> {
     ///     fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
     ///         fmt.debug_set()
     ///            .entries(self.0.iter())
-    ///            .finish() // Ends the set formatting.
+    ///            .finish() // 结束集合的格式化。
     ///     }
     /// }
     ///
@@ -823,8 +823,8 @@ impl<'a, 'b: 'a> DebugList<'a, 'b> {
     /// impl fmt::Debug for Foo {
     ///     fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
     ///         fmt.debug_list()
-    ///            .entry(&self.0) // We add the first "entry".
-    ///            .entry(&self.1) // We add the second "entry".
+    ///            .entry(&self.0) // 我们添加第一个“条目”。
+    ///            .entry(&self.1) // 我们添加第二个“条目”。
     ///            .finish()
     ///     }
     /// }
@@ -856,7 +856,7 @@ impl<'a, 'b: 'a> DebugList<'a, 'b> {
     ///     fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
     ///         fmt.debug_list()
     ///            .entry(&self.0)
-    ///            // Print the second member as a set
+    ///            // 把第二个成员打印成一个集合
     ///            .entry_with(|fmt| fmt.debug_set().entries(&self.1).finish())
     ///            .finish()
     ///     }
@@ -923,7 +923,7 @@ impl<'a, 'b: 'a> DebugList<'a, 'b> {
     ///
     /// impl fmt::Debug for Foo {
     ///     fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
-    ///         // Print at most two elements, abbreviate the rest
+    ///         // 最多打印两个元素，其余的简略表示
     ///         let mut f = fmt.debug_list();
     ///         let mut f = f.entries(self.0.iter().take(2));
     ///         if self.0.len() > 2 {
@@ -971,7 +971,7 @@ impl<'a, 'b: 'a> DebugList<'a, 'b> {
     ///     fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
     ///         fmt.debug_list()
     ///            .entries(self.0.iter())
-    ///            .finish() // Ends the list formatting.
+    ///            .finish() // 结束列表的格式化。
     ///     }
     /// }
     ///
@@ -1042,7 +1042,7 @@ impl<'a, 'b: 'a> DebugMap<'a, 'b> {
     /// impl fmt::Debug for Foo {
     ///     fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
     ///         fmt.debug_map()
-    ///            .entry(&"whole", &self.0) // We add the "whole" entry.
+    ///            .entry(&"whole", &self.0) // 我们添加 "whole" 这个条目。
     ///            .finish()
     ///     }
     /// }
@@ -1079,7 +1079,7 @@ impl<'a, 'b: 'a> DebugMap<'a, 'b> {
     /// impl fmt::Debug for Foo {
     ///     fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
     ///         fmt.debug_map()
-    ///            .key(&"whole").value(&self.0) // We add the "whole" entry.
+    ///            .key(&"whole").value(&self.0) // 我们添加 "whole" 这个条目。
     ///            .finish()
     ///     }
     /// }
@@ -1144,9 +1144,9 @@ impl<'a, 'b: 'a> DebugMap<'a, 'b> {
     ///     fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
     ///         let mut map = fmt.debug_map();
     ///         for (k, v) in &self.0 {
-    ///             // Append "entry" to each key
+    ///             // 在每个键后面追加 "entry"
     ///             map.key_with(|fmt| write!(fmt, "entry {k}"));
-    ///             // Write values as hex
+    ///             // 把值写成十六进制
     ///             map.value_with(|fmt| write!(fmt, "{v:#010x}"));
     ///         }
     ///         map.finish()
@@ -1188,7 +1188,7 @@ impl<'a, 'b: 'a> DebugMap<'a, 'b> {
     /// impl fmt::Debug for Foo {
     ///     fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
     ///         fmt.debug_map()
-    ///            .key(&"whole").value(&self.0) // We add the "whole" entry.
+    ///            .key(&"whole").value(&self.0) // 我们添加 "whole" 这个条目。
     ///            .finish()
     ///     }
     /// }
@@ -1242,9 +1242,9 @@ impl<'a, 'b: 'a> DebugMap<'a, 'b> {
     ///     fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
     ///         let mut map = fmt.debug_map();
     ///         for (k, v) in &self.0 {
-    ///             // Append "entry" to each key
+    ///             // 在每个键后面追加 "entry"
     ///             map.key_with(|fmt| write!(fmt, "entry {k}"));
-    ///             // Write values as hex
+    ///             // 把值写成十六进制
     ///             map.value_with(|fmt| write!(fmt, "{v:#010x}"));
     ///         }
     ///         map.finish()
@@ -1276,8 +1276,8 @@ impl<'a, 'b: 'a> DebugMap<'a, 'b> {
     /// impl fmt::Debug for Foo {
     ///     fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
     ///         fmt.debug_map()
-    ///            // We map our vec so each entries' first field will become
-    ///            // the "key".
+    ///            // 我们对向量做一次映射（map），让每个条目的第一个字段变成
+    ///            // “键”。
     ///            .entries(self.0.iter().map(|&(ref k, ref v)| (k, v)))
     ///            .finish()
     ///     }
@@ -1313,7 +1313,7 @@ impl<'a, 'b: 'a> DebugMap<'a, 'b> {
     ///
     /// impl fmt::Debug for Foo {
     ///     fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
-    ///         // Print at most two elements, abbreviate the rest
+    ///         // 最多打印两个元素，其余的简略表示
     ///         let mut f = fmt.debug_map();
     ///         let mut f = f.entries(self.0.iter().take(2).map(|&(ref k, ref v)| (k, v)));
     ///         if self.0.len() > 2 {
@@ -1374,7 +1374,7 @@ impl<'a, 'b: 'a> DebugMap<'a, 'b> {
     ///     fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
     ///         fmt.debug_map()
     ///            .entries(self.0.iter().map(|&(ref k, ref v)| (k, v)))
-    ///            .finish() // Ends the map formatting.
+    ///            .finish() // 结束 map 的格式化。
     ///     }
     /// }
     ///

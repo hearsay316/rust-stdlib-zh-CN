@@ -122,7 +122,7 @@
 //! ## <a id="width"></a>宽度
 //!
 //! ```
-//! // All of these print "Hello x    !"
+//! // 这些全都会打印 "Hello x    !"
 //! println!("Hello {:5}!", "x");
 //! println!("Hello {:1$}!", "x", 5);
 //! println!("Hello {1:0$}!", 5, "x");
@@ -253,29 +253,29 @@
 //! 例如，下面这些调用打印的都是同样的内容 `Hello x is 0.01000`：
 //!
 //! ```
-//! // Hello {arg 0 ("x")} is {arg 1 (0.01) with precision specified inline (5)}
+//! // Hello {参数 0 ("x")} is {参数 1 (0.01)，精度直接写在括号里 (5)}
 //! println!("Hello {0} is {1:.5}", "x", 0.01);
 //!
-//! // Hello {arg 1 ("x")} is {arg 2 (0.01) with precision specified in arg 0 (5)}
+//! // Hello {参数 1 ("x")} is {参数 2 (0.01)，精度由参数 0 指定 (5)}
 //! println!("Hello {1} is {2:.0$}", 5, "x", 0.01);
 //!
-//! // Hello {arg 0 ("x")} is {arg 2 (0.01) with precision specified in arg 1 (5)}
+//! // Hello {参数 0 ("x")} is {参数 2 (0.01)，精度由参数 1 指定 (5)}
 //! println!("Hello {0} is {2:.1$}", "x", 5, 0.01);
 //!
-//! // Hello {next arg -> arg 0 ("x")} is {second of next two args -> arg 2 (0.01) with precision
-//! //                          specified in first of next two args -> arg 1 (5)}
+//! // Hello {下一个参数 -> 参数 0 ("x")} is {接下来两个参数中的第二个 -> 参数 2 (0.01)，精度
+//! //                          由接下来两个参数中的第一个指定 -> 参数 1 (5)}
 //! println!("Hello {} is {:.*}",    "x", 5, 0.01);
 //!
-//! // Hello {arg 1 ("x")} is {arg 2 (0.01) with precision
-//! //                          specified in next arg -> arg 0 (5)}
+//! // Hello {参数 1 ("x")} is {参数 2 (0.01)，精度
+//! //                          由下一个参数指定 -> 参数 0 (5)}
 //! println!("Hello {1} is {2:.*}",  5, "x", 0.01);
 //!
-//! // Hello {next arg -> arg 0 ("x")} is {arg 2 (0.01) with precision
-//! //                          specified in next arg -> arg 1 (5)}
+//! // Hello {下一个参数 -> 参数 0 ("x")} is {参数 2 (0.01)，精度
+//! //                          由下一个参数指定 -> 参数 1 (5)}
 //! println!("Hello {} is {2:.*}",   "x", 5, 0.01);
 //!
-//! // Hello {next arg -> arg 0 ("x")} is {arg "number" (0.01) with precision specified
-//! //                          in arg "prec" (5)}
+//! // Hello {下一个参数 -> 参数 0 ("x")} is {参数 "number" (0.01)，精度
+//! //                          由参数 "prec" 指定 (5)}
 //! println!("Hello {} is {number:.prec$}", "x", prec = 5, number = 0.01);
 //! ```
 //!
@@ -441,24 +441,24 @@
 //!
 //! impl fmt::Display for Vector2D {
 //!     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-//!         // The `f` value implements the `Write` trait, which is what the
-//!         // write! macro is expecting. Note that this formatting ignores the
-//!         // various flags provided to format strings.
+//!         // `f` 这个值实现了 `Write` trait，而它正是
+//!         // write! 宏所期望的。注意，这里的格式化会忽略
+//!         // 提供给格式字符串的各种标志。
 //!         write!(f, "({}, {})", self.x, self.y)
 //!     }
 //! }
 //!
-//! // Different traits allow different forms of output of a type. The meaning
-//! // of this format is to print the magnitude of a vector.
+//! // 不同的 trait 允许一个类型有不同的输出形式。这个格式的
+//! // 含义是打印一个向量的模长（向量的长度）。
 //! impl fmt::Binary for Vector2D {
 //!     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
 //!         let magnitude = (self.x * self.x + self.y * self.y) as f64;
 //!         let magnitude = magnitude.sqrt();
 //!
-//!         // Respect the formatting flags by using the helper method
-//!         // `pad_integral` on the Formatter object. See the method
-//!         // documentation for details, and the function `pad` can be used
-//!         // to pad strings.
+//!         // 借助 Formatter 对象上的辅助方法
+//!         // `pad_integral` 来遵守格式化标志。详情请看这个方法的
+//!         // 文档；另外，函数 `pad` 可以用来
+//!         // 填充字符串。
 //!         let decimals = f.precision().unwrap_or(3);
 //!         let string = format!("{magnitude:.decimals$}");
 //!         f.pad_integral(true, "", &string)
@@ -500,14 +500,14 @@
 //! 已经实现的有：
 //!
 //! ```ignore (only-for-syntax-highlight)
-//! format!      // described above
-//! write!       // first argument is either a &mut io::Write or a &mut fmt::Write, the destination
-//! writeln!     // same as write but appends a newline
-//! print!       // the format string is printed to the standard output
-//! println!     // same as print but appends a newline
-//! eprint!      // the format string is printed to the standard error
-//! eprintln!    // same as eprint but appends a newline
-//! format_args! // described below.
+//! format!      // 上面已经说明
+//! write!       // 第一个参数是 &mut io::Write 或 &mut fmt::Write，即输出目标
+//! writeln!     // 和 write 相同，但会在末尾追加一个换行符
+//! print!       // 把格式字符串打印到标准输出
+//! println!     // 和 print 相同，但会在末尾追加一个换行符
+//! eprint!      // 把格式字符串打印到标准错误
+//! eprintln!    // 和 eprint 相同，但会在末尾追加一个换行符
+//! format_args! // 下面说明。
 //! ```
 //!
 //! ### `write!`

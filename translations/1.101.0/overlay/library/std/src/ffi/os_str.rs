@@ -56,9 +56,9 @@ use crate::{cmp, fmt, slice};
 /// use std::ffi::{OsStr, OsString};
 ///
 /// fn concat_os_strings(a: &OsStr, b: &OsStr) -> OsString {
-///     let mut ret = OsString::with_capacity(a.len() + b.len()); // This will allocate
-///     ret.push(a); // This will not allocate further
-///     ret.push(b); // This will not allocate further
+///     let mut ret = OsString::with_capacity(a.len() + b.len()); // 这里会分配内存
+///     ret.push(a); // 这里不会再分配内存
+///     ret.push(b); // 这里不会再分配内存
 ///     ret
 /// }
 /// ```
@@ -165,8 +165,8 @@ impl OsString {
     /// let words = bytes.split(|b| *b == b' ');
     /// let words: Vec<&OsStr> = words.map(|word| {
     ///     // SAFETY:
-    ///     // - Each `word` only contains content that originated from `OsStr::as_encoded_bytes`
-    ///     // - Only split with ASCII whitespace which is a non-empty UTF-8 substring
+    ///     // - 每个 `word` 只包含源自 `OsStr::as_encoded_bytes` 的内容
+    ///     // - 只用 ASCII 空白字符来切分，而它是非空的 UTF-8 子串
     ///     unsafe { OsStr::from_encoded_bytes_unchecked(word) }
     /// }).collect();
     /// ```
@@ -294,7 +294,7 @@ impl OsString {
     /// let mut os_string = OsString::with_capacity(10);
     /// let capacity = os_string.capacity();
     ///
-    /// // This push is done without reallocating
+    /// // 这次 push 不会重新分配内存
     /// os_string.push("foo");
     ///
     /// assert_eq!(capacity, os_string.capacity());
@@ -390,10 +390,10 @@ impl OsString {
     /// fn process_data(data: &str) -> Result<OsString, TryReserveError> {
     ///     let mut s = OsString::new();
     ///
-    ///     // Pre-reserve the memory, exiting if we can't
+    ///     // 预先保留好内存，做不到就退出
     ///     s.try_reserve(OsStr::new(data).len())?;
     ///
-    ///     // Now we know this can't OOM in the middle of our complex work
+    ///     // 现在我们知道，在处理复杂工作的中途不会出现 OOM（内存耗尽）
     ///     s.push(data);
     ///
     ///     Ok(s)
@@ -461,10 +461,10 @@ impl OsString {
     /// fn process_data(data: &str) -> Result<OsString, TryReserveError> {
     ///     let mut s = OsString::new();
     ///
-    ///     // Pre-reserve the memory, exiting if we can't
+    ///     // 预先保留好内存，做不到就退出
     ///     s.try_reserve_exact(OsStr::new(data).len())?;
     ///
-    ///     // Now we know this can't OOM in the middle of our complex work
+    ///     // 现在我们知道，在处理复杂工作的中途不会出现 OOM（内存耗尽）
     ///     s.push(data);
     ///
     ///     Ok(s)
@@ -863,8 +863,8 @@ impl OsStr {
     /// let words = bytes.split(|b| *b == b' ');
     /// let words: Vec<&OsStr> = words.map(|word| {
     ///     // SAFETY:
-    ///     // - Each `word` only contains content that originated from `OsStr::as_encoded_bytes`
-    ///     // - Only split with ASCII whitespace which is a non-empty UTF-8 substring
+    ///     // - 每个 `word` 只包含源自 `OsStr::as_encoded_bytes` 的内容
+    ///     // - 只用 ASCII 空白字符来切分，而它是非空的 UTF-8 子串
     ///     unsafe { OsStr::from_encoded_bytes_unchecked(word) }
     /// }).collect();
     /// ```
@@ -926,20 +926,20 @@ impl OsStr {
     /// 在一个含有无效 Unicode 的 `OsStr` 上调用 `to_string_lossy`：
     ///
     /// ```
-    /// // Note, due to differences in how Unix and Windows represent strings,
-    /// // we are forced to complicate this example, setting up example `OsStr`s
-    /// // with different source data and via different platform extensions.
-    /// // Understand that in reality you could end up with such example invalid
-    /// // sequences simply through collecting user command line arguments, for
-    /// // example.
+    /// // 注意，由于 Unix 和 Windows 表示字符串的方式不同，
+    /// // 我们不得不把这个例子写得复杂一些，准备好一些示例用的 `OsStr`，
+    /// // 它们有不同的源数据，并且是通过不同的平台扩展得到的。
+    /// // 要明白，在现实中你也可能得到这样的无效
+    /// // 序列，例如只是收集用户的命令行参数，就可能
+    /// // 得到它。
     ///
     /// #[cfg(unix)] {
     ///     use std::ffi::OsStr;
     ///     use std::os::unix::ffi::OsStrExt;
     ///
-    ///     // Here, the values 0x66 and 0x6f correspond to 'f' and 'o'
-    ///     // respectively. The value 0x80 is a lone continuation byte, invalid
-    ///     // in a UTF-8 sequence.
+    ///     // 这里，值 0x66 和 0x6f 对应的是 'f' 和 'o'
+    ///     // （分别对应）。值 0x80 是一个孤立的延续字节，它在
+    ///     // UTF-8 序列中是无效的。
     ///     let source = [0x66, 0x6f, 0x80, 0x6f];
     ///     let os_str = OsStr::from_bytes(&source[..]);
     ///
@@ -949,9 +949,9 @@ impl OsStr {
     ///     use std::ffi::OsString;
     ///     use std::os::windows::prelude::*;
     ///
-    ///     // Here the values 0x0066 and 0x006f correspond to 'f' and 'o'
-    ///     // respectively. The value 0xD800 is a lone surrogate half, invalid
-    ///     // in a UTF-16 sequence.
+    ///     // 这里，值 0x0066 和 0x006f 对应的是 'f' 和 'o'
+    ///     // （分别对应）。值 0xD800 是一个孤立的半个代理项，它在
+    ///     // UTF-16 序列中是无效的。
     ///     let source = [0x0066, 0x006f, 0xD800, 0x006f];
     ///     let os_string = OsString::from_wide(&source[..]);
     ///     let os_str = os_string.as_os_str();

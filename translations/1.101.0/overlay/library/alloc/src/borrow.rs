@@ -109,23 +109,23 @@ where
 ///     for i in 0..input.len() {
 ///         let v = input[i];
 ///         if v < 0 {
-///             // Clones into a vector if not already owned.
+///             // 如果还不是自己拥有的，就克隆（复制一份）到一个向量里
 ///             input.to_mut()[i] = -v;
 ///         }
 ///     }
 /// }
 ///
-/// // No clone occurs because `input` doesn't need to be mutated.
+/// // 不需要修改 `input`，所以不会发生克隆。
 /// let slice = [0, 1, 2];
 /// let mut input = Cow::from(&slice[..]);
 /// abs_all(&mut input);
 ///
-/// // Clone occurs because `input` needs to be mutated.
+/// // 需要修改 `input`，所以会发生克隆。
 /// let slice = [-1, 0, 1];
 /// let mut input = Cow::from(&slice[..]);
 /// abs_all(&mut input);
 ///
-/// // No clone occurs because `input` is already owned.
+/// // `input` 已经是自己拥有的，所以不会发生克隆。
 /// let mut input = Cow::from(vec![-1, 0, 1]);
 /// abs_all(&mut input);
 /// ```
@@ -145,7 +145,7 @@ where
 ///     }
 /// }
 ///
-/// // Creates a container from borrowed values of a slice
+/// // 用切片里借来的值创建一个容器
 /// let readonly = [1, 2];
 /// let borrowed = Items::new((&readonly[..]).into());
 /// match borrowed {
@@ -154,11 +154,11 @@ where
 /// }
 ///
 /// let mut clone_on_write = borrowed;
-/// // Mutates the data from slice into owned vec and pushes a new value on top
+/// // 把切片里的数据变成自己拥有的 Vec，再在末尾压入一个新值
 /// clone_on_write.values.to_mut().push(3);
 /// println!("clone_on_write = {:?}", clone_on_write.values);
 ///
-/// // The data was mutated. Let's check it out.
+/// // 数据被修改了。来看一下结果。
 /// match clone_on_write {
 ///     Items { values: Cow::Owned(_) } => println!("clone_on_write contains owned data"),
 ///     _ => panic!("expect owned data"),

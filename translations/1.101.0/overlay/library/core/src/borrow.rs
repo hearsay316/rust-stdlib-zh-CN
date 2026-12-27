@@ -65,7 +65,7 @@
 ///
 /// pub struct HashMap<K, V> {
 ///     # marker: ::std::marker::PhantomData<(K, V)>,
-///     // fields omitted
+///     // 字段省略
 /// }
 ///
 /// impl<K, V> HashMap<K, V> {

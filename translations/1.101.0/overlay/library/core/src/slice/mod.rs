@@ -957,7 +957,7 @@ impl<T> [T] {
     /// #![feature(slice_swap_unchecked)]
     ///
     /// let mut v = ["a", "b", "c", "d"];
-    /// // SAFETY: we know that 1 and 3 are both indices of the slice
+    /// // SAFETY: 我们知道 1 和 3 都是这个切片的下标
     /// unsafe { v.swap_unchecked(1, 3) };
     /// assert!(v == ["a", "d", "c", "b"]);
     /// ```
@@ -1364,17 +1364,17 @@ impl<T> [T] {
     /// ```
     /// let slice: &[char] = &['l', 'o', 'r', 'e', 'm', '!'];
     /// let chunks: &[[char; 1]] =
-    ///     // SAFETY: 1-element chunks never have remainder
+    ///     // SAFETY: 每块 1 个元素时永远不会有剩余
     ///     unsafe { slice.as_chunks_unchecked() };
     /// assert_eq!(chunks, &[['l'], ['o'], ['r'], ['e'], ['m'], ['!']]);
     /// let chunks: &[[char; 3]] =
-    ///     // SAFETY: The slice length (6) is a multiple of 3
+    ///     // SAFETY: 切片的长度（6）是 3 的倍数
     ///     unsafe { slice.as_chunks_unchecked() };
     /// assert_eq!(chunks, &[['l', 'o', 'r'], ['e', 'm', '!']]);
     ///
-    /// // These would be unsound:
-    /// // let chunks: &[[_; 5]] = slice.as_chunks_unchecked() // The slice length is not a multiple of 5
-    /// // let chunks: &[[_; 0]] = slice.as_chunks_unchecked() // Zero-length chunks are never allowed
+    /// // 下面这些写法都不健全（会导致未定义行为）：
+    /// // let chunks: &[[_; 5]] = slice.as_chunks_unchecked() // 切片长度不是 5 的倍数
+    /// // let chunks: &[[_; 0]] = slice.as_chunks_unchecked() // 长度为零的块永远不被允许
     /// ```
     #[stable(feature = "slice_as_chunks", since = "1.88.0")]
     #[rustc_const_stable(feature = "slice_as_chunks", since = "1.88.0")]
@@ -1524,19 +1524,19 @@ impl<T> [T] {
     /// ```
     /// let slice: &mut [char] = &mut ['l', 'o', 'r', 'e', 'm', '!'];
     /// let chunks: &mut [[char; 1]] =
-    ///     // SAFETY: 1-element chunks never have remainder
+    ///     // SAFETY: 每块 1 个元素时永远不会有剩余
     ///     unsafe { slice.as_chunks_unchecked_mut() };
     /// chunks[0] = ['L'];
     /// assert_eq!(chunks, &[['L'], ['o'], ['r'], ['e'], ['m'], ['!']]);
     /// let chunks: &mut [[char; 3]] =
-    ///     // SAFETY: The slice length (6) is a multiple of 3
+    ///     // SAFETY: 切片的长度（6）是 3 的倍数
     ///     unsafe { slice.as_chunks_unchecked_mut() };
     /// chunks[1] = ['a', 'x', '?'];
     /// assert_eq!(slice, &['L', 'o', 'r', 'a', 'x', '?']);
     ///
-    /// // These would be unsound:
-    /// // let chunks: &[[_; 5]] = slice.as_chunks_unchecked_mut() // The slice length is not a multiple of 5
-    /// // let chunks: &[[_; 0]] = slice.as_chunks_unchecked_mut() // Zero-length chunks are never allowed
+    /// // 下面这些写法都不健全（会导致未定义行为）：
+    /// // let chunks: &[[_; 5]] = slice.as_chunks_unchecked_mut() // 切片长度不是 5 的倍数
+    /// // let chunks: &[[_; 0]] = slice.as_chunks_unchecked_mut() // 长度为零的块永远不被允许
     /// ```
     #[stable(feature = "slice_as_chunks", since = "1.88.0")]
     #[rustc_const_stable(feature = "slice_as_chunks", since = "1.88.0")]
@@ -2130,7 +2130,7 @@ impl<T> [T] {
     ///
     /// ```
     /// let mut v = [1, 0, 3, 0, 5, 6];
-    /// // scoped to restrict the lifetime of the borrows
+    /// // 用作用域来限制这些借用的生命周期
     /// unsafe {
     ///     let (left, right) = v.split_at_mut_unchecked(2);
     ///     assert_eq!(left, [1, 0]);
@@ -2635,8 +2635,8 @@ impl<T> [T] {
     /// 使用 `iter().any`：
     ///
     /// ```
-    /// let v = [String::from("hello"), String::from("world")]; // slice of `String`
-    /// assert!(v.iter().any(|e| e == "hello")); // search with `&str`
+    /// let v = [String::from("hello"), String::from("world")]; // 由 `String` 组成的切片
+    /// assert!(v.iter().any(|e| e == "hello")); // 用 `&str` 来查找
     /// assert!(!v.iter().any(|e| e == "hi"));
     /// ```
     #[stable(feature = "rust1", since = "1.0.0")]
@@ -2831,12 +2831,12 @@ impl<T> [T] {
     /// ```
     /// let v = &[10, 40, 30];
     ///
-    /// // Prefix present - removes it
+    /// // 前缀（开头的那一段）存在，会去掉它
     /// assert_eq!(v.trim_prefix(&[10]), &[40, 30][..]);
     /// assert_eq!(v.trim_prefix(&[10, 40]), &[30][..]);
     /// assert_eq!(v.trim_prefix(&[10, 40, 30]), &[][..]);
     ///
-    /// // Prefix absent - returns original slice
+    /// // 前缀不存在，会返回原来的切片
     /// assert_eq!(v.trim_prefix(&[50]), &[10, 40, 30][..]);
     /// assert_eq!(v.trim_prefix(&[10, 50]), &[10, 40, 30][..]);
     ///
@@ -2872,12 +2872,12 @@ impl<T> [T] {
     /// ```
     /// let v = &[10, 40, 30];
     ///
-    /// // Suffix present - removes it
+    /// // 后缀（结尾的那一段）存在，会去掉它
     /// assert_eq!(v.trim_suffix(&[30]), &[10, 40][..]);
     /// assert_eq!(v.trim_suffix(&[40, 30]), &[10][..]);
     /// assert_eq!(v.trim_suffix(&[10, 40, 30]), &[][..]);
     ///
-    /// // Suffix absent - returns original slice
+    /// // 后缀不存在，会返回原来的切片
     /// assert_eq!(v.trim_suffix(&[50]), &[10, 40, 30][..]);
     /// assert_eq!(v.trim_suffix(&[50, 30]), &[10, 40, 30][..]);
     /// ```
@@ -2949,7 +2949,7 @@ impl<T> [T] {
     /// assert!(s[low..high].iter().all(|&x| x == 1));
     /// assert!(s[high..].iter().all(|&x| x > 1));
     ///
-    /// // For something not found, the "range" of equal items is empty
+    /// // 对于找不到的值，与它相等的元素组成的“范围”是空的
     /// assert_eq!(s.partition_point(|x| x < &11), 9);
     /// assert_eq!(s.partition_point(|x| x <= &11), 9);
     /// assert_eq!(s.binary_search(&11), Err(9));
@@ -2962,9 +2962,9 @@ impl<T> [T] {
     /// let mut s = vec![0, 1, 1, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55];
     /// let num = 42;
     /// let idx = s.partition_point(|&x| x <= num);
-    /// // If `num` is unique, `s.partition_point(|&x| x < num)` (with `<`) is equivalent to
-    /// // `s.binary_search(&num).unwrap_or_else(|x| x)`, but using `<=` will allow `insert`
-    /// // to shift less elements.
+    /// // 如果 `num` 是唯一的，那么 `s.partition_point(|&x| x < num)`（用的是 `<`）等价于
+    /// // `s.binary_search(&num).unwrap_or_else(|x| x)`，但用 `<=` 可以让 `insert`
+    /// // 少移动一些元素。
     /// s.insert(idx, num);
     /// assert_eq!(s, [0, 1, 1, 1, 1, 2, 3, 5, 8, 13, 21, 34, 42, 55]);
     /// ```
@@ -3232,7 +3232,7 @@ impl<T> [T] {
     /// v.sort_unstable_by(|a, b| a.cmp(b));
     /// assert_eq!(v, [-5, -3, 1, 2, 4]);
     ///
-    /// // reverse sorting
+    /// // 反向排序
     /// v.sort_unstable_by(|a, b| b.cmp(a));
     /// assert_eq!(v, [4, 2, 1, -3, -5]);
     /// ```
@@ -3329,11 +3329,11 @@ impl<T> [T] {
     ///
     /// let mut v = [4, -5, 1, -3, 2];
     ///
-    /// // empty range at the beginning, nothing changed
+    /// // 开头是空范围，什么都没变
     /// v.partial_sort_unstable(0..0);
     /// assert_eq!(v, [4, -5, 1, -3, 2]);
     ///
-    /// // empty range in the middle, partitioning the slice
+    /// // 中间是空范围，会把切片分区
     /// v.partial_sort_unstable(2..2);
     /// for i in 0..2 {
     ///    assert!(v[i] <= v[2]);
@@ -3342,7 +3342,7 @@ impl<T> [T] {
     ///   assert!(v[2] <= v[i]);
     /// }
     ///
-    /// // single element range, same as select_nth_unstable
+    /// // 只有一个元素的范围，和 select_nth_unstable 一样
     /// v.partial_sort_unstable(2..3);
     /// for i in 0..2 {
     ///    assert!(v[i] <= v[2]);
@@ -3351,11 +3351,11 @@ impl<T> [T] {
     ///   assert!(v[2] <= v[i]);
     /// }
     ///
-    /// // partial sort a subrange
+    /// // 对一个子范围做部分排序
     /// v.partial_sort_unstable(1..4);
     /// assert_eq!(&v[1..4], [-3, 1, 2]);
     ///
-    /// // partial sort the whole range, same as sort_unstable
+    /// // 对整个范围做部分排序，和 sort_unstable 一样
     /// v.partial_sort_unstable(..);
     /// assert_eq!(v, [-5, -3, 1, 2, 4]);
     /// ```
@@ -3400,11 +3400,11 @@ impl<T> [T] {
     ///
     /// let mut v = [4, -5, 1, -3, 2];
     ///
-    /// // empty range at the beginning, nothing changed
+    /// // 开头是空范围，什么都没变
     /// v.partial_sort_unstable_by(0..0, |a, b| b.cmp(a));
     /// assert_eq!(v, [4, -5, 1, -3, 2]);
     ///
-    /// // empty range in the middle, partitioning the slice
+    /// // 中间是空范围，会把切片分区
     /// v.partial_sort_unstable_by(2..2, |a, b| b.cmp(a));
     /// for i in 0..2 {
     ///    assert!(v[i] >= v[2]);
@@ -3413,7 +3413,7 @@ impl<T> [T] {
     ///   assert!(v[2] >= v[i]);
     /// }
     ///
-    /// // single element range, same as select_nth_unstable
+    /// // 只有一个元素的范围，和 select_nth_unstable 一样
     /// v.partial_sort_unstable_by(2..3, |a, b| b.cmp(a));
     /// for i in 0..2 {
     ///    assert!(v[i] >= v[2]);
@@ -3422,11 +3422,11 @@ impl<T> [T] {
     ///   assert!(v[2] >= v[i]);
     /// }
     ///
-    /// // partial sort a subrange
+    /// // 对一个子范围做部分排序
     /// v.partial_sort_unstable_by(1..4, |a, b| b.cmp(a));
     /// assert_eq!(&v[1..4], [2, 1, -3]);
     ///
-    /// // partial sort the whole range, same as sort_unstable
+    /// // 对整个范围做部分排序，和 sort_unstable 一样
     /// v.partial_sort_unstable_by(.., |a, b| b.cmp(a));
     /// assert_eq!(v, [4, 2, 1, -3, -5]);
     /// ```
@@ -3471,11 +3471,11 @@ impl<T> [T] {
     ///
     /// let mut v = [4i32, -5, 1, -3, 2];
     ///
-    /// // empty range at the beginning, nothing changed
+    /// // 开头是空范围，什么都没变
     /// v.partial_sort_unstable_by_key(0..0, |k| k.abs());
     /// assert_eq!(v, [4, -5, 1, -3, 2]);
     ///
-    /// // empty range in the middle, partitioning the slice
+    /// // 中间是空范围，会把切片分区
     /// v.partial_sort_unstable_by_key(2..2, |k| k.abs());
     /// for i in 0..2 {
     ///    assert!(v[i].abs() <= v[2].abs());
@@ -3484,7 +3484,7 @@ impl<T> [T] {
     ///   assert!(v[2].abs() <= v[i].abs());
     /// }
     ///
-    /// // single element range, same as select_nth_unstable
+    /// // 只有一个元素的范围，和 select_nth_unstable 一样
     /// v.partial_sort_unstable_by_key(2..3, |k| k.abs());
     /// for i in 0..2 {
     ///    assert!(v[i].abs() <= v[2].abs());
@@ -3493,11 +3493,11 @@ impl<T> [T] {
     ///   assert!(v[2].abs() <= v[i].abs());
     /// }
     ///
-    /// // partial sort a subrange
+    /// // 对一个子范围做部分排序
     /// v.partial_sort_unstable_by_key(1..4, |k| k.abs());
     /// assert_eq!(&v[1..4], [2, -3, 4]);
     ///
-    /// // partial sort the whole range, same as sort_unstable
+    /// // 对整个范围做部分排序，和 sort_unstable 一样
     /// v.partial_sort_unstable_by_key(.., |k| k.abs());
     /// assert_eq!(v, [1, 2, -3, 4, -5]);
     /// ```
@@ -3550,15 +3550,15 @@ impl<T> [T] {
     /// ```
     /// let mut v = [-5i32, 4, 2, -3, 1];
     ///
-    /// // Find the items `<=` to the median, the median itself, and the items `>=` to it.
+    /// // 找出 `<=` 中位数的元素、中位数本身，以及 `>=` 它的元素。
     /// let (lesser, median, greater) = v.select_nth_unstable(2);
     ///
     /// assert!(lesser == [-3, -5] || lesser == [-5, -3]);
     /// assert_eq!(median, &mut 1);
     /// assert!(greater == [4, 2] || greater == [2, 4]);
     ///
-    /// // We are only guaranteed the slice will be one of the following, based on the way we sort
-    /// // about the specified index.
+    /// // 我们只能保证切片会是下面这几种情况之一，具体是哪种取决于我们
+    /// // 围绕指定下标排序的方式。
     /// assert!(v == [-3, -5, 1, 2, 4] ||
     ///         v == [-5, -3, 1, 2, 4] ||
     ///         v == [-3, -5, 1, 4, 2] ||
@@ -3614,16 +3614,16 @@ impl<T> [T] {
     /// ```
     /// let mut v = [-5i32, 4, 2, -3, 1];
     ///
-    /// // Find the items `>=` to the median, the median itself, and the items `<=` to it, by using
-    /// // a reversed comparator.
+    /// // 找出 `>=` 中位数的元素、中位数本身，以及 `<=` 它的元素，
+    /// // 方法是使用一个反向的比较器（比较大小用的函数）。
     /// let (before, median, after) = v.select_nth_unstable_by(2, |a, b| b.cmp(a));
     ///
     /// assert!(before == [4, 2] || before == [2, 4]);
     /// assert_eq!(median, &mut 1);
     /// assert!(after == [-3, -5] || after == [-5, -3]);
     ///
-    /// // We are only guaranteed the slice will be one of the following, based on the way we sort
-    /// // about the specified index.
+    /// // 我们只能保证切片会是下面这几种情况之一，具体是哪种取决于我们
+    /// // 围绕指定下标排序的方式。
     /// assert!(v == [2, 4, 1, -5, -3] ||
     ///         v == [2, 4, 1, -3, -5] ||
     ///         v == [4, 2, 1, -5, -3] ||
@@ -3681,16 +3681,16 @@ impl<T> [T] {
     /// ```
     /// let mut v = [-5i32, 4, 1, -3, 2];
     ///
-    /// // Find the items `<=` to the absolute median, the absolute median itself, and the items
-    /// // `>=` to it.
+    /// // 找出 `<=` 绝对值中位数的元素、绝对值中位数本身，以及
+    /// // `>=` 它的元素。
     /// let (lesser, median, greater) = v.select_nth_unstable_by_key(2, |a| a.abs());
     ///
     /// assert!(lesser == [1, 2] || lesser == [2, 1]);
     /// assert_eq!(median, &mut -3);
     /// assert!(greater == [4, -5] || greater == [-5, 4]);
     ///
-    /// // We are only guaranteed the slice will be one of the following, based on the way we sort
-    /// // about the specified index.
+    /// // 我们只能保证切片会是下面这几种情况之一，具体是哪种取决于我们
+    /// // 围绕指定下标排序的方式。
     /// assert!(v == [1, 2, -3, 4, -5] ||
     ///         v == [1, 2, -3, -5, 4] ||
     ///         v == [2, 1, -3, 4, -5] ||
@@ -4022,19 +4022,19 @@ impl<T> [T] {
     /// ```
     /// #![feature(slice_shift)]
     ///
-    /// // Same as the diagram above
+    /// // 和上面的示意图一样
     /// let mut a = [1, 2, 3, 4, 5];
     /// let inserted = [9];
     /// let returned = a.shift_left(inserted);
     /// assert_eq!(returned, [1]);
     /// assert_eq!(a, [2, 3, 4, 5, 9]);
     ///
-    /// // You can shift multiple items at a time
+    /// // 你可以一次移动多个元素
     /// let mut a = *b"Hello world";
     /// assert_eq!(a.shift_left(*b" peace"), *b"Hello ");
     /// assert_eq!(a, *b"world peace");
     ///
-    /// // The name comes from this operation's similarity to bitshifts
+    /// // 这个名字来自于这个操作和位移（bitshift，把二进制位整体移动）很相似
     /// let mut a: u8 = 0b10010110;
     /// a <<= 3;
     /// assert_eq!(a, 0b10110000_u8);
@@ -4042,18 +4042,18 @@ impl<T> [T] {
     /// a.shift_left([0; 3]);
     /// assert_eq!(a, [1, 0, 1, 1, 0, 0, 0, 0]);
     ///
-    /// // Remember you can sub-slice to affect less that the whole slice.
-    /// // For example, this is similar to `.remove(1)` + `.insert(4, 'Z')`
+    /// // 记住，你可以取子切片（截取切片的一部分），这样影响的就不到整个切片。（译注：原文这里写作 less that）
+    /// // 例如，这就类似于 `.remove(1)` + `.insert(4, 'Z')`
     /// let mut a = ['a', 'b', 'c', 'd', 'e', 'f'];
     /// assert_eq!(a[1..=4].shift_left(['Z']), ['b']);
     /// assert_eq!(a, ['a', 'c', 'd', 'e', 'Z', 'f']);
     ///
-    /// // If the size matches it's equivalent to `mem::replace`
+    /// // 如果长度相同，它就等价于 `mem::replace`
     /// let mut a = [1, 2, 3];
     /// assert_eq!(a.shift_left([7, 8, 9]), [1, 2, 3]);
     /// assert_eq!(a, [7, 8, 9]);
     ///
-    /// // Some of the "inserted" elements end up returned if the slice is too short
+    /// // 如果切片太短，一部分“插入”的元素最后会被返回
     /// let mut a = [];
     /// assert_eq!(a.shift_left([1, 2, 3]), [1, 2, 3]);
     /// let mut a = [9];
@@ -4131,14 +4131,14 @@ impl<T> [T] {
     /// ```
     /// #![feature(slice_shift)]
     ///
-    /// // Same as the diagram above
+    /// // 和上面的示意图一样
     /// let mut a = [5, 6, 7, 8, 9];
     /// let inserted = [0];
     /// let returned = a.shift_right(inserted);
     /// assert_eq!(returned, [9]);
     /// assert_eq!(a, [0, 5, 6, 7, 8]);
     ///
-    /// // The name comes from this operation's similarity to bitshifts
+    /// // 这个名字来自于这个操作和位移（bitshift，把二进制位整体移动）很相似
     /// let mut a: u8 = 0b10010110;
     /// a >>= 3;
     /// assert_eq!(a, 0b00010010_u8);
@@ -4146,18 +4146,18 @@ impl<T> [T] {
     /// a.shift_right([0; 3]);
     /// assert_eq!(a, [0, 0, 0, 1, 0, 0, 1, 0]);
     ///
-    /// // Remember you can sub-slice to affect less that the whole slice.
-    /// // For example, this is similar to `.remove(4)` + `.insert(1, 'Z')`
+    /// // 记住，你可以取子切片（截取切片的一部分），这样影响的就不到整个切片。（译注：原文这里写作 less that）
+    /// // 例如，这就类似于 `.remove(4)` + `.insert(1, 'Z')`
     /// let mut a = ['a', 'b', 'c', 'd', 'e', 'f'];
     /// assert_eq!(a[1..=4].shift_right(['Z']), ['e']);
     /// assert_eq!(a, ['a', 'Z', 'b', 'c', 'd', 'f']);
     ///
-    /// // If the size matches it's equivalent to `mem::replace`
+    /// // 如果长度相同，它就等价于 `mem::replace`
     /// let mut a = [1, 2, 3];
     /// assert_eq!(a.shift_right([7, 8, 9]), [1, 2, 3]);
     /// assert_eq!(a, [7, 8, 9]);
     ///
-    /// // Some of the "inserted" elements end up returned if the slice is too short
+    /// // 如果切片太短，一部分“插入”的元素最后会被返回
     /// let mut a = [];
     /// assert_eq!(a.shift_right([1, 2, 3]), [1, 2, 3]);
     /// let mut a = [9];
@@ -4272,9 +4272,9 @@ impl<T> [T] {
     /// let src = [1, 2, 3, 4];
     /// let mut dst = [0, 0];
     ///
-    /// // Because the slices have to be the same length,
-    /// // we slice the source slice from four elements
-    /// // to two. It will panic if we don't do this.
+    /// // 因为两个切片必须长度相同，
+    /// // 我们把源切片从四个元素
+    /// // 截成两个。如果不这样做，就会 panic。
     /// dst.clone_from_slice(&src[2..]);
     ///
     /// assert_eq!(src, [1, 2, 3, 4]);
@@ -4289,7 +4289,7 @@ impl<T> [T] {
     /// ```compile_fail
     /// let mut slice = [1, 2, 3, 4, 5];
     ///
-    /// slice[..2].clone_from_slice(&slice[3..]); // compile fail!
+    /// slice[..2].clone_from_slice(&slice[3..]); // 编译不通过！
     /// ```
     ///
     /// 要解决这个问题，我们可以用 [`split_at_mut`] 从一个切片里创建两个不同的
@@ -4336,9 +4336,9 @@ impl<T> [T] {
     /// let src = [1, 2, 3, 4];
     /// let mut dst = [0, 0];
     ///
-    /// // Because the slices have to be the same length,
-    /// // we slice the source slice from four elements
-    /// // to two. It will panic if we don't do this.
+    /// // 因为两个切片必须长度相同，
+    /// // 我们把源切片从四个元素
+    /// // 截成两个。如果不这样做，就会 panic。
     /// dst.copy_from_slice(&src[2..]);
     ///
     /// assert_eq!(src, [1, 2, 3, 4]);
@@ -4353,7 +4353,7 @@ impl<T> [T] {
     /// ```compile_fail
     /// let mut slice = [1, 2, 3, 4, 5];
     ///
-    /// slice[..2].copy_from_slice(&slice[3..]); // compile fail!
+    /// slice[..2].copy_from_slice(&slice[3..]); // 编译不通过！
     /// ```
     ///
     /// 要解决这个问题，我们可以用 [`split_at_mut`] 从一个切片里创建两个不同的
@@ -4459,7 +4459,7 @@ impl<T> [T] {
     ///
     /// ```compile_fail
     /// let mut slice = [1, 2, 3, 4, 5];
-    /// slice[..2].swap_with_slice(&mut slice[3..]); // compile fail!
+    /// slice[..2].swap_with_slice(&mut slice[3..]); // 编译不通过！
     /// ```
     ///
     /// 要解决这个问题，我们可以用 [`split_at_mut`] 从一个切片里创建两个不同的
@@ -4689,9 +4689,9 @@ impl<T> [T] {
     ///
     /// let short = &[1, 2, 3];
     /// let (prefix, middle, suffix) = short.as_simd::<4>();
-    /// assert_eq!(middle, []); // Not enough elements for anything in the middle
+    /// assert_eq!(middle, []); // 元素不够多，中间放不下任何东西
     ///
-    /// // They might be split in any possible way between prefix and suffix
+    /// // 它们可能以任何可能的方式被分到前缀和后缀里
     /// let it = prefix.iter().chain(suffix).copied();
     /// assert_eq!(it.collect::<Vec<_>>(), vec![1, 2, 3]);
     ///
@@ -5315,8 +5315,8 @@ impl<T> [T] {
     /// assert_eq!(ok_elm, &[0, 1]);
     /// assert_eq!(weird_elm, &[1, 2]);
     ///
-    /// assert_eq!(arr.element_offset(ok_elm), Some(0)); // Points to element 0
-    /// assert_eq!(arr.element_offset(weird_elm), None); // Points between element 0 and 1
+    /// assert_eq!(arr.element_offset(ok_elm), Some(0)); // 指向元素 0
+    /// assert_eq!(arr.element_offset(weird_elm), None); // 指向元素 0 和 1 之间
     /// ```
     #[must_use]
     #[stable(feature = "element_offset", since = "1.94.0")]
@@ -5380,22 +5380,22 @@ impl<T> [T] {
     /// let arr: &[[u8; 4]] = &[[0, 1, 2, 3], [4, 5, 6, 7]];
     /// let flattened: &[u8] = arr.as_flattened();
     ///
-    /// // This sub-slice is aligned with the first element of `arr`:
+    /// // 这个子切片与 `arr` 的第一个元素是对齐的：
     /// // &[[0, 1, 2, 3], [4, 5, 6, 7]]
     /// // &[[0, 1, 2, 3]]
     /// let aligned_elem: &[u8; 4] = flattened[0..4].try_into().unwrap();
     /// let aligned_slice: &[[u8; 4]] = from_ref(aligned_elem);
     ///
-    /// // `aligned_slice` is `&arr[0..1]`
+    /// // `aligned_slice` 就是 `&arr[0..1]`
     /// assert_eq!(arr.subslice_range(aligned_slice), Some(Range { start: 0, end: 1 }));
     ///
-    /// // This sub-slice is **not** aligned to the elements of `arr`, despite pointing inside it:
+    /// // 这个子切片虽然指向 `arr` 内部，但与它的元素是**不**对齐的：
     /// // &[[0, 1, 2, 3], [4, 5, 6, 7]]
     /// //    &[[1, 2, 3,   4]]
     /// let misaligned_elem: &[u8; 4] = flattened[1..5].try_into().unwrap();
     /// let misaligned_slice: &[[u8; 4]] = from_ref(misaligned_elem);
     ///
-    /// // `misaligned_slice` has no corresponding slice of `arr`
+    /// // `misaligned_slice` 在 `arr` 中没有对应的切片
     /// assert_eq!(arr.subslice_range(misaligned_slice), None);
     /// ```
     #[must_use]

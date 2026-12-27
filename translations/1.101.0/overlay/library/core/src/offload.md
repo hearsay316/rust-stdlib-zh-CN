@@ -9,7 +9,7 @@
 #[offload_kernel]
 fn kernel(x: *mut [f64; 256]) {
     // SAFETY:
-    // calling our `arch` functions and dereferencing a raw pointer is unsafe
+    // 调用我们的 `arch` 函数以及解引用裸指针都是 unsafe 的
     unsafe {
         let n = (*x).len();
         let i = (thread_idx_x() + block_idx_x() * block_dim_x()) as usize;

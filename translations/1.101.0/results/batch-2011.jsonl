@@ -1,0 +1,29 @@
+{"id":"library/std/src/sync/poison/mutex.rs:183:3fdb958a86c9","translation":"///             // 这是一项重要而有点耗时的工作的结果。"}
+{"id":"library/std/src/sync/poison/mutex.rs:187:ba94b31021e9","translation":"///             // 互斥锁的守卫在这里被丢弃，同时被丢弃的还有在临界区（持锁期间的那段代码）里"}
+{"id":"library/std/src/sync/poison/mutex.rs:188:303f7aa97059","translation":"///             // 创建的任何其他值。"}
+{"id":"library/std/src/sync/poison/mutex.rs:190:50ba20af7cac","translation":"///         // 这里创建的守卫是一个临时值，在这条语句结束时就会被丢弃，也就是说，"}
+{"id":"library/std/src/sync/poison/mutex.rs:191:caa2c7142603","translation":"///         // 即使这个线程还做了些额外的工作，这把锁也不会一直被持有。"}
+{"id":"library/std/src/sync/poison/mutex.rs:197:00d495d78a62","translation":"/// // 这是一项重要而有点耗时的工作的结果。"}
+{"id":"library/std/src/sync/poison/mutex.rs:200:53aec6476316","translation":"/// // 我们显式地丢弃 `data`，因为它已经不再需要了，而这个"}
+{"id":"library/std/src/sync/poison/mutex.rs:201:62e1393989fd","translation":"/// // 线程还有活要干。这样其他线程就能立刻开始处理"}
+{"id":"library/std/src/sync/poison/mutex.rs:202:38e18f9860a1","translation":"/// // 这些数据，不用等这里剩下的那些无关的工作"}
+{"id":"library/std/src/sync/poison/mutex.rs:203:dc2dbba18b42","translation":"/// // 做完。"}
+{"id":"library/std/src/sync/poison/mutex.rs:205:b2809ab47abb","translation":"/// // 这一点在这里比在线程里还要紧，因为在这之后我们会用 `.join` 去等待"}
+{"id":"library/std/src/sync/poison/mutex.rs:206:42a9b83c89ee","translation":"/// // 这些线程结束。如果我们没有丢弃互斥锁的守卫，某个线程可能会"}
+{"id":"library/std/src/sync/poison/mutex.rs:207:80000fc8c8e1","translation":"/// // 永远等着它，从而造成死锁（deadlock，互相等待、谁也动不了）。"}
+{"id":"library/std/src/sync/poison/mutex.rs:208:9e26ef3b04cf","translation":"/// // 和在线程里一样，这里本可以用一个代码块来代替调用"}
+{"id":"library/std/src/sync/poison/mutex.rs:209:ca6d79d255e7","translation":"/// // `drop` 函数。"}
+{"id":"library/std/src/sync/poison/mutex.rs:211:a383120aa71b","translation":"/// // 这里的互斥锁守卫没有被赋给任何变量，所以即使"}
+{"id":"library/std/src/sync/poison/mutex.rs:212:5d4b7837a68b","translation":"/// // 这一行之后作用域没有结束，互斥锁也仍然会被释放：因此不会"}
+{"id":"library/std/src/sync/poison/mutex.rs:213:04f3cc83eabe","translation":"/// // 发生死锁。"}
+{"id":"library/std/src/sync/poison/mutex.rs:591:f9157d20d261","translation":"    ///     panic!(); // 这个互斥锁被毒化"}
+{"id":"library/std/src/sync/poison/mutex.rs:620:e62f4d769f61","translation":"    ///     panic!(); // 这个互斥锁被毒化"}
+{"id":"library/std/src/sync/poison/rwlock.rs:65:07d7fa2d82da","translation":"/// // 多个读者（负责读取数据的线程）可以同时访问。"}
+{"id":"library/std/src/sync/poison/rwlock.rs:74:0dc68b8ef7b7","translation":"///         // 模拟一次很长的读操作"}
+{"id":"library/std/src/sync/poison/rwlock.rs:78:b8f07ff14544","translation":"///         // 读锁在离开作用域时被解开。"}
+{"id":"library/std/src/sync/poison/rwlock.rs:82:bea5bb781fcb","translation":"/// thread::sleep(Duration::from_millis(100));  // 等读者们启动"}
+{"id":"library/std/src/sync/poison/rwlock.rs:84:c18d5c6baf97","translation":"/// // 所有读者都能继续运行，而调用 .write() 就必须等待"}
+{"id":"library/std/src/sync/poison/rwlock.rs:588:e641a7ab5111","translation":"    ///     panic!(); // 这把锁被毒化"}
+{"id":"library/std/src/sync/poison/rwlock.rs:617:11e8fd0c0436","translation":"    ///     panic!(); // 这把锁被毒化"}
+{"id":"library/std/src/sync/poison/rwlock.rs:868:68f9ca52afd2","translation":"    /// // 把这把锁切到写模式。"}
+{"id":"library/std/src/sync/poison/rwlock.rs:873:b41abe0a2b10","translation":"    ///     // 在主线程丢弃 `main_read_guard` 之前，这里不会返回。"}

@@ -330,29 +330,29 @@
 //! ```
 //! use std::collections::btree_map::BTreeMap;
 //!
-//! // A client of the bar. They have a blood alcohol level.
+//! // 酒吧的一位客人。他有一个血液酒精浓度。
 //! struct Person { blood_alcohol: f32 }
 //!
-//! // All the orders made to the bar, by client ID.
+//! // 向酒吧下的所有订单，用客人的编号表示。
 //! let orders = vec![1, 2, 1, 2, 3, 4, 1, 2, 2, 3, 4, 1, 1, 1];
 //!
-//! // Our clients.
+//! // 我们的客人。
 //! let mut blood_alcohol = BTreeMap::new();
 //!
 //! for id in orders {
-//!     // If this is the first time we've seen this customer, initialize them
-//!     // with no blood alcohol. Otherwise, just retrieve them.
+//!     // 如果这是我们第一次见到这位客人，就先把他初始化
+//!     // 让他体内没有酒精。否则，就直接把他取出来。
 //!     let person = blood_alcohol.entry(id).or_insert(Person { blood_alcohol: 0.0 });
 //!
-//!     // Reduce their blood alcohol level. It takes time to order and drink a beer!
+//!     // 降低他的血液酒精浓度。点一杯啤酒、把它喝掉都是要花时间的！
 //!     person.blood_alcohol *= 0.9;
 //!
-//!     // Check if they're sober enough to have another beer.
+//!     // 检查他是否足够清醒，可以再来一杯啤酒。
 //!     if person.blood_alcohol > 0.3 {
-//!         // Too drunk... for now.
+//!         // 喝太多了……至少现在不行。
 //!         println!("Sorry {id}, I have to cut you off");
 //!     } else {
-//!         // Have another!
+//!         // 再来一杯！
 //!         person.blood_alcohol += 0.1;
 //!     }
 //! }
@@ -374,14 +374,14 @@
 //!     b: &'static str,
 //! }
 //!
-//! // we will compare `Foo`s by their `a` value only.
+//! // 我们只按 `a` 的值来比较各个 `Foo`。
 //! impl PartialEq for Foo {
 //!     fn eq(&self, other: &Self) -> bool { self.a == other.a }
 //! }
 //!
 //! impl Eq for Foo {}
 //!
-//! // we will hash `Foo`s by their `a` value only.
+//! // 我们只按 `a` 的值来计算各个 `Foo` 的哈希值。
 //! impl Hash for Foo {
 //!     fn hash<H: Hasher>(&self, h: &mut H) { self.a.hash(h); }
 //! }
@@ -397,13 +397,13 @@
 //! let mut map = BTreeMap::new();
 //! map.insert(Foo { a: 1, b: "baz" }, 99);
 //!
-//! // We already have a Foo with an a of 1, so this will be updating the value.
+//! // 我们已经有一个 a 为 1 的 Foo 了，所以这一步是在更新它的值。
 //! map.insert(Foo { a: 1, b: "xyz" }, 100);
 //!
-//! // The value has been updated...
+//! // 值已经被更新了……
 //! assert_eq!(map.values().next().unwrap(), &100);
 //!
-//! // ...but the key hasn't changed. b is still "baz", not "xyz".
+//! // ……但键没有变。b 仍然是 "baz"，而不是 "xyz"。
 //! assert_eq!(map.keys().next().unwrap().b, "baz");
 //! ```
 

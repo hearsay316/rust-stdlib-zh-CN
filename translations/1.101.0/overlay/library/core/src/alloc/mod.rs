@@ -76,14 +76,14 @@ impl fmt::Display for AllocError {
 ///     }
 ///
 ///     unsafe fn deallocate(&self, ptr: NonNull<u8>, layout: Layout) {
-///         // SAFETY: the caller guarantees `ptr` was allocated by this allocator with `layout`,
-///         // and every block from this allocator was allocated by `System` with the same layout.
+///         // SAFETY: 调用者保证 `ptr` 是由这个分配器按 `layout` 分配出来的，
+///         // 并且这个分配器的每一块内存都是 `System` 按同样的布局分配的。
 ///         unsafe { System.deallocate(ptr, layout) };
 ///         LIVE_ALLOCATIONS.fetch_sub(1, Ordering::Relaxed);
 ///     }
 /// }
 ///
-/// // The Box allocates through our allocator.
+/// // 这个 Box 是通过我们的分配器来分配内存的。
 /// let new_box = Box::new_in(10, CountingAllocator);
 /// assert_eq!(LIVE_ALLOCATIONS.load(Ordering::Relaxed), 1);
 /// drop(new_box);
@@ -311,15 +311,15 @@ pub const unsafe trait Allocator {
     // FIXME(slice_ptr_get): use `.as_non_null_ptr()` once stable
     /// let ptr = System.allocate(layout).expect("allocation failed").cast::<u8>();
     ///
-    /// // SAFETY: the block is at least `s.len()` bytes long and was just allocated,
-    /// // so it cannot overlap `s`.
+    /// // SAFETY: 这块内存至少有 `s.len()` 字节长，并且是刚刚分配的，
+    /// // 所以它不可能和 `s` 重叠。
     /// unsafe { ptr.as_ptr().copy_from_nonoverlapping(s.as_ptr(), s.len()) };
     ///
-    /// // SAFETY: the first `s.len()` bytes were initialized by the copy above.
+    /// // SAFETY: 前 `s.len()` 个字节已经被上面那次复制初始化了。
     /// let bytes = unsafe { std::slice::from_raw_parts(ptr.as_ptr(), s.len()) };
     /// assert_eq!(bytes, s.as_bytes());
     ///
-    /// // SAFETY: `ptr` was allocated by `System` with `layout`.
+    /// // SAFETY: `ptr` 是由 `System` 按 `layout` 分配的。
     /// unsafe { System.deallocate(ptr, layout) };
     /// ```
     ///
@@ -354,12 +354,12 @@ pub const unsafe trait Allocator {
     /// let layout = Layout::new::<u64>();
     /// let ptr = System.allocate_zeroed(layout).expect("allocation failed");
     ///
-    /// // N.B. the below would be unsound with `allocate` rather than `allocate_zeroed`.
-    /// // SAFETY: `allocate_zeroed` returns a valid, initialized block.
+    /// // 注意：下面这段如果用 `allocate` 而不是 `allocate_zeroed`，就会不健全（可能有未定义行为）。
+    /// // SAFETY: `allocate_zeroed` 返回的是一块有效且已初始化的内存。
     /// let bytes = unsafe { ptr.as_ref() };
     /// assert!(bytes.iter().all(|&b| b == 0));
     ///
-    /// // SAFETY: `ptr` was allocated by `System` with `layout`.
+    /// // SAFETY: `ptr` 是由 `System` 按 `layout` 分配的。
     // FIXME(slice_ptr_get): use `.as_non_null_ptr()` once stable
     /// unsafe { System.deallocate(ptr.cast(), layout) };
     /// ```
@@ -444,30 +444,30 @@ pub const unsafe trait Allocator {
     // FIXME(slice_ptr_get): use `.as_non_null_ptr()` once stable
     /// let ptr = System.allocate(old_layout).expect("allocation failed").cast::<u8>();
     ///
-    /// // SAFETY: the block is at least `s1.len()` bytes long and was just allocated,
-    /// // so it cannot overlap `s1`.
+    /// // SAFETY: 这块内存至少有 `s1.len()` 字节长，并且是刚刚分配的，
+    /// // 所以它不可能和 `s1` 重叠。
     /// unsafe { ptr.as_ptr().copy_from_nonoverlapping(s1.as_ptr(), s1.len()) };
     ///
     /// let new_layout = Layout::array::<u8>(s1.len() + s2.len()).unwrap();
     ///
-    /// // N.B. the original `ptr` is invalidated by this operation
-    /// // SAFETY: `ptr` was allocated in `System` with `old_layout`,
-    /// // and `new_layout` is at least as large as `old_layout`.
+    /// // 注意：原来的 `ptr` 在这次操作之后就失效了
+    /// // SAFETY: `ptr` 是在 `System` 里按 `old_layout` 分配的，
+    /// // 并且 `new_layout` 不小于 `old_layout`。
     // FIXME(slice_ptr_get): use `.as_non_null_ptr()` once stable
     /// let ptr = unsafe { System.grow(ptr, old_layout, new_layout) }
     ///     .expect("grow failed").cast::<u8>();
     ///
-    /// // SAFETY: the block is at least `s1.len() + s2.len()` bytes long, so writing
-    /// // `s2.len()` bytes at offset `s1.len()` stays in bounds; it cannot overlap `s2`.
+    /// // SAFETY: 这块内存至少有 `s1.len() + s2.len()` 字节长，所以在
+    /// // 偏移 `s1.len()` 处写入 `s2.len()` 个字节不会越界；它不可能和 `s2` 重叠。
     /// unsafe {
     ///     ptr.as_ptr().add(s1.len()).copy_from_nonoverlapping(s2.as_ptr(), s2.len());
     /// }
     ///
-    /// // SAFETY: all bytes within `new_layout.size()` are now initialized.
+    /// // SAFETY: `new_layout.size()` 范围内的所有字节现在都已初始化。
     /// let bytes = unsafe { std::slice::from_raw_parts(ptr.as_ptr(), new_layout.size()) };
     /// assert_eq!(bytes, b"Hello, world!");
     ///
-    /// // SAFETY: `ptr` was allocated in `System` with `new_layout`.
+    /// // SAFETY: `ptr` 是在 `System` 里按 `new_layout` 分配的。
     /// unsafe { System.deallocate(ptr, new_layout) };
     /// ```
     ///
@@ -615,22 +615,22 @@ pub const unsafe trait Allocator {
     /// let old_layout = Layout::array::<u32>(4).unwrap();
     /// let ptr = System.allocate(old_layout).expect("allocation failed");
     ///
-    /// // SAFETY: the block holds at least 4 `u32`s and is aligned for `u32`.
+    /// // SAFETY: 这块内存能装下至少 4 个 `u32`，并且已经按 `u32` 对齐。
     /// unsafe { ptr.cast::<[u32; 4]>().write([7, 8, 9, 10]) };
     ///
     /// let new_layout = Layout::array::<u32>(2).unwrap();
     ///
-    /// // N.B. the original `ptr` is invalidated by this operation
-    /// // SAFETY: `ptr` was allocated in `System` with `old_layout`,
-    /// // and `new_layout` is no larger than `old_layout`.
+    /// // 注意：原来的 `ptr` 在这次操作之后就失效了
+    /// // SAFETY: `ptr` 是在 `System` 里按 `old_layout` 分配的，
+    /// // 并且 `new_layout` 不大于 `old_layout`。
     /// let ptr = unsafe { System.shrink(ptr.cast(), old_layout, new_layout) }
     ///     .expect("shrink failed");
     ///
-    /// // The contents that fit in the new layout are preserved.
-    /// // SAFETY: the first two `u32`s were written above and `shrink` kept them.
+    /// // 能放进新布局的内容都保留下来了。
+    /// // SAFETY: 前两个 `u32` 已经在上面写入，并且 `shrink` 保留了它们。
     /// assert_eq!(unsafe { ptr.cast::<[u32; 2]>().read() }, [7, 8]);
     ///
-    /// // SAFETY: `ptr` was allocated in `System` with `new_layout`.
+    /// // SAFETY: `ptr` 是在 `System` 里按 `new_layout` 分配的。
     /// unsafe { System.deallocate(ptr.cast(), new_layout) };
     /// ```
     ///

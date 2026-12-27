@@ -56,9 +56,9 @@ struct SpawnHook {
 /// #![feature(thread_spawn_hook)]
 ///
 /// std::thread::add_spawn_hook(|_| {
-///     ..; // This will run in the parent (spawning) thread.
+///     ..; // 这会在父线程（发起 spawn 的那个线程）里运行。
 ///     move || {
-///         ..; // This will run it the child (spawned) thread.
+///         ..; // 这会在子线程（被 spawn 出来的那个线程）里运行。
 ///     }
 /// });
 /// ```
@@ -76,11 +76,11 @@ struct SpawnHook {
 ///     static X: Cell<u32> = Cell::new(0);
 /// }
 ///
-/// // This needs to be done once in the main thread before spawning any threads.
+/// // 这一步需要在主线程里做一次，而且要在启动任何线程之前。
 /// std::thread::add_spawn_hook(|_| {
-///     // Get the value of X in the spawning thread.
+///     // 在发起 spawn 的线程里取出 X 的值。
 ///     let value = X.get();
-///     // Set the value of X in the newly spawned thread.
+///     // 在新 spawn 出来的线程里设置 X 的值。
 ///     move || X.set(value)
 /// });
 ///

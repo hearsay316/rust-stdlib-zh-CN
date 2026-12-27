@@ -25,7 +25,7 @@ use crate::sys::sync as sys;
 /// static START: Once = Once::new();
 ///
 /// START.call_once(|| {
-///     // run initialization here
+///     // 在这里运行初始化
 /// });
 /// ```
 ///
@@ -118,12 +118,12 @@ impl Once {
     /// static mut VAL: usize = 0;
     /// static INIT: Once = Once::new();
     ///
-    /// // Accessing a `static mut` is unsafe much of the time, but if we do so
-    /// // in a synchronized fashion (e.g., write once or read all) then we're
-    /// // good to go!
+    /// // 访问 `static mut` 大多数时候都是不安全的，但如果我们是
+    /// // 以同步（不会同时撞在一起）的方式访问的（比如只写一次，或者其余时候都只读），那我们就
+    /// // 没问题了！
     /// //
-    /// // This function will only call `expensive_computation` once, and will
-    /// // otherwise always return the value returned from the first invocation.
+    /// // 这个函数只会调用 `expensive_computation` 一次，
+    /// // 其余时候总是返回第一次调用时得到的值。
     /// fn get_cached_val() -> usize {
     ///     unsafe {
     ///         INIT.call_once(|| {
@@ -191,24 +191,24 @@ impl Once {
     ///
     /// static INIT: Once = Once::new();
     ///
-    /// // poison the once
+    /// // 把这个 once 毒化（poison，标记成“出过错”）
     /// let handle = thread::spawn(|| {
     ///     INIT.call_once(|| panic!());
     /// });
     /// assert!(handle.join().is_err());
     ///
-    /// // poisoning propagates
+    /// // 毒化会传播下去
     /// let handle = thread::spawn(|| {
     ///     INIT.call_once(|| {});
     /// });
     /// assert!(handle.join().is_err());
     ///
-    /// // call_once_force will still run and reset the poisoned state
+    /// // call_once_force 仍然会运行，并重置毒化状态
     /// INIT.call_once_force(|state| {
     ///     assert!(state.is_poisoned());
     /// });
     ///
-    /// // once any success happens, we stop propagating the poison
+    /// // 一旦有任何一次成功，我们就不再传播毒化
     /// INIT.call_once(|| {});
     /// ```
     #[inline]
@@ -372,7 +372,7 @@ impl OnceState {
     ///
     /// static INIT: Once = Once::new();
     ///
-    /// // poison the once
+    /// // 把这个 once 毒化
     /// let handle = thread::spawn(|| {
     ///     INIT.call_once(|| panic!());
     /// });

@@ -48,7 +48,7 @@
 ///     y: T,
 /// }
 ///
-/// // Notice that the implementation uses the associated type `Output`.
+/// // 注意，这个实现用到了关联类型 `Output`。
 /// impl<T: Add<Output = T>> Add for Point<T> {
 ///     type Output = Self;
 ///
@@ -162,7 +162,7 @@ add_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128
 ///     y: T,
 /// }
 ///
-/// // Notice that the implementation uses the associated type `Output`.
+/// // 注意，这个实现用到了关联类型 `Output`。
 /// impl<T: Sub<Output = T>> Sub for Point<T> {
 ///     type Output = Self;
 ///
@@ -235,9 +235,9 @@ sub_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128
 /// ```
 /// use std::ops::Mul;
 ///
-/// // By the fundamental theorem of arithmetic, rational numbers in lowest
-/// // terms are unique. So, by keeping `Rational`s in reduced form, we can
-/// // derive `Eq` and `PartialEq`.
+/// // 根据算术基本定理（整数分解质因数的唯一性），最简形式的有理数是唯一的。
+/// // 所以，只要让 `Rational` 保持约分后的形式，我们就能
+/// // 派生 `Eq` 和 `PartialEq`。
 /// #[derive(Debug, Eq, PartialEq)]
 /// struct Rational {
 ///     numerator: usize,
@@ -250,8 +250,8 @@ sub_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128
 ///             panic!("Zero is an invalid denominator!");
 ///         }
 ///
-///         // Reduce to lowest terms by dividing by the greatest common
-///         // divisor.
+///         // 通过除以最大公约数
+///         // 来约成最简形式。
 ///         let gcd = gcd(numerator, denominator);
 ///         Self {
 ///             numerator: numerator / gcd,
@@ -261,7 +261,7 @@ sub_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128
 /// }
 ///
 /// impl Mul for Rational {
-///     // The multiplication of rational numbers is a closed operation.
+///     // 有理数的乘法是一种封闭运算（结果仍然是有理数）。
 ///     type Output = Self;
 ///
 ///     fn mul(self, rhs: Self) -> Self {
@@ -271,8 +271,8 @@ sub_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128
 ///     }
 /// }
 ///
-/// // Euclid's two-thousand-year-old algorithm for finding the greatest common
-/// // divisor.
+/// // 这是欧几里得两千年前提出的算法，用来求两个数的
+/// // 最大公约数。
 /// fn gcd(x: usize, y: usize) -> usize {
 ///     let mut x = x;
 ///     let mut y = y;
@@ -369,9 +369,9 @@ mul_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128
 /// ```
 /// use std::ops::Div;
 ///
-/// // By the fundamental theorem of arithmetic, rational numbers in lowest
-/// // terms are unique. So, by keeping `Rational`s in reduced form, we can
-/// // derive `Eq` and `PartialEq`.
+/// // 根据算术基本定理（整数分解质因数的唯一性），最简形式的有理数是唯一的。
+/// // 所以，只要让 `Rational` 保持约分后的形式，我们就能
+/// // 派生 `Eq` 和 `PartialEq`。
 /// #[derive(Debug, Eq, PartialEq)]
 /// struct Rational {
 ///     numerator: usize,
@@ -384,8 +384,8 @@ mul_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128
 ///             panic!("Zero is an invalid denominator!");
 ///         }
 ///
-///         // Reduce to lowest terms by dividing by the greatest common
-///         // divisor.
+///         // 通过除以最大公约数
+///         // 来约成最简形式。
 ///         let gcd = gcd(numerator, denominator);
 ///         Self {
 ///             numerator: numerator / gcd,
@@ -395,7 +395,7 @@ mul_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128
 /// }
 ///
 /// impl Div for Rational {
-///     // The division of rational numbers is a closed operation.
+///     // 有理数的除法是一种封闭运算（结果仍然是有理数）。
 ///     type Output = Self;
 ///
 ///     fn div(self, rhs: Self) -> Self::Output {
@@ -409,8 +409,8 @@ mul_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128
 ///     }
 /// }
 ///
-/// // Euclid's two-thousand-year-old algorithm for finding the greatest common
-/// // divisor.
+/// // 这是欧几里得两千年前提出的算法，用来求两个数的
+/// // 最大公约数。
 /// fn gcd(x: usize, y: usize) -> usize {
 ///     let mut x = x;
 ///     let mut y = y;
@@ -553,8 +553,8 @@ div_impl_float! { f16 f32 f64 f128 }
 ///     }
 /// }
 ///
-/// // If we were to divide &[0, 1, 2, 3, 4, 5, 6, 7] into slices of size 3,
-/// // the remainder would be &[6, 7].
+/// // 如果我们把 &[0, 1, 2, 3, 4, 5, 6, 7] 切成每块大小为 3 的切片，
+/// // 那么剩下的会是 &[6, 7]。
 /// assert_eq!(SplitSlice { slice: &[0, 1, 2, 3, 4, 5, 6, 7] } % 3,
 ///            SplitSlice { slice: &[6, 7] });
 /// ```
@@ -627,7 +627,7 @@ macro_rules! rem_impl_float {
         /// let y: f32 = 8.125;
         /// let remainder = x - (x / y).trunc() * y;
         ///
-        /// // The answer to both operations is 1.75
+        /// // 两个运算的结果都是 1.75
         /// assert_eq!(x % y, remainder);
         /// ```
         #[stable(feature = "rust1", since = "1.0.0")]
@@ -676,11 +676,11 @@ rem_impl_float! { f16 f32 f64 f128 }
 ///     }
 /// }
 ///
-/// // A negative positive is a negative.
+/// // 正数取负得到负数。
 /// assert_eq!(-Sign::Positive, Sign::Negative);
-/// // A double negative is a positive.
+/// // 负负得正。
 /// assert_eq!(-Sign::Negative, Sign::Positive);
-/// // Zero is its own negation.
+/// // 零取负还是零。
 /// assert_eq!(-Sign::Zero, Sign::Zero);
 /// ```
 #[lang = "neg"]

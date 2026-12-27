@@ -1,0 +1,29 @@
+{"id":"library/core/src/intrinsics/mod.rs:1036:824c3047e198","translation":"/// // 就把原来的元素类型（`&i32`）转换成新的类型（`Option<&i32>`）这件事而言，"}
+{"id":"library/core/src/intrinsics/mod.rs:1037:90542cb9c56e","translation":"/// // 它有着完全相同的注意事项。除了上面提供的信息之外，也请参阅"}
+{"id":"library/core/src/intrinsics/mod.rs:1038:534e540ced22","translation":"/// // [`from_raw_parts`] 的文档。"}
+{"id":"library/core/src/intrinsics/mod.rs:1052:acdb094e4d6a","translation":"/// // 做这件事有多种方法，而下面的（transmute）做法"}
+{"id":"library/core/src/intrinsics/mod.rs:1053:5cca04d825de","translation":"/// // 则有多个问题。"}
+{"id":"library/core/src/intrinsics/mod.rs:1060:fe47f7ba4d27","translation":"///         // 第一，transmute 不是类型安全的；它只检查 T 和"}
+{"id":"library/core/src/intrinsics/mod.rs:1061:3ad67d2a8c14","translation":"///         // U 的大小相同。第二，就在这里，你有两个"}
+{"id":"library/core/src/intrinsics/mod.rs:1062:d510a8d083fe","translation":"///         // 可变引用指向同一块内存。"}
+{"id":"library/core/src/intrinsics/mod.rs:1067:6d06ba693975","translation":"/// // 这样就消除了类型安全问题；`&mut *` *只*会"}
+{"id":"library/core/src/intrinsics/mod.rs:1068:68e804cc8288","translation":"/// // 从 `&mut T` 或 `*mut T` 给出一个 `&mut T`。"}
+{"id":"library/core/src/intrinsics/mod.rs:1075:b17cd426423a","translation":"///         // 不过，你仍然有两个可变引用指向"}
+{"id":"library/core/src/intrinsics/mod.rs:1076:153aa8931d6d","translation":"///         // 同一块内存。"}
+{"id":"library/core/src/intrinsics/mod.rs:1081:5dc5f8dcb217","translation":"/// // 标准库就是这样做的。这是最好的方法，前提是"}
+{"id":"library/core/src/intrinsics/mod.rs:1082:df5102dd7e46","translation":"/// // 你需要做类似的事情"}
+{"id":"library/core/src/intrinsics/mod.rs:1091:65ba79abf07c","translation":"///         // 现在这个函数有三个指向重叠内存的可变引用："}
+{"id":"library/core/src/intrinsics/mod.rs:1092:1f3ce9fa7603","translation":"///         // `to_split`、`fst` 和 `snd`。"}
+{"id":"library/core/src/intrinsics/mod.rs:1093:8c68c74c65ed","translation":"///         // `to_split` 在 `let ptr = ...` 之后再也没被用到，所以可以把它当作\"死的\"。"}
+{"id":"library/core/src/intrinsics/mod.rs:1094:3f7e508e419a","translation":"///         // 这样就剩下两个\"活的\"可变切片引用，`fst` 和 `snd`，它们互不重叠。"}
+{"id":"library/core/src/intrinsics/mod.rs:2504:efa8149fdb3d","translation":"/// // 标准库"}
+{"id":"library/core/src/intrinsics/mod.rs:2509:6b549b2bfc37","translation":"///     // ⚠ 这段代码违反了 `compiletime`"}
+{"id":"library/core/src/intrinsics/mod.rs:2510:a6a196a4cddf","translation":"///     // 与 `runtime` 必须等价的要求。"}
+{"id":"library/core/src/intrinsics/mod.rs:2514:9a6c70002bec","translation":"/// // 用户 crate"}
+{"id":"library/core/src/intrinsics/mod.rs:2538:5421328895c2","translation":"///         // 编译时执行的代码写在这里。"}
+{"id":"library/core/src/intrinsics/mod.rs:2540:bb745534d2ef","translation":"///         // 运行时执行的代码写在这里。"}
+{"id":"library/core/src/io/cursor.rs:35:f55cb6e4a8cb","translation":"/// // 我们写的一个库函数"}
+{"id":"library/core/src/io/cursor.rs:43:e4e45cb487cc","translation":"///     // 一切顺利"}
+{"id":"library/core/src/io/cursor.rs:48:ac12de12291f","translation":"/// // 下面是使用这个库函数的代码。"}
+{"id":"library/core/src/io/cursor.rs:50:1913a77b43f0","translation":"/// // 为了提高效率，我们或许想在这里用 BufReader，但还是"}
+{"id":"library/core/src/io/cursor.rs:51:43d029d4a324","translation":"/// // 让这个示例保持简洁。"}

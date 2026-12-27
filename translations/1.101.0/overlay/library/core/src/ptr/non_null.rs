@@ -120,8 +120,8 @@ impl<T: Sized> NonNull<T> {
     /// use std::ptr::NonNull;
     ///
     /// let ptr = NonNull::<u32>::dangling();
-    /// // Important: don't try to access the value of `ptr` without
-    /// // initializing it first! The pointer is not null but isn't valid either!
+    /// // 重要：不要去访问 `ptr` 的值，
+    /// // 要先初始化它才行！这个指针不是 null，但也不是有效的！
     /// ```
     #[stable(feature = "nonnull", since = "1.25.0")]
     #[rustc_const_stable(feature = "const_nonnull_dangling", since = "1.36.0")]
@@ -228,7 +228,7 @@ impl<T: PointeeSized> NonNull<T> {
     /// ```rust,no_run
     /// use std::ptr::NonNull;
     ///
-    /// // NEVER DO THAT!!! This is undefined behavior. ⚠️
+    /// // 千万不要这样做！！！这是未定义行为。⚠️
     /// let ptr = unsafe { NonNull::<u32>::new_unchecked(std::ptr::null_mut()) };
     /// ```
     #[stable(feature = "nonnull", since = "1.25.0")]
@@ -792,15 +792,15 @@ impl<T: PointeeSized> NonNull<T> {
     /// let ptr1 = NonNull::new(Box::into_raw(Box::new(0u8))).unwrap();
     /// let ptr2 = NonNull::new(Box::into_raw(Box::new(1u8))).unwrap();
     /// let diff = (ptr2.addr().get() as isize).wrapping_sub(ptr1.addr().get() as isize);
-    /// // Make ptr2_other an "alias" of ptr2.add(1), but derived from ptr1.
+    /// // 让 ptr2_other 成为 ptr2.add(1) 的“别名”，但它是从 ptr1 推导出来的。
     /// let diff_plus_1 = diff.wrapping_add(1);
     /// let ptr2_other = NonNull::new(ptr1.as_ptr().wrapping_byte_offset(diff_plus_1)).unwrap();
     /// assert_eq!(ptr2.addr(), ptr2_other.addr());
-    /// // Since ptr2_other and ptr2 are derived from pointers to different objects,
-    /// // computing their offset is undefined behavior, even though
-    /// // they point to addresses that are in-bounds of the same object!
+    /// // 由于 ptr2_other 和 ptr2 分别是从指向不同对象的指针推导出来的，
+    /// // 计算它们之间的偏移量是未定义行为，即使
+    /// // 它们指向的地址都在同一个对象的范围之内！
     ///
-    /// let one = unsafe { ptr2_other.offset_from(ptr2) }; // Undefined Behavior! ⚠️
+    /// let one = unsafe { ptr2_other.offset_from(ptr2) }; // 未定义行为！⚠️
     /// ```
     #[inline]
     #[cfg_attr(miri, track_caller)] // even without panics, this helps for Miri backtraces
@@ -893,7 +893,7 @@ impl<T: PointeeSized> NonNull<T> {
     ///     assert_eq!(ptr2.offset_from_unsigned(ptr2), 0);
     /// }
     ///
-    /// // This would be incorrect, as the pointers are not correctly ordered:
+    /// // 这样是不对的，因为这两个指针的顺序不对：
     /// // ptr1.offset_from_unsigned(ptr2)
     /// ```
     #[inline]
@@ -1269,8 +1269,8 @@ impl<T: PointeeSized> NonNull<T> {
     ///     let u16_ptr = ptr.add(offset).cast::<u16>();
     ///     assert!(u16_ptr.read() == u16::from_ne_bytes([5, 6]) || u16_ptr.read() == u16::from_ne_bytes([6, 7]));
     /// } else {
-    ///     // while the pointer can be aligned via `offset`, it would point
-    ///     // outside the allocation
+    ///     // 虽然可以通过 `offset` 让这个指针对齐，但它会指向
+    ///     // 分配的内存之外
     /// }
     /// # }
     /// ```
@@ -1298,7 +1298,7 @@ impl<T: PointeeSized> NonNull<T> {
     /// ```
     /// use std::ptr::NonNull;
     ///
-    /// // On some platforms, the alignment of i32 is less than 4.
+    /// // 在某些平台上，i32 的对齐要求小于 4。
     /// #[repr(align(4))]
     /// struct AlignedI32(i32);
     ///
@@ -1332,7 +1332,7 @@ impl<T: PointeeSized> NonNull<T> {
     /// ```
     /// #![feature(pointer_is_aligned_to)]
     ///
-    /// // On some platforms, the alignment of i32 is less than 4.
+    /// // 在某些平台上，i32 的对齐要求小于 4。
     /// #[repr(align(4))]
     /// struct AlignedI32(i32);
     ///
@@ -1378,7 +1378,7 @@ impl<T> NonNull<T> {
     /// ```rust
     /// use std::ptr::NonNull;
     ///
-    /// // create a slice pointer when starting out with a pointer to the first element
+    /// // 从指向第一个元素的指针出发，创建一个切片指针
     /// let mut x = [5, 6, 7];
     /// let nonnull_pointer = NonNull::new(x.as_mut_ptr()).unwrap();
     /// let slice = nonnull_pointer.cast_slice(3);
@@ -1421,7 +1421,7 @@ impl<T> NonNull<[T]> {
     /// ```rust
     /// use std::ptr::NonNull;
     ///
-    /// // create a slice pointer when starting out with a pointer to the first element
+    /// // 从指向第一个元素的指针出发，创建一个切片指针
     /// let mut x = [5, 6, 7];
     /// let nonnull_pointer = NonNull::new(x.as_mut_ptr()).unwrap();
     /// let slice = NonNull::slice_from_raw_parts(nonnull_pointer, 3);
@@ -1610,8 +1610,8 @@ impl<T> NonNull<[T]> {
     /// use std::ptr::NonNull;
     ///
     /// let memory: NonNull<[u8]> = Global.allocate(Layout::new::<[u8; 32]>())?;
-    /// // This is safe as `memory` is valid for reads and writes for `memory.len()` many bytes.
-    /// // Note that calling `memory.as_mut()` is not allowed here as the content may be uninitialized.
+    /// // 这是安全的，因为 `memory` 在 `memory.len()` 个字节的范围内读写都是有效的。
+    /// // 注意，这里不允许调用 `memory.as_mut()`，因为内容可能还没有初始化。
     /// # #[allow(unused_variables)]
     /// let slice: &mut [MaybeUninit<u8>] = unsafe { memory.as_uninit_slice_mut() };
     /// # // Prevent leaks for Miri.

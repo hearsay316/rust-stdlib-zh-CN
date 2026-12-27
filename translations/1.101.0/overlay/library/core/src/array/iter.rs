@@ -124,7 +124,7 @@ impl<T, const N: usize> IntoIter<T, N> {
     ///                 i += 1;
     ///             }
     ///             None => {
-    ///                 // SAFETY: We've initialized the first `i` items
+    ///                 // SAFETY: 我们已经初始化了前 `i` 项
     ///                 unsafe {
     ///                     return Err(IntoIter::new_unchecked(buffer, 0..i));
     ///                 }
@@ -132,7 +132,7 @@ impl<T, const N: usize> IntoIter<T, N> {
     ///         }
     ///     }
     ///
-    ///     // SAFETY: We've initialized all N items
+    ///     // SAFETY: 我们已经初始化了全部 N 项
     ///     unsafe { Ok(buffer.transpose().assume_init()) }
     /// }
     ///
@@ -185,7 +185,7 @@ impl<T, const N: usize> IntoIter<T, N> {
     ///     if b {
     ///         [1, 2, 3, 4].into_iter()
     ///     } else {
-    ///         [].into_iter() // error[E0308]: mismatched types
+    ///         [].into_iter() // error[E0308]: 类型不匹配
     ///     }
     /// }
     /// ```

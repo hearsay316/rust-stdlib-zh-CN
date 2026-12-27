@@ -1,0 +1,33 @@
+{"id":"library/alloc/src/rcs/arc.rs:494:6e6be61649d8","translation":"    ///     /// 返回一个指向 Self 的引用计数（记录有多少处共用同一个值）指针。"}
+{"id":"library/alloc/src/rcs/arc.rs:520:1af8d6159470","translation":"    /// // 延迟初始化（先创建，之后再写入值）："}
+{"id":"library/alloc/src/rcs/arc.rs:630:f579cc0696b3","translation":"    /// // 延迟初始化："}
+{"id":"library/alloc/src/rcs/arc.rs:730:30b091921c28","translation":"    ///     // 延迟初始化："}
+{"id":"library/alloc/src/rcs/arc.rs:954:815cb7af1b0d","translation":"    ///     // 延迟初始化："}
+{"id":"library/alloc/src/rcs/arc.rs:1100:75d33b2be556","translation":"    /// // 两个线程分别在一个 `Arc` 的两个克隆上调用 `Arc::into_inner`："}
+{"id":"library/alloc/src/rcs/arc.rs:1107:567fbc85b71f","translation":"    /// // 保证其中一个线程会拿到内部的值："}
+{"id":"library/alloc/src/rcs/arc.rs:1112:a9684332ab5a","translation":"    /// // 结果也可能是 `(None, None)`，如果这两个线程调用的是"}
+{"id":"library/alloc/src/rcs/arc.rs:1113:0966796bc216","translation":"    /// // `Arc::try_unwrap(x).ok()` 和 `Arc::try_unwrap(y).ok()` 而不是前面的写法。"}
+{"id":"library/alloc/src/rcs/arc.rs:1120:5546a46922a8","translation":"    /// // 用 `Arc` 定义一个简单的单链表（每个节点只指向下一个节点）："}
+{"id":"library/alloc/src/rcs/arc.rs:1125:ec89a571626f","translation":"    /// // 丢弃一个很长的 `LinkedList<T>` 时，如果只靠 `Arc` 的析构函数（值被销毁时自动运行的清理代码），"}
+{"id":"library/alloc/src/rcs/arc.rs:1126:f694cb99f376","translation":"    /// // 就可能导致栈溢出（嵌套调用太深，用光了栈空间）。为了避免这一点，我们可以提供一个"}
+{"id":"library/alloc/src/rcs/arc.rs:1127:768a33c2ba66","translation":"    /// // 手写的 `Drop` 实现，在循环里完成销毁："}
+{"id":"library/alloc/src/rcs/arc.rs:1139:fa97dc4c532b","translation":"    /// // 省略了 `new` 和 `push` 的实现"}
+{"id":"library/alloc/src/rcs/arc.rs:1150:0f70ddd9a579","translation":"    /// // 下面的代码本来仍然可能栈溢出，"}
+{"id":"library/alloc/src/rcs/arc.rs:1151:0b2b445f896c","translation":"    /// // 尽管已经有手写的 `Drop` 实现，只要那个 `Drop` 实现用的是"}
+{"id":"library/alloc/src/rcs/arc.rs:1152:a4661734075a","translation":"    /// // `Arc::try_unwrap(arc).ok()` 而不是 `Arc::into_inner(arc)`。"}
+{"id":"library/alloc/src/rcs/arc.rs:1154:08d78296a9db","translation":"    /// // 创建一个很长的链表并克隆它"}
+{"id":"library/alloc/src/rcs/arc.rs:1159:7291f5839611","translation":"    ///     x.push(i); // 把 i 加到 x 的最前面"}
+{"id":"library/alloc/src/rcs/arc.rs:1163:2c26ce727423","translation":"    /// // 并行丢弃这些克隆"}
+{"id":"library/alloc/src/rcs/arc.rs:1309:073ae5a9586b","translation":"    /// // 延迟初始化："}
+{"id":"library/alloc/src/rcs/arc.rs:1378:ba50d33e0bf1","translation":"    ///     // 延迟初始化："}
+{"id":"library/alloc/src/rcs/arc.rs:1488:cfb6652b1e4b","translation":"    /// // 延迟初始化："}
+{"id":"library/alloc/src/rcs/arc.rs:1622:04d1dfef8fba","translation":"    /// // 延迟初始化："}
+{"id":"library/alloc/src/rcs/arc.rs:1684:b7629080aba3","translation":"    ///     // 转回 `Arc`，避免内存泄漏（内存一直没被释放）。"}
+{"id":"library/alloc/src/rcs/arc.rs:1688:7d2db3929104","translation":"    ///     // 再调用 `Arc::from_raw(x_ptr)` 就是内存不安全的（可能访问无效的内存）。"}
+{"id":"library/alloc/src/rcs/arc.rs:1691:7c8debdb25af","translation":"    /// // 上面 `x` 离开作用域（所在代码块结束）时，这块内存已经被释放了，所以 `x_ptr` 现在悬空（指向已释放的内存）！"}
+{"id":"library/alloc/src/rcs/arc.rs:1762:9eaad73cbe4c","translation":"    ///     // 这个断言（检查条件是否成立的语句）的结果是确定的，因为我们没有在线程之间共享"}
+{"id":"library/alloc/src/rcs/arc.rs:1763:c1c3cb04cd83","translation":"    ///     // 这个 `Arc`。"}
+{"id":"library/alloc/src/rcs/arc.rs:1803:66a10b2c6103","translation":"    ///     // 这些断言的结果是确定的，因为我们没有在线程之间共享"}
+{"id":"library/alloc/src/rcs/arc.rs:1804:80967a766bb1","translation":"    ///     // 这个 `Arc`。"}
+{"id":"library/alloc/src/rcs/arc.rs:1847:c6a06f578d51","translation":"    ///     // 这个断言的结果是确定的，因为我们没有在线程之间共享"}
+{"id":"library/alloc/src/rcs/arc.rs:1848:d69f66285fab","translation":"    ///     // 这个 `Arc`。"}

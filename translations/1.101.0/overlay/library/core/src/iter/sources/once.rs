@@ -16,12 +16,12 @@ use crate::iter::{FusedIterator, TrustedLen};
 /// ```
 /// use std::iter;
 ///
-/// // one is the loneliest number
+/// // 一是最孤独的数字
 /// let mut one = iter::once(1);
 ///
 /// assert_eq!(Some(1), one.next());
 ///
-/// // just one, that's all we get
+/// // 只有一个，我们只能得到这么多
 /// assert_eq!(None, one.next());
 /// ```
 ///
@@ -36,17 +36,17 @@ use crate::iter::{FusedIterator, TrustedLen};
 ///
 /// let dirs = fs::read_dir(".foo")?;
 ///
-/// // we need to convert from an iterator of DirEntry-s to an iterator of
-/// // PathBufs, so we use map
+/// // 我们需要把一个由 DirEntry 组成的迭代器转换成一个
+/// // 由 PathBuf 组成的迭代器，所以我们用 map
 /// let dirs = dirs.map(|file| file.unwrap().path());
 ///
-/// // now, our iterator just for our config file
+/// // 现在，这是只用于我们的配置文件的迭代器
 /// let config = iter::once(PathBuf::from(".foorc"));
 ///
-/// // chain the two iterators together into one big iterator
+/// // 把这两个迭代器串接成一个大的迭代器
 /// let files = dirs.chain(config);
 ///
-/// // this will give us all of the files in .foo as well as .foorc
+/// // 这会给出 .foo 里的所有文件，外加 .foorc
 /// for f in files {
 ///     println!("{f:?}");
 /// }

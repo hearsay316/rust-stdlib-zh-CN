@@ -128,7 +128,7 @@
 //!
 //! fn main() {
 //!     let shared_map: Rc<RefCell<_>> = Rc::new(RefCell::new(HashMap::new()));
-//!     // Create a new block to limit the scope of the dynamic borrow
+//!     // 新建一个块，用来限制这次动态借用的作用域
 //!     {
 //!         let mut map: RefMut<'_, _> = shared_map.borrow_mut();
 //!         map.insert("africa", 92388);
@@ -137,9 +137,9 @@
 //!         map.insert("marbles", 38);
 //!     }
 //!
-//!     // Note that if we had not let the previous borrow of the cache fall out
-//!     // of scope then the subsequent borrow would cause a dynamic thread panic.
-//!     // This is the major hazard of using `RefCell`.
+//!     // 注意，如果我们没有让之前对缓存的那次借用离开
+//!     // 作用域，那么后面的借用就会在运行时引发线程 panic。
+//!     // 这是使用 `RefCell` 的主要风险。
 //!     let total: i32 = shared_map.borrow().values().sum();
 //!     println!("{total}");
 //! }
@@ -173,7 +173,7 @@
 //!     }
 //!
 //!     fn calc_span_tree(&self) -> Vec<(i32, i32)> {
-//!         // Expensive computation goes here
+//!         // 耗时的计算放在这里
 //!         vec![]
 //!     }
 //! }
@@ -300,11 +300,11 @@ pub use once::OnceCell;
 ///
 /// let new_value = 100;
 ///
-/// // ERROR: `my_struct` is immutable
+/// // 错误：`my_struct` 是不可变的
 /// // my_struct.regular_field = new_value;
 ///
-/// // WORKS: although `my_struct` is immutable, `special_field` is a `Cell`,
-/// // which can always be mutated
+/// // 可行：虽然 `my_struct` 是不可变的，但 `special_field` 是一个 `Cell`，
+/// // 而它总是可以被修改
 /// my_struct.special_field.set(new_value);
 /// assert_eq!(my_struct.special_field.get(), new_value);
 /// ```
@@ -787,15 +787,15 @@ impl<T, const N: usize> Cell<[T; N]> {
 /// impl Clone for Bad<'_> {
 ///     fn clone(&self) -> Self {
 ///         let a: &u8 = &self.1;
-///         // when self.0 points to self, we write to self.1 while we have a live `&u8` pointing to
-///         // it -- this is UB
+///         // 当 self.0 指向 self 时，我们写入了 self.1，而此时还有一个活着的 `&u8` 指向
+///         // 它——这就是未定义行为（UB）
 ///         self.0.unwrap().set(Self(None, 1));
 ///         dbg!((a, self));
 ///         Self(None, 0)
 ///     }
 /// }
 ///
-/// // this is not sound
+/// // 这样写是不健全的
 /// // unsafe impl CloneFromCell for Bad<'_> {}
 /// ```
 #[unstable(feature = "cell_get_cloned", issue = "145329")]
@@ -1116,7 +1116,7 @@ impl<T: ?Sized> RefCell<T> {
     /// let c = RefCell::new(5);
     ///
     /// let m = c.borrow_mut();
-    /// let b = c.borrow(); // this causes a panic
+    /// let b = c.borrow(); // 这会引发 panic
     /// ```
     #[stable(feature = "rust1", since = "1.0.0")]
     #[inline]
@@ -1216,7 +1216,7 @@ impl<T: ?Sized> RefCell<T> {
     /// let c = RefCell::new(5);
     /// let m = c.borrow();
     ///
-    /// let b = c.borrow_mut(); // this causes a panic
+    /// let b = c.borrow_mut(); // 这会引发 panic
     /// ```
     #[stable(feature = "rust1", since = "1.0.0")]
     #[inline]
@@ -2235,9 +2235,9 @@ impl<T: ?Sized + fmt::Display> fmt::Display for RefMut<'_, T> {
 ///
 /// ```rust
 /// # use std::cell::UnsafeCell;
-/// /// # Safety
-/// /// The caller must not call `get_mut_unchecked` again (on any alias of `ptr`) for the duration
-/// /// of the lifetime of the returned reference.
+/// /// # 安全要求
+/// /// 在下面这段时间内，调用者不得再次调用 `get_mut_unchecked`（通过 `ptr` 的任何别名，也就是指向同一位置的其他指针，都不行）：
+/// /// 也就是返回的引用的整个存活期。
 /// unsafe fn get_mut_unchecked<T>(ptr: &UnsafeCell<T>) -> &mut T {
 ///   let t = ptr as *const UnsafeCell<T> as *mut T;
 ///   unsafe { &mut *t }
@@ -2248,7 +2248,7 @@ impl<T: ?Sized + fmt::Display> fmt::Display for RefMut<'_, T> {
 /// # use std::cell::UnsafeCell;
 /// fn get_shared<T>(ptr: &mut T) -> &UnsafeCell<T> {
 ///   let t = ptr as *mut T as *const UnsafeCell<T>;
-///   // SAFETY: `T` and `UnsafeCell<T>` have the same memory layout
+///   // SAFETY: `T` 和 `UnsafeCell<T>` 具有相同的内存布局
 ///   unsafe { &*t }
 /// }
 /// ```
@@ -2264,19 +2264,19 @@ impl<T: ?Sized + fmt::Display> fmt::Display for RefMut<'_, T> {
 /// use std::cell::UnsafeCell;
 ///
 /// let x: UnsafeCell<i32> = 42.into();
-/// // Get multiple / concurrent / shared references to the same `x`.
+/// // 得到指向同一个 `x` 的多个 / 并发的 / 共享的引用。
 /// let (p1, p2): (&UnsafeCell<i32>, &UnsafeCell<i32>) = (&x, &x);
 ///
 /// unsafe {
-///     // SAFETY: within this scope there are no other references to `x`'s contents,
-///     // so ours is effectively unique.
+///     // SAFETY: 在这个作用域内，没有其他引用指向 `x` 的内容，
+///     // 所以我们这个引用实际上是独占的。
 ///     let p1_exclusive: &mut i32 = &mut *p1.get(); // -- borrow --+
 ///     *p1_exclusive += 27; //                                     |
-/// } // <---------- cannot go beyond this point -------------------+
+/// } // <---------- 不能越过这个点 --------------------------------+
 ///
 /// unsafe {
-///     // SAFETY: within this scope nobody expects to have exclusive access to `x`'s contents,
-///     // so we can have multiple shared accesses concurrently.
+///     // SAFETY: 在这个作用域内，没有人指望能独占访问 `x` 的内容，
+///     // 所以我们可以同时进行多次共享访问。
 ///     let p2_shared: &i32 = &*p2.get();
 ///     assert_eq!(*p2_shared, 42 + 27);
 ///     let p1_shared: &i32 = &*p1.get();
@@ -2289,20 +2289,20 @@ impl<T: ?Sized + fmt::Display> fmt::Display for RefMut<'_, T> {
 ///
 /// ```rust
 /// #![forbid(unsafe_code)]
-/// // with exclusive accesses, `UnsafeCell` is a transparent no-op wrapper, so no need for
-/// // `unsafe` here.
+/// // 对于独占访问，`UnsafeCell` 只是一个透明的、什么都不做的包装，所以这里不需要
+/// // 写 `unsafe`。
 /// use std::cell::UnsafeCell;
 ///
 /// let mut x: UnsafeCell<i32> = 42.into();
 ///
-/// // Get a compile-time-checked unique reference to `x`.
+/// // 得到一个经编译期检查的、指向 `x` 的独占引用。
 /// let p_unique: &mut UnsafeCell<i32> = &mut x;
-/// // With an exclusive reference, we can mutate the contents for free.
+/// // 有了独占引用，我们就可以零开销地修改里面的内容。
 /// *p_unique.get_mut() = 0;
-/// // Or, equivalently:
+/// // 或者，等价的写法：
 /// x = UnsafeCell::new(0);
 ///
-/// // When we own the value, we can extract the contents for free.
+/// // 当我们自己拥有这个值时，可以零开销地取出里面的内容。
 /// let contents: i32 = x.into_inner();
 /// assert_eq!(contents, 0);
 /// ```
@@ -2484,7 +2484,7 @@ impl<T: ?Sized> UnsafeCell<T> {
     ///
     /// let m = MaybeUninit::<UnsafeCell<i32>>::uninit();
     /// unsafe { UnsafeCell::raw_get(m.as_ptr()).write(5); }
-    /// // avoid below which references to uninitialized data
+    /// // 要避免下面这种写法，它引用了未初始化的数据
     /// // unsafe { UnsafeCell::get(&*m.as_ptr()).write(5); }
     /// let uc = unsafe { m.assume_init() };
     ///

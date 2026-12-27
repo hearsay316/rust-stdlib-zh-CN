@@ -116,20 +116,20 @@
 //!
 //! ```rust
 //! # #[allow(dead_code)]
-//! /// Converts a usize vec into an isize one.
+//! /// 把一个存放 usize 的 vec 转换成存放 isize 的 vec。
 //! pub fn cast(vec: Vec<usize>) -> Vec<isize> {
-//!   // Does not allocate, free or panic. On optlevel>=2 it does not loop.
-//!   // Of course this particular case could and should be written with `into_raw_parts` and
-//!   // `from_raw_parts` instead.
+//!   // 不分配内存、不释放内存，也不会 panic。在 optlevel>=2 时它不会循环。
+//!   // 当然，这个特殊情况其实可以、也应该用 `into_raw_parts` 和
+//!   // `from_raw_parts` 来写。
 //!   vec.into_iter().map(|u| u as isize).collect()
 //! }
 //! ```
 //!
 //! ```rust
 //! # #[allow(dead_code)]
-//! /// Drops remaining items in `src` and if the layouts of `T` and `U` match it
-//! /// returns an empty Vec backed by the original allocation. Otherwise it returns a new
-//! /// empty vec.
+//! /// 丢弃 `src` 中剩余的项，如果 `T` 和 `U` 的布局（内存中的排列方式）一致，它
+//! /// 会返回一个底层仍用原来那块内存的空 Vec。否则它会返回一个新的
+//! /// 空 vec。
 //! pub fn recycle_allocation<T, U>(src: Vec<T>) -> Vec<U> {
 //!   src.into_iter().filter_map(|_| None).collect()
 //! }
@@ -142,7 +142,7 @@
 //!   .filter_map(|(idx, val)| if idx % 2 == 0 { Some(val+idx) } else {None})
 //!   .collect::<Vec<_>>();
 //!
-//! // is equivalent to the following, but doesn't require bounds checks
+//! // 等价于下面的写法，但不需要边界检查（检查下标有没有越界）
 //!
 //! let mut vec = vec![13usize; 1024];
 //! let mut write_idx = 0;

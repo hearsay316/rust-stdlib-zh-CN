@@ -432,7 +432,7 @@ impl str {
     ///
     /// assert_eq!("σ", sigma.to_lowercase());
     ///
-    /// // but at the end of a word, it's ς, not σ:
+    /// // 但在词的末尾，它是 ς，而不是 σ：
     /// let odysseus = "ὈΔΥΣΣΕΎΣ";
     ///
     /// assert_eq!("ὀδυσσεύς", odysseus.to_lowercase());
@@ -752,15 +752,15 @@ impl str {
     ///
     /// ```rust
     /// #![feature(casefold)]
-    /// // These two strings are visually and semantically identical...
+    /// // 这两个字符串在外观和含义上都完全相同……
     /// let comp = "Å";
     /// let decomp = "Å";
     ///
-    /// // ... but not codepoint-for-codepoint equal.
+    /// // ……但按码点（每个字符的编号）逐个比较并不相等。
     /// assert_eq!(comp, "\u{C5}");
     /// assert_eq!(decomp, "A\u{030A}");
     ///
-    /// // Their case-foldings are likewise unequal:
+    /// // 它们的大小写折叠（统一大小写形式）结果也同样不相等：
     /// assert_eq!(comp.to_casefold_unnormalized(), "\u{E5}");
     /// assert_eq!(decomp.to_casefold_unnormalized(), "a\u{030A}");
     /// ```
@@ -830,7 +830,7 @@ impl str {
     /// 溢出时引发 panic：
     ///
     /// ```should_panic
-    /// // this will panic at runtime
+    /// // 这在运行时会 panic
     /// let huge = "0123456789abcdef".repeat(usize::MAX);
     /// ```
     #[cfg(not(no_global_oom_handling))]

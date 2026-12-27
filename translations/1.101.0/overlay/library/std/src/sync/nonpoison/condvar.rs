@@ -26,16 +26,16 @@ use crate::time::{Duration, Instant};
 /// let pair = Arc::new((Mutex::new(false), Condvar::new()));
 /// let pair2 = Arc::clone(&pair);
 ///
-/// // Inside of our lock, spawn a new thread, and then wait for it to start.
+/// // 在我们的锁（一次只让一个线程进入）里面，另起一个新线程，然后等它启动。
 /// thread::spawn(move || {
 ///     let (lock, cvar) = &*pair2;
 ///     let mut started = lock.lock();
 ///     *started = true;
-///     // We notify the condvar that the value has changed.
+///     // 我们通知条件变量（condvar）：值已经变了。
 ///     cvar.notify_one();
 /// });
 ///
-/// // Wait for the thread to start up.
+/// // 等这个线程启动。
 /// let (lock, cvar) = &*pair;
 /// let mut started = lock.lock();
 /// while !*started {
@@ -107,14 +107,14 @@ impl Condvar {
     ///     let (lock, cvar) = &*pair2;
     ///     let mut started = lock.lock();
     ///     *started = true;
-    ///     // We notify the condvar that the value has changed.
+    ///     // 我们通知条件变量：值已经变了。
     ///     cvar.notify_one();
     /// });
     ///
-    /// // Wait for the thread to start up.
+    /// // 等这个线程启动。
     /// let (lock, cvar) = &*pair;
     /// let mut started = lock.lock();
-    /// // As long as the value inside the `Mutex<bool>` is `false`, we wait.
+    /// // 只要 `Mutex<bool>` 里面的值是 `false`，我们就等待。
     /// while !*started {
     ///     cvar.wait(&mut started);
     /// }
@@ -160,13 +160,13 @@ impl Condvar {
     ///     let (lock, cvar) = &*pair2;
     ///     let mut pending = lock.lock();
     ///     *pending = false;
-    ///     // We notify the condvar that the value has changed.
+    ///     // 我们通知条件变量（condvar）：值已经变了。
     ///     cvar.notify_one();
     /// });
     ///
-    /// // Wait for the thread to start up.
+    /// // 等这个线程（独立运行的一段程序）启动。
     /// let (lock, cvar) = &*pair;
-    /// // As long as the value inside the `Mutex<bool>` is `true`, we wait.
+    /// // 只要 `Mutex<bool>` 里面的值是 `true`，我们就等待。
     /// let mut guard = lock.lock();
     /// cvar.wait_while(&mut guard, |pending| { *pending });
     /// ```
@@ -226,19 +226,19 @@ impl Condvar {
     ///     let (lock, cvar) = &*pair2;
     ///     let mut started = lock.lock();
     ///     *started = true;
-    ///     // We notify the condvar that the value has changed.
+    ///     // 我们通知条件变量：值已经变了。
     ///     cvar.notify_one();
     /// });
     ///
-    /// // wait for the thread to start up
+    /// // 等这个线程启动
     /// let (lock, cvar) = &*pair;
     /// let mut started = lock.lock();
-    /// // as long as the value inside the `Mutex<bool>` is `false`, we wait
+    /// // 只要 `Mutex<bool>` 里面的值是 `false`，我们就等待
     /// loop {
     ///     let result = cvar.wait_timeout(&mut started, Duration::from_millis(10));
-    ///     // 10 milliseconds have passed, or maybe the value changed!
+    ///     // 10 毫秒已经过去，也可能是值已经变了！
     ///     if *started == true {
-    ///         // We received the notification and the value has been updated, we can leave.
+    ///         // 我们收到了通知，值也已经更新了，可以离开了。
     ///         break
     ///     }
     /// }
@@ -296,11 +296,11 @@ impl Condvar {
     ///     let (lock, cvar) = &*pair2;
     ///     let mut pending = lock.lock();
     ///     *pending = false;
-    ///     // We notify the condvar that the value has changed.
+    ///     // 我们通知条件变量：值已经变了。
     ///     cvar.notify_one();
     /// });
     ///
-    /// // wait for the thread to start up
+    /// // 等这个线程启动
     /// let (lock, cvar) = &*pair;
     /// let mut guard = lock.lock();
     /// let result = cvar.wait_timeout_while(
@@ -309,9 +309,9 @@ impl Condvar {
     ///     |&mut pending| pending,
     /// );
     /// if result.timed_out() {
-    ///     // timed-out without the condition ever evaluating to false.
+    ///     // 超时了，而这个条件还从来没有算出过 false。
     /// }
-    /// // access the locked mutex via guard
+    /// // 通过 guard 访问被锁住的互斥锁（mutex，一次只让一个线程进入）
     /// ```
     #[unstable(feature = "nonpoison_condvar", issue = "134645")]
     pub fn wait_timeout_while<T, F>(
@@ -366,14 +366,14 @@ impl Condvar {
     ///     let (lock, cvar) = &*pair2;
     ///     let mut started = lock.lock();
     ///     *started = true;
-    ///     // We notify the condvar that the value has changed.
+    ///     // 我们通知条件变量：值已经变了。
     ///     cvar.notify_one();
     /// });
     ///
-    /// // Wait for the thread to start up.
+    /// // 等这个线程启动。
     /// let (lock, cvar) = &*pair;
     /// let mut started = lock.lock();
-    /// // As long as the value inside the `Mutex<bool>` is `false`, we wait.
+    /// // 只要 `Mutex<bool>` 里面的值是 `false`，我们就等待。
     /// while !*started {
     ///     cvar.wait(&mut started);
     /// }
@@ -410,14 +410,14 @@ impl Condvar {
     ///     let (lock, cvar) = &*pair2;
     ///     let mut started = lock.lock();
     ///     *started = true;
-    ///     // We notify the condvar that the value has changed.
+    ///     // 我们通知条件变量：值已经变了。
     ///     cvar.notify_all();
     /// });
     ///
-    /// // Wait for the thread to start up.
+    /// // 等这个线程启动。
     /// let (lock, cvar) = &*pair;
     /// let mut started = lock.lock();
-    /// // As long as the value inside the `Mutex<bool>` is `false`, we wait.
+    /// // 只要 `Mutex<bool>` 里面的值是 `false`，我们就等待。
     /// while !*started {
     ///     cvar.wait(&mut started);
     /// }

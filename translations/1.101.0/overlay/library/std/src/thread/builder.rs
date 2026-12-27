@@ -30,7 +30,7 @@ use crate::io;
 /// let builder = thread::Builder::new();
 ///
 /// let handler = builder.spawn(|| {
-///     // thread code
+///     // 线程里要运行的代码
 /// }).unwrap();
 ///
 /// handler.join().unwrap();
@@ -69,7 +69,7 @@ impl Builder {
     ///                               .stack_size(32 * 1024);
     ///
     /// let handler = builder.spawn(|| {
-    ///     // thread code
+    ///     // 线程里要运行的代码
     /// }).unwrap();
     ///
     /// handler.join().unwrap();
@@ -172,7 +172,7 @@ impl Builder {
     /// let builder = thread::Builder::new();
     ///
     /// let handler = builder.spawn(|| {
-    ///     // thread code
+    ///     // 线程里要运行的代码
     /// }).unwrap();
     ///
     /// handler.join().unwrap();
@@ -241,9 +241,9 @@ impl Builder {
     ///     }).unwrap()
     /// };
     ///
-    /// // caller has to ensure `join()` is called, otherwise
-    /// // it is possible to access freed memory if `x` gets
-    /// // dropped before the thread closure is executed!
+    /// // 调用者必须保证 `join()` 被调用，否则
+    /// // 如果 `x` 在线程的闭包（交给线程运行的那段代码）执行之前就被丢弃，
+    /// // 就有可能访问到已经被释放的内存！
     /// handler.join().unwrap();
     /// ```
     ///

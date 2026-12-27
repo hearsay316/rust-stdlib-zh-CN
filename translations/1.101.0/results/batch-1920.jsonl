@@ -1,0 +1,31 @@
+{"id":"library/alloc/src/rcs/rc.rs:1806:bf36ff92ab39","translation":"    ///     // 转回 `Rc`，避免内存泄漏（内存一直没被释放）。"}
+{"id":"library/alloc/src/rcs/rc.rs:1810:404a33fa0871","translation":"    ///     // 再调用 `Rc::from_raw(x_ptr)` 就是内存不安全的（可能访问无效的内存）。"}
+{"id":"library/alloc/src/rcs/rc.rs:1813:9555283ed17a","translation":"    /// // 上面 `x` 离开作用域（所在代码块结束）时，这块内存已经被释放了，所以 `x_ptr` 现在悬空（指向已释放的内存）！"}
+{"id":"library/alloc/src/rcs/rc.rs:2020:93f64e666dfd","translation":"    /// // Weak 引用也要算在内，因为它们随时都可能被升级（变回强引用）。"}
+{"id":"library/alloc/src/rcs/rc.rs:2124:18e5e7c999b1","translation":"    ///     // 这是未定义行为（不保证结果的操作），因为 x 里面的类型是 str，而不是 [u8]"}
+{"id":"library/alloc/src/rcs/rc.rs:2125:620268825779","translation":"    ///     Rc::get_mut_unchecked(&mut y).fill(0xff); // 0xff 在 UTF-8 中是无效的"}
+{"id":"library/alloc/src/rcs/rc.rs:2127:b4d7d1d61016","translation":"    /// println!(\"{}\", &*x); // str 里装有无效的 UTF-8"}
+{"id":"library/alloc/src/rcs/rc.rs:2140:46f7f534d60a","translation":"    ///         // 这是未定义行为（不保证结果的操作），因为 x 里面的类型"}
+{"id":"library/alloc/src/rcs/rc.rs:2141:686c08e78763","translation":"    ///         // 是 &'long str，而不是 &'short str"}
+{"id":"library/alloc/src/rcs/rc.rs:2145:ccac2f394136","translation":"    /// println!(\"{}\", &*x); // 释放后使用（用了已经释放的内存）"}
+{"id":"library/alloc/src/rcs/rc.rs:2203:03da6717b0a3","translation":"    /// *Rc::make_mut(&mut data) += 1;         // 不会克隆任何东西"}
+{"id":"library/alloc/src/rcs/rc.rs:2204:1de9c80e28df","translation":"    /// let mut other_data = Rc::clone(&data); // 不会克隆内部的数据"}
+{"id":"library/alloc/src/rcs/rc.rs:2205:8093561f9104","translation":"    /// *Rc::make_mut(&mut data) += 1;         // 会克隆内部的数据"}
+{"id":"library/alloc/src/rcs/rc.rs:2206:47df8bc64749","translation":"    /// *Rc::make_mut(&mut data) += 1;         // 不会克隆任何东西"}
+{"id":"library/alloc/src/rcs/rc.rs:2207:3f27d86f2882","translation":"    /// *Rc::make_mut(&mut other_data) *= 2;   // 不会克隆任何东西"}
+{"id":"library/alloc/src/rcs/rc.rs:2209:cc459cbc506c","translation":"    /// // 现在 `data` 和 `other_data` 指向不同的分配（各自一块内存）。"}
+{"id":"library/alloc/src/rcs/rc.rs:2295:e4f1019f0e3c","translation":"    /// // 内部的值没有被克隆"}
+{"id":"library/alloc/src/rcs/rc.rs:2301:5df211493233","translation":"    /// // 因为有 2 个引用，所以不得不克隆内部的值。"}
+{"id":"library/alloc/src/rcs/rc.rs:2303:8b970184a075","translation":"    /// // `rc2` 是最后一个引用，所以对它解包（取出里面的值）时，拿回来的是"}
+{"id":"library/alloc/src/rcs/rc.rs:2304:9c37fd998dd4","translation":"    /// // 原来的那个 `String`。"}
+{"id":"library/alloc/src/rcs/rc.rs:2654:b70e140b1065","translation":"    /// drop(foo);    // 不会打印任何东西"}
+{"id":"library/alloc/src/rcs/rc.rs:2655:75defcfaa99e","translation":"    /// drop(foo2);   // 打印 \"dropped!\""}
+{"id":"library/alloc/src/rcs/rc.rs:3279:444d9a6f50d9","translation":"    ///     .collect::<Vec<_>>() // 第一组内存分配（申请内存）就发生在这里。"}
+{"id":"library/alloc/src/rcs/rc.rs:3280:635403c96cea","translation":"    ///     .into(); // 这里发生第二次分配，是为 `Rc<[T]>` 做的。"}
+{"id":"library/alloc/src/rcs/rc.rs:3294:5420e7667ca5","translation":"    /// let evens: Rc<[u8]> = (0..10).collect(); // 这里只发生一次分配。"}
+{"id":"library/alloc/src/rcs/rc.rs:3485:8b95aeb31d06","translation":"    /// // 把最后的弱引用计数减 1。"}
+{"id":"library/alloc/src/rcs/rc.rs:3554:12217a145cb8","translation":"    /// // 两者指向同一个对象"}
+{"id":"library/alloc/src/rcs/rc.rs:3556:bf019cbbfd7b","translation":"    /// // 这里的 strong 让它保持存活，所以我们仍然可以访问这个对象。"}
+{"id":"library/alloc/src/rcs/rc.rs:3560:d4651dcbbe33","translation":"    /// // 但现在不行了。我们还是可以写 weak.as_ptr()，但访问这个指针会导致"}
+{"id":"library/alloc/src/rcs/rc.rs:3561:cf9a60a945e5","translation":"    /// // 未定义行为（不保证结果的操作）。"}
+{"id":"library/alloc/src/rcs/rc.rs:3658:291cc9ab1310","translation":"    /// // 把最后的弱引用计数减 1。"}

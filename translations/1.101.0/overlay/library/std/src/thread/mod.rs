@@ -39,7 +39,7 @@
 //! use std::thread;
 //!
 //! thread::spawn(move || {
-//!     // some work here
+//!     // 这里做一些工作
 //! });
 //! ```
 //!
@@ -56,9 +56,9 @@
 //! use std::thread;
 //!
 //! let thread_join_handle = thread::spawn(move || {
-//!     // some work here
+//!     // 这里做一些工作
 //! });
-//! // some work here
+//! // 这里做一些工作
 //! let res = thread_join_handle.join();
 //! ```
 //!

@@ -62,26 +62,26 @@ pub(super) const MIN_LEN: usize = node::MIN_LEN_AFTER_SPLIT;
 /// ```
 /// use std::collections::BTreeMap;
 ///
-/// // type inference lets us omit an explicit type signature (which
-/// // would be `BTreeMap<&str, &str>` in this example).
+/// // 类型推断（编译器自动判断类型）让我们可以省略显式的类型标注（在本例中
+/// // 它会是 `BTreeMap<&str, &str>`）。
 /// let mut movie_reviews = BTreeMap::new();
 ///
-/// // review some movies.
+/// // 评论几部电影。
 /// movie_reviews.insert("Office Space",       "Deals with real issues in the workplace.");
 /// movie_reviews.insert("Pulp Fiction",       "Masterpiece.");
 /// movie_reviews.insert("The Godfather",      "Very enjoyable.");
 /// movie_reviews.insert("The Blues Brothers", "Eye lyked it a lot.");
 ///
-/// // check for a specific one.
+/// // 检查某一部特定的电影。
 /// if !movie_reviews.contains_key("Les Misérables") {
 ///     println!("We've got {} reviews, but Les Misérables ain't one.",
 ///              movie_reviews.len());
 /// }
 ///
-/// // oops, this review has a lot of spelling mistakes, let's delete it.
+/// // 哎呀，这条评论有很多拼写错误，我们把它删掉。
 /// movie_reviews.remove("The Blues Brothers");
 ///
-/// // look up the values associated with some keys.
+/// // 查找与某些键关联的值。
 /// let to_find = ["Up!", "Office Space"];
 /// for movie in &to_find {
 ///     match movie_reviews.get(movie) {
@@ -90,10 +90,10 @@ pub(super) const MIN_LEN: usize = node::MIN_LEN_AFTER_SPLIT;
 ///     }
 /// }
 ///
-/// // Look up the value for a key (will panic if the key is not found).
+/// // 查找某个键对应的值（如果找不到这个键，会引发 panic）。
 /// println!("Movie review: {}", movie_reviews["Office Space"]);
 ///
-/// // iterate over everything.
+/// // 遍历所有内容。
 /// for (movie, review) in &movie_reviews {
 ///     println!("{movie}: \"{review}\"");
 /// }
@@ -122,28 +122,28 @@ pub(super) const MIN_LEN: usize = node::MIN_LEN_AFTER_SPLIT;
 /// ```
 /// use std::collections::BTreeMap;
 ///
-/// // type inference lets us omit an explicit type signature (which
-/// // would be `BTreeMap<&str, u8>` in this example).
+/// // 类型推断（编译器自动判断类型）让我们可以省略显式的类型标注（在本例中
+/// // 它会是 `BTreeMap<&str, u8>`）。
 /// let mut player_stats = BTreeMap::new();
 ///
 /// fn random_stat_buff() -> u8 {
-///     // could actually return some random value here - let's just return
-///     // some fixed value for now
+///     // 这里其实可以返回一个随机值——我们暂时只返回
+///     // 一个固定的值
 ///     42
 /// }
 ///
-/// // insert a key only if it doesn't already exist
+/// // 只有当某个键还不存在时才插入它
 /// player_stats.entry("health").or_insert(100);
 ///
-/// // insert a key using a function that provides a new value only if it
-/// // doesn't already exist
+/// // 借助一个函数来插入键，只有当它
+/// // 还不存在时，这个函数才提供新值
 /// player_stats.entry("defence").or_insert_with(random_stat_buff);
 ///
-/// // update a key, guarding against the key possibly not being set
+/// // 更新一个键，同时防备这个键可能还没有设置过的情况
 /// let stat = player_stats.entry("attack").or_insert(100);
 /// *stat += random_stat_buff();
 ///
-/// // modify an entry before an insert with in-place mutation
+/// // 在插入之前，通过原地修改来改动一个条目
 /// player_stats.entry("mana").and_modify(|mana| *mana += 200).or_insert(100);
 /// ```
 ///
@@ -652,7 +652,7 @@ impl<K, V> BTreeMap<K, V> {
     ///
     /// let mut map = BTreeMap::new();
     ///
-    /// // entries can now be inserted into the empty map
+    /// // 现在可以往这个空的映射里插入条目了
     /// map.insert(1, "a");
     /// ```
     #[stable(feature = "rust1", since = "1.0.0")]
@@ -762,7 +762,7 @@ impl<K, V, A: AllocatorClone> BTreeMap<K, V, A> {
     /// struct S {
     ///     id: u32,
     /// #   #[allow(unused)] // prevents a "field `name` is never read" error
-    ///     name: &'static str, // ignored by equality and ordering operations
+    ///     name: &'static str, // 相等判断和排序操作会忽略它
     /// }
     ///
     /// impl PartialEq for S {
@@ -793,7 +793,7 @@ impl<K, V, A: AllocatorClone> BTreeMap<K, V, A> {
     /// let mut map = BTreeMap::new();
     /// map.insert(j_a, "Paris");
     /// assert_eq!(map.get_key_value(&j_a), Some((&j_a, &"Paris")));
-    /// assert_eq!(map.get_key_value(&j_b), Some((&j_a, &"Paris"))); // the notable case
+    /// assert_eq!(map.get_key_value(&j_b), Some((&j_a, &"Paris"))); // 值得注意的情况
     /// assert_eq!(map.get_key_value(&p), None);
     /// ```
     #[stable(feature = "map_get_key_value", since = "1.40.0")]
@@ -1200,7 +1200,7 @@ impl<K, V, A: AllocatorClone> BTreeMap<K, V, A> {
     /// use std::collections::BTreeMap;
     ///
     /// let mut map: BTreeMap<i32, i32> = (0..8).map(|x| (x, x*10)).collect();
-    /// // Keep only the elements with even-numbered keys.
+    /// // 只保留键为偶数的元素。
     /// map.retain(|&k, _| k % 2 == 0);
     /// assert!(map.into_iter().eq(vec![(0, 0), (2, 20), (4, 40), (6, 60)]));
     /// ```
@@ -1234,10 +1234,10 @@ impl<K, V, A: AllocatorClone> BTreeMap<K, V, A> {
     /// let mut a = BTreeMap::new();
     /// a.insert(1, "a");
     /// a.insert(2, "b");
-    /// a.insert(3, "c"); // Note: Key (3) also present in b.
+    /// a.insert(3, "c"); // 注意：键 (3) 在 b 里也存在。
     ///
     /// let mut b = BTreeMap::new();
-    /// b.insert(3, "d"); // Note: Key (3) also present in a.
+    /// b.insert(3, "d"); // 注意：键 (3) 在 a 里也存在。
     /// b.insert(4, "e");
     /// b.insert(5, "f");
     ///
@@ -1248,7 +1248,7 @@ impl<K, V, A: AllocatorClone> BTreeMap<K, V, A> {
     ///
     /// assert_eq!(a[&1], "a");
     /// assert_eq!(a[&2], "b");
-    /// assert_eq!(a[&3], "d"); // Note: "c" has been overwritten.
+    /// assert_eq!(a[&3], "d"); // 注意："c" 已经被覆盖了。
     /// assert_eq!(a[&4], "e");
     /// assert_eq!(a[&5], "f");
     /// ```
@@ -1287,23 +1287,23 @@ impl<K, V, A: AllocatorClone> BTreeMap<K, V, A> {
     /// let mut a = BTreeMap::new();
     /// a.insert(1, String::from("a"));
     /// a.insert(2, String::from("b"));
-    /// a.insert(3, String::from("c")); // Note: Key (3) also present in b.
+    /// a.insert(3, String::from("c")); // 注意：键 (3) 在 b 里也存在。
     ///
     /// let mut b = BTreeMap::new();
-    /// b.insert(3, String::from("d")); // Note: Key (3) also present in a.
+    /// b.insert(3, String::from("d")); // 注意：键 (3) 在 a 里也存在。
     /// b.insert(4, String::from("e"));
     /// b.insert(5, String::from("f"));
     ///
-    /// // concatenate a's value and b's value
+    /// // 把 a 的值和 b 的值拼接起来
     /// a.merge(b, |_, a_val, b_val| {
     ///     format!("{a_val}{b_val}")
     /// });
     ///
-    /// assert_eq!(a.len(), 5); // all of b's keys in a
+    /// assert_eq!(a.len(), 5); // b 的所有键都在 a 里
     ///
     /// assert_eq!(a[&1], "a");
     /// assert_eq!(a[&2], "b");
-    /// assert_eq!(a[&3], "cd"); // Note: "c" has been combined with "d".
+    /// assert_eq!(a[&3], "cd"); // 注意："c" 和 "d" 已经合并了。
     /// assert_eq!(a[&4], "e");
     /// assert_eq!(a[&5], "f");
     /// ```
@@ -1510,7 +1510,7 @@ impl<K, V, A: AllocatorClone> BTreeMap<K, V, A> {
     ///
     /// let mut count: BTreeMap<&str, usize> = BTreeMap::new();
     ///
-    /// // count the number of occurrences of letters in the vec
+    /// // 统计这个向量（能自动变长的列表）里各个字母出现的次数
     /// for x in ["a", "b", "a", "c", "a", "b"] {
     ///     count.entry(x).and_modify(|curr| *curr += 1).or_insert(1);
     /// }
@@ -1628,14 +1628,14 @@ impl<K, V, A: AllocatorClone> BTreeMap<K, V, A> {
     /// ```
     /// use std::collections::BTreeMap;
     ///
-    /// // Splitting a map into even and odd keys, reusing the original map:
+    /// // 把一个映射按键的奇偶拆开，并复用原来的映射：
     /// let mut map: BTreeMap<i32, i32> = (0..8).map(|x| (x, x)).collect();
     /// let evens: BTreeMap<_, _> = map.extract_if(.., |k, _v| k % 2 == 0).collect();
     /// let odds = map;
     /// assert_eq!(evens.keys().copied().collect::<Vec<_>>(), [0, 2, 4, 6]);
     /// assert_eq!(odds.keys().copied().collect::<Vec<_>>(), [1, 3, 5, 7]);
     ///
-    /// // Splitting a map into low and high halves, reusing the original map:
+    /// // 把一个映射拆成较小和较大的两半，并复用原来的映射：
     /// let mut map: BTreeMap<i32, i32> = (0..8).map(|x| (x, x)).collect();
     /// let low: BTreeMap<_, _> = map.extract_if(0..4, |_k, _v| true).collect();
     /// let high = map;
@@ -2751,7 +2751,7 @@ impl<K, V, A: AllocatorClone> BTreeMap<K, V, A> {
     ///    ("c", 3),
     /// ]);
     ///
-    /// // add 10 to the value if the key isn't "a"
+    /// // 如果键不是 "a"，就给值加上 10
     /// for (key, value) in map.iter_mut() {
     ///     if key != &"a" {
     ///         *value += 10;

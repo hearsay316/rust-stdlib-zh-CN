@@ -44,7 +44,7 @@ enum State<T, F> {
 /// println!("{}", *lazy);
 /// println!("{}", *lazy);
 ///
-/// // Prints:
+/// // 打印：
 /// //   ready
 /// //   initializing
 /// //   92

@@ -7,7 +7,16 @@ from pathlib import Path
 from typing import Any
 
 from .attrdoc import AttributeDocLexer, join_doc_fragments, unescape_string
-from .common import SCHEMA_VERSION, ToolError, make_line_id, parse_doc_line, write_jsonl
+from .common import (
+    SCHEMA_VERSION,
+    CodeLexState,
+    ToolError,
+    advance_code_lex_state,
+    make_line_id,
+    parse_doc_line,
+    split_comment,
+    write_jsonl,
+)
 
 DEFAULT_CRATES = ("core", "alloc", "std")
 _UNSUPPORTED_BLOCK_DOC_RE = re.compile(r"^[ \t]*/\*(?:\*|!)")
@@ -16,6 +25,47 @@ _DOC_ATTR_STRING_RE = re.compile(r'"((?:\\.|[^"\\])*)"')
 _FENCE_RE = re.compile(r"^[ \t]*(`{3,}|~{3,})(.*)$")
 _FENCE_START_RE = re.compile(r"(`{3,}|~{3,})")
 _PROSE_LETTERS_RE = re.compile(r"[A-Za-z]{2,}")
+# 示例代码块里的注释行：// 后面是写给读者看的说明文字（整行的注释、代码后面的行尾注释），
+# 示例里展示的 ///、//! 也一样。把一行拆成代码和注释见 common.split_comment。
+# rustdoc 认的特殊注释（隐藏行、忽略执行、报错位置标记等）：翻译了会改变文档的行为
+_DIRECTIVE_COMMENT_RE = re.compile(r"^(?:hide\b|ignore\b|no-run\b|compile_fail\b|should_panic\b|compile-flags|edition\s*:|[~^|])")
+# 注释里用反引号围起来的代码
+_COMMENT_CODE_RE = re.compile(r"`+[^`]*`+")
+# 注释掉的代码多以这些写法开头：属性、宏调用、花括号、=> 输出标记、带行号的代码清单。英文句子不会这样开头
+_CODE_START_RE = re.compile(r"^(?:#\[|#!?\[|\w+!\(|\{|\}|=>|\d+ \|)")
+# 以 Rust 关键字开头的注释多半是注释掉的代码（let y = …;、unsafe impl …），除非后面跟着一整句话
+_CODE_KEYWORD_RE = re.compile(r"^(?:let|use|impl|fn|pub|mod|struct|enum|trait|type|const|static|unsafe|extern|return|loop|mut|dyn|ref|move|where|crate|self|async|await)\b(?!')")
+# 注释掉的代码的其它写法（去掉反引号里的代码再看）：没有分号的 let x = …、
+# 以 impl/struct/enum/trait 开头并且带代码符号、以 if/for/while/match 开头并且带代码符号、单独一个函数调用
+_CODE_DECL_RE = re.compile(r"^(?:let|const|static)\s+(?:mut\s+)?[\w(:&\[][^=]*=")
+_CODE_LET_RE = re.compile(r"^let\s+(?:mut\s+)?\w+\s*[:=(]")
+_CODE_TYPE_RE = re.compile(r"^(?:pub\s+)?(?:unsafe\s+)?(?:impl|struct|enum|trait)\s")
+_CODE_CONTROL_RE = re.compile(r"^(?:if|else|for|while|loop|match)\b")
+# 说明文字里不会出现的代码符号（逗号、括号、冒号在说明里也常见，不算）
+_CODE_SYMBOL_RE = re.compile(r"[<>{};=|&\[\]]|::")
+# 以分号、花括号结尾的语句里面会有的符号
+_CODE_BODY_RE = re.compile(r"[({=:]")
+_CODE_SIGNAL_RE = re.compile(r"[{};=]|==|!=|&&|\|\||\blet\b")
+_CODE_CALL_RE = re.compile(r"^[\w:.]+\([^()]*\)[;)]?$")
+# 列出来的程序输出：[Ok("COW"), Err("No Cs")]
+_OUTPUT_LIST_RE = re.compile(r"^\[[^\]]*\(")
+# 很短的标注：只有这些值得翻（panics → 会 panic、UB → 未定义行为、or → 或者）
+_SHORT_NOTE_RE = re.compile(
+    r"^(?:or|panics?|panicking|fails?|failed|errors?|ub|ok|synchronize|use\s+\S.*\sinstead|inside\s+[\"“][^”\"]+[\"”])$",
+    re.IGNORECASE,
+)
+# 标注前面的箭头：<-- PANICS
+_LEADING_ARROW_RE = re.compile(r"^(?:<-+|←)\s*")
+# 一句话写完了的结尾：后面一行的注释不算它的续行
+_SENTENCE_END_RE = re.compile(r"[.:!?。：！？)\]\"`]$")
+# 续行里一个英文单词都没有时，至少得以句号结尾（`balance[Side::Left]`.）才值得翻
+_CONTINUATION_END_RE = re.compile(r"[.!?)。！？]$")
+_WORD_RE = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
+# 不是 Rust 代码的代码块：里面的 // 行是别的语言的注释或输出示例，不是 Rust 注释
+_NON_RUST_LANGS = frozenset(
+    "text txt console sh bash shell zsh powershell cmd bat c cpp cc h json toml yaml yml xml html svg css scss js "
+    "javascript ts typescript jsx tsx python py ruby go java kotlin swift objc plaintext".split()
+)
 # #[doc = include_str!("….md")]：引号里是相对当前源码文件的 Markdown 文档路径
 _INCLUDE_STR_PATH_RE = re.compile(r"\bdoc\s*=\s*include_str!\(\s*\"([^\"\n]+)\"")
 # #[doc = include_str!($Var)]：文件名由宏的调用处传入，同一个源码文件里以 .md 结尾的字符串就是候选
@@ -156,21 +206,142 @@ def _is_bare_fence(body: str) -> bool:
     return bool(match) and not match.group(2).strip()
 
 
-def _fence_update(body: str, fence: tuple[str, int] | None) -> tuple[bool, tuple[str, int] | None]:
+def _fence_lang(info: str) -> str:
+    """围栏信息串的第一个词（语言标记或 rustdoc 属性），小写；没有就是空串。"""
+    first = re.split(r"[\s,]+", info.strip(), maxsplit=1)[0]
+    return first.lower()
+
+
+class _Fence:
+    """打开着的代码围栏：围栏字符、长度，以及信息串的第一个词（语言标记或 rustdoc 属性）。"""
+
+    __slots__ = ("char", "length", "lang")
+
+    def __init__(self, char: str, length: int, info: str) -> None:
+        self.char = char
+        self.length = length
+        self.lang = _fence_lang(info)
+
+    @property
+    def rust(self) -> bool:
+        """rustdoc 按 Rust 代码处理的块：没有语言标记，或者标记不是别的语言。"""
+        return self.lang not in _NON_RUST_LANGS
+
+
+def _fence_update(body: str, fence: _Fence | None) -> tuple[bool, _Fence | None]:
+    """正文不在代码块里时返回 True；围栏标记本身和代码块里的行都返回 False。"""
     match = _FENCE_RE.match(body)
     if fence is None:
         if match:
             token = match.group(1)
-            return False, (token[0], len(token))
+            return False, _Fence(token[0], len(token), match.group(2))
         return True, None
     if (
         match
-        and match.group(1)[0] == fence[0]
-        and len(match.group(1)) >= fence[1]
+        and match.group(1)[0] == fence.char
+        and len(match.group(1)) >= fence.length
         and not match.group(2).strip()
     ):
         return False, None
     return False, fence
+
+
+def _prose_words(text: str) -> list[str]:
+    """注释里可能是英文单词的词：不算带下划线的标识符、路径和方法调用的组成部分、不足两个字母的名字。"""
+    plain = _COMMENT_CODE_RE.sub(" ", text)
+    words: list[str] = []
+    for match in _WORD_RE.finditer(plain):
+        word = match.group(0)
+        if "_" in word or sum(char.isalpha() for char in word) < 2:
+            continue
+        before = plain[max(0, match.start() - 2) : match.start()]
+        after = plain[match.end() : match.end() + 2]
+        if before.endswith(("::", ".")) or after.startswith(("::", "!(", "(")):
+            continue
+        words.append(word)
+    return words
+
+
+def _comment_part_is_prose(text: str, marker: str, continuation: bool) -> bool:
+    """注释符号后面、没有再套别的注释的文字是不是说明。
+
+    不算的情况：rustdoc 的特殊注释、注释掉的代码（以属性、宏调用、=> 开头，以分号或花括号结尾的语句，
+    let x = …、impl …、单独一个函数调用，或者以 Rust 关键字开头而后面不成一整句话）、只有数字或符号的、
+    列出来的程序输出、反引号跨了行的（这一行的代码片段不完整）。
+    找不到两个英文单词时，带句末标点或者带数字的单个单词也算（Prints:、Node 0），这样列出来的程序输出
+    （ready、92）不会被动；上一行的句子没写完时（continuation），哪怕只有一个词也算它的续行。
+    很短的标注（UB、panics、<-- PANICS）按清单放行。
+    示例里展示的文档注释的小节标题（# Safety）算说明。
+    """
+    if not text or _DIRECTIVE_COMMENT_RE.match(text):
+        return False
+    if marker != "//" and re.match(r"#{1,6} ", text):
+        return True
+    plain = _COMMENT_CODE_RE.sub("", text).strip()
+    if (
+        _CODE_START_RE.match(plain)
+        or _OUTPUT_LIST_RE.match(plain)
+        or _CODE_CALL_RE.match(plain)
+        or _CODE_DECL_RE.match(plain)
+        or _CODE_LET_RE.match(plain)
+    ):
+        return False
+    if plain.endswith((";", "{", ");", "{}", "};")) and _CODE_BODY_RE.search(plain):
+        return False
+    if plain.endswith("}") and (
+        _CODE_TYPE_RE.match(plain) or _CODE_KEYWORD_RE.match(plain) or _CODE_CONTROL_RE.match(plain)
+    ):
+        return False
+    if _CODE_TYPE_RE.match(plain) and _CODE_SYMBOL_RE.search(plain):
+        return False
+    if _CODE_CONTROL_RE.match(plain) and _CODE_SIGNAL_RE.search(plain):
+        return False
+    if text.count("`") % 2:
+        return False
+    words = _prose_words(text)
+    if len(words) >= 2 and not (_CODE_KEYWORD_RE.match(text) and len(words) < 3):
+        return True
+    if _CODE_KEYWORD_RE.match(text) and not continuation:
+        return False
+    if continuation:
+        return bool(words) or bool(_CONTINUATION_END_RE.search(text))
+    if bool(words) and (text[-1] in ".:!?" or any(char.isdigit() for char in text)):
+        return True
+    return bool(_SHORT_NOTE_RE.match(_LEADING_ARROW_RE.sub("", text)))
+
+
+def _comment_is_prose(text: str, marker: str, continuation: bool = False) -> bool:
+    """注释符号后面的文字是不是可以翻译的说明。"""
+    text = text.strip()
+    if not text:
+        return False
+    head, sep, tail = text.rpartition("//")
+    if sep and head.strip() and tail.strip():
+        # 注释掉的代码后面又跟了一个标注（let x = 1; // or、assert!(…); // panics）：代码不用翻，标注单独判断
+        return _comment_part_is_prose(tail.strip(), marker, continuation) or _comment_part_is_prose(head.strip(), marker, False)
+    return _comment_part_is_prose(text, marker, continuation)
+
+
+def _code_block_line(body: str, fence: _Fence, state: CodeLexState, continuation: bool = False) -> tuple[bool, bool]:
+    """示例代码块里的一行：更新块内的词法状态，返回（它是不是可以翻译的注释行，它是不是一句没写完的注释）。
+
+    continuation 为真表示上一行是可以翻译的注释而且句子没写完，这一行的注释即使只有一两个词也算续行。
+    """
+    stripped = body.lstrip()
+    if stripped.startswith("# "):
+        # 隐藏行读者看不到，但它后面的代码是示例的一部分
+        advance_code_lex_state(stripped[1:], state)
+        return False, False
+    neutral = state.neutral
+    if not neutral or not fence.rust:
+        advance_code_lex_state(body, state)
+        return False, False
+    comment = split_comment(body)
+    advance_code_lex_state(body, state)
+    if comment is None:
+        return False, False
+    eligible = _comment_is_prose(comment["text"], comment["marker"], continuation)
+    return eligible, eligible and not _SENTENCE_END_RE.search(comment["text"].strip())
 
 
 def _record(relative: str, line_number: int, line: str, kind: str, eligible: bool, **extra: Any) -> dict[str, Any]:
@@ -195,7 +366,7 @@ def _attribute_doc_record(
     literals: list,
     lexer: AttributeDocLexer,
     unfinished_before: bool,
-    fence_before: tuple[str, int] | None,
+    fence_before: _Fence | None,
     record_always: bool = False,
 ) -> dict[str, Any] | None:
     """属性行里有 doc = 提供的文档文字时，生成一条清单记录；否则返回 None。
@@ -257,11 +428,29 @@ def _markdown_rows(path: Path, source_root: Path) -> list[dict[str, Any]]:
         raise ToolError(f"文档不是 UTF-8：{path}（字节位置 {exc.start}）") from exc
     relative = path.relative_to(source_root).as_posix()
     records: list[dict[str, Any]] = []
-    fence: tuple[str, int] | None = None
+    fence: _Fence | None = None
+    code_state: CodeLexState | None = None
+    open_comment = False
     for line_number, line in enumerate(text.splitlines(), 1):
+        opened = fence is None
         eligible, fence = _fence_update(line, fence)
-        eligible = eligible and bool(line.strip())
-        records.append(_record(relative, line_number, line, "md", eligible))
+        if opened and fence is not None:
+            code_state = CodeLexState()
+            open_comment = False
+        extra: dict[str, Any] = {}
+        if fence is None:
+            # 代码块外面，或者这一行是围栏的结束标记
+            eligible = eligible and bool(line.strip())
+        elif opened:
+            # 围栏的开始标记
+            eligible = False
+        else:
+            # 示例代码块里的一行：注释行的说明文字可以翻译
+            assert code_state is not None
+            eligible, open_comment = _code_block_line(line, fence, code_state, open_comment)
+            if eligible:
+                extra["comment"] = True
+        records.append(_record(relative, line_number, line, "md", eligible, **extra))
     return records
 
 
@@ -276,7 +465,9 @@ def _scan_file(path: Path, source_root: Path, crate: str) -> tuple[list[dict[str
     relative = path.relative_to(source_root).as_posix()
     lines = text.splitlines()
     state = LexState()
-    fence: tuple[str, int] | None = None
+    fence: _Fence | None = None
+    code_state: CodeLexState | None = None
+    open_comment = False
     fence_from_attribute = False
     fence_fresh = False
     attribute_depth = 0
@@ -294,9 +485,20 @@ def _scan_file(path: Path, source_root: Path, crate: str) -> tuple[list[dict[str
             eligible, fence = _fence_update(doc["body"], fence)
             if opened and fence is not None:
                 fence_from_attribute = False
+                code_state = CodeLexState()
+                open_comment = False
             fence_fresh = False
-            eligible = eligible and bool(doc["body"].strip())
-            records.append(_record(relative, line_number, line, "inner" if doc["marker"] == "//!" else "outer", eligible))
+            extra: dict[str, Any] = {}
+            if fence is not None and not opened:
+                # 示例代码块里的一行：注释行的说明文字可以翻译，其余是代码
+                if code_state is None:
+                    code_state = CodeLexState()
+                eligible, open_comment = _code_block_line(doc["body"], fence, code_state, open_comment)
+                if eligible:
+                    extra["comment"] = True
+            else:
+                eligible = eligible and bool(doc["body"].strip())
+            records.append(_record(relative, line_number, line, "inner" if doc["marker"] == "//!" else "outer", eligible, **extra))
             # 行文档注释会吞掉本行剩余内容，不改变 Rust 词法状态。
             continue
 
@@ -348,6 +550,7 @@ def _scan_file(path: Path, source_root: Path, crate: str) -> tuple[list[dict[str
                 if opened and fence is not None:
                     fence_from_attribute = True
                     fence_fresh = True
+                    code_state = CodeLexState()
             if fence is None:
                 fence_from_attribute = False
                 fence_fresh = False
@@ -435,6 +638,7 @@ def extract_catalog(source_root: Path, crates: tuple[str, ...]) -> tuple[list[di
         "markdown_files": len(markdown_files),
         "markdown_lines": count("md", True) + count("md", False),
         "markdown_translatable_lines": count("md", True),
+        "example_comment_lines": sum(1 for row in records if row.get("comment")),
         "warnings": warnings,
     }
     return records, report

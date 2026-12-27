@@ -19,7 +19,7 @@ use crate::io::Result;
 /// fn main() -> io::Result<()> {
 ///     let mut f = File::open("foo.txt")?;
 ///
-///     // move the cursor 42 bytes from the start of the file
+///     // 把游标移动到从文件开头数 42 个字节的位置
 ///     f.seek(SeekFrom::Start(42))?;
 ///     Ok(())
 /// }

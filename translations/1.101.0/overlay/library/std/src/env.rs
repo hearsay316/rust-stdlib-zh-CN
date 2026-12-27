@@ -123,7 +123,7 @@ impl !Sync for VarsOs {}
 /// # <a id="examples"></a>示例
 ///
 /// ```
-/// // Print all environment variables.
+/// // 打印所有的环境变量。
 /// for (key, value) in std::env::vars() {
 ///     println!("{key}: {value}");
 /// }
@@ -151,7 +151,7 @@ pub fn vars() -> Vars {
 /// # <a id="examples"></a>示例
 ///
 /// ```
-/// // Print all environment variables.
+/// // 打印所有的环境变量。
 /// for (key, value) in std::env::vars_os() {
 ///     println!("{key:?}: {value:?}");
 /// }
@@ -878,7 +878,7 @@ pub struct ArgsOs {
 /// ```
 /// use std::env;
 ///
-/// // Prints each argument on a separate line
+/// // 把每个参数单独打印在一行上
 /// for argument in env::args() {
 ///     println!("{argument}");
 /// }
@@ -913,7 +913,7 @@ pub fn args() -> Args {
 /// ```
 /// use std::env;
 ///
-/// // Prints each argument on a separate line
+/// // 把每个参数单独打印在一行上
 /// for argument in env::args_os() {
 ///     println!("{argument:?}");
 /// }

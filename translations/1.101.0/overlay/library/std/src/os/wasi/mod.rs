@@ -20,7 +20,7 @@
 //!     let f = File::create("foo.txt")?;
 //!     let fd = f.as_raw_fd();
 //!
-//!     // use fd with native WASI bindings
+//!     // 把 fd 和原生的 WASI 绑定（调用系统接口的代码）一起使用
 //!
 //!     Ok(())
 //! }

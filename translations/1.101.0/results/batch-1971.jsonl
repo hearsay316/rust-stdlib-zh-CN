@@ -1,0 +1,31 @@
+{"id":"library/core/src/pin.rs:88:36b1fb204f34","translation":"//! // 这里我们遮蔽（用同名新变量盖住旧变量）了这个变量。这代表一次语义上的移动，因此也可能"}
+{"id":"library/core/src/pin.rs:89:f2e5fe8c1d59","translation":"//! // 带来一次物理上的内存*移动*"}
+{"id":"library/core/src/pin.rs:92:9cd41334eca4","translation":"//! // 可能会 panic！"}
+{"id":"library/core/src/pin.rs:296:247b694fa790","translation":"//!     // 去掉自动实现的 `Unpin` 约束，以表明这个类型带有一些"}
+{"id":"library/core/src/pin.rs:297:9f8c0c98141c","translation":"//!     // 对地址敏感的状态。这对我们期望的固定（pinning）"}
+{"id":"library/core/src/pin.rs:298:0fcea26bdddf","translation":"//!     // 保证能够成立必不可少，下文会进一步讨论。"}
+{"id":"library/core/src/pin.rs:307:4c2d2ea49f02","translation":"//!                 // SAFETY: 我们不会把值从 self 中移出"}
+{"id":"library/core/src/pin.rs:316:b1b77304a362","translation":"//! // 1. 创建这个值，此时它还没有进入对地址敏感的状态"}
+{"id":"library/core/src/pin.rs:319:53c85db6082f","translation":"//! // 2. 把这个值放到一个固定指针后面来固定（pin）它，从而使它"}
+{"id":"library/core/src/pin.rs:320:8f45fb6a535c","translation":"//! // 进入对地址敏感的状态"}
+{"id":"library/core/src/pin.rs:324:789053f8ab04","translation":"//! // 试图访问 `tracker`，或者把 `ptr_to_pinned_tracker` 传给任何需要"}
+{"id":"library/core/src/pin.rs:325:33bc9a60719d","translation":"//! // 以可变方式访问它未固定版本的东西，都不再能通过编译"}
+{"id":"library/core/src/pin.rs:327:e5d91cb66420","translation":"//! // 3. 现在我们可以认为这个跟踪器的值永远不会被移动，因此"}
+{"id":"library/core/src/pin.rs:328:6391786299e0","translation":"//! // 这永远不会 panic！"}
+{"id":"library/core/src/pin.rs:412:7d932c6a4705","translation":"//! /// 这是一个自引用（自己的字段指向自己内部）的结构体，因为 `self.slice` 指向 `self.data` 的内部。"}
+{"id":"library/core/src/pin.rs:414:47dbf884504a","translation":"//!     /// 底层缓冲区（真正存放数据的地方）。"}
+{"id":"library/core/src/pin.rs:416:ce9411ddbaef","translation":"//!     /// 指向 `self.data`，我们知道它本身不为空。用裸指针（不经安全检查的指针）是因为用普通引用"}
+{"id":"library/core/src/pin.rs:417:a4426858efb6","translation":"//!     /// 做不到这一点。"}
+{"id":"library/core/src/pin.rs:419:9ce5b9b0e246","translation":"//!     /// 去掉 `Unpin`，这样它一旦构造完成，就不能再从 `Pin` 里被移出去。"}
+{"id":"library/core/src/pin.rs:424:3bf561c7a0de","translation":"//!     /// 创建一个新的 `Unmovable`。"}
+{"id":"library/core/src/pin.rs:426:7261006945bd","translation":"//!     /// 为了确保数据不会移动，我们把它放到堆上，装进一个固定用的 Box 里。"}
+{"id":"library/core/src/pin.rs:427:97ac8be398e4","translation":"//!     /// 注意，数据被固定了，但负责固定它的 `Pin<Box<Self>>`"}
+{"id":"library/core/src/pin.rs:428:ae3ceea1960e","translation":"//!     /// 自己仍然可以被移动。这很重要，因为它意味着我们可以把这个固定用的"}
+{"id":"library/core/src/pin.rs:429:a83a5abd5d1a","translation":"//!     /// 指针从函数中返回，而这本身就是一种移动！"}
+{"id":"library/core/src/pin.rs:433:3925c1d96533","translation":"//!             // 我们等数据就位之后才创建这个指针，"}
+{"id":"library/core/src/pin.rs:434:49b9d3e42811","translation":"//!             // 否则它在开始之前就已经移动过了。"}
+{"id":"library/core/src/pin.rs:438:c44a7e6d8cdf","translation":"//!         // 首先我们把数据放进一个 Box 里，这里就是它最终的安身之处"}
+{"id":"library/core/src/pin.rs:441:8926318a5234","translation":"//!         // 然后让 slice 字段指向 box 里那份数据中正确的部分。"}
+{"id":"library/core/src/pin.rs:442:2ae69ade0f7b","translation":"//!         // 从现在起，我们必须确保不移动 box 里的数据。"}
+{"id":"library/core/src/pin.rs:445:200b6d56c7fd","translation":"//!         // 为此，我们用一个固定用的"}
+{"id":"library/core/src/pin.rs:446:21e8bebde929","translation":"//!         // （用 `Pin` 包装的）指针指向它，把数据原地固定住。"}

@@ -50,12 +50,12 @@ use super::TrustedLen;
 /// 为你自己的类型实现 `FromIterator`：
 ///
 /// ```
-/// // A sample collection, that's just a wrapper over Vec<T>
+/// // 一个示例集合，它只是对 Vec<T> 的一层包装
 /// #[derive(Debug)]
 /// struct MyCollection(Vec<i32>);
 ///
-/// // Let's give it some methods so we can create one and add things
-/// // to it.
+/// // 我们给它加几个方法，用来创建它并往里面
+/// // 添加东西。
 /// impl MyCollection {
 ///     fn new() -> MyCollection {
 ///         MyCollection(Vec::new())
@@ -66,7 +66,7 @@ use super::TrustedLen;
 ///     }
 /// }
 ///
-/// // and we'll implement FromIterator
+/// // 我们再来实现 FromIterator
 /// impl FromIterator<i32> for MyCollection {
 ///     fn from_iter<I: IntoIterator<Item=i32>>(iter: I) -> Self {
 ///         let mut c = MyCollection::new();
@@ -79,15 +79,15 @@ use super::TrustedLen;
 ///     }
 /// }
 ///
-/// // Now we can make a new iterator...
+/// // 现在我们可以创建一个新的迭代器……
 /// let iter = (0..5).into_iter();
 ///
-/// // ... and make a MyCollection out of it
+/// // ……然后用它来做一个 MyCollection
 /// let c = MyCollection::from_iter(iter);
 ///
 /// assert_eq!(c.0, vec![0, 1, 2, 3, 4]);
 ///
-/// // collect works too!
+/// // 用 collect 也可以！
 ///
 /// let iter = (0..5).into_iter();
 /// let c: MyCollection = iter.collect();
@@ -179,12 +179,12 @@ pub trait FromIterator<T>: Sized {
 /// 为你自己的类型实现 `IntoIterator`：
 ///
 /// ```
-/// // A sample collection, that's just a wrapper over Vec<T>
+/// // 一个示例集合，它只是对 Vec<T> 的一层包装
 /// #[derive(Debug)]
 /// struct MyCollection(Vec<i32>);
 ///
-/// // Let's give it some methods so we can create one and add things
-/// // to it.
+/// // 我们给它加几个方法，用来创建它并往里面
+/// // 添加东西。
 /// impl MyCollection {
 ///     fn new() -> MyCollection {
 ///         MyCollection(Vec::new())
@@ -195,7 +195,7 @@ pub trait FromIterator<T>: Sized {
 ///     }
 /// }
 ///
-/// // and we'll implement IntoIterator
+/// // 我们再来实现 IntoIterator
 /// impl IntoIterator for MyCollection {
 ///     type Item = i32;
 ///     type IntoIter = std::vec::IntoIter<Self::Item>;
@@ -205,15 +205,15 @@ pub trait FromIterator<T>: Sized {
 ///     }
 /// }
 ///
-/// // Now we can make a new collection...
+/// // 现在我们可以创建一个新的集合……
 /// let mut c = MyCollection::new();
 ///
-/// // ... add some stuff to it ...
+/// // ……往里面加一些东西……
 /// c.add(0);
 /// c.add(1);
 /// c.add(2);
 ///
-/// // ... and then turn it into an Iterator:
+/// // ……然后把它变成一个 Iterator：
 /// for (i, n) in c.into_iter().enumerate() {
 ///     assert_eq!(i as i32, n);
 /// }
@@ -338,7 +338,7 @@ const impl<I: [const] Iterator> IntoIterator for I {
 /// 基本用法：
 ///
 /// ```
-/// // You can extend a String with some chars:
+/// // 你可以用一些字符来扩展一个 String：
 /// let mut message = String::from("The first three letters are: ");
 ///
 /// message.extend(&['a', 'b', 'c']);
@@ -349,12 +349,12 @@ const impl<I: [const] Iterator> IntoIterator for I {
 /// 实现 `Extend`：
 ///
 /// ```
-/// // A sample collection, that's just a wrapper over Vec<T>
+/// // 一个示例集合，它只是对 Vec<T> 的一层包装
 /// #[derive(Debug)]
 /// struct MyCollection(Vec<i32>);
 ///
-/// // Let's give it some methods so we can create one and add things
-/// // to it.
+/// // 我们给它加几个方法，用来创建它并往里面
+/// // 添加东西。
 /// impl MyCollection {
 ///     fn new() -> MyCollection {
 ///         MyCollection(Vec::new())
@@ -365,16 +365,16 @@ const impl<I: [const] Iterator> IntoIterator for I {
 ///     }
 /// }
 ///
-/// // since MyCollection has a list of i32s, we implement Extend for i32
+/// // 因为 MyCollection 里装的是一个 i32 的列表，所以我们为 i32 实现 Extend
 /// impl Extend<i32> for MyCollection {
 ///
-///     // This is a bit simpler with the concrete type signature: we can call
-///     // extend on anything which can be turned into an Iterator which gives
-///     // us i32s. Because we need i32s to put into MyCollection.
+///     // 用具体的类型签名写起来要简单一些：我们可以对任何
+///     // 能变成迭代器的东西调用 extend，只要它给出的是
+///     // i32。因为我们需要 i32 才能放进 MyCollection。
 ///     fn extend<I: IntoIterator<Item=i32>>(&mut self, iter: I) {
 ///
-///         // The implementation is very straightforward: loop through the
-///         // iterator, and add() each element to ourselves.
+///         // 实现非常简单：遍历这个
+///         // 迭代器，把每个元素用 add() 加到我们自己身上。
 ///         for elem in iter {
 ///             self.add(elem);
 ///         }
@@ -387,10 +387,10 @@ const impl<I: [const] Iterator> IntoIterator for I {
 /// c.add(6);
 /// c.add(7);
 ///
-/// // let's extend our collection with three more numbers
+/// // 我们再用三个数字来扩展我们的集合
 /// c.extend(vec![1, 2, 3]);
 ///
-/// // we've added these elements onto the end
+/// // 我们把这些元素加到了末尾
 /// assert_eq!("MyCollection([5, 6, 7, 1, 2, 3])", format!("{c:?}"));
 /// ```
 #[stable(feature = "rust1", since = "1.0.0")]
@@ -405,7 +405,7 @@ pub trait Extend<T> {
     /// # <a id="examples"></a>示例
     ///
     /// ```
-    /// // You can extend a String with some chars:
+    /// // 你可以用一些字符来扩展一个 String：
     /// let mut message = String::from("abc");
     ///
     /// message.extend(['d', 'e', 'f'].iter());
@@ -472,13 +472,13 @@ where
     ///
     /// # <a id="examples"></a>示例
     /// ```
-    /// // Example given for a 2-tuple, but 1- through 12-tuples are supported
+    /// // 这里以 2 元组为例，但 1 元组到 12 元组都受支持
     /// let mut tuple = (vec![0], vec![1]);
     /// tuple.extend([(2, 3), (4, 5), (6, 7)]);
     /// assert_eq!(tuple.0, [0, 2, 4, 6]);
     /// assert_eq!(tuple.1, [1, 3, 5, 7]);
     ///
-    /// // also allows for arbitrarily nested tuples as elements
+    /// // 也允许用任意嵌套的元组作为元素
     /// let mut nested_tuple = (vec![1], (vec![2], vec![3]));
     /// nested_tuple.extend([(4, (5, 6)), (7, (8, 9))]);
     ///
@@ -515,7 +515,7 @@ where
 /// # fn main() -> Result<(), core::num::ParseIntError> {
 /// let string = "1,2,123,4";
 ///
-/// // Example given for a 2-tuple, but 1- through 12-tuples are supported
+/// // 这里以 2 元组为例，但 1 元组到 12 元组都受支持
 /// let (numbers, lengths): (Vec<_>, Vec<_>) = string
 ///     .split(',')
 ///     .map(|s| s.parse().map(|n: u32| (n, s.len())))

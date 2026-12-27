@@ -307,9 +307,9 @@ impl Error {
     /// }
     ///
     /// fn main() {
-    ///     // Will print "raw OS error: ...".
+    ///     // 会打印 "raw OS error: ..."。
     ///     print_os_error(&Error::last_os_error());
-    ///     // Will print "Not an OS error".
+    ///     // 会打印 "Not an OS error"。
     ///     print_os_error(&Error::new(ErrorKind::Other, "oh no!"));
     /// }
     /// ```
@@ -346,9 +346,9 @@ impl Error {
     /// }
     ///
     /// fn main() {
-    ///     // Will print "No inner error".
+    ///     // 会打印 "No inner error"。
     ///     print_error(&Error::last_os_error());
-    ///     // Will print "Inner error: ...".
+    ///     // 会打印 "Inner error: ..."。
     ///     print_error(&Error::new(ErrorKind::Other, "oh no!"));
     /// }
     /// ```
@@ -421,9 +421,9 @@ impl Error {
     /// }
     ///
     /// fn main() {
-    ///     // Will print "No inner error".
+    ///     // 会打印 "No inner error"。
     ///     print_error(&change_error(Error::last_os_error()));
-    ///     // Will print "Inner error: ...".
+    ///     // 会打印 "Inner error: ..."。
     ///     print_error(&change_error(Error::new(ErrorKind::Other, MyError::new())));
     /// }
     /// ```
@@ -459,10 +459,10 @@ impl Error {
     /// }
     ///
     /// fn main() {
-    ///     // As no error has (visibly) occurred, this may print anything!
-    ///     // It likely prints a placeholder for unidentified (non-)errors.
+    ///     // 由于（表面上）没有发生任何错误，这里可能会打印出任何内容！
+    ///     // 它很可能会打印一个占位用的说明，用来代表未识别的（其实并不存在的）错误。
     ///     print_error(Error::last_os_error());
-    ///     // Will print "AddrInUse".
+    ///     // 会打印 "AddrInUse"。
     ///     print_error(Error::new(ErrorKind::AddrInUse, "oh no!"));
     /// }
     /// ```

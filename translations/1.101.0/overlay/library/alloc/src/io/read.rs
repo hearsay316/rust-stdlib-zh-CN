@@ -43,18 +43,18 @@ use crate::vec::Vec;
 ///     let mut f = File::open("foo.txt")?;
 ///     let mut buffer = [0; 10];
 ///
-///     // read up to 10 bytes
+///     // 最多读取 10 个字节
 ///     f.read(&mut buffer)?;
 ///
 ///     let mut buffer = Vec::new();
-///     // read the whole file
+///     // 读取整个文件
 ///     f.read_to_end(&mut buffer)?;
 ///
-///     // read into a String, so that you don't need to do the conversion.
+///     // 读入一个 String，这样你就不用再做转换了。
 ///     let mut buffer = String::new();
 ///     f.read_to_string(&mut buffer)?;
 ///
-///     // and more! See the other methods for more details.
+///     // 还有更多！详情请看其他方法。
 ///     Ok(())
 /// }
 /// ```
@@ -69,10 +69,10 @@ use crate::vec::Vec;
 ///     let mut b = "This string will be read".as_bytes();
 ///     let mut buffer = [0; 10];
 ///
-///     // read up to 10 bytes
+///     // 最多读取 10 个字节
 ///     b.read(&mut buffer)?;
 ///
-///     // etc... it works exactly as a File does!
+///     // 等等……它用起来和 File 完全一样！
 ///     Ok(())
 /// }
 /// ```
@@ -156,7 +156,7 @@ pub trait Read {
     ///     let mut f = File::open("foo.txt")?;
     ///     let mut buffer = [0; 10];
     ///
-    ///     // read up to 10 bytes
+    ///     // 最多读取 10 个字节
     ///     let n = f.read(&mut buffer[..])?;
     ///
     ///     println!("The bytes: {:?}", &buffer[..n]);
@@ -232,7 +232,7 @@ pub trait Read {
     ///     let mut f = File::open("foo.txt")?;
     ///     let mut buffer = Vec::new();
     ///
-    ///     // read the whole file
+    ///     // 读取整个文件
     ///     f.read_to_end(&mut buffer)?;
     ///     Ok(())
     /// }
@@ -263,8 +263,8 @@ pub trait Read {
     ///         dest_vec.try_reserve(src_buf.len())?;
     ///         dest_vec.extend_from_slice(src_buf);
     ///
-    ///         // Any irreversible side effects should happen after `try_reserve` succeeds,
-    ///         // to avoid losing data on allocation error.
+    ///         // 任何不可逆的副作用（对外部造成的改变）都应该在 `try_reserve` 成功之后才发生，
+    ///         // 以免在分配出错时丢失数据。
     ///         let read = src_buf.len();
     ///         self.example_datasource.consume(read);
     ///     }
@@ -387,7 +387,7 @@ pub trait Read {
     ///     let mut f = File::open("foo.txt")?;
     ///     let mut buffer = [0; 10];
     ///
-    ///     // read exactly 10 bytes
+    ///     // 正好读取 10 个字节
     ///     f.read_exact(&mut buffer)?;
     ///     Ok(())
     /// }
@@ -459,12 +459,12 @@ pub trait Read {
     ///     {
     ///         let reference = f.by_ref();
     ///
-    ///         // read at most 5 bytes
+    ///         // 最多读取 5 个字节
     ///         reference.take(5).read_to_end(&mut buffer)?;
     ///
-    ///     } // drop our &mut reference so we can use f again
+    ///     } // 丢弃我们的 &mut 引用，这样就能再次使用 f 了
     ///
-    ///     // original file still usable, read the rest
+    ///     // 原来的文件仍然可用，读取剩下的部分
     ///     f.read_to_end(&mut other_buffer)?;
     ///     Ok(())
     /// }
@@ -549,8 +549,8 @@ pub trait Read {
     ///     let mut handle = f1.chain(f2);
     ///     let mut buffer = String::new();
     ///
-    ///     // read the value into a String. We could use any Read method here,
-    ///     // this is just one example.
+    ///     // 把值读进一个 String。这里我们可以用任何 Read 方法，
+    ///     // 这只是一个例子。
     ///     handle.read_to_string(&mut buffer)?;
     ///     Ok(())
     /// }
@@ -586,7 +586,7 @@ pub trait Read {
     ///     let f = File::open("foo.txt")?;
     ///     let mut buffer = [0; 5];
     ///
-    ///     // read at most five bytes
+    ///     // 最多读取五个字节
     ///     let mut handle = f.take(5);
     ///
     ///     handle.read(&mut buffer)?;

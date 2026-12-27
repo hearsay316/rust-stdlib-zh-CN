@@ -150,24 +150,24 @@
 //! Rust 2024 之前的版次：
 //!
 //! ```rust,edition2021
-//! // Rust 2015, 2018, and 2021:
+//! // Rust 2015、2018 和 2021：
 //!
 //! # #![allow(boxed_slice_into_iter)] // override our `deny(warnings)`
 //! let boxed_slice: Box<[i32]> = vec![0; 3].into_boxed_slice();
 //!
-//! // This creates a slice iterator, producing references to each value.
+//! // 这会创建一个切片迭代器，逐个给出指向每个值的引用。
 //! for item in boxed_slice.into_iter().enumerate() {
 //!     let (i, x): (usize, &i32) = item;
 //!     println!("boxed_slice[{i}] = {x}");
 //! }
 //!
-//! // The `boxed_slice_into_iter` lint suggests this change for future compatibility:
+//! // `boxed_slice_into_iter` 这条 lint（编译器给出的代码检查提醒）建议这样改，以便兼容以后的版本：
 //! for item in boxed_slice.iter().enumerate() {
 //!     let (i, x): (usize, &i32) = item;
 //!     println!("boxed_slice[{i}] = {x}");
 //! }
 //!
-//! // You can explicitly iterate a boxed slice by value using `IntoIterator::into_iter`
+//! // 可以用 `IntoIterator::into_iter` 明确地按值逐个遍历盒装切片
 //! for item in IntoIterator::into_iter(boxed_slice).enumerate() {
 //!     let (i, x): (usize, i32) = item;
 //!     println!("boxed_slice[{i}] = {x}");
@@ -380,7 +380,7 @@ impl<T> Box<T> {
     ///
     /// ```
     /// let mut five = Box::<u32>::new_uninit();
-    /// // Deferred initialization:
+    /// // 延后初始化：
     /// five.write(5);
     /// let five = unsafe { five.assume_init() };
     ///
@@ -471,7 +471,7 @@ impl<T> Box<T> {
     /// #![feature(allocator_ext)]
     ///
     /// let mut five = Box::<u32>::try_new_uninit()?;
-    /// // Deferred initialization:
+    /// // 延后初始化：
     /// five.write(5);
     /// let five = unsafe { five.assume_init() };
     ///
@@ -573,7 +573,7 @@ impl<T, A: Allocator> Box<T, A> {
     /// use std::alloc::System;
     ///
     /// let mut five = Box::<u32, _>::new_uninit_in(System);
-    /// // Deferred initialization:
+    /// // 延后初始化：
     /// five.write(5);
     /// let five = unsafe { five.assume_init() };
     ///
@@ -603,7 +603,7 @@ impl<T, A: Allocator> Box<T, A> {
     /// use std::alloc::System;
     ///
     /// let mut five = Box::<u32, _>::try_new_uninit_in(System)?;
-    /// // Deferred initialization:
+    /// // 延后初始化：
     /// five.write(5);
     /// let five = unsafe { five.assume_init() };
     ///
@@ -770,11 +770,11 @@ impl<T, A: Allocator> Box<T, A> {
     /// ```
     /// let c = Box::new(5);
     ///
-    /// // take the value out of the box
+    /// // 把值从盒子里取出来
     /// let (value, uninit) = Box::take(c);
     /// assert_eq!(value, 5);
     ///
-    /// // reuse the box for a second value
+    /// // 复用这个盒子，再装第二个值
     /// let c = Box::write(uninit, 6);
     /// assert_eq!(*c, 6);
     /// ```
@@ -1008,7 +1008,7 @@ impl<T> Box<[T]> {
     ///
     /// ```
     /// let mut values = Box::<[u32]>::new_uninit_slice(3);
-    /// // Deferred initialization:
+    /// // 延后初始化：
     /// values[0].write(1);
     /// values[1].write(2);
     /// values[2].write(3);
@@ -1057,7 +1057,7 @@ impl<T> Box<[T]> {
     /// #![feature(allocator_ext)]
     ///
     /// let mut values = Box::<[u32]>::try_new_uninit_slice(3)?;
-    /// // Deferred initialization:
+    /// // 延后初始化：
     /// values[0].write(1);
     /// values[1].write(2);
     /// values[2].write(3);
@@ -1135,7 +1135,7 @@ impl<T, A: Allocator> Box<[T], A> {
     /// use std::alloc::System;
     ///
     /// let mut values = Box::<[u32], _>::new_uninit_slice_in(3, System);
-    /// // Deferred initialization:
+    /// // 延后初始化：
     /// values[0].write(1);
     /// values[1].write(2);
     /// values[2].write(3);
@@ -1190,7 +1190,7 @@ impl<T, A: Allocator> Box<[T], A> {
     /// use std::alloc::System;
     ///
     /// let mut values = Box::<[u32], _>::try_new_uninit_slice_in(3, System)?;
-    /// // Deferred initialization:
+    /// // 延后初始化：
     /// values[0].write(1);
     /// values[1].write(2);
     /// values[2].write(3);
@@ -1313,7 +1313,7 @@ impl<T, A: Allocator> Box<mem::MaybeUninit<T>, A> {
     ///
     /// ```
     /// let mut five = Box::<u32>::new_uninit();
-    /// // Deferred initialization:
+    /// // 延后初始化：
     /// five.write(5);
     /// let five: Box<u32> = unsafe { five.assume_init() };
     ///
@@ -1346,8 +1346,8 @@ impl<T, A: Allocator> Box<mem::MaybeUninit<T>, A> {
     ///     *place = i;
     /// }
     ///
-    /// // The optimizer may be able to elide this copy, so previous code writes
-    /// // to heap directly.
+    /// // 优化器也许能省掉这次复制，所以前面的代码直接
+    /// // 写到堆上。
     /// let big_box = Box::write(big_box, array);
     ///
     /// for (i, x) in big_box.iter().enumerate() {
@@ -1382,7 +1382,7 @@ impl<T, A: Allocator> Box<[mem::MaybeUninit<T>], A> {
     ///
     /// ```
     /// let mut values = Box::<[u32]>::new_uninit_slice(3);
-    /// // Deferred initialization:
+    /// // 延后初始化：
     /// values[0].write(1);
     /// values[1].write(2);
     /// values[2].write(3);
@@ -1441,9 +1441,9 @@ impl<T: ?Sized> Box<T> {
     ///
     /// unsafe {
     ///     let ptr = alloc(Layout::new::<i32>()) as *mut i32;
-    ///     // In general .write is required to avoid attempting to destruct
-    ///     // the (uninitialized) previous contents of `ptr`, though for this
-    ///     // simple example `*ptr = 5` would have worked as well.
+    ///     // 一般来说必须用 .write，避免尝试析构
+    ///     // `ptr` 原来的（未初始化的）内容；不过在这个
+    ///     // 简单的例子里，直接写 `*ptr = 5` 也行。
     ///     ptr.write(5);
     ///     let x = Box::from_raw(ptr);
     /// }
@@ -1502,8 +1502,8 @@ impl<T: ?Sized> Box<T> {
     /// unsafe {
     ///     let non_null = NonNull::new(alloc(Layout::new::<i32>()).cast::<i32>())
     ///         .expect("alloc should have successfully allocated memory");
-    ///     // In general .write is required to avoid attempting to destruct
-    ///     // the (uninitialized) previous contents of `non_null`.
+    ///     // 一般来说必须用 .write，避免尝试析构
+    ///     // `non_null` 原来的（未初始化的）内容。
     ///     non_null.write(5);
     ///     let x = Box::from_non_null(non_null);
     /// }
@@ -1697,9 +1697,9 @@ impl<T: ?Sized, A: Allocator> Box<T, A> {
     ///
     /// unsafe {
     ///     let ptr = System.allocate(Layout::new::<i32>())?.as_mut_ptr() as *mut i32;
-    ///     // In general .write is required to avoid attempting to destruct
-    ///     // the (uninitialized) previous contents of `ptr`, though for this
-    ///     // simple example `*ptr = 5` would have worked as well.
+    ///     // 一般来说必须用 .write，避免尝试析构
+    ///     // `ptr` 原来的（未初始化的）内容；不过在这个
+    ///     // 简单的例子里，直接写 `*ptr = 5` 也行。
     ///     ptr.write(5);
     ///     let x = Box::from_raw_in(ptr, System);
     /// }
@@ -1757,8 +1757,8 @@ impl<T: ?Sized, A: Allocator> Box<T, A> {
     ///
     /// unsafe {
     ///     let non_null = System.allocate(Layout::new::<i32>())?.cast::<i32>();
-    ///     // In general .write is required to avoid attempting to destruct
-    ///     // the (uninitialized) previous contents of `non_null`.
+    ///     // 一般来说必须用 .write，以免试图析构（清理掉）
+    ///     // `non_null` 原先的内容（这部分还没有初始化）。
     ///     non_null.write(5);
     ///     let x = Box::from_non_null_in(non_null, System);
     /// }
@@ -1918,7 +1918,7 @@ impl<T: ?Sized, A: Allocator> Box<T, A> {
     ///     ptr1.write(1);
     ///     let ptr2 = Box::as_mut_ptr(&mut b);
     ///     ptr2.write(2);
-    ///     // Notably, the write to `ptr2` did *not* invalidate `ptr1`:
+    ///     // 注意，向 `ptr2` 写入并*没有*让 `ptr1` 失效：
     ///     ptr1.write(3);
     /// }
     /// ```
@@ -1963,11 +1963,11 @@ impl<T: ?Sized, A: Allocator> Box<T, A> {
     ///     let ptr1 = Box::as_ptr(&v);
     ///     let ptr2 = Box::as_mut_ptr(&mut v);
     ///     let _val = ptr2.read();
-    ///     // No write to this memory has happened yet, so `ptr1` is still valid.
+    ///     // 还没有向这块内存写入过，所以 `ptr1` 仍然有效。
     ///     let _val = ptr1.read();
-    ///     // However, once we do a write...
+    ///     // 然而，一旦我们执行写入……
     ///     ptr2.write(1);
-    ///     // ... `ptr1` is no longer valid.
+    ///     // ……`ptr1` 就不再有效了。
     ///     // This would be UB: let _val = ptr1.read();
     /// }
     /// ```
@@ -2011,7 +2011,7 @@ impl<T: ?Sized, A: Allocator> Box<T, A> {
     ///     ptr1.write(1);
     ///     let ptr2 = Box::as_non_null(&mut b);
     ///     ptr2.write(2);
-    ///     // Notably, the write to `ptr2` did *not* invalidate `ptr1`:
+    ///     // 注意，向 `ptr2` 写入并*没有*让 `ptr1` 失效：
     ///     ptr1.write(3);
     /// }
     /// ```
@@ -2115,7 +2115,7 @@ impl<T: ?Sized, A: Allocator> Box<T, A> {
     ///
     /// ```compile_fail
     /// # use std::pin::Pin;
-    /// struct Foo; // A type defined in this crate.
+    /// struct Foo; // 在本 crate 里定义的一个类型。
     /// impl From<Box<()>> for Pin<Foo> {
     ///     fn from(_: Box<()>) -> Pin<Foo> {
     ///         Pin::new(Foo)
@@ -2238,10 +2238,10 @@ impl<T: Clone, A: Allocator + Clone> Clone for Box<T, A> {
     /// let x = Box::new(5);
     /// let y = x.clone();
     ///
-    /// // The value is the same
+    /// // 值是相同的
     /// assert_eq!(x, y);
     ///
-    /// // But they are unique objects
+    /// // 但它们是各自独立的对象
     /// assert_ne!(&*x as *const i32, &*y as *const i32);
     /// ```
     #[inline]
@@ -2266,10 +2266,10 @@ impl<T: Clone, A: Allocator + Clone> Clone for Box<T, A> {
     ///
     /// y.clone_from(&x);
     ///
-    /// // The value is the same
+    /// // 值是相同的
     /// assert_eq!(x, y);
     ///
-    /// // And no allocation occurred
+    /// // 而且没有发生分配
     /// assert_eq!(yp, &*y);
     /// ```
     #[inline]
@@ -2298,10 +2298,10 @@ impl<T: Clone, A: Allocator + Clone> Clone for Box<[T], A> {
     ///
     /// y.clone_from(&x);
     ///
-    /// // The value is the same
+    /// // 值是相同的
     /// assert_eq!(x, y);
     ///
-    /// // And no allocation occurred
+    /// // 而且没有发生分配
     /// assert_eq!(yp, &*y);
     /// ```
     fn clone_from(&mut self, source: &Self) {

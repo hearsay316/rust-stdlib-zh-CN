@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Any
 
 from .attrdoc import AttributeDocLexer, join_doc_fragments, line_literals, unescape_string
-from .common import ToolError, load_translation_rows, parse_doc_line, read_jsonl
+from .common import ToolError, load_translation_rows, parse_doc_line, read_jsonl, split_comment
 
 _INLINE_CODE_RE = re.compile(r"(?<!`)`+[^`\n]*?`+(?!`)")
 # 网址只取 ASCII 字符：中文标点和文字紧跟在网址后面时不算网址的一部分
@@ -475,6 +475,32 @@ def _markdown_parts(value: str) -> dict[str, str]:
     return {"prefix": indent, "body": value[len(indent) :]}
 
 
+# 注释里不带反引号的代码：带下划线的名字（size_of）和路径（mem::swap）
+_COMMENT_IDENTIFIER_RE = re.compile(r"\b[A-Za-z_][A-Za-z0-9_]*(?:_[A-Za-z0-9_]+|::[A-Za-z_][A-Za-z0-9_]*)")
+
+
+def _comment_tokens(text: str) -> list[str]:
+    """注释文字里必须原样保留的部分：行内代码、网址、尖括号里的类型、带下划线的名字和路径。"""
+    return _protected_tokens(text) + _COMMENT_IDENTIFIER_RE.findall(text)
+
+
+def _comment_errors(source_body: str, translated_body: str, identifier: str) -> list[str]:
+    """示例代码里注释行的译文：注释符号和它前面的代码、缩进都必须原样保留，只能翻译注释文字。"""
+    source_comment = split_comment(source_body)
+    translated_comment = split_comment(translated_body)
+    if source_comment is None or translated_comment is None or translated_comment["prefix"] != source_comment["prefix"]:
+        return [f"译文改动了示例注释：注释符号、它前面的代码和缩进必须原样保留，只翻译注释文字：{identifier}"]
+    source_text = source_comment["text"].strip()
+    translated_text = translated_comment["text"].strip()
+    if not translated_text:
+        return [f"译文不能为空：{identifier}"]
+    if Counter(_comment_tokens(source_text)) != Counter(_comment_tokens(translated_text)):
+        return [f"译文改动了注释里的代码、网址或类型名：{identifier}"]
+    if translated_text == source_text and len(_plain_words(source_text)) >= _UNTRANSLATED_WORD_LIMIT:
+        return [f"译文与原文完全相同，疑似没有翻译：{identifier}"]
+    return []
+
+
 def _attr_parts(line: str) -> tuple[str, list[str]] | None:
     """把属性行拆成（骨架, 各字符串还原转义后的文字）。
 
@@ -613,8 +639,11 @@ def validate_translation_rows(
         for row in by_id.values()
         if row.get("eligible") and isinstance(row.get("file"), str) and isinstance(row.get("line"), int)
     }
-    # 跨行的行内代码只在连续的文档行之间配对；属性行自成一体，不打乱前后的配对
-    prose_lines = {key: row for key, row in eligible_lines.items() if row.get("kind") != "attr"}
+    # 跨行的行内代码只在连续的文档行之间配对；属性行自成一体，不打乱前后的配对；
+    # 示例代码里的注释行在代码块里面，也不参与
+    prose_lines = {
+        key: row for key, row in eligible_lines.items() if row.get("kind") != "attr" and not row.get("comment")
+    }
     open_before = _open_before(prose_lines)
     # 多行属性内部，行内代码可以跨行
     attr_open = _attr_open_before(
@@ -690,6 +719,13 @@ def validate_translation_rows(
             if translated_parts["body"].strip() != source_parts["body"].strip():
                 errors.append(f"这一行是示例代码，必须原样保留：{identifier}")
             else:
+                supplied[identifier] = translation
+            continue
+        if source_row.get("comment"):
+            # 示例代码里的注释行：只能翻译注释文字，注释符号和前面的代码原样保留
+            comment_errors = _comment_errors(source_parts["body"], translated_parts["body"], identifier)
+            errors.extend(comment_errors)
+            if not comment_errors:
                 supplied[identifier] = translation
             continue
         shape = _markup_shape(source_parts["body"])

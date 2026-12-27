@@ -178,7 +178,7 @@ impl<T> [T] {
     /// v.sort_by(|a, b| a.cmp(b));
     /// assert_eq!(v, [-5, -3, 1, 2, 4]);
     ///
-    /// // reverse sorting
+    /// // 反向排序
     /// v.sort_by(|a, b| b.cmp(a));
     /// assert_eq!(v, [4, 2, 1, -3, -5]);
     /// ```
@@ -298,7 +298,7 @@ impl<T> [T] {
     /// ```
     /// let mut v = [4i32, -5, 1, -3, 2, 10];
     ///
-    /// // Strings are sorted by lexicographical order.
+    /// // 字符串按字典序（像词典里排列词条的顺序）排序。
     /// v.sort_by_cached_key(|k| k.to_string());
     /// assert_eq!(v, [-3, -5, 1, 10, 2, 4]);
     /// ```
@@ -362,7 +362,7 @@ impl<T> [T] {
     /// ```
     /// let s = [10, 40, 30];
     /// let x = s.to_vec();
-    /// // Here, `s` and `x` can be modified independently.
+    /// // 在这里，`s` 和 `x` 可以各自独立地修改。
     /// ```
     #[cfg(not(no_global_oom_handling))]
     #[rustc_allow_incoherent_impl]
@@ -387,7 +387,7 @@ impl<T> [T] {
     ///
     /// let s = [10, 40, 30];
     /// let x = s.to_vec_in(System);
-    /// // Here, `s` and `x` can be modified independently.
+    /// // 在这里，`s` 和 `x` 可以各自独立地修改。
     /// ```
     #[cfg(not(no_global_oom_handling))]
     #[rustc_allow_incoherent_impl]
@@ -470,7 +470,7 @@ impl<T> [T] {
     /// ```
     /// let s: Box<[i32]> = Box::new([10, 40, 30]);
     /// let x = s.into_vec();
-    /// // `s` cannot be used anymore because it has been converted into `x`.
+    /// // `s` 不能再使用了，因为它已经被转换成了 `x`。
     ///
     /// assert_eq!(x, vec![10, 40, 30]);
     /// ```
@@ -503,7 +503,7 @@ impl<T> [T] {
     /// 溢出时引发 panic：
     ///
     /// ```should_panic
-    /// // this will panic at runtime
+    /// // 这在运行时会 panic（程序报错并中止）
     /// b"0123456789abcdef".repeat(usize::MAX);
     /// ```
     #[rustc_allow_incoherent_impl]

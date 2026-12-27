@@ -1,0 +1,30 @@
+{"id":"library/std/src/sync/poison/rwlock.rs:882:b6ce9ff1b28e","translation":"    /// // 以原子（atomic，一步完成、中间不会被打断）的方式，把写守卫（guard）降级成读守卫。"}
+{"id":"library/std/src/sync/poison/rwlock.rs:885:d2aff738c116","translation":"    /// // 因为 `downgrade` 是原子的，写线程不可能改动过被保护的数据。"}
+{"id":"library/std/src/thread/builder.rs:33:2533c3e7a4b0","translation":"///     // 线程里要运行的代码"}
+{"id":"library/std/src/thread/builder.rs:72:dd071a7371f9","translation":"    ///     // 线程里要运行的代码"}
+{"id":"library/std/src/thread/builder.rs:175:b7f53d58d89d","translation":"    ///     // 线程里要运行的代码"}
+{"id":"library/std/src/thread/builder.rs:244:9fa69c4ff685","translation":"    /// // 调用者必须保证 `join()` 被调用，否则"}
+{"id":"library/std/src/thread/builder.rs:245:8bbbe764a869","translation":"    /// // 如果 `x` 在线程的闭包（交给线程运行的那段代码）执行之前就被丢弃，"}
+{"id":"library/std/src/thread/builder.rs:246:bd3e089dd330","translation":"    /// // 就有可能访问到已经被释放的内存！"}
+{"id":"library/std/src/thread/functions.rs:59:27fca2fa54a5","translation":"///     // 线程里要运行的代码"}
+{"id":"library/std/src/thread/functions.rs:99:a96f7961f999","translation":"///     // 一项很耗时的计算。"}
+{"id":"library/std/src/thread/functions.rs:245:a4a1ec8b6366","translation":"/// // 我们来睡上 2 秒："}
+{"id":"library/std/src/thread/functions.rs:488:c3c40c6a7a7c","translation":"///     // 发信号说明我们要 `park`（让线程停下等待）了。在这次写入和我们的 `park` 之间，不能"}
+{"id":"library/std/src/thread/functions.rs:489:71b0a8b649eb","translation":"///     // 有别的 `park`，否则那个 `park` 可能会消耗掉我们的 `unpark` 令牌！"}
+{"id":"library/std/src/thread/functions.rs:491:a034dd8379ec","translation":"///     // 我们想等到这个标志被设置为止。我们*可以*只是空转（spin，不停地循环检查），但用"}
+{"id":"library/std/src/thread/functions.rs:492:aecc2f69016d","translation":"///     // park/unpark 更有效率。"}
+{"id":"library/std/src/thread/functions.rs:494:7242e3f4b41d","translation":"///         // 我们*不能*在这里用 `println!`，因为它内部可能会用到线程 park（停下等待）。"}
+{"id":"library/std/src/thread/functions.rs:496:9663ab154c1a","translation":"///         // 这里*有可能*是被意外唤醒的，也就是说，远在下面那 10ms 过完之前！"}
+{"id":"library/std/src/thread/functions.rs:497:6cc480fd0b48","translation":"///         // 不过那没关系，反正我们一直在循环里，直到标志被设置为止。"}
+{"id":"library/std/src/thread/functions.rs:502:c7555df2f28b","translation":"/// // 先过一小段时间，让那个线程被启动起来。"}
+{"id":"library/std/src/thread/functions.rs:505:4af194971b32","translation":"/// // 确保那个线程马上就要 park（停下等待）了。"}
+{"id":"library/std/src/thread/functions.rs:506:d056ddfb0622","translation":"/// // 这一点很关键！它保证了下面的 `unpark` 不会"}
+{"id":"library/std/src/thread/functions.rs:507:e89707c730db","translation":"/// // 被停下等待中的线程里的其他代码（比如 `println!` 内部）消耗掉。"}
+{"id":"library/std/src/thread/functions.rs:509:edf9133d605b","translation":"///     // 空转当然效率不高；在实际中，这里更可能是一个"}
+{"id":"library/std/src/thread/functions.rs:510:82353aec769c","translation":"///     // 出队（dequeue，从队列里取出任务）操作：如果没有人排队，我们就无事可做。"}
+{"id":"library/std/src/thread/functions.rs:514:429433ebe728","translation":"/// // 设置这个标志，让那个线程醒来。"}
+{"id":"library/std/src/thread/functions.rs:515:dfdf1aec4113","translation":"/// // 这里不存在竞态条件（race condition，结果取决于几段代码谁先谁后）：如果 `unpark`"}
+{"id":"library/std/src/thread/functions.rs:516:f57bf6c66ae1","translation":"/// // 先发生，`park` 就会立刻返回。"}
+{"id":"library/std/src/thread/functions.rs:517:92c8ce1c7536","translation":"/// // 这里也没有别的 `park` 能消耗这个令牌，"}
+{"id":"library/std/src/thread/functions.rs:518:cea9c7f9e8d1","translation":"/// // 因为我们已经等到另一个线程排好队了。"}
+{"id":"library/std/src/thread/functions.rs:519:7605f2d7c12b","translation":"/// // 所以不存在死锁的风险。"}

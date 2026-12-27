@@ -1297,7 +1297,7 @@ pub trait Display: PointeeSized {
 /// `i32` 的基本用法：
 ///
 /// ```
-/// let x = 42; // 42 is '52' in octal
+/// let x = 42; // 42 的八进制写法是 '52'
 ///
 /// assert_eq!(format!("{x:o}"), "52");
 /// assert_eq!(format!("{x:#o}"), "0o52");
@@ -1316,7 +1316,7 @@ pub trait Display: PointeeSized {
 ///     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
 ///         let val = self.0;
 ///
-///         fmt::Octal::fmt(&val, f) // delegate to i32's implementation
+///         fmt::Octal::fmt(&val, f) // 转交给 i32 的实现
 ///     }
 /// }
 ///
@@ -1351,7 +1351,7 @@ pub trait Octal: PointeeSized {
 /// [`i32`] 的基本用法：
 ///
 /// ```
-/// let x = 42; // 42 is '101010' in binary
+/// let x = 42; // 42 的二进制写法是 '101010'
 ///
 /// assert_eq!(format!("{x:b}"), "101010");
 /// assert_eq!(format!("{x:#b}"), "0b101010");
@@ -1370,7 +1370,7 @@ pub trait Octal: PointeeSized {
 ///     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
 ///         let val = self.0;
 ///
-///         fmt::Binary::fmt(&val, f) // delegate to i32's implementation
+///         fmt::Binary::fmt(&val, f) // 转交给 i32 的实现
 ///     }
 /// }
 ///
@@ -1379,8 +1379,8 @@ pub trait Octal: PointeeSized {
 /// assert_eq!(format!("l as binary is: {l:b}"), "l as binary is: 1101011");
 ///
 /// assert_eq!(
-///     // Note that the `0b` prefix added by `#` is included in the total width, so we
-///     // need to add two to correctly display all 32 bits.
+///     // 注意，由 `#` 添加的 `0b` 前缀也算在总宽度里，所以我们
+///     // 需要多加 2，才能把全部 32 位都正确显示出来。
 ///     format!("l as binary is: {l:#034b}"),
 ///     "l as binary is: 0b00000000000000000000000001101011"
 /// );
@@ -1411,7 +1411,7 @@ pub trait Binary: PointeeSized {
 /// `i32` 的基本用法：
 ///
 /// ```
-/// let y = 42; // 42 is '2a' in hex
+/// let y = 42; // 42 的十六进制写法是 '2a'
 ///
 /// assert_eq!(format!("{y:x}"), "2a");
 /// assert_eq!(format!("{y:#x}"), "0x2a");
@@ -1430,7 +1430,7 @@ pub trait Binary: PointeeSized {
 ///     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
 ///         let val = self.0;
 ///
-///         fmt::LowerHex::fmt(&val, f) // delegate to i32's implementation
+///         fmt::LowerHex::fmt(&val, f) // 转交给 i32 的实现
 ///     }
 /// }
 ///
@@ -1466,7 +1466,7 @@ pub trait LowerHex: PointeeSized {
 /// `i32` 的基本用法：
 ///
 /// ```
-/// let y = 42; // 42 is '2A' in hex
+/// let y = 42; // 42 的十六进制写法是 '2A'
 ///
 /// assert_eq!(format!("{y:X}"), "2A");
 /// assert_eq!(format!("{y:#X}"), "0x2A");
@@ -1485,7 +1485,7 @@ pub trait LowerHex: PointeeSized {
 ///     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
 ///         let val = self.0;
 ///
-///         fmt::UpperHex::fmt(&val, f) // delegate to i32's implementation
+///         fmt::UpperHex::fmt(&val, f) // 转交给 i32 的实现
 ///     }
 /// }
 ///
@@ -1526,7 +1526,7 @@ pub trait UpperHex: PointeeSized {
 /// ```
 /// let x = &42;
 ///
-/// let address = format!("{x:p}"); // this produces something like '0x7f06092ac6d0'
+/// let address = format!("{x:p}"); // 这会得到类似 '0x7f06092ac6d0' 的结果
 /// ```
 ///
 /// 为某个类型实现 `Pointer`：
@@ -1538,7 +1538,7 @@ pub trait UpperHex: PointeeSized {
 ///
 /// impl fmt::Pointer for Length {
 ///     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-///         // use `as` to convert to a `*const T`, which implements Pointer, which we can use
+///         // 用 `as` 转换成 `*const T`，它实现了 Pointer，于是我们就可以用
 ///
 ///         let ptr = self as *const Self;
 ///         fmt::Pointer::fmt(&ptr, f)
@@ -1574,7 +1574,7 @@ pub trait Pointer: PointeeSized {
 /// `f64` 的基本用法：
 ///
 /// ```
-/// let x = 42.0; // 42.0 is '4.2e1' in scientific notation
+/// let x = 42.0; // 42.0 的科学记数法写法是 '4.2e1'
 ///
 /// assert_eq!(format!("{x:e}"), "4.2e1");
 /// ```
@@ -1589,7 +1589,7 @@ pub trait Pointer: PointeeSized {
 /// impl fmt::LowerExp for Length {
 ///     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
 ///         let val = f64::from(self.0);
-///         fmt::LowerExp::fmt(&val, f) // delegate to f64's implementation
+///         fmt::LowerExp::fmt(&val, f) // 转交给 f64 的实现
 ///     }
 /// }
 ///
@@ -1625,7 +1625,7 @@ pub trait LowerExp: PointeeSized {
 /// `f64` 的基本用法：
 ///
 /// ```
-/// let x = 42.0; // 42.0 is '4.2E1' in scientific notation
+/// let x = 42.0; // 42.0 的科学记数法写法是 '4.2E1'
 ///
 /// assert_eq!(format!("{x:E}"), "4.2E1");
 /// ```
@@ -1640,7 +1640,7 @@ pub trait LowerExp: PointeeSized {
 /// impl fmt::UpperExp for Length {
 ///     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
 ///         let val = f64::from(self.0);
-///         fmt::UpperExp::fmt(&val, f) // delegate to f64's implementation
+///         fmt::UpperExp::fmt(&val, f) // 转交给 f64 的实现
 ///     }
 /// }
 ///
@@ -1876,7 +1876,7 @@ impl<'a> Formatter<'a> {
     ///
     /// impl fmt::Display for Foo {
     ///     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-    ///         // We need to remove "-" from the number output.
+    ///         // 我们需要把 "-" 从数字的输出中去掉。
     ///         let tmp = self.nb.abs().to_string();
     ///
     ///         formatter.pad_integral(self.nb >= 0, "Foo ", &tmp)
@@ -2163,7 +2163,7 @@ impl<'a> Formatter<'a> {
     /// impl fmt::Display for Foo {
     ///     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
     ///         formatter.write_str("Foo")
-    ///         // This is equivalent to:
+    ///         // 这等价于：
     ///         // write!(formatter, "Foo")
     ///     }
     /// }
@@ -2219,7 +2219,7 @@ impl<'a> Formatter<'a> {
     ///     }
     /// }
     ///
-    /// // A writer that replaces its contents on every write.
+    /// // 一个每次写入都会替换掉原有内容的写入器（writer）。
     /// struct Replace(String);
     ///
     /// impl fmt::Write for Replace {
@@ -2230,12 +2230,12 @@ impl<'a> Formatter<'a> {
     ///     }
     /// }
     ///
-    /// // With `String`, which appends, both writes are kept.
+    /// // 使用会追加内容的 `String` 时，两次写入都会保留。
     /// let mut s = String::new();
     /// fmt::write(&mut s, format_args!("{Hello}"))?;
     /// assert_eq!(s, "Hello world");
     ///
-    /// // With a writer that replaces, the second write replaces the first.
+    /// // 使用会替换内容的写入器时，第二次写入会替换掉第一次的。
     /// let mut w = Replace(String::new());
     /// fmt::write(&mut w, format_args!("{Hello}"))?;
     /// assert_eq!(w.0, " world");
@@ -2288,7 +2288,7 @@ impl<'a> Formatter<'a> {
     ///     }
     /// }
     ///
-    /// // We set alignment to the right with ">".
+    /// // 我们用 ">" 把对齐方式设为右对齐。
     /// assert_eq!(format!("{Foo:G>3}"), "GGG");
     /// assert_eq!(format!("{Foo:t>6}"), "tttttt");
     /// ```
@@ -2345,10 +2345,10 @@ impl<'a> Formatter<'a> {
     /// impl fmt::Display for Foo {
     ///     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
     ///         if let Some(width) = formatter.width() {
-    ///             // If we received a width, we use it
+    ///             // 如果收到了宽度，就使用它
     ///             write!(formatter, "{:width$}", format!("Foo({})", self.0), width = width)
     ///         } else {
-    ///             // Otherwise we do nothing special
+    ///             // 否则我们不做任何特殊处理
     ///             write!(formatter, "Foo({})", self.0)
     ///         }
     ///     }
@@ -2380,10 +2380,10 @@ impl<'a> Formatter<'a> {
     /// impl fmt::Display for Foo {
     ///     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
     ///         if let Some(precision) = formatter.precision() {
-    ///             // If we received a precision, we use it.
+    ///             // 如果收到了精度，就使用它。
     ///             write!(formatter, "Foo({1:.*})", precision, self.0)
     ///         } else {
-    ///             // Otherwise we default to 2.
+    ///             // 否则我们默认用 2。
     ///             write!(formatter, "Foo({:.2})", self.0)
     ///         }
     ///     }
@@ -2446,7 +2446,7 @@ impl<'a> Formatter<'a> {
     /// impl fmt::Display for Foo {
     ///     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
     ///         if formatter.sign_minus() {
-    ///             // You want a minus sign? Have one!
+    ///             // 想要负号？给你一个！
     ///             write!(formatter, "-Foo({})", self.0)
     ///         } else {
     ///             write!(formatter, "Foo({})", self.0)
@@ -2504,7 +2504,7 @@ impl<'a> Formatter<'a> {
     ///     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
     ///         assert!(formatter.sign_aware_zero_pad());
     ///         assert_eq!(formatter.width(), Some(4));
-    ///         // We ignore the formatter's options.
+    ///         // 我们忽略格式化器的选项。
     ///         write!(formatter, "{}", self.0)
     ///     }
     /// }

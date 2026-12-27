@@ -30,7 +30,7 @@ use crate::{fmt, io};
 /// fn main() -> std::io::Result<()> {
 ///     let listener = UnixListener::bind("/path/to/the/socket")?;
 ///
-///     // accept connections and process them, spawning a new thread for each one
+///     // 接受连接并处理它们，为每个连接新开一个线程（独立运行的执行流）
 ///     for stream in listener.incoming() {
 ///         match stream {
 ///             Ok(stream) => {

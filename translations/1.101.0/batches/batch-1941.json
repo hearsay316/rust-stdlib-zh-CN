@@ -1,0 +1,369 @@
+{
+  "schema_version": 1,
+  "batch_id": "1941",
+  "model": "zai-api/GLM-5.4",
+  "reasoning_effort": "max",
+  "output_format": "JSONL，每行一个对象：{\"id\":\"原条目编号\",\"translation\":\"保留注释前缀的中文译文\"}",
+  "items": [
+    {
+      "id": "library/core/src/hint.rs:390:518c0d7f8e81",
+      "file": "library/core/src/hint.rs",
+      "line": 390,
+      "source": "///             // Prevent the compiler from making assumptions about the input.",
+      "context_before": [
+        "///         black_box(contains("
+      ],
+      "context_after": [
+        "///             black_box(&haystack),"
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:422:0ed6ca57e84a",
+      "file": "library/core/src/hint.rs",
+      "line": 422,
+      "source": "/// // The compiler will see this and remove the `* five` call, because it knows that multiplying",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "/// // any integer by 0 will result in 0."
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:423:48a4f68271ca",
+      "file": "library/core/src/hint.rs",
+      "line": 423,
+      "source": "/// // any integer by 0 will result in 0.",
+      "context_before": [
+        "/// // The compiler will see this and remove the `* five` call, because it knows that multiplying"
+      ],
+      "context_after": [
+        "/// let c = zero * five;"
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:426:316a8beb0860",
+      "file": "library/core/src/hint.rs",
+      "line": 426,
+      "source": "/// // Adding `black_box` here disables the compiler's ability to reason about the first operand in the multiplication.",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "/// // It is forced to assume that it can be any possible number, so it cannot remove the `* five`"
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:427:b1f154e4a8d6",
+      "file": "library/core/src/hint.rs",
+      "line": 427,
+      "source": "/// // It is forced to assume that it can be any possible number, so it cannot remove the `* five`",
+      "context_before": [
+        "/// // Adding `black_box` here disables the compiler's ability to reason about the first operand in the multiplication."
+      ],
+      "context_after": [
+        "/// // operation."
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:428:5467f872a09d",
+      "file": "library/core/src/hint.rs",
+      "line": 428,
+      "source": "/// // operation.",
+      "context_before": [
+        "/// // It is forced to assume that it can be any possible number, so it cannot remove the `* five`"
+      ],
+      "context_after": [
+        "/// let c = black_box(zero) * five;"
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:440:80e96f0155f4",
+      "file": "library/core/src/hint.rs",
+      "line": 440,
+      "source": "/// // This is a simple function that increments its input by 1. Note that it is pure, meaning it",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "/// // has no side-effects. This function has no effect if its result is unused. (An example of a"
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:441:f6dd26b6970e",
+      "file": "library/core/src/hint.rs",
+      "line": 441,
+      "source": "/// // has no side-effects. This function has no effect if its result is unused. (An example of a",
+      "context_before": [
+        "/// // This is a simple function that increments its input by 1. Note that it is pure, meaning it"
+      ],
+      "context_after": [
+        "/// // function *with* side-effects is `println!()`.)"
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:442:c901f542cc53",
+      "file": "library/core/src/hint.rs",
+      "line": 442,
+      "source": "/// // function *with* side-effects is `println!()`.)",
+      "context_before": [
+        "/// // has no side-effects. This function has no effect if its result is unused. (An example of a"
+      ],
+      "context_after": [
+        "/// fn increment(x: u8) -> u8 {"
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:447:49cb278d02cf",
+      "file": "library/core/src/hint.rs",
+      "line": 447,
+      "source": "/// // Here, we call `increment` but discard its result. The compiler, seeing this and knowing that",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "/// // `increment` is pure, will eliminate this function call entirely. This may not be desired,"
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:448:060ca4483702",
+      "file": "library/core/src/hint.rs",
+      "line": 448,
+      "source": "/// // `increment` is pure, will eliminate this function call entirely. This may not be desired,",
+      "context_before": [
+        "/// // Here, we call `increment` but discard its result. The compiler, seeing this and knowing that"
+      ],
+      "context_after": [
+        "/// // though, especially if we're trying to track how much time `increment` takes to execute."
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:449:f29c91532619",
+      "file": "library/core/src/hint.rs",
+      "line": 449,
+      "source": "/// // though, especially if we're trying to track how much time `increment` takes to execute.",
+      "context_before": [
+        "/// // `increment` is pure, will eliminate this function call entirely. This may not be desired,"
+      ],
+      "context_after": [
+        "/// let _ = increment(black_box(5));"
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:452:1e5d2bdaa3a0",
+      "file": "library/core/src/hint.rs",
+      "line": 452,
+      "source": "/// // Here, we force `increment` to be executed. This is because the compiler treats `black_box`",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "/// // as if it has side-effects, and thus must compute its input."
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:453:7fe12920a3d0",
+      "file": "library/core/src/hint.rs",
+      "line": 453,
+      "source": "/// // as if it has side-effects, and thus must compute its input.",
+      "context_before": [
+        "/// // Here, we force `increment` to be executed. This is because the compiler treats `black_box`"
+      ],
+      "context_after": [
+        "/// let _ = black_box(increment(black_box(5)));"
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:467:3c33b8a1e0c7",
+      "file": "library/core/src/hint.rs",
+      "line": 467,
+      "source": "/// // The compiler sees this...",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "/// let y = black_box(5 * 10);"
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:470:4e9d8b769c7a",
+      "file": "library/core/src/hint.rs",
+      "line": 470,
+      "source": "/// // ...as this. As such, it will likely simplify `5 * 10` to just `50`.",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "/// let _0 = 5 * 10;"
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:482:649dd7d2ba84",
+      "file": "library/core/src/hint.rs",
+      "line": 482,
+      "source": "/// // No assumptions can be made about either operand, so the multiplication is not optimized out.",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "/// let y = black_box(5) * black_box(10);"
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:523:c4de18431631",
+      "file": "library/core/src/hint.rs",
+      "line": 523,
+      "source": "/// // Implementation detail of make_error! macro.",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "/// #[doc(hidden)]"
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:531:fee96bd4d5fb",
+      "file": "library/core/src/hint.rs",
+      "line": 531,
+      "source": "///         // Oops, meant to write `return Some(make_error!(\"...\"));`",
+      "context_before": [
+        "///     if true {"
+      ],
+      "context_after": [
+        "///         Some(make_error!(\"...\"));"
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:557:1cec2c15c1f5",
+      "file": "library/core/src/hint.rs",
+      "line": 557,
+      "source": "///       // Assert that `f` returns error if passed an empty string.",
+      "context_before": [
+        "///   fn t() {"
+      ],
+      "context_after": [
+        "///       // A value of type `Error` is unused here but that's not a problem."
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:558:ffeaa70a9c66",
+      "file": "library/core/src/hint.rs",
+      "line": 558,
+      "source": "///       // A value of type `Error` is unused here but that's not a problem.",
+      "context_before": [
+        "///       // Assert that `f` returns error if passed an empty string."
+      ],
+      "context_after": [
+        "///       f(\"\").unwrap_err();"
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:590:73781779c908",
+      "file": "library/core/src/hint.rs",
+      "line": 590,
+      "source": "///       // Using `let` inside the make_error expansion causes temporaries like",
+      "context_before": [
+        "///   async fn f() {"
+      ],
+      "context_after": [
+        "///       // `unsync()` to drop at the semicolon of that `let` statement, which"
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:591:196608981856",
+      "file": "library/core/src/hint.rs",
+      "line": 591,
+      "source": "///       // `unsync()` to drop at the semicolon of that `let` statement, which",
+      "context_before": [
+        "///       // Using `let` inside the make_error expansion causes temporaries like"
+      ],
+      "context_after": [
+        "///       // is prior to the await point. They would otherwise stay around until"
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:592:e4fa86b88726",
+      "file": "library/core/src/hint.rs",
+      "line": 592,
+      "source": "///       // is prior to the await point. They would otherwise stay around until",
+      "context_before": [
+        "///       // `unsync()` to drop at the semicolon of that `let` statement, which"
+      ],
+      "context_after": [
+        "///       // the semicolon on *this* statement, which is after the await point,"
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:593:3c98e93652f5",
+      "file": "library/core/src/hint.rs",
+      "line": 593,
+      "source": "///       // the semicolon on *this* statement, which is after the await point,",
+      "context_before": [
+        "///       // is prior to the await point. They would otherwise stay around until"
+      ],
+      "context_after": [
+        "///       // and the enclosing Future would not implement Send."
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:594:211ea8863f1d",
+      "file": "library/core/src/hint.rs",
+      "line": 594,
+      "source": "///       // and the enclosing Future would not implement Send.",
+      "context_before": [
+        "///       // the semicolon on *this* statement, which is after the await point,"
+      ],
+      "context_after": [
+        "///       log(make_error!(\"look: {:p}\", unsync())).await;"
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:600:8fcddfb946cf",
+      "file": "library/core/src/hint.rs",
+      "line": 600,
+      "source": "///   // Returns something without a Sync impl.",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "///   fn unsync() -> *const () {"
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:654:a089be44b279",
+      "file": "library/core/src/hint.rs",
+      "line": 654,
+      "source": "///     // Use outside of a branch condition may still influence a nearby branch",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "///     let cond = likely(x != 0);"
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:704:8bb8ac5ce9fd",
+      "file": "library/core/src/hint.rs",
+      "line": 704,
+      "source": "///     // Use outside of a branch condition may still influence a nearby branch",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "///     let cond = unlikely(x != 0);"
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:731:c84cd4eeb697",
+      "file": "library/core/src/hint.rs",
+      "line": 731,
+      "source": "///         // this is the fast path",
+      "context_before": [
+        "///     if let Some(first) = x.get(0) {"
+      ],
+      "context_after": [
+        "///     } else {"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,393 @@
+{
+  "schema_version": 1,
+  "batch_id": "1940",
+  "model": "zai-api/GLM-5.4",
+  "reasoning_effort": "max",
+  "output_format": "JSONL，每行一个对象：{\"id\":\"原条目编号\",\"translation\":\"保留注释前缀的中文译文\"}",
+  "items": [
+    {
+      "id": "library/core/src/hint.rs:42:b4a1e7168133",
+      "file": "library/core/src/hint.rs",
+      "line": 42,
+      "source": "///     // here is NOT checked in `do_computation()`; if this changes, you HAVE",
+      "context_before": [
+        "///     // Note to future-self when making changes: The invariant established"
+      ],
+      "context_after": [
+        "///     // to change `do_computation()`."
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:43:313e3d75d9f9",
+      "file": "library/core/src/hint.rs",
+      "line": 43,
+      "source": "///     // to change `do_computation()`.",
+      "context_before": [
+        "///     // here is NOT checked in `do_computation()`; if this changes, you HAVE"
+      ],
+      "context_after": [
+        "///     divisors.retain(|divisor| *divisor != 0)"
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:47:0b60201621e5",
+      "file": "library/core/src/hint.rs",
+      "line": 47,
+      "source": "/// /// # Safety",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "/// /// All elements of `divisor` must be non-zero."
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:48:d769e801fc60",
+      "file": "library/core/src/hint.rs",
+      "line": 48,
+      "source": "/// /// All elements of `divisor` must be non-zero.",
+      "context_before": [
+        "/// /// # Safety"
+      ],
+      "context_after": [
+        "/// unsafe fn do_computation(i: u32, divisors: &[u32]) -> u32 {"
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:51:9926842914f2",
+      "file": "library/core/src/hint.rs",
+      "line": 51,
+      "source": "///         // Convince the compiler that a division by zero can't happen here",
+      "context_before": [
+        "///     divisors.iter().fold(i, |acc, divisor| {"
+      ],
+      "context_after": [
+        "///         // and a check is not needed below."
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:52:386a2b84bc20",
+      "file": "library/core/src/hint.rs",
+      "line": 52,
+      "source": "///         // and a check is not needed below.",
+      "context_before": [
+        "///         // Convince the compiler that a division by zero can't happen here"
+      ],
+      "context_after": [
+        "///         if *divisor == 0 {"
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:54:3c1e06f94eee",
+      "file": "library/core/src/hint.rs",
+      "line": 54,
+      "source": "///             // Safety: `divisor` can't be zero because of `prepare_inputs`,",
+      "context_before": [
+        "///         if *divisor == 0 {"
+      ],
+      "context_after": [
+        "///             // but the compiler does not know about this. We *promise*"
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:55:a82af027cd62",
+      "file": "library/core/src/hint.rs",
+      "line": 55,
+      "source": "///             // but the compiler does not know about this. We *promise*",
+      "context_before": [
+        "///             // Safety: `divisor` can't be zero because of `prepare_inputs`,"
+      ],
+      "context_after": [
+        "///             // that we always call `prepare_inputs`."
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:56:f18454ee8fd6",
+      "file": "library/core/src/hint.rs",
+      "line": 56,
+      "source": "///             // that we always call `prepare_inputs`.",
+      "context_before": [
+        "///             // but the compiler does not know about this. We *promise*"
+      ],
+      "context_after": [
+        "///             unsafe { std::hint::unreachable_unchecked() }"
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:59:ce931195c48e",
+      "file": "library/core/src/hint.rs",
+      "line": 59,
+      "source": "///         // The compiler would normally introduce a check here that prevents",
+      "context_before": [
+        "///         }"
+      ],
+      "context_after": [
+        "///         // a division by zero. However, if `divisor` was zero, the branch"
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:60:2dd7e671a997",
+      "file": "library/core/src/hint.rs",
+      "line": 60,
+      "source": "///         // a division by zero. However, if `divisor` was zero, the branch",
+      "context_before": [
+        "///         // The compiler would normally introduce a check here that prevents"
+      ],
+      "context_after": [
+        "///         // above would reach what we explicitly marked as unreachable."
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:61:037cbd34788d",
+      "file": "library/core/src/hint.rs",
+      "line": 61,
+      "source": "///         // above would reach what we explicitly marked as unreachable.",
+      "context_before": [
+        "///         // a division by zero. However, if `divisor` was zero, the branch"
+      ],
+      "context_after": [
+        "///         // The compiler concludes that `divisor` can't be zero at this point"
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:62:700da75507ee",
+      "file": "library/core/src/hint.rs",
+      "line": 62,
+      "source": "///         // The compiler concludes that `divisor` can't be zero at this point",
+      "context_before": [
+        "///         // above would reach what we explicitly marked as unreachable."
+      ],
+      "context_after": [
+        "///         // and removes the - now proven useless - check."
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:63:5533697fe234",
+      "file": "library/core/src/hint.rs",
+      "line": 63,
+      "source": "///         // and removes the - now proven useless - check.",
+      "context_before": [
+        "///         // The compiler concludes that `divisor` can't be zero at this point"
+      ],
+      "context_after": [
+        "///         acc / divisor"
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:71:79f6c980f128",
+      "file": "library/core/src/hint.rs",
+      "line": 71,
+      "source": "///     // Safety: prepare_inputs() guarantees that divisors is non-zero",
+      "context_before": [
+        "/// let result = unsafe {"
+      ],
+      "context_after": [
+        "///     do_computation(100, &divisors)"
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:88:8df489617ab0",
+      "file": "library/core/src/hint.rs",
+      "line": 88,
+      "source": "///     // `b.saturating_add(1)` is always positive (not zero),",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "///     // hence `checked_div` will never return `None`."
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:89:1aedfbc86469",
+      "file": "library/core/src/hint.rs",
+      "line": 89,
+      "source": "///     // hence `checked_div` will never return `None`.",
+      "context_before": [
+        "///     // `b.saturating_add(1)` is always positive (not zero),"
+      ],
+      "context_after": [
+        "///     // Therefore, the else branch is unreachable."
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:90:60cf4e01f884",
+      "file": "library/core/src/hint.rs",
+      "line": 90,
+      "source": "///     // Therefore, the else branch is unreachable.",
+      "context_before": [
+        "///     // hence `checked_div` will never return `None`."
+      ],
+      "context_after": [
+        "///     a.checked_div(b.saturating_add(1))"
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:153:647f5bfe26e8",
+      "file": "library/core/src/hint.rs",
+      "line": 153,
+      "source": "/// /// # Safety",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "/// ///"
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:155:bfb65c7d377b",
+      "file": "library/core/src/hint.rs",
+      "line": 155,
+      "source": "/// /// `p` must be nonnull and valid",
+      "context_before": [
+        "/// ///"
+      ],
+      "context_after": [
+        "/// pub unsafe fn next_value(p: *const i32) -> i32 {"
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:157:e7098707d87b",
+      "file": "library/core/src/hint.rs",
+      "line": 157,
+      "source": "///     // SAFETY: caller invariants guarantee that `p` is not null",
+      "context_before": [
+        "/// pub unsafe fn next_value(p: *const i32) -> i32 {"
+      ],
+      "context_after": [
+        "///     unsafe { hint::assert_unchecked(!p.is_null()) }"
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:163:9f4349d58499",
+      "file": "library/core/src/hint.rs",
+      "line": 163,
+      "source": "///         // SAFETY: caller invariants guarantee that `p` is valid",
+      "context_before": [
+        "///     } else {"
+      ],
+      "context_after": [
+        "///         unsafe { *p + 1 }"
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:240:7e6d62107363",
+      "file": "library/core/src/hint.rs",
+      "line": 240,
+      "source": "/// // A shared atomic value that threads will use to coordinate",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "/// let live = Arc::new(AtomicBool::new(false));"
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:243:ec47d22678a7",
+      "file": "library/core/src/hint.rs",
+      "line": 243,
+      "source": "/// // In a background thread we'll eventually set the value",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "/// let bg_work = {"
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:247:8ee2dee1e253",
+      "file": "library/core/src/hint.rs",
+      "line": 247,
+      "source": "///         // Do some work, then make the value live",
+      "context_before": [
+        "///     thread::spawn(move || {"
+      ],
+      "context_after": [
+        "///         do_some_work();"
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:253:c8635dc21dea",
+      "file": "library/core/src/hint.rs",
+      "line": 253,
+      "source": "/// // Back on our current thread, we wait for the value to be set",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "/// while !live.load(Ordering::Acquire) {"
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:255:a15f8c9b2f9f",
+      "file": "library/core/src/hint.rs",
+      "line": 255,
+      "source": "///     // The spin loop is a hint to the CPU that we're waiting, but probably",
+      "context_before": [
+        "/// while !live.load(Ordering::Acquire) {"
+      ],
+      "context_after": [
+        "///     // not for very long"
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:256:73d43f72fb6e",
+      "file": "library/core/src/hint.rs",
+      "line": 256,
+      "source": "///     // not for very long",
+      "context_before": [
+        "///     // The spin loop is a hint to the CPU that we're waiting, but probably"
+      ],
+      "context_after": [
+        "///     hint::spin_loop();"
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:260:2abe6ec8dc66",
+      "file": "library/core/src/hint.rs",
+      "line": 260,
+      "source": "/// // The value is now set",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "/// # fn do_some_work() {}"
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:378:4d792af2175d",
+      "file": "library/core/src/hint.rs",
+      "line": 378,
+      "source": "/// // Same `contains` function.",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "/// fn contains(haystack: &[&str], needle: &str) -> bool {"
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:387:1e6a551ba127",
+      "file": "library/core/src/hint.rs",
+      "line": 387,
+      "source": "///         // Force the compiler to run `contains`, even though it is a pure function whose",
+      "context_before": [
+        "///     for _ in 0..10 {"
+      ],
+      "context_after": [
+        "///         // results are unused."
+      ]
+    },
+    {
+      "id": "library/core/src/hint.rs:388:a6daf69b09ed",
+      "file": "library/core/src/hint.rs",
+      "line": 388,
+      "source": "///         // results are unused.",
+      "context_before": [
+        "///         // Force the compiler to run `contains`, even though it is a pure function whose"
+      ],
+      "context_after": [
+        "///         black_box(contains("
+      ]
+    }
+  ]
+}

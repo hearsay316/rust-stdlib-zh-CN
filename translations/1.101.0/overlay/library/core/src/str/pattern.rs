@@ -18,15 +18,15 @@
 //! ```
 //! let s = "Can you find a needle in a haystack?";
 //!
-//! // &str pattern
+//! // &str 模式
 //! assert_eq!(s.find("you"), Some(4));
-//! // char pattern
+//! // char 模式
 //! assert_eq!(s.find('n'), Some(2));
-//! // array of chars pattern
+//! // 字符数组模式
 //! assert_eq!(s.find(&['a', 'e', 'i', 'o', 'u']), Some(1));
-//! // slice of chars pattern
+//! // 字符切片模式
 //! assert_eq!(s.find(&['a', 'e', 'i', 'o', 'u'][..]), Some(1));
-//! // closure pattern
+//! // 闭包模式
 //! assert_eq!(s.find(|c: char| c.is_ascii_punctuation()), Some(35));
 //! ```
 //!

@@ -69,12 +69,12 @@ use crate::sys::sync as sys;
 ///
 ///     pub fn replace_with(&self, f: impl FnOnce(T) -> T) {
 ///         let ptr = self.data.lock().expect("`Mutex` should not be poisoned");
-///         // While `f` is running, the data is moved out of `*ptr`. If `f`
-///         // panics, `*ptr` keeps pointing at a dropped value. The intention
-///         // is that this will poison the mutex, so the following calls to
-///         // `replace_with` will panic without reading `*ptr`. But since
-///         // poisoning is not guaranteed to occur if this is run from a panic
-///         // hook, this can lead to use-after-free.
+///         // 在 `f` 运行期间，数据已经被从 `*ptr` 里移走了。如果 `f`
+///         // panic 了，`*ptr` 仍指向一个已经被丢弃的值。这样做的意图
+///         // 是让这个互斥锁（mutex）被毒化（poison，标记成“出过错”），于是接下来对
+///         // `replace_with` 的调用会在读取 `*ptr` 之前就 panic。但由于
+///         // 如果这段代码是在 panic 钩子（hook，panic 时会被调用的函数）里运行的，毒化并不保证一定发生，
+///         // 这就可能导致释放后使用（use-after-free）。
 ///         unsafe {
 ///             (*ptr).write(f((*ptr).read()));
 ///         }
@@ -101,29 +101,29 @@ use crate::sys::sync as sys;
 ///
 /// const N: usize = 10;
 ///
-/// // Spawn a few threads to increment a shared variable (non-atomically), and
-/// // let the main thread know once all increments are done.
+/// // 另起几个线程（独立运行的一段程序），给一个共享的变量做加一（非原子地，也就是中间可能被别的线程插进来），
+/// // 等所有的加一都做完以后，再让主线程知道。
 /// //
-/// // Here we're using an Arc to share memory among threads, and the data inside
-/// // the Arc is protected with a mutex.
+/// // 这里我们用 Arc（一种可以在线程之间共享的指针）来在线程之间共享内存，而 Arc 里面的数据
+/// // 是用互斥锁（mutex，一次只让一个线程进入的锁）保护起来的。
 /// let data = Arc::new(Mutex::new(0));
 ///
 /// let (tx, rx) = channel();
 /// for _ in 0..N {
 ///     let (data, tx) = (Arc::clone(&data), tx.clone());
 ///     thread::spawn(move || {
-///         // The shared state can only be accessed once the lock is held.
-///         // Our non-atomic increment is safe because we're the only thread
-///         // which can access the shared state when the lock is held.
+///         // 只有拿到锁之后，才能访问共享状态。
+///         // 我们这个非原子的加一是安全的，因为在持有锁的时候
+///         // 只有我们这个线程能访问共享状态。
 ///         //
-///         // We unwrap() the return value to assert that we are not expecting
-///         // threads to ever fail while holding the lock.
+///         // 我们对返回值调用 unwrap()，是为了表明我们并不预期
+///         // 线程会在持有锁的时候出错。
 ///         let mut data = data.lock().unwrap();
 ///         *data += 1;
 ///         if *data == N {
 ///             tx.send(()).unwrap();
 ///         }
-///         // the lock is unlocked here when `data` goes out of scope.
+///         // 到这里 `data` 离开作用域时，锁就被解开了。
 ///     });
 /// }
 ///
@@ -140,17 +140,17 @@ use crate::sys::sync as sys;
 /// let lock2 = Arc::clone(&lock);
 ///
 /// let _ = thread::spawn(move || -> () {
-///     // This thread will acquire the mutex first, unwrapping the result of
-///     // `lock` because the lock has not been poisoned.
+///     // 这个线程会最先拿到这个互斥锁，并对
+///     // `lock` 返回的结果做了 unwrap，因为这把锁还没有被毒化（poison，标记成“出过错”）。
 ///     let _guard = lock2.lock().unwrap();
 ///
-///     // This panic while holding the lock (`_guard` is in scope) will poison
-///     // the mutex.
+///     // 在持有锁的时候发生这次 panic（`_guard` 还在作用域内），就会毒化
+///     // 这个互斥锁。
 ///     panic!();
 /// }).join();
 ///
-/// // The lock is poisoned by this point, but the returned result can be
-/// // pattern matched on to return the underlying guard on both branches.
+/// // 到这个时候锁已经被毒化了，不过返回的结果可以
+/// // 用模式匹配来处理，在两个分支里都能拿到里面的守卫（guard，持锁期间用来访问数据）。
 /// let mut guard = match lock.lock() {
 ///     Ok(guard) => guard,
 ///     Err(poisoned) => poisoned.into_inner(),
@@ -177,40 +177,40 @@ use crate::sys::sync as sys;
 ///     let res_mutex_clone = Arc::clone(&res_mutex);
 ///
 ///     threads.push(thread::spawn(move || {
-///         // Here we use a block to limit the lifetime of the lock guard.
+///         // 这里我们用了一个代码块，用来限制锁守卫的生命周期（它能存活多久）。
 ///         let result = {
 ///             let mut data = data_mutex_clone.lock().unwrap();
-///             // This is the result of some important and long-ish work.
+///             // 这是一项重要而有点耗时的工作的结果。
 ///             let result = data.iter().fold(0, |acc, x| acc + x * 2);
 ///             data.push(result);
 ///             result
-///             // The mutex guard gets dropped here, together with any other values
-///             // created in the critical section.
+///             // 互斥锁的守卫在这里被丢弃，同时被丢弃的还有在临界区（持锁期间的那段代码）里
+///             // 创建的任何其他值。
 ///         };
-///         // The guard created here is a temporary dropped at the end of the statement, i.e.
-///         // the lock would not remain being held even if the thread did some additional work.
+///         // 这里创建的守卫是一个临时值，在这条语句结束时就会被丢弃，也就是说，
+///         // 即使这个线程还做了些额外的工作，这把锁也不会一直被持有。
 ///         *res_mutex_clone.lock().unwrap() += result;
 ///     }));
 /// });
 ///
 /// let mut data = data_mutex.lock().unwrap();
-/// // This is the result of some important and long-ish work.
+/// // 这是一项重要而有点耗时的工作的结果。
 /// let result = data.iter().fold(0, |acc, x| acc + x * 2);
 /// data.push(result);
-/// // We drop the `data` explicitly because it's not necessary anymore and the
-/// // thread still has work to do. This allows other threads to start working on
-/// // the data immediately, without waiting for the rest of the unrelated work
-/// // to be done here.
+/// // 我们显式地丢弃 `data`，因为它已经不再需要了，而这个
+/// // 线程还有活要干。这样其他线程就能立刻开始处理
+/// // 这些数据，不用等这里剩下的那些无关的工作
+/// // 做完。
 /// //
-/// // It's even more important here than in the threads because we `.join` the
-/// // threads after that. If we had not dropped the mutex guard, a thread could
-/// // be waiting forever for it, causing a deadlock.
-/// // As in the threads, a block could have been used instead of calling the
-/// // `drop` function.
+/// // 这一点在这里比在线程里还要紧，因为在这之后我们会用 `.join` 去等待
+/// // 这些线程结束。如果我们没有丢弃互斥锁的守卫，某个线程可能会
+/// // 永远等着它，从而造成死锁（deadlock，互相等待、谁也动不了）。
+/// // 和在线程里一样，这里本可以用一个代码块来代替调用
+/// // `drop` 函数。
 /// drop(data);
-/// // Here the mutex guard is not assigned to a variable and so, even if the
-/// // scope does not end after this line, the mutex is still released: there is
-/// // no deadlock.
+/// // 这里的互斥锁守卫没有被赋给任何变量，所以即使
+/// // 这一行之后作用域没有结束，互斥锁也仍然会被释放：因此不会
+/// // 发生死锁。
 /// *res_mutex.lock().unwrap() += result;
 ///
 /// threads.into_iter().for_each(|thread| {
@@ -588,7 +588,7 @@ impl<T: ?Sized> Mutex<T> {
     ///
     /// let _ = thread::spawn(move || {
     ///     let _lock = c_mutex.lock().unwrap();
-    ///     panic!(); // the mutex gets poisoned
+    ///     panic!(); // 这个互斥锁被毒化
     /// }).join();
     /// assert_eq!(mutex.is_poisoned(), true);
     /// ```
@@ -617,7 +617,7 @@ impl<T: ?Sized> Mutex<T> {
     ///
     /// let _ = thread::spawn(move || {
     ///     let _lock = c_mutex.lock().unwrap();
-    ///     panic!(); // the mutex gets poisoned
+    ///     panic!(); // 这个互斥锁被毒化
     /// }).join();
     ///
     /// assert_eq!(mutex.is_poisoned(), true);

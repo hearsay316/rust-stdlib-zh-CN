@@ -61,15 +61,15 @@ pub const trait Iterator {
     ///
     /// let mut iter = a.into_iter();
     ///
-    /// // A call to next() returns the next value...
+    /// // 调用 next() 会返回下一个值……
     /// assert_eq!(Some(1), iter.next());
     /// assert_eq!(Some(2), iter.next());
     /// assert_eq!(Some(3), iter.next());
     ///
-    /// // ... and then None once it's over.
+    /// // ……结束后就返回 None。
     /// assert_eq!(None, iter.next());
     ///
-    /// // More calls may or may not return `None`. Here, they always will.
+    /// // 再调用下去可能返回 `None`，也可能不返回。在这里，它们总会如此。
     /// assert_eq!(None, iter.next());
     /// assert_eq!(None, iter.next());
     /// ```
@@ -91,9 +91,9 @@ pub const trait Iterator {
     ///
     /// let mut iter = "lorem".chars();
     ///
-    /// assert_eq!(iter.next_chunk().unwrap(), ['l', 'o']);              // N is inferred as 2
-    /// assert_eq!(iter.next_chunk().unwrap(), ['r', 'e', 'm']);         // N is inferred as 3
-    /// assert_eq!(iter.next_chunk::<4>().unwrap_err().as_slice(), &[]); // N is explicitly 4
+    /// assert_eq!(iter.next_chunk().unwrap(), ['l', 'o']);              // N 被推断为 2
+    /// assert_eq!(iter.next_chunk().unwrap(), ['r', 'e', 'm']);         // N 被推断为 3
+    /// assert_eq!(iter.next_chunk::<4>().unwrap_err().as_slice(), &[]); // N 被显式指定为 4
     /// ```
     ///
     /// 拆分一个字符串，并取出前三项。
@@ -161,25 +161,25 @@ pub const trait Iterator {
     /// 一个更复杂的例子：
     ///
     /// ```
-    /// // The even numbers in the range of zero to nine.
+    /// // 零到九范围内的偶数。
     /// let iter = (0..10).filter(|x| x % 2 == 0);
     ///
-    /// // We might iterate from zero to ten times. Knowing that it's five
-    /// // exactly wouldn't be possible without executing filter().
+    /// // 我们可能会迭代零到十次。想知道它恰好是五次，
+    /// // 不执行 filter() 是做不到的。
     /// assert_eq!((0, Some(10)), iter.size_hint());
     ///
-    /// // Let's add five more numbers with chain()
+    /// // 我们用 chain() 再加五个数字
     /// let iter = (0..10).filter(|x| x % 2 == 0).chain(15..20);
     ///
-    /// // now both bounds are increased by five
+    /// // 现在两个边界都增加了五
     /// assert_eq!((5, Some(15)), iter.size_hint());
     /// ```
     ///
     /// 返回 `None` 作为上限：
     ///
     /// ```
-    /// // an infinite iterator has no upper bound
-    /// // and the maximum possible lower bound
+    /// // 无限的迭代器没有上界
+    /// // 下界则是可能的最大值
     /// let iter = 0..;
     ///
     /// assert_eq!((usize::MAX, None), iter.size_hint());
@@ -302,7 +302,7 @@ pub const trait Iterator {
     /// assert_eq!(iter.advance_by(2), Ok(()));
     /// assert_eq!(iter.next(), Some(3));
     /// assert_eq!(iter.advance_by(0), Ok(()));
-    /// assert_eq!(iter.advance_by(100), Err(NonZero::new(99).unwrap())); // only `4` was skipped
+    /// assert_eq!(iter.advance_by(100), Err(NonZero::new(99).unwrap())); // 只有 `4` 被跳过了
     /// ```
     #[inline]
     #[unstable(feature = "iter_advance_by", issue = "77404")]
@@ -672,12 +672,12 @@ pub const trait Iterator {
     /// #![feature(iter_intersperse)]
     ///
     /// let mut a = [0, 1, 2].into_iter().intersperse(100);
-    /// assert_eq!(a.next(), Some(0));   // The first element from `a`.
-    /// assert_eq!(a.next(), Some(100)); // The separator.
-    /// assert_eq!(a.next(), Some(1));   // The next element from `a`.
-    /// assert_eq!(a.next(), Some(100)); // The separator.
-    /// assert_eq!(a.next(), Some(2));   // The last element from `a`.
-    /// assert_eq!(a.next(), None);       // The iterator is finished.
+    /// assert_eq!(a.next(), Some(0));   // 来自 `a` 的第一个元素。
+    /// assert_eq!(a.next(), Some(100)); // 分隔符。
+    /// assert_eq!(a.next(), Some(1));   // 来自 `a` 的下一个元素。
+    /// assert_eq!(a.next(), Some(100)); // 分隔符。
+    /// assert_eq!(a.next(), Some(2));   // 来自 `a` 的最后一个元素。
+    /// assert_eq!(a.next(), None);       // 迭代器结束了。
     /// ```
     ///
     /// `intersperse` 很适合用来把迭代器的各项用一个共同的元素连接起来：
@@ -746,12 +746,12 @@ pub const trait Iterator {
     /// let v = [NotClone(0), NotClone(1), NotClone(2)];
     /// let mut it = v.into_iter().intersperse_with(|| NotClone(99));
     ///
-    /// assert_eq!(it.next(), Some(NotClone(0)));  // The first element from `v`.
-    /// assert_eq!(it.next(), Some(NotClone(99))); // The separator.
-    /// assert_eq!(it.next(), Some(NotClone(1)));  // The next element from `v`.
-    /// assert_eq!(it.next(), Some(NotClone(99))); // The separator.
-    /// assert_eq!(it.next(), Some(NotClone(2)));  // The last element from `v`.
-    /// assert_eq!(it.next(), None);               // The iterator is finished.
+    /// assert_eq!(it.next(), Some(NotClone(0)));  // 来自 `v` 的第一个元素。
+    /// assert_eq!(it.next(), Some(NotClone(99))); // 分隔符。
+    /// assert_eq!(it.next(), Some(NotClone(1)));  // 来自 `v` 的下一个元素。
+    /// assert_eq!(it.next(), Some(NotClone(99))); // 分隔符。
+    /// assert_eq!(it.next(), Some(NotClone(2)));  // 来自 `v` 的最后一个元素。
+    /// assert_eq!(it.next(), None);               // 迭代器结束了。
     /// ```
     ///
     /// `intersperse_with` 可以用在分隔符需要
@@ -761,7 +761,7 @@ pub const trait Iterator {
     ///
     /// let src = ["Hello", "to", "all", "people", "!!"].iter().copied();
     ///
-    /// // The closure mutably borrows its context to generate an item.
+    /// // 闭包可变地借用它的上下文来产生一个元素。
     /// let mut happy_emojis = [" ❤️ ", " 😀 "].into_iter();
     /// let separator = || happy_emojis.next().unwrap_or(" 🦀 ");
     ///
@@ -819,12 +819,12 @@ pub const trait Iterator {
     ///
     /// ```
     /// # #![allow(unused_must_use)]
-    /// // don't do this:
+    /// // 不要这样做：
     /// (0..5).map(|x| println!("{x}"));
     ///
-    /// // it won't even execute, as it is lazy. Rust will warn you about this.
+    /// // 它甚至不会执行，因为它是惰性的（不催不动）。Rust 会为此警告你。
     ///
-    /// // Instead, use a for-loop:
+    /// // 改用 for 循环：
     /// for x in 0..5 {
     ///     println!("{x}");
     /// }
@@ -920,7 +920,7 @@ pub const trait Iterator {
     /// ```
     /// let s = &[0, 1, 2];
     ///
-    /// let mut iter = s.iter().filter(|x| **x > 1); // needs two *s!
+    /// let mut iter = s.iter().filter(|x| **x > 1); // 需要两个 *！
     ///
     /// assert_eq!(iter.next(), Some(&2));
     /// assert_eq!(iter.next(), None);
@@ -931,7 +931,7 @@ pub const trait Iterator {
     /// ```
     /// let s = &[0, 1, 2];
     ///
-    /// let mut iter = s.iter().filter(|&x| *x > 1); // both & and *
+    /// let mut iter = s.iter().filter(|&x| *x > 1); // 同时用到 & 和 *
     ///
     /// assert_eq!(iter.next(), Some(&2));
     /// assert_eq!(iter.next(), None);
@@ -1074,19 +1074,19 @@ pub const trait Iterator {
     ///
     /// let mut iter = xs.into_iter().peekable();
     ///
-    /// // peek() lets us see into the future
+    /// // peek() 让我们能预先看到接下来的值
     /// assert_eq!(iter.peek(), Some(&1));
     /// assert_eq!(iter.next(), Some(1));
     ///
     /// assert_eq!(iter.next(), Some(2));
     ///
-    /// // we can peek() multiple times, the iterator won't advance
+    /// // 我们可以多次调用 peek()，迭代器不会前进
     /// assert_eq!(iter.peek(), Some(&3));
     /// assert_eq!(iter.peek(), Some(&3));
     ///
     /// assert_eq!(iter.next(), Some(3));
     ///
-    /// // after the iterator is finished, so is peek()
+    /// // 迭代器结束之后，peek() 也就结束了
     /// assert_eq!(iter.peek(), None);
     /// assert_eq!(iter.next(), None);
     /// ```
@@ -1099,18 +1099,18 @@ pub const trait Iterator {
     ///
     /// let mut iter = xs.into_iter().peekable();
     ///
-    /// // `peek_mut()` lets us see into the future
+    /// // `peek_mut()` 让我们能预先看到接下来的值
     /// assert_eq!(iter.peek_mut(), Some(&mut 1));
     /// assert_eq!(iter.peek_mut(), Some(&mut 1));
     /// assert_eq!(iter.next(), Some(1));
     ///
     /// if let Some(p) = iter.peek_mut() {
     ///     assert_eq!(*p, 2);
-    ///     // put a value into the iterator
+    ///     // 往迭代器里放入一个值
     ///     *p = 1000;
     /// }
     ///
-    /// // The value reappears as the iterator continues
+    /// // 迭代器继续迭代时，这个值会再次出现
     /// assert_eq!(iter.collect::<Vec<_>>(), vec![1000, 3]);
     /// ```
     /// [`peek`]: Peekable::peek
@@ -1157,7 +1157,7 @@ pub const trait Iterator {
     /// ```
     /// let s = &[-1, 0, 1];
     ///
-    /// let mut iter = s.iter().skip_while(|x| **x < 0); // need two *s!
+    /// let mut iter = s.iter().skip_while(|x| **x < 0); // 需要两个 *！
     ///
     /// assert_eq!(iter.next(), Some(&0));
     /// assert_eq!(iter.next(), Some(&1));
@@ -1174,8 +1174,8 @@ pub const trait Iterator {
     /// assert_eq!(iter.next(), Some(0));
     /// assert_eq!(iter.next(), Some(1));
     ///
-    /// // while this would have been false, since we already got a false,
-    /// // skip_while() isn't used any more
+    /// // 而这里本来会得到 false，但由于我们已经得到过一次 false，
+    /// // skip_while() 就不再被使用了
     /// assert_eq!(iter.next(), Some(-2));
     ///
     /// assert_eq!(iter.next(), None);
@@ -1221,7 +1221,7 @@ pub const trait Iterator {
     /// ```
     /// let s = &[-1, 0, 1];
     ///
-    /// let mut iter = s.iter().take_while(|x| **x < 0); // need two *s!
+    /// let mut iter = s.iter().take_while(|x| **x < 0); // 需要两个 *！
     ///
     /// assert_eq!(iter.next(), Some(&-1));
     /// assert_eq!(iter.next(), None);
@@ -1236,8 +1236,8 @@ pub const trait Iterator {
     ///
     /// assert_eq!(iter.next(), Some(-1));
     ///
-    /// // We have more elements that are less than zero, but since we already
-    /// // got a false, take_while() ignores the remaining elements.
+    /// // 我们还有更多小于零的元素，但由于我们已经
+    /// // 得到过一次 false，take_while() 会忽略剩下的元素。
     /// assert_eq!(iter.next(), None);
     /// ```
     ///
@@ -1317,8 +1317,8 @@ pub const trait Iterator {
     /// let iter = a.into_iter().map_while(|x| u32::try_from(x).ok());
     /// let vec: Vec<_> = iter.collect();
     ///
-    /// // We have more elements that could fit in u32 (such as 4, 5), but `map_while` returned `None` for `-3`
-    /// // (as the `predicate` returned `None`) and `collect` stops at the first `None` encountered.
+    /// // 我们还有更多能放进 u32 的元素（比如 4、5），但 `map_while` 对 `-3` 返回了 `None`，
+    /// // （因为 `predicate` 返回了 `None`），而 `collect` 遇到第一个 `None` 就会停下。
     /// assert_eq!(vec, [0, 1, 2]);
     /// ```
     ///
@@ -1440,12 +1440,12 @@ pub const trait Iterator {
     /// ```
     /// let mut words = ["hello", "world", "of", "Rust"].into_iter();
     ///
-    /// // Take the first two words.
+    /// // 取前两个单词。
     /// let hello_world: Vec<_> = words.by_ref().take(2).collect();
     /// assert_eq!(hello_world, vec!["hello", "world"]);
     ///
-    /// // Collect the rest of the words.
-    /// // We can only do this because we used `by_ref` earlier.
+    /// // 收集剩下的单词。
+    /// // 我们能这样做，只是因为前面用了 `by_ref`。
     /// let of_rust: Vec<_> = words.collect();
     /// assert_eq!(of_rust, vec!["of", "Rust"]);
     /// ```
@@ -1484,14 +1484,14 @@ pub const trait Iterator {
     /// let a = [1, 2, 3, 4];
     ///
     /// let mut iter = a.into_iter().scan(1, |state, x| {
-    ///     // each iteration, we'll multiply the state by the element ...
+    ///     // 每次迭代，我们都把状态乘以当前元素……
     ///     *state = *state * x;
     ///
-    ///     // ... and terminate if the state exceeds 6
+    ///     // ……如果状态超过 6 就终止
     ///     if *state > 6 {
     ///         return None;
     ///     }
-    ///     // ... else yield the negation of the state
+    ///     // ……否则产生状态的相反数
     ///     Some(-*state)
     /// });
     ///
@@ -1533,7 +1533,7 @@ pub const trait Iterator {
     /// ```
     /// let words = ["alpha", "beta", "gamma"];
     ///
-    /// // chars() returns an iterator
+    /// // chars() 返回一个迭代器
     /// let merged: String = words.iter()
     ///                           .flat_map(|s| s.chars())
     ///                           .collect();
@@ -1573,7 +1573,7 @@ pub const trait Iterator {
     /// ```
     /// let words = ["alpha", "beta", "gamma"];
     ///
-    /// // chars() returns an iterator
+    /// // chars() 返回一个迭代器
     /// let merged: String = words.iter()
     ///                           .map(|s| s.chars())
     ///                           .flatten()
@@ -1587,7 +1587,7 @@ pub const trait Iterator {
     /// ```
     /// let words = ["alpha", "beta", "gamma"];
     ///
-    /// // chars() returns an iterator
+    /// // chars() 返回一个迭代器
     /// let merged: String = words.iter()
     ///                           .flat_map(|s| s.chars())
     ///                           .collect();
@@ -1730,7 +1730,7 @@ pub const trait Iterator {
     ///         let val = self.state;
     ///         self.state = self.state + 1;
     ///
-    ///         // Skip every 5th number
+    ///         // 跳过每个第 5 个数字
     ///         if (val + 1) % 5 == 0 {
     ///             None
     ///         } else {
@@ -1802,7 +1802,7 @@ pub const trait Iterator {
     /// # <a id="examples"></a>示例
     ///
     /// ```
-    /// // an iterator which alternates between Some and None
+    /// // 一个在 Some 和 None 之间交替的迭代器
     /// struct Alternate {
     ///     state: i32,
     /// }
@@ -1814,26 +1814,26 @@ pub const trait Iterator {
     ///         let val = self.state;
     ///         self.state = self.state + 1;
     ///
-    ///         // if it's even, Some(i32), else None
+    ///         // 如果是偶数，就是 Some(i32)，否则是 None
     ///         (val % 2 == 0).then_some(val)
     ///     }
     /// }
     ///
     /// let mut iter = Alternate { state: 0 };
     ///
-    /// // we can see our iterator going back and forth
+    /// // 我们可以看到我们的迭代器来回摇摆
     /// assert_eq!(iter.next(), Some(0));
     /// assert_eq!(iter.next(), None);
     /// assert_eq!(iter.next(), Some(2));
     /// assert_eq!(iter.next(), None);
     ///
-    /// // however, once we fuse it...
+    /// // 不过，一旦我们把它 fuse（熔断）掉……
     /// let mut iter = iter.fuse();
     ///
     /// assert_eq!(iter.next(), Some(4));
     /// assert_eq!(iter.next(), None);
     ///
-    /// // it will always return `None` after the first time.
+    /// // 它在第一次之后就总是会返回 `None`。
     /// assert_eq!(iter.next(), None);
     /// assert_eq!(iter.next(), None);
     /// assert_eq!(iter.next(), None);
@@ -1866,7 +1866,7 @@ pub const trait Iterator {
     /// ```
     /// let a = [1, 4, 2, 3];
     ///
-    /// // this iterator sequence is complex.
+    /// // 这个迭代器链很复杂。
     /// let sum = a.iter()
     ///     .cloned()
     ///     .filter(|x| x % 2 == 0)
@@ -1874,7 +1874,7 @@ pub const trait Iterator {
     ///
     /// println!("{sum}");
     ///
-    /// // let's add some inspect() calls to investigate what's happening
+    /// // 我们加几个 inspect() 调用来看看究竟发生了什么
     /// let sum = a.iter()
     ///     .cloned()
     ///     .inspect(|x| println!("about to filter: {x}"))
@@ -1953,12 +1953,12 @@ pub const trait Iterator {
     /// ```
     /// let mut words = ["hello", "world", "of", "Rust"].into_iter();
     ///
-    /// // Take the first two words.
+    /// // 取前两个单词。
     /// let hello_world: Vec<_> = words.by_ref().take(2).collect();
     /// assert_eq!(hello_world, vec!["hello", "world"]);
     ///
-    /// // Collect the rest of the words.
-    /// // We can only do this because we used `by_ref` earlier.
+    /// // 收集剩下的单词。
+    /// // 我们能这样做，只是因为前面用了 `by_ref`。
     /// let of_rust: Vec<_> = words.collect();
     /// assert_eq!(of_rust, vec!["of", "Rust"]);
     /// ```
@@ -2067,14 +2067,14 @@ pub const trait Iterator {
     ///
     /// let result: Result<Vec<_>, &str> = results.into_iter().collect();
     ///
-    /// // gives us the first error
+    /// // 给我们第一个错误
     /// assert_eq!(Err("nope"), result);
     ///
     /// let results = [Ok(1), Ok(3)];
     ///
     /// let result: Result<Vec<_>, &str> = results.into_iter().collect();
     ///
-    /// // gives us the list of answers
+    /// // 给我们答案的列表
     /// assert_eq!(Ok(vec![1, 3]), result);
     /// ```
     ///
@@ -2335,7 +2335,7 @@ pub const trait Iterator {
     ///
     /// let mut a = [1, 2, 3, 4, 5, 6, 7];
     ///
-    /// // Partition in-place between evens and odds
+    /// // 在原数组上就地按偶数和奇数分区
     /// let i = a.iter_mut().partition_in_place(|n| n % 2 == 0);
     ///
     /// assert_eq!(i, 3);
@@ -2448,7 +2448,7 @@ pub const trait Iterator {
     /// ```
     /// let a = [1, 2, 3];
     ///
-    /// // the checked sum of all of the elements of the array
+    /// // 对数组所有元素做带溢出检查的求和
     /// let sum = a.into_iter().try_fold(0i8, |acc, x| acc.checked_add(x));
     ///
     /// assert_eq!(sum, Some(6));
@@ -2460,12 +2460,12 @@ pub const trait Iterator {
     /// let a = [10, 20, 30, 100, 40, 50];
     /// let mut iter = a.into_iter();
     ///
-    /// // This sum overflows when adding the 100 element
+    /// // 这个求和在加上 100 这个元素时会溢出
     /// let sum = iter.try_fold(0i8, |acc, x| acc.checked_add(x));
     /// assert_eq!(sum, None);
     ///
-    /// // Because it short-circuited, the remaining elements are still
-    /// // available through the iterator.
+    /// // 因为它短路（提前结束）了，剩下的元素仍然
+    /// // 可以通过这个迭代器拿到。
     /// assert_eq!(iter.len(), 2);
     /// assert_eq!(iter.next(), Some(40));
     /// ```
@@ -2534,7 +2534,7 @@ pub const trait Iterator {
     /// let mut it = data.iter().cloned();
     /// let res = it.try_for_each(|x| rename(x, Path::new(x).with_extension("old")));
     /// assert!(res.is_err());
-    /// // It short-circuited, so the remaining items are still in the iterator:
+    /// // 它短路（提前结束）了，所以剩下的元素仍在迭代器里：
     /// assert_eq!(it.next(), Some("stale_bread.json"));
     /// ```
     ///
@@ -2617,7 +2617,7 @@ pub const trait Iterator {
     /// ```
     /// let a = [1, 2, 3];
     ///
-    /// // the sum of all of the elements of the array
+    /// // 数组所有元素的和
     /// let sum = a.iter().fold(0, |acc, x| acc + x);
     ///
     /// assert_eq!(sum, 6);
@@ -2660,15 +2660,15 @@ pub const trait Iterator {
     ///
     /// let mut result = 0;
     ///
-    /// // for loop:
+    /// // for 循环：
     /// for i in &numbers {
     ///     result = result + i;
     /// }
     ///
-    /// // fold:
+    /// // fold：
     /// let result2 = numbers.iter().fold(0, |acc, &x| acc + x);
     ///
-    /// // they're the same
+    /// // 它们是一样的
     /// assert_eq!(result, result2);
     /// ```
     ///
@@ -2708,7 +2708,7 @@ pub const trait Iterator {
     /// let reduced: i32 = (1..10).reduce(|acc, e| acc + e).unwrap_or(0);
     /// assert_eq!(reduced, 45);
     ///
-    /// // Which is equivalent to doing it with `fold`:
+    /// // 这等价于用 `fold` 来做：
     /// let folded: i32 = (1..10).fold(0, |acc, e| acc + e);
     /// assert_eq!(reduced, folded);
     /// ```
@@ -2839,7 +2839,7 @@ pub const trait Iterator {
     ///
     /// assert!(!iter.all(|x| x != 2));
     ///
-    /// // we can still use `iter`, as there are more elements.
+    /// // 我们仍然可以使用 `iter`，因为还有更多的元素。
     /// assert_eq!(iter.next(), Some(3));
     /// ```
     #[inline]
@@ -2896,7 +2896,7 @@ pub const trait Iterator {
     ///
     /// assert!(iter.any(|x| x != 2));
     ///
-    /// // we can still use `iter`, as there are more elements.
+    /// // 我们仍然可以使用 `iter`，因为还有更多的元素。
     /// assert_eq!(iter.next(), Some(2));
     /// ```
     #[inline]
@@ -2954,8 +2954,8 @@ pub const trait Iterator {
     /// ```
     /// let a = [1, 2, 3];
     ///
-    /// // `iter()` yields references i.e. `&i32` and `find()` takes a
-    /// // reference to each element.
+    /// // `iter()` 产生的是引用，也就是 `&i32`，而 `find()` 接受的是
+    /// // 指向每个元素的引用。
     /// assert_eq!(a.iter().find(|&&x| x == 2), Some(&2));
     /// assert_eq!(a.iter().find(|&&x| x == 5), None);
     /// ```
@@ -2969,7 +2969,7 @@ pub const trait Iterator {
     ///
     /// assert_eq!(iter.find(|&x| x == 2), Some(2));
     ///
-    /// // we can still use `iter`, as there are more elements.
+    /// // 我们仍然可以使用 `iter`，因为还有更多的元素。
     /// assert_eq!(iter.next(), Some(3));
     /// ```
     ///
@@ -3142,10 +3142,10 @@ pub const trait Iterator {
     ///
     /// assert_eq!(iter.position(|x| x >= 2), Some(1));
     ///
-    /// // we can still use `iter`, as there are more elements.
+    /// // 我们仍然可以使用 `iter`，因为还有更多的元素。
     /// assert_eq!(iter.next(), Some(3));
     ///
-    /// // The returned index depends on iterator state
+    /// // 返回的下标取决于迭代器的状态
     /// assert_eq!(iter.position(|x| x == 4), Some(0));
     ///
     /// ```
@@ -3211,7 +3211,7 @@ pub const trait Iterator {
     ///
     /// assert_eq!(iter.rposition(|x| x >= 2), Some(3));
     ///
-    /// // we can still use `iter`, as there are more elements.
+    /// // 我们仍然可以使用 `iter`，因为还有更多的元素。
     /// assert_eq!(iter.next(), Some(-1));
     /// assert_eq!(iter.next_back(), Some(3));
     /// ```
@@ -3496,7 +3496,7 @@ pub const trait Iterator {
     /// assert_eq!(left, [1, 3, 5]);
     /// assert_eq!(right, [2, 4, 6]);
     ///
-    /// // you can also unzip multiple nested tuples at once
+    /// // 你也可以一次拆开多个嵌套的元组
     /// let a = [(1, (2, 3)), (4, (5, 6))];
     ///
     /// let (x, (y, z)): (Vec<_>, (Vec<_>, Vec<_>)) = a.into_iter().unzip();
@@ -3529,7 +3529,7 @@ pub const trait Iterator {
     ///
     /// let v_copied: Vec<_> = a.iter().copied().collect();
     ///
-    /// // copied is the same as .map(|&x| x)
+    /// // copied 和 .map(|&x| x) 是一样的
     /// let v_map: Vec<_> = a.iter().map(|&x| x).collect();
     ///
     /// assert_eq!(v_copied, [1, 2, 3]);
@@ -3565,7 +3565,7 @@ pub const trait Iterator {
     ///
     /// let v_cloned: Vec<_> = a.iter().cloned().collect();
     ///
-    /// // cloned is the same as .map(|&x| x), for integers
+    /// // 对整数来说，cloned 和 .map(|&x| x) 是一样的
     /// let v_map: Vec<_> = a.iter().map(|&x| x).collect();
     ///
     /// assert_eq!(v_cloned, [1, 2, 3]);
@@ -3576,10 +3576,10 @@ pub const trait Iterator {
     ///
     /// ```
     /// let a = [vec![0_u8, 1, 2], vec![3, 4], vec![23]];
-    /// // don't do this:
+    /// // 不要这样做：
     /// let slower: Vec<_> = a.iter().cloned().filter(|s| s.len() == 1).collect();
     /// assert_eq!(&[vec![23]], &slower[..]);
-    /// // instead call `cloned` late
+    /// // 而是晚一点再调用 `cloned`
     /// let faster: Vec<_> = a.iter().filter(|s| s.len() == 1).cloned().collect();
     /// assert_eq!(&[vec![23]], &faster[..]);
     /// ```

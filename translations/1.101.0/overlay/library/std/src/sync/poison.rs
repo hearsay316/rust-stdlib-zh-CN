@@ -172,7 +172,7 @@ pub(crate) struct Guard {
 ///
 /// let mutex = Arc::new(Mutex::new(1));
 ///
-/// // poison the mutex
+/// // 把这个互斥锁（mutex，一次只让一个线程进入的锁）毒化（poison，标记成“出过错”）
 /// let c_mutex = Arc::clone(&mutex);
 /// let _ = thread::spawn(move || {
 ///     let mut data = c_mutex.lock().unwrap();
@@ -296,7 +296,7 @@ impl<T> PoisonError<T> {
     ///
     /// let mutex = Arc::new(Mutex::new(HashSet::new()));
     ///
-    /// // poison the mutex
+    /// // 把这个互斥锁毒化
     /// let c_mutex = Arc::clone(&mutex);
     /// let _ = thread::spawn(move || {
     ///     let mut data = c_mutex.lock().unwrap();

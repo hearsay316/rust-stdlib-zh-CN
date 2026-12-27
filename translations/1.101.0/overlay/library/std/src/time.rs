@@ -22,7 +22,7 @@
 //! ```ignore (incomplete)
 //! let now = Instant::now();
 //!
-//! // Calling a slow function, it may take a while
+//! // 调用一个很慢的函数，可能要花一阵子
 //! slow_function();
 //!
 //! let elapsed_time = now.elapsed();
@@ -142,9 +142,9 @@ pub(crate) mod ops {
 /// fn main() {
 ///    let now = Instant::now();
 ///
-///    // we sleep for 2 seconds
+///    // 我们睡 2 秒
 ///    sleep(Duration::new(2, 0));
-///    // it prints '2'
+///    // 它会打印出 '2'
 ///    println!("{}", now.elapsed().as_secs());
 /// }
 /// ```
@@ -246,15 +246,15 @@ pub struct Instant {
 /// fn main() {
 ///    let now = SystemTime::now();
 ///
-///    // we sleep for 2 seconds
+///    // 我们睡 2 秒
 ///    sleep(Duration::new(2, 0));
 ///    match now.elapsed() {
 ///        Ok(elapsed) => {
-///            // it prints '2'
+///            // 它会打印出 '2'
 ///            println!("{}", elapsed.as_secs());
 ///        }
 ///        Err(e) => {
-///            // the system clock went backwards!
+///            // 系统时钟倒退了！
 ///            println!("Great Scott! {e:?}");
 ///        }
 ///    }
@@ -358,7 +358,7 @@ impl Instant {
     /// sleep(Duration::new(1, 0));
     /// let new_now = Instant::now();
     /// println!("{:?}", new_now.duration_since(now));
-    /// println!("{:?}", now.duration_since(new_now)); // 0ns
+    /// println!("{:?}", now.duration_since(new_now)); // 输出 0ns
     /// ```
     #[must_use]
     #[stable(feature = "time2", since = "1.8.0")]
@@ -412,7 +412,7 @@ impl Instant {
     /// sleep(Duration::new(1, 0));
     /// let new_now = Instant::now();
     /// println!("{:?}", new_now.saturating_duration_since(now));
-    /// println!("{:?}", now.saturating_duration_since(new_now)); // 0ns
+    /// println!("{:?}", now.saturating_duration_since(new_now)); // 输出 0ns
     /// ```
     #[must_use]
     #[stable(feature = "checked_duration_since", since = "1.39.0")]
@@ -565,20 +565,20 @@ impl SystemTime {
     /// #![feature(time_systemtime_limits)]
     /// use std::time::{Duration, SystemTime};
     ///
-    /// // Adding zero will change nothing.
+    /// // 加上零不会改变任何东西。
     /// assert_eq!(SystemTime::MAX.checked_add(Duration::ZERO), Some(SystemTime::MAX));
     ///
-    /// // But adding just one second will already fail ...
+    /// // 但哪怕只加一秒也会失败……
     /// //
-    /// // Keep in mind that this in fact may succeed, if the Duration is
-    /// // smaller than the time precision of the operating system, which
-    /// // happens to be 1ns on most operating systems, with Windows being the
-    /// // notable exception by using 100ns, hence why this example uses 1s.
+    /// // 要记住，如果这个 Duration（一段时间）比操作系统的时间精度
+    /// // 还小，那么这里其实是可能成功的；大多数操作系统的时间精度
+    /// // 恰好是 1ns，而 Windows 是个值得注意的例外，它用的是
+    /// // 100ns，所以这个例子用的是 1s。
     /// assert_eq!(SystemTime::MAX.checked_add(Duration::new(1, 0)), None);
     ///
-    /// // Utilize this for saturating arithmetic to improve error handling.
-    /// // In this case, we will use a certificate with a timestamp in the
-    /// // future as a practical example.
+    /// // 可以把它用在饱和（saturating，到顶或到底就停住、不报错）运算上，来改进错误处理。
+    /// // 这里我们以一张时间戳在
+    /// // 未来的证书为例，作为一个实际的例子。
     /// let configured_offset = Duration::from_secs(60 * 60 * 24);
     /// let valid_after =
     ///     SystemTime::now()
@@ -607,19 +607,19 @@ impl SystemTime {
     /// #![feature(time_systemtime_limits)]
     /// use std::time::{Duration, SystemTime};
     ///
-    /// // Subtracting zero will change nothing.
+    /// // 减去零不会改变任何东西。
     /// assert_eq!(SystemTime::MIN.checked_sub(Duration::ZERO), Some(SystemTime::MIN));
     ///
-    /// // But subtracting just one second will already fail.
+    /// // 但哪怕只减一秒也会失败。
     /// //
-    /// // Keep in mind that this in fact may succeed, if the Duration is
-    /// // smaller than the time precision of the operating system, which
-    /// // happens to be 1ns on most operating systems, with Windows being the
-    /// // notable exception by using 100ns, hence why this example uses 1s.
+    /// // 要记住，如果这个 Duration（一段时间）比操作系统的时间精度
+    /// // 还小，那么这里其实是可能成功的；大多数操作系统的时间精度
+    /// // 恰好是 1ns，而 Windows 是个值得注意的例外，它用的是
+    /// // 100ns，所以这个例子用的是 1s。
     /// assert_eq!(SystemTime::MIN.checked_sub(Duration::new(1, 0)), None);
     ///
-    /// // Utilize this for saturating arithmetic to improve error handling.
-    /// // In this case, we will use a cache expiry as a practical example.
+    /// // 可以把它用在饱和（saturating，到顶或到底就停住、不报错）运算上，来改进错误处理。
+    /// // 这里我们以缓存的过期时间为例，作为一个实际的例子。
     /// let configured_expiry = Duration::from_secs(60 * 3);
     /// let expiry_threshold =
     ///     SystemTime::now()
@@ -758,15 +758,15 @@ impl SystemTime {
     /// let now = SystemTime::now();
     /// let prev = now.saturating_sub(Duration::new(1, 0));
     ///
-    /// // now - prev should return non-zero.
+    /// // now - prev 应该返回非零值。
     /// assert_eq!(now.saturating_duration_since(prev), Duration::new(1, 0));
     /// assert!(now.duration_since(prev).is_ok());
     ///
-    /// // prev - now should return zero (and fail with the non-saturating).
+    /// // prev - now 应该返回零（换用不饱和的版本则会失败）。
     /// assert_eq!(prev.saturating_duration_since(now), Duration::ZERO);
     /// assert!(prev.duration_since(now).is_err());
     ///
-    /// // now - now should return zero (and work with the non-saturating).
+    /// // now - now 应该返回零（用不饱和的版本也能正常工作）。
     /// assert_eq!(now.saturating_duration_since(now), Duration::ZERO);
     /// assert!(now.duration_since(now).is_ok());
     /// ```

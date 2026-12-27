@@ -59,22 +59,22 @@ use crate::fmt;
 /// use std::cell::Cell;
 /// use std::thread;
 ///
-/// // explicit `const {}` block enables more efficient initialization
+/// // 显式写出 `const {}` 代码块，可以让初始化更有效率
 /// thread_local!(static FOO: Cell<u32> = const { Cell::new(1) });
 ///
 /// assert_eq!(FOO.get(), 1);
 /// FOO.set(2);
 ///
-/// // each thread starts out with the initial value of 1
+/// // 每个线程一开始的初始值都是 1
 /// let t = thread::spawn(move || {
 ///     assert_eq!(FOO.get(), 1);
 ///     FOO.set(3);
 /// });
 ///
-/// // wait for the thread to complete and bail out on panic
+/// // 等这个线程运行结束，如果它 panic 了就在这里退出
 /// t.join().unwrap();
 ///
-/// // we retain our original value of 2 despite the child thread
+/// // 尽管有子线程，我们仍然保有原来的值 2
 /// assert_eq!(FOO.get(), 2);
 /// ```
 ///
@@ -520,9 +520,9 @@ impl<T: 'static> LocalKey<Cell<T>> {
     ///     static X: Cell<i32> = panic!("!");
     /// }
     ///
-    /// // Calling X.get() here would result in a panic.
+    /// // 在这里调用 X.get() 会导致 panic。
     ///
-    /// X.set(123); // But X.set() is fine, as it skips the initializer above.
+    /// X.set(123); // 不过 X.set() 没问题，因为它会跳过上面的初始化代码。
     ///
     /// assert_eq!(X.get(), 123);
     /// ```
@@ -743,9 +743,9 @@ impl<T: 'static> LocalKey<RefCell<T>> {
     ///     static X: RefCell<Vec<i32>> = panic!("!");
     /// }
     ///
-    /// // Calling X.with() here would result in a panic.
+    /// // 在这里调用 X.with() 会导致 panic。
     ///
-    /// X.set(vec![1, 2, 3]); // But X.set() is fine, as it skips the initializer above.
+    /// X.set(vec![1, 2, 3]); // 不过 X.set() 没问题，因为它会跳过上面的初始化代码。
     ///
     /// X.with_borrow(|v| assert_eq!(*v, vec![1, 2, 3]));
     /// ```

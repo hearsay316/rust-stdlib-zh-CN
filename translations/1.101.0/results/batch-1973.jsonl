@@ -1,0 +1,30 @@
+{"id":"library/core/src/pin.rs:1175:b54468b95c72","translation":"    /// // 固定保证是否真的得到了维护。"}
+{"id":"library/core/src/pin.rs:1200:e14ef69eb06c","translation":"    /// // 拆开这个 pin，取出指向该值的底层可变引用。我们可以"}
+{"id":"library/core/src/pin.rs:1201:8490ef70e89f","translation":"    /// // 这样做，因为 `val` 不在乎被移动，所以那个 `Pin` 本来"}
+{"id":"library/core/src/pin.rs:1202:bbeb2c164635","translation":"    /// // 就只是个“门面”。"}
+{"id":"library/core/src/pin.rs:1259:2768141e4304","translation":"    ///         // 这应该意味着被指向的 `a` 再也不能被移动了。"}
+{"id":"library/core/src/pin.rs:1261:85cf96035f2b","translation":"    ///     mem::swap(&mut a, &mut b); // 往后可能有 UB（未定义行为） ⚠️"}
+{"id":"library/core/src/pin.rs:1262:11fa79ead566","translation":"    ///     // `a` 的地址变成了 `b` 的栈槽（栈上的位置），所以 `a` 被移动了，"}
+{"id":"library/core/src/pin.rs:1263:ba3498c73fb2","translation":"    ///     // 尽管我们之前已经固定过它！我们违反了固定 API 的约定。"}
+{"id":"library/core/src/pin.rs:1278:03c8d7961c24","translation":"    ///     // 这应该意味着被指向的东西再也不能被移动了。"}
+{"id":"library/core/src/pin.rs:1286:f83596c003d3","translation":"    ///     let content = Rc::get_mut(&mut x).unwrap(); // 往后可能有 UB（未定义行为） ⚠️"}
+{"id":"library/core/src/pin.rs:1287:931699ee92fe","translation":"    ///     // 现在，如果 `x` 是唯一的引用，我们就拿到了一个可变引用，它指向"}
+{"id":"library/core/src/pin.rs:1288:fafd2ef4c809","translation":"    ///     // 上面固定过的数据，我们可以用它来移动这份数据，就像在"}
+{"id":"library/core/src/pin.rs:1289:07523c23150d","translation":"    ///     // 上一个例子中看到的那样。我们违反了固定 API 的约定。"}
+{"id":"library/core/src/pin.rs:1305:ed1cd1889cb2","translation":"    ///     // 创建一个把 `x` 移动进去的闭包，然后在闭包内部以固定的方式使用它。"}
+{"id":"library/core/src/pin.rs:1309:6aa9294db683","translation":"    ///     // 调用这个闭包，这样这个 future 就可以认为自己已经被固定了。"}
+{"id":"library/core/src/pin.rs:1311:410403a816d8","translation":"    ///     // 把这个闭包移到别处。这也会把 `x` 移走！"}
+{"id":"library/core/src/pin.rs:1313:39ef210ed6cf","translation":"    ///     // 再次调用它，意味着我们从两个不同的位置 poll 了同一个 future，"}
+{"id":"library/core/src/pin.rs:1314:af017bb50fb1","translation":"    ///     // 这违反了固定 API 的约定。"}
+{"id":"library/core/src/pin.rs:1315:46ea8a87f0f3","translation":"    ///     moved(); // 潜在的 UB（未定义行为） ⚠️"}
+{"id":"library/core/src/pin.rs:1331:9aaa659d963a","translation":"    ///     // 创建一个捕获了 `x: Pin<&mut _>` 的闭包，它是可以安全移动的。"}
+{"id":"library/core/src/pin.rs:1335:47b695236c30","translation":"    ///     // 调用这个闭包，这样这个 future 就可以认为自己已经被固定了。"}
+{"id":"library/core/src/pin.rs:1337:892ef341d8e5","translation":"    ///     // 把这个闭包移到别处。"}
+{"id":"library/core/src/pin.rs:1339:c8d6fec637cc","translation":"    ///     // 在这里再次调用它没问题（只不过我们可能正在 poll 一个已经"}
+{"id":"library/core/src/pin.rs:1340:a3c84f35b580","translation":"    ///     // 返回了 `Poll::Ready` 的 future，但那是另一个问题）。"}
+{"id":"library/core/src/pin.rs:1400:2184e5651dcf","translation":"    ///         // 做一些事情"}
+{"id":"library/core/src/pin.rs:1404:8aea57fd318b","translation":"    ///         // `method` 会消耗 `self`，所以要通过 `as_mut` 对 `Pin<&mut Self>` 重新借用。"}
+{"id":"library/core/src/pin.rs:2008:0436feff2751","translation":"/// // 或者，直接这样写："}
+{"id":"library/core/src/pin.rs:2032:d6ad2c08c8fc","translation":"/// /// 把一个 future 运行到结束。"}
+{"id":"library/core/src/pin.rs:2037:cccae448aa1d","translation":"///     // 把这个 future 固定住，这样就能 poll 它了。"}
+{"id":"library/core/src/pin.rs:2061:711b3df311c6","translation":"///  // 允许协程是自引用的（不实现 `Unpin`）"}

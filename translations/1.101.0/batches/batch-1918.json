@@ -1,0 +1,369 @@
+{
+  "schema_version": 1,
+  "batch_id": "1918",
+  "model": "zai-api/GLM-5.4",
+  "reasoning_effort": "max",
+  "output_format": "JSONL，每行一个对象：{\"id\":\"原条目编号\",\"translation\":\"保留注释前缀的中文译文\"}",
+  "items": [
+    {
+      "id": "library/alloc/src/rcs/arc.rs:3276:ac8041172e97",
+      "file": "library/alloc/src/rcs/arc.rs",
+      "line": 3276,
+      "source": "    /// // Both point to the same object",
+      "context_before": [
+        "    /// let weak = Arc::downgrade(&strong);"
+      ],
+      "context_after": [
+        "    /// assert!(ptr::eq(&*strong, weak.as_ptr()));"
+      ]
+    },
+    {
+      "id": "library/alloc/src/rcs/arc.rs:3278:393d8d902076",
+      "file": "library/alloc/src/rcs/arc.rs",
+      "line": 3278,
+      "source": "    /// // The strong here keeps it alive, so we can still access the object.",
+      "context_before": [
+        "    /// assert!(ptr::eq(&*strong, weak.as_ptr()));"
+      ],
+      "context_after": [
+        "    /// assert_eq!(\"hello\", unsafe { &*weak.as_ptr() });"
+      ]
+    },
+    {
+      "id": "library/alloc/src/rcs/arc.rs:3282:d4f197d67170",
+      "file": "library/alloc/src/rcs/arc.rs",
+      "line": 3282,
+      "source": "    /// // But not any more. We can do weak.as_ptr(), but accessing the pointer would lead to",
+      "context_before": [
+        "    /// drop(strong);"
+      ],
+      "context_after": [
+        "    /// // undefined behavior."
+      ]
+    },
+    {
+      "id": "library/alloc/src/rcs/arc.rs:3283:380bee9a414b",
+      "file": "library/alloc/src/rcs/arc.rs",
+      "line": 3283,
+      "source": "    /// // undefined behavior.",
+      "context_before": [
+        "    /// // But not any more. We can do weak.as_ptr(), but accessing the pointer would lead to"
+      ],
+      "context_after": [
+        "    /// // assert_eq!(\"hello\", unsafe { &*weak.as_ptr() });"
+      ]
+    },
+    {
+      "id": "library/alloc/src/rcs/arc.rs:3379:97e852490d35",
+      "file": "library/alloc/src/rcs/arc.rs",
+      "line": 3379,
+      "source": "    /// // Decrement the last weak count.",
+      "context_before": [
+        "    ///"
+      ],
+      "context_after": [
+        "    /// assert!(unsafe { Weak::from_raw(raw_2) }.upgrade().is_none());"
+      ]
+    },
+    {
+      "id": "library/alloc/src/rcs/arc.rs:3432:c88d46f6a714",
+      "file": "library/alloc/src/rcs/arc.rs",
+      "line": 3432,
+      "source": "    /// // Destroy all strong pointers.",
+      "context_before": [
+        "    ///"
+      ],
+      "context_after": [
+        "    /// drop(strong_five);"
+      ]
+    },
+    {
+      "id": "library/alloc/src/rcs/arc.rs:3657:c283e0b60f82",
+      "file": "library/alloc/src/rcs/arc.rs",
+      "line": 3657,
+      "source": "    /// drop(weak_foo);   // Doesn't print anything",
+      "context_before": [
+        "    ///"
+      ],
+      "context_after": [
+        "    /// drop(foo);        // Prints \"dropped!\""
+      ]
+    },
+    {
+      "id": "library/alloc/src/rcs/arc.rs:3658:d1d8a5b812d9",
+      "file": "library/alloc/src/rcs/arc.rs",
+      "line": 3658,
+      "source": "    /// drop(foo);        // Prints \"dropped!\"",
+      "context_before": [
+        "    /// drop(weak_foo);   // Doesn't print anything"
+      ],
+      "context_after": [
+        "    ///"
+      ]
+    },
+    {
+      "id": "library/alloc/src/rcs/arc.rs:4318:db3c7f8c5ed9",
+      "file": "library/alloc/src/rcs/arc.rs",
+      "line": 4318,
+      "source": "    ///     .collect::<Vec<_>>() // The first set of allocations happens here.",
+      "context_before": [
+        "    /// let evens: Arc<[u8]> = (0..10).filter(|&x| x % 2 == 0)"
+      ],
+      "context_after": [
+        "    ///     .into(); // A second allocation for `Arc<[T]>` happens here."
+      ]
+    },
+    {
+      "id": "library/alloc/src/rcs/arc.rs:4319:d7746e202672",
+      "file": "library/alloc/src/rcs/arc.rs",
+      "line": 4319,
+      "source": "    ///     .into(); // A second allocation for `Arc<[T]>` happens here.",
+      "context_before": [
+        "    ///     .collect::<Vec<_>>() // The first set of allocations happens here."
+      ],
+      "context_after": [
+        "    /// # assert_eq!(&*evens, &[0, 2, 4, 6, 8]);"
+      ]
+    },
+    {
+      "id": "library/alloc/src/rcs/arc.rs:4333:f6005bf142a9",
+      "file": "library/alloc/src/rcs/arc.rs",
+      "line": 4333,
+      "source": "    /// let evens: Arc<[u8]> = (0..10).collect(); // Just a single allocation happens here.",
+      "context_before": [
+        "    /// # use std::sync::Arc;"
+      ],
+      "context_after": [
+        "    /// # assert_eq!(&*evens, &*(0..10).collect::<Vec<_>>());"
+      ]
+    },
+    {
+      "id": "library/alloc/src/rcs/rc.rs:54:28f39b13ab87",
+      "file": "library/alloc/src/rcs/rc.rs",
+      "line": 54,
+      "source": "//! // Method-call syntax",
+      "context_before": [
+        "//! let rc = Rc::new(());"
+      ],
+      "context_after": [
+        "//! let rc2 = rc.clone();"
+      ]
+    },
+    {
+      "id": "library/alloc/src/rcs/rc.rs:56:dd8af0bc5491",
+      "file": "library/alloc/src/rcs/rc.rs",
+      "line": 56,
+      "source": "//! // Fully qualified syntax",
+      "context_before": [
+        "//! let rc2 = rc.clone();"
+      ],
+      "context_after": [
+        "//! let rc3 = Rc::clone(&rc);"
+      ]
+    },
+    {
+      "id": "library/alloc/src/rcs/rc.rs:72:ef9f7a4f8161",
+      "file": "library/alloc/src/rcs/rc.rs",
+      "line": 72,
+      "source": "//! // The two syntaxes below are equivalent.",
+      "context_before": [
+        "//! let foo = Rc::new(vec![1.0, 2.0, 3.0]);"
+      ],
+      "context_after": [
+        "//! let a = foo.clone();"
+      ]
+    },
+    {
+      "id": "library/alloc/src/rcs/rc.rs:75:9d1498fa1677",
+      "file": "library/alloc/src/rcs/rc.rs",
+      "line": 75,
+      "source": "//! // a and b both point to the same memory location as foo.",
+      "context_before": [
+        "//! let b = Rc::clone(&foo);"
+      ],
+      "context_after": [
+        "//! ```"
+      ]
+    },
+    {
+      "id": "library/alloc/src/rcs/rc.rs:105:4252b73a326f",
+      "file": "library/alloc/src/rcs/rc.rs",
+      "line": 105,
+      "source": "//!     // Create a reference-counted `Owner`.",
+      "context_before": [
+        "//! fn main() {"
+      ],
+      "context_after": [
+        "//!     let gadget_owner: Rc<Owner> = Rc::new("
+      ]
+    },
+    {
+      "id": "library/alloc/src/rcs/rc.rs:112:0ebd8accee85",
+      "file": "library/alloc/src/rcs/rc.rs",
+      "line": 112,
+      "source": "//!     // Create `Gadget`s belonging to `gadget_owner`. Cloning the `Rc<Owner>`",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//!     // gives us a new pointer to the same `Owner` allocation, incrementing"
+      ]
+    },
+    {
+      "id": "library/alloc/src/rcs/rc.rs:113:4cbad3cf7d08",
+      "file": "library/alloc/src/rcs/rc.rs",
+      "line": 113,
+      "source": "//!     // gives us a new pointer to the same `Owner` allocation, incrementing",
+      "context_before": [
+        "//!     // Create `Gadget`s belonging to `gadget_owner`. Cloning the `Rc<Owner>`"
+      ],
+      "context_after": [
+        "//!     // the reference count in the process."
+      ]
+    },
+    {
+      "id": "library/alloc/src/rcs/rc.rs:114:251d3d416a20",
+      "file": "library/alloc/src/rcs/rc.rs",
+      "line": 114,
+      "source": "//!     // the reference count in the process.",
+      "context_before": [
+        "//!     // gives us a new pointer to the same `Owner` allocation, incrementing"
+      ],
+      "context_after": [
+        "//!     let gadget1 = Gadget {"
+      ]
+    },
+    {
+      "id": "library/alloc/src/rcs/rc.rs:124:18332422f858",
+      "file": "library/alloc/src/rcs/rc.rs",
+      "line": 124,
+      "source": "//!     // Dispose of our local variable `gadget_owner`.",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//!     drop(gadget_owner);"
+      ]
+    },
+    {
+      "id": "library/alloc/src/rcs/rc.rs:127:1f3ac89681f2",
+      "file": "library/alloc/src/rcs/rc.rs",
+      "line": 127,
+      "source": "//!     // Despite dropping `gadget_owner`, we're still able to print out the name",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//!     // of the `Owner` of the `Gadget`s. This is because we've only dropped a"
+      ]
+    },
+    {
+      "id": "library/alloc/src/rcs/rc.rs:128:5c755a26484b",
+      "file": "library/alloc/src/rcs/rc.rs",
+      "line": 128,
+      "source": "//!     // of the `Owner` of the `Gadget`s. This is because we've only dropped a",
+      "context_before": [
+        "//!     // Despite dropping `gadget_owner`, we're still able to print out the name"
+      ],
+      "context_after": [
+        "//!     // single `Rc<Owner>`, not the `Owner` it points to. As long as there are"
+      ]
+    },
+    {
+      "id": "library/alloc/src/rcs/rc.rs:129:83275384b979",
+      "file": "library/alloc/src/rcs/rc.rs",
+      "line": 129,
+      "source": "//!     // single `Rc<Owner>`, not the `Owner` it points to. As long as there are",
+      "context_before": [
+        "//!     // of the `Owner` of the `Gadget`s. This is because we've only dropped a"
+      ],
+      "context_after": [
+        "//!     // other `Rc<Owner>` pointing at the same `Owner` allocation, it will remain"
+      ]
+    },
+    {
+      "id": "library/alloc/src/rcs/rc.rs:130:b90f1a9040db",
+      "file": "library/alloc/src/rcs/rc.rs",
+      "line": 130,
+      "source": "//!     // other `Rc<Owner>` pointing at the same `Owner` allocation, it will remain",
+      "context_before": [
+        "//!     // single `Rc<Owner>`, not the `Owner` it points to. As long as there are"
+      ],
+      "context_after": [
+        "//!     // live. The field projection `gadget1.owner.name` works because"
+      ]
+    },
+    {
+      "id": "library/alloc/src/rcs/rc.rs:131:4d3df2ed0d61",
+      "file": "library/alloc/src/rcs/rc.rs",
+      "line": 131,
+      "source": "//!     // live. The field projection `gadget1.owner.name` works because",
+      "context_before": [
+        "//!     // other `Rc<Owner>` pointing at the same `Owner` allocation, it will remain"
+      ],
+      "context_after": [
+        "//!     // `Rc<Owner>` automatically dereferences to `Owner`."
+      ]
+    },
+    {
+      "id": "library/alloc/src/rcs/rc.rs:132:403c07eb9a4e",
+      "file": "library/alloc/src/rcs/rc.rs",
+      "line": 132,
+      "source": "//!     // `Rc<Owner>` automatically dereferences to `Owner`.",
+      "context_before": [
+        "//!     // live. The field projection `gadget1.owner.name` works because"
+      ],
+      "context_after": [
+        "//!     println!(\"Gadget {} owned by {}\", gadget1.id, gadget1.owner.name);"
+      ]
+    },
+    {
+      "id": "library/alloc/src/rcs/rc.rs:136:b39641543204",
+      "file": "library/alloc/src/rcs/rc.rs",
+      "line": 136,
+      "source": "//!     // At the end of the function, `gadget1` and `gadget2` are destroyed, and",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//!     // with them the last counted references to our `Owner`. Gadget Man now"
+      ]
+    },
+    {
+      "id": "library/alloc/src/rcs/rc.rs:137:171c87b7f9d7",
+      "file": "library/alloc/src/rcs/rc.rs",
+      "line": 137,
+      "source": "//!     // with them the last counted references to our `Owner`. Gadget Man now",
+      "context_before": [
+        "//!     // At the end of the function, `gadget1` and `gadget2` are destroyed, and"
+      ],
+      "context_after": [
+        "//!     // gets destroyed as well."
+      ]
+    },
+    {
+      "id": "library/alloc/src/rcs/rc.rs:138:14cfb8575994",
+      "file": "library/alloc/src/rcs/rc.rs",
+      "line": 138,
+      "source": "//!     // gets destroyed as well.",
+      "context_before": [
+        "//!     // with them the last counted references to our `Owner`. Gadget Man now"
+      ],
+      "context_after": [
+        "//! }"
+      ]
+    },
+    {
+      "id": "library/alloc/src/rcs/rc.rs:176:3acf6bc12dc9",
+      "file": "library/alloc/src/rcs/rc.rs",
+      "line": 176,
+      "source": "//!     // Create a reference-counted `Owner`. Note that we've put the `Owner`'s",
+      "context_before": [
+        "//! fn main() {"
+      ],
+      "context_after": [
+        "//!     // vector of `Gadget`s inside a `RefCell` so that we can mutate it through"
+      ]
+    }
+  ]
+}

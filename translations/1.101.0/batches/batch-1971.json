@@ -1,0 +1,381 @@
+{
+  "schema_version": 1,
+  "batch_id": "1971",
+  "model": "zai-api/GLM-5.4",
+  "reasoning_effort": "max",
+  "output_format": "JSONL，每行一个对象：{\"id\":\"原条目编号\",\"translation\":\"保留注释前缀的中文译文\"}",
+  "items": [
+    {
+      "id": "library/core/src/pin.rs:88:36b1fb204f34",
+      "file": "library/core/src/pin.rs",
+      "line": 88,
+      "source": "//! // Here we shadow the variable. This carries a semantic move, and may therefore also",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//! // come with a mechanical memory *move*"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:89:f2e5fe8c1d59",
+      "file": "library/core/src/pin.rs",
+      "line": 89,
+      "source": "//! // come with a mechanical memory *move*",
+      "context_before": [
+        "//! // Here we shadow the variable. This carries a semantic move, and may therefore also"
+      ],
+      "context_after": [
+        "//! let mut tracker = tracker;"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:92:9cd41334eca4",
+      "file": "library/core/src/pin.rs",
+      "line": 92,
+      "source": "//! // May panic!",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//! // tracker.check_for_move();"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:296:247b694fa790",
+      "file": "library/core/src/pin.rs",
+      "line": 296,
+      "source": "//!     // remove auto-implemented `Unpin` bound to mark this type as having some",
+      "context_before": [
+        "//!     prev_addr: Option<usize>,"
+      ],
+      "context_after": [
+        "//!     // address-sensitive state. This is essential for our expected pinning"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:297:9f8c0c98141c",
+      "file": "library/core/src/pin.rs",
+      "line": 297,
+      "source": "//!     // address-sensitive state. This is essential for our expected pinning",
+      "context_before": [
+        "//!     // remove auto-implemented `Unpin` bound to mark this type as having some"
+      ],
+      "context_after": [
+        "//!     // guarantees to work, and is discussed more below."
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:298:0fcea26bdddf",
+      "file": "library/core/src/pin.rs",
+      "line": 298,
+      "source": "//!     // guarantees to work, and is discussed more below.",
+      "context_before": [
+        "//!     // address-sensitive state. This is essential for our expected pinning"
+      ],
+      "context_after": [
+        "//!     _pin: PhantomPinned,"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:307:4c2d2ea49f02",
+      "file": "library/core/src/pin.rs",
+      "line": 307,
+      "source": "//!                 // SAFETY: we do not move out of self",
+      "context_before": [
+        "//!             None => {"
+      ],
+      "context_after": [
+        "//!                 let self_data_mut = unsafe { self.get_unchecked_mut() };"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:316:b1b77304a362",
+      "file": "library/core/src/pin.rs",
+      "line": 316,
+      "source": "//! // 1. Create the value, not yet in an address-sensitive state",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//! let tracker = AddrTracker::default();"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:319:53c85db6082f",
+      "file": "library/core/src/pin.rs",
+      "line": 319,
+      "source": "//! // 2. Pin the value by putting it behind a pinning pointer, thus putting",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//! // it into an address-sensitive state"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:320:8f45fb6a535c",
+      "file": "library/core/src/pin.rs",
+      "line": 320,
+      "source": "//! // it into an address-sensitive state",
+      "context_before": [
+        "//! // 2. Pin the value by putting it behind a pinning pointer, thus putting"
+      ],
+      "context_after": [
+        "//! let mut ptr_to_pinned_tracker: Pin<&mut AddrTracker> = pin!(tracker);"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:324:789053f8ab04",
+      "file": "library/core/src/pin.rs",
+      "line": 324,
+      "source": "//! // Trying to access `tracker` or pass `ptr_to_pinned_tracker` to anything that requires",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//! // mutable access to a non-pinned version of it will no longer compile"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:325:33bc9a60719d",
+      "file": "library/core/src/pin.rs",
+      "line": 325,
+      "source": "//! // mutable access to a non-pinned version of it will no longer compile",
+      "context_before": [
+        "//! // Trying to access `tracker` or pass `ptr_to_pinned_tracker` to anything that requires"
+      ],
+      "context_after": [
+        "//!"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:327:e5d91cb66420",
+      "file": "library/core/src/pin.rs",
+      "line": 327,
+      "source": "//! // 3. We can now assume that the tracker value will never be moved, thus",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//! // this will never panic!"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:328:6391786299e0",
+      "file": "library/core/src/pin.rs",
+      "line": 328,
+      "source": "//! // this will never panic!",
+      "context_before": [
+        "//! // 3. We can now assume that the tracker value will never be moved, thus"
+      ],
+      "context_after": [
+        "//! ptr_to_pinned_tracker.as_mut().check_for_move();"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:412:7d932c6a4705",
+      "file": "library/core/src/pin.rs",
+      "line": 412,
+      "source": "//! /// This is a self-referential struct because `self.slice` points into `self.data`.",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//! struct Unmovable {"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:414:47dbf884504a",
+      "file": "library/core/src/pin.rs",
+      "line": 414,
+      "source": "//!     /// Backing buffer.",
+      "context_before": [
+        "//! struct Unmovable {"
+      ],
+      "context_after": [
+        "//!     data: [u8; 64],"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:416:ce9411ddbaef",
+      "file": "library/core/src/pin.rs",
+      "line": 416,
+      "source": "//!     /// Points at `self.data` which we know is itself non-null. Raw pointer because we can't do",
+      "context_before": [
+        "//!     data: [u8; 64],"
+      ],
+      "context_after": [
+        "//!     /// this with a normal reference."
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:417:a4426858efb6",
+      "file": "library/core/src/pin.rs",
+      "line": 417,
+      "source": "//!     /// this with a normal reference.",
+      "context_before": [
+        "//!     /// Points at `self.data` which we know is itself non-null. Raw pointer because we can't do"
+      ],
+      "context_after": [
+        "//!     slice: NonNull<[u8]>,"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:419:9ce5b9b0e246",
+      "file": "library/core/src/pin.rs",
+      "line": 419,
+      "source": "//!     /// Suppress `Unpin` so that this cannot be moved out of a `Pin` once constructed.",
+      "context_before": [
+        "//!     slice: NonNull<[u8]>,"
+      ],
+      "context_after": [
+        "//!     _pin: PhantomPinned,"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:424:3bf561c7a0de",
+      "file": "library/core/src/pin.rs",
+      "line": 424,
+      "source": "//!     /// Creates a new `Unmovable`.",
+      "context_before": [
+        "//! impl Unmovable {"
+      ],
+      "context_after": [
+        "//!     ///"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:426:7261006945bd",
+      "file": "library/core/src/pin.rs",
+      "line": 426,
+      "source": "//!     /// To ensure the data doesn't move we place it on the heap behind a pinning Box.",
+      "context_before": [
+        "//!     ///"
+      ],
+      "context_after": [
+        "//!     /// Note that the data is pinned, but the `Pin<Box<Self>>` which is pinning it can"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:427:97ac8be398e4",
+      "file": "library/core/src/pin.rs",
+      "line": 427,
+      "source": "//!     /// Note that the data is pinned, but the `Pin<Box<Self>>` which is pinning it can",
+      "context_before": [
+        "//!     /// To ensure the data doesn't move we place it on the heap behind a pinning Box."
+      ],
+      "context_after": [
+        "//!     /// itself still be moved. This is important because it means we can return the pinning"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:428:ae3ceea1960e",
+      "file": "library/core/src/pin.rs",
+      "line": 428,
+      "source": "//!     /// itself still be moved. This is important because it means we can return the pinning",
+      "context_before": [
+        "//!     /// Note that the data is pinned, but the `Pin<Box<Self>>` which is pinning it can"
+      ],
+      "context_after": [
+        "//!     /// pointer from the function, which is itself a kind of move!"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:429:a83a5abd5d1a",
+      "file": "library/core/src/pin.rs",
+      "line": 429,
+      "source": "//!     /// pointer from the function, which is itself a kind of move!",
+      "context_before": [
+        "//!     /// itself still be moved. This is important because it means we can return the pinning"
+      ],
+      "context_after": [
+        "//!     fn new() -> Pin<Box<Self>> {"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:433:3925c1d96533",
+      "file": "library/core/src/pin.rs",
+      "line": 433,
+      "source": "//!             // We only create the pointer once the data is in place",
+      "context_before": [
+        "//!             data: [0; 64],"
+      ],
+      "context_after": [
+        "//!             // otherwise it will have already moved before we even started."
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:434:49b9d3e42811",
+      "file": "library/core/src/pin.rs",
+      "line": 434,
+      "source": "//!             // otherwise it will have already moved before we even started.",
+      "context_before": [
+        "//!             // We only create the pointer once the data is in place"
+      ],
+      "context_after": [
+        "//!             slice: NonNull::from(&[]),"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:438:c44a7e6d8cdf",
+      "file": "library/core/src/pin.rs",
+      "line": 438,
+      "source": "//!         // First we put the data in a box, which will be its final resting place",
+      "context_before": [
+        "//!         };"
+      ],
+      "context_after": [
+        "//!         let mut boxed = Box::new(res);"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:441:8926318a5234",
+      "file": "library/core/src/pin.rs",
+      "line": 441,
+      "source": "//!         // Then we make the slice field point to the proper part of that boxed data.",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//!         // From now on we need to make sure we don't move the boxed data."
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:442:2ae69ade0f7b",
+      "file": "library/core/src/pin.rs",
+      "line": 442,
+      "source": "//!         // From now on we need to make sure we don't move the boxed data.",
+      "context_before": [
+        "//!         // Then we make the slice field point to the proper part of that boxed data."
+      ],
+      "context_after": [
+        "//!         boxed.slice = NonNull::from(&boxed.data);"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:445:200b6d56c7fd",
+      "file": "library/core/src/pin.rs",
+      "line": 445,
+      "source": "//!         // To do that, we pin the data in place by pointing to it with a pinning",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//!         // (`Pin`-wrapped) pointer."
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:446:21e8bebde929",
+      "file": "library/core/src/pin.rs",
+      "line": 446,
+      "source": "//!         // (`Pin`-wrapped) pointer.",
+      "context_before": [
+        "//!         // To do that, we pin the data in place by pointing to it with a pinning"
+      ],
+      "context_after": [
+        "//!         //"
+      ]
+    }
+  ]
+}

@@ -62,7 +62,7 @@
 //! ```
 //! use std::path::PathBuf;
 //!
-//! // This way works...
+//! // 这种写法可行……
 //! let mut path = PathBuf::from("c:\\");
 //!
 //! path.push("windows");
@@ -70,8 +70,8 @@
 //!
 //! path.set_extension("dll");
 //!
-//! // ... but push is best used if you don't know everything up
-//! // front. If you do, this way is better:
+//! // ……不过 push 最好用在你不预先知道全部内容
+//! // 的时候。如果你预先知道，这种写法更好：
 //! let path: PathBuf = ["c:\\", "windows", "system32.dll"].iter().collect();
 //! ```
 //!
@@ -262,7 +262,7 @@ impl<'a> Prefix<'a> {
 /// ```
 /// use std::path;
 ///
-/// assert!(path::is_separator('/')); // '/' works for both Unix and Windows
+/// assert!(path::is_separator('/')); // '/' 在 Unix 和 Windows 上都有效
 /// assert!(!path::is_separator('❤'));
 /// ```
 #[must_use]
@@ -1245,7 +1245,7 @@ impl PathBuf {
     /// let mut path = PathBuf::with_capacity(10);
     /// let capacity = path.capacity();
     ///
-    /// // This push is done without reallocating
+    /// // 这次的 push 没有重新分配（重新申请内存）
     /// path.push(r"C:\");
     ///
     /// assert_eq!(capacity, path.capacity());
@@ -1764,7 +1764,7 @@ impl PathBuf {
     /// path.push("bar");
     /// assert_eq!(path, Path::new("/foo/bar"));
     ///
-    /// // OsString's `push` does not add a separator.
+    /// // OsString 的 `push` 不会添加分隔符。
     /// path.as_mut_os_string().push("baz");
     /// assert_eq!(path, Path::new("/foo/barbaz"));
     /// ```
@@ -2331,7 +2331,7 @@ impl AsRef<OsStr> for PathBuf {
 /// use std::path::Path;
 /// use std::ffi::OsStr;
 ///
-/// // Note: this example does work on Windows
+/// // 注意：这个示例在 Windows 上确实可以运行
 /// let path = Path::new("./foo/bar.txt");
 ///
 /// let parent = path.parent();
@@ -2753,14 +2753,14 @@ impl Path {
     ///
     /// let path = Path::new("/test/haha/foo.txt");
     ///
-    /// // Prefix present - remove it
+    /// // 前缀（路径开头的部分）存在——把它去掉
     /// assert_eq!(path.trim_prefix("/"), Path::new("test/haha/foo.txt"));
     /// assert_eq!(path.trim_prefix("/test"), Path::new("haha/foo.txt"));
     /// assert_eq!(path.trim_prefix("/test/"), Path::new("haha/foo.txt"));
     /// assert_eq!(path.trim_prefix("/test/haha/foo.txt"), Path::new(""));
     /// assert_eq!(path.trim_prefix("/test/haha/foo.txt/"), Path::new(""));
     ///
-    /// // Prefix absent - return original
+    /// // 前缀不存在——返回原来的路径
     /// assert_eq!(path.trim_prefix("test"), path);
     /// assert_eq!(path.trim_prefix("/te"), path);
     /// assert_eq!(path.trim_prefix("/haha"), path);
@@ -2794,8 +2794,8 @@ impl Path {
     /// assert!(path.starts_with("/etc"));
     /// assert!(path.starts_with("/etc/"));
     /// assert!(path.starts_with("/etc/passwd"));
-    /// assert!(path.starts_with("/etc/passwd/")); // extra slash is okay
-    /// assert!(path.starts_with("/etc/passwd///")); // multiple extra slashes are okay
+    /// assert!(path.starts_with("/etc/passwd/")); // 多一个斜杠也没问题
+    /// assert!(path.starts_with("/etc/passwd///")); // 多几个斜杠也没问题
     ///
     /// assert!(!path.starts_with("/e"));
     /// assert!(!path.starts_with("/etc/passwd.txt"));
@@ -4094,11 +4094,11 @@ impl Error for NormalizeError {}
 /// fn main() -> std::io::Result<()> {
 ///     use std::path::{self, Path};
 ///
-///     // Relative to absolute
+///     // 从相对路径（从当前位置算起）变成绝对路径（从根目录算起的完整路径）
 ///     let absolute = path::absolute("foo/./bar")?;
 ///     assert!(absolute.ends_with("foo/bar"));
 ///
-///     // Absolute to absolute
+///     // 从绝对路径变成绝对路径
 ///     let absolute = path::absolute("/foo//test/.././bar.rs")?;
 ///     assert_eq!(absolute, Path::new("/foo/test/../bar.rs"));
 ///     Ok(())
@@ -4114,11 +4114,11 @@ impl Error for NormalizeError {}
 /// fn main() -> std::io::Result<()> {
 ///     use std::path::{self, Path};
 ///
-///     // Relative to absolute
+///     // 从相对路径（从当前位置算起）变成绝对路径（从根目录算起的完整路径）
 ///     let absolute = path::absolute("foo/./bar")?;
 ///     assert!(absolute.ends_with(r"foo\bar"));
 ///
-///     // Absolute to absolute
+///     // 从绝对路径变成绝对路径
 ///     let absolute = path::absolute(r"C:\foo//test\..\./bar.rs")?;
 ///
 ///     assert_eq!(absolute, Path::new(r"C:\foo\bar.rs"));

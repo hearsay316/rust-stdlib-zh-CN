@@ -34,14 +34,14 @@
 /// ```
 /// let praise_the_borrow_checker = true;
 ///
-/// // using the `if` conditional
+/// // 使用 `if` 条件表达式
 /// if praise_the_borrow_checker {
 ///     println!("oh, yeah!");
 /// } else {
 ///     println!("what?!!");
 /// }
 ///
-/// // ... or, a match pattern
+/// // ……或者，使用 match 模式
 /// match praise_the_borrow_checker {
 ///     true => println!("keep praising!"),
 ///     false => println!("you should praise!"),
@@ -80,8 +80,8 @@ const _: () = ();
 /// ```
 /// fn meow() -> u32 {
 ///     let _: ! = return 123;
-///     // code following the `return` is unreachable...
-///     // since it returns from the function
+///     // `return` 后面的代码不可达（永远执行不到）……
+///     // 因为它已经从函数里返回了
 /// }
 /// ```
 ///
@@ -100,7 +100,7 @@ const _: () = ();
 ///
 /// ```
 /// fn nyaa<T>(x: !) -> T {
-///     x // there is an implicit ! -> T coercion here
+///     x // 这里存在一次隐式的 ! -> T 强制转换
 /// }
 /// ```
 ///
@@ -113,10 +113,10 @@ const _: () = ();
 /// ```
 /// fn mrrrow(option: Option<u32>) {
 ///     let value = match option {
-///         // `x` has type `u32`
+///         // `x` 的类型是 `u32`
 ///         Some(x) => x,
-///         // `return` has type `!`, which is then coerced to `u32`,
-///         // allowing the `match` to pass type checking.
+///         // `return` 的类型是 `!`，随后它被强制转换为 `u32`，
+///         // 从而让这个 `match` 通过类型检查。
 ///         None => return,
 ///     };
 ///     // ...
@@ -129,7 +129,7 @@ const _: () = ();
 ///              Ok(res) => break res,
 ///              Err(err) => err,
 ///         };
-///         // retry logic...
+///         // 重试逻辑……
 /// #       _ = err;
 ///     }
 /// }
@@ -158,7 +158,7 @@ const _: () = ();
 ///
 /// ```
 /// # use std::str::FromStr;
-/// // we can exhaustively pattern match with just `Ok`
+/// // 我们可以只用 `Ok` 就做穷尽（覆盖所有情况）的模式匹配
 /// let Ok(s) = String::from_str("hello");
 /// ```
 ///
@@ -166,21 +166,21 @@ const _: () = ();
 /// `!`：
 ///
 /// ```
-/// // An enum with no variants is an example of an uninhabited type
+/// // 没有任何变体的枚举就是“无人类型”（不可能存在任何值的类型）的一个例子
 /// enum Void {}
 ///
 /// enum Onomatopoeias {
-///     // This variant can't be created and thus doesn't have to be matched
+///     // 这个变体不可能被创建出来，所以不用去匹配它
 ///     Miu(!),
-///     // It doesn't matter if there are other fields,
-///     // as long as at least one of them is uninhabited
+///     // 有其他字段也没关系，
+///     // 只要其中至少有一个是无人类型（不可能存在任何值的类型）
 ///     Nya(u32, !),
-///     // Other uninhabited types have the same effect as the never type
+///     // 其他无人类型和 never 类型效果相同
 ///     Mjau(Void),
 ///
-///     // Variants without uninhabited fields have to be handled as usual of course
+///     // 不含无人类型字段的变体当然还得照常处理
 ///     Miaow,
-///     // Even though `!` is uninhabited, `Option<!>` is inhabited by the `None` variant
+///     // 尽管 `!` 是无人类型，`Option<!>` 却因为有 `None` 变体而可以有值
 ///     Myaaoo(Option<!>)
 /// }
 ///
@@ -216,8 +216,8 @@ const _: () = ();
 /// # }
 /// impl Debug for ! {
 ///     fn fmt(&self, _: &mut fmt::Formatter<'_>) -> fmt::Result {
-///         // we can dereference `self` (which has type `&!`) to get `!`,
-///         // which then coerces to `fmt::Result`
+///         // 我们可以解引用 `self`（它的类型是 `&!`）得到 `!`，
+///         // 它随后会被强制转换为 `fmt::Result`
 ///         *self
 ///     }
 /// }
@@ -246,7 +246,7 @@ const _: () = ();
 ///
 /// ```
 /// fn mrnjau() -> u32 {
-///     todo!() // `!` coerces to `u32`
+///     todo!() // `!` 被强制转换为 `u32`
 /// }
 /// ```
 ///
@@ -313,17 +313,17 @@ impl ! {}
 /// 无论是作为字面量还是在运行时。违反这条规则会导致未定义行为。
 ///
 /// ```compile_fail
-/// // Each of these is a compiler error
+/// // 这每一个都是编译错误
 /// ['\u{D800}', '\u{DFFF}', '\u{110000}'];
 /// ```
 ///
 /// ```should_panic
-/// // Panics; from_u32 returns None.
+/// // 会 panic；from_u32 返回 None。
 /// char::from_u32(0xDE01).unwrap();
 /// ```
 ///
 /// ```no_run
-/// // Undefined behavior
+/// // 未定义行为
 /// let _ = unsafe { char::from_u32_unchecked(0x110000) };
 /// ```
 ///
@@ -369,12 +369,12 @@ impl ! {}
 /// ```
 /// let v = vec!['h', 'e', 'l', 'l', 'o'];
 ///
-/// // five elements times four bytes for each element
+/// // 五个元素，每个元素四个字节
 /// assert_eq!(20, v.len() * size_of::<char>());
 ///
 /// let s = String::from("hello");
 ///
-/// // five elements times one byte per element
+/// // 五个元素，每个元素一个字节
 /// assert_eq!(5, s.len() * size_of::<u8>());
 /// ```
 ///
@@ -386,14 +386,14 @@ impl ! {}
 ///
 /// ```
 /// let mut chars = "é".chars();
-/// // U+00e9: 'latin small letter e with acute'
+/// // U+00e9：'带锐音符的拉丁小写字母 e'
 /// assert_eq!(Some('\u{00e9}'), chars.next());
 /// assert_eq!(None, chars.next());
 ///
 /// let mut chars = "é".chars();
-/// // U+0065: 'latin small letter e'
+/// // U+0065：'拉丁小写字母 e'
 /// assert_eq!(Some('\u{0065}'), chars.next());
-/// // U+0301: 'combining acute accent'
+/// // U+0301：'组合用锐音符'
 /// assert_eq!(Some('\u{0301}'), chars.next());
 /// assert_eq!(None, chars.next());
 /// ```
@@ -525,8 +525,8 @@ impl () {}
 /// let my_speed: Box<i32> = Box::new(88);
 /// let my_speed: *mut i32 = Box::into_raw(my_speed);
 ///
-/// // By taking ownership of the original `Box<T>` though
-/// // we are obligated to put it together later to be destroyed.
+/// // 不过，既然我们拿走了原来那个 `Box<T>` 的所有权，
+/// // 之后就有责任把它重新拼回去，好让它能被销毁。
 /// unsafe {
 ///     drop(Box::from_raw(my_speed));
 /// }
@@ -552,7 +552,7 @@ impl () {}
 ///     unaligned: u32,
 /// }
 /// let s = S::default();
-/// let p = &raw const s.unaligned; // not allowed with coercion
+/// let p = &raw const s.unaligned; // 用强制转换的话是不允许的
 /// ```
 ///
 /// ## <a id="4-get-it-from-c"></a>4. 从 C 得到它。
@@ -655,7 +655,7 @@ const _: () = ();
 ///
 /// assert_eq!([1, 2], &array[1..]);
 ///
-/// // This loop prints: 0 1 2
+/// // 这个循环会打印：0 1 2
 /// for x in array {
 ///     print!("{x} ");
 /// }
@@ -704,24 +704,24 @@ const _: () = ();
 /// 可能会被改成和后来的 edition 的行为一致。
 ///
 /// ```rust,edition2018
-/// // Rust 2015 and 2018:
+/// // Rust 2015 和 2018：
 ///
 /// # #![allow(array_into_iter)] // override our `deny(warnings)`
 /// let array: [i32; 3] = [0; 3];
 ///
-/// // This creates a slice iterator, producing references to each value.
+/// // 这会创建一个切片迭代器，逐个产生指向每个值的引用。
 /// for item in array.into_iter().enumerate() {
 ///     let (i, x): (usize, &i32) = item;
 ///     println!("array[{i}] = {x}");
 /// }
 ///
-/// // The `array_into_iter` lint suggests this change for future compatibility:
+/// // 为了将来的兼容性，`array_into_iter` lint（编译器的检查提示）建议这样改：
 /// for item in array.iter().enumerate() {
 ///     let (i, x): (usize, &i32) = item;
 ///     println!("array[{i}] = {x}");
 /// }
 ///
-/// // You can explicitly iterate an array by value using `IntoIterator::into_iter`
+/// // 你可以用 `IntoIterator::into_iter` 显式地按值迭代数组
 /// for item in IntoIterator::into_iter(array).enumerate() {
 ///     let (i, x): (usize, i32) = item;
 ///     println!("array[{i}] = {x}");
@@ -732,17 +732,17 @@ const _: () = ();
 /// 迭代，而按引用迭代应该像之前的 edition 那样使用 `iter()`。
 ///
 /// ```rust,edition2021
-/// // Rust 2021:
+/// // Rust 2021：
 ///
 /// let array: [i32; 3] = [0; 3];
 ///
-/// // This iterates by reference:
+/// // 这是按引用迭代：
 /// for item in array.iter().enumerate() {
 ///     let (i, x): (usize, &i32) = item;
 ///     println!("array[{i}] = {x}");
 /// }
 ///
-/// // This iterates by value:
+/// // 这是按值迭代：
 /// for item in array.into_iter().enumerate() {
 ///     let (i, x): (usize, i32) = item;
 ///     println!("array[{i}] = {x}");
@@ -761,30 +761,30 @@ const _: () = ();
 ///   等价于 2021 之后的行为（Rust 1.53+）
 ///
 /// ```rust,edition2018
-/// // Rust 2015 and 2018:
+/// // Rust 2015 和 2018：
 ///
 /// let array: [i32; 3] = [0; 3];
 ///
-/// // This iterates by reference:
+/// // 这是按引用迭代：
 /// for item in array.iter() {
 ///     let x: &i32 = item;
 ///     println!("{x}");
 /// }
 ///
-/// // This iterates by value:
+/// // 这是按值迭代：
 /// for item in IntoIterator::into_iter(array) {
 ///     let x: i32 = item;
 ///     println!("{x}");
 /// }
 ///
-/// // This iterates by value:
+/// // 这是按值迭代：
 /// for item in array {
 ///     let x: i32 = item;
 ///     println!("{x}");
 /// }
 ///
-/// // IntoIter can also start a chain.
-/// // This iterates by value:
+/// // IntoIter 也可以作为一个链的开头。
+/// // 这是按值迭代：
 /// for item in IntoIterator::into_iter(array).enumerate() {
 ///     let (i, x): (usize, i32) = item;
 ///     println!("array[{i}] = {x}");
@@ -816,10 +816,10 @@ const _: () = ();
 /// 长度表示。
 ///
 /// ```
-/// // slicing a Vec
+/// // 对 Vec 进行切片
 /// let vec = vec![1, 2, 3];
 /// let int_slice = &vec[..];
-/// // coercing an array to a slice
+/// // 把数组强制转换为切片
 /// let str_slice: &[&str] = &["one", "two", "three"];
 /// ```
 ///
@@ -830,7 +830,7 @@ const _: () = ();
 ///
 /// ```
 /// let mut x = [1, 2, 3];
-/// let x = &mut x[..]; // Take a full slice of `x`.
+/// let x = &mut x[..]; // 取 `x` 的完整切片。
 /// x[1] = 7;
 /// assert_eq!(x, &[1, 7, 3]);
 /// ```
@@ -838,15 +838,15 @@ const _: () = ();
 /// 可以用空的范围（包括 `slice.len()..slice.len()`）来切出切片的空子范围：
 /// ```
 /// let x = [1, 2, 3];
-/// let empty = &x[0..0];   // subslice before the first element
+/// let empty = &x[0..0];   // 第一个元素之前的子切片
 /// assert_eq!(empty, &[]);
-/// let empty = &x[..0];    // same as &x[0..0]
+/// let empty = &x[..0];    // 与 &x[0..0] 相同
 /// assert_eq!(empty, &[]);
-/// let empty = &x[1..1];   // empty subslice in the middle
+/// let empty = &x[1..1];   // 中间的空子切片
 /// assert_eq!(empty, &[]);
-/// let empty = &x[3..3];   // subslice after the last element
+/// let empty = &x[3..3];   // 最后一个元素之后的子切片
 /// assert_eq!(empty, &[]);
-/// let empty = &x[3..];    // same as &x[3..3]
+/// let empty = &x[3..];    // 与 &x[3..3] 相同
 /// assert_eq!(empty, &[]);
 /// ```
 ///
@@ -955,16 +955,16 @@ const _: () = ();
 /// let ptr = story.as_ptr();
 /// let len = story.len();
 ///
-/// // story has nineteen bytes
+/// // story 有十九个字节
 /// assert_eq!(19, len);
 ///
-/// // We can re-build a str out of ptr and len. This is all unsafe because
-/// // we are responsible for making sure the two components are valid:
+/// // 我们可以用 ptr 和 len 重新构造出一个 str。这些都是 unsafe 的，因为
+/// // 我们要负责确保这两个部分都是有效的：
 /// let s = unsafe {
-///     // First, we build a &[u8]...
+///     // 首先，我们构造一个 &[u8]……
 ///     let slice = slice::from_raw_parts(ptr, len);
 ///
-///     // ... and then convert that slice into a string slice
+///     // ……然后把这个切片转换成字符串切片
 ///     str::from_utf8(slice)
 /// };
 ///
@@ -1088,7 +1088,7 @@ const _: () = ();
 ///
 /// ```
 /// fn calculate_point() -> (i32, i32) {
-///     // Don't do a calculation, that's not the point of the example
+///     // 不做真正的计算，这不是这个示例的重点
 ///     (4, 5)
 /// }
 ///
@@ -1097,7 +1097,7 @@ const _: () = ();
 /// assert_eq!(point.0, 4);
 /// assert_eq!(point.1, 5);
 ///
-/// // Combining this with patterns can be nicer.
+/// // 把它和模式匹配结合使用会更顺手。
 ///
 /// let (x, y) = calculate_point();
 ///
@@ -1339,8 +1339,8 @@ const _: () = ();
 /// # let b: f32 = 2.0;
 /// # let c: f32 = 3.0;
 /// # let d: f32 = 4.0;
-/// x = ((a + b) + c) + d; // As written
-/// x = (a + c) + (b + d); // Reordered to shorten critical path and enable vectorization
+/// x = ((a + b) + c) + d; // 按原来的写法
+/// x = (a + c) + (b + d); // 调整了顺序，以缩短关键路径（最长依赖链）并启用向量化（一次算多个值）
 /// ```
 ///
 /// 下面的例子演示了这种不确定性：
@@ -1351,10 +1351,10 @@ const _: () = ();
 /// # let b: f32 = 2.0;
 /// let x1 = a.algebraic_add(b);
 /// let x2 = a.algebraic_add(b);
-/// assert_eq!(x1.to_bits(), x1.to_bits()); // this is guaranteed
+/// assert_eq!(x1.to_bits(), x1.to_bits()); // 这是有保证的
 /// # if false {
-/// assert_eq!(x1.to_bits(), x2.to_bits()); // but this may fail
-/// assert!(!x2.is_nan()); // this may also fail, even if there was no NaN input
+/// assert_eq!(x1.to_bits(), x2.to_bits()); // 但这可能失败
+/// assert!(!x2.is_nan()); // 这也可能失败，即使输入里没有 NaN
 /// # }
 /// ```
 #[stable(feature = "rust1", since = "1.0.0")]
@@ -1699,7 +1699,7 @@ const _: () = ();
 ///
 /// let safe_ptr: fn(usize) -> usize = add_one;
 ///
-/// //ERROR: mismatched types: expected normal fn, found unsafe fn
+/// //错误：类型不匹配：期望的是普通的 fn，找到的是 unsafe fn
 /// //let bad_ptr: fn(usize) -> usize = add_one_unsafely;
 ///
 /// let unsafe_ptr: unsafe fn(usize) -> usize = add_one_unsafely;
@@ -1746,13 +1746,13 @@ const _: () = ();
 /// ```rust
 /// fn bar(x: i32) {}
 ///
-/// let not_bar_ptr = bar; // `not_bar_ptr` is zero-sized, uniquely identifying `bar`
+/// let not_bar_ptr = bar; // `not_bar_ptr` 是零大小（不占任何字节）的，唯一地标识着 `bar`
 /// assert_eq!(size_of_val(&not_bar_ptr), 0);
 ///
-/// let bar_ptr: fn(i32) = not_bar_ptr; // force coercion to function pointer
+/// let bar_ptr: fn(i32) = not_bar_ptr; // 强制转换成函数指针
 /// assert_eq!(size_of_val(&bar_ptr), size_of::<usize>());
 ///
-/// let footgun = &bar; // this is a shared reference to the zero-sized type identifying `bar`
+/// let footgun = &bar; // 这是指向那个标识 `bar` 的零大小类型的共享引用
 /// ```
 ///
 /// 最后一行表明 `&bar` 也不是函数指针。相反，它

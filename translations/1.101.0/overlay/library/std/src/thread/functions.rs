@@ -56,7 +56,7 @@ use crate::{io, panicking};
 /// use std::thread;
 ///
 /// let handler = thread::spawn(|| {
-///     // thread code
+///     // 线程里要运行的代码
 /// });
 ///
 /// handler.join().unwrap();
@@ -96,7 +96,7 @@ use crate::{io, panicking};
 /// use std::thread;
 ///
 /// let computation = thread::spawn(|| {
-///     // Some expensive computation.
+///     // 一项很耗时的计算。
 ///     42
 /// });
 ///
@@ -242,7 +242,7 @@ pub fn panicking() -> bool {
 /// ```no_run
 /// use std::thread;
 ///
-/// // Let's sleep for 2 seconds:
+/// // 我们来睡上 2 秒：
 /// thread::sleep_ms(2000);
 /// ```
 #[stable(feature = "rust1", since = "1.0.0")]
@@ -485,38 +485,38 @@ impl Drop for PanicGuard {
 ///
 /// let parked_thread = thread::spawn(move || {
 ///     println!("Thread spawned");
-///     // Signal that we are going to `park`. Between this store and our `park`, there may
-///     // be no other `park`, or else that `park` could consume our `unpark` token!
+///     // 发信号说明我们要 `park`（让线程停下等待）了。在这次写入和我们的 `park` 之间，不能
+///     // 有别的 `park`，否则那个 `park` 可能会消耗掉我们的 `unpark` 令牌！
 ///     QUEUED.store(true, Ordering::Release);
-///     // We want to wait until the flag is set. We *could* just spin, but using
-///     // park/unpark is more efficient.
+///     // 我们想等到这个标志被设置为止。我们*可以*只是空转（spin，不停地循环检查），但用
+///     // park/unpark 更有效率。
 ///     while !FLAG.load(Ordering::Acquire) {
-///         // We can *not* use `println!` here since that could use thread parking internally.
+///         // 我们*不能*在这里用 `println!`，因为它内部可能会用到线程 park（停下等待）。
 ///         thread::park();
-///         // We *could* get here spuriously, i.e., way before the 10ms below are over!
-///         // But that is no problem, we are in a loop until the flag is set anyway.
+///         // 这里*有可能*是被意外唤醒的，也就是说，远在下面那 10ms 过完之前！
+///         // 不过那没关系，反正我们一直在循环里，直到标志被设置为止。
 ///     }
 ///     println!("Flag received");
 /// });
 ///
-/// // Let some time pass for the thread to be spawned.
+/// // 先过一小段时间，让那个线程被启动起来。
 /// thread::sleep(Duration::from_millis(10));
 ///
-/// // Ensure the thread is about to park.
-/// // This is crucial! It guarantees that the `unpark` below is not consumed
-/// // by some other code in the parked thread (e.g. inside `println!`).
+/// // 确保那个线程马上就要 park（停下等待）了。
+/// // 这一点很关键！它保证了下面的 `unpark` 不会
+/// // 被停下等待中的线程里的其他代码（比如 `println!` 内部）消耗掉。
 /// while !QUEUED.load(Ordering::Acquire) {
-///     // Spinning is of course inefficient; in practice, this would more likely be
-///     // a dequeue where we have no work to do if there's nobody queued.
+///     // 空转当然效率不高；在实际中，这里更可能是一个
+///     // 出队（dequeue，从队列里取出任务）操作：如果没有人排队，我们就无事可做。
 ///     std::hint::spin_loop();
 /// }
 ///
-/// // Set the flag, and let the thread wake up.
-/// // There is no race condition here: if `unpark`
-/// // happens first, `park` will return immediately.
-/// // There is also no other `park` that could consume this token,
-/// // since we waited until the other thread got queued.
-/// // Hence there is no risk of a deadlock.
+/// // 设置这个标志，让那个线程醒来。
+/// // 这里不存在竞态条件（race condition，结果取决于几段代码谁先谁后）：如果 `unpark`
+/// // 先发生，`park` 就会立刻返回。
+/// // 这里也没有别的 `park` 能消耗这个令牌，
+/// // 因为我们已经等到另一个线程排好队了。
+/// // 所以不存在死锁的风险。
 /// FLAG.store(true, Ordering::Release);
 /// println!("Unpark the thread");
 /// parked_thread.thread().unpark();

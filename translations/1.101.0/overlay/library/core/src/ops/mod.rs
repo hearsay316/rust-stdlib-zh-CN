@@ -116,8 +116,8 @@
 //! fn consume_with_relish<F>(func: F)
 //!     where F: FnOnce() -> String
 //! {
-//!     // `func` consumes its captured variables, so it cannot be run more
-//!     // than once
+//!     // `func` 会消耗掉它捕获的变量，所以它无法再运行
+//!     // 第二次。
 //!     println!("Consumed: {}", func());
 //!
 //!     println!("Delicious!");
@@ -130,7 +130,7 @@
 //! let consume_and_return_x = move || x;
 //! consume_with_relish(consume_and_return_x);
 //!
-//! // `consume_and_return_x` can no longer be invoked at this point
+//! // 到这里，`consume_and_return_x` 已经不能再被调用了
 //! ```
 //!
 //! [`clone`]: Clone::clone

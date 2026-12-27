@@ -977,13 +977,13 @@ impl File {
     ///
     /// fn main() -> std::io::Result<()> {
     ///     let f = File::create("foo.txt")?;
-    ///     // Explicit handling of the WouldBlock error
+    ///     // 显式处理 WouldBlock 错误
     ///     match f.try_lock() {
     ///         Ok(_) => (),
-    ///         Err(TryLockError::WouldBlock) => (), // Lock not acquired
+    ///         Err(TryLockError::WouldBlock) => (), // 没有拿到锁
     ///         Err(TryLockError::Error(err)) => return Err(err),
     ///     }
-    ///     // Alternately, propagate the error as an io::Error
+    ///     // 或者，把这个错误作为 io::Error 往上传
     ///     f.try_lock()?;
     ///     Ok(())
     /// }
@@ -1040,13 +1040,13 @@ impl File {
     ///
     /// fn main() -> std::io::Result<()> {
     ///     let f = File::open("foo.txt")?;
-    ///     // Explicit handling of the WouldBlock error
+    ///     // 显式处理 WouldBlock 错误
     ///     match f.try_lock_shared() {
     ///         Ok(_) => (),
-    ///         Err(TryLockError::WouldBlock) => (), // Lock not acquired
+    ///         Err(TryLockError::WouldBlock) => (), // 没有拿到锁
     ///         Err(TryLockError::Error(err)) => return Err(err),
     ///     }
-    ///     // Alternately, propagate the error as an io::Error
+    ///     // 或者，把这个错误作为 io::Error 往上传
     ///     f.try_lock_shared()?;
     ///
     ///     Ok(())
@@ -2681,11 +2681,11 @@ impl Permissions {
     ///
     ///     permissions.set_readonly(true);
     ///
-    ///     // filesystem doesn't change, only the in memory state of the
-    ///     // readonly permission
+    ///     // 文件系统并不会改变，改变的只是
+    ///     // 只读权限在内存中的状态
     ///     assert_eq!(false, metadata.permissions().readonly());
     ///
-    ///     // just this particular `permissions`.
+    ///     // 只是这个特定的 `permissions`。
     ///     assert_eq!(true, permissions.readonly());
     ///     Ok(())
     /// }
@@ -2908,9 +2908,9 @@ impl DirEntry {
     /// if let Ok(entries) = fs::read_dir(".") {
     ///     for entry in entries {
     ///         if let Ok(entry) = entry {
-    ///             // Here, `entry` is a `DirEntry`.
+    ///             // 这里，`entry` 是一个 `DirEntry`。
     ///             if let Ok(metadata) = entry.metadata() {
-    ///                 // Now let's show our entry's permissions!
+    ///                 // 现在我们来展示这个条目的权限！
     ///                 println!("{:?}: {:?}", entry.path(), metadata.permissions());
     ///             } else {
     ///                 println!("Couldn't get metadata for {:?}", entry.path());
@@ -2946,9 +2946,9 @@ impl DirEntry {
     /// if let Ok(entries) = fs::read_dir(".") {
     ///     for entry in entries {
     ///         if let Ok(entry) = entry {
-    ///             // Here, `entry` is a `DirEntry`.
+    ///             // 这里，`entry` 是一个 `DirEntry`。
     ///             if let Ok(file_type) = entry.file_type() {
-    ///                 // Now let's show our entry's file type!
+    ///                 // 现在我们来展示这个条目的文件类型！
     ///                 println!("{:?}: {:?}", entry.path(), file_type);
     ///             } else {
     ///                 println!("Couldn't get file type for {:?}", entry.path());
@@ -2980,7 +2980,7 @@ impl DirEntry {
     /// if let Ok(entries) = fs::read_dir(".") {
     ///     for entry in entries {
     ///         if let Ok(entry) = entry {
-    ///             // Here, `entry` is a `DirEntry`.
+    ///             // 这里，`entry` 是一个 `DirEntry`。
     ///             println!("{:?}", entry.file_name());
     ///         }
     ///     }
@@ -3086,7 +3086,7 @@ pub fn remove_file<P: AsRef<Path>>(path: P) -> io::Result<()> {
 ///
 /// fn main() -> std::io::Result<()> {
 ///     let attr = fs::metadata("/some/file/path.txt")?;
-///     // inspect attr ...
+///     // 查看 attr ……
 ///     Ok(())
 /// }
 /// ```
@@ -3127,7 +3127,7 @@ pub fn metadata<P: AsRef<Path>>(path: P) -> io::Result<Metadata> {
 ///
 /// fn main() -> std::io::Result<()> {
 ///     let attr = fs::symlink_metadata("/some/file/path.txt")?;
-///     // inspect attr ...
+///     // 查看 attr ……
 ///     Ok(())
 /// }
 /// ```
@@ -3176,7 +3176,7 @@ pub fn symlink_metadata<P: AsRef<Path>>(path: P) -> io::Result<Metadata> {
 /// use std::fs;
 ///
 /// fn main() -> std::io::Result<()> {
-///     fs::rename("a.txt", "b.txt")?; // Rename a.txt to b.txt
+///     fs::rename("a.txt", "b.txt")?; // 把 a.txt 重命名为 b.txt
 ///     Ok(())
 /// }
 /// ```
@@ -3241,10 +3241,10 @@ pub fn rename<P: AsRef<Path>, Q: AsRef<Path>>(from: P, to: Q) -> io::Result<()> 
 /// use std::io::ErrorKind;
 ///
 /// fn main() -> std::io::Result<()> {
-///     // Renames a.txt to b.txt, b.txt does not exist yet.
+///     // 把 a.txt 重命名为 b.txt，此时 b.txt 还不存在。
 ///     fs::rename_noreplace("a.txt", "b.txt")?;
 ///
-///     // b.txt exists now, so this fails instead of silently overwriting it.
+///     // 现在 b.txt 已经存在了，所以这次会失败，而不是悄悄地覆盖它。
 ///     let err = fs::rename_noreplace("c.txt", "b.txt").unwrap_err();
 ///     assert_eq!(err.kind(), ErrorKind::AlreadyExists);
 ///     Ok(())
@@ -3308,7 +3308,7 @@ pub fn rename_noreplace<P: AsRef<Path>, Q: AsRef<Path>>(from: P, to: Q) -> io::R
 /// use std::fs;
 ///
 /// fn main() -> std::io::Result<()> {
-///     fs::copy("foo.txt", "bar.txt")?;  // Copy foo.txt to bar.txt
+///     fs::copy("foo.txt", "bar.txt")?;  // 把 foo.txt 复制到 bar.txt
 ///     Ok(())
 /// }
 /// ```
@@ -3358,7 +3358,7 @@ pub fn copy<P: AsRef<Path>, Q: AsRef<Path>>(from: P, to: Q) -> io::Result<u64> {
 /// use std::fs;
 ///
 /// fn main() -> std::io::Result<()> {
-///     fs::hard_link("a.txt", "b.txt")?; // Hard link a.txt to b.txt
+///     fs::hard_link("a.txt", "b.txt")?; // 创建硬链接 b.txt 指向 a.txt
 ///     Ok(())
 /// }
 /// ```
@@ -3726,7 +3726,7 @@ pub fn remove_dir_all<P: AsRef<Path>>(path: P) -> io::Result<()> {
 /// use std::fs::{self, DirEntry};
 /// use std::path::Path;
 ///
-/// // one possible implementation of walking a directory only visiting files
+/// // 一种可行的实现：遍历目录，只访问文件
 /// fn visit_dirs(dir: &Path, cb: &dyn Fn(&DirEntry)) -> io::Result<()> {
 ///     if dir.is_dir() {
 ///         for entry in fs::read_dir(dir)? {
@@ -3751,12 +3751,12 @@ pub fn remove_dir_all<P: AsRef<Path>>(path: P) -> io::Result<()> {
 ///         .map(|res| res.map(|e| e.path()))
 ///         .collect::<Result<Vec<_>, io::Error>>()?;
 ///
-///     // The order in which `read_dir` returns entries is not guaranteed. If reproducible
-///     // ordering is required the entries should be explicitly sorted.
+///     // `read_dir` 返回条目的顺序是没有保证的。如果需要可复现的
+///     // 顺序，就应该对这些条目显式地排序。
 ///
 ///     entries.sort();
 ///
-///     // The entries have now been sorted by their path.
+///     // 现在这些条目已经按路径排好序了。
 ///
 ///     Ok(())
 /// }
@@ -3867,8 +3867,8 @@ pub fn set_permissions<P: AsRef<Path>>(path: P, perm: Permissions) -> io::Result
 /// fn main() -> std::io::Result<()> {
 ///     let mut perms = fs::symlink_metadata("foo.txt")?.permissions();
 ///     perms.set_readonly(true);
-///     // This should result in an error on certain platforms or
-///     // succeed in modifying the permissions of a symlink
+///     // 这在某些平台上应该会报错，或者
+///     // 成功地修改符号链接（类似快捷方式）的权限
 ///     fs::set_permissions_nofollow("foo.txt", perms)?;
 ///     Ok(())
 /// }

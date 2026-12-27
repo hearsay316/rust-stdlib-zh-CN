@@ -28,14 +28,14 @@
 //!     }
 //! }
 //!
-//! // The return value of the function is an option
+//! // 这个函数的返回值是一个 Option
 //! let result = divide(2.0, 3.0);
 //!
-//! // Pattern match to retrieve the value
+//! // 用模式匹配（match）来取出里面的值
 //! match result {
-//!     // The division was valid
+//!     // 除法是合法的
 //!     Some(x) => println!("Result: {x}"),
-//!     // The division was invalid
+//!     // 除法不合法
 //!     None    => println!("Cannot divide by 0"),
 //! }
 //! ```
@@ -351,16 +351,16 @@
 //! let res = [0u8, 1, 11, 200, 22]
 //!     .into_iter()
 //!     .map(|x| {
-//!         // `checked_sub()` returns `None` on error
+//!         // `checked_sub()` 出错时返回 `None`
 //!         x.checked_sub(1)
-//!             // same with `checked_mul()`
+//!             // `checked_mul()` 也一样
 //!             .and_then(|x| x.checked_mul(2))
-//!             // `BTreeMap::get` returns `None` on error
+//!             // `BTreeMap::get` 出错时返回 `None`
 //!             .and_then(|x| bt.get(&x))
-//!             // Substitute an error message if we have `None` so far
+//!             // 如果到这里为止得到的是 `None`，就换成一个错误消息
 //!             .or(Some(&"error!"))
 //!             .copied()
-//!             // Won't panic because we unconditionally used `Some` above
+//!             // 不会 panic，因为上面我们已经无条件地用了 `Some`
 //!             .unwrap()
 //!     })
 //!     .collect::<Vec<_>>();
@@ -415,7 +415,7 @@
 //! ```
 //! let yep = Some(42);
 //! let nope = None;
-//! // chain() already calls into_iter(), so we don't have to do so
+//! // chain() 已经会调用 into_iter() 了，所以我们不用再调用
 //! let nums: Vec<i32> = (0..4).chain(yep).chain(4..8).collect();
 //! assert_eq!(nums, [0, 1, 2, 3, 42, 4, 5, 6, 7]);
 //! let nums: Vec<i32> = (0..4).chain(nope).chain(4..8).collect();
@@ -428,7 +428,7 @@
 //!
 //! ```
 //! fn make_iter(do_insert: bool) -> impl Iterator<Item = i32> {
-//!     // Explicit returns to illustrate return types matching
+//!     // 显式写 return，用来说明返回类型相匹配的情况
 //!     match do_insert {
 //!         true => return (0..4).chain(Some(42)).chain(4..8),
 //!         false => return (0..4).chain(None).chain(4..8),
@@ -447,10 +447,10 @@
 //!
 //! ```compile_fail,E0308
 //! # use std::iter::{empty, once};
-//! // This won't compile because all possible returns from the function
-//! // must have the same concrete type.
+//! // 这段代码编译不过，因为函数所有可能的返回值
+//! // 必须是同一个具体类型。
 //! fn make_iter(do_insert: bool) -> impl Iterator<Item = i32> {
-//!     // Explicit returns to illustrate return types not matching
+//!     // 显式写 return，用来说明返回类型不匹配的情况
 //!     match do_insert {
 //!         true => return (0..4).chain(once(42)).chain(4..8),
 //!         false => return (0..4).chain(empty()).chain(4..8),
@@ -531,12 +531,12 @@
 //! ```
 //! let msg = Some("howdy");
 //!
-//! // Take a reference to the contained string
+//! // 取得里面那个字符串的引用
 //! if let Some(m) = &msg {
 //!     println!("{}", *m);
 //! }
 //!
-//! // Remove the contained string, destroying the Option
+//! // 把里面的字符串取出来，这会销毁这个 Option
 //! let unwrapped_msg = msg.unwrap_or("default message");
 //! ```
 //!
@@ -545,7 +545,7 @@
 //! ```
 //! enum Kingdom { Plant(u32, &'static str), Animal(u32, &'static str) }
 //!
-//! // A list of data to search through.
+//! // 一份用来查找的数据列表。
 //! let all_the_big_things = [
 //!     Kingdom::Plant(250, "redwood"),
 //!     Kingdom::Plant(230, "noble fir"),
@@ -555,14 +555,14 @@
 //!     Kingdom::Animal(15, "north pacific right whale"),
 //! ];
 //!
-//! // We're going to search for the name of the biggest animal,
-//! // but to start with we've just got `None`.
+//! // 我们要找出最大的那只动物的名字，
+//! // 但一开始我们手上只有 `None`。
 //! let mut name_of_biggest_animal = None;
 //! let mut size_of_biggest_animal = 0;
 //! for big_thing in &all_the_big_things {
 //!     match *big_thing {
 //!         Kingdom::Animal(size, name) if size > size_of_biggest_animal => {
-//!             // Now we've found the name of some big animal
+//!             // 现在我们找到了某只大动物的名字
 //!             size_of_biggest_animal = size;
 //!             name_of_biggest_animal = Some(name);
 //!         }
@@ -731,8 +731,8 @@ impl<T> Option<T> {
     ///
     /// ```
     /// let text: Option<String> = Some("Hello, world!".to_string());
-    /// // First, cast `Option<String>` to `Option<&String>` with `as_ref`,
-    /// // then consume *that* with `map`, leaving `text` on the stack.
+    /// // 首先，用 `as_ref` 把 `Option<String>` 转换成 `Option<&String>`，
+    /// // 然后用 `map` 消耗掉*它*，让 `text` 留在栈上。
     /// let text_length: Option<usize> = text.as_ref().map(|s| s.len());
     /// println!("still can print text: {text:?}");
     /// ```
@@ -937,7 +937,7 @@ impl<T> Option<T> {
     ///
     /// ```should_panic
     /// let x: Option<&str> = None;
-    /// x.expect("fruits are healthy"); // panics with `fruits are healthy`
+    /// x.expect("fruits are healthy"); // 会 panic，消息是 `fruits are healthy`
     /// ```
     ///
     /// # <a id="recommended-message-style"></a>推荐的消息风格
@@ -1002,7 +1002,7 @@ impl<T> Option<T> {
     ///
     /// ```should_panic
     /// let x: Option<&str> = None;
-    /// assert_eq!(x.unwrap(), "air"); // fails
+    /// assert_eq!(x.unwrap(), "air"); // 会失败
     /// ```
     #[inline(always)]
     #[track_caller]
@@ -1118,7 +1118,7 @@ impl<T> Option<T> {
     ///
     /// ```no_run
     /// let x: Option<&str> = None;
-    /// assert_eq!(unsafe { x.unwrap_unchecked() }, "air"); // Undefined behavior!
+    /// assert_eq!(unsafe { x.unwrap_unchecked() }, "air"); // 未定义行为（后果无法预测）！
     /// ```
     #[inline]
     #[track_caller]
@@ -1147,7 +1147,7 @@ impl<T> Option<T> {
     /// [String]: ../../std/string/struct.String.html "String"
     /// ```
     /// let maybe_some_string = Some(String::from("Hello, World!"));
-    /// // `Option::map` takes self *by value*, consuming `maybe_some_string`
+    /// // `Option::map` *按值*接收 self，消耗掉 `maybe_some_string`
     /// let maybe_some_len = maybe_some_string.map(|s| s.len());
     /// assert_eq!(maybe_some_len, Some(13));
     ///
@@ -1176,13 +1176,13 @@ impl<T> Option<T> {
     /// ```
     /// let list = vec![1, 2, 3];
     ///
-    /// // prints "got: 2"
+    /// // 打印 "got: 2"
     /// let x = list
     ///     .get(1)
     ///     .inspect(|x| println!("got: {x}"))
     ///     .expect("list should be long enough");
     ///
-    /// // prints nothing
+    /// // 什么都不打印
     /// list.get(5).inspect(|x| println!("got: {x}"));
     /// ```
     #[inline]
@@ -1516,7 +1516,7 @@ impl<T> Option<T> {
     /// }
     ///
     /// assert_eq!(Some(2).and_then(sq_then_to_string), Some(4.to_string()));
-    /// assert_eq!(Some(1_000_000).and_then(sq_then_to_string), None); // overflowed!
+    /// assert_eq!(Some(1_000_000).and_then(sq_then_to_string), None); // 溢出了！
     /// assert_eq!(None.and_then(sq_then_to_string), None);
     /// ```
     ///

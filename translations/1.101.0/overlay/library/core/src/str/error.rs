@@ -63,13 +63,13 @@ impl Utf8Error {
     /// ```
     /// use std::str;
     ///
-    /// // some invalid bytes, in a vector
+    /// // 一些无效的字节，放在一个向量里
     /// let sparkle_heart = vec![0, 159, 146, 150];
     ///
-    /// // std::str::from_utf8 returns a Utf8Error
+    /// // std::str::from_utf8 会返回一个 Utf8Error
     /// let error = str::from_utf8(&sparkle_heart).unwrap_err();
     ///
-    /// // the second byte is invalid here
+    /// // 这里第二个字节是无效的
     /// assert_eq!(1, error.valid_up_to());
     /// ```
     #[stable(feature = "utf8_error", since = "1.5.0")]

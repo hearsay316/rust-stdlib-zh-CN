@@ -342,7 +342,7 @@ unsafe impl<T: ?Sized> DerefPure for &mut T {}
 /// use std::boxed::Box;
 /// use std::rc::Rc;
 ///
-/// // Both `Box` and `Rc` (indirectly) implement Receiver
+/// // `Box` 和 `Rc` 都（间接地）实现了 Receiver
 ///
 /// struct MyContainedType;
 ///

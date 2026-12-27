@@ -74,29 +74,29 @@
 //! let atomic = AtomicU16::new(0);
 //!
 //! thread::scope(|s| {
-//!     // This is UB: conflicting non-synchronized accesses, at least one of which is non-atomic.
-//!     s.spawn(|| atomic.store(1, Ordering::Relaxed)); // atomic store
-//!     s.spawn(|| unsafe { atomic.as_ptr().write(2) }); // non-atomic write
+//!     // 这是未定义行为（UB）：几次访问互相冲突、又没有同步，而且其中至少一个不是原子操作。
+//!     s.spawn(|| atomic.store(1, Ordering::Relaxed)); // 原子存储
+//!     s.spawn(|| unsafe { atomic.as_ptr().write(2) }); // 非原子写入
 //! });
 //!
 //! thread::scope(|s| {
-//!     // This is fine: the accesses do not conflict (as none of them performs any modification).
-//!     // In C++ this would be disallowed since creating an `atomic_ref` precludes
-//!     // further non-atomic accesses, but Rust does not have that limitation.
-//!     s.spawn(|| atomic.load(Ordering::Relaxed)); // atomic load
-//!     s.spawn(|| unsafe { atomic.as_ptr().read() }); // non-atomic read
+//!     // 这样没问题：这些访问互不冲突（因为它们都没有做任何修改）。
+//!     // 在 C++ 里这样是不允许的，因为创建 `atomic_ref` 就排除了
+//!     // 之后的非原子访问，但 Rust 没有这个限制。
+//!     s.spawn(|| atomic.load(Ordering::Relaxed)); // 原子加载
+//!     s.spawn(|| unsafe { atomic.as_ptr().read() }); // 非原子读取
 //! });
 //!
 //! thread::scope(|s| {
-//!     // This is fine: `join` synchronizes the code in a way such that the atomic
-//!     // store happens-before the non-atomic write.
-//!     let handle = s.spawn(|| atomic.store(1, Ordering::Relaxed)); // atomic store
-//!     handle.join().expect("thread won't panic"); // synchronize
-//!     s.spawn(|| unsafe { atomic.as_ptr().write(2) }); // non-atomic write
+//!     // 这样没问题：`join` 会以某种方式同步代码，使得这次原子
+//!     // 存储先于非原子写入发生（happens-before）。
+//!     let handle = s.spawn(|| atomic.store(1, Ordering::Relaxed)); // 原子存储
+//!     handle.join().expect("thread won't panic"); // 同步
+//!     s.spawn(|| unsafe { atomic.as_ptr().write(2) }); // 非原子写入
 //! });
 //!
 //! thread::scope(|s| {
-//!     // This is UB: non-synchronized conflicting differently-sized atomic accesses.
+//!     // 这是未定义行为（UB）：几次互相冲突、大小不同又没有同步的原子访问。
 //!     s.spawn(|| atomic.store(1, Ordering::Relaxed));
 //!     s.spawn(|| unsafe {
 //!         let differently_sized = transmute::<&AtomicU16, &AtomicU8>(&atomic);
@@ -105,8 +105,8 @@
 //! });
 //!
 //! thread::scope(|s| {
-//!     // This is fine: `join` synchronizes the code in a way such that
-//!     // the 1-byte store happens-before the 2-byte store.
+//!     // 这样没问题：`join` 会以某种方式同步代码，使得
+//!     // 1 字节的存储先于 2 字节的存储发生（happens-before）。
 //!     let handle = s.spawn(|| atomic.store(1, Ordering::Relaxed));
 //!     handle.join().expect("thread won't panic");
 //!     s.spawn(|| unsafe {
@@ -212,7 +212,7 @@
 //!         spinlock_clone.store(0, Ordering::Release);
 //!     });
 //!
-//!     // Wait for the other thread to release the lock
+//!     // 等另一个线程释放锁
 //!     while spinlock.load(Ordering::Acquire) != 0 {
 //!         hint::spin_loop();
 //!     }
@@ -230,11 +230,11 @@
 //!
 //! static GLOBAL_THREAD_COUNT: AtomicUsize = AtomicUsize::new(0);
 //!
-//! // Note that Relaxed ordering doesn't synchronize anything
-//! // except the global thread counter itself.
+//! // 注意，Relaxed 顺序并不会同步任何东西
+//! // 除了全局线程计数器本身。
 //! let old_thread_count = GLOBAL_THREAD_COUNT.fetch_add(1, Ordering::Relaxed);
-//! // Note that this number may not be true at the moment of printing
-//! // because some other thread may have changed static value already.
+//! // 注意，在打印的那一刻，这个数字可能已经不准了
+//! // 因为别的线程可能已经改掉了这个静态值。
 //! println!("live threads: {}", old_thread_count + 1);
 //! ```
 
@@ -577,24 +577,24 @@ impl AtomicBool {
     /// ```
     /// use std::sync::atomic::{self, AtomicBool};
     ///
-    /// // Get a pointer to an allocated value
+    /// // 得到一个指向已分配值的指针
     /// let ptr: *mut bool = Box::into_raw(Box::new(false));
     ///
     /// assert!(ptr.cast::<AtomicBool>().is_aligned());
     ///
     /// {
-    ///     // Create an atomic view of the allocated value
+    ///     // 为这个已分配的值创建一个原子视图
     ///     let atomic = unsafe { AtomicBool::from_ptr(ptr) };
     ///
-    ///     // Use `atomic` for atomic operations, possibly share it with other threads
+    ///     // 用 `atomic` 做原子操作，也可以把它共享给其他线程
     ///     atomic.store(true, atomic::Ordering::Relaxed);
     /// }
     ///
-    /// // It's ok to non-atomically access the value behind `ptr`,
-    /// // since the reference to the atomic ended its lifetime in the block above
+    /// // 对 `ptr` 指向的值进行非原子访问是可以的，
+    /// // 因为指向这个原子变量的引用在上面那个块里就已经结束了生命周期
     /// assert_eq!(unsafe { *ptr }, true);
     ///
-    /// // Deallocate the value
+    /// // 释放这个值占用的内存
     /// unsafe { drop(Box::from_raw(ptr)) }
     /// ```
     ///
@@ -1615,24 +1615,24 @@ impl<T> AtomicPtr<T> {
     /// ```
     /// use std::sync::atomic::{self, AtomicPtr};
     ///
-    /// // Get a pointer to an allocated value
+    /// // 得到一个指向已分配值的指针
     /// let ptr: *mut *mut u8 = Box::into_raw(Box::new(std::ptr::null_mut()));
     ///
     /// assert!(ptr.cast::<AtomicPtr<u8>>().is_aligned());
     ///
     /// {
-    ///     // Create an atomic view of the allocated value
+    ///     // 为这个已分配的值创建一个原子视图
     ///     let atomic = unsafe { AtomicPtr::from_ptr(ptr) };
     ///
-    ///     // Use `atomic` for atomic operations, possibly share it with other threads
+    ///     // 用 `atomic` 做原子操作，也可以把它共享给其他线程
     ///     atomic.store(std::ptr::NonNull::dangling().as_ptr(), atomic::Ordering::Relaxed);
     /// }
     ///
-    /// // It's ok to non-atomically access the value behind `ptr`,
-    /// // since the reference to the atomic ended its lifetime in the block above
+    /// // 对 `ptr` 指向的值进行非原子访问是可以的，
+    /// // 因为指向这个原子变量的引用在上面那个块里就已经结束了生命周期
     /// assert!(!unsafe { *ptr }.is_null());
     ///
-    /// // Deallocate the value
+    /// // 释放这个值占用的内存
     /// unsafe { drop(Box::from_raw(ptr)) }
     /// ```
     ///
@@ -1908,19 +1908,19 @@ impl<T> AtomicPtr<T> {
     /// const MMIO_ADDR: *mut *mut u8 = ptr::without_provenance_mut(0xCAF0);
     /// let atomic_ptr = AtomicPtr::<u8>::from_ptr_raw(MMIO_ADDR);
     ///
-    /// // Spin until we see a non-zero value.
+    /// // 自旋（反复循环等待），直到看到非零的值。
     /// let buf = 'buf: loop {
     ///     let buf = unsafe { atomic_ptr.load_volatile(Ordering::Relaxed) };
     ///     if !buf.is_null() {
     ///         break 'buf buf;
     ///     }
     /// };
-    /// // Synchronize with the store whose value we just read.
-    /// // Note: a standard acquire fence may not be sufficient to synchronize with DMA devices.
-    /// // Depending on your target, you may have to use inline assembly to emit a special fence.
+    /// // 和刚才我们读到其值的那次存储同步。
+    /// // 注意：标准的 acquire 栅栏（fence）可能不足以与 DMA 设备同步。
+    /// // 视目标平台而定，你可能不得不使用内联汇编来生成一个特殊的栅栏。
     /// fence(Ordering::Acquire);
     ///
-    /// // Now process the data in `buf`.
+    /// // 现在处理 `buf` 里的数据。
     /// ```
     #[inline]
     #[unstable(feature = "atomic_volatile", issue = "158947")]
@@ -2004,13 +2004,13 @@ impl<T> AtomicPtr<T> {
     /// const MMIO_ADDR: *mut *mut u8 = ptr::without_provenance_mut(0xCAF0);
     /// let atomic_ptr = AtomicPtr::<u8>::from_ptr_raw(MMIO_ADDR);
     ///
-    /// // Prepare some data for the DMA device.
+    /// // 为 DMA 设备准备一些数据。
     /// # fn get_dma_buffer() -> *mut u8 { panic!() }
     /// let buf = get_dma_buffer();
     ///
-    /// // Ensure the other side can synchronize with the store we do below.
-    /// // Note: a standard release fence may not be sufficient to synchronize with DMA devices.
-    /// // Depending on your target, you may have to use inline assembly to emit a special fence.
+    /// // 确保另一方能与我们在下面做的存储同步。
+    /// // 注意：标准的 release 栅栏（fence）可能不足以与 DMA 设备同步。
+    /// // 视目标平台而定，你可能不得不使用内联汇编来生成一个特殊的栅栏。
     /// fence(Ordering::Release);
     ///
     /// unsafe { atomic_ptr.store_volatile(buf, Ordering::Relaxed) };
@@ -2447,7 +2447,7 @@ impl<T> AtomicPtr<T> {
     ///
     /// let atom = AtomicPtr::<i64>::new(core::ptr::null_mut());
     /// assert_eq!(atom.fetch_ptr_add(1, Ordering::Relaxed).addr(), 0);
-    /// // Note: units of `size_of::<i64>()`.
+    /// // 注意：单位是 `size_of::<i64>()`。
     /// assert_eq!(atom.load(Ordering::Relaxed).addr(), 8);
     /// ```
     #[inline]
@@ -2527,7 +2527,7 @@ impl<T> AtomicPtr<T> {
     ///
     /// let atom = AtomicPtr::<i64>::new(core::ptr::null_mut());
     /// assert_eq!(atom.fetch_byte_add(1, Ordering::Relaxed).addr(), 0);
-    /// // Note: in units of bytes, not `size_of::<i64>()`.
+    /// // 注意：单位是字节，而不是 `size_of::<i64>()`。
     /// assert_eq!(atom.load(Ordering::Relaxed).addr(), 1);
     /// ```
     #[inline]
@@ -2610,9 +2610,9 @@ impl<T> AtomicPtr<T> {
     /// let pointer = &mut 3i64 as *mut i64;
     ///
     /// let atom = AtomicPtr::<i64>::new(pointer);
-    /// // Tag the bottom bit of the pointer.
+    /// // 给指针的最低位打上标记。
     /// assert_eq!(atom.fetch_or(1, Ordering::Relaxed).addr() & 1, 0);
-    /// // Extract and untag.
+    /// // 取出指针并去掉标记。
     /// let tagged = atom.load(Ordering::Relaxed);
     /// assert_eq!(tagged.addr() & 1, 1);
     /// assert_eq!(tagged.map_addr(|p| p & !1), pointer);
@@ -2659,10 +2659,10 @@ impl<T> AtomicPtr<T> {
     /// use core::sync::atomic::{AtomicPtr, Ordering};
     ///
     /// let pointer = &mut 3i64 as *mut i64;
-    /// // A tagged pointer
+    /// // 一个带标记的指针
     /// let atom = AtomicPtr::<i64>::new(pointer.map_addr(|a| a | 1));
     /// assert_eq!(atom.fetch_or(1, Ordering::Relaxed).addr() & 1, 1);
-    /// // Untag, and extract the previously tagged pointer.
+    /// // 去掉标记，并取出之前带标记的指针。
     /// let untagged = atom.fetch_and(!1, Ordering::Relaxed)
     ///     .map_addr(|a| a & !1);
     /// assert_eq!(untagged, pointer);
@@ -2711,7 +2711,7 @@ impl<T> AtomicPtr<T> {
     /// let pointer = &mut 3i64 as *mut i64;
     /// let atom = AtomicPtr::<i64>::new(pointer);
     ///
-    /// // Toggle a tag bit on the pointer.
+    /// // 翻转指针上的一个标记位。
     /// atom.fetch_xor(1, Ordering::Relaxed);
     /// assert_eq!(atom.load(Ordering::Relaxed).addr() & 1, 1);
     /// ```
@@ -2749,7 +2749,7 @@ impl<T> AtomicPtr<T> {
     /// let mut value = 17;
     /// let atomic = AtomicPtr::new(&mut value);
     ///
-    /// // SAFETY: Safe as long as `my_atomic_op` is atomic.
+    /// // SAFETY: 只要 `my_atomic_op` 是原子操作，这就是安全的。
     /// unsafe {
     ///     my_atomic_op(atomic.as_ptr());
     /// }
@@ -2905,25 +2905,25 @@ macro_rules! atomic_int {
             #[cfg_attr(not($cfg_base), doc = "```rust,compile_fail")]
             #[doc = concat!($extra_feature, "use std::sync::atomic::{self, ", stringify!($atomic_type), "};")]
             ///
-            /// // Get a pointer to an allocated value
+            /// // 得到一个指向已分配值的指针
             #[doc = concat!("let ptr: *mut ", stringify!($int_type), " = Box::into_raw(Box::new(0));")]
             ///
             #[doc = concat!("assert!(ptr.cast::<", stringify!($atomic_type), ">().is_aligned());")]
             ///
             /// {
-            ///     // Create an atomic view of the allocated value
+            ///     // 为这个已分配的值创建一个原子视图
             // SAFETY: this is a doc comment, tidy, it can't hurt you (also guaranteed by the construction of `ptr` and the assert above)
             #[doc = concat!("    let atomic = unsafe {", stringify!($atomic_type), "::from_ptr(ptr) };")]
             ///
-            ///     // Use `atomic` for atomic operations, possibly share it with other threads
+            ///     // 用 `atomic` 做原子操作，也可以把它共享给其他线程
             ///     atomic.store(1, atomic::Ordering::Relaxed);
             /// }
             ///
-            /// // It's ok to non-atomically access the value behind `ptr`,
-            /// // since the reference to the atomic ended its lifetime in the block above
+            /// // 对 `ptr` 指向的值进行非原子访问是可以的，
+            /// // 因为指向这个原子变量的引用在上面那个块里就已经结束了生命周期
             /// assert_eq!(unsafe { *ptr }, 1);
             ///
-            /// // Deallocate the value
+            /// // 释放这个值占用的内存
             /// unsafe { drop(Box::from_raw(ptr)) }
             /// ```
             ///
@@ -4010,7 +4010,7 @@ macro_rules! atomic_int {
             ///
             #[doc = concat!("let atomic = ", stringify!($atomic_type), "::new(1);")]
             ///
-            /// // SAFETY: Safe as long as `my_atomic_op` is atomic.
+            /// // SAFETY: 只要 `my_atomic_op` 是原子操作，这就是安全的。
             /// unsafe {
             ///     my_atomic_op(atomic.as_ptr());
             /// }
@@ -4789,7 +4789,7 @@ const unsafe fn atomic_umin<T: Copy>(dst: *mut T, val: T, order: Ordering) -> T 
 /// use std::sync::atomic::fence;
 /// use std::sync::atomic::Ordering;
 ///
-/// // A mutual exclusion primitive based on spinlock.
+/// // 一个基于自旋锁（spinlock，反复循环等待的锁）的互斥原语。
 /// pub struct Mutex {
 ///     flag: AtomicBool,
 /// }
@@ -4802,13 +4802,13 @@ const unsafe fn atomic_umin<T: Copy>(dst: *mut T, val: T, order: Ordering) -> T 
 ///     }
 ///
 ///     pub fn lock(&self) {
-///         // Wait until the old value is `false`.
+///         // 等到旧值为 `false` 为止。
 ///         while self
 ///             .flag
 ///             .compare_exchange_weak(false, true, Ordering::Relaxed, Ordering::Relaxed)
 ///             .is_err()
 ///         {}
-///         // This fence synchronizes-with store in `unlock`.
+///         // 这个栅栏与 `unlock` 里的存储操作同步（synchronizes-with）。
 ///         fence(Ordering::Acquire);
 ///     }
 ///
@@ -4889,14 +4889,14 @@ pub const fn fence(order: Ordering) {
 ///
 /// fn main() {
 ///     unsafe { IMPORTANT_VARIABLE = 42 };
-///     // Marks earlier writes as being released with future relaxed stores.
+///     // 把更早的写入标记为随之后的 relaxed 存储一起释放（release）。
 ///     compiler_fence(Ordering::Release);
 ///     IS_READY.store(true, Ordering::Relaxed);
 /// }
 ///
 /// fn signal_handler() {
 ///     if IS_READY.load(Ordering::Relaxed) {
-///         // Acquires writes that were released with relaxed stores that we read from.
+///         // 获取（acquire）那些随我们所读的 relaxed 存储一起被释放的写入。
 ///         compiler_fence(Ordering::Acquire);
 ///         assert_eq!(unsafe { IMPORTANT_VARIABLE }, 42);
 ///     }

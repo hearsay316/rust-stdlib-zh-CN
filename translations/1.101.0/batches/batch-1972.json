@@ -1,0 +1,369 @@
+{
+  "schema_version": 1,
+  "batch_id": "1972",
+  "model": "zai-api/GLM-5.4",
+  "reasoning_effort": "max",
+  "output_format": "JSONL，每行一个对象：{\"id\":\"原条目编号\",\"translation\":\"保留注释前缀的中文译文\"}",
+  "items": [
+    {
+      "id": "library/core/src/pin.rs:448:fbc9190c1b6e",
+      "file": "library/core/src/pin.rs",
+      "line": 448,
+      "source": "//!         // `Box::into_pin` makes existing `Box` pin the data in-place without moving it,",
+      "context_before": [
+        "//!         //"
+      ],
+      "context_after": [
+        "//!         // so we can safely do this now *after* inserting the slice pointer above, but we have"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:449:24fbd416b98d",
+      "file": "library/core/src/pin.rs",
+      "line": 449,
+      "source": "//!         // so we can safely do this now *after* inserting the slice pointer above, but we have",
+      "context_before": [
+        "//!         // `Box::into_pin` makes existing `Box` pin the data in-place without moving it,"
+      ],
+      "context_after": [
+        "//!         // to take care that we haven't performed any other semantic moves of `res` in between."
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:450:60aa59580cf8",
+      "file": "library/core/src/pin.rs",
+      "line": 450,
+      "source": "//!         // to take care that we haven't performed any other semantic moves of `res` in between.",
+      "context_before": [
+        "//!         // so we can safely do this now *after* inserting the slice pointer above, but we have"
+      ],
+      "context_after": [
+        "//!         let pin = Box::into_pin(boxed);"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:453:92013fa9e106",
+      "file": "library/core/src/pin.rs",
+      "line": 453,
+      "source": "//!         // Now we can return the pinned (through a pinning Box) data",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//!         pin"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:460:3a17b77c7ee3",
+      "file": "library/core/src/pin.rs",
+      "line": 460,
+      "source": "//! // The inner pointee `Unmovable` struct will now never be allowed to move.",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//! // Meanwhile, we are free to move the pointer around."
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:461:c7aaf926daa3",
+      "file": "library/core/src/pin.rs",
+      "line": 461,
+      "source": "//! // Meanwhile, we are free to move the pointer around.",
+      "context_before": [
+        "//! // The inner pointee `Unmovable` struct will now never be allowed to move."
+      ],
+      "context_after": [
+        "//! # #[allow(unused_mut)]"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:466:b375ba4b0dab",
+      "file": "library/core/src/pin.rs",
+      "line": 466,
+      "source": "//! // We cannot mutably dereference a `Pin<Ptr>` unless the pointee is `Unpin` or we use unsafe.",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//! // Since our type doesn't implement `Unpin`, this will fail to compile."
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:467:20fe1dccf63d",
+      "file": "library/core/src/pin.rs",
+      "line": 467,
+      "source": "//! // Since our type doesn't implement `Unpin`, this will fail to compile.",
+      "context_before": [
+        "//! // We cannot mutably dereference a `Pin<Ptr>` unless the pointee is `Unpin` or we use unsafe."
+      ],
+      "context_after": [
+        "//! // let mut new_unmoved = Unmovable::new();"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:570:5a81e77d2380",
+      "file": "library/core/src/pin.rs",
+      "line": 570,
+      "source": "//! // Pin something inside a `ManuallyDrop`. This is fine on its own.",
+      "context_before": [
+        "//! # struct Type;"
+      ],
+      "context_after": [
+        "//! let mut pin: Pin<Box<ManuallyDrop<Type>>> = Box::pin(ManuallyDrop::new(Type));"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:573:583d39fe65f5",
+      "file": "library/core/src/pin.rs",
+      "line": 573,
+      "source": "//! // However, creating a pinning mutable reference to the type *inside*",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//! // the `ManuallyDrop` is not!"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:574:fb82408e34d5",
+      "file": "library/core/src/pin.rs",
+      "line": 574,
+      "source": "//! // the `ManuallyDrop` is not!",
+      "context_before": [
+        "//! // However, creating a pinning mutable reference to the type *inside*"
+      ],
+      "context_after": [
+        "//! let inner: Pin<&mut Type> = unsafe {"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:616:2807eebe3945",
+      "file": "library/core/src/pin.rs",
+      "line": 616,
+      "source": "//!         // `new_unchecked` is okay because we know this value is never used",
+      "context_before": [
+        "//!     fn drop(&mut self) {"
+      ],
+      "context_after": [
+        "//!         // again after being dropped."
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:617:1ff14feee9a3",
+      "file": "library/core/src/pin.rs",
+      "line": 617,
+      "source": "//!         // again after being dropped.",
+      "context_before": [
+        "//!         // `new_unchecked` is okay because we know this value is never used"
+      ],
+      "context_after": [
+        "//!         inner_drop(unsafe { Pin::new_unchecked(self)});"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:620:45e67df333e1",
+      "file": "library/core/src/pin.rs",
+      "line": 620,
+      "source": "//!             // Actual drop code goes here.",
+      "context_before": [
+        "//!         fn inner_drop(this: Pin<&mut Type>) {"
+      ],
+      "context_after": [
+        "//!         }"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:664:10bb67fd6b23",
+      "file": "library/core/src/pin.rs",
+      "line": 664,
+      "source": "//!     // Copies the contents of `src` into `self`, fixing up the self-pointer",
+      "context_before": [
+        "//! impl Unmovable {"
+      ],
+      "context_after": [
+        "//!     // in the process."
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:665:338971aac24d",
+      "file": "library/core/src/pin.rs",
+      "line": 665,
+      "source": "//!     // in the process.",
+      "context_before": [
+        "//!     // Copies the contents of `src` into `self`, fixing up the self-pointer"
+      ],
+      "context_after": [
+        "//!     fn assign(self: Pin<&mut Self>, src: Pin<&mut Self>) {"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:757:eb4565790ae6",
+      "file": "library/core/src/pin.rs",
+      "line": 757,
+      "source": "//!         // This is okay because `field` is never considered pinned, therefore we do not",
+      "context_before": [
+        "//!     fn field(self: Pin<&mut Self>) -> &mut Field {"
+      ],
+      "context_after": [
+        "//!         // need to uphold any pinning guarantees for this field in particular. Of course,"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:758:a9d593ff7241",
+      "file": "library/core/src/pin.rs",
+      "line": 758,
+      "source": "//!         // need to uphold any pinning guarantees for this field in particular. Of course,",
+      "context_before": [
+        "//!         // This is okay because `field` is never considered pinned, therefore we do not"
+      ],
+      "context_after": [
+        "//!         // we must not elsewhere assume this field *is* pinned if we choose to expose"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:759:47c3ce2ab7e6",
+      "file": "library/core/src/pin.rs",
+      "line": 759,
+      "source": "//!         // we must not elsewhere assume this field *is* pinned if we choose to expose",
+      "context_before": [
+        "//!         // need to uphold any pinning guarantees for this field in particular. Of course,"
+      ],
+      "context_after": [
+        "//!         // such a method!"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:760:87353b87b41b",
+      "file": "library/core/src/pin.rs",
+      "line": 760,
+      "source": "//!         // such a method!",
+      "context_before": [
+        "//!         // we must not elsewhere assume this field *is* pinned if we choose to expose"
+      ],
+      "context_after": [
+        "//!         unsafe { &mut self.get_unchecked_mut().field }"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:785:3ed6e55a1dda",
+      "file": "library/core/src/pin.rs",
+      "line": 785,
+      "source": "//!         // This is okay because `field` is pinned when `self` is.",
+      "context_before": [
+        "//!     fn field(self: Pin<&mut Self>) -> Pin<&mut Field> {"
+      ],
+      "context_after": [
+        "//!         unsafe { self.map_unchecked_mut(|s| &mut s.field) }"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:835:a66ace0c8ee2",
+      "file": "library/core/src/pin.rs",
+      "line": 835,
+      "source": "//!         // Here we get pinned access to the `T`.",
+      "context_before": [
+        "//!     fn exploit_ref_cell<T>(mut rc: Pin<&mut RefCell<T>>) {"
+      ],
+      "context_after": [
+        "//!         let _: Pin<&mut T> = rc.as_mut().get_pin_mut();"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:838:f52fd3124973",
+      "file": "library/core/src/pin.rs",
+      "line": 838,
+      "source": "//!         // And here we have `&mut T` to the same data.",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//!         let shared: &RefCell<T> = rc.into_ref().get_ref();"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:1001:f6ef9b29fe1a",
+      "file": "library/core/src/pin.rs",
+      "line": 1001,
+      "source": "/// // Create a value of a type that implements `Unpin`",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "/// let mut unpin_future = std::future::ready(5);"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:1004:dc753d1cc214",
+      "file": "library/core/src/pin.rs",
+      "line": 1004,
+      "source": "/// // Pin it by creating a pinning mutable reference to it (ready to be `poll`ed!)",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "/// let my_pinned_unpin_future: Pin<&mut _> = Pin::new(&mut unpin_future);"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:1023:4d8791d56f3c",
+      "file": "library/core/src/pin.rs",
+      "line": 1023,
+      "source": "/// // Call the async function to get a future back",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "/// let fut = add_one(42);"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:1026:b03f75dad3f2",
+      "file": "library/core/src/pin.rs",
+      "line": 1026,
+      "source": "/// // Pin the future inside a pinning box",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "/// let pinned_fut: Pin<Box<_>> = Box::pin(fut);"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:1047:b29846520e11",
+      "file": "library/core/src/pin.rs",
+      "line": 1047,
+      "source": "/// // Pin the future inside the existing box",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "/// let pinned_fut: Pin<Box<_>> = Box::into_pin(boxed_fut);"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:1173:08fa8a4aa22e",
+      "file": "library/core/src/pin.rs",
+      "line": 1173,
+      "source": "    /// // Since `val` doesn't care about being moved, we can safely create a \"facade\" `Pin`",
+      "context_before": [
+        "    ///"
+      ],
+      "context_after": [
+        "    /// // which will allow `val` to participate in `Pin`-bound apis  without checking that"
+      ]
+    },
+    {
+      "id": "library/core/src/pin.rs:1174:c243b06d9780",
+      "file": "library/core/src/pin.rs",
+      "line": 1174,
+      "source": "    /// // which will allow `val` to participate in `Pin`-bound apis  without checking that",
+      "context_before": [
+        "    /// // Since `val` doesn't care about being moved, we can safely create a \"facade\" `Pin`"
+      ],
+      "context_after": [
+        "    /// // pinning guarantees are actually upheld."
+      ]
+    }
+  ]
+}

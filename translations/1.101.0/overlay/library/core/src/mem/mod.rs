@@ -129,12 +129,12 @@ pub mod type_info;
 /// use std::mem;
 ///
 /// let mut v = vec![65, 122];
-/// // Build a `String` using the contents of `v`
+/// // 用 `v` 的内容构建一个 `String`
 /// let s = unsafe { String::from_raw_parts(v.as_mut_ptr(), v.len(), v.capacity()) };
-/// // leak `v` because its memory is now managed by `s`
-/// mem::forget(v);  // ERROR - v is invalid and must not be passed to a function
+/// // 泄漏 `v`，因为它的内存现在由 `s` 管理
+/// mem::forget(v);  // 错误 - v 已经无效，不能传给函数
 /// assert_eq!(s, "Az");
-/// // `s` is implicitly dropped and its memory deallocated.
+/// // `s` 会被隐式丢弃，它的内存也会被释放。
 /// ```
 ///
 /// 上面这个例子有两个问题：
@@ -155,15 +155,15 @@ pub mod type_info;
 /// use std::mem::ManuallyDrop;
 ///
 /// let v = vec![65, 122];
-/// // Before we disassemble `v` into its raw parts, make sure it
-/// // does not get dropped!
+/// // 在把 `v` 拆成它的各个原始部分之前，先确保它
+/// // 不会被丢弃！
 /// let mut v = ManuallyDrop::new(v);
-/// // Now disassemble `v`. These operations cannot panic, so there cannot be a leak.
+/// // 现在拆解 `v`。这些操作不会 panic，所以不可能发生泄漏。
 /// let (ptr, len, cap) = (v.as_mut_ptr(), v.len(), v.capacity());
-/// // Finally, build a `String`.
+/// // 最后，构建一个 `String`。
 /// let s = unsafe { String::from_raw_parts(ptr, len, cap) };
 /// assert_eq!(s, "Az");
-/// // `s` is implicitly dropped and its memory deallocated.
+/// // `s` 会被隐式丢弃，它的内存也会被释放。
 /// ```
 ///
 /// `ManuallyDrop` 能稳妥地防止重复释放，因为我们先禁用了 `v` 的析构函数，
@@ -298,18 +298,18 @@ pub fn forget_unsized<T: ?Sized>(t: T) {
 /// # <a id="examples"></a>示例
 ///
 /// ```
-/// // Some primitives
+/// // 一些基本类型（primitive）
 /// assert_eq!(4, size_of::<i32>());
 /// assert_eq!(8, size_of::<f64>());
 /// assert_eq!(0, size_of::<()>());
 ///
-/// // Some arrays
+/// // 一些数组
 /// assert_eq!(8, size_of::<[i32; 2]>());
 /// assert_eq!(12, size_of::<[i32; 3]>());
 /// assert_eq!(0, size_of::<[i32; 0]>());
 ///
 ///
-/// // Pointer size equality
+/// // 指针大小相等
 /// assert_eq!(size_of::<&i32>(), size_of::<*const i32>());
 /// assert_eq!(size_of::<&i32>(), size_of::<Box<i32>>());
 /// assert_eq!(size_of::<&i32>(), size_of::<Option<&i32>>());
@@ -326,23 +326,23 @@ pub fn forget_unsized<T: ?Sized>(t: T) {
 ///     third: u8
 /// }
 ///
-/// // The size of the first field is 1, so add 1 to the size. Size is 1.
-/// // The alignment of the second field is 2, so add 1 to the size for padding. Size is 2.
-/// // The size of the second field is 2, so add 2 to the size. Size is 4.
-/// // The alignment of the third field is 1, so add 0 to the size for padding. Size is 4.
-/// // The size of the third field is 1, so add 1 to the size. Size is 5.
-/// // Finally, the alignment of the struct is 2 (because the largest alignment amongst its
-/// // fields is 2), so add 1 to the size for padding. Size is 6.
+/// // 第一个字段的大小是 1，所以给大小加上 1。大小是 1。
+/// // 第二个字段的对齐是 2，所以为填充（padding）给大小加上 1。大小是 2。
+/// // 第二个字段的大小是 2，所以给大小加上 2。大小是 4。
+/// // 第三个字段的对齐是 1，所以为填充给大小加上 0。大小是 4。
+/// // 第三个字段的大小是 1，所以给大小加上 1。大小是 5。
+/// // 最后，这个结构体的对齐是 2（因为在它的所有
+/// // 字段中最大的对齐是 2），所以为填充给大小加上 1。大小是 6。
 /// assert_eq!(6, size_of::<FieldStruct>());
 ///
 /// #[repr(C)]
 /// struct TupleStruct(u8, u16, u8);
 ///
-/// // Tuple structs follow the same rules.
+/// // 元组结构体（tuple struct）遵循同样的规则。
 /// assert_eq!(6, size_of::<TupleStruct>());
 ///
-/// // Note that reordering the fields can lower the size. We can remove both padding bytes
-/// // by putting `third` before `second`.
+/// // 注意，重新排列字段可以减小大小。我们可以去掉两个填充字节，
+/// // 只要把 `third` 放在 `second` 之前。
 /// #[repr(C)]
 /// struct FieldStructOptimized {
 ///     first: u8,
@@ -352,7 +352,7 @@ pub fn forget_unsized<T: ?Sized>(t: T) {
 ///
 /// assert_eq!(4, size_of::<FieldStructOptimized>());
 ///
-/// // Union size is the size of the largest field.
+/// // union 的大小就是最大字段的大小。
 /// #[repr(C)]
 /// union ExampleUnion {
 ///     smaller: u8,
@@ -688,7 +688,7 @@ pub const unsafe fn align_of_val_raw<T: ?Sized>(val: *const T) -> usize {
 /// impl<T> Drop for MyCollection<T> {
 ///     fn drop(&mut self) {
 ///         unsafe {
-///             // drop the data
+///             // 丢弃这些数据
 ///             if mem::needs_drop::<T>() {
 ///                 for x in self.iter_mut() {
 ///                     ptr::drop_in_place(x);
@@ -746,8 +746,8 @@ pub const fn needs_drop<T: ?Sized>() -> bool {
 /// # #![allow(invalid_value)]
 /// use std::mem;
 ///
-/// let _x: &i32 = unsafe { mem::zeroed() }; // Undefined behavior!
-/// let _y: fn() = unsafe { mem::zeroed() }; // And again!
+/// let _x: &i32 = unsafe { mem::zeroed() }; // 未定义行为！
+/// let _y: fn() = unsafe { mem::zeroed() }; // 又是未定义行为！
 /// ```
 #[inline(always)]
 #[must_use]
@@ -863,7 +863,7 @@ pub const fn swap<T>(x: &mut T, y: &mut T) {
 ///
 /// impl<T> Buffer<T> {
 ///     fn get_and_reset(&mut self) -> Vec<T> {
-///         // error: cannot move out of dereference of `&mut`-pointer
+///         // 错误：不能从 `&mut` 指针的解引用中移出值
 ///         let buf = self.buf;
 ///         self.buf = Vec::new();
 ///         buf
@@ -927,7 +927,7 @@ pub const fn take<T: [const] Default>(dest: &mut T) -> T {
 ///
 /// impl<T> Buffer<T> {
 ///     fn replace_index(&mut self, i: usize, v: T) -> T {
-///         // error: cannot move out of dereference of `&mut`-pointer
+///         // 错误：不能从 `&mut` 指针的解引用中移出值
 ///         let t = self.buf[i];
 ///         self.buf[i] = v;
 ///         t
@@ -1005,7 +1005,7 @@ pub const fn replace<T>(dest: &mut T, src: T) -> T {
 /// ```
 /// let v = vec![1, 2, 3];
 ///
-/// drop(v); // explicitly drop the vector
+/// drop(v); // 显式丢弃这个向量
 /// ```
 ///
 /// 由于 [`RefCell`] 是在程序运行时才检查借用规则的，所以 `drop` 可以
@@ -1019,7 +1019,7 @@ pub const fn replace<T>(dest: &mut T, src: T) -> T {
 /// let mut mutable_borrow = x.borrow_mut();
 /// *mutable_borrow = 1;
 ///
-/// drop(mutable_borrow); // relinquish the mutable borrow on this slot
+/// drop(mutable_borrow); // 放弃对这个槽位的可变借用
 ///
 /// let borrow = x.borrow();
 /// println!("{}", *borrow);
@@ -1034,10 +1034,10 @@ pub const fn replace<T>(dest: &mut T, src: T) -> T {
 ///
 /// let x = 1;
 /// let y = Foo(2);
-/// drop(x); // a copy of `x` is moved and dropped
-/// drop(y); // a copy of `y` is moved and dropped
+/// drop(x); // `x` 的一份副本被移动并丢弃
+/// drop(y); // `y` 的一份副本被移动并丢弃
 ///
-/// println!("x: {}, y: {}", x, y.0); // still available
+/// println!("x: {}, y: {}", x, y.0); // 仍然可用
 /// ```
 ///
 /// [`RefCell`]: crate::cell::RefCell
@@ -1122,16 +1122,16 @@ pub const fn copy<T: Copy>(x: &T) -> T {
 /// let foo_array = [10u8];
 ///
 /// unsafe {
-///     // Copy the data from 'foo_array' and treat it as a 'Foo'
+///     // 从 'foo_array' 复制数据，并把它当作一个 'Foo'
 ///     let mut foo_struct: Foo = mem::transmute_copy(&foo_array);
 ///     assert_eq!(foo_struct.bar, 10);
 ///
-///     // Modify the copied data
+///     // 修改复制来的数据
 ///     foo_struct.bar = 20;
 ///     assert_eq!(foo_struct.bar, 20);
 /// }
 ///
-/// // The contents of 'foo_array' should not have changed
+/// // 'foo_array' 的内容应该没有改变
 /// assert_eq!(foo_array, [10]);
 ///
 /// let bytes: &[u8] = &[1, 2, 3, 4, 5, 6, 7];
@@ -1207,10 +1207,10 @@ pub const unsafe fn transmute_copy<Src: ?Sized, Dst>(src: &Src) -> Dst {
 /// let expected = if cfg!(target_endian = "little") { 0x34 } else { 0x12 };
 /// assert_eq!(unsafe { transmute_prefix::<u16, u8>(0x1234) }, expected);
 ///
-/// // Would be UB because the destination is incompletely initialized.
+/// // 这会是未定义行为（UB），因为目标没有被完全初始化。
 /// // transmute_prefix::<u8, u16>(123)
 ///
-/// // OK because the destination is allowed to be partially initialized.
+/// // 这没问题，因为允许目标只是部分初始化。
 /// let _: std::mem::MaybeUninit<u16> = unsafe { transmute_prefix(123_u8) };
 /// ```
 #[unstable(feature = "transmute_prefix", issue = "155079")]
@@ -1320,13 +1320,13 @@ impl<T> Discriminant<T> {
     ///
     /// enum Foo { A(i32), B(i32) }
     ///
-    /// // Equivalent variants will compare equal regardless of contained data
+    /// // 等价的变体无论包含的数据是什么，比较结果都相等
     /// assert_matches!(
     ///     discriminant(&Foo::A(1)).ord().cmp(&discriminant(&Foo::A(2)).ord()),
     ///     Ordering::Equal,
     /// );
     ///
-    /// // Non-equivalent variants will compare not-equal
+    /// // 不等价的变体比较结果不相等
     /// assert_matches!(
     ///     discriminant(&Foo::A(1)).ord().cmp(&discriminant(&Foo::B(1)).ord()),
     ///     Ordering::Less | Ordering::Greater,
@@ -1346,7 +1346,7 @@ impl<T> Discriminant<T> {
     /// #
     /// # enum Foo { B(i32), A(i32) } // Deliberately swapped so this example panics
     /// #
-    /// // Foo::A is declared before Foo::B, but that ordering is not stable
+    /// // Foo::A 声明在 Foo::B 之前，但这个顺序并不是稳定的
     /// assert_matches!(
     ///     discriminant(&Foo::A(0)).ord().cmp(&discriminant(&Foo::B(0)).ord()),
     ///     Ordering::Less,
@@ -1527,9 +1527,9 @@ impl<T> cmp::Ord for DiscriminantOrd<T> {
 ///
 /// impl Enum {
 ///     fn discriminant(&self) -> u8 {
-///         // SAFETY: Because `Self` is marked `repr(u8)`, its layout is a `repr(C)` `union`
-///         // between `repr(C)` structs, each of which has the `u8` discriminant as its first
-///         // field, so we can read the discriminant without offsetting the pointer.
+///         // SAFETY: 因为 `Self` 标记了 `repr(u8)`，它的布局是一个 `repr(C)` `union`，
+///         // 由多个 `repr(C)` 结构体组成，每个结构体都把 `u8` 判别值作为第一个
+///         // 字段，所以我们可以不用偏移指针就读取判别值。
 ///         unsafe { *<*const _>::from(self).cast::<u8>() }
 ///     }
 /// }
@@ -1541,7 +1541,7 @@ impl<T> cmp::Ord for DiscriminantOrd<T> {
 /// assert_eq!(1, tuple_like.discriminant());
 /// assert_eq!(2, struct_like.discriminant());
 ///
-/// // ⚠️ This is undefined behavior. Don't do this. ⚠️
+/// // ⚠️ 这是未定义行为。不要这样做。⚠️
 /// // assert_eq!(0, unsafe { std::mem::transmute::<_, u8>(std::mem::discriminant(&unit_like)) });
 /// ```
 #[stable(feature = "discriminant_value", since = "1.21.0")]
@@ -1623,18 +1623,18 @@ pub trait SizedTypeProperties: Sized {
     ///
     /// fn do_something_with<T>() {
     ///     if T::IS_ZST {
-    ///         // ... special approach ...
+    ///         // ……特殊的做法……
     ///     } else {
-    ///         // ... the normal thing ...
+    ///         // ……通常的做法……
     ///     }
     /// }
     ///
     /// struct MyUnit;
     /// assert!(MyUnit::IS_ZST);
     ///
-    /// // For negative checks, consider using UFCS to emphasize the negation
+    /// // 对于否定形式的检查，可以考虑用 UFCS（完全限定调用语法）来突出否定，
     /// assert!(!<i32>::IS_ZST);
-    /// // As it can sometimes hide in the type otherwise
+    /// // 因为否则的话，否定有时会藏在类型里
     /// assert!(!String::IS_ZST);
     /// ```
     #[doc(hidden)]
@@ -1694,14 +1694,14 @@ impl<T> SizedTypeProperties for T {}
 /// #[repr(C, align(4))]
 /// struct Align4(u32);
 ///
-/// assert_eq!(mem::offset_of!(Struct<dyn Debug>, a), 0); // OK — Sized field
-/// assert_eq!(mem::offset_of!(Struct<Align4>, b), 4); // OK — not DST
+/// assert_eq!(mem::offset_of!(Struct<dyn Debug>, a), 0); // 没问题 — Sized 字段
+/// assert_eq!(mem::offset_of!(Struct<Align4>, b), 4); // 没问题 — 不是 DST（动态大小类型）
 ///
 /// // assert_eq!(mem::offset_of!(Struct<dyn Debug>, b), 1);
 /// // ^^^ error[E0277]: ... cannot be known at compilation time
 ///
-/// // To obtain the offset of a !Sized field, examine a concrete value
-/// // instead of using offset_of!.
+/// // 要得到一个 !Sized（大小不是编译期已知）字段的偏移量，请检查一个具体的值，
+/// // 而不是使用 offset_of!。
 /// let value: Struct<Align4> = Struct { a: 1, b: Align4(2) };
 /// let ref_unsized: &Struct<dyn Debug> = &value;
 /// let offset_of_b = unsafe {
@@ -1733,7 +1733,7 @@ impl<T> SizedTypeProperties for T {}
 /// type A = Wrapper<u8, u8>;
 /// type B = Wrapper<u8, i8>;
 ///
-/// // Not necessarily identical even though `u8` and `i8` have the same layout!
+/// // 即使 `u8` 和 `i8` 有相同的布局，也不一定相同！
 /// // assert_eq!(mem::offset_of!(A, 1), mem::offset_of!(B, 1));
 ///
 /// #[repr(transparent)]
@@ -1741,12 +1741,12 @@ impl<T> SizedTypeProperties for T {}
 ///
 /// type C = Wrapper<u8, U8>;
 ///
-/// // Not necessarily identical even though `u8` and `U8` have the same layout!
+/// // 即使 `u8` 和 `U8` 有相同的布局，也不一定相同！
 /// // assert_eq!(mem::offset_of!(A, 1), mem::offset_of!(C, 1));
 ///
 /// struct Empty<T>(core::marker::PhantomData<T>);
 ///
-/// // Not necessarily identical even though `PhantomData` always has the same layout!
+/// // 即使 `PhantomData` 总是有相同的布局，也不一定相同！
 /// // assert_eq!(mem::offset_of!(Empty<u8>, 0), mem::offset_of!(Empty<i8>, 0));
 /// ```
 ///

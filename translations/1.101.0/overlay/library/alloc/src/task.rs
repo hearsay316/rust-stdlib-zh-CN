@@ -57,7 +57,7 @@ use crate::sync::Arc;
 /// use std::thread::{self, Thread};
 /// use core::pin::pin;
 ///
-/// /// A waker that wakes up the current thread when called.
+/// /// 一个调用时会唤醒当前线程的 waker（唤醒器）。
 /// struct ThreadWaker(Thread);
 ///
 /// impl Wake for ThreadWaker {
@@ -66,17 +66,17 @@ use crate::sync::Arc;
 ///     }
 /// }
 ///
-/// /// Run a future to completion on the current thread.
+/// /// 在当前线程上把一个 future（将来才完成的异步计算）运行到结束。
 /// fn block_on<T>(fut: impl Future<Output = T>) -> T {
-///     // Pin the future so it can be polled.
+///     // 把这个 future 固定（pin）住，这样就可以轮询（询问进度）它了。
 ///     let mut fut = pin!(fut);
 ///
-///     // Create a new context to be passed to the future.
+///     // 创建一个新的上下文，传给这个 future。
 ///     let t = thread::current();
 ///     let waker = Arc::new(ThreadWaker(t)).into();
 ///     let mut cx = Context::from_waker(&waker);
 ///
-///     // Run the future to completion.
+///     // 把这个 future 运行到结束。
 ///     loop {
 ///         match fut.as_mut().poll(&mut cx) {
 ///             Poll::Ready(res) => return res,
@@ -144,8 +144,8 @@ impl<W: Wake + Send + Sync + 'static> From<Arc<W>> for RawWaker {
 ///
 /// let waker = waker_fn(|| println!("woken"));
 ///
-/// waker.wake_by_ref(); // Prints "woken".
-/// waker.wake();        // Prints "woken".
+/// waker.wake_by_ref(); // 打印 "woken"。
+/// waker.wake();        // 打印 "woken"。
 /// ```
 #[cfg(target_has_atomic = "ptr")]
 #[unstable(feature = "waker_fn", issue = "149580")]
@@ -255,7 +255,7 @@ fn raw_waker<W: Wake + Send + Sync + 'static>(waker: Arc<W>) -> RawWaker {
 ///
 ///
 /// thread_local! {
-///     // A queue containing all tasks ready to do progress
+///     // 一个队列（按先来后到排队），里面放着所有可以继续推进的任务
 ///     static RUN_QUEUE: RefCell<VecDeque<Rc<Task>>> = RefCell::default();
 /// }
 ///
@@ -288,18 +288,18 @@ fn raw_waker<W: Wake + Send + Sync + 'static>(waker: Arc<W>) -> RawWaker {
 ///     spawn(future);
 ///     loop {
 ///         let Some(task) = RUN_QUEUE.with_borrow_mut(|queue| queue.pop_front()) else {
-///             // we exit, since there are no more tasks remaining on the queue
+///             // 我们退出，因为队列上已经没有剩下的任务了
 ///             return;
 ///         };
 ///
-///         // cast the Rc<Task> into a `LocalWaker`
+///         // 把这个 Rc<Task> 转换成一个 `LocalWaker`
 ///         let local_waker: LocalWaker = task.clone().into();
-///         // Build the context using `ContextBuilder`
+///         // 用 `ContextBuilder` 构建上下文
 ///         let mut cx = ContextBuilder::from_waker(Waker::noop())
 ///             .local_waker(&local_waker)
 ///             .build();
 ///
-///         // Poll the task
+///         // 轮询这个任务
 ///         let _ = task.0
 ///             .borrow_mut()
 ///             .as_mut()
@@ -366,8 +366,8 @@ impl<W: LocalWake + 'static> From<Rc<W>> for RawWaker {
 ///
 /// let waker = local_waker_fn(|| println!("woken"));
 ///
-/// waker.wake_by_ref(); // Prints "woken".
-/// waker.wake();        // Prints "woken".
+/// waker.wake_by_ref(); // 打印 "woken"。
+/// waker.wake();        // 打印 "woken"。
 /// ```
 // #[unstable(feature = "local_waker", issue = "118959")]
 #[unstable(feature = "waker_fn", issue = "149580")]

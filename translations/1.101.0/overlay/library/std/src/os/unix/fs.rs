@@ -59,7 +59,7 @@ pub trait FileExt {
     ///     let mut buf = [0u8; 8];
     ///     let file = File::open("foo.txt")?;
     ///
-    ///     // We now read 8 bytes from the offset 10.
+    ///     // 现在我们从偏移量 10（从文件开头数起的字节数）处读取 8 个字节。
     ///     let num_bytes_read = file.read_at(&mut buf, 10)?;
     ///     println!("read {num_bytes_read} bytes: {buf:?}");
     ///     Ok(())
@@ -118,7 +118,7 @@ pub trait FileExt {
     ///     let mut buf = [0u8; 8];
     ///     let file = File::open("foo.txt")?;
     ///
-    ///     // We now read exactly 8 bytes from the offset 10.
+    ///     // 现在我们从偏移量 10 处恰好读取 8 个字节。
     ///     file.read_exact_at(&mut buf, 10)?;
     ///     println!("read {} bytes: {:?}", buf.len(), buf);
     ///     Ok(())
@@ -163,7 +163,7 @@ pub trait FileExt {
     /// fn main() -> io::Result<()> {
     ///     let mut file = File::open("pi.txt")?;
     ///
-    ///     // Read some bytes starting from offset 2
+    ///     // 从偏移量 2 处开始读取一些字节
     ///     let mut buf: [MaybeUninit<u8>; 10] = [MaybeUninit::uninit(); 10];
     ///     let mut buf = BorrowedBuf::from(buf.as_mut_slice());
     ///     file.read_buf_at(buf.unfilled(), 2)?;
@@ -200,7 +200,7 @@ pub trait FileExt {
     /// fn main() -> io::Result<()> {
     ///     let mut file = File::open("pi.txt")?;
     ///
-    ///     // Read exactly 10 bytes starting from offset 2
+    ///     // 从偏移量 2 处开始恰好读取 10 个字节
     ///     let mut buf: [MaybeUninit<u8>; 10] = [MaybeUninit::uninit(); 10];
     ///     let mut buf = BorrowedBuf::from(buf.as_mut_slice());
     ///     file.read_buf_exact_at(buf.unfilled(), 2)?;
@@ -265,13 +265,13 @@ pub trait FileExt {
     /// use std::os::unix::prelude::FileExt;
     ///
     /// fn main() -> io::Result<()> {
-    ///     // Open a file with the append option (sets the `O_APPEND` flag)
+    ///     // 以追加（append）选项打开一个文件（这会设置 `O_APPEND` 标志）
     ///     let file = File::options().append(true).open("foo.txt")?;
     ///
-    ///     // We attempt to write at offset 10; instead appended to EOF
+    ///     // 我们尝试在偏移量 10 处写入；结果却被追加到了文件末尾（EOF）
     ///     file.write_at(b"sushi", 10)?;
     ///
-    ///     // foo.txt is 5 bytes long instead of 15
+    ///     // foo.txt 的长度是 5 个字节，而不是 15 个
     ///     Ok(())
     /// }
     /// ```
@@ -291,7 +291,7 @@ pub trait FileExt {
     /// fn main() -> io::Result<()> {
     ///     let file = File::create("foo.txt")?;
     ///
-    ///     // We now write at the offset 10.
+    ///     // 现在我们在偏移量 10 处写入。
     ///     file.write_at(b"sushi", 10)?;
     ///     Ok(())
     /// }
@@ -341,7 +341,7 @@ pub trait FileExt {
     /// fn main() -> io::Result<()> {
     ///     let file = File::open("foo.txt")?;
     ///
-    ///     // We now write at the offset 10.
+    ///     // 现在我们在偏移量 10 处写入。
     ///     file.write_all_at(b"sushi", 10)?;
     ///     Ok(())
     /// }
@@ -389,7 +389,7 @@ pub trait FileExt {
     ///     let mut kmsg = File::open("/dev/kmsg")?;
     ///     kmsg.set_nonblocking(true)?;
     ///
-    ///     // Read the pending kernel messages without waiting for new ones.
+    ///     // 读取待处理的内核（操作系统的核心部分）消息，而不等待新消息到来。
     ///     let mut buf = [0u8; 8192];
     ///     loop {
     ///         match kmsg.read(&mut buf) {
@@ -450,7 +450,7 @@ impl FileExt for fs::File {
 /// fn main() -> IoResult<()> {
 ///     let name = "test_file_for_permissions";
 ///
-///     // make sure file does not exist
+///     // 确保文件不存在
 ///     let _ = std::fs::remove_file(name);
 ///     assert_eq!(
 ///         File::open(name).unwrap_err().kind(),
@@ -458,36 +458,36 @@ impl FileExt for fs::File {
 ///         "file already exists"
 ///     );
 ///
-///     // full read/write/execute mode bits for owner of file
-///     // that we want to add to existing mode bits
+///     // 文件所有者的完整读/写/执行权限位（用二进制位表示的权限），
+///     // 我们想把它加到已有的权限位上
 ///     let my_mode = 0o700;
 ///
-///     // create new file with specified permissions
+///     // 用指定的权限创建新文件
 ///     {
 ///         let file = File::create(name)?;
 ///         let mut permissions = file.metadata()?.permissions();
 ///         eprintln!("Current permissions: {:o}", permissions.mode());
 ///
-///         // make sure new permissions are not already set
+///         // 确保新的权限还没有被设置过
 ///         assert!(
 ///             permissions.mode() & my_mode != my_mode,
 ///             "permissions already set"
 ///         );
 ///
-///         // either use `set_mode` to change an existing Permissions struct
+///         // 要么用 `set_mode` 修改一个已有的 Permissions 结构体
 ///         permissions.set_mode(permissions.mode() | my_mode);
 ///
-///         // or use `from_mode` to construct a new Permissions struct
+///         // 要么用 `from_mode` 构造一个新的 Permissions 结构体
 ///         permissions = Permissions::from_mode(permissions.mode() | my_mode);
 ///
-///         // write new permissions to file
+///         // 把新的权限写入文件
 ///         file.set_permissions(permissions)?;
 ///     }
 ///
 ///     let permissions = File::open(name)?.metadata()?.permissions();
 ///     eprintln!("New permissions: {:o}", permissions.mode());
 ///
-///     // assert new permissions were set
+///     // 断言新的权限已经被设置
 ///     assert_eq!(
 ///         permissions.mode() & my_mode,
 ///         my_mode,
@@ -502,12 +502,12 @@ impl FileExt for fs::File {
 /// use std::fs::Permissions;
 /// use std::os::unix::fs::PermissionsExt;
 ///
-/// // read/write for owner and read for others
+/// // 所有者可读/写，其他人可读
 /// let my_mode = 0o644;
 /// let mut permissions = Permissions::from_mode(my_mode);
 /// assert_eq!(permissions.mode(), my_mode);
 ///
-/// // read/write/execute for owner
+/// // 所有者可读/写/执行
 /// let other_mode = 0o700;
 /// permissions.set_mode(other_mode);
 /// assert_eq!(permissions.mode(), other_mode);
@@ -564,7 +564,7 @@ pub trait OpenOptionsExt {
     ///
     /// # fn main() {
     /// let mut options = OpenOptions::new();
-    /// options.mode(0o644); // Give read/write for owner and read for others.
+    /// options.mode(0o644); // 给所有者读/写权限，给其他人读权限。
     /// let file = options.open("foo.txt");
     /// # }
     /// ```
@@ -1128,7 +1128,7 @@ pub trait DirEntryExt {
     /// if let Ok(entries) = fs::read_dir(".") {
     ///     for entry in entries {
     ///         if let Ok(entry) = entry {
-    ///             // Here, `entry` is a `DirEntry`.
+    ///             // 这里，`entry` 是一个 `DirEntry`。
     ///             println!("{:?}: {}", entry.file_name(), entry.ino());
     ///         }
     ///     }
@@ -1324,7 +1324,7 @@ pub fn lchown<P: AsRef<Path>>(dir: P, uid: Option<u32>, gid: Option<u32>) -> io:
 /// fn main() -> std::io::Result<()> {
 ///     fs::chroot("/sandbox")?;
 ///     std::env::set_current_dir("/")?;
-///     // continue working in sandbox
+///     // 继续在沙盒（限制了访问范围的环境）里工作
 ///     Ok(())
 /// }
 /// ```

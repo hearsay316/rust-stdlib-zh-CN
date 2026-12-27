@@ -130,14 +130,14 @@ pub auto trait RefUnwindSafe {}
 ///
 /// let mut variable = 4;
 ///
-/// // This code will not compile because the closure captures `&mut variable`
-/// // which is not considered unwind safe by default.
+/// // 这段代码无法编译，因为闭包捕获了 `&mut variable`
+/// // 而它默认不被视为 unwind 安全（panic 展开栈时也安全）。
 ///
 /// // panic::catch_unwind(|| {
 /// //     variable += 3;
 /// // });
 ///
-/// // This, however, will compile due to the `AssertUnwindSafe` wrapper
+/// // 不过下面这段能编译，因为有 `AssertUnwindSafe` 这个包装器
 /// let result = panic::catch_unwind(AssertUnwindSafe(|| {
 ///     variable += 3;
 /// }));

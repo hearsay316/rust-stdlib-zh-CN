@@ -286,7 +286,7 @@ impl<T> OnceCell<T> {
     ///
     /// let mut cell: OnceCell<u32> = OnceCell::new();
     ///
-    /// // Failed attempts to initialize the cell do not change its contents
+    /// // 初始化这个 cell 的尝试即使失败了，也不会改变它的内容
     /// assert!(cell.get_mut_or_try_init(|| "not a number!".parse()).is_err());
     /// assert!(cell.get().is_none());
     ///

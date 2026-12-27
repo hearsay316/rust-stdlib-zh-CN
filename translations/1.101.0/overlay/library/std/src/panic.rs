@@ -419,7 +419,7 @@ pub fn resume_unwind(payload: Box<dyn Any + Send>) -> ! {
 ///     panic!("inside the catch");
 /// });
 ///
-/// // We will have aborted already, due to the panic.
+/// // 由于 panic，程序此时早已中止了。
 /// unreachable!();
 /// ```
 #[unstable(feature = "panic_always_abort", issue = "84438")]

@@ -9,7 +9,7 @@
 //! 考虑下面这段对一些全局 static 变量进行操作的代码：
 //!
 //! ```rust
-//! // FIXME(static_mut_refs): use raw pointers instead of references
+//! // FIXME(static_mut_refs): 用裸指针代替引用
 //! #![allow(static_mut_refs)]
 //!
 //! static mut A: u32 = 0;
@@ -284,23 +284,23 @@ impl WaitTimeoutResult {
     /// thread::spawn(move || {
     ///     let (lock, cvar) = &*pair2;
     ///
-    ///     // Let's wait 20 milliseconds before notifying the condvar.
+    ///     // 我们先等 20 毫秒，再通知条件变量（condvar，用来等待某个条件成立）。
     ///     thread::sleep(Duration::from_millis(20));
     ///
     ///     let mut started = lock.lock().unwrap();
-    ///     // We update the boolean value.
+    ///     // 我们更新这个布尔值。
     ///     *started = true;
     ///     cvar.notify_one();
     /// });
     ///
-    /// // Wait for the thread to start up.
+    /// // 等待线程（独立运行的执行流）启动。
     /// let (lock, cvar) = &*pair;
     /// loop {
-    ///     // Let's put a timeout on the condvar's wait.
+    ///     // 我们给条件变量的等待设一个超时时间。
     ///     let result = cvar.wait_timeout(lock.lock().unwrap(), Duration::from_millis(10)).unwrap();
-    ///     // 10 milliseconds have passed.
+    ///     // 10 毫秒已经过去了。
     ///     if result.1.timed_out() {
-    ///         // timed out now and we can leave.
+    ///         // 现在超时了，我们可以离开了。
     ///         break
     ///     }
     /// }

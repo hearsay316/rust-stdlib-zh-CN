@@ -24,7 +24,7 @@ impl [u8] {
     ///     repr.push_str("c\"");
     ///     for chunk in bytes.utf8_chunks() {
     ///         for ch in chunk.valid().chars() {
-    ///             // Escapes \0, \t, \r, \n, \\, \', \", and uses \u{...} for non-printable characters.
+    ///             // 会转义 \0、\t、\r、\n、\\、\'、\"，并对不可打印的字符使用 \u{...}。
     ///             write!(repr, "{}", ch.escape_debug()).unwrap();
     ///         }
     ///         for byte in chunk.invalid() {
@@ -55,16 +55,16 @@ impl [u8] {
 /// # <a id="examples"></a>示例
 ///
 /// ```
-/// // An invalid UTF-8 string
+/// // 一个无效的 UTF-8 字符串
 /// let bytes = b"foo\xF1\x80bar";
 ///
-/// // Decode the first `Utf8Chunk`
+/// // 解码第一个 `Utf8Chunk`
 /// let chunk = bytes.utf8_chunks().next().unwrap();
 ///
-/// // The first three characters are valid UTF-8
+/// // 前三个字符是有效的 UTF-8
 /// assert_eq!("foo", chunk.valid());
 ///
-/// // The fourth character is broken
+/// // 第四个字符是坏的
 /// assert_eq!(b"\xF1\x80", chunk.invalid());
 /// ```
 #[stable(feature = "utf8_chunks", since = "1.79.0")]

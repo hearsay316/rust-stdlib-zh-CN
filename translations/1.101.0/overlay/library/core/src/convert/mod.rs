@@ -66,7 +66,7 @@ pub use num::{BoundedCastFromInt, CheckedCastFromInt};
 /// use std::convert::identity;
 ///
 /// fn manipulation(x: u32) -> u32 {
-///     // Let's pretend that adding one is an interesting function.
+///     // 假设“加一”是一个很有意思的函数。
 ///     x + 1
 /// }
 ///
@@ -84,7 +84,7 @@ pub use num::{BoundedCastFromInt, CheckedCastFromInt};
 /// #
 /// let do_stuff = if condition { manipulation } else { identity };
 ///
-/// // Do more interesting stuff...
+/// // 做更多有意思的事情……
 ///
 /// let _results = do_stuff(42);
 /// ```
@@ -143,9 +143,9 @@ pub const fn identity<T>(x: T) -> T {
 ///
 /// ```
 /// let x = Box::new(5i32);
-/// // Avoid this:
+/// // 避免这样写：
 /// // let y: &i32 = x.as_ref();
-/// // Better just write:
+/// // 直接这样写更好：
 /// let y: &i32 = &x;
 /// ```
 ///
@@ -250,9 +250,9 @@ pub const trait AsRef<T: PointeeSized>: PointeeSized {
 ///
 /// ```
 /// let mut x = Box::new(5i32);
-/// // Avoid this:
+/// // 避免这样写：
 /// // let y: &mut i32 = x.as_mut();
-/// // Better just write:
+/// // 直接这样写更好：
 /// let y: &mut i32 = &mut x;
 /// ```
 ///
@@ -336,8 +336,8 @@ pub const trait AsRef<T: PointeeSized>: PointeeSized {
 /// }
 ///
 /// fn null_terminate<T: AsMut<Vec<u8>>>(data: &mut T) {
-///     // Using a non-generic inner function, which contains most of the
-///     // functionality, helps to minimize monomorphization overhead.
+///     // 使用一个非泛型（不带类型参数）的内部函数来容纳大部分功能，
+///     // 有助于把单态化（为每种类型各生成一份代码）的开销降到最低。
 ///     fn doit(data: &mut Vec<u8>) {
 ///         let len = data.len();
 ///         if len == 0 || data[len-1] != 0 {
@@ -674,17 +674,17 @@ pub const trait TryInto<T>: Sized {
 ///
 /// ```
 /// let big_number = 1_000_000_000_000i64;
-/// // Silently truncates `big_number`, requires detecting
-/// // and handling the truncation after the fact.
+/// // 会悄悄地截断 `big_number`，需要先检测出
+/// // 发生了截断，再在事后进行处理。
 /// let smaller_number = big_number as i32;
 /// assert_eq!(smaller_number, -727379968);
 ///
-/// // Returns an error because `big_number` is too big to
-/// // fit in an `i32`.
+/// // 返回错误，因为 `big_number` 太大，
+/// // 放不进一个 `i32` 里。
 /// let try_smaller_number = i32::try_from(big_number);
 /// assert!(try_smaller_number.is_err());
 ///
-/// // Returns `Ok(3)`.
+/// // 返回 `Ok(3)`。
 /// let try_successful_smaller_number = i32::try_from(3);
 /// assert!(try_successful_smaller_number.is_ok());
 /// ```
@@ -903,7 +903,7 @@ impl<T: ?Sized> AsMut<T> for ! {
 ///     type Error = Infallible;
 ///
 ///     fn try_from(value: U) -> Result<Self, Infallible> {
-///         Ok(U::into(value))  // Never returns `Err`
+///         Ok(U::into(value))  // 永远不会返回 `Err`
 ///     }
 /// }
 /// ```

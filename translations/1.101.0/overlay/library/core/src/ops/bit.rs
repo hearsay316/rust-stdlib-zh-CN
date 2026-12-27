@@ -43,16 +43,16 @@ pub const trait Not {
     /// # <a id="examples"></a>示例
     ///
     /// ```
-    /// // Logical negation changes between true and false:
+    /// // 逻辑取反会在 true 和 false 之间切换：
     /// assert_eq!(!true, false);
     /// assert_eq!(!false, true);
     ///
-    /// // Bitwise negation changes between 0 and 1 in the binary
-    /// // representation of integers:
+    /// // 按位取反会在 0 和 1 之间切换，
+    /// // 这是在整数的二进制表示里进行的：
     /// assert_eq!(!1u8, 254);
     /// assert_eq!(!0u8, 255);
     ///
-    /// // The same examples, represented in binary:
+    /// // 同样的例子，用二进制表示：
     /// assert_eq!(!0b0000_0001u8, 0b1111_1110);
     /// assert_eq!(!0b0000_0000u8, 0b1111_1111);
     /// ```
@@ -108,7 +108,7 @@ const impl Not for ! {
 /// impl BitAnd for Scalar {
 ///     type Output = Self;
 ///
-///     // rhs is the "right-hand side" of the expression `a & b`
+///     // rhs 是表达式 `a & b` 的“右侧”
 ///     fn bitand(self, rhs: Self) -> Self::Output {
 ///         Self(self.0 & rhs.0)
 ///     }
@@ -212,7 +212,7 @@ bitand_impl! { bool usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 }
 /// impl BitOr for Scalar {
 ///     type Output = Self;
 ///
-///     // rhs is the "right-hand side" of the expression `a | b`
+///     // rhs 是表达式 `a | b` 的“右侧”
 ///     fn bitor(self, rhs: Self) -> Self::Output {
 ///         Self(self.0 | rhs.0)
 ///     }
@@ -316,7 +316,7 @@ bitor_impl! { bool usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 }
 /// impl BitXor for Scalar {
 ///     type Output = Self;
 ///
-///     // rhs is the "right-hand side" of the expression `a ^ b`
+///     // rhs 是表达式 `a ^ b` 的“右侧”
 ///     fn bitxor(self, rhs: Self) -> Self::Output {
 ///         Self(self.0 ^ rhs.0)
 ///     }
@@ -447,7 +447,7 @@ bitxor_impl! { bool usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 }
 ///     type Output = Self;
 ///
 ///     fn shl(self, rhs: usize) -> Self::Output {
-///         // Rotate the vector by `rhs` places.
+///         // 把向量循环移动 `rhs` 位。
 ///         let (a, b) = self.vec.split_at(rhs);
 ///         let mut spun_vector = vec![];
 ///         spun_vector.extend_from_slice(b);
@@ -570,7 +570,7 @@ shl_impl_all! { u8 u16 u32 u64 u128 usize i8 i16 i32 i64 i128 isize }
 ///     type Output = Self;
 ///
 ///     fn shr(self, rhs: usize) -> Self::Output {
-///         // Rotate the vector by `rhs` places.
+///         // 把向量循环移动 `rhs` 位。
 ///         let (a, b) = self.vec.split_at(self.vec.len() - rhs);
 ///         let mut spun_vector = vec![];
 ///         spun_vector.extend_from_slice(b);
@@ -663,7 +663,7 @@ shr_impl_all! { u8 u16 u32 u64 u128 usize i8 i16 i32 i64 i128 isize }
 /// struct Scalar(bool);
 ///
 /// impl BitAndAssign for Scalar {
-///     // rhs is the "right-hand side" of the expression `a &= b`
+///     // rhs 是表达式 `a &= b` 的“右侧”
 ///     fn bitand_assign(&mut self, rhs: Self) {
 ///         *self = Self(self.0 & rhs.0)
 ///     }
@@ -696,7 +696,7 @@ shr_impl_all! { u8 u16 u32 u64 u128 usize i8 i16 i32 i64 i128 isize }
 /// struct BooleanVector(Vec<bool>);
 ///
 /// impl BitAndAssign for BooleanVector {
-///     // `rhs` is the "right-hand side" of the expression `a &= b`.
+///     // `rhs` 是表达式 `a &= b` 的“右侧”。
 ///     fn bitand_assign(&mut self, rhs: Self) {
 ///         assert_eq!(self.0.len(), rhs.0.len());
 ///         *self = Self(

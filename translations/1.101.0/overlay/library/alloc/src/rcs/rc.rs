@@ -51,9 +51,9 @@
 //! use std::rc::Rc;
 //!
 //! let rc = Rc::new(());
-//! // Method-call syntax
+//! // 方法调用语法
 //! let rc2 = rc.clone();
-//! // Fully qualified syntax
+//! // 完全限定语法（把路径写全）
 //! let rc3 = Rc::clone(&rc);
 //! ```
 //!
@@ -69,10 +69,10 @@
 //! use std::rc::Rc;
 //!
 //! let foo = Rc::new(vec![1.0, 2.0, 3.0]);
-//! // The two syntaxes below are equivalent.
+//! // 下面两种写法是等价的。
 //! let a = foo.clone();
 //! let b = Rc::clone(&foo);
-//! // a and b both point to the same memory location as foo.
+//! // a 和 b 都指向与 foo 相同的内存位置。
 //! ```
 //!
 //! `Rc::clone(&from)` 这种写法是最地道的（最符合 Rust 习惯），因为它更明确地表达了
@@ -102,16 +102,16 @@
 //! }
 //!
 //! fn main() {
-//!     // Create a reference-counted `Owner`.
+//!     // 创建一个引用计数（记录有多少处共用同一个值）的 `Owner`。
 //!     let gadget_owner: Rc<Owner> = Rc::new(
 //!         Owner {
 //!             name: "Gadget Man".to_string(),
 //!         }
 //!     );
 //!
-//!     // Create `Gadget`s belonging to `gadget_owner`. Cloning the `Rc<Owner>`
-//!     // gives us a new pointer to the same `Owner` allocation, incrementing
-//!     // the reference count in the process.
+//!     // 创建属于 `gadget_owner` 的 `Gadget`。克隆 `Rc<Owner>`
+//!     // 会给我们一个指向同一块 `Owner` 内存的新指针，
+//!     // 并在这个过程中让引用计数加 1。
 //!     let gadget1 = Gadget {
 //!         id: 1,
 //!         owner: Rc::clone(&gadget_owner),
@@ -121,21 +121,21 @@
 //!         owner: Rc::clone(&gadget_owner),
 //!     };
 //!
-//!     // Dispose of our local variable `gadget_owner`.
+//!     // 丢掉我们的局部变量 `gadget_owner`。
 //!     drop(gadget_owner);
 //!
-//!     // Despite dropping `gadget_owner`, we're still able to print out the name
-//!     // of the `Owner` of the `Gadget`s. This is because we've only dropped a
-//!     // single `Rc<Owner>`, not the `Owner` it points to. As long as there are
-//!     // other `Rc<Owner>` pointing at the same `Owner` allocation, it will remain
-//!     // live. The field projection `gadget1.owner.name` works because
-//!     // `Rc<Owner>` automatically dereferences to `Owner`.
+//!     // 尽管丢掉了 `gadget_owner`，我们仍然能打印出
+//!     // 那些 `Gadget` 的 `Owner` 的名字。这是因为我们只丢掉了一个
+//!     // `Rc<Owner>`，而没有丢掉它指向的 `Owner`。只要有
+//!     // 别的 `Rc<Owner>` 还指向同一块 `Owner` 内存，它就会
+//!     // 继续活着。字段访问 `gadget1.owner.name` 能用，是因为
+//!     // `Rc<Owner>` 会自动解引用（自动跳到它指向的值）变成 `Owner`。
 //!     println!("Gadget {} owned by {}", gadget1.id, gadget1.owner.name);
 //!     println!("Gadget {} owned by {}", gadget2.id, gadget2.owner.name);
 //!
-//!     // At the end of the function, `gadget1` and `gadget2` are destroyed, and
-//!     // with them the last counted references to our `Owner`. Gadget Man now
-//!     // gets destroyed as well.
+//!     // 在函数末尾，`gadget1` 和 `gadget2` 被销毁，
+//!     // 随之消失的还有指向我们 `Owner` 的最后几个计数引用。Gadget Man 现在
+//!     // 也被销毁了。
 //! }
 //! ```
 //!
@@ -173,9 +173,9 @@
 //! }
 //!
 //! fn main() {
-//!     // Create a reference-counted `Owner`. Note that we've put the `Owner`'s
-//!     // vector of `Gadget`s inside a `RefCell` so that we can mutate it through
-//!     // a shared reference.
+//!     // 创建一个引用计数的 `Owner`。注意我们把 `Owner` 的
+//!     // `Gadget` 向量（能自动变长的列表）放进一个 `RefCell` 里，这样我们就能通过
+//!     // 一个共享引用来修改它。
 //!     let gadget_owner: Rc<Owner> = Rc::new(
 //!         Owner {
 //!             name: "Gadget Man".to_string(),
@@ -183,7 +183,7 @@
 //!         }
 //!     );
 //!
-//!     // Create `Gadget`s belonging to `gadget_owner`, as before.
+//!     // 和之前一样，创建属于 `gadget_owner` 的 `Gadget`。
 //!     let gadget1 = Rc::new(
 //!         Gadget {
 //!             id: 1,
@@ -197,34 +197,34 @@
 //!         }
 //!     );
 //!
-//!     // Add the `Gadget`s to their `Owner`.
+//!     // 把这些 `Gadget` 加到它们的 `Owner` 里。
 //!     {
 //!         let mut gadgets = gadget_owner.gadgets.borrow_mut();
 //!         gadgets.push(Rc::downgrade(&gadget1));
 //!         gadgets.push(Rc::downgrade(&gadget2));
 //!
-//!         // `RefCell` dynamic borrow ends here.
+//!         // `RefCell` 的动态借用（运行时才检查的借用）到这里结束。
 //!     }
 //!
-//!     // Iterate over our `Gadget`s, printing their details out.
+//!     // 遍历我们的 `Gadget`，把它们的详细信息打印出来。
 //!     for gadget_weak in gadget_owner.gadgets.borrow().iter() {
 //!
-//!         // `gadget_weak` is a `Weak<Gadget>`. Since `Weak` pointers can't
-//!         // guarantee the allocation still exists, we need to call
-//!         // `upgrade`, which returns an `Option<Rc<Gadget>>`.
+//!         // `gadget_weak` 是一个 `Weak<Gadget>`。由于 `Weak` 指针不能
+//!         // 保证那块内存仍然存在，所以我们需要调用
+//!         // `upgrade`，它会返回一个 `Option<Rc<Gadget>>`。
 //!         //
-//!         // In this case we know the allocation still exists, so we simply
-//!         // `unwrap` the `Option`. In a more complicated program, you might
-//!         // need graceful error handling for a `None` result.
+//!         // 在这个例子中，我们知道那块内存仍然存在，所以只需简单地
+//!         // 对这个 `Option` 调用 `unwrap`。在更复杂的程序里，你可能
+//!         // 需要对 `None` 结果做妥善的错误处理（而不是直接崩溃）。
 //!
 //!         let gadget = gadget_weak.upgrade().unwrap();
 //!         println!("Gadget {} owned by {}", gadget.id, gadget.owner.name);
 //!     }
 //!
-//!     // At the end of the function, `gadget_owner`, `gadget1`, and `gadget2`
-//!     // are destroyed. There are now no strong (`Rc`) pointers to the
-//!     // gadgets, so they are destroyed. This zeroes the reference count on
-//!     // Gadget Man, so he gets destroyed as well.
+//!     // 在函数末尾，`gadget_owner`、`gadget1` 和 `gadget2`
+//!     // 都被销毁了。现在没有任何强（`Rc`）指针指向这些
+//!     // gadget 了，所以它们也被销毁。于是 Gadget Man 的引用计数
+//!     // 变成 0，他也被销毁了。
 //! }
 //! ```
 //!
@@ -474,17 +474,17 @@ impl<T> Rc<T> {
     /// }
     ///
     /// impl Gadget {
-    ///     /// Constructs a reference counted Gadget.
+    ///     /// 构造一个引用计数（记录有多少处共用同一个值）的 Gadget。
     ///     fn new() -> Rc<Self> {
-    ///         // `me` is a `Weak<Gadget>` pointing at the new allocation of the
-    ///         // `Rc` we're constructing.
+    ///         // `me` 是一个 `Weak<Gadget>`，指向我们正在构造的
+    ///         // `Rc` 新分配出来的那块内存。
     ///         Rc::new_cyclic(|me| {
-    ///             // Create the actual struct here.
+    ///             // 在这里创建真正的结构体。
     ///             Gadget { me: me.clone() }
     ///         })
     ///     }
     ///
-    ///     /// Returns a reference counted pointer to Self.
+    ///     /// 返回一个指向 Self 的引用计数指针。
     ///     fn me(&self) -> Rc<Self> {
     ///         self.me.upgrade().unwrap()
     ///     }
@@ -509,7 +509,7 @@ impl<T> Rc<T> {
     ///
     /// let mut five = Rc::<u32>::new_uninit();
     ///
-    /// // Deferred initialization:
+    /// // 延迟初始化（先创建，之后再写入值）：
     /// Rc::get_mut(&mut five).unwrap().write(5);
     ///
     /// let five = unsafe { five.assume_init() };
@@ -599,7 +599,7 @@ impl<T> Rc<T> {
     ///
     /// let mut five = Rc::<u32>::try_new_uninit()?;
     ///
-    /// // Deferred initialization:
+    /// // 延迟初始化：
     /// Rc::get_mut(&mut five).unwrap().write(5);
     ///
     /// let five = unsafe { five.assume_init() };
@@ -702,7 +702,7 @@ impl<T, A: Allocator> Rc<T, A> {
     /// let mut five = Rc::<u32, _>::new_uninit_in(System);
     ///
     /// let five = unsafe {
-    ///     // Deferred initialization:
+    ///     // 延迟初始化：
     ///     Rc::get_mut_unchecked(&mut five).as_mut_ptr().write(5);
     ///
     ///     five.assume_init()
@@ -884,7 +884,7 @@ impl<T, A: Allocator> Rc<T, A> {
     /// let mut five = Rc::<u32, _>::try_new_uninit_in(System)?;
     ///
     /// let five = unsafe {
-    ///     // Deferred initialization:
+    ///     // 延迟初始化：
     ///     Rc::get_mut_unchecked(&mut five).as_mut_ptr().write(5);
     ///
     ///     five.assume_init()
@@ -1149,7 +1149,7 @@ impl<T> Rc<[T]> {
     ///
     /// let mut values = Rc::<[u32]>::new_uninit_slice(3);
     ///
-    /// // Deferred initialization:
+    /// // 延迟初始化：
     /// let data = Rc::get_mut(&mut values).unwrap();
     /// data[0].write(1);
     /// data[1].write(2);
@@ -1215,7 +1215,7 @@ impl<T, A: Allocator> Rc<[T], A> {
     /// let mut values = Rc::<[u32], _>::new_uninit_slice_in(3, System);
     ///
     /// let values = unsafe {
-    ///     // Deferred initialization:
+    ///     // 延迟初始化：
     ///     Rc::get_mut_unchecked(&mut values)[0].as_mut_ptr().write(1);
     ///     Rc::get_mut_unchecked(&mut values)[1].as_mut_ptr().write(2);
     ///     Rc::get_mut_unchecked(&mut values)[2].as_mut_ptr().write(3);
@@ -1325,7 +1325,7 @@ impl<T, A: Allocator> Rc<mem::MaybeUninit<T>, A> {
     ///
     /// let mut five = Rc::<u32>::new_uninit();
     ///
-    /// // Deferred initialization:
+    /// // 延迟初始化：
     /// Rc::get_mut(&mut five).unwrap().write(5);
     ///
     /// let five = unsafe { five.assume_init() };
@@ -1458,7 +1458,7 @@ impl<T, A: Allocator> Rc<[mem::MaybeUninit<T>], A> {
     ///
     /// let mut values = Rc::<[u32]>::new_uninit_slice(3);
     ///
-    /// // Deferred initialization:
+    /// // 延迟初始化：
     /// let data = Rc::get_mut(&mut values).unwrap();
     /// data[0].write(1);
     /// data[1].write(2);
@@ -1519,14 +1519,14 @@ impl<T: ?Sized> Rc<T> {
     /// let x_ptr = Rc::into_raw(x);
     ///
     /// unsafe {
-    ///     // Convert back to an `Rc` to prevent leak.
+    ///     // 转回 `Rc`，避免内存泄漏（内存一直没被释放）。
     ///     let x = Rc::from_raw(x_ptr);
     ///     assert_eq!(&*x, "hello");
     ///
-    ///     // Further calls to `Rc::from_raw(x_ptr)` would be memory-unsafe.
+    ///     // 再调用 `Rc::from_raw(x_ptr)` 就是内存不安全的（可能访问无效的内存）。
     /// }
     ///
-    /// // The memory was freed when `x` went out of scope above, so `x_ptr` is now dangling!
+    /// // 上面 `x` 离开作用域（所在代码块结束）时，这块内存已经被释放了，所以 `x_ptr` 现在悬空（指向已释放的内存）！
     /// ```
     ///
     /// 把切片转换回它原来的数组：
@@ -1672,7 +1672,7 @@ impl<T: ?Sized> Rc<T> {
     /// unsafe {
     ///     assert_eq!(2, Rc::strong_count_from_raw(ptr));
     ///
-    ///     // Convert back to an `Rc` to avoid leaking memory.
+    ///     // 转回 `Rc`，避免内存泄漏。
     ///     let five = Rc::from_raw(ptr);
     ///     assert_eq!(2, Rc::strong_count(&five));
     /// }
@@ -1803,14 +1803,14 @@ impl<T: ?Sized, A: Allocator> Rc<T, A> {
     /// let (x_ptr, _alloc) = Rc::into_raw_with_allocator(x);
     ///
     /// unsafe {
-    ///     // Convert back to an `Rc` to prevent leak.
+    ///     // 转回 `Rc`，避免内存泄漏（内存一直没被释放）。
     ///     let x = Rc::from_raw_in(x_ptr, System);
     ///     assert_eq!(&*x, "hello");
     ///
-    ///     // Further calls to `Rc::from_raw(x_ptr)` would be memory-unsafe.
+    ///     // 再调用 `Rc::from_raw(x_ptr)` 就是内存不安全的（可能访问无效的内存）。
     /// }
     ///
-    /// // The memory was freed when `x` went out of scope above, so `x_ptr` is now dangling!
+    /// // 上面 `x` 离开作用域（所在代码块结束）时，这块内存已经被释放了，所以 `x_ptr` 现在悬空（指向已释放的内存）！
     /// ```
     ///
     /// 把切片（一段连续的元素）转回原来的数组：
@@ -2017,7 +2017,7 @@ impl<T: ?Sized, A: Allocator> Rc<T, A> {
     /// assert!(!Rc::is_unique(&x));
     /// drop(y);
     ///
-    /// // Weak references also count, because they could be upgraded at any time.
+    /// // Weak 引用也要算在内，因为它们随时都可能被升级（变回强引用）。
     /// let z = Rc::downgrade(&x);
     /// assert!(!Rc::is_unique(&x));
     /// ```
@@ -2121,10 +2121,10 @@ impl<T: ?Sized, A: Allocator> Rc<T, A> {
     /// let x: Rc<str> = Rc::from("Hello, world!");
     /// let mut y: Rc<[u8]> = x.clone().into();
     /// unsafe {
-    ///     // this is Undefined Behavior, because x's inner type is str, not [u8]
-    ///     Rc::get_mut_unchecked(&mut y).fill(0xff); // 0xff is invalid in UTF-8
+    ///     // 这是未定义行为（不保证结果的操作），因为 x 里面的类型是 str，而不是 [u8]
+    ///     Rc::get_mut_unchecked(&mut y).fill(0xff); // 0xff 在 UTF-8 中是无效的
     /// }
-    /// println!("{}", &*x); // Invalid UTF-8 in a str
+    /// println!("{}", &*x); // str 里装有无效的 UTF-8
     /// ```
     /// 其他指向同一块分配的内存的 `Rc` 指针，必须是完全相同的类型，包括生命周期。
     /// ```no_run
@@ -2137,12 +2137,12 @@ impl<T: ?Sized, A: Allocator> Rc<T, A> {
     ///     let s = String::from("Oh, no!");
     ///     let mut y: Rc<&str> = x.clone();
     ///     unsafe {
-    ///         // this is Undefined Behavior, because x's inner type
-    ///         // is &'long str, not &'short str
+    ///         // 这是未定义行为（不保证结果的操作），因为 x 里面的类型
+    ///         // 是 &'long str，而不是 &'short str
     ///         *Rc::get_mut_unchecked(&mut y) = &s;
     ///     }
     /// }
-    /// println!("{}", &*x); // Use-after-free
+    /// println!("{}", &*x); // 释放后使用（用了已经释放的内存）
     /// ```
     #[inline]
     #[unstable(feature = "get_mut_unchecked", issue = "63292")]
@@ -2200,13 +2200,13 @@ impl<T: ?Sized + CloneToUninit, A: AllocatorClone> Rc<T, A> {
     ///
     /// let mut data = Rc::new(5);
     ///
-    /// *Rc::make_mut(&mut data) += 1;         // Won't clone anything
-    /// let mut other_data = Rc::clone(&data); // Won't clone inner data
-    /// *Rc::make_mut(&mut data) += 1;         // Clones inner data
-    /// *Rc::make_mut(&mut data) += 1;         // Won't clone anything
-    /// *Rc::make_mut(&mut other_data) *= 2;   // Won't clone anything
+    /// *Rc::make_mut(&mut data) += 1;         // 不会克隆任何东西
+    /// let mut other_data = Rc::clone(&data); // 不会克隆内部的数据
+    /// *Rc::make_mut(&mut data) += 1;         // 会克隆内部的数据
+    /// *Rc::make_mut(&mut data) += 1;         // 不会克隆任何东西
+    /// *Rc::make_mut(&mut other_data) *= 2;   // 不会克隆任何东西
     ///
-    /// // Now `data` and `other_data` point to different allocations.
+    /// // 现在 `data` 和 `other_data` 指向不同的分配（各自一块内存）。
     /// assert_eq!(*data, 8);
     /// assert_eq!(*other_data, 12);
     /// ```
@@ -2292,16 +2292,16 @@ impl<T: Clone, A: Allocator> Rc<T, A> {
     ///
     /// let rc = Rc::new(inner);
     /// let inner = Rc::unwrap_or_clone(rc);
-    /// // The inner value was not cloned
+    /// // 内部的值没有被克隆
     /// assert!(ptr::eq(ptr, inner.as_ptr()));
     ///
     /// let rc = Rc::new(inner);
     /// let rc2 = rc.clone();
     /// let inner = Rc::unwrap_or_clone(rc);
-    /// // Because there were 2 references, we had to clone the inner value.
+    /// // 因为有 2 个引用，所以不得不克隆内部的值。
     /// assert!(!ptr::eq(ptr, inner.as_ptr()));
-    /// // `rc2` is the last reference, so when we unwrap it we get back
-    /// // the original `String`.
+    /// // `rc2` 是最后一个引用，所以对它解包（取出里面的值）时，拿回来的是
+    /// // 原来的那个 `String`。
     /// let inner = Rc::unwrap_or_clone(rc2);
     /// assert!(ptr::eq(ptr, inner.as_ptr()));
     /// ```
@@ -2651,8 +2651,8 @@ unsafe impl<#[may_dangle] T: ?Sized, A: Allocator> Drop for Rc<T, A> {
     /// let foo  = Rc::new(Foo);
     /// let foo2 = Rc::clone(&foo);
     ///
-    /// drop(foo);    // Doesn't print anything
-    /// drop(foo2);   // Prints "dropped!"
+    /// drop(foo);    // 不会打印任何东西
+    /// drop(foo2);   // 打印 "dropped!"
     /// ```
     #[inline]
     fn drop(&mut self) {
@@ -3276,8 +3276,8 @@ impl<T> FromIterator<T> for Rc<[T]> {
     /// ```rust
     /// # use std::rc::Rc;
     /// let evens: Rc<[u8]> = (0..10).filter(|&x| x % 2 == 0)
-    ///     .collect::<Vec<_>>() // The first set of allocations happens here.
-    ///     .into(); // A second allocation for `Rc<[T]>` happens here.
+    ///     .collect::<Vec<_>>() // 第一组内存分配（申请内存）就发生在这里。
+    ///     .into(); // 这里发生第二次分配，是为 `Rc<[T]>` 做的。
     /// # assert_eq!(&*evens, &[0, 2, 4, 6, 8]);
     /// ```
     ///
@@ -3291,7 +3291,7 @@ impl<T> FromIterator<T> for Rc<[T]> {
     ///
     /// ```rust
     /// # use std::rc::Rc;
-    /// let evens: Rc<[u8]> = (0..10).collect(); // Just a single allocation happens here.
+    /// let evens: Rc<[u8]> = (0..10).collect(); // 这里只发生一次分配。
     /// # assert_eq!(&*evens, &*(0..10).collect::<Vec<_>>());
     /// ```
     fn from_iter<I: IntoIterator<Item = T>>(iter: I) -> Self {
@@ -3482,7 +3482,7 @@ impl<T: ?Sized> Weak<T> {
     ///
     /// drop(strong);
     ///
-    /// // Decrement the last weak count.
+    /// // 把最后的弱引用计数减 1。
     /// assert!(unsafe { Weak::from_raw(raw_2) }.upgrade().is_none());
     /// ```
     ///
@@ -3551,14 +3551,14 @@ impl<T: ?Sized, A: Allocator> Weak<T, A> {
     ///
     /// let strong = Rc::new("hello".to_owned());
     /// let weak = Rc::downgrade(&strong);
-    /// // Both point to the same object
+    /// // 两者指向同一个对象
     /// assert!(ptr::eq(&*strong, weak.as_ptr()));
-    /// // The strong here keeps it alive, so we can still access the object.
+    /// // 这里的 strong 让它保持存活，所以我们仍然可以访问这个对象。
     /// assert_eq!("hello", unsafe { &*weak.as_ptr() });
     ///
     /// drop(strong);
-    /// // But not any more. We can do weak.as_ptr(), but accessing the pointer would lead to
-    /// // undefined behavior.
+    /// // 但现在不行了。我们还是可以写 weak.as_ptr()，但访问这个指针会导致
+    /// // 未定义行为（不保证结果的操作）。
     /// // assert_eq!("hello", unsafe { &*weak.as_ptr() });
     /// ```
     ///
@@ -3655,7 +3655,7 @@ impl<T: ?Sized, A: Allocator> Weak<T, A> {
     ///
     /// drop(strong);
     ///
-    /// // Decrement the last weak count.
+    /// // 把最后的弱引用计数减 1。
     /// assert!(unsafe { Weak::from_raw(raw_2) }.upgrade().is_none());
     /// ```
     ///
@@ -3706,7 +3706,7 @@ impl<T: ?Sized, A: Allocator> Weak<T, A> {
     /// let strong_five: Option<Rc<_>> = weak_five.upgrade();
     /// assert!(strong_five.is_some());
     ///
-    /// // Destroy all strong pointers.
+    /// // 销毁所有强指针。
     /// drop(strong_five);
     /// drop(five);
     ///
@@ -3845,8 +3845,8 @@ unsafe impl<#[may_dangle] T: ?Sized, A: Allocator> Drop for Weak<T, A> {
     /// let weak_foo = Rc::downgrade(&foo);
     /// let other_weak_foo = Weak::clone(&weak_foo);
     ///
-    /// drop(weak_foo);   // Doesn't print anything
-    /// drop(foo);        // Prints "dropped!"
+    /// drop(weak_foo);   // 不会打印任何东西
+    /// drop(foo);        // 打印 "dropped!"
     ///
     /// assert!(other_weak_foo.upgrade().is_none());
     /// ```

@@ -51,7 +51,7 @@
 //! use std::thread;
 //! use std::sync::mpsc::channel;
 //!
-//! // Create a simple streaming channel
+//! // 创建一个简单的流式通道（channel，用来在线程间传消息）
 //! let (tx, rx) = channel();
 //! thread::spawn(move || {
 //!     tx.send(10).unwrap();
@@ -65,9 +65,9 @@
 //! use std::thread;
 //! use std::sync::mpsc::channel;
 //!
-//! // Create a shared channel that can be sent along from many threads
-//! // where tx is the sending half (tx for transmission), and rx is the receiving
-//! // half (rx for receiving).
+//! // 创建一个共享的通道，可以从很多线程往里面发消息
+//! // 其中 tx 是发送的那一半（tx 指 transmission，发送），rx 是接收的
+//! // 那一半（rx 指 receiving，接收）。
 //! let (tx, rx) = channel();
 //! for i in 0..10 {
 //!     let tx = tx.clone();
@@ -87,8 +87,8 @@
 //! ```
 //! use std::sync::mpsc::channel;
 //!
-//! // The call to recv() will return an error because the channel has already
-//! // hung up (or been deallocated)
+//! // 调用 recv() 会返回一个错误，因为这个通道已经
+//! // 挂断了（或者已经被释放）
 //! let (tx, rx) = channel::<i32>();
 //! drop(tx);
 //! assert!(rx.recv().is_err());
@@ -102,7 +102,7 @@
 //!
 //! let (tx, rx) = sync_channel::<i32>(0);
 //! thread::spawn(move || {
-//!     // This will wait for the parent thread to start receiving
+//!     // 这会等待父线程（启动了当前线程的那个线程）开始接收
 //!     tx.send(53).unwrap();
 //! });
 //! rx.recv().unwrap();
@@ -117,19 +117,19 @@
 //! let (tx, rx) = sync_channel(3);
 //!
 //! for _ in 0..3 {
-//!     // It would be the same without thread and clone here
-//!     // since there will still be one `tx` left.
+//!     // 这里即使不用线程和克隆，结果也一样
+//!     // 因为仍然会剩下一个 `tx`。
 //!     let tx = tx.clone();
-//!     // cloned tx dropped within thread
+//!     // 克隆出来的 tx 在线程里被丢弃
 //!     thread::spawn(move || tx.send("ok").unwrap());
 //! }
 //!
-//! // Drop the last sender to stop `rx` waiting for message.
-//! // The program will not complete if we comment this out.
-//! // **All** `tx` needs to be dropped for `rx` to have `Err`.
+//! // 丢弃最后一个 sender，让 `rx` 不再等待消息。
+//! // 如果我们把这一行注释掉，程序就不会结束。
+//! // `rx` 要得到 `Err`，需要把**所有** `tx` 都丢弃。
 //! drop(tx);
 //!
-//! // Unbounded receiver waiting for all senders to complete.
+//! // 无界（容量没有上限）的接收端等待所有发送端结束。
 //! while let Ok(msg) = rx.recv() {
 //!     println!("{msg}");
 //! }
@@ -168,13 +168,13 @@ use crate::{error, fmt};
 ///
 /// thread::spawn(move || {
 ///     send.send("Hello world!").unwrap();
-///     thread::sleep(Duration::from_secs(2)); // block for two seconds
+///     thread::sleep(Duration::from_secs(2)); // 阻塞两秒钟
 ///     send.send("Delayed for 2 seconds").unwrap();
 /// });
 ///
-/// println!("{}", recv.recv().unwrap()); // Received immediately
+/// println!("{}", recv.recv().unwrap()); // 立刻就收到了
 /// println!("Waiting...");
-/// println!("{}", recv.recv().unwrap()); // Received after 2 seconds
+/// println!("{}", recv.recv().unwrap()); // 2 秒后才收到
 /// ```
 #[stable(feature = "rust1", since = "1.0.0")]
 #[cfg_attr(not(test), rustc_diagnostic_item = "MpscReceiver")]
@@ -245,7 +245,7 @@ pub struct Iter<'a, T: 'a> {
 ///
 /// let (sender, receiver) = channel();
 ///
-/// // Nothing is in the buffer yet
+/// // 缓冲区（暂存消息的地方）里现在还什么都没有
 /// assert!(receiver.try_iter().next().is_none());
 /// println!("Nothing in the buffer...");
 ///
@@ -256,7 +256,7 @@ pub struct Iter<'a, T: 'a> {
 /// });
 ///
 /// println!("Going to sleep...");
-/// thread::sleep(Duration::from_secs(2)); // block for two seconds
+/// thread::sleep(Duration::from_secs(2)); // 阻塞（停下来等待）两秒
 ///
 /// for x in receiver.try_iter() {
 ///     println!("Got: {x}");
@@ -320,12 +320,12 @@ pub struct IntoIter<T> {
 /// let (sender, receiver) = channel();
 /// let sender2 = sender.clone();
 ///
-/// // First thread owns sender
+/// // 第一个线程（独立运行的一段程序）拥有 sender
 /// thread::spawn(move || {
 ///     sender.send(1).unwrap();
 /// });
 ///
-/// // Second thread owns sender2
+/// // 第二个线程拥有 sender2
 /// thread::spawn(move || {
 ///     sender2.send(2).unwrap();
 /// });
@@ -364,20 +364,20 @@ unsafe impl<T: Send> Sync for Sender<T> {}
 /// use std::sync::mpsc::sync_channel;
 /// use std::thread;
 ///
-/// // Create a sync_channel with buffer size 2
+/// // 创建一个缓冲区大小为 2 的 sync_channel
 /// let (sync_sender, receiver) = sync_channel(2);
 /// let sync_sender2 = sync_sender.clone();
 ///
-/// // First thread owns sync_sender
+/// // 第一个线程拥有 sync_sender
 /// thread::spawn(move || {
 ///     sync_sender.send(1).unwrap();
 ///     sync_sender.send(2).unwrap();
 /// });
 ///
-/// // Second thread owns sync_sender2
+/// // 第二个线程拥有 sync_sender2
 /// thread::spawn(move || {
 ///     sync_sender2.send(3).unwrap();
-///     // thread will now block since the buffer is full
+///     // 因为缓冲区满了，线程现在会阻塞
 ///     println!("Thread unblocked!");
 /// });
 ///
@@ -386,7 +386,7 @@ unsafe impl<T: Send> Sync for Sender<T> {}
 /// msg = receiver.recv().unwrap();
 /// println!("message {msg} received");
 ///
-/// // "Thread unblocked!" will be printed now
+/// // 现在会打印出 "Thread unblocked!"
 ///
 /// msg = receiver.recv().unwrap();
 /// println!("message {msg} received");
@@ -534,15 +534,15 @@ impl<T> TrySendError<T> {
 ///
 /// let (sender, receiver) = channel();
 ///
-/// // Spawn off an expensive computation
+/// // 另起一个线程，做一项很耗时的计算
 /// thread::spawn(move || {
 /// #   fn expensive_computation() {}
 ///     sender.send(expensive_computation()).unwrap();
 /// });
 ///
-/// // Do some useful work for a while
+/// // 先做一会儿有用的工作
 ///
-/// // Let's see what that answer was
+/// // 来看看刚才那个答案是什么
 /// println!("{:?}", receiver.recv().unwrap());
 /// ```
 #[must_use]
@@ -584,11 +584,11 @@ pub fn channel<T>() -> (Sender<T>, Receiver<T>) {
 ///
 /// let (sender, receiver) = sync_channel(1);
 ///
-/// // this returns immediately
+/// // 这一句会立刻返回
 /// sender.send(1).unwrap();
 ///
 /// thread::spawn(move || {
-///     // this will block until the previous message has been received
+///     // 这里会阻塞，直到上一条消息被接收
 ///     sender.send(2).unwrap();
 /// });
 ///
@@ -630,10 +630,10 @@ impl<T> Sender<T> {
     ///
     /// let (tx, rx) = channel();
     ///
-    /// // This send is always successful
+    /// // 这次发送总是成功
     /// tx.send(1).unwrap();
     ///
-    /// // This send will fail because the receiver is gone
+    /// // 这次发送会失败，因为接收端已经不在了
     /// drop(rx);
     /// assert_eq!(tx.send(1).unwrap_err().0, 1);
     /// ```
@@ -775,13 +775,13 @@ impl<T> SyncSender<T> {
     /// use std::sync::mpsc::sync_channel;
     /// use std::thread;
     ///
-    /// // Create a rendezvous sync_channel with buffer size 0
+    /// // 创建一个缓冲区大小为 0 的会合（rendezvous，收发双方必须同时到场）sync_channel
     /// let (sync_sender, receiver) = sync_channel(0);
     ///
     /// thread::spawn(move || {
     ///    println!("sending message...");
     ///    sync_sender.send(1).unwrap();
-    ///    // Thread is now blocked until the message is received
+    ///    // 现在线程被阻塞，直到消息被接收
     ///
     ///    println!("...message received!");
     /// });
@@ -812,21 +812,21 @@ impl<T> SyncSender<T> {
     /// use std::sync::mpsc::sync_channel;
     /// use std::thread;
     ///
-    /// // Create a sync_channel with buffer size 1
+    /// // 创建一个缓冲区大小为 1 的 sync_channel
     /// let (sync_sender, receiver) = sync_channel(1);
     /// let sync_sender2 = sync_sender.clone();
     ///
-    /// // First thread owns sync_sender
+    /// // 第一个线程拥有 sync_sender
     /// let handle1 = thread::spawn(move || {
     ///     sync_sender.send(1).unwrap();
     ///     sync_sender.send(2).unwrap();
-    ///     // Thread blocked
+    ///     // 线程被阻塞
     /// });
     ///
-    /// // Second thread owns sync_sender2
+    /// // 第二个线程拥有 sync_sender2
     /// let handle2 = thread::spawn(move || {
-    ///     // This will return an error and send
-    ///     // no message if the buffer is full
+    ///     // 缓冲区已满时，这里会返回一个错误，
+    ///     // 并且一条消息也不发送
     ///     let _ = sync_sender2.try_send(3);
     /// });
     ///
@@ -837,13 +837,13 @@ impl<T> SyncSender<T> {
     /// msg = receiver.recv().unwrap();
     /// println!("message {msg} received");
     ///
-    /// // Third message may have never been sent
+    /// // 第三条消息可能从来就没被发送出去
     /// match receiver.try_recv() {
     ///     Ok(msg) => println!("message {msg} received"),
     ///     Err(_) => println!("the third message was never sent"),
     /// }
     ///
-    /// // Wait for threads to complete
+    /// // 等各个线程运行完毕
     /// handle1.join().unwrap();
     /// handle2.join().unwrap();
     /// ```
@@ -1020,7 +1020,7 @@ impl<T> Receiver<T> {
     ///     drop(send);
     /// });
     ///
-    /// // wait for the thread to join so we ensure the sender is dropped
+    /// // 等待线程结束（join），以确保 sender 已经被丢弃
     /// handle.join().unwrap();
     ///
     /// assert_eq!(Ok(1), recv.recv());
@@ -1196,7 +1196,7 @@ impl<T> Receiver<T> {
     ///
     /// let (sender, receiver) = channel();
     ///
-    /// // nothing is in the buffer yet
+    /// // 缓冲区里现在还什么都没有
     /// assert!(receiver.try_iter().next().is_none());
     ///
     /// thread::spawn(move || {
@@ -1206,10 +1206,10 @@ impl<T> Receiver<T> {
     ///     sender.send(3).unwrap();
     /// });
     ///
-    /// // nothing is in the buffer yet
+    /// // 缓冲区里现在还什么都没有
     /// assert!(receiver.try_iter().next().is_none());
     ///
-    /// // block for two seconds
+    /// // 阻塞两秒
     /// thread::sleep(Duration::from_secs(2));
     ///
     /// let mut iter = receiver.try_iter();

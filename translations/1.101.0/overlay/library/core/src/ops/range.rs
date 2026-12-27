@@ -26,7 +26,7 @@ use crate::hash::Hash;
 ///
 /// ```
 /// let arr = [0, 1, 2, 3, 4];
-/// assert_eq!(arr[ ..  ], [0, 1, 2, 3, 4]); // This is the `RangeFull`
+/// assert_eq!(arr[ ..  ], [0, 1, 2, 3, 4]); // 这是 `RangeFull`
 /// assert_eq!(arr[ .. 3], [0, 1, 2      ]);
 /// assert_eq!(arr[ ..=3], [0, 1, 2, 3   ]);
 /// assert_eq!(arr[1..  ], [   1, 2, 3, 4]);
@@ -74,7 +74,7 @@ impl fmt::Debug for RangeFull {
 /// assert_eq!(arr[ .. 3], [0, 1, 2      ]);
 /// assert_eq!(arr[ ..=3], [0, 1, 2, 3   ]);
 /// assert_eq!(arr[1..  ], [   1, 2, 3, 4]);
-/// assert_eq!(arr[1.. 3], [   1, 2      ]); // This is a `Range`
+/// assert_eq!(arr[1.. 3], [   1, 2      ]); // 这是一个 `Range`
 /// assert_eq!(arr[1..=3], [   1, 2, 3   ]);
 /// ```
 #[lang = "Range"]
@@ -189,7 +189,7 @@ impl<Idx: PartialOrd<Idx>> Range<Idx> {
 /// assert_eq!(arr[ ..  ], [0, 1, 2, 3, 4]);
 /// assert_eq!(arr[ .. 3], [0, 1, 2      ]);
 /// assert_eq!(arr[ ..=3], [0, 1, 2, 3   ]);
-/// assert_eq!(arr[1..  ], [   1, 2, 3, 4]); // This is a `RangeFrom`
+/// assert_eq!(arr[1..  ], [   1, 2, 3, 4]); // 这是一个 `RangeFrom`
 /// assert_eq!(arr[1.. 3], [   1, 2      ]);
 /// assert_eq!(arr[1..=3], [   1, 2, 3   ]);
 /// ```
@@ -269,7 +269,7 @@ impl<Idx: PartialOrd<Idx>> RangeFrom<Idx> {
 /// ```
 /// let arr = [0, 1, 2, 3, 4];
 /// assert_eq!(arr[ ..  ], [0, 1, 2, 3, 4]);
-/// assert_eq!(arr[ .. 3], [0, 1, 2      ]); // This is a `RangeTo`
+/// assert_eq!(arr[ .. 3], [0, 1, 2      ]); // 这是一个 `RangeTo`
 /// assert_eq!(arr[ ..=3], [0, 1, 2, 3   ]);
 /// assert_eq!(arr[1..  ], [   1, 2, 3, 4]);
 /// assert_eq!(arr[1.. 3], [   1, 2      ]);
@@ -351,7 +351,7 @@ impl<Idx: PartialOrd<Idx>> RangeTo<Idx> {
 /// assert_eq!(arr[ ..=3], [0, 1, 2, 3   ]);
 /// assert_eq!(arr[1..  ], [   1, 2, 3, 4]);
 /// assert_eq!(arr[1.. 3], [   1, 2      ]);
-/// assert_eq!(arr[1..=3], [   1, 2, 3   ]); // This is a `RangeInclusive`
+/// assert_eq!(arr[1..=3], [   1, 2, 3   ]); // 这是一个 `RangeInclusive`
 /// ```
 #[lang = "RangeInclusive"]
 #[doc(alias = "..=")]
@@ -529,7 +529,7 @@ impl<Idx: PartialOrd<Idx>> RangeInclusive<Idx> {
     /// let mut r = 3..=5;
     /// assert!(r.contains(&3) && r.contains(&5));
     /// for _ in r.by_ref() {}
-    /// // Precise field values are unspecified here
+    /// // 这里的字段具体是什么值并没有规定
     /// assert!(!r.contains(&3) && !r.contains(&5));
     /// ```
     #[inline]
@@ -566,7 +566,7 @@ impl<Idx: PartialOrd<Idx>> RangeInclusive<Idx> {
     /// ```
     /// let mut r = 3..=5;
     /// for _ in r.by_ref() {}
-    /// // Precise field values are unspecified here
+    /// // 这里的字段具体是什么值并没有规定
     /// assert!(r.is_empty());
     /// ```
     #[stable(feature = "range_is_empty", since = "1.47.0")]
@@ -612,7 +612,7 @@ impl<Idx: PartialOrd<Idx>> RangeInclusive<Idx> {
 /// let arr = [0, 1, 2, 3, 4];
 /// assert_eq!(arr[ ..  ], [0, 1, 2, 3, 4]);
 /// assert_eq!(arr[ .. 3], [0, 1, 2      ]);
-/// assert_eq!(arr[ ..=3], [0, 1, 2, 3   ]); // This is a `RangeToInclusive`
+/// assert_eq!(arr[ ..=3], [0, 1, 2, 3   ]); // 这是一个 `RangeToInclusive`
 /// assert_eq!(arr[1..  ], [   1, 2, 3, 4]);
 /// assert_eq!(arr[1.. 3], [   1, 2      ]);
 /// assert_eq!(arr[1..=3], [   1, 2, 3   ]);

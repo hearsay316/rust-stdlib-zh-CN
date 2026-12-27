@@ -90,7 +90,7 @@ pub trait Write {
     /// fn main() -> std::io::Result<()> {
     ///     let mut buffer = File::create("foo.txt")?;
     ///
-    ///     // Writes some prefix of the byte string, not necessarily all of it.
+    ///     // 写入这个字节字符串的某个前缀（开头的连续一段），不一定是全部。
     ///     buffer.write(b"some bytes")?;
     ///     Ok(())
     /// }
@@ -124,7 +124,7 @@ pub trait Write {
     ///
     ///     let mut buffer = File::create("foo.txt")?;
     ///
-    ///     // Writes some prefix of the byte string, not necessarily all of it.
+    ///     // 写入这个字节字符串的某个前缀（开头的连续一段），不一定是全部。
     ///     buffer.write_vectored(&[io_slice1, io_slice2])?;
     ///     Ok(())
     /// }
@@ -269,7 +269,7 @@ pub trait Write {
     /// ];
     ///
     /// writer.write_all_vectored(bufs)?;
-    /// // Note: the contents of `bufs` is now undefined, see the Notes section.
+    /// // 注意：`bufs` 的内容现在是未定义的，参见“注意事项”一节。
     ///
     /// assert_eq!(writer, &[1, 2, 3, 4, 5, 6]);
     /// # Ok(()) }
@@ -320,9 +320,9 @@ pub trait Write {
     /// fn main() -> std::io::Result<()> {
     ///     let mut buffer = File::create("foo.txt")?;
     ///
-    ///     // this call
+    ///     // 这次调用
     ///     write!(buffer, "{:.*}", 2, 1.234567)?;
-    ///     // turns into this:
+    ///     // 会变成这样：
     ///     buffer.write_fmt(format_args!("{:.*}", 2, 1.234567))?;
     ///     Ok(())
     /// }
@@ -352,7 +352,7 @@ pub trait Write {
     ///
     ///     let reference = buffer.by_ref();
     ///
-    ///     // we can use reference just like our original buffer
+    ///     // 我们可以像使用原来的 buffer 那样使用 reference
     ///     reference.write_all(b"some bytes")?;
     ///     Ok(())
     /// }

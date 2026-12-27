@@ -27,14 +27,14 @@ use crate::io::Error;
 /// # #[expect(unused_mut)]
 /// let mut stream = BufWriter::new(TcpStream::connect("127.0.0.1:34254").unwrap());
 ///
-/// // do stuff with the stream
+/// // 用这个流做些事情
 ///
-/// // we want to get our `TcpStream` back, so let's try:
+/// // 我们想拿回我们的 `TcpStream`，所以试一下：
 ///
 /// let stream = match stream.into_inner() {
 ///     Ok(s) => s,
 ///     Err(e) => {
-///         // Here, e is an IntoInnerError
+///         // 这里，e 是一个 IntoInnerError
 ///         panic!("An error occurred");
 ///     }
 /// };
@@ -70,16 +70,16 @@ impl<W> IntoInnerError<W> {
     /// # #[expect(unused_mut)]
     /// let mut stream = BufWriter::new(TcpStream::connect("127.0.0.1:34254").unwrap());
     ///
-    /// // do stuff with the stream
+    /// // 用这个流做些事情
     ///
-    /// // we want to get our `TcpStream` back, so let's try:
+    /// // 我们想拿回我们的 `TcpStream`，所以试一下：
     ///
     /// let stream = match stream.into_inner() {
     ///     Ok(s) => s,
     ///     Err(e) => {
-    ///         // Here, e is an IntoInnerError, let's log the inner error.
+    ///         // 这里，e 是一个 IntoInnerError，我们把内部的错误记录到日志里。
     ///         //
-    ///         // We'll just 'log' to stdout for this example.
+    ///         // 在这个例子里，我们只是把“日志”输出到标准输出。
     ///         println!("{}", e.error());
     ///
     ///         panic!("An unexpected error occurred.");
@@ -105,19 +105,19 @@ impl<W> IntoInnerError<W> {
     /// # #[expect(unused_mut)]
     /// let mut stream = BufWriter::new(TcpStream::connect("127.0.0.1:34254").unwrap());
     ///
-    /// // do stuff with the stream
+    /// // 用这个流做些事情
     ///
-    /// // we want to get our `TcpStream` back, so let's try:
+    /// // 我们想拿回我们的 `TcpStream`，所以试一下：
     ///
     /// let stream = match stream.into_inner() {
     ///     Ok(s) => s,
     ///     Err(e) => {
-    ///         // Here, e is an IntoInnerError, let's re-examine the buffer:
+    ///         // 这里，e 是一个 IntoInnerError，我们再来看看这个缓冲区：
     ///         let buffer = e.into_inner();
     ///
-    ///         // do stuff to try to recover
+    ///         // 做一些事情来尝试恢复
     ///
-    ///         // afterwards, let's just return the stream
+    ///         // 之后，我们直接返回这个流
     ///         buffer.into_inner().unwrap()
     ///     }
     /// };

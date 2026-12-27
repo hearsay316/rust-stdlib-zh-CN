@@ -25,13 +25,13 @@ impl Error {
     /// ```
     /// use std::io::{Error, ErrorKind};
     ///
-    /// // errors can be created from strings
+    /// // 错误可以用字符串创建
     /// let custom_error = Error::new(ErrorKind::Other, "oh no!");
     ///
-    /// // errors can also be created from other errors
+    /// // 错误也可以用其他错误创建
     /// let custom_error2 = Error::new(ErrorKind::Interrupted, custom_error);
     ///
-    /// // creating an error without payload (and without memory allocation)
+    /// // 创建一个不带载荷（附加数据）、也不分配内存的错误
     /// let eof_error = Error::from(ErrorKind::UnexpectedEof);
     /// ```
     #[cfg(not(no_global_oom_handling))]
@@ -63,10 +63,10 @@ impl Error {
     /// ```
     /// use std::io::Error;
     ///
-    /// // errors can be created from strings
+    /// // 错误可以用字符串创建
     /// let custom_error = Error::other("oh no!");
     ///
-    /// // errors can also be created from other errors
+    /// // 错误也可以用其他错误创建
     /// let custom_error2 = Error::other(custom_error);
     /// ```
     #[cfg(not(no_global_oom_handling))]
@@ -103,9 +103,9 @@ impl Error {
     /// }
     ///
     /// fn main() {
-    ///     // Will print "No inner error".
+    ///     // 会打印 "No inner error"。
     ///     print_error(Error::last_os_error());
-    ///     // Will print "Inner error: ...".
+    ///     // 会打印 "Inner error: ..."。
     ///     print_error(Error::new(ErrorKind::Other, "oh no!"));
     /// }
     /// ```
@@ -185,16 +185,16 @@ impl Error {
     ///
     /// # fn main() {
     /// let e = E::SomeOtherVariant;
-    /// // Convert it to an io::Error
+    /// // 把它转换成 io::Error
     /// let io_error = io::Error::from(e);
-    /// // Cast it back to the original variant
+    /// // 把它转回原来的变体（枚举里的一种情况）
     /// let e = E::from(io_error);
     /// assert!(matches!(e, E::SomeOtherVariant));
     ///
     /// let io_error = io::Error::from(io::ErrorKind::AlreadyExists);
-    /// // Convert it to E
+    /// // 把它转换成 E
     /// let e = E::from(io_error);
-    /// // Cast it back to the original variant
+    /// // 把它转回原来的变体
     /// let io_error = io::Error::from(e);
     /// assert_eq!(io_error.kind(), io::ErrorKind::AlreadyExists);
     /// assert!(io_error.get_ref().is_none());

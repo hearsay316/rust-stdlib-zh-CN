@@ -172,8 +172,8 @@ const impl TryFrom<char> for usize {
     /// # <a id="examples"></a>示例
     ///
     /// ```
-    /// let a = '\u{FFFF}'; // Always succeeds.
-    /// let b = '\u{10FFFF}'; // Conditionally succeeds.
+    /// let a = '\u{FFFF}'; // 总是成功。
+    /// let b = '\u{10FFFF}'; // 有条件地才会成功。
     ///
     /// assert_eq!(usize::try_from(a), Ok(0xFFFF));
     ///

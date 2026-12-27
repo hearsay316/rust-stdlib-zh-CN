@@ -51,7 +51,7 @@ use crate::time::Duration;
 ///     stream.write(&[1])?;
 ///     stream.read(&mut [0; 128])?;
 ///     Ok(())
-/// } // the stream is closed here
+/// } // 数据流在这里被关闭
 /// ```
 ///
 /// # <a id="platform-specific-behavior"></a>平台特有的行为
@@ -88,7 +88,7 @@ pub struct TcpStream(net_imp::TcpStream);
 /// fn main() -> std::io::Result<()> {
 ///     let listener = TcpListener::bind("127.0.0.1:80")?;
 ///
-///     // accept connections and process them serially
+///     // 接受连接，并一个接一个地处理它们
 ///     for stream in listener.incoming() {
 ///         handle_client(stream?);
 ///     }
@@ -795,8 +795,8 @@ impl TcpStream {
     ///     match stream.read_to_end(&mut buf) {
     ///         Ok(_) => break,
     ///         Err(ref e) if e.kind() == io::ErrorKind::WouldBlock => {
-    ///             // wait until network socket is ready, typically implemented
-    ///             // via platform-specific APIs such as epoll or IOCP
+    ///             // 等待直到网络套接字（网络连接的端点）准备好，这通常是通过
+    ///             // 平台特有的 API（例如 epoll 或 IOCP）来实现的
     ///             wait_for_fd();
     ///         }
     ///         Err(e) => panic!("encountered IO error: {e}"),
@@ -1275,12 +1275,12 @@ impl TcpListener {
     /// for stream in listener.incoming() {
     ///     match stream {
     ///         Ok(s) => {
-    ///             // do something with the TcpStream
+    ///             // 用这个 TcpStream 做一些事情
     ///             handle_connection(s);
     ///         }
     ///         Err(ref e) if e.kind() == io::ErrorKind::WouldBlock => {
-    ///             // wait until network socket is ready, typically implemented
-    ///             // via platform-specific APIs such as epoll or IOCP
+    ///             // 等待直到网络套接字（网络连接的端点）准备好，这通常是通过
+    ///             // 平台特有的 API（例如 epoll 或 IOCP）来实现的
     ///             wait_for_fd();
     ///             continue;
     ///         }

@@ -39,8 +39,8 @@ use crate::io::{self, BufWriter, IntoInnerError, IoSlice, Write};
 ///
 ///     file.write_all(b"I shall be telling this with a sigh")?;
 ///
-///     // No bytes are written until a newline is encountered (or
-///     // the internal buffer is filled).
+///     // 在遇到换行符之前（或者
+///     // 内部缓冲区填满之前），不会写入任何字节。
 ///     assert_eq!(fs::read_to_string("poem.txt")?, "");
 ///     file.write_all(b"\n")?;
 ///     assert_eq!(
@@ -48,18 +48,18 @@ use crate::io::{self, BufWriter, IntoInnerError, IoSlice, Write};
 ///         "I shall be telling this with a sigh\n",
 ///     );
 ///
-///     // Write the rest of the poem.
+///     // 写入这首诗剩下的部分。
 ///     file.write_all(b"Somewhere ages and ages hence:
 /// Two roads diverged in a wood, and I -
 /// I took the one less traveled by,
 /// And that has made all the difference.")?;
 ///
-///     // The last line of the poem doesn't end in a newline, so
-///     // we have to flush or drop the `LineWriter` to finish
-///     // writing.
+///     // 这首诗的最后一行没有以换行符结尾，所以
+///     // 我们必须刷新或者丢弃（drop）这个 `LineWriter`，才能完成
+///     // 写入。
 ///     file.flush()?;
 ///
-///     // Confirm the whole poem was written.
+///     // 确认整首诗都已经写入。
 ///     assert_eq!(fs::read("poem.txt")?, &road_not_taken[..]);
 ///     Ok(())
 /// }
@@ -127,7 +127,7 @@ impl<W: Write> LineWriter<W> {
     ///     let file = File::create("poem.txt")?;
     ///     let mut file = LineWriter::new(file);
     ///
-    ///     // we can use reference just like file
+    ///     // 我们可以像使用文件一样使用这个引用
     ///     let reference = file.get_mut();
     ///     Ok(())
     /// }

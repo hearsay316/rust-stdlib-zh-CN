@@ -46,32 +46,32 @@ use crate::sys::{FromInner, IntoInner, pipe as imp};
 /// let (ping_reader, mut ping_writer) = pipe()?;
 /// let (mut pong_reader, pong_writer) = pipe()?;
 ///
-/// // Spawn a child process that echoes its input.
+/// // 启动一个子进程（由本程序启动的程序），它会把自己的输入原样输出。
 /// let mut echo_command = Command::new("cat");
 /// echo_command.stdin(ping_reader);
 /// echo_command.stdout(pong_writer);
 /// let mut echo_child = echo_command.spawn()?;
 ///
-/// // Send input to the child process. Note that because we're writing all the input before we
-/// // read any output, this could deadlock if the child's input and output pipe buffers both
-/// // filled up. Those buffers are usually at least a few KB, so "hello" is fine, but for longer
-/// // inputs we'd need to read and write at the same time, e.g. using threads.
+/// // 把输入发送给子进程。注意，由于我们是先写完全部输入，然后才开始
+/// // 读取输出，所以如果子进程的输入和输出管道（进程间传数据的通道）缓冲区都
+/// // 被填满了，就可能发生死锁（双方互相等待，卡住不动）。这些缓冲区通常至少有几 KB，所以 "hello" 没问题，但对于更长的
+/// // 输入，我们就需要同时读和写，例如使用线程（独立运行的执行流）。
 /// ping_writer.write_all(b"hello")?;
 ///
-/// // `cat` exits when it reads EOF from stdin, but that can't happen while any ping writer
-/// // remains open. We need to drop our ping writer, or read_to_string will deadlock below.
+/// // `cat` 从 stdin（标准输入）读到 EOF（表示输入已结束的标记）时就会退出，但只要还有任何 ping 写入端
+/// // 处于打开状态，这件事就不会发生。我们需要丢掉自己的 ping 写入端，否则下面的 read_to_string 会死锁。
 /// drop(ping_writer);
 ///
-/// // The pong reader can't report EOF while any pong writer remains open. Our Command object is
-/// // holding a pong writer, and again read_to_string will deadlock if we don't drop it.
+/// // 只要还有任何 pong 写入端没关闭，pong 读取端就无法报告 EOF。我们的 Command 对象
+/// // 正持有一个 pong 写入端，同样，如果不丢掉它，read_to_string 就会死锁。
 /// drop(echo_command);
 ///
 /// let mut buf = String::new();
-/// // Block until `cat` closes its stdout (a pong writer).
+/// // 一直阻塞（停下来等待），直到 `cat` 关闭它的 stdout（标准输出，也就是一个 pong 写入端）。
 /// pong_reader.read_to_string(&mut buf)?;
 /// assert_eq!(&buf, "hello");
 ///
-/// // At this point we know `cat` has exited, but we still need to wait to clean up the "zombie".
+/// // 此时我们知道 `cat` 已经退出了，但我们仍然需要等它一下，把这个"僵尸"进程清理掉。
 /// echo_child.wait()?;
 /// # Ok(())
 /// # }
@@ -135,12 +135,12 @@ impl PipeReader {
     /// let mut jobs = vec![];
     /// let (reader, mut writer) = pipe()?;
     ///
-    /// // Write NUM_SLOT characters the pipe.
+    /// // 往管道里写入 NUM_SLOT 个字符。
     /// writer.write_all(&[b'|'; NUM_SLOT as usize])?;
     ///
-    /// // Spawn several processes that read a character from the pipe, do some work, then
-    /// // write back to the pipe. When the pipe is empty, the processes block, so only
-    /// // NUM_SLOT processes can be working at any given time.
+    /// // 启动几个进程，它们从管道里读取一个字符，做一些工作，然后
+    /// // 再写回管道。当管道为空时，这些进程会阻塞，所以只有
+    /// // NUM_SLOT 个进程能在同一时刻工作。
     /// for _ in 0..NUM_PROC {
     ///     jobs.push(
     ///         Command::new("bash")
@@ -157,12 +157,12 @@ impl PipeReader {
     ///     );
     /// }
     ///
-    /// // Wait for all jobs to finish.
+    /// // 等待所有任务完成。
     /// for mut job in jobs {
     ///     job.wait()?;
     /// }
     ///
-    /// // Check our work and clean up.
+    /// // 检查我们的工作成果并做清理。
     /// let xs = fs::read_to_string(OUTPUT)?;
     /// fs::remove_file(OUTPUT)?;
     /// assert_eq!(xs, "x".repeat(NUM_PROC.into()));
@@ -186,7 +186,7 @@ impl PipeWriter {
     /// use std::io::{pipe, Read};
     /// let (mut reader, writer) = pipe()?;
     ///
-    /// // Spawn a process that writes to stdout and stderr.
+    /// // 启动一个往 stdout（标准输出）和 stderr（标准错误）写入的进程。
     /// let mut peer = Command::new("bash")
     ///     .args([
     ///         "-c",
@@ -197,7 +197,7 @@ impl PipeWriter {
     ///     .stderr(writer)
     ///     .spawn()?;
     ///
-    /// // Read and check the result.
+    /// // 读取并检查结果。
     /// let mut msg = String::new();
     /// reader.read_to_string(&mut msg)?;
     /// assert_eq!(&msg, "foobar");

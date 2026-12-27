@@ -506,7 +506,7 @@ impl<T> Take<T> {
     /// fn main() -> io::Result<()> {
     ///     let f = File::open("foo.txt")?;
     ///
-    ///     // read at most five bytes
+    ///     // 最多读取五个字节
     ///     let handle = f.take(5);
     ///
     ///     println!("limit: {}", handle.limit());
@@ -540,7 +540,7 @@ impl<T> Take<T> {
     /// fn main() -> io::Result<()> {
     ///     let f = File::open("foo.txt")?;
     ///
-    ///     // read at most five bytes
+    ///     // 最多读取五个字节
     ///     let mut handle = f.take(5);
     ///     handle.set_limit(10);
     ///

@@ -193,14 +193,14 @@ crate::cfg_select! {
 /// ```
 /// use std::ffi::VaList;
 ///
-/// /// # Safety
-/// /// Must be passed at least `count` arguments of type `i32`.
+/// /// # 安全要求
+/// /// 调用时必须传入至少 `count` 个 `i32` 类型的参数。
 /// unsafe extern "C" fn my_func(count: u32, ap: ...) -> i32 {
 ///     unsafe { vmy_func(count, ap) }
 /// }
 ///
-/// /// # Safety
-/// /// Must be passed at least `count` arguments of type `i32`.
+/// /// # 安全要求
+/// /// 调用时必须传入至少 `count` 个 `i32` 类型的参数。
 /// unsafe fn vmy_func(count: u32, mut ap: VaList<'_>) -> i32 {
 ///     let mut sum = 0;
 ///     for _ in 0..count {

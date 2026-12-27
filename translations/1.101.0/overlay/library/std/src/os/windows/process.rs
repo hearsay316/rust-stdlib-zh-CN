@@ -248,8 +248,8 @@ pub impl(self) trait CommandExt {
     ///
     /// ```no_run
     /// #[cfg(windows)]
-    /// // `my_script_path` is a path to known bat file.
-    /// // `user_name` is an untrusted name given by the user.
+    /// // `my_script_path` 是一个已知的 bat 文件的路径。
+    /// // `user_name` 是用户给出的一个不可信的名字。
     /// fn run_script(
     ///     my_script_path: &str,
     ///     user_name: &str,
@@ -258,25 +258,25 @@ pub impl(self) trait CommandExt {
     ///     use std::os::windows::process::CommandExt;
     ///     use std::process::Command;
     ///
-    ///     // Create the command line, making sure to quote the script path.
-    ///     // This assumes the fixed arguments have been tested to work with the script we're using.
+    ///     // 创建命令行，务必给脚本路径加上引号。
+    ///     // 这里假定那些固定的参数已经测试过，能和我们正在使用的脚本配合工作。
     ///     let mut cmd_args = format!(r#""{my_script_path}" "--features=[a,b,c]""#);
     ///
-    ///     // Make sure the user name is safe. In particular we need to be
-    ///     // cautious of ascii symbols that cmd may interpret specially.
-    ///     // Here we only allow alphanumeric characters.
+    ///     // 确保用户名是安全的。特别是我们要小心那些
+    ///     // cmd 可能会特殊解释的 ascii 符号。
+    ///     // 这里我们只允许字母和数字。
     ///     if !user_name.chars().all(|c| c.is_alphanumeric()) {
     ///         return Err(Error::new(ErrorKind::InvalidInput, "invalid user name"));
     ///     }
     ///
-    ///     // now we have validated the user name, let's add that too.
+    ///     // 现在我们已经验证过用户名了，把它也加上。
     ///     cmd_args.push_str(" --user ");
     ///     cmd_args.push_str(user_name);
     ///
-    ///     // call cmd.exe and return the output
+    ///     // 调用 cmd.exe 并返回输出
     ///     Command::new("cmd.exe")
     ///         .arg("/c")
-    ///         // surround the entire command in an extra pair of quotes, as required by cmd.exe.
+    ///         // 按 cmd.exe 的要求，把整条命令再用一对引号包起来。
     ///         .raw_arg(&format!("\"{cmd_args}\""))
     ///         .output()
     /// }

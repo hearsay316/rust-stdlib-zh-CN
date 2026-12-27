@@ -1,0 +1,30 @@
+{"id":"library/core/src/pin.rs:448:fbc9190c1b6e","translation":"//!         // `Box::into_pin` 让已有的 `Box` 原地固定数据而不移动它，"}
+{"id":"library/core/src/pin.rs:449:24fbd416b98d","translation":"//!         // 所以我们可以放心地在上面插入 slice 指针*之后*再这么做，但我们必须"}
+{"id":"library/core/src/pin.rs:450:60aa59580cf8","translation":"//!         // 注意，在这期间没有对 `res` 做过任何其他语义上的移动。"}
+{"id":"library/core/src/pin.rs:453:92013fa9e106","translation":"//!         // 现在我们可以返回这份（通过固定用的 Box）固定住的数据了"}
+{"id":"library/core/src/pin.rs:460:3a17b77c7ee3","translation":"//! // 指针所指向的内部 `Unmovable` 结构体现在绝不允许被移动。"}
+{"id":"library/core/src/pin.rs:461:c7aaf926daa3","translation":"//! // 与此同时，我们可以随意移动这个指针。"}
+{"id":"library/core/src/pin.rs:466:b375ba4b0dab","translation":"//! // 除非被指向的类型是 `Unpin`，或者我们用了 unsafe，否则不能对 `Pin<Ptr>` 做可变解引用（通过它可变地访问所指的值）。"}
+{"id":"library/core/src/pin.rs:467:20fe1dccf63d","translation":"//! // 由于我们的类型没有实现 `Unpin`，这样做将无法编译。"}
+{"id":"library/core/src/pin.rs:570:5a81e77d2380","translation":"//! // 把一个东西固定在 `ManuallyDrop` 里面。单这样做是没问题的。"}
+{"id":"library/core/src/pin.rs:573:583d39fe65f5","translation":"//! // 然而，为*内部*的类型创建一个固定用的可变引用"}
+{"id":"library/core/src/pin.rs:574:fb82408e34d5","translation":"//! // （即 `ManuallyDrop` 里面的类型）是不行的！"}
+{"id":"library/core/src/pin.rs:616:2807eebe3945","translation":"//!         // 用 `new_unchecked` 没问题，因为我们知道这个值永远不会再"}
+{"id":"library/core/src/pin.rs:617:1ff14feee9a3","translation":"//!         // 在丢弃之后被使用。"}
+{"id":"library/core/src/pin.rs:620:45e67df333e1","translation":"//!             // 真正的 drop 代码写在这里。"}
+{"id":"library/core/src/pin.rs:664:10bb67fd6b23","translation":"//!     // 把 `src` 的内容复制到 `self` 里，并在这一过程中"}
+{"id":"library/core/src/pin.rs:665:338971aac24d","translation":"//!     // 修正自指针（指向自身的指针）。"}
+{"id":"library/core/src/pin.rs:757:eb4565790ae6","translation":"//!         // 这样做没问题，因为 `field` 从来不被认为是已固定的，因此我们不需要"}
+{"id":"library/core/src/pin.rs:758:a9d593ff7241","translation":"//!         // 专门为这个字段维护任何固定保证。当然，"}
+{"id":"library/core/src/pin.rs:759:47c3ce2ab7e6","translation":"//!         // 如果我们选择公开这样一个方法，就不能在别处假设这个字段"}
+{"id":"library/core/src/pin.rs:760:87353b87b41b","translation":"//!         // *确实*是固定的！"}
+{"id":"library/core/src/pin.rs:785:3ed6e55a1dda","translation":"//!         // 这样做没问题，因为 `self` 被固定时，`field` 也就被固定了。"}
+{"id":"library/core/src/pin.rs:835:a66ace0c8ee2","translation":"//!         // 这里我们对 `T` 进行的是固定访问。"}
+{"id":"library/core/src/pin.rs:838:f52fd3124973","translation":"//!         // 而在这里，我们又拿到了指向同一份数据的 `&mut T`。"}
+{"id":"library/core/src/pin.rs:1001:f6ef9b29fe1a","translation":"/// // 创建一个实现了 `Unpin` 的类型的值"}
+{"id":"library/core/src/pin.rs:1004:dc753d1cc214","translation":"/// // 为它创建一个起固定作用的可变引用来把它固定住（可以 `poll` 它了！）"}
+{"id":"library/core/src/pin.rs:1023:4d8791d56f3c","translation":"/// // 调用这个 async 函数，得到一个 future（异步计算）"}
+{"id":"library/core/src/pin.rs:1026:b03f75dad3f2","translation":"/// // 把这个 future 固定在一个起固定作用的 box 里"}
+{"id":"library/core/src/pin.rs:1047:b29846520e11","translation":"/// // 把这个 future 固定在已有的 box 里"}
+{"id":"library/core/src/pin.rs:1173:08fa8a4aa22e","translation":"    /// // 由于 `val` 不在乎被移动，我们可以安全地创建一个“门面”（只是形式上的）`Pin`"}
+{"id":"library/core/src/pin.rs:1174:c243b06d9780","translation":"    /// // 它让 `val` 能用上以 `Pin` 为约束的 api，而不用检查"}

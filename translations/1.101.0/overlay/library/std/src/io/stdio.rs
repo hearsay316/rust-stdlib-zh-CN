@@ -231,7 +231,7 @@ impl Write for StderrRaw {
 ///
 /// fn main() -> io::Result<()> {
 ///     let mut buffer = String::new();
-///     let stdin = io::stdin(); // We get `Stdin` here.
+///     let stdin = io::stdin(); // 我们在这里得到一个 `Stdin`。
 ///     stdin.read_line(&mut buffer)?;
 ///     Ok(())
 /// }
@@ -266,11 +266,11 @@ pub struct Stdin {
 ///
 /// fn main() -> io::Result<()> {
 ///     let mut buffer = String::new();
-///     let stdin = io::stdin(); // We get `Stdin` here.
+///     let stdin = io::stdin(); // 我们在这里得到一个 `Stdin`。
 ///     {
-///         let mut handle = stdin.lock(); // We get `StdinLock` here.
+///         let mut handle = stdin.lock(); // 我们在这里得到一个 `StdinLock`。
 ///         handle.read_line(&mut buffer)?;
-///     } // `StdinLock` is dropped here.
+///     } // `StdinLock` 在这里被丢弃（drop）
 ///     Ok(())
 /// }
 /// ```
@@ -694,8 +694,8 @@ static STDOUT: OnceLock<ReentrantLock<RefCell<LineWriter<StdoutRaw>>>> = OnceLoc
 /// fn main() -> io::Result<()> {
 ///     let mut stdout = io::stdout();
 ///     stdout.write_all(b"hello, ")?;
-///     stdout.flush()?;                // Manual flush
-///     stdout.write_all(b"world!\n")?; // Automatically flushed
+///     stdout.flush()?;                // 手动刷新
+///     stdout.write_all(b"world!\n")?; // 自动刷新
 ///     Ok(())
 /// }
 /// ```
@@ -1208,7 +1208,7 @@ pub impl(crate) trait IsTerminal {
     /// fn main() -> io::Result<()> {
     ///     let stdin = io::stdin();
     ///
-    ///     // Indicate that the user is prompted for input, if this is a terminal.
+    ///     // 如果这是终端（命令行窗口），就提示用户输入。
     ///     if stdin.is_terminal() {
     ///         print!("> ");
     ///         io::stdout().flush()?;

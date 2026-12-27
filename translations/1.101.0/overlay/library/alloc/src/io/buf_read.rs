@@ -82,10 +82,10 @@ pub trait BufRead: Read {
     ///
     /// let buffer = stdin.fill_buf()?;
     ///
-    /// // work with buffer
+    /// // 处理缓冲区（暂时存放数据的内存）里的数据
     /// println!("{buffer:?}");
     ///
-    /// // mark the bytes we worked with as read
+    /// // 把我们处理过的那些字节标记为已读取
     /// let length = buffer.len();
     /// stdin.consume(length);
     /// # std::io::Result::Ok(())
@@ -136,7 +136,7 @@ pub trait BufRead: Read {
     /// while stdin.has_data_left()? {
     ///     let mut line = String::new();
     ///     stdin.read_line(&mut line)?;
-    ///     // work with line
+    ///     // 处理这一行
     ///     println!("{line:?}");
     /// }
     /// # std::io::Result::Ok(())
@@ -182,21 +182,21 @@ pub trait BufRead: Read {
     /// let mut cursor = io::Cursor::new(b"lorem-ipsum");
     /// let mut buf = vec![];
     ///
-    /// // cursor is at 'l'
+    /// // 游标（当前读写位置）在 'l' 处
     /// let num_bytes = cursor.read_until(b'-', &mut buf)
     ///     .expect("reading from cursor won't fail");
     /// assert_eq!(num_bytes, 6);
     /// assert_eq!(buf, b"lorem-");
     /// buf.clear();
     ///
-    /// // cursor is at 'i'
+    /// // 游标在 'i' 处
     /// let num_bytes = cursor.read_until(b'-', &mut buf)
     ///     .expect("reading from cursor won't fail");
     /// assert_eq!(num_bytes, 5);
     /// assert_eq!(buf, b"ipsum");
     /// buf.clear();
     ///
-    /// // cursor is at EOF
+    /// // 游标在 EOF（文件末尾）处
     /// let num_bytes = cursor.read_until(b'-', &mut buf)
     ///     .expect("reading from cursor won't fail");
     /// assert_eq!(num_bytes, 0);
@@ -245,26 +245,26 @@ pub trait BufRead: Read {
     ///
     /// let mut cursor = io::Cursor::new(b"Ferris\0Likes long walks on the beach\0Crustacean\0!");
     ///
-    /// // read name
+    /// // 读取名字
     /// let mut name = Vec::new();
     /// let num_bytes = cursor.read_until(b'\0', &mut name)
     ///     .expect("reading from cursor won't fail");
     /// assert_eq!(num_bytes, 7);
     /// assert_eq!(name, b"Ferris\0");
     ///
-    /// // skip fun fact
+    /// // 跳过趣味小知识
     /// let num_bytes = cursor.skip_until(b'\0')
     ///     .expect("reading from cursor won't fail");
     /// assert_eq!(num_bytes, 30);
     ///
-    /// // read animal type
+    /// // 读取动物类型
     /// let mut animal = Vec::new();
     /// let num_bytes = cursor.read_until(b'\0', &mut animal)
     ///     .expect("reading from cursor won't fail");
     /// assert_eq!(num_bytes, 11);
     /// assert_eq!(animal, b"Crustacean\0");
     ///
-    /// // reach EOF
+    /// // 到达 EOF
     /// let num_bytes = cursor.skip_until(b'\0')
     ///     .expect("reading from cursor won't fail");
     /// assert_eq!(num_bytes, 1);
@@ -319,21 +319,21 @@ pub trait BufRead: Read {
     /// let mut cursor = io::Cursor::new(b"foo\nbar");
     /// let mut buf = String::new();
     ///
-    /// // cursor is at 'f'
+    /// // 游标在 'f' 处
     /// let num_bytes = cursor.read_line(&mut buf)
     ///     .expect("reading from cursor won't fail");
     /// assert_eq!(num_bytes, 4);
     /// assert_eq!(buf, "foo\n");
     /// buf.clear();
     ///
-    /// // cursor is at 'b'
+    /// // 游标在 'b' 处
     /// let num_bytes = cursor.read_line(&mut buf)
     ///     .expect("reading from cursor won't fail");
     /// assert_eq!(num_bytes, 3);
     /// assert_eq!(buf, "bar");
     /// buf.clear();
     ///
-    /// // cursor is at EOF
+    /// // 游标在 EOF 处
     /// let num_bytes = cursor.read_line(&mut buf)
     ///     .expect("reading from cursor won't fail");
     /// assert_eq!(num_bytes, 0);

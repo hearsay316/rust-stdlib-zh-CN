@@ -1,0 +1,30 @@
+{"id":"library/core/src/mem/manually_drop.rs:109:3adea9eb8e66","translation":"/// let y = x; // 未定义行为！（1.96.0 之前）"}
+{"id":"library/core/src/mem/manually_drop.rs:120:6587f0c029de","translation":"///     // 不变量：如果 `is_some` 为 false，就已经被丢弃了。"}
+{"id":"library/core/src/mem/manually_drop.rs:132:4ce3af2aceab","translation":"///                 // SAFETY: 根据不变量，`value` 还没有被丢弃"}
+{"id":"library/core/src/mem/manually_drop.rs:133:17cfc0a1569c","translation":"///                 // （实际上，在 rust 1.96.0 之前这是不健全（unsound）的！）"}
+{"id":"library/core/src/mem/manually_drop.rs:140:1ac371772e1d","translation":"/// // 在另一个 crate 里："}
+{"id":"library/core/src/mem/manually_drop.rs:144:a40623d50602","translation":"/// let option2 = option; // 未定义行为！（1.96 之前）"}
+{"id":"library/core/src/mem/manually_drop.rs:168:30d0faf7f93c","translation":"    /// x.truncate(5); // 你仍然可以安全地操作这个值"}
+{"id":"library/core/src/mem/manually_drop.rs:170:fdfa3e39b946","translation":"    /// // 但 `Drop` 不会在这里运行"}
+{"id":"library/core/src/mem/manually_drop.rs:193:e21f893da70e","translation":"    /// let _: Box<()> = ManuallyDrop::into_inner(x); // 这会丢弃这个 `Box`。"}
+{"id":"library/core/src/mem/maybe_dangling.rs:22:fb1bb23a719f","translation":"/// // Safety: 这个指针来自一个 box，所以之前已经分配过；之后不再使用 `box`"}
+{"id":"library/core/src/mem/maybe_dangling.rs:25:a13c6d0688b5","translation":"/// mem::forget(boxed); // <-- 这是未定义行为（UB）！"}
+{"id":"library/core/src/mem/maybe_dangling.rs:44:a2d00e91039b","translation":"/// // Safety: 这个指针来自一个 box，所以之前已经分配过；之后不再使用 `box`"}
+{"id":"library/core/src/mem/maybe_dangling.rs:47:4358ad69cb30","translation":"/// mem::forget(boxed); // <-- 这样没问题！"}
+{"id":"library/core/src/mem/maybe_uninit.rs:22:4a675b3fe53e","translation":"/// let x: &i32 = unsafe { mem::zeroed() }; // 未定义行为！⚠️"}
+{"id":"library/core/src/mem/maybe_uninit.rs:23:5d92b01bd566","translation":"/// // 使用 `MaybeUninit<&i32>` 的等价代码："}
+{"id":"library/core/src/mem/maybe_uninit.rs:24:3a8f3f656219","translation":"/// let x: &i32 = unsafe { MaybeUninit::zeroed().assume_init() }; // 未定义行为！⚠️"}
+{"id":"library/core/src/mem/maybe_uninit.rs:37:a3e6ec6e771f","translation":"/// let b: bool = unsafe { mem::uninitialized() }; // 未定义行为！⚠️"}
+{"id":"library/core/src/mem/maybe_uninit.rs:38:c4836420b02a","translation":"/// // 使用 `MaybeUninit<bool>` 的等价代码："}
+{"id":"library/core/src/mem/maybe_uninit.rs:39:6aba4533cbb0","translation":"/// let b: bool = unsafe { MaybeUninit::uninit().assume_init() }; // 未定义行为！⚠️"}
+{"id":"library/core/src/mem/maybe_uninit.rs:52:5ac6e91ae87d","translation":"/// let x: i32 = unsafe { mem::uninitialized() }; // 未定义行为！⚠️"}
+{"id":"library/core/src/mem/maybe_uninit.rs:53:fbc62b35ea06","translation":"/// // 使用 `MaybeUninit<i32>` 的等价代码："}
+{"id":"library/core/src/mem/maybe_uninit.rs:54:f79627710fef","translation":"/// let x: i32 = unsafe { MaybeUninit::uninit().assume_init() }; // 未定义行为！⚠️"}
+{"id":"library/core/src/mem/maybe_uninit.rs:80:a5f0b7f8cfb0","translation":"/// // 创建一个显式未初始化的引用。编译器知道，"}
+{"id":"library/core/src/mem/maybe_uninit.rs:81:0313f2548123","translation":"/// // `MaybeUninit<T>` 里面的数据可能是无效的，所以这不是未定义行为（UB）："}
+{"id":"library/core/src/mem/maybe_uninit.rs:83:dd34f5232848","translation":"/// // 把它设成一个有效的值。"}
+{"id":"library/core/src/mem/maybe_uninit.rs:85:bcb65a93cbc1","translation":"/// // 取出已经初始化的数据——这*只有*在正确地"}
+{"id":"library/core/src/mem/maybe_uninit.rs:86:93955b930b02","translation":"/// // 初始化 `x` 之后才允许！"}
+{"id":"library/core/src/mem/maybe_uninit.rs:107:9be20ebd3bc0","translation":"///     // `write` 不会丢弃原来的内容，这一点很重要。"}
+{"id":"library/core/src/mem/maybe_uninit.rs:113:a27c2af24689","translation":"/// // 现在我们知道 `v` 已经初始化了！这也确保向量会被"}
+{"id":"library/core/src/mem/maybe_uninit.rs:114:ddc96300cf2a","translation":"/// // 正确地丢弃。"}

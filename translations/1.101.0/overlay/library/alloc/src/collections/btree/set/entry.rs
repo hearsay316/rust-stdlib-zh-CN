@@ -23,16 +23,16 @@ use crate::alloc::{AllocatorClone, Global};
 /// set.extend(["a", "b", "c"]);
 /// assert_eq!(set.len(), 3);
 ///
-/// // Existing value (insert)
+/// // 已存在的值（insert）
 /// let entry = set.entry("a");
 /// let _raw_o = entry.insert();
 /// assert_eq!(set.len(), 3);
-/// // Nonexistent value (insert)
+/// // 不存在的值（insert）
 /// set.entry("d").insert();
 ///
-/// // Existing value (or_insert)
+/// // 已存在的值（or_insert）
 /// set.entry("b").or_insert();
-/// // Nonexistent value (or_insert)
+/// // 不存在的值（or_insert）
 /// set.entry("e").or_insert();
 ///
 /// println!("Our BTreeSet: {:?}", set);
@@ -109,7 +109,7 @@ impl<T: Debug + Ord, A: AllocatorClone> Debug for Entry<'_, T, A> {
 /// let _entry_o = set.entry("a").insert();
 /// assert_eq!(set.len(), 3);
 ///
-/// // Existing key
+/// // 已存在的键
 /// match set.entry("a") {
 ///     Entry::Vacant(_) => unreachable!(),
 ///     Entry::Occupied(view) => {
@@ -119,7 +119,7 @@ impl<T: Debug + Ord, A: AllocatorClone> Debug for Entry<'_, T, A> {
 ///
 /// assert_eq!(set.len(), 3);
 ///
-/// // Existing key (take)
+/// // 已存在的键（take）
 /// match set.entry("c") {
 ///     Entry::Vacant(_) => unreachable!(),
 ///     Entry::Occupied(view) => {
@@ -164,7 +164,7 @@ impl<T: Debug + Ord, A: AllocatorClone> Debug for OccupiedEntry<'_, T, A> {
 /// entry_v.insert();
 /// assert!(set.contains("a") && set.len() == 1);
 ///
-/// // Nonexistent key (insert)
+/// // 不存在的键（insert）
 /// match set.entry("b") {
 ///     Entry::Vacant(view) => view.insert(),
 ///     Entry::Occupied(_) => unreachable!(),
@@ -222,11 +222,11 @@ impl<'a, T: Ord, A: AllocatorClone> Entry<'a, T, A> {
     ///
     /// let mut set = BTreeSet::new();
     ///
-    /// // nonexistent key
+    /// // 不存在的键
     /// set.entry("poneyland").or_insert();
     /// assert!(set.contains("poneyland"));
     ///
-    /// // existing key
+    /// // 已存在的键
     /// set.entry("poneyland").or_insert();
     /// assert!(set.contains("poneyland"));
     /// assert_eq!(set.len(), 1);
@@ -251,9 +251,9 @@ impl<'a, T: Ord, A: AllocatorClone> Entry<'a, T, A> {
     /// let mut set = BTreeSet::new();
     /// set.entry("poneyland").or_insert();
     ///
-    /// // existing key
+    /// // 已存在的键
     /// assert_eq!(set.entry("poneyland").get(), &"poneyland");
-    /// // nonexistent key
+    /// // 不存在的键
     /// assert_eq!(set.entry("horseland").get(), &"horseland");
     /// ```
     #[inline]

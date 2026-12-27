@@ -1,0 +1,36 @@
+{"id":"library/std/src/sync/mpsc.rs:69:c3dc0c0c2306","translation":"//! // 其中 tx 是发送的那一半（tx 指 transmission，发送），rx 是接收的"}
+{"id":"library/std/src/sync/mpsc.rs:70:81feef780eda","translation":"//! // 那一半（rx 指 receiving，接收）。"}
+{"id":"library/std/src/sync/mpsc.rs:90:c49d6af39728","translation":"//! // 调用 recv() 会返回一个错误，因为这个通道已经"}
+{"id":"library/std/src/sync/mpsc.rs:91:669635834c1e","translation":"//! // 挂断了（或者已经被释放）"}
+{"id":"library/std/src/sync/mpsc.rs:105:068f643af222","translation":"//!     // 这会等待父线程（启动了当前线程的那个线程）开始接收"}
+{"id":"library/std/src/sync/mpsc.rs:120:fc8ba2155b11","translation":"//!     // 这里即使不用线程和克隆，结果也一样"}
+{"id":"library/std/src/sync/mpsc.rs:121:ef3fb62b5723","translation":"//!     // 因为仍然会剩下一个 `tx`。"}
+{"id":"library/std/src/sync/mpsc.rs:123:eb3d5f96952e","translation":"//!     // 克隆出来的 tx 在线程里被丢弃"}
+{"id":"library/std/src/sync/mpsc.rs:127:106d02d0e9db","translation":"//! // 丢弃最后一个 sender，让 `rx` 不再等待消息。"}
+{"id":"library/std/src/sync/mpsc.rs:128:6e9376bf1e5c","translation":"//! // 如果我们把这一行注释掉，程序就不会结束。"}
+{"id":"library/std/src/sync/mpsc.rs:129:3f344646b696","translation":"//! // `rx` 要得到 `Err`，需要把**所有** `tx` 都丢弃。"}
+{"id":"library/std/src/sync/mpsc.rs:132:0174dea7140f","translation":"//! // 无界（容量没有上限）的接收端等待所有发送端结束。"}
+{"id":"library/std/src/sync/mpsc.rs:171:993f6ade2424","translation":"///     thread::sleep(Duration::from_secs(2)); // 阻塞两秒钟"}
+{"id":"library/std/src/sync/mpsc.rs:175:f215242a6cdd","translation":"/// println!(\"{}\", recv.recv().unwrap()); // 立刻就收到了"}
+{"id":"library/std/src/sync/mpsc.rs:177:9a0c852bd5ca","translation":"/// println!(\"{}\", recv.recv().unwrap()); // 2 秒后才收到"}
+{"id":"library/std/src/sync/mpsc.rs:248:88e45ae621cc","translation":"/// // 缓冲区（暂存消息的地方）里现在还什么都没有"}
+{"id":"library/std/src/sync/mpsc.rs:259:105d7d1c2a6d","translation":"/// thread::sleep(Duration::from_secs(2)); // 阻塞（停下来等待）两秒"}
+{"id":"library/std/src/sync/mpsc.rs:323:faa34887cc42","translation":"/// // 第一个线程（独立运行的一段程序）拥有 sender"}
+{"id":"library/std/src/sync/mpsc.rs:328:729831fccef3","translation":"/// // 第二个线程拥有 sender2"}
+{"id":"library/std/src/sync/mpsc.rs:367:33d578ba32b3","translation":"/// // 创建一个缓冲区大小为 2 的 sync_channel"}
+{"id":"library/std/src/sync/mpsc.rs:371:1037d5b05aa4","translation":"/// // 第一个线程拥有 sync_sender"}
+{"id":"library/std/src/sync/mpsc.rs:377:db987a8254e0","translation":"/// // 第二个线程拥有 sync_sender2"}
+{"id":"library/std/src/sync/mpsc.rs:380:664908b992ae","translation":"///     // 因为缓冲区满了，线程现在会阻塞"}
+{"id":"library/std/src/sync/mpsc.rs:389:de2f61967db3","translation":"/// // 现在会打印出 \"Thread unblocked!\""}
+{"id":"library/std/src/sync/mpsc.rs:537:bc77c89e29b8","translation":"/// // 另起一个线程，做一项很耗时的计算"}
+{"id":"library/std/src/sync/mpsc.rs:543:3410211e3272","translation":"/// // 先做一会儿有用的工作"}
+{"id":"library/std/src/sync/mpsc.rs:545:32307ab67f85","translation":"/// // 来看看刚才那个答案是什么"}
+{"id":"library/std/src/sync/mpsc.rs:587:bf228ffa5bfb","translation":"/// // 这一句会立刻返回"}
+{"id":"library/std/src/sync/mpsc.rs:591:56619d412543","translation":"///     // 这里会阻塞，直到上一条消息被接收"}
+{"id":"library/std/src/sync/mpsc.rs:633:e04a26cfc077","translation":"    /// // 这次发送总是成功"}
+{"id":"library/std/src/sync/mpsc.rs:636:473f23efeda4","translation":"    /// // 这次发送会失败，因为接收端已经不在了"}
+{"id":"library/std/src/sync/mpsc.rs:778:77f853ee4a92","translation":"    /// // 创建一个缓冲区大小为 0 的会合（rendezvous，收发双方必须同时到场）sync_channel"}
+{"id":"library/std/src/sync/mpsc.rs:784:8ff5c4db9c0f","translation":"    ///    // 现在线程被阻塞，直到消息被接收"}
+{"id":"library/std/src/sync/mpsc.rs:815:51cba10c3491","translation":"    /// // 创建一个缓冲区大小为 1 的 sync_channel"}
+{"id":"library/std/src/sync/mpsc.rs:819:6661382ab9a7","translation":"    /// // 第一个线程拥有 sync_sender"}
+{"id":"library/std/src/sync/mpsc.rs:823:a77889cdd2f5","translation":"    ///     // 线程被阻塞"}

@@ -23,20 +23,20 @@ use crate::sys::sync as sys;
 ///
 /// let lock = RwLock::new(5);
 ///
-/// // many reader locks can be held at once
+/// // 一次可以同时持有很多个读锁（只用来读数据的锁）
 /// {
 ///     let r1 = lock.read();
 ///     let r2 = lock.read();
 ///     assert_eq!(*r1, 5);
 ///     assert_eq!(*r2, 5);
-/// } // read locks are dropped at this point
+/// } // 读锁到这个时候就被丢弃了
 ///
-/// // only one write lock may be held, however
+/// // 不过，写锁（用来改数据的锁）一次只能持有一个
 /// {
 ///     let mut w = lock.write();
 ///     *w += 1;
 ///     assert_eq!(*w, 6);
-/// } // write lock is dropped here
+/// } // 写锁在这里被丢弃
 /// ```
 #[unstable(feature = "nonpoison_rwlock", issue = "134645")]
 #[cfg_attr(not(test), rustc_diagnostic_item = "NonPoisonRwLock")]
@@ -736,12 +736,12 @@ impl<'rwlock, T: ?Sized> RwLockWriteGuard<'rwlock, T> {
     ///
     /// let rw = Arc::new(RwLock::new(1));
     ///
-    /// // Put the lock in write mode.
+    /// // 把这把锁切到写模式。
     /// let mut main_write_guard = rw.write();
     ///
     /// let rw_clone = rw.clone();
     /// let evil_handle = std::thread::spawn(move || {
-    ///     // This will not return until the main thread drops the `main_read_guard`.
+    ///     // 在主线程丢弃 `main_read_guard` 之前，这里不会返回。
     ///     let mut evil_guard = rw_clone.write();
     ///
     ///     assert_eq!(*evil_guard, 2);
@@ -750,10 +750,10 @@ impl<'rwlock, T: ?Sized> RwLockWriteGuard<'rwlock, T> {
     ///
     /// *main_write_guard = 2;
     ///
-    /// // Atomically downgrade the write guard into a read guard.
+    /// // 以原子（atomic，一步完成、中间不会被打断）的方式，把写守卫（guard）降级成读守卫。
     /// let main_read_guard = RwLockWriteGuard::downgrade(main_write_guard);
     ///
-    /// // Since `downgrade` is atomic, the writer thread cannot have changed the protected data.
+    /// // 因为 `downgrade` 是原子的，写线程不可能改动过被保护的数据。
     /// assert_eq!(*main_read_guard, 2, "`downgrade` was not atomic");
     /// #
     /// # drop(main_read_guard);

@@ -16,20 +16,20 @@ use crate::ops::{Add, Div, Mul, Neg, Sub};
 /// let x = Complex { re: 5.0, im: 9.0 };
 /// let y = Complex::new(2.0, 3.0);
 ///
-/// // Scalar addition and subtraction operate on the real component.
+/// // 标量（普通的数）的加法和减法作用在实部上。
 /// assert_eq!(x + 1.0, Complex::new(6.0, 9.0));
 /// assert_eq!(x - 1.0, Complex::new(4.0, 9.0));
 ///
-/// // Complex addition and subtraction operate on each component separately.
+/// // 复数的加法和减法分别作用在各个分量上。
 /// assert_eq!(x + y, Complex::new(7.0, 12.0));
 /// assert_eq!(x - y, Complex::new(3.0, 6.0));
 ///
-/// // Negation occurs on both components.
-/// // Geometrically this is a rotation by 180 degrees.
+/// // 取负会同时作用在两个分量上。
+/// // 从几何上看，这是旋转 180 度。
 /// assert_eq!(-x, Complex::new(-5.0, -9.0));
 ///
-/// // The conjugate negates only the imaginary component.
-/// // Geometrically this is a reflection across the real axis.
+/// // 求共轭只会把虚部取负。
+/// // 从几何上看，这是关于实轴的镜像反射。
 /// assert_eq!(x.conjugate(), Complex::new(5.0, -9.0));
 /// ```
 ///
@@ -49,7 +49,7 @@ use crate::ops::{Add, Div, Mul, Neg, Sub};
 /// assert_eq!(Complex::new(1.0, 2.0) * Complex::new(3.0, 4.0), Complex::new(-5.0, 10.0));
 /// assert_eq!(Complex::new(2.0, 11.0) / Complex::new(2.0, 1.0), Complex::new(3.0, 4.0));
 ///
-/// // The textbook algorithm would return NaN + NaNi for these inputs.
+/// // 按教科书上的算法，对这些输入会得到 NaN + NaNi。
 /// assert_eq!(
 ///     Complex::new(1.0, 0.0) * Complex::new(f64::INFINITY, f64::INFINITY),
 ///     Complex::new(f64::INFINITY, f64::INFINITY)

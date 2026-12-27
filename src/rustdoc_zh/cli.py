@@ -142,6 +142,7 @@ def main(argv: list[str] | None = None) -> int:
             write_catalog(args.output, args.rust_version, crates, records, report, force=args.force)
             print(f"已扫描 {report['files_scanned']} 个 Rust 文件")
             print(f"共提取 {report['doc_lines']} 行文档注释，其中可翻译 {report['translatable_lines']} 行")
+            print(f"（里面有 {report['example_comment_lines']} 行是示例代码里的注释）")
             print(
                 f"另有 {report['attribute_doc_translatable_lines']} 行 #[doc = …] 属性文档、"
                 f"{report['markdown_files']} 个 Markdown 文档里的 {report['markdown_translatable_lines']} 行可翻译"

@@ -38,29 +38,29 @@ use crate::{intrinsics, ub_checks};
 /// 就更有可能出现。
 /// ```
 /// fn prepare_inputs(divisors: &mut Vec<u32>) {
-///     // Note to future-self when making changes: The invariant established
-///     // here is NOT checked in `do_computation()`; if this changes, you HAVE
-///     // to change `do_computation()`.
+///     // 给以后要修改代码的自己留个备注：这里建立的不变量（始终要成立的条件）
+///     // 在 `do_computation()` 里并没有被检查；如果这一点变了，你必须
+///     // 修改 `do_computation()`。
 ///     divisors.retain(|divisor| *divisor != 0)
 /// }
 ///
-/// /// # Safety
-/// /// All elements of `divisor` must be non-zero.
+/// /// # 安全要求
+/// /// `divisor` 的所有元素都必须非零。
 /// unsafe fn do_computation(i: u32, divisors: &[u32]) -> u32 {
 ///     divisors.iter().fold(i, |acc, divisor| {
-///         // Convince the compiler that a division by zero can't happen here
-///         // and a check is not needed below.
+///         // 让编译器相信这里不会发生除以零
+///         // 因此下面不需要检查。
 ///         if *divisor == 0 {
-///             // Safety: `divisor` can't be zero because of `prepare_inputs`,
-///             // but the compiler does not know about this. We *promise*
-///             // that we always call `prepare_inputs`.
+///             // Safety: 由于有 `prepare_inputs`，`divisor` 不可能为零，
+///             // 但编译器并不知道这一点。我们*承诺*
+///             // 总会调用 `prepare_inputs`。
 ///             unsafe { std::hint::unreachable_unchecked() }
 ///         }
-///         // The compiler would normally introduce a check here that prevents
-///         // a division by zero. However, if `divisor` was zero, the branch
-///         // above would reach what we explicitly marked as unreachable.
-///         // The compiler concludes that `divisor` can't be zero at this point
-///         // and removes the - now proven useless - check.
+///         // 正常情况下，编译器会在这里加入一个检查，用来防止
+///         // 除以零。然而，如果 `divisor` 是零，那么上面这个分支
+///         // 就会到达我们明确标记为不可到达的地方。
+///         // 于是编译器推断出 `divisor` 在这里不可能是零，
+///         // 并删掉了这个现在已经证明没有用的检查。
 ///         acc / divisor
 ///     })
 /// }
@@ -68,7 +68,7 @@ use crate::{intrinsics, ub_checks};
 /// let mut divisors = vec![2, 0, 4];
 /// prepare_inputs(&mut divisors);
 /// let result = unsafe {
-///     // Safety: prepare_inputs() guarantees that divisors is non-zero
+///     // Safety: prepare_inputs() 保证 divisors 不为零
 ///     do_computation(100, &divisors)
 /// };
 /// assert_eq!(result, 12);
@@ -85,9 +85,9 @@ use crate::{intrinsics, ub_checks};
 /// fn div_1(a: u32, b: u32) -> u32 {
 ///     use std::hint::unreachable_unchecked;
 ///
-///     // `b.saturating_add(1)` is always positive (not zero),
-///     // hence `checked_div` will never return `None`.
-///     // Therefore, the else branch is unreachable.
+///     // `b.saturating_add(1)` 总是正数（不为零），
+///     // 因此 `checked_div` 永远不会返回 `None`。
+///     // 所以，else 分支是不可到达的。
 ///     a.checked_div(b.saturating_add(1))
 ///         .unwrap_or_else(|| unsafe { unreachable_unchecked() })
 /// }
@@ -150,17 +150,17 @@ pub const unsafe fn unreachable_unchecked() -> ! {
 /// ```
 /// use core::hint;
 ///
-/// /// # Safety
+/// /// # 安全要求
 /// ///
-/// /// `p` must be nonnull and valid
+/// /// `p` 必须非空且有效
 /// pub unsafe fn next_value(p: *const i32) -> i32 {
-///     // SAFETY: caller invariants guarantee that `p` is not null
+///     // SAFETY: 调用方须遵守的不变量保证 `p` 不是空指针
 ///     unsafe { hint::assert_unchecked(!p.is_null()) }
 ///
 ///     if p.is_null() {
 ///         return -1;
 ///     } else {
-///         // SAFETY: caller invariants guarantee that `p` is valid
+///         // SAFETY: 调用方须遵守的不变量保证 `p` 是有效的
 ///         unsafe { *p + 1 }
 ///     }
 /// }
@@ -237,27 +237,27 @@ pub const unsafe fn assert_unchecked(cond: bool) {
 /// use std::sync::Arc;
 /// use std::{hint, thread};
 ///
-/// // A shared atomic value that threads will use to coordinate
+/// // 一个共享的原子值（原子表示多线程同时访问也安全），线程们用它来协调
 /// let live = Arc::new(AtomicBool::new(false));
 ///
-/// // In a background thread we'll eventually set the value
+/// // 在一个后台线程里，我们最终会把这个值设置好
 /// let bg_work = {
 ///     let live = live.clone();
 ///     thread::spawn(move || {
-///         // Do some work, then make the value live
+///         // 做一些工作，然后让这个值生效
 ///         do_some_work();
 ///         live.store(true, Ordering::Release);
 ///     })
 /// };
 ///
-/// // Back on our current thread, we wait for the value to be set
+/// // 回到我们当前所在的线程，我们等待这个值被设置
 /// while !live.load(Ordering::Acquire) {
-///     // The spin loop is a hint to the CPU that we're waiting, but probably
-///     // not for very long
+///     // 自旋循环（spin loop）是在提示 CPU 我们正在等待，不过大概
+///     // 不会等很久
 ///     hint::spin_loop();
 /// }
 ///
-/// // The value is now set
+/// // 现在这个值已经设置好了
 /// # fn do_some_work() {}
 /// do_some_work();
 /// bg_work.join()?;
@@ -375,7 +375,7 @@ pub fn spin_loop() {
 /// ```
 /// use std::hint::black_box;
 ///
-/// // Same `contains` function.
+/// // 同样的 `contains` 函数。
 /// fn contains(haystack: &[&str], needle: &str) -> bool {
 ///     haystack.iter().any(|x| x == &needle)
 /// }
@@ -384,10 +384,10 @@ pub fn spin_loop() {
 ///     let haystack = vec!["abc", "def", "ghi", "jkl", "mno"];
 ///     let needle = "ghi";
 ///     for _ in 0..10 {
-///         // Force the compiler to run `contains`, even though it is a pure function whose
-///         // results are unused.
+///         // 强制编译器运行 `contains`，尽管它是一个纯函数（没有副作用的函数），
+///         // 而且结果并没有被用到。
 ///         black_box(contains(
-///             // Prevent the compiler from making assumptions about the input.
+///             // 防止编译器对输入做出假设。
 ///             black_box(&haystack),
 ///             black_box(needle),
 ///         ));
@@ -419,13 +419,13 @@ pub fn spin_loop() {
 /// let zero = 0;
 /// let five = 5;
 ///
-/// // The compiler will see this and remove the `* five` call, because it knows that multiplying
-/// // any integer by 0 will result in 0.
+/// // 编译器看到这行代码时会删掉 `* five` 这个运算，因为它知道把任何整数
+/// // 乘以 0 的结果都是 0。
 /// let c = zero * five;
 ///
-/// // Adding `black_box` here disables the compiler's ability to reason about the first operand in the multiplication.
-/// // It is forced to assume that it can be any possible number, so it cannot remove the `* five`
-/// // operation.
+/// // 在这里加上 `black_box`，编译器就没法对乘法里的第一个操作数进行推理了。
+/// // 它只能假定这个操作数可能是任何数，所以不能删掉 `* five`
+/// // 这个运算。
 /// let c = black_box(zero) * five;
 /// ```
 ///
@@ -437,20 +437,20 @@ pub fn spin_loop() {
 /// ```
 /// use std::hint::black_box;
 ///
-/// // This is a simple function that increments its input by 1. Note that it is pure, meaning it
-/// // has no side-effects. This function has no effect if its result is unused. (An example of a
-/// // function *with* side-effects is `println!()`.)
+/// // 这是一个把输入加 1 的简单函数。注意它是纯函数，也就是说它
+/// // 没有副作用。如果它的结果没被用到，这个函数就等于没有任何效果。（*有*副作用的函数的
+/// // 一个例子是 `println!()`。）
 /// fn increment(x: u8) -> u8 {
 ///     x + 1
 /// }
 ///
-/// // Here, we call `increment` but discard its result. The compiler, seeing this and knowing that
-/// // `increment` is pure, will eliminate this function call entirely. This may not be desired,
-/// // though, especially if we're trying to track how much time `increment` takes to execute.
+/// // 这里我们调用了 `increment`，却丢弃了它的结果。编译器看到这一点，并且知道
+/// // `increment` 是纯函数，就会把这个函数调用整个删掉。这可能不是我们想要的，
+/// // 尤其是当我们想要统计 `increment` 的执行时间的时候。
 /// let _ = increment(black_box(5));
 ///
-/// // Here, we force `increment` to be executed. This is because the compiler treats `black_box`
-/// // as if it has side-effects, and thus must compute its input.
+/// // 这里我们强制 `increment` 被执行。这是因为编译器把 `black_box` 当作
+/// // 一个有副作用的东西，因此必须计算出它的输入。
 /// let _ = black_box(increment(black_box(5)));
 /// ```
 ///
@@ -464,10 +464,10 @@ pub fn spin_loop() {
 /// ```
 /// use std::hint::black_box;
 ///
-/// // The compiler sees this...
+/// // 编译器看到的是这个……
 /// let y = black_box(5 * 10);
 ///
-/// // ...as this. As such, it will likely simplify `5 * 10` to just `50`.
+/// // ……就像这样。因此，它很可能会把 `5 * 10` 简化成 `50`。
 /// let _0 = 5 * 10;
 /// let y = black_box(_0);
 /// ```
@@ -479,7 +479,7 @@ pub fn spin_loop() {
 /// ```
 /// use std::hint::black_box;
 ///
-/// // No assumptions can be made about either operand, so the multiplication is not optimized out.
+/// // 对两个操作数都不能做任何假设，所以这个乘法不会被优化掉。
 /// let y = black_box(5) * black_box(10);
 /// ```
 ///
@@ -520,7 +520,7 @@ pub const fn black_box<T>(dummy: T) -> T {
 ///     };
 /// }
 ///
-/// // Implementation detail of make_error! macro.
+/// // make_error! 宏的实现细节。
 /// #[doc(hidden)]
 /// pub fn make_error(args: fmt::Arguments<'_>) -> Error {
 ///     Error(/* ... */)
@@ -528,7 +528,7 @@ pub const fn black_box<T>(dummy: T) -> T {
 ///
 /// fn demo() -> Option<Error> {
 ///     if true {
-///         // Oops, meant to write `return Some(make_error!("..."));`
+///         // 哎呀，本来想写的是 `return Some(make_error!("..."));`
 ///         Some(make_error!("..."));
 ///     }
 ///     None
@@ -554,8 +554,8 @@ pub const fn black_box<T>(dummy: T) -> T {
 ///
 ///   #[test]
 ///   fn t() {
-///       // Assert that `f` returns error if passed an empty string.
-///       // A value of type `Error` is unused here but that's not a problem.
+///       // 断言 `f` 在传入空字符串时返回错误。
+///       // 这里有一个 `Error` 类型的值没被用到，但这不是问题。
 ///       f("").unwrap_err();
 ///   }
 ///   ```
@@ -587,17 +587,17 @@ pub const fn black_box<T>(dummy: T) -> T {
 ///   # }
 ///   #
 ///   async fn f() {
-///       // Using `let` inside the make_error expansion causes temporaries like
-///       // `unsync()` to drop at the semicolon of that `let` statement, which
-///       // is prior to the await point. They would otherwise stay around until
-///       // the semicolon on *this* statement, which is after the await point,
-///       // and the enclosing Future would not implement Send.
+///       // 在 make_error 的展开结果里使用 `let`，会让像
+///       // `unsync()` 这样的临时值在那条 `let` 语句的分号处就被丢弃（drop），而那
+///       // 是在 await 点之前。否则它们会一直存活到
+///       // *本*语句的分号处，那是在 await 点之后，
+///       // 这样外层的 Future 就不会实现 Send 了。
 ///       log(make_error!("look: {:p}", unsync())).await;
 ///   }
 ///
 ///   async fn log(error: Error) {/* ... */}
 ///
-///   // Returns something without a Sync impl.
+///   // 返回一个没有实现 Sync 的东西。
 ///   fn unsync() -> *const () {
 ///       0 as *const ()
 ///   }
@@ -651,7 +651,7 @@ pub const fn must_use<T>(value: T) -> T {
 ///         false => println!("this branch is unlikely to be taken"),
 ///     }
 ///
-///     // Use outside of a branch condition may still influence a nearby branch
+///     // 在分支条件之外使用，仍然可能影响附近的一个分支
 ///     let cond = likely(x != 0);
 ///     if cond {
 ///         println!("this branch is likely to be taken");
@@ -701,7 +701,7 @@ pub const fn likely(b: bool) -> bool {
 ///         false => println!("this branch is likely to be taken"),
 ///     }
 ///
-///     // Use outside of a branch condition may still influence a nearby branch
+///     // 在分支条件之外使用，仍然可能影响附近的一个分支
 ///     let cond = unlikely(x != 0);
 ///     if cond {
 ///         println!("this branch is unlikely to be taken");
@@ -728,9 +728,9 @@ pub const fn unlikely(b: bool) -> bool {
 ///
 /// fn foo(x: &[i32]) {
 ///     if let Some(first) = x.get(0) {
-///         // this is the fast path
+///         // 这是快速路径
 ///     } else {
-///         // this path is unlikely
+///         // 这条路径不太可能走到
 ///         cold_path();
 ///     }
 /// }
@@ -739,8 +739,8 @@ pub const fn unlikely(b: bool) -> bool {
 ///     match x {
 ///         1 => 10,
 ///         2 => 100,
-///         3 => { cold_path(); 1000 }, // this branch is unlikely
-///         _ => { cold_path(); 10000 }, // this is also unlikely
+///         3 => { cold_path(); 1000 }, // 这个分支不太可能走到
+///         _ => { cold_path(); 10000 }, // 这个也不太可能
 ///     }
 /// }
 /// ```
@@ -937,9 +937,9 @@ impl Locality {
 /// use std::hint::{Locality, prefetch_read};
 /// use std::mem::size_of_val;
 ///
-/// // Prefetch all of `slice` into the L1 cache.
+/// // 把整个 `slice` 预取（提前加载）到 L1 缓存中。
 /// fn prefetch_slice<T>(slice: &[T]) {
-///     // On most systems the cache line size is 64 bytes.
+///     // 在大多数系统上，缓存行（一次读入缓存的一小块数据）的大小是 64 字节。
 ///     for offset in (0..size_of_val(slice)).step_by(64) {
 ///         prefetch_read(slice.as_ptr().wrapping_add(offset), Locality::L1);
 ///     }

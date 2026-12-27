@@ -78,34 +78,34 @@
 //! 我们来做一个名为 `Counter` 的迭代器，让它从 `1` 数到 `5`：
 //!
 //! ```
-//! // First, the struct:
+//! // 首先是结构体：
 //!
-//! /// An iterator which counts from one to five
+//! /// 一个从一数到五的迭代器
 //! struct Counter {
 //!     count: usize,
 //! }
 //!
-//! // we want our count to start at one, so let's add a new() method to help.
-//! // This isn't strictly necessary, but is convenient. Note that we start
-//! // `count` at zero, we'll see why in `next()`'s implementation below.
+//! // 我们希望计数从一开始，所以加一个 new() 方法来帮忙。
+//! // 这并不是严格必需的，但很方便。注意，我们让
+//! // `count` 从零开始，至于为什么，看看下面 `next()` 的实现就知道了。
 //! impl Counter {
 //!     fn new() -> Counter {
 //!         Counter { count: 0 }
 //!     }
 //! }
 //!
-//! // Then, we implement `Iterator` for our `Counter`:
+//! // 接着，我们为我们的 `Counter` 实现 `Iterator`：
 //!
 //! impl Iterator for Counter {
-//!     // we will be counting with usize
+//!     // 我们将用 usize 来计数
 //!     type Item = usize;
 //!
-//!     // next() is the only required method
+//!     // next() 是唯一必须实现的方法
 //!     fn next(&mut self) -> Option<Self::Item> {
-//!         // Increment our count. This is why we started at zero.
+//!         // 把我们的计数加一。这就是我们从零开始的原因。
 //!         self.count += 1;
 //!
-//!         // Check to see if we've finished counting or not.
+//!         // 检查我们是否已经数完了。
 //!         if self.count < 6 {
 //!             Some(self.count)
 //!         } else {
@@ -114,7 +114,7 @@
 //!     }
 //! }
 //!
-//! // And now we can use it!
+//! // 现在我们可以使用它了！
 //!
 //! let mut counter = Counter::new();
 //!
@@ -222,7 +222,7 @@
 //! for x in values.iter() {
 //!     assert_eq!(*x, 42);
 //! }
-//! assert_eq!(values.len(), 1); // `values` is still owned by this function.
+//! assert_eq!(values.len(), 1); // `values` 仍然由这个函数自己拥有。
 //! ```
 //!
 //! 如果一个集合类型 `C` 提供了 `iter()`，那么它通常也会
@@ -300,7 +300,7 @@
 //! let v = vec![1, 2, 3, 4, 5];
 //!
 //! v.iter().for_each(|x| println!("{x}"));
-//! // or
+//! // 或者
 //! for x in &v {
 //!     println!("{x}");
 //! }
@@ -345,8 +345,8 @@
 //!
 //! ```no_run
 //! let ones = std::iter::repeat(1);
-//! let least = ones.min().unwrap(); // Oh no! An infinite loop!
-//! // `ones.min()` causes an infinite loop, so we won't reach this point!
+//! let least = ones.min().unwrap(); // 糟了！这是无限循环！
+//! // `ones.min()` 会导致无限循环，所以我们永远到不了这里！
 //! println!("The smallest number one is {least}.");
 //! ```
 //!

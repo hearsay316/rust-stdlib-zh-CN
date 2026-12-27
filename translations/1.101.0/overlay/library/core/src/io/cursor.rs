@@ -32,7 +32,7 @@ use crate::io::{self, ErrorKind, IoSlice, SeekFrom, Write};
 /// use std::io::{self, SeekFrom};
 /// use std::fs::File;
 ///
-/// // a library function we've written
+/// // 我们写的一个库函数
 /// fn write_ten_bytes_at_end<W: Write + Seek>(mut writer: W) -> io::Result<()> {
 ///     writer.seek(SeekFrom::End(-10))?;
 ///
@@ -40,28 +40,28 @@ use crate::io::{self, ErrorKind, IoSlice, SeekFrom, Write};
 ///         writer.write(&[i])?;
 ///     }
 ///
-///     // all went well
+///     // 一切顺利
 ///     Ok(())
 /// }
 ///
 /// # fn foo() -> io::Result<()> {
-/// // Here's some code that uses this library function.
+/// // 下面是使用这个库函数的代码。
 /// //
-/// // We might want to use a BufReader here for efficiency, but let's
-/// // keep this example focused.
+/// // 为了提高效率，我们或许想在这里用 BufReader，但还是
+/// // 让这个示例保持简洁。
 /// let mut file = File::create("foo.txt")?;
-/// // First, we need to allocate 10 bytes to be able to write into.
+/// // 首先，我们需要分配（申请）10 个字节，这样才能往里面写东西。
 /// file.set_len(10)?;
 ///
 /// write_ten_bytes_at_end(&mut file)?;
 /// # Ok(())
 /// # }
 ///
-/// // now let's write a test
+/// // 现在来写一个测试
 /// #[test]
 /// fn test_writes_bytes() {
-///     // setting up a real File is much slower than an in-memory buffer,
-///     // let's use a cursor instead
+///     // 准备一个真正的 File 比用内存里的缓冲区慢得多，
+///     // 我们改用 Cursor（游标）吧
 ///     use std::io::Cursor;
 ///     let mut buff = Cursor::new(vec![0; 15]);
 ///

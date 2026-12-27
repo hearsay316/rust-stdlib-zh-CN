@@ -69,9 +69,9 @@
 //! struct AddrTracker(Option<usize>);
 //!
 //! impl AddrTracker {
-//!     // If we haven't checked the addr of self yet, store the current
-//!     // address. If we have, confirm that the current address is the same
-//!     // as it was last time, or else panic.
+//!     // 如果还没有检查过 self 的地址，就记下当前的
+//!     // 地址。如果已经检查过，就确认当前的地址与
+//!     // 上一次相同，否则 panic。
 //!     fn check_for_move(&mut self) {
 //!         let current_addr = self as *mut Self as usize;
 //!         match self.0 {
@@ -81,15 +81,15 @@
 //!     }
 //! }
 //!
-//! // Create a tracker and store the initial address
+//! // 创建一个跟踪器，并记下初始地址
 //! let mut tracker = AddrTracker::default();
 //! tracker.check_for_move();
 //!
-//! // Here we shadow the variable. This carries a semantic move, and may therefore also
-//! // come with a mechanical memory *move*
+//! // 这里我们遮蔽（用同名新变量盖住旧变量）了这个变量。这代表一次语义上的移动，因此也可能
+//! // 带来一次物理上的内存*移动*
 //! let mut tracker = tracker;
 //!
-//! // May panic!
+//! // 可能会 panic！
 //! // tracker.check_for_move();
 //! ```
 //!
@@ -293,9 +293,9 @@
 //! #[derive(Default)]
 //! struct AddrTracker {
 //!     prev_addr: Option<usize>,
-//!     // remove auto-implemented `Unpin` bound to mark this type as having some
-//!     // address-sensitive state. This is essential for our expected pinning
-//!     // guarantees to work, and is discussed more below.
+//!     // 去掉自动实现的 `Unpin` 约束，以表明这个类型带有一些
+//!     // 对地址敏感的状态。这对我们期望的固定（pinning）
+//!     // 保证能够成立必不可少，下文会进一步讨论。
 //!     _pin: PhantomPinned,
 //! }
 //!
@@ -304,7 +304,7 @@
 //!         let current_addr = &*self as *const Self as usize;
 //!         match self.prev_addr {
 //!             None => {
-//!                 // SAFETY: we do not move out of self
+//!                 // SAFETY: 我们不会把值从 self 中移出
 //!                 let self_data_mut = unsafe { self.get_unchecked_mut() };
 //!                 self_data_mut.prev_addr = Some(current_addr);
 //!             },
@@ -313,19 +313,19 @@
 //!     }
 //! }
 //!
-//! // 1. Create the value, not yet in an address-sensitive state
+//! // 1. 创建这个值，此时它还没有进入对地址敏感的状态
 //! let tracker = AddrTracker::default();
 //!
-//! // 2. Pin the value by putting it behind a pinning pointer, thus putting
-//! // it into an address-sensitive state
+//! // 2. 把这个值放到一个固定指针后面来固定（pin）它，从而使它
+//! // 进入对地址敏感的状态
 //! let mut ptr_to_pinned_tracker: Pin<&mut AddrTracker> = pin!(tracker);
 //! ptr_to_pinned_tracker.as_mut().check_for_move();
 //!
-//! // Trying to access `tracker` or pass `ptr_to_pinned_tracker` to anything that requires
-//! // mutable access to a non-pinned version of it will no longer compile
+//! // 试图访问 `tracker`，或者把 `ptr_to_pinned_tracker` 传给任何需要
+//! // 以可变方式访问它未固定版本的东西，都不再能通过编译
 //!
-//! // 3. We can now assume that the tracker value will never be moved, thus
-//! // this will never panic!
+//! // 3. 现在我们可以认为这个跟踪器的值永远不会被移动，因此
+//! // 这永远不会 panic！
 //! ptr_to_pinned_tracker.as_mut().check_for_move();
 //! ```
 //!
@@ -409,62 +409,62 @@
 //! use std::marker::PhantomPinned;
 //! use std::ptr::NonNull;
 //!
-//! /// This is a self-referential struct because `self.slice` points into `self.data`.
+//! /// 这是一个自引用（自己的字段指向自己内部）的结构体，因为 `self.slice` 指向 `self.data` 的内部。
 //! struct Unmovable {
-//!     /// Backing buffer.
+//!     /// 底层缓冲区（真正存放数据的地方）。
 //!     data: [u8; 64],
-//!     /// Points at `self.data` which we know is itself non-null. Raw pointer because we can't do
-//!     /// this with a normal reference.
+//!     /// 指向 `self.data`，我们知道它本身不为空。用裸指针（不经安全检查的指针）是因为用普通引用
+//!     /// 做不到这一点。
 //!     slice: NonNull<[u8]>,
-//!     /// Suppress `Unpin` so that this cannot be moved out of a `Pin` once constructed.
+//!     /// 去掉 `Unpin`，这样它一旦构造完成，就不能再从 `Pin` 里被移出去。
 //!     _pin: PhantomPinned,
 //! }
 //!
 //! impl Unmovable {
-//!     /// Creates a new `Unmovable`.
+//!     /// 创建一个新的 `Unmovable`。
 //!     ///
-//!     /// To ensure the data doesn't move we place it on the heap behind a pinning Box.
-//!     /// Note that the data is pinned, but the `Pin<Box<Self>>` which is pinning it can
-//!     /// itself still be moved. This is important because it means we can return the pinning
-//!     /// pointer from the function, which is itself a kind of move!
+//!     /// 为了确保数据不会移动，我们把它放到堆上，装进一个固定用的 Box 里。
+//!     /// 注意，数据被固定了，但负责固定它的 `Pin<Box<Self>>`
+//!     /// 自己仍然可以被移动。这很重要，因为它意味着我们可以把这个固定用的
+//!     /// 指针从函数中返回，而这本身就是一种移动！
 //!     fn new() -> Pin<Box<Self>> {
 //!         let res = Unmovable {
 //!             data: [0; 64],
-//!             // We only create the pointer once the data is in place
-//!             // otherwise it will have already moved before we even started.
+//!             // 我们等数据就位之后才创建这个指针，
+//!             // 否则它在开始之前就已经移动过了。
 //!             slice: NonNull::from(&[]),
 //!             _pin: PhantomPinned,
 //!         };
-//!         // First we put the data in a box, which will be its final resting place
+//!         // 首先我们把数据放进一个 Box 里，这里就是它最终的安身之处
 //!         let mut boxed = Box::new(res);
 //!
-//!         // Then we make the slice field point to the proper part of that boxed data.
-//!         // From now on we need to make sure we don't move the boxed data.
+//!         // 然后让 slice 字段指向 box 里那份数据中正确的部分。
+//!         // 从现在起，我们必须确保不移动 box 里的数据。
 //!         boxed.slice = NonNull::from(&boxed.data);
 //!
-//!         // To do that, we pin the data in place by pointing to it with a pinning
-//!         // (`Pin`-wrapped) pointer.
+//!         // 为此，我们用一个固定用的
+//!         // （用 `Pin` 包装的）指针指向它，把数据原地固定住。
 //!         //
-//!         // `Box::into_pin` makes existing `Box` pin the data in-place without moving it,
-//!         // so we can safely do this now *after* inserting the slice pointer above, but we have
-//!         // to take care that we haven't performed any other semantic moves of `res` in between.
+//!         // `Box::into_pin` 让已有的 `Box` 原地固定数据而不移动它，
+//!         // 所以我们可以放心地在上面插入 slice 指针*之后*再这么做，但我们必须
+//!         // 注意，在这期间没有对 `res` 做过任何其他语义上的移动。
 //!         let pin = Box::into_pin(boxed);
 //!
-//!         // Now we can return the pinned (through a pinning Box) data
+//!         // 现在我们可以返回这份（通过固定用的 Box）固定住的数据了
 //!         pin
 //!     }
 //! }
 //!
 //! let unmovable: Pin<Box<Unmovable>> = Unmovable::new();
 //!
-//! // The inner pointee `Unmovable` struct will now never be allowed to move.
-//! // Meanwhile, we are free to move the pointer around.
+//! // 指针所指向的内部 `Unmovable` 结构体现在绝不允许被移动。
+//! // 与此同时，我们可以随意移动这个指针。
 //! # #[allow(unused_mut)]
 //! let mut still_unmoved = unmovable;
 //! assert_eq!(still_unmoved.slice, NonNull::from(&still_unmoved.data));
 //!
-//! // We cannot mutably dereference a `Pin<Ptr>` unless the pointee is `Unpin` or we use unsafe.
-//! // Since our type doesn't implement `Unpin`, this will fail to compile.
+//! // 除非被指向的类型是 `Unpin`，或者我们用了 unsafe，否则不能对 `Pin<Ptr>` 做可变解引用（通过它可变地访问所指的值）。
+//! // 由于我们的类型没有实现 `Unpin`，这样做将无法编译。
 //! // let mut new_unmoved = Unmovable::new();
 //! // std::mem::swap(&mut *still_unmoved, &mut *new_unmoved);
 //! ```
@@ -567,11 +567,11 @@
 //! # use std::mem::ManuallyDrop;
 //! # use std::pin::Pin;
 //! # struct Type;
-//! // Pin something inside a `ManuallyDrop`. This is fine on its own.
+//! // 把一个东西固定在 `ManuallyDrop` 里面。单这样做是没问题的。
 //! let mut pin: Pin<Box<ManuallyDrop<Type>>> = Box::pin(ManuallyDrop::new(Type));
 //!
-//! // However, creating a pinning mutable reference to the type *inside*
-//! // the `ManuallyDrop` is not!
+//! // 然而，为*内部*的类型创建一个固定用的可变引用
+//! // （即 `ManuallyDrop` 里面的类型）是不行的！
 //! let inner: Pin<&mut Type> = unsafe {
 //!     Pin::map_unchecked_mut(pin.as_mut(), |x| &mut **x)
 //! };
@@ -613,11 +613,11 @@
 //! # struct Type;
 //! impl Drop for Type {
 //!     fn drop(&mut self) {
-//!         // `new_unchecked` is okay because we know this value is never used
-//!         // again after being dropped.
+//!         // 用 `new_unchecked` 没问题，因为我们知道这个值永远不会再
+//!         // 在丢弃之后被使用。
 //!         inner_drop(unsafe { Pin::new_unchecked(self)});
 //!         fn inner_drop(this: Pin<&mut Type>) {
-//!             // Actual drop code goes here.
+//!             // 真正的 drop 代码写在这里。
 //!         }
 //!     }
 //! }
@@ -661,8 +661,8 @@
 //! # }
 //! #
 //! impl Unmovable {
-//!     // Copies the contents of `src` into `self`, fixing up the self-pointer
-//!     // in the process.
+//!     // 把 `src` 的内容复制到 `self` 里，并在这一过程中
+//!     // 修正自指针（指向自身的指针）。
 //!     fn assign(self: Pin<&mut Self>, src: Pin<&mut Self>) {
 //!         unsafe {
 //!             let unpinned_self = Pin::into_inner_unchecked(self);
@@ -754,10 +754,10 @@
 //! # struct Struct { field: Field }
 //! impl Struct {
 //!     fn field(self: Pin<&mut Self>) -> &mut Field {
-//!         // This is okay because `field` is never considered pinned, therefore we do not
-//!         // need to uphold any pinning guarantees for this field in particular. Of course,
-//!         // we must not elsewhere assume this field *is* pinned if we choose to expose
-//!         // such a method!
+//!         // 这样做没问题，因为 `field` 从来不被认为是已固定的，因此我们不需要
+//!         // 专门为这个字段维护任何固定保证。当然，
+//!         // 如果我们选择公开这样一个方法，就不能在别处假设这个字段
+//!         // *确实*是固定的！
 //!         unsafe { &mut self.get_unchecked_mut().field }
 //!     }
 //! }
@@ -782,7 +782,7 @@
 //! # struct Struct { field: Field }
 //! impl Struct {
 //!     fn field(self: Pin<&mut Self>) -> Pin<&mut Field> {
-//!         // This is okay because `field` is pinned when `self` is.
+//!         // 这样做没问题，因为 `self` 被固定时，`field` 也就被固定了。
 //!         unsafe { self.map_unchecked_mut(|s| &mut s.field) }
 //!     }
 //! }
@@ -832,10 +832,10 @@
 //!     那么我们可以这样做：
 //!     ```compile_fail
 //!     fn exploit_ref_cell<T>(mut rc: Pin<&mut RefCell<T>>) {
-//!         // Here we get pinned access to the `T`.
+//!         // 这里我们对 `T` 进行的是固定访问。
 //!         let _: Pin<&mut T> = rc.as_mut().get_pin_mut();
 //!
-//!         // And here we have `&mut T` to the same data.
+//!         // 而在这里，我们又拿到了指向同一份数据的 `&mut T`。
 //!         let shared: &RefCell<T> = rc.into_ref().get_ref();
 //!         let mut borrow = shared.borrow_mut();
 //!         let content = &mut *borrow;
@@ -998,10 +998,10 @@ pub use self::unsafe_pinned::UnsafePinned;
 /// ```
 /// use std::pin::Pin;
 ///
-/// // Create a value of a type that implements `Unpin`
+/// // 创建一个实现了 `Unpin` 的类型的值
 /// let mut unpin_future = std::future::ready(5);
 ///
-/// // Pin it by creating a pinning mutable reference to it (ready to be `poll`ed!)
+/// // 为它创建一个起固定作用的可变引用来把它固定住（可以 `poll` 它了！）
 /// let my_pinned_unpin_future: Pin<&mut _> = Pin::new(&mut unpin_future);
 /// ```
 ///
@@ -1020,10 +1020,10 @@ pub use self::unsafe_pinned::UnsafePinned;
 ///     x + 1
 /// }
 ///
-/// // Call the async function to get a future back
+/// // 调用这个 async 函数，得到一个 future（异步计算）
 /// let fut = add_one(42);
 ///
-/// // Pin the future inside a pinning box
+/// // 把这个 future 固定在一个起固定作用的 box 里
 /// let pinned_fut: Pin<Box<_>> = Box::pin(fut);
 /// ```
 ///
@@ -1044,7 +1044,7 @@ pub use self::unsafe_pinned::UnsafePinned;
 ///
 /// let boxed_fut = boxed_add_one(42);
 ///
-/// // Pin the future inside the existing box
+/// // 把这个 future 固定在已有的 box 里
 /// let pinned_fut: Pin<Box<_>> = Box::into_pin(boxed_fut);
 /// ```
 ///
@@ -1170,9 +1170,9 @@ impl<Ptr: Deref<Target: Unpin>> Pin<Ptr> {
     ///
     /// let mut val: u8 = 5;
     ///
-    /// // Since `val` doesn't care about being moved, we can safely create a "facade" `Pin`
-    /// // which will allow `val` to participate in `Pin`-bound apis  without checking that
-    /// // pinning guarantees are actually upheld.
+    /// // 由于 `val` 不在乎被移动，我们可以安全地创建一个“门面”（只是形式上的）`Pin`
+    /// // 它让 `val` 能用上以 `Pin` 为约束的 api，而不用检查
+    /// // 固定保证是否真的得到了维护。
     /// let mut pinned: Pin<&mut u8> = Pin::new(&mut val);
     /// ```
     #[inline(always)]
@@ -1197,9 +1197,9 @@ impl<Ptr: Deref<Target: Unpin>> Pin<Ptr> {
     /// let mut val: u8 = 5;
     /// let pinned: Pin<&mut u8> = Pin::new(&mut val);
     ///
-    /// // Unwrap the pin to get the underlying mutable reference to the value. We can do
-    /// // this because `val` doesn't care about being moved, so the `Pin` was just
-    /// // a "facade" anyway.
+    /// // 拆开这个 pin，取出指向该值的底层可变引用。我们可以
+    /// // 这样做，因为 `val` 不在乎被移动，所以那个 `Pin` 本来
+    /// // 就只是个“门面”。
     /// let r = Pin::into_inner(pinned);
     /// assert_eq!(*r, 5);
     /// ```
@@ -1256,11 +1256,11 @@ impl<Ptr: Deref> Pin<Ptr> {
     /// fn move_pinned_ref<T>(mut a: T, mut b: T) {
     ///     unsafe {
     ///         let p: Pin<&mut T> = Pin::new_unchecked(&mut a);
-    ///         // This should mean the pointee `a` can never move again.
+    ///         // 这应该意味着被指向的 `a` 再也不能被移动了。
     ///     }
-    ///     mem::swap(&mut a, &mut b); // Potential UB down the road ⚠️
-    ///     // The address of `a` changed to `b`'s stack slot, so `a` got moved even
-    ///     // though we have previously pinned it! We have violated the pinning API contract.
+    ///     mem::swap(&mut a, &mut b); // 往后可能有 UB（未定义行为） ⚠️
+    ///     // `a` 的地址变成了 `b` 的栈槽（栈上的位置），所以 `a` 被移动了，
+    ///     // 尽管我们之前已经固定过它！我们违反了固定 API 的约定。
     /// }
     /// ```
     /// 一个值一旦被固定，就必须保持固定直到它被丢弃（除非它的类型实现了
@@ -1275,7 +1275,7 @@ impl<Ptr: Deref> Pin<Ptr> {
     /// use std::pin::Pin;
     ///
     /// fn move_pinned_rc<T>(mut x: Rc<T>) {
-    ///     // This should mean the pointee can never move again.
+    ///     // 这应该意味着被指向的东西再也不能被移动了。
     ///     let pin = unsafe { Pin::new_unchecked(Rc::clone(&x)) };
     ///     {
     ///         let p: Pin<&T> = pin.as_ref();
@@ -1283,10 +1283,10 @@ impl<Ptr: Deref> Pin<Ptr> {
     ///     }
     ///     drop(pin);
     ///
-    ///     let content = Rc::get_mut(&mut x).unwrap(); // Potential UB down the road ⚠️
-    ///     // Now, if `x` was the only reference, we have a mutable reference to
-    ///     // data that we pinned above, which we could use to move it as we have
-    ///     // seen in the previous example. We have violated the pinning API contract.
+    ///     let content = Rc::get_mut(&mut x).unwrap(); // 往后可能有 UB（未定义行为） ⚠️
+    ///     // 现在，如果 `x` 是唯一的引用，我们就拿到了一个可变引用，它指向
+    ///     // 上面固定过的数据，我们可以用它来移动这份数据，就像在
+    ///     // 上一个例子中看到的那样。我们违反了固定 API 的约定。
     /// }
     /// ```
     ///
@@ -1302,17 +1302,17 @@ impl<Ptr: Deref> Pin<Ptr> {
     /// use std::future::Future;
     ///
     /// fn move_pinned_closure(mut x: impl Future, cx: &mut Context<'_>) {
-    ///     // Create a closure that moves `x`, and then internally uses it in a pinned way.
+    ///     // 创建一个把 `x` 移动进去的闭包，然后在闭包内部以固定的方式使用它。
     ///     let mut closure = move || unsafe {
     ///         let _ignore = Pin::new_unchecked(&mut x).poll(cx);
     ///     };
-    ///     // Call the closure, so the future can assume it has been pinned.
+    ///     // 调用这个闭包，这样这个 future 就可以认为自己已经被固定了。
     ///     closure();
-    ///     // Move the closure somewhere else. This also moves `x`!
+    ///     // 把这个闭包移到别处。这也会把 `x` 移走！
     ///     let mut moved = closure;
-    ///     // Calling it again means we polled the future from two different locations,
-    ///     // violating the pinning API contract.
-    ///     moved(); // Potential UB ⚠️
+    ///     // 再次调用它，意味着我们从两个不同的位置 poll 了同一个 future，
+    ///     // 这违反了固定 API 的约定。
+    ///     moved(); // 潜在的 UB（未定义行为） ⚠️
     /// }
     /// ```
     /// 当把一个闭包传给另一个 API 时，它可能随时移动这个闭包，所以
@@ -1328,16 +1328,16 @@ impl<Ptr: Deref> Pin<Ptr> {
     ///
     /// fn move_pinned_closure(mut x: impl Future, cx: &mut Context<'_>) {
     ///     let mut x = pin!(x);
-    ///     // Create a closure that captures `x: Pin<&mut _>`, which is safe to move.
+    ///     // 创建一个捕获了 `x: Pin<&mut _>` 的闭包，它是可以安全移动的。
     ///     let mut closure = move || {
     ///         let _ignore = x.as_mut().poll(cx);
     ///     };
-    ///     // Call the closure, so the future can assume it has been pinned.
+    ///     // 调用这个闭包，这样这个 future 就可以认为自己已经被固定了。
     ///     closure();
-    ///     // Move the closure somewhere else.
+    ///     // 把这个闭包移到别处。
     ///     let mut moved = closure;
-    ///     // Calling it again here is fine (except that we might be polling a future that already
-    ///     // returned `Poll::Ready`, but that is a separate problem).
+    ///     // 在这里再次调用它没问题（只不过我们可能正在 poll 一个已经
+    ///     // 返回了 `Poll::Ready` 的 future，但那是另一个问题）。
     ///     moved();
     /// }
     /// ```
@@ -1397,11 +1397,11 @@ impl<Ptr: DerefMut> Pin<Ptr> {
     /// # struct Type {}
     /// impl Type {
     ///     fn method(self: Pin<&mut Self>) {
-    ///         // do something
+    ///         // 做一些事情
     ///     }
     ///
     ///     fn call_method_twice(mut self: Pin<&mut Self>) {
-    ///         // `method` consumes `self`, so reborrow the `Pin<&mut Self>` via `as_mut`.
+    ///         // `method` 会消耗 `self`，所以要通过 `as_mut` 对 `Pin<&mut Self>` 重新借用。
     ///         self.as_mut().method();
     ///         self.as_mut().method();
     ///     }
@@ -2005,7 +2005,7 @@ unsafe impl<P: PinSafePointer> PinSafePointer for Pin<P> {}
 ///
 /// let pinned_foo = pin!(Foo { /* … */ });
 /// stuff(pinned_foo);
-/// // or, directly:
+/// // 或者，直接这样写：
 /// stuff(pin!(Foo { /* … */ }));
 /// ```
 ///
@@ -2029,12 +2029,12 @@ unsafe impl<P: PinSafePointer> PinSafePointer for Pin<P> {}
 /// #     }
 /// # }
 /// #
-/// /// Runs a future to completion.
+/// /// 把一个 future 运行到结束。
 /// fn block_on<Fut: Future>(fut: Fut) -> Fut::Output {
 ///     let waker_that_unparks_thread = // …
 ///         # Arc::new(ThreadWaker(thread::current())).into();
 ///     let mut cx = Context::from_waker(&waker_that_unparks_thread);
-///     // Pin the future so it can be polled.
+///     // 把这个 future 固定住，这样就能 poll 它了。
 ///     let mut pinned_fut = pin!(fut);
 ///     loop {
 ///         match pinned_fut.as_mut().poll(&mut cx) {
@@ -2058,8 +2058,8 @@ unsafe impl<P: PinSafePointer> PinSafePointer for Pin<P> {}
 /// };
 ///
 /// fn coroutine_fn() -> impl Coroutine<Yield = usize, Return = ()> /* not Unpin */ {
-///  // Allow coroutine to be self-referential (not `Unpin`)
-///  // vvvvvv        so that locals can cross yield points.
+///  // 允许协程是自引用的（不实现 `Unpin`）
+///  // vvvvvv        这样局部变量就能跨越 yield 点。
 ///     #[coroutine] static || {
 ///         let foo = String::from("foo");
 ///         let foo_ref = &foo; // ------+
@@ -2100,8 +2100,8 @@ unsafe impl<P: PinSafePointer> PinSafePointer for Pin<P> {}
 /// let x: Pin<&mut Foo> = {
 ///     let x: Pin<&mut Foo> = pin!(Foo { /* … */ });
 ///     x
-/// }; // <- Foo is dropped
-/// stuff(x); // Error: use of dropped value
+/// }; // <- Foo 在这里被丢弃
+/// stuff(x); // 错误：使用了已被丢弃的值
 /// ```
 ///
 /// <details><summary>错误信息</summary>

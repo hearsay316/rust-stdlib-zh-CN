@@ -121,7 +121,7 @@ fn foo() {
         }
     }
 
-    // fallback implementation without using AVX2
+    // 不使用 AVX2 的备用（fallback）实现
 }
 
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
@@ -253,8 +253,8 @@ fn main() {
 fn add_quickly(a: &[u8], b: &[u8], c: &mut [u8]) {
     #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
     {
-        // Note that this `unsafe` block is safe because we're testing
-        // that the `avx2` feature is indeed available on our CPU.
+        // 注意，这个 `unsafe` 代码块是安全的，因为我们在检测
+        // 我们的 CPU 确实支持 `avx2` 特性。
         if is_x86_feature_detected!("avx2") {
             return unsafe { add_quickly_avx2(a, b, c) };
         }
@@ -266,7 +266,7 @@ fn add_quickly(a: &[u8], b: &[u8], c: &mut [u8]) {
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 #[target_feature(enable = "avx2")]
 unsafe fn add_quickly_avx2(a: &[u8], b: &[u8], c: &mut [u8]) {
-    add_quickly_fallback(a, b, c) // the function below is inlined here
+    add_quickly_fallback(a, b, c) // 下面那个函数在这里被内联（inline）
 }
 
 fn add_quickly_fallback(a: &[u8], b: &[u8], c: &mut [u8]) {
@@ -307,7 +307,7 @@ pub fn hex_encode(src: &[u8], dst: &mut [u8]) {
     hex_encode_fallback(src, dst)
 }
 
-// translated from
+// 翻译自
 // <https://github.com/Matherunner/bin2hex-sse/blob/master/base16_sse4.cpp>
 #[target_feature(enable = "sse4.1")]
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
@@ -330,11 +330,11 @@ unsafe fn hex_encode_sse41(mut src: &[u8], dst: &mut [u8]) {
             let masked1 = _mm_and_si128(invec, and4bits);
             let masked2 = _mm_and_si128(_mm_srli_epi64(invec, 4), and4bits);
 
-            // return 0xff corresponding to the elements > 9, or 0x00 otherwise
+            // 对大于 9 的元素返回 0xff，否则返回 0x00
             let cmpmask1 = _mm_cmpgt_epi8(masked1, nines);
             let cmpmask2 = _mm_cmpgt_epi8(masked2, nines);
 
-            // add '0' or the offset depending on the masks
+            // 根据这些掩码（mask），加上 '0' 或者那个偏移量
             let masked1 = _mm_add_epi8(
                 masked1,
                 _mm_blendv_epi8(ascii_zero, ascii_a, cmpmask1),
@@ -344,7 +344,7 @@ unsafe fn hex_encode_sse41(mut src: &[u8], dst: &mut [u8]) {
                 _mm_blendv_epi8(ascii_zero, ascii_a, cmpmask2),
             );
 
-            // interleave masked1 and masked2 bytes
+            // 把 masked1 和 masked2 的字节交错（interleave）排列起来
             let res1 = _mm_unpacklo_epi8(masked2, masked1);
             let res2 = _mm_unpackhi_epi8(masked2, masked1);
 

@@ -115,9 +115,9 @@ pub const trait DoubleEndedIterator: [const] Iterator {
     ///
     /// let mut iter = "lorem".chars();
     ///
-    /// assert_eq!(iter.next_chunk_back().unwrap(), ['e', 'm']);              // N is inferred as 2
-    /// assert_eq!(iter.next_chunk_back().unwrap(), ['l', 'o', 'r']);         // N is inferred as 3
-    /// assert_eq!(iter.next_chunk_back::<4>().unwrap_err().as_slice(), &[]); // N is explicitly 4
+    /// assert_eq!(iter.next_chunk_back().unwrap(), ['e', 'm']);              // N 被推断为 2
+    /// assert_eq!(iter.next_chunk_back().unwrap(), ['l', 'o', 'r']);         // N 被推断为 3
+    /// assert_eq!(iter.next_chunk_back::<4>().unwrap_err().as_slice(), &[]); // N 被显式指定为 4
     /// ```
     ///
     /// 拆分一个字符串，并按顺序取出最后三项。
@@ -178,7 +178,7 @@ pub const trait DoubleEndedIterator: [const] Iterator {
     /// assert_eq!(iter.advance_back_by(2), Ok(()));
     /// assert_eq!(iter.next_back(), Some(&4));
     /// assert_eq!(iter.advance_back_by(0), Ok(()));
-    /// assert_eq!(iter.advance_back_by(100), Err(NonZero::new(99).unwrap())); // only `&3` was skipped
+    /// assert_eq!(iter.advance_back_by(100), Err(NonZero::new(99).unwrap())); // 只有 `&3` 被跳过了
     /// ```
     ///
     /// [`Ok(())`]: Ok
@@ -297,8 +297,8 @@ pub const trait DoubleEndedIterator: [const] Iterator {
     ///     .try_rfold(0, |acc, x| x.and_then(|y| Ok(acc + y)));
     /// assert!(sum.is_err());
     ///
-    /// // Because it short-circuited, the remaining elements are still
-    /// // available through the iterator.
+    /// // 因为它短路（提前结束）了，剩下的元素仍然
+    /// // 可以通过这个迭代器拿到。
     /// assert_eq!(it.next_back(), Some(&"1"));
     /// ```
     #[inline]
@@ -349,7 +349,7 @@ pub const trait DoubleEndedIterator: [const] Iterator {
     /// ```
     /// let a = [1, 2, 3];
     ///
-    /// // the sum of all of the elements of a
+    /// // a 的所有元素的和
     /// let sum = a.iter()
     ///            .rfold(0, |acc, &x| acc + x);
     ///
@@ -419,8 +419,8 @@ pub const trait DoubleEndedIterator: [const] Iterator {
     /// ```
     /// let a = [1, 2, 3];
     ///
-    /// // `iter()` yields references i.e. `&i32` and `rfind()` takes a
-    /// // reference to each element.
+    /// // `iter()` 产生的是引用，也就是 `&i32`，而 `rfind()` 接受的是
+    /// // 指向每个元素的引用。
     /// assert_eq!(a.iter().rfind(|&&x| x == 2), Some(&2));
     /// assert_eq!(a.iter().rfind(|&&x| x == 5), None);
     /// ```
@@ -434,7 +434,7 @@ pub const trait DoubleEndedIterator: [const] Iterator {
     ///
     /// assert_eq!(iter.rfind(|&&x| x == 2), Some(&2));
     ///
-    /// // we can still use `iter`, as there are more elements.
+    /// // 我们仍然可以使用 `iter`，因为还有更多的元素。
     /// assert_eq!(iter.next_back(), Some(&1));
     /// ```
     #[inline]

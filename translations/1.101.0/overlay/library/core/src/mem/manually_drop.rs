@@ -35,8 +35,8 @@ use crate::ptr;
 ///
 /// struct Widget {
 ///     children: Vec<Widget>,
-///     // `context` will be dropped after `children`.
-///     // Rust guarantees that fields are dropped in the order of declaration.
+///     // `context` 会在 `children` 之后被丢弃。
+///     // Rust 保证字段按声明的顺序被丢弃。
 ///     context: Context,
 /// }
 /// ```
@@ -62,7 +62,7 @@ use crate::ptr;
 /// # use std::mem::ManuallyDrop;
 /// #[derive(Debug)]
 /// pub struct Foo {
-///     /// Invariant: this value may have been dropped!
+///     /// 不变量：这个值可能已经被丢弃了！
 ///     value: ManuallyDrop<String>,
 /// }
 /// impl Foo {
@@ -71,7 +71,7 @@ use crate::ptr;
 ///             value: ManuallyDrop::new(String::from("Unsafe rust is hard."))
 ///         };
 ///         unsafe {
-///             // SAFETY: `value` hasn't been dropped yet.
+///             // SAFETY: `value` 还没有被丢弃。
 ///             ManuallyDrop::drop(&mut temp.value);
 ///         }
 ///         temp
@@ -84,7 +84,7 @@ use crate::ptr;
 ///
 /// ```rust,ignore (uses-type-from-separate-snippet)
 /// let foo = Foo::new();
-/// println!("{foo:?}"); // Undefined behavior!
+/// println!("{foo:?}"); // 未定义行为！
 /// ```
 ///
 /// 注意，不用 `derive` 也可能出现类似的不健全问题。造成不健全的
@@ -106,7 +106,7 @@ use crate::ptr;
 /// unsafe {
 ///     ManuallyDrop::drop(&mut x);
 /// }
-/// let y = x; // Undefined behavior! (pre 1.96.0)
+/// let y = x; // 未定义行为！（1.96.0 之前）
 /// ```
 ///
 /// 注意，使用泛型类型（留了空位、以后可以填入具体类型的类型）时，这种情况也可能
@@ -117,7 +117,7 @@ use crate::ptr;
 /// use std::mem::ManuallyDrop;
 ///
 /// pub struct BadOption<T> {
-///     // Invariant: Has been dropped if `is_some` is false.
+///     // 不变量：如果 `is_some` 为 false，就已经被丢弃了。
 ///     value: ManuallyDrop<T>,
 ///     is_some: bool,
 /// }
@@ -129,19 +129,19 @@ use crate::ptr;
 ///         if self.is_some {
 ///             self.is_some = false;
 ///             unsafe {
-///                 // SAFETY: `value` hasn't been dropped yet, as per the invariant
-///                 // (This is actually unsound pre rust 1.96.0!)
+///                 // SAFETY: 根据不变量，`value` 还没有被丢弃
+///                 // （实际上，在 rust 1.96.0 之前这是不健全（unsound）的！）
 ///                 ManuallyDrop::drop(&mut self.value);
 ///             }
 ///         }
 ///     }
 /// }
 ///
-/// // In another crate:
+/// // 在另一个 crate 里：
 ///
 /// let mut option = BadOption::new(Box::new(42));
 /// option.change_to_none();
-/// let option2 = option; // Undefined behavior! (pre 1.96)
+/// let option2 = option; // 未定义行为！（1.96 之前）
 /// ```
 ///
 /// [drop order]: https://doc.rust-lang.org/reference/destructors.html
@@ -165,9 +165,9 @@ impl<T> ManuallyDrop<T> {
     /// ```rust
     /// use std::mem::ManuallyDrop;
     /// let mut x = ManuallyDrop::new(String::from("Hello World!"));
-    /// x.truncate(5); // You can still safely operate on the value
+    /// x.truncate(5); // 你仍然可以安全地操作这个值
     /// assert_eq!(*x, "Hello");
-    /// // But `Drop` will not be run here
+    /// // 但 `Drop` 不会在这里运行
     /// # // FIXME(https://github.com/rust-lang/miri/issues/3670):
     /// # // use -Zmiri-disable-leak-check instead of unleaking in tests meant to leak.
     /// # let _ = ManuallyDrop::into_inner(x);
@@ -190,7 +190,7 @@ impl<T> ManuallyDrop<T> {
     /// ```rust
     /// use std::mem::ManuallyDrop;
     /// let x = ManuallyDrop::new(Box::new(()));
-    /// let _: Box<()> = ManuallyDrop::into_inner(x); // This drops the `Box`.
+    /// let _: Box<()> = ManuallyDrop::into_inner(x); // 这会丢弃这个 `Box`。
     /// ```
     #[stable(feature = "manually_drop", since = "1.20.0")]
     #[rustc_const_stable(feature = "const_manually_drop", since = "1.32.0")]

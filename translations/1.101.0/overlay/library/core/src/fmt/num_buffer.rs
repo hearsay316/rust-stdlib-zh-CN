@@ -57,7 +57,7 @@ impl_NumBufferTrait! {
 /// let n1 = 1972u32;
 /// assert_eq!(n1.format_into(&mut buf), "1972");
 ///
-/// // Formatting a negative integer includes the sign.
+/// // 格式化负整数时会带上负号。
 /// let mut buf = NumBuffer::new();
 /// let n2 = -1972i32;
 /// assert_eq!(n2.format_into(&mut buf), "-1972");

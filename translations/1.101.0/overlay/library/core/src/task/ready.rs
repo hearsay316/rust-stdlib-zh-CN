@@ -18,7 +18,7 @@
 ///
 ///     let num = ready!(fut.poll(cx));
 ///     # let _ = num;
-///     // ... use num
+///     // ……使用 num
 ///
 ///     Poll::Ready(())
 /// }

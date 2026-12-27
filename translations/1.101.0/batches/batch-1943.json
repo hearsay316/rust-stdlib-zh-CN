@@ -1,0 +1,357 @@
+{
+  "schema_version": 1,
+  "batch_id": "1943",
+  "model": "zai-api/GLM-5.4",
+  "reasoning_effort": "max",
+  "output_format": "JSONL，每行一个对象：{\"id\":\"原条目编号\",\"translation\":\"保留注释前缀的中文译文\"}",
+  "items": [
+    {
+      "id": "library/core/src/intrinsics/mod.rs:1036:824c3047e198",
+      "file": "library/core/src/intrinsics/mod.rs",
+      "line": 1036,
+      "source": "/// // in terms of converting the original inner type (`&i32`) to the new one (`Option<&i32>`),",
+      "context_before": [
+        "/// // data layout. Instead of literally calling `transmute`, we perform a pointer cast, but"
+      ],
+      "context_after": [
+        "/// // this has all the same caveats. Besides the information provided above, also consult the"
+      ]
+    },
+    {
+      "id": "library/core/src/intrinsics/mod.rs:1037:90542cb9c56e",
+      "file": "library/core/src/intrinsics/mod.rs",
+      "line": 1037,
+      "source": "/// // this has all the same caveats. Besides the information provided above, also consult the",
+      "context_before": [
+        "/// // in terms of converting the original inner type (`&i32`) to the new one (`Option<&i32>`),"
+      ],
+      "context_after": [
+        "/// // [`from_raw_parts`] documentation."
+      ]
+    },
+    {
+      "id": "library/core/src/intrinsics/mod.rs:1038:534e540ced22",
+      "file": "library/core/src/intrinsics/mod.rs",
+      "line": 1038,
+      "source": "/// // [`from_raw_parts`] documentation.",
+      "context_before": [
+        "/// // this has all the same caveats. Besides the information provided above, also consult the"
+      ],
+      "context_after": [
+        "/// let (ptr, len, capacity) = v_clone.into_raw_parts();"
+      ]
+    },
+    {
+      "id": "library/core/src/intrinsics/mod.rs:1052:acdb094e4d6a",
+      "file": "library/core/src/intrinsics/mod.rs",
+      "line": 1052,
+      "source": "/// // There are multiple ways to do this, and there are multiple problems",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "/// // with the following (transmute) way."
+      ]
+    },
+    {
+      "id": "library/core/src/intrinsics/mod.rs:1053:5cca04d825de",
+      "file": "library/core/src/intrinsics/mod.rs",
+      "line": 1053,
+      "source": "/// // with the following (transmute) way.",
+      "context_before": [
+        "/// // There are multiple ways to do this, and there are multiple problems"
+      ],
+      "context_after": [
+        "/// fn split_at_mut_transmute<T>(slice: &mut [T], mid: usize)"
+      ]
+    },
+    {
+      "id": "library/core/src/intrinsics/mod.rs:1060:fe47f7ba4d27",
+      "file": "library/core/src/intrinsics/mod.rs",
+      "line": 1060,
+      "source": "///         // first: transmute is not type safe; all it checks is that T and",
+      "context_before": [
+        "///         let slice2 = mem::transmute::<&mut [T], &mut [T]>(slice);"
+      ],
+      "context_after": [
+        "///         // U are of the same size. Second, right here, you have two"
+      ]
+    },
+    {
+      "id": "library/core/src/intrinsics/mod.rs:1061:3ad67d2a8c14",
+      "file": "library/core/src/intrinsics/mod.rs",
+      "line": 1061,
+      "source": "///         // U are of the same size. Second, right here, you have two",
+      "context_before": [
+        "///         // first: transmute is not type safe; all it checks is that T and"
+      ],
+      "context_after": [
+        "///         // mutable references pointing to the same memory."
+      ]
+    },
+    {
+      "id": "library/core/src/intrinsics/mod.rs:1062:d510a8d083fe",
+      "file": "library/core/src/intrinsics/mod.rs",
+      "line": 1062,
+      "source": "///         // mutable references pointing to the same memory.",
+      "context_before": [
+        "///         // U are of the same size. Second, right here, you have two"
+      ],
+      "context_after": [
+        "///         (&mut slice[0..mid], &mut slice2[mid..len])"
+      ]
+    },
+    {
+      "id": "library/core/src/intrinsics/mod.rs:1067:6d06ba693975",
+      "file": "library/core/src/intrinsics/mod.rs",
+      "line": 1067,
+      "source": "/// // This gets rid of the type safety problems; `&mut *` will *only* give",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "/// // you a `&mut T` from a `&mut T` or `*mut T`."
+      ]
+    },
+    {
+      "id": "library/core/src/intrinsics/mod.rs:1068:68e804cc8288",
+      "file": "library/core/src/intrinsics/mod.rs",
+      "line": 1068,
+      "source": "/// // you a `&mut T` from a `&mut T` or `*mut T`.",
+      "context_before": [
+        "/// // This gets rid of the type safety problems; `&mut *` will *only* give"
+      ],
+      "context_after": [
+        "/// fn split_at_mut_casts<T>(slice: &mut [T], mid: usize)"
+      ]
+    },
+    {
+      "id": "library/core/src/intrinsics/mod.rs:1075:b17cd426423a",
+      "file": "library/core/src/intrinsics/mod.rs",
+      "line": 1075,
+      "source": "///         // however, you still have two mutable references pointing to",
+      "context_before": [
+        "///         let slice2 = &mut *(slice as *mut [T]);"
+      ],
+      "context_after": [
+        "///         // the same memory."
+      ]
+    },
+    {
+      "id": "library/core/src/intrinsics/mod.rs:1076:153aa8931d6d",
+      "file": "library/core/src/intrinsics/mod.rs",
+      "line": 1076,
+      "source": "///         // the same memory.",
+      "context_before": [
+        "///         // however, you still have two mutable references pointing to"
+      ],
+      "context_after": [
+        "///         (&mut slice[0..mid], &mut slice2[mid..len])"
+      ]
+    },
+    {
+      "id": "library/core/src/intrinsics/mod.rs:1081:5dc5f8dcb217",
+      "file": "library/core/src/intrinsics/mod.rs",
+      "line": 1081,
+      "source": "/// // This is how the standard library does it. This is the best method, if",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "/// // you need to do something like this"
+      ]
+    },
+    {
+      "id": "library/core/src/intrinsics/mod.rs:1082:df5102dd7e46",
+      "file": "library/core/src/intrinsics/mod.rs",
+      "line": 1082,
+      "source": "/// // you need to do something like this",
+      "context_before": [
+        "/// // This is how the standard library does it. This is the best method, if"
+      ],
+      "context_after": [
+        "/// fn split_at_stdlib<T>(to_split: &mut [T], mid: usize)"
+      ]
+    },
+    {
+      "id": "library/core/src/intrinsics/mod.rs:1091:65ba79abf07c",
+      "file": "library/core/src/intrinsics/mod.rs",
+      "line": 1091,
+      "source": "///         // The function now has three mutable references to overlapping memory:",
+      "context_before": [
+        "///         let snd = slice::from_raw_parts_mut(ptr.add(mid), len - mid);"
+      ],
+      "context_after": [
+        "///         // `to_split`, `fst`, and `snd`."
+      ]
+    },
+    {
+      "id": "library/core/src/intrinsics/mod.rs:1092:1f3ce9fa7603",
+      "file": "library/core/src/intrinsics/mod.rs",
+      "line": 1092,
+      "source": "///         // `to_split`, `fst`, and `snd`.",
+      "context_before": [
+        "///         // The function now has three mutable references to overlapping memory:"
+      ],
+      "context_after": [
+        "///         // `to_split` is never used after `let ptr = ...` so it can be treated as \"dead\"."
+      ]
+    },
+    {
+      "id": "library/core/src/intrinsics/mod.rs:1093:8c68c74c65ed",
+      "file": "library/core/src/intrinsics/mod.rs",
+      "line": 1093,
+      "source": "///         // `to_split` is never used after `let ptr = ...` so it can be treated as \"dead\".",
+      "context_before": [
+        "///         // `to_split`, `fst`, and `snd`."
+      ],
+      "context_after": [
+        "///         // This leaves two \"live\" mutable slice references, `fst` and `snd`, with no overlap."
+      ]
+    },
+    {
+      "id": "library/core/src/intrinsics/mod.rs:1094:3f7e508e419a",
+      "file": "library/core/src/intrinsics/mod.rs",
+      "line": 1094,
+      "source": "///         // This leaves two \"live\" mutable slice references, `fst` and `snd`, with no overlap.",
+      "context_before": [
+        "///         // `to_split` is never used after `let ptr = ...` so it can be treated as \"dead\"."
+      ],
+      "context_after": [
+        "///         (fst, snd)"
+      ]
+    },
+    {
+      "id": "library/core/src/intrinsics/mod.rs:2504:efa8149fdb3d",
+      "file": "library/core/src/intrinsics/mod.rs",
+      "line": 2504,
+      "source": "/// // Standard library",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "/// pub const fn inconsistent() -> i32 {"
+      ]
+    },
+    {
+      "id": "library/core/src/intrinsics/mod.rs:2509:6b549b2bfc37",
+      "file": "library/core/src/intrinsics/mod.rs",
+      "line": 2509,
+      "source": "///     // ⚠ This code violates the required equivalence of `compiletime`",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "///     // and `runtime`."
+      ]
+    },
+    {
+      "id": "library/core/src/intrinsics/mod.rs:2510:a6a196a4cddf",
+      "file": "library/core/src/intrinsics/mod.rs",
+      "line": 2510,
+      "source": "///     // and `runtime`.",
+      "context_before": [
+        "///     // ⚠ This code violates the required equivalence of `compiletime`"
+      ],
+      "context_after": [
+        "///     const_eval_select((), compiletime, runtime)"
+      ]
+    },
+    {
+      "id": "library/core/src/intrinsics/mod.rs:2514:9a6c70002bec",
+      "file": "library/core/src/intrinsics/mod.rs",
+      "line": 2514,
+      "source": "/// // User Crate",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "/// const X: i32 = inconsistent();"
+      ]
+    },
+    {
+      "id": "library/core/src/intrinsics/mod.rs:2538:5421328895c2",
+      "file": "library/core/src/intrinsics/mod.rs",
+      "line": 2538,
+      "source": "///         // Compile-time code goes here.",
+      "context_before": [
+        "///     if const #[attributes_for_const_arm] {"
+      ],
+      "context_after": [
+        "///     } else #[attributes_for_runtime_arm] {"
+      ]
+    },
+    {
+      "id": "library/core/src/intrinsics/mod.rs:2540:bb745534d2ef",
+      "file": "library/core/src/intrinsics/mod.rs",
+      "line": 2540,
+      "source": "///         // Run-time code goes here.",
+      "context_before": [
+        "///     } else #[attributes_for_runtime_arm] {"
+      ],
+      "context_after": [
+        "///     }"
+      ]
+    },
+    {
+      "id": "library/core/src/io/cursor.rs:35:f55cb6e4a8cb",
+      "file": "library/core/src/io/cursor.rs",
+      "line": 35,
+      "source": "/// // a library function we've written",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "/// fn write_ten_bytes_at_end<W: Write + Seek>(mut writer: W) -> io::Result<()> {"
+      ]
+    },
+    {
+      "id": "library/core/src/io/cursor.rs:43:e4e45cb487cc",
+      "file": "library/core/src/io/cursor.rs",
+      "line": 43,
+      "source": "///     // all went well",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "///     Ok(())"
+      ]
+    },
+    {
+      "id": "library/core/src/io/cursor.rs:48:ac12de12291f",
+      "file": "library/core/src/io/cursor.rs",
+      "line": 48,
+      "source": "/// // Here's some code that uses this library function.",
+      "context_before": [
+        "/// # fn foo() -> io::Result<()> {"
+      ],
+      "context_after": [
+        "/// //"
+      ]
+    },
+    {
+      "id": "library/core/src/io/cursor.rs:50:1913a77b43f0",
+      "file": "library/core/src/io/cursor.rs",
+      "line": 50,
+      "source": "/// // We might want to use a BufReader here for efficiency, but let's",
+      "context_before": [
+        "/// //"
+      ],
+      "context_after": [
+        "/// // keep this example focused."
+      ]
+    },
+    {
+      "id": "library/core/src/io/cursor.rs:51:43d029d4a324",
+      "file": "library/core/src/io/cursor.rs",
+      "line": 51,
+      "source": "/// // keep this example focused.",
+      "context_before": [
+        "/// // We might want to use a BufReader here for efficiency, but let's"
+      ],
+      "context_after": [
+        "/// let mut file = File::create(\"foo.txt\")?;"
+      ]
+    }
+  ]
+}

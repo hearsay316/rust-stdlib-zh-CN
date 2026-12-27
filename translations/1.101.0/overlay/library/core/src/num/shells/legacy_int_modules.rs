@@ -22,10 +22,10 @@ macro_rules! legacy_int_module {
             /// # <a id="examples"></a>示例
             ///
             /// ```rust
-            /// // deprecated way
+            /// // 已弃用（不建议再用）的写法
             #[doc = concat!("let min = std::", stringify!($T), "::MIN;")]
             ///
-            /// // intended way
+            /// // 推荐的写法
             #[doc = concat!("let min = ", stringify!($T), "::MIN;")]
             /// ```
             ///
@@ -42,10 +42,10 @@ macro_rules! legacy_int_module {
             /// # <a id="examples"></a>示例
             ///
             /// ```rust
-            /// // deprecated way
+            /// // 已弃用（不建议再用）的写法
             #[doc = concat!("let max = std::", stringify!($T), "::MAX;")]
             ///
-            /// // intended way
+            /// // 推荐的写法
             #[doc = concat!("let max = ", stringify!($T), "::MAX;")]
             /// ```
             ///

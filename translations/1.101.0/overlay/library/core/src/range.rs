@@ -439,7 +439,7 @@ const impl<T> From<legacy::RangeInclusive<T>> for RangeInclusive<T> {
     /// let mut exhausted: legacy::RangeInclusive<i32> = 0..=0;
     /// exhausted.next();
     /// let result = catch_unwind(|| RangeInclusive::from(exhausted));
-    /// // The `from` call either panicked or returned an empty range.
+    /// // `from` 调用要么 panic 了，要么返回了一个空的范围。
     /// assert!(result.is_err() || result.is_ok_and(|range| range.is_empty()));
     /// # }
     /// # #[cfg(not(panic = "unwind"))]
@@ -647,7 +647,7 @@ const impl<T> From<legacy::RangeFrom<T>> for RangeFrom<T> {
 /// let arr = [0, 1, 2, 3, 4];
 /// assert_eq!(arr[ ..  ], [0, 1, 2, 3, 4]);
 /// assert_eq!(arr[ .. 3], [0, 1, 2      ]);
-/// assert_eq!(arr[ ..=3], [0, 1, 2, 3   ]); // This is a `RangeToInclusive`
+/// assert_eq!(arr[ ..=3], [0, 1, 2, 3   ]); // 这是一个 `RangeToInclusive`
 /// assert_eq!(arr[1..  ], [   1, 2, 3, 4]);
 /// assert_eq!(arr[1.. 3], [   1, 2      ]);
 /// assert_eq!(arr[1..=3], [   1, 2, 3   ]);

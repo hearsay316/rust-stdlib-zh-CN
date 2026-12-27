@@ -24,7 +24,7 @@ use crate::sys::{AsInner, IntoInner, thread as imp};
 /// use std::thread;
 ///
 /// let join_handle: thread::JoinHandle<_> = thread::spawn(|| {
-///     // some work here
+///     // 这里做一些工作
 /// });
 /// ```
 ///
@@ -36,7 +36,7 @@ use crate::sys::{AsInner, IntoInner, thread as imp};
 /// let builder = thread::Builder::new();
 ///
 /// let join_handle: thread::JoinHandle<_> = builder.spawn(|| {
-///     // some work here
+///     // 这里做一些工作
 /// }).unwrap();
 /// ```
 ///
@@ -48,9 +48,9 @@ use crate::sys::{AsInner, IntoInner, thread as imp};
 ///
 /// let original_thread = thread::spawn(|| {
 ///     let _detached_thread = thread::spawn(|| {
-///         // Here we sleep to make sure that the first thread returns before.
+///         // 这里我们睡一会儿，确保第一个线程先返回。
 ///         thread::sleep(Duration::from_millis(10));
-///         // This will be called, even though the JoinHandle is dropped.
+///         // 即使 JoinHandle 被丢弃了，这一句也照样会被执行。
 ///         println!("♫ Still alive ♫");
 ///     });
 /// });
@@ -58,8 +58,8 @@ use crate::sys::{AsInner, IntoInner, thread as imp};
 /// original_thread.join().expect("The thread being joined has panicked");
 /// println!("Original thread is joined.");
 ///
-/// // We make sure that the new thread has time to run, before the main
-/// // thread returns.
+/// // 我们确保新线程有时间运行，然后主
+/// // 线程才返回。
 ///
 /// thread::sleep(Duration::from_millis(1000));
 /// ```
@@ -86,7 +86,7 @@ impl<T> JoinHandle<T> {
     /// let builder = thread::Builder::new();
     ///
     /// let join_handle: thread::JoinHandle<_> = builder.spawn(|| {
-    ///     // some work here
+    ///     // 这里做一些工作
     /// }).unwrap();
     ///
     /// let thread = join_handle.thread();
@@ -129,7 +129,7 @@ impl<T> JoinHandle<T> {
     /// let builder = thread::Builder::new();
     ///
     /// let join_handle: thread::JoinHandle<_> = builder.spawn(|| {
-    ///     // some work here
+    ///     // 这里做一些工作
     /// }).unwrap();
     /// join_handle.join().expect("Couldn't join on the associated thread");
     /// ```

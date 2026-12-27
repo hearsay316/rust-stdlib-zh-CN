@@ -149,7 +149,7 @@ impl<W: Write> BufWriter<W> {
     /// # #[expect(unused_mut)]
     /// let mut buffer = BufWriter::new(TcpStream::connect("127.0.0.1:34254").unwrap());
     ///
-    /// // unwrap the TcpStream and flush the buffer
+    /// // 解包出 TcpStream 并刷新缓冲区（把攒下的数据真正写出去）
     /// let stream = buffer.into_inner().unwrap();
     /// ```
     #[stable(feature = "rust1", since = "1.0.0")]
@@ -303,7 +303,7 @@ impl<W: ?Sized + Write> BufWriter<W> {
     /// # #[expect(unused_mut)]
     /// let mut buffer = BufWriter::new(TcpStream::connect("127.0.0.1:34254").unwrap());
     ///
-    /// // we can use reference just like buffer
+    /// // 我们可以像使用缓冲区一样使用这个引用
     /// let reference = buffer.get_ref();
     /// ```
     #[stable(feature = "rust1", since = "1.0.0")]
@@ -323,7 +323,7 @@ impl<W: ?Sized + Write> BufWriter<W> {
     ///
     /// let mut buffer = BufWriter::new(TcpStream::connect("127.0.0.1:34254").unwrap());
     ///
-    /// // we can use reference just like buffer
+    /// // 我们可以像使用缓冲区一样使用这个引用
     /// let reference = buffer.get_mut();
     /// ```
     #[stable(feature = "rust1", since = "1.0.0")]
@@ -341,7 +341,7 @@ impl<W: ?Sized + Write> BufWriter<W> {
     ///
     /// let buf_writer = BufWriter::new(TcpStream::connect("127.0.0.1:34254").unwrap());
     ///
-    /// // See how many bytes are currently buffered
+    /// // 看看当前缓冲了多少字节
     /// let bytes_buffered = buf_writer.buffer().len();
     /// ```
     #[stable(feature = "bufreader_buffer", since = "1.37.0")]
@@ -373,9 +373,9 @@ impl<W: ?Sized + Write> BufWriter<W> {
     ///
     /// let buf_writer = BufWriter::new(TcpStream::connect("127.0.0.1:34254").unwrap());
     ///
-    /// // Check the capacity of the inner buffer
+    /// // 检查内部缓冲区的容量
     /// let capacity = buf_writer.capacity();
-    /// // Calculate how many bytes can be written without flushing
+    /// // 计算不用刷新就能写入多少字节
     /// let without_flush = capacity - buf_writer.buffer().len();
     /// ```
     #[stable(feature = "buffered_io_capacity", since = "1.46.0")]

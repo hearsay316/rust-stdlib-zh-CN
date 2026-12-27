@@ -1,0 +1,381 @@
+{
+  "schema_version": 1,
+  "batch_id": "1980",
+  "model": "zai-api/GLM-5.4",
+  "reasoning_effort": "max",
+  "output_format": "JSONL，每行一个对象：{\"id\":\"原条目编号\",\"translation\":\"保留注释前缀的中文译文\"}",
+  "items": [
+    {
+      "id": "library/core/src/ptr/mod.rs:2666:5b5c6923ee33",
+      "file": "library/core/src/ptr/mod.rs",
+      "line": 2666,
+      "source": "///   // These three functions are allowed but not guaranteed to compare equal.",
+      "context_before": [
+        "///   let h: unsafe fn(i32) -> i32 = |x| unsafe { assert_unchecked(x != 0); x };  // different unsafe preconditions"
+      ],
+      "context_after": [
+        "///   dbg!(std::ptr::fn_addr_eq(f, g), std::ptr::fn_addr_eq(f, h));"
+      ]
+    },
+    {
+      "id": "library/core/src/ptr/mod.rs:2843:82a9889439eb",
+      "file": "library/core/src/ptr/mod.rs",
+      "line": 2843,
+      "source": "/// // `&packed.f2` would create an unaligned reference, and thus be Undefined Behavior!",
+      "context_before": [
+        "/// let packed = Packed { f1: 1, f2: 2 };"
+      ],
+      "context_after": [
+        "/// let raw_f2 = ptr::addr_of!(packed.f2);"
+      ]
+    },
+    {
+      "id": "library/core/src/ptr/mod.rs:2860:45fdd2637deb",
+      "file": "library/core/src/ptr/mod.rs",
+      "line": 2860,
+      "source": "/// let fieldptr = unsafe { ptr::addr_of!((*ptr).field2) }; // Undefined Behavior ⚠️",
+      "context_before": [
+        "/// let ptr: *const MyStruct = ptr::null();"
+      ],
+      "context_after": [
+        "/// ```"
+      ]
+    },
+    {
+      "id": "library/core/src/ptr/mod.rs:2915:acf6accfe034",
+      "file": "library/core/src/ptr/mod.rs",
+      "line": 2915,
+      "source": "/// // `&mut packed.f2` would create an unaligned reference, and thus be Undefined Behavior!",
+      "context_before": [
+        "/// let mut packed = Packed { f1: 1, f2: 2 };"
+      ],
+      "context_after": [
+        "/// let raw_f2 = ptr::addr_of_mut!(packed.f2);"
+      ]
+    },
+    {
+      "id": "library/core/src/ptr/mod.rs:2918:a5da98a22d3f",
+      "file": "library/core/src/ptr/mod.rs",
+      "line": 2918,
+      "source": "/// assert_eq!({packed.f2}, 42); // `{...}` forces copying the field instead of creating a reference.",
+      "context_before": [
+        "/// unsafe { raw_f2.write_unaligned(42); }"
+      ],
+      "context_after": [
+        "/// ```"
+      ]
+    },
+    {
+      "id": "library/core/src/ptr/mod.rs:2931:c8aa7d225b0a",
+      "file": "library/core/src/ptr/mod.rs",
+      "line": 2931,
+      "source": "/// // `&uninit.as_mut().field` would create a reference to an uninitialized `bool`,",
+      "context_before": [
+        "/// let mut uninit = MaybeUninit::<Demo>::uninit();"
+      ],
+      "context_after": [
+        "/// // and thus be Undefined Behavior!"
+      ]
+    },
+    {
+      "id": "library/core/src/ptr/mod.rs:2932:2e4a5e2a320a",
+      "file": "library/core/src/ptr/mod.rs",
+      "line": 2932,
+      "source": "/// // and thus be Undefined Behavior!",
+      "context_before": [
+        "/// // `&uninit.as_mut().field` would create a reference to an uninitialized `bool`,"
+      ],
+      "context_after": [
+        "/// let f1_ptr = unsafe { ptr::addr_of_mut!((*uninit.as_mut_ptr()).field) };"
+      ]
+    },
+    {
+      "id": "library/core/src/ptr/mod.rs:2950:26d87eb6a09d",
+      "file": "library/core/src/ptr/mod.rs",
+      "line": 2950,
+      "source": "/// let fieldptr = unsafe { ptr::addr_of_mut!((*ptr).field2) }; // Undefined Behavior ⚠️",
+      "context_before": [
+        "/// let ptr: *mut MyStruct = ptr::null_mut();"
+      ],
+      "context_after": [
+        "/// ```"
+      ]
+    },
+    {
+      "id": "library/core/src/ptr/mut_ptr.rs:85:10e6e08b50c5",
+      "file": "library/core/src/ptr/mut_ptr.rs",
+      "line": 85,
+      "source": "    ///     println!(\"{:?}\", &*ptr); // will print \"3\"",
+      "context_before": [
+        "    ///     # assert_eq!(*(ptr as *mut i32), 3);"
+      ],
+      "context_after": [
+        "    /// }"
+      ]
+    },
+    {
+      "id": "library/core/src/ptr/mut_ptr.rs:105:f8b92d4723b3",
+      "file": "library/core/src/ptr/mut_ptr.rs",
+      "line": 105,
+      "source": "    /// // This dereference is UB. The pointer only has provenance for `x` but points to `y`.",
+      "context_before": [
+        "    ///"
+      ],
+      "context_after": [
+        "    /// println!(\"{:?}\", unsafe { &*bad });"
+      ]
+    },
+    {
+      "id": "library/core/src/ptr/mut_ptr.rs:453:afaa37bcc494",
+      "file": "library/core/src/ptr/mut_ptr.rs",
+      "line": 453,
+      "source": "    /// // Iterate using a raw pointer in increments of two elements",
+      "context_before": [
+        "    /// ```"
+      ],
+      "context_after": [
+        "    /// let mut data = [1u8, 2, 3, 4, 5];"
+      ]
+    },
+    {
+      "id": "library/core/src/ptr/mut_ptr.rs:511:e29b90ce9928",
+      "file": "library/core/src/ptr/mut_ptr.rs",
+      "line": 511,
+      "source": "    /// // `u32` is 4 bytes aligned,",
+      "context_before": [
+        "    ///"
+      ],
+      "context_after": [
+        "    /// // which means that lower 2 bits are always 0."
+      ]
+    },
+    {
+      "id": "library/core/src/ptr/mut_ptr.rs:512:93940628aa72",
+      "file": "library/core/src/ptr/mut_ptr.rs",
+      "line": 512,
+      "source": "    /// // which means that lower 2 bits are always 0.",
+      "context_before": [
+        "    /// // `u32` is 4 bytes aligned,"
+      ],
+      "context_after": [
+        "    /// let tag_mask = 0b11;"
+      ]
+    },
+    {
+      "id": "library/core/src/ptr/mut_ptr.rs:516:0fa31cdea45e",
+      "file": "library/core/src/ptr/mut_ptr.rs",
+      "line": 516,
+      "source": "    /// // We can store something in these lower bits",
+      "context_before": [
+        "    ///"
+      ],
+      "context_after": [
+        "    /// let tagged_ptr = ptr.map_addr(|a| a | 0b10);"
+      ]
+    },
+    {
+      "id": "library/core/src/ptr/mut_ptr.rs:519:9d481a53afe5",
+      "file": "library/core/src/ptr/mut_ptr.rs",
+      "line": 519,
+      "source": "    /// // Get the \"tag\" back",
+      "context_before": [
+        "    ///"
+      ],
+      "context_after": [
+        "    /// let tag = tagged_ptr.addr() & tag_mask;"
+      ]
+    },
+    {
+      "id": "library/core/src/ptr/mut_ptr.rs:523:65922403ded3",
+      "file": "library/core/src/ptr/mut_ptr.rs",
+      "line": 523,
+      "source": "    /// // Note that `tagged_ptr` is unaligned, it's UB to read from/write to it.",
+      "context_before": [
+        "    ///"
+      ],
+      "context_after": [
+        "    /// // To get original pointer `mask` can be used:"
+      ]
+    },
+    {
+      "id": "library/core/src/ptr/mut_ptr.rs:524:5ca9330294e1",
+      "file": "library/core/src/ptr/mut_ptr.rs",
+      "line": 524,
+      "source": "    /// // To get original pointer `mask` can be used:",
+      "context_before": [
+        "    /// // Note that `tagged_ptr` is unaligned, it's UB to read from/write to it."
+      ],
+      "context_after": [
+        "    /// let masked_ptr = tagged_ptr.mask(ptr_mask);"
+      ]
+    },
+    {
+      "id": "library/core/src/ptr/mut_ptr.rs:570:935fe4e06c64",
+      "file": "library/core/src/ptr/mut_ptr.rs",
+      "line": 570,
+      "source": "    /// println!(\"{s:?}\"); // It'll print: \"[4, 2, 3]\".",
+      "context_before": [
+        "    /// # assert_eq!(s, [4, 2, 3]);"
+      ],
+      "context_after": [
+        "    /// ```"
+      ]
+    },
+    {
+      "id": "library/core/src/ptr/mut_ptr.rs:584:0e0fc4c2e590",
+      "file": "library/core/src/ptr/mut_ptr.rs",
+      "line": 584,
+      "source": "    /// println!(\"{s:?}\"); // It'll print: \"[4, 2, 3]\".",
+      "context_before": [
+        "    /// # assert_eq!(s, [4, 2, 3]);"
+      ],
+      "context_after": [
+        "    /// ```"
+      ]
+    },
+    {
+      "id": "library/core/src/ptr/mut_ptr.rs:618:aa9060f483d5",
+      "file": "library/core/src/ptr/mut_ptr.rs",
+      "line": 618,
+      "source": "    /// println!(\"{s:?}\"); // It'll print: \"[4, 2, 3]\".",
+      "context_before": [
+        "    /// # assert_eq!(s, [4, 2, 3]);"
+      ],
+      "context_after": [
+        "    /// ```"
+      ]
+    },
+    {
+      "id": "library/core/src/ptr/mut_ptr.rs:786:e0f9e41332d1",
+      "file": "library/core/src/ptr/mut_ptr.rs",
+      "line": 786,
+      "source": "    /// // Make ptr2_other an \"alias\" of ptr2.add(1), but derived from ptr1.",
+      "context_before": [
+        "    /// let diff = (ptr2 as isize).wrapping_sub(ptr1 as isize);"
+      ],
+      "context_after": [
+        "    /// let ptr2_other = (ptr1 as *mut u8).wrapping_offset(diff).wrapping_offset(1);"
+      ]
+    },
+    {
+      "id": "library/core/src/ptr/mut_ptr.rs:789:f4f9f3039ae3",
+      "file": "library/core/src/ptr/mut_ptr.rs",
+      "line": 789,
+      "source": "    /// // Since ptr2_other and ptr2 are derived from pointers to different objects,",
+      "context_before": [
+        "    /// assert_eq!(ptr2 as usize, ptr2_other as usize);"
+      ],
+      "context_after": [
+        "    /// // computing their offset is undefined behavior, even though"
+      ]
+    },
+    {
+      "id": "library/core/src/ptr/mut_ptr.rs:790:58ebcc4d60ba",
+      "file": "library/core/src/ptr/mut_ptr.rs",
+      "line": 790,
+      "source": "    /// // computing their offset is undefined behavior, even though",
+      "context_before": [
+        "    /// // Since ptr2_other and ptr2 are derived from pointers to different objects,"
+      ],
+      "context_after": [
+        "    /// // they point to addresses that are in-bounds of the same object!"
+      ]
+    },
+    {
+      "id": "library/core/src/ptr/mut_ptr.rs:791:3338034730f3",
+      "file": "library/core/src/ptr/mut_ptr.rs",
+      "line": 791,
+      "source": "    /// // they point to addresses that are in-bounds of the same object!",
+      "context_before": [
+        "    /// // computing their offset is undefined behavior, even though"
+      ],
+      "context_after": [
+        "    /// unsafe {"
+      ]
+    },
+    {
+      "id": "library/core/src/ptr/mut_ptr.rs:793:b31ee7526702",
+      "file": "library/core/src/ptr/mut_ptr.rs",
+      "line": 793,
+      "source": "    ///     let one = ptr2_other.offset_from(ptr2); // Undefined Behavior! ⚠️",
+      "context_before": [
+        "    /// unsafe {"
+      ],
+      "context_after": [
+        "    /// }"
+      ]
+    },
+    {
+      "id": "library/core/src/ptr/mut_ptr.rs:885:13e4a0f5a5e0",
+      "file": "library/core/src/ptr/mut_ptr.rs",
+      "line": 885,
+      "source": "    /// // This would be incorrect, as the pointers are not correctly ordered:",
+      "context_before": [
+        "    ///"
+      ],
+      "context_after": [
+        "    /// // ptr1.offset_from(ptr2)"
+      ]
+    },
+    {
+      "id": "library/core/src/ptr/mut_ptr.rs:1130:2872fa1c11fd",
+      "file": "library/core/src/ptr/mut_ptr.rs",
+      "line": 1130,
+      "source": "    /// // Iterate using a raw pointer in increments of two elements",
+      "context_before": [
+        "    /// ```"
+      ],
+      "context_after": [
+        "    /// let data = [1u8, 2, 3, 4, 5];"
+      ]
+    },
+    {
+      "id": "library/core/src/ptr/mut_ptr.rs:1136:2207777dbf03",
+      "file": "library/core/src/ptr/mut_ptr.rs",
+      "line": 1136,
+      "source": "    /// // This loop prints \"1, 3, 5, \"",
+      "context_before": [
+        "    ///"
+      ],
+      "context_after": [
+        "    /// while ptr != end_rounded_up {"
+      ]
+    },
+    {
+      "id": "library/core/src/ptr/mut_ptr.rs:1207:149f8fe3a96f",
+      "file": "library/core/src/ptr/mut_ptr.rs",
+      "line": 1207,
+      "source": "    /// // Iterate using a raw pointer in increments of two elements (backwards)",
+      "context_before": [
+        "    /// ```"
+      ],
+      "context_after": [
+        "    /// let data = [1u8, 2, 3, 4, 5];"
+      ]
+    },
+    {
+      "id": "library/core/src/ptr/mut_ptr.rs:1213:979afff8fced",
+      "file": "library/core/src/ptr/mut_ptr.rs",
+      "line": 1213,
+      "source": "    /// // This loop prints \"5, 3, 1, \"",
+      "context_before": [
+        "    /// let step = 2;"
+      ],
+      "context_after": [
+        "    /// while ptr != start_rounded_down {"
+      ]
+    },
+    {
+      "id": "library/core/src/ptr/mut_ptr.rs:1605:7137f538df88",
+      "file": "library/core/src/ptr/mut_ptr.rs",
+      "line": 1605,
+      "source": "    ///     // while the pointer can be aligned via `offset`, it would point",
+      "context_before": [
+        "    /// } else {"
+      ],
+      "context_after": [
+        "    ///     // outside the allocation"
+      ]
+    }
+  ]
+}

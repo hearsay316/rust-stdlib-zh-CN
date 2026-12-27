@@ -1129,10 +1129,10 @@ impl Duration {
     /// assert_eq!(res, Duration::new(2, 700_000_000));
     /// let res = Duration::from_secs_f64(3e10);
     /// assert_eq!(res, Duration::new(30_000_000_000, 0));
-    /// // subnormal float
+    /// // 次正规（subnormal）浮点数
     /// let res = Duration::from_secs_f64(f64::from_bits(1));
     /// assert_eq!(res, Duration::new(0, 0));
-    /// // conversion uses rounding
+    /// // 转换时会做舍入
     /// let res = Duration::from_secs_f64(0.999e-9);
     /// assert_eq!(res, Duration::new(0, 1));
     /// ```
@@ -1166,10 +1166,10 @@ impl Duration {
     /// assert_eq!(res, Duration::new(2, 700_000_048));
     /// let res = Duration::from_secs_f32(3e10);
     /// assert_eq!(res, Duration::new(30_000_001_024, 0));
-    /// // subnormal float
+    /// // 次正规（subnormal）浮点数
     /// let res = Duration::from_secs_f32(f32::from_bits(1));
     /// assert_eq!(res, Duration::new(0, 0));
-    /// // conversion uses rounding
+    /// // 转换时会做舍入
     /// let res = Duration::from_secs_f32(0.999e-9);
     /// assert_eq!(res, Duration::new(0, 1));
     /// ```
@@ -1206,26 +1206,26 @@ impl Duration {
     /// # #![feature(float_exact_integer_constants)]
     /// use std::time::Duration;
     ///
-    /// // This is about 14.9 weeks, remaining precise to the nanosecond:
+    /// // 这大约是 14.9 周，仍然精确到纳秒：
     /// let weeks = Duration::from_nanos(f64::MAX_EXACT_INTEGER as u64);
     /// assert_eq!(weeks, weeks.mul_f64(1.0));
     ///
-    /// // A larger value incurs rounding in the floating-point operation:
+    /// // 更大的值会在浮点运算中产生舍入：
     /// let weeks = Duration::from_nanos(u64::MAX);
     /// assert_ne!(weeks, weeks.mul_f64(1.0));
     ///
-    /// // This is over 285 million years, remaining precise to the second:
+    /// // 这超过 2.85 亿年，仍然精确到秒：
     /// let years = Duration::from_secs(f64::MAX_EXACT_INTEGER as u64);
     /// assert_eq!(years, years.mul_f64(1.0));
     ///
-    /// // And again larger values incur rounding:
+    /// // 再更大的值又会产生舍入：
     /// let years = Duration::from_secs(u64::MAX / 2);
     /// assert_ne!(years, years.mul_f64(1.0));
     /// ```
     ///
     /// ```should_panic
     /// # use std::time::Duration;
-    /// // In the extreme, rounding can even overflow `Duration`, which panics.
+    /// // 在极端情况下，舍入甚至可能让 `Duration` 溢出，从而引发 panic。
     /// let _ = Duration::from_secs(u64::MAX).mul_f64(1.0);
     /// ```
     #[stable(feature = "duration_float", since = "1.38.0")]
@@ -1250,9 +1250,9 @@ impl Duration {
     /// use std::time::Duration;
     ///
     /// let dur = Duration::new(2, 700_000_000);
-    /// // Note that this `3.14_f32` argument already has more floating-point
-    /// // representation error than a direct `3.14_f64` would, so the result
-    /// // is slightly different from the ideal 8.478s.
+    /// // 注意，这个 `3.14_f32` 参数本身的浮点
+    /// // 表示误差就比直接用 `3.14_f64` 要大，所以结果
+    /// // 与理想的 8.478s 稍有不同。
     /// assert_eq!(dur.mul_f32(3.14), Duration::new(8, 478_000_283));
     /// assert_eq!(dur.mul_f32(3.14e5), Duration::new(847_800, 0));
     /// ```
@@ -1287,26 +1287,26 @@ impl Duration {
     /// # #![feature(float_exact_integer_constants)]
     /// use std::time::Duration;
     ///
-    /// // This is about 14.9 weeks, remaining precise to the nanosecond:
+    /// // 这大约是 14.9 周，仍然精确到纳秒：
     /// let weeks = Duration::from_nanos(f64::MAX_EXACT_INTEGER as u64);
     /// assert_eq!(weeks, weeks.div_f64(1.0));
     ///
-    /// // A larger value incurs rounding in the floating-point operation:
+    /// // 更大的值会在浮点运算中产生舍入：
     /// let weeks = Duration::from_nanos(u64::MAX);
     /// assert_ne!(weeks, weeks.div_f64(1.0));
     ///
-    /// // This is over 285 million years, remaining precise to the second:
+    /// // 这超过 2.85 亿年，仍然精确到秒：
     /// let years = Duration::from_secs(f64::MAX_EXACT_INTEGER as u64);
     /// assert_eq!(years, years.div_f64(1.0));
     ///
-    /// // And again larger values incur rounding:
+    /// // 再更大的值又会产生舍入：
     /// let years = Duration::from_secs(u64::MAX / 2);
     /// assert_ne!(years, years.div_f64(1.0));
     /// ```
     ///
     /// ```should_panic
     /// # use std::time::Duration;
-    /// // In the extreme, rounding can even overflow `Duration`, which panics.
+    /// // 在极端情况下，舍入甚至可能让 `Duration` 溢出，从而引发 panic。
     /// let _ = Duration::from_secs(u64::MAX).div_f64(1.0);
     /// ```
     #[stable(feature = "duration_float", since = "1.38.0")]
@@ -1331,9 +1331,9 @@ impl Duration {
     /// use std::time::Duration;
     ///
     /// let dur = Duration::new(2, 700_000_000);
-    /// // Note that this `3.14_f32` argument already has more floating-point
-    /// // representation error than a direct `3.14_f64` would, so the result
-    /// // is slightly different from the ideally rounded 0.859_872_611.
+    /// // 注意，这个 `3.14_f32` 参数本身的浮点
+    /// // 表示误差就比直接用 `3.14_f64` 要大，所以结果
+    /// // 与理想舍入后的 0.859_872_611 稍有不同。
     /// assert_eq!(dur.div_f32(3.14), Duration::new(0, 859_872_583));
     /// assert_eq!(dur.div_f32(3.14e5), Duration::new(0, 8_599));
     /// ```
@@ -1444,30 +1444,30 @@ impl Duration {
     /// #![feature(duration_display_seconds)]
     /// use std::time::Duration;
     ///
-    /// // Display a duration longer than a second as seconds.
+    /// // 把一段超过一秒的时长显示成秒。
     /// assert_eq!(Duration::new(2, 0).display_seconds().to_string(), "2s");
-    /// // Display a duration shorter than a second as seconds.
+    /// // 把一段不足一秒的时长显示成秒。
     /// assert_eq!(Duration::new(0, 2).display_seconds().to_string(), "0.000000002s");
     ///
-    /// // `display_seconds` displays a precise value.
+    /// // `display_seconds` 显示的是精确的值。
     /// assert_eq!(
     ///     format!("{}", Duration::new(1_000_000_000_000, 1).display_seconds()),
     ///     "1000000000000.000000001s",
     /// );
-    /// // If formatting precision (< 9) is explicitly specified, it rounds
-    /// // the subsecond part with tie resolution to even.
+    /// // 如果显式指定了格式化精度（小于 9），它会对
+    /// // 秒以下的部分做舍入，恰好落在正中时取偶数。
     /// assert_eq!(
     ///     format!("{:.0}", Duration::new(1_000_000_000_000, 1).display_seconds()),
     ///     "1000000000000s",
     /// );
-    /// // If formatting precision (> 9) is explicitly specified, it appends
-    /// // trailing zeros to the subsecond part.
+    /// // 如果显式指定了格式化精度（大于 9），它会在
+    /// // 秒以下部分的末尾补上零。
     /// assert_eq!(
     ///     format!("{:.10}", Duration::new(1_000_000_000_000, 1).display_seconds()),
     ///     "1000000000000.0000000010s",
     /// );
-    /// // In contrast, `as_secs_f64` converts it to a floating-point number
-    /// // and may introduce floating-point computation errors.
+    /// // 相比之下，`as_secs_f64` 会把它转换成浮点数，
+    /// // 可能引入浮点计算误差。
     /// assert_eq!(
     ///     format!("{}", Duration::new(1_000_000_000_000, 1).as_secs_f64()),
     ///     "1000000000000",
@@ -1997,7 +1997,7 @@ impl Duration {
     /// assert_eq!(res, Ok(Duration::new(2, 700_000_048)));
     /// let res = Duration::try_from_secs_f32(3e10);
     /// assert_eq!(res, Ok(Duration::new(30_000_001_024, 0)));
-    /// // subnormal float:
+    /// // 次正规（subnormal）浮点数：
     /// let res = Duration::try_from_secs_f32(f32::from_bits(1));
     /// assert_eq!(res, Ok(Duration::new(0, 0)));
     ///
@@ -2008,26 +2008,26 @@ impl Duration {
     /// let res = Duration::try_from_secs_f32(2e19);
     /// assert!(res.is_err());
     ///
-    /// // the conversion uses rounding with tie resolution to even
+    /// // 转换时会做舍入，恰好落在正中时取偶数
     /// let res = Duration::try_from_secs_f32(0.999e-9);
     /// assert_eq!(res, Ok(Duration::new(0, 1)));
     ///
-    /// // this float represents exactly 976562.5e-9
+    /// // 这个浮点数恰好表示 976562.5e-9
     /// let val = f32::from_bits(0x3A80_0000);
     /// let res = Duration::try_from_secs_f32(val);
     /// assert_eq!(res, Ok(Duration::new(0, 976_562)));
     ///
-    /// // this float represents exactly 2929687.5e-9
+    /// // 这个浮点数恰好表示 2929687.5e-9
     /// let val = f32::from_bits(0x3B40_0000);
     /// let res = Duration::try_from_secs_f32(val);
     /// assert_eq!(res, Ok(Duration::new(0, 2_929_688)));
     ///
-    /// // this float represents exactly 1.000_976_562_5
+    /// // 这个浮点数恰好表示 1.000_976_562_5
     /// let val = f32::from_bits(0x3F802000);
     /// let res = Duration::try_from_secs_f32(val);
     /// assert_eq!(res, Ok(Duration::new(1, 976_562)));
     ///
-    /// // this float represents exactly 1.002_929_687_5
+    /// // 这个浮点数恰好表示 1.002_929_687_5
     /// let val = f32::from_bits(0x3F806000);
     /// let res = Duration::try_from_secs_f32(val);
     /// assert_eq!(res, Ok(Duration::new(1, 2_929_688)));
@@ -2065,7 +2065,7 @@ impl Duration {
     /// assert_eq!(res, Ok(Duration::new(2, 700_000_000)));
     /// let res = Duration::try_from_secs_f64(3e10);
     /// assert_eq!(res, Ok(Duration::new(30_000_000_000, 0)));
-    /// // subnormal float
+    /// // 次正规（subnormal）浮点数
     /// let res = Duration::try_from_secs_f64(f64::from_bits(1));
     /// assert_eq!(res, Ok(Duration::new(0, 0)));
     ///
@@ -2076,7 +2076,7 @@ impl Duration {
     /// let res = Duration::try_from_secs_f64(2e19);
     /// assert!(res.is_err());
     ///
-    /// // the conversion uses rounding with tie resolution to even
+    /// // 转换时会做舍入，恰好落在正中时取偶数
     /// let res = Duration::try_from_secs_f64(0.999e-9);
     /// assert_eq!(res, Ok(Duration::new(0, 1)));
     /// let res = Duration::try_from_secs_f64(0.999_999_999_499);
@@ -2088,22 +2088,22 @@ impl Duration {
     /// let res = Duration::try_from_secs_f64(42.999_999_999_501);
     /// assert_eq!(res, Ok(Duration::new(43, 0)));
     ///
-    /// // this float represents exactly 976562.5e-9
+    /// // 这个浮点数恰好表示 976562.5e-9
     /// let val = f64::from_bits(0x3F50_0000_0000_0000);
     /// let res = Duration::try_from_secs_f64(val);
     /// assert_eq!(res, Ok(Duration::new(0, 976_562)));
     ///
-    /// // this float represents exactly 2929687.5e-9
+    /// // 这个浮点数恰好表示 2929687.5e-9
     /// let val = f64::from_bits(0x3F68_0000_0000_0000);
     /// let res = Duration::try_from_secs_f64(val);
     /// assert_eq!(res, Ok(Duration::new(0, 2_929_688)));
     ///
-    /// // this float represents exactly 1.000_976_562_5
+    /// // 这个浮点数恰好表示 1.000_976_562_5
     /// let val = f64::from_bits(0x3FF0_0400_0000_0000);
     /// let res = Duration::try_from_secs_f64(val);
     /// assert_eq!(res, Ok(Duration::new(1, 976_562)));
     ///
-    /// // this float represents exactly 1.002_929_687_5
+    /// // 这个浮点数恰好表示 1.002_929_687_5
     /// let val = f64::from_bits(0x3_FF00_C000_0000_000);
     /// let res = Duration::try_from_secs_f64(val);
     /// assert_eq!(res, Ok(Duration::new(1, 2_929_688)));

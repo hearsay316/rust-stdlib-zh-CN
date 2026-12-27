@@ -77,11 +77,11 @@ impl<'a, T, A: Allocator> Drain<'a, T, A> {
     ///
     /// assert_eq!(drain.next().unwrap(), 'a');
     ///
-    /// // This call keeps 'b' and 'c' in the vec.
+    /// // 这个调用把 'b' 和 'c' 留在了 vec 里。
     /// drain.keep_rest();
     ///
-    /// // If we wouldn't call `keep_rest()`,
-    /// // `vec` would be empty.
+    /// // 如果我们不调用 `keep_rest()`，
+    /// // `vec` 就会是空的。
     /// assert_eq!(vec, ['b', 'c']);
     /// ```
     #[unstable(feature = "drain_keep_rest", issue = "101122")]

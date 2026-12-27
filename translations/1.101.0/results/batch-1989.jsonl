@@ -1,0 +1,28 @@
+{"id":"library/core/src/sync/atomic.rs:78:bdbfc1bfbf9e","translation":"//!     s.spawn(|| atomic.store(1, Ordering::Relaxed)); // 原子存储"}
+{"id":"library/core/src/sync/atomic.rs:79:ce9da1b620bc","translation":"//!     s.spawn(|| unsafe { atomic.as_ptr().write(2) }); // 非原子写入"}
+{"id":"library/core/src/sync/atomic.rs:83:d422c43415be","translation":"//!     // 这样没问题：这些访问互不冲突（因为它们都没有做任何修改）。"}
+{"id":"library/core/src/sync/atomic.rs:84:f31e0fd122aa","translation":"//!     // 在 C++ 里这样是不允许的，因为创建 `atomic_ref` 就排除了"}
+{"id":"library/core/src/sync/atomic.rs:85:cd8dce28bef0","translation":"//!     // 之后的非原子访问，但 Rust 没有这个限制。"}
+{"id":"library/core/src/sync/atomic.rs:86:fd92561287ef","translation":"//!     s.spawn(|| atomic.load(Ordering::Relaxed)); // 原子加载"}
+{"id":"library/core/src/sync/atomic.rs:87:d2f8ab1f3cc0","translation":"//!     s.spawn(|| unsafe { atomic.as_ptr().read() }); // 非原子读取"}
+{"id":"library/core/src/sync/atomic.rs:91:dcf7180c3a48","translation":"//!     // 这样没问题：`join` 会以某种方式同步代码，使得这次原子"}
+{"id":"library/core/src/sync/atomic.rs:92:05b45aac9482","translation":"//!     // 存储先于非原子写入发生（happens-before）。"}
+{"id":"library/core/src/sync/atomic.rs:93:06626e8ba932","translation":"//!     let handle = s.spawn(|| atomic.store(1, Ordering::Relaxed)); // 原子存储"}
+{"id":"library/core/src/sync/atomic.rs:94:5d085860c818","translation":"//!     handle.join().expect(\"thread won't panic\"); // 同步"}
+{"id":"library/core/src/sync/atomic.rs:95:8080113213f4","translation":"//!     s.spawn(|| unsafe { atomic.as_ptr().write(2) }); // 非原子写入"}
+{"id":"library/core/src/sync/atomic.rs:99:aff7766e370b","translation":"//!     // 这是未定义行为（UB）：几次互相冲突、大小不同又没有同步的原子访问。"}
+{"id":"library/core/src/sync/atomic.rs:108:c3c72e691345","translation":"//!     // 这样没问题：`join` 会以某种方式同步代码，使得"}
+{"id":"library/core/src/sync/atomic.rs:109:1ae8181c999c","translation":"//!     // 1 字节的存储先于 2 字节的存储发生（happens-before）。"}
+{"id":"library/core/src/sync/atomic.rs:215:82203d5a4473","translation":"//!     // 等另一个线程释放锁"}
+{"id":"library/core/src/sync/atomic.rs:233:1e9be0120fd9","translation":"//! // 注意，Relaxed 顺序并不会同步任何东西"}
+{"id":"library/core/src/sync/atomic.rs:234:8f4755be9366","translation":"//! // 除了全局线程计数器本身。"}
+{"id":"library/core/src/sync/atomic.rs:236:9bd825827fc1","translation":"//! // 注意，在打印的那一刻，这个数字可能已经不准了"}
+{"id":"library/core/src/sync/atomic.rs:237:bc0ed0d4a8bc","translation":"//! // 因为别的线程可能已经改掉了这个静态值。"}
+{"id":"library/core/src/sync/atomic.rs:580:fdf8df03c672","translation":"    /// // 得到一个指向已分配值的指针"}
+{"id":"library/core/src/sync/atomic.rs:586:897b6d7e50a6","translation":"    ///     // 为这个已分配的值创建一个原子视图"}
+{"id":"library/core/src/sync/atomic.rs:589:ea9a7c8de936","translation":"    ///     // 用 `atomic` 做原子操作，也可以把它共享给其他线程"}
+{"id":"library/core/src/sync/atomic.rs:593:ba6f2a8454ab","translation":"    /// // 对 `ptr` 指向的值进行非原子访问是可以的，"}
+{"id":"library/core/src/sync/atomic.rs:594:55854abb485d","translation":"    /// // 因为指向这个原子变量的引用在上面那个块里就已经结束了生命周期"}
+{"id":"library/core/src/sync/atomic.rs:597:0dfd1c3f4e5c","translation":"    /// // 释放这个值占用的内存"}
+{"id":"library/core/src/sync/atomic.rs:1618:18d88b250a89","translation":"    /// // 得到一个指向已分配值的指针"}
+{"id":"library/core/src/sync/atomic.rs:1624:4fd4a5972c90","translation":"    ///     // 为这个已分配的值创建一个原子视图"}

@@ -1,0 +1,345 @@
+{
+  "schema_version": 1,
+  "batch_id": "1989",
+  "model": "zai-api/GLM-5.4",
+  "reasoning_effort": "max",
+  "output_format": "JSONL，每行一个对象：{\"id\":\"原条目编号\",\"translation\":\"保留注释前缀的中文译文\"}",
+  "items": [
+    {
+      "id": "library/core/src/sync/atomic.rs:78:bdbfc1bfbf9e",
+      "file": "library/core/src/sync/atomic.rs",
+      "line": 78,
+      "source": "//!     s.spawn(|| atomic.store(1, Ordering::Relaxed)); // atomic store",
+      "context_before": [
+        "//!     // This is UB: conflicting non-synchronized accesses, at least one of which is non-atomic."
+      ],
+      "context_after": [
+        "//!     s.spawn(|| unsafe { atomic.as_ptr().write(2) }); // non-atomic write"
+      ]
+    },
+    {
+      "id": "library/core/src/sync/atomic.rs:79:ce9da1b620bc",
+      "file": "library/core/src/sync/atomic.rs",
+      "line": 79,
+      "source": "//!     s.spawn(|| unsafe { atomic.as_ptr().write(2) }); // non-atomic write",
+      "context_before": [
+        "//!     s.spawn(|| atomic.store(1, Ordering::Relaxed)); // atomic store"
+      ],
+      "context_after": [
+        "//! });"
+      ]
+    },
+    {
+      "id": "library/core/src/sync/atomic.rs:83:d422c43415be",
+      "file": "library/core/src/sync/atomic.rs",
+      "line": 83,
+      "source": "//!     // This is fine: the accesses do not conflict (as none of them performs any modification).",
+      "context_before": [
+        "//! thread::scope(|s| {"
+      ],
+      "context_after": [
+        "//!     // In C++ this would be disallowed since creating an `atomic_ref` precludes"
+      ]
+    },
+    {
+      "id": "library/core/src/sync/atomic.rs:84:f31e0fd122aa",
+      "file": "library/core/src/sync/atomic.rs",
+      "line": 84,
+      "source": "//!     // In C++ this would be disallowed since creating an `atomic_ref` precludes",
+      "context_before": [
+        "//!     // This is fine: the accesses do not conflict (as none of them performs any modification)."
+      ],
+      "context_after": [
+        "//!     // further non-atomic accesses, but Rust does not have that limitation."
+      ]
+    },
+    {
+      "id": "library/core/src/sync/atomic.rs:85:cd8dce28bef0",
+      "file": "library/core/src/sync/atomic.rs",
+      "line": 85,
+      "source": "//!     // further non-atomic accesses, but Rust does not have that limitation.",
+      "context_before": [
+        "//!     // In C++ this would be disallowed since creating an `atomic_ref` precludes"
+      ],
+      "context_after": [
+        "//!     s.spawn(|| atomic.load(Ordering::Relaxed)); // atomic load"
+      ]
+    },
+    {
+      "id": "library/core/src/sync/atomic.rs:86:fd92561287ef",
+      "file": "library/core/src/sync/atomic.rs",
+      "line": 86,
+      "source": "//!     s.spawn(|| atomic.load(Ordering::Relaxed)); // atomic load",
+      "context_before": [
+        "//!     // further non-atomic accesses, but Rust does not have that limitation."
+      ],
+      "context_after": [
+        "//!     s.spawn(|| unsafe { atomic.as_ptr().read() }); // non-atomic read"
+      ]
+    },
+    {
+      "id": "library/core/src/sync/atomic.rs:87:d2f8ab1f3cc0",
+      "file": "library/core/src/sync/atomic.rs",
+      "line": 87,
+      "source": "//!     s.spawn(|| unsafe { atomic.as_ptr().read() }); // non-atomic read",
+      "context_before": [
+        "//!     s.spawn(|| atomic.load(Ordering::Relaxed)); // atomic load"
+      ],
+      "context_after": [
+        "//! });"
+      ]
+    },
+    {
+      "id": "library/core/src/sync/atomic.rs:91:dcf7180c3a48",
+      "file": "library/core/src/sync/atomic.rs",
+      "line": 91,
+      "source": "//!     // This is fine: `join` synchronizes the code in a way such that the atomic",
+      "context_before": [
+        "//! thread::scope(|s| {"
+      ],
+      "context_after": [
+        "//!     // store happens-before the non-atomic write."
+      ]
+    },
+    {
+      "id": "library/core/src/sync/atomic.rs:92:05b45aac9482",
+      "file": "library/core/src/sync/atomic.rs",
+      "line": 92,
+      "source": "//!     // store happens-before the non-atomic write.",
+      "context_before": [
+        "//!     // This is fine: `join` synchronizes the code in a way such that the atomic"
+      ],
+      "context_after": [
+        "//!     let handle = s.spawn(|| atomic.store(1, Ordering::Relaxed)); // atomic store"
+      ]
+    },
+    {
+      "id": "library/core/src/sync/atomic.rs:93:06626e8ba932",
+      "file": "library/core/src/sync/atomic.rs",
+      "line": 93,
+      "source": "//!     let handle = s.spawn(|| atomic.store(1, Ordering::Relaxed)); // atomic store",
+      "context_before": [
+        "//!     // store happens-before the non-atomic write."
+      ],
+      "context_after": [
+        "//!     handle.join().expect(\"thread won't panic\"); // synchronize"
+      ]
+    },
+    {
+      "id": "library/core/src/sync/atomic.rs:94:5d085860c818",
+      "file": "library/core/src/sync/atomic.rs",
+      "line": 94,
+      "source": "//!     handle.join().expect(\"thread won't panic\"); // synchronize",
+      "context_before": [
+        "//!     let handle = s.spawn(|| atomic.store(1, Ordering::Relaxed)); // atomic store"
+      ],
+      "context_after": [
+        "//!     s.spawn(|| unsafe { atomic.as_ptr().write(2) }); // non-atomic write"
+      ]
+    },
+    {
+      "id": "library/core/src/sync/atomic.rs:95:8080113213f4",
+      "file": "library/core/src/sync/atomic.rs",
+      "line": 95,
+      "source": "//!     s.spawn(|| unsafe { atomic.as_ptr().write(2) }); // non-atomic write",
+      "context_before": [
+        "//!     handle.join().expect(\"thread won't panic\"); // synchronize"
+      ],
+      "context_after": [
+        "//! });"
+      ]
+    },
+    {
+      "id": "library/core/src/sync/atomic.rs:99:aff7766e370b",
+      "file": "library/core/src/sync/atomic.rs",
+      "line": 99,
+      "source": "//!     // This is UB: non-synchronized conflicting differently-sized atomic accesses.",
+      "context_before": [
+        "//! thread::scope(|s| {"
+      ],
+      "context_after": [
+        "//!     s.spawn(|| atomic.store(1, Ordering::Relaxed));"
+      ]
+    },
+    {
+      "id": "library/core/src/sync/atomic.rs:108:c3c72e691345",
+      "file": "library/core/src/sync/atomic.rs",
+      "line": 108,
+      "source": "//!     // This is fine: `join` synchronizes the code in a way such that",
+      "context_before": [
+        "//! thread::scope(|s| {"
+      ],
+      "context_after": [
+        "//!     // the 1-byte store happens-before the 2-byte store."
+      ]
+    },
+    {
+      "id": "library/core/src/sync/atomic.rs:109:1ae8181c999c",
+      "file": "library/core/src/sync/atomic.rs",
+      "line": 109,
+      "source": "//!     // the 1-byte store happens-before the 2-byte store.",
+      "context_before": [
+        "//!     // This is fine: `join` synchronizes the code in a way such that"
+      ],
+      "context_after": [
+        "//!     let handle = s.spawn(|| atomic.store(1, Ordering::Relaxed));"
+      ]
+    },
+    {
+      "id": "library/core/src/sync/atomic.rs:215:82203d5a4473",
+      "file": "library/core/src/sync/atomic.rs",
+      "line": 215,
+      "source": "//!     // Wait for the other thread to release the lock",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//!     while spinlock.load(Ordering::Acquire) != 0 {"
+      ]
+    },
+    {
+      "id": "library/core/src/sync/atomic.rs:233:1e9be0120fd9",
+      "file": "library/core/src/sync/atomic.rs",
+      "line": 233,
+      "source": "//! // Note that Relaxed ordering doesn't synchronize anything",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//! // except the global thread counter itself."
+      ]
+    },
+    {
+      "id": "library/core/src/sync/atomic.rs:234:8f4755be9366",
+      "file": "library/core/src/sync/atomic.rs",
+      "line": 234,
+      "source": "//! // except the global thread counter itself.",
+      "context_before": [
+        "//! // Note that Relaxed ordering doesn't synchronize anything"
+      ],
+      "context_after": [
+        "//! let old_thread_count = GLOBAL_THREAD_COUNT.fetch_add(1, Ordering::Relaxed);"
+      ]
+    },
+    {
+      "id": "library/core/src/sync/atomic.rs:236:9bd825827fc1",
+      "file": "library/core/src/sync/atomic.rs",
+      "line": 236,
+      "source": "//! // Note that this number may not be true at the moment of printing",
+      "context_before": [
+        "//! let old_thread_count = GLOBAL_THREAD_COUNT.fetch_add(1, Ordering::Relaxed);"
+      ],
+      "context_after": [
+        "//! // because some other thread may have changed static value already."
+      ]
+    },
+    {
+      "id": "library/core/src/sync/atomic.rs:237:bc0ed0d4a8bc",
+      "file": "library/core/src/sync/atomic.rs",
+      "line": 237,
+      "source": "//! // because some other thread may have changed static value already.",
+      "context_before": [
+        "//! // Note that this number may not be true at the moment of printing"
+      ],
+      "context_after": [
+        "//! println!(\"live threads: {}\", old_thread_count + 1);"
+      ]
+    },
+    {
+      "id": "library/core/src/sync/atomic.rs:580:fdf8df03c672",
+      "file": "library/core/src/sync/atomic.rs",
+      "line": 580,
+      "source": "    /// // Get a pointer to an allocated value",
+      "context_before": [
+        "    ///"
+      ],
+      "context_after": [
+        "    /// let ptr: *mut bool = Box::into_raw(Box::new(false));"
+      ]
+    },
+    {
+      "id": "library/core/src/sync/atomic.rs:586:897b6d7e50a6",
+      "file": "library/core/src/sync/atomic.rs",
+      "line": 586,
+      "source": "    ///     // Create an atomic view of the allocated value",
+      "context_before": [
+        "    /// {"
+      ],
+      "context_after": [
+        "    ///     let atomic = unsafe { AtomicBool::from_ptr(ptr) };"
+      ]
+    },
+    {
+      "id": "library/core/src/sync/atomic.rs:589:ea9a7c8de936",
+      "file": "library/core/src/sync/atomic.rs",
+      "line": 589,
+      "source": "    ///     // Use `atomic` for atomic operations, possibly share it with other threads",
+      "context_before": [
+        "    ///"
+      ],
+      "context_after": [
+        "    ///     atomic.store(true, atomic::Ordering::Relaxed);"
+      ]
+    },
+    {
+      "id": "library/core/src/sync/atomic.rs:593:ba6f2a8454ab",
+      "file": "library/core/src/sync/atomic.rs",
+      "line": 593,
+      "source": "    /// // It's ok to non-atomically access the value behind `ptr`,",
+      "context_before": [
+        "    ///"
+      ],
+      "context_after": [
+        "    /// // since the reference to the atomic ended its lifetime in the block above"
+      ]
+    },
+    {
+      "id": "library/core/src/sync/atomic.rs:594:55854abb485d",
+      "file": "library/core/src/sync/atomic.rs",
+      "line": 594,
+      "source": "    /// // since the reference to the atomic ended its lifetime in the block above",
+      "context_before": [
+        "    /// // It's ok to non-atomically access the value behind `ptr`,"
+      ],
+      "context_after": [
+        "    /// assert_eq!(unsafe { *ptr }, true);"
+      ]
+    },
+    {
+      "id": "library/core/src/sync/atomic.rs:597:0dfd1c3f4e5c",
+      "file": "library/core/src/sync/atomic.rs",
+      "line": 597,
+      "source": "    /// // Deallocate the value",
+      "context_before": [
+        "    ///"
+      ],
+      "context_after": [
+        "    /// unsafe { drop(Box::from_raw(ptr)) }"
+      ]
+    },
+    {
+      "id": "library/core/src/sync/atomic.rs:1618:18d88b250a89",
+      "file": "library/core/src/sync/atomic.rs",
+      "line": 1618,
+      "source": "    /// // Get a pointer to an allocated value",
+      "context_before": [
+        "    ///"
+      ],
+      "context_after": [
+        "    /// let ptr: *mut *mut u8 = Box::into_raw(Box::new(std::ptr::null_mut()));"
+      ]
+    },
+    {
+      "id": "library/core/src/sync/atomic.rs:1624:4fd4a5972c90",
+      "file": "library/core/src/sync/atomic.rs",
+      "line": 1624,
+      "source": "    ///     // Create an atomic view of the allocated value",
+      "context_before": [
+        "    /// {"
+      ],
+      "context_after": [
+        "    ///     let atomic = unsafe { AtomicPtr::from_ptr(ptr) };"
+      ]
+    }
+  ]
+}

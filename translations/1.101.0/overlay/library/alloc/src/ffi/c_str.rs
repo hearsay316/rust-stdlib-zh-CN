@@ -83,8 +83,8 @@ use crate::vec::Vec;
 ///     fn my_printer(s: *const c_char);
 /// }
 ///
-/// // We are certain that our string doesn't have 0 bytes in the middle,
-/// // so we can .expect()
+/// // 我们确定我们的字符串中间没有 0 字节，
+/// // 所以我们可以用 .expect()
 /// let c_to_print = CString::new("Hello, world!").expect("we provided a string without NUL bytes, so CString::new should not fail");
 /// unsafe {
 ///     my_printer(c_to_print.as_ptr());
@@ -171,7 +171,7 @@ impl FromVecWithNulError {
     /// ```
     /// use std::ffi::CString;
     ///
-    /// // Some invalid bytes in a vector
+    /// // 向量（能自动变长的列表）里的一些无效字节
     /// let bytes = b"f\0oo".to_vec();
     ///
     /// let value = CString::from_vec_with_nul(bytes.clone());
@@ -197,7 +197,7 @@ impl FromVecWithNulError {
     /// ```
     /// use std::ffi::CString;
     ///
-    /// // Some invalid bytes in a vector
+    /// // 向量（能自动变长的列表）里的一些无效字节
     /// let bytes = b"f\0oo".to_vec();
     ///
     /// let value = CString::from_vec_with_nul(bytes.clone());
@@ -449,7 +449,7 @@ impl CString {
     ///     assert_eq!(b'o', *ptr.add(2) as u8);
     ///     assert_eq!(b'\0', *ptr.add(3) as u8);
     ///
-    ///     // retake pointer to free memory
+    ///     // 重新拿回指针，以便释放内存
     ///     let _ = CString::from_raw(ptr);
     /// }
     /// ```
@@ -678,9 +678,9 @@ impl CString {
     ///
     /// ```
     /// use std::ffi::{CString, FromVecWithNulError};
-    /// // Interior nul byte
+    /// // 中间有 nul 字节（值为 0 的字节）
     /// let _: FromVecWithNulError = CString::from_vec_with_nul(b"a\0bc".to_vec()).unwrap_err();
-    /// // No nul byte
+    /// // 没有 nul 字节
     /// let _: FromVecWithNulError = CString::from_vec_with_nul(b"abc".to_vec()).unwrap_err();
     /// ```
     #[stable(feature = "cstring_from_vec_with_nul", since = "1.58.0")]

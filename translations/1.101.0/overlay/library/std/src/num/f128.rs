@@ -566,13 +566,13 @@ impl f128 {
     /// #![feature(f128)]
     /// # #[cfg(target_has_reliable_f128_math)] {
     ///
-    /// // Positive angles measured counter-clockwise
-    /// // from positive x axis
-    /// // -pi/4 radians (45 deg clockwise)
+    /// // 正角度按逆时针方向度量
+    /// // （从 x 轴正方向算起）
+    /// // -pi/4 弧度（顺时针 45 度）
     /// let x1 = 3.0f128;
     /// let y1 = -3.0f128;
     ///
-    /// // 3pi/4 radians (135 deg counter-clockwise)
+    /// // 3pi/4 弧度（逆时针 135 度）
     /// let x2 = -3.0f128;
     /// let y2 = 3.0f128;
     ///
@@ -646,7 +646,7 @@ impl f128 {
     ///
     /// let x = 1e-8_f128;
     ///
-    /// // for very small x, e^x is approximately 1 + x + x^2 / 2
+    /// // 对于很小的 x，e^x 约等于 1 + x + x^2 / 2
     /// let approx = x + x * x / 2.0;
     /// let abs_difference = (x.exp_m1() - approx).abs();
     ///
@@ -682,7 +682,7 @@ impl f128 {
     ///
     /// let x = 1e-8_f128;
     ///
-    /// // for very small x, ln(1 + x) is approximately x - x^2 / 2
+    /// // 对于很小的 x，ln(1 + x) 约等于 x - x^2 / 2
     /// let approx = x - x * x / 2.0;
     /// let abs_difference = (x.ln_1p() - approx).abs();
     ///
@@ -728,7 +728,7 @@ impl f128 {
     /// let x = 1.0f128;
     ///
     /// let f = x.sinh();
-    /// // Solving sinh() at 1 gives `(e^2-1)/(2e)`
+    /// // 在 1 处求解 sinh() 得到 `(e^2-1)/(2e)`
     /// let g = ((e * e) - 1.0) / (2.0 * e);
     /// let abs_difference = (f - g).abs();
     ///
@@ -762,11 +762,11 @@ impl f128 {
     /// let e = std::f128::consts::E;
     /// let x = 1.0f128;
     /// let f = x.cosh();
-    /// // Solving cosh() at 1 gives this result
+    /// // 在 1 处求解 cosh() 得到这个结果
     /// let g = ((e * e) + 1.0) / (2.0 * e);
     /// let abs_difference = (f - g).abs();
     ///
-    /// // Same result
+    /// // 结果相同
     /// assert!(abs_difference <= f128::EPSILON);
     /// # }
     /// ```
@@ -798,7 +798,7 @@ impl f128 {
     /// let x = 1.0f128;
     ///
     /// let f = x.tanh();
-    /// // Solving tanh() at 1 gives `(1 - e^(-2))/(1 + e^(-2))`
+    /// // 在 1 处求解 tanh() 得到 `(1 - e^(-2))/(1 + e^(-2))`
     /// let g = (1.0 - e.powi(-2)) / (1.0 + e.powi(-2));
     /// let abs_difference = (f - g).abs();
     ///
@@ -989,17 +989,17 @@ impl f128 {
     /// #![feature(f128)]
     /// #![feature(float_erf)]
     /// # #[cfg(target_has_reliable_f128_math)] {
-    /// /// The error function relates what percent of a normal distribution lies
-    /// /// within `x` standard deviations (scaled by `1/sqrt(2)`).
+    /// /// 误差函数描述的是：正态分布（钟形曲线那样的分布）中有百分之几落在
+    /// /// `x` 个标准差（衡量数据偏离平均值的程度）之内（按 `1/sqrt(2)` 缩放）。
     /// fn within_standard_deviations(x: f128) -> f128 {
     ///     (x * std::f128::consts::FRAC_1_SQRT_2).erf() * 100.0
     /// }
     ///
-    /// // 68% of a normal distribution is within one standard deviation
+    /// // 正态分布的 68% 落在一个标准差之内
     /// assert!((within_standard_deviations(1.0) - 68.269).abs() < 0.01);
-    /// // 95% of a normal distribution is within two standard deviations
+    /// // 正态分布的 95% 落在两个标准差之内
     /// assert!((within_standard_deviations(2.0) - 95.450).abs() < 0.01);
-    /// // 99.7% of a normal distribution is within three standard deviations
+    /// // 正态分布的 99.7% 落在三个标准差之内
     /// assert!((within_standard_deviations(3.0) - 99.730).abs() < 0.01);
     /// # }
     /// ```

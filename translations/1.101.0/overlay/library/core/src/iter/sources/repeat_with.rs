@@ -27,12 +27,12 @@ use crate::ops::Try;
 /// ```
 /// use std::iter;
 ///
-/// // let's assume we have some value of a type that is not `Clone`
-/// // or which we don't want to have in memory just yet because it is expensive:
+/// // 假设我们有一个类型未实现 `Clone` 的值，
+/// // 或者因为它创建起来代价很高，我们还不想让它现在就出现在内存里：
 /// #[derive(PartialEq, Debug)]
 /// struct Expensive;
 ///
-/// // a particular value forever:
+/// // 永远重复某个特定的值：
 /// let mut things = iter::repeat_with(|| Expensive);
 ///
 /// assert_eq!(Some(Expensive), things.next());
@@ -47,7 +47,7 @@ use crate::ops::Try;
 /// ```rust
 /// use std::iter;
 ///
-/// // From the zeroth to the third power of two:
+/// // 从二的零次方到三次方：
 /// let mut curr = 1;
 /// let mut pow2 = iter::repeat_with(|| { let tmp = curr; curr *= 2; tmp })
 ///                     .take(4);
@@ -57,7 +57,7 @@ use crate::ops::Try;
 /// assert_eq!(Some(4), pow2.next());
 /// assert_eq!(Some(8), pow2.next());
 ///
-/// // ... and now we're done
+/// // ……现在就结束了
 /// assert_eq!(None, pow2.next());
 /// ```
 #[inline]

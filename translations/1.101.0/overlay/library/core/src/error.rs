@@ -128,7 +128,7 @@ pub trait Error: Debug + Display {
 
     /// ```
     /// if let Err(e) = "xc".parse::<u32>() {
-    ///     // Print `e` itself, no need for description().
+    ///     // 直接打印 `e` 本身，不需要 description()。
     ///     eprintln!("Error: {e}");
     /// }
     /// ```
@@ -408,7 +408,7 @@ impl dyn Error {
     ///
     /// let b = B(Some(Box::new(A)));
     ///
-    /// // let err : Box<Error> = b.into(); // or
+    /// // let err : Box<Error> = b.into(); // 或者
     /// let err = &b as &dyn Error;
     ///
     /// let mut iter = err.sources();
@@ -796,7 +796,7 @@ impl<'a> Request<'a> {
     /// }
     ///
     /// impl Child {
-    ///     // Pretend that this takes a lot of resources to evaluate.
+    ///     // 假设这个计算要消耗大量资源。
     ///     fn an_expensive_computation(&self) -> Option<u8> {
     ///         Some(99)
     ///     }
@@ -810,20 +810,20 @@ impl<'a> Request<'a> {
     ///
     /// impl std::error::Error for Child {
     ///     fn provide<'a>(&'a self, request: &mut Request<'a>) {
-    ///         // In general, we don't know if this call will provide
-    ///         // an `u8` value or not...
+    ///         // 一般来说，我们不知道这个调用会不会提供
+    ///         // 一个 `u8` 值……
     ///         self.parent.provide(request);
     ///
-    ///         // ...so we check to see if the `u8` is needed before
-    ///         // we run our expensive computation.
+    ///         // ……所以我们先检查是否需要这个 `u8`，
+    ///         // 然后才运行那个代价高昂的计算。
     ///         if request.would_be_satisfied_by_value_of::<u8>() {
     ///             if let Some(v) = self.an_expensive_computation() {
     ///                 request.provide_value::<u8>(v);
     ///             }
     ///         }
     ///
-    ///         // The request will be satisfied now, regardless of if
-    ///         // the parent provided the value or we did.
+    ///         // 现在这个请求会得到满足，不管是
+    ///         // 由父错误提供了这个值，还是由我们自己提供的。
     ///         assert!(!request.would_be_satisfied_by_value_of::<u8>());
     ///     }
     /// }
@@ -885,7 +885,7 @@ impl<'a> Request<'a> {
     /// }
     ///
     /// impl Child {
-    ///     // Pretend that this takes a lot of resources to evaluate.
+    ///     // 假设这个计算要消耗大量资源。
     ///     fn an_expensive_computation(&self) -> Option<&str> {
     ///         Some(&self.name)
     ///     }
@@ -899,20 +899,20 @@ impl<'a> Request<'a> {
     ///
     /// impl std::error::Error for Child {
     ///     fn provide<'a>(&'a self, request: &mut Request<'a>) {
-    ///         // In general, we don't know if this call will provide
-    ///         // a `str` reference or not...
+    ///         // 一般来说，我们不知道这个调用会不会提供
+    ///         // 一个 `str` 引用……
     ///         self.parent.provide(request);
     ///
-    ///         // ...so we check to see if the `&str` is needed before
-    ///         // we run our expensive computation.
+    ///         // ……所以我们先检查是否需要这个 `&str`，
+    ///         // 然后才运行那个代价高昂的计算。
     ///         if request.would_be_satisfied_by_ref_of::<str>() {
     ///             if let Some(v) = self.an_expensive_computation() {
     ///                 request.provide_ref::<str>(v);
     ///             }
     ///         }
     ///
-    ///         // The request will be satisfied now, regardless of if
-    ///         // the parent provided the reference or we did.
+    ///         // 现在这个请求会得到满足，不管是
+    ///         // 由父错误提供了这个引用，还是由我们自己提供的。
     ///         assert!(!request.would_be_satisfied_by_ref_of::<str>());
     ///     }
     /// }

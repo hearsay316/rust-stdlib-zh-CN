@@ -1,0 +1,29 @@
+{"id":"library/std/src/sync/poison/condvar.rs:437:217aa7d1db19","translation":"    ///     // 我们通知条件变量：值已经变了。"}
+{"id":"library/std/src/sync/poison/condvar.rs:441:4b75f516efbe","translation":"    /// // 等这个线程启动。"}
+{"id":"library/std/src/sync/poison/condvar.rs:444:97ca9495a646","translation":"    /// // 只要 `Mutex<bool>` 里面的值是 `false`，我们就等待。"}
+{"id":"library/std/src/sync/poison/condvar.rs:478:c813f8acd775","translation":"    ///     // 我们通知条件变量：值已经变了。"}
+{"id":"library/std/src/sync/poison/condvar.rs:482:8f00bb141549","translation":"    /// // 等这个线程启动。"}
+{"id":"library/std/src/sync/poison/condvar.rs:485:03d54dd70de6","translation":"    /// // 只要 `Mutex<bool>` 里面的值是 `false`，我们就等待。"}
+{"id":"library/std/src/sync/poison/mutex.rs:72:ac2a26fea017","translation":"///         // 在 `f` 运行期间，数据已经被从 `*ptr` 里移走了。如果 `f`"}
+{"id":"library/std/src/sync/poison/mutex.rs:73:0e56f536683c","translation":"///         // panic 了，`*ptr` 仍指向一个已经被丢弃的值。这样做的意图"}
+{"id":"library/std/src/sync/poison/mutex.rs:74:51aab48c50ba","translation":"///         // 是让这个互斥锁（mutex）被毒化（poison，标记成“出过错”），于是接下来对"}
+{"id":"library/std/src/sync/poison/mutex.rs:75:07e9e9e6198a","translation":"///         // `replace_with` 的调用会在读取 `*ptr` 之前就 panic。但由于"}
+{"id":"library/std/src/sync/poison/mutex.rs:76:e08ec18636cb","translation":"///         // 如果这段代码是在 panic 钩子（hook，panic 时会被调用的函数）里运行的，毒化并不保证一定发生，"}
+{"id":"library/std/src/sync/poison/mutex.rs:77:4d4b88743781","translation":"///         // 这就可能导致释放后使用（use-after-free）。"}
+{"id":"library/std/src/sync/poison/mutex.rs:104:31b732f04206","translation":"/// // 另起几个线程（独立运行的一段程序），给一个共享的变量做加一（非原子地，也就是中间可能被别的线程插进来），"}
+{"id":"library/std/src/sync/poison/mutex.rs:105:2637fd7563b1","translation":"/// // 等所有的加一都做完以后，再让主线程知道。"}
+{"id":"library/std/src/sync/poison/mutex.rs:107:327ea22ba402","translation":"/// // 这里我们用 Arc（一种可以在线程之间共享的指针）来在线程之间共享内存，而 Arc 里面的数据"}
+{"id":"library/std/src/sync/poison/mutex.rs:108:3de466ab9681","translation":"/// // 是用互斥锁（mutex，一次只让一个线程进入的锁）保护起来的。"}
+{"id":"library/std/src/sync/poison/mutex.rs:115:956c4fc80f14","translation":"///         // 只有拿到锁之后，才能访问共享状态。"}
+{"id":"library/std/src/sync/poison/mutex.rs:116:d6af99134ee0","translation":"///         // 我们这个非原子的加一是安全的，因为在持有锁的时候"}
+{"id":"library/std/src/sync/poison/mutex.rs:117:1c98a58a21f1","translation":"///         // 只有我们这个线程能访问共享状态。"}
+{"id":"library/std/src/sync/poison/mutex.rs:119:2ff4365c5d84","translation":"///         // 我们对返回值调用 unwrap()，是为了表明我们并不预期"}
+{"id":"library/std/src/sync/poison/mutex.rs:120:3172adef103e","translation":"///         // 线程会在持有锁的时候出错。"}
+{"id":"library/std/src/sync/poison/mutex.rs:126:6a68bfacfc39","translation":"///         // 到这里 `data` 离开作用域时，锁就被解开了。"}
+{"id":"library/std/src/sync/poison/mutex.rs:143:f0374b09089f","translation":"///     // 这个线程会最先拿到这个互斥锁，并对"}
+{"id":"library/std/src/sync/poison/mutex.rs:144:d9ac3347ed17","translation":"///     // `lock` 返回的结果做了 unwrap，因为这把锁还没有被毒化（poison，标记成“出过错”）。"}
+{"id":"library/std/src/sync/poison/mutex.rs:147:4b9cc44c7967","translation":"///     // 在持有锁的时候发生这次 panic（`_guard` 还在作用域内），就会毒化"}
+{"id":"library/std/src/sync/poison/mutex.rs:148:b8e6120fa584","translation":"///     // 这个互斥锁。"}
+{"id":"library/std/src/sync/poison/mutex.rs:152:fffabca6500c","translation":"/// // 到这个时候锁已经被毒化了，不过返回的结果可以"}
+{"id":"library/std/src/sync/poison/mutex.rs:153:0bc1d8f6dd22","translation":"/// // 用模式匹配来处理，在两个分支里都能拿到里面的守卫（guard，持锁期间用来访问数据）。"}
+{"id":"library/std/src/sync/poison/mutex.rs:180:b119d90c7c51","translation":"///         // 这里我们用了一个代码块，用来限制锁守卫的生命周期（它能存活多久）。"}

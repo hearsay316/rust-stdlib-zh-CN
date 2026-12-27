@@ -82,7 +82,7 @@ impl<T: PointeeSized> *mut T {
     /// unsafe {
     ///     ptr = thin.add(8).with_metadata_of(ptr);
     ///     # assert_eq!(*(ptr as *mut i32), 3);
-    ///     println!("{:?}", &*ptr); // will print "3"
+    ///     println!("{:?}", &*ptr); // 会打印 "3"
     /// }
     /// ```
     ///
@@ -102,7 +102,7 @@ impl<T: PointeeSized> *mut T {
     /// let offset = (x as usize - y as usize) / 4;
     /// let bad = x.wrapping_add(offset).with_metadata_of(y);
     ///
-    /// // This dereference is UB. The pointer only has provenance for `x` but points to `y`.
+    /// // 这次解引用是 UB（未定义行为）。指针只对 `x` 有 provenance（来源信息，决定它能访问哪块内存），却指向 `y`。
     /// println!("{:?}", unsafe { &*bad });
     /// ```
     #[unstable(feature = "set_ptr_value", issue = "75091")]
@@ -450,7 +450,7 @@ impl<T: PointeeSized> *mut T {
     /// # <a id="examples"></a>示例
     ///
     /// ```
-    /// // Iterate using a raw pointer in increments of two elements
+    /// // 用裸指针遍历，每次跨两个元素
     /// let mut data = [1u8, 2, 3, 4, 5];
     /// let mut ptr: *mut u8 = data.as_mut_ptr();
     /// let step = 2;
@@ -508,20 +508,20 @@ impl<T: PointeeSized> *mut T {
     /// let mut v = 17_u32;
     /// let ptr: *mut u32 = &mut v;
     ///
-    /// // `u32` is 4 bytes aligned,
-    /// // which means that lower 2 bits are always 0.
+    /// // `u32` 是按 4 字节对齐的，
+    /// // 也就是说它的低 2 位总是 0。
     /// let tag_mask = 0b11;
     /// let ptr_mask = !tag_mask;
     ///
-    /// // We can store something in these lower bits
+    /// // 我们可以在这些低位里存点东西
     /// let tagged_ptr = ptr.map_addr(|a| a | 0b10);
     ///
-    /// // Get the "tag" back
+    /// // 把“标记”取回来
     /// let tag = tagged_ptr.addr() & tag_mask;
     /// assert_eq!(tag, 0b10);
     ///
-    /// // Note that `tagged_ptr` is unaligned, it's UB to read from/write to it.
-    /// // To get original pointer `mask` can be used:
+    /// // 注意 `tagged_ptr` 是未对齐的，对它进行读写是 UB（未定义行为）。
+    /// // 要得到原来的指针，可以用 `mask`：
     /// let masked_ptr = tagged_ptr.mask(ptr_mask);
     /// assert_eq!(unsafe { *masked_ptr }, 17);
     ///
@@ -567,7 +567,7 @@ impl<T: PointeeSized> *mut T {
     /// let first_value = unsafe { ptr.as_mut().unwrap() };
     /// *first_value = 4;
     /// # assert_eq!(s, [4, 2, 3]);
-    /// println!("{s:?}"); // It'll print: "[4, 2, 3]".
+    /// println!("{s:?}"); // 会打印 "[4, 2, 3]"。
     /// ```
     ///
     /// # <a id="null-unchecked-version"></a>不检查空指针的版本
@@ -581,7 +581,7 @@ impl<T: PointeeSized> *mut T {
     /// let first_value = unsafe { ptr.as_mut_unchecked() };
     /// *first_value = 4;
     /// # assert_eq!(s, [4, 2, 3]);
-    /// println!("{s:?}"); // It'll print: "[4, 2, 3]".
+    /// println!("{s:?}"); // 会打印 "[4, 2, 3]"。
     /// ```
     #[stable(feature = "ptr_as_ref", since = "1.9.0")]
     #[rustc_const_stable(feature = "const_ptr_is_null", since = "1.84.0")]
@@ -615,7 +615,7 @@ impl<T: PointeeSized> *mut T {
     /// let first_value = unsafe { ptr.as_mut_unchecked() };
     /// *first_value = 4;
     /// # assert_eq!(s, [4, 2, 3]);
-    /// println!("{s:?}"); // It'll print: "[4, 2, 3]".
+    /// println!("{s:?}"); // 会打印 "[4, 2, 3]"。
     /// ```
     #[stable(feature = "ptr_as_ref_unchecked", since = "1.95.0")]
     #[rustc_const_stable(feature = "ptr_as_ref_unchecked", since = "1.95.0")]
@@ -783,14 +783,14 @@ impl<T: PointeeSized> *mut T {
     /// let ptr1 = Box::into_raw(Box::new(0u8));
     /// let ptr2 = Box::into_raw(Box::new(1u8));
     /// let diff = (ptr2 as isize).wrapping_sub(ptr1 as isize);
-    /// // Make ptr2_other an "alias" of ptr2.add(1), but derived from ptr1.
+    /// // 让 ptr2_other 成为 ptr2.add(1) 的“别名”，但它是从 ptr1 推导出来的。
     /// let ptr2_other = (ptr1 as *mut u8).wrapping_offset(diff).wrapping_offset(1);
     /// assert_eq!(ptr2 as usize, ptr2_other as usize);
-    /// // Since ptr2_other and ptr2 are derived from pointers to different objects,
-    /// // computing their offset is undefined behavior, even though
-    /// // they point to addresses that are in-bounds of the same object!
+    /// // 由于 ptr2_other 和 ptr2 分别是从指向不同对象的指针推导出来的，
+    /// // 计算它们之间的偏移量是未定义行为，即使
+    /// // 它们指向的地址都在同一个对象的范围之内！
     /// unsafe {
-    ///     let one = ptr2_other.offset_from(ptr2); // Undefined Behavior! ⚠️
+    ///     let one = ptr2_other.offset_from(ptr2); // 未定义行为！⚠️
     /// }
     /// ```
     #[stable(feature = "ptr_offset_from", since = "1.47.0")]
@@ -882,7 +882,7 @@ impl<T: PointeeSized> *mut T {
     ///     assert_eq!(ptr2.offset_from_unsigned(ptr2), 0);
     /// }
     ///
-    /// // This would be incorrect, as the pointers are not correctly ordered:
+    /// // 这样是不对的，因为这两个指针的顺序不对：
     /// // ptr1.offset_from(ptr2)
     /// ```
     #[stable(feature = "ptr_sub_ptr", since = "1.87.0")]
@@ -1127,13 +1127,13 @@ impl<T: PointeeSized> *mut T {
     /// # <a id="examples"></a>示例
     ///
     /// ```
-    /// // Iterate using a raw pointer in increments of two elements
+    /// // 用裸指针遍历，每次跨两个元素
     /// let data = [1u8, 2, 3, 4, 5];
     /// let mut ptr: *const u8 = data.as_ptr();
     /// let step = 2;
     /// let end_rounded_up = ptr.wrapping_add(6);
     ///
-    /// // This loop prints "1, 3, 5, "
+    /// // 这个循环会打印 "1, 3, 5, "
     /// while ptr != end_rounded_up {
     ///     unsafe {
     ///         print!("{}, ", *ptr);
@@ -1204,13 +1204,13 @@ impl<T: PointeeSized> *mut T {
     /// # <a id="examples"></a>示例
     ///
     /// ```
-    /// // Iterate using a raw pointer in increments of two elements (backwards)
+    /// // 用裸指针遍历，每次跨两个元素（反向）
     /// let data = [1u8, 2, 3, 4, 5];
     /// let mut ptr: *const u8 = data.as_ptr();
     /// let start_rounded_down = ptr.wrapping_sub(2);
     /// ptr = ptr.wrapping_add(4);
     /// let step = 2;
-    /// // This loop prints "5, 3, 1, "
+    /// // 这个循环会打印 "5, 3, 1, "
     /// while ptr != start_rounded_down {
     ///     unsafe {
     ///         print!("{}, ", *ptr);
@@ -1602,8 +1602,8 @@ impl<T: PointeeSized> *mut T {
     ///
     ///     assert!(x == [0, 0, 7, 8, 9] || x == [5, 0, 0, 8, 9]);
     /// } else {
-    ///     // while the pointer can be aligned via `offset`, it would point
-    ///     // outside the allocation
+    ///     // 虽然可以通过 `offset` 让这个指针对齐，但它会指向
+    ///     // 分配的内存之外
     /// }
     /// # }
     /// ```
@@ -1638,7 +1638,7 @@ impl<T: PointeeSized> *mut T {
     /// # <a id="examples"></a>示例
     ///
     /// ```
-    /// // On some platforms, the alignment of i32 is less than 4.
+    /// // 在某些平台上，i32 的对齐要求小于 4。
     /// #[repr(align(4))]
     /// struct AlignedI32(i32);
     ///
@@ -1672,7 +1672,7 @@ impl<T: PointeeSized> *mut T {
     /// ```
     /// #![feature(pointer_is_aligned_to)]
     ///
-    /// // On some platforms, the alignment of i32 is less than 4.
+    /// // 在某些平台上，i32 的对齐要求小于 4。
     /// #[repr(align(4))]
     /// struct AlignedI32(i32);
     ///
@@ -1738,7 +1738,7 @@ impl<T> *mut T {
     /// let raw_mut_slice = x.as_mut_ptr().cast_slice(3);
     ///
     /// unsafe {
-    ///     (*raw_mut_slice)[2] = 99; // assign a value at an index in the slice
+    ///     (*raw_mut_slice)[2] = 99; // 给切片中的某个下标位置赋值
     /// };
     ///
     /// assert_eq!(unsafe { &*raw_mut_slice }[2], 99);
@@ -1904,7 +1904,7 @@ impl<T> *mut [T] {
     /// #![feature(raw_slice_split)]
     ///
     /// let mut v = [1, 0, 3, 0, 5, 6];
-    /// // scoped to restrict the lifetime of the borrows
+    /// // 用作用域来限制这些借用的生命周期
     /// unsafe {
     ///     let ptr = &mut v as *mut [_];
     ///     let (left, right) = ptr.split_at_mut_unchecked(2);

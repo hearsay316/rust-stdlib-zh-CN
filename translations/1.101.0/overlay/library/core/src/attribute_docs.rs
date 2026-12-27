@@ -14,7 +14,7 @@
 /// ```
 /// # #![allow(unused_must_use)]
 /// fn write_message() -> std::io::Result<()> {
-///     // Write the message...
+///     // 写入消息……
 ///     Ok(())
 /// }
 ///
@@ -43,7 +43,7 @@
 ///     String::from("token")
 /// }
 ///
-/// // Ignoring this call's return value triggers `unused_must_use`.
+/// // 忽略这次调用的返回值会触发 `unused_must_use`。
 /// make_token();
 /// ```
 ///
@@ -97,7 +97,7 @@ const _: () = ();
 /// }
 ///
 /// fn main() {
-///   // `unused_function` does not generate a compiler warning.
+///   // `unused_function` 不会产生编译器警告。
 /// }
 /// ```
 ///
@@ -154,13 +154,13 @@ const _: () = ();
 /// 它会被忽略。
 ///
 /// ```
-/// // Only compiles this function for Linux.
+/// // 只在 Linux 上编译这个函数。
 /// #[cfg(target_os = "linux")]
 /// fn platform_specific() {
 ///     println!("Running on Linux");
 /// }
 ///
-/// // Only compiles this function if not for Linux.
+/// // 只在不是 Linux 的情况下编译这个函数。
 /// #[cfg(not(target_os = "linux"))]
 /// fn platform_specific() {
 ///     println!("Running on something else");
@@ -302,7 +302,7 @@ const _: () = ();
 /// ```compile_fail
 /// #[deny(unused)]
 /// fn foo() {
-///     let x = 42; // Emits an error because x is unused.
+///     let x = 42; // 因为 x 没用到，所以会报错。
 /// }
 /// ```
 ///
@@ -311,9 +311,9 @@ const _: () = ();
 /// ```
 /// #![deny(unused)]
 ///
-/// #[allow(unused)] // We override the `deny` for this function.
+/// #[allow(unused)] // 我们针对这个函数覆盖了 `deny`。
 /// fn foo() {
-///     let x = 42; // No lint emitted even though `x` is unused.
+///     let x = 42; // 即使 `x` 没用到，也不会发出 lint 警告。
 /// }
 /// ```
 ///
@@ -356,8 +356,8 @@ const _: () = ();
 /// ```
 /// #![forbid(unsafe_code)]
 ///
-/// // This would cause a compilation error if uncommented:
-/// // #[allow(unsafe_code)] // error: cannot override `forbid`
+/// // 如果取消注释，这会导致编译错误：
+/// // #[allow(unsafe_code)] // 错误：不能覆盖 `forbid`
 /// ```
 ///
 /// 可以一次把多条 lint 设为 `forbid`：
@@ -417,10 +417,10 @@ const _: () = ();
 /// ```compile_fail
 /// #![allow(unused)]
 ///
-/// #[warn(unused)] // We override the allowed `unused` lint.
+/// #[warn(unused)] // 我们覆盖了这个原本被允许的 `unused` lint。
 /// fn foo() {
-///     // This lint warns by default even without #[warn(unused)] being explicitly set
-///     let x = 42; // warning: unused variable `x`
+///     // 即使没有显式设置 #[warn(unused)]，这条 lint 默认也会警告
+///     let x = 42; // 警告：变量 `x` 未被使用
 /// }
 /// ```
 ///
@@ -567,7 +567,7 @@ const _: () = ();
 /// }
 ///
 /// assert_eq!(align_of::<Foo>(), 16);
-/// // 12 bytes of fields, rounded up to a multiple of the alignment.
+/// // 字段共 12 字节，向上取整到对齐值的整数倍。
 /// assert_eq!(size_of::<Foo>(), 16);
 /// ```
 ///
@@ -660,7 +660,7 @@ const _: () = ();
 ///     if value < 0 {
 ///         report_error("value must be non-negative");
 ///     }
-///     // ... the common case continues here ...
+///     // ……常见情况从这里继续……
 /// }
 ///
 /// #[cold]
@@ -691,7 +691,7 @@ const _: () = ();
 ///     assert!(n % 2 == 0, "{n} is not even");
 /// }
 ///
-/// // The panic blames this line, not the `assert!` inside `assert_even`.
+/// // panic 指向的是这一行，而不是 `assert_even` 内部的 `assert!`。
 /// assert_even(3);
 /// ```
 ///
@@ -728,11 +728,11 @@ const _: () = ();
 /// ```rust,ignore (requires depending on the proc-macro crate)
 /// use my_macro_crate::foo;
 ///
-/// // Expands to `fn answer() -> u32 { 67 }`.
+/// // 展开后是 `fn answer() -> u32 { 67 }`。
 /// foo!();
 ///
 /// fn main() {
-///    println!("{}", answer()); // Prints 67
+///    println!("{}", answer()); // 打印 67
 /// }
 /// ```
 ///
@@ -791,20 +791,20 @@ const _: () = ();
 /// 对于枚举，在定义它的 crate 之外，代码做匹配时必须带一个通配分支（匹配其余所有情况的那种分支）：
 ///
 /// ```rust,ignore (cross-crate effect only)
-/// // in crate `errors`:
+/// // 在 `errors` 这个 crate（包）中：
 /// #[non_exhaustive]
 /// pub enum ConnectionError {
 ///     Refused,
 ///     Timeout,
 /// }
 ///
-/// // in another crate:
+/// // 在另一个 crate 中：
 /// use errors::ConnectionError;
 ///
 /// match error {
 ///     ConnectionError::Refused => println!("connection refused"),
 ///     ConnectionError::Timeout => println!("timed out"),
-///     _ => println!("other error"), // required because of #[non_exhaustive]
+///     _ => println!("other error"), // 因为有 #[non_exhaustive]，这是必需的
 /// }
 /// ```
 ///
@@ -812,17 +812,17 @@ const _: () = ();
 /// 语法（直接写出各个字段来创建一个值的写法）创建实例：
 ///
 /// ```rust,ignore (cross-crate effect only)
-/// // in crate `config`:
+/// // 在 `config` 这个 crate（包）中：
 /// #[non_exhaustive]
 /// pub struct Config {
 ///     pub width: u32,
 ///     pub height: u32,
 /// }
 ///
-/// // in another crate:
+/// // 在另一个 crate 中：
 /// use config::Config;
 ///
-/// let c = Config { width: 800, height: 600 }; // ERROR: cannot construct
+/// let c = Config { width: 800, height: 600 }; // 错误：无法构造
 /// ```
 ///
 /// 在定义它的 crate 内部，仍然允许穷尽匹配（列出所有变体，不带通配分支）和直接构造。
@@ -841,7 +841,7 @@ const _: () = ();
 /// 示例：
 ///
 /// ```rust
-/// // Given #[derive(Clone)] on struct Example, the derive macro may produce:
+/// // 假设结构体 Example 上有 #[derive(Clone)]，derive 宏可能会生成：
 /// #[automatically_derived]
 /// impl ::core::clone::Clone for Example {
 ///     fn clone(&self) -> Self { Example }
@@ -861,7 +861,7 @@ const _: () = ();
 /// 例如，下面这个 `impl` 块没有加 `#[automatically_derived]`：
 ///
 /// ```rust
-/// // Suppose this impl block is the output of a derive macro
+/// // 假设下面这个 impl 块是某个 derive 宏的输出
 /// impl ::core::cmp::PartialEq for Example {
 ///     fn eq(&self, other: &Self) -> bool { true }
 ///     fn ne(&self, other: &Self) -> bool { !(self == other) }
@@ -886,7 +886,7 @@ const _: () = ();
 /// `impl` 块上，那么 Clippy 就不会给出上面那个 `partialeq_ne_impl` lint：
 ///
 /// ```rust
-/// // Suppose this impl block is the output of a derive macro
+/// // 假设下面这个 impl 块是某个 derive 宏的输出
 /// #[automatically_derived]
 /// impl ::core::cmp::PartialEq for Example {
 ///     fn eq(&self, other: &Self) -> bool { true }
@@ -913,7 +913,7 @@ const _: () = ();
 /// 示例：
 ///
 /// ```rust
-/// // The struct derives `Debug` when the `debug_impls` feature is enabled.
+/// // 当启用了 `debug_impls` 这个 feature（功能开关）时，这个结构体会派生 `Debug`。
 /// #[cfg_attr(feature = "debug_impls", derive(Debug))]
 /// struct X;
 /// ```
@@ -922,8 +922,8 @@ const _: () = ();
 ///
 /// ```rust
 /// #[cfg_attr(feature = "nightly", allow(dead_code), deny(unused_variables))]
-/// // This function only gets the `allow(dead_code)` and `deny(unused_variables)` attributes when
-/// // `feature = "nightly"` is active.
+/// // 这个函数得到 `allow(dead_code)` 和 `deny(unused_variables)` 这两个属性的条件是：
+/// // `feature = "nightly"` 处于启用状态。
 /// fn nightly_only_function() {
 ///     let x = 42;
 /// }
@@ -989,7 +989,7 @@ const _: () = ();
 /// ```
 /// #![recursion_limit = "256"]
 ///
-/// // Macros may now expand up to 256 levels deep.
+/// // 现在宏最多可以展开到 256 层深。
 /// ```
 ///
 /// 它的值是一个字符串，里面写着新的上限。默认值是 128。
@@ -1029,7 +1029,7 @@ const _: () = ();
 /// ```compile_fail
 /// #![recursion_limit = "1"]
 ///
-/// // Error: two recursive steps are needed to auto-dereference `&&&1` to `&u8`.
+/// // 错误：需要两步递归才能把 `&&&1` 自动解引用为 `&u8`。
 /// let f = |_: &u8| {};
 /// f(&&&1);
 /// ```

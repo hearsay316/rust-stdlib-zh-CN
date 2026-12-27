@@ -775,7 +775,7 @@ impl<T, A: Allocator> VecDeque<T, A> {
     /// while i < deq.len() - end_items {
     ///     if some_predicate(&mut deq[i]) {
     ///         let val = deq.remove(i).unwrap();
-    ///         // your code here
+    ///         // 你的代码写在这里
     /// #         extracted.push(val);
     ///     } else {
     ///         i += 1;
@@ -1210,12 +1210,12 @@ impl<T, A: Allocator> VecDeque<T, A> {
     /// fn process_data(data: &[u32]) -> Result<VecDeque<u32>, TryReserveError> {
     ///     let mut output = VecDeque::new();
     ///
-    ///     // Pre-reserve the memory, exiting if we can't
+    ///     // 预先保留好内存，如果做不到就退出
     ///     output.try_reserve_exact(data.len())?;
     ///
-    ///     // Now we know this can't OOM(Out-Of-Memory) in the middle of our complex work
+    ///     // 现在我们知道，在后面的复杂工作中不会出现内存不足（OOM，Out-Of-Memory）
     ///     output.extend(data.iter().map(|&val| {
-    ///         val * 2 + 5 // very complicated
+    ///         val * 2 + 5 // 非常复杂
     ///     }));
     ///
     ///     Ok(output)
@@ -1259,12 +1259,12 @@ impl<T, A: Allocator> VecDeque<T, A> {
     /// fn process_data(data: &[u32]) -> Result<VecDeque<u32>, TryReserveError> {
     ///     let mut output = VecDeque::new();
     ///
-    ///     // Pre-reserve the memory, exiting if we can't
+    ///     // 预先保留好内存，如果做不到就退出
     ///     output.try_reserve(data.len())?;
     ///
-    ///     // Now we know this can't OOM in the middle of our complex work
+    ///     // 现在我们知道，在后面的复杂工作中不会出现内存不足（OOM）
     ///     output.extend(data.iter().map(|&val| {
-    ///         val * 2 + 5 // very complicated
+    ///         val * 2 + 5 // 非常复杂
     ///     }));
     ///
     ///     Ok(output)
@@ -1797,8 +1797,8 @@ impl<T, A: Allocator> VecDeque<T, A> {
     /// deque.push_front(10);
     /// deque.push_front(9);
     ///
-    /// // Since the split point is not guaranteed, we may need to update
-    /// // either slice.
+    /// // 由于分割点没有保证，我们可能需要更新
+    /// // 其中的任何一个切片。
     /// let mut update_nth = |index: usize, val: u32| {
     ///     let (front, back) = deque.as_mut_slices();
     ///     if index > front.len() - 1 {
@@ -1919,7 +1919,7 @@ impl<T, A: Allocator> VecDeque<T, A> {
     /// let range = deque.range(2..).copied().collect::<VecDeque<_>>();
     /// assert_eq!(range, [3]);
     ///
-    /// // A full range covers all contents
+    /// // 完整的范围涵盖所有内容
     /// let all = deque.range(..);
     /// assert_eq!(all.len(), 3);
     /// ```
@@ -1957,7 +1957,7 @@ impl<T, A: Allocator> VecDeque<T, A> {
     /// }
     /// assert_eq!(deque, [1, 2, 6]);
     ///
-    /// // A full range covers all contents
+    /// // 完整的范围涵盖所有内容
     /// for v in deque.range_mut(..) {
     ///   *v *= 2;
     /// }
@@ -2009,7 +2009,7 @@ impl<T, A: Allocator> VecDeque<T, A> {
     /// assert_eq!(drained, [3]);
     /// assert_eq!(deque, [1, 2]);
     ///
-    /// // A full range clears all contents, like `clear()` does
+    /// // 完整的范围会清空所有内容，就像 `clear()` 那样
     /// deque.drain(..);
     /// assert!(deque.is_empty());
     /// ```
@@ -2994,11 +2994,11 @@ impl<T, A: Allocator> VecDeque<T, A> {
     /// buf.push_back(1);
     /// buf.push_front(3);
     ///
-    /// // sorting the deque
+    /// // 给双端队列（两头都能进出的队列）排序
     /// buf.make_contiguous().sort();
     /// assert_eq!(buf.as_slices(), (&[1, 2, 3] as &[_], &[] as &[_]));
     ///
-    /// // sorting it in reverse order
+    /// // 按相反的顺序给它排序
     /// buf.make_contiguous().sort_by(|a, b| b.cmp(a));
     /// assert_eq!(buf.as_slices(), (&[3, 2, 1] as &[_], &[] as &[_]));
     /// ```
@@ -3016,8 +3016,8 @@ impl<T, A: Allocator> VecDeque<T, A> {
     ///
     /// buf.make_contiguous();
     /// if let (slice, &[]) = buf.as_slices() {
-    ///     // we can now be sure that `slice` contains all elements of the deque,
-    ///     // while still having immutable access to `buf`.
+    ///     // 现在我们可以确定 `slice` 包含了这个双端队列的所有元素，
+    ///     // 同时仍然能对 `buf` 进行不可变访问。
     ///     assert_eq!(buf.len(), slice.len());
     ///     assert_eq!(slice, &[3, 2, 1] as &[_]);
     /// }
@@ -3332,9 +3332,9 @@ impl<T, A: Allocator> VecDeque<T, A> {
     /// let mut deque: VecDeque<_> = [0, 1, 1, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55].into();
     /// let num = 42;
     /// let idx = deque.partition_point(|&x| x <= num);
-    /// // If `num` is unique, `s.partition_point(|&x| x < num)` (with `<`) is equivalent to
-    /// // `s.binary_search(&num).unwrap_or_else(|x| x)`, but using `<=` may allow `insert`
-    /// // to shift less elements.
+    /// // 如果 `num` 是唯一的，那么 `s.partition_point(|&x| x < num)`（用的是 `<`）等价于
+    /// // `s.binary_search(&num).unwrap_or_else(|x| x)`，不过用 `<=` 可能让 `insert`
+    /// // 需要挪动的元素更少。
     /// deque.insert(idx, num);
     /// assert_eq!(deque, &[0, 1, 1, 1, 1, 2, 3, 5, 8, 13, 21, 34, 42, 55]);
     /// ```
@@ -4099,14 +4099,14 @@ impl<T, A: Allocator> From<VecDeque<T, A>> for Vec<T, A> {
     /// ```
     /// use std::collections::VecDeque;
     ///
-    /// // This one is *O*(1).
+    /// // 这一个是 *O*(1)。
     /// let deque: VecDeque<_> = (1..5).collect();
     /// let ptr = deque.as_slices().0.as_ptr();
     /// let vec = Vec::from(deque);
     /// assert_eq!(vec, [1, 2, 3, 4]);
     /// assert_eq!(vec.as_ptr(), ptr);
     ///
-    /// // This one needs data rearranging.
+    /// // 这一个需要重新排列数据。
     /// let mut deque: VecDeque<_> = (1..5).collect();
     /// deque.push_front(9);
     /// deque.push_front(8);

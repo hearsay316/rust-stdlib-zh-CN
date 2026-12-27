@@ -49,8 +49,8 @@ pub trait FileExt {
     ///     let mut file = File::open("foo.txt")?;
     ///     let mut buffer = [0; 10];
     ///
-    ///     // Read 10 bytes, starting 72 bytes from the
-    ///     // start of the file.
+    ///     // 读取 10 个字节，从距离文件开头 72 个字节的地方
+    ///     // 开始。
     ///     file.seek_read(&mut buffer[..], 72)?;
     ///     Ok(())
     /// }
@@ -96,8 +96,8 @@ pub trait FileExt {
     ///     let mut file = File::open("foo.txt")?;
     ///     let mut buffer = [0; 10];
     ///
-    ///     // Read 10 bytes, starting 72 bytes from the
-    ///     // start of the file.
+    ///     // 读取 10 个字节，从距离文件开头 72 个字节的地方
+    ///     // 开始。
     ///     file.seek_read_exact(&mut buffer[..], 72)?;
     ///     Ok(())
     /// }
@@ -141,7 +141,7 @@ pub trait FileExt {
     /// fn main() -> io::Result<()> {
     ///     let mut file = File::open("pi.txt")?;
     ///
-    ///     // Read some bytes starting from offset 2
+    ///     // 从偏移量 2 处开始读取一些字节
     ///     let mut buf: [MaybeUninit<u8>; 10] = [MaybeUninit::uninit(); 10];
     ///     let mut buf = BorrowedBuf::from(buf.as_mut_slice());
     ///     file.seek_read_buf(buf.unfilled(), 2)?;
@@ -180,7 +180,7 @@ pub trait FileExt {
     /// fn main() -> io::Result<()> {
     ///     let mut file = File::open("pi.txt")?;
     ///
-    ///     // Read some bytes starting from offset 2
+    ///     // 从偏移量 2 处开始读取一些字节
     ///     let mut buf: [MaybeUninit<u8>; 10] = [MaybeUninit::uninit(); 10];
     ///     let mut buf = BorrowedBuf::from(buf.as_mut_slice());
     ///     file.seek_read_buf_exact(buf.unfilled(), 2)?;
@@ -239,8 +239,8 @@ pub trait FileExt {
     /// fn main() -> std::io::Result<()> {
     ///     let mut buffer = File::create("foo.txt")?;
     ///
-    ///     // Write a byte string starting 72 bytes from
-    ///     // the start of the file.
+    ///     // 写入一个字节串（一串原始字节），从距离文件开头 72 个字节的地方
+    ///     // 开始。
     ///     buffer.seek_write(b"some bytes", 72)?;
     ///     Ok(())
     /// }
@@ -279,8 +279,8 @@ pub trait FileExt {
     /// fn main() -> std::io::Result<()> {
     ///     let mut buffer = File::create("foo.txt")?;
     ///
-    ///     // Write a byte string starting 72 bytes from
-    ///     // the start of the file.
+    ///     // 写入一个字节串（一串原始字节），从距离文件开头 72 个字节的地方
+    ///     // 开始。
     ///     buffer.seek_write_all(b"some bytes", 72)?;
     ///     Ok(())
     /// }
@@ -338,8 +338,8 @@ pub trait OpenOptionsExt {
     /// use std::fs::OpenOptions;
     /// use std::os::windows::prelude::*;
     ///
-    /// // Open without read and write permission, for example if you only need
-    /// // to call `stat` on the file
+    /// // 不带读写权限地打开，例如当你只需要
+    /// // 对这个文件调用 `stat` 时
     /// let file = OpenOptions::new().access_mode(0).open("foo.txt");
     /// ```
     ///
@@ -364,8 +364,8 @@ pub trait OpenOptionsExt {
     /// use std::fs::OpenOptions;
     /// use std::os::windows::prelude::*;
     ///
-    /// // Do not allow others to read or modify this file while we have it open
-    /// // for writing.
+    /// // 在我们打开这个文件
+    /// // 用于写入期间，不允许别人读取或修改它。
     /// let file = OpenOptions::new()
     ///     .write(true)
     ///     .share_mode(0)

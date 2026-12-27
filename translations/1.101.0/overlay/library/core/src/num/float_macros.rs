@@ -305,13 +305,13 @@ pub(crate) macro float_impl(
     #[doc = concat!("assert_eq!(0", stringify!($SelfT), ".to_bits() & mantissa_mask, 0x0);")]
     #[doc = concat!("assert_eq!(1", stringify!($SelfT), ".to_bits() & mantissa_mask, 0x0);")]
     ///
-    /// // multiplying a finite value by a power of 2 doesn't change its mantissa
-    /// // unless the result or initial value is not normal.
+    /// // 有限的数乘以 2 的幂，不会改变它的尾数（存放有效数字的部分）
+    /// // 除非结果或初始值不是正规数。
     #[doc = concat!("let a = 1.6552", stringify!($SelfT), ";")]
     /// let b = 4.0 * a;
     /// assert_eq!(a.to_bits() & mantissa_mask, b.to_bits() & mantissa_mask);
     ///
-    /// // The maximum and minimum values have a saturated significand
+    /// // 最大值和最小值有着饱和的尾数（即二进制位全为 1）
     #[doc = concat!("assert_eq!(", stringify!($SelfT), "::MAX.to_bits() & ", stringify!($SelfT), "::MANTISSA_MASK, ", stringify!($SelfT), "::MANTISSA_MASK);")]
     #[doc = concat!("assert_eq!(", stringify!($SelfT), "::MIN.to_bits() & ", stringify!($SelfT), "::MANTISSA_MASK, ", stringify!($SelfT), "::MANTISSA_MASK);")]
     $(${ignore($has_reliable_cfg)}

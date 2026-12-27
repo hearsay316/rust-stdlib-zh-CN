@@ -400,7 +400,7 @@ impl<E> Report<E> {
     ///     }
     /// }
     ///
-    /// // The rest of the example is unchanged ...
+    /// // 示例的其余部分没有变化……
     /// # impl fmt::Display for SuperErrorSideKick {
     /// #     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
     /// #         write!(f, "SuperErrorSideKick is here!")

@@ -71,11 +71,11 @@ use crate::ops::Index;
 /// ```
 /// use std::collections::HashMap;
 ///
-/// // Type inference lets us omit an explicit type signature (which
-/// // would be `HashMap<String, String>` in this example).
+/// // 类型推断（自动推出类型）让我们可以省略显式的类型签名（它在本例中
+/// // 本该是 `HashMap<String, String>`）。
 /// let mut book_reviews = HashMap::new();
 ///
-/// // Review some books.
+/// // 给几本书写评论。
 /// book_reviews.insert(
 ///     "Adventures of Huckleberry Finn".to_string(),
 ///     "My favorite book.".to_string(),
@@ -93,18 +93,18 @@ use crate::ops::Index;
 ///     "Eye lyked it alot.".to_string(),
 /// );
 ///
-/// // Check for a specific one.
-/// // When collections store owned values (String), they can still be
-/// // queried using references (&str).
+/// // 查一下某一本特定的书。
+/// // 当集合里存的是自己拥有的值（String）时，仍然可以
+/// // 用引用（&str）来查询。
 /// if !book_reviews.contains_key("Les Misérables") {
 ///     println!("We've got {} reviews, but Les Misérables ain't one.",
 ///              book_reviews.len());
 /// }
 ///
-/// // oops, this review has a lot of spelling mistakes, let's delete it.
+/// // 哎呀，这条评论里拼写错误太多，我们把它删掉吧。
 /// book_reviews.remove("The Adventures of Sherlock Holmes");
 ///
-/// // Look up the values associated with some keys.
+/// // 查找与某些键相关联的值。
 /// let to_find = ["Pride and Prejudice", "Alice's Adventure in Wonderland"];
 /// for &book in &to_find {
 ///     match book_reviews.get(book) {
@@ -113,10 +113,10 @@ use crate::ops::Index;
 ///     }
 /// }
 ///
-/// // Look up the value for a key (will panic if the key is not found).
+/// // 查找某个键对应的值（如果找不到这个键，会引发 panic）。
 /// println!("Review for Jane: {}", book_reviews["Pride and Prejudice"]);
 ///
-/// // Iterate over everything.
+/// // 遍历所有内容。
 /// for (book, review) in &book_reviews {
 ///     println!("{book}: \"{review}\"");
 /// }
@@ -144,28 +144,28 @@ use crate::ops::Index;
 /// ```
 /// use std::collections::HashMap;
 ///
-/// // type inference lets us omit an explicit type signature (which
-/// // would be `HashMap<&str, u8>` in this example).
+/// // 类型推断（自动推出类型）让我们可以省略显式的类型签名（它在本例中
+/// // 本该是 `HashMap<&str, u8>`）。
 /// let mut player_stats = HashMap::new();
 ///
 /// fn random_stat_buff() -> u8 {
-///     // could actually return some random value here - let's just return
-///     // some fixed value for now
+///     // 这里其实可以返回某个随机值——我们先只返回
+///     // 某个固定的值
 ///     42
 /// }
 ///
-/// // insert a key only if it doesn't already exist
+/// // 只在某个键还不存在时才插入它
 /// player_stats.entry("health").or_insert(100);
 ///
-/// // insert a key using a function that provides a new value only if it
-/// // doesn't already exist
+/// // 用一个函数来插入键，只有当这个键
+/// // 还不存在时，这个函数才提供新值
 /// player_stats.entry("defence").or_insert_with(random_stat_buff);
 ///
-/// // update a key, guarding against the key possibly not being set
+/// // 更新一个键，同时防备这个键可能还没有被设置过
 /// let stat = player_stats.entry("attack").or_insert(100);
 /// *stat += random_stat_buff();
 ///
-/// // modify an entry before an insert with in-place mutation
+/// // 在插入之前用原地修改的方式来改动一个条目
 /// player_stats.entry("mana").and_modify(|mana| *mana += 200).or_insert(100);
 /// ```
 ///
@@ -190,20 +190,20 @@ use crate::ops::Index;
 /// }
 ///
 /// impl Viking {
-///     /// Creates a new Viking.
+///     /// 创建一个新的 Viking。
 ///     fn new(name: &str, country: &str) -> Viking {
 ///         Viking { name: name.to_string(), country: country.to_string() }
 ///     }
 /// }
 ///
-/// // Use a HashMap to store the vikings' health points.
+/// // 用一个 HashMap 来存放维京人的生命值。
 /// let vikings = HashMap::from([
 ///     (Viking::new("Einar", "Norway"), 25),
 ///     (Viking::new("Olaf", "Denmark"), 24),
 ///     (Viking::new("Harald", "Iceland"), 12),
 /// ]);
 ///
-/// // Use derived implementation to print the status of the vikings.
+/// // 用派生（derive，自动生成）的实现来打印维京人的状态。
 /// for (viking, health) in &vikings {
 ///     println!("{viking:?} has {health} hp");
 /// }
@@ -227,13 +227,13 @@ use crate::ops::Index;
 /// use std::hash::{BuildHasherDefault, DefaultHasher};
 /// use std::sync::{LazyLock, Mutex};
 ///
-/// // HashMaps with a fixed, non-random hasher
+/// // 使用固定、非随机哈希器的 HashMap
 /// const NONRANDOM_EMPTY_MAP: HashMap<String, Vec<i32>, BuildHasherDefault<DefaultHasher>> =
 ///     HashMap::with_hasher(BuildHasherDefault::new());
 /// static NONRANDOM_MAP: Mutex<HashMap<String, Vec<i32>, BuildHasherDefault<DefaultHasher>>> =
 ///     Mutex::new(HashMap::with_hasher(BuildHasherDefault::new()));
 ///
-/// // HashMaps using LazyLock to retain random seeding
+/// // 用 LazyLock 来保留随机种子的 HashMap
 /// const RANDOM_EMPTY_MAP: LazyLock<HashMap<String, Vec<i32>>> =
 ///     LazyLock::new(HashMap::new);
 /// static RANDOM_MAP: LazyLock<Mutex<HashMap<String, Vec<i32>>>> =
@@ -530,8 +530,8 @@ impl<K, V, S, A: Allocator> HashMap<K, V, S, A> {
     /// ]);
     ///
     /// let mut vec: Vec<&str> = map.into_keys().collect();
-    /// // The `IntoKeys` iterator produces keys in arbitrary order, so the
-    /// // keys must be sorted to test them against a sorted array.
+    /// // `IntoKeys` 迭代器产生键的顺序是任意的，所以
+    /// // 必须先把这些键排序，才能拿它们和一个已排序的数组比较。
     /// vec.sort_unstable();
     /// assert_eq!(vec, ["a", "b", "c"]);
     /// ```
@@ -626,8 +626,8 @@ impl<K, V, S, A: Allocator> HashMap<K, V, S, A> {
     /// ]);
     ///
     /// let mut vec: Vec<i32> = map.into_values().collect();
-    /// // The `IntoValues` iterator produces values in arbitrary order, so
-    /// // the values must be sorted to test them against a sorted array.
+    /// // `IntoValues` 迭代器产生值的顺序是任意的，所以
+    /// // 必须先把这些值排序，才能拿它们和一个已排序的数组比较。
     /// vec.sort_unstable();
     /// assert_eq!(vec, [1, 2, 3]);
     /// ```
@@ -691,7 +691,7 @@ impl<K, V, S, A: Allocator> HashMap<K, V, S, A> {
     ///     ("c", 3),
     /// ]);
     ///
-    /// // Update all values
+    /// // 更新所有的值
     /// for (_, val) in map.iter_mut() {
     ///     *val *= 2;
     /// }
@@ -1059,7 +1059,7 @@ where
     /// struct S {
     ///     id: u32,
     /// #   #[allow(unused)] // prevents a "field `name` is never read" error
-    ///     name: &'static str, // ignored by equality and hashing operations
+    ///     name: &'static str, // 会被相等比较和哈希运算忽略
     /// }
     ///
     /// impl PartialEq for S {
@@ -1084,7 +1084,7 @@ where
     /// let mut map = HashMap::new();
     /// map.insert(j_a, "Paris");
     /// assert_eq!(map.get_key_value(&j_a), Some((&j_a, &"Paris")));
-    /// assert_eq!(map.get_key_value(&j_b), Some((&j_a, &"Paris"))); // the notable case
+    /// assert_eq!(map.get_key_value(&j_b), Some((&j_a, &"Paris"))); // 值得注意的情况
     /// assert_eq!(map.get_key_value(&p), None);
     /// ```
     #[inline]
@@ -1120,13 +1120,13 @@ where
     /// libraries.insert("Herzogin-Anna-Amalia-Bibliothek".to_string(), 1691);
     /// libraries.insert("Library of Congress".to_string(), 1800);
     ///
-    /// // Get Athenæum and Bodleian Library
+    /// // 获取 Athenæum 和 Bodleian Library
     /// let [Some(a), Some(b)] = libraries.get_disjoint_mut([
     ///     "Athenæum",
     ///     "Bodleian Library",
     /// ]) else { panic!() };
     ///
-    /// // Assert values of Athenæum and Library of Congress
+    /// // 断言 Athenæum 和 Library of Congress 的值
     /// let got = libraries.get_disjoint_mut([
     ///     "Athenæum",
     ///     "Library of Congress",
@@ -1139,7 +1139,7 @@ where
     ///     ],
     /// );
     ///
-    /// // Missing keys result in None
+    /// // 缺少键时得到 None
     /// let got = libraries.get_disjoint_mut([
     ///     "Athenæum",
     ///     "New York Public Library",
@@ -1159,7 +1159,7 @@ where
     /// let mut libraries = HashMap::new();
     /// libraries.insert("Athenæum".to_string(), 1807);
     ///
-    /// // Duplicate keys panic!
+    /// // 键重复会 panic！
     /// let got = libraries.get_disjoint_mut([
     ///     "Athenæum",
     ///     "Athenæum",
@@ -1205,13 +1205,13 @@ where
     /// libraries.insert("Herzogin-Anna-Amalia-Bibliothek".to_string(), 1691);
     /// libraries.insert("Library of Congress".to_string(), 1800);
     ///
-    /// // SAFETY: The keys do not overlap.
+    /// // SAFETY: 这些键互不重叠。
     /// let [Some(a), Some(b)] = (unsafe { libraries.get_disjoint_unchecked_mut([
     ///     "Athenæum",
     ///     "Bodleian Library",
     /// ]) }) else { panic!() };
     ///
-    /// // SAFETY: The keys do not overlap.
+    /// // SAFETY: 这些键互不重叠。
     /// let got = unsafe { libraries.get_disjoint_unchecked_mut([
     ///     "Athenæum",
     ///     "Library of Congress",
@@ -1224,12 +1224,12 @@ where
     ///     ],
     /// );
     ///
-    /// // SAFETY: The keys do not overlap.
+    /// // SAFETY: 这些键互不重叠。
     /// let got = unsafe { libraries.get_disjoint_unchecked_mut([
     ///     "Athenæum",
     ///     "New York Public Library",
     /// ]) };
-    /// // Missing keys result in None
+    /// // 缺少键时得到 None
     /// assert_eq!(got, [Some(&mut 1807), None]);
     /// ```
     #[inline]
@@ -2087,7 +2087,7 @@ impl<K, V, S, A: Allocator> IntoIterator for HashMap<K, V, S, A> {
     ///     ("c", 3),
     /// ]);
     ///
-    /// // Not possible with .iter()
+    /// // 用 .iter() 做不到
     /// let vec: Vec<(&str, i32)> = map.into_iter().collect();
     /// ```
     #[inline]
@@ -2775,7 +2775,7 @@ impl<'a, K, V, A: Allocator> OccupiedEntry<'a, K, V, A> {
     /// map.entry("poneyland").or_insert(12);
     ///
     /// if let Entry::Occupied(o) = map.entry("poneyland") {
-    ///     // We delete the entry from the map.
+    ///     // 我们把这个条目从 map 里删除。
     ///     o.remove_entry();
     /// }
     ///
@@ -2829,7 +2829,7 @@ impl<'a, K, V, A: Allocator> OccupiedEntry<'a, K, V, A> {
     ///     *o.get_mut() += 10;
     ///     assert_eq!(*o.get(), 22);
     ///
-    ///     // We can use the same Entry multiple times.
+    ///     // 我们可以多次使用同一个 Entry。
     ///     *o.get_mut() += 2;
     /// }
     ///

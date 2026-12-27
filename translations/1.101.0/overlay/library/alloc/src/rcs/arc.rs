@@ -101,7 +101,7 @@ macro_rules! acquire {
 ///
 /// let mut data = Arc::new(vec![1, 2, 3]);
 ///
-/// // This will clone the vector only if there are other references to it
+/// // 只有当还有其他引用指向这个向量（能自动变长的列表）时，这一步才会克隆它
 /// Arc::make_mut(&mut data).push(4);
 ///
 /// assert_eq!(*data, vec![1, 2, 3, 4]);
@@ -159,10 +159,10 @@ macro_rules! acquire {
 /// ```
 /// use std::sync::Arc;
 /// let foo = Arc::new(vec![1.0, 2.0, 3.0]);
-/// // The two syntaxes below are equivalent.
+/// // 下面两种写法是等价的。
 /// let a = foo.clone();
 /// let b = Arc::clone(&foo);
-/// // a, b, and foo are all Arcs that point to the same memory location
+/// // a、b 和 foo 都是指向同一块内存位置的 Arc
 /// ```
 ///
 /// ## <a id="deref-behavior"></a>`Deref` 的行为
@@ -187,9 +187,9 @@ macro_rules! acquire {
 /// use std::sync::Arc;
 ///
 /// let arc = Arc::new(());
-/// // Method-call syntax
+/// // 方法调用写法
 /// let arc2 = arc.clone();
-/// // Fully qualified syntax
+/// // 完全限定写法（写全路径）
 /// let arc3 = Arc::clone(&arc);
 /// ```
 ///
@@ -481,17 +481,17 @@ impl<T> Arc<T> {
     /// }
     ///
     /// impl Gadget {
-    ///     /// Constructs a reference counted Gadget.
+    ///     /// 构造一个引用计数（记录被多少个引用指向）的 Gadget。
     ///     fn new() -> Arc<Self> {
-    ///         // `me` is a `Weak<Gadget>` pointing at the new allocation of the
-    ///         // `Arc` we're constructing.
+    ///         // `me` 是一个 `Weak<Gadget>`，它指向那块新分配的内存，
+    ///         // 也就是我们正在构造的这个 `Arc` 所在的内存。
     ///         Arc::new_cyclic(|me| {
-    ///             // Create the actual struct here.
+    ///             // 在这里创建真正的结构体。
     ///             Gadget { me: me.clone() }
     ///         })
     ///     }
     ///
-    ///     /// Returns a reference counted pointer to Self.
+    ///     /// 返回一个指向 Self 的引用计数（记录有多少处共用同一个值）指针。
     ///     fn me(&self) -> Arc<Self> {
     ///         self.me.upgrade().unwrap()
     ///     }
@@ -517,7 +517,7 @@ impl<T> Arc<T> {
     ///
     /// let mut five = Arc::<u32>::new_uninit();
     ///
-    /// // Deferred initialization:
+    /// // 延迟初始化（先创建，之后再写入值）：
     /// Arc::get_mut(&mut five).unwrap().write(5);
     ///
     /// let five = unsafe { five.assume_init() };
@@ -627,7 +627,7 @@ impl<T> Arc<T> {
     ///
     /// let mut five = Arc::<u32>::try_new_uninit()?;
     ///
-    /// // Deferred initialization:
+    /// // 延迟初始化：
     /// Arc::get_mut(&mut five).unwrap().write(5);
     ///
     /// let five = unsafe { five.assume_init() };
@@ -727,7 +727,7 @@ impl<T, A: Allocator> Arc<T, A> {
     /// let mut five = Arc::<u32, _>::new_uninit_in(System);
     ///
     /// let five = unsafe {
-    ///     // Deferred initialization:
+    ///     // 延迟初始化：
     ///     Arc::get_mut_unchecked(&mut five).as_mut_ptr().write(5);
     ///
     ///     five.assume_init()
@@ -951,7 +951,7 @@ impl<T, A: Allocator> Arc<T, A> {
     /// let mut five = Arc::<u32, _>::try_new_uninit_in(System)?;
     ///
     /// let five = unsafe {
-    ///     // Deferred initialization:
+    ///     // 延迟初始化：
     ///     Arc::get_mut_unchecked(&mut five).as_mut_ptr().write(5);
     ///
     ///     five.assume_init()
@@ -1097,34 +1097,34 @@ impl<T, A: Allocator> Arc<T, A> {
     /// let x = Arc::new(3);
     /// let y = Arc::clone(&x);
     ///
-    /// // Two threads calling `Arc::into_inner` on both clones of an `Arc`:
+    /// // 两个线程分别在一个 `Arc` 的两个克隆上调用 `Arc::into_inner`：
     /// let x_thread = std::thread::spawn(|| Arc::into_inner(x));
     /// let y_thread = std::thread::spawn(|| Arc::into_inner(y));
     ///
     /// let x_inner_value = x_thread.join().unwrap();
     /// let y_inner_value = y_thread.join().unwrap();
     ///
-    /// // One of the threads is guaranteed to receive the inner value:
+    /// // 保证其中一个线程会拿到内部的值：
     /// assert!(matches!(
     ///     (x_inner_value, y_inner_value),
     ///     (None, Some(3)) | (Some(3), None)
     /// ));
-    /// // The result could also be `(None, None)` if the threads called
-    /// // `Arc::try_unwrap(x).ok()` and `Arc::try_unwrap(y).ok()` instead.
+    /// // 结果也可能是 `(None, None)`，如果这两个线程调用的是
+    /// // `Arc::try_unwrap(x).ok()` 和 `Arc::try_unwrap(y).ok()` 而不是前面的写法。
     /// ```
     ///
     /// 一个更贴近实际的示例，用来说明为什么需要 `Arc::into_inner`：
     /// ```ignore-wasm
     /// use std::sync::Arc;
     ///
-    /// // Definition of a simple singly linked list using `Arc`:
+    /// // 用 `Arc` 定义一个简单的单链表（每个节点只指向下一个节点）：
     /// #[derive(Clone)]
     /// struct LinkedList<T>(Option<Arc<Node<T>>>);
     /// struct Node<T>(T, Option<Arc<Node<T>>>);
     ///
-    /// // Dropping a long `LinkedList<T>` relying on the destructor of `Arc`
-    /// // can cause a stack overflow. To prevent this, we can provide a
-    /// // manual `Drop` implementation that does the destruction in a loop:
+    /// // 丢弃一个很长的 `LinkedList<T>` 时，如果只靠 `Arc` 的析构函数（值被销毁时自动运行的清理代码），
+    /// // 就可能导致栈溢出（嵌套调用太深，用光了栈空间）。为了避免这一点，我们可以提供一个
+    /// // 手写的 `Drop` 实现，在循环里完成销毁：
     /// impl<T> Drop for LinkedList<T> {
     ///     fn drop(&mut self) {
     ///         let mut link = self.0.take();
@@ -1136,7 +1136,7 @@ impl<T, A: Allocator> Arc<T, A> {
     ///     }
     /// }
     ///
-    /// // Implementation of `new` and `push` omitted
+    /// // 省略了 `new` 和 `push` 的实现
     /// impl<T> LinkedList<T> {
     ///     /* ... */
     /// #   fn new() -> Self {
@@ -1147,20 +1147,20 @@ impl<T, A: Allocator> Arc<T, A> {
     /// #   }
     /// }
     ///
-    /// // The following code could have still caused a stack overflow
-    /// // despite the manual `Drop` impl if that `Drop` impl had used
-    /// // `Arc::try_unwrap(arc).ok()` instead of `Arc::into_inner(arc)`.
+    /// // 下面的代码本来仍然可能栈溢出，
+    /// // 尽管已经有手写的 `Drop` 实现，只要那个 `Drop` 实现用的是
+    /// // `Arc::try_unwrap(arc).ok()` 而不是 `Arc::into_inner(arc)`。
     ///
-    /// // Create a long list and clone it
+    /// // 创建一个很长的链表并克隆它
     /// let mut x = LinkedList::new();
     /// let size = 100000;
     /// # let size = if cfg!(miri) { 100 } else { size };
     /// for i in 0..size {
-    ///     x.push(i); // Adds i to the front of x
+    ///     x.push(i); // 把 i 加到 x 的最前面
     /// }
     /// let y = x.clone();
     ///
-    /// // Drop the clones in parallel
+    /// // 并行丢弃这些克隆
     /// let x_thread = std::thread::spawn(|| drop(x));
     /// let y_thread = std::thread::spawn(|| drop(y));
     /// x_thread.join().unwrap();
@@ -1306,7 +1306,7 @@ impl<T> Arc<[T]> {
     ///
     /// let mut values = Arc::<[u32]>::new_uninit_slice(3);
     ///
-    /// // Deferred initialization:
+    /// // 延迟初始化：
     /// let data = Arc::get_mut(&mut values).unwrap();
     /// data[0].write(1);
     /// data[1].write(2);
@@ -1375,7 +1375,7 @@ impl<T, A: Allocator> Arc<[T], A> {
     /// let mut values = Arc::<[u32], _>::new_uninit_slice_in(3, System);
     ///
     /// let values = unsafe {
-    ///     // Deferred initialization:
+    ///     // 延迟初始化：
     ///     Arc::get_mut_unchecked(&mut values)[0].as_mut_ptr().write(1);
     ///     Arc::get_mut_unchecked(&mut values)[1].as_mut_ptr().write(2);
     ///     Arc::get_mut_unchecked(&mut values)[2].as_mut_ptr().write(3);
@@ -1485,7 +1485,7 @@ impl<T, A: Allocator> Arc<mem::MaybeUninit<T>, A> {
     ///
     /// let mut five = Arc::<u32>::new_uninit();
     ///
-    /// // Deferred initialization:
+    /// // 延迟初始化：
     /// Arc::get_mut(&mut five).unwrap().write(5);
     ///
     /// let five = unsafe { five.assume_init() };
@@ -1619,7 +1619,7 @@ impl<T, A: Allocator> Arc<[mem::MaybeUninit<T>], A> {
     ///
     /// let mut values = Arc::<[u32]>::new_uninit_slice(3);
     ///
-    /// // Deferred initialization:
+    /// // 延迟初始化：
     /// let data = Arc::get_mut(&mut values).unwrap();
     /// data[0].write(1);
     /// data[1].write(2);
@@ -1681,14 +1681,14 @@ impl<T: ?Sized> Arc<T> {
     /// let x_ptr = Arc::into_raw(x);
     ///
     /// unsafe {
-    ///     // Convert back to an `Arc` to prevent leak.
+    ///     // 转回 `Arc`，避免内存泄漏（内存一直没被释放）。
     ///     let x = Arc::from_raw(x_ptr);
     ///     assert_eq!(&*x, "hello");
     ///
-    ///     // Further calls to `Arc::from_raw(x_ptr)` would be memory-unsafe.
+    ///     // 再调用 `Arc::from_raw(x_ptr)` 就是内存不安全的（可能访问无效的内存）。
     /// }
     ///
-    /// // The memory was freed when `x` went out of scope above, so `x_ptr` is now dangling!
+    /// // 上面 `x` 离开作用域（所在代码块结束）时，这块内存已经被释放了，所以 `x_ptr` 现在悬空（指向已释放的内存）！
     /// ```
     ///
     /// 把切片转换回它原来的数组：
@@ -1759,8 +1759,8 @@ impl<T: ?Sized> Arc<T> {
     ///     let ptr = Arc::into_raw(five);
     ///     Arc::increment_strong_count(ptr);
     ///
-    ///     // This assertion is deterministic because we haven't shared
-    ///     // the `Arc` between threads.
+    ///     // 这个断言（检查条件是否成立的语句）的结果是确定的，因为我们没有在线程之间共享
+    ///     // 这个 `Arc`。
     ///     let five = Arc::from_raw(ptr);
     ///     assert_eq!(2, Arc::strong_count(&five));
     /// #   // Prevent leaks for Miri.
@@ -1800,8 +1800,8 @@ impl<T: ?Sized> Arc<T> {
     ///     let ptr = Arc::into_raw(five);
     ///     Arc::increment_strong_count(ptr);
     ///
-    ///     // Those assertions are deterministic because we haven't shared
-    ///     // the `Arc` between threads.
+    ///     // 这些断言的结果是确定的，因为我们没有在线程之间共享
+    ///     // 这个 `Arc`。
     ///     let five = Arc::from_raw(ptr);
     ///     assert_eq!(2, Arc::strong_count(&five));
     ///     Arc::decrement_strong_count(ptr);
@@ -1844,11 +1844,11 @@ impl<T: ?Sized> Arc<T> {
     /// let ptr = Arc::into_raw(five);
     ///
     /// unsafe {
-    ///     // This assertion is deterministic because we haven't shared
-    ///     // the `Arc` between threads.
+    ///     // 这个断言的结果是确定的，因为我们没有在线程之间共享
+    ///     // 这个 `Arc`。
     ///     assert_eq!(2, Arc::strong_count_from_raw(ptr));
     ///
-    ///     // Convert back to an `Arc` to avoid leaking memory.
+    ///     // 转回 `Arc`，避免内存泄漏（内存一直没被释放）。
     ///     let five = Arc::from_raw(ptr);
     ///     assert_eq!(2, Arc::strong_count(&five));
     /// }
@@ -1980,14 +1980,14 @@ impl<T: ?Sized, A: Allocator> Arc<T, A> {
     /// let (x_ptr, alloc) = Arc::into_raw_with_allocator(x);
     ///
     /// unsafe {
-    ///     // Convert back to an `Arc` to prevent leak.
+    ///     // 转回 `Arc`，避免内存泄漏。
     ///     let x = Arc::from_raw_in(x_ptr, System);
     ///     assert_eq!(&*x, "hello");
     ///
-    ///     // Further calls to `Arc::from_raw(x_ptr)` would be memory-unsafe.
+    ///     // 再调用 `Arc::from_raw(x_ptr)` 就是内存不安全的（可能访问无效的内存）。
     /// }
     ///
-    /// // The memory was freed when `x` went out of scope above, so `x_ptr` is now dangling!
+    /// // 上面 `x` 离开作用域（所在代码块结束）时，这块内存已经被释放了，所以 `x_ptr` 现在悬空（指向已释放的内存）！
     /// ```
     ///
     /// 把切片（一段连续数据的视图）转换回它原来的数组：
@@ -2088,8 +2088,8 @@ impl<T: ?Sized, A: Allocator> Arc<T, A> {
     /// let five = Arc::new(5);
     /// let _weak_five = Arc::downgrade(&five);
     ///
-    /// // This assertion is deterministic because we haven't shared
-    /// // the `Arc` or `Weak` between threads.
+    /// // 这个断言（检查条件是否成立的语句）的结果是确定的，因为我们没有在线程之间共享
+    /// // 这个 `Arc` 或 `Weak`。
     /// assert_eq!(1, Arc::weak_count(&five));
     /// ```
     #[inline]
@@ -2118,8 +2118,8 @@ impl<T: ?Sized, A: Allocator> Arc<T, A> {
     /// let five = Arc::new(5);
     /// let _also_five = Arc::clone(&five);
     ///
-    /// // This assertion is deterministic because we haven't shared
-    /// // the `Arc` between threads.
+    /// // 这个断言的结果是确定的，因为我们没有在线程之间共享
+    /// // 这个 `Arc`。
     /// assert_eq!(2, Arc::strong_count(&five));
     /// ```
     #[inline]
@@ -2156,8 +2156,8 @@ impl<T: ?Sized, A: Allocator> Arc<T, A> {
     ///     let (ptr, _alloc) = Arc::into_raw_with_allocator(five);
     ///     Arc::increment_strong_count_in(ptr, System);
     ///
-    ///     // This assertion is deterministic because we haven't shared
-    ///     // the `Arc` between threads.
+    ///     // 这个断言的结果是确定的，因为我们没有在线程之间共享
+    ///     // 这个 `Arc`。
     ///     let five = Arc::from_raw_in(ptr, System);
     ///     assert_eq!(2, Arc::strong_count(&five));
     /// #   // Prevent leaks for Miri.
@@ -2206,8 +2206,8 @@ impl<T: ?Sized, A: Allocator> Arc<T, A> {
     ///     let (ptr, _alloc) = Arc::into_raw_with_allocator(five);
     ///     Arc::increment_strong_count_in(ptr, System);
     ///
-    ///     // Those assertions are deterministic because we haven't shared
-    ///     // the `Arc` between threads.
+    ///     // 这些断言的结果是确定的，因为我们没有在线程之间共享
+    ///     // 这个 `Arc`。
     ///     let five = Arc::from_raw_in(ptr, System);
     ///     assert_eq!(2, Arc::strong_count(&five));
     ///     Arc::decrement_strong_count_in(ptr, System);
@@ -2609,13 +2609,13 @@ impl<T: ?Sized + CloneToUninit, A: AllocatorClone> Arc<T, A> {
     ///
     /// let mut data = Arc::new(5);
     ///
-    /// *Arc::make_mut(&mut data) += 1;         // Won't clone anything
-    /// let mut other_data = Arc::clone(&data); // Won't clone inner data
-    /// *Arc::make_mut(&mut data) += 1;         // Clones inner data
-    /// *Arc::make_mut(&mut data) += 1;         // Won't clone anything
-    /// *Arc::make_mut(&mut other_data) *= 2;   // Won't clone anything
+    /// *Arc::make_mut(&mut data) += 1;         // 不会克隆任何东西
+    /// let mut other_data = Arc::clone(&data); // 不会克隆内部的数据
+    /// *Arc::make_mut(&mut data) += 1;         // 会克隆内部的数据
+    /// *Arc::make_mut(&mut data) += 1;         // 不会克隆任何东西
+    /// *Arc::make_mut(&mut other_data) *= 2;   // 不会克隆任何东西
     ///
-    /// // Now `data` and `other_data` point to different allocations.
+    /// // 现在 `data` 和 `other_data` 指向不同的分配（各自一块内存）。
     /// assert_eq!(*data, 8);
     /// assert_eq!(*other_data, 12);
     /// ```
@@ -2736,16 +2736,16 @@ impl<T: Clone, A: Allocator> Arc<T, A> {
     ///
     /// let arc = Arc::new(inner);
     /// let inner = Arc::unwrap_or_clone(arc);
-    /// // The inner value was not cloned
+    /// // 内部的值没有被克隆
     /// assert!(ptr::eq(ptr, inner.as_ptr()));
     ///
     /// let arc = Arc::new(inner);
     /// let arc2 = arc.clone();
     /// let inner = Arc::unwrap_or_clone(arc);
-    /// // Because there were 2 references, we had to clone the inner value.
+    /// // 因为有 2 个引用，所以不得不克隆内部的值。
     /// assert!(!ptr::eq(ptr, inner.as_ptr()));
-    /// // `arc2` is the last reference, so when we unwrap it we get back
-    /// // the original `String`.
+    /// // `arc2` 是最后一个引用，所以对它解包（取出里面的值）时，拿回来的是
+    /// // 原来的那个 `String`。
     /// let inner = Arc::unwrap_or_clone(arc2);
     /// assert!(ptr::eq(ptr, inner.as_ptr()));
     /// ```
@@ -2833,10 +2833,10 @@ impl<T: ?Sized, A: Allocator> Arc<T, A> {
     /// let x: Arc<str> = Arc::from("Hello, world!");
     /// let mut y: Arc<[u8]> = x.clone().into();
     /// unsafe {
-    ///     // this is Undefined Behavior, because x's inner type is str, not [u8]
-    ///     Arc::get_mut_unchecked(&mut y).fill(0xff); // 0xff is invalid in UTF-8
+    ///     // 这是未定义行为（不保证结果的操作），因为 x 里面的类型是 str，而不是 [u8]
+    ///     Arc::get_mut_unchecked(&mut y).fill(0xff); // 0xff 在 UTF-8 中是无效的
     /// }
-    /// println!("{}", &*x); // Invalid UTF-8 in a str
+    /// println!("{}", &*x); // str 里装有无效的 UTF-8
     /// ```
     /// 指向同一块已分配内存的其他 `Arc` 指针，必须是完全相同的类型，包括生命周期也要相同。
     /// ```no_run
@@ -2849,12 +2849,12 @@ impl<T: ?Sized, A: Allocator> Arc<T, A> {
     ///     let s = String::from("Oh, no!");
     ///     let mut y: Arc<&str> = x.clone();
     ///     unsafe {
-    ///         // this is Undefined Behavior, because x's inner type
-    ///         // is &'long str, not &'short str
+    ///         // 这是未定义行为（不保证结果的操作），因为 x 里面的类型
+    ///         // 是 &'long str，而不是 &'short str
     ///         *Arc::get_mut_unchecked(&mut y) = &s;
     ///     }
     /// }
-    /// println!("{}", &*x); // Use-after-free
+    /// println!("{}", &*x); // 释放后使用（用了已经释放的内存）
     /// ```
     #[inline]
     #[unstable(feature = "get_mut_unchecked", issue = "63292")]
@@ -2891,7 +2891,7 @@ impl<T: ?Sized, A: Allocator> Arc<T, A> {
     /// assert!(!Arc::is_unique(&x));
     /// drop(y);
     ///
-    /// // Weak references also count, because they could be upgraded at any time.
+    /// // Weak 引用也要算在内，因为它们随时都可能被升级（变回强引用）。
     /// let z = Arc::downgrade(&x);
     /// assert!(!Arc::is_unique(&x));
     /// ```
@@ -2981,8 +2981,8 @@ unsafe impl<#[may_dangle] T: ?Sized, A: Allocator> Drop for Arc<T, A> {
     /// let foo  = Arc::new(Foo);
     /// let foo2 = Arc::clone(&foo);
     ///
-    /// drop(foo);    // Doesn't print anything
-    /// drop(foo2);   // Prints "dropped!"
+    /// drop(foo);    // 不会打印任何东西
+    /// drop(foo2);   // 打印 "dropped!"
     /// ```
     #[inline]
     fn drop(&mut self) {
@@ -3204,7 +3204,7 @@ impl<T: ?Sized> Weak<T> {
     ///
     /// drop(strong);
     ///
-    /// // Decrement the last weak count.
+    /// // 把最后的弱引用计数减 1。
     /// assert!(unsafe { Weak::from_raw(raw_2) }.upgrade().is_none());
     /// ```
     ///
@@ -3273,14 +3273,14 @@ impl<T: ?Sized, A: Allocator> Weak<T, A> {
     ///
     /// let strong = Arc::new("hello".to_owned());
     /// let weak = Arc::downgrade(&strong);
-    /// // Both point to the same object
+    /// // 两者指向同一个对象
     /// assert!(ptr::eq(&*strong, weak.as_ptr()));
-    /// // The strong here keeps it alive, so we can still access the object.
+    /// // 这里的 strong 让它保持存活，所以我们仍然可以访问这个对象。
     /// assert_eq!("hello", unsafe { &*weak.as_ptr() });
     ///
     /// drop(strong);
-    /// // But not any more. We can do weak.as_ptr(), but accessing the pointer would lead to
-    /// // undefined behavior.
+    /// // 但现在不行了。我们还是可以写 weak.as_ptr()，但访问这个指针会导致
+    /// // 未定义行为（不保证结果的操作）。
     /// // assert_eq!("hello", unsafe { &*weak.as_ptr() });
     /// ```
     ///
@@ -3376,7 +3376,7 @@ impl<T: ?Sized, A: Allocator> Weak<T, A> {
     ///
     /// drop(strong);
     ///
-    /// // Decrement the last weak count.
+    /// // 把最后的弱引用计数减 1。
     /// assert!(unsafe { Weak::from_raw(raw_2) }.upgrade().is_none());
     /// ```
     ///
@@ -3429,7 +3429,7 @@ impl<T: ?Sized, A: Allocator> Weak<T, A> {
     /// let strong_five: Option<Arc<_>> = weak_five.upgrade();
     /// assert!(strong_five.is_some());
     ///
-    /// // Destroy all strong pointers.
+    /// // 销毁所有强指针。
     /// drop(strong_five);
     /// drop(five);
     ///
@@ -3654,8 +3654,8 @@ unsafe impl<#[may_dangle] T: ?Sized, A: Allocator> Drop for Weak<T, A> {
     /// let weak_foo = Arc::downgrade(&foo);
     /// let other_weak_foo = Weak::clone(&weak_foo);
     ///
-    /// drop(weak_foo);   // Doesn't print anything
-    /// drop(foo);        // Prints "dropped!"
+    /// drop(weak_foo);   // 不会打印任何东西
+    /// drop(foo);        // 打印 "dropped!"
     ///
     /// assert!(other_weak_foo.upgrade().is_none());
     /// ```
@@ -4315,8 +4315,8 @@ impl<T> FromIterator<T> for Arc<[T]> {
     /// ```rust
     /// # use std::sync::Arc;
     /// let evens: Arc<[u8]> = (0..10).filter(|&x| x % 2 == 0)
-    ///     .collect::<Vec<_>>() // The first set of allocations happens here.
-    ///     .into(); // A second allocation for `Arc<[T]>` happens here.
+    ///     .collect::<Vec<_>>() // 第一组内存分配（申请内存）就发生在这里。
+    ///     .into(); // 这里发生第二次分配，是为 `Arc<[T]>` 做的。
     /// # assert_eq!(&*evens, &[0, 2, 4, 6, 8]);
     /// ```
     ///
@@ -4330,7 +4330,7 @@ impl<T> FromIterator<T> for Arc<[T]> {
     ///
     /// ```rust
     /// # use std::sync::Arc;
-    /// let evens: Arc<[u8]> = (0..10).collect(); // Just a single allocation happens here.
+    /// let evens: Arc<[u8]> = (0..10).collect(); // 这里只发生一次分配。
     /// # assert_eq!(&*evens, &*(0..10).collect::<Vec<_>>());
     /// ```
     fn from_iter<I: IntoIterator<Item = T>>(iter: I) -> Self {

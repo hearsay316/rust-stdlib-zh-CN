@@ -142,7 +142,7 @@ impl str {
     /// let len = "foo".len();
     /// assert_eq!(3, len);
     ///
-    /// assert_eq!("ƒoo".len(), 4); // fancy f!
+    /// assert_eq!("ƒoo".len(), 4); // 花体的 f！
     /// assert_eq!("ƒoo".chars().count(), 3);
     /// ```
     #[stable(feature = "rust1", since = "1.0.0")]
@@ -214,10 +214,10 @@ impl str {
     /// 基本用法：
     ///
     /// ```
-    /// // some bytes, in a vector
+    /// // 一些字节，放在一个向量（能自动变长的列表）里
     /// let sparkle_heart = vec![240, 159, 146, 150];
     ///
-    /// // We can use the ? (try) operator to check if the bytes are valid
+    /// // 我们可以用 ?（try）运算符来检查这些字节是否有效
     /// let sparkle_heart = str::from_utf8(&sparkle_heart)?;
     ///
     /// assert_eq!("💖", sparkle_heart);
@@ -227,7 +227,7 @@ impl str {
     /// 不正确的字节：
     ///
     /// ```
-    /// // some invalid bytes, in a vector
+    /// // 一些无效的字节，放在一个向量里
     /// let sparkle_heart = vec![0, 159, 146, 150];
     ///
     /// assert!(str::from_utf8(&sparkle_heart).is_err());
@@ -239,10 +239,10 @@ impl str {
     /// 一个“栈上分配的字符串”：
     ///
     /// ```
-    /// // some bytes, in a stack-allocated array
+    /// // 一些字节，放在一个分配在栈上的数组里
     /// let sparkle_heart = [240, 159, 146, 150];
     ///
-    /// // We know these bytes are valid, so just use `unwrap()`.
+    /// // 我们知道这些字节是有效的，所以直接用 `unwrap()` 就行。
     /// let sparkle_heart: &str = str::from_utf8(&sparkle_heart).unwrap();
     ///
     /// assert_eq!("💖", sparkle_heart);
@@ -261,10 +261,10 @@ impl str {
     /// 基本用法：
     ///
     /// ```
-    /// // "Hello, Rust!" as a mutable vector
+    /// // "Hello, Rust!"，存成一个可变向量
     /// let mut hellorust = vec![72, 101, 108, 108, 111, 44, 32, 82, 117, 115, 116, 33];
     ///
-    /// // As we know these bytes are valid, we can use `unwrap()`
+    /// // 由于我们知道这些字节是有效的，可以用 `unwrap()`
     /// let outstr = str::from_utf8_mut(&mut hellorust).unwrap();
     ///
     /// assert_eq!("Hello, Rust!", outstr);
@@ -273,7 +273,7 @@ impl str {
     /// 不正确的字节：
     ///
     /// ```
-    /// // Some invalid bytes in a mutable vector
+    /// // 一些无效的字节，放在一个可变向量里
     /// let mut invalid = vec![128, 223];
     ///
     /// assert!(str::from_utf8_mut(&mut invalid).is_err());
@@ -301,7 +301,7 @@ impl str {
     /// 基本用法：
     ///
     /// ```
-    /// // some bytes, in a vector
+    /// // 一些字节，放在一个向量里
     /// let sparkle_heart = vec![240, 159, 146, 150];
     ///
     /// let sparkle_heart = unsafe {
@@ -360,14 +360,14 @@ impl str {
     /// ```
     /// let s = "Löwe 老虎 Léopard";
     /// assert!(s.is_char_boundary(0));
-    /// // start of `老`
+    /// // `老` 的开头
     /// assert!(s.is_char_boundary(6));
     /// assert!(s.is_char_boundary(s.len()));
     ///
-    /// // second byte of `ö`
+    /// // `ö` 的第二个字节
     /// assert!(!s.is_char_boundary(2));
     ///
-    /// // third byte of `老`
+    /// // `老` 的第三个字节
     /// assert!(!s.is_char_boundary(8));
     /// ```
     #[must_use]
@@ -623,11 +623,11 @@ impl str {
     ///
     /// assert_eq!(Some("🗻"), v.get(0..4));
     ///
-    /// // indices not on UTF-8 sequence boundaries
+    /// // 不在 UTF-8 序列边界上的下标
     /// assert!(v.get(1..).is_none());
     /// assert!(v.get(..8).is_none());
     ///
-    /// // out of bounds
+    /// // 超出范围
     /// assert!(v.get(..42).is_none());
     /// ```
     #[stable(feature = "str_checked_slicing", since = "1.20.0")]
@@ -646,9 +646,9 @@ impl str {
     ///
     /// ```
     /// let mut v = String::from("hello");
-    /// // correct length
+    /// // 长度正确
     /// assert!(v.get_mut(0..5).is_some());
-    /// // out of bounds
+    /// // 超出范围
     /// assert!(v.get_mut(..42).is_none());
     /// assert_eq!(Some("he"), v.get_mut(0..2).map(|v| &*v));
     ///
@@ -932,8 +932,8 @@ impl str {
     /// assert_eq!("Per", first);
     /// assert_eq!(" Martin-Löf", last);
     ///
-    /// assert_eq!(None, s.split_at_checked(13));  // Inside “ö”
-    /// assert_eq!(None, s.split_at_checked(16));  // Beyond the string length
+    /// assert_eq!(None, s.split_at_checked(13));  // 在 “ö” 中间
+    /// assert_eq!(None, s.split_at_checked(16));  // 超出了字符串的长度
     /// ```
     #[inline]
     #[must_use]
@@ -973,8 +973,8 @@ impl str {
     /// }
     /// assert_eq!("PER Martin-Löf", s);
     ///
-    /// assert_eq!(None, s.split_at_mut_checked(13));  // Inside “ö”
-    /// assert_eq!(None, s.split_at_mut_checked(16));  // Beyond the string length
+    /// assert_eq!(None, s.split_at_mut_checked(13));  // 在 “ö” 中间
+    /// assert_eq!(None, s.split_at_mut_checked(16));  // 超出了字符串的长度
     /// ```
     #[inline]
     #[must_use]
@@ -1142,10 +1142,10 @@ impl str {
     ///
     /// let mut char_indices = yes.char_indices();
     ///
-    /// assert_eq!(Some((0, 'y')), char_indices.next()); // not (0, 'y̆')
+    /// assert_eq!(Some((0, 'y')), char_indices.next()); // 不是 (0, 'y̆')
     /// assert_eq!(Some((1, '\u{0306}')), char_indices.next());
     ///
-    /// // note the 3 here - the previous character took up two bytes
+    /// // 注意这里是 3——前一个字符占了两个字节
     /// assert_eq!(Some((3, 'e')), char_indices.next());
     /// assert_eq!(Some((4, 's')), char_indices.next());
     ///
@@ -1315,7 +1315,7 @@ impl str {
     /// assert_eq!(Some("foo"), lines.next());
     /// assert_eq!(Some("bar"), lines.next());
     /// assert_eq!(Some(""), lines.next());
-    /// // Trailing carriage return is included in the last line
+    /// // 末尾的回车符包含在最后一行里
     /// assert_eq!(Some("baz\r"), lines.next());
     ///
     /// assert_eq!(None, lines.next());
@@ -1431,7 +1431,7 @@ impl str {
     /// ```
     /// let bananas = "bananas";
     ///
-    /// // Note that both of these assert successfully.
+    /// // 注意，这两个断言都能成功通过。
     /// assert!(bananas.starts_with(&['b', 'a', 'n', 'a']));
     /// assert!(bananas.starts_with(&['a', 'b', 'c', 'd']));
     /// ```
@@ -2135,7 +2135,7 @@ impl str {
     /// assert_eq!(v, [(1, "abc"), (4, "abc")]);
     ///
     /// let v: Vec<_> = "ababa".match_indices("aba").collect();
-    /// assert_eq!(v, [(0, "aba")]); // only the first `aba`
+    /// assert_eq!(v, [(0, "aba")]); // 只有第一个 `aba`
     /// ```
     #[stable(feature = "str_match_indices", since = "1.5.0")]
     #[inline]
@@ -2175,7 +2175,7 @@ impl str {
     /// assert_eq!(v, [(4, "abc"), (1, "abc")]);
     ///
     /// let v: Vec<_> = "ababa".rmatch_indices("aba").collect();
-    /// assert_eq!(v, [(2, "aba")]); // only the last `aba`
+    /// assert_eq!(v, [(2, "aba")]); // 只有最后一个 `aba`
     /// ```
     #[stable(feature = "str_match_indices", since = "1.5.0")]
     #[inline]
@@ -2565,14 +2565,14 @@ impl str {
     /// # <a id="examples"></a>示例
     ///
     /// ```
-    /// // Prefix present - removes it
+    /// // 前缀（开头的那一段）存在，会去掉它
     /// assert_eq!("foo:bar".trim_prefix("foo:"), "bar");
     /// assert_eq!("foofoo".trim_prefix("foo"), "foo");
     ///
-    /// // Prefix absent - returns original string
+    /// // 前缀不存在——返回原来的字符串
     /// assert_eq!("foo:bar".trim_prefix("bar"), "foo:bar");
     ///
-    /// // Method chaining example
+    /// // 链式调用（一个接一个地调用方法）的例子
     /// assert_eq!("<https://example.com/>".trim_prefix('<').trim_suffix('>'), "https://example.com/");
     /// ```
     #[must_use = "this returns the remaining substring as a new slice, \
@@ -2600,14 +2600,14 @@ impl str {
     /// # <a id="examples"></a>示例
     ///
     /// ```
-    /// // Suffix present - removes it
+    /// // 后缀存在——把它去掉
     /// assert_eq!("bar:foo".trim_suffix(":foo"), "bar");
     /// assert_eq!("foofoo".trim_suffix("foo"), "foo");
     ///
-    /// // Suffix absent - returns original string
+    /// // 后缀不存在——返回原来的字符串
     /// assert_eq!("bar:foo".trim_suffix("bar"), "bar:foo");
     ///
-    /// // Method chaining example
+    /// // 链式调用（一个接一个地调用方法）的例子
     /// assert_eq!("<https://example.com/>".trim_prefix('<').trim_suffix('>'), "https://example.com/");
     /// ```
     #[must_use = "this returns the remaining substring as a new slice, \
@@ -2907,15 +2907,15 @@ impl str {
     ///
     /// ```rust
     /// #![feature(casefold)]
-    /// // These two strings are visually and semantically identical...
+    /// // 这两个字符串看起来一样、含义也一样……
     /// let comp = "Å";
     /// let decomp = "Å";
     ///
-    /// // ... but not codepoint-for-codepoint equal.
+    /// // ……但逐个码点（字符的编号）比较并不相等。
     /// assert_eq!(comp, "\u{C5}");
     /// assert_eq!(decomp, "A\u{030A}");
     ///
-    /// // Their case-foldings are likewise unequal:
+    /// // 它们的大小写折叠（忽略大小写差异）结果也同样不相等：
     /// assert!(!comp.eq_ignore_case_unnormalized(decomp));
     /// ```
     ///
@@ -3000,9 +3000,9 @@ impl str {
     /// let src = "Saludos";
     /// let mut dst = String::from("Grüße, Jürgen");
     ///
-    /// // Because the strings have to be the same length,
-    /// // we slice the destination slice from sixteen bytes
-    /// // to seven. It will panic if we don't do this.
+    /// // 因为两个字符串的长度必须相同，
+    /// // 我们把目标切片从十六个字节
+    /// // 切到七个字节。不这样做就会 panic。
     /// dst[..7].copy_from_str(src);
     ///
     /// assert_eq!(src, "Saludos");
@@ -3018,7 +3018,7 @@ impl str {
     /// #![feature(str_copy_from_str)]
     /// let mut string = String::from("Abcde");
     ///
-    /// string[..2].copy_from_str(&string[3..]); // compile fail!
+    /// string[..2].copy_from_str(&string[3..]); // 编译失败！
     /// ```
     ///
     /// 要解决这个问题，我们可以用 [`split_at_mut`] 从一个字符串里创建两个不同的

@@ -71,21 +71,21 @@ pub fn repeat<T: Clone, const N: usize>(val: T) -> [T; N] {
 /// # <a id="example"></a>示例
 ///
 /// ```rust
-/// // type inference is helping us here, the way `from_fn` knows how many
-/// // elements to produce is the length of array down there: only arrays of
-/// // equal lengths can be compared, so the const generic parameter `N` is
-/// // inferred to be 5, thus creating array of 5 elements.
+/// // 这里是类型推断（编译器自动推出类型）帮了我们的忙：`from_fn` 知道要生成
+/// // 多少个元素，靠的是下面那个数组的长度：只有长度相等的
+/// // 数组才能相互比较，所以 const 泛型参数 `N` 会被
+/// // 推断为 5，于是创建出的数组就有 5 个元素。
 ///
 /// let array = core::array::from_fn(|i| i);
-/// // indexes are:    0  1  2  3  4
+/// // 下标依次是:    0  1  2  3  4
 /// assert_eq!(array, [0, 1, 2, 3, 4]);
 ///
 /// let array2: [usize; 8] = core::array::from_fn(|i| i * 2);
-/// // indexes are:     0  1  2  3  4  5   6   7
+/// // 下标依次是:     0  1  2  3  4  5   6   7
 /// assert_eq!(array2, [0, 2, 4, 6, 8, 10, 12, 14]);
 ///
 /// let bool_arr = core::array::from_fn::<_, 5, _>(|i| i % 2 == 0);
-/// // indexes are:       0     1      2     3      4
+/// // 下标依次是:       0     1      2     3      4
 /// assert_eq!(bool_arr, [true, false, true, false, true]);
 /// ```
 ///
@@ -689,7 +689,7 @@ impl<T, const N: usize> [T; N] {
     /// let is_ascii = strings.each_ref().map(|s| s.is_ascii());
     /// assert_eq!(is_ascii, [true, false, true]);
     ///
-    /// // We can still access the original array: it has not been moved.
+    /// // 我们仍然可以访问原来的数组：它并没有被移动（所有权还在）。
     /// assert_eq!(strings.len(), 3);
     /// ```
     #[stable(feature = "array_methods", since = "1.77.0")]

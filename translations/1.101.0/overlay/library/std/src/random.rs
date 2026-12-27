@@ -17,8 +17,8 @@
 //! ```compile_fail
 //! let mut buf = [0; 2];
 //! rng.fill_bytes(&mut buf);
-//! // 💀 **DO NOT DO THIS** 💀
-//! // Numbers below ca. 22000 will be twice as likely.
+//! // 💀 **千万不要这样做** 💀
+//! // 大约 22000 以下的数字出现的概率会翻倍。
 //! let very_bad_random_number = u16::from_ne_bytes(buf) % 45000;
 //! ```
 //!
@@ -33,7 +33,7 @@
 //! fn uuid(rng: &mut impl Rng) -> String {
 //!     let mut buf = [0; 16];
 //!     rng.fill_bytes(&mut buf);
-//!     // Use little-endian to make the result reproducible across architectures.
+//!     // 使用小端序（little-endian，低位字节在前），让结果在不同架构上都能复现。
 //!     let bits = u128::from_le_bytes(buf);
 //!     let g1 = (bits >> 96) as u32;
 //!     let g2 = (bits >> 80) as u16;

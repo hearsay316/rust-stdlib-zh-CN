@@ -146,7 +146,7 @@ use crate::ops::ControlFlow;
 /// 例如，我们把前面的代码稍微改一下：
 ///
 /// ```
-/// // The derive implements <BookFormat> == <BookFormat> comparisons
+/// // derive（让编译器自动生成实现）实现的是 <BookFormat> == <BookFormat> 的比较
 /// #[derive(PartialEq)]
 /// enum BookFormat {
 ///     Paperback,
@@ -159,14 +159,14 @@ use crate::ops::ControlFlow;
 ///     format: BookFormat,
 /// }
 ///
-/// // Implement <Book> == <BookFormat> comparisons
+/// // 实现 <Book> == <BookFormat> 的比较
 /// impl PartialEq<BookFormat> for Book {
 ///     fn eq(&self, other: &BookFormat) -> bool {
 ///         self.format == *other
 ///     }
 /// }
 ///
-/// // Implement <BookFormat> == <Book> comparisons
+/// // 实现 <BookFormat> == <Book> 的比较
 /// impl PartialEq<Book> for BookFormat {
 ///     fn eq(&self, other: &Book) -> bool {
 ///         *self == other.format
@@ -223,8 +223,8 @@ use crate::ops::ControlFlow;
 ///     assert!(b1 == BookFormat::Paperback);
 ///     assert!(BookFormat::Paperback == b2);
 ///
-///     // The following should hold by transitivity but doesn't.
-///     assert!(b1 == b2); // <-- PANICS
+///     // 按传递性（a 等于 b、b 等于 c，则 a 等于 c），下面这条应当成立，但实际并不成立。
+///     assert!(b1 == b2); // <-- 这里会 panic
 /// }
 /// ```
 ///
@@ -578,7 +578,7 @@ impl Ordering {
     /// ```
     /// let data: &mut [_] = &mut [2, 10, 5, 8];
     ///
-    /// // sort the array from largest to smallest.
+    /// // 把数组从大到小排序。
     /// data.sort_by(|a, b| a.cmp(b).reverse());
     ///
     /// let b: &mut [_] = &mut [10, 8, 5, 2];
@@ -959,16 +959,16 @@ impl<K: Ord, V> Ord for KeyAndValue<K, V> {
 /// let a = Character { health: 4.5 };
 /// let b = Character { health: f32::NAN };
 ///
-/// // Mistake: floating-point values do not form a total order and using the built-in comparison
-/// // operands to implement `Ord` irregardless of that reality does not change it. Use
-/// // `f32::total_cmp` if you need a total order for floating-point values.
+/// // 错误做法：浮点数并不构成全序（任意两个值都能比出先后），而无视这一点、用内置的
+/// // 比较运算符去实现 `Ord` 也改变不了这个事实。如果需要浮点数的全序，请使用
+/// // `f32::total_cmp`。
 ///
-/// // Reflexivity requirement of `Ord` is not given.
+/// // `Ord` 的自反性（每个值都等于它自己）要求不满足。
 /// assert!(a == a);
 /// assert!(b != b);
 ///
-/// // Antisymmetry requirement of `Ord` is not given. Only one of a < c and c < a is allowed to be
-/// // true, not both or neither.
+/// // `Ord` 的反对称性要求不满足。a < c 和 c < a 当中只允许有一个是
+/// // 成立，不能两个都成立，也不能两个都不成立。
 /// assert_eq!((a < b) as u8 + (b < a) as u8, 0);
 /// ```
 ///
@@ -997,8 +997,8 @@ impl<K: Ord, V> Ord for KeyAndValue<K, V> {
 ///     }
 /// }
 ///
-/// // For performance reasons implementing `PartialEq` this way is not the idiomatic way, but it
-/// // ensures consistent behavior between `PartialEq`, `PartialOrd` and `Ord` in this example.
+/// // 出于性能考虑，像这样实现 `PartialEq` 并不是惯用的写法，但它
+/// // 保证了这个示例里 `PartialEq`、`PartialOrd` 和 `Ord` 三者的行为一致。
 /// impl PartialEq for Character {
 ///     fn eq(&self, other: &Self) -> bool {
 ///         self.cmp(other) == Ordering::Equal
@@ -1020,15 +1020,15 @@ impl<K: Ord, V> Ord for KeyAndValue<K, V> {
 ///     experience: 2,
 /// };
 ///
-/// // Mistake: The implementation of `Ord` compares different fields depending on the value of
-/// // `self.health`, the resulting order is not total.
+/// // 错误做法：`Ord` 的实现会比较不同的字段，比较哪个取决于
+/// // `self.health` 的值，因此得到的顺序并不是全序。
 ///
-/// // Transitivity requirement of `Ord` is not given. If a is smaller than b and b is smaller than
-/// // c, by transitive property a must also be smaller than c.
+/// // `Ord` 的传递性要求不满足。如果 a 小于 b，并且 b 小于
+/// // c，那么按传递性，a 也必须小于 c。
 /// assert!(a < b && b < c && c < a);
 ///
-/// // Antisymmetry requirement of `Ord` is not given. Only one of a < c and c < a is allowed to be
-/// // true, not both or neither.
+/// // `Ord` 的反对称性要求不满足。a < c 和 c < a 当中只允许有一个是
+/// // 成立，不能两个都成立，也不能两个都不成立。
 /// assert_eq!((a < c) as u8 + (c < a) as u8, 2);
 /// ```
 ///
@@ -1425,10 +1425,10 @@ pub macro Ord($item:item) {
 ///     experience: 77,
 /// };
 ///
-/// // Mistake: `PartialEq` and `PartialOrd` disagree with each other.
+/// // 错误做法：`PartialEq` 和 `PartialOrd` 的结论互相矛盾。
 ///
-/// assert_eq!(a.partial_cmp(&b).unwrap(), Ordering::Equal); // a == b according to `PartialOrd`.
-/// assert_ne!(a, b); // a != b according to `PartialEq`.
+/// assert_eq!(a.partial_cmp(&b).unwrap(), Ordering::Equal); // 按 `PartialOrd`，a == b。
+/// assert_ne!(a, b); // 按 `PartialEq`，a != b。
 /// ```
 ///
 /// # <a id="examples"></a>示例
@@ -1840,7 +1840,7 @@ where
 /// assert_eq!(cmp::minmax(1, 2), [1, 2]);
 /// assert_eq!(cmp::minmax(2, 1), [1, 2]);
 ///
-/// // You can destructure the result using array patterns
+/// // 你可以用数组模式来解构（把结果拆成几个变量）这个结果
 /// let [min, max] = cmp::minmax(42, 17);
 /// assert_eq!(min, 17);
 /// assert_eq!(max, 42);
@@ -1894,7 +1894,7 @@ where
 /// assert_eq!(cmp::minmax_by(-1, 2, abs_cmp), [-1, 2]);
 /// assert_eq!(cmp::minmax_by(-2, 2, abs_cmp), [-2, 2]);
 ///
-/// // You can destructure the result using array patterns
+/// // 你可以用数组模式来解构（把结果拆成几个变量）这个结果
 /// let [min, max] = cmp::minmax_by(-42, 17, abs_cmp);
 /// assert_eq!(min, 17);
 /// assert_eq!(max, -42);
@@ -1923,7 +1923,7 @@ where
 /// assert_eq!(cmp::minmax_by_key(-2, 1, |x: &i32| x.abs()), [1, -2]);
 /// assert_eq!(cmp::minmax_by_key(-2, 2, |x: &i32| x.abs()), [-2, 2]);
 ///
-/// // You can destructure the result using array patterns
+/// // 你可以用数组模式来解构（把结果拆成几个变量）这个结果
 /// let [min, max] = cmp::minmax_by_key(-42, 17, |x: &i32| x.abs());
 /// assert_eq!(min, 17);
 /// assert_eq!(max, -42);

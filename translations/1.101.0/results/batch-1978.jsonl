@@ -1,0 +1,29 @@
+{"id":"library/core/src/ptr/mod.rs:1109:83deee1c2ee3","translation":"/// // 存放 `foo` 返回值的那个临时值的生命周期*没有*被延长，"}
+{"id":"library/core/src/ptr/mod.rs:1110:33666322d36a","translation":"/// // 因为外层的表达式涉及函数调用。"}
+{"id":"library/core/src/ptr/mod.rs:1112:b971241f61dc","translation":"/// unsafe { p.read() }; // UB（未定义行为）！从一个悬空指针读取数据 ⚠️"}
+{"id":"library/core/src/ptr/mod.rs:1150:b96720000e97","translation":"/// // 存放 `foo` 返回值的那个临时值的生命周期被延长了，"}
+{"id":"library/core/src/ptr/mod.rs:1151:7a69ba424aa1","translation":"/// // 因为外层的表达式不涉及任何函数调用。"}
+{"id":"library/core/src/ptr/mod.rs:1160:4ee6afa9951e","translation":"/// // 存放 `foo` 返回值的那个临时值的生命周期*没有*被延长，"}
+{"id":"library/core/src/ptr/mod.rs:1161:987020a4d857","translation":"/// // 因为外层的表达式涉及函数调用。"}
+{"id":"library/core/src/ptr/mod.rs:1163:be0c8bf6a786","translation":"/// unsafe { p.write(T::default()) }; // UB（未定义行为）！向一个悬空指针写入数据 ⚠️"}
+{"id":"library/core/src/ptr/mod.rs:1198:06c736ec0eee","translation":"/// // 从一个指向第一个元素的指针出发，创建一个切片指针"}
+{"id":"library/core/src/ptr/mod.rs:1245:34d9f292719a","translation":"///     (*slice)[2] = 99; // 给切片中某个下标处的元素赋值"}
+{"id":"library/core/src/ptr/mod.rs:1309:6afc2880abbb","translation":"/// let x = x.as_mut_ptr().cast::<[u32; 2]>(); // 这就是 `array[0..2]`"}
+{"id":"library/core/src/ptr/mod.rs:1310:5d28e6e37eaa","translation":"/// let y = y.as_mut_ptr().cast::<[u32; 2]>(); // 这就是 `array[2..4]`"}
+{"id":"library/core/src/ptr/mod.rs:1327:df7a5c28f5d2","translation":"/// let x = array_ptr as *mut [i32; 3]; // 这就是 `array[0..3]`"}
+{"id":"library/core/src/ptr/mod.rs:1328:1836e4fd1979","translation":"/// let y = unsafe { array_ptr.add(1) } as *mut [i32; 3]; // 这就是 `array[1..4]`"}
+{"id":"library/core/src/ptr/mod.rs:1332:97164f798b9c","translation":"///     // `x` 和 `y` 在切片的 `1..3` 这些下标上是重叠的。"}
+{"id":"library/core/src/ptr/mod.rs:1333:ede73ea83105","translation":"///     // 合理的结果是让它们变成 `[2, 3]`，这样下标 `0..3` 就是"}
+{"id":"library/core/src/ptr/mod.rs:1334:0a5985c2c395","translation":"///     // `[1, 2, 3]`（与 `swap` 之前的 `y` 相同）；或者让它们变成 `[0, 1]`，"}
+{"id":"library/core/src/ptr/mod.rs:1335:153e554ee558","translation":"///     // 这样下标 `1..4` 就是 `[0, 1, 2]`（与 `swap` 之前的 `x` 相同）。"}
+{"id":"library/core/src/ptr/mod.rs:1336:8d29ff53fb7c","translation":"///     // 本实现规定采用后一种选择。"}
+{"id":"library/core/src/ptr/mod.rs:1573:cb0d299aa658","translation":"/// // 用 `mem::replace` 也能达到同样的效果，而且不需要 unsafe"}
+{"id":"library/core/src/ptr/mod.rs:1574:01359ae4ad9a","translation":"/// // 代码块。"}
+{"id":"library/core/src/ptr/mod.rs:1652:511db61d4cbc","translation":"///         // 在 `tmp` 中创建 `a` 处值的一份按位副本。"}
+{"id":"library/core/src/ptr/mod.rs:1655:5d0fef8b2b7e","translation":"///         // 在这里退出（无论是显式 return，还是"}
+{"id":"library/core/src/ptr/mod.rs:1656:8d395a1d2684","translation":"///         // 通过调用一个会 panic 的函数）都会导致 `tmp` 中的值"}
+{"id":"library/core/src/ptr/mod.rs:1657:701f8b48dd4f","translation":"///         // 在同一个值仍被 `a` 引用时被丢弃。这"}
+{"id":"library/core/src/ptr/mod.rs:1658:1e6bd9fde557","translation":"///         // 在 `T` 不是 `Copy` 时可能触发未定义行为。"}
+{"id":"library/core/src/ptr/mod.rs:1660:f1775750faf8","translation":"///         // 在 `a` 中创建 `b` 处值的一份按位副本。"}
+{"id":"library/core/src/ptr/mod.rs:1661:e741f4ec6ad2","translation":"///         // 这是安全的，因为可变引用不能互为别名（指向同一块内存）。"}
+{"id":"library/core/src/ptr/mod.rs:1664:ff3284a85998","translation":"///         // 和上面一样，在这里退出可能触发未定义行为，因为"}

@@ -1,0 +1,369 @@
+{
+  "schema_version": 1,
+  "batch_id": "1957",
+  "model": "zai-api/GLM-5.4",
+  "reasoning_effort": "max",
+  "output_format": "JSONL，每行一个对象：{\"id\":\"原条目编号\",\"translation\":\"保留注释前缀的中文译文\"}",
+  "items": [
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:127:b4d300537372",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 127,
+      "source": "///     // Create an uninitialized array of `MaybeUninit`.",
+      "context_before": [
+        "/// let data = {"
+      ],
+      "context_after": [
+        "///     let mut data: [MaybeUninit<Vec<u32>>; 1000] = [const { MaybeUninit::uninit() }; 1000];"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:130:51a0970bf5ce",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 130,
+      "source": "///     // Dropping a `MaybeUninit` does nothing, so if there is a panic during this loop,",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "///     // we have a memory leak, but there is no memory safety issue."
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:131:8be45fddd0f2",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 131,
+      "source": "///     // we have a memory leak, but there is no memory safety issue.",
+      "context_before": [
+        "///     // Dropping a `MaybeUninit` does nothing, so if there is a panic during this loop,"
+      ],
+      "context_after": [
+        "///     for elem in &mut data[..] {"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:136:e54865948c3f",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 136,
+      "source": "///     // Everything is initialized. Transmute the array to the",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "///     // initialized type."
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:137:2a1419c2757e",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 137,
+      "source": "///     // initialized type.",
+      "context_before": [
+        "///     // Everything is initialized. Transmute the array to the"
+      ],
+      "context_after": [
+        "///     unsafe { mem::transmute::<_, [Vec<u32>; 1000]>(data) }"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:150:cdc26ca786de",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 150,
+      "source": "/// // Create an uninitialized array of `MaybeUninit`.",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "/// let mut data: [MaybeUninit<String>; 1000] = [const { MaybeUninit::uninit() }; 1000];"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:152:c19c3fa10d38",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 152,
+      "source": "/// // Count the number of elements we have assigned.",
+      "context_before": [
+        "/// let mut data: [MaybeUninit<String>; 1000] = [const { MaybeUninit::uninit() }; 1000];"
+      ],
+      "context_after": [
+        "/// let mut data_len: usize = 0;"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:160:4d8d984868c9",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 160,
+      "source": "/// // For each item in the array, drop if we allocated it.",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "/// for elem in &mut data[0..data_len] {"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:183:591b3cd006b6",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 183,
+      "source": "///     // Initializing the `name` field",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "///     // Using `write` instead of assignment via `=` to not call `drop` on the"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:184:654c59d6d737",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 184,
+      "source": "///     // Using `write` instead of assignment via `=` to not call `drop` on the",
+      "context_before": [
+        "///     // Initializing the `name` field"
+      ],
+      "context_after": [
+        "///     // old, uninitialized value."
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:185:ca8a697cd959",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 185,
+      "source": "///     // old, uninitialized value.",
+      "context_before": [
+        "///     // Using `write` instead of assignment via `=` to not call `drop` on the"
+      ],
+      "context_after": [
+        "///     unsafe { (&raw mut (*ptr).name).write(\"Bob\".to_string()); }"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:188:dbf57abd16f2",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 188,
+      "source": "///     // Initializing the `list` field",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "///     // If there is a panic here, then the `String` in the `name` field leaks."
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:189:b73f4d05f8b4",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 189,
+      "source": "///     // If there is a panic here, then the `String` in the `name` field leaks.",
+      "context_before": [
+        "///     // Initializing the `list` field"
+      ],
+      "context_after": [
+        "///     unsafe { (&raw mut (*ptr).list).write(vec![0, 1, 2]); }"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:192:2246b59af733",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 192,
+      "source": "///     // All the fields are initialized, so we call `assume_init` to get an initialized Foo.",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "///     unsafe { uninit.assume_init() }"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:263:a4bade55bf84",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 263,
+      "source": "///     std::process::exit(*code); // UB! Accessing uninitialized memory.",
+      "context_before": [
+        "///     *code2 = MaybeUninit::uninit();"
+      ],
+      "context_after": [
+        "/// }"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:295:7a7a2ed9993d",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 295,
+      "source": "///         transmute(u) // OK.",
+      "context_before": [
+        "///         let u: MaybeUninit<[u8; size_of::<T>()]> = transmute(t);"
+      ],
+      "context_after": [
+        "///     }"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:326:26bf11de06ee",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 326,
+      "source": "///         transmute(u) // UB.",
+      "context_before": [
+        "///         let u: MaybeUninit<U> = transmute(t);"
+      ],
+      "context_after": [
+        "///     }"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:340:b1699913165b",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 340,
+      "source": "///         // May lose an initialized byte.",
+      "context_before": [
+        "///     unsafe {"
+      ],
+      "context_after": [
+        "///         let u: MaybeUninit<U> = transmute(t);"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:472:46a9293b361d",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 472,
+      "source": "    /// // Inside a pair, we create a `NotZero` that does not have a valid discriminant.",
+      "context_before": [
+        "    /// let x = unsafe { x.assume_init() };"
+      ],
+      "context_after": [
+        "    /// // This is undefined behavior. ⚠️"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:473:0b85b3521058",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 473,
+      "source": "    /// // This is undefined behavior. ⚠️",
+      "context_before": [
+        "    /// // Inside a pair, we create a `NotZero` that does not have a valid discriminant."
+      ],
+      "context_after": [
+        "    /// ```"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:517:75c3d5b144f6",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 517,
+      "source": "    ///     // Setting hello does not leak prior allocations, but drops them",
+      "context_before": [
+        "    ///     let hello = x.write((&b\"Hello, world!\").to_vec());"
+      ],
+      "context_after": [
+        "    ///     *hello = (&b\"Hello\").to_vec();"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:521:cd43fc2051f2",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 521,
+      "source": "    /// // x is initialized now:",
+      "context_before": [
+        "    /// }"
+      ],
+      "context_after": [
+        "    /// let s = unsafe { x.assume_init() };"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:537:c002f7f988a9",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 537,
+      "source": "    /// // This leaks the contained string:",
+      "context_before": [
+        "    /// # unsafe { MaybeUninit::assume_init_drop(&mut x); }"
+      ],
+      "context_after": [
+        "    /// x.write(\"hello\".to_string());"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:539:abcf1bbb5e2e",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 539,
+      "source": "    /// // x is initialized now:",
+      "context_before": [
+        "    /// x.write(\"hello\".to_string());"
+      ],
+      "context_after": [
+        "    /// let s = unsafe { x.assume_init() };"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:594:a6fc6dd51d39",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 594,
+      "source": "    /// // Create a reference into the `MaybeUninit<T>`. This is okay because we initialized it.",
+      "context_before": [
+        "    /// x.write(vec![0, 1, 2]);"
+      ],
+      "context_after": [
+        "    /// let x_vec = unsafe { &*x.as_ptr() };"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:608:222749eda394",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 608,
+      "source": "    /// // We have created a reference to an uninitialized vector! This is undefined behavior. ⚠️",
+      "context_before": [
+        "    /// let x_vec = unsafe { &*x.as_ptr() };"
+      ],
+      "context_after": [
+        "    /// ```"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:634:601a5db22219",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 634,
+      "source": "    /// // Create a reference into the `MaybeUninit<Vec<u32>>`.",
+      "context_before": [
+        "    /// x.write(vec![0, 1, 2]);"
+      ],
+      "context_after": [
+        "    /// // This is okay because we initialized it."
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:635:2a2294d18d2a",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 635,
+      "source": "    /// // This is okay because we initialized it.",
+      "context_before": [
+        "    /// // Create a reference into the `MaybeUninit<Vec<u32>>`."
+      ],
+      "context_after": [
+        "    /// let x_vec = unsafe { &mut *x.as_mut_ptr() };"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:650:8583c9f0d727",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 650,
+      "source": "    /// // We have created a reference to an uninitialized vector! This is undefined behavior. ⚠️",
+      "context_before": [
+        "    /// let x_vec = unsafe { &mut *x.as_mut_ptr() };"
+      ],
+      "context_after": [
+        "    /// ```"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:713:2ca9426c7d8f",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 713,
+      "source": "    /// let x: i32 = unsafe { MaybeUninit::uninit().assume_init() }; // undefined behavior! ⚠️",
+      "context_before": [
+        "    ///"
+      ],
+      "context_after": [
+        "    /// ```"
+      ]
+    }
+  ]
+}

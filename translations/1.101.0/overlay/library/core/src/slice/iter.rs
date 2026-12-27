@@ -44,16 +44,16 @@ impl<'a, T> IntoIterator for &'a mut [T] {
 /// 基本用法：
 ///
 /// ```
-/// // First, we need a slice to call the `iter` method on:
+/// // 首先，我们需要一个切片（一段连续的元素），才能在它上面调用 `iter` 方法：
 /// let slice = &[1, 2, 3];
 ///
-/// // Then we call `iter` on the slice to get the `Iter` iterator,
-/// // and iterate over it:
+/// // 然后在这个切片上调用 `iter`，得到 `Iter` 迭代器（用来逐个取出元素），
+/// // 然后遍历它：
 /// for element in slice.iter() {
 ///     println!("{element}");
 /// }
 ///
-/// // This for loop actually already works without calling `iter`:
+/// // 其实这个 for 循环不调用 `iter` 也能工作：
 /// for element in slice {
 ///     println!("{element}");
 /// }
@@ -110,23 +110,23 @@ impl<'a, T> Iter<'a, T> {
     /// 基本用法：
     ///
     /// ```
-    /// // First, we need a slice to call the `iter` method on:
+    /// // 首先，我们需要一个切片，才能在它上面调用 `iter` 方法：
     /// let slice = &[1, 2, 3];
     ///
-    /// // Then we call `iter` on the slice to get the `Iter` iterator:
+    /// // 然后在这个切片上调用 `iter`，得到 `Iter` 迭代器：
     /// let mut iter = slice.iter();
-    /// // Here `as_slice` still returns the whole slice, so this prints "[1, 2, 3]":
+    /// // 这里 `as_slice` 仍然返回整个切片，所以这会打印 "[1, 2, 3]"：
     /// println!("{:?}", iter.as_slice());
     ///
-    /// // Now, we call the `next` method to remove the first element from the iterator:
+    /// // 现在，我们调用 `next` 方法，把迭代器的第一个元素移走：
     /// iter.next();
-    /// // Here the iterator does not contain the first element of the slice any more,
-    /// // so `as_slice` only returns the last two elements of the slice,
-    /// // and so this prints "[2, 3]":
+    /// // 此时迭代器里已经不再包含切片的第一个元素了，
+    /// // 所以 `as_slice` 只返回切片的最后两个元素，
+    /// // 因此这会打印 "[2, 3]"：
     /// println!("{:?}", iter.as_slice());
     ///
-    /// // The underlying slice has not been modified and still contains three elements,
-    /// // so this prints "[1, 2, 3]":
+    /// // 底层的切片并没有被修改，仍然含有三个元素，
+    /// // 所以这会打印 "[1, 2, 3]"：
     /// println!("{:?}", slice);
     /// ```
     #[must_use]
@@ -172,16 +172,16 @@ impl<T> AsRef<[T]> for Iter<'_, T> {
 /// 基本用法：
 ///
 /// ```
-/// // First, we need a slice to call the `iter_mut` method on:
+/// // 首先，我们需要一个切片，才能在它上面调用 `iter_mut` 方法：
 /// let slice = &mut [1, 2, 3];
 ///
-/// // Then we call `iter_mut` on the slice to get the `IterMut` iterator,
-/// // iterate over it and increment each element value:
+/// // 然后在这个切片上调用 `iter_mut`，得到 `IterMut` 迭代器，
+/// // 遍历它，并把每个元素的值加 1：
 /// for element in slice.iter_mut() {
 ///     *element += 1;
 /// }
 ///
-/// // We now have "[2, 3, 4]":
+/// // 现在我们得到了 "[2, 3, 4]"：
 /// println!("{slice:?}");
 /// ```
 ///
@@ -253,20 +253,20 @@ impl<'a, T> IterMut<'a, T> {
     /// 基本用法：
     ///
     /// ```
-    /// // First, we need a slice to call the `iter_mut` method on:
+    /// // 首先，我们需要一个切片，才能在它上面调用 `iter_mut` 方法：
     /// let mut slice = &mut [1, 2, 3];
     ///
-    /// // Then we call `iter_mut` on the slice to get the `IterMut` struct:
+    /// // 然后在这个切片上调用 `iter_mut`，得到 `IterMut` 结构体：
     /// let mut iter = slice.iter_mut();
-    /// // Now, we call the `next` method to remove the first element of the iterator,
-    /// // unwrap and dereference what we get from `next` and increase its value by 1:
+    /// // 现在，我们调用 `next` 方法，把迭代器的第一个元素移走，
+    /// // 对 `next` 返回的东西先 unwrap（取出里面的值），再解引用，然后把它的值加 1：
     /// *iter.next().unwrap() += 1;
-    /// // Here the iterator does not contain the first element of the slice any more,
-    /// // so `into_slice` only returns the last two elements of the slice,
-    /// // and so this prints "[2, 3]":
+    /// // 此时迭代器里已经不再包含切片的第一个元素了，
+    /// // 所以 `into_slice` 只返回切片的最后两个元素，
+    /// // 因此这会打印 "[2, 3]"：
     /// println!("{:?}", iter.into_slice());
-    /// // The underlying slice still contains three elements, but its first element
-    /// // was increased by 1, so this prints "[2, 2, 3]":
+    /// // 底层的切片仍然含有三个元素，但它的第一个元素
+    /// // 被加了 1，所以这会打印 "[2, 2, 3]"：
     /// println!("{:?}", slice);
     /// ```
     #[must_use = "`self` will be dropped if the result is not used"]
@@ -285,24 +285,24 @@ impl<'a, T> IterMut<'a, T> {
     /// 基本用法：
     ///
     /// ```
-    /// // First, we need a slice to call the `iter_mut` method on:
+    /// // 首先，我们需要一个切片，才能在它上面调用 `iter_mut` 方法：
     /// let slice = &mut [1, 2, 3];
     ///
-    /// // Then we call `iter_mut` on the slice to get the `IterMut` iterator:
+    /// // 然后在这个切片上调用 `iter_mut`，得到 `IterMut` 迭代器：
     /// let mut iter = slice.iter_mut();
-    /// // Here `as_slice` still returns the whole slice, so this prints "[1, 2, 3]":
+    /// // 这里 `as_slice` 仍然返回整个切片，所以这会打印 "[1, 2, 3]"：
     /// println!("{:?}", iter.as_slice());
     ///
-    /// // Now, we call the `next` method to remove the first element from the iterator
-    /// // and increment its value:
+    /// // 现在，我们调用 `next` 方法，把迭代器的第一个元素移走，
+    /// // 并把它的值加 1：
     /// *iter.next().unwrap() += 1;
-    /// // Here the iterator does not contain the first element of the slice any more,
-    /// // so `as_slice` only returns the last two elements of the slice,
-    /// // and so this prints "[2, 3]":
+    /// // 此时迭代器里已经不再包含切片的第一个元素了，
+    /// // 所以 `as_slice` 只返回切片的最后两个元素，
+    /// // 因此这会打印 "[2, 3]"：
     /// println!("{:?}", iter.as_slice());
     ///
-    /// // The underlying slice still contains three elements, but its first element
-    /// // was increased by 1, so this prints "[2, 2, 3]":
+    /// // 底层的切片仍然含有三个元素，但它的第一个元素
+    /// // 被加了 1，所以这会打印 "[2, 2, 3]"：
     /// println!("{:?}", slice);
     /// ```
     #[must_use]
@@ -323,21 +323,21 @@ impl<'a, T> IterMut<'a, T> {
     ///
     /// let mut slice: &mut [usize] = &mut [1, 2, 3];
     ///
-    /// // First, we get the iterator:
+    /// // 首先，我们拿到迭代器：
     /// let mut iter = slice.iter_mut();
-    /// // Then, we get a mutable slice from it:
+    /// // 然后，我们从它那里得到一个可变切片：
     /// let mut_slice = iter.as_mut_slice();
-    /// // So if we check what the `as_mut_slice` method returned, we have "[1, 2, 3]":
+    /// // 所以如果我们检查 `as_mut_slice` 方法返回了什么，会看到 "[1, 2, 3]"：
     /// assert_eq!(mut_slice, &mut [1, 2, 3]);
     ///
-    /// // We can use it to mutate the slice:
+    /// // 我们可以用它来修改这个切片：
     /// mut_slice[0] = 4;
     /// mut_slice[2] = 5;
     ///
-    /// // Next, we can move to the second element of the slice, checking that
-    /// // it yields the value we just wrote:
+    /// // 接下来，我们可以移到切片的第二个元素，并确认
+    /// // 它给出的就是我们刚写入的值：
     /// assert_eq!(iter.next(), Some(&mut 4));
-    /// // Now `as_mut_slice` returns "[2, 5]":
+    /// // 现在 `as_mut_slice` 返回 "[2, 5]"：
     /// assert_eq!(iter.as_mut_slice(), &mut [2, 5]);
     /// ```
     #[must_use]

@@ -50,16 +50,16 @@ use crate::time::Duration;
 ///     {
 ///         let socket = UdpSocket::bind("127.0.0.1:34254")?;
 ///
-///         // Receives a single datagram message on the socket. If `buf` is too small to hold
-///         // the message, it will be cut off.
+///         // 在这个套接字上接收一条数据报（独立传送的数据包）消息。如果 `buf` 太小，装不下
+///         // 整条消息，消息就会被截断。
 ///         let mut buf = [0; 10];
 ///         let (amt, src) = socket.recv_from(&mut buf)?;
 ///
-///         // Redeclare `buf` as slice of the received data and send reverse data back to origin.
+///         // 把 `buf` 重新声明为已接收数据的切片，并把反转后的数据发回给来源。
 ///         let buf = &mut buf[..amt];
 ///         buf.reverse();
 ///         socket.send_to(buf, &src)?;
-///     } // the socket is closed here
+///     } // 套接字在这里被关闭
 ///     Ok(())
 /// }
 /// ```
@@ -902,8 +902,8 @@ impl UdpSocket {
     ///     match socket.recv_from(&mut buf) {
     ///         Ok(n) => break n,
     ///         Err(ref e) if e.kind() == io::ErrorKind::WouldBlock => {
-    ///             // wait until network socket is ready, typically implemented
-    ///             // via platform-specific APIs such as epoll or IOCP
+    ///             // 等待直到网络套接字（网络连接的端点）准备好，这通常是通过
+    ///             // 平台特有的 API（例如 epoll 或 IOCP）来实现的
     ///             wait_for_fd();
     ///         }
     ///         Err(e) => panic!("encountered IO error: {e}"),

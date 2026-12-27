@@ -174,14 +174,14 @@ const fn check_range(slice: &str, range: crate::range::Range<usize>) -> bool {
 ///
 /// assert_eq!(&s[1 .. 9], "öwe 老");
 ///
-/// // these will panic:
-/// // byte 2 lies within `ö`:
+/// // 下面这些都会 panic：
+/// // 字节 2 落在 `ö` 内部：
 /// // &s[2 ..3];
 ///
-/// // byte 8 lies within `老`
+/// // 字节 8 落在 `老` 内部
 /// // &s[1 .. 8];
 ///
-/// // byte 100 is outside the string
+/// // 字节 100 在字符串之外
 /// // &s[3 .. 100];
 /// ```
 #[stable(feature = "str_checked_slicing", since = "1.20.0")]
@@ -857,12 +857,12 @@ const unsafe impl SliceIndex<str> for range::RangeToInclusive<usize> {
 /// }
 ///
 /// let expected = Ok(Point { x: 1, y: 2 });
-/// // Explicit call
+/// // 显式调用（直接调用）
 /// assert_eq!(Point::from_str("(1,2)"), expected);
-/// // Implicit calls, through parse
+/// // 隐式调用（通过 parse 来调用）
 /// assert_eq!("(1,2)".parse(), expected);
 /// assert_eq!("(1,2)".parse::<Point>(), expected);
-/// // Invalid input string
+/// // 输入的字符串无效
 /// assert!(Point::from_str("(1 2)").is_err());
 /// ```
 #[stable(feature = "rust1", since = "1.0.0")]

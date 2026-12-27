@@ -17,7 +17,7 @@
 //!     let f = File::create("foo.txt")?;
 //!     let handle = f.as_raw_handle();
 //!
-//!     // use handle with native windows bindings
+//!     // 把 handle（句柄，标识资源的编号）和原生的 windows 绑定（调用系统接口的代码）一起使用
 //!
 //!     Ok(())
 //! }

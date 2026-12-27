@@ -15,8 +15,8 @@ use crate::sync::nonpoison::{Condvar, Mutex};
 /// let barrier = Barrier::new(n);
 /// thread::scope(|s| {
 ///     for _ in 0..n {
-///         // The same messages will be printed together.
-///         // You will NOT see any interleaving.
+///         // 相同的消息会一起打印出来。
+///         // 你不会看到任何交错（穿插着出现）的情况。
 ///         s.spawn(|| {
 ///             println!("before wait");
 ///             barrier.wait();
@@ -109,8 +109,8 @@ impl Barrier {
     /// let barrier = Barrier::new(n);
     /// thread::scope(|s| {
     ///     for _ in 0..n {
-    ///         // The same messages will be printed together.
-    ///         // You will NOT see any interleaving.
+    ///         // 相同的消息会一起打印出来。
+    ///         // 你不会看到任何交错（穿插着出现）的情况。
     ///         s.spawn(|| {
     ///             println!("before wait");
     ///             barrier.wait();

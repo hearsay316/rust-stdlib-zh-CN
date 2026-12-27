@@ -142,7 +142,7 @@ impl<T: ?Sized> CovariantUnsafeCell<T> {
     ///
     /// let m = MaybeUninit::<CovariantUnsafeCell<i32>>::uninit();
     /// unsafe { CovariantUnsafeCell::raw_get(m.as_ptr()).write(5); }
-    /// // avoid below which references to uninitialized data
+    /// // 要避免下面这种写法，它引用了未初始化的数据
     /// // unsafe { CovariantUnsafeCell::get(&*m.as_ptr()).write(5); }
     /// let uc = unsafe { m.assume_init() };
     ///

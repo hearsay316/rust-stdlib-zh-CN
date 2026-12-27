@@ -30,7 +30,7 @@
 //! ```
 //! let sparkle_heart = vec![240, 159, 146, 150];
 //!
-//! // We know these bytes are valid, so we'll use `unwrap()`.
+//! // 我们知道这些字节是有效的，所以会用 `unwrap()`。
 //! let sparkle_heart = String::from_utf8(sparkle_heart).unwrap();
 //!
 //! assert_eq!("💖", sparkle_heart);
@@ -104,10 +104,10 @@ use crate::vec::{self, Vec};
 /// [`from_utf8`] 方法：
 ///
 /// ```
-/// // some bytes, in a vector
+/// // 一些字节，放在向量（能自动变长的列表）里
 /// let sparkle_heart = vec![240, 159, 146, 150];
 ///
-/// // We know these bytes are valid, so we'll use `unwrap()`.
+/// // 我们知道这些字节是有效的，所以会用 `unwrap()`。
 /// let sparkle_heart = String::from_utf8(sparkle_heart).unwrap();
 ///
 /// assert_eq!("💖", sparkle_heart);
@@ -123,18 +123,18 @@ use crate::vec::{self, Vec};
 /// 由相同的 `char` 组成的数组更小：
 ///
 /// ```
-/// // `s` is ASCII which represents each `char` as one byte
+/// // `s` 是 ASCII 字符串，其中每个 `char` 都表示成一个字节
 /// let s = "hello";
 /// assert_eq!(s.len(), 5);
 ///
-/// // A `char` array with the same contents would be longer because
-/// // every `char` is four bytes
+/// // 同样内容的 `char` 数组会更长，因为
+/// // 每个 `char` 占四个字节
 /// let s = ['h', 'e', 'l', 'l', 'o'];
 /// let size: usize = s.into_iter().map(|c| size_of_val(&c)).sum();
 /// assert_eq!(size, 20);
 ///
-/// // However, for non-ASCII strings, the difference will be smaller
-/// // and sometimes they are the same
+/// // 不过，对于非 ASCII 字符串，差距会小一些，
+/// // 有时两者甚至一样
 /// let s = "💖💖💖💖💖";
 /// assert_eq!(s.len(), 20);
 ///
@@ -166,13 +166,13 @@ use crate::vec::{self, Vec};
 /// [`as_bytes()`] 得到：
 ///
 /// ```
-/// // The first byte is 104 - the byte value of `'h'`
+/// // 第一个字节是 104，也就是 `'h'` 的字节值
 /// let s = "hello";
 /// assert_eq!(s.as_bytes()[0], 104);
-/// // or
+/// // 或者
 /// assert_eq!(s.as_bytes()[0], b'h');
 ///
-/// // The first byte is 240 which isn't obviously useful
+/// // 第一个字节是 240，这看不出什么有用的信息
 /// let s = "💖💖💖💖💖";
 /// assert_eq!(s.as_bytes()[0], 240);
 /// ```
@@ -183,7 +183,7 @@ use crate::vec::{self, Vec};
 /// ```compile_fail,E0277
 /// let s = "hello";
 ///
-/// // The following will not compile!
+/// // 下面的代码无法通过编译！
 /// println!("The first letter of s is {}", s[0]);
 /// ```
 ///
@@ -272,15 +272,15 @@ use crate::vec::{self, Vec};
 /// ```
 /// let story = String::from("Once upon a time...");
 ///
-/// // Deconstruct the String into parts.
+/// // 把这个 String 拆成几个部分。
 /// let (ptr, len, capacity) = story.into_raw_parts();
 ///
-/// // story has nineteen bytes
+/// // story 有十九个字节
 /// assert_eq!(19, len);
 ///
-/// // We can re-build a String out of ptr, len, and capacity. This is all
-/// // unsafe because we are responsible for making sure the components are
-/// // valid:
+/// // 我们可以用 ptr、len 和 capacity 重新拼出一个 String。这些都是
+/// // unsafe 的，因为我们要负责确保这些部分是
+/// // 有效的：
 /// let s = unsafe { String::from_raw_parts(ptr, len, capacity) } ;
 ///
 /// assert_eq!(String::from("Once upon a time..."), s);
@@ -381,7 +381,7 @@ pub struct String {
 /// # <a id="examples"></a>示例
 ///
 /// ```
-/// // some invalid bytes, in a vector
+/// // 一些无效的字节，放在向量里
 /// let bytes = vec![0, 159];
 ///
 /// let value = String::from_utf8(bytes);
@@ -476,10 +476,10 @@ impl String {
     /// ```
     /// let mut s = String::with_capacity(10);
     ///
-    /// // The String contains no chars, even though it has capacity for more
+    /// // 这个 String 不含任何字符，尽管它的容量还能装下更多
     /// assert_eq!(s.len(), 0);
     ///
-    /// // These are all done without reallocating...
+    /// // 这些操作都没有重新分配内存……
     /// let cap = s.capacity();
     /// for _ in 0..10 {
     ///     s.push('a');
@@ -487,7 +487,7 @@ impl String {
     ///
     /// assert_eq!(s.capacity(), cap);
     ///
-    /// // ...but this may make the string reallocate
+    /// // ……但这一步可能会让字符串重新分配内存
     /// s.push('a');
     /// ```
     #[cfg(not(no_global_oom_handling))]
@@ -542,10 +542,10 @@ impl String {
     /// 基本用法：
     ///
     /// ```
-    /// // some bytes, in a vector
+    /// // 一些字节，放在向量里
     /// let sparkle_heart = vec![240, 159, 146, 150];
     ///
-    /// // We know these bytes are valid, so we'll use `unwrap()`.
+    /// // 我们知道这些字节是有效的，所以会用 `unwrap()`。
     /// let sparkle_heart = String::from_utf8(sparkle_heart).unwrap();
     ///
     /// assert_eq!("💖", sparkle_heart);
@@ -554,7 +554,7 @@ impl String {
     /// 不正确的字节：
     ///
     /// ```
-    /// // some invalid bytes, in a vector
+    /// // 一些无效的字节，放在向量（能自动变长的列表）里
     /// let sparkle_heart = vec![0, 159, 146, 150];
     ///
     /// assert!(String::from_utf8(sparkle_heart).is_err());
@@ -609,7 +609,7 @@ impl String {
     /// 基本用法：
     ///
     /// ```
-    /// // some bytes, in a vector
+    /// // 一些字节，放在向量里
     /// let sparkle_heart = vec![240, 159, 146, 150];
     ///
     /// let sparkle_heart = String::from_utf8_lossy(&sparkle_heart);
@@ -620,7 +620,7 @@ impl String {
     /// 不正确的字节：
     ///
     /// ```
-    /// // some invalid bytes
+    /// // 一些无效的字节
     /// let input = b"Hello \xF0\x90\x80World";
     /// let output = String::from_utf8_lossy(input);
     ///
@@ -672,7 +672,7 @@ impl String {
     /// 基本用法：
     ///
     /// ```
-    /// // some bytes, in a vector
+    /// // 一些字节，放在向量里
     /// let sparkle_heart = vec![240, 159, 146, 150];
     ///
     /// let sparkle_heart = String::from_utf8_lossy_owned(sparkle_heart);
@@ -683,7 +683,7 @@ impl String {
     /// 不正确的字节：
     ///
     /// ```
-    /// // some invalid bytes
+    /// // 一些无效的字节
     /// let input: Vec<u8> = b"Hello \xF0\x90\x80World".into();
     /// let output = String::from_utf8_lossy_owned(input);
     ///
@@ -1015,7 +1015,7 @@ impl String {
     /// unsafe {
     ///     let s = String::from("hello");
     ///
-    ///     // Deconstruct the String into parts.
+    ///     // 把这个 String 拆成几个部分。
     ///     let (ptr, len, capacity) = s.into_raw_parts();
     ///
     ///     let s = String::from_raw_parts(ptr, len, capacity);
@@ -1047,7 +1047,7 @@ impl String {
     /// # <a id="examples"></a>示例
     ///
     /// ```
-    /// // some bytes, in a vector
+    /// // 一些字节，放在向量里
     /// let sparkle_heart = vec![240, 159, 146, 150];
     ///
     /// let sparkle_heart = unsafe {
@@ -1266,15 +1266,15 @@ impl String {
     /// s.push('a');
     /// s.push('b');
     ///
-    /// // s now has a length of 2 and a capacity of at least 10
+    /// // 现在 s 的长度是 2，容量至少是 10
     /// let capacity = s.capacity();
     /// assert_eq!(2, s.len());
     /// assert!(capacity >= 10);
     ///
-    /// // Since we already have at least an extra 8 capacity, calling this...
+    /// // 由于我们已经有至少 8 的额外容量，调用这个……
     /// s.reserve(8);
     ///
-    /// // ... doesn't actually increase.
+    /// // ……实际上容量并不会增加。
     /// assert_eq!(capacity, s.capacity());
     /// ```
     #[cfg(not(no_global_oom_handling))]
@@ -1316,15 +1316,15 @@ impl String {
     /// s.push('a');
     /// s.push('b');
     ///
-    /// // s now has a length of 2 and a capacity of at least 10
+    /// // 现在 s 的长度是 2，容量至少是 10
     /// let capacity = s.capacity();
     /// assert_eq!(2, s.len());
     /// assert!(capacity >= 10);
     ///
-    /// // Since we already have at least an extra 8 capacity, calling this...
+    /// // 由于我们已经有至少 8 的额外容量，调用这个……
     /// s.reserve_exact(8);
     ///
-    /// // ... doesn't actually increase.
+    /// // ……实际上容量并不会增加。
     /// assert_eq!(capacity, s.capacity());
     /// ```
     #[cfg(not(no_global_oom_handling))]
@@ -1354,10 +1354,10 @@ impl String {
     /// fn process_data(data: &str) -> Result<String, TryReserveError> {
     ///     let mut output = String::new();
     ///
-    ///     // Pre-reserve the memory, exiting if we can't
+    ///     // 预先保留好内存，如果做不到就退出
     ///     output.try_reserve(data.len())?;
     ///
-    ///     // Now we know this can't OOM in the middle of our complex work
+    ///     // 现在我们知道，后面的复杂处理进行到一半时不会内存不足（OOM）
     ///     output.push_str(data);
     ///
     ///     Ok(output)
@@ -1395,10 +1395,10 @@ impl String {
     /// fn process_data(data: &str) -> Result<String, TryReserveError> {
     ///     let mut output = String::new();
     ///
-    ///     // Pre-reserve the memory, exiting if we can't
+    ///     // 预先保留好内存，如果做不到就退出
     ///     output.try_reserve_exact(data.len())?;
     ///
-    ///     // Now we know this can't OOM in the middle of our complex work
+    ///     // 现在我们知道，后面的复杂处理进行到一半时不会内存不足（OOM）
     ///     output.push_str(data);
     ///
     ///     Ok(output)
@@ -2036,12 +2036,12 @@ impl String {
     /// let mut s = String::from("α is alpha, β is beta");
     /// let beta_offset = s.find('β').unwrap_or(s.len());
     ///
-    /// // Remove the range up until the β from the string
+    /// // 从字符串中移除 β 之前的那一段
     /// let t: String = s.drain(..beta_offset).collect();
     /// assert_eq!(t, "α is alpha, ");
     /// assert_eq!(s, "β is beta");
     ///
-    /// // A full range clears the string, like `clear()` does
+    /// // 完整的范围会清空字符串，就像 `clear()` 那样
     /// s.drain(..);
     /// assert_eq!(s, "");
     /// ```
@@ -2136,7 +2136,7 @@ impl String {
     /// let mut s = String::from("α is alpha, β is beta");
     /// let beta_offset = s.find('β').unwrap_or(s.len());
     ///
-    /// // Replace the range up until the β from the string
+    /// // 把字符串中 β 之前的那一段替换掉
     /// s.replace_range(..beta_offset, "Α is capital alpha; ");
     /// assert_eq!(s, "Α is capital alpha; β is beta");
     /// ```
@@ -2185,7 +2185,7 @@ impl String {
     ///
     /// let mut s = String::from("Test Results: ❌❌❌");
     ///
-    /// // Replace the leftmost ❌ with a ✅
+    /// // 把最左边的 ❌ 换成 ✅
     /// s.replace_first('❌', "✅");
     /// assert_eq!(s, "Test Results: ✅❌❌");
     /// ```
@@ -2213,7 +2213,7 @@ impl String {
     ///
     /// let mut s = String::from("Test Results: ❌❌❌");
     ///
-    /// // Replace the rightmost ❌ with a ✅
+    /// // 把最右边的 ❌ 换成 ✅
     /// s.replace_last('❌', "✅");
     /// assert_eq!(s, "Test Results: ❌❌✅");
     /// ```
@@ -2295,7 +2295,7 @@ impl FromUtf8Error {
     /// # <a id="examples"></a>示例
     ///
     /// ```
-    /// // some invalid bytes, in a vector
+    /// // 一些无效的字节，放在向量里
     /// let bytes = vec![0, 159];
     ///
     /// let value = String::from_utf8(bytes);
@@ -2328,13 +2328,13 @@ impl FromUtf8Error {
     /// # <a id="examples"></a>示例
     ///
     /// ```
-    /// // some invalid bytes
+    /// // 一些无效的字节
     /// let input: Vec<u8> = b"Hello \xF0\x90\x80World".into();
     ///
     /// let (output, had_invalid_utf8) = match String::from_utf8(input) {
     ///     Ok(output) => (output, false),
     ///     Err(error) => {
-    ///         // The bytes were not valid UTF-8, but we can still recover a string.
+    ///         // 这些字节不是有效的 UTF-8，但我们仍然可以恢复出一个字符串。
     ///         (error.into_utf8_lossy(), true)
     ///     }
     /// };
@@ -2382,7 +2382,7 @@ impl FromUtf8Error {
     /// # <a id="examples"></a>示例
     ///
     /// ```
-    /// // some invalid bytes, in a vector
+    /// // 一些无效的字节，放在向量里
     /// let bytes = vec![0, 159];
     ///
     /// let value = String::from_utf8(bytes);
@@ -2408,12 +2408,12 @@ impl FromUtf8Error {
     /// # <a id="examples"></a>示例
     ///
     /// ```
-    /// // some invalid bytes, in a vector
+    /// // 一些无效的字节，放在向量里
     /// let bytes = vec![0, 159];
     ///
     /// let error = String::from_utf8(bytes).unwrap_err().utf8_error();
     ///
-    /// // the first byte is invalid here
+    /// // 这里第一个字节是无效的
     /// assert_eq!(1, error.valid_up_to());
     /// ```
     #[must_use]
@@ -2891,7 +2891,7 @@ impl hash::Hash for String {
 /// let a = String::from("hello");
 /// let b = String::from(" world");
 /// let c = a + &b;
-/// // `a` is moved and can no longer be used here.
+/// // `a` 已经被移动走了，在这里不能再使用了。
 /// ```
 ///
 /// 如果你还想继续使用第一个 `String`，可以先克隆它，然后改为往克隆出来的那一个后面追加：
@@ -2900,7 +2900,7 @@ impl hash::Hash for String {
 /// let a = String::from("hello");
 /// let b = String::from(" world");
 /// let c = a.clone() + &b;
-/// // `a` is still valid here.
+/// // `a` 在这里仍然有效。
 /// ```
 ///
 /// 要拼接 `&str` 切片，可以把第一个转换成 `String` 再拼接：
@@ -3453,9 +3453,9 @@ impl<'a> From<Cow<'a, str>> for String {
     ///
     /// ```
     /// # use std::borrow::Cow;
-    /// // If the string is not owned...
+    /// // 如果这个字符串不是自己拥有的……
     /// let cow: Cow<'_, str> = Cow::Borrowed("eggplant");
-    /// // It will allocate on the heap and copy the string.
+    /// // 它会在堆（运行时申请的内存）上分配空间，并复制这个字符串。
     /// let owned: String = String::from(cow);
     /// assert_eq!(&owned[..], "eggplant");
     /// ```

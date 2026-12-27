@@ -1,0 +1,357 @@
+{
+  "schema_version": 1,
+  "batch_id": "1958",
+  "model": "zai-api/GLM-5.4",
+  "reasoning_effort": "max",
+  "output_format": "JSONL，每行一个对象：{\"id\":\"原条目编号\",\"translation\":\"保留注释前缀的中文译文\"}",
+  "items": [
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:766:0c2d1d03e782",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 766,
+      "source": "    /// // `u32` is `Copy`, so we may read multiple times.",
+      "context_before": [
+        "    /// let x1 = unsafe { x.assume_init_read() };"
+      ],
+      "context_after": [
+        "    /// let x2 = unsafe { x.assume_init_read() };"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:773:3b33e2faebdc",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 773,
+      "source": "    /// // Duplicating a `None` value is okay, so we may read multiple times.",
+      "context_before": [
+        "    /// let x1 = unsafe { x.assume_init_read() };"
+      ],
+      "context_after": [
+        "    /// let x2 = unsafe { x.assume_init_read() };"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:787:052fb2025de1",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 787,
+      "source": "    /// // We now created two copies of the same vector, leading to a double-free ⚠️ when",
+      "context_before": [
+        "    /// let x2 = unsafe { x.assume_init_read() };"
+      ],
+      "context_after": [
+        "    /// // they both get dropped!"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:788:30551a9b520e",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 788,
+      "source": "    /// // they both get dropped!",
+      "context_before": [
+        "    /// // We now created two copies of the same vector, leading to a double-free ⚠️ when"
+      ],
+      "context_after": [
+        "    /// ```"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:858:b92d1671b6b0",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 858,
+      "source": "    /// // Initialize `x`:",
+      "context_before": [
+        "    /// # let mut x = &mut x_mu;"
+      ],
+      "context_after": [
+        "    /// x.write(vec![1, 2, 3]);"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:860:efa8e6fac6b3",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 860,
+      "source": "    /// // Now that our `MaybeUninit<_>` is known to be initialized, it is okay to",
+      "context_before": [
+        "    /// x.write(vec![1, 2, 3]);"
+      ],
+      "context_after": [
+        "    /// // create a shared reference to it:"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:861:dc2ec574f74a",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 861,
+      "source": "    /// // create a shared reference to it:",
+      "context_before": [
+        "    /// // Now that our `MaybeUninit<_>` is known to be initialized, it is okay to"
+      ],
+      "context_after": [
+        "    /// let x: &Vec<u32> = unsafe {"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:863:1341099cc718",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 863,
+      "source": "    ///     // SAFETY: `x` has been initialized.",
+      "context_before": [
+        "    /// let x: &Vec<u32> = unsafe {"
+      ],
+      "context_after": [
+        "    ///     x.assume_init_ref()"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:878:da175a1ca8c6",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 878,
+      "source": "    /// // We have created a reference to an uninitialized vector! This is undefined behavior. ⚠️",
+      "context_before": [
+        "    /// let x_vec: &Vec<u32> = unsafe { x.assume_init_ref() };"
+      ],
+      "context_after": [
+        "    /// ```"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:885:9e636c675045",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 885,
+      "source": "    /// // Initialize the `MaybeUninit` using `Cell::set`:",
+      "context_before": [
+        "    /// let b = MaybeUninit::<Cell<bool>>::uninit();"
+      ],
+      "context_after": [
+        "    /// unsafe {"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:927:eeb292edb6d3",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 927,
+      "source": "    ///     /// Initializes *all* the bytes of the input buffer.",
+      "context_before": [
+        "    /// extern \"C\" {"
+      ],
+      "context_after": [
+        "    ///     fn initialize_buffer(buf: *mut [u8; 1024]);"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:933:af82a5a5cdc9",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 933,
+      "source": "    /// // Initialize `buf`:",
+      "context_before": [
+        "    ///"
+      ],
+      "context_after": [
+        "    /// unsafe { initialize_buffer(buf.as_mut_ptr()); }"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:935:0841fa210553",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 935,
+      "source": "    /// // Now we know that `buf` has been initialized, so we could `.assume_init()` it.",
+      "context_before": [
+        "    /// unsafe { initialize_buffer(buf.as_mut_ptr()); }"
+      ],
+      "context_after": [
+        "    /// // However, using `.assume_init()` may trigger a `memcpy` of the 1024 bytes."
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:936:a4f314432c1f",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 936,
+      "source": "    /// // However, using `.assume_init()` may trigger a `memcpy` of the 1024 bytes.",
+      "context_before": [
+        "    /// // Now we know that `buf` has been initialized, so we could `.assume_init()` it."
+      ],
+      "context_after": [
+        "    /// // To assert our buffer has been initialized without copying it, we upgrade"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:937:daed7c92d695",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 937,
+      "source": "    /// // To assert our buffer has been initialized without copying it, we upgrade",
+      "context_before": [
+        "    /// // However, using `.assume_init()` may trigger a `memcpy` of the 1024 bytes."
+      ],
+      "context_after": [
+        "    /// // the `&mut MaybeUninit<[u8; 1024]>` to a `&mut [u8; 1024]`:"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:938:0e87915def88",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 938,
+      "source": "    /// // the `&mut MaybeUninit<[u8; 1024]>` to a `&mut [u8; 1024]`:",
+      "context_before": [
+        "    /// // To assert our buffer has been initialized without copying it, we upgrade"
+      ],
+      "context_after": [
+        "    /// let buf: &mut [u8; 1024] = unsafe {"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:940:05dcb8318a41",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 940,
+      "source": "    ///     // SAFETY: `buf` has been initialized.",
+      "context_before": [
+        "    /// let buf: &mut [u8; 1024] = unsafe {"
+      ],
+      "context_after": [
+        "    ///     buf.assume_init_mut()"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:944:84b80a920f8d",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 944,
+      "source": "    /// // Now we can use `buf` as a normal slice:",
+      "context_before": [
+        "    ///"
+      ],
+      "context_after": [
+        "    /// buf.sort_unstable();"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:962:b274f46383de",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 962,
+      "source": "    ///     // We have created a (mutable) reference to an uninitialized `bool`!",
+      "context_before": [
+        "    ///     *b.assume_init_mut() = true;"
+      ],
+      "context_after": [
+        "    ///     // This is undefined behavior. ⚠️"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:963:1924ab7ca5b2",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 963,
+      "source": "    ///     // This is undefined behavior. ⚠️",
+      "context_before": [
+        "    ///     // We have created a (mutable) reference to an uninitialized `bool`!"
+      ],
+      "context_after": [
+        "    /// }"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:979:77bd6360bee5",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 979,
+      "source": "    ///     // (mutable) reference to uninitialized memory!",
+      "context_before": [
+        "    ///     //                         ^^^^^^^^^^^^^^^^^^^^^^^^"
+      ],
+      "context_after": [
+        "    ///     // This is undefined behavior."
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:980:d61350b9ddba",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 980,
+      "source": "    ///     // This is undefined behavior.",
+      "context_before": [
+        "    ///     // (mutable) reference to uninitialized memory!"
+      ],
+      "context_after": [
+        "    ///     Ok(unsafe { buffer.assume_init() })"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:999:65e295e23660",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 999,
+      "source": "    ///     // (mutable) reference to uninitialized memory!",
+      "context_before": [
+        "    ///     //              ^^^^^^^^^^^^^^^^^^^^^"
+      ],
+      "context_after": [
+        "    ///     // This is undefined behavior."
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:1000:a694870bdd82",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 1000,
+      "source": "    ///     // This is undefined behavior.",
+      "context_before": [
+        "    ///     // (mutable) reference to uninitialized memory!"
+      ],
+      "context_after": [
+        "    ///     ptr::write(&mut foo.assume_init_mut().b as *mut u8, 42);"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:1003:b1d5796d487b",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 1003,
+      "source": "    ///     // (mutable) reference to uninitialized memory!",
+      "context_before": [
+        "    ///     //              ^^^^^^^^^^^^^^^^^^^^^"
+      ],
+      "context_after": [
+        "    ///     // This is undefined behavior."
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:1004:e24484dfb9da",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 1004,
+      "source": "    ///     // This is undefined behavior.",
+      "context_before": [
+        "    ///     // (mutable) reference to uninitialized memory!"
+      ],
+      "context_after": [
+        "    ///     foo.assume_init()"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:1038:6277d61f79e8",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 1038,
+      "source": "    /// // SAFETY: Now safe as we initialised all elements",
+      "context_before": [
+        "    ///"
+      ],
+      "context_after": [
+        "    /// let array = unsafe {"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:1142:f8ab6821246c",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 1142,
+      "source": "    /// // All bytes of a u32 are initialized, so assume_init is sound here:",
+      "context_before": [
+        "    ///"
+      ],
+      "context_after": [
+        "    /// let byte_val = unsafe { bytes[0].assume_init() };"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:1186:d3fb5289e79b",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 1186,
+      "source": "    /// // SAFETY: we have just copied all the elements of len into the spare capacity",
+      "context_before": [
+        "    ///"
+      ],
+      "context_after": [
+        "    /// // the first src.len() elements of the vec are valid now."
+      ]
+    }
+  ]
+}

@@ -47,7 +47,7 @@
 ///
 ///     process::crash();
 ///
-///     // execution never gets here
+///     // 执行永远到不了这里
 /// }
 /// ```
 ///
@@ -70,7 +70,7 @@
 /// fn main() {
 ///     let _x = HasDrop;
 ///     process::crash();
-///     // the destructor implemented for HasDrop will never get run
+///     // 为 HasDrop 实现的析构函数永远不会被运行
 /// }
 /// ```
 ///

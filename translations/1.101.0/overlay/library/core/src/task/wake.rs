@@ -652,10 +652,10 @@ impl Clone for Waker {
     ///     fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<()> {
     ///         let mut shared = self.shared.lock().unwrap();
     ///
-    ///         // update the waker
+    ///         // 更新 waker（唤醒者）
     ///         shared.waker.clone_from(cx.waker());
     ///
-    ///         // readiness logic ...
+    ///         // 判断是否就绪的逻辑……
     /// #       Poll::Ready(())
     ///     }
     /// }
@@ -719,7 +719,7 @@ impl fmt::Debug for Waker {
 /// use std::future::{Future, poll_fn};
 /// use std::task::Poll;
 ///
-/// // a future that returns pending once.
+/// // 一个会返回一次 pending（还没就绪）的 future。
 /// fn yield_now() -> impl Future<Output=()> + Unpin {
 ///     let mut yielded = false;
 ///     poll_fn(move |cx| {

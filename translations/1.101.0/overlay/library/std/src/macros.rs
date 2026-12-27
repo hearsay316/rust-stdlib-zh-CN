@@ -129,7 +129,7 @@ macro_rules! print {
 /// # <a id="examples"></a>示例
 ///
 /// ```
-/// println!(); // prints just a newline
+/// println!(); // 只打印一个换行符
 /// println!("hello there!");
 /// println!("format {} arguments", "some");
 /// let local_variable = "some";
@@ -320,13 +320,13 @@ macro_rules! eprintln {
 /// `dbg!(..)` 宏会移动输入：
 ///
 /// ```compile_fail
-/// /// A wrapper around `usize` which importantly is not Copyable.
+/// /// 一个包着 `usize` 的包装类型，重要的是它不能 Copy（复制）。
 /// #[derive(Debug)]
 /// struct NoCopy(usize);
 ///
 /// let a = NoCopy(42);
-/// let _ = dbg!(a); // <-- `a` is moved here.
-/// let _ = dbg!(a); // <-- `a` is moved again; error!
+/// let _ = dbg!(a); // <-- `a` 在这里被移动（move）。
+/// let _ = dbg!(a); // <-- `a` 再次被移动；出错！
 /// ```
 ///
 /// 你也可以不带值地使用 `dbg!()`，只是
@@ -344,8 +344,8 @@ macro_rules! eprintln {
 /// 调用中忽略尾随逗号的惯例。如果你需要一个一元组（只含一个元素的元组），可以直接使用它：
 ///
 /// ```
-/// assert_eq!(1, dbg!(1u32,)); // trailing comma ignored
-/// assert_eq!((1,), dbg!((1u32,))); // 1-tuple
+/// assert_eq!(1, dbg!(1u32,)); // 末尾的逗号被忽略
+/// assert_eq!((1,), dbg!((1u32,))); // 1 元组（只含一个元素的元组）
 /// ```
 ///
 /// [stderr]: https://en.wikipedia.org/wiki/Standard_streams#Standard_error_(stderr)
@@ -434,7 +434,7 @@ macro_rules! repetition_utils {
 /// use std::hash_map;
 ///
 /// let map = hash_map! {
-///     "key" => "value", // notice the ,
+///     "key" => "value", // 注意这个逗号
 /// };
 ///
 /// assert_eq!(map.get("key"), Some(&"value"));

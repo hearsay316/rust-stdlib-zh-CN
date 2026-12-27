@@ -1,0 +1,369 @@
+{
+  "schema_version": 1,
+  "batch_id": "1956",
+  "model": "zai-api/GLM-5.4",
+  "reasoning_effort": "max",
+  "output_format": "JSONL，每行一个对象：{\"id\":\"原条目编号\",\"translation\":\"保留注释前缀的中文译文\"}",
+  "items": [
+    {
+      "id": "library/core/src/mem/manually_drop.rs:109:3adea9eb8e66",
+      "file": "library/core/src/mem/manually_drop.rs",
+      "line": 109,
+      "source": "/// let y = x; // Undefined behavior! (pre 1.96.0)",
+      "context_before": [
+        "/// }"
+      ],
+      "context_after": [
+        "/// ```"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/manually_drop.rs:120:6587f0c029de",
+      "file": "library/core/src/mem/manually_drop.rs",
+      "line": 120,
+      "source": "///     // Invariant: Has been dropped if `is_some` is false.",
+      "context_before": [
+        "/// pub struct BadOption<T> {"
+      ],
+      "context_after": [
+        "///     value: ManuallyDrop<T>,"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/manually_drop.rs:132:4ce3af2aceab",
+      "file": "library/core/src/mem/manually_drop.rs",
+      "line": 132,
+      "source": "///                 // SAFETY: `value` hasn't been dropped yet, as per the invariant",
+      "context_before": [
+        "///             unsafe {"
+      ],
+      "context_after": [
+        "///                 // (This is actually unsound pre rust 1.96.0!)"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/manually_drop.rs:133:17cfc0a1569c",
+      "file": "library/core/src/mem/manually_drop.rs",
+      "line": 133,
+      "source": "///                 // (This is actually unsound pre rust 1.96.0!)",
+      "context_before": [
+        "///                 // SAFETY: `value` hasn't been dropped yet, as per the invariant"
+      ],
+      "context_after": [
+        "///                 ManuallyDrop::drop(&mut self.value);"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/manually_drop.rs:140:1ac371772e1d",
+      "file": "library/core/src/mem/manually_drop.rs",
+      "line": 140,
+      "source": "/// // In another crate:",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "///"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/manually_drop.rs:144:a40623d50602",
+      "file": "library/core/src/mem/manually_drop.rs",
+      "line": 144,
+      "source": "/// let option2 = option; // Undefined behavior! (pre 1.96)",
+      "context_before": [
+        "/// option.change_to_none();"
+      ],
+      "context_after": [
+        "/// ```"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/manually_drop.rs:168:30d0faf7f93c",
+      "file": "library/core/src/mem/manually_drop.rs",
+      "line": 168,
+      "source": "    /// x.truncate(5); // You can still safely operate on the value",
+      "context_before": [
+        "    /// let mut x = ManuallyDrop::new(String::from(\"Hello World!\"));"
+      ],
+      "context_after": [
+        "    /// assert_eq!(*x, \"Hello\");"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/manually_drop.rs:170:fdfa3e39b946",
+      "file": "library/core/src/mem/manually_drop.rs",
+      "line": 170,
+      "source": "    /// // But `Drop` will not be run here",
+      "context_before": [
+        "    /// assert_eq!(*x, \"Hello\");"
+      ],
+      "context_after": [
+        "    /// # // FIXME(https://github.com/rust-lang/miri/issues/3670):"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/manually_drop.rs:193:e21f893da70e",
+      "file": "library/core/src/mem/manually_drop.rs",
+      "line": 193,
+      "source": "    /// let _: Box<()> = ManuallyDrop::into_inner(x); // This drops the `Box`.",
+      "context_before": [
+        "    /// let x = ManuallyDrop::new(Box::new(()));"
+      ],
+      "context_after": [
+        "    /// ```"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_dangling.rs:22:fb1bb23a719f",
+      "file": "library/core/src/mem/maybe_dangling.rs",
+      "line": 22,
+      "source": "/// // Safety: the pointer comes from a box and thus was allocated before; `box` is not used afterwards",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "/// unsafe { dealloc(ptr.cast(), Layout::new::<u32>()) };"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_dangling.rs:25:a13c6d0688b5",
+      "file": "library/core/src/mem/maybe_dangling.rs",
+      "line": 25,
+      "source": "/// mem::forget(boxed); // <-- this is UB!",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "/// ```"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_dangling.rs:44:a2d00e91039b",
+      "file": "library/core/src/mem/maybe_dangling.rs",
+      "line": 44,
+      "source": "/// // Safety: the pointer comes from a box and thus was allocated before; `box` is not used afterwards",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "/// unsafe { dealloc(ptr.cast(), Layout::new::<u32>()) };"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_dangling.rs:47:4358ad69cb30",
+      "file": "library/core/src/mem/maybe_dangling.rs",
+      "line": 47,
+      "source": "/// mem::forget(boxed); // <-- this is OK!",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "/// ```"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:22:4a675b3fe53e",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 22,
+      "source": "/// let x: &i32 = unsafe { mem::zeroed() }; // undefined behavior! ⚠️",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "/// // The equivalent code with `MaybeUninit<&i32>`:"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:23:5d92b01bd566",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 23,
+      "source": "/// // The equivalent code with `MaybeUninit<&i32>`:",
+      "context_before": [
+        "/// let x: &i32 = unsafe { mem::zeroed() }; // undefined behavior! ⚠️"
+      ],
+      "context_after": [
+        "/// let x: &i32 = unsafe { MaybeUninit::zeroed().assume_init() }; // undefined behavior! ⚠️"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:24:3a8f3f656219",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 24,
+      "source": "/// let x: &i32 = unsafe { MaybeUninit::zeroed().assume_init() }; // undefined behavior! ⚠️",
+      "context_before": [
+        "/// // The equivalent code with `MaybeUninit<&i32>`:"
+      ],
+      "context_after": [
+        "/// ```"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:37:a3e6ec6e771f",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 37,
+      "source": "/// let b: bool = unsafe { mem::uninitialized() }; // undefined behavior! ⚠️",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "/// // The equivalent code with `MaybeUninit<bool>`:"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:38:c4836420b02a",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 38,
+      "source": "/// // The equivalent code with `MaybeUninit<bool>`:",
+      "context_before": [
+        "/// let b: bool = unsafe { mem::uninitialized() }; // undefined behavior! ⚠️"
+      ],
+      "context_after": [
+        "/// let b: bool = unsafe { MaybeUninit::uninit().assume_init() }; // undefined behavior! ⚠️"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:39:6aba4533cbb0",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 39,
+      "source": "/// let b: bool = unsafe { MaybeUninit::uninit().assume_init() }; // undefined behavior! ⚠️",
+      "context_before": [
+        "/// // The equivalent code with `MaybeUninit<bool>`:"
+      ],
+      "context_after": [
+        "/// ```"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:52:5ac6e91ae87d",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 52,
+      "source": "/// let x: i32 = unsafe { mem::uninitialized() }; // undefined behavior! ⚠️",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "/// // The equivalent code with `MaybeUninit<i32>`:"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:53:fbc62b35ea06",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 53,
+      "source": "/// // The equivalent code with `MaybeUninit<i32>`:",
+      "context_before": [
+        "/// let x: i32 = unsafe { mem::uninitialized() }; // undefined behavior! ⚠️"
+      ],
+      "context_after": [
+        "/// let x: i32 = unsafe { MaybeUninit::uninit().assume_init() }; // undefined behavior! ⚠️"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:54:f79627710fef",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 54,
+      "source": "/// let x: i32 = unsafe { MaybeUninit::uninit().assume_init() }; // undefined behavior! ⚠️",
+      "context_before": [
+        "/// // The equivalent code with `MaybeUninit<i32>`:"
+      ],
+      "context_after": [
+        "/// ```"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:80:a5f0b7f8cfb0",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 80,
+      "source": "/// // Create an explicitly uninitialized reference. The compiler knows that data inside",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "/// // a `MaybeUninit<T>` may be invalid, and hence this is not UB:"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:81:0313f2548123",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 81,
+      "source": "/// // a `MaybeUninit<T>` may be invalid, and hence this is not UB:",
+      "context_before": [
+        "/// // Create an explicitly uninitialized reference. The compiler knows that data inside"
+      ],
+      "context_after": [
+        "/// let mut x = MaybeUninit::<&i32>::uninit();"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:83:dd34f5232848",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 83,
+      "source": "/// // Set it to a valid value.",
+      "context_before": [
+        "/// let mut x = MaybeUninit::<&i32>::uninit();"
+      ],
+      "context_after": [
+        "/// x.write(&0);"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:85:bcb65a93cbc1",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 85,
+      "source": "/// // Extract the initialized data -- this is only allowed *after* properly",
+      "context_before": [
+        "/// x.write(&0);"
+      ],
+      "context_after": [
+        "/// // initializing `x`!"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:86:93955b930b02",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 86,
+      "source": "/// // initializing `x`!",
+      "context_before": [
+        "/// // Extract the initialized data -- this is only allowed *after* properly"
+      ],
+      "context_after": [
+        "/// let x = unsafe { x.assume_init() };"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:107:9be20ebd3bc0",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 107,
+      "source": "///     // `write` does not drop the old contents, which is important.",
+      "context_before": [
+        "/// unsafe fn make_vec(out: *mut Vec<i32>) {"
+      ],
+      "context_after": [
+        "///     unsafe { out.write(vec![1, 2, 3]); }"
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:113:a27c2af24689",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 113,
+      "source": "/// // Now we know `v` is initialized! This also makes sure the vector gets",
+      "context_before": [
+        "/// unsafe { make_vec(v.as_mut_ptr()); }"
+      ],
+      "context_after": [
+        "/// // properly dropped."
+      ]
+    },
+    {
+      "id": "library/core/src/mem/maybe_uninit.rs:114:ddc96300cf2a",
+      "file": "library/core/src/mem/maybe_uninit.rs",
+      "line": 114,
+      "source": "/// // properly dropped.",
+      "context_before": [
+        "/// // Now we know `v` is initialized! This also makes sure the vector gets"
+      ],
+      "context_after": [
+        "/// let v = unsafe { v.assume_init() };"
+      ]
+    }
+  ]
+}

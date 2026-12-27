@@ -46,10 +46,10 @@ use crate::{mem, ptr};
 /// ```
 /// use std::str;
 ///
-/// // some bytes, in a vector
+/// // 一些字节，放在一个向量（能自动变长的列表）里
 /// let sparkle_heart = vec![240, 159, 146, 150];
 ///
-/// // We can use the ? (try) operator to check if the bytes are valid
+/// // 我们可以用 ?（try）运算符来检查这些字节是否有效
 /// let sparkle_heart = str::from_utf8(&sparkle_heart)?;
 ///
 /// assert_eq!("💖", sparkle_heart);
@@ -61,7 +61,7 @@ use crate::{mem, ptr};
 /// ```
 /// use std::str;
 ///
-/// // some invalid bytes, in a vector
+/// // 一些无效的字节，放在一个向量里
 /// let sparkle_heart = vec![0, 159, 146, 150];
 ///
 /// assert!(str::from_utf8(&sparkle_heart).is_err());
@@ -75,10 +75,10 @@ use crate::{mem, ptr};
 /// ```
 /// use std::str;
 ///
-/// // some bytes, in a stack-allocated array
+/// // 一些字节，放在一个分配在栈上的数组里
 /// let sparkle_heart = [240, 159, 146, 150];
 ///
-/// // We know these bytes are valid, so just use `unwrap()`.
+/// // 我们知道这些字节是有效的，所以直接用 `unwrap()` 就行。
 /// let sparkle_heart: &str = str::from_utf8(&sparkle_heart).unwrap();
 ///
 /// assert_eq!("💖", sparkle_heart);
@@ -108,10 +108,10 @@ pub const fn from_utf8(v: &[u8]) -> Result<&str, Utf8Error> {
 /// ```
 /// use std::str;
 ///
-/// // "Hello, Rust!" as a mutable vector
+/// // "Hello, Rust!"，存成一个可变向量
 /// let mut hellorust = vec![72, 101, 108, 108, 111, 44, 32, 82, 117, 115, 116, 33];
 ///
-/// // As we know these bytes are valid, we can use `unwrap()`
+/// // 由于我们知道这些字节是有效的，可以用 `unwrap()`
 /// let outstr = str::from_utf8_mut(&mut hellorust).unwrap();
 ///
 /// assert_eq!("Hello, Rust!", outstr);
@@ -122,7 +122,7 @@ pub const fn from_utf8(v: &[u8]) -> Result<&str, Utf8Error> {
 /// ```
 /// use std::str;
 ///
-/// // Some invalid bytes in a mutable vector
+/// // 一些无效的字节，放在一个可变向量里
 /// let mut invalid = vec![128, 223];
 ///
 /// assert!(str::from_utf8_mut(&mut invalid).is_err());
@@ -161,7 +161,7 @@ pub const fn from_utf8_mut(v: &mut [u8]) -> Result<&mut str, Utf8Error> {
 /// ```
 /// use std::str;
 ///
-/// // some bytes, in a vector
+/// // 一些字节，放在一个向量里
 /// let sparkle_heart = vec![240, 159, 146, 150];
 ///
 /// let sparkle_heart = unsafe {

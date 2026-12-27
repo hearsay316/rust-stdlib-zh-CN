@@ -272,12 +272,12 @@
 //! #[custom_mir(dialect = "built")]
 //! fn debuginfo(arg: Option<&i32>) {
 //!     mir!(
-//!         // Debuginfo for a source variable `plain_local` that just duplicates `arg`.
+//!         // 对应源代码变量 `plain_local` 的调试信息（debuginfo），这个变量只是 `arg` 的副本。
 //!         debug plain_local => arg;
-//!         // Debuginfo for a source variable `projection` that can be computed by dereferencing
-//!         // a field of `arg`.
+//!         // 对应源代码变量 `projection` 的调试信息，这个变量可以通过解引用（读取指针指向的值）
+//!         // `arg` 的某个字段计算出来。
 //!         debug projection => *Field::<&i32>(Variant(arg, 1), 0);
-//!         // Debuginfo for a source variable `constant` that always holds the value `5`.
+//!         // 对应源代码变量 `constant` 的调试信息，这个变量的值永远是 `5`。
 //!         debug constant => 5_usize;
 //!         {
 //!             Return()

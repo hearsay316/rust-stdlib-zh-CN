@@ -73,12 +73,12 @@ use crate::{io, iter, option, slice, vec};
 /// ```no_run
 /// use std::net::{SocketAddr, ToSocketAddrs};
 ///
-/// // assuming 'localhost' resolves to 127.0.0.1
+/// // 假设 'localhost' 解析（查出对应的 IP 地址）为 127.0.0.1
 /// let mut addrs_iter = "localhost:443".to_socket_addrs().unwrap();
 /// assert_eq!(addrs_iter.next(), Some(SocketAddr::from(([127, 0, 0, 1], 443))));
 /// assert!(addrs_iter.next().is_none());
 ///
-/// // assuming 'foo' does not resolve
+/// // 假设 'foo' 无法解析
 /// assert!("foo:443".to_socket_addrs().is_err());
 /// ```
 ///
@@ -117,9 +117,9 @@ use crate::{io, iter, option, slice, vec};
 /// use std::net::{TcpStream, Ipv4Addr};
 ///
 /// let stream = TcpStream::connect(("127.0.0.1", 443));
-/// // or
+/// // 或者
 /// let stream = TcpStream::connect("127.0.0.1:443");
-/// // or
+/// // 或者
 /// let stream = TcpStream::connect((Ipv4Addr::new(127, 0, 0, 1), 443));
 /// ```
 ///

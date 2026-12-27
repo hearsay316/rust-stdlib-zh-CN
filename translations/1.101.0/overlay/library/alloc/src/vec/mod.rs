@@ -21,7 +21,7 @@
 //!
 //! let v = vec![1, 2, 3, 4, 5];
 //!
-//! let v = vec![0; 10]; // ten zeroes
+//! let v = vec![0; 10]; // 十个零
 //! ```
 //!
 //! 可以用 [`push`] 把值添加到向量的末尾（向量会按需要随之
@@ -248,7 +248,7 @@ mod sve_retain;
 /// let vec = vec![0; 5];
 /// assert_eq!(vec, [0, 0, 0, 0, 0]);
 ///
-/// // The following is equivalent, but potentially slower:
+/// // 下面的写法是等价的，但可能会慢一些：
 /// let mut vec = Vec::with_capacity(5);
 /// vec.resize(5, 0);
 /// assert_eq!(vec, [0, 0, 0, 0, 0]);
@@ -267,7 +267,7 @@ mod sve_retain;
 /// stack.push(3);
 ///
 /// while let Some(top) = stack.pop() {
-///     // Prints 3, 2, 1
+///     // 打印 3、2、1
 ///     println!("{top}");
 /// }
 /// ```
@@ -279,7 +279,7 @@ mod sve_retain;
 ///
 /// ```
 /// let v = vec![0, 2, 4, 6];
-/// println!("{}", v[1]); // it will display '2'
+/// println!("{}", v[1]); // 它会显示 '2'
 /// ```
 ///
 /// 不过要小心：如果你试图访问 `Vec` 里并不存在的下标，
@@ -287,7 +287,7 @@ mod sve_retain;
 ///
 /// ```should_panic
 /// let v = vec![0, 2, 4, 6];
-/// println!("{}", v[6]); // it will panic!
+/// println!("{}", v[6]); // 它会 panic！
 /// ```
 ///
 /// 如果想检查下标是否有效，可以用 [`get`] 和 [`get_mut`]，它们能判断下标是否落在
@@ -306,10 +306,10 @@ mod sve_retain;
 /// let v = vec![0, 1];
 /// read_slice(&v);
 ///
-/// // ... and that's all!
-/// // you can also do it like this:
+/// // ……就这样！
+/// // 你也可以这样写：
 /// let u: &[usize] = &v;
-/// // or like this:
+/// // 或者这样写：
 /// let u: &[_] = &v;
 /// ```
 ///
@@ -505,24 +505,24 @@ impl<T> Vec<T> {
     /// ```
     /// let mut vec = Vec::with_capacity(10);
     ///
-    /// // The vector contains no items, even though it has capacity for more
+    /// // 这个向量（能自动变长的列表）不包含任何元素，尽管它的容量还能装下更多
     /// assert_eq!(vec.len(), 0);
     /// assert!(vec.capacity() >= 10);
     ///
-    /// // These are all done without reallocating...
+    /// // 这些操作都没有重新分配内存……
     /// for i in 0..10 {
     ///     vec.push(i);
     /// }
     /// assert_eq!(vec.len(), 10);
     /// assert!(vec.capacity() >= 10);
     ///
-    /// // ...but this may make the vector reallocate
+    /// // ……但这一步可能会让向量重新分配内存
     /// vec.push(11);
     /// assert_eq!(vec.len(), 11);
     /// assert!(vec.capacity() >= 11);
     ///
-    /// // A vector of a zero-sized type will always over-allocate, since no
-    /// // allocation is necessary
+    /// // 由零大小类型（不占任何字节的类型）组成的向量总是会超额分配，因为
+    /// // 根本不需要分配内存
     /// let vec_units = Vec::<()>::with_capacity(10);
     /// assert_eq!(vec_units.capacity(), usize::MAX);
     /// ```
@@ -589,16 +589,16 @@ impl<T> Vec<T> {
     ///
     /// let v = vec![1, 2, 3];
     ///
-    /// // Deconstruct the vector into parts.
+    /// // 把这个向量拆成几个部分。
     /// let (p, len, cap) = v.into_raw_parts();
     ///
     /// unsafe {
-    ///     // Overwrite memory with 4, 5, 6
+    ///     // 用 4、5、6 覆盖内存
     ///     for i in 0..len {
     ///         ptr::write(p.add(i), 4 + i);
     ///     }
     ///
-    ///     // Put everything back together into a Vec
+    ///     // 把所有东西重新拼回一个 Vec
     ///     let rebuilt = Vec::from_raw_parts(p, len, cap);
     ///     assert_eq!(rebuilt, [4, 5, 6]);
     /// }
@@ -669,16 +669,16 @@ impl<T> Vec<T> {
     /// ```
     /// let v = vec![1, 2, 3];
     ///
-    /// // Deconstruct the vector into parts.
+    /// // 把这个向量拆成几个部分。
     /// let (p, len, cap) = v.into_parts();
     ///
     /// unsafe {
-    ///     // Overwrite memory with 4, 5, 6
+    ///     // 用 4、5、6 覆盖内存
     ///     for i in 0..len {
     ///         p.add(i).write(4 + i);
     ///     }
     ///
-    ///     // Put everything back together into a Vec
+    ///     // 把所有东西重新拼回一个 Vec
     ///     let rebuilt = Vec::from_parts(p, len, cap);
     ///     assert_eq!(rebuilt, [4, 5, 6]);
     /// }
@@ -732,17 +732,17 @@ impl<T> Vec<T> {
     /// ```rust
     /// let vec = Vec::from_fn(5, |i| i);
     ///
-    /// // indexes are:  0  1  2  3  4
+    /// // 下标是：  0  1  2  3  4
     /// assert_eq!(vec, [0, 1, 2, 3, 4]);
     ///
     /// let vec2 = Vec::from_fn(8, |i| i * 2);
     ///
-    /// // indexes are:   0  1  2  3  4  5   6   7
+    /// // 下标是：   0  1  2  3  4  5   6   7
     /// assert_eq!(vec2, [0, 2, 4, 6, 8, 10, 12, 14]);
     ///
     /// let bool_vec = Vec::from_fn(5, |i| i % 2 == 0);
     ///
-    /// // indexes are:       0     1      2     3      4
+    /// // 下标是：       0     1      2     3      4
     /// assert_eq!(bool_vec, [true, false, true, false, true]);
     /// ```
     ///
@@ -791,8 +791,8 @@ impl<T> Vec<T> {
     /// let (ptr, len, cap) = v.into_raw_parts();
     ///
     /// let rebuilt = unsafe {
-    ///     // We can now make changes to the components, such as
-    ///     // transmuting the raw pointer to a compatible type.
+    ///     // 现在我们可以对这些组成部分做些改动，比如
+    ///     // 把裸指针转换（transmute）成一种兼容的类型。
     ///     let ptr = ptr as *mut u32;
     ///
     ///     Vec::from_raw_parts(ptr, len, cap)
@@ -831,8 +831,8 @@ impl<T> Vec<T> {
     /// let (ptr, len, cap) = v.into_parts();
     ///
     /// let rebuilt = unsafe {
-    ///     // We can now make changes to the components, such as
-    ///     // transmuting the raw pointer to a compatible type.
+    ///     // 现在我们可以对这些组成部分做些改动，比如
+    ///     // 把裸指针转换（transmute）成一种兼容的类型。
     ///     let ptr = ptr.cast::<u32>();
     ///
     ///     Vec::from_parts(ptr, len, cap)
@@ -913,24 +913,24 @@ const impl<T, A: [const] Allocator + [const] Destruct> Vec<T, A> {
     ///
     /// let mut vec = Vec::with_capacity_in(10, System);
     ///
-    /// // The vector contains no items, even though it has capacity for more
+    /// // 这个向量不包含任何元素，尽管它的容量还能装下更多
     /// assert_eq!(vec.len(), 0);
     /// assert!(vec.capacity() >= 10);
     ///
-    /// // These are all done without reallocating...
+    /// // 这些操作都没有重新分配内存……
     /// for i in 0..10 {
     ///     vec.push(i);
     /// }
     /// assert_eq!(vec.len(), 10);
     /// assert!(vec.capacity() >= 10);
     ///
-    /// // ...but this may make the vector reallocate
+    /// // ……但这一步可能会让向量重新分配内存
     /// vec.push(11);
     /// assert_eq!(vec.len(), 11);
     /// assert!(vec.capacity() >= 11);
     ///
-    /// // A vector of a zero-sized type will always over-allocate, since no
-    /// // allocation is necessary
+    /// // 由零大小类型组成的向量总是会超额分配，因为
+    /// // 根本不需要分配内存
     /// let vec_units = Vec::<(), System>::with_capacity_in(10, System);
     /// assert_eq!(vec_units.capacity(), usize::MAX);
     /// ```
@@ -1090,16 +1090,16 @@ impl<T, A: Allocator> Vec<T, A> {
     /// v.push(2);
     /// v.push(3);
     ///
-    /// // Deconstruct the vector into parts.
+    /// // 把这个向量拆成几个部分。
     /// let (p, len, cap, alloc) = v.into_raw_parts_with_allocator();
     ///
     /// unsafe {
-    ///     // Overwrite memory with 4, 5, 6
+    ///     // 用 4、5、6 覆盖内存
     ///     for i in 0..len {
     ///         ptr::write(p.add(i), 4 + i);
     ///     }
     ///
-    ///     // Put everything back together into a Vec
+    ///     // 把所有东西重新拼回一个 Vec
     ///     let rebuilt = Vec::from_raw_parts_in(p, len, cap, alloc.clone());
     ///     assert_eq!(rebuilt, [4, 5, 6]);
     /// }
@@ -1182,16 +1182,16 @@ impl<T, A: Allocator> Vec<T, A> {
     /// v.push(2);
     /// v.push(3);
     ///
-    /// // Deconstruct the vector into parts.
+    /// // 把这个向量拆成几个部分。
     /// let (p, len, cap, alloc) = v.into_parts_with_allocator();
     ///
     /// unsafe {
-    ///     // Overwrite memory with 4, 5, 6
+    ///     // 用 4、5、6 覆盖内存
     ///     for i in 0..len {
     ///         p.add(i).write(4 + i);
     ///     }
     ///
-    ///     // Put everything back together into a Vec
+    ///     // 把所有东西重新拼回一个 Vec
     ///     let rebuilt = Vec::from_parts_in(p, len, cap, alloc.clone());
     ///     assert_eq!(rebuilt, [4, 5, 6]);
     /// }
@@ -1265,8 +1265,8 @@ impl<T, A: Allocator> Vec<T, A> {
     /// let (ptr, len, cap, alloc) = v.into_raw_parts_with_allocator();
     ///
     /// let rebuilt = unsafe {
-    ///     // We can now make changes to the components, such as
-    ///     // transmuting the raw pointer to a compatible type.
+    ///     // 现在我们可以对这些组成部分做些改动，比如
+    ///     // 把裸指针转换（transmute）成一种兼容的类型。
     ///     let ptr = ptr as *mut u32;
     ///
     ///     Vec::from_raw_parts_in(ptr, len, cap, alloc)
@@ -1314,8 +1314,8 @@ impl<T, A: Allocator> Vec<T, A> {
     /// let (ptr, len, cap, alloc) = v.into_parts_with_allocator();
     ///
     /// let rebuilt = unsafe {
-    ///     // We can now make changes to the components, such as
-    ///     // transmuting the raw pointer to a compatible type.
+    ///     // 现在我们可以对这些组成部分做些改动，比如
+    ///     // 把裸指针（直接指向内存地址的指针）转换成兼容的类型。
     ///     let ptr = ptr.cast::<u32>();
     ///
     ///     Vec::from_parts_in(ptr, len, cap, alloc)
@@ -1435,12 +1435,12 @@ impl<T, A: Allocator> Vec<T, A> {
     /// fn process_data(data: &[u32]) -> Result<Vec<u32>, TryReserveError> {
     ///     let mut output = Vec::new();
     ///
-    ///     // Pre-reserve the memory, exiting if we can't
+    ///     // 预先预留好内存，预留不了就退出
     ///     output.try_reserve(data.len())?;
     ///
-    ///     // Now we know this can't OOM in the middle of our complex work
+    ///     // 现在我们知道，在后面复杂的处理中途不会出现内存不足（OOM）
     ///     output.extend(data.iter().map(|&val| {
-    ///         val * 2 + 5 // very complicated
+    ///         val * 2 + 5 // 非常复杂的计算
     ///     }));
     ///
     ///     Ok(output)
@@ -1478,12 +1478,12 @@ impl<T, A: Allocator> Vec<T, A> {
     /// fn process_data(data: &[u32]) -> Result<Vec<u32>, TryReserveError> {
     ///     let mut output = Vec::new();
     ///
-    ///     // Pre-reserve the memory, exiting if we can't
+    ///     // 预先预留好内存，预留不了就退出
     ///     output.try_reserve_exact(data.len())?;
     ///
-    ///     // Now we know this can't OOM in the middle of our complex work
+    ///     // 现在我们知道，在后面复杂的处理中途不会出现内存不足（OOM）
     ///     output.extend(data.iter().map(|&val| {
-    ///         val * 2 + 5 // very complicated
+    ///         val * 2 + 5 // 非常复杂的计算
     ///     }));
     ///
     ///     Ok(output)
@@ -1875,8 +1875,8 @@ impl<T, A: Allocator> Vec<T, A> {
     ///     let _ = ptr1.read();
     ///     let ptr2 = v.as_mut_ptr().offset(2);
     ///     ptr2.write(2);
-    ///     // Notably, the write to `ptr2` did *not* invalidate `ptr1`
-    ///     // because it mutated a different element:
+    ///     // 值得注意的是，向 `ptr2` 写入*并没有*让 `ptr1` 失效
+    ///     // 因为它修改的是另一个元素：
     ///     let _ = ptr1.read();
     /// }
     /// ```
@@ -1922,12 +1922,12 @@ impl<T, A: Allocator> Vec<T, A> {
     /// # <a id="examples"></a>示例
     ///
     /// ```
-    /// // Allocate vector big enough for 4 elements.
+    /// // 分配一个足够容纳 4 个元素的向量（能自动变长的列表）。
     /// let size = 4;
     /// let mut x: Vec<i32> = Vec::with_capacity(size);
     /// let x_ptr = x.as_mut_ptr();
     ///
-    /// // Initialize elements via raw pointer writes, then set length.
+    /// // 通过裸指针写入来初始化各个元素，然后设置长度。
     /// unsafe {
     ///     for i in 0..size {
     ///         *x_ptr.add(i) = i as i32;
@@ -1946,7 +1946,7 @@ impl<T, A: Allocator> Vec<T, A> {
     ///     ptr1.write(1);
     ///     let ptr2 = v.as_mut_ptr();
     ///     ptr2.write(2);
-    ///     // Notably, the write to `ptr2` did *not* invalidate `ptr1`:
+    ///     // 值得注意的是，向 `ptr2` 写入*并没有*让 `ptr1` 失效：
     ///     ptr1.write(3);
     /// }
     /// ```
@@ -2003,12 +2003,12 @@ impl<T, A: Allocator> Vec<T, A> {
     /// ```
     /// #![feature(vec_as_non_null)]
     ///
-    /// // Allocate vector big enough for 4 elements.
+    /// // 分配一个足够容纳 4 个元素的向量。
     /// let size = 4;
     /// let mut x: Vec<i32> = Vec::with_capacity(size);
     /// let x_ptr = x.as_non_null();
     ///
-    /// // Initialize elements via raw pointer writes, then set length.
+    /// // 通过裸指针写入来初始化各个元素，然后设置长度。
     /// unsafe {
     ///     for i in 0..size {
     ///         x_ptr.add(i).write(i as i32);
@@ -2029,7 +2029,7 @@ impl<T, A: Allocator> Vec<T, A> {
     ///     ptr1.write(1);
     ///     let ptr2 = v.as_non_null();
     ///     ptr2.write(2);
-    ///     // Notably, the write to `ptr2` did *not* invalidate `ptr1`:
+    ///     // 值得注意的是，向 `ptr2` 写入*并没有*让 `ptr1` 失效：
     ///     ptr1.write(3);
     /// }
     /// ```
@@ -2096,18 +2096,18 @@ impl<T, A: Allocator> Vec<T, A> {
     /// # }
     /// # impl StreamWrapper {
     /// pub fn get_dictionary(&self) -> Option<Vec<u8>> {
-    ///     // Per the FFI method's docs, "32768 bytes is always enough".
+    ///     // 按照这个 FFI（调用其他语言写的函数）方法的文档，“32768 字节总是够用的”。
     ///     let mut dict = Vec::with_capacity(32_768);
     ///     let mut dict_length = 0;
-    ///     // SAFETY: When `deflateGetDictionary` returns `Z_OK`, it holds that:
-    ///     // 1. `dict_length` elements were initialized.
-    ///     // 2. `dict_length` <= the capacity (32_768)
-    ///     // which makes `set_len` safe to call.
+    ///     // SAFETY: 当 `deflateGetDictionary` 返回 `Z_OK` 时，可以保证以下几点：
+    ///     // 1. 已经初始化了 `dict_length` 个元素。
+    ///     // 2. `dict_length` <= 容量（32_768）
+    ///     // 因此调用 `set_len` 是安全的。
     ///     unsafe {
-    ///         // Make the FFI call...
+    ///         // 调用 FFI 函数……
     ///         let r = deflateGetDictionary(self.strm, dict.as_mut_ptr(), &mut dict_length);
     ///         if r == Z_OK {
-    ///             // ...and update the length to what was initialized.
+    ///             // ……然后把长度更新成已初始化的个数。
     ///             dict.set_len(dict_length);
     ///             Some(dict)
     ///         } else {
@@ -2126,8 +2126,8 @@ impl<T, A: Allocator> Vec<T, A> {
     ///                    vec![0, 1, 0],
     ///                    vec![0, 0, 1]];
     /// // SAFETY:
-    /// // 1. `old_len..0` is empty so no elements need to be initialized.
-    /// // 2. `0 <= capacity` always holds whatever `capacity` is.
+    /// // 1. `old_len..0` 是空的，所以不需要初始化任何元素。
+    /// // 2. 无论 `capacity` 是多少，`0 <= capacity` 总是成立。
     /// unsafe {
     ///     vec.set_len(0);
     /// #   // FIXME(https://github.com/rust-lang/miri/issues/3670):
@@ -2490,7 +2490,7 @@ impl<T, A: Allocator> Vec<T, A> {
     ///     false
     /// });
     ///
-    /// vec.sort(); // it might be in any order, so normalize before asserting
+    /// vec.sort(); // 顺序可能是任意的，所以断言前先统一起来
     /// assert_eq!(vec, [2, 3, 4]);
     /// ```
     #[unstable(feature = "retain_unstable", issue = "164152")]
@@ -2602,11 +2602,11 @@ impl<T, A: Allocator> Vec<T, A> {
     /// ```
     /// let mut ranges = vec![1..2, 2..4, 2..5, 8..9];
     ///
-    /// // Sort ranges by start, and if equal, by end (lexicographically)
-    /// // Sorting in reverse instead (`x.start.cmp(&p.start)...`) would later fail
+    /// // 先按起点给各个区间排序，起点相同时再按终点（即字典序）
+    /// // 如果反过来排序（`x.start.cmp(&p.start)...`），后面就会失败
     /// ranges.sort_unstable_by(|p, x| p.start.cmp(&x.start).then(p.end.cmp(&x.end)));
     ///
-    /// // Merge touching (`1..2` and `2..4`) and then overlapping (`1..4` and `2..5`) ranges
+    /// // 先合并首尾相接（`1..2` 和 `2..4`）的区间，再合并相互重叠（`1..4` 和 `2..5`）的区间
     /// ranges.dedup_by(|x, p| {
     ///     if p.end >= x.start {
     ///         p.end = p.end.max(x.end);
@@ -2793,7 +2793,7 @@ impl<T, A: Allocator> Vec<T, A> {
     ///     for value in iter {
     ///         if let Err(value) = vec.push_within_capacity(value) {
     ///             vec.try_reserve(1)?;
-    ///             // this cannot fail, the previous line either returned or added at least 1 free slot
+    ///             // 这里不会失败：上一行要么已经返回，要么至少腾出了 1 个空位
     ///             let _ = vec.push_within_capacity(value);
     ///         }
     ///     }
@@ -2997,7 +2997,7 @@ impl<T, A: Allocator> Vec<T, A> {
     /// assert_eq!(v, &[1]);
     /// assert_eq!(u, &[2, 3]);
     ///
-    /// // A full range clears the vector, like `clear()` does
+    /// // 完整的范围会清空向量，就像 `clear()` 那样
     /// v.drain(..);
     /// assert_eq!(v, &[]);
     /// ```
@@ -3266,16 +3266,16 @@ impl<T, A: Allocator> Vec<T, A> {
     /// # <a id="examples"></a>示例
     ///
     /// ```
-    /// // Allocate vector big enough for 10 elements.
+    /// // 分配一个足够容纳 10 个元素的向量。
     /// let mut v = Vec::with_capacity(10);
     ///
-    /// // Fill in the first 3 elements.
+    /// // 填入前 3 个元素。
     /// let uninit = v.spare_capacity_mut();
     /// uninit[0].write(0);
     /// uninit[1].write(1);
     /// uninit[2].write(2);
     ///
-    /// // Mark the first 3 elements of the vector as being initialized.
+    /// // 把向量的前 3 个元素标记为已初始化（已经有了有效值）。
     /// unsafe {
     ///     v.set_len(3);
     /// }
@@ -3329,19 +3329,19 @@ impl<T, A: Allocator> Vec<T, A> {
     ///
     /// let mut v = vec![1, 1, 2];
     ///
-    /// // Reserve additional space big enough for 10 elements.
+    /// // 再预留出足够容纳 10 个元素的额外空间。
     /// v.reserve(10);
     ///
     /// let (init, uninit) = v.split_at_spare_mut();
     /// let sum = init.iter().copied().sum::<u32>();
     ///
-    /// // Fill in the next 4 elements.
+    /// // 填入接下来的 4 个元素。
     /// uninit[0].write(sum);
     /// uninit[1].write(sum * 2);
     /// uninit[2].write(sum * 3);
     /// uninit[3].write(sum * 4);
     ///
-    /// // Mark the 4 elements of the vector as being initialized.
+    /// // 把向量的这 4 个元素标记为已初始化。
     /// unsafe {
     ///     let len = v.len();
     ///     v.set_len(len + 4);
@@ -4054,10 +4054,10 @@ impl<T: Clone, A: Allocator + Clone> Clone for Vec<T, A> {
     ///
     /// y.clone_from(&x);
     ///
-    /// // The value is the same
+    /// // 值是一样的
     /// assert_eq!(x, y);
     ///
-    /// // And no reallocation occurred
+    /// // 而且没有发生重新分配
     /// assert_eq!(yp, y.as_ptr());
     /// ```
     fn clone_from(&mut self, source: &Self) {
@@ -4141,9 +4141,9 @@ const impl<T, I: [const] SliceIndex<[T]>, A: Allocator> IndexMut<I> for Vec<T, A
 ///
 /// for i in 0..10 {
 ///     let big_temporary: Vec<u16> = (0..1024).collect();
-///     // discard most items
+///     // 丢掉大部分元素
 ///     let mut result: Vec<_> = big_temporary.into_iter().filter(|i| i % 100 == 0).collect();
-///     // without this a lot of unused capacity might be moved into the global
+///     // 不然很多没用到的容量可能会被转移到全局分配器
 ///     result.shrink_to_fit();
 ///     LONG_LIVED.lock().unwrap().push(result);
 /// }
@@ -4395,7 +4395,7 @@ impl<T, A: Allocator> Vec<T, A> {
     /// while i < vec.len() - end_items {
     ///     if some_predicate(&mut vec[i]) {
     ///         let val = vec.remove(i);
-    ///         // your code here
+    ///         // 你的代码写在这里
     /// #         extracted.push(val);
     ///     } else {
     ///         i += 1;

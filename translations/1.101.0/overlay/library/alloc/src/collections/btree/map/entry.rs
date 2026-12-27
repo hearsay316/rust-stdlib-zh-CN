@@ -515,11 +515,11 @@ impl<'a, K: Ord, V, A: AllocatorClone> OccupiedEntry<'a, K, V, A> {
     /// map.entry("poneyland").or_insert(12);
     ///
     /// if let Entry::Occupied(o) = map.entry("poneyland") {
-    ///     // We delete the entry from the map.
+    ///     // 我们从映射里删除这个条目。
     ///     o.remove_entry();
     /// }
     ///
-    /// // If now try to get the value, it will panic:
+    /// // 如果现在试着获取这个值，就会引发 panic：
     /// // println!("{}", map["poneyland"]);
     /// ```
     #[stable(feature = "map_entry_recover_keys2", since = "1.12.0")]
@@ -569,7 +569,7 @@ impl<'a, K: Ord, V, A: AllocatorClone> OccupiedEntry<'a, K, V, A> {
     ///     *o.get_mut() += 10;
     ///     assert_eq!(*o.get(), 22);
     ///
-    ///     // We can use the same Entry multiple times.
+    ///     // 我们可以多次使用同一个 Entry。
     ///     *o.get_mut() += 2;
     /// }
     /// assert_eq!(map["poneyland"], 24);
@@ -643,7 +643,7 @@ impl<'a, K: Ord, V, A: AllocatorClone> OccupiedEntry<'a, K, V, A> {
     /// if let Entry::Occupied(o) = map.entry("poneyland") {
     ///     assert_eq!(o.remove(), 12);
     /// }
-    /// // If we try to get "poneyland"'s value, it'll panic:
+    /// // 如果我们试着获取 "poneyland" 的值，就会引发 panic：
     /// // println!("{}", map["poneyland"]);
     /// ```
     #[stable(feature = "rust1", since = "1.0.0")]

@@ -23,7 +23,7 @@
 //!     let mut f = File::open("foo.txt")?;
 //!     let mut buffer = [0; 10];
 //!
-//!     // read up to 10 bytes
+//!     // 最多读取 10 个字节
 //!     let n = f.read(&mut buffer)?;
 //!
 //!     println!("The bytes: {:?}", &buffer[..n]);
@@ -52,10 +52,10 @@
 //!     let mut f = File::open("foo.txt")?;
 //!     let mut buffer = [0; 10];
 //!
-//!     // skip to the last 10 bytes of the file
+//!     // 跳到文件最后 10 个字节处
 //!     f.seek(SeekFrom::End(-10))?;
 //!
-//!     // read up to 10 bytes
+//!     // 最多读取 10 个字节
 //!     let n = f.read(&mut buffer)?;
 //!
 //!     println!("The bytes: {:?}", &buffer[..n]);
@@ -88,7 +88,7 @@
 //!     let mut reader = BufReader::new(f);
 //!     let mut buffer = String::new();
 //!
-//!     // read a line into buffer
+//!     // 把一行读进缓冲区
 //!     reader.read_line(&mut buffer)?;
 //!
 //!     println!("{buffer}");
@@ -110,10 +110,10 @@
 //!     {
 //!         let mut writer = BufWriter::new(f);
 //!
-//!         // write a byte to the buffer
+//!         // 向缓冲区写入一个字节
 //!         writer.write(&[42])?;
 //!
-//!     } // the buffer is flushed once writer goes out of scope
+//!     } // writer 离开作用域（不再可用）时，缓冲区就会被刷新
 //!
 //!     Ok(())
 //! }

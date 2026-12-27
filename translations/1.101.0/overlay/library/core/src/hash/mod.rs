@@ -679,7 +679,7 @@ pub trait BuildHasher {
     ///     }
     /// }
     ///
-    /// // Then later, in a `#[test]` for the type...
+    /// // 之后，在这个类型的 `#[test]` 里……
     /// let bh = std::hash::RandomState::new();
     /// assert_eq!(
     ///     bh.hash_one(OrderAmbivalentPair(1, 2)),
@@ -729,12 +729,12 @@ pub trait BuildHasher {
 ///
 /// impl Hasher for MyHasher {
 ///     fn write(&mut self, bytes: &[u8]) {
-///         // Your hashing algorithm goes here!
+///         // 你的哈希算法写在这里！
 ///        unimplemented!()
 ///     }
 ///
 ///     fn finish(&self) -> u64 {
-///         // Your hashing algorithm goes here!
+///         // 你的哈希算法写在这里！
 ///         unimplemented!()
 ///     }
 /// }

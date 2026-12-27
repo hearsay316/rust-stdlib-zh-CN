@@ -1,0 +1,31 @@
+{"id":"library/core/src/ptr/mod.rs:514:aa8c3f0e4b72","translation":"/// /// 把 `src` 的所有元素移动到 `dst` 里，让 `src` 变空。"}
+{"id":"library/core/src/ptr/mod.rs:519:aa9831ba1452","translation":"///     // 确保 `dst` 有足够的容量容纳 `src` 的全部内容。"}
+{"id":"library/core/src/ptr/mod.rs:523:1c6837479899","translation":"///         // 调用 add 总是安全的，因为 `Vec` 永远不会"}
+{"id":"library/core/src/ptr/mod.rs:524:3f53ee66441f","translation":"///         // 分配超过 `isize::MAX` 字节的内存。"}
+{"id":"library/core/src/ptr/mod.rs:528:83d3a857d0f3","translation":"///         // 截断 `src`，但不丢弃它的内容。我们先做这一步，"}
+{"id":"library/core/src/ptr/mod.rs:529:5775550efc28","translation":"///         // 以免后面有地方 panic 时出问题。"}
+{"id":"library/core/src/ptr/mod.rs:532:50b25067c80c","translation":"///         // 这两块内存区域不可能重叠，因为可变引用不会"}
+{"id":"library/core/src/ptr/mod.rs:533:13f9765513f9","translation":"///         // 互为别名（指向同一块内存），而且两个不同的向量不能拥有同一块"}
+{"id":"library/core/src/ptr/mod.rs:534:ad5f704d46d2","translation":"///         // 内存。"}
+{"id":"library/core/src/ptr/mod.rs:537:023cb891cec0","translation":"///         // 通知 `dst` 它现在持有 `src` 的内容了。"}
+{"id":"library/core/src/ptr/mod.rs:630:40b5d2f93204","translation":"/// /// # 安全要求"}
+{"id":"library/core/src/ptr/mod.rs:632:d5035d1d3064","translation":"/// /// * `ptr` 必须按其类型正确对齐，并且不为零。"}
+{"id":"library/core/src/ptr/mod.rs:633:9e789e69538d","translation":"/// /// * `ptr` 必须对读取 `elts` 个类型为 `T` 的连续元素有效。"}
+{"id":"library/core/src/ptr/mod.rs:634:08a6c638e140","translation":"/// /// * 调用这个函数之后，那些元素就不能再使用了，除非 `T: Copy`。"}
+{"id":"library/core/src/ptr/mod.rs:639:487908c5343e","translation":"///     // SAFETY: 我们的前置条件保证了源数据是对齐且有效的，"}
+{"id":"library/core/src/ptr/mod.rs:640:826781999349","translation":"///     // 而 `Vec::with_capacity` 保证了我们有可用的空间来写入它们。"}
+{"id":"library/core/src/ptr/mod.rs:643:02462536ecf0","translation":"///     // SAFETY: 我们之前就是以这么大的容量创建它的，"}
+{"id":"library/core/src/ptr/mod.rs:644:51747c28cfe5","translation":"///     // 而且前面的 `copy` 已经初始化了这些元素。"}
+{"id":"library/core/src/ptr/mod.rs:701:697025a1296e","translation":"///     let _bool = ptr.read(); // 这没问题，`ptr` 指向一个有效的 `bool`。"}
+{"id":"library/core/src/ptr/mod.rs:702:e77b566545fa","translation":"///     ptr.write_bytes(42u8, 1); // 这个函数本身不会导致 UB（未定义行为）……"}
+{"id":"library/core/src/ptr/mod.rs:703:ebaaa700fcbd","translation":"///     let _bool = ptr.read(); // ……但它使这个操作变成了 UB！ ⚠️"}
+{"id":"library/core/src/ptr/mod.rs:817:e7c789256488","translation":"///     // 拿到一个指向 `v` 中最后一个元素的裸指针。"}
+{"id":"library/core/src/ptr/mod.rs:819:f10bfb8e30fa","translation":"///     // 缩短 `v`，防止最后一个元素被丢弃。我们先做这一步，"}
+{"id":"library/core/src/ptr/mod.rs:820:8680a883e877","translation":"///     // 以免下面的 `drop_in_place` panic 时出问题。"}
+{"id":"library/core/src/ptr/mod.rs:822:54f9d261969b","translation":"///     // 如果不调用 `drop_in_place`，最后一个元素就永远不会被丢弃，"}
+{"id":"library/core/src/ptr/mod.rs:823:5e2febb4b6a5","translation":"///     // 它管理的内存也会泄漏。"}
+{"id":"library/core/src/ptr/mod.rs:829:2ca27edab6bd","translation":"/// // 确认最后一个元素确实被丢弃了。"}
+{"id":"library/core/src/ptr/mod.rs:874:95ef303747f3","translation":"/// assert_eq!(p as usize, 0); // 这个指针的地址是 0"}
+{"id":"library/core/src/ptr/mod.rs:899:6ca46695e12a","translation":"/// assert_eq!(p as usize, 0); // 这个指针的地址是 0"}
+{"id":"library/core/src/ptr/mod.rs:1099:d1e134d2f97f","translation":"/// // 存放 `foo` 返回值的那个临时值的生命周期被延长了，"}
+{"id":"library/core/src/ptr/mod.rs:1100:9e423f605c36","translation":"/// // 因为外层的表达式不涉及任何函数调用。"}

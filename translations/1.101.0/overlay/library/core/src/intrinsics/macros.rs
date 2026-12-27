@@ -6,7 +6,7 @@
 ///
 /// ```ignore (illustrative)
 /// intrinsic_dispatch_on_type! {
-///     /// Returns the exponential of a float.
+///     /// 返回一个浮点数的指数函数值（e 的该数次方）。
 ///     #[rustc_nounwind]
 ///     #[rustc_intrinsic]
 ///     pub fn expf<T: bounds::FloatPrimitive>(x: T) -> T;

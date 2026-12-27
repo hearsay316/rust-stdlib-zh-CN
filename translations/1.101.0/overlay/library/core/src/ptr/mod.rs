@@ -338,21 +338,21 @@
 //! 把带标记的指针表示成一个真正的指针而不是 `usize`*。例如：
 //!
 //! ```
-//! // A flag we want to pack into our pointer
+//! // 一个我们想打包进指针里的标志位
 //! static HAS_DATA: usize = 0x1;
 //! static FLAG_MASK: usize = !HAS_DATA;
 //!
-//! // Our value, which must have enough alignment to have spare least-significant-bits.
+//! // 我们的值，它必须有足够大的对齐要求，才能空出几个最低位来用。
 //! let my_precious_data: u32 = 17;
 //! assert!(align_of::<u32>() > 1);
 //!
-//! // Create a tagged pointer
+//! // 创建一个带标记的指针
 //! let ptr = &my_precious_data as *const u32;
 //! let tagged = ptr.map_addr(|addr| addr | HAS_DATA);
 //!
-//! // Check the flag:
+//! // 检查这个标志位：
 //! if tagged.addr() & HAS_DATA != 0 {
-//!     // Untag and read the pointer
+//!     // 去掉标记并读取这个指针
 //!     let data = unsafe { *tagged.map_addr(|addr| addr & FLAG_MASK) };
 //!     assert_eq!(data, 17);
 //! } else {
@@ -511,30 +511,30 @@ mod mut_ptr;
 /// ```
 /// use std::ptr;
 ///
-/// /// Moves all the elements of `src` into `dst`, leaving `src` empty.
+/// /// 把 `src` 的所有元素移动到 `dst` 里，让 `src` 变空。
 /// fn append<T>(dst: &mut Vec<T>, src: &mut Vec<T>) {
 ///     let src_len = src.len();
 ///     let dst_len = dst.len();
 ///
-///     // Ensure that `dst` has enough capacity to hold all of `src`.
+///     // 确保 `dst` 有足够的容量容纳 `src` 的全部内容。
 ///     dst.reserve(src_len);
 ///
 ///     unsafe {
-///         // The call to add is always safe because `Vec` will never
-///         // allocate more than `isize::MAX` bytes.
+///         // 调用 add 总是安全的，因为 `Vec` 永远不会
+///         // 分配超过 `isize::MAX` 字节的内存。
 ///         let dst_ptr = dst.as_mut_ptr().add(dst_len);
 ///         let src_ptr = src.as_ptr();
 ///
-///         // Truncate `src` without dropping its contents. We do this first,
-///         // to avoid problems in case something further down panics.
+///         // 截断 `src`，但不丢弃它的内容。我们先做这一步，
+///         // 以免后面有地方 panic 时出问题。
 ///         src.set_len(0);
 ///
-///         // The two regions cannot overlap because mutable references do
-///         // not alias, and two different vectors cannot own the same
-///         // memory.
+///         // 这两块内存区域不可能重叠，因为可变引用不会
+///         // 互为别名（指向同一块内存），而且两个不同的向量不能拥有同一块
+///         // 内存。
 ///         ptr::copy_nonoverlapping(src_ptr, dst_ptr, src_len);
 ///
-///         // Notify `dst` that it now holds the contents of `src`.
+///         // 通知 `dst` 它现在持有 `src` 的内容了。
 ///         dst.set_len(dst_len + src_len);
 ///     }
 /// }
@@ -627,21 +627,21 @@ pub const unsafe fn copy_nonoverlapping<T>(src: *const T, dst: *mut T, count: us
 /// ```
 /// use std::ptr;
 ///
-/// /// # Safety
+/// /// # 安全要求
 /// ///
-/// /// * `ptr` must be correctly aligned for its type and non-zero.
-/// /// * `ptr` must be valid for reads of `elts` contiguous elements of type `T`.
-/// /// * Those elements must not be used after calling this function unless `T: Copy`.
+/// /// * `ptr` 必须按其类型正确对齐，并且不为零。
+/// /// * `ptr` 必须对读取 `elts` 个类型为 `T` 的连续元素有效。
+/// /// * 调用这个函数之后，那些元素就不能再使用了，除非 `T: Copy`。
 /// # #[allow(dead_code)]
 /// unsafe fn from_buf_raw<T>(ptr: *const T, elts: usize) -> Vec<T> {
 ///     let mut dst = Vec::with_capacity(elts);
 ///
-///     // SAFETY: Our precondition ensures the source is aligned and valid,
-///     // and `Vec::with_capacity` ensures that we have usable space to write them.
+///     // SAFETY: 我们的前置条件保证了源数据是对齐且有效的，
+///     // 而 `Vec::with_capacity` 保证了我们有可用的空间来写入它们。
 ///     unsafe { ptr::copy(ptr, dst.as_mut_ptr(), elts); }
 ///
-///     // SAFETY: We created it with this much capacity earlier,
-///     // and the previous `copy` has initialized these elements.
+///     // SAFETY: 我们之前就是以这么大的容量创建它的，
+///     // 而且前面的 `copy` 已经初始化了这些元素。
 ///     unsafe { dst.set_len(elts); }
 ///     dst
 /// }
@@ -698,9 +698,9 @@ pub const unsafe fn copy<T>(src: *const T, dst: *mut T, count: usize) {
 /// unsafe {
 ///     let mut value: u8 = 0;
 ///     let ptr: *mut bool = &mut value as *mut u8 as *mut bool;
-///     let _bool = ptr.read(); // This is fine, `ptr` points to a valid `bool`.
-///     ptr.write_bytes(42u8, 1); // This function itself does not cause UB...
-///     let _bool = ptr.read(); // ...but it makes this operation UB! ⚠️
+///     let _bool = ptr.read(); // 这没问题，`ptr` 指向一个有效的 `bool`。
+///     ptr.write_bytes(42u8, 1); // 这个函数本身不会导致 UB（未定义行为）……
+///     let _bool = ptr.read(); // ……但它使这个操作变成了 UB！ ⚠️
 /// }
 /// ```
 ///
@@ -814,19 +814,19 @@ pub const unsafe fn write_bytes<T>(dst: *mut T, val: u8, count: usize) {
 /// let mut v = vec![Rc::new(0), last];
 ///
 /// unsafe {
-///     // Get a raw pointer to the last element in `v`.
+///     // 拿到一个指向 `v` 中最后一个元素的裸指针。
 ///     let ptr = &mut v[1] as *mut _;
-///     // Shorten `v` to prevent the last item from being dropped. We do that first,
-///     // to prevent issues if the `drop_in_place` below panics.
+///     // 缩短 `v`，防止最后一个元素被丢弃。我们先做这一步，
+///     // 以免下面的 `drop_in_place` panic 时出问题。
 ///     v.set_len(1);
-///     // Without a call `drop_in_place`, the last item would never be dropped,
-///     // and the memory it manages would be leaked.
+///     // 如果不调用 `drop_in_place`，最后一个元素就永远不会被丢弃，
+///     // 它管理的内存也会泄漏。
 ///     ptr::drop_in_place(ptr);
 /// }
 ///
 /// assert_eq!(v, &[0.into()]);
 ///
-/// // Ensure that the last item was dropped.
+/// // 确认最后一个元素确实被丢弃了。
 /// assert!(weak.upgrade().is_none());
 /// ```
 #[inline(always)]
@@ -871,7 +871,7 @@ where
 ///
 /// let p: *const i32 = ptr::null();
 /// assert!(p.is_null());
-/// assert_eq!(p as usize, 0); // this pointer has the address 0
+/// assert_eq!(p as usize, 0); // 这个指针的地址是 0
 /// ```
 #[inline(always)]
 #[must_use]
@@ -896,7 +896,7 @@ pub const fn null<T: PointeeSized + Thin>() -> *const T {
 ///
 /// let p: *mut i32 = ptr::null_mut();
 /// assert!(p.is_null());
-/// assert_eq!(p as usize, 0); // this pointer has the address 0
+/// assert_eq!(p as usize, 0); // 这个指针的地址是 0
 /// ```
 #[inline(always)]
 #[must_use]
@@ -1096,8 +1096,8 @@ pub const fn with_exposed_provenance_mut<T>(addr: usize) -> *mut T {
 /// ```rust
 /// # type T = i32;
 /// # fn foo() -> T { 42 }
-/// // The temporary holding the return value of `foo` has its lifetime extended,
-/// // because the surrounding expression involves no function call.
+/// // 存放 `foo` 返回值的那个临时值的生命周期被延长了，
+/// // 因为外层的表达式不涉及任何函数调用。
 /// let p = &foo() as *const T;
 /// unsafe { p.read() };
 /// ```
@@ -1106,10 +1106,10 @@ pub const fn with_exposed_provenance_mut<T>(addr: usize) -> *mut T {
 /// # use std::ptr;
 /// # type T = i32;
 /// # fn foo() -> T { 42 }
-/// // The temporary holding the return value of `foo` does *not* have its lifetime extended,
-/// // because the surrounding expression involves a function call.
+/// // 存放 `foo` 返回值的那个临时值的生命周期*没有*被延长，
+/// // 因为外层的表达式涉及函数调用。
 /// let p = ptr::from_ref(&foo());
-/// unsafe { p.read() }; // UB! Reading from a dangling pointer ⚠️
+/// unsafe { p.read() }; // UB（未定义行为）！从一个悬空指针读取数据 ⚠️
 /// ```
 /// 推荐的写法是在涉及裸指针时
 /// 避免依赖生命周期延长：
@@ -1147,8 +1147,8 @@ pub const fn from_ref<T: PointeeSized>(r: &T) -> *const T {
 /// ```rust
 /// # type T = i32;
 /// # fn foo() -> T { 42 }
-/// // The temporary holding the return value of `foo` has its lifetime extended,
-/// // because the surrounding expression involves no function call.
+/// // 存放 `foo` 返回值的那个临时值的生命周期被延长了，
+/// // 因为外层的表达式不涉及任何函数调用。
 /// let p = &mut foo() as *mut T;
 /// unsafe { p.write(T::default()) };
 /// ```
@@ -1157,10 +1157,10 @@ pub const fn from_ref<T: PointeeSized>(r: &T) -> *const T {
 /// # use std::ptr;
 /// # type T = i32;
 /// # fn foo() -> T { 42 }
-/// // The temporary holding the return value of `foo` does *not* have its lifetime extended,
-/// // because the surrounding expression involves a function call.
+/// // 存放 `foo` 返回值的那个临时值的生命周期*没有*被延长，
+/// // 因为外层的表达式涉及函数调用。
 /// let p = ptr::from_mut(&mut foo());
-/// unsafe { p.write(T::default()) }; // UB! Writing to a dangling pointer ⚠️
+/// unsafe { p.write(T::default()) }; // UB（未定义行为）！向一个悬空指针写入数据 ⚠️
 /// ```
 /// 推荐的写法是在涉及裸指针时
 /// 避免依赖生命周期延长：
@@ -1195,7 +1195,7 @@ pub const fn from_mut<T: PointeeSized>(r: &mut T) -> *mut T {
 /// ```rust
 /// use std::ptr;
 ///
-/// // create a slice pointer when starting out with a pointer to the first element
+/// // 从一个指向第一个元素的指针出发，创建一个切片指针
 /// let x = [5, 6, 7];
 /// let raw_pointer = x.as_ptr();
 /// let slice = ptr::slice_from_raw_parts(raw_pointer, 3);
@@ -1242,7 +1242,7 @@ pub const fn slice_from_raw_parts<T>(data: *const T, len: usize) -> *const [T] {
 /// let slice = ptr::slice_from_raw_parts_mut(raw_pointer, 3);
 ///
 /// unsafe {
-///     (*slice)[2] = 99; // assign a value at an index in the slice
+///     (*slice)[2] = 99; // 给切片中某个下标处的元素赋值
 /// };
 ///
 /// assert_eq!(unsafe { &*slice }[2], 99);
@@ -1306,8 +1306,8 @@ pub const fn slice_from_raw_parts_mut<T>(data: *mut T, len: usize) -> *mut [T] {
 /// let mut array = [0, 1, 2, 3];
 ///
 /// let (x, y) = array.split_at_mut(2);
-/// let x = x.as_mut_ptr().cast::<[u32; 2]>(); // this is `array[0..2]`
-/// let y = y.as_mut_ptr().cast::<[u32; 2]>(); // this is `array[2..4]`
+/// let x = x.as_mut_ptr().cast::<[u32; 2]>(); // 这就是 `array[0..2]`
+/// let y = y.as_mut_ptr().cast::<[u32; 2]>(); // 这就是 `array[2..4]`
 ///
 /// unsafe {
 ///     ptr::swap(x, y);
@@ -1324,16 +1324,16 @@ pub const fn slice_from_raw_parts_mut<T>(data: *mut T, len: usize) -> *mut [T] {
 ///
 /// let array_ptr: *mut i32 = array.as_mut_ptr();
 ///
-/// let x = array_ptr as *mut [i32; 3]; // this is `array[0..3]`
-/// let y = unsafe { array_ptr.add(1) } as *mut [i32; 3]; // this is `array[1..4]`
+/// let x = array_ptr as *mut [i32; 3]; // 这就是 `array[0..3]`
+/// let y = unsafe { array_ptr.add(1) } as *mut [i32; 3]; // 这就是 `array[1..4]`
 ///
 /// unsafe {
 ///     ptr::swap(x, y);
-///     // The indices `1..3` of the slice overlap between `x` and `y`.
-///     // Reasonable results would be for to them be `[2, 3]`, so that indices `0..3` are
-///     // `[1, 2, 3]` (matching `y` before the `swap`); or for them to be `[0, 1]`
-///     // so that indices `1..4` are `[0, 1, 2]` (matching `x` before the `swap`).
-///     // This implementation is defined to make the latter choice.
+///     // `x` 和 `y` 在切片的 `1..3` 这些下标上是重叠的。
+///     // 合理的结果是让它们变成 `[2, 3]`，这样下标 `0..3` 就是
+///     // `[1, 2, 3]`（与 `swap` 之前的 `y` 相同）；或者让它们变成 `[0, 1]`，
+///     // 这样下标 `1..4` 就是 `[0, 1, 2]`（与 `swap` 之前的 `x` 相同）。
+///     // 本实现规定采用后一种选择。
 ///     assert_eq!([1, 0, 1, 2], array);
 /// }
 /// ```
@@ -1570,8 +1570,8 @@ unsafe fn swap_nonoverlapping_bytes(x: *mut u8, y: *mut u8, bytes: NonZero<usize
 ///
 /// let mut rust = vec!['b', 'u', 's', 't'];
 ///
-/// // `mem::replace` would have the same effect without requiring the unsafe
-/// // block.
+/// // 用 `mem::replace` 也能达到同样的效果，而且不需要 unsafe
+/// // 代码块。
 /// let b = unsafe {
 ///     ptr::replace(&mut rust[0], 'r')
 /// };
@@ -1649,26 +1649,26 @@ pub const unsafe fn replace<T>(dst: *mut T, src: T) -> T {
 ///
 /// fn swap<T>(a: &mut T, b: &mut T) {
 ///     unsafe {
-///         // Create a bitwise copy of the value at `a` in `tmp`.
+///         // 在 `tmp` 中创建 `a` 处值的一份按位副本。
 ///         let tmp = ptr::read(a);
 ///
-///         // Exiting at this point (either by explicitly returning or by
-///         // calling a function which panics) would cause the value in `tmp` to
-///         // be dropped while the same value is still referenced by `a`. This
-///         // could trigger undefined behavior if `T` is not `Copy`.
+///         // 在这里退出（无论是显式 return，还是
+///         // 通过调用一个会 panic 的函数）都会导致 `tmp` 中的值
+///         // 在同一个值仍被 `a` 引用时被丢弃。这
+///         // 在 `T` 不是 `Copy` 时可能触发未定义行为。
 ///
-///         // Create a bitwise copy of the value at `b` in `a`.
-///         // This is safe because mutable references cannot alias.
+///         // 在 `a` 中创建 `b` 处值的一份按位副本。
+///         // 这是安全的，因为可变引用不能互为别名（指向同一块内存）。
 ///         ptr::copy_nonoverlapping(b, a, 1);
 ///
-///         // As above, exiting here could trigger undefined behavior because
-///         // the same value is referenced by `a` and `b`.
+///         // 和上面一样，在这里退出可能触发未定义行为，因为
+///         // 同一个值同时被 `a` 和 `b` 引用。
 ///
-///         // Move `tmp` into `b`.
+///         // 把 `tmp` 移动到 `b` 中。
 ///         ptr::write(b, tmp);
 ///
-///         // `tmp` has been moved (`write` takes ownership of its second argument),
-///         // so nothing is dropped implicitly here.
+///         // `tmp` 已经被移走了（`write` 会取得它第二个参数的所有权），
+///         // 所以这里不会有任何东西被隐式丢弃。
 ///     }
 /// }
 ///
@@ -1695,22 +1695,22 @@ pub const unsafe fn replace<T>(dst: *mut T, src: T) -> T {
 ///
 /// let mut s = String::from("foo");
 /// unsafe {
-///     // `s2` now points to the same underlying memory as `s`.
+///     // `s2` 现在指向与 `s` 相同的底层内存。
 ///     let mut s2: String = ptr::read(&s);
 ///
 ///     assert_eq!(s2, "foo");
 ///
-///     // Assigning to `s2` causes its original value to be dropped. Beyond
-///     // this point, `s` must no longer be used, as the underlying memory has
-///     // been freed.
+///     // 给 `s2` 赋值会导致它原来的值被丢弃。过了这一点
+///     // 之后，就不能再使用 `s` 了，因为底层内存已经
+///     // 被释放了。
 ///     s2 = String::default();
 ///     assert_eq!(s2, "");
 ///
-///     // Assigning to `s` would cause the old value to be dropped again,
-///     // resulting in undefined behavior.
-///     // s = String::from("bar"); // ERROR
+///     // 给 `s` 赋值会导致旧值再次被丢弃，
+///     // 从而造成未定义行为。
+///     // s = String::from("bar"); // 错误
 ///
-///     // `ptr::write` can be used to overwrite a value without dropping it.
+///     // `ptr::write` 可以用来覆盖一个值而不丢弃它。
 ///     ptr::write(&mut s, String::from("bar"));
 /// }
 ///
@@ -1813,8 +1813,8 @@ pub const unsafe fn read<T>(src: *const T) -> T {
 ///     unaligned: 0x01020304,
 /// };
 ///
-/// // Take the address of a 32-bit integer which is not aligned.
-/// // In contrast to `&packed.unaligned as *const _`, this has no undefined behavior.
+/// // 取一个未对齐（地址不满足对齐要求）的 32 位整数的地址。
+/// // 与 `&packed.unaligned as *const _` 不同，这样做没有未定义行为。
 /// let unaligned = &raw const packed.unaligned;
 ///
 /// let v = unsafe { std::ptr::read_unaligned(unaligned) };
@@ -1911,26 +1911,26 @@ pub const unsafe fn read_unaligned<T>(src: *const T) -> T {
 ///
 /// fn swap<T>(a: &mut T, b: &mut T) {
 ///     unsafe {
-///         // Create a bitwise copy of the value at `a` in `tmp`.
+///         // 把 `a` 处的值按位复制（逐位原样复制）到 `tmp` 中。
 ///         let tmp = ptr::read(a);
 ///
-///         // Exiting at this point (either by explicitly returning or by
-///         // calling a function which panics) would cause the value in `tmp` to
-///         // be dropped while the same value is still referenced by `a`. This
-///         // could trigger undefined behavior if `T` is not `Copy`.
+///         // 此时退出（无论是显式返回，还是
+///         // 调用了一个会 panic 的函数）都会让 `tmp` 里的值
+///         // 在同一个值仍被 `a` 引用时就被丢弃。如果
+///         // `T` 不是 `Copy`，这就可能触发未定义行为。
 ///
-///         // Create a bitwise copy of the value at `b` in `a`.
-///         // This is safe because mutable references cannot alias.
+///         // 把 `b` 处的值按位复制到 `a` 中。
+///         // 这是安全的，因为可变引用不能与别的引用互为别名（指向同一个值）。
 ///         ptr::copy_nonoverlapping(b, a, 1);
 ///
-///         // As above, exiting here could trigger undefined behavior because
-///         // the same value is referenced by `a` and `b`.
+///         // 和上面一样，在这里退出可能触发未定义行为，因为
+///         // 同一个值同时被 `a` 和 `b` 引用着。
 ///
-///         // Move `tmp` into `b`.
+///         // 把 `tmp` 移动（移交所有权）到 `b` 中。
 ///         ptr::write(b, tmp);
 ///
-///         // `tmp` has been moved (`write` takes ownership of its second argument),
-///         // so nothing is dropped implicitly here.
+///         // `tmp` 已经被移动了（`write` 会取得它第二个参数的所有权），
+///         // 所以这里不会隐式丢弃任何东西。
 ///     }
 /// }
 ///
@@ -2021,13 +2021,13 @@ pub const unsafe fn write<T>(dst: *mut T, src: T) {
 ///
 /// let mut packed: Packed = unsafe { std::mem::zeroed() };
 ///
-/// // Take the address of a 32-bit integer which is not aligned.
-/// // In contrast to `&packed.unaligned as *mut _`, this has no undefined behavior.
+/// // 取一个未对齐（地址不满足对齐要求）的 32 位整数的地址。
+/// // 与 `&packed.unaligned as *mut _` 不同，这样做没有未定义行为。
 /// let unaligned = &raw mut packed.unaligned;
 ///
 /// unsafe { std::ptr::write_unaligned(unaligned, 42) };
 ///
-/// assert_eq!({packed.unaligned}, 42); // `{...}` forces copying the field instead of creating a reference.
+/// assert_eq!({packed.unaligned}, 42); // `{...}` 强制复制这个字段，而不是创建引用。
 /// ```
 ///
 /// 不过，直接访问未对齐的字段，例如用 `packed.unaligned`，是安全的
@@ -2661,9 +2661,9 @@ pub fn addr_eq<T: PointeeSized, U: PointeeSized>(p: *const T, q: *const U) -> bo
 ///   use std::hint::assert_unchecked;
 ///
 ///   let f: fn(i32) -> i32 = |x| x;
-///   let g: fn(u32) -> u32 = |x| x + 0;  // different type, different body
-///   let h: unsafe fn(i32) -> i32 = |x| unsafe { assert_unchecked(x != 0); x };  // different unsafe preconditions
-///   // These three functions are allowed but not guaranteed to compare equal.
+///   let g: fn(u32) -> u32 = |x| x + 0;  // 类型不同，函数体不同
+///   let h: unsafe fn(i32) -> i32 = |x| unsafe { assert_unchecked(x != 0); x };  // unsafe 前置条件不同
+///   // 这三个函数允许比较结果为相等，但不保证一定相等。
 ///   dbg!(std::ptr::fn_addr_eq(f, g), std::ptr::fn_addr_eq(f, h));
 ///   ```
 ///
@@ -2840,7 +2840,7 @@ impl<F: FnPtr> fmt::Debug for F {
 /// }
 ///
 /// let packed = Packed { f1: 1, f2: 2 };
-/// // `&packed.f2` would create an unaligned reference, and thus be Undefined Behavior!
+/// // `&packed.f2` 会创建一个未对齐的引用，因此是未定义行为！
 /// let raw_f2 = ptr::addr_of!(packed.f2);
 /// assert_eq!(unsafe { raw_f2.read_unaligned() }, 2);
 /// ```
@@ -2857,7 +2857,7 @@ impl<F: FnPtr> fmt::Debug for F {
 /// }
 ///
 /// let ptr: *const MyStruct = ptr::null();
-/// let fieldptr = unsafe { ptr::addr_of!((*ptr).field2) }; // Undefined Behavior ⚠️
+/// let fieldptr = unsafe { ptr::addr_of!((*ptr).field2) }; // 未定义行为 ⚠️
 /// ```
 ///
 /// 字段投影 `.field2` 会把指针偏移 4 个字节，
@@ -2912,10 +2912,10 @@ pub macro addr_of($place:expr) {
 /// }
 ///
 /// let mut packed = Packed { f1: 1, f2: 2 };
-/// // `&mut packed.f2` would create an unaligned reference, and thus be Undefined Behavior!
+/// // `&mut packed.f2` 会创建一个未对齐的引用，因此是未定义行为！
 /// let raw_f2 = ptr::addr_of_mut!(packed.f2);
 /// unsafe { raw_f2.write_unaligned(42); }
-/// assert_eq!({packed.f2}, 42); // `{...}` forces copying the field instead of creating a reference.
+/// assert_eq!({packed.f2}, 42); // `{...}` 强制复制这个字段，而不是创建引用。
 /// ```
 ///
 /// **正确用法：创建一个指向未初始化数据的指针**
@@ -2928,8 +2928,8 @@ pub macro addr_of($place:expr) {
 /// }
 ///
 /// let mut uninit = MaybeUninit::<Demo>::uninit();
-/// // `&uninit.as_mut().field` would create a reference to an uninitialized `bool`,
-/// // and thus be Undefined Behavior!
+/// // `&uninit.as_mut().field` 会创建一个指向未初始化 `bool` 的引用，
+/// // 因此是未定义行为！
 /// let f1_ptr = unsafe { ptr::addr_of_mut!((*uninit.as_mut_ptr()).field) };
 /// unsafe { f1_ptr.write(true); }
 /// let init = unsafe { uninit.assume_init() };
@@ -2947,7 +2947,7 @@ pub macro addr_of($place:expr) {
 /// }
 ///
 /// let ptr: *mut MyStruct = ptr::null_mut();
-/// let fieldptr = unsafe { ptr::addr_of_mut!((*ptr).field2) }; // Undefined Behavior ⚠️
+/// let fieldptr = unsafe { ptr::addr_of_mut!((*ptr).field2) }; // 未定义行为 ⚠️
 /// ```
 ///
 /// 字段投影 `.field2` 会把指针偏移 4 个字节，

@@ -1,0 +1,417 @@
+{
+  "schema_version": 1,
+  "batch_id": "1931",
+  "model": "zai-api/GLM-5.4",
+  "reasoning_effort": "max",
+  "output_format": "JSONL，每行一个对象：{\"id\":\"原条目编号\",\"translation\":\"保留注释前缀的中文译文\"}",
+  "items": [
+    {
+      "id": "library/core/src/cell.rs:791:01b77585f412",
+      "file": "library/core/src/cell.rs",
+      "line": 791,
+      "source": "///         // it -- this is UB",
+      "context_before": [
+        "///         // when self.0 points to self, we write to self.1 while we have a live `&u8` pointing to"
+      ],
+      "context_after": [
+        "///         self.0.unwrap().set(Self(None, 1));"
+      ]
+    },
+    {
+      "id": "library/core/src/cell.rs:798:3a260a90a279",
+      "file": "library/core/src/cell.rs",
+      "line": 798,
+      "source": "/// // this is not sound",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "/// // unsafe impl CloneFromCell for Bad<'_> {}"
+      ]
+    },
+    {
+      "id": "library/core/src/cell.rs:1119:a3262d342cf3",
+      "file": "library/core/src/cell.rs",
+      "line": 1119,
+      "source": "    /// let b = c.borrow(); // this causes a panic",
+      "context_before": [
+        "    /// let m = c.borrow_mut();"
+      ],
+      "context_after": [
+        "    /// ```"
+      ]
+    },
+    {
+      "id": "library/core/src/cell.rs:1219:ad6669c31dc3",
+      "file": "library/core/src/cell.rs",
+      "line": 1219,
+      "source": "    /// let b = c.borrow_mut(); // this causes a panic",
+      "context_before": [
+        "    ///"
+      ],
+      "context_after": [
+        "    /// ```"
+      ]
+    },
+    {
+      "id": "library/core/src/cell.rs:2238:9309d345bba6",
+      "file": "library/core/src/cell.rs",
+      "line": 2238,
+      "source": "/// /// # Safety",
+      "context_before": [
+        "/// # use std::cell::UnsafeCell;"
+      ],
+      "context_after": [
+        "/// /// The caller must not call `get_mut_unchecked` again (on any alias of `ptr`) for the duration"
+      ]
+    },
+    {
+      "id": "library/core/src/cell.rs:2239:2e649384c083",
+      "file": "library/core/src/cell.rs",
+      "line": 2239,
+      "source": "/// /// The caller must not call `get_mut_unchecked` again (on any alias of `ptr`) for the duration",
+      "context_before": [
+        "/// /// # Safety"
+      ],
+      "context_after": [
+        "/// /// of the lifetime of the returned reference."
+      ]
+    },
+    {
+      "id": "library/core/src/cell.rs:2240:a591390a976c",
+      "file": "library/core/src/cell.rs",
+      "line": 2240,
+      "source": "/// /// of the lifetime of the returned reference.",
+      "context_before": [
+        "/// /// The caller must not call `get_mut_unchecked` again (on any alias of `ptr`) for the duration"
+      ],
+      "context_after": [
+        "/// unsafe fn get_mut_unchecked<T>(ptr: &UnsafeCell<T>) -> &mut T {"
+      ]
+    },
+    {
+      "id": "library/core/src/cell.rs:2251:0bd5c349191c",
+      "file": "library/core/src/cell.rs",
+      "line": 2251,
+      "source": "///   // SAFETY: `T` and `UnsafeCell<T>` have the same memory layout",
+      "context_before": [
+        "///   let t = ptr as *mut T as *const UnsafeCell<T>;"
+      ],
+      "context_after": [
+        "///   unsafe { &*t }"
+      ]
+    },
+    {
+      "id": "library/core/src/cell.rs:2267:8751cfdefa38",
+      "file": "library/core/src/cell.rs",
+      "line": 2267,
+      "source": "/// // Get multiple / concurrent / shared references to the same `x`.",
+      "context_before": [
+        "/// let x: UnsafeCell<i32> = 42.into();"
+      ],
+      "context_after": [
+        "/// let (p1, p2): (&UnsafeCell<i32>, &UnsafeCell<i32>) = (&x, &x);"
+      ]
+    },
+    {
+      "id": "library/core/src/cell.rs:2271:4959fa52399f",
+      "file": "library/core/src/cell.rs",
+      "line": 2271,
+      "source": "///     // SAFETY: within this scope there are no other references to `x`'s contents,",
+      "context_before": [
+        "/// unsafe {"
+      ],
+      "context_after": [
+        "///     // so ours is effectively unique."
+      ]
+    },
+    {
+      "id": "library/core/src/cell.rs:2272:5da5360495a0",
+      "file": "library/core/src/cell.rs",
+      "line": 2272,
+      "source": "///     // so ours is effectively unique.",
+      "context_before": [
+        "///     // SAFETY: within this scope there are no other references to `x`'s contents,"
+      ],
+      "context_after": [
+        "///     let p1_exclusive: &mut i32 = &mut *p1.get(); // -- borrow --+"
+      ]
+    },
+    {
+      "id": "library/core/src/cell.rs:2275:838175c4194b",
+      "file": "library/core/src/cell.rs",
+      "line": 2275,
+      "source": "/// } // <---------- cannot go beyond this point -------------------+",
+      "context_before": [
+        "///     *p1_exclusive += 27; //                                     |"
+      ],
+      "context_after": [
+        "///"
+      ]
+    },
+    {
+      "id": "library/core/src/cell.rs:2278:abbff1a46d1c",
+      "file": "library/core/src/cell.rs",
+      "line": 2278,
+      "source": "///     // SAFETY: within this scope nobody expects to have exclusive access to `x`'s contents,",
+      "context_before": [
+        "/// unsafe {"
+      ],
+      "context_after": [
+        "///     // so we can have multiple shared accesses concurrently."
+      ]
+    },
+    {
+      "id": "library/core/src/cell.rs:2279:b175c4d76ee4",
+      "file": "library/core/src/cell.rs",
+      "line": 2279,
+      "source": "///     // so we can have multiple shared accesses concurrently.",
+      "context_before": [
+        "///     // SAFETY: within this scope nobody expects to have exclusive access to `x`'s contents,"
+      ],
+      "context_after": [
+        "///     let p2_shared: &i32 = &*p2.get();"
+      ]
+    },
+    {
+      "id": "library/core/src/cell.rs:2292:8435fe8b54f5",
+      "file": "library/core/src/cell.rs",
+      "line": 2292,
+      "source": "/// // with exclusive accesses, `UnsafeCell` is a transparent no-op wrapper, so no need for",
+      "context_before": [
+        "/// #![forbid(unsafe_code)]"
+      ],
+      "context_after": [
+        "/// // `unsafe` here."
+      ]
+    },
+    {
+      "id": "library/core/src/cell.rs:2293:93293c5b5ce3",
+      "file": "library/core/src/cell.rs",
+      "line": 2293,
+      "source": "/// // `unsafe` here.",
+      "context_before": [
+        "/// // with exclusive accesses, `UnsafeCell` is a transparent no-op wrapper, so no need for"
+      ],
+      "context_after": [
+        "/// use std::cell::UnsafeCell;"
+      ]
+    },
+    {
+      "id": "library/core/src/cell.rs:2298:64890b6f08dd",
+      "file": "library/core/src/cell.rs",
+      "line": 2298,
+      "source": "/// // Get a compile-time-checked unique reference to `x`.",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "/// let p_unique: &mut UnsafeCell<i32> = &mut x;"
+      ]
+    },
+    {
+      "id": "library/core/src/cell.rs:2300:92bfb2a38f31",
+      "file": "library/core/src/cell.rs",
+      "line": 2300,
+      "source": "/// // With an exclusive reference, we can mutate the contents for free.",
+      "context_before": [
+        "/// let p_unique: &mut UnsafeCell<i32> = &mut x;"
+      ],
+      "context_after": [
+        "/// *p_unique.get_mut() = 0;"
+      ]
+    },
+    {
+      "id": "library/core/src/cell.rs:2302:a2c46afe730b",
+      "file": "library/core/src/cell.rs",
+      "line": 2302,
+      "source": "/// // Or, equivalently:",
+      "context_before": [
+        "/// *p_unique.get_mut() = 0;"
+      ],
+      "context_after": [
+        "/// x = UnsafeCell::new(0);"
+      ]
+    },
+    {
+      "id": "library/core/src/cell.rs:2305:1b4cb5ea1bbe",
+      "file": "library/core/src/cell.rs",
+      "line": 2305,
+      "source": "/// // When we own the value, we can extract the contents for free.",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "/// let contents: i32 = x.into_inner();"
+      ]
+    },
+    {
+      "id": "library/core/src/cell.rs:2487:d1ffc220957d",
+      "file": "library/core/src/cell.rs",
+      "line": 2487,
+      "source": "    /// // avoid below which references to uninitialized data",
+      "context_before": [
+        "    /// unsafe { UnsafeCell::raw_get(m.as_ptr()).write(5); }"
+      ],
+      "context_after": [
+        "    /// // unsafe { UnsafeCell::get(&*m.as_ptr()).write(5); }"
+      ]
+    },
+    {
+      "id": "library/core/src/cell/covariant_unsafe_cell.rs:145:532e7e88da60",
+      "file": "library/core/src/cell/covariant_unsafe_cell.rs",
+      "line": 145,
+      "source": "    /// // avoid below which references to uninitialized data",
+      "context_before": [
+        "    /// unsafe { CovariantUnsafeCell::raw_get(m.as_ptr()).write(5); }"
+      ],
+      "context_after": [
+        "    /// // unsafe { CovariantUnsafeCell::get(&*m.as_ptr()).write(5); }"
+      ]
+    },
+    {
+      "id": "library/core/src/cell/lazy.rs:47:58225e75992b",
+      "file": "library/core/src/cell/lazy.rs",
+      "line": 47,
+      "source": "/// // Prints:",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "/// //   ready"
+      ]
+    },
+    {
+      "id": "library/core/src/cell/once.rs:289:7e5e3c3d9c20",
+      "file": "library/core/src/cell/once.rs",
+      "line": 289,
+      "source": "    /// // Failed attempts to initialize the cell do not change its contents",
+      "context_before": [
+        "    ///"
+      ],
+      "context_after": [
+        "    /// assert!(cell.get_mut_or_try_init(|| \"not a number!\".parse()).is_err());"
+      ]
+    },
+    {
+      "id": "library/core/src/char/convert.rs:113:3f622a3cc7a2",
+      "file": "library/core/src/char/convert.rs",
+      "line": 113,
+      "source": "    /// let a = 'ÿ'; // U+00FF",
+      "context_before": [
+        "    /// ```"
+      ],
+      "context_after": [
+        "    /// let b = 'Ā'; // U+0100"
+      ]
+    },
+    {
+      "id": "library/core/src/char/convert.rs:175:bba38b999d50",
+      "file": "library/core/src/char/convert.rs",
+      "line": 175,
+      "source": "    /// let a = '\\u{FFFF}'; // Always succeeds.",
+      "context_before": [
+        "    /// ```"
+      ],
+      "context_after": [
+        "    /// let b = '\\u{10FFFF}'; // Conditionally succeeds."
+      ]
+    },
+    {
+      "id": "library/core/src/char/convert.rs:176:f48568480a72",
+      "file": "library/core/src/char/convert.rs",
+      "line": 176,
+      "source": "    /// let b = '\\u{10FFFF}'; // Conditionally succeeds.",
+      "context_before": [
+        "    /// let a = '\\u{FFFF}'; // Always succeeds."
+      ],
+      "context_after": [
+        "    ///"
+      ]
+    },
+    {
+      "id": "library/core/src/char/methods.rs:120:875d1be30f67",
+      "file": "library/core/src/char/methods.rs",
+      "line": 120,
+      "source": "    /// // 𝄞mus<invalid>ic<invalid>",
+      "context_before": [
+        "    /// ```"
+      ],
+      "context_after": [
+        "    /// let v = ["
+      ]
+    },
+    {
+      "id": "library/core/src/char/methods.rs:142:53c9de0c91be",
+      "file": "library/core/src/char/methods.rs",
+      "line": 142,
+      "source": "    /// // 𝄞mus<invalid>ic<invalid>",
+      "context_before": [
+        "    /// ```"
+      ],
+      "context_after": [
+        "    /// let v = ["
+      ]
+    },
+    {
+      "id": "library/core/src/char/methods.rs:271:4787f46630e8",
+      "file": "library/core/src/char/methods.rs",
+      "line": 271,
+      "source": "    /// // Decimal 11 is a single digit in base 16",
+      "context_before": [
+        "    ///"
+      ],
+      "context_after": [
+        "    /// let c = char::from_digit(11, 16);"
+      ]
+    },
+    {
+      "id": "library/core/src/char/methods.rs:288:7f483c0d79bc",
+      "file": "library/core/src/char/methods.rs",
+      "line": 288,
+      "source": "    /// // this panics",
+      "context_before": [
+        "    /// ```should_panic"
+      ],
+      "context_after": [
+        "    /// let _c = char::from_digit(1, 37);"
+      ]
+    },
+    {
+      "id": "library/core/src/char/methods.rs:336:c93519e1c32c",
+      "file": "library/core/src/char/methods.rs",
+      "line": 336,
+      "source": "    /// // this panics",
+      "context_before": [
+        "    /// ```should_panic"
+      ],
+      "context_after": [
+        "    /// '1'.is_digit(37);"
+      ]
+    },
+    {
+      "id": "library/core/src/char/methods.rs:343:e4a80e69e0b1",
+      "file": "library/core/src/char/methods.rs",
+      "line": 343,
+      "source": "    /// // this panics",
+      "context_before": [
+        "    /// ```should_panic"
+      ],
+      "context_after": [
+        "    /// '1'.is_digit(1);"
+      ]
+    },
+    {
+      "id": "library/core/src/char/methods.rs:394:ce8409fd44a6",
+      "file": "library/core/src/char/methods.rs",
+      "line": 394,
+      "source": "    /// // this panics",
+      "context_before": [
+        "    /// ```should_panic"
+      ],
+      "context_after": [
+        "    /// let _ = '1'.to_digit(37);"
+      ]
+    }
+  ]
+}

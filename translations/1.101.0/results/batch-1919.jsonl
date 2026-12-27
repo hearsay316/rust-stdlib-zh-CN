@@ -1,0 +1,33 @@
+{"id":"library/alloc/src/rcs/rc.rs:177:0046bf1afb8c","translation":"//!     // `Gadget` 向量（能自动变长的列表）放进一个 `RefCell` 里，这样我们就能通过"}
+{"id":"library/alloc/src/rcs/rc.rs:178:fc805ad92e28","translation":"//!     // 一个共享引用来修改它。"}
+{"id":"library/alloc/src/rcs/rc.rs:186:25f5b16b507a","translation":"//!     // 和之前一样，创建属于 `gadget_owner` 的 `Gadget`。"}
+{"id":"library/alloc/src/rcs/rc.rs:200:8b77ce267647","translation":"//!     // 把这些 `Gadget` 加到它们的 `Owner` 里。"}
+{"id":"library/alloc/src/rcs/rc.rs:206:8cafe804d4c9","translation":"//!         // `RefCell` 的动态借用（运行时才检查的借用）到这里结束。"}
+{"id":"library/alloc/src/rcs/rc.rs:209:5fca9e96f967","translation":"//!     // 遍历我们的 `Gadget`，把它们的详细信息打印出来。"}
+{"id":"library/alloc/src/rcs/rc.rs:212:08459d977705","translation":"//!         // `gadget_weak` 是一个 `Weak<Gadget>`。由于 `Weak` 指针不能"}
+{"id":"library/alloc/src/rcs/rc.rs:213:14b3abef3576","translation":"//!         // 保证那块内存仍然存在，所以我们需要调用"}
+{"id":"library/alloc/src/rcs/rc.rs:214:2b6710751ac9","translation":"//!         // `upgrade`，它会返回一个 `Option<Rc<Gadget>>`。"}
+{"id":"library/alloc/src/rcs/rc.rs:216:0ca4346da1e8","translation":"//!         // 在这个例子中，我们知道那块内存仍然存在，所以只需简单地"}
+{"id":"library/alloc/src/rcs/rc.rs:217:cc9e30db897a","translation":"//!         // 对这个 `Option` 调用 `unwrap`。在更复杂的程序里，你可能"}
+{"id":"library/alloc/src/rcs/rc.rs:218:8213bfdae55b","translation":"//!         // 需要对 `None` 结果做妥善的错误处理（而不是直接崩溃）。"}
+{"id":"library/alloc/src/rcs/rc.rs:224:85950aeb0381","translation":"//!     // 在函数末尾，`gadget_owner`、`gadget1` 和 `gadget2`"}
+{"id":"library/alloc/src/rcs/rc.rs:225:e8b5b05ebefe","translation":"//!     // 都被销毁了。现在没有任何强（`Rc`）指针指向这些"}
+{"id":"library/alloc/src/rcs/rc.rs:226:efd99bf4bded","translation":"//!     // gadget 了，所以它们也被销毁。于是 Gadget Man 的引用计数"}
+{"id":"library/alloc/src/rcs/rc.rs:227:e7f5a505f8b3","translation":"//!     // 变成 0，他也被销毁了。"}
+{"id":"library/alloc/src/rcs/rc.rs:477:cc507a4f499c","translation":"    ///     /// 构造一个引用计数（记录有多少处共用同一个值）的 Gadget。"}
+{"id":"library/alloc/src/rcs/rc.rs:479:38132120bc85","translation":"    ///         // `me` 是一个 `Weak<Gadget>`，指向我们正在构造的"}
+{"id":"library/alloc/src/rcs/rc.rs:480:851f4cdcc778","translation":"    ///         // `Rc` 新分配出来的那块内存。"}
+{"id":"library/alloc/src/rcs/rc.rs:482:4c67a107e1b7","translation":"    ///             // 在这里创建真正的结构体。"}
+{"id":"library/alloc/src/rcs/rc.rs:487:67476768b5f5","translation":"    ///     /// 返回一个指向 Self 的引用计数指针。"}
+{"id":"library/alloc/src/rcs/rc.rs:512:2f3fde4ecb51","translation":"    /// // 延迟初始化（先创建，之后再写入值）："}
+{"id":"library/alloc/src/rcs/rc.rs:602:f43ef3e7733c","translation":"    /// // 延迟初始化："}
+{"id":"library/alloc/src/rcs/rc.rs:705:ae5a7d176d2f","translation":"    ///     // 延迟初始化："}
+{"id":"library/alloc/src/rcs/rc.rs:887:ea71a33deabf","translation":"    ///     // 延迟初始化："}
+{"id":"library/alloc/src/rcs/rc.rs:1152:d00310598e46","translation":"    /// // 延迟初始化："}
+{"id":"library/alloc/src/rcs/rc.rs:1218:cd3d193a0f18","translation":"    ///     // 延迟初始化："}
+{"id":"library/alloc/src/rcs/rc.rs:1328:795868922b2c","translation":"    /// // 延迟初始化："}
+{"id":"library/alloc/src/rcs/rc.rs:1461:72267877d258","translation":"    /// // 延迟初始化："}
+{"id":"library/alloc/src/rcs/rc.rs:1522:d2086d728394","translation":"    ///     // 转回 `Rc`，避免内存泄漏（内存一直没被释放）。"}
+{"id":"library/alloc/src/rcs/rc.rs:1526:2a4a24626283","translation":"    ///     // 再调用 `Rc::from_raw(x_ptr)` 就是内存不安全的（可能访问无效的内存）。"}
+{"id":"library/alloc/src/rcs/rc.rs:1529:b0bcc5b356d8","translation":"    /// // 上面 `x` 离开作用域（所在代码块结束）时，这块内存已经被释放了，所以 `x_ptr` 现在悬空（指向已释放的内存）！"}
+{"id":"library/alloc/src/rcs/rc.rs:1675:124f3f368bcd","translation":"    ///     // 转回 `Rc`，避免内存泄漏。"}

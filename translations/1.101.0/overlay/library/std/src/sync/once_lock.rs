@@ -32,10 +32,10 @@ use crate::sync::Once;
 ///
 /// static CELL: OnceLock<usize> = OnceLock::new();
 ///
-/// // `OnceLock` has not been written to yet.
+/// // `OnceLock` 还没有被写入过。
 /// assert!(CELL.get().is_none());
 ///
-/// // Spawn a thread and write to `OnceLock`.
+/// // 另起一个线程（独立运行的一段程序），往 `OnceLock` 里写入。
 /// std::thread::spawn(|| {
 ///     let value = CELL.get_or_init(|| 12345);
 ///     assert_eq!(value, &12345);
@@ -43,7 +43,7 @@ use crate::sync::Once;
 /// .join()
 /// .unwrap();
 ///
-/// // `OnceLock` now contains the value.
+/// // 现在 `OnceLock` 里有值了。
 /// assert_eq!(
 ///     CELL.get(),
 ///     Some(&12345),
@@ -65,8 +65,8 @@ use crate::sync::Once;
 ///         OnceList { data: OnceLock::new(), next: OnceLock::new() }
 ///     }
 ///     fn push(&self, value: T) {
-///         // FIXME: this impl is concise, but is also slow for long lists or many threads.
-///         // as an exercise, consider how you might improve on it while preserving the behavior
+///         // FIXME: 这个实现很简洁，但列表很长或者线程很多时也会很慢。
+///         // 作为练习，想一想怎样在保持行为不变的前提下改进它
 ///         if let Err(value) = self.data.set(value) {
 ///             let next = self.next.get_or_init(|| Box::new(OnceList::new()));
 ///             next.push(value)
@@ -82,7 +82,7 @@ use crate::sync::Once;
 ///     }
 /// }
 ///
-/// // Let's exercise this new Sync append-only list by doing a little counting
+/// // 我们来做点简单的计数，试一试这个新的 Sync 只追加（append-only，只能在末尾添加）列表
 /// static LIST: OnceList<u32> = OnceList::new();
 /// static COUNTER: AtomicU32 = AtomicU32::new(0);
 ///
@@ -160,7 +160,7 @@ impl<T> OnceLock<T> {
     ///
     /// assert_eq!(CELL.get(), Some(&1));
     ///
-    /// // Already initialized, so this closure never runs.
+    /// // 已经初始化过了，所以这个闭包（能当作值传递的函数）永远不会运行。
     /// assert_eq!(CELL.get_or_init(|| panic!("Kaboom!")), &1);
     /// ```
     #[inline]
@@ -462,7 +462,7 @@ impl<T> OnceLock<T> {
     ///
     /// let mut cell: OnceLock<u32> = OnceLock::new();
     ///
-    /// // Failed attempts to initialize the cell do not change its contents
+    /// // 试图初始化 cell 但失败了，并不会改变它的内容
     /// assert!(cell.get_mut_or_try_init(|| "not a number!".parse()).is_err());
     /// assert!(cell.get().is_none());
     ///

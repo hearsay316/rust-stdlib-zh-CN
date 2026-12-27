@@ -886,9 +886,9 @@ pub const fn forget<T: ?Sized>(_: T);
 /// fn foo() -> i32 {
 ///     0
 /// }
-/// // Crucially, we `as`-cast to a raw pointer before `transmute`ing to a function pointer.
-/// // This avoids an integer-to-pointer `transmute`, which can be problematic.
-/// // Transmuting between raw pointers and function pointers (i.e., two pointer types) is fine.
+/// // 关键在于，我们在 `transmute` 成函数指针之前，先用 `as` 转换成裸指针。
+/// // 这样就避免了从整数到指针的 `transmute`，那种做法可能有问题。
+/// // 在裸指针和函数指针之间（也就是两种指针类型之间）做 transmute 是可以的。
 /// let pointer = foo as fn() -> i32 as *const ();
 /// let function = unsafe {
 ///     std::mem::transmute::<*const (), fn() -> i32>(pointer)
@@ -929,7 +929,7 @@ pub const fn forget<T: ?Sized>(_: T);
 ///
 /// // use `u32::from_ne_bytes` instead
 /// let num = u32::from_ne_bytes(raw_bytes);
-/// // or use `u32::from_le_bytes` or `u32::from_be_bytes` to specify the endianness
+/// // 或者使用 `u32::from_le_bytes` 或 `u32::from_be_bytes` 来指定字节序（多字节数据在内存里的排列顺序）
 /// let num = u32::from_le_bytes(raw_bytes);
 /// assert_eq!(num, 0x12345678);
 /// let num = u32::from_be_bytes(raw_bytes);
@@ -944,7 +944,7 @@ pub const fn forget<T: ?Sized>(_: T);
 ///     std::mem::transmute::<&i32, usize>(ptr)
 /// };
 ///
-/// // Use an `as` cast instead
+/// // 改用 `as` 强制转换
 /// let ptr_num_cast = ptr as *const i32 as usize;
 /// ```
 ///
@@ -966,7 +966,7 @@ pub const fn forget<T: ?Sized>(_: T);
 ///     std::mem::transmute::<*mut i32, &mut i32>(ptr)
 /// };
 ///
-/// // Use a reborrow instead
+/// // 改用重借用（reborrow）
 /// let ref_casted = unsafe { &mut *ptr };
 /// ```
 ///
@@ -978,24 +978,24 @@ pub const fn forget<T: ?Sized>(_: T);
 ///     std::mem::transmute::<&mut i32, &mut u32>(ptr)
 /// };
 ///
-/// // Now, put together `as` and reborrowing - note the chaining of `as`
-/// // `as` is not transitive
+/// // 现在，把 `as` 和重借用组合起来——注意 `as` 的链式调用
+/// // `as` 不满足传递性
 /// let val_casts = unsafe { &mut *(ptr as *mut i32 as *mut u32) };
 /// ```
 ///
 /// 把 `&str` 变成 `&[u8]`：
 ///
 /// ```
-/// // this is not a good way to do this.
+/// // 这不是做这件事的好办法。
 /// let slice = unsafe { std::mem::transmute::<&str, &[u8]>("Rust") };
 /// assert_eq!(slice, &[82, 117, 115, 116]);
 ///
-/// // You could use `str::as_bytes`
+/// // 你可以使用 `str::as_bytes`
 /// let slice = "Rust".as_bytes();
 /// assert_eq!(slice, &[82, 117, 115, 116]);
 ///
-/// // Or, just use a byte string, if you have control over the string
-/// // literal
+/// // 或者直接用字节字符串，前提是你能控制这个字符串
+/// // 字面量（直接写在代码里的值）。
 /// assert_eq!(b"Rust", &[82, 117, 115, 116]);
 /// ```
 ///
@@ -1011,31 +1011,31 @@ pub const fn forget<T: ?Sized>(_: T);
 /// let store = [0, 1, 2, 3];
 /// let v_orig = store.iter().collect::<Vec<&i32>>();
 ///
-/// // clone the vector as we will reuse them later
+/// // 克隆这个向量，因为之后我们还要再用它
 /// let v_clone = v_orig.clone();
 ///
-/// // Using transmute: this relies on the unspecified data layout of `Vec`, which is a
-/// // bad idea and could cause Undefined Behavior.
-/// // However, it is no-copy.
+/// // 使用 transmute：这依赖于 `Vec` 未明确规定的数据布局，这是个
+/// // 坏主意，而且可能导致未定义行为。
+/// // 不过，它不会产生拷贝。
 /// let v_transmuted = unsafe {
 ///     std::mem::transmute::<Vec<&i32>, Vec<Option<&i32>>>(v_clone)
 /// };
 ///
 /// let v_clone = v_orig.clone();
 ///
-/// // This is the suggested, safe way.
-/// // It may copy the entire vector into a new one though, but also may not.
+/// // 这是推荐的、安全的做法。
+/// // 不过它可能会把整个向量拷贝到一个新向量里，也可能不会。
 /// let v_collected = v_clone.into_iter()
 ///                          .map(Some)
 ///                          .collect::<Vec<Option<&i32>>>();
 ///
 /// let v_clone = v_orig.clone();
 ///
-/// // This is the proper no-copy, unsafe way of "transmuting" a `Vec`, without relying on the
-/// // data layout. Instead of literally calling `transmute`, we perform a pointer cast, but
-/// // in terms of converting the original inner type (`&i32`) to the new one (`Option<&i32>`),
-/// // this has all the same caveats. Besides the information provided above, also consult the
-/// // [`from_raw_parts`] documentation.
+/// // 这是对 `Vec` 做“transmute”的正确做法：不拷贝，但是 unsafe，而且不依赖于
+/// // 数据布局。我们并不是真的去调用 `transmute`，而是做一次指针转换，但
+/// // 就把原来的元素类型（`&i32`）转换成新的类型（`Option<&i32>`）这件事而言，
+/// // 它有着完全相同的注意事项。除了上面提供的信息之外，也请参阅
+/// // [`from_raw_parts`] 的文档。
 /// let (ptr, len, capacity) = v_clone.into_raw_parts();
 /// let v_from_raw = unsafe {
 ///     Vec::from_raw_parts(ptr.cast::<*mut Option<&i32>>(), len, capacity)
@@ -1049,37 +1049,37 @@ pub const fn forget<T: ?Sized>(_: T);
 /// ```
 /// use std::{slice, mem};
 ///
-/// // There are multiple ways to do this, and there are multiple problems
-/// // with the following (transmute) way.
+/// // 做这件事有多种方法，而下面的（transmute）做法
+/// // 则有多个问题。
 /// fn split_at_mut_transmute<T>(slice: &mut [T], mid: usize)
 ///                              -> (&mut [T], &mut [T]) {
 ///     let len = slice.len();
 ///     assert!(mid <= len);
 ///     unsafe {
 ///         let slice2 = mem::transmute::<&mut [T], &mut [T]>(slice);
-///         // first: transmute is not type safe; all it checks is that T and
-///         // U are of the same size. Second, right here, you have two
-///         // mutable references pointing to the same memory.
+///         // 第一，transmute 不是类型安全的；它只检查 T 和
+///         // U 的大小相同。第二，就在这里，你有两个
+///         // 可变引用指向同一块内存。
 ///         (&mut slice[0..mid], &mut slice2[mid..len])
 ///     }
 /// }
 ///
-/// // This gets rid of the type safety problems; `&mut *` will *only* give
-/// // you a `&mut T` from a `&mut T` or `*mut T`.
+/// // 这样就消除了类型安全问题；`&mut *` *只*会
+/// // 从 `&mut T` 或 `*mut T` 给出一个 `&mut T`。
 /// fn split_at_mut_casts<T>(slice: &mut [T], mid: usize)
 ///                          -> (&mut [T], &mut [T]) {
 ///     let len = slice.len();
 ///     assert!(mid <= len);
 ///     unsafe {
 ///         let slice2 = &mut *(slice as *mut [T]);
-///         // however, you still have two mutable references pointing to
-///         // the same memory.
+///         // 不过，你仍然有两个可变引用指向
+///         // 同一块内存。
 ///         (&mut slice[0..mid], &mut slice2[mid..len])
 ///     }
 /// }
 ///
-/// // This is how the standard library does it. This is the best method, if
-/// // you need to do something like this
+/// // 标准库就是这样做的。这是最好的方法，前提是
+/// // 你需要做类似的事情
 /// fn split_at_stdlib<T>(to_split: &mut [T], mid: usize)
 ///                       -> (&mut [T], &mut [T]) {
 ///     let len = to_split.len();
@@ -1088,10 +1088,10 @@ pub const fn forget<T: ?Sized>(_: T);
 ///         let ptr = to_split.as_mut_ptr();
 ///         let fst = slice::from_raw_parts_mut(ptr, mid);
 ///         let snd = slice::from_raw_parts_mut(ptr.add(mid), len - mid);
-///         // The function now has three mutable references to overlapping memory:
-///         // `to_split`, `fst`, and `snd`.
-///         // `to_split` is never used after `let ptr = ...` so it can be treated as "dead".
-///         // This leaves two "live" mutable slice references, `fst` and `snd`, with no overlap.
+///         // 现在这个函数有三个指向重叠内存的可变引用：
+///         // `to_split`、`fst` 和 `snd`。
+///         // `to_split` 在 `let ptr = ...` 之后再也没被用到，所以可以把它当作"死的"。
+///         // 这样就剩下两个"活的"可变切片引用，`fst` 和 `snd`，它们互不重叠。
 ///         (fst, snd)
 ///     }
 /// }
@@ -2501,17 +2501,17 @@ pub const fn black_box<T>(dummy: T) -> T;
 /// # #![allow(internal_features)]
 /// use std::intrinsics::const_eval_select;
 ///
-/// // Standard library
+/// // 标准库
 /// pub const fn inconsistent() -> i32 {
 ///     fn runtime() -> i32 { 1 }
 ///     const fn compiletime() -> i32 { 2 }
 ///
-///     // ⚠ This code violates the required equivalence of `compiletime`
-///     // and `runtime`.
+///     // ⚠ 这段代码违反了 `compiletime`
+///     // 与 `runtime` 必须等价的要求。
 ///     const_eval_select((), compiletime, runtime)
 /// }
 ///
-/// // User Crate
+/// // 用户 crate
 /// const X: i32 = inconsistent();
 /// let x = inconsistent();
 /// assert_eq!(x, X);
@@ -2535,9 +2535,9 @@ where
 /// const_eval_select!(
 ///     @capture { arg1: i32 = some_expr, arg2: T = other_expr } -> U:
 ///     if const #[attributes_for_const_arm] {
-///         // Compile-time code goes here.
+///         // 编译时执行的代码写在这里。
 ///     } else #[attributes_for_runtime_arm] {
-///         // Run-time code goes here.
+///         // 运行时执行的代码写在这里。
 ///     }
 /// )
 /// ```

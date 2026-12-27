@@ -1,0 +1,417 @@
+{
+  "schema_version": 1,
+  "batch_id": "1923",
+  "model": "zai-api/GLM-5.4",
+  "reasoning_effort": "max",
+  "output_format": "JSONL，每行一个对象：{\"id\":\"原条目编号\",\"translation\":\"保留注释前缀的中文译文\"}",
+  "items": [
+    {
+      "id": "library/alloc/src/string.rs:2894:328954c6277a",
+      "file": "library/alloc/src/string.rs",
+      "line": 2894,
+      "source": "/// // `a` is moved and can no longer be used here.",
+      "context_before": [
+        "/// let c = a + &b;"
+      ],
+      "context_after": [
+        "/// ```"
+      ]
+    },
+    {
+      "id": "library/alloc/src/string.rs:2903:450d615f91f2",
+      "file": "library/alloc/src/string.rs",
+      "line": 2903,
+      "source": "/// // `a` is still valid here.",
+      "context_before": [
+        "/// let c = a.clone() + &b;"
+      ],
+      "context_after": [
+        "/// ```"
+      ]
+    },
+    {
+      "id": "library/alloc/src/string.rs:3456:6ec7855663f1",
+      "file": "library/alloc/src/string.rs",
+      "line": 3456,
+      "source": "    /// // If the string is not owned...",
+      "context_before": [
+        "    /// # use std::borrow::Cow;"
+      ],
+      "context_after": [
+        "    /// let cow: Cow<'_, str> = Cow::Borrowed(\"eggplant\");"
+      ]
+    },
+    {
+      "id": "library/alloc/src/string.rs:3458:8683e510d0a6",
+      "file": "library/alloc/src/string.rs",
+      "line": 3458,
+      "source": "    /// // It will allocate on the heap and copy the string.",
+      "context_before": [
+        "    /// let cow: Cow<'_, str> = Cow::Borrowed(\"eggplant\");"
+      ],
+      "context_after": [
+        "    /// let owned: String = String::from(cow);"
+      ]
+    },
+    {
+      "id": "library/alloc/src/task.rs:60:55e3e6e41c6f",
+      "file": "library/alloc/src/task.rs",
+      "line": 60,
+      "source": "/// /// A waker that wakes up the current thread when called.",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "/// struct ThreadWaker(Thread);"
+      ]
+    },
+    {
+      "id": "library/alloc/src/task.rs:69:b00b81497e4c",
+      "file": "library/alloc/src/task.rs",
+      "line": 69,
+      "source": "/// /// Run a future to completion on the current thread.",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "/// fn block_on<T>(fut: impl Future<Output = T>) -> T {"
+      ]
+    },
+    {
+      "id": "library/alloc/src/task.rs:71:1e2ddf810d79",
+      "file": "library/alloc/src/task.rs",
+      "line": 71,
+      "source": "///     // Pin the future so it can be polled.",
+      "context_before": [
+        "/// fn block_on<T>(fut: impl Future<Output = T>) -> T {"
+      ],
+      "context_after": [
+        "///     let mut fut = pin!(fut);"
+      ]
+    },
+    {
+      "id": "library/alloc/src/task.rs:74:424e17e8b503",
+      "file": "library/alloc/src/task.rs",
+      "line": 74,
+      "source": "///     // Create a new context to be passed to the future.",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "///     let t = thread::current();"
+      ]
+    },
+    {
+      "id": "library/alloc/src/task.rs:79:886ce30dfd10",
+      "file": "library/alloc/src/task.rs",
+      "line": 79,
+      "source": "///     // Run the future to completion.",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "///     loop {"
+      ]
+    },
+    {
+      "id": "library/alloc/src/task.rs:147:24a821d99958",
+      "file": "library/alloc/src/task.rs",
+      "line": 147,
+      "source": "/// waker.wake_by_ref(); // Prints \"woken\".",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "/// waker.wake();        // Prints \"woken\"."
+      ]
+    },
+    {
+      "id": "library/alloc/src/task.rs:148:ef43bb93ead9",
+      "file": "library/alloc/src/task.rs",
+      "line": 148,
+      "source": "/// waker.wake();        // Prints \"woken\".",
+      "context_before": [
+        "/// waker.wake_by_ref(); // Prints \"woken\"."
+      ],
+      "context_after": [
+        "/// ```"
+      ]
+    },
+    {
+      "id": "library/alloc/src/task.rs:258:b6c17e299067",
+      "file": "library/alloc/src/task.rs",
+      "line": 258,
+      "source": "///     // A queue containing all tasks ready to do progress",
+      "context_before": [
+        "/// thread_local! {"
+      ],
+      "context_after": [
+        "///     static RUN_QUEUE: RefCell<VecDeque<Rc<Task>>> = RefCell::default();"
+      ]
+    },
+    {
+      "id": "library/alloc/src/task.rs:291:d53af324ddbc",
+      "file": "library/alloc/src/task.rs",
+      "line": 291,
+      "source": "///             // we exit, since there are no more tasks remaining on the queue",
+      "context_before": [
+        "///         let Some(task) = RUN_QUEUE.with_borrow_mut(|queue| queue.pop_front()) else {"
+      ],
+      "context_after": [
+        "///             return;"
+      ]
+    },
+    {
+      "id": "library/alloc/src/task.rs:295:25b97fd22ff2",
+      "file": "library/alloc/src/task.rs",
+      "line": 295,
+      "source": "///         // cast the Rc<Task> into a `LocalWaker`",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "///         let local_waker: LocalWaker = task.clone().into();"
+      ]
+    },
+    {
+      "id": "library/alloc/src/task.rs:297:868783fc9e53",
+      "file": "library/alloc/src/task.rs",
+      "line": 297,
+      "source": "///         // Build the context using `ContextBuilder`",
+      "context_before": [
+        "///         let local_waker: LocalWaker = task.clone().into();"
+      ],
+      "context_after": [
+        "///         let mut cx = ContextBuilder::from_waker(Waker::noop())"
+      ]
+    },
+    {
+      "id": "library/alloc/src/task.rs:302:5c15be84c03d",
+      "file": "library/alloc/src/task.rs",
+      "line": 302,
+      "source": "///         // Poll the task",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "///         let _ = task.0"
+      ]
+    },
+    {
+      "id": "library/alloc/src/task.rs:369:6534809e6005",
+      "file": "library/alloc/src/task.rs",
+      "line": 369,
+      "source": "/// waker.wake_by_ref(); // Prints \"woken\".",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "/// waker.wake();        // Prints \"woken\"."
+      ]
+    },
+    {
+      "id": "library/alloc/src/task.rs:370:5f9a6d8db4e1",
+      "file": "library/alloc/src/task.rs",
+      "line": 370,
+      "source": "/// waker.wake();        // Prints \"woken\".",
+      "context_before": [
+        "/// waker.wake_by_ref(); // Prints \"woken\"."
+      ],
+      "context_after": [
+        "/// ```"
+      ]
+    },
+    {
+      "id": "library/alloc/src/vec/drain.rs:80:f87c8acb52ec",
+      "file": "library/alloc/src/vec/drain.rs",
+      "line": 80,
+      "source": "    /// // This call keeps 'b' and 'c' in the vec.",
+      "context_before": [
+        "    ///"
+      ],
+      "context_after": [
+        "    /// drain.keep_rest();"
+      ]
+    },
+    {
+      "id": "library/alloc/src/vec/drain.rs:83:f3d68e8e960a",
+      "file": "library/alloc/src/vec/drain.rs",
+      "line": 83,
+      "source": "    /// // If we wouldn't call `keep_rest()`,",
+      "context_before": [
+        "    ///"
+      ],
+      "context_after": [
+        "    /// // `vec` would be empty."
+      ]
+    },
+    {
+      "id": "library/alloc/src/vec/drain.rs:84:2c6d8975d221",
+      "file": "library/alloc/src/vec/drain.rs",
+      "line": 84,
+      "source": "    /// // `vec` would be empty.",
+      "context_before": [
+        "    /// // If we wouldn't call `keep_rest()`,"
+      ],
+      "context_after": [
+        "    /// assert_eq!(vec, ['b', 'c']);"
+      ]
+    },
+    {
+      "id": "library/alloc/src/vec/in_place_collect.rs:119:2fd9d7ef195e",
+      "file": "library/alloc/src/vec/in_place_collect.rs",
+      "line": 119,
+      "source": "//! /// Converts a usize vec into an isize one.",
+      "context_before": [
+        "//! # #[allow(dead_code)]"
+      ],
+      "context_after": [
+        "//! pub fn cast(vec: Vec<usize>) -> Vec<isize> {"
+      ]
+    },
+    {
+      "id": "library/alloc/src/vec/in_place_collect.rs:121:2f0b3f55fb01",
+      "file": "library/alloc/src/vec/in_place_collect.rs",
+      "line": 121,
+      "source": "//!   // Does not allocate, free or panic. On optlevel>=2 it does not loop.",
+      "context_before": [
+        "//! pub fn cast(vec: Vec<usize>) -> Vec<isize> {"
+      ],
+      "context_after": [
+        "//!   // Of course this particular case could and should be written with `into_raw_parts` and"
+      ]
+    },
+    {
+      "id": "library/alloc/src/vec/in_place_collect.rs:122:36b2976f49e4",
+      "file": "library/alloc/src/vec/in_place_collect.rs",
+      "line": 122,
+      "source": "//!   // Of course this particular case could and should be written with `into_raw_parts` and",
+      "context_before": [
+        "//!   // Does not allocate, free or panic. On optlevel>=2 it does not loop."
+      ],
+      "context_after": [
+        "//!   // `from_raw_parts` instead."
+      ]
+    },
+    {
+      "id": "library/alloc/src/vec/in_place_collect.rs:123:714b81585711",
+      "file": "library/alloc/src/vec/in_place_collect.rs",
+      "line": 123,
+      "source": "//!   // `from_raw_parts` instead.",
+      "context_before": [
+        "//!   // Of course this particular case could and should be written with `into_raw_parts` and"
+      ],
+      "context_after": [
+        "//!   vec.into_iter().map(|u| u as isize).collect()"
+      ]
+    },
+    {
+      "id": "library/alloc/src/vec/in_place_collect.rs:130:882b376b83d2",
+      "file": "library/alloc/src/vec/in_place_collect.rs",
+      "line": 130,
+      "source": "//! /// Drops remaining items in `src` and if the layouts of `T` and `U` match it",
+      "context_before": [
+        "//! # #[allow(dead_code)]"
+      ],
+      "context_after": [
+        "//! /// returns an empty Vec backed by the original allocation. Otherwise it returns a new"
+      ]
+    },
+    {
+      "id": "library/alloc/src/vec/in_place_collect.rs:131:16584c5354dd",
+      "file": "library/alloc/src/vec/in_place_collect.rs",
+      "line": 131,
+      "source": "//! /// returns an empty Vec backed by the original allocation. Otherwise it returns a new",
+      "context_before": [
+        "//! /// Drops remaining items in `src` and if the layouts of `T` and `U` match it"
+      ],
+      "context_after": [
+        "//! /// empty vec."
+      ]
+    },
+    {
+      "id": "library/alloc/src/vec/in_place_collect.rs:132:0a94e064a934",
+      "file": "library/alloc/src/vec/in_place_collect.rs",
+      "line": 132,
+      "source": "//! /// empty vec.",
+      "context_before": [
+        "//! /// returns an empty Vec backed by the original allocation. Otherwise it returns a new"
+      ],
+      "context_after": [
+        "//! pub fn recycle_allocation<T, U>(src: Vec<T>) -> Vec<U> {"
+      ]
+    },
+    {
+      "id": "library/alloc/src/vec/in_place_collect.rs:145:d0fcd2132024",
+      "file": "library/alloc/src/vec/in_place_collect.rs",
+      "line": 145,
+      "source": "//! // is equivalent to the following, but doesn't require bounds checks",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//!"
+      ]
+    },
+    {
+      "id": "library/alloc/src/vec/mod.rs:24:9b78e2d9a718",
+      "file": "library/alloc/src/vec/mod.rs",
+      "line": 24,
+      "source": "//! let v = vec![0; 10]; // ten zeroes",
+      "context_before": [
+        "//!"
+      ],
+      "context_after": [
+        "//! ```"
+      ]
+    },
+    {
+      "id": "library/alloc/src/vec/mod.rs:251:f84da0c5a52c",
+      "file": "library/alloc/src/vec/mod.rs",
+      "line": 251,
+      "source": "/// // The following is equivalent, but potentially slower:",
+      "context_before": [
+        "///"
+      ],
+      "context_after": [
+        "/// let mut vec = Vec::with_capacity(5);"
+      ]
+    },
+    {
+      "id": "library/alloc/src/vec/mod.rs:270:abbdef94feff",
+      "file": "library/alloc/src/vec/mod.rs",
+      "line": 270,
+      "source": "///     // Prints 3, 2, 1",
+      "context_before": [
+        "/// while let Some(top) = stack.pop() {"
+      ],
+      "context_after": [
+        "///     println!(\"{top}\");"
+      ]
+    },
+    {
+      "id": "library/alloc/src/vec/mod.rs:282:cb20f43076b5",
+      "file": "library/alloc/src/vec/mod.rs",
+      "line": 282,
+      "source": "/// println!(\"{}\", v[1]); // it will display '2'",
+      "context_before": [
+        "/// let v = vec![0, 2, 4, 6];"
+      ],
+      "context_after": [
+        "/// ```"
+      ]
+    },
+    {
+      "id": "library/alloc/src/vec/mod.rs:290:9d4b59717357",
+      "file": "library/alloc/src/vec/mod.rs",
+      "line": 290,
+      "source": "/// println!(\"{}\", v[6]); // it will panic!",
+      "context_before": [
+        "/// let v = vec![0, 2, 4, 6];"
+      ],
+      "context_after": [
+        "/// ```"
+      ]
+    }
+  ]
+}

@@ -47,18 +47,18 @@ union Data<T, F> {
 /// ```
 /// use std::sync::LazyLock;
 ///
-/// // Note: static items do not call [`Drop`] on program termination, so this won't be deallocated.
-/// // this is fine, as the OS can deallocate the terminated program faster than we can free memory
-/// // but tools like valgrind might report "memory leaks" as it isn't obvious this is intentional.
+/// // 注意：程序终止时静态项（用 static 声明的值）不会调用 [`Drop`]，所以它不会被释放。
+/// // 这没问题，因为操作系统释放一个已终止的程序，比我们自己释放内存还要快
+/// // 但 valgrind 这类工具可能会报告"内存泄漏"，因为这看起来并不像是有意为之。
 /// static DEEP_THOUGHT: LazyLock<String> = LazyLock::new(|| {
 /// # mod another_crate {
 /// #     pub fn great_question() -> String { "42".to_string() }
 /// # }
-///     // M3 Ultra takes about 16 million years in --release config
+///     // 在 --release 配置下，M3 Ultra 大约需要 1600 万年
 ///     another_crate::great_question()
 /// });
 ///
-/// // The `String` is built, stored in the `LazyLock`, and returned as `&String`.
+/// // 这个 `String` 被构建出来，存进 `LazyLock`，并以 `&String` 的形式返回。
 /// let _ = &*DEEP_THOUGHT;
 /// ```
 ///
@@ -335,7 +335,7 @@ impl<T, F> LazyLock<T, F> {
     ///
     /// let lazy = LazyLock::new(|| 42);
     ///
-    /// // Initialize the lazy.
+    /// // 初始化这个惰性值（用到时才真正初始化的值）。
     /// let _ = &*lazy;
     ///
     /// let value = unsafe { LazyLock::get_unchecked(&lazy) };
@@ -364,7 +364,7 @@ impl<T, F> LazyLock<T, F> {
     ///
     /// let mut lazy = LazyLock::new(|| 42);
     ///
-    /// // Initialize the lazy.
+    /// // 初始化这个惰性值（用到时才真正初始化的值）。
     /// let _ = &*lazy;
     ///
     /// let value = unsafe { LazyLock::get_unchecked_mut(&mut lazy) };

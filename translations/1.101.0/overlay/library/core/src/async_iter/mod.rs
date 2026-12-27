@@ -73,34 +73,34 @@
 //! # use core::task::{Context, Poll};
 //! # use core::pin::Pin;
 //!
-//! // First, the struct:
+//! // 首先，是结构体：
 //!
-//! /// An async iterator which counts from one to five
+//! /// 一个从一数到五的异步迭代器（异步地逐个给出值）
 //! struct Counter {
 //!     count: usize,
 //! }
 //!
-//! // we want our count to start at one, so let's add a new() method to help.
-//! // This isn't strictly necessary, but is convenient. Note that we start
-//! // `count` at zero, we'll see why in `poll_next()`'s implementation below.
+//! // 我们希望计数从一开始，所以加一个 new() 方法来帮忙。
+//! // 这不是严格必需的，但很方便。注意我们让
+//! // `count` 从零开始，为什么这样做，看看下面 `poll_next()` 的实现就明白了。
 //! impl Counter {
 //!     fn new() -> Counter {
 //!         Counter { count: 0 }
 //!     }
 //! }
 //!
-//! // Then, we implement `AsyncIterator` for our `Counter`:
+//! // 然后，我们为 `Counter` 实现 `AsyncIterator`：
 //!
 //! impl AsyncIterator for Counter {
-//!     // we will be counting with usize
+//!     // 我们将用 usize 来计数
 //!     type Item = usize;
 //!
-//!     // poll_next() is the only required method
+//!     // poll_next() 是唯一必须实现的方法
 //!     fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-//!         // Increment our count. This is why we started at zero.
+//!         // 把计数加一。这就是我们从零开始的原因。
 //!         self.count += 1;
 //!
-//!         // Check to see if we've finished counting or not.
+//!         // 检查我们是否已经数完了。
 //!         if self.count < 6 {
 //!             Poll::Ready(Some(self.count))
 //!         } else {

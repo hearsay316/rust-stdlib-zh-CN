@@ -40,7 +40,7 @@ use core::task::{Context, Poll};
 /// fn require_send_sync<T: Send + Sync>() {}
 ///
 /// require_send::<Inbox>();      // compiled
-/// require_send_sync::<Inbox>(); // compile-failed
+/// require_send_sync::<Inbox>(); // 编译失败
 /// ```
 ///
 /// `SyncView` 让这个值变成 `Sync` 的，同时又不会夺走这个结构体

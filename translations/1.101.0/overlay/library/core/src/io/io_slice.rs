@@ -81,7 +81,7 @@ impl<'a> IoSliceMut<'a> {
     /// let mut data = [1; 8];
     /// let mut buf = IoSliceMut::new(&mut data);
     ///
-    /// // Mark 3 bytes as read.
+    /// // 把 3 个字节标记为已读。
     /// buf.advance(3);
     /// assert_eq!(buf.deref(), [1; 5].as_ref());
     /// ```
@@ -120,7 +120,7 @@ impl<'a> IoSliceMut<'a> {
     ///     IoSliceMut::new(&mut buf3),
     /// ][..];
     ///
-    /// // Mark 10 bytes as read.
+    /// // 把 10 个字节标记为已读。
     /// IoSliceMut::advance_slices(&mut bufs, 10);
     /// assert_eq!(bufs[0].deref(), [2; 14].as_ref());
     /// assert_eq!(bufs[1].deref(), [3; 8].as_ref());
@@ -242,7 +242,7 @@ impl<'a> IoSlice<'a> {
     /// let data = [1; 8];
     /// let mut buf = IoSlice::new(&data);
     ///
-    /// // Mark 3 bytes as read.
+    /// // 把 3 个字节标记为已读。
     /// buf.advance(3);
     /// assert_eq!(buf.deref(), [1; 5].as_ref());
     /// ```
@@ -281,7 +281,7 @@ impl<'a> IoSlice<'a> {
     ///     IoSlice::new(&buf3),
     /// ][..];
     ///
-    /// // Mark 10 bytes as written.
+    /// // 把 10 个字节标记为已写入。
     /// IoSlice::advance_slices(&mut bufs, 10);
     /// assert_eq!(bufs[0].deref(), [2; 14].as_ref());
     /// assert_eq!(bufs[1].deref(), [3; 8].as_ref());
@@ -328,7 +328,7 @@ impl<'a> IoSlice<'a> {
     /// let mut io_slice = IoSlice::new(data);
     /// let tail = &io_slice.as_slice()[3..];
     ///
-    /// // This works because `tail` doesn't borrow `io_slice`
+    /// // 这样能行得通，是因为 `tail` 没有借用 `io_slice`
     /// io_slice = IoSlice::new(tail);
     ///
     /// assert_eq!(io_slice.as_slice(), b"def");

@@ -34,7 +34,7 @@ use crate::task::{Context, Poll};
 /// use core::future::{self, Future};
 /// use core::task::Poll;
 ///
-/// /// Resolves to the first future that completes. In the event of a tie, `a` wins.
+/// /// 以最先完成的那个 future 的结果为准。如果同时完成，则 `a` 获胜。
 /// fn naive_select<T>(
 ///     a: impl Future<Output = T>,
 ///     b: impl Future<Output = T>,
@@ -65,7 +65,7 @@ use crate::task::{Context, Poll};
 /// let a = async { 42 };
 /// let b = async { 27 };
 /// let v = naive_select(a, b).await;
-/// assert_eq!(v, 42); // biased towards `a` in case of tie!
+/// assert_eq!(v, 42); // 同时完成时偏向 `a`！
 /// # }
 /// ```
 ///
@@ -79,7 +79,7 @@ use crate::task::{Context, Poll};
 /// use core::pin::pin;
 /// use core::task::Poll;
 ///
-/// /// Resolves to the first future that completes. In the event of a tie, `a` wins.
+/// /// 以最先完成的那个 future 的结果为准。如果同时完成，则 `a` 获胜。
 /// fn naive_select<T>(
 ///     a: impl Future<Output = T>,
 ///     b: impl Future<Output = T>,

@@ -14,15 +14,15 @@ use crate::ops::{Deref, DerefMut};
 /// use std::mem::DropGuard;
 ///
 /// {
-///     // Create a new guard around a string that will
-///     // print its value when dropped.
+///     // 为一个字符串创建新的守卫（guard），它会在被丢弃时
+///     // 打印出这个字符串的值。
 ///     let s = String::from("Chashu likes tuna");
 ///     let mut s = DropGuard::new(s, |s| println!("{s}"));
 ///
-///     // Modify the string contained in the guard.
+///     // 修改守卫里包含的字符串。
 ///     s.push_str("!!!");
 ///
-///     // The guard will be dropped here, printing:
+///     // 守卫会在这里被丢弃（drop），并打印：
 ///     // "Chashu likes tuna!!!"
 /// }
 /// ```

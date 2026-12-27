@@ -45,27 +45,27 @@
 //! 让处理它变得更简洁。
 //!
 //! ```
-//! // The `is_ok` and `is_err` methods do what they say.
+//! // `is_ok` 和 `is_err` 这两个方法，看名字就知道是做什么的。
 //! let good_result: Result<i32, i32> = Ok(10);
 //! let bad_result: Result<i32, i32> = Err(10);
 //! assert!(good_result.is_ok() && !good_result.is_err());
 //! assert!(bad_result.is_err() && !bad_result.is_ok());
 //!
-//! // `map` and `map_err` consume the `Result` and produce another.
+//! // `map` 和 `map_err` 会消耗掉 `Result`，再产生一个新的。
 //! let good_result: Result<i32, i32> = good_result.map(|i| i + 1);
 //! let bad_result: Result<i32, i32> = bad_result.map_err(|i| i - 1);
 //! assert_eq!(good_result, Ok(11));
 //! assert_eq!(bad_result, Err(9));
 //!
-//! // Use `and_then` to continue the computation.
+//! // 用 `and_then` 继续计算。
 //! let good_result: Result<bool, i32> = good_result.and_then(|i| Ok(i == 11));
 //! assert_eq!(good_result, Ok(true));
 //!
-//! // Use `or_else` to handle the error.
+//! // 用 `or_else` 处理错误。
 //! let bad_result: Result<i32, i32> = bad_result.or_else(|i| Ok(i + 20));
 //! assert_eq!(bad_result, Ok(29));
 //!
-//! // Consume the result and return the contents with `unwrap`.
+//! // 用 `unwrap` 消耗这个结果并返回里面的内容。
 //! let final_awesome_result = good_result.unwrap();
 //! assert!(final_awesome_result)
 //! ```
@@ -104,8 +104,8 @@
 //! use std::io::prelude::*;
 //!
 //! let mut file = File::create("valuable_data.txt").unwrap();
-//! // If `write_all` errors, then we'll never know, because the return
-//! // value is ignored.
+//! // 如果 `write_all` 出了错，我们也永远不会知道，因为返回值
+//! // 被忽略了。
 //! file.write_all(b"important message");
 //! ```
 //!
@@ -170,7 +170,7 @@
 //! }
 //!
 //! fn write_info(info: &Info) -> io::Result<()> {
-//!     // Early return on error
+//!     // 出错时提前返回
 //!     let mut file = match File::create("my_best_friends.txt") {
 //!            Err(e) => return Err(e),
 //!            Ok(f) => f,
@@ -204,7 +204,7 @@
 //!
 //! fn write_info(info: &Info) -> io::Result<()> {
 //!     let mut file = File::create("my_best_friends.txt")?;
-//!     // Early return on error
+//!     // 出错时提前返回
 //!     file.write_all(format!("name: {}\n", info.name).as_bytes())?;
 //!     file.write_all(format!("age: {}\n", info.age).as_bytes())?;
 //!     file.write_all(format!("rating: {}\n", info.rating).as_bytes())?;
@@ -491,9 +491,9 @@
 //! let nums: Vec<_> = ["17", "not a number", "99", "-27", "768"]
 //!    .into_iter()
 //!    .map(u8::from_str)
-//!    // Save clones of the raw `Result` values to inspect
+//!    // 保存原始 `Result` 值的克隆，以便检查
 //!    .inspect(|x| results.push(x.clone()))
-//!    // Challenge: explain how this captures only the `Err` values
+//!    // 挑战：解释一下为什么这里只捕获到了 `Err` 值
 //!    .inspect(|x| errs.extend(x.clone().err()))
 //!    .flatten()
 //!    .collect();
@@ -1222,7 +1222,7 @@ impl<T, E> Result<T, E> {
     ///
     /// ```should_panic
     /// let x: Result<u32, &str> = Err("emergency failure");
-    /// x.expect("Testing expect"); // panics with `Testing expect: emergency failure`
+    /// x.expect("Testing expect"); // 会 panic，消息是 `Testing expect: emergency failure`
     /// ```
     ///
     /// # <a id="recommended-message-style"></a>推荐的消息风格
@@ -1290,7 +1290,7 @@ impl<T, E> Result<T, E> {
     ///
     /// ```should_panic
     /// let x: Result<u32, &str> = Err("emergency failure");
-    /// x.unwrap(); // panics with `emergency failure`
+    /// x.unwrap(); // 会 panic，消息是 `emergency failure`
     /// ```
     #[inline(always)]
     #[track_caller]
@@ -1356,7 +1356,7 @@ impl<T, E> Result<T, E> {
     ///
     /// ```should_panic
     /// let x: Result<u32, &str> = Ok(10);
-    /// x.expect_err("Testing expect_err"); // panics with `Testing expect_err: 10`
+    /// x.expect_err("Testing expect_err"); // 会 panic，消息是 `Testing expect_err: 10`
     /// ```
     #[inline]
     #[track_caller]
@@ -1382,7 +1382,7 @@ impl<T, E> Result<T, E> {
     ///
     /// ```should_panic
     /// let x: Result<u32, &str> = Ok(2);
-    /// x.unwrap_err(); // panics with `2`
+    /// x.unwrap_err(); // 会 panic，消息是 `2`
     /// ```
     ///
     /// ```
@@ -1538,7 +1538,7 @@ impl<T, E> Result<T, E> {
     /// ```
     /// use std::{io::ErrorKind, path::Path};
     ///
-    /// // Note: on Windows "/" maps to "C:\"
+    /// // 注意：在 Windows 上，"/" 会被映射为 "C:\"
     /// let root_modified_time = Path::new("/").metadata().and_then(|md| md.modified());
     /// assert!(root_modified_time.is_ok());
     ///
@@ -1706,7 +1706,7 @@ impl<T, E> Result<T, E> {
     ///
     /// ```no_run
     /// let x: Result<u32, &str> = Err("emergency failure");
-    /// unsafe { x.unwrap_unchecked() }; // Undefined behavior!
+    /// unsafe { x.unwrap_unchecked() }; // 未定义行为！
     /// ```
     #[inline]
     #[track_caller]
@@ -1737,7 +1737,7 @@ impl<T, E> Result<T, E> {
     ///
     /// ```no_run
     /// let x: Result<u32, &str> = Ok(2);
-    /// unsafe { x.unwrap_err_unchecked() }; // Undefined behavior!
+    /// unsafe { x.unwrap_err_unchecked() }; // 未定义行为！
     /// ```
     ///
     /// ```

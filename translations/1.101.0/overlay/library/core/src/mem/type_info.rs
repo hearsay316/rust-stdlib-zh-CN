@@ -313,7 +313,7 @@ impl TypeId {
     /// use std::any::TypeId;
     ///
     /// assert_eq!(const { TypeId::of::<[u32; 16]>().element_ty() }, Some(TypeId::of::<u32>()));
-    /// assert_eq!(const { TypeId::of::<u8>().element_ty() }, None); // not an array or slice
+    /// assert_eq!(const { TypeId::of::<u8>().element_ty() }, None); // 不是数组或切片
     /// ```
     #[unstable(feature = "type_info", issue = "146922")]
     #[rustc_const_unstable(feature = "type_info", issue = "146922")]
@@ -365,7 +365,7 @@ impl TypeId {
     /// use std::any::TypeId;
     ///
     /// assert_eq!(const { TypeId::of::<[u32; 16]>().array_len() }, 16);
-    /// assert_eq!(const { TypeId::of::<u8>().array_len() }, 0); // not an array
+    /// assert_eq!(const { TypeId::of::<u8>().array_len() }, 0); // 不是数组
     /// ```
     #[unstable(feature = "type_info", issue = "146922")]
     #[rustc_const_unstable(feature = "type_info", issue = "146922")]
@@ -467,8 +467,8 @@ impl TypeId {
     ///
     /// ```
     /// enum Enum {
-    ///     Foo,  // variant index == 0
-    ///     Bar,  // variant index == 1
+    ///     Foo,  // 变体（枚举的一种取值）序号 == 0
+    ///     Bar,  // 变体序号 == 1
     /// }
     /// ```
     ///
@@ -489,8 +489,8 @@ impl TypeId {
     /// #     Struct { x: u32, y: u32, z: String },
     /// # }
     /// const {
-    ///     _ = TypeId::of::<Point>().variant(0); // error: cannot get the variant of a struct
-    ///     _ = TypeId::of::<Enum>().variant(10); // error: indexing out of bounds: the len is 3 but the index is 10
+    ///     _ = TypeId::of::<Point>().variant(0); // 错误：无法获取结构体的变体
+    ///     _ = TypeId::of::<Enum>().variant(10); // 错误：索引越界：长度是 3，但索引是 10
     /// }
     /// ```
     #[unstable(feature = "type_info", issue = "146922")]
@@ -532,8 +532,8 @@ impl TypeId {
     ///
     /// ```
     /// enum Number {
-    ///     Seven = 7, // variant index == 0
-    ///     Six = 6,   // variant index == 1
+    ///     Seven = 7, // 变体序号 == 0
+    ///     Six = 6,   // 变体序号 == 1
     /// }
     /// ```
     ///
@@ -553,8 +553,8 @@ impl TypeId {
     /// #     Struct { x: u32, y: u32, z: String },
     /// # }
     /// const {
-    ///     _ = TypeId::of::<Point>().fields(10); // error: indexing out of bounds: the len is 2 but the index is 10
-    ///     _ = TypeId::of::<Enum>().fields(10); // error: indexing out of bounds: the len is 3 but the index is 10
+    ///     _ = TypeId::of::<Point>().fields(10); // 错误：索引越界：长度是 2，但索引是 10
+    ///     _ = TypeId::of::<Enum>().fields(10); // 错误：索引越界：长度是 3，但索引是 10
     /// }
     /// ```
     #[unstable(feature = "type_info", issue = "146922")]
@@ -600,10 +600,10 @@ impl TypeId {
     ///
     /// ```
     /// enum Enum {
-    ///     Foo,  // variant index == 0
-    ///     Bar { // variant index == 1
-    ///         a: (), // field index == 0 in `Bar`
-    ///         b: (), // field index == 1 in `Bar`
+    ///     Foo,  // 变体序号 == 0
+    ///     Bar { // 变体序号 == 1
+    ///         a: (), // `Bar` 里的字段序号 == 0
+    ///         b: (), // `Bar` 里的字段序号 == 1
     ///     }
     /// }
     /// ```
@@ -624,8 +624,8 @@ impl TypeId {
     /// #     Struct { x: u32, y: u32, z: String },
     /// # }
     /// const {
-    ///     _ = TypeId::of::<Point>().field(0, 10); // error: indexing out of bounds: the len is 2 but the index is 10
-    ///     _ = TypeId::of::<Enum>().field(2, 10); // error: indexing out of bounds: the len is 3 but the index is 10
+    ///     _ = TypeId::of::<Point>().field(0, 10); // 错误：索引越界：长度是 2，但索引是 10
+    ///     _ = TypeId::of::<Enum>().field(2, 10); // 错误：索引越界：长度是 3，但索引是 10
     /// }
     /// ```
     #[unstable(feature = "type_info", issue = "146922")]
@@ -978,8 +978,8 @@ impl TypeId {
     /// let variant_getter = const { TypeId::of::<Kitty>().variant_getter() };
 
     /// let kitty = Kitty::Playful;
-    /// // Normally when using the getter you are manually offsetting pointers and you have no type.
-    /// // We'll pretend here for brevity.
+    /// // 通常在使用这个获取函数时，你要手动给指针加偏移量，而且手头没有类型信息。
+    /// // 为了简洁，这里我们就假装一下。
     /// let kitty_ptr = &kitty as *const Kitty;
     /// let kitty_ptr = kitty_ptr.cast::<()>();
 

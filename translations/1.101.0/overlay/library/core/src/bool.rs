@@ -28,8 +28,8 @@ impl bool {
     /// true.then_some(function_with_side_effects());
     /// false.then_some(function_with_side_effects());
     ///
-    /// // `a` is incremented twice because the value passed to `then_some` is
-    /// // evaluated eagerly.
+    /// // `a` 被加了两次，因为传给 `then_some` 的值
+    /// // 会立即被求值（急切求值）。
     /// assert_eq!(a, 2);
     /// ```
     #[stable(feature = "bool_to_option", since = "1.62.0")]
@@ -55,8 +55,8 @@ impl bool {
     /// true.then(|| { a += 1; });
     /// false.then(|| { a += 1; });
     ///
-    /// // `a` is incremented once because the closure is evaluated lazily by
-    /// // `then`.
+    /// // `a` 只被加了一次，因为这个闭包是惰性求值的，求值它的是
+    /// // `then`。
     /// assert_eq!(a, 1);
     /// ```
     #[doc(alias = "then_with")]
@@ -91,8 +91,8 @@ impl bool {
     /// assert!(true.ok_or(function_with_side_effects()).is_ok());
     /// assert!(false.ok_or(function_with_side_effects()).is_err());
     ///
-    /// // `a` is incremented twice because the value passed to `ok_or` is
-    /// // evaluated eagerly.
+    /// // `a` 被加了两次，因为传给 `ok_or` 的值
+    /// // 会立即被求值（急切求值）。
     /// assert_eq!(a, 2);
     /// ```
     #[stable(feature = "bool_to_result", since = "1.98.0")]
@@ -118,8 +118,8 @@ impl bool {
     /// assert!(true.ok_or_else(|| { a += 1; }).is_ok());
     /// assert!(false.ok_or_else(|| { a += 1; }).is_err());
     ///
-    /// // `a` is incremented once because the closure is evaluated lazily by
-    /// // `ok_or_else`.
+    /// // `a` 只被加了一次，因为这个闭包是惰性求值的，求值它的是
+    /// // `ok_or_else`。
     /// assert_eq!(a, 1);
     /// ```
     #[stable(feature = "bool_to_result", since = "1.98.0")]
@@ -172,13 +172,13 @@ impl bool {
     /// #![feature(disjoint_bitor)]
     ///
     /// assert_eq!(
-    ///     // SAFETY: Only one, true value is passed.
+    ///     // SAFETY: 只传入了一个为 true 的值。
     ///     unsafe { false.unchecked_disjoint_bitor(true) },
     ///     true,
     /// );
     ///
     /// assert_eq!(
-    ///     // SAFETY: No true values are passed.
+    ///     // SAFETY: 没有传入任何为 true 的值。
     ///     unsafe { false.unchecked_disjoint_bitor(false) },
     ///     false,
     /// );

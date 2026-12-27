@@ -41,26 +41,26 @@ pub use self::entry::{Entry, OccupiedEntry, VacantEntry};
 /// ```
 /// use std::collections::BTreeSet;
 ///
-/// // Type inference lets us omit an explicit type signature (which
-/// // would be `BTreeSet<&str>` in this example).
+/// // 类型推断（编译器自动判断类型）让我们可以省略显式的类型标注（在本例中
+/// // 它会是 `BTreeSet<&str>`）。
 /// let mut books = BTreeSet::new();
 ///
-/// // Add some books.
+/// // 添加几本书。
 /// books.insert("A Dance With Dragons");
 /// books.insert("To Kill a Mockingbird");
 /// books.insert("The Odyssey");
 /// books.insert("The Great Gatsby");
 ///
-/// // Check for a specific one.
+/// // 检查某一本特定的书。
 /// if !books.contains("The Winds of Winter") {
 ///     println!("We have {} books, but The Winds of Winter ain't one.",
 ///              books.len());
 /// }
 ///
-/// // Remove a book.
+/// // 移除一本书。
 /// books.remove("The Odyssey");
 ///
-/// // Iterate over everything.
+/// // 遍历所有内容。
 /// for book in &books {
 ///     println!("{book}");
 /// }
@@ -948,7 +948,7 @@ impl<T, A: AllocatorClone> BTreeSet<T, A> {
     /// assert_eq!(set.len(), 3);
     /// assert_eq!(set.get_or_insert(2), &2);
     /// assert_eq!(set.get_or_insert(100), &100);
-    /// assert_eq!(set.len(), 4); // 100 was inserted
+    /// assert_eq!(set.len(), 4); // 100 已被插入
     /// ```
     #[inline]
     #[unstable(feature = "btree_set_entry", issue = "133549")]
@@ -977,7 +977,7 @@ impl<T, A: AllocatorClone> BTreeSet<T, A> {
     ///     let value = set.get_or_insert_with(pet, str::to_owned);
     ///     assert_eq!(value, pet);
     /// }
-    /// assert_eq!(set.len(), 4); // a new "fish" was inserted
+    /// assert_eq!(set.len(), 4); // 插入了一个新的 "fish"
     /// ```
     #[inline]
     #[unstable(feature = "btree_set_entry", issue = "133549")]
@@ -1005,15 +1005,15 @@ impl<T, A: AllocatorClone> BTreeSet<T, A> {
     ///
     /// for ch in "a short treatise on fungi".chars() {
     ///     if let Vacant(dupe_entry) = dupes.entry(ch) {
-    ///         // We haven't already seen a duplicate, so
-    ///         // check if we've at least seen it once.
+    ///         // 我们之前还没见过重复的字符，所以
+    ///         // 检查我们是否至少见过它一次。
     ///         match singles.entry(ch) {
     ///             Vacant(single_entry) => {
-    ///                 // We found a new character for the first time.
+    ///                 // 我们第一次发现一个新字符。
     ///                 single_entry.insert()
     ///             }
     ///             Occupied(single_entry) => {
-    ///                 // We've already seen this once, "move" it to dupes.
+    ///                 // 我们已经见过它一次了，把它"移动"到 dupes 里。
     ///                 single_entry.remove();
     ///                 dupe_entry.insert();
     ///             }
@@ -1100,7 +1100,7 @@ impl<T, A: AllocatorClone> BTreeSet<T, A> {
     /// use std::collections::BTreeSet;
     ///
     /// let mut set = BTreeSet::from([1, 2, 3, 4, 5, 6]);
-    /// // Keep only the even numbers.
+    /// // 只保留偶数。
     /// set.retain(|&k| k % 2 == 0);
     /// assert!(set.iter().eq([2, 4, 6].iter()));
     /// ```
@@ -1209,14 +1209,14 @@ impl<T, A: AllocatorClone> BTreeSet<T, A> {
     /// ```
     /// use std::collections::BTreeSet;
     ///
-    /// // Splitting a set into even and odd values, reusing the original set:
+    /// // 把一个集合拆成奇偶两部分，并复用原来的集合：
     /// let mut set: BTreeSet<i32> = (0..8).collect();
     /// let evens: BTreeSet<_> = set.extract_if(.., |v| v % 2 == 0).collect();
     /// let odds = set;
     /// assert_eq!(evens.into_iter().collect::<Vec<_>>(), vec![0, 2, 4, 6]);
     /// assert_eq!(odds.into_iter().collect::<Vec<_>>(), vec![1, 3, 5, 7]);
     ///
-    /// // Splitting a set into low and high halves, reusing the original set:
+    /// // 把一个集合拆成较小和较大的两半，并复用原来的集合：
     /// let mut set: BTreeSet<i32> = (0..8).collect();
     /// let low: BTreeSet<_> = set.extract_if(0..4, |_v| true).collect();
     /// let high = set;

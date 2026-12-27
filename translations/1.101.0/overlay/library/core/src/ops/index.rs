@@ -132,14 +132,14 @@ pub const trait Index<Idx: ?Sized> {
 ///     left: Weight::Pound(1.5),
 /// };
 ///
-/// // In this case, `balance[Side::Right]` is sugar for
-/// // `*balance.index(Side::Right)`, since we are only *reading*
-/// // `balance[Side::Right]`, not writing it.
+/// // 在这个例子中，`balance[Side::Right]` 是
+/// // `*balance.index(Side::Right)` 的语法糖（简写形式），因为我们只是在*读*
+/// // `balance[Side::Right]`，而不是在写它。
 /// assert_eq!(balance[Side::Right], Weight::Kilogram(2.5));
 ///
-/// // However, in this case `balance[Side::Left]` is sugar for
-/// // `*balance.index_mut(Side::Left)`, since we are writing
-/// // `balance[Side::Left]`.
+/// // 然而，在这个例子中，`balance[Side::Left]` 是
+/// // `*balance.index_mut(Side::Left)` 的语法糖，因为我们是在写
+/// // `balance[Side::Left]`。
 /// balance[Side::Left] = Weight::Kilogram(3.0);
 /// ```
 #[lang = "index_mut"]

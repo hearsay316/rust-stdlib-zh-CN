@@ -10,7 +10,7 @@ use crate::{fmt, marker};
 /// ```
 /// use std::iter;
 ///
-/// // this could have been an iterator over i32, but alas, it's just not.
+/// // 它本来可以是一个产生 i32 的迭代器，可惜，它并不是。
 /// let mut nope = iter::empty::<i32>();
 ///
 /// assert_eq!(None, nope.next());

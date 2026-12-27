@@ -29,6 +29,7 @@ SYSTEM_PROMPT = """你是 Rust 标准库文档翻译员。把输入条目里的 
 - 原文说明了设计原因时，用白话说清为什么这样设计；原文没说的原因不要编造。
 - 只翻译 source，不翻译 context_before 和 context_after。
 - 保留每行开头的空格和 /// 或 //! 标记。每个 source 只输出一行译文，不合并或拆行。
+- 示例代码里的注释行（整行的 //、代码后面的 //，以及示例里展示的 ///、//!）：// 和它前面的代码、缩进必须一字不差地保留，只翻译 // 后面的英文说明，不另外加句子；注释里的代码和名字照抄。
 - 保留所有 Rust 名称、属性、代码、反引号内容、网址、HTML 标签和链接目标。链接文字可以翻译，但要保留链接语法；引用标签与定义标签必须一致。
 - 不要擅自增加原文没有的行为、原因或保证。
 
@@ -426,9 +427,10 @@ def restore_batch_labels(
     if start < 1 or end < start:
         raise ToolError("批次范围必须满足 1 <= start <= end")
     catalog_by_id = _catalog_by_id(catalog_path)
+    # 示例代码里的注释行不参与：注释里的方括号不是链接
     eligible_by_file: dict[str, list[dict[str, Any]]] = {}
     for row in catalog_by_id.values():
-        if row.get("eligible") and isinstance(row.get("file"), str):
+        if row.get("eligible") and not row.get("comment") and isinstance(row.get("file"), str):
             eligible_by_file.setdefault(row["file"], []).append(row)
 
     results: dict[int, list[dict[str, Any]]] = {}
@@ -447,7 +449,7 @@ def restore_batch_labels(
     translated_by_file: dict[str, list[tuple[dict[str, Any], dict[str, Any]]]] = {}
     for identifier, (number, index) in location.items():
         source_row = catalog_by_id.get(identifier)
-        if source_row is not None and source_row.get("eligible"):
+        if source_row is not None and source_row.get("eligible") and not source_row.get("comment"):
             translated_by_file.setdefault(source_row["file"], []).append((source_row, results[number][index]))
 
     changed_batches: set[int] = set()

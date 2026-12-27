@@ -247,20 +247,20 @@ impl<'a> CharIndices<'a> {
     /// ```
     /// let mut chars = "a楽".char_indices();
     ///
-    /// // `next()` has not been called yet, so `offset()` returns the byte
-    /// // index of the first character of the string, which is always 0.
+    /// // 还没有调用过 `next()`，所以 `offset()` 返回的是字符串
+    /// // 第一个字符的字节下标，它总是 0。
     /// assert_eq!(chars.offset(), 0);
-    /// // As expected, the first call to `next()` also returns 0 as index.
+    /// // 正如预期，第一次调用 `next()` 返回的下标也是 0。
     /// assert_eq!(chars.next(), Some((0, 'a')));
     ///
-    /// // `next()` has been called once, so `offset()` returns the byte index
-    /// // of the second character ...
+    /// // 已经调用过一次 `next()` 了，所以 `offset()` 返回的是
+    /// // 第二个字符的字节下标……
     /// assert_eq!(chars.offset(), 1);
-    /// // ... which matches the index returned by the next call to `next()`.
+    /// // ……这和下一次调用 `next()` 返回的下标是一致的。
     /// assert_eq!(chars.next(), Some((1, '楽')));
     ///
-    /// // Once the iterator has been consumed, `offset()` returns the length
-    /// // in bytes of the string.
+    /// // 迭代器被用完之后，`offset()` 返回的是字符串
+    /// // 的字节长度。
     /// assert_eq!(chars.offset(), 4);
     /// assert_eq!(chars.next(), None);
     /// ```

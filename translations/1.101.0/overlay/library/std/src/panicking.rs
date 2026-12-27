@@ -212,7 +212,7 @@ pub fn take_hook() -> Box<dyn Fn(&PanicHookInfo<'_>) + 'static + Sync + Send> {
 /// #![feature(panic_update_hook)]
 /// use std::panic;
 ///
-/// // Equivalent to
+/// // 等价于
 /// // let prev = panic::take_hook();
 /// // panic::set_hook(Box::new(move |info| {
 /// //     println!("...");

@@ -26,80 +26,80 @@
 //!     position: usize,
 //! }
 //!
-//! // The priority queue depends on `Ord`.
-//! // Explicitly implement the trait so the queue becomes a min-heap
-//! // instead of a max-heap.
+//! // 优先队列依赖 `Ord`。
+//! // 显式实现这个 trait，让队列变成最小堆（最小的元素排在最前面）
+//! // 而不是最大堆。
 //! impl Ord for State {
 //!     fn cmp(&self, other: &Self) -> Ordering {
-//!         // Notice that we flip the ordering on costs.
-//!         // In case of a tie we compare positions - this step is necessary
-//!         // to make implementations of `PartialEq` and `Ord` consistent.
+//!         // 注意，我们把开销的大小顺序反过来了。
+//!         // 如果两者打平，就比较位置——这一步是必要的，
+//!         // 为的是让 `PartialEq` 和 `Ord` 的实现保持一致。
 //!         other.cost.cmp(&self.cost)
 //!             .then_with(|| self.position.cmp(&other.position))
 //!     }
 //! }
 //!
-//! // `PartialOrd` needs to be implemented as well.
+//! // `PartialOrd` 也需要实现。
 //! impl PartialOrd for State {
 //!     fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
 //!         Some(self.cmp(other))
 //!     }
 //! }
 //!
-//! // Each node is represented as a `usize`, for a shorter implementation.
+//! // 每个节点都用一个 `usize` 来表示，这样实现起来更简短。
 //! struct Edge {
 //!     node: usize,
 //!     cost: usize,
 //! }
 //!
-//! // Dijkstra's shortest path algorithm.
+//! // Dijkstra 最短路径算法。
 //!
-//! // Start at `start` and use `dist` to track the current shortest distance
-//! // to each node. This implementation isn't memory-efficient as it may leave duplicate
-//! // nodes in the queue. It also uses `usize::MAX` as a sentinel value,
-//! // for a simpler implementation.
+//! // 从 `start` 出发，用 `dist` 记录当前已知
+//! // 到每个节点的最短距离。这个实现并不省内存，因为它可能在队列里留下重复的
+//! // 节点。它还用 `usize::MAX` 当作哨兵值（标记用的特殊值），
+//! // 好让实现更简单。
 //! fn shortest_path(adj_list: &Vec<Vec<Edge>>, start: usize, goal: usize) -> Option<usize> {
-//!     // dist[node] = current shortest distance from `start` to `node`
+//!     // dist[node] = 从 `start` 到 `node` 当前的最短距离
 //!     let mut dist: Vec<_> = (0..adj_list.len()).map(|_| usize::MAX).collect();
 //!
 //!     let mut heap = BinaryHeap::new();
 //!
-//!     // We're at `start`, with a zero cost
+//!     // 我们在 `start` 处，开销为零
 //!     dist[start] = 0;
 //!     heap.push(State { cost: 0, position: start });
 //!
-//!     // Examine the frontier with lower cost nodes first (min-heap)
+//!     // 检查前沿（已发现但还没探索的节点）时，开销小的节点优先（最小堆）
 //!     while let Some(State { cost, position }) = heap.pop() {
-//!         // Alternatively we could have continued to find all shortest paths
+//!         // 另一种做法是继续搜索，找出所有的最短路径
 //!         if position == goal { return Some(cost); }
 //!
-//!         // Important as we may have already found a better way
+//!         // 这一步很重要，因为我们可能已经找到了更好的路线
 //!         if cost > dist[position] { continue; }
 //!
-//!         // For each node we can reach, see if we can find a way with
-//!         // a lower cost going through this node
+//!         // 对于每个我们能到达的节点，看看经过当前节点能不能找到一条
+//!         // 开销更小的路线
 //!         for edge in &adj_list[position] {
 //!             let next = State { cost: cost + edge.cost, position: edge.node };
 //!
-//!             // If so, add it to the frontier and continue
+//!             // 如果能，就把它加入前沿，然后继续
 //!             if next.cost < dist[next.position] {
 //!                 heap.push(next);
-//!                 // Relaxation, we have now found a better way
+//!                 // 松弛（更新成更短的路线），现在我们找到了更好的走法
 //!                 dist[next.position] = next.cost;
 //!             }
 //!         }
 //!     }
 //!
-//!     // Goal not reachable
+//!     // 无法到达目标
 //!     None
 //! }
 //!
 //! fn main() {
-//!     // This is the directed graph we're going to use.
-//!     // The node numbers correspond to the different states,
-//!     // and the edge weights symbolize the cost of moving
-//!     // from one node to another.
-//!     // Note that the edges are one-way.
+//!     // 这是我们要用的有向图（边带有方向的图）。
+//!     // 节点编号对应各个不同的状态，
+//!     // 而边的权重代表从一个节点
+//!     // 移动到另一个节点的开销。
+//!     // 注意，这些边都是单向的。
 //!     //
 //!     //                  7
 //!     //          +-----------------+
@@ -113,23 +113,23 @@
 //!     //           10      |               |
 //!     //                   +---------------+
 //!     //
-//!     // The graph is represented as an adjacency list where each index,
-//!     // corresponding to a node value, has a list of outgoing edges.
-//!     // Chosen for its efficiency.
+//!     // 这个图用邻接表（记录每个节点连向哪里）表示，其中每个下标
+//!     // 对应一个节点的值，带有一个出边（从这个节点出发的边）列表。
+//!     // 选它是因为它效率高。
 //!     let graph = vec![
-//!         // Node 0
+//!         // 节点 0
 //!         vec![Edge { node: 2, cost: 10 },
 //!              Edge { node: 1, cost: 1 }],
-//!         // Node 1
+//!         // 节点 1
 //!         vec![Edge { node: 3, cost: 2 }],
-//!         // Node 2
+//!         // 节点 2
 //!         vec![Edge { node: 1, cost: 1 },
 //!              Edge { node: 3, cost: 3 },
 //!              Edge { node: 4, cost: 1 }],
-//!         // Node 3
+//!         // 节点 3
 //!         vec![Edge { node: 0, cost: 7 },
 //!              Edge { node: 4, cost: 2 }],
-//!         // Node 4
+//!         // 节点 4
 //!         vec![]];
 //!
 //!     assert_eq!(shortest_path(&graph, 0, 1), Some(1));
@@ -182,41 +182,41 @@ use crate::vec::{self, Vec};
 /// ```
 /// use std::collections::BinaryHeap;
 ///
-/// // Type inference lets us omit an explicit type signature (which
-/// // would be `BinaryHeap<i32>` in this example).
+/// // 类型推断（编译器自动判断类型）让我们可以省略显式的类型标注（在本例中
+/// // 它会是 `BinaryHeap<i32>`）。
 /// let mut heap = BinaryHeap::new();
 ///
-/// // We can use peek to look at the next item in the heap. In this case,
-/// // there's no items in there yet so we get None.
+/// // 我们可以用 peek 查看堆里的下一个元素。在这里，
+/// // 堆里还没有任何元素，所以得到 None。
 /// assert_eq!(heap.peek(), None);
 ///
-/// // Let's add some scores...
+/// // 我们来添加一些分数……
 /// heap.push(1);
 /// heap.push(5);
 /// heap.push(2);
 ///
-/// // Now peek shows the most important item in the heap.
+/// // 现在 peek 显示的是堆里最重要的元素。
 /// assert_eq!(heap.peek(), Some(&5));
 ///
-/// // We can check the length of a heap.
+/// // 我们可以查看堆的长度。
 /// assert_eq!(heap.len(), 3);
 ///
-/// // We can iterate over the items in the heap, although they are returned in
-/// // a random order.
+/// // 我们可以遍历堆里的元素，不过它们返回的
+/// // 顺序是随机的。
 /// for x in &heap {
 ///     println!("{x}");
 /// }
 ///
-/// // If we instead pop these scores, they should come back in order.
+/// // 如果我们改为弹出这些分数，它们应该会按顺序出来。
 /// assert_eq!(heap.pop(), Some(5));
 /// assert_eq!(heap.pop(), Some(2));
 /// assert_eq!(heap.pop(), Some(1));
 /// assert_eq!(heap.pop(), None);
 ///
-/// // We can clear the heap of any remaining items.
+/// // 我们可以把堆里剩下的元素全部清掉。
 /// heap.clear();
 ///
-/// // The heap should now be empty.
+/// // 现在堆应该是空的。
 /// assert!(heap.is_empty())
 /// ```
 ///
@@ -240,12 +240,12 @@ use crate::vec::{self, Vec};
 ///
 /// let mut heap = BinaryHeap::new();
 ///
-/// // Wrap values in `Reverse`
+/// // 用 `Reverse` 把值包起来
 /// heap.push(Reverse(1));
 /// heap.push(Reverse(5));
 /// heap.push(Reverse(2));
 ///
-/// // If we pop these scores now, they should come back in the reverse order.
+/// // 如果现在弹出这些分数，它们应该会按相反的顺序出来。
 /// assert_eq!(heap.pop(), Some(Reverse(1)));
 /// assert_eq!(heap.pop(), Some(Reverse(2)));
 /// assert_eq!(heap.pop(), Some(Reverse(5)));
@@ -383,7 +383,7 @@ impl<'a, T: Ord, A: Allocator> PeekMut<'a, T, A> {
     ///     }
     /// }
     ///
-    /// // Post condition, this is now an upper bound.
+    /// // 后置条件（执行完后必定成立）：现在它是一个上界（不会超过的数）。
     /// assert!(*peek < 100);
     /// ```
     ///
@@ -399,7 +399,7 @@ impl<'a, T: Ord, A: Allocator> PeekMut<'a, T, A> {
     /// assert_eq!(*peek, 3);
     /// *peek = 42;
     ///
-    /// // When we refresh, the peek is updated to the new maximum.
+    /// // 当我们刷新时，peek 会更新成新的最大值。
     /// assert!(!peek.refresh(), "42 is even larger than 3");
     /// assert_eq!(*peek, 42);
     /// ```
@@ -604,7 +604,7 @@ impl<T, A: Allocator> BinaryHeap<T, A> {
     /// let heap = BinaryHeap::from([1, 2, 3]);
     /// let vec = heap.into_vec();
     ///
-    /// // Safety: vec is the output of heap.from_vec(), so is a max-heap.
+    /// // Safety: vec 是 heap.from_vec() 的输出，所以是一个最大堆。
     /// let mut new_heap = unsafe {
     ///     BinaryHeap::from_raw_vec(vec)
     /// };
@@ -1037,7 +1037,7 @@ impl<T: Ord, A: Allocator> BinaryHeap<T, A> {
     /// let mut heap = BinaryHeap::from([1, 2, 3, 4, 5]);
     /// assert_eq!(heap.len(), 5);
     ///
-    /// drop(heap.drain_sorted()); // removes all elements in heap order
+    /// drop(heap.drain_sorted()); // 按堆的顺序移除所有元素
     /// assert_eq!(heap.len(), 0);
     /// ```
     #[inline]
@@ -1060,7 +1060,7 @@ impl<T: Ord, A: Allocator> BinaryHeap<T, A> {
     ///
     /// let mut heap = BinaryHeap::from([-10, -5, 1, 2, 4, 13]);
     ///
-    /// heap.retain(|x| x % 2 == 0); // only keep even numbers
+    /// heap.retain(|x| x % 2 == 0); // 只保留偶数
     ///
     /// assert_eq!(heap.into_sorted_vec(), [-10, 2, 4])
     /// ```
@@ -1097,7 +1097,7 @@ impl<T, A: Allocator> BinaryHeap<T, A> {
     /// use std::collections::BinaryHeap;
     /// let heap = BinaryHeap::from([1, 2, 3, 4]);
     ///
-    /// // Print 1, 2, 3, 4 in arbitrary order
+    /// // 以任意顺序打印 1、2、3、4
     /// for x in heap.iter() {
     ///     println!("{x}");
     /// }
@@ -1257,10 +1257,10 @@ impl<T, A: Allocator> BinaryHeap<T, A> {
     /// fn find_max_slow(data: &[u32]) -> Result<Option<u32>, TryReserveError> {
     ///     let mut heap = BinaryHeap::new();
     ///
-    ///     // Pre-reserve the memory, exiting if we can't
+    ///     // 预先保留好内存，如果做不到就退出
     ///     heap.try_reserve_exact(data.len())?;
     ///
-    ///     // Now we know this can't OOM in the middle of our complex work
+    ///     // 现在我们知道，在后面的复杂工作中不会出现内存不足（OOM）
     ///     heap.extend(data.iter());
     ///
     ///     Ok(heap.pop())
@@ -1293,10 +1293,10 @@ impl<T, A: Allocator> BinaryHeap<T, A> {
     /// fn find_max_slow(data: &[u32]) -> Result<Option<u32>, TryReserveError> {
     ///     let mut heap = BinaryHeap::new();
     ///
-    ///     // Pre-reserve the memory, exiting if we can't
+    ///     // 预先保留好内存，如果做不到就退出
     ///     heap.try_reserve(data.len())?;
     ///
-    ///     // Now we know this can't OOM in the middle of our complex work
+    ///     // 现在我们知道，在后面的复杂工作中不会出现内存不足（OOM）
     ///     heap.extend(data.iter());
     ///
     ///     Ok(heap.pop())
@@ -1414,7 +1414,7 @@ impl<T, A: Allocator> BinaryHeap<T, A> {
     /// let heap = BinaryHeap::from([1, 2, 3, 4, 5, 6, 7]);
     /// let vec = heap.into_vec();
     ///
-    /// // Will print in some order
+    /// // 会按某种顺序打印
     /// for x in vec {
     ///     println!("{x}");
     /// }
@@ -2033,9 +2033,9 @@ impl<T, A: Allocator> IntoIterator for BinaryHeap<T, A> {
     /// use std::collections::BinaryHeap;
     /// let heap = BinaryHeap::from([1, 2, 3, 4]);
     ///
-    /// // Print 1, 2, 3, 4 in arbitrary order
+    /// // 以任意顺序打印 1、2、3、4
     /// for x in heap.into_iter() {
-    ///     // x has type i32, not &i32
+    ///     // x 的类型是 i32，而不是 &i32
     ///     println!("{x}");
     /// }
     /// ```

@@ -19,10 +19,10 @@ use crate::{mem, ptr};
 /// let mut boxed = Box::new(0_u32);
 /// let ptr = Box::as_mut_ptr(&mut boxed);
 ///
-/// // Safety: the pointer comes from a box and thus was allocated before; `box` is not used afterwards
+/// // Safety: 这个指针来自一个 box，所以之前已经分配过；之后不再使用 `box`
 /// unsafe { dealloc(ptr.cast(), Layout::new::<u32>()) };
 ///
-/// mem::forget(boxed); // <-- this is UB!
+/// mem::forget(boxed); // <-- 这是未定义行为（UB）！
 /// ```
 ///
 /// 虽然没有运行 `Box` 的析构函数（所以不会误把同一块内存释放两次），但这段
@@ -41,10 +41,10 @@ use crate::{mem, ptr};
 /// let mut boxed = MaybeDangling::new(Box::new(0_u32));
 /// let ptr = Box::as_mut_ptr(boxed.as_mut());
 ///
-/// // Safety: the pointer comes from a box and thus was allocated before; `box` is not used afterwards
+/// // Safety: 这个指针来自一个 box，所以之前已经分配过；之后不再使用 `box`
 /// unsafe { dealloc(ptr.cast(), Layout::new::<u32>()) };
 ///
-/// mem::forget(boxed); // <-- this is OK!
+/// mem::forget(boxed); // <-- 这样没问题！
 /// ```
 ///
 /// 注意，其中的位模式（内存里的那串二进制位）对被包起来的类型仍须有效。也就是说，[引用][references]

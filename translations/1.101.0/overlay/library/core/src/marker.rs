@@ -115,8 +115,8 @@ unsafe impl<T: Sync + PointeeSized> Send for &T {}
 /// struct Foo<T>(T);
 /// struct Bar<T: ?Sized>(T);
 ///
-/// // struct FooUse(Foo<[i32]>); // error: Sized is not implemented for [i32]
-/// struct BarUse(Bar<[i32]>); // OK
+/// // struct FooUse(Foo<[i32]>); // 错误：[i32] 没有实现 Sized
+/// struct BarUse(Bar<[i32]>); // 没问题
 /// ```
 ///
 /// 唯一的例外是 trait 隐式拥有的 `Self` 类型。trait 本身
@@ -136,8 +136,8 @@ unsafe impl<T: Sync + PointeeSized> Send for &T {}
 /// impl Foo for Impl { }
 /// impl Bar for Impl { }
 ///
-/// let x: &dyn Foo = &Impl;    // OK
-/// // let y: &dyn Bar = &Impl; // error: the trait `Bar` cannot be made into an object
+/// let x: &dyn Foo = &Impl;    // 没问题
+/// // let y: &dyn Bar = &Impl; // 错误：trait `Bar` 不能被做成对象（trait 对象）
 /// ```
 ///
 /// [trait object]: ../../book/ch17-02-trait-objects.html
@@ -286,16 +286,16 @@ marker_impls! {
 ///
 /// let y = x;
 ///
-/// // `x` has moved into `y`, and so cannot be used
+/// // `x` 已经移动到了 `y` 里，所以不能再使用
 ///
-/// // println!("{x:?}"); // error: use of moved value
+/// // println!("{x:?}"); // 错误：使用了已经被移动的值
 /// ```
 ///
 /// 不过，如果一个类型实现了 `Copy`，它就改为具有“复制语义”（copy semantics）：
 ///
 /// ```
-/// // We can derive a `Copy` implementation. `Clone` is also required, as it's
-/// // a supertrait of `Copy`.
+/// // 我们可以派生（derive，自动生成）出 `Copy` 的实现。同时还需要 `Clone`，因为它是
+/// // `Copy` 的超 trait（父 trait）。
 /// #[derive(Debug, Copy, Clone)]
 /// struct Foo;
 ///
@@ -303,9 +303,9 @@ marker_impls! {
 ///
 /// let y = x;
 ///
-/// // `y` is a copy of `x`
+/// // `y` 是 `x` 的一份副本
 ///
-/// println!("{x:?}"); // A-OK!
+/// println!("{x:?}"); // 完全没问题！
 /// ```
 ///
 /// 有一点很重要：在这两个例子里，唯一的区别就是赋值之后
@@ -984,9 +984,9 @@ marker_impls! {
 /// let mut string = "this".to_string();
 /// let mut pinned_string = Pin::new(&mut string);
 ///
-/// // We need a mutable reference to call `mem::replace`.
-/// // We can obtain such a reference by (implicitly) invoking `Pin::deref_mut`,
-/// // but that is only possible because `String` implements `Unpin`.
+/// // 调用 `mem::replace` 需要一个可变引用。
+/// // 调用 `Pin::deref_mut`（这里是隐式调用）可以得到这样的引用，
+/// // 但这之所以可行，只是因为 `String` 实现了 `Unpin`。
 /// mem::replace(&mut *pinned_string, "other".to_string());
 /// ```
 ///
@@ -1175,7 +1175,7 @@ marker_impls! {
 /// fn main() {
 ///     let ptr: MySmartPointer<i32> = MySmartPointer(Box::new(4));
 ///
-///     // This coercion would be an error without the derive.
+///     // 如果没有这个派生（derive），这里的强制转换就会报错。
 ///     let ptr: MySmartPointer<dyn MyTrait> = ptr;
 /// }
 /// ```
@@ -1215,12 +1215,12 @@ marker_impls! {
 ///     }
 /// }
 ///
-/// // You can always define this trait. (as long as you have #![feature(arbitrary_self_types)])
+/// // 你总是可以定义这个 trait。（只要你有 #![feature(arbitrary_self_types)]）
 /// trait MyTrait {
 ///     fn func(self: MySmartPointer<Self>);
 /// }
 ///
-/// // But using `dyn MyTrait` requires #[derive(CoercePointee)].
+/// // 但要使用 `dyn MyTrait`，就需要 #[derive(CoercePointee)]。
 /// fn call_func(value: MySmartPointer<dyn MyTrait>) {
 ///     value.func();
 /// }
@@ -1315,7 +1315,7 @@ marker_impls! {
 ///
 /// impl<T: ?Sized> Clone for Rc<T> {
 ///     fn clone(&self) -> Self {
-///         // A real implementation would handle overflow here.
+///         // 真正的实现会在这里处理溢出。
 ///         unsafe { (*self.inner.as_ptr()).refcount += 1 };
 ///         Self { inner: self.inner }
 ///     }

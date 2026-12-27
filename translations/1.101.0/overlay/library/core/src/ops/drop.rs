@@ -150,20 +150,20 @@ use crate::pin::Pin;
 /// impl Drop for S<'_> {
 ///     fn drop(&mut self) {
 ///         if let Some(r) = self.0.get() {
-///             // Print the contents of the `Box` in `r`.
+///             // 打印 `r` 里那个 `Box` 中的内容。
 ///             println!("{}", r.1);
 ///         }
 ///     }
 /// }
 ///
 /// fn main() {
-///     // Set up two `S` that point to each other.
+///     // 创建两个互相指向的 `S`。
 ///     let s1 = S(Cell::new(None), Box::new(42));
 ///     let s2 = S(Cell::new(Some(&s1)), Box::new(42));
 ///     s1.0.set(Some(&s2));
-///     // Now they both get dropped. But whichever is the 2nd one
-///     // to be dropped will access the `Box` in the first one,
-///     // which is a use-after-free!
+///     // 现在它们两个都会被丢弃（drop）。但不管哪个是第 2 个
+///     // 被丢弃的，它都会去访问第 1 个里面的 `Box`，
+///     // 这就是“释放后使用”（use-after-free）！
 /// }
 /// ```
 ///

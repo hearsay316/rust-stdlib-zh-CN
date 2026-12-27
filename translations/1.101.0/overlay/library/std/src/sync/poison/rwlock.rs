@@ -62,7 +62,7 @@ use crate::sys::sync as sys;
 ///
 /// let data = Arc::new(RwLock::new(5));
 ///
-/// // Multiple readers can access in parallel.
+/// // 多个读者（负责读取数据的线程）可以同时访问。
 /// for i in 0..3 {
 ///     let lock_clone = Arc::clone(&data);
 ///
@@ -71,17 +71,17 @@ use crate::sys::sync as sys;
 ///
 ///         println!("Reader {}: Read value {}, now holding lock...", i, *value);
 ///
-///         // Simulating a long read operation
+///         // 模拟一次很长的读操作
 ///         thread::sleep(Duration::from_secs(1));
 ///
 ///         println!("Reader {}: Dropping lock.", i);
-///         // Read lock unlocked when going out of scope.
+///         // 读锁在离开作用域时被解开。
 ///     });
 /// }
 ///
-/// thread::sleep(Duration::from_millis(100));  // Wait for readers to start
+/// thread::sleep(Duration::from_millis(100));  // 等读者们启动
 ///
-/// // While all readers can proceed, a call to .write() has to wait for
+/// // 所有读者都能继续运行，而调用 .write() 就必须等待
 //  // current active reader locks.
 /// let mut writable_data = data.write().unwrap();
 /// println!("Writer proceeds...");
@@ -585,7 +585,7 @@ impl<T: ?Sized> RwLock<T> {
     ///
     /// let _ = thread::spawn(move || {
     ///     let _lock = c_lock.write().unwrap();
-    ///     panic!(); // the lock gets poisoned
+    ///     panic!(); // 这把锁被毒化
     /// }).join();
     /// assert_eq!(lock.is_poisoned(), true);
     /// ```
@@ -614,7 +614,7 @@ impl<T: ?Sized> RwLock<T> {
     ///
     /// let _ = thread::spawn(move || {
     ///     let _lock = c_lock.write().unwrap();
-    ///     panic!(); // the lock gets poisoned
+    ///     panic!(); // 这把锁被毒化
     /// }).join();
     ///
     /// assert_eq!(lock.is_poisoned(), true);
@@ -865,12 +865,12 @@ impl<'rwlock, T: ?Sized> RwLockWriteGuard<'rwlock, T> {
     ///
     /// let rw = Arc::new(RwLock::new(1));
     ///
-    /// // Put the lock in write mode.
+    /// // 把这把锁切到写模式。
     /// let mut main_write_guard = rw.write().unwrap();
     ///
     /// let rw_clone = rw.clone();
     /// let evil_handle = std::thread::spawn(move || {
-    ///     // This will not return until the main thread drops the `main_read_guard`.
+    ///     // 在主线程丢弃 `main_read_guard` 之前，这里不会返回。
     ///     let mut evil_guard = rw_clone.write().unwrap();
     ///
     ///     assert_eq!(*evil_guard, 2);
@@ -879,10 +879,10 @@ impl<'rwlock, T: ?Sized> RwLockWriteGuard<'rwlock, T> {
     ///
     /// *main_write_guard = 2;
     ///
-    /// // Atomically downgrade the write guard into a read guard.
+    /// // 以原子（atomic，一步完成、中间不会被打断）的方式，把写守卫（guard）降级成读守卫。
     /// let main_read_guard = RwLockWriteGuard::downgrade(main_write_guard);
     ///
-    /// // Since `downgrade` is atomic, the writer thread cannot have changed the protected data.
+    /// // 因为 `downgrade` 是原子的，写线程不可能改动过被保护的数据。
     /// assert_eq!(*main_read_guard, 2, "`downgrade` was not atomic");
     /// #
     /// # drop(main_read_guard);

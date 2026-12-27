@@ -14,15 +14,15 @@
 //! 基本用法示例：
 //!
 //! ```
-//! let s = String::new(); // String type implements Clone
-//! let copy = s.clone(); // so we can clone it
+//! let s = String::new(); // String 类型实现了 Clone
+//! let copy = s.clone(); // 所以我们可以克隆它
 //! ```
 //!
 //! 要想轻松地实现 Clone trait，你也可以使用
 //! `#[derive(Clone)]`。示例：
 //!
 //! ```
-//! #[derive(Clone)] // we add the Clone trait to Morpheus struct
+//! #[derive(Clone)] // 我们给 Morpheus 结构体加上 Clone trait
 //! struct Morpheus {
 //!    blue_pill: f32,
 //!    red_pill: i64,
@@ -30,7 +30,7 @@
 //!
 //! fn main() {
 //!    let f = Morpheus { blue_pill: 0.0, red_pill: 0 };
-//!    let copy = f.clone(); // and now we can clone it!
+//!    let copy = f.clone(); // 现在我们可以克隆它了！
 //! }
 //! ```
 
@@ -70,7 +70,7 @@ mod uninit;
 /// 泛型参数上。
 ///
 /// ```
-/// // `derive` implements Clone for Reading<T> when T is Clone.
+/// // 当 T 是 Clone 时，`derive` 会为 Reading<T> 实现 Clone。
 /// #[derive(Clone)]
 /// struct Reading<T> {
 ///     frequency: T,
@@ -111,10 +111,10 @@ mod uninit;
 /// ```
 /// # struct Generate<T>(fn() -> T);
 ///
-/// // Automatically derived
+/// // 自动派生的
 /// impl<T: Copy> Copy for Generate<T> { }
 ///
-/// // Automatically derived
+/// // 自动派生的
 /// impl<T: Clone> Clone for Generate<T> {
 ///     fn clone(&self) -> Generate<T> {
 ///         Generate(Clone::clone(&self.0))
@@ -135,8 +135,8 @@ mod uninit;
 ///     NotCloneable
 /// }
 ///
-/// Generate(generate_not_cloneable).clone(); // error: trait bounds were not satisfied
-/// // Note: With the manual implementations the above line will compile.
+/// Generate(generate_not_cloneable).clone(); // 错误：trait 约束没有被满足
+/// // 注意：使用手动的实现时，上面这一行能够编译通过。
 /// ```
 ///
 /// ## <a id="clone-and-partialeqeq"></a>`Clone` 与 `PartialEq`/`Eq`
@@ -206,7 +206,7 @@ pub const trait Clone: Sized {
     ///
     /// ```
     /// # #![allow(noop_method_call)]
-    /// let hello = "Hello"; // &str implements Clone
+    /// let hello = "Hello"; // &str 实现了 Clone
     ///
     /// assert_eq!("Hello", hello.clone());
     /// ```
@@ -217,14 +217,14 @@ pub const trait Clone: Sized {
     /// use std::sync::{Arc, Mutex};
     ///
     /// let data = Arc::new(Mutex::new(vec![1, 2, 3]));
-    /// let data_clone = data.clone(); // Creates another Arc pointing to the same Mutex
+    /// let data_clone = data.clone(); // 新建另一个指向同一个 Mutex 的 Arc
     ///
     /// {
     ///     let mut lock = data.lock().unwrap();
     ///     lock.push(4);
     /// }
     ///
-    /// // Changes are visible through the clone because they share the same underlying data
+    /// // 通过克隆出来的那个也能看到修改，因为它们共享同一份底层数据
     /// assert_eq!(*data_clone.lock().unwrap(), vec![1, 2, 3, 4]);
     /// ```
     #[stable(feature = "rust1", since = "1.0.0")]
@@ -410,9 +410,9 @@ pub trait Share: Clone {
 ///
 /// ```ignore (this won't work until we land use)
 /// fn foo(f: Foo) {
-///     // if `Foo` implements `Copy` f would be copied into x.
-///     // if `Foo` implements `UseCloned` f would be cloned into x.
-///     // otherwise f would be moved into x.
+///     // 如果 `Foo` 实现了 `Copy`，f 会被复制到 x 中。
+///     // 如果 `Foo` 实现了 `UseCloned`，f 会被克隆到 x 中。
+///     // 否则 f 会被移动到 x 中。
 ///     let x = f.use;
 ///     // ...
 /// }
@@ -516,7 +516,7 @@ pub struct AssertParamIsCopy<T: Copy + PointeeSized> {
 /// let first: Rc<dyn Foo> = Rc::new(1234);
 ///
 /// let mut second = first.clone();
-/// Rc::make_mut(&mut second).modify(); // make_mut() will call clone_to_uninit()
+/// Rc::make_mut(&mut second).modify(); // make_mut() 会调用 clone_to_uninit()
 ///
 /// assert_eq!(first.value(), 1234);
 /// assert_eq!(second.value(), 12340);
@@ -540,49 +540,49 @@ pub struct AssertParamIsCopy<T: Copy + PointeeSized> {
 ///
 /// unsafe impl<T: ?Sized + CloneToUninit> CloneToUninit for MyDst<T> {
 ///     unsafe fn clone_to_uninit(&self, dest: *mut u8) {
-///         // The offset of `self.contents` is dynamic because it depends on the alignment of T
-///         // which can be dynamic (if `T = dyn SomeTrait`). Therefore, we have to obtain it
-///         // dynamically by examining `self`, rather than using `offset_of!`.
+///         // `self.contents` 的偏移量（离结构体开头的字节数）是动态的，因为它取决于 T 的对齐（地址须是某数的倍数）
+///         // 而对齐可能是动态的（如果 `T = dyn SomeTrait`）。因此，我们必须动态地获取它，
+///         // 办法是检查 `self`，而不是使用 `offset_of!`。
 ///         //
-///         // SAFETY: `self` by definition points somewhere before `&self.contents` in the same
-///         // allocation.
+///         // SAFETY: 按照定义，`self` 指向同一块已分配内存里位于 `&self.contents` 之前的
+///         // 某个位置。
 ///         let offset_of_contents = unsafe {
 ///             (&raw const self.contents).byte_offset_from_unsigned(self)
 ///         };
 ///
-///         // Clone the *sized* fields of `self` (just one, in this example).
-///         // (By cloning this first and storing it temporarily in a local variable, we avoid
-///         // leaking it in case of any panic, using the ordinary automatic cleanup of local
-///         // variables. Such a leak would be sound, but undesirable.)
+///         // 克隆 `self` 中*大小固定*的字段（本例中只有一个）。
+///         // （先克隆它，并暂时把它存放在局部变量里，这样就能利用局部变量
+///         // 常规的自动清理，避免在发生 panic 时把它泄漏出去。
+///         // 这样的泄漏虽然是健全的（不会导致未定义行为），但并不理想。）
 ///         let label = self.label.clone();
 ///
-///         // SAFETY: The caller must provide a `dest` such that these field offsets are valid
-///         // to write to.
+///         // SAFETY: 调用者必须提供一个 `dest`，保证这些字段的偏移量都是可以
+///         // 合法写入的。
 ///         unsafe {
-///             // Clone the unsized field directly from `self` to `dest`.
+///             // 直接把大小不固定的字段从 `self` 克隆到 `dest`。
 ///             self.contents.clone_to_uninit(dest.add(offset_of_contents));
 ///
-///             // Now write all the sized fields.
+///             // 现在写入所有大小固定的字段。
 ///             //
-///             // Note that we only do this once all of the clone() and clone_to_uninit() calls
-///             // have completed, and therefore we know that there are no more possible panics;
-///             // this ensures no memory leaks in case of panic.
+///             // 注意，我们是在所有 clone() 和 clone_to_uninit() 调用
+///             // 都完成之后才这样做，因此我们知道不会再有可能的 panic；
+///             // 这保证了发生 panic 时不会泄漏内存。
 ///             dest.add(offset_of!(Self, label)).cast::<String>().write(label);
 ///         }
-///         // All fields of the struct have been initialized; therefore, the struct is initialized,
-///         // and we have satisfied our `unsafe impl CloneToUninit` obligations.
+///         // 结构体的所有字段都已初始化（已经有了有效值）；因此，整个结构体都已初始化，
+///         // 我们也履行了 `unsafe impl CloneToUninit` 要我们承担的义务。
 ///     }
 /// }
 ///
 /// fn main() {
-///     // Construct MyDst<[u8; 4]>, then coerce to MyDst<[u8]>.
+///     // 构造 MyDst<[u8; 4]>，再强制转换（自动换成更通用的类型）成 MyDst<[u8]>。
 ///     let first: Rc<MyDst<[u8]>> = Rc::new(MyDst {
 ///         label: String::from("hello"),
 ///         contents: [1, 2, 3, 4],
 ///     });
 ///
 ///     let mut second = first.clone();
-///     // make_mut() will call clone_to_uninit().
+///     // make_mut() 会调用 clone_to_uninit()。
 ///     for elem in Rc::make_mut(&mut second).contents.iter_mut() {
 ///         *elem *= 10;
 ///     }

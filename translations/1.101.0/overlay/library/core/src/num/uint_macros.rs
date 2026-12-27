@@ -608,13 +608,13 @@ macro_rules! uint_impl {
         ///
         #[doc = concat!("assert_eq!(a.funnel_shl(b, ", $rot, "), ", $fshl_result, ");")]
         ///
-        /// // Using zeros as the right operand acts as a normal shift left
+        /// // 右操作数用零时，效果就是普通的左移
         #[doc = concat!("assert_eq!(a.funnel_shl(0, ", $rot, "), a << ", $rot, ");")]
         ///
-        /// // Shifting by 0 returns `self` unchanged
+        /// // 移 0 位会原样返回 `self`
         #[doc = concat!("assert_eq!(a.funnel_shl(b, 0), a);")]
         ///
-        /// // Using the same value as the right operand acts as a rotate
+        /// // 右操作数用相同的值时，效果就是循环移位
         #[doc = concat!("assert_eq!(a.funnel_shl(a, ", $rot, "), a.rotate_left(", $rot, "));")]
         /// ```
         ///
@@ -627,7 +627,7 @@ macro_rules! uint_impl {
         #[doc = concat!("let a = ", stringify!($SelfT), "::MAX;")]
         /// // Okay
         #[doc = concat!("let _ = a.rotate_left(", stringify!($SelfT), "::BITS);")]
-        /// // Panics (only when overflow checks are enabled)
+        /// // 会 panic（仅当启用了溢出检查时）
         #[doc = concat!("let _ = a.funnel_shl(a, ", stringify!($SelfT), "::BITS);")]
         /// # }
         /// # #[cfg(not(overflow_checks))] panic!("fulfill should_panic");
@@ -675,13 +675,13 @@ macro_rules! uint_impl {
         ///
         #[doc = concat!("assert_eq!(a.funnel_shr(b, ", $rot, "), ", $fshr_result, ");")]
         ///
-        /// // Using zeros as the left operand acts as a normal shift right
+        /// // 左操作数用零时，效果就是普通的右移
         #[doc = concat!("assert_eq!(0_", stringify!($SelfT), ".funnel_shr(a, ", $rot, "), a >> ", $rot, ");")]
         ///
-        /// // Shifting by 0 returns `right` unchanged
+        /// // 移 0 位会原样返回 `right`
         #[doc = concat!("assert_eq!(b.funnel_shr(a, 0), a);")]
         ///
-        /// // Using the same value as the right operand acts as a rotate
+        /// // 右操作数用相同的值时，效果就是循环移位
         #[doc = concat!("assert_eq!(a.funnel_shr(a, ", $rot, "), a.rotate_right(", $rot, "));")]
         /// ```
         ///
@@ -694,7 +694,7 @@ macro_rules! uint_impl {
         #[doc = concat!("let a = ", stringify!($SelfT), "::MAX;")]
         /// // Okay
         #[doc = concat!("let _ = a.rotate_right(", stringify!($SelfT), "::BITS);")]
-        /// // Panics (only when overflow checks are enabled)
+        /// // 会 panic（仅当启用了溢出检查时）
         #[doc = concat!("let _ = a.funnel_shr(a, ", stringify!($SelfT), "::BITS);")]
         /// # }
         /// # #[cfg(not(overflow_checks))] panic!("fulfill should_panic");
@@ -779,7 +779,7 @@ macro_rules! uint_impl {
         ///     let mut retval = 0;
         #[doc = concat!("    for i in 0..",  stringify!($SelfT), "::BITS {")]
         ///         if (rhs >> i) & 1 != 0 {
-        ///             // long multiplication would use +=
+        ///             // 长乘法（笔算乘法）会用 +=
         ///             retval ^= lhs << i;
         ///         }
         ///     }
@@ -796,7 +796,7 @@ macro_rules! uint_impl {
         /// 被引号包住的字符的位掩码：
         ///
         /// ```no_run
-        /// r#"abc xxx "foobar" zzz "a"!"#; // input string
+        /// r#"abc xxx "foobar" zzz "a"!"#; // 输入字符串
         ///  0b0000000010000001000001010; // quote_mask
         ///  0b0000000001111110000000100; // quote_mask.carryless_mul(!0) & !quote_mask
         /// ```
@@ -1244,9 +1244,9 @@ macro_rules! uint_impl {
         /// # let foo = 30_u32;
         /// # let bar = 20;
         /// if foo >= bar {
-        ///     // SAFETY: just checked it will not overflow
+        ///     // SAFETY: 刚刚检查过它不会溢出
         ///     let diff = unsafe { foo.unchecked_sub(bar) };
-        ///     // ... use diff ...
+        ///     // ... 使用 diff ...
         /// }
         /// ```
         ///
@@ -1256,7 +1256,7 @@ macro_rules! uint_impl {
         /// # let foo = 30_u32;
         /// # let bar = 20;
         /// if let Some(diff) = foo.checked_sub(bar) {
-        ///     // ... use diff ...
+        ///     // ... 使用 diff ...
         /// }
         /// ```
         ///
@@ -1823,7 +1823,7 @@ macro_rules! uint_impl {
         /// #![feature(disjoint_bitor)]
         ///
         /// assert_eq!(
-        ///     // SAFETY: `1` and `4` have no ones in common.
+        ///     // SAFETY: `1` 和 `4` 没有共同为 1 的二进制位。
         #[doc = concat!("    unsafe { 1_", stringify!($SelfT), ".unchecked_disjoint_bitor(4) },")]
         ///     5,
         /// );
@@ -2211,9 +2211,9 @@ macro_rules! uint_impl {
         #[doc = concat!("let start : ", stringify!($SelfT), " = 13;")]
         /// let mut running = start;
         /// for i in 0..160 {
-        ///     // The unbounded shift left by i is the same as `<< 1` i times
+        ///     // 无界左移 i 位等同于做 i 次 `<< 1`
         ///     assert_eq!(running, start.unbounded_shl(i));
-        ///     // Which is not always the case for a wrapping shift
+        ///     // 而对于回绕移位（wrapping shift）来说并不总是如此
         #[doc = concat!("    assert_eq!(running == start.wrapping_shl(i), i < ", stringify!($BITS), ");")]
         ///
         ///     running <<= 1;
@@ -2396,9 +2396,9 @@ macro_rules! uint_impl {
         #[doc = concat!("let start = ", stringify!($SelfT), "::rotate_right(13, 4);")]
         /// let mut running = start;
         /// for i in 0..160 {
-        ///     // The unbounded shift right by i is the same as `>> 1` i times
+        ///     // 无界右移 i 位等同于做 i 次 `>> 1`
         ///     assert_eq!(running, start.unbounded_shr(i));
-        ///     // Which is not always the case for a wrapping shift
+        ///     // 而对于回绕移位（wrapping shift）来说并不总是如此
         #[doc = concat!("    assert_eq!(running == start.wrapping_shr(i), i < ", stringify!($BITS), ");")]
         ///
         ///     running >>= 1;

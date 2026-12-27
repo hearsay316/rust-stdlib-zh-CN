@@ -61,7 +61,7 @@ pub trait AsRawFd {
     /// use std::os::fd::{AsRawFd, RawFd};
     ///
     /// let mut f = File::open("foo.txt")?;
-    /// // Note that `raw_fd` is only valid as long as `f` exists.
+    /// // 注意，只有在 `f` 还存在期间，`raw_fd` 才有效。
     /// #[cfg(any(unix, target_os = "wasi"))]
     /// let raw_fd: RawFd = f.as_raw_fd();
     /// # Ok::<(), io::Error>(())
@@ -104,8 +104,8 @@ pub trait FromRawFd {
     /// let f = File::open("foo.txt")?;
     /// # #[cfg(any(unix, target_os = "wasi"))]
     /// let raw_fd: RawFd = f.into_raw_fd();
-    /// // SAFETY: no other functions should call `from_raw_fd`, so there
-    /// // is only one owner for the file descriptor.
+    /// // SAFETY: 不应该有其他函数调用 `from_raw_fd`，所以
+    /// // 这个文件描述符（操作系统给打开的文件分配的编号）只有一个所有者。
     /// # #[cfg(any(unix, target_os = "wasi"))]
     /// let f = unsafe { File::from_raw_fd(raw_fd) };
     /// # Ok::<(), io::Error>(())

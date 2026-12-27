@@ -40,26 +40,26 @@ use crate::ops::{BitAnd, BitOr, BitXor, Sub};
 ///
 /// ```
 /// use std::collections::HashSet;
-/// // Type inference lets us omit an explicit type signature (which
-/// // would be `HashSet<String>` in this example).
+/// // 类型推断（自动推出类型）让我们可以省略显式的类型签名（它在本例中
+/// // 本该是 `HashSet<String>`）。
 /// let mut books = HashSet::new();
 ///
-/// // Add some books.
+/// // 添加几本书。
 /// books.insert("A Dance With Dragons".to_string());
 /// books.insert("To Kill a Mockingbird".to_string());
 /// books.insert("The Odyssey".to_string());
 /// books.insert("The Great Gatsby".to_string());
 ///
-/// // Check for a specific one.
+/// // 查一下某一本特定的书。
 /// if !books.contains("The Winds of Winter") {
 ///     println!("We have {} books, but The Winds of Winter ain't one.",
 ///              books.len());
 /// }
 ///
-/// // Remove a book.
+/// // 移除一本书。
 /// books.remove("The Odyssey");
 ///
-/// // Iterate over everything.
+/// // 遍历所有内容。
 /// for book in &books {
 ///     println!("{book}");
 /// }
@@ -84,7 +84,7 @@ use crate::ops::{BitAnd, BitOr, BitXor, Sub};
 /// vikings.insert(Viking { name: "Olaf".to_string(), power: 4 });
 /// vikings.insert(Viking { name: "Harald".to_string(), power: 8 });
 ///
-/// // Use derived implementation to print the vikings.
+/// // 用派生（derive，自动生成）的实现来打印维京人。
 /// for x in &vikings {
 ///     println!("{x:?}");
 /// }
@@ -371,7 +371,7 @@ impl<T, S, A: Allocator> HashSet<T, S, A> {
     /// set.insert("a");
     /// set.insert("b");
     ///
-    /// // Will print in an arbitrary order.
+    /// // 会以任意的顺序打印。
     /// for x in set.iter() {
     ///     println!("{x}");
     /// }
@@ -440,7 +440,7 @@ impl<T, S, A: Allocator> HashSet<T, S, A> {
     /// let mut set = HashSet::from([1, 2, 3]);
     /// assert!(!set.is_empty());
     ///
-    /// // print 1, 2, 3 in an arbitrary order
+    /// // 以任意的顺序打印 1、2、3
     /// for i in set.drain() {
     ///     println!("{i}");
     /// }
@@ -671,16 +671,16 @@ where
     /// let a = HashSet::from([1, 2, 3]);
     /// let b = HashSet::from([4, 2, 3, 4]);
     ///
-    /// // Can be seen as `a - b`.
+    /// // 可以看作 `a - b`。
     /// for x in a.difference(&b) {
-    ///     println!("{x}"); // Print 1
+    ///     println!("{x}"); // 打印 1
     /// }
     ///
     /// let diff: HashSet<_> = a.difference(&b).collect();
     /// assert_eq!(diff, [1].iter().collect());
     ///
-    /// // Note that difference is not symmetric,
-    /// // and `b - a` means something else:
+    /// // 注意，差集运算不是对称的，
+    /// // 而 `b - a` 表示的是别的东西：
     /// let diff: HashSet<_> = b.difference(&a).collect();
     /// assert_eq!(diff, [4].iter().collect());
     /// ```
@@ -701,7 +701,7 @@ where
     /// let a = HashSet::from([1, 2, 3]);
     /// let b = HashSet::from([4, 2, 3, 4]);
     ///
-    /// // Print 1, 4 in arbitrary order.
+    /// // 以任意的顺序打印 1、4。
     /// for x in a.symmetric_difference(&b) {
     ///     println!("{x}");
     /// }
@@ -738,7 +738,7 @@ where
     /// let a = HashSet::from([1, 2, 3]);
     /// let b = HashSet::from([4, 2, 3, 4]);
     ///
-    /// // Print 2, 3 in arbitrary order.
+    /// // 以任意的顺序打印 2、3。
     /// for x in a.intersection(&b) {
     ///     println!("{x}");
     /// }
@@ -767,7 +767,7 @@ where
     /// let a = HashSet::from([1, 2, 3]);
     /// let b = HashSet::from([4, 2, 3, 4]);
     ///
-    /// // Print 1, 2, 3, 4 in arbitrary order.
+    /// // 以任意的顺序打印 1、2、3、4。
     /// for x in a.union(&b) {
     ///     println!("{x}");
     /// }
@@ -850,7 +850,7 @@ where
     /// assert_eq!(set.len(), 3);
     /// assert_eq!(set.get_or_insert(2), &2);
     /// assert_eq!(set.get_or_insert(100), &100);
-    /// assert_eq!(set.len(), 4); // 100 was inserted
+    /// assert_eq!(set.len(), 4); // 100 被插入了
     /// ```
     #[inline]
     #[unstable(feature = "hash_set_entry", issue = "60896")]
@@ -878,7 +878,7 @@ where
     ///     let value = set.get_or_insert_with(pet, str::to_owned);
     ///     assert_eq!(value, pet);
     /// }
-    /// assert_eq!(set.len(), 4); // a new "fish" was inserted
+    /// assert_eq!(set.len(), 4); // 一个新的 "fish" 被插入了
     /// ```
     #[inline]
     #[unstable(feature = "hash_set_entry", issue = "60896")]
@@ -908,15 +908,15 @@ where
     ///
     /// for ch in "a short treatise on fungi".chars() {
     ///     if let Vacant(dupe_entry) = dupes.entry(ch) {
-    ///         // We haven't already seen a duplicate, so
-    ///         // check if we've at least seen it once.
+    ///         // 我们之前还没见过重复的字符，所以
+    ///         // 再看看我们是否至少已经见过它一次。
     ///         match singles.entry(ch) {
     ///             Vacant(single_entry) => {
-    ///                 // We found a new character for the first time.
+    ///                 // 我们第一次遇到一个新字符。
     ///                 single_entry.insert()
     ///             }
     ///             Occupied(single_entry) => {
-    ///                 // We've already seen this once, "move" it to dupes.
+    ///                 // 我们已经见过它一次了，把它“移动”到 dupes 里。
     ///                 single_entry.remove();
     ///                 dupe_entry.insert();
     ///             }
@@ -1685,10 +1685,10 @@ impl<T, S, A: Allocator> IntoIterator for HashSet<T, S, A> {
     /// set.insert("a".to_string());
     /// set.insert("b".to_string());
     ///
-    /// // Not possible to collect to a Vec<String> with a regular `.iter()`.
+    /// // 用普通的 `.iter()` 是无法收集成 Vec<String> 的。
     /// let v: Vec<String> = set.into_iter().collect();
     ///
-    /// // Will print in an arbitrary order.
+    /// // 会以任意的顺序打印。
     /// for x in &v {
     ///     println!("{x}");
     /// }
@@ -2120,23 +2120,23 @@ where
 /// set.extend(["a", "b", "c"]);
 /// assert_eq!(set.len(), 3);
 ///
-/// // Existing value (insert)
+/// // 值已存在（insert）
 /// let entry = set.entry("a");
 /// let _raw_o = entry.insert();
 /// assert_eq!(set.len(), 3);
-/// // Nonexistent value (insert)
+/// // 值不存在（insert）
 /// set.entry("d").insert();
 ///
-/// // Existing value (or_insert)
+/// // 值已存在（or_insert）
 /// set.entry("b").or_insert();
-/// // Nonexistent value (or_insert)
+/// // 值不存在（or_insert）
 /// set.entry("e").or_insert();
 ///
 /// println!("Our HashSet: {:?}", set);
 ///
 /// let mut vec: Vec<_> = set.iter().copied().collect();
-/// // The `Iter` iterator produces items in arbitrary order, so the
-/// // items must be sorted to test them against a sorted array.
+/// // `Iter` 迭代器产生元素的顺序是任意的，所以
+/// // 必须先把这些元素排序，才能拿它们和一个已排序的数组比较。
 /// vec.sort_unstable();
 /// assert_eq!(vec, ["a", "b", "c", "d", "e"]);
 /// ```
@@ -2212,7 +2212,7 @@ impl<T: fmt::Debug, S, A: Allocator> fmt::Debug for Entry<'_, T, S, A> {
 /// let _entry_o = set.entry("a").insert();
 /// assert_eq!(set.len(), 3);
 ///
-/// // Existing key
+/// // 键已存在
 /// match set.entry("a") {
 ///     Entry::Vacant(_) => unreachable!(),
 ///     Entry::Occupied(view) => {
@@ -2222,7 +2222,7 @@ impl<T: fmt::Debug, S, A: Allocator> fmt::Debug for Entry<'_, T, S, A> {
 ///
 /// assert_eq!(set.len(), 3);
 ///
-/// // Existing key (take)
+/// // 键已存在（take）
 /// match set.entry("c") {
 ///     Entry::Vacant(_) => unreachable!(),
 ///     Entry::Occupied(view) => {
@@ -2270,7 +2270,7 @@ impl<T: fmt::Debug, S, A: Allocator> fmt::Debug for OccupiedEntry<'_, T, S, A> {
 /// entry_v.insert();
 /// assert!(set.contains("a") && set.len() == 1);
 ///
-/// // Nonexistent key (insert)
+/// // 键不存在（insert）
 /// match set.entry("b") {
 ///     Entry::Vacant(view) => view.insert(),
 ///     Entry::Occupied(_) => unreachable!(),
@@ -2333,11 +2333,11 @@ impl<'a, T, S, A: Allocator> Entry<'a, T, S, A> {
     ///
     /// let mut set = HashSet::new();
     ///
-    /// // nonexistent key
+    /// // 键不存在
     /// set.entry("poneyland").or_insert();
     /// assert!(set.contains("poneyland"));
     ///
-    /// // existing key
+    /// // 键已存在
     /// set.entry("poneyland").or_insert();
     /// assert!(set.contains("poneyland"));
     /// assert_eq!(set.len(), 1);
@@ -2366,9 +2366,9 @@ impl<'a, T, S, A: Allocator> Entry<'a, T, S, A> {
     /// let mut set = HashSet::new();
     /// set.entry("poneyland").or_insert();
     ///
-    /// // existing key
+    /// // 键已存在
     /// assert_eq!(set.entry("poneyland").get(), &"poneyland");
-    /// // nonexistent key
+    /// // 键不存在
     /// assert_eq!(set.entry("horseland").get(), &"horseland");
     /// ```
     #[inline]
@@ -2417,7 +2417,7 @@ impl<T, S, A: Allocator> OccupiedEntry<'_, T, S, A> {
     /// use std::collections::hash_set::Entry;
     ///
     /// let mut set = HashSet::new();
-    /// // The set is empty
+    /// // 这个集合是空的
     /// assert!(set.is_empty() && set.capacity() == 0);
     ///
     /// set.entry("poneyland").or_insert();
@@ -2428,7 +2428,7 @@ impl<T, S, A: Allocator> OccupiedEntry<'_, T, S, A> {
     /// }
     ///
     /// assert_eq!(set.contains("poneyland"), false);
-    /// // Now set hold none elements but capacity is equal to the old one
+    /// // 现在 set 不含任何元素了，但容量仍和原来一样
     /// assert!(set.len() == 0 && set.capacity() == capacity_before_remove);
     /// ```
     #[inline]

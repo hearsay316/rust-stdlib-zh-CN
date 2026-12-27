@@ -1,0 +1,32 @@
+{"id":"library/alloc/src/rcs/arc.rs:1851:7c4e57d57f94","translation":"    ///     // 转回 `Arc`，避免内存泄漏（内存一直没被释放）。"}
+{"id":"library/alloc/src/rcs/arc.rs:1983:83c324489352","translation":"    ///     // 转回 `Arc`，避免内存泄漏。"}
+{"id":"library/alloc/src/rcs/arc.rs:1987:18550d187ccd","translation":"    ///     // 再调用 `Arc::from_raw(x_ptr)` 就是内存不安全的（可能访问无效的内存）。"}
+{"id":"library/alloc/src/rcs/arc.rs:1990:76b232087be8","translation":"    /// // 上面 `x` 离开作用域（所在代码块结束）时，这块内存已经被释放了，所以 `x_ptr` 现在悬空（指向已释放的内存）！"}
+{"id":"library/alloc/src/rcs/arc.rs:2091:5247022bc7eb","translation":"    /// // 这个断言（检查条件是否成立的语句）的结果是确定的，因为我们没有在线程之间共享"}
+{"id":"library/alloc/src/rcs/arc.rs:2092:64c474b52fba","translation":"    /// // 这个 `Arc` 或 `Weak`。"}
+{"id":"library/alloc/src/rcs/arc.rs:2121:7dce1872371f","translation":"    /// // 这个断言的结果是确定的，因为我们没有在线程之间共享"}
+{"id":"library/alloc/src/rcs/arc.rs:2122:693972aa6d9c","translation":"    /// // 这个 `Arc`。"}
+{"id":"library/alloc/src/rcs/arc.rs:2159:f0b3478b84d9","translation":"    ///     // 这个断言的结果是确定的，因为我们没有在线程之间共享"}
+{"id":"library/alloc/src/rcs/arc.rs:2160:b8743ecc6a9f","translation":"    ///     // 这个 `Arc`。"}
+{"id":"library/alloc/src/rcs/arc.rs:2209:f9942df931f1","translation":"    ///     // 这些断言的结果是确定的，因为我们没有在线程之间共享"}
+{"id":"library/alloc/src/rcs/arc.rs:2210:4b8912fc66dd","translation":"    ///     // 这个 `Arc`。"}
+{"id":"library/alloc/src/rcs/arc.rs:2612:2ade1a297542","translation":"    /// *Arc::make_mut(&mut data) += 1;         // 不会克隆任何东西"}
+{"id":"library/alloc/src/rcs/arc.rs:2613:ae861edc84c1","translation":"    /// let mut other_data = Arc::clone(&data); // 不会克隆内部的数据"}
+{"id":"library/alloc/src/rcs/arc.rs:2614:2f96b5971b1a","translation":"    /// *Arc::make_mut(&mut data) += 1;         // 会克隆内部的数据"}
+{"id":"library/alloc/src/rcs/arc.rs:2615:6405df8125d2","translation":"    /// *Arc::make_mut(&mut data) += 1;         // 不会克隆任何东西"}
+{"id":"library/alloc/src/rcs/arc.rs:2616:0704ea44b0e0","translation":"    /// *Arc::make_mut(&mut other_data) *= 2;   // 不会克隆任何东西"}
+{"id":"library/alloc/src/rcs/arc.rs:2618:38785389c986","translation":"    /// // 现在 `data` 和 `other_data` 指向不同的分配（各自一块内存）。"}
+{"id":"library/alloc/src/rcs/arc.rs:2739:530f6a99e067","translation":"    /// // 内部的值没有被克隆"}
+{"id":"library/alloc/src/rcs/arc.rs:2745:8441c89ed336","translation":"    /// // 因为有 2 个引用，所以不得不克隆内部的值。"}
+{"id":"library/alloc/src/rcs/arc.rs:2747:e207ca655d6e","translation":"    /// // `arc2` 是最后一个引用，所以对它解包（取出里面的值）时，拿回来的是"}
+{"id":"library/alloc/src/rcs/arc.rs:2748:6332df571c8a","translation":"    /// // 原来的那个 `String`。"}
+{"id":"library/alloc/src/rcs/arc.rs:2836:7dfd9c46c6bf","translation":"    ///     // 这是未定义行为（不保证结果的操作），因为 x 里面的类型是 str，而不是 [u8]"}
+{"id":"library/alloc/src/rcs/arc.rs:2837:087b7c378209","translation":"    ///     Arc::get_mut_unchecked(&mut y).fill(0xff); // 0xff 在 UTF-8 中是无效的"}
+{"id":"library/alloc/src/rcs/arc.rs:2839:dcc421418551","translation":"    /// println!(\"{}\", &*x); // str 里装有无效的 UTF-8"}
+{"id":"library/alloc/src/rcs/arc.rs:2852:cfb17e9ffa99","translation":"    ///         // 这是未定义行为（不保证结果的操作），因为 x 里面的类型"}
+{"id":"library/alloc/src/rcs/arc.rs:2853:d6ddda10d05c","translation":"    ///         // 是 &'long str，而不是 &'short str"}
+{"id":"library/alloc/src/rcs/arc.rs:2857:1c28f8a8ecaf","translation":"    /// println!(\"{}\", &*x); // 释放后使用（用了已经释放的内存）"}
+{"id":"library/alloc/src/rcs/arc.rs:2894:d04b1c8bd822","translation":"    /// // Weak 引用也要算在内，因为它们随时都可能被升级（变回强引用）。"}
+{"id":"library/alloc/src/rcs/arc.rs:2984:4c38ad472a2c","translation":"    /// drop(foo);    // 不会打印任何东西"}
+{"id":"library/alloc/src/rcs/arc.rs:2985:60e6dffac233","translation":"    /// drop(foo2);   // 打印 \"dropped!\""}
+{"id":"library/alloc/src/rcs/arc.rs:3207:51e75230754a","translation":"    /// // 把最后的弱引用计数减 1。"}

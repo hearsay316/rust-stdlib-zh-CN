@@ -15,15 +15,58 @@
 1. 看状态：
    `python <项目目录>\tools\rustdoc_zh.py status --numbers N --errors`
    如果显示“有效 1 批”，这一批已经完成，跳过。
-2. 读原文：`<项目目录>\translations\1.101.0\batches\batch-NNNN.json`。只翻译 `items` 里每一项的 `source`；`context_before`、`context_after` 只用来理解上下文。`source` 有三种形态：
+2. 读原文：`<项目目录>\translations\1.101.0\batches\batch-NNNN.json`。只翻译 `items` 里每一项的 `source`；`context_before`、`context_after` 只用来理解上下文。`source` 有四种形态：
    - `/// …` / `//! …` 行：行首的缩进和标记照抄；
    - `#[doc = "…"]` 属性里的文档：只翻译引号里的文字，`#[doc = "`、结尾的 `"`，以及 `concat!(…)`、`stringify!(…)` 这些宏结构原样保留；
-   - 被 `#[doc = include_str!(…)]` 引入的 Markdown 文件（`.md`）的行：没有 `///` 前缀，直接写 Markdown。
+   - 被 `#[doc = include_str!(…)]` 引入的 Markdown 文件（`.md`）的行：没有 `///` 前缀，直接写 Markdown；
+   - 示例代码里的注释（批次 1906–2015 全是这种，见下一节）：只翻译 `//` 后面的英文说明。
 3. 写草稿：新建 `<项目目录>\translations\1.101.0\drafts\batch-NNNN.txt`（UTF-8）。**第 i 行写第 i 条 `source` 的译文**，行数必须和 `items` 条数完全相同，顺序相同。
 4. 提交：
    `python <项目目录>\tools\rustdoc_zh.py commit --number N --file <项目目录>\translations\1.101.0\drafts\batch-NNNN.txt`
    看到“校验通过”才算完成。报错时就改草稿里对应的那一行，再提交，直到通过。校验不过不要去做下一批。
 5. 如果这一批已有结果但状态是“无效”：先运行 `python <项目目录>\tools\rustdoc_zh.py draft --number N` 生成草稿（它会保留已译好的行，只把有问题的行留给你改；已有草稿时加 `--force`），再按第 1 步 `--errors` 列出的问题修改对应的行，然后提交。
+
+## 示例代码里的注释（批次 1906–2015）
+
+示例代码里写给读者看的英文注释也要翻成中文。这一步**只翻译、不扩写**：不加原文没有的句子和信息，不解释这段代码在做什么。
+
+- 译文 = 原文里 `//` 之前的部分（一字不差地照抄）+ `//` + 原来的空格 + 中文说明。整行的注释和代码后面的行尾注释都是这样。校验时会逐字比较 `//` 前面的部分，缩进、`///`、代码、空格少一个都通不过。
+- 示例里展示出来的文档注释，例如 `    /// /// Documents the helper.`：外面的 `    /// ` 和里面的 `///` 都照抄，只翻后面的文字。
+- 注释里的反引号代码、带下划线或 `::` 的名字（`size_of`、`Vec::new`）、数字，原样保留，校验会检查它们。原文没有反引号的词不要加反引号。
+- 术语写成“术语（白话解释）”，括号里的解释要短；同一批里同一个词用同一种说法。常用词沿用正文里的译法：
+
+| 原文 | 译法 |
+|---|---|
+| vector | 向量 |
+| iterator | 迭代器 |
+| slice | 切片 |
+| borrow / borrowed | 借用 / 借来的 |
+| owned | 自己拥有的 |
+| clone | 克隆 |
+| allocate / allocator | 分配 / 分配器 |
+| heap | 堆 |
+| panic | panic |
+| trait | trait |
+| closure | 闭包 |
+| reference | 引用 |
+| mutable / immutable | 可变 / 不可变 |
+
+- 行尾注释别写得太长，免得示例代码的行在页面上变得很宽。原文很短（比如 `// ready`）译文也要短。
+- `// SAFETY:` 是写在 unsafe 代码前面、说明为什么这里是安全的固定写法（一些检查工具靠 `SAFETY:` 这个词来认它）。`SAFETY:` 保留英文，只翻译后面的内容。
+- 整句都和原文一模一样会报“译文与原文完全相同，疑似没有翻译”，这是漏翻了，要改成中文。
+- `// hide`、`//~ ERROR`、`// ignore`、`// compile-flags` 这类给 rustdoc 看的特殊注释，以及被注释掉的代码、程序的输出，没有打进批次，也不要去改它们。反引号跨了两行的注释也不在批次里（单独翻一行会中英混排）。
+- 被注释掉的代码后面还跟着一个标注时（`// let x = 1; // or`、`// assert_matches!(a, None); // panics`），代码和中间的 `//` 都照抄，只翻最后那段标注。
+- 很短的标注也要翻：`// UB` → `// 未定义行为`、`// panics` → `// 会 panic`、`// or` → `// 或者`、`// <-- PANICS` → `// <-- 这里会 panic`。
+- 上一行注释的句子没写完时，这一行是它的续行（`// \`then\`.`）。译文要和上一行接得上：如果上一行的译文已经是完整的句子，就把两行重新分配一下，让两行连起来读是一句通顺的话。
+
+例子：
+
+| 原文 | 译文 |
+|---|---|
+| `///         // Create a new iterator from the slice` | `///         // 用这个切片创建一个新的迭代器` |
+| `///     let mut v = Vec::new(); // create an empty vector` | `///     let mut v = Vec::new(); // 新建一个空向量（能自动变长的列表）` |
+| `///     /// Sum the numbers in a slice.` | `///     /// 把切片里的数字加起来。` |
+| ``/// // SAFETY: `ptr` points to an initialized value.`` | ``/// // SAFETY: `ptr` 指向一个已经初始化（已经有了有效值）的值。`` |
 
 ## 最容易校验失败的地方
 

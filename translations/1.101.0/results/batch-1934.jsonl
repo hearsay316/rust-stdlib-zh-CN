@@ -1,0 +1,30 @@
+{"id":"library/core/src/clone.rs:414:cb17c09e1bbe","translation":"///     // 如果 `Foo` 实现了 `UseCloned`，f 会被克隆到 x 中。"}
+{"id":"library/core/src/clone.rs:415:79a4894acfe1","translation":"///     // 否则 f 会被移动到 x 中。"}
+{"id":"library/core/src/clone.rs:519:f0ead6986b79","translation":"/// Rc::make_mut(&mut second).modify(); // make_mut() 会调用 clone_to_uninit()"}
+{"id":"library/core/src/clone.rs:543:42d89a126a77","translation":"///         // `self.contents` 的偏移量（离结构体开头的字节数）是动态的，因为它取决于 T 的对齐（地址须是某数的倍数）"}
+{"id":"library/core/src/clone.rs:544:ef9edd2465f2","translation":"///         // 而对齐可能是动态的（如果 `T = dyn SomeTrait`）。因此，我们必须动态地获取它，"}
+{"id":"library/core/src/clone.rs:545:29178ce0e4ad","translation":"///         // 办法是检查 `self`，而不是使用 `offset_of!`。"}
+{"id":"library/core/src/clone.rs:547:7c59570018c2","translation":"///         // SAFETY: 按照定义，`self` 指向同一块已分配内存里位于 `&self.contents` 之前的"}
+{"id":"library/core/src/clone.rs:548:41b2ce5f3fc6","translation":"///         // 某个位置。"}
+{"id":"library/core/src/clone.rs:553:363dd6d9c59e","translation":"///         // 克隆 `self` 中*大小固定*的字段（本例中只有一个）。"}
+{"id":"library/core/src/clone.rs:554:446f1c502873","translation":"///         // （先克隆它，并暂时把它存放在局部变量里，这样就能利用局部变量"}
+{"id":"library/core/src/clone.rs:555:436d44eb0341","translation":"///         // 常规的自动清理，避免在发生 panic 时把它泄漏出去。"}
+{"id":"library/core/src/clone.rs:556:ea61c1d48128","translation":"///         // 这样的泄漏虽然是健全的（不会导致未定义行为），但并不理想。）"}
+{"id":"library/core/src/clone.rs:559:b00844152491","translation":"///         // SAFETY: 调用者必须提供一个 `dest`，保证这些字段的偏移量都是可以"}
+{"id":"library/core/src/clone.rs:560:0bd15f4f857b","translation":"///         // 合法写入的。"}
+{"id":"library/core/src/clone.rs:562:d129e77df791","translation":"///             // 直接把大小不固定的字段从 `self` 克隆到 `dest`。"}
+{"id":"library/core/src/clone.rs:565:90c890208420","translation":"///             // 现在写入所有大小固定的字段。"}
+{"id":"library/core/src/clone.rs:567:b94ff0b58d96","translation":"///             // 注意，我们是在所有 clone() 和 clone_to_uninit() 调用"}
+{"id":"library/core/src/clone.rs:568:95bf256270b7","translation":"///             // 都完成之后才这样做，因此我们知道不会再有可能的 panic；"}
+{"id":"library/core/src/clone.rs:569:8d873786f383","translation":"///             // 这保证了发生 panic 时不会泄漏内存。"}
+{"id":"library/core/src/clone.rs:572:e94e7ecc46b4","translation":"///         // 结构体的所有字段都已初始化（已经有了有效值）；因此，整个结构体都已初始化，"}
+{"id":"library/core/src/clone.rs:573:a99dfbc433c5","translation":"///         // 我们也履行了 `unsafe impl CloneToUninit` 要我们承担的义务。"}
+{"id":"library/core/src/clone.rs:578:4d720b351c59","translation":"///     // 构造 MyDst<[u8; 4]>，再强制转换（自动换成更通用的类型）成 MyDst<[u8]>。"}
+{"id":"library/core/src/clone.rs:585:1ccb441f43dd","translation":"///     // make_mut() 会调用 clone_to_uninit()。"}
+{"id":"library/core/src/cmp.rs:149:9f8189f87cd0","translation":"/// // derive（让编译器自动生成实现）实现的是 <BookFormat> == <BookFormat> 的比较"}
+{"id":"library/core/src/cmp.rs:162:72c91c2efe01","translation":"/// // 实现 <Book> == <BookFormat> 的比较"}
+{"id":"library/core/src/cmp.rs:169:6920408e4d7b","translation":"/// // 实现 <BookFormat> == <Book> 的比较"}
+{"id":"library/core/src/cmp.rs:226:fc12ea1ead92","translation":"///     // 按传递性（a 等于 b、b 等于 c，则 a 等于 c），下面这条应当成立，但实际并不成立。"}
+{"id":"library/core/src/cmp.rs:227:120871aba9f0","translation":"///     assert!(b1 == b2); // <-- 这里会 panic"}
+{"id":"library/core/src/cmp.rs:581:7d80533ee28d","translation":"    /// // 把数组从大到小排序。"}
+{"id":"library/core/src/cmp.rs:962:b1ee5babb041","translation":"/// // 错误做法：浮点数并不构成全序（任意两个值都能比出先后），而无视这一点、用内置的"}

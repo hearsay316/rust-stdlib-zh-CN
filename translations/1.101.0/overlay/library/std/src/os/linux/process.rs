@@ -38,7 +38,7 @@ struct InnerPidFd;
 ///     .into_pidfd()
 ///     .expect("Failed to retrieve pidfd");
 ///
-/// // The file descriptor will be closed when `pidfd` is dropped.
+/// // `pidfd` 被丢弃时，这个文件描述符就会被关闭。
 /// ```
 /// 更多细节请参阅 [`pidfd_open(2)`] 的手册页（man page）。
 ///

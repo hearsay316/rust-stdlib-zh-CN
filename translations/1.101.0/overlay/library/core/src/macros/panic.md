@@ -95,5 +95,5 @@ panic 宏的行为在各个版本（edition）之间有所变化。
 panic!();
 panic!("this is a terrible mistake!");
 panic!("this is a {} {message}", "fancy", message = "message");
-std::panic::panic_any(4); // panic with the value of 4 to be collected elsewhere
+std::panic::panic_any(4); // 以 4 这个值引发 panic，供别处收集
 ```

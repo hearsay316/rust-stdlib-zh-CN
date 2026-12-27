@@ -183,7 +183,7 @@ pub const trait Try: [const] FromResidual {
     /// # None }
     /// # make_question_mark_work();
     ///
-    /// // This is used, for example, on the accumulator in `try_fold`:
+    /// // 例如，`try_fold` 中的累加器（一路累积结果的值）就用到了它：
     /// let r = std::iter::empty().try_fold(4, |_, ()| -> Option<_> { unreachable!() });
     /// assert_eq!(r, Some(4));
     /// ```
