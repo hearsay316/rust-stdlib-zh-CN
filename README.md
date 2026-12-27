@@ -50,6 +50,7 @@ Rust 1.101.0 标准库（`core`、`alloc`、`std`）文档的简体中文翻译�
 3. 在 `library` 目录里**按 core → alloc → std 的顺序**构建，一个跑完再跑下一个：
 
 ```bash
+rm -f target/doc/index.html
 export RUSTC_BOOTSTRAP=1
 export RUSTDOCFLAGS="-Zunstable-options --enable-index-page"
 cargo +nightly-2026-12-26 doc --no-deps -p core
@@ -57,7 +58,7 @@ cargo +nightly-2026-12-26 doc --no-deps -p alloc
 cargo +nightly-2026-12-26 doc --no-deps -p std --features std/backtrace,std/panic-unwind
 ```
 
-生成的 HTML 在 `target/doc/` 里，打开其中的 `index.html` 即可。整份文档约 740 MB、6 万多个文件；三个 crate 各自重新生成一遍合计大约 1 分钟。更新译文之后先 `touch` 一下对应 crate 的 `src/lib.rs`，确保 cargo 重新运行 rustdoc。站点首页 `target/doc/index.html` 只在它不存在时才会生成：重新构建之前，如果这个文件已经不对了（开头不是 `<!DOCTYPE html>`），先把它删掉。
+生成的 HTML 在 `target/doc/` 里，打开其中的 `index.html` 即可。整份文档约 740 MB、6 万多个文件；三个 crate 各自重新生成一遍合计大约 1 分钟。更新译文之后先 `touch` 一下对应 crate 的 `src/lib.rs`，确保 cargo 重新运行 rustdoc。**每次重新构建之前都要先删掉站点首页 `target/doc/index.html`**（上面第一条命令）：三次构建每一次都会往这个已有的文件里再写一遍 crate 清单，不删的话首页会越写越乱（页面上直接出现 `li>` 这样的字，清单里还有重复的 crate）。删掉之后 rustdoc 会重新生成一份干净的。
 
 4. 把页面语言改成中文：
 
@@ -65,7 +66,7 @@ cargo +nightly-2026-12-26 doc --no-deps -p std --features std/backtrace,std/pani
 python tools/set_html_lang.py --doc-dir <target/doc 的路径>
 ```
 
-rustdoc 把每页的语言都写死成英文（`<html lang="en">`）。标成英文的话，浏览器挑中文字体、读屏软件朗读都会按英文的规则来。这个脚本只把 `<html>` 标签里的 `en` 换成 `zh-CN`，其余内容（包括开头的 `<!DOCTYPE html>`）一个字节都不动；每次重新构建之后都要再运行一遍，然后再发布。发布脚本会拒绝发布页面语言还是 `en`、或者开头不是 `<!DOCTYPE html>` 的文档。
+rustdoc 把每页的语言都写死成英文（`<html lang="en">`）。标成英文的话，浏览器挑中文字体、读屏软件朗读都会按英文的规则来。这个脚本只把 `<html>` 标签里的 `en` 换成 `zh-CN`，其余内容（包括开头的 `<!DOCTYPE html>`）一个字节都不动；每次重新构建之后都要再运行一遍，然后再发布。发布脚本会拒绝发布页面语言还是 `en`、开头不是 `<!DOCTYPE html>`、或者首页 `index.html` 的 crate 清单被写乱（不是一条完整的清单，或者里面有重复的 crate）的文档。
 
 > **不要把这三个命令同时跑。** 三个 rustdoc 进程会抢同一个 `target/doc` 目录（尤其是 `core/`），互相覆盖的结果是：alloc、std 的页面里指向 core 的链接整批丢失，页面上文字还在，但点不动。
 

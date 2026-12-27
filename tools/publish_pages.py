@@ -13,11 +13,33 @@
 
 import argparse
 import os
+import re
 import subprocess
 import tempfile
 from collections import Counter
 from datetime import date
 from pathlib import Path
+
+# 首页（--enable-index-page 生成的 index.html）的正文只有一条 crate 清单。
+# 三个 crate 分三次构建时，每一次 rustdoc 都会往已有的 index.html 里再写一遍清单：
+# 重新构建前不先删掉这个文件，它就会被越写越乱（页面上直接显示出 li> 这样的字）。
+CRATE_LIST_RE = re.compile(
+    rb'<section id="main-content"[^>]*><div class="main-heading"><h1>List of all crates</h1>'
+    rb'<rustdoc-toolbar></rustdoc-toolbar></div>'
+    rb'<ul class="all-items">((?:<li><a href="[^"]+/index\.html">[^<]+</a></li>)*)</ul></section>'
+)
+CRATE_RE = re.compile(rb'<li><a href="[^"]+/index\.html">([^<]+)</a></li>')
+
+
+def check_crate_list(index: bytes) -> str | None:
+    """首页的 crate 清单不对时返回说明，没问题返回 None。"""
+    lists = CRATE_LIST_RE.findall(index)
+    if len(lists) != 1:
+        return "首页 index.html 的 crate 清单不是一条干净的列表"
+    names = CRATE_RE.findall(lists[0])
+    if not names or len(names) != len(set(names)):
+        return "首页 index.html 里的 crate 有重复"
+    return None
 
 
 def git(*args: str, env: dict[str, str] | None = None, cwd: Path | None = None, stdin: bytes | None = None) -> str:
@@ -51,6 +73,12 @@ def main() -> None:
     if b'<html lang="en">' in head:
         # rustdoc 把页面语言写死成 en；中文站点应该是 zh-CN，先改再发
         raise SystemExit("文档的页面语言还是 en：先运行 python tools/set_html_lang.py --doc-dir <同一个目录>，再来发布")
+    problem = check_crate_list((doc_dir / "index.html").read_bytes())
+    if problem:
+        raise SystemExit(
+            f"{problem}：多半是重新构建前没有删掉旧的 index.html。"
+            "请删除文档目录里的 index.html，重新构建文档、改页面语言之后再发布"
+        )
     repository = options.repo.resolve()
     git_dir = Path(git("rev-parse", "--git-dir", cwd=repository))
     if not git_dir.is_absolute():
