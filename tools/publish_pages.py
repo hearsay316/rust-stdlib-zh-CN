@@ -45,6 +45,9 @@ def main() -> None:
         raise SystemExit(f"{doc_dir} 里没有 index.html，不像 rustdoc 生成的 doc 目录")
     with (doc_dir / "index.html").open("rb") as stream:
         head = stream.read(400)
+    if not head.startswith(b"<!DOCTYPE html>"):
+        # 开头的 DOCTYPE 一旦丢了，浏览器就按怪异模式排版，<head> 里的样式和脚本也放不对位置
+        raise SystemExit("index.html 开头不是 <!DOCTYPE html>，文件被改坏了：请重新构建文档、改页面语言之后再发布")
     if b'<html lang="en">' in head:
         # rustdoc 把页面语言写死成 en；中文站点应该是 zh-CN，先改再发
         raise SystemExit("文档的页面语言还是 en：先运行 python tools/set_html_lang.py --doc-dir <同一个目录>，再来发布")

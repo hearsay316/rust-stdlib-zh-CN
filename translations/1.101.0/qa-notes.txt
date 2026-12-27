@@ -35,4 +35,5 @@
 [已知限制] rustdoc 自带的界面文字（Settings、Help、Summary、搜索页的 “In Names” 等）是英文，这份 rustdoc 源码里没有界面本地化的机制，改不了。搜索本身可用：输入 `Vec::push` 能列出 std 和 alloc 里的结果，描述是中文。
 [已处理 2026-12-27] 构建日志：更早一轮中文构建有 6 条 “unescaped backtick”（core/src/num/int_macros.rs:1664，译文行和下一行 `concat!` 里的反引号没配对）和 6 条未解析链接（std/src/os/unix/process.rs:79–108 的 [`std::env`]、[`Error::new`]、[`Error::other`]，引用定义行当时被译错）。改正之后这一轮中文构建 0 警告，上游英文构建也是 0 警告。
 [已核对 2026-12-27] 平台模块：在 Windows 上构建不会丢 `std::os::unix` 这类别的平台的模块（上游用 `#[cfg(doc)]` 让它们都进文档）。生成的 `std/os` 模块清单和官方文档一致（darwin、fd、linux、raw、unix、wasi、wasip2、windows，另有 cfg(doc) 下收录的 net）。
+[已处理 2026-12-27] 改页面语言的脚本出过一个错（我写的）：第一版 tools/set_html_lang.py 以为文件以 <html lang="en"> 开头，按长度切掉了开头 16 个字节；rustdoc 的页面开头其实是 <!DOCTYPE html><，恰好一样长，结果 DOCTYPE 被吃掉，12:35 发布的那一版所有页面都被浏览器按怪异模式排版。已改成就地替换 <html> 标签里的语言，补了 7 个单元测试（tools/set_html_lang.py 和发布前的两道检查），重新按文档流程构建并发布。另外核对了两点：站点首页 target/doc/index.html 只在不存在时才生成（文件坏了要先删）；在浏览器里抽查本地构建，compatMode 是 CSS1Compat、控制台没有报错、搜索能列出 std 和 alloc 的结果。
 [未处理] 第 7 条（跨行代码处残留英文）、第 8 条（补全的残句加译注）、第 15、17 条（待复核）还需要人工决定。
