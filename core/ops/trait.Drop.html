@@ -113,21 +113,21 @@ Dropping Foo!</code></pre></div>
 <span class="kw">impl </span>Drop <span class="kw">for </span>S&lt;<span class="lifetime">'_</span>&gt; {
     <span class="kw">fn </span>drop(<span class="kw-2">&amp;mut </span><span class="self">self</span>) {
         <span class="kw">if let </span><span class="prelude-val">Some</span>(r) = <span class="self">self</span>.<span class="number">0</span>.get() {
-            <span class="comment">// Print the contents of the `Box` in `r`.
+            <span class="comment">// 打印 `r` 里那个 `Box` 中的内容。
             </span><span class="macro">println!</span>(<span class="string">"{}"</span>, r.<span class="number">1</span>);
         }
     }
 }
 
 <span class="kw">fn </span>main() {
-    <span class="comment">// Set up two `S` that point to each other.
+    <span class="comment">// 创建两个互相指向的 `S`。
     </span><span class="kw">let </span>s1 = S(Cell::new(<span class="prelude-val">None</span>), Box::new(<span class="number">42</span>));
     <span class="kw">let </span>s2 = S(Cell::new(<span class="prelude-val">Some</span>(<span class="kw-2">&amp;</span>s1)), Box::new(<span class="number">42</span>));
     s1.<span class="number">0</span>.set(<span class="prelude-val">Some</span>(<span class="kw-2">&amp;</span>s2));
-    <span class="comment">// Now they both get dropped. But whichever is the 2nd one
-    // to be dropped will access the `Box` in the first one,
-    // which is a use-after-free!
-</span>}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+std::cell::Cell;%0A%0Astruct+S%3C'a%3E(Cell%3COption%3C%26'a+S%3C'a%3E%3E%3E,+Box%3Ci32%3E);%0Aimpl+Drop+for+S%3C'_%3E+%7B%0A++++fn+drop(%26mut+self)+%7B%0A++++++++if+let+Some(r)+=+self.0.get()+%7B%0A++++++++++++//+Print+the+contents+of+the+%60Box%60+in+%60r%60.%0A++++++++++++println!(%22%7B%7D%22,+r.1);%0A++++++++%7D%0A++++%7D%0A%7D%0A%0Afn+main()+%7B%0A++++//+Set+up+two+%60S%60+that+point+to+each+other.%0A++++let+s1+=+S(Cell::new(None),+Box::new(42));%0A++++let+s2+=+S(Cell::new(Some(%26s1)),+Box::new(42));%0A++++s1.0.set(Some(%26s2));%0A++++//+Now+they+both+get+dropped.+But+whichever+is+the+2nd+one%0A++++//+to+be+dropped+will+access+the+%60Box%60+in+the+first+one,%0A++++//+which+is+a+use-after-free!%0A%7D&amp;edition=2024"></a></div>
+    <span class="comment">// 现在它们两个都会被丢弃（drop）。但不管哪个是第 2 个
+    // 被丢弃的，它都会去访问第 1 个里面的 `Box`，
+    // 这就是“释放后使用”（use-after-free）！
+</span>}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+std::cell::Cell;%0A%0Astruct+S%3C'a%3E(Cell%3COption%3C%26'a+S%3C'a%3E%3E%3E,+Box%3Ci32%3E);%0Aimpl+Drop+for+S%3C'_%3E+%7B%0A++++fn+drop(%26mut+self)+%7B%0A++++++++if+let+Some(r)+=+self.0.get()+%7B%0A++++++++++++//+%E6%89%93%E5%8D%B0+%60r%60+%E9%87%8C%E9%82%A3%E4%B8%AA+%60Box%60+%E4%B8%AD%E7%9A%84%E5%86%85%E5%AE%B9%E3%80%82%0A++++++++++++println!(%22%7B%7D%22,+r.1);%0A++++++++%7D%0A++++%7D%0A%7D%0A%0Afn+main()+%7B%0A++++//+%E5%88%9B%E5%BB%BA%E4%B8%A4%E4%B8%AA%E4%BA%92%E7%9B%B8%E6%8C%87%E5%90%91%E7%9A%84+%60S%60%E3%80%82%0A++++let+s1+=+S(Cell::new(None),+Box::new(42));%0A++++let+s2+=+S(Cell::new(Some(%26s1)),+Box::new(42));%0A++++s1.0.set(Some(%26s2));%0A++++//+%E7%8E%B0%E5%9C%A8%E5%AE%83%E4%BB%AC%E4%B8%A4%E4%B8%AA%E9%83%BD%E4%BC%9A%E8%A2%AB%E4%B8%A2%E5%BC%83%EF%BC%88drop%EF%BC%89%E3%80%82%E4%BD%86%E4%B8%8D%E7%AE%A1%E5%93%AA%E4%B8%AA%E6%98%AF%E7%AC%AC+2+%E4%B8%AA%0A++++//+%E8%A2%AB%E4%B8%A2%E5%BC%83%E7%9A%84%EF%BC%8C%E5%AE%83%E9%83%BD%E4%BC%9A%E5%8E%BB%E8%AE%BF%E9%97%AE%E7%AC%AC+1+%E4%B8%AA%E9%87%8C%E9%9D%A2%E7%9A%84+%60Box%60%EF%BC%8C%0A++++//+%E8%BF%99%E5%B0%B1%E6%98%AF%E2%80%9C%E9%87%8A%E6%94%BE%E5%90%8E%E4%BD%BF%E7%94%A8%E2%80%9D%EF%BC%88use-after-free%EF%BC%89%EF%BC%81%0A%7D&amp;edition=2024"></a></div>
 <p>Nomicon 更详细地讨论了 <a href="../../nomicon/dropck.html">drop check 的必要性</a>。</p>
 <p>为了拒绝这样的代码，“drop check”分析确定哪些类型和生命周期需要
 在 <code>T</code> 被丢弃时仍然是活的。这个分析的确切细节还没有

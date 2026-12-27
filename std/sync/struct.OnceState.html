@@ -10,7 +10,7 @@
 
 <span class="kw">static </span>INIT: Once = Once::new();
 
-<span class="comment">// poison the once
+<span class="comment">// 把这个 once 毒化
 </span><span class="kw">let </span>handle = thread::spawn(|| {
     INIT.call_once(|| <span class="macro">panic!</span>());
 });
@@ -18,7 +18,7 @@
 
 INIT.call_once_force(|state| {
     <span class="macro">assert!</span>(state.is_poisoned());
-});</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::sync::Once;%0A++++use+std::thread;%0A++++%0A++++static+INIT:+Once+=+Once::new();%0A++++%0A++++//+poison+the+once%0A++++let+handle+=+thread::spawn(%7C%7C+%7B%0A++++++++INIT.call_once(%7C%7C+panic!());%0A++++%7D);%0A++++assert!(handle.join().is_err());%0A++++%0A++++INIT.call_once_force(%7Cstate%7C+%7B%0A++++++++assert!(state.is_poisoned());%0A++++%7D);%0A%7D&amp;edition=2024"></a></div>
+});</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::sync::Once;%0A++++use+std::thread;%0A++++%0A++++static+INIT:+Once+=+Once::new();%0A++++%0A++++//+%E6%8A%8A%E8%BF%99%E4%B8%AA+once+%E6%AF%92%E5%8C%96%0A++++let+handle+=+thread::spawn(%7C%7C+%7B%0A++++++++INIT.call_once(%7C%7C+panic!());%0A++++%7D);%0A++++assert!(handle.join().is_err());%0A++++%0A++++INIT.call_once_force(%7Cstate%7C+%7B%0A++++++++assert!(state.is_poisoned());%0A++++%7D);%0A%7D&amp;edition=2024"></a></div>
 <p>一个没有被毒化的 <a href="struct.Once.html" title="struct std::sync::Once"><code>Once</code></a>：</p>
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::sync::Once;

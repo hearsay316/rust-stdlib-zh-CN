@@ -2,17 +2,17 @@
 <p><code>cfg</code> 属性（贴在代码上的标记）让一个项（item，函数、结构体这类代码单元）只在特定条件下才被编译，否则
 它会被忽略。</p>
 
-<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// Only compiles this function for Linux.
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// 只在 Linux 上编译这个函数。
 </span><span class="attr">#[cfg(target_os = <span class="string">"linux"</span>)]
 </span><span class="kw">fn </span>platform_specific() {
     <span class="macro">println!</span>(<span class="string">"Running on Linux"</span>);
 }
 
-<span class="comment">// Only compiles this function if not for Linux.
+<span class="comment">// 只在不是 Linux 的情况下编译这个函数。
 </span><span class="attr">#[cfg(not(target_os = <span class="string">"linux"</span>))]
 </span><span class="kw">fn </span>platform_specific() {
     <span class="macro">println!</span>(<span class="string">"Running on something else"</span>);
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++//+Only+compiles+this+function+for+Linux.%0A++++%23%5Bcfg(target_os+=+%22linux%22)%5D%0A++++fn+platform_specific()+%7B%0A++++++++println!(%22Running+on+Linux%22);%0A++++%7D%0A++++%0A++++//+Only+compiles+this+function+if+not+for+Linux.%0A++++%23%5Bcfg(not(target_os+=+%22linux%22))%5D%0A++++fn+platform_specific()+%7B%0A++++++++println!(%22Running+on+something+else%22);%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++//+%E5%8F%AA%E5%9C%A8+Linux+%E4%B8%8A%E7%BC%96%E8%AF%91%E8%BF%99%E4%B8%AA%E5%87%BD%E6%95%B0%E3%80%82%0A++++%23%5Bcfg(target_os+=+%22linux%22)%5D%0A++++fn+platform_specific()+%7B%0A++++++++println!(%22Running+on+Linux%22);%0A++++%7D%0A++++%0A++++//+%E5%8F%AA%E5%9C%A8%E4%B8%8D%E6%98%AF+Linux+%E7%9A%84%E6%83%85%E5%86%B5%E4%B8%8B%E7%BC%96%E8%AF%91%E8%BF%99%E4%B8%AA%E5%87%BD%E6%95%B0%E3%80%82%0A++++%23%5Bcfg(not(target_os+=+%22linux%22))%5D%0A++++fn+platform_specific()+%7B%0A++++++++println!(%22Running+on+something+else%22);%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
 <p>取决于你面向的目标平台（程序要运行在哪种系统上），这两个函数中只会有一个
 在编译时被考虑到。</p>
 <p>条件还可以用 <code>all(...)</code>、<code>any(...)</code> 和 <code>not(...)</code> 组合起来：</p>

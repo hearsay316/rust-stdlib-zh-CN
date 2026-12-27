@@ -149,7 +149,7 @@
 <a href=#149 id=149 data-nosnippet>149</a>    /// # #[expect(unused_mut)]
 <a href=#150 id=150 data-nosnippet>150</a>    /// let mut buffer = BufWriter::new(TcpStream::connect("127.0.0.1:34254").unwrap());
 <a href=#151 id=151 data-nosnippet>151</a>    ///
-<a href=#152 id=152 data-nosnippet>152</a>    /// // unwrap the TcpStream and flush the buffer
+<a href=#152 id=152 data-nosnippet>152</a>    /// // 解包出 TcpStream 并刷新缓冲区（把攒下的数据真正写出去）
 <a href=#153 id=153 data-nosnippet>153</a>    /// let stream = buffer.into_inner().unwrap();
 <a href=#154 id=154 data-nosnippet>154</a>    /// ```
 <a href=#155 id=155 data-nosnippet>155</a>    </span><span class="attr">#[stable(feature = <span class="string">"rust1"</span>, since = <span class="string">"1.0.0"</span>)]
@@ -303,7 +303,7 @@
 <a href=#303 id=303 data-nosnippet>303</a>    /// # #[expect(unused_mut)]
 <a href=#304 id=304 data-nosnippet>304</a>    /// let mut buffer = BufWriter::new(TcpStream::connect("127.0.0.1:34254").unwrap());
 <a href=#305 id=305 data-nosnippet>305</a>    ///
-<a href=#306 id=306 data-nosnippet>306</a>    /// // we can use reference just like buffer
+<a href=#306 id=306 data-nosnippet>306</a>    /// // 我们可以像使用缓冲区一样使用这个引用
 <a href=#307 id=307 data-nosnippet>307</a>    /// let reference = buffer.get_ref();
 <a href=#308 id=308 data-nosnippet>308</a>    /// ```
 <a href=#309 id=309 data-nosnippet>309</a>    </span><span class="attr">#[stable(feature = <span class="string">"rust1"</span>, since = <span class="string">"1.0.0"</span>)]
@@ -323,7 +323,7 @@
 <a href=#323 id=323 data-nosnippet>323</a>    ///
 <a href=#324 id=324 data-nosnippet>324</a>    /// let mut buffer = BufWriter::new(TcpStream::connect("127.0.0.1:34254").unwrap());
 <a href=#325 id=325 data-nosnippet>325</a>    ///
-<a href=#326 id=326 data-nosnippet>326</a>    /// // we can use reference just like buffer
+<a href=#326 id=326 data-nosnippet>326</a>    /// // 我们可以像使用缓冲区一样使用这个引用
 <a href=#327 id=327 data-nosnippet>327</a>    /// let reference = buffer.get_mut();
 <a href=#328 id=328 data-nosnippet>328</a>    /// ```
 <a href=#329 id=329 data-nosnippet>329</a>    </span><span class="attr">#[stable(feature = <span class="string">"rust1"</span>, since = <span class="string">"1.0.0"</span>)]
@@ -341,7 +341,7 @@
 <a href=#341 id=341 data-nosnippet>341</a>    ///
 <a href=#342 id=342 data-nosnippet>342</a>    /// let buf_writer = BufWriter::new(TcpStream::connect("127.0.0.1:34254").unwrap());
 <a href=#343 id=343 data-nosnippet>343</a>    ///
-<a href=#344 id=344 data-nosnippet>344</a>    /// // See how many bytes are currently buffered
+<a href=#344 id=344 data-nosnippet>344</a>    /// // 看看当前缓冲了多少字节
 <a href=#345 id=345 data-nosnippet>345</a>    /// let bytes_buffered = buf_writer.buffer().len();
 <a href=#346 id=346 data-nosnippet>346</a>    /// ```
 <a href=#347 id=347 data-nosnippet>347</a>    </span><span class="attr">#[stable(feature = <span class="string">"bufreader_buffer"</span>, since = <span class="string">"1.37.0"</span>)]
@@ -373,9 +373,9 @@
 <a href=#373 id=373 data-nosnippet>373</a>    ///
 <a href=#374 id=374 data-nosnippet>374</a>    /// let buf_writer = BufWriter::new(TcpStream::connect("127.0.0.1:34254").unwrap());
 <a href=#375 id=375 data-nosnippet>375</a>    ///
-<a href=#376 id=376 data-nosnippet>376</a>    /// // Check the capacity of the inner buffer
+<a href=#376 id=376 data-nosnippet>376</a>    /// // 检查内部缓冲区的容量
 <a href=#377 id=377 data-nosnippet>377</a>    /// let capacity = buf_writer.capacity();
-<a href=#378 id=378 data-nosnippet>378</a>    /// // Calculate how many bytes can be written without flushing
+<a href=#378 id=378 data-nosnippet>378</a>    /// // 计算不用刷新就能写入多少字节
 <a href=#379 id=379 data-nosnippet>379</a>    /// let without_flush = capacity - buf_writer.buffer().len();
 <a href=#380 id=380 data-nosnippet>380</a>    /// ```
 <a href=#381 id=381 data-nosnippet>381</a>    </span><span class="attr">#[stable(feature = <span class="string">"buffered_io_capacity"</span>, since = <span class="string">"1.46.0"</span>)]

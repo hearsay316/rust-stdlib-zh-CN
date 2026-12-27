@@ -57,7 +57,7 @@
 <a href=#57 id=57 data-nosnippet>57</a>/// use std::thread::{self, Thread};
 <a href=#58 id=58 data-nosnippet>58</a>/// use core::pin::pin;
 <a href=#59 id=59 data-nosnippet>59</a>///
-<a href=#60 id=60 data-nosnippet>60</a>/// /// A waker that wakes up the current thread when called.
+<a href=#60 id=60 data-nosnippet>60</a>/// /// 一个调用时会唤醒当前线程的 waker（唤醒器）。
 <a href=#61 id=61 data-nosnippet>61</a>/// struct ThreadWaker(Thread);
 <a href=#62 id=62 data-nosnippet>62</a>///
 <a href=#63 id=63 data-nosnippet>63</a>/// impl Wake for ThreadWaker {
@@ -66,17 +66,17 @@
 <a href=#66 id=66 data-nosnippet>66</a>///     }
 <a href=#67 id=67 data-nosnippet>67</a>/// }
 <a href=#68 id=68 data-nosnippet>68</a>///
-<a href=#69 id=69 data-nosnippet>69</a>/// /// Run a future to completion on the current thread.
+<a href=#69 id=69 data-nosnippet>69</a>/// /// 在当前线程上把一个 future（将来才完成的异步计算）运行到结束。
 <a href=#70 id=70 data-nosnippet>70</a>/// fn block_on&lt;T&gt;(fut: impl Future&lt;Output = T&gt;) -&gt; T {
-<a href=#71 id=71 data-nosnippet>71</a>///     // Pin the future so it can be polled.
+<a href=#71 id=71 data-nosnippet>71</a>///     // 把这个 future 固定（pin）住，这样就可以轮询（询问进度）它了。
 <a href=#72 id=72 data-nosnippet>72</a>///     let mut fut = pin!(fut);
 <a href=#73 id=73 data-nosnippet>73</a>///
-<a href=#74 id=74 data-nosnippet>74</a>///     // Create a new context to be passed to the future.
+<a href=#74 id=74 data-nosnippet>74</a>///     // 创建一个新的上下文，传给这个 future。
 <a href=#75 id=75 data-nosnippet>75</a>///     let t = thread::current();
 <a href=#76 id=76 data-nosnippet>76</a>///     let waker = Arc::new(ThreadWaker(t)).into();
 <a href=#77 id=77 data-nosnippet>77</a>///     let mut cx = Context::from_waker(&amp;waker);
 <a href=#78 id=78 data-nosnippet>78</a>///
-<a href=#79 id=79 data-nosnippet>79</a>///     // Run the future to completion.
+<a href=#79 id=79 data-nosnippet>79</a>///     // 把这个 future 运行到结束。
 <a href=#80 id=80 data-nosnippet>80</a>///     loop {
 <a href=#81 id=81 data-nosnippet>81</a>///         match fut.as_mut().poll(&amp;mut cx) {
 <a href=#82 id=82 data-nosnippet>82</a>///             Poll::Ready(res) =&gt; return res,
@@ -144,8 +144,8 @@
 <a href=#144 id=144 data-nosnippet>144</a>///
 <a href=#145 id=145 data-nosnippet>145</a>/// let waker = waker_fn(|| println!("woken"));
 <a href=#146 id=146 data-nosnippet>146</a>///
-<a href=#147 id=147 data-nosnippet>147</a>/// waker.wake_by_ref(); // Prints "woken".
-<a href=#148 id=148 data-nosnippet>148</a>/// waker.wake();        // Prints "woken".
+<a href=#147 id=147 data-nosnippet>147</a>/// waker.wake_by_ref(); // 打印 "woken"。
+<a href=#148 id=148 data-nosnippet>148</a>/// waker.wake();        // 打印 "woken"。
 <a href=#149 id=149 data-nosnippet>149</a>/// ```
 <a href=#150 id=150 data-nosnippet>150</a></span><span class="attr">#[cfg(target_has_atomic = <span class="string">"ptr"</span>)]
 <a href=#151 id=151 data-nosnippet>151</a>#[unstable(feature = <span class="string">"waker_fn"</span>, issue = <span class="string">"149580"</span>)]
@@ -255,7 +255,7 @@
 <a href=#255 id=255 data-nosnippet>255</a>///
 <a href=#256 id=256 data-nosnippet>256</a>///
 <a href=#257 id=257 data-nosnippet>257</a>/// thread_local! {
-<a href=#258 id=258 data-nosnippet>258</a>///     // A queue containing all tasks ready to do progress
+<a href=#258 id=258 data-nosnippet>258</a>///     // 一个队列（按先来后到排队），里面放着所有可以继续推进的任务
 <a href=#259 id=259 data-nosnippet>259</a>///     static RUN_QUEUE: RefCell&lt;VecDeque&lt;Rc&lt;Task&gt;&gt;&gt; = RefCell::default();
 <a href=#260 id=260 data-nosnippet>260</a>/// }
 <a href=#261 id=261 data-nosnippet>261</a>///
@@ -288,18 +288,18 @@
 <a href=#288 id=288 data-nosnippet>288</a>///     spawn(future);
 <a href=#289 id=289 data-nosnippet>289</a>///     loop {
 <a href=#290 id=290 data-nosnippet>290</a>///         let Some(task) = RUN_QUEUE.with_borrow_mut(|queue| queue.pop_front()) else {
-<a href=#291 id=291 data-nosnippet>291</a>///             // we exit, since there are no more tasks remaining on the queue
+<a href=#291 id=291 data-nosnippet>291</a>///             // 我们退出，因为队列上已经没有剩下的任务了
 <a href=#292 id=292 data-nosnippet>292</a>///             return;
 <a href=#293 id=293 data-nosnippet>293</a>///         };
 <a href=#294 id=294 data-nosnippet>294</a>///
-<a href=#295 id=295 data-nosnippet>295</a>///         // cast the Rc&lt;Task&gt; into a `LocalWaker`
+<a href=#295 id=295 data-nosnippet>295</a>///         // 把这个 Rc&lt;Task&gt; 转换成一个 `LocalWaker`
 <a href=#296 id=296 data-nosnippet>296</a>///         let local_waker: LocalWaker = task.clone().into();
-<a href=#297 id=297 data-nosnippet>297</a>///         // Build the context using `ContextBuilder`
+<a href=#297 id=297 data-nosnippet>297</a>///         // 用 `ContextBuilder` 构建上下文
 <a href=#298 id=298 data-nosnippet>298</a>///         let mut cx = ContextBuilder::from_waker(Waker::noop())
 <a href=#299 id=299 data-nosnippet>299</a>///             .local_waker(&amp;local_waker)
 <a href=#300 id=300 data-nosnippet>300</a>///             .build();
 <a href=#301 id=301 data-nosnippet>301</a>///
-<a href=#302 id=302 data-nosnippet>302</a>///         // Poll the task
+<a href=#302 id=302 data-nosnippet>302</a>///         // 轮询这个任务
 <a href=#303 id=303 data-nosnippet>303</a>///         let _ = task.0
 <a href=#304 id=304 data-nosnippet>304</a>///             .borrow_mut()
 <a href=#305 id=305 data-nosnippet>305</a>///             .as_mut()
@@ -366,8 +366,8 @@
 <a href=#366 id=366 data-nosnippet>366</a>///
 <a href=#367 id=367 data-nosnippet>367</a>/// let waker = local_waker_fn(|| println!("woken"));
 <a href=#368 id=368 data-nosnippet>368</a>///
-<a href=#369 id=369 data-nosnippet>369</a>/// waker.wake_by_ref(); // Prints "woken".
-<a href=#370 id=370 data-nosnippet>370</a>/// waker.wake();        // Prints "woken".
+<a href=#369 id=369 data-nosnippet>369</a>/// waker.wake_by_ref(); // 打印 "woken"。
+<a href=#370 id=370 data-nosnippet>370</a>/// waker.wake();        // 打印 "woken"。
 <a href=#371 id=371 data-nosnippet>371</a>/// ```
 <a href=#372 id=372 data-nosnippet>372</a></span><span class="comment">// #[unstable(feature = "local_waker", issue = "118959")]
 <a href=#373 id=373 data-nosnippet>373</a></span><span class="attr">#[unstable(feature = <span class="string">"waker_fn"</span>, issue = <span class="string">"149580"</span>)]

@@ -71,21 +71,21 @@
 <a href=#71 id=71 data-nosnippet>71</a>/// # &lt;a id="example"&gt;&lt;/a&gt;示例
 <a href=#72 id=72 data-nosnippet>72</a>///
 <a href=#73 id=73 data-nosnippet>73</a>/// ```rust
-<a href=#74 id=74 data-nosnippet>74</a>/// // type inference is helping us here, the way `from_fn` knows how many
-<a href=#75 id=75 data-nosnippet>75</a>/// // elements to produce is the length of array down there: only arrays of
-<a href=#76 id=76 data-nosnippet>76</a>/// // equal lengths can be compared, so the const generic parameter `N` is
-<a href=#77 id=77 data-nosnippet>77</a>/// // inferred to be 5, thus creating array of 5 elements.
+<a href=#74 id=74 data-nosnippet>74</a>/// // 这里是类型推断（编译器自动推出类型）帮了我们的忙：`from_fn` 知道要生成
+<a href=#75 id=75 data-nosnippet>75</a>/// // 多少个元素，靠的是下面那个数组的长度：只有长度相等的
+<a href=#76 id=76 data-nosnippet>76</a>/// // 数组才能相互比较，所以 const 泛型参数 `N` 会被
+<a href=#77 id=77 data-nosnippet>77</a>/// // 推断为 5，于是创建出的数组就有 5 个元素。
 <a href=#78 id=78 data-nosnippet>78</a>///
 <a href=#79 id=79 data-nosnippet>79</a>/// let array = core::array::from_fn(|i| i);
-<a href=#80 id=80 data-nosnippet>80</a>/// // indexes are:    0  1  2  3  4
+<a href=#80 id=80 data-nosnippet>80</a>/// // 下标依次是:    0  1  2  3  4
 <a href=#81 id=81 data-nosnippet>81</a>/// assert_eq!(array, [0, 1, 2, 3, 4]);
 <a href=#82 id=82 data-nosnippet>82</a>///
 <a href=#83 id=83 data-nosnippet>83</a>/// let array2: [usize; 8] = core::array::from_fn(|i| i * 2);
-<a href=#84 id=84 data-nosnippet>84</a>/// // indexes are:     0  1  2  3  4  5   6   7
+<a href=#84 id=84 data-nosnippet>84</a>/// // 下标依次是:     0  1  2  3  4  5   6   7
 <a href=#85 id=85 data-nosnippet>85</a>/// assert_eq!(array2, [0, 2, 4, 6, 8, 10, 12, 14]);
 <a href=#86 id=86 data-nosnippet>86</a>///
 <a href=#87 id=87 data-nosnippet>87</a>/// let bool_arr = core::array::from_fn::&lt;_, 5, _&gt;(|i| i % 2 == 0);
-<a href=#88 id=88 data-nosnippet>88</a>/// // indexes are:       0     1      2     3      4
+<a href=#88 id=88 data-nosnippet>88</a>/// // 下标依次是:       0     1      2     3      4
 <a href=#89 id=89 data-nosnippet>89</a>/// assert_eq!(bool_arr, [true, false, true, false, true]);
 <a href=#90 id=90 data-nosnippet>90</a>/// ```
 <a href=#91 id=91 data-nosnippet>91</a>///
@@ -689,7 +689,7 @@
 <a href=#689 id=689 data-nosnippet>689</a>    /// let is_ascii = strings.each_ref().map(|s| s.is_ascii());
 <a href=#690 id=690 data-nosnippet>690</a>    /// assert_eq!(is_ascii, [true, false, true]);
 <a href=#691 id=691 data-nosnippet>691</a>    ///
-<a href=#692 id=692 data-nosnippet>692</a>    /// // We can still access the original array: it has not been moved.
+<a href=#692 id=692 data-nosnippet>692</a>    /// // 我们仍然可以访问原来的数组：它并没有被移动（所有权还在）。
 <a href=#693 id=693 data-nosnippet>693</a>    /// assert_eq!(strings.len(), 3);
 <a href=#694 id=694 data-nosnippet>694</a>    /// ```
 <a href=#695 id=695 data-nosnippet>695</a>    </span><span class="attr">#[stable(feature = <span class="string">"array_methods"</span>, since = <span class="string">"1.77.0"</span>)]

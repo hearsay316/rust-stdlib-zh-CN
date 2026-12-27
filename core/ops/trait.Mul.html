@@ -8,9 +8,9 @@
 <h2 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="examples"></a>示例</h2><h3 id="可以相乘mul的有理数"><a class="doc-anchor" href="#%E5%8F%AF%E4%BB%A5%E7%9B%B8%E4%B9%98mul%E7%9A%84%E6%9C%89%E7%90%86%E6%95%B0">§</a><a id="multipliable-rational-numbers"></a>可以相乘（<code>Mul</code>）的有理数</h3>
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::ops::Mul;
 
-<span class="comment">// By the fundamental theorem of arithmetic, rational numbers in lowest
-// terms are unique. So, by keeping `Rational`s in reduced form, we can
-// derive `Eq` and `PartialEq`.
+<span class="comment">// 根据算术基本定理（整数分解质因数的唯一性），最简形式的有理数是唯一的。
+// 所以，只要让 `Rational` 保持约分后的形式，我们就能
+// 派生 `Eq` 和 `PartialEq`。
 </span><span class="attr">#[derive(Debug, Eq, PartialEq)]
 </span><span class="kw">struct </span>Rational {
     numerator: usize,
@@ -23,8 +23,8 @@
             <span class="macro">panic!</span>(<span class="string">"Zero is an invalid denominator!"</span>);
         }
 
-        <span class="comment">// Reduce to lowest terms by dividing by the greatest common
-        // divisor.
+        <span class="comment">// 通过除以最大公约数
+        // 来约成最简形式。
         </span><span class="kw">let </span>gcd = gcd(numerator, denominator);
         <span class="self">Self </span>{
             numerator: numerator / gcd,
@@ -34,7 +34,7 @@
 }
 
 <span class="kw">impl </span>Mul <span class="kw">for </span>Rational {
-    <span class="comment">// The multiplication of rational numbers is a closed operation.
+    <span class="comment">// 有理数的乘法是一种封闭运算（结果仍然是有理数）。
     </span><span class="kw">type </span>Output = <span class="self">Self</span>;
 
     <span class="kw">fn </span>mul(<span class="self">self</span>, rhs: <span class="self">Self</span>) -&gt; <span class="self">Self </span>{
@@ -44,8 +44,8 @@
     }
 }
 
-<span class="comment">// Euclid's two-thousand-year-old algorithm for finding the greatest common
-// divisor.
+<span class="comment">// 这是欧几里得两千年前提出的算法，用来求两个数的
+// 最大公约数。
 </span><span class="kw">fn </span>gcd(x: usize, y: usize) -&gt; usize {
     <span class="kw">let </span><span class="kw-2">mut </span>x = x;
     <span class="kw">let </span><span class="kw-2">mut </span>y = y;
@@ -59,7 +59,7 @@
 
 <span class="macro">assert_eq!</span>(Rational::new(<span class="number">1</span>, <span class="number">2</span>), Rational::new(<span class="number">2</span>, <span class="number">4</span>));
 <span class="macro">assert_eq!</span>(Rational::new(<span class="number">2</span>, <span class="number">3</span>) * Rational::new(<span class="number">3</span>, <span class="number">4</span>),
-           Rational::new(<span class="number">1</span>, <span class="number">2</span>));</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::ops::Mul;%0A++++%0A++++//+By+the+fundamental+theorem+of+arithmetic,+rational+numbers+in+lowest%0A++++//+terms+are+unique.+So,+by+keeping+%60Rational%60s+in+reduced+form,+we+can%0A++++//+derive+%60Eq%60+and+%60PartialEq%60.%0A++++%23%5Bderive(Debug,+Eq,+PartialEq)%5D%0A++++struct+Rational+%7B%0A++++++++numerator:+usize,%0A++++++++denominator:+usize,%0A++++%7D%0A++++%0A++++impl+Rational+%7B%0A++++++++fn+new(numerator:+usize,+denominator:+usize)+-%3E+Self+%7B%0A++++++++++++if+denominator+==+0+%7B%0A++++++++++++++++panic!(%22Zero+is+an+invalid+denominator!%22);%0A++++++++++++%7D%0A++++%0A++++++++++++//+Reduce+to+lowest+terms+by+dividing+by+the+greatest+common%0A++++++++++++//+divisor.%0A++++++++++++let+gcd+=+gcd(numerator,+denominator);%0A++++++++++++Self+%7B%0A++++++++++++++++numerator:+numerator+/+gcd,%0A++++++++++++++++denominator:+denominator+/+gcd,%0A++++++++++++%7D%0A++++++++%7D%0A++++%7D%0A++++%0A++++impl+Mul+for+Rational+%7B%0A++++++++//+The+multiplication+of+rational+numbers+is+a+closed+operation.%0A++++++++type+Output+=+Self;%0A++++%0A++++++++fn+mul(self,+rhs:+Self)+-%3E+Self+%7B%0A++++++++++++let+numerator+=+self.numerator+*+rhs.numerator;%0A++++++++++++let+denominator+=+self.denominator+*+rhs.denominator;%0A++++++++++++Self::new(numerator,+denominator)%0A++++++++%7D%0A++++%7D%0A++++%0A++++//+Euclid's+two-thousand-year-old+algorithm+for+finding+the+greatest+common%0A++++//+divisor.%0A++++fn+gcd(x:+usize,+y:+usize)+-%3E+usize+%7B%0A++++++++let+mut+x+=+x;%0A++++++++let+mut+y+=+y;%0A++++++++while+y+!=+0+%7B%0A++++++++++++let+t+=+y;%0A++++++++++++y+=+x+%25+y;%0A++++++++++++x+=+t;%0A++++++++%7D%0A++++++++x%0A++++%7D%0A++++%0A++++assert_eq!(Rational::new(1,+2),+Rational::new(2,+4));%0A++++assert_eq!(Rational::new(2,+3)+*+Rational::new(3,+4),%0A+++++++++++++++Rational::new(1,+2));%0A%7D&amp;edition=2024"></a></div><h3 id="像线性代数中那样用标量乘向量"><a class="doc-anchor" href="#%E5%83%8F%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%E4%B8%AD%E9%82%A3%E6%A0%B7%E7%94%A8%E6%A0%87%E9%87%8F%E4%B9%98%E5%90%91%E9%87%8F">§</a><a id="multiplying-vectors-by-scalars-as-in-linear-algebra"></a>像线性代数中那样用标量乘向量</h3>
+           Rational::new(<span class="number">1</span>, <span class="number">2</span>));</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::ops::Mul;%0A++++%0A++++//+%E6%A0%B9%E6%8D%AE%E7%AE%97%E6%9C%AF%E5%9F%BA%E6%9C%AC%E5%AE%9A%E7%90%86%EF%BC%88%E6%95%B4%E6%95%B0%E5%88%86%E8%A7%A3%E8%B4%A8%E5%9B%A0%E6%95%B0%E7%9A%84%E5%94%AF%E4%B8%80%E6%80%A7%EF%BC%89%EF%BC%8C%E6%9C%80%E7%AE%80%E5%BD%A2%E5%BC%8F%E7%9A%84%E6%9C%89%E7%90%86%E6%95%B0%E6%98%AF%E5%94%AF%E4%B8%80%E7%9A%84%E3%80%82%0A++++//+%E6%89%80%E4%BB%A5%EF%BC%8C%E5%8F%AA%E8%A6%81%E8%AE%A9+%60Rational%60+%E4%BF%9D%E6%8C%81%E7%BA%A6%E5%88%86%E5%90%8E%E7%9A%84%E5%BD%A2%E5%BC%8F%EF%BC%8C%E6%88%91%E4%BB%AC%E5%B0%B1%E8%83%BD%0A++++//+%E6%B4%BE%E7%94%9F+%60Eq%60+%E5%92%8C+%60PartialEq%60%E3%80%82%0A++++%23%5Bderive(Debug,+Eq,+PartialEq)%5D%0A++++struct+Rational+%7B%0A++++++++numerator:+usize,%0A++++++++denominator:+usize,%0A++++%7D%0A++++%0A++++impl+Rational+%7B%0A++++++++fn+new(numerator:+usize,+denominator:+usize)+-%3E+Self+%7B%0A++++++++++++if+denominator+==+0+%7B%0A++++++++++++++++panic!(%22Zero+is+an+invalid+denominator!%22);%0A++++++++++++%7D%0A++++%0A++++++++++++//+%E9%80%9A%E8%BF%87%E9%99%A4%E4%BB%A5%E6%9C%80%E5%A4%A7%E5%85%AC%E7%BA%A6%E6%95%B0%0A++++++++++++//+%E6%9D%A5%E7%BA%A6%E6%88%90%E6%9C%80%E7%AE%80%E5%BD%A2%E5%BC%8F%E3%80%82%0A++++++++++++let+gcd+=+gcd(numerator,+denominator);%0A++++++++++++Self+%7B%0A++++++++++++++++numerator:+numerator+/+gcd,%0A++++++++++++++++denominator:+denominator+/+gcd,%0A++++++++++++%7D%0A++++++++%7D%0A++++%7D%0A++++%0A++++impl+Mul+for+Rational+%7B%0A++++++++//+%E6%9C%89%E7%90%86%E6%95%B0%E7%9A%84%E4%B9%98%E6%B3%95%E6%98%AF%E4%B8%80%E7%A7%8D%E5%B0%81%E9%97%AD%E8%BF%90%E7%AE%97%EF%BC%88%E7%BB%93%E6%9E%9C%E4%BB%8D%E7%84%B6%E6%98%AF%E6%9C%89%E7%90%86%E6%95%B0%EF%BC%89%E3%80%82%0A++++++++type+Output+=+Self;%0A++++%0A++++++++fn+mul(self,+rhs:+Self)+-%3E+Self+%7B%0A++++++++++++let+numerator+=+self.numerator+*+rhs.numerator;%0A++++++++++++let+denominator+=+self.denominator+*+rhs.denominator;%0A++++++++++++Self::new(numerator,+denominator)%0A++++++++%7D%0A++++%7D%0A++++%0A++++//+%E8%BF%99%E6%98%AF%E6%AC%A7%E5%87%A0%E9%87%8C%E5%BE%97%E4%B8%A4%E5%8D%83%E5%B9%B4%E5%89%8D%E6%8F%90%E5%87%BA%E7%9A%84%E7%AE%97%E6%B3%95%EF%BC%8C%E7%94%A8%E6%9D%A5%E6%B1%82%E4%B8%A4%E4%B8%AA%E6%95%B0%E7%9A%84%0A++++//+%E6%9C%80%E5%A4%A7%E5%85%AC%E7%BA%A6%E6%95%B0%E3%80%82%0A++++fn+gcd(x:+usize,+y:+usize)+-%3E+usize+%7B%0A++++++++let+mut+x+=+x;%0A++++++++let+mut+y+=+y;%0A++++++++while+y+!=+0+%7B%0A++++++++++++let+t+=+y;%0A++++++++++++y+=+x+%25+y;%0A++++++++++++x+=+t;%0A++++++++%7D%0A++++++++x%0A++++%7D%0A++++%0A++++assert_eq!(Rational::new(1,+2),+Rational::new(2,+4));%0A++++assert_eq!(Rational::new(2,+3)+*+Rational::new(3,+4),%0A+++++++++++++++Rational::new(1,+2));%0A%7D&amp;edition=2024"></a></div><h3 id="像线性代数中那样用标量乘向量"><a class="doc-anchor" href="#%E5%83%8F%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%E4%B8%AD%E9%82%A3%E6%A0%B7%E7%94%A8%E6%A0%87%E9%87%8F%E4%B9%98%E5%90%91%E9%87%8F">§</a><a id="multiplying-vectors-by-scalars-as-in-linear-algebra"></a>像线性代数中那样用标量乘向量</h3>
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::ops::Mul;
 
 <span class="kw">struct </span>Scalar { value: usize }

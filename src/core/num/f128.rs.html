@@ -274,7 +274,7 @@
 <a href=#274 id=274 data-nosnippet>274</a>    /// assert!(!zero.is_subnormal());
 <a href=#275 id=275 data-nosnippet>275</a>    /// assert!(!f128::NAN.is_subnormal());
 <a href=#276 id=276 data-nosnippet>276</a>    /// assert!(!f128::INFINITY.is_subnormal());
-<a href=#277 id=277 data-nosnippet>277</a>    /// // Values between `0` and `min` are Subnormal.
+<a href=#277 id=277 data-nosnippet>277</a>    /// // 介于 `0` 和 `min` 之间的值都是次正规数（很小的数，精度会降低）。
 <a href=#278 id=278 data-nosnippet>278</a>    /// assert!(lower_than_min.is_subnormal());
 <a href=#279 id=279 data-nosnippet>279</a>    /// # }
 <a href=#280 id=280 data-nosnippet>280</a>    /// ```
@@ -304,7 +304,7 @@
 <a href=#304 id=304 data-nosnippet>304</a>    /// assert!(!zero.is_normal());
 <a href=#305 id=305 data-nosnippet>305</a>    /// assert!(!f128::NAN.is_normal());
 <a href=#306 id=306 data-nosnippet>306</a>    /// assert!(!f128::INFINITY.is_normal());
-<a href=#307 id=307 data-nosnippet>307</a>    /// // Values between `0` and `min` are Subnormal.
+<a href=#307 id=307 data-nosnippet>307</a>    /// // 介于 `0` 和 `min` 之间的值都是次正规数。
 <a href=#308 id=308 data-nosnippet>308</a>    /// assert!(!lower_than_min.is_normal());
 <a href=#309 id=309 data-nosnippet>309</a>    /// # }
 <a href=#310 id=310 data-nosnippet>310</a>    /// ```
@@ -420,9 +420,9 @@
 <a href=#420 id=420 data-nosnippet>420</a>    /// #![feature(f128)]
 <a href=#421 id=421 data-nosnippet>421</a>    /// # #[cfg(target_has_reliable_f128)] {
 <a href=#422 id=422 data-nosnippet>422</a>    ///
-<a href=#423 id=423 data-nosnippet>423</a>    /// // f128::EPSILON is the difference between 1.0 and the next number up.
+<a href=#423 id=423 data-nosnippet>423</a>    /// // f128::EPSILON 是 1.0 和它上面一个数之间的差。
 <a href=#424 id=424 data-nosnippet>424</a>    /// assert_eq!(1.0f128.next_up(), 1.0 + f128::EPSILON);
-<a href=#425 id=425 data-nosnippet>425</a>    /// // But not for most numbers.
+<a href=#425 id=425 data-nosnippet>425</a>    /// // 但对大多数数字来说并不是这样。
 <a href=#426 id=426 data-nosnippet>426</a>    /// assert!(0.1f128.next_up() &lt; 0.1 + f128::EPSILON);
 <a href=#427 id=427 data-nosnippet>427</a>    /// assert_eq!(4611686018427387904f128.next_up(), 4611686018427387904.000000000000001);
 <a href=#428 id=428 data-nosnippet>428</a>    /// # }
@@ -476,7 +476,7 @@
 <a href=#476 id=476 data-nosnippet>476</a>    /// # #[cfg(target_has_reliable_f128)] {
 <a href=#477 id=477 data-nosnippet>477</a>    ///
 <a href=#478 id=478 data-nosnippet>478</a>    /// let x = 1.0f128;
-<a href=#479 id=479 data-nosnippet>479</a>    /// // Clamp value into range [0, 1).
+<a href=#479 id=479 data-nosnippet>479</a>    /// // 把值限制到 [0, 1) 范围内。
 <a href=#480 id=480 data-nosnippet>480</a>    /// let clamped = x.clamp(0.0, 1.0f128.next_down());
 <a href=#481 id=481 data-nosnippet>481</a>    /// assert!(clamped &lt; 1.0);
 <a href=#482 id=482 data-nosnippet>482</a>    /// assert_eq!(clamped.next_up(), 1.0);
@@ -892,7 +892,7 @@
 <a href=#892 id=892 data-nosnippet>892</a>    /// #![feature(f128)]
 <a href=#893 id=893 data-nosnippet>893</a>    /// # #[cfg(target_has_reliable_f128)] {
 <a href=#894 id=894 data-nosnippet>894</a>    ///
-<a href=#895 id=895 data-nosnippet>895</a>    /// assert_ne!((1f128).to_bits(), 1f128 as u128); // to_bits() is not casting!
+<a href=#895 id=895 data-nosnippet>895</a>    /// assert_ne!((1f128).to_bits(), 1f128 as u128); // to_bits() 不是类型转换！
 <a href=#896 id=896 data-nosnippet>896</a>    /// assert_eq!((12.5f128).to_bits(), 0x40029000000000000000000000000000);
 <a href=#897 id=897 data-nosnippet>897</a>    /// # }
 <a href=#898 id=898 data-nosnippet>898</a>    /// ```
@@ -1174,7 +1174,7 @@
 <a href=#1174 id=1174 data-nosnippet>1174</a>    ///
 <a href=#1175 id=1175 data-nosnippet>1175</a>    /// bois.sort_by(|a, b| a.weight.total_cmp(&amp;b.weight));
 <a href=#1176 id=1176 data-nosnippet>1176</a>    ///
-<a href=#1177 id=1177 data-nosnippet>1177</a>    /// // `f128::NAN` could be positive or negative, which will affect the sort order.
+<a href=#1177 id=1177 data-nosnippet>1177</a>    /// // `f128::NAN` 可能是正的也可能是负的，这会影响排序的结果。
 <a href=#1178 id=1178 data-nosnippet>1178</a>    /// if f128::NAN.is_sign_negative() {
 <a href=#1179 id=1179 data-nosnippet>1179</a>    ///     bois.into_iter().map(|b| b.weight)
 <a href=#1180 id=1180 data-nosnippet>1180</a>    ///         .zip([f128::NAN, -5.0, 0.1, 10.0, 99.0, f128::INFINITY].iter())
@@ -1245,10 +1245,10 @@
 <a href=#1245 id=1245 data-nosnippet>1245</a>    /// assert!((2.0f128).clamp(-2.0, 1.0) == 1.0);
 <a href=#1246 id=1246 data-nosnippet>1246</a>    /// assert!((f128::NAN).clamp(-2.0, 1.0).is_nan());
 <a href=#1247 id=1247 data-nosnippet>1247</a>    ///
-<a href=#1248 id=1248 data-nosnippet>1248</a>    /// // These always returns zero, but the sign (which is ignored by `==`) is non-deterministic.
+<a href=#1248 id=1248 data-nosnippet>1248</a>    /// // 这些总会返回零，但它的符号（`==` 会忽略符号）是不确定的。
 <a href=#1249 id=1249 data-nosnippet>1249</a>    /// assert!((0.0f128).clamp(-0.0, -0.0) == 0.0);
 <a href=#1250 id=1250 data-nosnippet>1250</a>    /// assert!((1.0f128).clamp(-0.0, 0.0) == 0.0);
-<a href=#1251 id=1251 data-nosnippet>1251</a>    /// // This is definitely a negative zero.
+<a href=#1251 id=1251 data-nosnippet>1251</a>    /// // 这个一定是负零。
 <a href=#1252 id=1252 data-nosnippet>1252</a>    /// assert!((-1.0f128).clamp(-0.0, 1.0).is_sign_negative());
 <a href=#1253 id=1253 data-nosnippet>1253</a>    /// # }
 <a href=#1254 id=1254 data-nosnippet>1254</a>    /// ```
@@ -1821,9 +1821,9 @@
 <a href=#1821 id=1821 data-nosnippet>1821</a>    /// let one_minus_eps = 1.0_f128 - f128::EPSILON;
 <a href=#1822 id=1822 data-nosnippet>1822</a>    /// let minus_one = -1.0_f128;
 <a href=#1823 id=1823 data-nosnippet>1823</a>    ///
-<a href=#1824 id=1824 data-nosnippet>1824</a>    /// // The exact result (1 + eps) * (1 - eps) = 1 - eps * eps.
+<a href=#1824 id=1824 data-nosnippet>1824</a>    /// // 精确的结果是 (1 + eps) * (1 - eps) = 1 - eps * eps。
 <a href=#1825 id=1825 data-nosnippet>1825</a>    /// assert_eq!(one_plus_eps.mul_add(one_minus_eps, minus_one), -f128::EPSILON * f128::EPSILON);
-<a href=#1826 id=1826 data-nosnippet>1826</a>    /// // Different rounding with the non-fused multiply and add.
+<a href=#1826 id=1826 data-nosnippet>1826</a>    /// // 用不融合的乘法和加法时，舍入结果不同。
 <a href=#1827 id=1827 data-nosnippet>1827</a>    /// assert_eq!(one_plus_eps * one_minus_eps + minus_one, 0.0);
 <a href=#1828 id=1828 data-nosnippet>1828</a>    /// # }
 <a href=#1829 id=1829 data-nosnippet>1829</a>    /// ```
@@ -1855,10 +1855,10 @@
 <a href=#1855 id=1855 data-nosnippet>1855</a>    /// #![feature(float_mul_add_relaxed)]
 <a href=#1856 id=1856 data-nosnippet>1856</a>    /// # #[cfg(any(miri, target_has_reliable_f128_math))] { // Miri uses softfloats, always works
 <a href=#1857 id=1857 data-nosnippet>1857</a>    ///
-<a href=#1858 id=1858 data-nosnippet>1858</a>    /// // When the fused and unfused operations round differently, either
-<a href=#1859 id=1859 data-nosnippet>1859</a>    /// // result may be returned:
-<a href=#1860 id=1860 data-nosnippet>1860</a>    /// // - 7.824090399073145653039910391751267e-37 is the fused result (one rounding)
-<a href=#1861 id=1861 data-nosnippet>1861</a>    /// // - 1.5046327690525280101999827676444745e-36 is the unfused result (two roundings)
+<a href=#1858 id=1858 data-nosnippet>1858</a>    /// // 当融合运算和非融合运算的舍入结果不同时，
+<a href=#1859 id=1859 data-nosnippet>1859</a>    /// // 下面两个结果都有可能被返回：
+<a href=#1860 id=1860 data-nosnippet>1860</a>    /// // - 7.824090399073145653039910391751267e-37 是融合运算的结果（只舍入一次）
+<a href=#1861 id=1861 data-nosnippet>1861</a>    /// // - 1.5046327690525280101999827676444745e-36 是非融合运算的结果（舍入两次）
 <a href=#1862 id=1862 data-nosnippet>1862</a>    /// let r = 0.1_f128.mul_add_relaxed(0.1_f128, -0.01_f128);
 <a href=#1863 id=1863 data-nosnippet>1863</a>    /// assert!(
 <a href=#1864 id=1864 data-nosnippet>1864</a>    ///     r == 7.824090399073145653039910391751267e-37
@@ -1942,7 +1942,7 @@
 <a href=#1942 id=1942 data-nosnippet>1942</a>    /// assert_eq!((-a).rem_euclid(b), 1.0);
 <a href=#1943 id=1943 data-nosnippet>1943</a>    /// assert_eq!(a.rem_euclid(-b), 3.0);
 <a href=#1944 id=1944 data-nosnippet>1944</a>    /// assert_eq!((-a).rem_euclid(-b), 1.0);
-<a href=#1945 id=1945 data-nosnippet>1945</a>    /// // limitation due to round-off error
+<a href=#1945 id=1945 data-nosnippet>1945</a>    /// // 由于舍入误差带来的限制
 <a href=#1946 id=1946 data-nosnippet>1946</a>    /// assert!((-f128::EPSILON).rem_euclid(3.0) != 0.0);
 <a href=#1947 id=1947 data-nosnippet>1947</a>    /// # }
 <a href=#1948 id=1948 data-nosnippet>1948</a>    /// ```

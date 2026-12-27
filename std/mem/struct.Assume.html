@@ -17,10 +17,10 @@
 
 <span class="kw">let </span>src: <span class="kw-2">&amp;</span>[u8; <span class="number">2</span>] = <span class="kw-2">&amp;</span>[<span class="number">0xFF</span>, <span class="number">0xFF</span>];
 
-<span class="comment">// SAFETY: No safety obligations.
+<span class="comment">// SAFETY: 没有需要满足的安全义务。
 </span><span class="kw">let </span>dst: <span class="kw-2">&amp;</span>u16 = <span class="kw">unsafe </span>{
     &lt;<span class="kw">_ as </span>TransmuteFrom&lt;<span class="kw">_</span>&gt;&gt;::transmute(src)
-};</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(transmutability)%5D%0A%0Afn+main()+%7B%0A++++use+core::mem::TransmuteFrom;%0A++++%0A++++assert_eq!(align_of::%3C%5Bu8;+2%5D%3E(),+1);%0A++++assert_eq!(align_of::%3Cu16%3E(),+2);%0A++++%0A++++let+src:+%26%5Bu8;+2%5D+=+%26%5B0xFF,+0xFF%5D;%0A++++%0A++++//+SAFETY:+No+safety+obligations.%0A++++let+dst:+%26u16+=+unsafe+%7B%0A++++++++%3C_+as+TransmuteFrom%3C_%3E%3E::transmute(src)%0A++++%7D;%0A%7D&amp;version=nightly&amp;edition=2024"></a></div>
+};</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(transmutability)%5D%0A%0Afn+main()+%7B%0A++++use+core::mem::TransmuteFrom;%0A++++%0A++++assert_eq!(align_of::%3C%5Bu8;+2%5D%3E(),+1);%0A++++assert_eq!(align_of::%3Cu16%3E(),+2);%0A++++%0A++++let+src:+%26%5Bu8;+2%5D+=+%26%5B0xFF,+0xFF%5D;%0A++++%0A++++//+SAFETY:+%E6%B2%A1%E6%9C%89%E9%9C%80%E8%A6%81%E6%BB%A1%E8%B6%B3%E7%9A%84%E5%AE%89%E5%85%A8%E4%B9%89%E5%8A%A1%E3%80%82%0A++++let+dst:+%26u16+=+unsafe+%7B%0A++++++++%3C_+as+TransmuteFrom%3C_%3E%3E::transmute(src)%0A++++%7D;%0A%7D&amp;version=nightly&amp;edition=2024"></a></div>
 <p>为 <code>true</code> 时，<a href="trait.TransmuteFrom.html" title="trait std::mem::TransmuteFrom"><code>TransmuteFrom</code></a> 会假定<em>你</em>已经确保：
 transmute 之后得到的值里的引用，满足
 所指向类型的对齐要求；例如：</p>
@@ -31,8 +31,8 @@ transmute 之后得到的值里的引用，满足
 <span class="kw">let </span>src: <span class="kw-2">&amp;</span>[u8; <span class="number">2</span>] = <span class="kw-2">&amp;</span>[<span class="number">0xFF</span>, <span class="number">0xFF</span>];
 
 <span class="kw">let </span>maybe_dst: <span class="prelude-ty">Option</span>&lt;<span class="kw-2">&amp;</span>u16&gt; = <span class="kw">if </span>&lt;<span class="kw-2">*const </span><span class="kw">_</span>&gt;::is_aligned_to(src, align_of::&lt;u16&gt;()) {
-    <span class="comment">// SAFETY: We have checked above that the address of `src` satisfies the
-    // alignment requirements of `u16`.
+    <span class="comment">// SAFETY: 我们在上面已经检查过，`src` 的地址满足
+    // `u16` 的对齐要求。
     </span><span class="prelude-val">Some</span>(<span class="kw">unsafe </span>{
         &lt;<span class="kw">_ as </span>TransmuteFrom&lt;<span class="kw">_</span>, { Assume::ALIGNMENT }&gt;&gt;::transmute(src)
     })
@@ -40,7 +40,7 @@ transmute 之后得到的值里的引用，满足
     <span class="prelude-val">None
 </span>};
 
-<span class="macro">assert!</span>(<span class="macro">matches!</span>(maybe_dst, <span class="prelude-val">Some</span>(<span class="kw-2">&amp;</span>u16::MAX) | <span class="prelude-val">None</span>));</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(pointer_is_aligned_to,+transmutability)%5D%0A%0Afn+main()+%7B%0A++++use+core::mem::%7BAssume,+TransmuteFrom%7D;%0A++++%0A++++let+src:+%26%5Bu8;+2%5D+=+%26%5B0xFF,+0xFF%5D;%0A++++%0A++++let+maybe_dst:+Option%3C%26u16%3E+=+if+%3C*const+_%3E::is_aligned_to(src,+align_of::%3Cu16%3E())+%7B%0A++++++++//+SAFETY:+We+have+checked+above+that+the+address+of+%60src%60+satisfies+the%0A++++++++//+alignment+requirements+of+%60u16%60.%0A++++++++Some(unsafe+%7B%0A++++++++++++%3C_+as+TransmuteFrom%3C_,+%7B+Assume::ALIGNMENT+%7D%3E%3E::transmute(src)%0A++++++++%7D)%0A++++%7D+else+%7B%0A++++++++None%0A++++%7D;%0A++++%0A++++assert!(matches!(maybe_dst,+Some(%26u16::MAX)+%7C+None));%0A%7D&amp;version=nightly&amp;edition=2024"></a></div></div><span id="structfield.lifetimes" class="structfield section-header"><a href="#structfield.lifetimes" class="anchor field">§</a><code>lifetimes: <a class="primitive" href="../primitive.bool.html">bool</a></code></span><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>transmutability</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/99571">#99571</a>)</span></div></span><div class="docblock"><p>为 <code>false</code> 时，<a href="trait.TransmuteFrom.html" title="trait std::mem::TransmuteFrom"><code>TransmuteFrom</code></a> 不会为下面这类 transmute 转换提供实现：
+<span class="macro">assert!</span>(<span class="macro">matches!</span>(maybe_dst, <span class="prelude-val">Some</span>(<span class="kw-2">&amp;</span>u16::MAX) | <span class="prelude-val">None</span>));</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(pointer_is_aligned_to,+transmutability)%5D%0A%0Afn+main()+%7B%0A++++use+core::mem::%7BAssume,+TransmuteFrom%7D;%0A++++%0A++++let+src:+%26%5Bu8;+2%5D+=+%26%5B0xFF,+0xFF%5D;%0A++++%0A++++let+maybe_dst:+Option%3C%26u16%3E+=+if+%3C*const+_%3E::is_aligned_to(src,+align_of::%3Cu16%3E())+%7B%0A++++++++//+SAFETY:+%E6%88%91%E4%BB%AC%E5%9C%A8%E4%B8%8A%E9%9D%A2%E5%B7%B2%E7%BB%8F%E6%A3%80%E6%9F%A5%E8%BF%87%EF%BC%8C%60src%60+%E7%9A%84%E5%9C%B0%E5%9D%80%E6%BB%A1%E8%B6%B3%0A++++++++//+%60u16%60+%E7%9A%84%E5%AF%B9%E9%BD%90%E8%A6%81%E6%B1%82%E3%80%82%0A++++++++Some(unsafe+%7B%0A++++++++++++%3C_+as+TransmuteFrom%3C_,+%7B+Assume::ALIGNMENT+%7D%3E%3E::transmute(src)%0A++++++++%7D)%0A++++%7D+else+%7B%0A++++++++None%0A++++%7D;%0A++++%0A++++assert!(matches!(maybe_dst,+Some(%26u16::MAX)+%7C+None));%0A%7D&amp;version=nightly&amp;edition=2024"></a></div></div><span id="structfield.lifetimes" class="structfield section-header"><a href="#structfield.lifetimes" class="anchor field">§</a><code>lifetimes: <a class="primitive" href="../primitive.bool.html">bool</a></code></span><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>transmutability</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/99571">#99571</a>)</span></div></span><div class="docblock"><p>为 <code>false</code> 时，<a href="trait.TransmuteFrom.html" title="trait std::mem::TransmuteFrom"><code>TransmuteFrom</code></a> 不会为下面这类 transmute 转换提供实现：
 会延长引用生命周期（lifetime，值保持有效的期限）的转换。</p>
 <p>为 <code>true</code> 时，<a href="trait.TransmuteFrom.html" title="trait std::mem::TransmuteFrom"><code>TransmuteFrom</code></a> 会假定<em>你</em>已经确保：
 transmute 之后得到的值里的引用，不会比它们所指向的值活得更久。</p>
@@ -54,14 +54,14 @@ transmute 之后得到的值里的引用，不会比它们所指向的值活得�
 <span class="kw">let </span>src: u8 = <span class="number">3</span>;
 
 <span class="kw">struct </span>EvenU8 {
-    <span class="comment">// SAFETY: `val` must be an even number.
+    <span class="comment">// SAFETY: `val` 必须是偶数。
     </span>val: u8,
 }
 
-<span class="comment">// SAFETY: No safety obligations.
+<span class="comment">// SAFETY: 没有需要满足的安全义务。
 </span><span class="kw">let </span>dst: EvenU8 = <span class="kw">unsafe </span>{
     &lt;<span class="kw">_ as </span>TransmuteFrom&lt;<span class="kw">_</span>&gt;&gt;::transmute(src)
-};</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(transmutability)%5D%0A%0Afn+main()+%7B%0A++++use+core::mem::TransmuteFrom;%0A++++%0A++++let+src:+u8+=+3;%0A++++%0A++++struct+EvenU8+%7B%0A++++++++//+SAFETY:+%60val%60+must+be+an+even+number.%0A++++++++val:+u8,%0A++++%7D%0A++++%0A++++//+SAFETY:+No+safety+obligations.%0A++++let+dst:+EvenU8+=+unsafe+%7B%0A++++++++%3C_+as+TransmuteFrom%3C_%3E%3E::transmute(src)%0A++++%7D;%0A%7D&amp;version=nightly&amp;edition=2024"></a></div>
+};</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(transmutability)%5D%0A%0Afn+main()+%7B%0A++++use+core::mem::TransmuteFrom;%0A++++%0A++++let+src:+u8+=+3;%0A++++%0A++++struct+EvenU8+%7B%0A++++++++//+SAFETY:+%60val%60+%E5%BF%85%E9%A1%BB%E6%98%AF%E5%81%B6%E6%95%B0%E3%80%82%0A++++++++val:+u8,%0A++++%7D%0A++++%0A++++//+SAFETY:+%E6%B2%A1%E6%9C%89%E9%9C%80%E8%A6%81%E6%BB%A1%E8%B6%B3%E7%9A%84%E5%AE%89%E5%85%A8%E4%B9%89%E5%8A%A1%E3%80%82%0A++++let+dst:+EvenU8+=+unsafe+%7B%0A++++++++%3C_+as+TransmuteFrom%3C_%3E%3E::transmute(src)%0A++++%7D;%0A%7D&amp;version=nightly&amp;edition=2024"></a></div>
 <p>为 <code>true</code> 时，<a href="trait.TransmuteFrom.html" title="trait std::mem::TransmuteFrom"><code>TransmuteFrom</code></a> 会假定<em>你</em>已经确保：
 使用 transmute 之后得到的值不会引发未定义行为；
 例如：</p>
@@ -72,12 +72,12 @@ transmute 之后得到的值里的引用，不会比它们所指向的值活得�
 <span class="kw">let </span>src: u8 = <span class="number">42</span>;
 
 <span class="kw">struct </span>EvenU8 {
-    <span class="comment">// SAFETY: `val` must be an even number.
+    <span class="comment">// SAFETY: `val` 必须是偶数。
     </span>val: u8,
 }
 
 <span class="kw">let </span>maybe_dst: <span class="prelude-ty">Option</span>&lt;EvenU8&gt; = <span class="kw">if </span>src % <span class="number">2 </span>== <span class="number">0 </span>{
-    <span class="comment">// SAFETY: We have checked above that the value of `src` is even.
+    <span class="comment">// SAFETY: 我们在上面已经检查过 `src` 的值是偶数。
     </span><span class="prelude-val">Some</span>(<span class="kw">unsafe </span>{
         &lt;<span class="kw">_ as </span>TransmuteFrom&lt;<span class="kw">_</span>, { Assume::SAFETY }&gt;&gt;::transmute(src)
     })
@@ -85,7 +85,7 @@ transmute 之后得到的值里的引用，不会比它们所指向的值活得�
     <span class="prelude-val">None
 </span>};
 
-<span class="macro">assert!</span>(<span class="macro">matches!</span>(maybe_dst, <span class="prelude-val">Some</span>(EvenU8 { val: <span class="number">42 </span>})));</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(transmutability)%5D%0A%0Afn+main()+%7B%0A++++use+core::mem::%7BAssume,+TransmuteFrom%7D;%0A++++%0A++++let+src:+u8+=+42;%0A++++%0A++++struct+EvenU8+%7B%0A++++++++//+SAFETY:+%60val%60+must+be+an+even+number.%0A++++++++val:+u8,%0A++++%7D%0A++++%0A++++let+maybe_dst:+Option%3CEvenU8%3E+=+if+src+%25+2+==+0+%7B%0A++++++++//+SAFETY:+We+have+checked+above+that+the+value+of+%60src%60+is+even.%0A++++++++Some(unsafe+%7B%0A++++++++++++%3C_+as+TransmuteFrom%3C_,+%7B+Assume::SAFETY+%7D%3E%3E::transmute(src)%0A++++++++%7D)%0A++++%7D+else+%7B%0A++++++++None%0A++++%7D;%0A++++%0A++++assert!(matches!(maybe_dst,+Some(EvenU8+%7B+val:+42+%7D)));%0A%7D&amp;version=nightly&amp;edition=2024"></a></div></div><span id="structfield.validity" class="structfield section-header"><a href="#structfield.validity" class="anchor field">§</a><code>validity: <a class="primitive" href="../primitive.bool.html">bool</a></code></span><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>transmutability</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/99571">#99571</a>)</span></div></span><div class="docblock"><p>为 <code>false</code> 时，<a href="trait.TransmuteFrom.html" title="trait std::mem::TransmuteFrom"><code>TransmuteFrom</code></a> 不会为下面这类 transmute 转换提供实现：
+<span class="macro">assert!</span>(<span class="macro">matches!</span>(maybe_dst, <span class="prelude-val">Some</span>(EvenU8 { val: <span class="number">42 </span>})));</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(transmutability)%5D%0A%0Afn+main()+%7B%0A++++use+core::mem::%7BAssume,+TransmuteFrom%7D;%0A++++%0A++++let+src:+u8+=+42;%0A++++%0A++++struct+EvenU8+%7B%0A++++++++//+SAFETY:+%60val%60+%E5%BF%85%E9%A1%BB%E6%98%AF%E5%81%B6%E6%95%B0%E3%80%82%0A++++++++val:+u8,%0A++++%7D%0A++++%0A++++let+maybe_dst:+Option%3CEvenU8%3E+=+if+src+%25+2+==+0+%7B%0A++++++++//+SAFETY:+%E6%88%91%E4%BB%AC%E5%9C%A8%E4%B8%8A%E9%9D%A2%E5%B7%B2%E7%BB%8F%E6%A3%80%E6%9F%A5%E8%BF%87+%60src%60+%E7%9A%84%E5%80%BC%E6%98%AF%E5%81%B6%E6%95%B0%E3%80%82%0A++++++++Some(unsafe+%7B%0A++++++++++++%3C_+as+TransmuteFrom%3C_,+%7B+Assume::SAFETY+%7D%3E%3E::transmute(src)%0A++++++++%7D)%0A++++%7D+else+%7B%0A++++++++None%0A++++%7D;%0A++++%0A++++assert!(matches!(maybe_dst,+Some(EvenU8+%7B+val:+42+%7D)));%0A%7D&amp;version=nightly&amp;edition=2024"></a></div></div><span id="structfield.validity" class="structfield section-header"><a href="#structfield.validity" class="anchor field">§</a><code>validity: <a class="primitive" href="../primitive.bool.html">bool</a></code></span><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>transmutability</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/99571">#99571</a>)</span></div></span><div class="docblock"><p>为 <code>false</code> 时，<a href="trait.TransmuteFrom.html" title="trait std::mem::TransmuteFrom"><code>TransmuteFrom</code></a> 不会为下面这类 transmute 转换提供实现：
 可能违反目标类型在语言层面（language-level，由 Rust 本身规定的）的“比特有效”（bit-valid）不变量
 的那种转换；例如：</p>
 
@@ -94,10 +94,10 @@ transmute 之后得到的值里的引用，不会比它们所指向的值活得�
 
 <span class="kw">let </span>src: u8 = <span class="number">3</span>;
 
-<span class="comment">// SAFETY: No safety obligations.
+<span class="comment">// SAFETY: 没有需要满足的安全义务。
 </span><span class="kw">let </span>dst: bool = <span class="kw">unsafe </span>{
     &lt;<span class="kw">_ as </span>TransmuteFrom&lt;<span class="kw">_</span>&gt;&gt;::transmute(src)
-};</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(transmutability)%5D%0A%0Afn+main()+%7B%0A++++use+core::mem::TransmuteFrom;%0A++++%0A++++let+src:+u8+=+3;%0A++++%0A++++//+SAFETY:+No+safety+obligations.%0A++++let+dst:+bool+=+unsafe+%7B%0A++++++++%3C_+as+TransmuteFrom%3C_%3E%3E::transmute(src)%0A++++%7D;%0A%7D&amp;version=nightly&amp;edition=2024"></a></div>
+};</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(transmutability)%5D%0A%0Afn+main()+%7B%0A++++use+core::mem::TransmuteFrom;%0A++++%0A++++let+src:+u8+=+3;%0A++++%0A++++//+SAFETY:+%E6%B2%A1%E6%9C%89%E9%9C%80%E8%A6%81%E6%BB%A1%E8%B6%B3%E7%9A%84%E5%AE%89%E5%85%A8%E4%B9%89%E5%8A%A1%E3%80%82%0A++++let+dst:+bool+=+unsafe+%7B%0A++++++++%3C_+as+TransmuteFrom%3C_%3E%3E::transmute(src)%0A++++%7D;%0A%7D&amp;version=nightly&amp;edition=2024"></a></div>
 <p>为 <code>true</code> 时，<a href="trait.TransmuteFrom.html" title="trait std::mem::TransmuteFrom"><code>TransmuteFrom</code></a> 会假定<em>你</em>已经确保：
 被 transmute 的那个值，是
 转换目标类型的一个比特有效（bit-valid）实例（译注：原文这里写的是“transmute 后的值”）；例如：</p>
@@ -108,8 +108,8 @@ transmute 之后得到的值里的引用，不会比它们所指向的值活得�
 <span class="kw">let </span>src: u8 = <span class="number">1</span>;
 
 <span class="kw">let </span>maybe_dst: <span class="prelude-ty">Option</span>&lt;bool&gt; = <span class="kw">if </span>src == <span class="number">0 </span>|| src == <span class="number">1 </span>{
-    <span class="comment">// SAFETY: We have checked above that the value of `src` is a bit-valid
-    // instance of `bool`.
+    <span class="comment">// SAFETY: 我们在上面已经检查过，`src` 的值是一个位模式有效（bit-valid）的
+    // `bool` 实例。
     </span><span class="prelude-val">Some</span>(<span class="kw">unsafe </span>{
         &lt;<span class="kw">_ as </span>TransmuteFrom&lt;<span class="kw">_</span>, { Assume::VALIDITY }&gt;&gt;::transmute(src)
     })
@@ -117,7 +117,7 @@ transmute 之后得到的值里的引用，不会比它们所指向的值活得�
     <span class="prelude-val">None
 </span>};
 
-<span class="macro">assert_eq!</span>(maybe_dst, <span class="prelude-val">Some</span>(<span class="bool-val">true</span>));</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(transmutability)%5D%0A%0Afn+main()+%7B%0A++++use+core::mem::%7BAssume,+TransmuteFrom%7D;%0A++++%0A++++let+src:+u8+=+1;%0A++++%0A++++let+maybe_dst:+Option%3Cbool%3E+=+if+src+==+0+%7C%7C+src+==+1+%7B%0A++++++++//+SAFETY:+We+have+checked+above+that+the+value+of+%60src%60+is+a+bit-valid%0A++++++++//+instance+of+%60bool%60.%0A++++++++Some(unsafe+%7B%0A++++++++++++%3C_+as+TransmuteFrom%3C_,+%7B+Assume::VALIDITY+%7D%3E%3E::transmute(src)%0A++++++++%7D)%0A++++%7D+else+%7B%0A++++++++None%0A++++%7D;%0A++++%0A++++assert_eq!(maybe_dst,+Some(true));%0A%7D&amp;version=nightly&amp;edition=2024"></a></div></div><h2 id="implementations" class="section-header">Implementations<a href="#implementations" class="anchor">§</a></h2><div id="implementations-list"><details class="toggle implementors-toggle" open><summary><section id="impl-Assume" class="impl"><a class="src rightside" href="../../src/core/mem/transmutability.rs.html#295">Source</a><a href="#impl-Assume" class="anchor">§</a><h3 class="code-header">impl <a class="struct" href="struct.Assume.html" title="struct std::mem::Assume">Assume</a></h3></section></summary><div class="impl-items"><details class="toggle" open><summary><section id="associatedconstant.NOTHING" class="associatedconstant"><a class="src rightside" href="../../src/core/mem/transmutability.rs.html#300">Source</a><h4 class="code-header">pub const <a href="#associatedconstant.NOTHING" class="constant">NOTHING</a>: <a class="struct" href="struct.Assume.html" title="struct std::mem::Assume">Assume</a></h4></section><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>transmutability</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/99571">#99571</a>)</span></div></span></summary><div class="docblock"><p>用这个值时，<a href="trait.TransmuteFrom.html" title="trait std::mem::TransmuteFrom"><code>TransmuteFrom</code></a> 不会假定你已经满足了任何安全
+<span class="macro">assert_eq!</span>(maybe_dst, <span class="prelude-val">Some</span>(<span class="bool-val">true</span>));</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(transmutability)%5D%0A%0Afn+main()+%7B%0A++++use+core::mem::%7BAssume,+TransmuteFrom%7D;%0A++++%0A++++let+src:+u8+=+1;%0A++++%0A++++let+maybe_dst:+Option%3Cbool%3E+=+if+src+==+0+%7C%7C+src+==+1+%7B%0A++++++++//+SAFETY:+%E6%88%91%E4%BB%AC%E5%9C%A8%E4%B8%8A%E9%9D%A2%E5%B7%B2%E7%BB%8F%E6%A3%80%E6%9F%A5%E8%BF%87%EF%BC%8C%60src%60+%E7%9A%84%E5%80%BC%E6%98%AF%E4%B8%80%E4%B8%AA%E4%BD%8D%E6%A8%A1%E5%BC%8F%E6%9C%89%E6%95%88%EF%BC%88bit-valid%EF%BC%89%E7%9A%84%0A++++++++//+%60bool%60+%E5%AE%9E%E4%BE%8B%E3%80%82%0A++++++++Some(unsafe+%7B%0A++++++++++++%3C_+as+TransmuteFrom%3C_,+%7B+Assume::VALIDITY+%7D%3E%3E::transmute(src)%0A++++++++%7D)%0A++++%7D+else+%7B%0A++++++++None%0A++++%7D;%0A++++%0A++++assert_eq!(maybe_dst,+Some(true));%0A%7D&amp;version=nightly&amp;edition=2024"></a></div></div><h2 id="implementations" class="section-header">Implementations<a href="#implementations" class="anchor">§</a></h2><div id="implementations-list"><details class="toggle implementors-toggle" open><summary><section id="impl-Assume" class="impl"><a class="src rightside" href="../../src/core/mem/transmutability.rs.html#295">Source</a><a href="#impl-Assume" class="anchor">§</a><h3 class="code-header">impl <a class="struct" href="struct.Assume.html" title="struct std::mem::Assume">Assume</a></h3></section></summary><div class="impl-items"><details class="toggle" open><summary><section id="associatedconstant.NOTHING" class="associatedconstant"><a class="src rightside" href="../../src/core/mem/transmutability.rs.html#300">Source</a><h4 class="code-header">pub const <a href="#associatedconstant.NOTHING" class="constant">NOTHING</a>: <a class="struct" href="struct.Assume.html" title="struct std::mem::Assume">Assume</a></h4></section><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>transmutability</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/99571">#99571</a>)</span></div></span></summary><div class="docblock"><p>用这个值时，<a href="trait.TransmuteFrom.html" title="trait std::mem::TransmuteFrom"><code>TransmuteFrom</code></a> 不会假定你已经满足了任何安全
 义务，而是只靠它自己的分析来证明（或否定）
 是否可以 transmute。</p>
 </div></details><details class="toggle" open><summary><section id="associatedconstant.ALIGNMENT" class="associatedconstant"><a class="src rightside" href="../../src/core/mem/transmutability.rs.html#307">Source</a><h4 class="code-header">pub const <a href="#associatedconstant.ALIGNMENT" class="constant">ALIGNMENT</a>: <a class="struct" href="struct.Assume.html" title="struct std::mem::Assume">Assume</a></h4></section><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>transmutability</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/99571">#99571</a>)</span></div></span></summary><div class="docblock"><p>用这个值时，<a href="trait.TransmuteFrom.html" title="trait std::mem::TransmuteFrom"><code>TransmuteFrom</code></a> 只假定你已经确保：
@@ -145,23 +145,23 @@ transmute 之后得到的值里的引用，不会比它们所指向的值活得�
 #![allow(incomplete_features)]
 </span><span class="kw">use </span>core::mem::{Assume, TransmuteFrom};
 
-<span class="doccomment">/// Attempts to transmute `src` to `&amp;Dst`.
+<span class="doccomment">/// 尝试把 `src` transmute（按位重新解释）成 `&amp;Dst`。
 ///
-/// Returns `None` if `src` violates the alignment requirements of `&amp;Dst`.
+/// 如果 `src` 不满足 `&amp;Dst` 的对齐要求，就返回 `None`。
 ///
-/// # Safety
+/// # 安全要求
 ///
-/// The caller guarantees that the obligations required by `ASSUME`, except
-/// alignment, are satisfied.
+/// 调用者保证 `ASSUME` 所要求的各项义务，
+/// 除对齐之外，都已经满足。
 </span><span class="kw">unsafe fn </span>try_transmute_ref&lt;<span class="lifetime">'a</span>, Src, Dst, <span class="kw">const </span>ASSUME: Assume&gt;(src: <span class="kw-2">&amp;</span><span class="lifetime">'a </span>Src) -&gt; <span class="prelude-ty">Option</span>&lt;<span class="kw-2">&amp;</span><span class="lifetime">'a </span>Dst&gt;
 <span class="kw">where
     </span><span class="kw-2">&amp;</span><span class="lifetime">'a </span>Dst: TransmuteFrom&lt;<span class="kw-2">&amp;</span><span class="lifetime">'a </span>Src, { ASSUME.and(Assume::ALIGNMENT) }&gt;,
 {
     <span class="kw">if </span>&lt;<span class="kw-2">*const </span><span class="kw">_</span>&gt;::is_aligned_to(src, align_of::&lt;Dst&gt;()) {
-        <span class="comment">// SAFETY: By the above dynamic check, we have ensured that the address
-        // of `src` satisfies the alignment requirements of `&amp;Dst`. By contract
-        // on the caller, the safety obligations required by `ASSUME` have also
-        // been satisfied.
+        <span class="comment">// SAFETY: 通过上面的动态检查，我们已经确保
+        // `src` 的地址满足 `&amp;Dst` 的对齐要求。根据调用者
+        // 必须遵守的契约，`ASSUME` 所要求的安全义务也已经
+        // 得到了满足。
         </span><span class="prelude-val">Some</span>(<span class="kw">unsafe </span>{
             &lt;<span class="kw">_ as </span>TransmuteFrom&lt;<span class="kw">_</span>, { ASSUME.and(Assume::ALIGNMENT) }&gt;&gt;::transmute(src)
         })
@@ -172,10 +172,10 @@ transmute 之后得到的值里的引用，不会比它们所指向的值活得�
 
 <span class="kw">let </span>src: <span class="kw-2">&amp;</span>[u8; <span class="number">2</span>] = <span class="kw-2">&amp;</span>[<span class="number">0xFF</span>, <span class="number">0xFF</span>];
 
-<span class="comment">// SAFETY: No safety obligations.
+<span class="comment">// SAFETY: 没有需要满足的安全义务。
 </span><span class="kw">let </span>maybe_dst: <span class="prelude-ty">Option</span>&lt;<span class="kw-2">&amp;</span>u16&gt; = <span class="kw">unsafe </span>{
     try_transmute_ref::&lt;<span class="kw">_</span>, <span class="kw">_</span>, { Assume::NOTHING }&gt;(src)
-};</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(%0A++++adt_const_params,%0A++++generic_const_exprs,%0A++++pointer_is_aligned_to,%0A++++transmutability,%0A)%5D%0A%23!%5Ballow(incomplete_features)%5D%0A%0Afn+main()+%7B%0A++++use+core::mem::%7BAssume,+TransmuteFrom%7D;%0A++++%0A++++///+Attempts+to+transmute+%60src%60+to+%60%26Dst%60.%0A++++///%0A++++///+Returns+%60None%60+if+%60src%60+violates+the+alignment+requirements+of+%60%26Dst%60.%0A++++///%0A++++///+%23+Safety%0A++++///%0A++++///+The+caller+guarantees+that+the+obligations+required+by+%60ASSUME%60,+except%0A++++///+alignment,+are+satisfied.%0A++++unsafe+fn+try_transmute_ref%3C'a,+Src,+Dst,+const+ASSUME:+Assume%3E(src:+%26'a+Src)+-%3E+Option%3C%26'a+Dst%3E%0A++++where%0A++++++++%26'a+Dst:+TransmuteFrom%3C%26'a+Src,+%7B+ASSUME.and(Assume::ALIGNMENT)+%7D%3E,%0A++++%7B%0A++++++++if+%3C*const+_%3E::is_aligned_to(src,+align_of::%3CDst%3E())+%7B%0A++++++++++++//+SAFETY:+By+the+above+dynamic+check,+we+have+ensured+that+the+address%0A++++++++++++//+of+%60src%60+satisfies+the+alignment+requirements+of+%60%26Dst%60.+By+contract%0A++++++++++++//+on+the+caller,+the+safety+obligations+required+by+%60ASSUME%60+have+also%0A++++++++++++//+been+satisfied.%0A++++++++++++Some(unsafe+%7B%0A++++++++++++++++%3C_+as+TransmuteFrom%3C_,+%7B+ASSUME.and(Assume::ALIGNMENT)+%7D%3E%3E::transmute(src)%0A++++++++++++%7D)%0A++++++++%7D+else+%7B%0A++++++++++++None%0A++++++++%7D%0A++++%7D%0A++++%0A++++let+src:+%26%5Bu8;+2%5D+=+%26%5B0xFF,+0xFF%5D;%0A++++%0A++++//+SAFETY:+No+safety+obligations.%0A++++let+maybe_dst:+Option%3C%26u16%3E+=+unsafe+%7B%0A++++++++try_transmute_ref::%3C_,+_,+%7B+Assume::NOTHING+%7D%3E(src)%0A++++%7D;%0A%7D&amp;version=nightly&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.but_not" class="method"><a class="src rightside" href="../../src/core/mem/transmutability.rs.html#399">Source</a><h4 class="code-header">pub const fn <a href="#method.but_not" class="fn">but_not</a>(self, other_assumptions: <a class="struct" href="struct.Assume.html" title="struct std::mem::Assume">Assume</a>) -&gt; <a class="struct" href="struct.Assume.html" title="struct std::mem::Assume">Assume</a></h4></section><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>transmutability</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/99571">#99571</a>)</span></div></span></summary><div class="docblock"><p>从 <code>self</code> 的义务中去掉 <code>other_assumptions</code> 所列出的那些（译注：原文这句漏了 from）；例如：</p>
+};</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(%0A++++adt_const_params,%0A++++generic_const_exprs,%0A++++pointer_is_aligned_to,%0A++++transmutability,%0A)%5D%0A%23!%5Ballow(incomplete_features)%5D%0A%0Afn+main()+%7B%0A++++use+core::mem::%7BAssume,+TransmuteFrom%7D;%0A++++%0A++++///+%E5%B0%9D%E8%AF%95%E6%8A%8A+%60src%60+transmute%EF%BC%88%E6%8C%89%E4%BD%8D%E9%87%8D%E6%96%B0%E8%A7%A3%E9%87%8A%EF%BC%89%E6%88%90+%60%26Dst%60%E3%80%82%0A++++///%0A++++///+%E5%A6%82%E6%9E%9C+%60src%60+%E4%B8%8D%E6%BB%A1%E8%B6%B3+%60%26Dst%60+%E7%9A%84%E5%AF%B9%E9%BD%90%E8%A6%81%E6%B1%82%EF%BC%8C%E5%B0%B1%E8%BF%94%E5%9B%9E+%60None%60%E3%80%82%0A++++///%0A++++///+%23+%E5%AE%89%E5%85%A8%E8%A6%81%E6%B1%82%0A++++///%0A++++///+%E8%B0%83%E7%94%A8%E8%80%85%E4%BF%9D%E8%AF%81+%60ASSUME%60+%E6%89%80%E8%A6%81%E6%B1%82%E7%9A%84%E5%90%84%E9%A1%B9%E4%B9%89%E5%8A%A1%EF%BC%8C%0A++++///+%E9%99%A4%E5%AF%B9%E9%BD%90%E4%B9%8B%E5%A4%96%EF%BC%8C%E9%83%BD%E5%B7%B2%E7%BB%8F%E6%BB%A1%E8%B6%B3%E3%80%82%0A++++unsafe+fn+try_transmute_ref%3C'a,+Src,+Dst,+const+ASSUME:+Assume%3E(src:+%26'a+Src)+-%3E+Option%3C%26'a+Dst%3E%0A++++where%0A++++++++%26'a+Dst:+TransmuteFrom%3C%26'a+Src,+%7B+ASSUME.and(Assume::ALIGNMENT)+%7D%3E,%0A++++%7B%0A++++++++if+%3C*const+_%3E::is_aligned_to(src,+align_of::%3CDst%3E())+%7B%0A++++++++++++//+SAFETY:+%E9%80%9A%E8%BF%87%E4%B8%8A%E9%9D%A2%E7%9A%84%E5%8A%A8%E6%80%81%E6%A3%80%E6%9F%A5%EF%BC%8C%E6%88%91%E4%BB%AC%E5%B7%B2%E7%BB%8F%E7%A1%AE%E4%BF%9D%0A++++++++++++//+%60src%60+%E7%9A%84%E5%9C%B0%E5%9D%80%E6%BB%A1%E8%B6%B3+%60%26Dst%60+%E7%9A%84%E5%AF%B9%E9%BD%90%E8%A6%81%E6%B1%82%E3%80%82%E6%A0%B9%E6%8D%AE%E8%B0%83%E7%94%A8%E8%80%85%0A++++++++++++//+%E5%BF%85%E9%A1%BB%E9%81%B5%E5%AE%88%E7%9A%84%E5%A5%91%E7%BA%A6%EF%BC%8C%60ASSUME%60+%E6%89%80%E8%A6%81%E6%B1%82%E7%9A%84%E5%AE%89%E5%85%A8%E4%B9%89%E5%8A%A1%E4%B9%9F%E5%B7%B2%E7%BB%8F%0A++++++++++++//+%E5%BE%97%E5%88%B0%E4%BA%86%E6%BB%A1%E8%B6%B3%E3%80%82%0A++++++++++++Some(unsafe+%7B%0A++++++++++++++++%3C_+as+TransmuteFrom%3C_,+%7B+ASSUME.and(Assume::ALIGNMENT)+%7D%3E%3E::transmute(src)%0A++++++++++++%7D)%0A++++++++%7D+else+%7B%0A++++++++++++None%0A++++++++%7D%0A++++%7D%0A++++%0A++++let+src:+%26%5Bu8;+2%5D+=+%26%5B0xFF,+0xFF%5D;%0A++++%0A++++//+SAFETY:+%E6%B2%A1%E6%9C%89%E9%9C%80%E8%A6%81%E6%BB%A1%E8%B6%B3%E7%9A%84%E5%AE%89%E5%85%A8%E4%B9%89%E5%8A%A1%E3%80%82%0A++++let+maybe_dst:+Option%3C%26u16%3E+=+unsafe+%7B%0A++++++++try_transmute_ref::%3C_,+_,+%7B+Assume::NOTHING+%7D%3E(src)%0A++++%7D;%0A%7D&amp;version=nightly&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.but_not" class="method"><a class="src rightside" href="../../src/core/mem/transmutability.rs.html#399">Source</a><h4 class="code-header">pub const fn <a href="#method.but_not" class="fn">but_not</a>(self, other_assumptions: <a class="struct" href="struct.Assume.html" title="struct std::mem::Assume">Assume</a>) -&gt; <a class="struct" href="struct.Assume.html" title="struct std::mem::Assume">Assume</a></h4></section><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>transmutability</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/99571">#99571</a>)</span></div></span></summary><div class="docblock"><p>从 <code>self</code> 的义务中去掉 <code>other_assumptions</code> 所列出的那些（译注：原文这句漏了 from）；例如：</p>
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#![feature(transmutability)]
 </span><span class="kw">use </span>core::mem::Assume;

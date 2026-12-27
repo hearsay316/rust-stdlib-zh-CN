@@ -33,13 +33,13 @@
 
 <span class="kw">let </span><span class="kw-2">mut </span>packed: Packed = <span class="kw">unsafe </span>{ std::mem::zeroed() };
 
-<span class="comment">// Take the address of a 32-bit integer which is not aligned.
-// In contrast to `&amp;packed.unaligned as *mut _`, this has no undefined behavior.
+<span class="comment">// 取一个未对齐（地址不满足对齐要求）的 32 位整数的地址。
+// 与 `&amp;packed.unaligned as *mut _` 不同，这样做没有未定义行为。
 </span><span class="kw">let </span>unaligned = <span class="kw-2">&amp;</span><span class="kw">raw </span><span class="kw-2">mut </span>packed.unaligned;
 
 <span class="kw">unsafe </span>{ std::ptr::write_unaligned(unaligned, <span class="number">42</span>) };
 
-<span class="macro">assert_eq!</span>({packed.unaligned}, <span class="number">42</span>); <span class="comment">// `{...}` forces copying the field instead of creating a reference.</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++%23%5Brepr(packed,+C)%5D%0A++++struct+Packed+%7B%0A++++++++_padding:+u8,%0A++++++++unaligned:+u32,%0A++++%7D%0A++++%0A++++let+mut+packed:+Packed+=+unsafe+%7B+std::mem::zeroed()+%7D;%0A++++%0A++++//+Take+the+address+of+a+32-bit+integer+which+is+not+aligned.%0A++++//+In+contrast+to+%60%26packed.unaligned+as+*mut+_%60,+this+has+no+undefined+behavior.%0A++++let+unaligned+=+%26raw+mut+packed.unaligned;%0A++++%0A++++unsafe+%7B+std::ptr::write_unaligned(unaligned,+42)+%7D;%0A++++%0A++++assert_eq!(%7Bpacked.unaligned%7D,+42);%0A%7D&amp;edition=2024"></a></div>
+<span class="macro">assert_eq!</span>({packed.unaligned}, <span class="number">42</span>); <span class="comment">// `{...}` 强制复制这个字段，而不是创建引用。</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++%23%5Brepr(packed,+C)%5D%0A++++struct+Packed+%7B%0A++++++++_padding:+u8,%0A++++++++unaligned:+u32,%0A++++%7D%0A++++%0A++++let+mut+packed:+Packed+=+unsafe+%7B+std::mem::zeroed()+%7D;%0A++++%0A++++//+%E5%8F%96%E4%B8%80%E4%B8%AA%E6%9C%AA%E5%AF%B9%E9%BD%90%EF%BC%88%E5%9C%B0%E5%9D%80%E4%B8%8D%E6%BB%A1%E8%B6%B3%E5%AF%B9%E9%BD%90%E8%A6%81%E6%B1%82%EF%BC%89%E7%9A%84+32+%E4%BD%8D%E6%95%B4%E6%95%B0%E7%9A%84%E5%9C%B0%E5%9D%80%E3%80%82%0A++++//+%E4%B8%8E+%60%26packed.unaligned+as+*mut+_%60+%E4%B8%8D%E5%90%8C%EF%BC%8C%E8%BF%99%E6%A0%B7%E5%81%9A%E6%B2%A1%E6%9C%89%E6%9C%AA%E5%AE%9A%E4%B9%89%E8%A1%8C%E4%B8%BA%E3%80%82%0A++++let+unaligned+=+%26raw+mut+packed.unaligned;%0A++++%0A++++unsafe+%7B+std::ptr::write_unaligned(unaligned,+42)+%7D;%0A++++%0A++++assert_eq!(%7Bpacked.unaligned%7D,+42);%0A%7D&amp;edition=2024"></a></div>
 <p>不过，直接访问未对齐的字段，例如用 <code>packed.unaligned</code>，是安全的
 （正如上面 <code>assert_eq!</code> 中可以看到的那样）。</p>
 <h2 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="examples"></a>示例</h2>

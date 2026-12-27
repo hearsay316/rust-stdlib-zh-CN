@@ -35,7 +35,7 @@
 <span class="kw">use </span>std::thread::{<span class="self">self</span>, Thread};
 <span class="kw">use </span>core::pin::pin;
 
-<span class="doccomment">/// A waker that wakes up the current thread when called.
+<span class="doccomment">/// 一个调用时会唤醒当前线程的 waker（唤醒器）。
 </span><span class="kw">struct </span>ThreadWaker(Thread);
 
 <span class="kw">impl </span>Wake <span class="kw">for </span>ThreadWaker {
@@ -44,17 +44,17 @@
     }
 }
 
-<span class="doccomment">/// Run a future to completion on the current thread.
+<span class="doccomment">/// 在当前线程上把一个 future（将来才完成的异步计算）运行到结束。
 </span><span class="kw">fn </span>block_on&lt;T&gt;(fut: <span class="kw">impl </span>Future&lt;Output = T&gt;) -&gt; T {
-    <span class="comment">// Pin the future so it can be polled.
+    <span class="comment">// 把这个 future 固定（pin）住，这样就可以轮询（询问进度）它了。
     </span><span class="kw">let </span><span class="kw-2">mut </span>fut = <span class="macro">pin!</span>(fut);
 
-    <span class="comment">// Create a new context to be passed to the future.
+    <span class="comment">// 创建一个新的上下文，传给这个 future。
     </span><span class="kw">let </span>t = thread::current();
     <span class="kw">let </span>waker = Arc::new(ThreadWaker(t)).into();
     <span class="kw">let </span><span class="kw-2">mut </span>cx = Context::from_waker(<span class="kw-2">&amp;</span>waker);
 
-    <span class="comment">// Run the future to completion.
+    <span class="comment">// 把这个 future 运行到结束。
     </span><span class="kw">loop </span>{
         <span class="kw">match </span>fut.as_mut().poll(<span class="kw-2">&amp;mut </span>cx) {
             Poll::Ready(res) =&gt; <span class="kw">return </span>res,
@@ -65,7 +65,7 @@
 
 block_on(<span class="kw">async </span>{
     <span class="macro">println!</span>(<span class="string">"Hi from inside a future!"</span>);
-});</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::future::Future;%0A++++use+std::sync::Arc;%0A++++use+std::task::%7BContext,+Poll,+Wake%7D;%0A++++use+std::thread::%7Bself,+Thread%7D;%0A++++use+core::pin::pin;%0A++++%0A++++///+A+waker+that+wakes+up+the+current+thread+when+called.%0A++++struct+ThreadWaker(Thread);%0A++++%0A++++impl+Wake+for+ThreadWaker+%7B%0A++++++++fn+wake(self:+Arc%3CSelf%3E)+%7B%0A++++++++++++self.0.unpark();%0A++++++++%7D%0A++++%7D%0A++++%0A++++///+Run+a+future+to+completion+on+the+current+thread.%0A++++fn+block_on%3CT%3E(fut:+impl+Future%3COutput+=+T%3E)+-%3E+T+%7B%0A++++++++//+Pin+the+future+so+it+can+be+polled.%0A++++++++let+mut+fut+=+pin!(fut);%0A++++%0A++++++++//+Create+a+new+context+to+be+passed+to+the+future.%0A++++++++let+t+=+thread::current();%0A++++++++let+waker+=+Arc::new(ThreadWaker(t)).into();%0A++++++++let+mut+cx+=+Context::from_waker(%26waker);%0A++++%0A++++++++//+Run+the+future+to+completion.%0A++++++++loop+%7B%0A++++++++++++match+fut.as_mut().poll(%26mut+cx)+%7B%0A++++++++++++++++Poll::Ready(res)+=%3E+return+res,%0A++++++++++++++++Poll::Pending+=%3E+thread::park(),%0A++++++++++++%7D%0A++++++++%7D%0A++++%7D%0A++++%0A++++block_on(async+%7B%0A++++++++println!(%22Hi+from+inside+a+future!%22);%0A++++%7D);%0A%7D&amp;edition=2024"></a></div></div></details><h2 id="required-methods" class="section-header">Required Methods<a href="#required-methods" class="anchor">§</a></h2><div class="methods"><details class="toggle method-toggle" open><summary><section id="tymethod.wake" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.51.0">1.51.0</span> · <a class="src" href="../../src/alloc/task.rs.html#98">Source</a></span><h4 class="code-header">fn <a href="#tymethod.wake" class="fn">wake</a>(self: <a class="struct" href="../sync/struct.Arc.html" title="struct alloc::sync::Arc">Arc</a>&lt;Self&gt;)</h4></section></summary><div class="docblock"><p>唤醒这个任务。</p>
+});</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::future::Future;%0A++++use+std::sync::Arc;%0A++++use+std::task::%7BContext,+Poll,+Wake%7D;%0A++++use+std::thread::%7Bself,+Thread%7D;%0A++++use+core::pin::pin;%0A++++%0A++++///+%E4%B8%80%E4%B8%AA%E8%B0%83%E7%94%A8%E6%97%B6%E4%BC%9A%E5%94%A4%E9%86%92%E5%BD%93%E5%89%8D%E7%BA%BF%E7%A8%8B%E7%9A%84+waker%EF%BC%88%E5%94%A4%E9%86%92%E5%99%A8%EF%BC%89%E3%80%82%0A++++struct+ThreadWaker(Thread);%0A++++%0A++++impl+Wake+for+ThreadWaker+%7B%0A++++++++fn+wake(self:+Arc%3CSelf%3E)+%7B%0A++++++++++++self.0.unpark();%0A++++++++%7D%0A++++%7D%0A++++%0A++++///+%E5%9C%A8%E5%BD%93%E5%89%8D%E7%BA%BF%E7%A8%8B%E4%B8%8A%E6%8A%8A%E4%B8%80%E4%B8%AA+future%EF%BC%88%E5%B0%86%E6%9D%A5%E6%89%8D%E5%AE%8C%E6%88%90%E7%9A%84%E5%BC%82%E6%AD%A5%E8%AE%A1%E7%AE%97%EF%BC%89%E8%BF%90%E8%A1%8C%E5%88%B0%E7%BB%93%E6%9D%9F%E3%80%82%0A++++fn+block_on%3CT%3E(fut:+impl+Future%3COutput+=+T%3E)+-%3E+T+%7B%0A++++++++//+%E6%8A%8A%E8%BF%99%E4%B8%AA+future+%E5%9B%BA%E5%AE%9A%EF%BC%88pin%EF%BC%89%E4%BD%8F%EF%BC%8C%E8%BF%99%E6%A0%B7%E5%B0%B1%E5%8F%AF%E4%BB%A5%E8%BD%AE%E8%AF%A2%EF%BC%88%E8%AF%A2%E9%97%AE%E8%BF%9B%E5%BA%A6%EF%BC%89%E5%AE%83%E4%BA%86%E3%80%82%0A++++++++let+mut+fut+=+pin!(fut);%0A++++%0A++++++++//+%E5%88%9B%E5%BB%BA%E4%B8%80%E4%B8%AA%E6%96%B0%E7%9A%84%E4%B8%8A%E4%B8%8B%E6%96%87%EF%BC%8C%E4%BC%A0%E7%BB%99%E8%BF%99%E4%B8%AA+future%E3%80%82%0A++++++++let+t+=+thread::current();%0A++++++++let+waker+=+Arc::new(ThreadWaker(t)).into();%0A++++++++let+mut+cx+=+Context::from_waker(%26waker);%0A++++%0A++++++++//+%E6%8A%8A%E8%BF%99%E4%B8%AA+future+%E8%BF%90%E8%A1%8C%E5%88%B0%E7%BB%93%E6%9D%9F%E3%80%82%0A++++++++loop+%7B%0A++++++++++++match+fut.as_mut().poll(%26mut+cx)+%7B%0A++++++++++++++++Poll::Ready(res)+=%3E+return+res,%0A++++++++++++++++Poll::Pending+=%3E+thread::park(),%0A++++++++++++%7D%0A++++++++%7D%0A++++%7D%0A++++%0A++++block_on(async+%7B%0A++++++++println!(%22Hi+from+inside+a+future!%22);%0A++++%7D);%0A%7D&amp;edition=2024"></a></div></div></details><h2 id="required-methods" class="section-header">Required Methods<a href="#required-methods" class="anchor">§</a></h2><div class="methods"><details class="toggle method-toggle" open><summary><section id="tymethod.wake" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.51.0">1.51.0</span> · <a class="src" href="../../src/alloc/task.rs.html#98">Source</a></span><h4 class="code-header">fn <a href="#tymethod.wake" class="fn">wake</a>(self: <a class="struct" href="../sync/struct.Arc.html" title="struct alloc::sync::Arc">Arc</a>&lt;Self&gt;)</h4></section></summary><div class="docblock"><p>唤醒这个任务。</p>
 </div></details></div><h2 id="provided-methods" class="section-header">Provided Methods<a href="#provided-methods" class="anchor">§</a></h2><div class="methods"><details class="toggle method-toggle" open><summary><section id="method.wake_by_ref" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.51.0">1.51.0</span> · <a class="src" href="../../src/alloc/task.rs.html#108-110">Source</a></span><h4 class="code-header">fn <a href="#method.wake_by_ref" class="fn">wake_by_ref</a>(self: &amp;<a class="struct" href="../sync/struct.Arc.html" title="struct alloc::sync::Arc">Arc</a>&lt;Self&gt;)</h4></section></summary><div class="docblock"><p>唤醒这个任务，但不消耗唤醒器。</p>
 <p>如果执行器支持一种开销更小的唤醒方式，又不需要消耗
 唤醒器，就应该重写这个方法（换成自己的实现）。默认情况下，它会克隆

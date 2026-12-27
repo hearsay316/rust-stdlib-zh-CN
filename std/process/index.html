@@ -37,7 +37,7 @@
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::process::{Command, Stdio};
 
-<span class="comment">// stdout must be configured with `Stdio::piped` in order to use
+<span class="comment">// 必须把 stdout 配置成 `Stdio::piped`，才能使用
 // `echo_child.stdout`
 </span><span class="kw">let </span>echo_child = Command::new(<span class="string">"echo"</span>)
     .arg(<span class="string">"Oh no, a tpyo!"</span>)
@@ -45,8 +45,8 @@
     .spawn()
     .expect(<span class="string">"echo command should start"</span>);
 
-<span class="comment">// Note that `echo_child` is moved here, but we won't be needing
-// `echo_child` anymore
+<span class="comment">// 注意，`echo_child` 在这里被移动（move）了，但我们之后不再需要
+// `echo_child` 了
 </span><span class="kw">let </span>echo_out = echo_child.stdout.expect(<span class="string">"child stdout should open"</span>);
 
 <span class="kw">let </span><span class="kw-2">mut </span>sed_child = Command::new(<span class="string">"sed"</span>)
@@ -57,7 +57,7 @@
     .expect(<span class="string">"sed command should start"</span>);
 
 <span class="kw">let </span>output = sed_child.wait_with_output().expect(<span class="string">"wait_with_output on sed should succeed"</span>);
-<span class="macro">assert_eq!</span>(<span class="string">b"Oh no, a typo!\n"</span>, output.stdout.as_slice());</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::process::%7BCommand,+Stdio%7D;%0A++++%0A++++//+stdout+must+be+configured+with+%60Stdio::piped%60+in+order+to+use%0A++++//+%60echo_child.stdout%60%0A++++let+echo_child+=+Command::new(%22echo%22)%0A++++++++.arg(%22Oh+no,+a+tpyo!%22)%0A++++++++.stdout(Stdio::piped())%0A++++++++.spawn()%0A++++++++.expect(%22echo+command+should+start%22);%0A++++%0A++++//+Note+that+%60echo_child%60+is+moved+here,+but+we+won't+be+needing%0A++++//+%60echo_child%60+anymore%0A++++let+echo_out+=+echo_child.stdout.expect(%22child+stdout+should+open%22);%0A++++%0A++++let+mut+sed_child+=+Command::new(%22sed%22)%0A++++++++.arg(%22s/tpyo/typo/%22)%0A++++++++.stdin(Stdio::from(echo_out))%0A++++++++.stdout(Stdio::piped())%0A++++++++.spawn()%0A++++++++.expect(%22sed+command+should+start%22);%0A++++%0A++++let+output+=+sed_child.wait_with_output().expect(%22wait_with_output+on+sed+should+succeed%22);%0A++++assert_eq!(b%22Oh+no,+a+typo!%5Cn%22,+output.stdout.as_slice());%0A%7D&amp;edition=2024"></a></div>
+<span class="macro">assert_eq!</span>(<span class="string">b"Oh no, a typo!\n"</span>, output.stdout.as_slice());</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::process::%7BCommand,+Stdio%7D;%0A++++%0A++++//+%E5%BF%85%E9%A1%BB%E6%8A%8A+stdout+%E9%85%8D%E7%BD%AE%E6%88%90+%60Stdio::piped%60%EF%BC%8C%E6%89%8D%E8%83%BD%E4%BD%BF%E7%94%A8%0A++++//+%60echo_child.stdout%60%0A++++let+echo_child+=+Command::new(%22echo%22)%0A++++++++.arg(%22Oh+no,+a+tpyo!%22)%0A++++++++.stdout(Stdio::piped())%0A++++++++.spawn()%0A++++++++.expect(%22echo+command+should+start%22);%0A++++%0A++++//+%E6%B3%A8%E6%84%8F%EF%BC%8C%60echo_child%60+%E5%9C%A8%E8%BF%99%E9%87%8C%E8%A2%AB%E7%A7%BB%E5%8A%A8%EF%BC%88move%EF%BC%89%E4%BA%86%EF%BC%8C%E4%BD%86%E6%88%91%E4%BB%AC%E4%B9%8B%E5%90%8E%E4%B8%8D%E5%86%8D%E9%9C%80%E8%A6%81%0A++++//+%60echo_child%60+%E4%BA%86%0A++++let+echo_out+=+echo_child.stdout.expect(%22child+stdout+should+open%22);%0A++++%0A++++let+mut+sed_child+=+Command::new(%22sed%22)%0A++++++++.arg(%22s/tpyo/typo/%22)%0A++++++++.stdin(Stdio::from(echo_out))%0A++++++++.stdout(Stdio::piped())%0A++++++++.spawn()%0A++++++++.expect(%22sed+command+should+start%22);%0A++++%0A++++let+output+=+sed_child.wait_with_output().expect(%22wait_with_output+on+sed+should+succeed%22);%0A++++assert_eq!(b%22Oh+no,+a+typo!%5Cn%22,+output.stdout.as_slice());%0A%7D&amp;edition=2024"></a></div>
 <p>注意，<a href="struct.ChildStderr.html" title="struct std::process::ChildStderr"><code>ChildStderr</code></a> 和 <a href="struct.ChildStdout.html" title="struct std::process::ChildStdout"><code>ChildStdout</code></a> 实现了 <a href="../io/trait.Read.html" title="trait std::io::Read"><code>Read</code></a>，
 <a href="struct.ChildStdin.html" title="struct std::process::ChildStdin"><code>ChildStdin</code></a> 实现了 <a href="../io/trait.Write.html" title="trait std::io::Write"><code>Write</code></a>：</p>
 
@@ -70,11 +70,11 @@
     .spawn()
     .expect(<span class="string">"child should start"</span>);
 
-<span class="comment">// If the child process fills its stdout buffer, it may end up
-// waiting until the parent reads the stdout, and not be able to
-// read stdin in the meantime, causing a deadlock.
-// Writing from another thread ensures that stdout is being read
-// at the same time, avoiding the problem.
+<span class="comment">// 如果子进程（本程序启动的程序）填满了它的 stdout 缓冲区（临时存数据的地方），它最终可能会
+// 一直等着父进程来读取 stdout，同时却没法
+// 读取 stdin，从而造成死锁（互相等待，卡住不动）。
+// 从另一个线程（独立运行的执行流）来写入，就能保证 stdout 同时
+// 被读取，从而避免了这个问题。
 </span><span class="kw">let </span><span class="kw-2">mut </span>stdin = child.stdin.take().expect(<span class="string">"stdin should be able to be retrieved"</span>);
 std::thread::spawn(<span class="kw">move </span>|| {
     stdin.write_all(<span class="string">b"test"</span>).expect(<span class="string">"writing to stdin should succeed"</span>);
@@ -84,7 +84,7 @@ std::thread::spawn(<span class="kw">move </span>|| {
     .wait_with_output()
     .expect(<span class="string">"wait_with_output on child should succeed"</span>);
 
-<span class="macro">assert_eq!</span>(<span class="string">b"test"</span>, output.stdout.as_slice());</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::process::%7BCommand,+Stdio%7D;%0A++++use+std::io::Write;%0A++++%0A++++let+mut+child+=+Command::new(%22/bin/cat%22)%0A++++++++.stdin(Stdio::piped())%0A++++++++.stdout(Stdio::piped())%0A++++++++.spawn()%0A++++++++.expect(%22child+should+start%22);%0A++++%0A++++//+If+the+child+process+fills+its+stdout+buffer,+it+may+end+up%0A++++//+waiting+until+the+parent+reads+the+stdout,+and+not+be+able+to%0A++++//+read+stdin+in+the+meantime,+causing+a+deadlock.%0A++++//+Writing+from+another+thread+ensures+that+stdout+is+being+read%0A++++//+at+the+same+time,+avoiding+the+problem.%0A++++let+mut+stdin+=+child.stdin.take().expect(%22stdin+should+be+able+to+be+retrieved%22);%0A++++std::thread::spawn(move+%7C%7C+%7B%0A++++++++stdin.write_all(b%22test%22).expect(%22writing+to+stdin+should+succeed%22);%0A++++%7D);%0A++++%0A++++let+output+=+child%0A++++++++.wait_with_output()%0A++++++++.expect(%22wait_with_output+on+child+should+succeed%22);%0A++++%0A++++assert_eq!(b%22test%22,+output.stdout.as_slice());%0A%7D&amp;edition=2024"></a></div><h2 id="windows-上的参数拆分"><a class="doc-anchor" href="#windows-%E4%B8%8A%E7%9A%84%E5%8F%82%E6%95%B0%E6%8B%86%E5%88%86">§</a><a id="windows-argument-splitting"></a>Windows 上的参数拆分</h2>
+<span class="macro">assert_eq!</span>(<span class="string">b"test"</span>, output.stdout.as_slice());</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::process::%7BCommand,+Stdio%7D;%0A++++use+std::io::Write;%0A++++%0A++++let+mut+child+=+Command::new(%22/bin/cat%22)%0A++++++++.stdin(Stdio::piped())%0A++++++++.stdout(Stdio::piped())%0A++++++++.spawn()%0A++++++++.expect(%22child+should+start%22);%0A++++%0A++++//+%E5%A6%82%E6%9E%9C%E5%AD%90%E8%BF%9B%E7%A8%8B%EF%BC%88%E6%9C%AC%E7%A8%8B%E5%BA%8F%E5%90%AF%E5%8A%A8%E7%9A%84%E7%A8%8B%E5%BA%8F%EF%BC%89%E5%A1%AB%E6%BB%A1%E4%BA%86%E5%AE%83%E7%9A%84+stdout+%E7%BC%93%E5%86%B2%E5%8C%BA%EF%BC%88%E4%B8%B4%E6%97%B6%E5%AD%98%E6%95%B0%E6%8D%AE%E7%9A%84%E5%9C%B0%E6%96%B9%EF%BC%89%EF%BC%8C%E5%AE%83%E6%9C%80%E7%BB%88%E5%8F%AF%E8%83%BD%E4%BC%9A%0A++++//+%E4%B8%80%E7%9B%B4%E7%AD%89%E7%9D%80%E7%88%B6%E8%BF%9B%E7%A8%8B%E6%9D%A5%E8%AF%BB%E5%8F%96+stdout%EF%BC%8C%E5%90%8C%E6%97%B6%E5%8D%B4%E6%B2%A1%E6%B3%95%0A++++//+%E8%AF%BB%E5%8F%96+stdin%EF%BC%8C%E4%BB%8E%E8%80%8C%E9%80%A0%E6%88%90%E6%AD%BB%E9%94%81%EF%BC%88%E4%BA%92%E7%9B%B8%E7%AD%89%E5%BE%85%EF%BC%8C%E5%8D%A1%E4%BD%8F%E4%B8%8D%E5%8A%A8%EF%BC%89%E3%80%82%0A++++//+%E4%BB%8E%E5%8F%A6%E4%B8%80%E4%B8%AA%E7%BA%BF%E7%A8%8B%EF%BC%88%E7%8B%AC%E7%AB%8B%E8%BF%90%E8%A1%8C%E7%9A%84%E6%89%A7%E8%A1%8C%E6%B5%81%EF%BC%89%E6%9D%A5%E5%86%99%E5%85%A5%EF%BC%8C%E5%B0%B1%E8%83%BD%E4%BF%9D%E8%AF%81+stdout+%E5%90%8C%E6%97%B6%0A++++//+%E8%A2%AB%E8%AF%BB%E5%8F%96%EF%BC%8C%E4%BB%8E%E8%80%8C%E9%81%BF%E5%85%8D%E4%BA%86%E8%BF%99%E4%B8%AA%E9%97%AE%E9%A2%98%E3%80%82%0A++++let+mut+stdin+=+child.stdin.take().expect(%22stdin+should+be+able+to+be+retrieved%22);%0A++++std::thread::spawn(move+%7C%7C+%7B%0A++++++++stdin.write_all(b%22test%22).expect(%22writing+to+stdin+should+succeed%22);%0A++++%7D);%0A++++%0A++++let+output+=+child%0A++++++++.wait_with_output()%0A++++++++.expect(%22wait_with_output+on+child+should+succeed%22);%0A++++%0A++++assert_eq!(b%22test%22,+output.stdout.as_slice());%0A%7D&amp;edition=2024"></a></div><h2 id="windows-上的参数拆分"><a class="doc-anchor" href="#windows-%E4%B8%8A%E7%9A%84%E5%8F%82%E6%95%B0%E6%8B%86%E5%88%86">§</a><a id="windows-argument-splitting"></a>Windows 上的参数拆分</h2>
 <p>在 Unix 系统上，参数是作为一个字符串数组传给新进程的，
 但在 Windows 上，参数是作为一个单独的命令行字符串传递的，
 由子进程负责把它解析成一个数组。因此，父进程和

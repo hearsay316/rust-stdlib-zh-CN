@@ -66,7 +66,7 @@
 <a href=#66 id=66 data-nosnippet>66</a>/// use std::convert::identity;
 <a href=#67 id=67 data-nosnippet>67</a>///
 <a href=#68 id=68 data-nosnippet>68</a>/// fn manipulation(x: u32) -&gt; u32 {
-<a href=#69 id=69 data-nosnippet>69</a>///     // Let's pretend that adding one is an interesting function.
+<a href=#69 id=69 data-nosnippet>69</a>///     // 假设“加一”是一个很有意思的函数。
 <a href=#70 id=70 data-nosnippet>70</a>///     x + 1
 <a href=#71 id=71 data-nosnippet>71</a>/// }
 <a href=#72 id=72 data-nosnippet>72</a>///
@@ -84,7 +84,7 @@
 <a href=#84 id=84 data-nosnippet>84</a>/// #
 <a href=#85 id=85 data-nosnippet>85</a>/// let do_stuff = if condition { manipulation } else { identity };
 <a href=#86 id=86 data-nosnippet>86</a>///
-<a href=#87 id=87 data-nosnippet>87</a>/// // Do more interesting stuff...
+<a href=#87 id=87 data-nosnippet>87</a>/// // 做更多有意思的事情……
 <a href=#88 id=88 data-nosnippet>88</a>///
 <a href=#89 id=89 data-nosnippet>89</a>/// let _results = do_stuff(42);
 <a href=#90 id=90 data-nosnippet>90</a>/// ```
@@ -143,9 +143,9 @@
 <a href=#143 id=143 data-nosnippet>143</a>///
 <a href=#144 id=144 data-nosnippet>144</a>/// ```
 <a href=#145 id=145 data-nosnippet>145</a>/// let x = Box::new(5i32);
-<a href=#146 id=146 data-nosnippet>146</a>/// // Avoid this:
+<a href=#146 id=146 data-nosnippet>146</a>/// // 避免这样写：
 <a href=#147 id=147 data-nosnippet>147</a>/// // let y: &amp;i32 = x.as_ref();
-<a href=#148 id=148 data-nosnippet>148</a>/// // Better just write:
+<a href=#148 id=148 data-nosnippet>148</a>/// // 直接这样写更好：
 <a href=#149 id=149 data-nosnippet>149</a>/// let y: &amp;i32 = &amp;x;
 <a href=#150 id=150 data-nosnippet>150</a>/// ```
 <a href=#151 id=151 data-nosnippet>151</a>///
@@ -250,9 +250,9 @@
 <a href=#250 id=250 data-nosnippet>250</a>///
 <a href=#251 id=251 data-nosnippet>251</a>/// ```
 <a href=#252 id=252 data-nosnippet>252</a>/// let mut x = Box::new(5i32);
-<a href=#253 id=253 data-nosnippet>253</a>/// // Avoid this:
+<a href=#253 id=253 data-nosnippet>253</a>/// // 避免这样写：
 <a href=#254 id=254 data-nosnippet>254</a>/// // let y: &amp;mut i32 = x.as_mut();
-<a href=#255 id=255 data-nosnippet>255</a>/// // Better just write:
+<a href=#255 id=255 data-nosnippet>255</a>/// // 直接这样写更好：
 <a href=#256 id=256 data-nosnippet>256</a>/// let y: &amp;mut i32 = &amp;mut x;
 <a href=#257 id=257 data-nosnippet>257</a>/// ```
 <a href=#258 id=258 data-nosnippet>258</a>///
@@ -336,8 +336,8 @@
 <a href=#336 id=336 data-nosnippet>336</a>/// }
 <a href=#337 id=337 data-nosnippet>337</a>///
 <a href=#338 id=338 data-nosnippet>338</a>/// fn null_terminate&lt;T: AsMut&lt;Vec&lt;u8&gt;&gt;&gt;(data: &amp;mut T) {
-<a href=#339 id=339 data-nosnippet>339</a>///     // Using a non-generic inner function, which contains most of the
-<a href=#340 id=340 data-nosnippet>340</a>///     // functionality, helps to minimize monomorphization overhead.
+<a href=#339 id=339 data-nosnippet>339</a>///     // 使用一个非泛型（不带类型参数）的内部函数来容纳大部分功能，
+<a href=#340 id=340 data-nosnippet>340</a>///     // 有助于把单态化（为每种类型各生成一份代码）的开销降到最低。
 <a href=#341 id=341 data-nosnippet>341</a>///     fn doit(data: &amp;mut Vec&lt;u8&gt;) {
 <a href=#342 id=342 data-nosnippet>342</a>///         let len = data.len();
 <a href=#343 id=343 data-nosnippet>343</a>///         if len == 0 || data[len-1] != 0 {
@@ -674,17 +674,17 @@
 <a href=#674 id=674 data-nosnippet>674</a>///
 <a href=#675 id=675 data-nosnippet>675</a>/// ```
 <a href=#676 id=676 data-nosnippet>676</a>/// let big_number = 1_000_000_000_000i64;
-<a href=#677 id=677 data-nosnippet>677</a>/// // Silently truncates `big_number`, requires detecting
-<a href=#678 id=678 data-nosnippet>678</a>/// // and handling the truncation after the fact.
+<a href=#677 id=677 data-nosnippet>677</a>/// // 会悄悄地截断 `big_number`，需要先检测出
+<a href=#678 id=678 data-nosnippet>678</a>/// // 发生了截断，再在事后进行处理。
 <a href=#679 id=679 data-nosnippet>679</a>/// let smaller_number = big_number as i32;
 <a href=#680 id=680 data-nosnippet>680</a>/// assert_eq!(smaller_number, -727379968);
 <a href=#681 id=681 data-nosnippet>681</a>///
-<a href=#682 id=682 data-nosnippet>682</a>/// // Returns an error because `big_number` is too big to
-<a href=#683 id=683 data-nosnippet>683</a>/// // fit in an `i32`.
+<a href=#682 id=682 data-nosnippet>682</a>/// // 返回错误，因为 `big_number` 太大，
+<a href=#683 id=683 data-nosnippet>683</a>/// // 放不进一个 `i32` 里。
 <a href=#684 id=684 data-nosnippet>684</a>/// let try_smaller_number = i32::try_from(big_number);
 <a href=#685 id=685 data-nosnippet>685</a>/// assert!(try_smaller_number.is_err());
 <a href=#686 id=686 data-nosnippet>686</a>///
-<a href=#687 id=687 data-nosnippet>687</a>/// // Returns `Ok(3)`.
+<a href=#687 id=687 data-nosnippet>687</a>/// // 返回 `Ok(3)`。
 <a href=#688 id=688 data-nosnippet>688</a>/// let try_successful_smaller_number = i32::try_from(3);
 <a href=#689 id=689 data-nosnippet>689</a>/// assert!(try_successful_smaller_number.is_ok());
 <a href=#690 id=690 data-nosnippet>690</a>/// ```
@@ -903,7 +903,7 @@
 <a href=#903 id=903 data-nosnippet>903</a>///     type Error = Infallible;
 <a href=#904 id=904 data-nosnippet>904</a>///
 <a href=#905 id=905 data-nosnippet>905</a>///     fn try_from(value: U) -&gt; Result&lt;Self, Infallible&gt; {
-<a href=#906 id=906 data-nosnippet>906</a>///         Ok(U::into(value))  // Never returns `Err`
+<a href=#906 id=906 data-nosnippet>906</a>///         Ok(U::into(value))  // 永远不会返回 `Err`
 <a href=#907 id=907 data-nosnippet>907</a>///     }
 <a href=#908 id=908 data-nosnippet>908</a>/// }
 <a href=#909 id=909 data-nosnippet>909</a>/// ```

@@ -190,15 +190,15 @@
 <a href=#190 id=190 data-nosnippet>190</a>    ///     })
 <a href=#191 id=191 data-nosnippet>191</a>    ///     .unwrap();
 <a href=#192 id=192 data-nosnippet>192</a>    ///
-<a href=#193 id=193 data-nosnippet>193</a>    /// // Let some time pass for the thread to be spawned.
+<a href=#193 id=193 data-nosnippet>193</a>    /// // 先过一小段时间，让那个线程被启动起来。
 <a href=#194 id=194 data-nosnippet>194</a>    /// thread::sleep(Duration::from_millis(10));
 <a href=#195 id=195 data-nosnippet>195</a>    ///
-<a href=#196 id=196 data-nosnippet>196</a>    /// // Wait until the other thread is queued.
-<a href=#197 id=197 data-nosnippet>197</a>    /// // This is crucial! It guarantees that the `unpark` below is not consumed
-<a href=#198 id=198 data-nosnippet>198</a>    /// // by some other code in the parked thread (e.g. inside `println!`).
+<a href=#196 id=196 data-nosnippet>196</a>    /// // 等到另一个线程排好队。
+<a href=#197 id=197 data-nosnippet>197</a>    /// // 这一点很关键！它保证了下面的 `unpark` 不会
+<a href=#198 id=198 data-nosnippet>198</a>    /// // 被停下等待中的线程里的其他代码（比如 `println!` 内部）消耗掉。
 <a href=#199 id=199 data-nosnippet>199</a>    /// while !QUEUED.load(Ordering::Acquire) {
-<a href=#200 id=200 data-nosnippet>200</a>    ///     // Spinning is of course inefficient; in practice, this would more likely be
-<a href=#201 id=201 data-nosnippet>201</a>    ///     // a dequeue where we have no work to do if there's nobody queued.
+<a href=#200 id=200 data-nosnippet>200</a>    ///     // 空转当然效率不高；在实际中，这里更可能是一个
+<a href=#201 id=201 data-nosnippet>201</a>    ///     // 出队（dequeue，从队列里取出任务）操作：如果没有人排队，我们就无事可做。
 <a href=#202 id=202 data-nosnippet>202</a>    ///     std::hint::spin_loop();
 <a href=#203 id=203 data-nosnippet>203</a>    /// }
 <a href=#204 id=204 data-nosnippet>204</a>    ///

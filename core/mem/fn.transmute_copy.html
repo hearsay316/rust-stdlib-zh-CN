@@ -35,20 +35,20 @@
 <span class="kw">let </span>foo_array = [<span class="number">10u8</span>];
 
 <span class="kw">unsafe </span>{
-    <span class="comment">// Copy the data from 'foo_array' and treat it as a 'Foo'
+    <span class="comment">// 从 'foo_array' 复制数据，并把它当作一个 'Foo'
     </span><span class="kw">let </span><span class="kw-2">mut </span>foo_struct: Foo = mem::transmute_copy(<span class="kw-2">&amp;</span>foo_array);
     <span class="macro">assert_eq!</span>(foo_struct.bar, <span class="number">10</span>);
 
-    <span class="comment">// Modify the copied data
+    <span class="comment">// 修改复制来的数据
     </span>foo_struct.bar = <span class="number">20</span>;
     <span class="macro">assert_eq!</span>(foo_struct.bar, <span class="number">20</span>);
 }
 
-<span class="comment">// The contents of 'foo_array' should not have changed
+<span class="comment">// 'foo_array' 的内容应该没有改变
 </span><span class="macro">assert_eq!</span>(foo_array, [<span class="number">10</span>]);
 
 <span class="kw">let </span>bytes: <span class="kw-2">&amp;</span>[u8] = <span class="kw-2">&amp;</span>[<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>, <span class="number">5</span>, <span class="number">6</span>, <span class="number">7</span>];
 <span class="macro">assert_eq!</span>(
     <span class="kw">unsafe </span>{ mem::transmute_copy::&lt;[u8], u32&gt;(bytes) },
     u32::from_ne_bytes(<span class="kw-2">*</span>bytes.first_chunk().unwrap()),
-);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::mem;%0A++++%0A++++%23%5Brepr(packed)%5D%0A++++struct+Foo+%7B%0A++++++++bar:+u8,%0A++++%7D%0A++++%0A++++let+foo_array+=+%5B10u8%5D;%0A++++%0A++++unsafe+%7B%0A++++++++//+Copy+the+data+from+'foo_array'+and+treat+it+as+a+'Foo'%0A++++++++let+mut+foo_struct:+Foo+=+mem::transmute_copy(%26foo_array);%0A++++++++assert_eq!(foo_struct.bar,+10);%0A++++%0A++++++++//+Modify+the+copied+data%0A++++++++foo_struct.bar+=+20;%0A++++++++assert_eq!(foo_struct.bar,+20);%0A++++%7D%0A++++%0A++++//+The+contents+of+'foo_array'+should+not+have+changed%0A++++assert_eq!(foo_array,+%5B10%5D);%0A++++%0A++++let+bytes:+%26%5Bu8%5D+=+%26%5B1,+2,+3,+4,+5,+6,+7%5D;%0A++++assert_eq!(%0A++++++++unsafe+%7B+mem::transmute_copy::%3C%5Bu8%5D,+u32%3E(bytes)+%7D,%0A++++++++u32::from_ne_bytes(*bytes.first_chunk().unwrap()),%0A++++);%0A%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>
+);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::mem;%0A++++%0A++++%23%5Brepr(packed)%5D%0A++++struct+Foo+%7B%0A++++++++bar:+u8,%0A++++%7D%0A++++%0A++++let+foo_array+=+%5B10u8%5D;%0A++++%0A++++unsafe+%7B%0A++++++++//+%E4%BB%8E+'foo_array'+%E5%A4%8D%E5%88%B6%E6%95%B0%E6%8D%AE%EF%BC%8C%E5%B9%B6%E6%8A%8A%E5%AE%83%E5%BD%93%E4%BD%9C%E4%B8%80%E4%B8%AA+'Foo'%0A++++++++let+mut+foo_struct:+Foo+=+mem::transmute_copy(%26foo_array);%0A++++++++assert_eq!(foo_struct.bar,+10);%0A++++%0A++++++++//+%E4%BF%AE%E6%94%B9%E5%A4%8D%E5%88%B6%E6%9D%A5%E7%9A%84%E6%95%B0%E6%8D%AE%0A++++++++foo_struct.bar+=+20;%0A++++++++assert_eq!(foo_struct.bar,+20);%0A++++%7D%0A++++%0A++++//+'foo_array'+%E7%9A%84%E5%86%85%E5%AE%B9%E5%BA%94%E8%AF%A5%E6%B2%A1%E6%9C%89%E6%94%B9%E5%8F%98%0A++++assert_eq!(foo_array,+%5B10%5D);%0A++++%0A++++let+bytes:+%26%5Bu8%5D+=+%26%5B1,+2,+3,+4,+5,+6,+7%5D;%0A++++assert_eq!(%0A++++++++unsafe+%7B+mem::transmute_copy::%3C%5Bu8%5D,+u32%3E(bytes)+%7D,%0A++++++++u32::from_ne_bytes(*bytes.first_chunk().unwrap()),%0A++++);%0A%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>

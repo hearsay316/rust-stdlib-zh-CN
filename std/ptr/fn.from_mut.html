@@ -9,16 +9,16 @@
 <p>注意，这和尾表达式中临时值的生命周期延长规则有一些微妙的交互。
 下面这段代码是合法的，虽然方式并不明显：</p>
 
-<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// The temporary holding the return value of `foo` has its lifetime extended,
-// because the surrounding expression involves no function call.
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// 存放 `foo` 返回值的那个临时值的生命周期被延长了，
+// 因为外层的表达式不涉及任何函数调用。
 </span><span class="kw">let </span>p = <span class="kw-2">&amp;mut </span>foo() <span class="kw">as </span><span class="kw-2">*mut </span>T;
-<span class="kw">unsafe </span>{ p.write(T::default()) };</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++type+T+=+i32;%0A++++fn+foo()+-%3E+T+%7B+42+%7D%0A++++//+The+temporary+holding+the+return+value+of+%60foo%60+has+its+lifetime+extended,%0A++++//+because+the+surrounding+expression+involves+no+function+call.%0A++++let+p+=+%26mut+foo()+as+*mut+T;%0A++++unsafe+%7B+p.write(T::default())+%7D;%0A%7D&amp;edition=2024"></a></div>
+<span class="kw">unsafe </span>{ p.write(T::default()) };</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++type+T+=+i32;%0A++++fn+foo()+-%3E+T+%7B+42+%7D%0A++++//+%E5%AD%98%E6%94%BE+%60foo%60+%E8%BF%94%E5%9B%9E%E5%80%BC%E7%9A%84%E9%82%A3%E4%B8%AA%E4%B8%B4%E6%97%B6%E5%80%BC%E7%9A%84%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F%E8%A2%AB%E5%BB%B6%E9%95%BF%E4%BA%86%EF%BC%8C%0A++++//+%E5%9B%A0%E4%B8%BA%E5%A4%96%E5%B1%82%E7%9A%84%E8%A1%A8%E8%BE%BE%E5%BC%8F%E4%B8%8D%E6%B6%89%E5%8F%8A%E4%BB%BB%E4%BD%95%E5%87%BD%E6%95%B0%E8%B0%83%E7%94%A8%E3%80%82%0A++++let+p+=+%26mut+foo()+as+*mut+T;%0A++++unsafe+%7B+p.write(T::default())+%7D;%0A%7D&amp;edition=2024"></a></div>
 <p>天真地把这个转换换成 <code>from_mut</code> 是不合法的：</p>
 
-<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// The temporary holding the return value of `foo` does *not* have its lifetime extended,
-// because the surrounding expression involves a function call.
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// 存放 `foo` 返回值的那个临时值的生命周期*没有*被延长，
+// 因为外层的表达式涉及函数调用。
 </span><span class="kw">let </span>p = ptr::from_mut(<span class="kw-2">&amp;mut </span>foo());
-<span class="kw">unsafe </span>{ p.write(T::default()) }; <span class="comment">// UB! Writing to a dangling pointer ⚠️</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::ptr;%0A++++type+T+=+i32;%0A++++fn+foo()+-%3E+T+%7B+42+%7D%0A++++//+The+temporary+holding+the+return+value+of+%60foo%60+does+*not*+have+its+lifetime+extended,%0A++++//+because+the+surrounding+expression+involves+a+function+call.%0A++++let+p+=+ptr::from_mut(%26mut+foo());%0A++++unsafe+%7B+p.write(T::default())+%7D;%0A%7D&amp;edition=2024"></a></div>
+<span class="kw">unsafe </span>{ p.write(T::default()) }; <span class="comment">// UB（未定义行为）！向一个悬空指针写入数据 ⚠️</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::ptr;%0A++++type+T+=+i32;%0A++++fn+foo()+-%3E+T+%7B+42+%7D%0A++++//+%E5%AD%98%E6%94%BE+%60foo%60+%E8%BF%94%E5%9B%9E%E5%80%BC%E7%9A%84%E9%82%A3%E4%B8%AA%E4%B8%B4%E6%97%B6%E5%80%BC%E7%9A%84%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F*%E6%B2%A1%E6%9C%89*%E8%A2%AB%E5%BB%B6%E9%95%BF%EF%BC%8C%0A++++//+%E5%9B%A0%E4%B8%BA%E5%A4%96%E5%B1%82%E7%9A%84%E8%A1%A8%E8%BE%BE%E5%BC%8F%E6%B6%89%E5%8F%8A%E5%87%BD%E6%95%B0%E8%B0%83%E7%94%A8%E3%80%82%0A++++let+p+=+ptr::from_mut(%26mut+foo());%0A++++unsafe+%7B+p.write(T::default())+%7D;%0A%7D&amp;edition=2024"></a></div>
 <p>推荐的写法是在涉及裸指针时
 避免依赖生命周期延长：</p>
 

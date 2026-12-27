@@ -18,80 +18,80 @@
     position: usize,
 }
 
-<span class="comment">// The priority queue depends on `Ord`.
-// Explicitly implement the trait so the queue becomes a min-heap
-// instead of a max-heap.
+<span class="comment">// 优先队列依赖 `Ord`。
+// 显式实现这个 trait，让队列变成最小堆（最小的元素排在最前面）
+// 而不是最大堆。
 </span><span class="kw">impl </span>Ord <span class="kw">for </span>State {
     <span class="kw">fn </span>cmp(<span class="kw-2">&amp;</span><span class="self">self</span>, other: <span class="kw-2">&amp;</span><span class="self">Self</span>) -&gt; Ordering {
-        <span class="comment">// Notice that we flip the ordering on costs.
-        // In case of a tie we compare positions - this step is necessary
-        // to make implementations of `PartialEq` and `Ord` consistent.
+        <span class="comment">// 注意，我们把开销的大小顺序反过来了。
+        // 如果两者打平，就比较位置——这一步是必要的，
+        // 为的是让 `PartialEq` 和 `Ord` 的实现保持一致。
         </span>other.cost.cmp(<span class="kw-2">&amp;</span><span class="self">self</span>.cost)
             .then_with(|| <span class="self">self</span>.position.cmp(<span class="kw-2">&amp;</span>other.position))
     }
 }
 
-<span class="comment">// `PartialOrd` needs to be implemented as well.
+<span class="comment">// `PartialOrd` 也需要实现。
 </span><span class="kw">impl </span>PartialOrd <span class="kw">for </span>State {
     <span class="kw">fn </span>partial_cmp(<span class="kw-2">&amp;</span><span class="self">self</span>, other: <span class="kw-2">&amp;</span><span class="self">Self</span>) -&gt; <span class="prelude-ty">Option</span>&lt;Ordering&gt; {
         <span class="prelude-val">Some</span>(<span class="self">self</span>.cmp(other))
     }
 }
 
-<span class="comment">// Each node is represented as a `usize`, for a shorter implementation.
+<span class="comment">// 每个节点都用一个 `usize` 来表示，这样实现起来更简短。
 </span><span class="kw">struct </span>Edge {
     node: usize,
     cost: usize,
 }
 
-<span class="comment">// Dijkstra's shortest path algorithm.
+<span class="comment">// Dijkstra 最短路径算法。
 
-// Start at `start` and use `dist` to track the current shortest distance
-// to each node. This implementation isn't memory-efficient as it may leave duplicate
-// nodes in the queue. It also uses `usize::MAX` as a sentinel value,
-// for a simpler implementation.
+// 从 `start` 出发，用 `dist` 记录当前已知
+// 到每个节点的最短距离。这个实现并不省内存，因为它可能在队列里留下重复的
+// 节点。它还用 `usize::MAX` 当作哨兵值（标记用的特殊值），
+// 好让实现更简单。
 </span><span class="kw">fn </span>shortest_path(adj_list: <span class="kw-2">&amp;</span>Vec&lt;Vec&lt;Edge&gt;&gt;, start: usize, goal: usize) -&gt; <span class="prelude-ty">Option</span>&lt;usize&gt; {
-    <span class="comment">// dist[node] = current shortest distance from `start` to `node`
+    <span class="comment">// dist[node] = 从 `start` 到 `node` 当前的最短距离
     </span><span class="kw">let </span><span class="kw-2">mut </span>dist: Vec&lt;<span class="kw">_</span>&gt; = (<span class="number">0</span>..adj_list.len()).map(|<span class="kw">_</span>| usize::MAX).collect();
 
     <span class="kw">let </span><span class="kw-2">mut </span>heap = BinaryHeap::new();
 
-    <span class="comment">// We're at `start`, with a zero cost
+    <span class="comment">// 我们在 `start` 处，开销为零
     </span>dist[start] = <span class="number">0</span>;
     heap.push(State { cost: <span class="number">0</span>, position: start });
 
-    <span class="comment">// Examine the frontier with lower cost nodes first (min-heap)
+    <span class="comment">// 检查前沿（已发现但还没探索的节点）时，开销小的节点优先（最小堆）
     </span><span class="kw">while let </span><span class="prelude-val">Some</span>(State { cost, position }) = heap.pop() {
-        <span class="comment">// Alternatively we could have continued to find all shortest paths
+        <span class="comment">// 另一种做法是继续搜索，找出所有的最短路径
         </span><span class="kw">if </span>position == goal { <span class="kw">return </span><span class="prelude-val">Some</span>(cost); }
 
-        <span class="comment">// Important as we may have already found a better way
+        <span class="comment">// 这一步很重要，因为我们可能已经找到了更好的路线
         </span><span class="kw">if </span>cost &gt; dist[position] { <span class="kw">continue</span>; }
 
-        <span class="comment">// For each node we can reach, see if we can find a way with
-        // a lower cost going through this node
+        <span class="comment">// 对于每个我们能到达的节点，看看经过当前节点能不能找到一条
+        // 开销更小的路线
         </span><span class="kw">for </span>edge <span class="kw">in </span><span class="kw-2">&amp;</span>adj_list[position] {
             <span class="kw">let </span>next = State { cost: cost + edge.cost, position: edge.node };
 
-            <span class="comment">// If so, add it to the frontier and continue
+            <span class="comment">// 如果能，就把它加入前沿，然后继续
             </span><span class="kw">if </span>next.cost &lt; dist[next.position] {
                 heap.push(next);
-                <span class="comment">// Relaxation, we have now found a better way
+                <span class="comment">// 松弛（更新成更短的路线），现在我们找到了更好的走法
                 </span>dist[next.position] = next.cost;
             }
         }
     }
 
-    <span class="comment">// Goal not reachable
+    <span class="comment">// 无法到达目标
     </span><span class="prelude-val">None
 </span>}
 
 <span class="kw">fn </span>main() {
-    <span class="comment">// This is the directed graph we're going to use.
-    // The node numbers correspond to the different states,
-    // and the edge weights symbolize the cost of moving
-    // from one node to another.
-    // Note that the edges are one-way.
+    <span class="comment">// 这是我们要用的有向图（边带有方向的图）。
+    // 节点编号对应各个不同的状态，
+    // 而边的权重代表从一个节点
+    // 移动到另一个节点的开销。
+    // 注意，这些边都是单向的。
     //
     //                  7
     //          +-----------------+
@@ -105,23 +105,23 @@
     //           10      |               |
     //                   +---------------+
     //
-    // The graph is represented as an adjacency list where each index,
-    // corresponding to a node value, has a list of outgoing edges.
-    // Chosen for its efficiency.
+    // 这个图用邻接表（记录每个节点连向哪里）表示，其中每个下标
+    // 对应一个节点的值，带有一个出边（从这个节点出发的边）列表。
+    // 选它是因为它效率高。
     </span><span class="kw">let </span>graph = <span class="macro">vec!</span>[
-        <span class="comment">// Node 0
+        <span class="comment">// 节点 0
         </span><span class="macro">vec!</span>[Edge { node: <span class="number">2</span>, cost: <span class="number">10 </span>},
              Edge { node: <span class="number">1</span>, cost: <span class="number">1 </span>}],
-        <span class="comment">// Node 1
+        <span class="comment">// 节点 1
         </span><span class="macro">vec!</span>[Edge { node: <span class="number">3</span>, cost: <span class="number">2 </span>}],
-        <span class="comment">// Node 2
+        <span class="comment">// 节点 2
         </span><span class="macro">vec!</span>[Edge { node: <span class="number">1</span>, cost: <span class="number">1 </span>},
              Edge { node: <span class="number">3</span>, cost: <span class="number">3 </span>},
              Edge { node: <span class="number">4</span>, cost: <span class="number">1 </span>}],
-        <span class="comment">// Node 3
+        <span class="comment">// 节点 3
         </span><span class="macro">vec!</span>[Edge { node: <span class="number">0</span>, cost: <span class="number">7 </span>},
              Edge { node: <span class="number">4</span>, cost: <span class="number">2 </span>}],
-        <span class="comment">// Node 4
+        <span class="comment">// 节点 4
         </span><span class="macro">vec!</span>[]];
 
     <span class="macro">assert_eq!</span>(shortest_path(<span class="kw-2">&amp;</span>graph, <span class="number">0</span>, <span class="number">1</span>), <span class="prelude-val">Some</span>(<span class="number">1</span>));
@@ -129,5 +129,5 @@
     <span class="macro">assert_eq!</span>(shortest_path(<span class="kw-2">&amp;</span>graph, <span class="number">3</span>, <span class="number">0</span>), <span class="prelude-val">Some</span>(<span class="number">7</span>));
     <span class="macro">assert_eq!</span>(shortest_path(<span class="kw-2">&amp;</span>graph, <span class="number">0</span>, <span class="number">4</span>), <span class="prelude-val">Some</span>(<span class="number">5</span>));
     <span class="macro">assert_eq!</span>(shortest_path(<span class="kw-2">&amp;</span>graph, <span class="number">4</span>, <span class="number">0</span>), <span class="prelude-val">None</span>);
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+std::cmp::Ordering;%0Ause+std::collections::BinaryHeap;%0A%0A%23%5Bderive(Copy,+Clone,+Eq,+PartialEq)%5D%0Astruct+State+%7B%0A++++cost:+usize,%0A++++position:+usize,%0A%7D%0A%0A//+The+priority+queue+depends+on+%60Ord%60.%0A//+Explicitly+implement+the+trait+so+the+queue+becomes+a+min-heap%0A//+instead+of+a+max-heap.%0Aimpl+Ord+for+State+%7B%0A++++fn+cmp(%26self,+other:+%26Self)+-%3E+Ordering+%7B%0A++++++++//+Notice+that+we+flip+the+ordering+on+costs.%0A++++++++//+In+case+of+a+tie+we+compare+positions+-+this+step+is+necessary%0A++++++++//+to+make+implementations+of+%60PartialEq%60+and+%60Ord%60+consistent.%0A++++++++other.cost.cmp(%26self.cost)%0A++++++++++++.then_with(%7C%7C+self.position.cmp(%26other.position))%0A++++%7D%0A%7D%0A%0A//+%60PartialOrd%60+needs+to+be+implemented+as+well.%0Aimpl+PartialOrd+for+State+%7B%0A++++fn+partial_cmp(%26self,+other:+%26Self)+-%3E+Option%3COrdering%3E+%7B%0A++++++++Some(self.cmp(other))%0A++++%7D%0A%7D%0A%0A//+Each+node+is+represented+as+a+%60usize%60,+for+a+shorter+implementation.%0Astruct+Edge+%7B%0A++++node:+usize,%0A++++cost:+usize,%0A%7D%0A%0A//+Dijkstra's+shortest+path+algorithm.%0A%0A//+Start+at+%60start%60+and+use+%60dist%60+to+track+the+current+shortest+distance%0A//+to+each+node.+This+implementation+isn't+memory-efficient+as+it+may+leave+duplicate%0A//+nodes+in+the+queue.+It+also+uses+%60usize::MAX%60+as+a+sentinel+value,%0A//+for+a+simpler+implementation.%0Afn+shortest_path(adj_list:+%26Vec%3CVec%3CEdge%3E%3E,+start:+usize,+goal:+usize)+-%3E+Option%3Cusize%3E+%7B%0A++++//+dist%5Bnode%5D+=+current+shortest+distance+from+%60start%60+to+%60node%60%0A++++let+mut+dist:+Vec%3C_%3E+=+(0..adj_list.len()).map(%7C_%7C+usize::MAX).collect();%0A%0A++++let+mut+heap+=+BinaryHeap::new();%0A%0A++++//+We're+at+%60start%60,+with+a+zero+cost%0A++++dist%5Bstart%5D+=+0;%0A++++heap.push(State+%7B+cost:+0,+position:+start+%7D);%0A%0A++++//+Examine+the+frontier+with+lower+cost+nodes+first+(min-heap)%0A++++while+let+Some(State+%7B+cost,+position+%7D)+=+heap.pop()+%7B%0A++++++++//+Alternatively+we+could+have+continued+to+find+all+shortest+paths%0A++++++++if+position+==+goal+%7B+return+Some(cost);+%7D%0A%0A++++++++//+Important+as+we+may+have+already+found+a+better+way%0A++++++++if+cost+%3E+dist%5Bposition%5D+%7B+continue;+%7D%0A%0A++++++++//+For+each+node+we+can+reach,+see+if+we+can+find+a+way+with%0A++++++++//+a+lower+cost+going+through+this+node%0A++++++++for+edge+in+%26adj_list%5Bposition%5D+%7B%0A++++++++++++let+next+=+State+%7B+cost:+cost+%2B+edge.cost,+position:+edge.node+%7D;%0A%0A++++++++++++//+If+so,+add+it+to+the+frontier+and+continue%0A++++++++++++if+next.cost+%3C+dist%5Bnext.position%5D+%7B%0A++++++++++++++++heap.push(next);%0A++++++++++++++++//+Relaxation,+we+have+now+found+a+better+way%0A++++++++++++++++dist%5Bnext.position%5D+=+next.cost;%0A++++++++++++%7D%0A++++++++%7D%0A++++%7D%0A%0A++++//+Goal+not+reachable%0A++++None%0A%7D%0A%0Afn+main()+%7B%0A++++//+This+is+the+directed+graph+we're+going+to+use.%0A++++//+The+node+numbers+correspond+to+the+different+states,%0A++++//+and+the+edge+weights+symbolize+the+cost+of+moving%0A++++//+from+one+node+to+another.%0A++++//+Note+that+the+edges+are+one-way.%0A++++//%0A++++//++++++++++++++++++7%0A++++//++++++++++%2B-----------------%2B%0A++++//++++++++++%7C+++++++++++++++++%7C%0A++++//++++++++++v+++1++++++++2++++%7C++2%0A++++//++++++++++0+-----%3E+1+-----%3E+3+---%3E+4%0A++++//++++++++++%7C++++++++%5E++++++++%5E++++++%5E%0A++++//++++++++++%7C++++++++%7C+1++++++%7C++++++%7C%0A++++//++++++++++%7C++++++++%7C++++++++%7C+3++++%7C+1%0A++++//++++++++++%2B------%3E+2+-------%2B++++++%7C%0A++++//+++++++++++10++++++%7C+++++++++++++++%7C%0A++++//+++++++++++++++++++%2B---------------%2B%0A++++//%0A++++//+The+graph+is+represented+as+an+adjacency+list+where+each+index,%0A++++//+corresponding+to+a+node+value,+has+a+list+of+outgoing+edges.%0A++++//+Chosen+for+its+efficiency.%0A++++let+graph+=+vec!%5B%0A++++++++//+Node+0%0A++++++++vec!%5BEdge+%7B+node:+2,+cost:+10+%7D,%0A+++++++++++++Edge+%7B+node:+1,+cost:+1+%7D%5D,%0A++++++++//+Node+1%0A++++++++vec!%5BEdge+%7B+node:+3,+cost:+2+%7D%5D,%0A++++++++//+Node+2%0A++++++++vec!%5BEdge+%7B+node:+1,+cost:+1+%7D,%0A+++++++++++++Edge+%7B+node:+3,+cost:+3+%7D,%0A+++++++++++++Edge+%7B+node:+4,+cost:+1+%7D%5D,%0A++++++++//+Node+3%0A++++++++vec!%5BEdge+%7B+node:+0,+cost:+7+%7D,%0A+++++++++++++Edge+%7B+node:+4,+cost:+2+%7D%5D,%0A++++++++//+Node+4%0A++++++++vec!%5B%5D%5D;%0A%0A++++assert_eq!(shortest_path(%26graph,+0,+1),+Some(1));%0A++++assert_eq!(shortest_path(%26graph,+0,+3),+Some(3));%0A++++assert_eq!(shortest_path(%26graph,+3,+0),+Some(7));%0A++++assert_eq!(shortest_path(%26graph,+0,+4),+Some(5));%0A++++assert_eq!(shortest_path(%26graph,+4,+0),+None);%0A%7D&amp;edition=2024"></a></div></div></details><h2 id="structs" class="section-header">Structs<a href="#structs" class="anchor">§</a></h2><dl class="item-table"><dt><a class="struct" href="struct.BinaryHeap.html" title="struct alloc::collections::binary_heap::BinaryHeap">Binary<wbr>Heap</a></dt><dd>用二叉堆（按规则排列元素的树形结构）实现的优先队列（按优先级取出元素的队列）。</dd><dt><a class="struct" href="struct.Drain.html" title="struct alloc::collections::binary_heap::Drain">Drain</a></dt><dd>逐个取出并移除 <code>BinaryHeap</code> 元素的迭代器。</dd><dt><a class="struct" href="struct.IntoIter.html" title="struct alloc::collections::binary_heap::IntoIter">Into<wbr>Iter</a></dt><dd>拥有 <code>BinaryHeap</code> 中元素的迭代器（逐个提供元素的工具）。</dd><dt><a class="struct" href="struct.Iter.html" title="struct alloc::collections::binary_heap::Iter">Iter</a></dt><dd>遍历 <code>BinaryHeap</code> 中元素的迭代器（逐个提供元素的工具）。</dd><dt><a class="struct" href="struct.PeekMut.html" title="struct alloc::collections::binary_heap::PeekMut">PeekMut</a></dt><dd>这个结构体（把相关数据放在一起的类型）会包住一个可变引用，它指向
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+std::cmp::Ordering;%0Ause+std::collections::BinaryHeap;%0A%0A%23%5Bderive(Copy,+Clone,+Eq,+PartialEq)%5D%0Astruct+State+%7B%0A++++cost:+usize,%0A++++position:+usize,%0A%7D%0A%0A//+%E4%BC%98%E5%85%88%E9%98%9F%E5%88%97%E4%BE%9D%E8%B5%96+%60Ord%60%E3%80%82%0A//+%E6%98%BE%E5%BC%8F%E5%AE%9E%E7%8E%B0%E8%BF%99%E4%B8%AA+trait%EF%BC%8C%E8%AE%A9%E9%98%9F%E5%88%97%E5%8F%98%E6%88%90%E6%9C%80%E5%B0%8F%E5%A0%86%EF%BC%88%E6%9C%80%E5%B0%8F%E7%9A%84%E5%85%83%E7%B4%A0%E6%8E%92%E5%9C%A8%E6%9C%80%E5%89%8D%E9%9D%A2%EF%BC%89%0A//+%E8%80%8C%E4%B8%8D%E6%98%AF%E6%9C%80%E5%A4%A7%E5%A0%86%E3%80%82%0Aimpl+Ord+for+State+%7B%0A++++fn+cmp(%26self,+other:+%26Self)+-%3E+Ordering+%7B%0A++++++++//+%E6%B3%A8%E6%84%8F%EF%BC%8C%E6%88%91%E4%BB%AC%E6%8A%8A%E5%BC%80%E9%94%80%E7%9A%84%E5%A4%A7%E5%B0%8F%E9%A1%BA%E5%BA%8F%E5%8F%8D%E8%BF%87%E6%9D%A5%E4%BA%86%E3%80%82%0A++++++++//+%E5%A6%82%E6%9E%9C%E4%B8%A4%E8%80%85%E6%89%93%E5%B9%B3%EF%BC%8C%E5%B0%B1%E6%AF%94%E8%BE%83%E4%BD%8D%E7%BD%AE%E2%80%94%E2%80%94%E8%BF%99%E4%B8%80%E6%AD%A5%E6%98%AF%E5%BF%85%E8%A6%81%E7%9A%84%EF%BC%8C%0A++++++++//+%E4%B8%BA%E7%9A%84%E6%98%AF%E8%AE%A9+%60PartialEq%60+%E5%92%8C+%60Ord%60+%E7%9A%84%E5%AE%9E%E7%8E%B0%E4%BF%9D%E6%8C%81%E4%B8%80%E8%87%B4%E3%80%82%0A++++++++other.cost.cmp(%26self.cost)%0A++++++++++++.then_with(%7C%7C+self.position.cmp(%26other.position))%0A++++%7D%0A%7D%0A%0A//+%60PartialOrd%60+%E4%B9%9F%E9%9C%80%E8%A6%81%E5%AE%9E%E7%8E%B0%E3%80%82%0Aimpl+PartialOrd+for+State+%7B%0A++++fn+partial_cmp(%26self,+other:+%26Self)+-%3E+Option%3COrdering%3E+%7B%0A++++++++Some(self.cmp(other))%0A++++%7D%0A%7D%0A%0A//+%E6%AF%8F%E4%B8%AA%E8%8A%82%E7%82%B9%E9%83%BD%E7%94%A8%E4%B8%80%E4%B8%AA+%60usize%60+%E6%9D%A5%E8%A1%A8%E7%A4%BA%EF%BC%8C%E8%BF%99%E6%A0%B7%E5%AE%9E%E7%8E%B0%E8%B5%B7%E6%9D%A5%E6%9B%B4%E7%AE%80%E7%9F%AD%E3%80%82%0Astruct+Edge+%7B%0A++++node:+usize,%0A++++cost:+usize,%0A%7D%0A%0A//+Dijkstra+%E6%9C%80%E7%9F%AD%E8%B7%AF%E5%BE%84%E7%AE%97%E6%B3%95%E3%80%82%0A%0A//+%E4%BB%8E+%60start%60+%E5%87%BA%E5%8F%91%EF%BC%8C%E7%94%A8+%60dist%60+%E8%AE%B0%E5%BD%95%E5%BD%93%E5%89%8D%E5%B7%B2%E7%9F%A5%0A//+%E5%88%B0%E6%AF%8F%E4%B8%AA%E8%8A%82%E7%82%B9%E7%9A%84%E6%9C%80%E7%9F%AD%E8%B7%9D%E7%A6%BB%E3%80%82%E8%BF%99%E4%B8%AA%E5%AE%9E%E7%8E%B0%E5%B9%B6%E4%B8%8D%E7%9C%81%E5%86%85%E5%AD%98%EF%BC%8C%E5%9B%A0%E4%B8%BA%E5%AE%83%E5%8F%AF%E8%83%BD%E5%9C%A8%E9%98%9F%E5%88%97%E9%87%8C%E7%95%99%E4%B8%8B%E9%87%8D%E5%A4%8D%E7%9A%84%0A//+%E8%8A%82%E7%82%B9%E3%80%82%E5%AE%83%E8%BF%98%E7%94%A8+%60usize::MAX%60+%E5%BD%93%E4%BD%9C%E5%93%A8%E5%85%B5%E5%80%BC%EF%BC%88%E6%A0%87%E8%AE%B0%E7%94%A8%E7%9A%84%E7%89%B9%E6%AE%8A%E5%80%BC%EF%BC%89%EF%BC%8C%0A//+%E5%A5%BD%E8%AE%A9%E5%AE%9E%E7%8E%B0%E6%9B%B4%E7%AE%80%E5%8D%95%E3%80%82%0Afn+shortest_path(adj_list:+%26Vec%3CVec%3CEdge%3E%3E,+start:+usize,+goal:+usize)+-%3E+Option%3Cusize%3E+%7B%0A++++//+dist%5Bnode%5D+=+%E4%BB%8E+%60start%60+%E5%88%B0+%60node%60+%E5%BD%93%E5%89%8D%E7%9A%84%E6%9C%80%E7%9F%AD%E8%B7%9D%E7%A6%BB%0A++++let+mut+dist:+Vec%3C_%3E+=+(0..adj_list.len()).map(%7C_%7C+usize::MAX).collect();%0A%0A++++let+mut+heap+=+BinaryHeap::new();%0A%0A++++//+%E6%88%91%E4%BB%AC%E5%9C%A8+%60start%60+%E5%A4%84%EF%BC%8C%E5%BC%80%E9%94%80%E4%B8%BA%E9%9B%B6%0A++++dist%5Bstart%5D+=+0;%0A++++heap.push(State+%7B+cost:+0,+position:+start+%7D);%0A%0A++++//+%E6%A3%80%E6%9F%A5%E5%89%8D%E6%B2%BF%EF%BC%88%E5%B7%B2%E5%8F%91%E7%8E%B0%E4%BD%86%E8%BF%98%E6%B2%A1%E6%8E%A2%E7%B4%A2%E7%9A%84%E8%8A%82%E7%82%B9%EF%BC%89%E6%97%B6%EF%BC%8C%E5%BC%80%E9%94%80%E5%B0%8F%E7%9A%84%E8%8A%82%E7%82%B9%E4%BC%98%E5%85%88%EF%BC%88%E6%9C%80%E5%B0%8F%E5%A0%86%EF%BC%89%0A++++while+let+Some(State+%7B+cost,+position+%7D)+=+heap.pop()+%7B%0A++++++++//+%E5%8F%A6%E4%B8%80%E7%A7%8D%E5%81%9A%E6%B3%95%E6%98%AF%E7%BB%A7%E7%BB%AD%E6%90%9C%E7%B4%A2%EF%BC%8C%E6%89%BE%E5%87%BA%E6%89%80%E6%9C%89%E7%9A%84%E6%9C%80%E7%9F%AD%E8%B7%AF%E5%BE%84%0A++++++++if+position+==+goal+%7B+return+Some(cost);+%7D%0A%0A++++++++//+%E8%BF%99%E4%B8%80%E6%AD%A5%E5%BE%88%E9%87%8D%E8%A6%81%EF%BC%8C%E5%9B%A0%E4%B8%BA%E6%88%91%E4%BB%AC%E5%8F%AF%E8%83%BD%E5%B7%B2%E7%BB%8F%E6%89%BE%E5%88%B0%E4%BA%86%E6%9B%B4%E5%A5%BD%E7%9A%84%E8%B7%AF%E7%BA%BF%0A++++++++if+cost+%3E+dist%5Bposition%5D+%7B+continue;+%7D%0A%0A++++++++//+%E5%AF%B9%E4%BA%8E%E6%AF%8F%E4%B8%AA%E6%88%91%E4%BB%AC%E8%83%BD%E5%88%B0%E8%BE%BE%E7%9A%84%E8%8A%82%E7%82%B9%EF%BC%8C%E7%9C%8B%E7%9C%8B%E7%BB%8F%E8%BF%87%E5%BD%93%E5%89%8D%E8%8A%82%E7%82%B9%E8%83%BD%E4%B8%8D%E8%83%BD%E6%89%BE%E5%88%B0%E4%B8%80%E6%9D%A1%0A++++++++//+%E5%BC%80%E9%94%80%E6%9B%B4%E5%B0%8F%E7%9A%84%E8%B7%AF%E7%BA%BF%0A++++++++for+edge+in+%26adj_list%5Bposition%5D+%7B%0A++++++++++++let+next+=+State+%7B+cost:+cost+%2B+edge.cost,+position:+edge.node+%7D;%0A%0A++++++++++++//+%E5%A6%82%E6%9E%9C%E8%83%BD%EF%BC%8C%E5%B0%B1%E6%8A%8A%E5%AE%83%E5%8A%A0%E5%85%A5%E5%89%8D%E6%B2%BF%EF%BC%8C%E7%84%B6%E5%90%8E%E7%BB%A7%E7%BB%AD%0A++++++++++++if+next.cost+%3C+dist%5Bnext.position%5D+%7B%0A++++++++++++++++heap.push(next);%0A++++++++++++++++//+%E6%9D%BE%E5%BC%9B%EF%BC%88%E6%9B%B4%E6%96%B0%E6%88%90%E6%9B%B4%E7%9F%AD%E7%9A%84%E8%B7%AF%E7%BA%BF%EF%BC%89%EF%BC%8C%E7%8E%B0%E5%9C%A8%E6%88%91%E4%BB%AC%E6%89%BE%E5%88%B0%E4%BA%86%E6%9B%B4%E5%A5%BD%E7%9A%84%E8%B5%B0%E6%B3%95%0A++++++++++++++++dist%5Bnext.position%5D+=+next.cost;%0A++++++++++++%7D%0A++++++++%7D%0A++++%7D%0A%0A++++//+%E6%97%A0%E6%B3%95%E5%88%B0%E8%BE%BE%E7%9B%AE%E6%A0%87%0A++++None%0A%7D%0A%0Afn+main()+%7B%0A++++//+%E8%BF%99%E6%98%AF%E6%88%91%E4%BB%AC%E8%A6%81%E7%94%A8%E7%9A%84%E6%9C%89%E5%90%91%E5%9B%BE%EF%BC%88%E8%BE%B9%E5%B8%A6%E6%9C%89%E6%96%B9%E5%90%91%E7%9A%84%E5%9B%BE%EF%BC%89%E3%80%82%0A++++//+%E8%8A%82%E7%82%B9%E7%BC%96%E5%8F%B7%E5%AF%B9%E5%BA%94%E5%90%84%E4%B8%AA%E4%B8%8D%E5%90%8C%E7%9A%84%E7%8A%B6%E6%80%81%EF%BC%8C%0A++++//+%E8%80%8C%E8%BE%B9%E7%9A%84%E6%9D%83%E9%87%8D%E4%BB%A3%E8%A1%A8%E4%BB%8E%E4%B8%80%E4%B8%AA%E8%8A%82%E7%82%B9%0A++++//+%E7%A7%BB%E5%8A%A8%E5%88%B0%E5%8F%A6%E4%B8%80%E4%B8%AA%E8%8A%82%E7%82%B9%E7%9A%84%E5%BC%80%E9%94%80%E3%80%82%0A++++//+%E6%B3%A8%E6%84%8F%EF%BC%8C%E8%BF%99%E4%BA%9B%E8%BE%B9%E9%83%BD%E6%98%AF%E5%8D%95%E5%90%91%E7%9A%84%E3%80%82%0A++++//%0A++++//++++++++++++++++++7%0A++++//++++++++++%2B-----------------%2B%0A++++//++++++++++%7C+++++++++++++++++%7C%0A++++//++++++++++v+++1++++++++2++++%7C++2%0A++++//++++++++++0+-----%3E+1+-----%3E+3+---%3E+4%0A++++//++++++++++%7C++++++++%5E++++++++%5E++++++%5E%0A++++//++++++++++%7C++++++++%7C+1++++++%7C++++++%7C%0A++++//++++++++++%7C++++++++%7C++++++++%7C+3++++%7C+1%0A++++//++++++++++%2B------%3E+2+-------%2B++++++%7C%0A++++//+++++++++++10++++++%7C+++++++++++++++%7C%0A++++//+++++++++++++++++++%2B---------------%2B%0A++++//%0A++++//+%E8%BF%99%E4%B8%AA%E5%9B%BE%E7%94%A8%E9%82%BB%E6%8E%A5%E8%A1%A8%EF%BC%88%E8%AE%B0%E5%BD%95%E6%AF%8F%E4%B8%AA%E8%8A%82%E7%82%B9%E8%BF%9E%E5%90%91%E5%93%AA%E9%87%8C%EF%BC%89%E8%A1%A8%E7%A4%BA%EF%BC%8C%E5%85%B6%E4%B8%AD%E6%AF%8F%E4%B8%AA%E4%B8%8B%E6%A0%87%0A++++//+%E5%AF%B9%E5%BA%94%E4%B8%80%E4%B8%AA%E8%8A%82%E7%82%B9%E7%9A%84%E5%80%BC%EF%BC%8C%E5%B8%A6%E6%9C%89%E4%B8%80%E4%B8%AA%E5%87%BA%E8%BE%B9%EF%BC%88%E4%BB%8E%E8%BF%99%E4%B8%AA%E8%8A%82%E7%82%B9%E5%87%BA%E5%8F%91%E7%9A%84%E8%BE%B9%EF%BC%89%E5%88%97%E8%A1%A8%E3%80%82%0A++++//+%E9%80%89%E5%AE%83%E6%98%AF%E5%9B%A0%E4%B8%BA%E5%AE%83%E6%95%88%E7%8E%87%E9%AB%98%E3%80%82%0A++++let+graph+=+vec!%5B%0A++++++++//+%E8%8A%82%E7%82%B9+0%0A++++++++vec!%5BEdge+%7B+node:+2,+cost:+10+%7D,%0A+++++++++++++Edge+%7B+node:+1,+cost:+1+%7D%5D,%0A++++++++//+%E8%8A%82%E7%82%B9+1%0A++++++++vec!%5BEdge+%7B+node:+3,+cost:+2+%7D%5D,%0A++++++++//+%E8%8A%82%E7%82%B9+2%0A++++++++vec!%5BEdge+%7B+node:+1,+cost:+1+%7D,%0A+++++++++++++Edge+%7B+node:+3,+cost:+3+%7D,%0A+++++++++++++Edge+%7B+node:+4,+cost:+1+%7D%5D,%0A++++++++//+%E8%8A%82%E7%82%B9+3%0A++++++++vec!%5BEdge+%7B+node:+0,+cost:+7+%7D,%0A+++++++++++++Edge+%7B+node:+4,+cost:+2+%7D%5D,%0A++++++++//+%E8%8A%82%E7%82%B9+4%0A++++++++vec!%5B%5D%5D;%0A%0A++++assert_eq!(shortest_path(%26graph,+0,+1),+Some(1));%0A++++assert_eq!(shortest_path(%26graph,+0,+3),+Some(3));%0A++++assert_eq!(shortest_path(%26graph,+3,+0),+Some(7));%0A++++assert_eq!(shortest_path(%26graph,+0,+4),+Some(5));%0A++++assert_eq!(shortest_path(%26graph,+4,+0),+None);%0A%7D&amp;edition=2024"></a></div></div></details><h2 id="structs" class="section-header">Structs<a href="#structs" class="anchor">§</a></h2><dl class="item-table"><dt><a class="struct" href="struct.BinaryHeap.html" title="struct alloc::collections::binary_heap::BinaryHeap">Binary<wbr>Heap</a></dt><dd>用二叉堆（按规则排列元素的树形结构）实现的优先队列（按优先级取出元素的队列）。</dd><dt><a class="struct" href="struct.Drain.html" title="struct alloc::collections::binary_heap::Drain">Drain</a></dt><dd>逐个取出并移除 <code>BinaryHeap</code> 元素的迭代器。</dd><dt><a class="struct" href="struct.IntoIter.html" title="struct alloc::collections::binary_heap::IntoIter">Into<wbr>Iter</a></dt><dd>拥有 <code>BinaryHeap</code> 中元素的迭代器（逐个提供元素的工具）。</dd><dt><a class="struct" href="struct.Iter.html" title="struct alloc::collections::binary_heap::Iter">Iter</a></dt><dd>遍历 <code>BinaryHeap</code> 中元素的迭代器（逐个提供元素的工具）。</dd><dt><a class="struct" href="struct.PeekMut.html" title="struct alloc::collections::binary_heap::PeekMut">PeekMut</a></dt><dd>这个结构体（把相关数据放在一起的类型）会包住一个可变引用，它指向
 <code>BinaryHeap</code> 里最大的元素。</dd><dt><a class="struct" href="struct.DrainSorted.html" title="struct alloc::collections::binary_heap::DrainSorted">Drain<wbr>Sorted</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>按排序顺序逐个取出并移除 <code>BinaryHeap</code> 元素的迭代器。</dd><dt><a class="struct" href="struct.IntoIterSorted.html" title="struct alloc::collections::binary_heap::IntoIterSorted">Into<wbr>Iter<wbr>Sorted</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>按堆的顺序逐个取出元素的迭代器。</dd></dl></section></div></main></body></html>

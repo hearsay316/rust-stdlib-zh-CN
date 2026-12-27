@@ -24,11 +24,11 @@
 <p>对于泛型（generic，类型里某些部分先留空、使用时再指定）结构体，<code>#[derive]</code> 会有条件地实现 <code>Clone</code>，办法是加上 <code>Clone</code> 约束（bound，对类型提出的要求），加在
 泛型参数上。</p>
 
-<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// `derive` implements Clone for Reading&lt;T&gt; when T is Clone.
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// 当 T 是 Clone 时，`derive` 会为 Reading&lt;T&gt; 实现 Clone。
 </span><span class="attr">#[derive(Clone)]
 </span><span class="kw">struct </span>Reading&lt;T&gt; {
     frequency: T,
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++//+%60derive%60+implements+Clone+for+Reading%3CT%3E+when+T+is+Clone.%0A++++%23%5Bderive(Clone)%5D%0A++++struct+Reading%3CT%3E+%7B%0A++++++++frequency:+T,%0A++++%7D%0A%7D&amp;edition=2024"></a></div><h3 id="如何实现-clone"><a class="doc-anchor" href="#%E5%A6%82%E4%BD%95%E5%AE%9E%E7%8E%B0-clone">§</a><a id="how-can-i-implement-clone"></a>如何实现 <code>Clone</code>？</h3>
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++//+%E5%BD%93+T+%E6%98%AF+Clone+%E6%97%B6%EF%BC%8C%60derive%60+%E4%BC%9A%E4%B8%BA+Reading%3CT%3E+%E5%AE%9E%E7%8E%B0+Clone%E3%80%82%0A++++%23%5Bderive(Clone)%5D%0A++++struct+Reading%3CT%3E+%7B%0A++++++++frequency:+T,%0A++++%7D%0A%7D&amp;edition=2024"></a></div><h3 id="如何实现-clone"><a class="doc-anchor" href="#%E5%A6%82%E4%BD%95%E5%AE%9E%E7%8E%B0-clone">§</a><a id="how-can-i-implement-clone"></a>如何实现 <code>Clone</code>？</h3>
 <p>属于 <a href="../marker/trait.Copy.html" title="trait core::marker::Copy"><code>Copy</code></a> 的类型，它们的 <code>Clone</code> 实现应该是很简单的（trivial，不做多余的事）。更正式地说：
 如果 <code>T: Copy</code>、<code>x: T</code>、<code>y: &amp;T</code>，那么 <code>let x = y.clone();</code> 等价于 <code>let x = *y;</code>。
 手动实现时应当小心保持这条规则始终成立；不过，不安全代码（unsafe code）
@@ -52,15 +52,15 @@
 <p>自动派生出来的实现会带上不必要的 <code>T: Copy</code> 和 <code>T: Clone</code> 约束：</p>
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code>
-<span class="comment">// Automatically derived
+<span class="comment">// 自动派生的
 </span><span class="kw">impl</span>&lt;T: Copy&gt; Copy <span class="kw">for </span>Generate&lt;T&gt; { }
 
-<span class="comment">// Automatically derived
+<span class="comment">// 自动派生的
 </span><span class="kw">impl</span>&lt;T: Clone&gt; Clone <span class="kw">for </span>Generate&lt;T&gt; {
     <span class="kw">fn </span>clone(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; Generate&lt;T&gt; {
         Generate(Clone::clone(<span class="kw-2">&amp;</span><span class="self">self</span>.<span class="number">0</span>))
     }
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++struct+Generate%3CT%3E(fn()+-%3E+T);%0A++++%0A++++//+Automatically+derived%0A++++impl%3CT:+Copy%3E+Copy+for+Generate%3CT%3E+%7B+%7D%0A++++%0A++++//+Automatically+derived%0A++++impl%3CT:+Clone%3E+Clone+for+Generate%3CT%3E+%7B%0A++++++++fn+clone(%26self)+-%3E+Generate%3CT%3E+%7B%0A++++++++++++Generate(Clone::clone(%26self.0))%0A++++++++%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++struct+Generate%3CT%3E(fn()+-%3E+T);%0A++++%0A++++//+%E8%87%AA%E5%8A%A8%E6%B4%BE%E7%94%9F%E7%9A%84%0A++++impl%3CT:+Copy%3E+Copy+for+Generate%3CT%3E+%7B+%7D%0A++++%0A++++//+%E8%87%AA%E5%8A%A8%E6%B4%BE%E7%94%9F%E7%9A%84%0A++++impl%3CT:+Clone%3E+Clone+for+Generate%3CT%3E+%7B%0A++++++++fn+clone(%26self)+-%3E+Generate%3CT%3E+%7B%0A++++++++++++Generate(Clone::clone(%26self.0))%0A++++++++%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
 <p>这些约束是没有必要的，因为显然函数本身应该
 可以被复制和克隆，即使它的返回类型不可以：</p>
 
@@ -73,8 +73,8 @@
     NotCloneable
 }
 
-Generate(generate_not_cloneable).clone(); <span class="comment">// error: trait bounds were not satisfied
-// Note: With the manual implementations the above line will compile.</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++%23%5Bderive(Copy,+Clone)%5D%0A++++struct+Generate%3CT%3E(fn()+-%3E+T);%0A++++%0A++++struct+NotCloneable;%0A++++%0A++++fn+generate_not_cloneable()+-%3E+NotCloneable+%7B%0A++++++++NotCloneable%0A++++%7D%0A++++%0A++++Generate(generate_not_cloneable).clone();%0A%7D&amp;edition=2024"></a></div><h3 id="clone-与-partialeqeq"><a class="doc-anchor" href="#clone-%E4%B8%8E-partialeqeq">§</a><a id="clone-and-partialeqeq"></a><code>Clone</code> 与 <code>PartialEq</code>/<code>Eq</code></h3>
+Generate(generate_not_cloneable).clone(); <span class="comment">// 错误：trait 约束没有被满足
+// 注意：使用手动的实现时，上面这一行能够编译通过。</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++%23%5Bderive(Copy,+Clone)%5D%0A++++struct+Generate%3CT%3E(fn()+-%3E+T);%0A++++%0A++++struct+NotCloneable;%0A++++%0A++++fn+generate_not_cloneable()+-%3E+NotCloneable+%7B%0A++++++++NotCloneable%0A++++%7D%0A++++%0A++++Generate(generate_not_cloneable).clone();%0A%7D&amp;edition=2024"></a></div><h3 id="clone-与-partialeqeq"><a class="doc-anchor" href="#clone-%E4%B8%8E-partialeqeq">§</a><a id="clone-and-partialeqeq"></a><code>Clone</code> 与 <code>PartialEq</code>/<code>Eq</code></h3>
 <p><code>Clone</code> 是为了复制对象而设计的。因此，同时实现
 <code>Clone</code> 和 <a href="../cmp/trait.PartialEq.html" title="trait core::cmp::PartialEq"><code>PartialEq</code></a> 时，应当满足下面这条性质：</p>
 <div class="example-wrap"><pre class="language-text"><code>x == x -&gt; x.clone() == x</code></pre></div>
@@ -117,23 +117,23 @@ Generate(generate_not_cloneable).clone(); <span class="comment">// error: trait 
 新得到的指针仍然指向同一份底层数据</li>
 </ul>
 <h5 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="examples"></a>示例</h5>
-<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">let </span>hello = <span class="string">"Hello"</span>; <span class="comment">// &amp;str implements Clone
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">let </span>hello = <span class="string">"Hello"</span>; <span class="comment">// &amp;str 实现了 Clone
 
-</span><span class="macro">assert_eq!</span>(<span class="string">"Hello"</span>, hello.clone());</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Ballow(noop_method_call)%5D%0A%0Afn+main()+%7B%0A++++let+hello+=+%22Hello%22;+//+%26str+implements+Clone%0A++++%0A++++assert_eq!(%22Hello%22,+hello.clone());%0A%7D&amp;edition=2024"></a></div>
+</span><span class="macro">assert_eq!</span>(<span class="string">"Hello"</span>, hello.clone());</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Ballow(noop_method_call)%5D%0A%0Afn+main()+%7B%0A++++let+hello+=+%22Hello%22;+//+%26str+%E5%AE%9E%E7%8E%B0%E4%BA%86+Clone%0A++++%0A++++assert_eq!(%22Hello%22,+hello.clone());%0A%7D&amp;edition=2024"></a></div>
 <p>使用引用计数类型的示例：</p>
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::sync::{Arc, Mutex};
 
 <span class="kw">let </span>data = Arc::new(Mutex::new(<span class="macro">vec!</span>[<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>]));
-<span class="kw">let </span>data_clone = data.clone(); <span class="comment">// Creates another Arc pointing to the same Mutex
+<span class="kw">let </span>data_clone = data.clone(); <span class="comment">// 新建另一个指向同一个 Mutex 的 Arc
 
 </span>{
     <span class="kw">let </span><span class="kw-2">mut </span>lock = data.lock().unwrap();
     lock.push(<span class="number">4</span>);
 }
 
-<span class="comment">// Changes are visible through the clone because they share the same underlying data
-</span><span class="macro">assert_eq!</span>(<span class="kw-2">*</span>data_clone.lock().unwrap(), <span class="macro">vec!</span>[<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>]);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::sync::%7BArc,+Mutex%7D;%0A++++%0A++++let+data+=+Arc::new(Mutex::new(vec!%5B1,+2,+3%5D));%0A++++let+data_clone+=+data.clone();+//+Creates+another+Arc+pointing+to+the+same+Mutex%0A++++%0A++++%7B%0A++++++++let+mut+lock+=+data.lock().unwrap();%0A++++++++lock.push(4);%0A++++%7D%0A++++%0A++++//+Changes+are+visible+through+the+clone+because+they+share+the+same+underlying+data%0A++++assert_eq!(*data_clone.lock().unwrap(),+vec!%5B1,+2,+3,+4%5D);%0A%7D&amp;edition=2024"></a></div></div></details></div><h2 id="provided-methods" class="section-header">Provided Methods<a href="#provided-methods" class="anchor">§</a></h2><div class="methods"><details class="toggle method-toggle" open><summary><section id="method.clone_from" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.0.0, const unstable">1.0.0 (const: <a href="https://github.com/rust-lang/rust/issues/142757" title="Tracking issue for const_clone">unstable</a>)</span> · <a class="src" href="../../src/core/clone.rs.html#245-250">Source</a></span><h4 class="code-header">fn <a href="#method.clone_from" class="fn">clone_from</a>(&amp;mut self, source: &amp;Self)</h4></section></summary><div class="docblock"><p>执行从 <code>source</code> 进行的复制赋值（copy-assignment，把来源值复制过来赋给自己）。</p>
+<span class="comment">// 通过克隆出来的那个也能看到修改，因为它们共享同一份底层数据
+</span><span class="macro">assert_eq!</span>(<span class="kw-2">*</span>data_clone.lock().unwrap(), <span class="macro">vec!</span>[<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>]);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::sync::%7BArc,+Mutex%7D;%0A++++%0A++++let+data+=+Arc::new(Mutex::new(vec!%5B1,+2,+3%5D));%0A++++let+data_clone+=+data.clone();+//+%E6%96%B0%E5%BB%BA%E5%8F%A6%E4%B8%80%E4%B8%AA%E6%8C%87%E5%90%91%E5%90%8C%E4%B8%80%E4%B8%AA+Mutex+%E7%9A%84+Arc%0A++++%0A++++%7B%0A++++++++let+mut+lock+=+data.lock().unwrap();%0A++++++++lock.push(4);%0A++++%7D%0A++++%0A++++//+%E9%80%9A%E8%BF%87%E5%85%8B%E9%9A%86%E5%87%BA%E6%9D%A5%E7%9A%84%E9%82%A3%E4%B8%AA%E4%B9%9F%E8%83%BD%E7%9C%8B%E5%88%B0%E4%BF%AE%E6%94%B9%EF%BC%8C%E5%9B%A0%E4%B8%BA%E5%AE%83%E4%BB%AC%E5%85%B1%E4%BA%AB%E5%90%8C%E4%B8%80%E4%BB%BD%E5%BA%95%E5%B1%82%E6%95%B0%E6%8D%AE%0A++++assert_eq!(*data_clone.lock().unwrap(),+vec!%5B1,+2,+3,+4%5D);%0A%7D&amp;edition=2024"></a></div></div></details></div><h2 id="provided-methods" class="section-header">Provided Methods<a href="#provided-methods" class="anchor">§</a></h2><div class="methods"><details class="toggle method-toggle" open><summary><section id="method.clone_from" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.0.0, const unstable">1.0.0 (const: <a href="https://github.com/rust-lang/rust/issues/142757" title="Tracking issue for const_clone">unstable</a>)</span> · <a class="src" href="../../src/core/clone.rs.html#245-250">Source</a></span><h4 class="code-header">fn <a href="#method.clone_from" class="fn">clone_from</a>(&amp;mut self, source: &amp;Self)</h4></section></summary><div class="docblock"><p>执行从 <code>source</code> 进行的复制赋值（copy-assignment，把来源值复制过来赋给自己）。</p>
 <p>在功能上，<code>a.clone_from(&amp;b)</code> 与 <code>a = b.clone()</code> 等效，
 但它可以被重写，以便复用 <code>a</code> 已有的资源，避免不必要的
 内存分配。</p>

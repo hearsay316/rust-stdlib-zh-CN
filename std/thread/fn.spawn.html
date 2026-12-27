@@ -42,10 +42,10 @@
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::thread;
 
 <span class="kw">let </span>handler = thread::spawn(|| {
-    <span class="comment">// thread code
+    <span class="comment">// 线程里要运行的代码
 </span>});
 
-handler.join().unwrap();</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::thread;%0A++++%0A++++let+handler+=+thread::spawn(%7C%7C+%7B%0A++++++++//+thread+code%0A++++%7D);%0A++++%0A++++handler.join().unwrap();%0A%7D&amp;edition=2024"></a></div>
+handler.join().unwrap();</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::thread;%0A++++%0A++++let+handler+=+thread::spawn(%7C%7C+%7B%0A++++++++//+%E7%BA%BF%E7%A8%8B%E9%87%8C%E8%A6%81%E8%BF%90%E8%A1%8C%E7%9A%84%E4%BB%A3%E7%A0%81%0A++++%7D);%0A++++%0A++++handler.join().unwrap();%0A%7D&amp;edition=2024"></a></div>
 <p>正如模块文档里提到的，线程之间通常被设计成
 用 <a href="../sync/mpsc/index.html" title="mod std::sync::mpsc"><code>channels</code></a>（通道）来通信，下面是它通常的样子。</p>
 <p>这个例子还展示了怎样用 <code>move</code> 来把值的所有权
@@ -75,12 +75,12 @@ receiver.join().expect(<span class="string">"The receiver thread has panicked"</
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::thread;
 
 <span class="kw">let </span>computation = thread::spawn(|| {
-    <span class="comment">// Some expensive computation.
+    <span class="comment">// 一项很耗时的计算。
     </span><span class="number">42
 </span>});
 
 <span class="kw">let </span>result = computation.join().unwrap();
-<span class="macro">println!</span>(<span class="string">"{result}"</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::thread;%0A++++%0A++++let+computation+=+thread::spawn(%7C%7C+%7B%0A++++++++//+Some+expensive+computation.%0A++++++++42%0A++++%7D);%0A++++%0A++++let+result+=+computation.join().unwrap();%0A++++println!(%22%7Bresult%7D%22);%0A%7D&amp;edition=2024"></a></div><h2 id="注意"><a class="doc-anchor" href="#%E6%B3%A8%E6%84%8F">§</a><a id="notes"></a>注意</h2>
+<span class="macro">println!</span>(<span class="string">"{result}"</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::thread;%0A++++%0A++++let+computation+=+thread::spawn(%7C%7C+%7B%0A++++++++//+%E4%B8%80%E9%A1%B9%E5%BE%88%E8%80%97%E6%97%B6%E7%9A%84%E8%AE%A1%E7%AE%97%E3%80%82%0A++++++++42%0A++++%7D);%0A++++%0A++++let+result+=+computation.join().unwrap();%0A++++println!(%22%7Bresult%7D%22);%0A%7D&amp;edition=2024"></a></div><h2 id="注意"><a class="doc-anchor" href="#%E6%B3%A8%E6%84%8F">§</a><a id="notes"></a>注意</h2>
 <p>对于“外来的”栈回退展开操作（比如 C++ 代码抛出的异常，
 或者用不同的运行时编译或链接的 Rust 代码里的 <code>panic!</code>），
 这个函数和 <a href="../../std/panic/fn.catch_unwind.html"><code>catch_unwind</code></a> 一样只提供最低限度的保证；也就是说，如果用 <code>thread::spawn</code> 创建的线程

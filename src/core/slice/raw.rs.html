@@ -45,7 +45,7 @@
 <a href=#45 id=45 data-nosnippet>45</a>/// ```
 <a href=#46 id=46 data-nosnippet>46</a>/// use std::slice;
 <a href=#47 id=47 data-nosnippet>47</a>///
-<a href=#48 id=48 data-nosnippet>48</a>/// // manifest a slice for a single element
+<a href=#48 id=48 data-nosnippet>48</a>/// // 为单个元素构造一个切片
 <a href=#49 id=49 data-nosnippet>49</a>/// let x = 42;
 <a href=#50 id=50 data-nosnippet>50</a>/// let ptr = &amp;x as *const _;
 <a href=#51 id=51 data-nosnippet>51</a>/// let slice = unsafe { slice::from_raw_parts(ptr, 1) };
@@ -64,19 +64,19 @@
 <a href=#64 id=64 data-nosnippet>64</a>///     let snd_start = snd.as_ptr();
 <a href=#65 id=65 data-nosnippet>65</a>///     assert_eq!(fst_end, snd_start, "Slices must be contiguous!");
 <a href=#66 id=66 data-nosnippet>66</a>///     unsafe {
-<a href=#67 id=67 data-nosnippet>67</a>///         // The assertion above ensures `fst` and `snd` are contiguous, but they might
-<a href=#68 id=68 data-nosnippet>68</a>///         // still be contained within _different allocations_, in which case
-<a href=#69 id=69 data-nosnippet>69</a>///         // creating this slice is undefined behavior.
+<a href=#67 id=67 data-nosnippet>67</a>///         // 上面的断言保证了 `fst` 和 `snd` 是连续的，但它们仍可能
+<a href=#68 id=68 data-nosnippet>68</a>///         // 分别位于*不同的分配*（不同的内存块）中，这种情况下
+<a href=#69 id=69 data-nosnippet>69</a>///         // 创建这个切片就是未定义行为。
 <a href=#70 id=70 data-nosnippet>70</a>///         slice::from_raw_parts(fst.as_ptr(), fst.len() + snd.len())
 <a href=#71 id=71 data-nosnippet>71</a>///     }
 <a href=#72 id=72 data-nosnippet>72</a>/// }
 <a href=#73 id=73 data-nosnippet>73</a>///
 <a href=#74 id=74 data-nosnippet>74</a>/// fn main() {
-<a href=#75 id=75 data-nosnippet>75</a>///     // `a` and `b` are different allocations...
+<a href=#75 id=75 data-nosnippet>75</a>///     // `a` 和 `b` 属于不同的分配……
 <a href=#76 id=76 data-nosnippet>76</a>///     let a = 42;
 <a href=#77 id=77 data-nosnippet>77</a>///     let b = 27;
-<a href=#78 id=78 data-nosnippet>78</a>///     // ... which may nevertheless be laid out contiguously in memory: | a | b |
-<a href=#79 id=79 data-nosnippet>79</a>///     let _ = join_slices(slice::from_ref(&amp;a), slice::from_ref(&amp;b)); // UB
+<a href=#78 id=78 data-nosnippet>78</a>///     // ……但它们在内存中仍然可能连续排列：| a | b |
+<a href=#79 id=79 data-nosnippet>79</a>///     let _ = join_slices(slice::from_ref(&amp;a), slice::from_ref(&amp;b)); // 未定义行为
 <a href=#80 id=80 data-nosnippet>80</a>/// }
 <a href=#81 id=81 data-nosnippet>81</a>/// ```
 <a href=#82 id=82 data-nosnippet>82</a>///
@@ -89,26 +89,26 @@
 <a href=#89 id=89 data-nosnippet>89</a>/// ```
 <a href=#90 id=90 data-nosnippet>90</a>/// use std::slice;
 <a href=#91 id=91 data-nosnippet>91</a>///
-<a href=#92 id=92 data-nosnippet>92</a>/// /// Sum the elements of an FFI slice.
+<a href=#92 id=92 data-nosnippet>92</a>/// /// 把一个 FFI（外部函数接口）切片里的元素加起来。
 <a href=#93 id=93 data-nosnippet>93</a>/// ///
-<a href=#94 id=94 data-nosnippet>94</a>/// /// # Safety
+<a href=#94 id=94 data-nosnippet>94</a>/// /// # 安全要求
 <a href=#95 id=95 data-nosnippet>95</a>/// ///
-<a href=#96 id=96 data-nosnippet>96</a>/// /// If ptr is not NULL, it must be correctly aligned and
-<a href=#97 id=97 data-nosnippet>97</a>/// /// point to `len` initialized items of type `f32`.
+<a href=#96 id=96 data-nosnippet>96</a>/// /// 如果 ptr 不是 NULL，它必须正确对齐，并且
+<a href=#97 id=97 data-nosnippet>97</a>/// /// 指向 `len` 个类型为 `f32` 的已初始化的元素。
 <a href=#98 id=98 data-nosnippet>98</a>/// unsafe extern "C" fn sum_slice(ptr: *const f32, len: usize) -&gt; f32 {
 <a href=#99 id=99 data-nosnippet>99</a>///     let data = if ptr.is_null() {
-<a href=#100 id=100 data-nosnippet>100</a>///         // `len` is assumed to be 0.
+<a href=#100 id=100 data-nosnippet>100</a>///         // 这里假定 `len` 为 0。
 <a href=#101 id=101 data-nosnippet>101</a>///         &amp;[]
 <a href=#102 id=102 data-nosnippet>102</a>///     } else {
-<a href=#103 id=103 data-nosnippet>103</a>///         // SAFETY: see function docstring.
+<a href=#103 id=103 data-nosnippet>103</a>///         // SAFETY: 见函数的文档注释。
 <a href=#104 id=104 data-nosnippet>104</a>///         unsafe { slice::from_raw_parts(ptr, len) }
 <a href=#105 id=105 data-nosnippet>105</a>///     };
 <a href=#106 id=106 data-nosnippet>106</a>///     data.into_iter().sum()
 <a href=#107 id=107 data-nosnippet>107</a>/// }
 <a href=#108 id=108 data-nosnippet>108</a>///
-<a href=#109 id=109 data-nosnippet>109</a>/// // This could be the result of C++'s std::vector::data():
+<a href=#109 id=109 data-nosnippet>109</a>/// // 这可能是 C++ 的 std::vector::data() 返回的结果：
 <a href=#110 id=110 data-nosnippet>110</a>/// let ptr = std::ptr::null();
-<a href=#111 id=111 data-nosnippet>111</a>/// // And this could be std::vector::size():
+<a href=#111 id=111 data-nosnippet>111</a>/// // 而这可能是 std::vector::size() 的结果：
 <a href=#112 id=112 data-nosnippet>112</a>/// let len = 0;
 <a href=#113 id=113 data-nosnippet>113</a>/// assert_eq!(unsafe { sum_slice(ptr, len) }, 0.0);
 <a href=#114 id=114 data-nosnippet>114</a>/// ```

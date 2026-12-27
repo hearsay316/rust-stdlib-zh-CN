@@ -49,8 +49,8 @@ MinGW 和 MSVC 构建的程序。</p>
 <p>用可信的和不可信的参数运行一个批处理脚本。</p>
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#[cfg(windows)]
-</span><span class="comment">// `my_script_path` is a path to known bat file.
-// `user_name` is an untrusted name given by the user.
+</span><span class="comment">// `my_script_path` 是一个已知的 bat 文件的路径。
+// `user_name` 是用户给出的一个不可信的名字。
 </span><span class="kw">fn </span>run_script(
     my_script_path: <span class="kw-2">&amp;</span>str,
     user_name: <span class="kw-2">&amp;</span>str,
@@ -59,28 +59,28 @@ MinGW 和 MSVC 构建的程序。</p>
     <span class="kw">use </span>std::os::windows::process::CommandExt;
     <span class="kw">use </span>std::process::Command;
 
-    <span class="comment">// Create the command line, making sure to quote the script path.
-    // This assumes the fixed arguments have been tested to work with the script we're using.
+    <span class="comment">// 创建命令行，务必给脚本路径加上引号。
+    // 这里假定那些固定的参数已经测试过，能和我们正在使用的脚本配合工作。
     </span><span class="kw">let </span><span class="kw-2">mut </span>cmd_args = <span class="macro">format!</span>(<span class="string">r#""{my_script_path}" "--features=[a,b,c]""#</span>);
 
-    <span class="comment">// Make sure the user name is safe. In particular we need to be
-    // cautious of ascii symbols that cmd may interpret specially.
-    // Here we only allow alphanumeric characters.
+    <span class="comment">// 确保用户名是安全的。特别是我们要小心那些
+    // cmd 可能会特殊解释的 ascii 符号。
+    // 这里我们只允许字母和数字。
     </span><span class="kw">if </span>!user_name.chars().all(|c| c.is_alphanumeric()) {
         <span class="kw">return </span><span class="prelude-val">Err</span>(Error::new(ErrorKind::InvalidInput, <span class="string">"invalid user name"</span>));
     }
 
-    <span class="comment">// now we have validated the user name, let's add that too.
+    <span class="comment">// 现在我们已经验证过用户名了，把它也加上。
     </span>cmd_args.push_str(<span class="string">" --user "</span>);
     cmd_args.push_str(user_name);
 
-    <span class="comment">// call cmd.exe and return the output
+    <span class="comment">// 调用 cmd.exe 并返回输出
     </span>Command::new(<span class="string">"cmd.exe"</span>)
         .arg(<span class="string">"/c"</span>)
-        <span class="comment">// surround the entire command in an extra pair of quotes, as required by cmd.exe.
+        <span class="comment">// 按 cmd.exe 的要求，把整条命令再用一对引号包起来。
         </span>.raw_arg(<span class="kw-2">&amp;</span><span class="macro">format!</span>(<span class="string">"\"{cmd_args}\""</span>))
         .output()
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++%23%5Bcfg(windows)%5D%0A++++//+%60my_script_path%60+is+a+path+to+known+bat+file.%0A++++//+%60user_name%60+is+an+untrusted+name+given+by+the+user.%0A++++fn+run_script(%0A++++++++my_script_path:+%26str,%0A++++++++user_name:+%26str,%0A++++)+-%3E+Result%3Cstd::process::Output,+std::io::Error%3E+%7B%0A++++++++use+std::io::%7BError,+ErrorKind%7D;%0A++++++++use+std::os::windows::process::CommandExt;%0A++++++++use+std::process::Command;%0A++++%0A++++++++//+Create+the+command+line,+making+sure+to+quote+the+script+path.%0A++++++++//+This+assumes+the+fixed+arguments+have+been+tested+to+work+with+the+script+we're+using.%0A++++++++let+mut+cmd_args+=+format!(r%23%22%22%7Bmy_script_path%7D%22+%22--features=%5Ba,b,c%5D%22%22%23);%0A++++%0A++++++++//+Make+sure+the+user+name+is+safe.+In+particular+we+need+to+be%0A++++++++//+cautious+of+ascii+symbols+that+cmd+may+interpret+specially.%0A++++++++//+Here+we+only+allow+alphanumeric+characters.%0A++++++++if+!user_name.chars().all(%7Cc%7C+c.is_alphanumeric())+%7B%0A++++++++++++return+Err(Error::new(ErrorKind::InvalidInput,+%22invalid+user+name%22));%0A++++++++%7D%0A++++%0A++++++++//+now+we+have+validated+the+user+name,+let's+add+that+too.%0A++++++++cmd_args.push_str(%22+--user+%22);%0A++++++++cmd_args.push_str(user_name);%0A++++%0A++++++++//+call+cmd.exe+and+return+the+output%0A++++++++Command::new(%22cmd.exe%22)%0A++++++++++++.arg(%22/c%22)%0A++++++++++++//+surround+the+entire+command+in+an+extra+pair+of+quotes,+as+required+by+cmd.exe.%0A++++++++++++.raw_arg(%26format!(%22%5C%22%7Bcmd_args%7D%5C%22%22))%0A++++++++++++.output()%0A++++%7D%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="tymethod.async_pipes" class="method"><a class="src rightside" href="../../../../src/std/os/windows/process.rs.html#317">Source</a><h4 class="code-header">fn <a href="#tymethod.async_pipes" class="fn">async_pipes</a>(&amp;mut self, always_async: <a class="primitive" href="../../../primitive.bool.html">bool</a>) -&gt; &amp;mut <a class="struct" href="../../../process/struct.Command.html" title="struct std::process::Command">Command</a></h4></section><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>windows_process_extensions_async_pipes</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/98289">#98289</a>)</span></div></span></summary><div class="docblock"><p>当 <a href="../../../process/struct.Command.html" title="struct std::process::Command"><code>process::Command</code></a> 创建管道时，请求让我们这一端总是异步的。</p>
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++%23%5Bcfg(windows)%5D%0A++++//+%60my_script_path%60+%E6%98%AF%E4%B8%80%E4%B8%AA%E5%B7%B2%E7%9F%A5%E7%9A%84+bat+%E6%96%87%E4%BB%B6%E7%9A%84%E8%B7%AF%E5%BE%84%E3%80%82%0A++++//+%60user_name%60+%E6%98%AF%E7%94%A8%E6%88%B7%E7%BB%99%E5%87%BA%E7%9A%84%E4%B8%80%E4%B8%AA%E4%B8%8D%E5%8F%AF%E4%BF%A1%E7%9A%84%E5%90%8D%E5%AD%97%E3%80%82%0A++++fn+run_script(%0A++++++++my_script_path:+%26str,%0A++++++++user_name:+%26str,%0A++++)+-%3E+Result%3Cstd::process::Output,+std::io::Error%3E+%7B%0A++++++++use+std::io::%7BError,+ErrorKind%7D;%0A++++++++use+std::os::windows::process::CommandExt;%0A++++++++use+std::process::Command;%0A++++%0A++++++++//+%E5%88%9B%E5%BB%BA%E5%91%BD%E4%BB%A4%E8%A1%8C%EF%BC%8C%E5%8A%A1%E5%BF%85%E7%BB%99%E8%84%9A%E6%9C%AC%E8%B7%AF%E5%BE%84%E5%8A%A0%E4%B8%8A%E5%BC%95%E5%8F%B7%E3%80%82%0A++++++++//+%E8%BF%99%E9%87%8C%E5%81%87%E5%AE%9A%E9%82%A3%E4%BA%9B%E5%9B%BA%E5%AE%9A%E7%9A%84%E5%8F%82%E6%95%B0%E5%B7%B2%E7%BB%8F%E6%B5%8B%E8%AF%95%E8%BF%87%EF%BC%8C%E8%83%BD%E5%92%8C%E6%88%91%E4%BB%AC%E6%AD%A3%E5%9C%A8%E4%BD%BF%E7%94%A8%E7%9A%84%E8%84%9A%E6%9C%AC%E9%85%8D%E5%90%88%E5%B7%A5%E4%BD%9C%E3%80%82%0A++++++++let+mut+cmd_args+=+format!(r%23%22%22%7Bmy_script_path%7D%22+%22--features=%5Ba,b,c%5D%22%22%23);%0A++++%0A++++++++//+%E7%A1%AE%E4%BF%9D%E7%94%A8%E6%88%B7%E5%90%8D%E6%98%AF%E5%AE%89%E5%85%A8%E7%9A%84%E3%80%82%E7%89%B9%E5%88%AB%E6%98%AF%E6%88%91%E4%BB%AC%E8%A6%81%E5%B0%8F%E5%BF%83%E9%82%A3%E4%BA%9B%0A++++++++//+cmd+%E5%8F%AF%E8%83%BD%E4%BC%9A%E7%89%B9%E6%AE%8A%E8%A7%A3%E9%87%8A%E7%9A%84+ascii+%E7%AC%A6%E5%8F%B7%E3%80%82%0A++++++++//+%E8%BF%99%E9%87%8C%E6%88%91%E4%BB%AC%E5%8F%AA%E5%85%81%E8%AE%B8%E5%AD%97%E6%AF%8D%E5%92%8C%E6%95%B0%E5%AD%97%E3%80%82%0A++++++++if+!user_name.chars().all(%7Cc%7C+c.is_alphanumeric())+%7B%0A++++++++++++return+Err(Error::new(ErrorKind::InvalidInput,+%22invalid+user+name%22));%0A++++++++%7D%0A++++%0A++++++++//+%E7%8E%B0%E5%9C%A8%E6%88%91%E4%BB%AC%E5%B7%B2%E7%BB%8F%E9%AA%8C%E8%AF%81%E8%BF%87%E7%94%A8%E6%88%B7%E5%90%8D%E4%BA%86%EF%BC%8C%E6%8A%8A%E5%AE%83%E4%B9%9F%E5%8A%A0%E4%B8%8A%E3%80%82%0A++++++++cmd_args.push_str(%22+--user+%22);%0A++++++++cmd_args.push_str(user_name);%0A++++%0A++++++++//+%E8%B0%83%E7%94%A8+cmd.exe+%E5%B9%B6%E8%BF%94%E5%9B%9E%E8%BE%93%E5%87%BA%0A++++++++Command::new(%22cmd.exe%22)%0A++++++++++++.arg(%22/c%22)%0A++++++++++++//+%E6%8C%89+cmd.exe+%E7%9A%84%E8%A6%81%E6%B1%82%EF%BC%8C%E6%8A%8A%E6%95%B4%E6%9D%A1%E5%91%BD%E4%BB%A4%E5%86%8D%E7%94%A8%E4%B8%80%E5%AF%B9%E5%BC%95%E5%8F%B7%E5%8C%85%E8%B5%B7%E6%9D%A5%E3%80%82%0A++++++++++++.raw_arg(%26format!(%22%5C%22%7Bcmd_args%7D%5C%22%22))%0A++++++++++++.output()%0A++++%7D%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="tymethod.async_pipes" class="method"><a class="src rightside" href="../../../../src/std/os/windows/process.rs.html#317">Source</a><h4 class="code-header">fn <a href="#tymethod.async_pipes" class="fn">async_pipes</a>(&amp;mut self, always_async: <a class="primitive" href="../../../primitive.bool.html">bool</a>) -&gt; &amp;mut <a class="struct" href="../../../process/struct.Command.html" title="struct std::process::Command">Command</a></h4></section><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>windows_process_extensions_async_pipes</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/98289">#98289</a>)</span></div></span></summary><div class="docblock"><p>当 <a href="../../../process/struct.Command.html" title="struct std::process::Command"><code>process::Command</code></a> 创建管道时，请求让我们这一端总是异步的。</p>
 <p>默认情况下，<a href="../../../process/struct.Command.html" title="struct std::process::Command"><code>process::Command</code></a> 可能会选择使用两端
 都是为同步读写操作而打开的管道。使用
 <code>async_pipes(true)</code> 会覆盖这个行为，让我们这一端

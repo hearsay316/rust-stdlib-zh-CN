@@ -35,8 +35,8 @@
 <a href=#35 id=35 data-nosnippet>35</a>///
 <a href=#36 id=36 data-nosnippet>36</a>/// struct Widget {
 <a href=#37 id=37 data-nosnippet>37</a>///     children: Vec&lt;Widget&gt;,
-<a href=#38 id=38 data-nosnippet>38</a>///     // `context` will be dropped after `children`.
-<a href=#39 id=39 data-nosnippet>39</a>///     // Rust guarantees that fields are dropped in the order of declaration.
+<a href=#38 id=38 data-nosnippet>38</a>///     // `context` 会在 `children` 之后被丢弃。
+<a href=#39 id=39 data-nosnippet>39</a>///     // Rust 保证字段按声明的顺序被丢弃。
 <a href=#40 id=40 data-nosnippet>40</a>///     context: Context,
 <a href=#41 id=41 data-nosnippet>41</a>/// }
 <a href=#42 id=42 data-nosnippet>42</a>/// ```
@@ -62,7 +62,7 @@
 <a href=#62 id=62 data-nosnippet>62</a>/// # use std::mem::ManuallyDrop;
 <a href=#63 id=63 data-nosnippet>63</a>/// #[derive(Debug)]
 <a href=#64 id=64 data-nosnippet>64</a>/// pub struct Foo {
-<a href=#65 id=65 data-nosnippet>65</a>///     /// Invariant: this value may have been dropped!
+<a href=#65 id=65 data-nosnippet>65</a>///     /// 不变量：这个值可能已经被丢弃了！
 <a href=#66 id=66 data-nosnippet>66</a>///     value: ManuallyDrop&lt;String&gt;,
 <a href=#67 id=67 data-nosnippet>67</a>/// }
 <a href=#68 id=68 data-nosnippet>68</a>/// impl Foo {
@@ -71,7 +71,7 @@
 <a href=#71 id=71 data-nosnippet>71</a>///             value: ManuallyDrop::new(String::from("Unsafe rust is hard."))
 <a href=#72 id=72 data-nosnippet>72</a>///         };
 <a href=#73 id=73 data-nosnippet>73</a>///         unsafe {
-<a href=#74 id=74 data-nosnippet>74</a>///             // SAFETY: `value` hasn't been dropped yet.
+<a href=#74 id=74 data-nosnippet>74</a>///             // SAFETY: `value` 还没有被丢弃。
 <a href=#75 id=75 data-nosnippet>75</a>///             ManuallyDrop::drop(&amp;mut temp.value);
 <a href=#76 id=76 data-nosnippet>76</a>///         }
 <a href=#77 id=77 data-nosnippet>77</a>///         temp
@@ -84,7 +84,7 @@
 <a href=#84 id=84 data-nosnippet>84</a>///
 <a href=#85 id=85 data-nosnippet>85</a>/// ```rust,ignore (uses-type-from-separate-snippet)
 <a href=#86 id=86 data-nosnippet>86</a>/// let foo = Foo::new();
-<a href=#87 id=87 data-nosnippet>87</a>/// println!("{foo:?}"); // Undefined behavior!
+<a href=#87 id=87 data-nosnippet>87</a>/// println!("{foo:?}"); // 未定义行为！
 <a href=#88 id=88 data-nosnippet>88</a>/// ```
 <a href=#89 id=89 data-nosnippet>89</a>///
 <a href=#90 id=90 data-nosnippet>90</a>/// 注意，不用 `derive` 也可能出现类似的不健全问题。造成不健全的
@@ -106,7 +106,7 @@
 <a href=#106 id=106 data-nosnippet>106</a>/// unsafe {
 <a href=#107 id=107 data-nosnippet>107</a>///     ManuallyDrop::drop(&amp;mut x);
 <a href=#108 id=108 data-nosnippet>108</a>/// }
-<a href=#109 id=109 data-nosnippet>109</a>/// let y = x; // Undefined behavior! (pre 1.96.0)
+<a href=#109 id=109 data-nosnippet>109</a>/// let y = x; // 未定义行为！（1.96.0 之前）
 <a href=#110 id=110 data-nosnippet>110</a>/// ```
 <a href=#111 id=111 data-nosnippet>111</a>///
 <a href=#112 id=112 data-nosnippet>112</a>/// 注意，使用泛型类型（留了空位、以后可以填入具体类型的类型）时，这种情况也可能
@@ -117,7 +117,7 @@
 <a href=#117 id=117 data-nosnippet>117</a>/// use std::mem::ManuallyDrop;
 <a href=#118 id=118 data-nosnippet>118</a>///
 <a href=#119 id=119 data-nosnippet>119</a>/// pub struct BadOption&lt;T&gt; {
-<a href=#120 id=120 data-nosnippet>120</a>///     // Invariant: Has been dropped if `is_some` is false.
+<a href=#120 id=120 data-nosnippet>120</a>///     // 不变量：如果 `is_some` 为 false，就已经被丢弃了。
 <a href=#121 id=121 data-nosnippet>121</a>///     value: ManuallyDrop&lt;T&gt;,
 <a href=#122 id=122 data-nosnippet>122</a>///     is_some: bool,
 <a href=#123 id=123 data-nosnippet>123</a>/// }
@@ -129,19 +129,19 @@
 <a href=#129 id=129 data-nosnippet>129</a>///         if self.is_some {
 <a href=#130 id=130 data-nosnippet>130</a>///             self.is_some = false;
 <a href=#131 id=131 data-nosnippet>131</a>///             unsafe {
-<a href=#132 id=132 data-nosnippet>132</a>///                 // SAFETY: `value` hasn't been dropped yet, as per the invariant
-<a href=#133 id=133 data-nosnippet>133</a>///                 // (This is actually unsound pre rust 1.96.0!)
+<a href=#132 id=132 data-nosnippet>132</a>///                 // SAFETY: 根据不变量，`value` 还没有被丢弃
+<a href=#133 id=133 data-nosnippet>133</a>///                 // （实际上，在 rust 1.96.0 之前这是不健全（unsound）的！）
 <a href=#134 id=134 data-nosnippet>134</a>///                 ManuallyDrop::drop(&amp;mut self.value);
 <a href=#135 id=135 data-nosnippet>135</a>///             }
 <a href=#136 id=136 data-nosnippet>136</a>///         }
 <a href=#137 id=137 data-nosnippet>137</a>///     }
 <a href=#138 id=138 data-nosnippet>138</a>/// }
 <a href=#139 id=139 data-nosnippet>139</a>///
-<a href=#140 id=140 data-nosnippet>140</a>/// // In another crate:
+<a href=#140 id=140 data-nosnippet>140</a>/// // 在另一个 crate 里：
 <a href=#141 id=141 data-nosnippet>141</a>///
 <a href=#142 id=142 data-nosnippet>142</a>/// let mut option = BadOption::new(Box::new(42));
 <a href=#143 id=143 data-nosnippet>143</a>/// option.change_to_none();
-<a href=#144 id=144 data-nosnippet>144</a>/// let option2 = option; // Undefined behavior! (pre 1.96)
+<a href=#144 id=144 data-nosnippet>144</a>/// let option2 = option; // 未定义行为！（1.96 之前）
 <a href=#145 id=145 data-nosnippet>145</a>/// ```
 <a href=#146 id=146 data-nosnippet>146</a>///
 <a href=#147 id=147 data-nosnippet>147</a>/// [drop order]: https://doc.rust-lang.org/reference/destructors.html
@@ -165,9 +165,9 @@
 <a href=#165 id=165 data-nosnippet>165</a>    /// ```rust
 <a href=#166 id=166 data-nosnippet>166</a>    /// use std::mem::ManuallyDrop;
 <a href=#167 id=167 data-nosnippet>167</a>    /// let mut x = ManuallyDrop::new(String::from("Hello World!"));
-<a href=#168 id=168 data-nosnippet>168</a>    /// x.truncate(5); // You can still safely operate on the value
+<a href=#168 id=168 data-nosnippet>168</a>    /// x.truncate(5); // 你仍然可以安全地操作这个值
 <a href=#169 id=169 data-nosnippet>169</a>    /// assert_eq!(*x, "Hello");
-<a href=#170 id=170 data-nosnippet>170</a>    /// // But `Drop` will not be run here
+<a href=#170 id=170 data-nosnippet>170</a>    /// // 但 `Drop` 不会在这里运行
 <a href=#171 id=171 data-nosnippet>171</a>    /// # // FIXME(https://github.com/rust-lang/miri/issues/3670):
 <a href=#172 id=172 data-nosnippet>172</a>    /// # // use -Zmiri-disable-leak-check instead of unleaking in tests meant to leak.
 <a href=#173 id=173 data-nosnippet>173</a>    /// # let _ = ManuallyDrop::into_inner(x);
@@ -190,7 +190,7 @@
 <a href=#190 id=190 data-nosnippet>190</a>    /// ```rust
 <a href=#191 id=191 data-nosnippet>191</a>    /// use std::mem::ManuallyDrop;
 <a href=#192 id=192 data-nosnippet>192</a>    /// let x = ManuallyDrop::new(Box::new(()));
-<a href=#193 id=193 data-nosnippet>193</a>    /// let _: Box&lt;()&gt; = ManuallyDrop::into_inner(x); // This drops the `Box`.
+<a href=#193 id=193 data-nosnippet>193</a>    /// let _: Box&lt;()&gt; = ManuallyDrop::into_inner(x); // 这会丢弃这个 `Box`。
 <a href=#194 id=194 data-nosnippet>194</a>    /// ```
 <a href=#195 id=195 data-nosnippet>195</a>    </span><span class="attr">#[stable(feature = <span class="string">"manually_drop"</span>, since = <span class="string">"1.20.0"</span>)]
 <a href=#196 id=196 data-nosnippet>196</a>    #[rustc_const_stable(feature = <span class="string">"const_manually_drop"</span>, since = <span class="string">"1.32.0"</span>)]

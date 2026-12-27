@@ -16,7 +16,7 @@
 <span class="kw">use </span>std::io::{<span class="self">self</span>, SeekFrom};
 <span class="kw">use </span>std::fs::File;
 
-<span class="comment">// a library function we've written
+<span class="comment">// 我们写的一个库函数
 </span><span class="kw">fn </span>write_ten_bytes_at_end&lt;W: Write + Seek&gt;(<span class="kw-2">mut </span>writer: W) -&gt; io::Result&lt;()&gt; {
     writer.seek(SeekFrom::End(-<span class="number">10</span>))<span class="question-mark">?</span>;
 
@@ -24,32 +24,32 @@
         writer.write(<span class="kw-2">&amp;</span>[i])<span class="question-mark">?</span>;
     }
 
-    <span class="comment">// all went well
+    <span class="comment">// 一切顺利
     </span><span class="prelude-val">Ok</span>(())
 }
 
-<span class="comment">// Here's some code that uses this library function.
+<span class="comment">// 下面是使用这个库函数的代码。
 //
-// We might want to use a BufReader here for efficiency, but let's
-// keep this example focused.
+// 为了提高效率，我们或许想在这里用 BufReader，但还是
+// 让这个示例保持简洁。
 </span><span class="kw">let </span><span class="kw-2">mut </span>file = File::create(<span class="string">"foo.txt"</span>)<span class="question-mark">?</span>;
-<span class="comment">// First, we need to allocate 10 bytes to be able to write into.
+<span class="comment">// 首先，我们需要分配（申请）10 个字节，这样才能往里面写东西。
 </span>file.set_len(<span class="number">10</span>)<span class="question-mark">?</span>;
 
 write_ten_bytes_at_end(<span class="kw-2">&amp;mut </span>file)<span class="question-mark">?</span>;
 
-<span class="comment">// now let's write a test
+<span class="comment">// 现在来写一个测试
 </span><span class="attr">#[test]
 </span><span class="kw">fn </span>test_writes_bytes() {
-    <span class="comment">// setting up a real File is much slower than an in-memory buffer,
-    // let's use a cursor instead
+    <span class="comment">// 准备一个真正的 File 比用内存里的缓冲区慢得多，
+    // 我们改用 Cursor（游标）吧
     </span><span class="kw">use </span>std::io::Cursor;
     <span class="kw">let </span><span class="kw-2">mut </span>buff = Cursor::new(<span class="macro">vec!</span>[<span class="number">0</span>; <span class="number">15</span>]);
 
     write_ten_bytes_at_end(<span class="kw-2">&amp;mut </span>buff).unwrap();
 
     <span class="macro">assert_eq!</span>(<span class="kw-2">&amp;</span>buff.get_ref()[<span class="number">5</span>..<span class="number">15</span>], <span class="kw-2">&amp;</span>[<span class="number">0</span>, <span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>, <span class="number">5</span>, <span class="number">6</span>, <span class="number">7</span>, <span class="number">8</span>, <span class="number">9</span>]);
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23%5Ballow(unused_extern_crates)%5D%0Aextern+crate+r%23alloc;%0Afn+main()+%7B%0A++++use+std::io::prelude::*;%0A++++use+std::io::%7Bself,+SeekFrom%7D;%0A++++use+std::fs::File;%0A++++%0A++++//+a+library+function+we've+written%0A++++fn+write_ten_bytes_at_end%3CW:+Write+%2B+Seek%3E(mut+writer:+W)+-%3E+io::Result%3C()%3E+%7B%0A++++++++writer.seek(SeekFrom::End(-10))?;%0A++++%0A++++++++for+i+in+0..10+%7B%0A++++++++++++writer.write(%26%5Bi%5D)?;%0A++++++++%7D%0A++++%0A++++++++//+all+went+well%0A++++++++Ok(())%0A++++%7D%0A++++%0A++++fn+foo()+-%3E+io::Result%3C()%3E+%7B%0A++++//+Here's+some+code+that+uses+this+library+function.%0A++++//%0A++++//+We+might+want+to+use+a+BufReader+here+for+efficiency,+but+let's%0A++++//+keep+this+example+focused.%0A++++let+mut+file+=+File::create(%22foo.txt%22)?;%0A++++//+First,+we+need+to+allocate+10+bytes+to+be+able+to+write+into.%0A++++file.set_len(10)?;%0A++++%0A++++write_ten_bytes_at_end(%26mut+file)?;%0A++++Ok(())%0A++++%7D%0A++++%0A++++//+now+let's+write+a+test%0A++++%23%5Btest%5D%0A++++fn+test_writes_bytes()+%7B%0A++++++++//+setting+up+a+real+File+is+much+slower+than+an+in-memory+buffer,%0A++++++++//+let's+use+a+cursor+instead%0A++++++++use+std::io::Cursor;%0A++++++++let+mut+buff+=+Cursor::new(vec!%5B0;+15%5D);%0A++++%0A++++++++write_ten_bytes_at_end(%26mut+buff).unwrap();%0A++++%0A++++++++assert_eq!(%26buff.get_ref()%5B5..15%5D,+%26%5B0,+1,+2,+3,+4,+5,+6,+7,+8,+9%5D);%0A++++%7D%0A%7D&amp;edition=2024"></a></div></div></details><h2 id="implementations" class="section-header">Implementations<a href="#implementations" class="anchor">§</a></h2><div id="implementations-list"><details class="toggle implementors-toggle" open><summary><section id="impl-Cursor%3CT%3E" class="impl"><a class="src rightside" href="../../src/core/io/cursor.rs.html#80">Source</a><a href="#impl-Cursor%3CT%3E" class="anchor">§</a><h3 class="code-header">impl&lt;T&gt; <a class="struct" href="struct.Cursor.html" title="struct alloc::io::Cursor">Cursor</a>&lt;T&gt;</h3></section></summary><div class="impl-items"><details class="toggle method-toggle" open><summary><section id="method.new" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.0.0, const since 1.79.0">1.0.0 (const: 1.79.0)</span> · <a class="src" href="../../src/core/io/cursor.rs.html#101">Source</a></span><h4 class="code-header">pub const fn <a href="#method.new" class="fn">new</a>(inner: T) -&gt; <a class="struct" href="struct.Cursor.html" title="struct alloc::io::Cursor">Cursor</a>&lt;T&gt; <span tabindex=0 class="tooltip" data-notable-ty="Cursor&lt;T&gt;">ⓘ</span></h4></section></summary><div class="docblock"><p>创建一个新游标（在缓冲区里记住当前读写位置的对象），它把给定的底层内存缓冲区包了起来。</p>
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::io::prelude::*;%0A++++use+std::io::%7Bself,+SeekFrom%7D;%0A++++use+std::fs::File;%0A++++%0A++++//+%E6%88%91%E4%BB%AC%E5%86%99%E7%9A%84%E4%B8%80%E4%B8%AA%E5%BA%93%E5%87%BD%E6%95%B0%0A++++fn+write_ten_bytes_at_end%3CW:+Write+%2B+Seek%3E(mut+writer:+W)+-%3E+io::Result%3C()%3E+%7B%0A++++++++writer.seek(SeekFrom::End(-10))?;%0A++++%0A++++++++for+i+in+0..10+%7B%0A++++++++++++writer.write(%26%5Bi%5D)?;%0A++++++++%7D%0A++++%0A++++++++//+%E4%B8%80%E5%88%87%E9%A1%BA%E5%88%A9%0A++++++++Ok(())%0A++++%7D%0A++++%0A++++fn+foo()+-%3E+io::Result%3C()%3E+%7B%0A++++//+%E4%B8%8B%E9%9D%A2%E6%98%AF%E4%BD%BF%E7%94%A8%E8%BF%99%E4%B8%AA%E5%BA%93%E5%87%BD%E6%95%B0%E7%9A%84%E4%BB%A3%E7%A0%81%E3%80%82%0A++++//%0A++++//+%E4%B8%BA%E4%BA%86%E6%8F%90%E9%AB%98%E6%95%88%E7%8E%87%EF%BC%8C%E6%88%91%E4%BB%AC%E6%88%96%E8%AE%B8%E6%83%B3%E5%9C%A8%E8%BF%99%E9%87%8C%E7%94%A8+BufReader%EF%BC%8C%E4%BD%86%E8%BF%98%E6%98%AF%0A++++//+%E8%AE%A9%E8%BF%99%E4%B8%AA%E7%A4%BA%E4%BE%8B%E4%BF%9D%E6%8C%81%E7%AE%80%E6%B4%81%E3%80%82%0A++++let+mut+file+=+File::create(%22foo.txt%22)?;%0A++++//+%E9%A6%96%E5%85%88%EF%BC%8C%E6%88%91%E4%BB%AC%E9%9C%80%E8%A6%81%E5%88%86%E9%85%8D%EF%BC%88%E7%94%B3%E8%AF%B7%EF%BC%8910+%E4%B8%AA%E5%AD%97%E8%8A%82%EF%BC%8C%E8%BF%99%E6%A0%B7%E6%89%8D%E8%83%BD%E5%BE%80%E9%87%8C%E9%9D%A2%E5%86%99%E4%B8%9C%E8%A5%BF%E3%80%82%0A++++file.set_len(10)?;%0A++++%0A++++write_ten_bytes_at_end(%26mut+file)?;%0A++++Ok(())%0A++++%7D%0A++++%0A++++//+%E7%8E%B0%E5%9C%A8%E6%9D%A5%E5%86%99%E4%B8%80%E4%B8%AA%E6%B5%8B%E8%AF%95%0A++++%23%5Btest%5D%0A++++fn+test_writes_bytes()+%7B%0A++++++++//+%E5%87%86%E5%A4%87%E4%B8%80%E4%B8%AA%E7%9C%9F%E6%AD%A3%E7%9A%84+File+%E6%AF%94%E7%94%A8%E5%86%85%E5%AD%98%E9%87%8C%E7%9A%84%E7%BC%93%E5%86%B2%E5%8C%BA%E6%85%A2%E5%BE%97%E5%A4%9A%EF%BC%8C%0A++++++++//+%E6%88%91%E4%BB%AC%E6%94%B9%E7%94%A8+Cursor%EF%BC%88%E6%B8%B8%E6%A0%87%EF%BC%89%E5%90%A7%0A++++++++use+std::io::Cursor;%0A++++++++let+mut+buff+=+Cursor::new(vec!%5B0;+15%5D);%0A++++%0A++++++++write_ten_bytes_at_end(%26mut+buff).unwrap();%0A++++%0A++++++++assert_eq!(%26buff.get_ref()%5B5..15%5D,+%26%5B0,+1,+2,+3,+4,+5,+6,+7,+8,+9%5D);%0A++++%7D%0A%7D&amp;edition=2024"></a></div></div></details><h2 id="implementations" class="section-header">Implementations<a href="#implementations" class="anchor">§</a></h2><div id="implementations-list"><details class="toggle implementors-toggle" open><summary><section id="impl-Cursor%3CT%3E" class="impl"><a class="src rightside" href="../../src/core/io/cursor.rs.html#80">Source</a><a href="#impl-Cursor%3CT%3E" class="anchor">§</a><h3 class="code-header">impl&lt;T&gt; <a class="struct" href="struct.Cursor.html" title="struct alloc::io::Cursor">Cursor</a>&lt;T&gt;</h3></section></summary><div class="impl-items"><details class="toggle method-toggle" open><summary><section id="method.new" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.0.0, const since 1.79.0">1.0.0 (const: 1.79.0)</span> · <a class="src" href="../../src/core/io/cursor.rs.html#101">Source</a></span><h4 class="code-header">pub const fn <a href="#method.new" class="fn">new</a>(inner: T) -&gt; <a class="struct" href="struct.Cursor.html" title="struct alloc::io::Cursor">Cursor</a>&lt;T&gt; <span tabindex=0 class="tooltip" data-notable-ty="Cursor&lt;T&gt;">ⓘ</span></h4></section></summary><div class="docblock"><p>创建一个新游标（在缓冲区里记住当前读写位置的对象），它把给定的底层内存缓冲区包了起来。</p>
 <p>游标的初始位置是 <code>0</code>，即使底层缓冲区（例如 <a href="../../alloc/vec/struct.Vec.html"><code>Vec</code></a>）
 不是空的也一样。所以，往游标里写入时，一开始是覆盖 <a href="../../alloc/vec/struct.Vec.html"><code>Vec</code></a> 里
 已有的内容，而不是追加到它后面。</p>

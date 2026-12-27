@@ -31,10 +31,10 @@
 <span class="kw">let </span><span class="kw-2">mut </span>string = <span class="string">"this"</span>.to_string();
 <span class="kw">let </span><span class="kw-2">mut </span>pinned_string = Pin::new(<span class="kw-2">&amp;mut </span>string);
 
-<span class="comment">// We need a mutable reference to call `mem::replace`.
-// We can obtain such a reference by (implicitly) invoking `Pin::deref_mut`,
-// but that is only possible because `String` implements `Unpin`.
-</span>mem::replace(<span class="kw-2">&amp;mut *</span>pinned_string, <span class="string">"other"</span>.to_string());</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Ballow(unused_must_use)%5D%0A%0Afn+main()+%7B%0A++++use+std::mem;%0A++++use+std::pin::Pin;%0A++++%0A++++let+mut+string+=+%22this%22.to_string();%0A++++let+mut+pinned_string+=+Pin::new(%26mut+string);%0A++++%0A++++//+We+need+a+mutable+reference+to+call+%60mem::replace%60.%0A++++//+We+can+obtain+such+a+reference+by+(implicitly)+invoking+%60Pin::deref_mut%60,%0A++++//+but+that+is+only+possible+because+%60String%60+implements+%60Unpin%60.%0A++++mem::replace(%26mut+*pinned_string,+%22other%22.to_string());%0A%7D&amp;edition=2024"></a></div>
+<span class="comment">// 调用 `mem::replace` 需要一个可变引用。
+// 调用 `Pin::deref_mut`（这里是隐式调用）可以得到这样的引用，
+// 但这之所以可行，只是因为 `String` 实现了 `Unpin`。
+</span>mem::replace(<span class="kw-2">&amp;mut *</span>pinned_string, <span class="string">"other"</span>.to_string());</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Ballow(unused_must_use)%5D%0A%0Afn+main()+%7B%0A++++use+std::mem;%0A++++use+std::pin::Pin;%0A++++%0A++++let+mut+string+=+%22this%22.to_string();%0A++++let+mut+pinned_string+=+Pin::new(%26mut+string);%0A++++%0A++++//+%E8%B0%83%E7%94%A8+%60mem::replace%60+%E9%9C%80%E8%A6%81%E4%B8%80%E4%B8%AA%E5%8F%AF%E5%8F%98%E5%BC%95%E7%94%A8%E3%80%82%0A++++//+%E8%B0%83%E7%94%A8+%60Pin::deref_mut%60%EF%BC%88%E8%BF%99%E9%87%8C%E6%98%AF%E9%9A%90%E5%BC%8F%E8%B0%83%E7%94%A8%EF%BC%89%E5%8F%AF%E4%BB%A5%E5%BE%97%E5%88%B0%E8%BF%99%E6%A0%B7%E7%9A%84%E5%BC%95%E7%94%A8%EF%BC%8C%0A++++//+%E4%BD%86%E8%BF%99%E4%B9%8B%E6%89%80%E4%BB%A5%E5%8F%AF%E8%A1%8C%EF%BC%8C%E5%8F%AA%E6%98%AF%E5%9B%A0%E4%B8%BA+%60String%60+%E5%AE%9E%E7%8E%B0%E4%BA%86+%60Unpin%60%E3%80%82%0A++++mem::replace(%26mut+*pinned_string,+%22other%22.to_string());%0A%7D&amp;edition=2024"></a></div>
 <p>几乎每个类型都会自动实现这个 trait。编译器完全可以采取
 保守的做法：把类型标记为 <a href="trait.Unpin.html" title="trait std::marker::Unpin"><code>Unpin</code></a>，只要组成它的各个字段的类型
 也都是 <a href="trait.Unpin.html" title="trait std::marker::Unpin"><code>Unpin</code></a>。这是因为，如果一个类型实现了 <a href="trait.Unpin.html" title="trait std::marker::Unpin"><code>Unpin</code></a>，那么

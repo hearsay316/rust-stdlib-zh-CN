@@ -5,21 +5,21 @@
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::str;
 
-<span class="comment">// "Hello, Rust!" as a mutable vector
+<span class="comment">// "Hello, Rust!"，存成一个可变向量
 </span><span class="kw">let </span><span class="kw-2">mut </span>hellorust = <span class="macro">vec!</span>[<span class="number">72</span>, <span class="number">101</span>, <span class="number">108</span>, <span class="number">108</span>, <span class="number">111</span>, <span class="number">44</span>, <span class="number">32</span>, <span class="number">82</span>, <span class="number">117</span>, <span class="number">115</span>, <span class="number">116</span>, <span class="number">33</span>];
 
-<span class="comment">// As we know these bytes are valid, we can use `unwrap()`
+<span class="comment">// 由于我们知道这些字节是有效的，可以用 `unwrap()`
 </span><span class="kw">let </span>outstr = str::from_utf8_mut(<span class="kw-2">&amp;mut </span>hellorust).unwrap();
 
-<span class="macro">assert_eq!</span>(<span class="string">"Hello, Rust!"</span>, outstr);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::str;%0A++++%0A++++//+%22Hello,+Rust!%22+as+a+mutable+vector%0A++++let+mut+hellorust+=+vec!%5B72,+101,+108,+108,+111,+44,+32,+82,+117,+115,+116,+33%5D;%0A++++%0A++++//+As+we+know+these+bytes+are+valid,+we+can+use+%60unwrap()%60%0A++++let+outstr+=+str::from_utf8_mut(%26mut+hellorust).unwrap();%0A++++%0A++++assert_eq!(%22Hello,+Rust!%22,+outstr);%0A%7D&amp;edition=2024"></a></div>
+<span class="macro">assert_eq!</span>(<span class="string">"Hello, Rust!"</span>, outstr);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::str;%0A++++%0A++++//+%22Hello,+Rust!%22%EF%BC%8C%E5%AD%98%E6%88%90%E4%B8%80%E4%B8%AA%E5%8F%AF%E5%8F%98%E5%90%91%E9%87%8F%0A++++let+mut+hellorust+=+vec!%5B72,+101,+108,+108,+111,+44,+32,+82,+117,+115,+116,+33%5D;%0A++++%0A++++//+%E7%94%B1%E4%BA%8E%E6%88%91%E4%BB%AC%E7%9F%A5%E9%81%93%E8%BF%99%E4%BA%9B%E5%AD%97%E8%8A%82%E6%98%AF%E6%9C%89%E6%95%88%E7%9A%84%EF%BC%8C%E5%8F%AF%E4%BB%A5%E7%94%A8+%60unwrap()%60%0A++++let+outstr+=+str::from_utf8_mut(%26mut+hellorust).unwrap();%0A++++%0A++++assert_eq!(%22Hello,+Rust!%22,+outstr);%0A%7D&amp;edition=2024"></a></div>
 <p>不正确的字节：</p>
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::str;
 
-<span class="comment">// Some invalid bytes in a mutable vector
+<span class="comment">// 一些无效的字节，放在一个可变向量里
 </span><span class="kw">let </span><span class="kw-2">mut </span>invalid = <span class="macro">vec!</span>[<span class="number">128</span>, <span class="number">223</span>];
 
-<span class="macro">assert!</span>(str::from_utf8_mut(<span class="kw-2">&amp;mut </span>invalid).is_err());</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::str;%0A++++%0A++++//+Some+invalid+bytes+in+a+mutable+vector%0A++++let+mut+invalid+=+vec!%5B128,+223%5D;%0A++++%0A++++assert!(str::from_utf8_mut(%26mut+invalid).is_err());%0A%7D&amp;edition=2024"></a></div>
+<span class="macro">assert!</span>(str::from_utf8_mut(<span class="kw-2">&amp;mut </span>invalid).is_err());</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::str;%0A++++%0A++++//+%E4%B8%80%E4%BA%9B%E6%97%A0%E6%95%88%E7%9A%84%E5%AD%97%E8%8A%82%EF%BC%8C%E6%94%BE%E5%9C%A8%E4%B8%80%E4%B8%AA%E5%8F%AF%E5%8F%98%E5%90%91%E9%87%8F%E9%87%8C%0A++++let+mut+invalid+=+vec!%5B128,+223%5D;%0A++++%0A++++assert!(str::from_utf8_mut(%26mut+invalid).is_err());%0A%7D&amp;edition=2024"></a></div>
 <p>关于可能返回的错误种类，更多细节请参阅 <a href="struct.Utf8Error.html" title="struct std::str::Utf8Error"><code>Utf8Error</code></a> 的
 文档。</p>
 </div></details></section></div></main></body></html>

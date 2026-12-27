@@ -57,50 +57,50 @@
 
     <span class="kw">pub fn </span>replace_with(<span class="kw-2">&amp;</span><span class="self">self</span>, f: <span class="kw">impl </span>FnOnce(T) -&gt; T) {
         <span class="kw">let </span>ptr = <span class="self">self</span>.data.lock().expect(<span class="string">"`Mutex` should not be poisoned"</span>);
-        <span class="comment">// While `f` is running, the data is moved out of `*ptr`. If `f`
-        // panics, `*ptr` keeps pointing at a dropped value. The intention
-        // is that this will poison the mutex, so the following calls to
-        // `replace_with` will panic without reading `*ptr`. But since
-        // poisoning is not guaranteed to occur if this is run from a panic
-        // hook, this can lead to use-after-free.
+        <span class="comment">// 在 `f` 运行期间，数据已经被从 `*ptr` 里移走了。如果 `f`
+        // panic 了，`*ptr` 仍指向一个已经被丢弃的值。这样做的意图
+        // 是让这个互斥锁（mutex）被毒化（poison，标记成“出过错”），于是接下来对
+        // `replace_with` 的调用会在读取 `*ptr` 之前就 panic。但由于
+        // 如果这段代码是在 panic 钩子（hook，panic 时会被调用的函数）里运行的，毒化并不保证一定发生，
+        // 这就可能导致释放后使用（use-after-free）。
         </span><span class="kw">unsafe </span>{
             (<span class="kw-2">*</span>ptr).write(f((<span class="kw-2">*</span>ptr).read()));
         }
     }
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::sync::Mutex;%0A++++%0A++++struct+MutexBox%3CT%3E+%7B%0A++++++++data:+Mutex%3C*mut+T%3E,%0A++++%7D%0A++++%0A++++impl%3CT%3E+MutexBox%3CT%3E+%7B%0A++++++++pub+fn+new(value:+T)+-%3E+Self+%7B%0A++++++++++++Self+%7B%0A++++++++++++++++data:+Mutex::new(Box::into_raw(Box::new(value))),%0A++++++++++++%7D%0A++++++++%7D%0A++++%0A++++++++pub+fn+replace_with(%26self,+f:+impl+FnOnce(T)+-%3E+T)+%7B%0A++++++++++++let+ptr+=+self.data.lock().expect(%22%60Mutex%60+should+not+be+poisoned%22);%0A++++++++++++//+While+%60f%60+is+running,+the+data+is+moved+out+of+%60*ptr%60.+If+%60f%60%0A++++++++++++//+panics,+%60*ptr%60+keeps+pointing+at+a+dropped+value.+The+intention%0A++++++++++++//+is+that+this+will+poison+the+mutex,+so+the+following+calls+to%0A++++++++++++//+%60replace_with%60+will+panic+without+reading+%60*ptr%60.+But+since%0A++++++++++++//+poisoning+is+not+guaranteed+to+occur+if+this+is+run+from+a+panic%0A++++++++++++//+hook,+this+can+lead+to+use-after-free.%0A++++++++++++unsafe+%7B%0A++++++++++++++++(*ptr).write(f((*ptr).read()));%0A++++++++++++%7D%0A++++++++%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div><h2 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="examples"></a>示例</h2>
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::sync::Mutex;%0A++++%0A++++struct+MutexBox%3CT%3E+%7B%0A++++++++data:+Mutex%3C*mut+T%3E,%0A++++%7D%0A++++%0A++++impl%3CT%3E+MutexBox%3CT%3E+%7B%0A++++++++pub+fn+new(value:+T)+-%3E+Self+%7B%0A++++++++++++Self+%7B%0A++++++++++++++++data:+Mutex::new(Box::into_raw(Box::new(value))),%0A++++++++++++%7D%0A++++++++%7D%0A++++%0A++++++++pub+fn+replace_with(%26self,+f:+impl+FnOnce(T)+-%3E+T)+%7B%0A++++++++++++let+ptr+=+self.data.lock().expect(%22%60Mutex%60+should+not+be+poisoned%22);%0A++++++++++++//+%E5%9C%A8+%60f%60+%E8%BF%90%E8%A1%8C%E6%9C%9F%E9%97%B4%EF%BC%8C%E6%95%B0%E6%8D%AE%E5%B7%B2%E7%BB%8F%E8%A2%AB%E4%BB%8E+%60*ptr%60+%E9%87%8C%E7%A7%BB%E8%B5%B0%E4%BA%86%E3%80%82%E5%A6%82%E6%9E%9C+%60f%60%0A++++++++++++//+panic+%E4%BA%86%EF%BC%8C%60*ptr%60+%E4%BB%8D%E6%8C%87%E5%90%91%E4%B8%80%E4%B8%AA%E5%B7%B2%E7%BB%8F%E8%A2%AB%E4%B8%A2%E5%BC%83%E7%9A%84%E5%80%BC%E3%80%82%E8%BF%99%E6%A0%B7%E5%81%9A%E7%9A%84%E6%84%8F%E5%9B%BE%0A++++++++++++//+%E6%98%AF%E8%AE%A9%E8%BF%99%E4%B8%AA%E4%BA%92%E6%96%A5%E9%94%81%EF%BC%88mutex%EF%BC%89%E8%A2%AB%E6%AF%92%E5%8C%96%EF%BC%88poison%EF%BC%8C%E6%A0%87%E8%AE%B0%E6%88%90%E2%80%9C%E5%87%BA%E8%BF%87%E9%94%99%E2%80%9D%EF%BC%89%EF%BC%8C%E4%BA%8E%E6%98%AF%E6%8E%A5%E4%B8%8B%E6%9D%A5%E5%AF%B9%0A++++++++++++//+%60replace_with%60+%E7%9A%84%E8%B0%83%E7%94%A8%E4%BC%9A%E5%9C%A8%E8%AF%BB%E5%8F%96+%60*ptr%60+%E4%B9%8B%E5%89%8D%E5%B0%B1+panic%E3%80%82%E4%BD%86%E7%94%B1%E4%BA%8E%0A++++++++++++//+%E5%A6%82%E6%9E%9C%E8%BF%99%E6%AE%B5%E4%BB%A3%E7%A0%81%E6%98%AF%E5%9C%A8+panic+%E9%92%A9%E5%AD%90%EF%BC%88hook%EF%BC%8Cpanic+%E6%97%B6%E4%BC%9A%E8%A2%AB%E8%B0%83%E7%94%A8%E7%9A%84%E5%87%BD%E6%95%B0%EF%BC%89%E9%87%8C%E8%BF%90%E8%A1%8C%E7%9A%84%EF%BC%8C%E6%AF%92%E5%8C%96%E5%B9%B6%E4%B8%8D%E4%BF%9D%E8%AF%81%E4%B8%80%E5%AE%9A%E5%8F%91%E7%94%9F%EF%BC%8C%0A++++++++++++//+%E8%BF%99%E5%B0%B1%E5%8F%AF%E8%83%BD%E5%AF%BC%E8%87%B4%E9%87%8A%E6%94%BE%E5%90%8E%E4%BD%BF%E7%94%A8%EF%BC%88use-after-free%EF%BC%89%E3%80%82%0A++++++++++++unsafe+%7B%0A++++++++++++++++(*ptr).write(f((*ptr).read()));%0A++++++++++++%7D%0A++++++++%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div><h2 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="examples"></a>示例</h2>
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::sync::{Arc, Mutex};
 <span class="kw">use </span>std::thread;
 <span class="kw">use </span>std::sync::mpsc::channel;
 
 <span class="kw">const </span>N: usize = <span class="number">10</span>;
 
-<span class="comment">// Spawn a few threads to increment a shared variable (non-atomically), and
-// let the main thread know once all increments are done.
+<span class="comment">// 另起几个线程（独立运行的一段程序），给一个共享的变量做加一（非原子地，也就是中间可能被别的线程插进来），
+// 等所有的加一都做完以后，再让主线程知道。
 //
-// Here we're using an Arc to share memory among threads, and the data inside
-// the Arc is protected with a mutex.
+// 这里我们用 Arc（一种可以在线程之间共享的指针）来在线程之间共享内存，而 Arc 里面的数据
+// 是用互斥锁（mutex，一次只让一个线程进入的锁）保护起来的。
 </span><span class="kw">let </span>data = Arc::new(Mutex::new(<span class="number">0</span>));
 
 <span class="kw">let </span>(tx, rx) = channel();
 <span class="kw">for _ in </span><span class="number">0</span>..N {
     <span class="kw">let </span>(data, tx) = (Arc::clone(<span class="kw-2">&amp;</span>data), tx.clone());
     thread::spawn(<span class="kw">move </span>|| {
-        <span class="comment">// The shared state can only be accessed once the lock is held.
-        // Our non-atomic increment is safe because we're the only thread
-        // which can access the shared state when the lock is held.
+        <span class="comment">// 只有拿到锁之后，才能访问共享状态。
+        // 我们这个非原子的加一是安全的，因为在持有锁的时候
+        // 只有我们这个线程能访问共享状态。
         //
-        // We unwrap() the return value to assert that we are not expecting
-        // threads to ever fail while holding the lock.
+        // 我们对返回值调用 unwrap()，是为了表明我们并不预期
+        // 线程会在持有锁的时候出错。
         </span><span class="kw">let </span><span class="kw-2">mut </span>data = data.lock().unwrap();
         <span class="kw-2">*</span>data += <span class="number">1</span>;
         <span class="kw">if </span><span class="kw-2">*</span>data == N {
             tx.send(()).unwrap();
         }
-        <span class="comment">// the lock is unlocked here when `data` goes out of scope.
+        <span class="comment">// 到这里 `data` 离开作用域时，锁就被解开了。
     </span>});
 }
 
-rx.recv().unwrap();</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::sync::%7BArc,+Mutex%7D;%0A++++use+std::thread;%0A++++use+std::sync::mpsc::channel;%0A++++%0A++++const+N:+usize+=+10;%0A++++%0A++++//+Spawn+a+few+threads+to+increment+a+shared+variable+(non-atomically),+and%0A++++//+let+the+main+thread+know+once+all+increments+are+done.%0A++++//%0A++++//+Here+we're+using+an+Arc+to+share+memory+among+threads,+and+the+data+inside%0A++++//+the+Arc+is+protected+with+a+mutex.%0A++++let+data+=+Arc::new(Mutex::new(0));%0A++++%0A++++let+(tx,+rx)+=+channel();%0A++++for+_+in+0..N+%7B%0A++++++++let+(data,+tx)+=+(Arc::clone(%26data),+tx.clone());%0A++++++++thread::spawn(move+%7C%7C+%7B%0A++++++++++++//+The+shared+state+can+only+be+accessed+once+the+lock+is+held.%0A++++++++++++//+Our+non-atomic+increment+is+safe+because+we're+the+only+thread%0A++++++++++++//+which+can+access+the+shared+state+when+the+lock+is+held.%0A++++++++++++//%0A++++++++++++//+We+unwrap()+the+return+value+to+assert+that+we+are+not+expecting%0A++++++++++++//+threads+to+ever+fail+while+holding+the+lock.%0A++++++++++++let+mut+data+=+data.lock().unwrap();%0A++++++++++++*data+%2B=+1;%0A++++++++++++if+*data+==+N+%7B%0A++++++++++++++++tx.send(()).unwrap();%0A++++++++++++%7D%0A++++++++++++//+the+lock+is+unlocked+here+when+%60data%60+goes+out+of+scope.%0A++++++++%7D);%0A++++%7D%0A++++%0A++++rx.recv().unwrap();%0A%7D&amp;edition=2024"></a></div>
+rx.recv().unwrap();</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::sync::%7BArc,+Mutex%7D;%0A++++use+std::thread;%0A++++use+std::sync::mpsc::channel;%0A++++%0A++++const+N:+usize+=+10;%0A++++%0A++++//+%E5%8F%A6%E8%B5%B7%E5%87%A0%E4%B8%AA%E7%BA%BF%E7%A8%8B%EF%BC%88%E7%8B%AC%E7%AB%8B%E8%BF%90%E8%A1%8C%E7%9A%84%E4%B8%80%E6%AE%B5%E7%A8%8B%E5%BA%8F%EF%BC%89%EF%BC%8C%E7%BB%99%E4%B8%80%E4%B8%AA%E5%85%B1%E4%BA%AB%E7%9A%84%E5%8F%98%E9%87%8F%E5%81%9A%E5%8A%A0%E4%B8%80%EF%BC%88%E9%9D%9E%E5%8E%9F%E5%AD%90%E5%9C%B0%EF%BC%8C%E4%B9%9F%E5%B0%B1%E6%98%AF%E4%B8%AD%E9%97%B4%E5%8F%AF%E8%83%BD%E8%A2%AB%E5%88%AB%E7%9A%84%E7%BA%BF%E7%A8%8B%E6%8F%92%E8%BF%9B%E6%9D%A5%EF%BC%89%EF%BC%8C%0A++++//+%E7%AD%89%E6%89%80%E6%9C%89%E7%9A%84%E5%8A%A0%E4%B8%80%E9%83%BD%E5%81%9A%E5%AE%8C%E4%BB%A5%E5%90%8E%EF%BC%8C%E5%86%8D%E8%AE%A9%E4%B8%BB%E7%BA%BF%E7%A8%8B%E7%9F%A5%E9%81%93%E3%80%82%0A++++//%0A++++//+%E8%BF%99%E9%87%8C%E6%88%91%E4%BB%AC%E7%94%A8+Arc%EF%BC%88%E4%B8%80%E7%A7%8D%E5%8F%AF%E4%BB%A5%E5%9C%A8%E7%BA%BF%E7%A8%8B%E4%B9%8B%E9%97%B4%E5%85%B1%E4%BA%AB%E7%9A%84%E6%8C%87%E9%92%88%EF%BC%89%E6%9D%A5%E5%9C%A8%E7%BA%BF%E7%A8%8B%E4%B9%8B%E9%97%B4%E5%85%B1%E4%BA%AB%E5%86%85%E5%AD%98%EF%BC%8C%E8%80%8C+Arc+%E9%87%8C%E9%9D%A2%E7%9A%84%E6%95%B0%E6%8D%AE%0A++++//+%E6%98%AF%E7%94%A8%E4%BA%92%E6%96%A5%E9%94%81%EF%BC%88mutex%EF%BC%8C%E4%B8%80%E6%AC%A1%E5%8F%AA%E8%AE%A9%E4%B8%80%E4%B8%AA%E7%BA%BF%E7%A8%8B%E8%BF%9B%E5%85%A5%E7%9A%84%E9%94%81%EF%BC%89%E4%BF%9D%E6%8A%A4%E8%B5%B7%E6%9D%A5%E7%9A%84%E3%80%82%0A++++let+data+=+Arc::new(Mutex::new(0));%0A++++%0A++++let+(tx,+rx)+=+channel();%0A++++for+_+in+0..N+%7B%0A++++++++let+(data,+tx)+=+(Arc::clone(%26data),+tx.clone());%0A++++++++thread::spawn(move+%7C%7C+%7B%0A++++++++++++//+%E5%8F%AA%E6%9C%89%E6%8B%BF%E5%88%B0%E9%94%81%E4%B9%8B%E5%90%8E%EF%BC%8C%E6%89%8D%E8%83%BD%E8%AE%BF%E9%97%AE%E5%85%B1%E4%BA%AB%E7%8A%B6%E6%80%81%E3%80%82%0A++++++++++++//+%E6%88%91%E4%BB%AC%E8%BF%99%E4%B8%AA%E9%9D%9E%E5%8E%9F%E5%AD%90%E7%9A%84%E5%8A%A0%E4%B8%80%E6%98%AF%E5%AE%89%E5%85%A8%E7%9A%84%EF%BC%8C%E5%9B%A0%E4%B8%BA%E5%9C%A8%E6%8C%81%E6%9C%89%E9%94%81%E7%9A%84%E6%97%B6%E5%80%99%0A++++++++++++//+%E5%8F%AA%E6%9C%89%E6%88%91%E4%BB%AC%E8%BF%99%E4%B8%AA%E7%BA%BF%E7%A8%8B%E8%83%BD%E8%AE%BF%E9%97%AE%E5%85%B1%E4%BA%AB%E7%8A%B6%E6%80%81%E3%80%82%0A++++++++++++//%0A++++++++++++//+%E6%88%91%E4%BB%AC%E5%AF%B9%E8%BF%94%E5%9B%9E%E5%80%BC%E8%B0%83%E7%94%A8+unwrap()%EF%BC%8C%E6%98%AF%E4%B8%BA%E4%BA%86%E8%A1%A8%E6%98%8E%E6%88%91%E4%BB%AC%E5%B9%B6%E4%B8%8D%E9%A2%84%E6%9C%9F%0A++++++++++++//+%E7%BA%BF%E7%A8%8B%E4%BC%9A%E5%9C%A8%E6%8C%81%E6%9C%89%E9%94%81%E7%9A%84%E6%97%B6%E5%80%99%E5%87%BA%E9%94%99%E3%80%82%0A++++++++++++let+mut+data+=+data.lock().unwrap();%0A++++++++++++*data+%2B=+1;%0A++++++++++++if+*data+==+N+%7B%0A++++++++++++++++tx.send(()).unwrap();%0A++++++++++++%7D%0A++++++++++++//+%E5%88%B0%E8%BF%99%E9%87%8C+%60data%60+%E7%A6%BB%E5%BC%80%E4%BD%9C%E7%94%A8%E5%9F%9F%E6%97%B6%EF%BC%8C%E9%94%81%E5%B0%B1%E8%A2%AB%E8%A7%A3%E5%BC%80%E4%BA%86%E3%80%82%0A++++++++%7D);%0A++++%7D%0A++++%0A++++rx.recv().unwrap();%0A%7D&amp;edition=2024"></a></div>
 <p>从已毒化的互斥锁中恢复：</p>
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::sync::{Arc, Mutex};
@@ -110,23 +110,23 @@ rx.recv().unwrap();</code></pre><a class="test-arrow" target="_blank" title="Run
 <span class="kw">let </span>lock2 = Arc::clone(<span class="kw-2">&amp;</span>lock);
 
 <span class="kw">let _ </span>= thread::spawn(<span class="kw">move </span>|| -&gt; () {
-    <span class="comment">// This thread will acquire the mutex first, unwrapping the result of
-    // `lock` because the lock has not been poisoned.
+    <span class="comment">// 这个线程会最先拿到这个互斥锁，并对
+    // `lock` 返回的结果做了 unwrap，因为这把锁还没有被毒化（poison，标记成“出过错”）。
     </span><span class="kw">let </span>_guard = lock2.lock().unwrap();
 
-    <span class="comment">// This panic while holding the lock (`_guard` is in scope) will poison
-    // the mutex.
+    <span class="comment">// 在持有锁的时候发生这次 panic（`_guard` 还在作用域内），就会毒化
+    // 这个互斥锁。
     </span><span class="macro">panic!</span>();
 }).join();
 
-<span class="comment">// The lock is poisoned by this point, but the returned result can be
-// pattern matched on to return the underlying guard on both branches.
+<span class="comment">// 到这个时候锁已经被毒化了，不过返回的结果可以
+// 用模式匹配来处理，在两个分支里都能拿到里面的守卫（guard，持锁期间用来访问数据）。
 </span><span class="kw">let </span><span class="kw-2">mut </span>guard = <span class="kw">match </span>lock.lock() {
     <span class="prelude-val">Ok</span>(guard) =&gt; guard,
     <span class="prelude-val">Err</span>(poisoned) =&gt; poisoned.into_inner(),
 };
 
-<span class="kw-2">*</span>guard += <span class="number">1</span>;</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::sync::%7BArc,+Mutex%7D;%0A++++use+std::thread;%0A++++%0A++++let+lock+=+Arc::new(Mutex::new(0_u32));%0A++++let+lock2+=+Arc::clone(%26lock);%0A++++%0A++++let+_+=+thread::spawn(move+%7C%7C+-%3E+()+%7B%0A++++++++//+This+thread+will+acquire+the+mutex+first,+unwrapping+the+result+of%0A++++++++//+%60lock%60+because+the+lock+has+not+been+poisoned.%0A++++++++let+_guard+=+lock2.lock().unwrap();%0A++++%0A++++++++//+This+panic+while+holding+the+lock+(%60_guard%60+is+in+scope)+will+poison%0A++++++++//+the+mutex.%0A++++++++panic!();%0A++++%7D).join();%0A++++%0A++++//+The+lock+is+poisoned+by+this+point,+but+the+returned+result+can+be%0A++++//+pattern+matched+on+to+return+the+underlying+guard+on+both+branches.%0A++++let+mut+guard+=+match+lock.lock()+%7B%0A++++++++Ok(guard)+=%3E+guard,%0A++++++++Err(poisoned)+=%3E+poisoned.into_inner(),%0A++++%7D;%0A++++%0A++++*guard+%2B=+1;%0A%7D&amp;edition=2024"></a></div>
+<span class="kw-2">*</span>guard += <span class="number">1</span>;</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::sync::%7BArc,+Mutex%7D;%0A++++use+std::thread;%0A++++%0A++++let+lock+=+Arc::new(Mutex::new(0_u32));%0A++++let+lock2+=+Arc::clone(%26lock);%0A++++%0A++++let+_+=+thread::spawn(move+%7C%7C+-%3E+()+%7B%0A++++++++//+%E8%BF%99%E4%B8%AA%E7%BA%BF%E7%A8%8B%E4%BC%9A%E6%9C%80%E5%85%88%E6%8B%BF%E5%88%B0%E8%BF%99%E4%B8%AA%E4%BA%92%E6%96%A5%E9%94%81%EF%BC%8C%E5%B9%B6%E5%AF%B9%0A++++++++//+%60lock%60+%E8%BF%94%E5%9B%9E%E7%9A%84%E7%BB%93%E6%9E%9C%E5%81%9A%E4%BA%86+unwrap%EF%BC%8C%E5%9B%A0%E4%B8%BA%E8%BF%99%E6%8A%8A%E9%94%81%E8%BF%98%E6%B2%A1%E6%9C%89%E8%A2%AB%E6%AF%92%E5%8C%96%EF%BC%88poison%EF%BC%8C%E6%A0%87%E8%AE%B0%E6%88%90%E2%80%9C%E5%87%BA%E8%BF%87%E9%94%99%E2%80%9D%EF%BC%89%E3%80%82%0A++++++++let+_guard+=+lock2.lock().unwrap();%0A++++%0A++++++++//+%E5%9C%A8%E6%8C%81%E6%9C%89%E9%94%81%E7%9A%84%E6%97%B6%E5%80%99%E5%8F%91%E7%94%9F%E8%BF%99%E6%AC%A1+panic%EF%BC%88%60_guard%60+%E8%BF%98%E5%9C%A8%E4%BD%9C%E7%94%A8%E5%9F%9F%E5%86%85%EF%BC%89%EF%BC%8C%E5%B0%B1%E4%BC%9A%E6%AF%92%E5%8C%96%0A++++++++//+%E8%BF%99%E4%B8%AA%E4%BA%92%E6%96%A5%E9%94%81%E3%80%82%0A++++++++panic!();%0A++++%7D).join();%0A++++%0A++++//+%E5%88%B0%E8%BF%99%E4%B8%AA%E6%97%B6%E5%80%99%E9%94%81%E5%B7%B2%E7%BB%8F%E8%A2%AB%E6%AF%92%E5%8C%96%E4%BA%86%EF%BC%8C%E4%B8%8D%E8%BF%87%E8%BF%94%E5%9B%9E%E7%9A%84%E7%BB%93%E6%9E%9C%E5%8F%AF%E4%BB%A5%0A++++//+%E7%94%A8%E6%A8%A1%E5%BC%8F%E5%8C%B9%E9%85%8D%E6%9D%A5%E5%A4%84%E7%90%86%EF%BC%8C%E5%9C%A8%E4%B8%A4%E4%B8%AA%E5%88%86%E6%94%AF%E9%87%8C%E9%83%BD%E8%83%BD%E6%8B%BF%E5%88%B0%E9%87%8C%E9%9D%A2%E7%9A%84%E5%AE%88%E5%8D%AB%EF%BC%88guard%EF%BC%8C%E6%8C%81%E9%94%81%E6%9C%9F%E9%97%B4%E7%94%A8%E6%9D%A5%E8%AE%BF%E9%97%AE%E6%95%B0%E6%8D%AE%EF%BC%89%E3%80%82%0A++++let+mut+guard+=+match+lock.lock()+%7B%0A++++++++Ok(guard)+=%3E+guard,%0A++++++++Err(poisoned)+=%3E+poisoned.into_inner(),%0A++++%7D;%0A++++%0A++++*guard+%2B=+1;%0A%7D&amp;edition=2024"></a></div>
 <p>若想在当前作用域结束前提前解锁互斥锁守卫，
 可以创建一个内部作用域，或手动丢弃守卫。</p>
 
@@ -144,40 +144,40 @@ rx.recv().unwrap();</code></pre><a class="test-arrow" target="_blank" title="Run
     <span class="kw">let </span>res_mutex_clone = Arc::clone(<span class="kw-2">&amp;</span>res_mutex);
 
     threads.push(thread::spawn(<span class="kw">move </span>|| {
-        <span class="comment">// Here we use a block to limit the lifetime of the lock guard.
+        <span class="comment">// 这里我们用了一个代码块，用来限制锁守卫的生命周期（它能存活多久）。
         </span><span class="kw">let </span>result = {
             <span class="kw">let </span><span class="kw-2">mut </span>data = data_mutex_clone.lock().unwrap();
-            <span class="comment">// This is the result of some important and long-ish work.
+            <span class="comment">// 这是一项重要而有点耗时的工作的结果。
             </span><span class="kw">let </span>result = data.iter().fold(<span class="number">0</span>, |acc, x| acc + x * <span class="number">2</span>);
             data.push(result);
             result
-            <span class="comment">// The mutex guard gets dropped here, together with any other values
-            // created in the critical section.
+            <span class="comment">// 互斥锁的守卫在这里被丢弃，同时被丢弃的还有在临界区（持锁期间的那段代码）里
+            // 创建的任何其他值。
         </span>};
-        <span class="comment">// The guard created here is a temporary dropped at the end of the statement, i.e.
-        // the lock would not remain being held even if the thread did some additional work.
+        <span class="comment">// 这里创建的守卫是一个临时值，在这条语句结束时就会被丢弃，也就是说，
+        // 即使这个线程还做了些额外的工作，这把锁也不会一直被持有。
         </span><span class="kw-2">*</span>res_mutex_clone.lock().unwrap() += result;
     }));
 });
 
 <span class="kw">let </span><span class="kw-2">mut </span>data = data_mutex.lock().unwrap();
-<span class="comment">// This is the result of some important and long-ish work.
+<span class="comment">// 这是一项重要而有点耗时的工作的结果。
 </span><span class="kw">let </span>result = data.iter().fold(<span class="number">0</span>, |acc, x| acc + x * <span class="number">2</span>);
 data.push(result);
-<span class="comment">// We drop the `data` explicitly because it's not necessary anymore and the
-// thread still has work to do. This allows other threads to start working on
-// the data immediately, without waiting for the rest of the unrelated work
-// to be done here.
+<span class="comment">// 我们显式地丢弃 `data`，因为它已经不再需要了，而这个
+// 线程还有活要干。这样其他线程就能立刻开始处理
+// 这些数据，不用等这里剩下的那些无关的工作
+// 做完。
 //
-// It's even more important here than in the threads because we `.join` the
-// threads after that. If we had not dropped the mutex guard, a thread could
-// be waiting forever for it, causing a deadlock.
-// As in the threads, a block could have been used instead of calling the
-// `drop` function.
+// 这一点在这里比在线程里还要紧，因为在这之后我们会用 `.join` 去等待
+// 这些线程结束。如果我们没有丢弃互斥锁的守卫，某个线程可能会
+// 永远等着它，从而造成死锁（deadlock，互相等待、谁也动不了）。
+// 和在线程里一样，这里本可以用一个代码块来代替调用
+// `drop` 函数。
 </span>drop(data);
-<span class="comment">// Here the mutex guard is not assigned to a variable and so, even if the
-// scope does not end after this line, the mutex is still released: there is
-// no deadlock.
+<span class="comment">// 这里的互斥锁守卫没有被赋给任何变量，所以即使
+// 这一行之后作用域没有结束，互斥锁也仍然会被释放：因此不会
+// 发生死锁。
 </span><span class="kw-2">*</span>res_mutex.lock().unwrap() += result;
 
 threads.into_iter().for_each(|thread| {
@@ -186,7 +186,7 @@ threads.into_iter().for_each(|thread| {
         .expect(<span class="string">"Thread creation or execution should not fail"</span>)
 });
 
-<span class="macro">assert_eq!</span>(<span class="kw-2">*</span>res_mutex.lock().unwrap(), <span class="number">800</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::sync::%7BArc,+Mutex%7D;%0A++++use+std::thread;%0A++++%0A++++const+N:+usize+=+3;%0A++++%0A++++let+data_mutex+=+Arc::new(Mutex::new(vec!%5B1,+2,+3,+4%5D));%0A++++let+res_mutex+=+Arc::new(Mutex::new(0));%0A++++%0A++++let+mut+threads+=+Vec::with_capacity(N);%0A++++(0..N).for_each(%7C_%7C+%7B%0A++++++++let+data_mutex_clone+=+Arc::clone(%26data_mutex);%0A++++++++let+res_mutex_clone+=+Arc::clone(%26res_mutex);%0A++++%0A++++++++threads.push(thread::spawn(move+%7C%7C+%7B%0A++++++++++++//+Here+we+use+a+block+to+limit+the+lifetime+of+the+lock+guard.%0A++++++++++++let+result+=+%7B%0A++++++++++++++++let+mut+data+=+data_mutex_clone.lock().unwrap();%0A++++++++++++++++//+This+is+the+result+of+some+important+and+long-ish+work.%0A++++++++++++++++let+result+=+data.iter().fold(0,+%7Cacc,+x%7C+acc+%2B+x+*+2);%0A++++++++++++++++data.push(result);%0A++++++++++++++++result%0A++++++++++++++++//+The+mutex+guard+gets+dropped+here,+together+with+any+other+values%0A++++++++++++++++//+created+in+the+critical+section.%0A++++++++++++%7D;%0A++++++++++++//+The+guard+created+here+is+a+temporary+dropped+at+the+end+of+the+statement,+i.e.%0A++++++++++++//+the+lock+would+not+remain+being+held+even+if+the+thread+did+some+additional+work.%0A++++++++++++*res_mutex_clone.lock().unwrap()+%2B=+result;%0A++++++++%7D));%0A++++%7D);%0A++++%0A++++let+mut+data+=+data_mutex.lock().unwrap();%0A++++//+This+is+the+result+of+some+important+and+long-ish+work.%0A++++let+result+=+data.iter().fold(0,+%7Cacc,+x%7C+acc+%2B+x+*+2);%0A++++data.push(result);%0A++++//+We+drop+the+%60data%60+explicitly+because+it's+not+necessary+anymore+and+the%0A++++//+thread+still+has+work+to+do.+This+allows+other+threads+to+start+working+on%0A++++//+the+data+immediately,+without+waiting+for+the+rest+of+the+unrelated+work%0A++++//+to+be+done+here.%0A++++//%0A++++//+It's+even+more+important+here+than+in+the+threads+because+we+%60.join%60+the%0A++++//+threads+after+that.+If+we+had+not+dropped+the+mutex+guard,+a+thread+could%0A++++//+be+waiting+forever+for+it,+causing+a+deadlock.%0A++++//+As+in+the+threads,+a+block+could+have+been+used+instead+of+calling+the%0A++++//+%60drop%60+function.%0A++++drop(data);%0A++++//+Here+the+mutex+guard+is+not+assigned+to+a+variable+and+so,+even+if+the%0A++++//+scope+does+not+end+after+this+line,+the+mutex+is+still+released:+there+is%0A++++//+no+deadlock.%0A++++*res_mutex.lock().unwrap()+%2B=+result;%0A++++%0A++++threads.into_iter().for_each(%7Cthread%7C+%7B%0A++++++++thread%0A++++++++++++.join()%0A++++++++++++.expect(%22Thread+creation+or+execution+should+not+fail%22)%0A++++%7D);%0A++++%0A++++assert_eq!(*res_mutex.lock().unwrap(),+800);%0A%7D&amp;edition=2024"></a></div></div></details><h2 id="implementations" class="section-header">Implementations<a href="#implementations" class="anchor">§</a></h2><div id="implementations-list"><details class="toggle implementors-toggle" open><summary><section id="impl-Mutex%3CT%3E" class="impl"><a class="src rightside" href="../../../src/std/sync/poison/mutex.rs.html#340-474">Source</a><a href="#impl-Mutex%3CT%3E" class="anchor">§</a><h3 class="code-header">impl&lt;T&gt; <a class="struct" href="../struct.Mutex.html" title="struct std::sync::Mutex">Mutex</a>&lt;T&gt;</h3></section></summary><div class="impl-items"><details class="toggle method-toggle" open><summary><section id="method.new" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.0.0, const since 1.63.0">1.0.0 (const: 1.63.0)</span> · <a class="src" href="../../../src/std/sync/poison/mutex.rs.html#353-355">Source</a></span><h4 class="code-header">pub const fn <a href="#method.new" class="fn">new</a>(t: T) -&gt; <a class="struct" href="../struct.Mutex.html" title="struct std::sync::Mutex">Mutex</a>&lt;T&gt;</h4></section></summary><div class="docblock"><p>创建一个新的互斥锁；它处于未锁定状态，可以立即使用。</p>
+<span class="macro">assert_eq!</span>(<span class="kw-2">*</span>res_mutex.lock().unwrap(), <span class="number">800</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::sync::%7BArc,+Mutex%7D;%0A++++use+std::thread;%0A++++%0A++++const+N:+usize+=+3;%0A++++%0A++++let+data_mutex+=+Arc::new(Mutex::new(vec!%5B1,+2,+3,+4%5D));%0A++++let+res_mutex+=+Arc::new(Mutex::new(0));%0A++++%0A++++let+mut+threads+=+Vec::with_capacity(N);%0A++++(0..N).for_each(%7C_%7C+%7B%0A++++++++let+data_mutex_clone+=+Arc::clone(%26data_mutex);%0A++++++++let+res_mutex_clone+=+Arc::clone(%26res_mutex);%0A++++%0A++++++++threads.push(thread::spawn(move+%7C%7C+%7B%0A++++++++++++//+%E8%BF%99%E9%87%8C%E6%88%91%E4%BB%AC%E7%94%A8%E4%BA%86%E4%B8%80%E4%B8%AA%E4%BB%A3%E7%A0%81%E5%9D%97%EF%BC%8C%E7%94%A8%E6%9D%A5%E9%99%90%E5%88%B6%E9%94%81%E5%AE%88%E5%8D%AB%E7%9A%84%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F%EF%BC%88%E5%AE%83%E8%83%BD%E5%AD%98%E6%B4%BB%E5%A4%9A%E4%B9%85%EF%BC%89%E3%80%82%0A++++++++++++let+result+=+%7B%0A++++++++++++++++let+mut+data+=+data_mutex_clone.lock().unwrap();%0A++++++++++++++++//+%E8%BF%99%E6%98%AF%E4%B8%80%E9%A1%B9%E9%87%8D%E8%A6%81%E8%80%8C%E6%9C%89%E7%82%B9%E8%80%97%E6%97%B6%E7%9A%84%E5%B7%A5%E4%BD%9C%E7%9A%84%E7%BB%93%E6%9E%9C%E3%80%82%0A++++++++++++++++let+result+=+data.iter().fold(0,+%7Cacc,+x%7C+acc+%2B+x+*+2);%0A++++++++++++++++data.push(result);%0A++++++++++++++++result%0A++++++++++++++++//+%E4%BA%92%E6%96%A5%E9%94%81%E7%9A%84%E5%AE%88%E5%8D%AB%E5%9C%A8%E8%BF%99%E9%87%8C%E8%A2%AB%E4%B8%A2%E5%BC%83%EF%BC%8C%E5%90%8C%E6%97%B6%E8%A2%AB%E4%B8%A2%E5%BC%83%E7%9A%84%E8%BF%98%E6%9C%89%E5%9C%A8%E4%B8%B4%E7%95%8C%E5%8C%BA%EF%BC%88%E6%8C%81%E9%94%81%E6%9C%9F%E9%97%B4%E7%9A%84%E9%82%A3%E6%AE%B5%E4%BB%A3%E7%A0%81%EF%BC%89%E9%87%8C%0A++++++++++++++++//+%E5%88%9B%E5%BB%BA%E7%9A%84%E4%BB%BB%E4%BD%95%E5%85%B6%E4%BB%96%E5%80%BC%E3%80%82%0A++++++++++++%7D;%0A++++++++++++//+%E8%BF%99%E9%87%8C%E5%88%9B%E5%BB%BA%E7%9A%84%E5%AE%88%E5%8D%AB%E6%98%AF%E4%B8%80%E4%B8%AA%E4%B8%B4%E6%97%B6%E5%80%BC%EF%BC%8C%E5%9C%A8%E8%BF%99%E6%9D%A1%E8%AF%AD%E5%8F%A5%E7%BB%93%E6%9D%9F%E6%97%B6%E5%B0%B1%E4%BC%9A%E8%A2%AB%E4%B8%A2%E5%BC%83%EF%BC%8C%E4%B9%9F%E5%B0%B1%E6%98%AF%E8%AF%B4%EF%BC%8C%0A++++++++++++//+%E5%8D%B3%E4%BD%BF%E8%BF%99%E4%B8%AA%E7%BA%BF%E7%A8%8B%E8%BF%98%E5%81%9A%E4%BA%86%E4%BA%9B%E9%A2%9D%E5%A4%96%E7%9A%84%E5%B7%A5%E4%BD%9C%EF%BC%8C%E8%BF%99%E6%8A%8A%E9%94%81%E4%B9%9F%E4%B8%8D%E4%BC%9A%E4%B8%80%E7%9B%B4%E8%A2%AB%E6%8C%81%E6%9C%89%E3%80%82%0A++++++++++++*res_mutex_clone.lock().unwrap()+%2B=+result;%0A++++++++%7D));%0A++++%7D);%0A++++%0A++++let+mut+data+=+data_mutex.lock().unwrap();%0A++++//+%E8%BF%99%E6%98%AF%E4%B8%80%E9%A1%B9%E9%87%8D%E8%A6%81%E8%80%8C%E6%9C%89%E7%82%B9%E8%80%97%E6%97%B6%E7%9A%84%E5%B7%A5%E4%BD%9C%E7%9A%84%E7%BB%93%E6%9E%9C%E3%80%82%0A++++let+result+=+data.iter().fold(0,+%7Cacc,+x%7C+acc+%2B+x+*+2);%0A++++data.push(result);%0A++++//+%E6%88%91%E4%BB%AC%E6%98%BE%E5%BC%8F%E5%9C%B0%E4%B8%A2%E5%BC%83+%60data%60%EF%BC%8C%E5%9B%A0%E4%B8%BA%E5%AE%83%E5%B7%B2%E7%BB%8F%E4%B8%8D%E5%86%8D%E9%9C%80%E8%A6%81%E4%BA%86%EF%BC%8C%E8%80%8C%E8%BF%99%E4%B8%AA%0A++++//+%E7%BA%BF%E7%A8%8B%E8%BF%98%E6%9C%89%E6%B4%BB%E8%A6%81%E5%B9%B2%E3%80%82%E8%BF%99%E6%A0%B7%E5%85%B6%E4%BB%96%E7%BA%BF%E7%A8%8B%E5%B0%B1%E8%83%BD%E7%AB%8B%E5%88%BB%E5%BC%80%E5%A7%8B%E5%A4%84%E7%90%86%0A++++//+%E8%BF%99%E4%BA%9B%E6%95%B0%E6%8D%AE%EF%BC%8C%E4%B8%8D%E7%94%A8%E7%AD%89%E8%BF%99%E9%87%8C%E5%89%A9%E4%B8%8B%E7%9A%84%E9%82%A3%E4%BA%9B%E6%97%A0%E5%85%B3%E7%9A%84%E5%B7%A5%E4%BD%9C%0A++++//+%E5%81%9A%E5%AE%8C%E3%80%82%0A++++//%0A++++//+%E8%BF%99%E4%B8%80%E7%82%B9%E5%9C%A8%E8%BF%99%E9%87%8C%E6%AF%94%E5%9C%A8%E7%BA%BF%E7%A8%8B%E9%87%8C%E8%BF%98%E8%A6%81%E7%B4%A7%EF%BC%8C%E5%9B%A0%E4%B8%BA%E5%9C%A8%E8%BF%99%E4%B9%8B%E5%90%8E%E6%88%91%E4%BB%AC%E4%BC%9A%E7%94%A8+%60.join%60+%E5%8E%BB%E7%AD%89%E5%BE%85%0A++++//+%E8%BF%99%E4%BA%9B%E7%BA%BF%E7%A8%8B%E7%BB%93%E6%9D%9F%E3%80%82%E5%A6%82%E6%9E%9C%E6%88%91%E4%BB%AC%E6%B2%A1%E6%9C%89%E4%B8%A2%E5%BC%83%E4%BA%92%E6%96%A5%E9%94%81%E7%9A%84%E5%AE%88%E5%8D%AB%EF%BC%8C%E6%9F%90%E4%B8%AA%E7%BA%BF%E7%A8%8B%E5%8F%AF%E8%83%BD%E4%BC%9A%0A++++//+%E6%B0%B8%E8%BF%9C%E7%AD%89%E7%9D%80%E5%AE%83%EF%BC%8C%E4%BB%8E%E8%80%8C%E9%80%A0%E6%88%90%E6%AD%BB%E9%94%81%EF%BC%88deadlock%EF%BC%8C%E4%BA%92%E7%9B%B8%E7%AD%89%E5%BE%85%E3%80%81%E8%B0%81%E4%B9%9F%E5%8A%A8%E4%B8%8D%E4%BA%86%EF%BC%89%E3%80%82%0A++++//+%E5%92%8C%E5%9C%A8%E7%BA%BF%E7%A8%8B%E9%87%8C%E4%B8%80%E6%A0%B7%EF%BC%8C%E8%BF%99%E9%87%8C%E6%9C%AC%E5%8F%AF%E4%BB%A5%E7%94%A8%E4%B8%80%E4%B8%AA%E4%BB%A3%E7%A0%81%E5%9D%97%E6%9D%A5%E4%BB%A3%E6%9B%BF%E8%B0%83%E7%94%A8%0A++++//+%60drop%60+%E5%87%BD%E6%95%B0%E3%80%82%0A++++drop(data);%0A++++//+%E8%BF%99%E9%87%8C%E7%9A%84%E4%BA%92%E6%96%A5%E9%94%81%E5%AE%88%E5%8D%AB%E6%B2%A1%E6%9C%89%E8%A2%AB%E8%B5%8B%E7%BB%99%E4%BB%BB%E4%BD%95%E5%8F%98%E9%87%8F%EF%BC%8C%E6%89%80%E4%BB%A5%E5%8D%B3%E4%BD%BF%0A++++//+%E8%BF%99%E4%B8%80%E8%A1%8C%E4%B9%8B%E5%90%8E%E4%BD%9C%E7%94%A8%E5%9F%9F%E6%B2%A1%E6%9C%89%E7%BB%93%E6%9D%9F%EF%BC%8C%E4%BA%92%E6%96%A5%E9%94%81%E4%B9%9F%E4%BB%8D%E7%84%B6%E4%BC%9A%E8%A2%AB%E9%87%8A%E6%94%BE%EF%BC%9A%E5%9B%A0%E6%AD%A4%E4%B8%8D%E4%BC%9A%0A++++//+%E5%8F%91%E7%94%9F%E6%AD%BB%E9%94%81%E3%80%82%0A++++*res_mutex.lock().unwrap()+%2B=+result;%0A++++%0A++++threads.into_iter().for_each(%7Cthread%7C+%7B%0A++++++++thread%0A++++++++++++.join()%0A++++++++++++.expect(%22Thread+creation+or+execution+should+not+fail%22)%0A++++%7D);%0A++++%0A++++assert_eq!(*res_mutex.lock().unwrap(),+800);%0A%7D&amp;edition=2024"></a></div></div></details><h2 id="implementations" class="section-header">Implementations<a href="#implementations" class="anchor">§</a></h2><div id="implementations-list"><details class="toggle implementors-toggle" open><summary><section id="impl-Mutex%3CT%3E" class="impl"><a class="src rightside" href="../../../src/std/sync/poison/mutex.rs.html#340-474">Source</a><a href="#impl-Mutex%3CT%3E" class="anchor">§</a><h3 class="code-header">impl&lt;T&gt; <a class="struct" href="../struct.Mutex.html" title="struct std::sync::Mutex">Mutex</a>&lt;T&gt;</h3></section></summary><div class="impl-items"><details class="toggle method-toggle" open><summary><section id="method.new" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.0.0, const since 1.63.0">1.0.0 (const: 1.63.0)</span> · <a class="src" href="../../../src/std/sync/poison/mutex.rs.html#353-355">Source</a></span><h4 class="code-header">pub const fn <a href="#method.new" class="fn">new</a>(t: T) -&gt; <a class="struct" href="../struct.Mutex.html" title="struct std::sync::Mutex">Mutex</a>&lt;T&gt;</h4></section></summary><div class="docblock"><p>创建一个新的互斥锁；它处于未锁定状态，可以立即使用。</p>
 <h5 id="示例-1"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-1">§</a><a id="examples"></a>示例</h5>
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::sync::Mutex;
 
@@ -301,9 +301,9 @@ thread::spawn(<span class="kw">move </span>|| {
 
 <span class="kw">let _ </span>= thread::spawn(<span class="kw">move </span>|| {
     <span class="kw">let </span>_lock = c_mutex.lock().unwrap();
-    <span class="macro">panic!</span>(); <span class="comment">// the mutex gets poisoned
+    <span class="macro">panic!</span>(); <span class="comment">// 这个互斥锁被毒化
 </span>}).join();
-<span class="macro">assert_eq!</span>(mutex.is_poisoned(), <span class="bool-val">true</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::sync::%7BArc,+Mutex%7D;%0A++++use+std::thread;%0A++++%0A++++let+mutex+=+Arc::new(Mutex::new(0));%0A++++let+c_mutex+=+Arc::clone(%26mutex);%0A++++%0A++++let+_+=+thread::spawn(move+%7C%7C+%7B%0A++++++++let+_lock+=+c_mutex.lock().unwrap();%0A++++++++panic!();+//+the+mutex+gets+poisoned%0A++++%7D).join();%0A++++assert_eq!(mutex.is_poisoned(),+true);%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.clear_poison" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.77.0">1.77.0</span> · <a class="src" href="../../../src/std/sync/poison/mutex.rs.html#635-637">Source</a></span><h4 class="code-header">pub fn <a href="#method.clear_poison" class="fn">clear_poison</a>(&amp;self)</h4></section></summary><div class="docblock"><p>清除一把互斥锁的毒化状态。</p>
+<span class="macro">assert_eq!</span>(mutex.is_poisoned(), <span class="bool-val">true</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::sync::%7BArc,+Mutex%7D;%0A++++use+std::thread;%0A++++%0A++++let+mutex+=+Arc::new(Mutex::new(0));%0A++++let+c_mutex+=+Arc::clone(%26mutex);%0A++++%0A++++let+_+=+thread::spawn(move+%7C%7C+%7B%0A++++++++let+_lock+=+c_mutex.lock().unwrap();%0A++++++++panic!();+//+%E8%BF%99%E4%B8%AA%E4%BA%92%E6%96%A5%E9%94%81%E8%A2%AB%E6%AF%92%E5%8C%96%0A++++%7D).join();%0A++++assert_eq!(mutex.is_poisoned(),+true);%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.clear_poison" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.77.0">1.77.0</span> · <a class="src" href="../../../src/std/sync/poison/mutex.rs.html#635-637">Source</a></span><h4 class="code-header">pub fn <a href="#method.clear_poison" class="fn">clear_poison</a>(&amp;self)</h4></section></summary><div class="docblock"><p>清除一把互斥锁的毒化状态。</p>
 <p>如果互斥锁被毒化了，它会一直保持毒化状态，直到调用这个函数。这样
 就可以从毒化状态中恢复，并把它标记为已经恢复。例如，如果
 这个值被一个已知正确的值覆盖了，那么这把互斥锁就可以被标记为
@@ -318,7 +318,7 @@ thread::spawn(<span class="kw">move </span>|| {
 
 <span class="kw">let _ </span>= thread::spawn(<span class="kw">move </span>|| {
     <span class="kw">let </span>_lock = c_mutex.lock().unwrap();
-    <span class="macro">panic!</span>(); <span class="comment">// the mutex gets poisoned
+    <span class="macro">panic!</span>(); <span class="comment">// 这个互斥锁被毒化
 </span>}).join();
 
 <span class="macro">assert_eq!</span>(mutex.is_poisoned(), <span class="bool-val">true</span>);
@@ -328,7 +328,7 @@ thread::spawn(<span class="kw">move </span>|| {
     e.into_inner()
 });
 <span class="macro">assert_eq!</span>(mutex.is_poisoned(), <span class="bool-val">false</span>);
-<span class="macro">assert_eq!</span>(<span class="kw-2">*</span>x, <span class="number">1</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::sync::%7BArc,+Mutex%7D;%0A++++use+std::thread;%0A++++%0A++++let+mutex+=+Arc::new(Mutex::new(0));%0A++++let+c_mutex+=+Arc::clone(%26mutex);%0A++++%0A++++let+_+=+thread::spawn(move+%7C%7C+%7B%0A++++++++let+_lock+=+c_mutex.lock().unwrap();%0A++++++++panic!();+//+the+mutex+gets+poisoned%0A++++%7D).join();%0A++++%0A++++assert_eq!(mutex.is_poisoned(),+true);%0A++++let+x+=+mutex.lock().unwrap_or_else(%7Cmut+e%7C+%7B%0A++++++++**e.get_mut()+=+1;%0A++++++++mutex.clear_poison();%0A++++++++e.into_inner()%0A++++%7D);%0A++++assert_eq!(mutex.is_poisoned(),+false);%0A++++assert_eq!(*x,+1);%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.get_mut" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.6.0">1.6.0</span> · <a class="src" href="../../../src/std/sync/poison/mutex.rs.html#664-667">Source</a></span><h4 class="code-header">pub fn <a href="#method.get_mut" class="fn">get_mut</a>(&amp;mut self) -&gt; <a class="type" href="../type.LockResult.html" title="type std::sync::LockResult">LockResult</a>&lt;<a class="primitive" href="../../primitive.reference.html">&amp;mut T</a>&gt;</h4></section></summary><div class="docblock"><p>返回一个指向底层数据的可变引用。</p>
+<span class="macro">assert_eq!</span>(<span class="kw-2">*</span>x, <span class="number">1</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::sync::%7BArc,+Mutex%7D;%0A++++use+std::thread;%0A++++%0A++++let+mutex+=+Arc::new(Mutex::new(0));%0A++++let+c_mutex+=+Arc::clone(%26mutex);%0A++++%0A++++let+_+=+thread::spawn(move+%7C%7C+%7B%0A++++++++let+_lock+=+c_mutex.lock().unwrap();%0A++++++++panic!();+//+%E8%BF%99%E4%B8%AA%E4%BA%92%E6%96%A5%E9%94%81%E8%A2%AB%E6%AF%92%E5%8C%96%0A++++%7D).join();%0A++++%0A++++assert_eq!(mutex.is_poisoned(),+true);%0A++++let+x+=+mutex.lock().unwrap_or_else(%7Cmut+e%7C+%7B%0A++++++++**e.get_mut()+=+1;%0A++++++++mutex.clear_poison();%0A++++++++e.into_inner()%0A++++%7D);%0A++++assert_eq!(mutex.is_poisoned(),+false);%0A++++assert_eq!(*x,+1);%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.get_mut" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.6.0">1.6.0</span> · <a class="src" href="../../../src/std/sync/poison/mutex.rs.html#664-667">Source</a></span><h4 class="code-header">pub fn <a href="#method.get_mut" class="fn">get_mut</a>(&amp;mut self) -&gt; <a class="type" href="../type.LockResult.html" title="type std::sync::LockResult">LockResult</a>&lt;<a class="primitive" href="../../primitive.reference.html">&amp;mut T</a>&gt;</h4></section></summary><div class="docblock"><p>返回一个指向底层数据的可变引用。</p>
 <p>由于这个调用是可变地借用 <code>Mutex</code>，所以实际上不需要
 加锁——这个可变借用从静态上保证了不会有新的锁被获取，
 只要这个引用还存在。注意，这个方法不会清除之前被丢弃的任何锁

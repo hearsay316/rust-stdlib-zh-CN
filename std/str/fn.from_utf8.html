@@ -23,31 +23,31 @@ UTF-8，然后再做转换。</p>
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::str;
 
-<span class="comment">// some bytes, in a vector
+<span class="comment">// 一些字节，放在一个向量（能自动变长的列表）里
 </span><span class="kw">let </span>sparkle_heart = <span class="macro">vec!</span>[<span class="number">240</span>, <span class="number">159</span>, <span class="number">146</span>, <span class="number">150</span>];
 
-<span class="comment">// We can use the ? (try) operator to check if the bytes are valid
+<span class="comment">// 我们可以用 ?（try）运算符来检查这些字节是否有效
 </span><span class="kw">let </span>sparkle_heart = str::from_utf8(<span class="kw-2">&amp;</span>sparkle_heart)<span class="question-mark">?</span>;
 
-<span class="macro">assert_eq!</span>(<span class="string">"💖"</span>, sparkle_heart);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B+fn+_inner()+-%3E+core::result::Result%3C(),+impl+core::fmt::Debug%3E+%7B%0A++++use+std::str;%0A++++%0A++++//+some+bytes,+in+a+vector%0A++++let+sparkle_heart+=+vec!%5B240,+159,+146,+150%5D;%0A++++%0A++++//+We+can+use+the+?+(try)+operator+to+check+if+the+bytes+are+valid%0A++++let+sparkle_heart+=+str::from_utf8(%26sparkle_heart)?;%0A++++%0A++++assert_eq!(%22%F0%9F%92%96%22,+sparkle_heart);%0A++++Ok::%3C_,+str::Utf8Error%3E(())%0A%7D+_inner().unwrap()+%7D&amp;edition=2024"></a></div>
+<span class="macro">assert_eq!</span>(<span class="string">"💖"</span>, sparkle_heart);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B+fn+_inner()+-%3E+core::result::Result%3C(),+impl+core::fmt::Debug%3E+%7B%0A++++use+std::str;%0A++++%0A++++//+%E4%B8%80%E4%BA%9B%E5%AD%97%E8%8A%82%EF%BC%8C%E6%94%BE%E5%9C%A8%E4%B8%80%E4%B8%AA%E5%90%91%E9%87%8F%EF%BC%88%E8%83%BD%E8%87%AA%E5%8A%A8%E5%8F%98%E9%95%BF%E7%9A%84%E5%88%97%E8%A1%A8%EF%BC%89%E9%87%8C%0A++++let+sparkle_heart+=+vec!%5B240,+159,+146,+150%5D;%0A++++%0A++++//+%E6%88%91%E4%BB%AC%E5%8F%AF%E4%BB%A5%E7%94%A8+?%EF%BC%88try%EF%BC%89%E8%BF%90%E7%AE%97%E7%AC%A6%E6%9D%A5%E6%A3%80%E6%9F%A5%E8%BF%99%E4%BA%9B%E5%AD%97%E8%8A%82%E6%98%AF%E5%90%A6%E6%9C%89%E6%95%88%0A++++let+sparkle_heart+=+str::from_utf8(%26sparkle_heart)?;%0A++++%0A++++assert_eq!(%22%F0%9F%92%96%22,+sparkle_heart);%0A++++Ok::%3C_,+str::Utf8Error%3E(())%0A%7D+_inner().unwrap()+%7D&amp;edition=2024"></a></div>
 <p>不正确的字节：</p>
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::str;
 
-<span class="comment">// some invalid bytes, in a vector
+<span class="comment">// 一些无效的字节，放在一个向量里
 </span><span class="kw">let </span>sparkle_heart = <span class="macro">vec!</span>[<span class="number">0</span>, <span class="number">159</span>, <span class="number">146</span>, <span class="number">150</span>];
 
-<span class="macro">assert!</span>(str::from_utf8(<span class="kw-2">&amp;</span>sparkle_heart).is_err());</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::str;%0A++++%0A++++//+some+invalid+bytes,+in+a+vector%0A++++let+sparkle_heart+=+vec!%5B0,+159,+146,+150%5D;%0A++++%0A++++assert!(str::from_utf8(%26sparkle_heart).is_err());%0A%7D&amp;edition=2024"></a></div>
+<span class="macro">assert!</span>(str::from_utf8(<span class="kw-2">&amp;</span>sparkle_heart).is_err());</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::str;%0A++++%0A++++//+%E4%B8%80%E4%BA%9B%E6%97%A0%E6%95%88%E7%9A%84%E5%AD%97%E8%8A%82%EF%BC%8C%E6%94%BE%E5%9C%A8%E4%B8%80%E4%B8%AA%E5%90%91%E9%87%8F%E9%87%8C%0A++++let+sparkle_heart+=+vec!%5B0,+159,+146,+150%5D;%0A++++%0A++++assert!(str::from_utf8(%26sparkle_heart).is_err());%0A%7D&amp;edition=2024"></a></div>
 <p>关于可能返回的错误种类，更多细节请参阅 <a href="struct.Utf8Error.html" title="struct std::str::Utf8Error"><code>Utf8Error</code></a> 的
 文档。</p>
 <p>一个“栈上分配的字符串”：</p>
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::str;
 
-<span class="comment">// some bytes, in a stack-allocated array
+<span class="comment">// 一些字节，放在一个分配在栈上的数组里
 </span><span class="kw">let </span>sparkle_heart = [<span class="number">240</span>, <span class="number">159</span>, <span class="number">146</span>, <span class="number">150</span>];
 
-<span class="comment">// We know these bytes are valid, so just use `unwrap()`.
+<span class="comment">// 我们知道这些字节是有效的，所以直接用 `unwrap()` 就行。
 </span><span class="kw">let </span>sparkle_heart: <span class="kw-2">&amp;</span>str = str::from_utf8(<span class="kw-2">&amp;</span>sparkle_heart).unwrap();
 
-<span class="macro">assert_eq!</span>(<span class="string">"💖"</span>, sparkle_heart);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::str;%0A++++%0A++++//+some+bytes,+in+a+stack-allocated+array%0A++++let+sparkle_heart+=+%5B240,+159,+146,+150%5D;%0A++++%0A++++//+We+know+these+bytes+are+valid,+so+just+use+%60unwrap()%60.%0A++++let+sparkle_heart:+%26str+=+str::from_utf8(%26sparkle_heart).unwrap();%0A++++%0A++++assert_eq!(%22%F0%9F%92%96%22,+sparkle_heart);%0A%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>
+<span class="macro">assert_eq!</span>(<span class="string">"💖"</span>, sparkle_heart);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::str;%0A++++%0A++++//+%E4%B8%80%E4%BA%9B%E5%AD%97%E8%8A%82%EF%BC%8C%E6%94%BE%E5%9C%A8%E4%B8%80%E4%B8%AA%E5%88%86%E9%85%8D%E5%9C%A8%E6%A0%88%E4%B8%8A%E7%9A%84%E6%95%B0%E7%BB%84%E9%87%8C%0A++++let+sparkle_heart+=+%5B240,+159,+146,+150%5D;%0A++++%0A++++//+%E6%88%91%E4%BB%AC%E7%9F%A5%E9%81%93%E8%BF%99%E4%BA%9B%E5%AD%97%E8%8A%82%E6%98%AF%E6%9C%89%E6%95%88%E7%9A%84%EF%BC%8C%E6%89%80%E4%BB%A5%E7%9B%B4%E6%8E%A5%E7%94%A8+%60unwrap()%60+%E5%B0%B1%E8%A1%8C%E3%80%82%0A++++let+sparkle_heart:+%26str+=+str::from_utf8(%26sparkle_heart).unwrap();%0A++++%0A++++assert_eq!(%22%F0%9F%92%96%22,+sparkle_heart);%0A%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>

@@ -42,15 +42,15 @@ release-acquire（释放-获取）同步模式（图示请参阅 <a href="fn.fen
 
 <span class="kw">fn </span>main() {
     <span class="kw">unsafe </span>{ IMPORTANT_VARIABLE = <span class="number">42 </span>};
-    <span class="comment">// Marks earlier writes as being released with future relaxed stores.
+    <span class="comment">// 把更早的写入标记为随之后的 relaxed 存储一起释放（release）。
     </span>compiler_fence(Ordering::Release);
     IS_READY.store(<span class="bool-val">true</span>, Ordering::Relaxed);
 }
 
 <span class="kw">fn </span>signal_handler() {
     <span class="kw">if </span>IS_READY.load(Ordering::Relaxed) {
-        <span class="comment">// Acquires writes that were released with relaxed stores that we read from.
+        <span class="comment">// 获取（acquire）那些随我们所读的 relaxed 存储一起被释放的写入。
         </span>compiler_fence(Ordering::Acquire);
         <span class="macro">assert_eq!</span>(<span class="kw">unsafe </span>{ IMPORTANT_VARIABLE }, <span class="number">42</span>);
     }
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+std::sync::atomic::AtomicBool;%0Ause+std::sync::atomic::Ordering;%0Ause+std::sync::atomic::compiler_fence;%0A%0Astatic+mut+IMPORTANT_VARIABLE:+usize+=+0;%0Astatic+IS_READY:+AtomicBool+=+AtomicBool::new(false);%0A%0Afn+main()+%7B%0A++++unsafe+%7B+IMPORTANT_VARIABLE+=+42+%7D;%0A++++//+Marks+earlier+writes+as+being+released+with+future+relaxed+stores.%0A++++compiler_fence(Ordering::Release);%0A++++IS_READY.store(true,+Ordering::Relaxed);%0A%7D%0A%0Afn+signal_handler()+%7B%0A++++if+IS_READY.load(Ordering::Relaxed)+%7B%0A++++++++//+Acquires+writes+that+were+released+with+relaxed+stores+that+we+read+from.%0A++++++++compiler_fence(Ordering::Acquire);%0A++++++++assert_eq!(unsafe+%7B+IMPORTANT_VARIABLE+%7D,+42);%0A++++%7D%0A%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+std::sync::atomic::AtomicBool;%0Ause+std::sync::atomic::Ordering;%0Ause+std::sync::atomic::compiler_fence;%0A%0Astatic+mut+IMPORTANT_VARIABLE:+usize+=+0;%0Astatic+IS_READY:+AtomicBool+=+AtomicBool::new(false);%0A%0Afn+main()+%7B%0A++++unsafe+%7B+IMPORTANT_VARIABLE+=+42+%7D;%0A++++//+%E6%8A%8A%E6%9B%B4%E6%97%A9%E7%9A%84%E5%86%99%E5%85%A5%E6%A0%87%E8%AE%B0%E4%B8%BA%E9%9A%8F%E4%B9%8B%E5%90%8E%E7%9A%84+relaxed+%E5%AD%98%E5%82%A8%E4%B8%80%E8%B5%B7%E9%87%8A%E6%94%BE%EF%BC%88release%EF%BC%89%E3%80%82%0A++++compiler_fence(Ordering::Release);%0A++++IS_READY.store(true,+Ordering::Relaxed);%0A%7D%0A%0Afn+signal_handler()+%7B%0A++++if+IS_READY.load(Ordering::Relaxed)+%7B%0A++++++++//+%E8%8E%B7%E5%8F%96%EF%BC%88acquire%EF%BC%89%E9%82%A3%E4%BA%9B%E9%9A%8F%E6%88%91%E4%BB%AC%E6%89%80%E8%AF%BB%E7%9A%84+relaxed+%E5%AD%98%E5%82%A8%E4%B8%80%E8%B5%B7%E8%A2%AB%E9%87%8A%E6%94%BE%E7%9A%84%E5%86%99%E5%85%A5%E3%80%82%0A++++++++compiler_fence(Ordering::Acquire);%0A++++++++assert_eq!(unsafe+%7B+IMPORTANT_VARIABLE+%7D,+42);%0A++++%7D%0A%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>

@@ -30,20 +30,20 @@ intrinsic，最关键的就是：
 #![feature(core_intrinsics)]
 </span><span class="kw">use </span>std::intrinsics::const_eval_select;
 
-<span class="comment">// Standard library
+<span class="comment">// 标准库
 </span><span class="kw">pub const fn </span>inconsistent() -&gt; i32 {
     <span class="kw">fn </span>runtime() -&gt; i32 { <span class="number">1 </span>}
     <span class="kw">const fn </span>compiletime() -&gt; i32 { <span class="number">2 </span>}
 
-    <span class="comment">// ⚠ This code violates the required equivalence of `compiletime`
-    // and `runtime`.
+    <span class="comment">// ⚠ 这段代码违反了 `compiletime`
+    // 与 `runtime` 必须等价的要求。
     </span>const_eval_select((), compiletime, runtime)
 }
 
-<span class="comment">// User Crate
+<span class="comment">// 用户 crate
 </span><span class="kw">const </span>X: i32 = inconsistent();
 <span class="kw">let </span>x = inconsistent();
-<span class="macro">assert_eq!</span>(x, X);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(const_eval_select)%5D%0A%23!%5Bfeature(core_intrinsics)%5D%0A%23!%5Ballow(internal_features)%5D%0A%0Afn+main()+%7B%0A++++use+std::intrinsics::const_eval_select;%0A++++%0A++++//+Standard+library%0A++++pub+const+fn+inconsistent()+-%3E+i32+%7B%0A++++++++fn+runtime()+-%3E+i32+%7B+1+%7D%0A++++++++const+fn+compiletime()+-%3E+i32+%7B+2+%7D%0A++++%0A++++++++//+%E2%9A%A0+This+code+violates+the+required+equivalence+of+%60compiletime%60%0A++++++++//+and+%60runtime%60.%0A++++++++const_eval_select((),+compiletime,+runtime)%0A++++%7D%0A++++%0A++++//+User+Crate%0A++++const+X:+i32+=+inconsistent();%0A++++let+x+=+inconsistent();%0A++++assert_eq!(x,+X);%0A%7D&amp;version=nightly&amp;edition=2024"></a></div>
+<span class="macro">assert_eq!</span>(x, X);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(const_eval_select)%5D%0A%23!%5Bfeature(core_intrinsics)%5D%0A%23!%5Ballow(internal_features)%5D%0A%0Afn+main()+%7B%0A++++use+std::intrinsics::const_eval_select;%0A++++%0A++++//+%E6%A0%87%E5%87%86%E5%BA%93%0A++++pub+const+fn+inconsistent()+-%3E+i32+%7B%0A++++++++fn+runtime()+-%3E+i32+%7B+1+%7D%0A++++++++const+fn+compiletime()+-%3E+i32+%7B+2+%7D%0A++++%0A++++++++//+%E2%9A%A0+%E8%BF%99%E6%AE%B5%E4%BB%A3%E7%A0%81%E8%BF%9D%E5%8F%8D%E4%BA%86+%60compiletime%60%0A++++++++//+%E4%B8%8E+%60runtime%60+%E5%BF%85%E9%A1%BB%E7%AD%89%E4%BB%B7%E7%9A%84%E8%A6%81%E6%B1%82%E3%80%82%0A++++++++const_eval_select((),+compiletime,+runtime)%0A++++%7D%0A++++%0A++++//+%E7%94%A8%E6%88%B7+crate%0A++++const+X:+i32+=+inconsistent();%0A++++let+x+=+inconsistent();%0A++++assert_eq!(x,+X);%0A%7D&amp;version=nightly&amp;edition=2024"></a></div>
 <p>目前，这样的断言总是会成功；在 Rust 做出
 别的决定之前，都不应该违反这条原则。</p>
 </div></details></section></div></main></body></html>

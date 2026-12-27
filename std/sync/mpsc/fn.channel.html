@@ -16,12 +16,12 @@
 
 <span class="kw">let </span>(sender, receiver) = channel();
 
-<span class="comment">// Spawn off an expensive computation
+<span class="comment">// 另起一个线程，做一项很耗时的计算
 </span>thread::spawn(<span class="kw">move </span>|| {
     sender.send(expensive_computation()).unwrap();
 });
 
-<span class="comment">// Do some useful work for a while
+<span class="comment">// 先做一会儿有用的工作
 
-// Let's see what that answer was
-</span><span class="macro">println!</span>(<span class="string">"{:?}"</span>, receiver.recv().unwrap());</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::sync::mpsc::channel;%0A++++use+std::thread;%0A++++%0A++++let+(sender,+receiver)+=+channel();%0A++++%0A++++//+Spawn+off+an+expensive+computation%0A++++thread::spawn(move+%7C%7C+%7B%0A++++++fn+expensive_computation()+%7B%7D%0A++++++++sender.send(expensive_computation()).unwrap();%0A++++%7D);%0A++++%0A++++//+Do+some+useful+work+for+a+while%0A++++%0A++++//+Let's+see+what+that+answer+was%0A++++println!(%22%7B:?%7D%22,+receiver.recv().unwrap());%0A%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>
+// 来看看刚才那个答案是什么
+</span><span class="macro">println!</span>(<span class="string">"{:?}"</span>, receiver.recv().unwrap());</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::sync::mpsc::channel;%0A++++use+std::thread;%0A++++%0A++++let+(sender,+receiver)+=+channel();%0A++++%0A++++//+%E5%8F%A6%E8%B5%B7%E4%B8%80%E4%B8%AA%E7%BA%BF%E7%A8%8B%EF%BC%8C%E5%81%9A%E4%B8%80%E9%A1%B9%E5%BE%88%E8%80%97%E6%97%B6%E7%9A%84%E8%AE%A1%E7%AE%97%0A++++thread::spawn(move+%7C%7C+%7B%0A++++++fn+expensive_computation()+%7B%7D%0A++++++++sender.send(expensive_computation()).unwrap();%0A++++%7D);%0A++++%0A++++//+%E5%85%88%E5%81%9A%E4%B8%80%E4%BC%9A%E5%84%BF%E6%9C%89%E7%94%A8%E7%9A%84%E5%B7%A5%E4%BD%9C%0A++++%0A++++//+%E6%9D%A5%E7%9C%8B%E7%9C%8B%E5%88%9A%E6%89%8D%E9%82%A3%E4%B8%AA%E7%AD%94%E6%A1%88%E6%98%AF%E4%BB%80%E4%B9%88%0A++++println!(%22%7B:?%7D%22,+receiver.recv().unwrap());%0A%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>

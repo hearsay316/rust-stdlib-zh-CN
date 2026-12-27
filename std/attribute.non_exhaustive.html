@@ -4,35 +4,35 @@
 已有代码的前提下添加新字段或新变体。</p>
 <p>对于枚举，在定义它的 crate 之外，代码做匹配时必须带一个通配分支（匹配其余所有情况的那种分支）：</p>
 
-<div class="example-wrap ignore"><a href="#" class="tooltip" title="This example is not tested">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="comment">// in crate `errors`:
+<div class="example-wrap ignore"><a href="#" class="tooltip" title="This example is not tested">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="comment">// 在 `errors` 这个 crate（包）中：
 </span><span class="attr">#[non_exhaustive]
 </span><span class="kw">pub enum </span>ConnectionError {
     Refused,
     Timeout,
 }
 
-<span class="comment">// in another crate:
+<span class="comment">// 在另一个 crate 中：
 </span><span class="kw">use </span>errors::ConnectionError;
 
 <span class="kw">match </span>error {
     ConnectionError::Refused =&gt; <span class="macro">println!</span>(<span class="string">"connection refused"</span>),
     ConnectionError::Timeout =&gt; <span class="macro">println!</span>(<span class="string">"timed out"</span>),
-    <span class="kw">_ </span>=&gt; <span class="macro">println!</span>(<span class="string">"other error"</span>), <span class="comment">// required because of #[non_exhaustive]
-</span>}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++//+in+crate+%60errors%60:%0A++++%23%5Bnon_exhaustive%5D%0A++++pub+enum+ConnectionError+%7B%0A++++++++Refused,%0A++++++++Timeout,%0A++++%7D%0A++++%0A++++//+in+another+crate:%0A++++use+errors::ConnectionError;%0A++++%0A++++match+error+%7B%0A++++++++ConnectionError::Refused+=%3E+println!(%22connection+refused%22),%0A++++++++ConnectionError::Timeout+=%3E+println!(%22timed+out%22),%0A++++++++_+=%3E+println!(%22other+error%22),+//+required+because+of+%23%5Bnon_exhaustive%5D%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+    <span class="kw">_ </span>=&gt; <span class="macro">println!</span>(<span class="string">"other error"</span>), <span class="comment">// 因为有 #[non_exhaustive]，这是必需的
+</span>}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++//+%E5%9C%A8+%60errors%60+%E8%BF%99%E4%B8%AA+crate%EF%BC%88%E5%8C%85%EF%BC%89%E4%B8%AD%EF%BC%9A%0A++++%23%5Bnon_exhaustive%5D%0A++++pub+enum+ConnectionError+%7B%0A++++++++Refused,%0A++++++++Timeout,%0A++++%7D%0A++++%0A++++//+%E5%9C%A8%E5%8F%A6%E4%B8%80%E4%B8%AA+crate+%E4%B8%AD%EF%BC%9A%0A++++use+errors::ConnectionError;%0A++++%0A++++match+error+%7B%0A++++++++ConnectionError::Refused+=%3E+println!(%22connection+refused%22),%0A++++++++ConnectionError::Timeout+=%3E+println!(%22timed+out%22),%0A++++++++_+=%3E+println!(%22other+error%22),+//+%E5%9B%A0%E4%B8%BA%E6%9C%89+%23%5Bnon_exhaustive%5D%EF%BC%8C%E8%BF%99%E6%98%AF%E5%BF%85%E9%9C%80%E7%9A%84%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
 <p>对于结构体，在定义它的 crate 之外，代码不能用结构体字面量
 语法（直接写出各个字段来创建一个值的写法）创建实例：</p>
 
-<div class="example-wrap ignore"><a href="#" class="tooltip" title="This example is not tested">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="comment">// in crate `config`:
+<div class="example-wrap ignore"><a href="#" class="tooltip" title="This example is not tested">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="comment">// 在 `config` 这个 crate（包）中：
 </span><span class="attr">#[non_exhaustive]
 </span><span class="kw">pub struct </span>Config {
     <span class="kw">pub </span>width: u32,
     <span class="kw">pub </span>height: u32,
 }
 
-<span class="comment">// in another crate:
+<span class="comment">// 在另一个 crate 中：
 </span><span class="kw">use </span>config::Config;
 
-<span class="kw">let </span>c = Config { width: <span class="number">800</span>, height: <span class="number">600 </span>}; <span class="comment">// ERROR: cannot construct</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++//+in+crate+%60config%60:%0A++++%23%5Bnon_exhaustive%5D%0A++++pub+struct+Config+%7B%0A++++++++pub+width:+u32,%0A++++++++pub+height:+u32,%0A++++%7D%0A++++%0A++++//+in+another+crate:%0A++++use+config::Config;%0A++++%0A++++let+c+=+Config+%7B+width:+800,+height:+600+%7D;%0A%7D&amp;edition=2024"></a></div>
+<span class="kw">let </span>c = Config { width: <span class="number">800</span>, height: <span class="number">600 </span>}; <span class="comment">// 错误：无法构造</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++//+%E5%9C%A8+%60config%60+%E8%BF%99%E4%B8%AA+crate%EF%BC%88%E5%8C%85%EF%BC%89%E4%B8%AD%EF%BC%9A%0A++++%23%5Bnon_exhaustive%5D%0A++++pub+struct+Config+%7B%0A++++++++pub+width:+u32,%0A++++++++pub+height:+u32,%0A++++%7D%0A++++%0A++++//+%E5%9C%A8%E5%8F%A6%E4%B8%80%E4%B8%AA+crate+%E4%B8%AD%EF%BC%9A%0A++++use+config::Config;%0A++++%0A++++let+c+=+Config+%7B+width:+800,+height:+600+%7D;%0A%7D&amp;edition=2024"></a></div>
 <p>在定义它的 crate 内部，仍然允许穷尽匹配（列出所有变体，不带通配分支）和直接构造。</p>
 <p>更多信息请看 Rust 参考手册（Reference）里关于 <a href="../reference/attributes/type_system.html#the-non_exhaustive-attribute"><code>non_exhaustive</code> 属性</a> 的说明。</p>
 </div></details></section></div></main></body></html>

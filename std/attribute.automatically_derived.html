@@ -3,11 +3,11 @@
 诊断 lint（编译器和工具做的代码检查，例如 <a href="https://github.com/rust-lang/rust-clippy">Clippy</a>）可以用它来识别这些自动生成的实现。</p>
 <p>示例：</p>
 
-<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// Given #[derive(Clone)] on struct Example, the derive macro may produce:
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// 假设结构体 Example 上有 #[derive(Clone)]，derive 宏可能会生成：
 </span><span class="attr">#[automatically_derived]
 </span><span class="kw">impl </span>::core::clone::Clone <span class="kw">for </span>Example {
     <span class="kw">fn </span>clone(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; <span class="self">Self </span>{ Example }
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++//+Given+%23%5Bderive(Clone)%5D+on+struct+Example,+the+derive+macro+may+produce:%0A++++%23%5Bautomatically_derived%5D%0A++++impl+::core::clone::Clone+for+Example+%7B%0A++++++++fn+clone(%26self)+-%3E+Self+%7B+Example+%7D%0A++++%7D%0A++++struct+Example;%0A%7D&amp;edition=2024"></a></div>
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++//+%E5%81%87%E8%AE%BE%E7%BB%93%E6%9E%84%E4%BD%93+Example+%E4%B8%8A%E6%9C%89+%23%5Bderive(Clone)%5D%EF%BC%8Cderive+%E5%AE%8F%E5%8F%AF%E8%83%BD%E4%BC%9A%E7%94%9F%E6%88%90%EF%BC%9A%0A++++%23%5Bautomatically_derived%5D%0A++++impl+::core::clone::Clone+for+Example+%7B%0A++++++++fn+clone(%26self)+-%3E+Self+%7B+Example+%7D%0A++++%7D%0A++++struct+Example;%0A%7D&amp;edition=2024"></a></div>
 <p>这个属性只能标在 <code>impl</code> 块上。</p>
 <p>因为宏生成的代码会成为调用这个宏的 crate 的源代码的一部分，
 所以针对展开后的宏代码的诊断 lint，会在调用方的
@@ -17,11 +17,11 @@
 调用方写的（工具也就不该为它显示警告）。</p>
 <p>例如，下面这个 <code>impl</code> 块没有加 <code>#[automatically_derived]</code>：</p>
 
-<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// Suppose this impl block is the output of a derive macro
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// 假设下面这个 impl 块是某个 derive 宏的输出
 </span><span class="kw">impl </span>::core::cmp::PartialEq <span class="kw">for </span>Example {
     <span class="kw">fn </span>eq(<span class="kw-2">&amp;</span><span class="self">self</span>, other: <span class="kw-2">&amp;</span><span class="self">Self</span>) -&gt; bool { <span class="bool-val">true </span>}
     <span class="kw">fn </span>ne(<span class="kw-2">&amp;</span><span class="self">self</span>, other: <span class="kw-2">&amp;</span><span class="self">Self</span>) -&gt; bool { !(<span class="self">self </span>== other) }
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++//+Suppose+this+impl+block+is+the+output+of+a+derive+macro%0A++++impl+::core::cmp::PartialEq+for+Example+%7B%0A++++++++fn+eq(%26self,+other:+%26Self)+-%3E+bool+%7B+true+%7D%0A++++++++fn+ne(%26self,+other:+%26Self)+-%3E+bool+%7B+!(self+==+other)+%7D%0A++++%7D%0A++++struct+Example;%0A%7D&amp;edition=2024"></a></div>
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++//+%E5%81%87%E8%AE%BE%E4%B8%8B%E9%9D%A2%E8%BF%99%E4%B8%AA+impl+%E5%9D%97%E6%98%AF%E6%9F%90%E4%B8%AA+derive+%E5%AE%8F%E7%9A%84%E8%BE%93%E5%87%BA%0A++++impl+::core::cmp::PartialEq+for+Example+%7B%0A++++++++fn+eq(%26self,+other:+%26Self)+-%3E+bool+%7B+true+%7D%0A++++++++fn+ne(%26self,+other:+%26Self)+-%3E+bool+%7B+!(self+==+other)+%7D%0A++++%7D%0A++++struct+Example;%0A%7D&amp;edition=2024"></a></div>
 <p>在上面的例子中，Clippy 会给出下面这样的警告：</p>
 <div class="example-wrap"><pre class="language-text"><code>warning: re-implementing `PartialEq::ne` is unnecessary
  --&gt; src/lib.rs:7:9
@@ -34,12 +34,12 @@
 <p>不过，如果把派生宏写成下面这样，让它把 <code>#[automatically_derived]</code> 输出到
 <code>impl</code> 块上，那么 Clippy 就不会给出上面那个 <code>partialeq_ne_impl</code> lint：</p>
 
-<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// Suppose this impl block is the output of a derive macro
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// 假设下面这个 impl 块是某个 derive 宏的输出
 </span><span class="attr">#[automatically_derived]
 </span><span class="kw">impl </span>::core::cmp::PartialEq <span class="kw">for </span>Example {
     <span class="kw">fn </span>eq(<span class="kw-2">&amp;</span><span class="self">self</span>, other: <span class="kw-2">&amp;</span><span class="self">Self</span>) -&gt; bool { <span class="bool-val">true </span>}
     <span class="kw">fn </span>ne(<span class="kw-2">&amp;</span><span class="self">self</span>, other: <span class="kw-2">&amp;</span><span class="self">Self</span>) -&gt; bool { !(<span class="self">self </span>== other) }
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++//+Suppose+this+impl+block+is+the+output+of+a+derive+macro%0A++++%23%5Bautomatically_derived%5D%0A++++impl+::core::cmp::PartialEq+for+Example+%7B%0A++++++++fn+eq(%26self,+other:+%26Self)+-%3E+bool+%7B+true+%7D%0A++++++++fn+ne(%26self,+other:+%26Self)+-%3E+bool+%7B+!(self+==+other)+%7D%0A++++%7D%0A++++struct+Example;%0A%7D&amp;edition=2024"></a></div>
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++//+%E5%81%87%E8%AE%BE%E4%B8%8B%E9%9D%A2%E8%BF%99%E4%B8%AA+impl+%E5%9D%97%E6%98%AF%E6%9F%90%E4%B8%AA+derive+%E5%AE%8F%E7%9A%84%E8%BE%93%E5%87%BA%0A++++%23%5Bautomatically_derived%5D%0A++++impl+::core::cmp::PartialEq+for+Example+%7B%0A++++++++fn+eq(%26self,+other:+%26Self)+-%3E+bool+%7B+true+%7D%0A++++++++fn+ne(%26self,+other:+%26Self)+-%3E+bool+%7B+!(self+==+other)+%7D%0A++++%7D%0A++++struct+Example;%0A%7D&amp;edition=2024"></a></div>
 <p>相比 <a href="./attribute.allow.html"><code>allow</code></a> 属性，更应该优先使用 <code>automatically_derived</code> 属性，
 来压掉自动生成的代码里那些不该让用户看到的诊断信息。</p>
 <p>更多信息请看 Rust 参考手册（Reference）里关于 <a href="../reference/attributes/derive.html#the-automatically_derived-attribute"><code>automatically_derived</code> 属性</a> 的说明。</p>

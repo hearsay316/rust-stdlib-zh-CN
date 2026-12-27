@@ -6,12 +6,12 @@
 用法的 <code>extern</code> 是不安全的（unsafe），因为我们是在向编译器保证：这些函数声明
 都是正确的。如果它们不正确，使用这些项（item，代码里的一个单元）可能导致未定义行为（Rust 不规定会发生什么）。</p>
 
-<div class="example-wrap ignore"><a href="#" class="tooltip" title="This example is not tested">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="comment">// SAFETY: The function declarations given below are in
-// line with the header files of `my_c_library`.
+<div class="example-wrap ignore"><a href="#" class="tooltip" title="This example is not tested">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="comment">// SAFETY: 下面给出的函数声明
+// 与 `my_c_library` 的头文件是一致的。
 </span><span class="attr">#[link(name = <span class="string">"my_c_library"</span>)]
 </span><span class="kw">unsafe extern </span><span class="string">"C" </span>{
     <span class="kw">fn </span>my_c_function(x: i32) -&gt; bool;
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++//+SAFETY:+The+function+declarations+given+below+are+in%0A++++//+line+with+the+header+files+of+%60my_c_library%60.%0A++++%23%5Blink(name+=+%22my_c_library%22)%5D%0A++++unsafe+extern+%22C%22+%7B%0A++++++++fn+my_c_function(x:+i32)+-%3E+bool;%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++//+SAFETY:+%E4%B8%8B%E9%9D%A2%E7%BB%99%E5%87%BA%E7%9A%84%E5%87%BD%E6%95%B0%E5%A3%B0%E6%98%8E%0A++++//+%E4%B8%8E+%60my_c_library%60+%E7%9A%84%E5%A4%B4%E6%96%87%E4%BB%B6%E6%98%AF%E4%B8%80%E8%87%B4%E7%9A%84%E3%80%82%0A++++%23%5Blink(name+=+%22my_c_library%22)%5D%0A++++unsafe+extern+%22C%22+%7B%0A++++++++fn+my_c_function(x:+i32)+-%3E+bool;%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
 <p>这段代码在运行时会尝试链接（link，把要用到的外部库接进程序里）<code>libmy_c_library.so</code>（在类 Unix 系统上）和
 <code>my_c_library.dll</code>（在 Windows 上），如果找不到可以链接的东西，就会 panic（程序报错并中止）。Rust
 代码随后就能像使用其他任何 unsafe 的 Rust 函数一样使用 <code>my_c_function</code>。和非 Rust 语言打交道、使用 FFI，

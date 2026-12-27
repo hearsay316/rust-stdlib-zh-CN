@@ -62,7 +62,7 @@
 <a href=#62 id=62 data-nosnippet>62</a>//! ```
 <a href=#63 id=63 data-nosnippet>63</a>//! use std::path::PathBuf;
 <a href=#64 id=64 data-nosnippet>64</a>//!
-<a href=#65 id=65 data-nosnippet>65</a>//! // This way works...
+<a href=#65 id=65 data-nosnippet>65</a>//! // 这种写法可行……
 <a href=#66 id=66 data-nosnippet>66</a>//! let mut path = PathBuf::from("c:\\");
 <a href=#67 id=67 data-nosnippet>67</a>//!
 <a href=#68 id=68 data-nosnippet>68</a>//! path.push("windows");
@@ -70,8 +70,8 @@
 <a href=#70 id=70 data-nosnippet>70</a>//!
 <a href=#71 id=71 data-nosnippet>71</a>//! path.set_extension("dll");
 <a href=#72 id=72 data-nosnippet>72</a>//!
-<a href=#73 id=73 data-nosnippet>73</a>//! // ... but push is best used if you don't know everything up
-<a href=#74 id=74 data-nosnippet>74</a>//! // front. If you do, this way is better:
+<a href=#73 id=73 data-nosnippet>73</a>//! // ……不过 push 最好用在你不预先知道全部内容
+<a href=#74 id=74 data-nosnippet>74</a>//! // 的时候。如果你预先知道，这种写法更好：
 <a href=#75 id=75 data-nosnippet>75</a>//! let path: PathBuf = ["c:\\", "windows", "system32.dll"].iter().collect();
 <a href=#76 id=76 data-nosnippet>76</a>//! ```
 <a href=#77 id=77 data-nosnippet>77</a>//!
@@ -262,7 +262,7 @@
 <a href=#262 id=262 data-nosnippet>262</a>/// ```
 <a href=#263 id=263 data-nosnippet>263</a>/// use std::path;
 <a href=#264 id=264 data-nosnippet>264</a>///
-<a href=#265 id=265 data-nosnippet>265</a>/// assert!(path::is_separator('/')); // '/' works for both Unix and Windows
+<a href=#265 id=265 data-nosnippet>265</a>/// assert!(path::is_separator('/')); // '/' 在 Unix 和 Windows 上都有效
 <a href=#266 id=266 data-nosnippet>266</a>/// assert!(!path::is_separator('❤'));
 <a href=#267 id=267 data-nosnippet>267</a>/// ```
 <a href=#268 id=268 data-nosnippet>268</a></span><span class="attr">#[must_use]
@@ -1245,7 +1245,7 @@
 <a href=#1245 id=1245 data-nosnippet>1245</a>    /// let mut path = PathBuf::with_capacity(10);
 <a href=#1246 id=1246 data-nosnippet>1246</a>    /// let capacity = path.capacity();
 <a href=#1247 id=1247 data-nosnippet>1247</a>    ///
-<a href=#1248 id=1248 data-nosnippet>1248</a>    /// // This push is done without reallocating
+<a href=#1248 id=1248 data-nosnippet>1248</a>    /// // 这次的 push 没有重新分配（重新申请内存）
 <a href=#1249 id=1249 data-nosnippet>1249</a>    /// path.push(r"C:\");
 <a href=#1250 id=1250 data-nosnippet>1250</a>    ///
 <a href=#1251 id=1251 data-nosnippet>1251</a>    /// assert_eq!(capacity, path.capacity());
@@ -1764,7 +1764,7 @@
 <a href=#1764 id=1764 data-nosnippet>1764</a>    /// path.push("bar");
 <a href=#1765 id=1765 data-nosnippet>1765</a>    /// assert_eq!(path, Path::new("/foo/bar"));
 <a href=#1766 id=1766 data-nosnippet>1766</a>    ///
-<a href=#1767 id=1767 data-nosnippet>1767</a>    /// // OsString's `push` does not add a separator.
+<a href=#1767 id=1767 data-nosnippet>1767</a>    /// // OsString 的 `push` 不会添加分隔符。
 <a href=#1768 id=1768 data-nosnippet>1768</a>    /// path.as_mut_os_string().push("baz");
 <a href=#1769 id=1769 data-nosnippet>1769</a>    /// assert_eq!(path, Path::new("/foo/barbaz"));
 <a href=#1770 id=1770 data-nosnippet>1770</a>    /// ```
@@ -2331,7 +2331,7 @@
 <a href=#2331 id=2331 data-nosnippet>2331</a>/// use std::path::Path;
 <a href=#2332 id=2332 data-nosnippet>2332</a>/// use std::ffi::OsStr;
 <a href=#2333 id=2333 data-nosnippet>2333</a>///
-<a href=#2334 id=2334 data-nosnippet>2334</a>/// // Note: this example does work on Windows
+<a href=#2334 id=2334 data-nosnippet>2334</a>/// // 注意：这个示例在 Windows 上确实可以运行
 <a href=#2335 id=2335 data-nosnippet>2335</a>/// let path = Path::new("./foo/bar.txt");
 <a href=#2336 id=2336 data-nosnippet>2336</a>///
 <a href=#2337 id=2337 data-nosnippet>2337</a>/// let parent = path.parent();
@@ -2753,14 +2753,14 @@
 <a href=#2753 id=2753 data-nosnippet>2753</a>    ///
 <a href=#2754 id=2754 data-nosnippet>2754</a>    /// let path = Path::new("/test/haha/foo.txt");
 <a href=#2755 id=2755 data-nosnippet>2755</a>    ///
-<a href=#2756 id=2756 data-nosnippet>2756</a>    /// // Prefix present - remove it
+<a href=#2756 id=2756 data-nosnippet>2756</a>    /// // 前缀（路径开头的部分）存在——把它去掉
 <a href=#2757 id=2757 data-nosnippet>2757</a>    /// assert_eq!(path.trim_prefix("/"), Path::new("test/haha/foo.txt"));
 <a href=#2758 id=2758 data-nosnippet>2758</a>    /// assert_eq!(path.trim_prefix("/test"), Path::new("haha/foo.txt"));
 <a href=#2759 id=2759 data-nosnippet>2759</a>    /// assert_eq!(path.trim_prefix("/test/"), Path::new("haha/foo.txt"));
 <a href=#2760 id=2760 data-nosnippet>2760</a>    /// assert_eq!(path.trim_prefix("/test/haha/foo.txt"), Path::new(""));
 <a href=#2761 id=2761 data-nosnippet>2761</a>    /// assert_eq!(path.trim_prefix("/test/haha/foo.txt/"), Path::new(""));
 <a href=#2762 id=2762 data-nosnippet>2762</a>    ///
-<a href=#2763 id=2763 data-nosnippet>2763</a>    /// // Prefix absent - return original
+<a href=#2763 id=2763 data-nosnippet>2763</a>    /// // 前缀不存在——返回原来的路径
 <a href=#2764 id=2764 data-nosnippet>2764</a>    /// assert_eq!(path.trim_prefix("test"), path);
 <a href=#2765 id=2765 data-nosnippet>2765</a>    /// assert_eq!(path.trim_prefix("/te"), path);
 <a href=#2766 id=2766 data-nosnippet>2766</a>    /// assert_eq!(path.trim_prefix("/haha"), path);
@@ -2794,8 +2794,8 @@
 <a href=#2794 id=2794 data-nosnippet>2794</a>    /// assert!(path.starts_with("/etc"));
 <a href=#2795 id=2795 data-nosnippet>2795</a>    /// assert!(path.starts_with("/etc/"));
 <a href=#2796 id=2796 data-nosnippet>2796</a>    /// assert!(path.starts_with("/etc/passwd"));
-<a href=#2797 id=2797 data-nosnippet>2797</a>    /// assert!(path.starts_with("/etc/passwd/")); // extra slash is okay
-<a href=#2798 id=2798 data-nosnippet>2798</a>    /// assert!(path.starts_with("/etc/passwd///")); // multiple extra slashes are okay
+<a href=#2797 id=2797 data-nosnippet>2797</a>    /// assert!(path.starts_with("/etc/passwd/")); // 多一个斜杠也没问题
+<a href=#2798 id=2798 data-nosnippet>2798</a>    /// assert!(path.starts_with("/etc/passwd///")); // 多几个斜杠也没问题
 <a href=#2799 id=2799 data-nosnippet>2799</a>    ///
 <a href=#2800 id=2800 data-nosnippet>2800</a>    /// assert!(!path.starts_with("/e"));
 <a href=#2801 id=2801 data-nosnippet>2801</a>    /// assert!(!path.starts_with("/etc/passwd.txt"));
@@ -4094,11 +4094,11 @@
 <a href=#4094 id=4094 data-nosnippet>4094</a>/// fn main() -&gt; std::io::Result&lt;()&gt; {
 <a href=#4095 id=4095 data-nosnippet>4095</a>///     use std::path::{self, Path};
 <a href=#4096 id=4096 data-nosnippet>4096</a>///
-<a href=#4097 id=4097 data-nosnippet>4097</a>///     // Relative to absolute
+<a href=#4097 id=4097 data-nosnippet>4097</a>///     // 从相对路径（从当前位置算起）变成绝对路径（从根目录算起的完整路径）
 <a href=#4098 id=4098 data-nosnippet>4098</a>///     let absolute = path::absolute("foo/./bar")?;
 <a href=#4099 id=4099 data-nosnippet>4099</a>///     assert!(absolute.ends_with("foo/bar"));
 <a href=#4100 id=4100 data-nosnippet>4100</a>///
-<a href=#4101 id=4101 data-nosnippet>4101</a>///     // Absolute to absolute
+<a href=#4101 id=4101 data-nosnippet>4101</a>///     // 从绝对路径变成绝对路径
 <a href=#4102 id=4102 data-nosnippet>4102</a>///     let absolute = path::absolute("/foo//test/.././bar.rs")?;
 <a href=#4103 id=4103 data-nosnippet>4103</a>///     assert_eq!(absolute, Path::new("/foo/test/../bar.rs"));
 <a href=#4104 id=4104 data-nosnippet>4104</a>///     Ok(())
@@ -4114,11 +4114,11 @@
 <a href=#4114 id=4114 data-nosnippet>4114</a>/// fn main() -&gt; std::io::Result&lt;()&gt; {
 <a href=#4115 id=4115 data-nosnippet>4115</a>///     use std::path::{self, Path};
 <a href=#4116 id=4116 data-nosnippet>4116</a>///
-<a href=#4117 id=4117 data-nosnippet>4117</a>///     // Relative to absolute
+<a href=#4117 id=4117 data-nosnippet>4117</a>///     // 从相对路径（从当前位置算起）变成绝对路径（从根目录算起的完整路径）
 <a href=#4118 id=4118 data-nosnippet>4118</a>///     let absolute = path::absolute("foo/./bar")?;
 <a href=#4119 id=4119 data-nosnippet>4119</a>///     assert!(absolute.ends_with(r"foo\bar"));
 <a href=#4120 id=4120 data-nosnippet>4120</a>///
-<a href=#4121 id=4121 data-nosnippet>4121</a>///     // Absolute to absolute
+<a href=#4121 id=4121 data-nosnippet>4121</a>///     // 从绝对路径变成绝对路径
 <a href=#4122 id=4122 data-nosnippet>4122</a>///     let absolute = path::absolute(r"C:\foo//test\..\./bar.rs")?;
 <a href=#4123 id=4123 data-nosnippet>4123</a>///
 <a href=#4124 id=4124 data-nosnippet>4124</a>///     assert_eq!(absolute, Path::new(r"C:\foo\bar.rs"));

@@ -82,13 +82,13 @@ make_string(<span class="number">927</span>, <span class="string">"label"</span>
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">let </span>a = <span class="number">5</span>;
 <span class="kw">let </span>b = <span class="kw-2">&amp;</span>a;
 <span class="macro">println!</span>(<span class="string">"{a:e} {b:p}"</span>); <span class="comment">// =&gt; 5e0 0x7ffe37b7273c</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++let+a+=+5;%0A++++let+b+=+%26a;%0A++++println!(%22%7Ba:e%7D+%7Bb:p%7D%22);%0A%7D&amp;edition=2024"></a></div><h3 id="宽度"><a class="doc-anchor" href="#%E5%AE%BD%E5%BA%A6">§</a><a id="width"></a>宽度</h3>
-<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// All of these print "Hello x    !"
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// 这些全都会打印 "Hello x    !"
 </span><span class="macro">println!</span>(<span class="string">"Hello {:5}!"</span>, <span class="string">"x"</span>);
 <span class="macro">println!</span>(<span class="string">"Hello {:1$}!"</span>, <span class="string">"x"</span>, <span class="number">5</span>);
 <span class="macro">println!</span>(<span class="string">"Hello {1:0$}!"</span>, <span class="number">5</span>, <span class="string">"x"</span>);
 <span class="macro">println!</span>(<span class="string">"Hello {:width$}!"</span>, <span class="string">"x"</span>, width = <span class="number">5</span>);
 <span class="kw">let </span>width = <span class="number">5</span>;
-<span class="macro">println!</span>(<span class="string">"Hello {:width$}!"</span>, <span class="string">"x"</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++//+All+of+these+print+%22Hello+x++++!%22%0A++++println!(%22Hello+%7B:5%7D!%22,+%22x%22);%0A++++println!(%22Hello+%7B:1%24%7D!%22,+%22x%22,+5);%0A++++println!(%22Hello+%7B1:0%24%7D!%22,+5,+%22x%22);%0A++++println!(%22Hello+%7B:width%24%7D!%22,+%22x%22,+width+=+5);%0A++++let+width+=+5;%0A++++println!(%22Hello+%7B:width%24%7D!%22,+%22x%22);%0A%7D&amp;edition=2024"></a></div>
+<span class="macro">println!</span>(<span class="string">"Hello {:width$}!"</span>, <span class="string">"x"</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++//+%E8%BF%99%E4%BA%9B%E5%85%A8%E9%83%BD%E4%BC%9A%E6%89%93%E5%8D%B0+%22Hello+x++++!%22%0A++++println!(%22Hello+%7B:5%7D!%22,+%22x%22);%0A++++println!(%22Hello+%7B:1%24%7D!%22,+%22x%22,+5);%0A++++println!(%22Hello+%7B1:0%24%7D!%22,+5,+%22x%22);%0A++++println!(%22Hello+%7B:width%24%7D!%22,+%22x%22,+width+=+5);%0A++++let+width+=+5;%0A++++println!(%22Hello+%7B:width%24%7D!%22,+%22x%22);%0A%7D&amp;edition=2024"></a></div>
 <p>这个参数指定“最小宽度”，也就是格式化结果至少要占多宽。
 如果这个值的字符串没有占满这么多字符，就会用
 填充/对齐方式指定的填充内容来占满所需的
@@ -201,30 +201,30 @@ make_string(<span class="number">927</span>, <span class="string">"label"</span>
 </ol>
 <p>例如，下面这些调用打印的都是同样的内容 <code>Hello x is 0.01000</code>：</p>
 
-<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// Hello {arg 0 ("x")} is {arg 1 (0.01) with precision specified inline (5)}
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// Hello {参数 0 ("x")} is {参数 1 (0.01)，精度直接写在括号里 (5)}
 </span><span class="macro">println!</span>(<span class="string">"Hello {0} is {1:.5}"</span>, <span class="string">"x"</span>, <span class="number">0.01</span>);
 
-<span class="comment">// Hello {arg 1 ("x")} is {arg 2 (0.01) with precision specified in arg 0 (5)}
+<span class="comment">// Hello {参数 1 ("x")} is {参数 2 (0.01)，精度由参数 0 指定 (5)}
 </span><span class="macro">println!</span>(<span class="string">"Hello {1} is {2:.0$}"</span>, <span class="number">5</span>, <span class="string">"x"</span>, <span class="number">0.01</span>);
 
-<span class="comment">// Hello {arg 0 ("x")} is {arg 2 (0.01) with precision specified in arg 1 (5)}
+<span class="comment">// Hello {参数 0 ("x")} is {参数 2 (0.01)，精度由参数 1 指定 (5)}
 </span><span class="macro">println!</span>(<span class="string">"Hello {0} is {2:.1$}"</span>, <span class="string">"x"</span>, <span class="number">5</span>, <span class="number">0.01</span>);
 
-<span class="comment">// Hello {next arg -&gt; arg 0 ("x")} is {second of next two args -&gt; arg 2 (0.01) with precision
-//                          specified in first of next two args -&gt; arg 1 (5)}
+<span class="comment">// Hello {下一个参数 -&gt; 参数 0 ("x")} is {接下来两个参数中的第二个 -&gt; 参数 2 (0.01)，精度
+//                          由接下来两个参数中的第一个指定 -&gt; 参数 1 (5)}
 </span><span class="macro">println!</span>(<span class="string">"Hello {} is {:.*}"</span>,    <span class="string">"x"</span>, <span class="number">5</span>, <span class="number">0.01</span>);
 
-<span class="comment">// Hello {arg 1 ("x")} is {arg 2 (0.01) with precision
-//                          specified in next arg -&gt; arg 0 (5)}
+<span class="comment">// Hello {参数 1 ("x")} is {参数 2 (0.01)，精度
+//                          由下一个参数指定 -&gt; 参数 0 (5)}
 </span><span class="macro">println!</span>(<span class="string">"Hello {1} is {2:.*}"</span>,  <span class="number">5</span>, <span class="string">"x"</span>, <span class="number">0.01</span>);
 
-<span class="comment">// Hello {next arg -&gt; arg 0 ("x")} is {arg 2 (0.01) with precision
-//                          specified in next arg -&gt; arg 1 (5)}
+<span class="comment">// Hello {下一个参数 -&gt; 参数 0 ("x")} is {参数 2 (0.01)，精度
+//                          由下一个参数指定 -&gt; 参数 1 (5)}
 </span><span class="macro">println!</span>(<span class="string">"Hello {} is {2:.*}"</span>,   <span class="string">"x"</span>, <span class="number">5</span>, <span class="number">0.01</span>);
 
-<span class="comment">// Hello {next arg -&gt; arg 0 ("x")} is {arg "number" (0.01) with precision specified
-//                          in arg "prec" (5)}
-</span><span class="macro">println!</span>(<span class="string">"Hello {} is {number:.prec$}"</span>, <span class="string">"x"</span>, prec = <span class="number">5</span>, number = <span class="number">0.01</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++//+Hello+%7Barg+0+(%22x%22)%7D+is+%7Barg+1+(0.01)+with+precision+specified+inline+(5)%7D%0A++++println!(%22Hello+%7B0%7D+is+%7B1:.5%7D%22,+%22x%22,+0.01);%0A++++%0A++++//+Hello+%7Barg+1+(%22x%22)%7D+is+%7Barg+2+(0.01)+with+precision+specified+in+arg+0+(5)%7D%0A++++println!(%22Hello+%7B1%7D+is+%7B2:.0%24%7D%22,+5,+%22x%22,+0.01);%0A++++%0A++++//+Hello+%7Barg+0+(%22x%22)%7D+is+%7Barg+2+(0.01)+with+precision+specified+in+arg+1+(5)%7D%0A++++println!(%22Hello+%7B0%7D+is+%7B2:.1%24%7D%22,+%22x%22,+5,+0.01);%0A++++%0A++++//+Hello+%7Bnext+arg+-%3E+arg+0+(%22x%22)%7D+is+%7Bsecond+of+next+two+args+-%3E+arg+2+(0.01)+with+precision%0A++++//++++++++++++++++++++++++++specified+in+first+of+next+two+args+-%3E+arg+1+(5)%7D%0A++++println!(%22Hello+%7B%7D+is+%7B:.*%7D%22,++++%22x%22,+5,+0.01);%0A++++%0A++++//+Hello+%7Barg+1+(%22x%22)%7D+is+%7Barg+2+(0.01)+with+precision%0A++++//++++++++++++++++++++++++++specified+in+next+arg+-%3E+arg+0+(5)%7D%0A++++println!(%22Hello+%7B1%7D+is+%7B2:.*%7D%22,++5,+%22x%22,+0.01);%0A++++%0A++++//+Hello+%7Bnext+arg+-%3E+arg+0+(%22x%22)%7D+is+%7Barg+2+(0.01)+with+precision%0A++++//++++++++++++++++++++++++++specified+in+next+arg+-%3E+arg+1+(5)%7D%0A++++println!(%22Hello+%7B%7D+is+%7B2:.*%7D%22,+++%22x%22,+5,+0.01);%0A++++%0A++++//+Hello+%7Bnext+arg+-%3E+arg+0+(%22x%22)%7D+is+%7Barg+%22number%22+(0.01)+with+precision+specified%0A++++//++++++++++++++++++++++++++in+arg+%22prec%22+(5)%7D%0A++++println!(%22Hello+%7B%7D+is+%7Bnumber:.prec%24%7D%22,+%22x%22,+prec+=+5,+number+=+0.01);%0A%7D&amp;edition=2024"></a></div>
+<span class="comment">// Hello {下一个参数 -&gt; 参数 0 ("x")} is {参数 "number" (0.01)，精度
+//                          由参数 "prec" 指定 (5)}
+</span><span class="macro">println!</span>(<span class="string">"Hello {} is {number:.prec$}"</span>, <span class="string">"x"</span>, prec = <span class="number">5</span>, number = <span class="number">0.01</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++//+Hello+%7B%E5%8F%82%E6%95%B0+0+(%22x%22)%7D+is+%7B%E5%8F%82%E6%95%B0+1+(0.01)%EF%BC%8C%E7%B2%BE%E5%BA%A6%E7%9B%B4%E6%8E%A5%E5%86%99%E5%9C%A8%E6%8B%AC%E5%8F%B7%E9%87%8C+(5)%7D%0A++++println!(%22Hello+%7B0%7D+is+%7B1:.5%7D%22,+%22x%22,+0.01);%0A++++%0A++++//+Hello+%7B%E5%8F%82%E6%95%B0+1+(%22x%22)%7D+is+%7B%E5%8F%82%E6%95%B0+2+(0.01)%EF%BC%8C%E7%B2%BE%E5%BA%A6%E7%94%B1%E5%8F%82%E6%95%B0+0+%E6%8C%87%E5%AE%9A+(5)%7D%0A++++println!(%22Hello+%7B1%7D+is+%7B2:.0%24%7D%22,+5,+%22x%22,+0.01);%0A++++%0A++++//+Hello+%7B%E5%8F%82%E6%95%B0+0+(%22x%22)%7D+is+%7B%E5%8F%82%E6%95%B0+2+(0.01)%EF%BC%8C%E7%B2%BE%E5%BA%A6%E7%94%B1%E5%8F%82%E6%95%B0+1+%E6%8C%87%E5%AE%9A+(5)%7D%0A++++println!(%22Hello+%7B0%7D+is+%7B2:.1%24%7D%22,+%22x%22,+5,+0.01);%0A++++%0A++++//+Hello+%7B%E4%B8%8B%E4%B8%80%E4%B8%AA%E5%8F%82%E6%95%B0+-%3E+%E5%8F%82%E6%95%B0+0+(%22x%22)%7D+is+%7B%E6%8E%A5%E4%B8%8B%E6%9D%A5%E4%B8%A4%E4%B8%AA%E5%8F%82%E6%95%B0%E4%B8%AD%E7%9A%84%E7%AC%AC%E4%BA%8C%E4%B8%AA+-%3E+%E5%8F%82%E6%95%B0+2+(0.01)%EF%BC%8C%E7%B2%BE%E5%BA%A6%0A++++//++++++++++++++++++++++++++%E7%94%B1%E6%8E%A5%E4%B8%8B%E6%9D%A5%E4%B8%A4%E4%B8%AA%E5%8F%82%E6%95%B0%E4%B8%AD%E7%9A%84%E7%AC%AC%E4%B8%80%E4%B8%AA%E6%8C%87%E5%AE%9A+-%3E+%E5%8F%82%E6%95%B0+1+(5)%7D%0A++++println!(%22Hello+%7B%7D+is+%7B:.*%7D%22,++++%22x%22,+5,+0.01);%0A++++%0A++++//+Hello+%7B%E5%8F%82%E6%95%B0+1+(%22x%22)%7D+is+%7B%E5%8F%82%E6%95%B0+2+(0.01)%EF%BC%8C%E7%B2%BE%E5%BA%A6%0A++++//++++++++++++++++++++++++++%E7%94%B1%E4%B8%8B%E4%B8%80%E4%B8%AA%E5%8F%82%E6%95%B0%E6%8C%87%E5%AE%9A+-%3E+%E5%8F%82%E6%95%B0+0+(5)%7D%0A++++println!(%22Hello+%7B1%7D+is+%7B2:.*%7D%22,++5,+%22x%22,+0.01);%0A++++%0A++++//+Hello+%7B%E4%B8%8B%E4%B8%80%E4%B8%AA%E5%8F%82%E6%95%B0+-%3E+%E5%8F%82%E6%95%B0+0+(%22x%22)%7D+is+%7B%E5%8F%82%E6%95%B0+2+(0.01)%EF%BC%8C%E7%B2%BE%E5%BA%A6%0A++++//++++++++++++++++++++++++++%E7%94%B1%E4%B8%8B%E4%B8%80%E4%B8%AA%E5%8F%82%E6%95%B0%E6%8C%87%E5%AE%9A+-%3E+%E5%8F%82%E6%95%B0+1+(5)%7D%0A++++println!(%22Hello+%7B%7D+is+%7B2:.*%7D%22,+++%22x%22,+5,+0.01);%0A++++%0A++++//+Hello+%7B%E4%B8%8B%E4%B8%80%E4%B8%AA%E5%8F%82%E6%95%B0+-%3E+%E5%8F%82%E6%95%B0+0+(%22x%22)%7D+is+%7B%E5%8F%82%E6%95%B0+%22number%22+(0.01)%EF%BC%8C%E7%B2%BE%E5%BA%A6%0A++++//++++++++++++++++++++++++++%E7%94%B1%E5%8F%82%E6%95%B0+%22prec%22+%E6%8C%87%E5%AE%9A+(5)%7D%0A++++println!(%22Hello+%7B%7D+is+%7Bnumber:.prec%24%7D%22,+%22x%22,+prec+=+5,+number+=+0.01);%0A%7D&amp;edition=2024"></a></div>
 <p>而下面这些：</p>
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="macro">println!</span>(<span class="string">"{}, `{name:.*}` has 3 fractional digits"</span>, <span class="string">"Hello"</span>, <span class="number">3</span>, name=<span class="number">1234.56</span>);
@@ -344,24 +344,24 @@ parameter := argument &#39;$&#39;</code></pre></div>
 
 <span class="kw">impl </span>fmt::Display <span class="kw">for </span>Vector2D {
     <span class="kw">fn </span>fmt(<span class="kw-2">&amp;</span><span class="self">self</span>, f: <span class="kw-2">&amp;mut </span>fmt::Formatter&lt;<span class="lifetime">'_</span>&gt;) -&gt; fmt::Result {
-        <span class="comment">// The `f` value implements the `Write` trait, which is what the
-        // write! macro is expecting. Note that this formatting ignores the
-        // various flags provided to format strings.
+        <span class="comment">// `f` 这个值实现了 `Write` trait，而它正是
+        // write! 宏所期望的。注意，这里的格式化会忽略
+        // 提供给格式字符串的各种标志。
         </span><span class="macro">write!</span>(f, <span class="string">"({}, {})"</span>, <span class="self">self</span>.x, <span class="self">self</span>.y)
     }
 }
 
-<span class="comment">// Different traits allow different forms of output of a type. The meaning
-// of this format is to print the magnitude of a vector.
+<span class="comment">// 不同的 trait 允许一个类型有不同的输出形式。这个格式的
+// 含义是打印一个向量的模长（向量的长度）。
 </span><span class="kw">impl </span>fmt::Binary <span class="kw">for </span>Vector2D {
     <span class="kw">fn </span>fmt(<span class="kw-2">&amp;</span><span class="self">self</span>, f: <span class="kw-2">&amp;mut </span>fmt::Formatter&lt;<span class="lifetime">'_</span>&gt;) -&gt; fmt::Result {
         <span class="kw">let </span>magnitude = (<span class="self">self</span>.x * <span class="self">self</span>.x + <span class="self">self</span>.y * <span class="self">self</span>.y) <span class="kw">as </span>f64;
         <span class="kw">let </span>magnitude = magnitude.sqrt();
 
-        <span class="comment">// Respect the formatting flags by using the helper method
-        // `pad_integral` on the Formatter object. See the method
-        // documentation for details, and the function `pad` can be used
-        // to pad strings.
+        <span class="comment">// 借助 Formatter 对象上的辅助方法
+        // `pad_integral` 来遵守格式化标志。详情请看这个方法的
+        // 文档；另外，函数 `pad` 可以用来
+        // 填充字符串。
         </span><span class="kw">let </span>decimals = f.precision().unwrap_or(<span class="number">3</span>);
         <span class="kw">let </span>string = <span class="macro">format!</span>(<span class="string">"{magnitude:.decimals$}"</span>);
         f.pad_integral(<span class="bool-val">true</span>, <span class="string">""</span>, <span class="kw-2">&amp;</span>string)
@@ -374,7 +374,7 @@ parameter := argument &#39;$&#39;</code></pre></div>
     <span class="macro">println!</span>(<span class="string">"{myvector}"</span>);       <span class="comment">// =&gt; "(3, 4)"
     </span><span class="macro">println!</span>(<span class="string">"{myvector:?}"</span>);     <span class="comment">// =&gt; "Vector2D {x: 3, y:4}"
     </span><span class="macro">println!</span>(<span class="string">"{myvector:10.3b}"</span>); <span class="comment">// =&gt; "     5.000"
-</span>}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+std::fmt;%0A%0A%23%5Bderive(Debug)%5D%0Astruct+Vector2D+%7B%0A++++x:+isize,%0A++++y:+isize,%0A%7D%0A%0Aimpl+fmt::Display+for+Vector2D+%7B%0A++++fn+fmt(%26self,+f:+%26mut+fmt::Formatter%3C'_%3E)+-%3E+fmt::Result+%7B%0A++++++++//+The+%60f%60+value+implements+the+%60Write%60+trait,+which+is+what+the%0A++++++++//+write!+macro+is+expecting.+Note+that+this+formatting+ignores+the%0A++++++++//+various+flags+provided+to+format+strings.%0A++++++++write!(f,+%22(%7B%7D,+%7B%7D)%22,+self.x,+self.y)%0A++++%7D%0A%7D%0A%0A//+Different+traits+allow+different+forms+of+output+of+a+type.+The+meaning%0A//+of+this+format+is+to+print+the+magnitude+of+a+vector.%0Aimpl+fmt::Binary+for+Vector2D+%7B%0A++++fn+fmt(%26self,+f:+%26mut+fmt::Formatter%3C'_%3E)+-%3E+fmt::Result+%7B%0A++++++++let+magnitude+=+(self.x+*+self.x+%2B+self.y+*+self.y)+as+f64;%0A++++++++let+magnitude+=+magnitude.sqrt();%0A%0A++++++++//+Respect+the+formatting+flags+by+using+the+helper+method%0A++++++++//+%60pad_integral%60+on+the+Formatter+object.+See+the+method%0A++++++++//+documentation+for+details,+and+the+function+%60pad%60+can+be+used%0A++++++++//+to+pad+strings.%0A++++++++let+decimals+=+f.precision().unwrap_or(3);%0A++++++++let+string+=+format!(%22%7Bmagnitude:.decimals%24%7D%22);%0A++++++++f.pad_integral(true,+%22%22,+%26string)%0A++++%7D%0A%7D%0A%0Afn+main()+%7B%0A++++let+myvector+=+Vector2D+%7B+x:+3,+y:+4+%7D;%0A%0A++++println!(%22%7Bmyvector%7D%22);+++++++//+=%3E+%22(3,+4)%22%0A++++println!(%22%7Bmyvector:?%7D%22);+++++//+=%3E+%22Vector2D+%7Bx:+3,+y:4%7D%22%0A++++println!(%22%7Bmyvector:10.3b%7D%22);+//+=%3E+%22+++++5.000%22%0A%7D&amp;edition=2024"></a></div><h4 id="fmtdisplay-与-fmtdebug"><a class="doc-anchor" href="#fmtdisplay-%E4%B8%8E-fmtdebug">§</a><a id="fmtdisplay-vs-fmtdebug"></a><code>fmt::Display</code> 与 <code>fmt::Debug</code></h4>
+</span>}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+std::fmt;%0A%0A%23%5Bderive(Debug)%5D%0Astruct+Vector2D+%7B%0A++++x:+isize,%0A++++y:+isize,%0A%7D%0A%0Aimpl+fmt::Display+for+Vector2D+%7B%0A++++fn+fmt(%26self,+f:+%26mut+fmt::Formatter%3C'_%3E)+-%3E+fmt::Result+%7B%0A++++++++//+%60f%60+%E8%BF%99%E4%B8%AA%E5%80%BC%E5%AE%9E%E7%8E%B0%E4%BA%86+%60Write%60+trait%EF%BC%8C%E8%80%8C%E5%AE%83%E6%AD%A3%E6%98%AF%0A++++++++//+write!+%E5%AE%8F%E6%89%80%E6%9C%9F%E6%9C%9B%E7%9A%84%E3%80%82%E6%B3%A8%E6%84%8F%EF%BC%8C%E8%BF%99%E9%87%8C%E7%9A%84%E6%A0%BC%E5%BC%8F%E5%8C%96%E4%BC%9A%E5%BF%BD%E7%95%A5%0A++++++++//+%E6%8F%90%E4%BE%9B%E7%BB%99%E6%A0%BC%E5%BC%8F%E5%AD%97%E7%AC%A6%E4%B8%B2%E7%9A%84%E5%90%84%E7%A7%8D%E6%A0%87%E5%BF%97%E3%80%82%0A++++++++write!(f,+%22(%7B%7D,+%7B%7D)%22,+self.x,+self.y)%0A++++%7D%0A%7D%0A%0A//+%E4%B8%8D%E5%90%8C%E7%9A%84+trait+%E5%85%81%E8%AE%B8%E4%B8%80%E4%B8%AA%E7%B1%BB%E5%9E%8B%E6%9C%89%E4%B8%8D%E5%90%8C%E7%9A%84%E8%BE%93%E5%87%BA%E5%BD%A2%E5%BC%8F%E3%80%82%E8%BF%99%E4%B8%AA%E6%A0%BC%E5%BC%8F%E7%9A%84%0A//+%E5%90%AB%E4%B9%89%E6%98%AF%E6%89%93%E5%8D%B0%E4%B8%80%E4%B8%AA%E5%90%91%E9%87%8F%E7%9A%84%E6%A8%A1%E9%95%BF%EF%BC%88%E5%90%91%E9%87%8F%E7%9A%84%E9%95%BF%E5%BA%A6%EF%BC%89%E3%80%82%0Aimpl+fmt::Binary+for+Vector2D+%7B%0A++++fn+fmt(%26self,+f:+%26mut+fmt::Formatter%3C'_%3E)+-%3E+fmt::Result+%7B%0A++++++++let+magnitude+=+(self.x+*+self.x+%2B+self.y+*+self.y)+as+f64;%0A++++++++let+magnitude+=+magnitude.sqrt();%0A%0A++++++++//+%E5%80%9F%E5%8A%A9+Formatter+%E5%AF%B9%E8%B1%A1%E4%B8%8A%E7%9A%84%E8%BE%85%E5%8A%A9%E6%96%B9%E6%B3%95%0A++++++++//+%60pad_integral%60+%E6%9D%A5%E9%81%B5%E5%AE%88%E6%A0%BC%E5%BC%8F%E5%8C%96%E6%A0%87%E5%BF%97%E3%80%82%E8%AF%A6%E6%83%85%E8%AF%B7%E7%9C%8B%E8%BF%99%E4%B8%AA%E6%96%B9%E6%B3%95%E7%9A%84%0A++++++++//+%E6%96%87%E6%A1%A3%EF%BC%9B%E5%8F%A6%E5%A4%96%EF%BC%8C%E5%87%BD%E6%95%B0+%60pad%60+%E5%8F%AF%E4%BB%A5%E7%94%A8%E6%9D%A5%0A++++++++//+%E5%A1%AB%E5%85%85%E5%AD%97%E7%AC%A6%E4%B8%B2%E3%80%82%0A++++++++let+decimals+=+f.precision().unwrap_or(3);%0A++++++++let+string+=+format!(%22%7Bmagnitude:.decimals%24%7D%22);%0A++++++++f.pad_integral(true,+%22%22,+%26string)%0A++++%7D%0A%7D%0A%0Afn+main()+%7B%0A++++let+myvector+=+Vector2D+%7B+x:+3,+y:+4+%7D;%0A%0A++++println!(%22%7Bmyvector%7D%22);+++++++//+=%3E+%22(3,+4)%22%0A++++println!(%22%7Bmyvector:?%7D%22);+++++//+=%3E+%22Vector2D+%7Bx:+3,+y:4%7D%22%0A++++println!(%22%7Bmyvector:10.3b%7D%22);+//+=%3E+%22+++++5.000%22%0A%7D&amp;edition=2024"></a></div><h4 id="fmtdisplay-与-fmtdebug"><a class="doc-anchor" href="#fmtdisplay-%E4%B8%8E-fmtdebug">§</a><a id="fmtdisplay-vs-fmtdebug"></a><code>fmt::Display</code> 与 <code>fmt::Debug</code></h4>
 <p>这两个格式化 trait 各有各的用途：</p>
 <ul>
 <li>实现 <a href="trait.Display.html" title="trait std::fmt::Display"><code>fmt::Display</code></a>，意味着承诺这个类型在任何时候都能
@@ -393,14 +393,14 @@ parameter := argument &#39;$&#39;</code></pre></div>
 <p><a href="../macro.format.html" title="macro std::format"><code>format!</code></a> 家族里有一些相关的宏（macro，一种能自动生成代码的写法）。目前
 已经实现的有：</p>
 
-<div class="example-wrap ignore"><a href="#" class="tooltip" title="This example is not tested">ⓘ</a><pre class="rust rust-example-rendered"><code>format!      <span class="comment">// described above
-</span>write!       <span class="comment">// first argument is either a &amp;mut io::Write or a &amp;mut fmt::Write, the destination
-</span>writeln!     <span class="comment">// same as write but appends a newline
-</span>print!       <span class="comment">// the format string is printed to the standard output
-</span>println!     <span class="comment">// same as print but appends a newline
-</span>eprint!      <span class="comment">// the format string is printed to the standard error
-</span>eprintln!    <span class="comment">// same as eprint but appends a newline
-</span>format_args! <span class="comment">// described below.</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=format!++++++//+described+above%0Awrite!+++++++//+first+argument+is+either+a+%26mut+io::Write+or+a+%26mut+fmt::Write,+the+destination%0Awriteln!+++++//+same+as+write+but+appends+a+newline%0Aprint!+++++++//+the+format+string+is+printed+to+the+standard+output%0Aprintln!+++++//+same+as+print+but+appends+a+newline%0Aeprint!++++++//+the+format+string+is+printed+to+the+standard+error%0Aeprintln!++++//+same+as+eprint+but+appends+a+newline%0Aformat_args!+//+described+below.&amp;edition=2024"></a></div><h4 id="write"><a class="doc-anchor" href="#write">§</a><code>write!</code></h4>
+<div class="example-wrap ignore"><a href="#" class="tooltip" title="This example is not tested">ⓘ</a><pre class="rust rust-example-rendered"><code>format!      <span class="comment">// 上面已经说明
+</span>write!       <span class="comment">// 第一个参数是 &amp;mut io::Write 或 &amp;mut fmt::Write，即输出目标
+</span>writeln!     <span class="comment">// 和 write 相同，但会在末尾追加一个换行符
+</span>print!       <span class="comment">// 把格式字符串打印到标准输出
+</span>println!     <span class="comment">// 和 print 相同，但会在末尾追加一个换行符
+</span>eprint!      <span class="comment">// 把格式字符串打印到标准错误
+</span>eprintln!    <span class="comment">// 和 eprint 相同，但会在末尾追加一个换行符
+</span>format_args! <span class="comment">// 下面说明。</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=format!++++++//+%E4%B8%8A%E9%9D%A2%E5%B7%B2%E7%BB%8F%E8%AF%B4%E6%98%8E%0Awrite!+++++++//+%E7%AC%AC%E4%B8%80%E4%B8%AA%E5%8F%82%E6%95%B0%E6%98%AF+%26mut+io::Write+%E6%88%96+%26mut+fmt::Write%EF%BC%8C%E5%8D%B3%E8%BE%93%E5%87%BA%E7%9B%AE%E6%A0%87%0Awriteln!+++++//+%E5%92%8C+write+%E7%9B%B8%E5%90%8C%EF%BC%8C%E4%BD%86%E4%BC%9A%E5%9C%A8%E6%9C%AB%E5%B0%BE%E8%BF%BD%E5%8A%A0%E4%B8%80%E4%B8%AA%E6%8D%A2%E8%A1%8C%E7%AC%A6%0Aprint!+++++++//+%E6%8A%8A%E6%A0%BC%E5%BC%8F%E5%AD%97%E7%AC%A6%E4%B8%B2%E6%89%93%E5%8D%B0%E5%88%B0%E6%A0%87%E5%87%86%E8%BE%93%E5%87%BA%0Aprintln!+++++//+%E5%92%8C+print+%E7%9B%B8%E5%90%8C%EF%BC%8C%E4%BD%86%E4%BC%9A%E5%9C%A8%E6%9C%AB%E5%B0%BE%E8%BF%BD%E5%8A%A0%E4%B8%80%E4%B8%AA%E6%8D%A2%E8%A1%8C%E7%AC%A6%0Aeprint!++++++//+%E6%8A%8A%E6%A0%BC%E5%BC%8F%E5%AD%97%E7%AC%A6%E4%B8%B2%E6%89%93%E5%8D%B0%E5%88%B0%E6%A0%87%E5%87%86%E9%94%99%E8%AF%AF%0Aeprintln!++++//+%E5%92%8C+eprint+%E7%9B%B8%E5%90%8C%EF%BC%8C%E4%BD%86%E4%BC%9A%E5%9C%A8%E6%9C%AB%E5%B0%BE%E8%BF%BD%E5%8A%A0%E4%B8%80%E4%B8%AA%E6%8D%A2%E8%A1%8C%E7%AC%A6%0Aformat_args!+//+%E4%B8%8B%E9%9D%A2%E8%AF%B4%E6%98%8E%E3%80%82&amp;edition=2024"></a></div><h4 id="write"><a class="doc-anchor" href="#write">§</a><code>write!</code></h4>
 <p><a href="../macro.write.html" title="macro std::write"><code>write!</code></a> 和 <a href="../macro.writeln.html" title="macro std::writeln"><code>writeln!</code></a> 是两个宏，用来把格式化字符串
 输出到指定的流（stream，可以连续写入数据的地方）。这样做是为了避免为
 格式化字符串做中间的内存分配，而是直接写出输出。在内部，这个

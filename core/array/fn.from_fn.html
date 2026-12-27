@@ -6,22 +6,22 @@
 <p>而且和 <code>(0..i).map(f)</code> 差不多，只不过它针对的是数组，而不是迭代器（逐个交出元素的东西）。</p>
 <p>如果 <code>N == 0</code>，它会生成一个空数组，而且完全不会调用 <code>f</code>。</p>
 <h2 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="example"></a>示例</h2>
-<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// type inference is helping us here, the way `from_fn` knows how many
-// elements to produce is the length of array down there: only arrays of
-// equal lengths can be compared, so the const generic parameter `N` is
-// inferred to be 5, thus creating array of 5 elements.
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// 这里是类型推断（编译器自动推出类型）帮了我们的忙：`from_fn` 知道要生成
+// 多少个元素，靠的是下面那个数组的长度：只有长度相等的
+// 数组才能相互比较，所以 const 泛型参数 `N` 会被
+// 推断为 5，于是创建出的数组就有 5 个元素。
 
 </span><span class="kw">let </span>array = core::array::from_fn(|i| i);
-<span class="comment">// indexes are:    0  1  2  3  4
+<span class="comment">// 下标依次是:    0  1  2  3  4
 </span><span class="macro">assert_eq!</span>(array, [<span class="number">0</span>, <span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>]);
 
 <span class="kw">let </span>array2: [usize; <span class="number">8</span>] = core::array::from_fn(|i| i * <span class="number">2</span>);
-<span class="comment">// indexes are:     0  1  2  3  4  5   6   7
+<span class="comment">// 下标依次是:     0  1  2  3  4  5   6   7
 </span><span class="macro">assert_eq!</span>(array2, [<span class="number">0</span>, <span class="number">2</span>, <span class="number">4</span>, <span class="number">6</span>, <span class="number">8</span>, <span class="number">10</span>, <span class="number">12</span>, <span class="number">14</span>]);
 
 <span class="kw">let </span>bool_arr = core::array::from_fn::&lt;<span class="kw">_</span>, <span class="number">5</span>, <span class="kw">_</span>&gt;(|i| i % <span class="number">2 </span>== <span class="number">0</span>);
-<span class="comment">// indexes are:       0     1      2     3      4
-</span><span class="macro">assert_eq!</span>(bool_arr, [<span class="bool-val">true</span>, <span class="bool-val">false</span>, <span class="bool-val">true</span>, <span class="bool-val">false</span>, <span class="bool-val">true</span>]);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23%5Ballow(unused_extern_crates)%5D%0Aextern+crate+r%23core;%0Afn+main()+%7B%0A++++//+type+inference+is+helping+us+here,+the+way+%60from_fn%60+knows+how+many%0A++++//+elements+to+produce+is+the+length+of+array+down+there:+only+arrays+of%0A++++//+equal+lengths+can+be+compared,+so+the+const+generic+parameter+%60N%60+is%0A++++//+inferred+to+be+5,+thus+creating+array+of+5+elements.%0A++++%0A++++let+array+=+core::array::from_fn(%7Ci%7C+i);%0A++++//+indexes+are:++++0++1++2++3++4%0A++++assert_eq!(array,+%5B0,+1,+2,+3,+4%5D);%0A++++%0A++++let+array2:+%5Busize;+8%5D+=+core::array::from_fn(%7Ci%7C+i+*+2);%0A++++//+indexes+are:+++++0++1++2++3++4++5+++6+++7%0A++++assert_eq!(array2,+%5B0,+2,+4,+6,+8,+10,+12,+14%5D);%0A++++%0A++++let+bool_arr+=+core::array::from_fn::%3C_,+5,+_%3E(%7Ci%7C+i+%25+2+==+0);%0A++++//+indexes+are:+++++++0+++++1++++++2+++++3++++++4%0A++++assert_eq!(bool_arr,+%5Btrue,+false,+true,+false,+true%5D);%0A%7D&amp;edition=2024"></a></div>
+<span class="comment">// 下标依次是:       0     1      2     3      4
+</span><span class="macro">assert_eq!</span>(bool_arr, [<span class="bool-val">true</span>, <span class="bool-val">false</span>, <span class="bool-val">true</span>, <span class="bool-val">false</span>, <span class="bool-val">true</span>]);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23%5Ballow(unused_extern_crates)%5D%0Aextern+crate+r%23core;%0Afn+main()+%7B%0A++++//+%E8%BF%99%E9%87%8C%E6%98%AF%E7%B1%BB%E5%9E%8B%E6%8E%A8%E6%96%AD%EF%BC%88%E7%BC%96%E8%AF%91%E5%99%A8%E8%87%AA%E5%8A%A8%E6%8E%A8%E5%87%BA%E7%B1%BB%E5%9E%8B%EF%BC%89%E5%B8%AE%E4%BA%86%E6%88%91%E4%BB%AC%E7%9A%84%E5%BF%99%EF%BC%9A%60from_fn%60+%E7%9F%A5%E9%81%93%E8%A6%81%E7%94%9F%E6%88%90%0A++++//+%E5%A4%9A%E5%B0%91%E4%B8%AA%E5%85%83%E7%B4%A0%EF%BC%8C%E9%9D%A0%E7%9A%84%E6%98%AF%E4%B8%8B%E9%9D%A2%E9%82%A3%E4%B8%AA%E6%95%B0%E7%BB%84%E7%9A%84%E9%95%BF%E5%BA%A6%EF%BC%9A%E5%8F%AA%E6%9C%89%E9%95%BF%E5%BA%A6%E7%9B%B8%E7%AD%89%E7%9A%84%0A++++//+%E6%95%B0%E7%BB%84%E6%89%8D%E8%83%BD%E7%9B%B8%E4%BA%92%E6%AF%94%E8%BE%83%EF%BC%8C%E6%89%80%E4%BB%A5+const+%E6%B3%9B%E5%9E%8B%E5%8F%82%E6%95%B0+%60N%60+%E4%BC%9A%E8%A2%AB%0A++++//+%E6%8E%A8%E6%96%AD%E4%B8%BA+5%EF%BC%8C%E4%BA%8E%E6%98%AF%E5%88%9B%E5%BB%BA%E5%87%BA%E7%9A%84%E6%95%B0%E7%BB%84%E5%B0%B1%E6%9C%89+5+%E4%B8%AA%E5%85%83%E7%B4%A0%E3%80%82%0A++++%0A++++let+array+=+core::array::from_fn(%7Ci%7C+i);%0A++++//+%E4%B8%8B%E6%A0%87%E4%BE%9D%E6%AC%A1%E6%98%AF:++++0++1++2++3++4%0A++++assert_eq!(array,+%5B0,+1,+2,+3,+4%5D);%0A++++%0A++++let+array2:+%5Busize;+8%5D+=+core::array::from_fn(%7Ci%7C+i+*+2);%0A++++//+%E4%B8%8B%E6%A0%87%E4%BE%9D%E6%AC%A1%E6%98%AF:+++++0++1++2++3++4++5+++6+++7%0A++++assert_eq!(array2,+%5B0,+2,+4,+6,+8,+10,+12,+14%5D);%0A++++%0A++++let+bool_arr+=+core::array::from_fn::%3C_,+5,+_%3E(%7Ci%7C+i+%25+2+==+0);%0A++++//+%E4%B8%8B%E6%A0%87%E4%BE%9D%E6%AC%A1%E6%98%AF:+++++++0+++++1++++++2+++++3++++++4%0A++++assert_eq!(bool_arr,+%5Btrue,+false,+true,+false,+true%5D);%0A%7D&amp;edition=2024"></a></div>
 <p>你还可以在闭包（可以当作值传递的小函数）里捕获（使用）外面的变量，比如创建一个全是克隆值的数组；
 这种情况不能直接用 <code>[item; N]</code>，因为它的类型没有实现 <code>Copy</code>：</p>
 

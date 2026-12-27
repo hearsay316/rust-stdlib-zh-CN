@@ -24,20 +24,20 @@
 <h2 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="example"></a>示例</h2>
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>core::hint;
 
-<span class="doccomment">/// # Safety
+<span class="doccomment">/// # 安全要求
 ///
-/// `p` must be nonnull and valid
+/// `p` 必须非空且有效
 </span><span class="kw">pub unsafe fn </span>next_value(p: <span class="kw-2">*const </span>i32) -&gt; i32 {
-    <span class="comment">// SAFETY: caller invariants guarantee that `p` is not null
+    <span class="comment">// SAFETY: 调用方须遵守的不变量保证 `p` 不是空指针
     </span><span class="kw">unsafe </span>{ hint::assert_unchecked(!p.is_null()) }
 
     <span class="kw">if </span>p.is_null() {
         <span class="kw">return </span>-<span class="number">1</span>;
     } <span class="kw">else </span>{
-        <span class="comment">// SAFETY: caller invariants guarantee that `p` is valid
+        <span class="comment">// SAFETY: 调用方须遵守的不变量保证 `p` 是有效的
         </span><span class="kw">unsafe </span>{ <span class="kw-2">*</span>p + <span class="number">1 </span>}
     }
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+core::hint;%0A++++%0A++++///+%23+Safety%0A++++///%0A++++///+%60p%60+must+be+nonnull+and+valid%0A++++pub+unsafe+fn+next_value(p:+*const+i32)+-%3E+i32+%7B%0A++++++++//+SAFETY:+caller+invariants+guarantee+that+%60p%60+is+not+null%0A++++++++unsafe+%7B+hint::assert_unchecked(!p.is_null())+%7D%0A++++%0A++++++++if+p.is_null()+%7B%0A++++++++++++return+-1;%0A++++++++%7D+else+%7B%0A++++++++++++//+SAFETY:+caller+invariants+guarantee+that+%60p%60+is+valid%0A++++++++++++unsafe+%7B+*p+%2B+1+%7D%0A++++++++%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+core::hint;%0A++++%0A++++///+%23+%E5%AE%89%E5%85%A8%E8%A6%81%E6%B1%82%0A++++///%0A++++///+%60p%60+%E5%BF%85%E9%A1%BB%E9%9D%9E%E7%A9%BA%E4%B8%94%E6%9C%89%E6%95%88%0A++++pub+unsafe+fn+next_value(p:+*const+i32)+-%3E+i32+%7B%0A++++++++//+SAFETY:+%E8%B0%83%E7%94%A8%E6%96%B9%E9%A1%BB%E9%81%B5%E5%AE%88%E7%9A%84%E4%B8%8D%E5%8F%98%E9%87%8F%E4%BF%9D%E8%AF%81+%60p%60+%E4%B8%8D%E6%98%AF%E7%A9%BA%E6%8C%87%E9%92%88%0A++++++++unsafe+%7B+hint::assert_unchecked(!p.is_null())+%7D%0A++++%0A++++++++if+p.is_null()+%7B%0A++++++++++++return+-1;%0A++++++++%7D+else+%7B%0A++++++++++++//+SAFETY:+%E8%B0%83%E7%94%A8%E6%96%B9%E9%A1%BB%E9%81%B5%E5%AE%88%E7%9A%84%E4%B8%8D%E5%8F%98%E9%87%8F%E4%BF%9D%E8%AF%81+%60p%60+%E6%98%AF%E6%9C%89%E6%95%88%E7%9A%84%0A++++++++++++unsafe+%7B+*p+%2B+1+%7D%0A++++++++%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
 <p>如果没有 <code>assert_unchecked</code>，上面的函数在开启
 优化时会生成下面的代码：</p>
 <div class="example-wrap"><pre class="language-asm"><code>next_value:

@@ -83,8 +83,8 @@
 <a href=#83 id=83 data-nosnippet>83</a>///     fn my_printer(s: *const c_char);
 <a href=#84 id=84 data-nosnippet>84</a>/// }
 <a href=#85 id=85 data-nosnippet>85</a>///
-<a href=#86 id=86 data-nosnippet>86</a>/// // We are certain that our string doesn't have 0 bytes in the middle,
-<a href=#87 id=87 data-nosnippet>87</a>/// // so we can .expect()
+<a href=#86 id=86 data-nosnippet>86</a>/// // 我们确定我们的字符串中间没有 0 字节，
+<a href=#87 id=87 data-nosnippet>87</a>/// // 所以我们可以用 .expect()
 <a href=#88 id=88 data-nosnippet>88</a>/// let c_to_print = CString::new("Hello, world!").expect("we provided a string without NUL bytes, so CString::new should not fail");
 <a href=#89 id=89 data-nosnippet>89</a>/// unsafe {
 <a href=#90 id=90 data-nosnippet>90</a>///     my_printer(c_to_print.as_ptr());
@@ -171,7 +171,7 @@
 <a href=#171 id=171 data-nosnippet>171</a>    /// ```
 <a href=#172 id=172 data-nosnippet>172</a>    /// use std::ffi::CString;
 <a href=#173 id=173 data-nosnippet>173</a>    ///
-<a href=#174 id=174 data-nosnippet>174</a>    /// // Some invalid bytes in a vector
+<a href=#174 id=174 data-nosnippet>174</a>    /// // 向量（能自动变长的列表）里的一些无效字节
 <a href=#175 id=175 data-nosnippet>175</a>    /// let bytes = b"f\0oo".to_vec();
 <a href=#176 id=176 data-nosnippet>176</a>    ///
 <a href=#177 id=177 data-nosnippet>177</a>    /// let value = CString::from_vec_with_nul(bytes.clone());
@@ -197,7 +197,7 @@
 <a href=#197 id=197 data-nosnippet>197</a>    /// ```
 <a href=#198 id=198 data-nosnippet>198</a>    /// use std::ffi::CString;
 <a href=#199 id=199 data-nosnippet>199</a>    ///
-<a href=#200 id=200 data-nosnippet>200</a>    /// // Some invalid bytes in a vector
+<a href=#200 id=200 data-nosnippet>200</a>    /// // 向量（能自动变长的列表）里的一些无效字节
 <a href=#201 id=201 data-nosnippet>201</a>    /// let bytes = b"f\0oo".to_vec();
 <a href=#202 id=202 data-nosnippet>202</a>    ///
 <a href=#203 id=203 data-nosnippet>203</a>    /// let value = CString::from_vec_with_nul(bytes.clone());
@@ -449,7 +449,7 @@
 <a href=#449 id=449 data-nosnippet>449</a>    ///     assert_eq!(b'o', *ptr.add(2) as u8);
 <a href=#450 id=450 data-nosnippet>450</a>    ///     assert_eq!(b'\0', *ptr.add(3) as u8);
 <a href=#451 id=451 data-nosnippet>451</a>    ///
-<a href=#452 id=452 data-nosnippet>452</a>    ///     // retake pointer to free memory
+<a href=#452 id=452 data-nosnippet>452</a>    ///     // 重新拿回指针，以便释放内存
 <a href=#453 id=453 data-nosnippet>453</a>    ///     let _ = CString::from_raw(ptr);
 <a href=#454 id=454 data-nosnippet>454</a>    /// }
 <a href=#455 id=455 data-nosnippet>455</a>    /// ```
@@ -678,9 +678,9 @@
 <a href=#678 id=678 data-nosnippet>678</a>    ///
 <a href=#679 id=679 data-nosnippet>679</a>    /// ```
 <a href=#680 id=680 data-nosnippet>680</a>    /// use std::ffi::{CString, FromVecWithNulError};
-<a href=#681 id=681 data-nosnippet>681</a>    /// // Interior nul byte
+<a href=#681 id=681 data-nosnippet>681</a>    /// // 中间有 nul 字节（值为 0 的字节）
 <a href=#682 id=682 data-nosnippet>682</a>    /// let _: FromVecWithNulError = CString::from_vec_with_nul(b"a\0bc".to_vec()).unwrap_err();
-<a href=#683 id=683 data-nosnippet>683</a>    /// // No nul byte
+<a href=#683 id=683 data-nosnippet>683</a>    /// // 没有 nul 字节
 <a href=#684 id=684 data-nosnippet>684</a>    /// let _: FromVecWithNulError = CString::from_vec_with_nul(b"abc".to_vec()).unwrap_err();
 <a href=#685 id=685 data-nosnippet>685</a>    /// ```
 <a href=#686 id=686 data-nosnippet>686</a>    </span><span class="attr">#[stable(feature = <span class="string">"cstring_from_vec_with_nul"</span>, since = <span class="string">"1.58.0"</span>)]

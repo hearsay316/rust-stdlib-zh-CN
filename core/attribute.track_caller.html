@@ -11,8 +11,8 @@
     <span class="macro">assert!</span>(n % <span class="number">2 </span>== <span class="number">0</span>, <span class="string">"{n} is not even"</span>);
 }
 
-<span class="comment">// The panic blames this line, not the `assert!` inside `assert_even`.
-</span>assert_even(<span class="number">3</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++%23%5Btrack_caller%5D%0A++++fn+assert_even(n:+i32)+%7B%0A++++++++assert!(n+%25+2+==+0,+%22%7Bn%7D+is+not+even%22);%0A++++%7D%0A++++%0A++++//+The+panic+blames+this+line,+not+the+%60assert!%60+inside+%60assert_even%60.%0A++++assert_even(3);%0A%7D&amp;edition=2024"></a></div>
+<span class="comment">// panic 指向的是这一行，而不是 `assert_even` 内部的 `assert!`。
+</span>assert_even(<span class="number">3</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++%23%5Btrack_caller%5D%0A++++fn+assert_even(n:+i32)+%7B%0A++++++++assert!(n+%25+2+==+0,+%22%7Bn%7D+is+not+even%22);%0A++++%7D%0A++++%0A++++//+panic+%E6%8C%87%E5%90%91%E7%9A%84%E6%98%AF%E8%BF%99%E4%B8%80%E8%A1%8C%EF%BC%8C%E8%80%8C%E4%B8%8D%E6%98%AF+%60assert_even%60+%E5%86%85%E9%83%A8%E7%9A%84+%60assert!%60%E3%80%82%0A++++assert_even(3);%0A%7D&amp;edition=2024"></a></div>
 <p>这个属性适用于使用默认 <code>"Rust"</code> ABI（函数之间相互调用时要遵守的约定）的函数，但不包括 <code>fn main</code>。</p>
 <p>更多信息请看 Rust 参考手册（Reference）里关于 <a href="../reference/attributes/codegen.html#the-track_caller-attribute"><code>track_caller</code> 属性</a> 的说明。</p>
 </div></details></section></div></main></body></html>

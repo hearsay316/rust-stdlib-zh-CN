@@ -17,26 +17,26 @@
 <span class="kw">use </span>std::sync::Arc;
 <span class="kw">use </span>std::{hint, thread};
 
-<span class="comment">// A shared atomic value that threads will use to coordinate
+<span class="comment">// 一个共享的原子值（原子表示多线程同时访问也安全），线程们用它来协调
 </span><span class="kw">let </span>live = Arc::new(AtomicBool::new(<span class="bool-val">false</span>));
 
-<span class="comment">// In a background thread we'll eventually set the value
+<span class="comment">// 在一个后台线程里，我们最终会把这个值设置好
 </span><span class="kw">let </span>bg_work = {
     <span class="kw">let </span>live = live.clone();
     thread::spawn(<span class="kw">move </span>|| {
-        <span class="comment">// Do some work, then make the value live
+        <span class="comment">// 做一些工作，然后让这个值生效
         </span>do_some_work();
         live.store(<span class="bool-val">true</span>, Ordering::Release);
     })
 };
 
-<span class="comment">// Back on our current thread, we wait for the value to be set
+<span class="comment">// 回到我们当前所在的线程，我们等待这个值被设置
 </span><span class="kw">while </span>!live.load(Ordering::Acquire) {
-    <span class="comment">// The spin loop is a hint to the CPU that we're waiting, but probably
-    // not for very long
+    <span class="comment">// 自旋循环（spin loop）是在提示 CPU 我们正在等待，不过大概
+    // 不会等很久
     </span>hint::spin_loop();
 }
 
-<span class="comment">// The value is now set
+<span class="comment">// 现在这个值已经设置好了
 </span>do_some_work();
-bg_work.join()<span class="question-mark">?</span>;</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23%5Ballow(unused_extern_crates)%5D%0Aextern+crate+r%23core;%0Afn+main()+%7B+fn+_inner()+-%3E+core::result::Result%3C(),+impl+core::fmt::Debug%3E+%7B%0A++++use+std::sync::atomic::%7BAtomicBool,+Ordering%7D;%0A++++use+std::sync::Arc;%0A++++use+std::%7Bhint,+thread%7D;%0A++++%0A++++//+A+shared+atomic+value+that+threads+will+use+to+coordinate%0A++++let+live+=+Arc::new(AtomicBool::new(false));%0A++++%0A++++//+In+a+background+thread+we'll+eventually+set+the+value%0A++++let+bg_work+=+%7B%0A++++++++let+live+=+live.clone();%0A++++++++thread::spawn(move+%7C%7C+%7B%0A++++++++++++//+Do+some+work,+then+make+the+value+live%0A++++++++++++do_some_work();%0A++++++++++++live.store(true,+Ordering::Release);%0A++++++++%7D)%0A++++%7D;%0A++++%0A++++//+Back+on+our+current+thread,+we+wait+for+the+value+to+be+set%0A++++while+!live.load(Ordering::Acquire)+%7B%0A++++++++//+The+spin+loop+is+a+hint+to+the+CPU+that+we're+waiting,+but+probably%0A++++++++//+not+for+very+long%0A++++++++hint::spin_loop();%0A++++%7D%0A++++%0A++++//+The+value+is+now+set%0A++++fn+do_some_work()+%7B%7D%0A++++do_some_work();%0A++++bg_work.join()?;%0A++++Ok::%3C(),+Box%3Cdyn+core::any::Any+%2B+Send+%2B+'static%3E%3E(())%0A%7D+_inner().unwrap()+%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>
+bg_work.join()<span class="question-mark">?</span>;</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23%5Ballow(unused_extern_crates)%5D%0Aextern+crate+r%23core;%0Afn+main()+%7B+fn+_inner()+-%3E+core::result::Result%3C(),+impl+core::fmt::Debug%3E+%7B%0A++++use+std::sync::atomic::%7BAtomicBool,+Ordering%7D;%0A++++use+std::sync::Arc;%0A++++use+std::%7Bhint,+thread%7D;%0A++++%0A++++//+%E4%B8%80%E4%B8%AA%E5%85%B1%E4%BA%AB%E7%9A%84%E5%8E%9F%E5%AD%90%E5%80%BC%EF%BC%88%E5%8E%9F%E5%AD%90%E8%A1%A8%E7%A4%BA%E5%A4%9A%E7%BA%BF%E7%A8%8B%E5%90%8C%E6%97%B6%E8%AE%BF%E9%97%AE%E4%B9%9F%E5%AE%89%E5%85%A8%EF%BC%89%EF%BC%8C%E7%BA%BF%E7%A8%8B%E4%BB%AC%E7%94%A8%E5%AE%83%E6%9D%A5%E5%8D%8F%E8%B0%83%0A++++let+live+=+Arc::new(AtomicBool::new(false));%0A++++%0A++++//+%E5%9C%A8%E4%B8%80%E4%B8%AA%E5%90%8E%E5%8F%B0%E7%BA%BF%E7%A8%8B%E9%87%8C%EF%BC%8C%E6%88%91%E4%BB%AC%E6%9C%80%E7%BB%88%E4%BC%9A%E6%8A%8A%E8%BF%99%E4%B8%AA%E5%80%BC%E8%AE%BE%E7%BD%AE%E5%A5%BD%0A++++let+bg_work+=+%7B%0A++++++++let+live+=+live.clone();%0A++++++++thread::spawn(move+%7C%7C+%7B%0A++++++++++++//+%E5%81%9A%E4%B8%80%E4%BA%9B%E5%B7%A5%E4%BD%9C%EF%BC%8C%E7%84%B6%E5%90%8E%E8%AE%A9%E8%BF%99%E4%B8%AA%E5%80%BC%E7%94%9F%E6%95%88%0A++++++++++++do_some_work();%0A++++++++++++live.store(true,+Ordering::Release);%0A++++++++%7D)%0A++++%7D;%0A++++%0A++++//+%E5%9B%9E%E5%88%B0%E6%88%91%E4%BB%AC%E5%BD%93%E5%89%8D%E6%89%80%E5%9C%A8%E7%9A%84%E7%BA%BF%E7%A8%8B%EF%BC%8C%E6%88%91%E4%BB%AC%E7%AD%89%E5%BE%85%E8%BF%99%E4%B8%AA%E5%80%BC%E8%A2%AB%E8%AE%BE%E7%BD%AE%0A++++while+!live.load(Ordering::Acquire)+%7B%0A++++++++//+%E8%87%AA%E6%97%8B%E5%BE%AA%E7%8E%AF%EF%BC%88spin+loop%EF%BC%89%E6%98%AF%E5%9C%A8%E6%8F%90%E7%A4%BA+CPU+%E6%88%91%E4%BB%AC%E6%AD%A3%E5%9C%A8%E7%AD%89%E5%BE%85%EF%BC%8C%E4%B8%8D%E8%BF%87%E5%A4%A7%E6%A6%82%0A++++++++//+%E4%B8%8D%E4%BC%9A%E7%AD%89%E5%BE%88%E4%B9%85%0A++++++++hint::spin_loop();%0A++++%7D%0A++++%0A++++//+%E7%8E%B0%E5%9C%A8%E8%BF%99%E4%B8%AA%E5%80%BC%E5%B7%B2%E7%BB%8F%E8%AE%BE%E7%BD%AE%E5%A5%BD%E4%BA%86%0A++++fn+do_some_work()+%7B%7D%0A++++do_some_work();%0A++++bg_work.join()?;%0A++++Ok::%3C(),+Box%3Cdyn+core::any::Any+%2B+Send+%2B+'static%3E%3E(())%0A%7D+_inner().unwrap()+%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>

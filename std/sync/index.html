@@ -5,7 +5,7 @@
 发生的事件的时间线和代码中操作的顺序是一致的。</p>
 <p>考虑下面这段对一些全局 static 变量进行操作的代码：</p>
 
-<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// FIXME(static_mut_refs): use raw pointers instead of references
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// FIXME(static_mut_refs): 用裸指针代替引用
 </span><span class="attr">#![allow(static_mut_refs)]
 
 </span><span class="kw">static </span><span class="kw-2">mut </span>A: u32 = <span class="number">0</span>;
@@ -21,7 +21,7 @@
         <span class="macro">println!</span>(<span class="string">"{A} {B} {C}"</span>);
         C = A;
     }
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A//+FIXME(static_mut_refs):+use+raw+pointers+instead+of+references%0A%23!%5Ballow(static_mut_refs)%5D%0A%0A%0Astatic+mut+A:+u32+=+0;%0Astatic+mut+B:+u32+=+0;%0Astatic+mut+C:+u32+=+0;%0A%0Afn+main()+%7B%0A++++unsafe+%7B%0A++++++++A+=+3;%0A++++++++B+=+4;%0A++++++++A+=+A+%2B+B;%0A++++++++C+=+B;%0A++++++++println!(%22%7BA%7D+%7BB%7D+%7BC%7D%22);%0A++++++++C+=+A;%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A//+FIXME(static_mut_refs):+%E7%94%A8%E8%A3%B8%E6%8C%87%E9%92%88%E4%BB%A3%E6%9B%BF%E5%BC%95%E7%94%A8%0A%23!%5Ballow(static_mut_refs)%5D%0A%0A%0Astatic+mut+A:+u32+=+0;%0Astatic+mut+B:+u32+=+0;%0Astatic+mut+C:+u32+=+0;%0A%0Afn+main()+%7B%0A++++unsafe+%7B%0A++++++++A+=+3;%0A++++++++B+=+4;%0A++++++++A+=+A+%2B+B;%0A++++++++C+=+B;%0A++++++++println!(%22%7BA%7D+%7BB%7D+%7BC%7D%22);%0A++++++++C+=+A;%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
 <p>看起来就像内存里存的一些变量被改变了，做了一次
 加法，结果被存进了 <code>A</code>，而变量 <code>C</code> 被
 修改了两次。</p>

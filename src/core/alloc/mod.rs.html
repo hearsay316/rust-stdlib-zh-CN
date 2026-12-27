@@ -76,14 +76,14 @@
 <a href=#76 id=76 data-nosnippet>76</a>///     }
 <a href=#77 id=77 data-nosnippet>77</a>///
 <a href=#78 id=78 data-nosnippet>78</a>///     unsafe fn deallocate(&amp;self, ptr: NonNull&lt;u8&gt;, layout: Layout) {
-<a href=#79 id=79 data-nosnippet>79</a>///         // SAFETY: the caller guarantees `ptr` was allocated by this allocator with `layout`,
-<a href=#80 id=80 data-nosnippet>80</a>///         // and every block from this allocator was allocated by `System` with the same layout.
+<a href=#79 id=79 data-nosnippet>79</a>///         // SAFETY: 调用者保证 `ptr` 是由这个分配器按 `layout` 分配出来的，
+<a href=#80 id=80 data-nosnippet>80</a>///         // 并且这个分配器的每一块内存都是 `System` 按同样的布局分配的。
 <a href=#81 id=81 data-nosnippet>81</a>///         unsafe { System.deallocate(ptr, layout) };
 <a href=#82 id=82 data-nosnippet>82</a>///         LIVE_ALLOCATIONS.fetch_sub(1, Ordering::Relaxed);
 <a href=#83 id=83 data-nosnippet>83</a>///     }
 <a href=#84 id=84 data-nosnippet>84</a>/// }
 <a href=#85 id=85 data-nosnippet>85</a>///
-<a href=#86 id=86 data-nosnippet>86</a>/// // The Box allocates through our allocator.
+<a href=#86 id=86 data-nosnippet>86</a>/// // 这个 Box 是通过我们的分配器来分配内存的。
 <a href=#87 id=87 data-nosnippet>87</a>/// let new_box = Box::new_in(10, CountingAllocator);
 <a href=#88 id=88 data-nosnippet>88</a>/// assert_eq!(LIVE_ALLOCATIONS.load(Ordering::Relaxed), 1);
 <a href=#89 id=89 data-nosnippet>89</a>/// drop(new_box);
@@ -311,15 +311,15 @@
 <a href=#311 id=311 data-nosnippet>311</a>    </span><span class="comment">// FIXME(slice_ptr_get): use `.as_non_null_ptr()` once stable
 <a href=#312 id=312 data-nosnippet>312</a>    </span><span class="doccomment">/// let ptr = System.allocate(layout).expect("allocation failed").cast::&lt;u8&gt;();
 <a href=#313 id=313 data-nosnippet>313</a>    ///
-<a href=#314 id=314 data-nosnippet>314</a>    /// // SAFETY: the block is at least `s.len()` bytes long and was just allocated,
-<a href=#315 id=315 data-nosnippet>315</a>    /// // so it cannot overlap `s`.
+<a href=#314 id=314 data-nosnippet>314</a>    /// // SAFETY: 这块内存至少有 `s.len()` 字节长，并且是刚刚分配的，
+<a href=#315 id=315 data-nosnippet>315</a>    /// // 所以它不可能和 `s` 重叠。
 <a href=#316 id=316 data-nosnippet>316</a>    /// unsafe { ptr.as_ptr().copy_from_nonoverlapping(s.as_ptr(), s.len()) };
 <a href=#317 id=317 data-nosnippet>317</a>    ///
-<a href=#318 id=318 data-nosnippet>318</a>    /// // SAFETY: the first `s.len()` bytes were initialized by the copy above.
+<a href=#318 id=318 data-nosnippet>318</a>    /// // SAFETY: 前 `s.len()` 个字节已经被上面那次复制初始化了。
 <a href=#319 id=319 data-nosnippet>319</a>    /// let bytes = unsafe { std::slice::from_raw_parts(ptr.as_ptr(), s.len()) };
 <a href=#320 id=320 data-nosnippet>320</a>    /// assert_eq!(bytes, s.as_bytes());
 <a href=#321 id=321 data-nosnippet>321</a>    ///
-<a href=#322 id=322 data-nosnippet>322</a>    /// // SAFETY: `ptr` was allocated by `System` with `layout`.
+<a href=#322 id=322 data-nosnippet>322</a>    /// // SAFETY: `ptr` 是由 `System` 按 `layout` 分配的。
 <a href=#323 id=323 data-nosnippet>323</a>    /// unsafe { System.deallocate(ptr, layout) };
 <a href=#324 id=324 data-nosnippet>324</a>    /// ```
 <a href=#325 id=325 data-nosnippet>325</a>    ///
@@ -354,12 +354,12 @@
 <a href=#354 id=354 data-nosnippet>354</a>    /// let layout = Layout::new::&lt;u64&gt;();
 <a href=#355 id=355 data-nosnippet>355</a>    /// let ptr = System.allocate_zeroed(layout).expect("allocation failed");
 <a href=#356 id=356 data-nosnippet>356</a>    ///
-<a href=#357 id=357 data-nosnippet>357</a>    /// // N.B. the below would be unsound with `allocate` rather than `allocate_zeroed`.
-<a href=#358 id=358 data-nosnippet>358</a>    /// // SAFETY: `allocate_zeroed` returns a valid, initialized block.
+<a href=#357 id=357 data-nosnippet>357</a>    /// // 注意：下面这段如果用 `allocate` 而不是 `allocate_zeroed`，就会不健全（可能有未定义行为）。
+<a href=#358 id=358 data-nosnippet>358</a>    /// // SAFETY: `allocate_zeroed` 返回的是一块有效且已初始化的内存。
 <a href=#359 id=359 data-nosnippet>359</a>    /// let bytes = unsafe { ptr.as_ref() };
 <a href=#360 id=360 data-nosnippet>360</a>    /// assert!(bytes.iter().all(|&amp;b| b == 0));
 <a href=#361 id=361 data-nosnippet>361</a>    ///
-<a href=#362 id=362 data-nosnippet>362</a>    /// // SAFETY: `ptr` was allocated by `System` with `layout`.
+<a href=#362 id=362 data-nosnippet>362</a>    /// // SAFETY: `ptr` 是由 `System` 按 `layout` 分配的。
 <a href=#363 id=363 data-nosnippet>363</a>    </span><span class="comment">// FIXME(slice_ptr_get): use `.as_non_null_ptr()` once stable
 <a href=#364 id=364 data-nosnippet>364</a>    </span><span class="doccomment">/// unsafe { System.deallocate(ptr.cast(), layout) };
 <a href=#365 id=365 data-nosnippet>365</a>    /// ```
@@ -444,30 +444,30 @@
 <a href=#444 id=444 data-nosnippet>444</a>    </span><span class="comment">// FIXME(slice_ptr_get): use `.as_non_null_ptr()` once stable
 <a href=#445 id=445 data-nosnippet>445</a>    </span><span class="doccomment">/// let ptr = System.allocate(old_layout).expect("allocation failed").cast::&lt;u8&gt;();
 <a href=#446 id=446 data-nosnippet>446</a>    ///
-<a href=#447 id=447 data-nosnippet>447</a>    /// // SAFETY: the block is at least `s1.len()` bytes long and was just allocated,
-<a href=#448 id=448 data-nosnippet>448</a>    /// // so it cannot overlap `s1`.
+<a href=#447 id=447 data-nosnippet>447</a>    /// // SAFETY: 这块内存至少有 `s1.len()` 字节长，并且是刚刚分配的，
+<a href=#448 id=448 data-nosnippet>448</a>    /// // 所以它不可能和 `s1` 重叠。
 <a href=#449 id=449 data-nosnippet>449</a>    /// unsafe { ptr.as_ptr().copy_from_nonoverlapping(s1.as_ptr(), s1.len()) };
 <a href=#450 id=450 data-nosnippet>450</a>    ///
 <a href=#451 id=451 data-nosnippet>451</a>    /// let new_layout = Layout::array::&lt;u8&gt;(s1.len() + s2.len()).unwrap();
 <a href=#452 id=452 data-nosnippet>452</a>    ///
-<a href=#453 id=453 data-nosnippet>453</a>    /// // N.B. the original `ptr` is invalidated by this operation
-<a href=#454 id=454 data-nosnippet>454</a>    /// // SAFETY: `ptr` was allocated in `System` with `old_layout`,
-<a href=#455 id=455 data-nosnippet>455</a>    /// // and `new_layout` is at least as large as `old_layout`.
+<a href=#453 id=453 data-nosnippet>453</a>    /// // 注意：原来的 `ptr` 在这次操作之后就失效了
+<a href=#454 id=454 data-nosnippet>454</a>    /// // SAFETY: `ptr` 是在 `System` 里按 `old_layout` 分配的，
+<a href=#455 id=455 data-nosnippet>455</a>    /// // 并且 `new_layout` 不小于 `old_layout`。
 <a href=#456 id=456 data-nosnippet>456</a>    </span><span class="comment">// FIXME(slice_ptr_get): use `.as_non_null_ptr()` once stable
 <a href=#457 id=457 data-nosnippet>457</a>    </span><span class="doccomment">/// let ptr = unsafe { System.grow(ptr, old_layout, new_layout) }
 <a href=#458 id=458 data-nosnippet>458</a>    ///     .expect("grow failed").cast::&lt;u8&gt;();
 <a href=#459 id=459 data-nosnippet>459</a>    ///
-<a href=#460 id=460 data-nosnippet>460</a>    /// // SAFETY: the block is at least `s1.len() + s2.len()` bytes long, so writing
-<a href=#461 id=461 data-nosnippet>461</a>    /// // `s2.len()` bytes at offset `s1.len()` stays in bounds; it cannot overlap `s2`.
+<a href=#460 id=460 data-nosnippet>460</a>    /// // SAFETY: 这块内存至少有 `s1.len() + s2.len()` 字节长，所以在
+<a href=#461 id=461 data-nosnippet>461</a>    /// // 偏移 `s1.len()` 处写入 `s2.len()` 个字节不会越界；它不可能和 `s2` 重叠。
 <a href=#462 id=462 data-nosnippet>462</a>    /// unsafe {
 <a href=#463 id=463 data-nosnippet>463</a>    ///     ptr.as_ptr().add(s1.len()).copy_from_nonoverlapping(s2.as_ptr(), s2.len());
 <a href=#464 id=464 data-nosnippet>464</a>    /// }
 <a href=#465 id=465 data-nosnippet>465</a>    ///
-<a href=#466 id=466 data-nosnippet>466</a>    /// // SAFETY: all bytes within `new_layout.size()` are now initialized.
+<a href=#466 id=466 data-nosnippet>466</a>    /// // SAFETY: `new_layout.size()` 范围内的所有字节现在都已初始化。
 <a href=#467 id=467 data-nosnippet>467</a>    /// let bytes = unsafe { std::slice::from_raw_parts(ptr.as_ptr(), new_layout.size()) };
 <a href=#468 id=468 data-nosnippet>468</a>    /// assert_eq!(bytes, b"Hello, world!");
 <a href=#469 id=469 data-nosnippet>469</a>    ///
-<a href=#470 id=470 data-nosnippet>470</a>    /// // SAFETY: `ptr` was allocated in `System` with `new_layout`.
+<a href=#470 id=470 data-nosnippet>470</a>    /// // SAFETY: `ptr` 是在 `System` 里按 `new_layout` 分配的。
 <a href=#471 id=471 data-nosnippet>471</a>    /// unsafe { System.deallocate(ptr, new_layout) };
 <a href=#472 id=472 data-nosnippet>472</a>    /// ```
 <a href=#473 id=473 data-nosnippet>473</a>    ///
@@ -615,22 +615,22 @@
 <a href=#615 id=615 data-nosnippet>615</a>    /// let old_layout = Layout::array::&lt;u32&gt;(4).unwrap();
 <a href=#616 id=616 data-nosnippet>616</a>    /// let ptr = System.allocate(old_layout).expect("allocation failed");
 <a href=#617 id=617 data-nosnippet>617</a>    ///
-<a href=#618 id=618 data-nosnippet>618</a>    /// // SAFETY: the block holds at least 4 `u32`s and is aligned for `u32`.
+<a href=#618 id=618 data-nosnippet>618</a>    /// // SAFETY: 这块内存能装下至少 4 个 `u32`，并且已经按 `u32` 对齐。
 <a href=#619 id=619 data-nosnippet>619</a>    /// unsafe { ptr.cast::&lt;[u32; 4]&gt;().write([7, 8, 9, 10]) };
 <a href=#620 id=620 data-nosnippet>620</a>    ///
 <a href=#621 id=621 data-nosnippet>621</a>    /// let new_layout = Layout::array::&lt;u32&gt;(2).unwrap();
 <a href=#622 id=622 data-nosnippet>622</a>    ///
-<a href=#623 id=623 data-nosnippet>623</a>    /// // N.B. the original `ptr` is invalidated by this operation
-<a href=#624 id=624 data-nosnippet>624</a>    /// // SAFETY: `ptr` was allocated in `System` with `old_layout`,
-<a href=#625 id=625 data-nosnippet>625</a>    /// // and `new_layout` is no larger than `old_layout`.
+<a href=#623 id=623 data-nosnippet>623</a>    /// // 注意：原来的 `ptr` 在这次操作之后就失效了
+<a href=#624 id=624 data-nosnippet>624</a>    /// // SAFETY: `ptr` 是在 `System` 里按 `old_layout` 分配的，
+<a href=#625 id=625 data-nosnippet>625</a>    /// // 并且 `new_layout` 不大于 `old_layout`。
 <a href=#626 id=626 data-nosnippet>626</a>    /// let ptr = unsafe { System.shrink(ptr.cast(), old_layout, new_layout) }
 <a href=#627 id=627 data-nosnippet>627</a>    ///     .expect("shrink failed");
 <a href=#628 id=628 data-nosnippet>628</a>    ///
-<a href=#629 id=629 data-nosnippet>629</a>    /// // The contents that fit in the new layout are preserved.
-<a href=#630 id=630 data-nosnippet>630</a>    /// // SAFETY: the first two `u32`s were written above and `shrink` kept them.
+<a href=#629 id=629 data-nosnippet>629</a>    /// // 能放进新布局的内容都保留下来了。
+<a href=#630 id=630 data-nosnippet>630</a>    /// // SAFETY: 前两个 `u32` 已经在上面写入，并且 `shrink` 保留了它们。
 <a href=#631 id=631 data-nosnippet>631</a>    /// assert_eq!(unsafe { ptr.cast::&lt;[u32; 2]&gt;().read() }, [7, 8]);
 <a href=#632 id=632 data-nosnippet>632</a>    ///
-<a href=#633 id=633 data-nosnippet>633</a>    /// // SAFETY: `ptr` was allocated in `System` with `new_layout`.
+<a href=#633 id=633 data-nosnippet>633</a>    /// // SAFETY: `ptr` 是在 `System` 里按 `new_layout` 分配的。
 <a href=#634 id=634 data-nosnippet>634</a>    /// unsafe { System.deallocate(ptr.cast(), new_layout) };
 <a href=#635 id=635 data-nosnippet>635</a>    /// ```
 <a href=#636 id=636 data-nosnippet>636</a>    ///

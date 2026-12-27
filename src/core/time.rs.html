@@ -1129,10 +1129,10 @@
 <a href=#1129 id=1129 data-nosnippet>1129</a>    /// assert_eq!(res, Duration::new(2, 700_000_000));
 <a href=#1130 id=1130 data-nosnippet>1130</a>    /// let res = Duration::from_secs_f64(3e10);
 <a href=#1131 id=1131 data-nosnippet>1131</a>    /// assert_eq!(res, Duration::new(30_000_000_000, 0));
-<a href=#1132 id=1132 data-nosnippet>1132</a>    /// // subnormal float
+<a href=#1132 id=1132 data-nosnippet>1132</a>    /// // 次正规（subnormal）浮点数
 <a href=#1133 id=1133 data-nosnippet>1133</a>    /// let res = Duration::from_secs_f64(f64::from_bits(1));
 <a href=#1134 id=1134 data-nosnippet>1134</a>    /// assert_eq!(res, Duration::new(0, 0));
-<a href=#1135 id=1135 data-nosnippet>1135</a>    /// // conversion uses rounding
+<a href=#1135 id=1135 data-nosnippet>1135</a>    /// // 转换时会做舍入
 <a href=#1136 id=1136 data-nosnippet>1136</a>    /// let res = Duration::from_secs_f64(0.999e-9);
 <a href=#1137 id=1137 data-nosnippet>1137</a>    /// assert_eq!(res, Duration::new(0, 1));
 <a href=#1138 id=1138 data-nosnippet>1138</a>    /// ```
@@ -1166,10 +1166,10 @@
 <a href=#1166 id=1166 data-nosnippet>1166</a>    /// assert_eq!(res, Duration::new(2, 700_000_048));
 <a href=#1167 id=1167 data-nosnippet>1167</a>    /// let res = Duration::from_secs_f32(3e10);
 <a href=#1168 id=1168 data-nosnippet>1168</a>    /// assert_eq!(res, Duration::new(30_000_001_024, 0));
-<a href=#1169 id=1169 data-nosnippet>1169</a>    /// // subnormal float
+<a href=#1169 id=1169 data-nosnippet>1169</a>    /// // 次正规（subnormal）浮点数
 <a href=#1170 id=1170 data-nosnippet>1170</a>    /// let res = Duration::from_secs_f32(f32::from_bits(1));
 <a href=#1171 id=1171 data-nosnippet>1171</a>    /// assert_eq!(res, Duration::new(0, 0));
-<a href=#1172 id=1172 data-nosnippet>1172</a>    /// // conversion uses rounding
+<a href=#1172 id=1172 data-nosnippet>1172</a>    /// // 转换时会做舍入
 <a href=#1173 id=1173 data-nosnippet>1173</a>    /// let res = Duration::from_secs_f32(0.999e-9);
 <a href=#1174 id=1174 data-nosnippet>1174</a>    /// assert_eq!(res, Duration::new(0, 1));
 <a href=#1175 id=1175 data-nosnippet>1175</a>    /// ```
@@ -1206,26 +1206,26 @@
 <a href=#1206 id=1206 data-nosnippet>1206</a>    /// # #![feature(float_exact_integer_constants)]
 <a href=#1207 id=1207 data-nosnippet>1207</a>    /// use std::time::Duration;
 <a href=#1208 id=1208 data-nosnippet>1208</a>    ///
-<a href=#1209 id=1209 data-nosnippet>1209</a>    /// // This is about 14.9 weeks, remaining precise to the nanosecond:
+<a href=#1209 id=1209 data-nosnippet>1209</a>    /// // 这大约是 14.9 周，仍然精确到纳秒：
 <a href=#1210 id=1210 data-nosnippet>1210</a>    /// let weeks = Duration::from_nanos(f64::MAX_EXACT_INTEGER as u64);
 <a href=#1211 id=1211 data-nosnippet>1211</a>    /// assert_eq!(weeks, weeks.mul_f64(1.0));
 <a href=#1212 id=1212 data-nosnippet>1212</a>    ///
-<a href=#1213 id=1213 data-nosnippet>1213</a>    /// // A larger value incurs rounding in the floating-point operation:
+<a href=#1213 id=1213 data-nosnippet>1213</a>    /// // 更大的值会在浮点运算中产生舍入：
 <a href=#1214 id=1214 data-nosnippet>1214</a>    /// let weeks = Duration::from_nanos(u64::MAX);
 <a href=#1215 id=1215 data-nosnippet>1215</a>    /// assert_ne!(weeks, weeks.mul_f64(1.0));
 <a href=#1216 id=1216 data-nosnippet>1216</a>    ///
-<a href=#1217 id=1217 data-nosnippet>1217</a>    /// // This is over 285 million years, remaining precise to the second:
+<a href=#1217 id=1217 data-nosnippet>1217</a>    /// // 这超过 2.85 亿年，仍然精确到秒：
 <a href=#1218 id=1218 data-nosnippet>1218</a>    /// let years = Duration::from_secs(f64::MAX_EXACT_INTEGER as u64);
 <a href=#1219 id=1219 data-nosnippet>1219</a>    /// assert_eq!(years, years.mul_f64(1.0));
 <a href=#1220 id=1220 data-nosnippet>1220</a>    ///
-<a href=#1221 id=1221 data-nosnippet>1221</a>    /// // And again larger values incur rounding:
+<a href=#1221 id=1221 data-nosnippet>1221</a>    /// // 再更大的值又会产生舍入：
 <a href=#1222 id=1222 data-nosnippet>1222</a>    /// let years = Duration::from_secs(u64::MAX / 2);
 <a href=#1223 id=1223 data-nosnippet>1223</a>    /// assert_ne!(years, years.mul_f64(1.0));
 <a href=#1224 id=1224 data-nosnippet>1224</a>    /// ```
 <a href=#1225 id=1225 data-nosnippet>1225</a>    ///
 <a href=#1226 id=1226 data-nosnippet>1226</a>    /// ```should_panic
 <a href=#1227 id=1227 data-nosnippet>1227</a>    /// # use std::time::Duration;
-<a href=#1228 id=1228 data-nosnippet>1228</a>    /// // In the extreme, rounding can even overflow `Duration`, which panics.
+<a href=#1228 id=1228 data-nosnippet>1228</a>    /// // 在极端情况下，舍入甚至可能让 `Duration` 溢出，从而引发 panic。
 <a href=#1229 id=1229 data-nosnippet>1229</a>    /// let _ = Duration::from_secs(u64::MAX).mul_f64(1.0);
 <a href=#1230 id=1230 data-nosnippet>1230</a>    /// ```
 <a href=#1231 id=1231 data-nosnippet>1231</a>    </span><span class="attr">#[stable(feature = <span class="string">"duration_float"</span>, since = <span class="string">"1.38.0"</span>)]
@@ -1250,9 +1250,9 @@
 <a href=#1250 id=1250 data-nosnippet>1250</a>    /// use std::time::Duration;
 <a href=#1251 id=1251 data-nosnippet>1251</a>    ///
 <a href=#1252 id=1252 data-nosnippet>1252</a>    /// let dur = Duration::new(2, 700_000_000);
-<a href=#1253 id=1253 data-nosnippet>1253</a>    /// // Note that this `3.14_f32` argument already has more floating-point
-<a href=#1254 id=1254 data-nosnippet>1254</a>    /// // representation error than a direct `3.14_f64` would, so the result
-<a href=#1255 id=1255 data-nosnippet>1255</a>    /// // is slightly different from the ideal 8.478s.
+<a href=#1253 id=1253 data-nosnippet>1253</a>    /// // 注意，这个 `3.14_f32` 参数本身的浮点
+<a href=#1254 id=1254 data-nosnippet>1254</a>    /// // 表示误差就比直接用 `3.14_f64` 要大，所以结果
+<a href=#1255 id=1255 data-nosnippet>1255</a>    /// // 与理想的 8.478s 稍有不同。
 <a href=#1256 id=1256 data-nosnippet>1256</a>    /// assert_eq!(dur.mul_f32(3.14), Duration::new(8, 478_000_283));
 <a href=#1257 id=1257 data-nosnippet>1257</a>    /// assert_eq!(dur.mul_f32(3.14e5), Duration::new(847_800, 0));
 <a href=#1258 id=1258 data-nosnippet>1258</a>    /// ```
@@ -1287,26 +1287,26 @@
 <a href=#1287 id=1287 data-nosnippet>1287</a>    /// # #![feature(float_exact_integer_constants)]
 <a href=#1288 id=1288 data-nosnippet>1288</a>    /// use std::time::Duration;
 <a href=#1289 id=1289 data-nosnippet>1289</a>    ///
-<a href=#1290 id=1290 data-nosnippet>1290</a>    /// // This is about 14.9 weeks, remaining precise to the nanosecond:
+<a href=#1290 id=1290 data-nosnippet>1290</a>    /// // 这大约是 14.9 周，仍然精确到纳秒：
 <a href=#1291 id=1291 data-nosnippet>1291</a>    /// let weeks = Duration::from_nanos(f64::MAX_EXACT_INTEGER as u64);
 <a href=#1292 id=1292 data-nosnippet>1292</a>    /// assert_eq!(weeks, weeks.div_f64(1.0));
 <a href=#1293 id=1293 data-nosnippet>1293</a>    ///
-<a href=#1294 id=1294 data-nosnippet>1294</a>    /// // A larger value incurs rounding in the floating-point operation:
+<a href=#1294 id=1294 data-nosnippet>1294</a>    /// // 更大的值会在浮点运算中产生舍入：
 <a href=#1295 id=1295 data-nosnippet>1295</a>    /// let weeks = Duration::from_nanos(u64::MAX);
 <a href=#1296 id=1296 data-nosnippet>1296</a>    /// assert_ne!(weeks, weeks.div_f64(1.0));
 <a href=#1297 id=1297 data-nosnippet>1297</a>    ///
-<a href=#1298 id=1298 data-nosnippet>1298</a>    /// // This is over 285 million years, remaining precise to the second:
+<a href=#1298 id=1298 data-nosnippet>1298</a>    /// // 这超过 2.85 亿年，仍然精确到秒：
 <a href=#1299 id=1299 data-nosnippet>1299</a>    /// let years = Duration::from_secs(f64::MAX_EXACT_INTEGER as u64);
 <a href=#1300 id=1300 data-nosnippet>1300</a>    /// assert_eq!(years, years.div_f64(1.0));
 <a href=#1301 id=1301 data-nosnippet>1301</a>    ///
-<a href=#1302 id=1302 data-nosnippet>1302</a>    /// // And again larger values incur rounding:
+<a href=#1302 id=1302 data-nosnippet>1302</a>    /// // 再更大的值又会产生舍入：
 <a href=#1303 id=1303 data-nosnippet>1303</a>    /// let years = Duration::from_secs(u64::MAX / 2);
 <a href=#1304 id=1304 data-nosnippet>1304</a>    /// assert_ne!(years, years.div_f64(1.0));
 <a href=#1305 id=1305 data-nosnippet>1305</a>    /// ```
 <a href=#1306 id=1306 data-nosnippet>1306</a>    ///
 <a href=#1307 id=1307 data-nosnippet>1307</a>    /// ```should_panic
 <a href=#1308 id=1308 data-nosnippet>1308</a>    /// # use std::time::Duration;
-<a href=#1309 id=1309 data-nosnippet>1309</a>    /// // In the extreme, rounding can even overflow `Duration`, which panics.
+<a href=#1309 id=1309 data-nosnippet>1309</a>    /// // 在极端情况下，舍入甚至可能让 `Duration` 溢出，从而引发 panic。
 <a href=#1310 id=1310 data-nosnippet>1310</a>    /// let _ = Duration::from_secs(u64::MAX).div_f64(1.0);
 <a href=#1311 id=1311 data-nosnippet>1311</a>    /// ```
 <a href=#1312 id=1312 data-nosnippet>1312</a>    </span><span class="attr">#[stable(feature = <span class="string">"duration_float"</span>, since = <span class="string">"1.38.0"</span>)]
@@ -1331,9 +1331,9 @@
 <a href=#1331 id=1331 data-nosnippet>1331</a>    /// use std::time::Duration;
 <a href=#1332 id=1332 data-nosnippet>1332</a>    ///
 <a href=#1333 id=1333 data-nosnippet>1333</a>    /// let dur = Duration::new(2, 700_000_000);
-<a href=#1334 id=1334 data-nosnippet>1334</a>    /// // Note that this `3.14_f32` argument already has more floating-point
-<a href=#1335 id=1335 data-nosnippet>1335</a>    /// // representation error than a direct `3.14_f64` would, so the result
-<a href=#1336 id=1336 data-nosnippet>1336</a>    /// // is slightly different from the ideally rounded 0.859_872_611.
+<a href=#1334 id=1334 data-nosnippet>1334</a>    /// // 注意，这个 `3.14_f32` 参数本身的浮点
+<a href=#1335 id=1335 data-nosnippet>1335</a>    /// // 表示误差就比直接用 `3.14_f64` 要大，所以结果
+<a href=#1336 id=1336 data-nosnippet>1336</a>    /// // 与理想舍入后的 0.859_872_611 稍有不同。
 <a href=#1337 id=1337 data-nosnippet>1337</a>    /// assert_eq!(dur.div_f32(3.14), Duration::new(0, 859_872_583));
 <a href=#1338 id=1338 data-nosnippet>1338</a>    /// assert_eq!(dur.div_f32(3.14e5), Duration::new(0, 8_599));
 <a href=#1339 id=1339 data-nosnippet>1339</a>    /// ```
@@ -1444,30 +1444,30 @@
 <a href=#1444 id=1444 data-nosnippet>1444</a>    /// #![feature(duration_display_seconds)]
 <a href=#1445 id=1445 data-nosnippet>1445</a>    /// use std::time::Duration;
 <a href=#1446 id=1446 data-nosnippet>1446</a>    ///
-<a href=#1447 id=1447 data-nosnippet>1447</a>    /// // Display a duration longer than a second as seconds.
+<a href=#1447 id=1447 data-nosnippet>1447</a>    /// // 把一段超过一秒的时长显示成秒。
 <a href=#1448 id=1448 data-nosnippet>1448</a>    /// assert_eq!(Duration::new(2, 0).display_seconds().to_string(), "2s");
-<a href=#1449 id=1449 data-nosnippet>1449</a>    /// // Display a duration shorter than a second as seconds.
+<a href=#1449 id=1449 data-nosnippet>1449</a>    /// // 把一段不足一秒的时长显示成秒。
 <a href=#1450 id=1450 data-nosnippet>1450</a>    /// assert_eq!(Duration::new(0, 2).display_seconds().to_string(), "0.000000002s");
 <a href=#1451 id=1451 data-nosnippet>1451</a>    ///
-<a href=#1452 id=1452 data-nosnippet>1452</a>    /// // `display_seconds` displays a precise value.
+<a href=#1452 id=1452 data-nosnippet>1452</a>    /// // `display_seconds` 显示的是精确的值。
 <a href=#1453 id=1453 data-nosnippet>1453</a>    /// assert_eq!(
 <a href=#1454 id=1454 data-nosnippet>1454</a>    ///     format!("{}", Duration::new(1_000_000_000_000, 1).display_seconds()),
 <a href=#1455 id=1455 data-nosnippet>1455</a>    ///     "1000000000000.000000001s",
 <a href=#1456 id=1456 data-nosnippet>1456</a>    /// );
-<a href=#1457 id=1457 data-nosnippet>1457</a>    /// // If formatting precision (&lt; 9) is explicitly specified, it rounds
-<a href=#1458 id=1458 data-nosnippet>1458</a>    /// // the subsecond part with tie resolution to even.
+<a href=#1457 id=1457 data-nosnippet>1457</a>    /// // 如果显式指定了格式化精度（小于 9），它会对
+<a href=#1458 id=1458 data-nosnippet>1458</a>    /// // 秒以下的部分做舍入，恰好落在正中时取偶数。
 <a href=#1459 id=1459 data-nosnippet>1459</a>    /// assert_eq!(
 <a href=#1460 id=1460 data-nosnippet>1460</a>    ///     format!("{:.0}", Duration::new(1_000_000_000_000, 1).display_seconds()),
 <a href=#1461 id=1461 data-nosnippet>1461</a>    ///     "1000000000000s",
 <a href=#1462 id=1462 data-nosnippet>1462</a>    /// );
-<a href=#1463 id=1463 data-nosnippet>1463</a>    /// // If formatting precision (&gt; 9) is explicitly specified, it appends
-<a href=#1464 id=1464 data-nosnippet>1464</a>    /// // trailing zeros to the subsecond part.
+<a href=#1463 id=1463 data-nosnippet>1463</a>    /// // 如果显式指定了格式化精度（大于 9），它会在
+<a href=#1464 id=1464 data-nosnippet>1464</a>    /// // 秒以下部分的末尾补上零。
 <a href=#1465 id=1465 data-nosnippet>1465</a>    /// assert_eq!(
 <a href=#1466 id=1466 data-nosnippet>1466</a>    ///     format!("{:.10}", Duration::new(1_000_000_000_000, 1).display_seconds()),
 <a href=#1467 id=1467 data-nosnippet>1467</a>    ///     "1000000000000.0000000010s",
 <a href=#1468 id=1468 data-nosnippet>1468</a>    /// );
-<a href=#1469 id=1469 data-nosnippet>1469</a>    /// // In contrast, `as_secs_f64` converts it to a floating-point number
-<a href=#1470 id=1470 data-nosnippet>1470</a>    /// // and may introduce floating-point computation errors.
+<a href=#1469 id=1469 data-nosnippet>1469</a>    /// // 相比之下，`as_secs_f64` 会把它转换成浮点数，
+<a href=#1470 id=1470 data-nosnippet>1470</a>    /// // 可能引入浮点计算误差。
 <a href=#1471 id=1471 data-nosnippet>1471</a>    /// assert_eq!(
 <a href=#1472 id=1472 data-nosnippet>1472</a>    ///     format!("{}", Duration::new(1_000_000_000_000, 1).as_secs_f64()),
 <a href=#1473 id=1473 data-nosnippet>1473</a>    ///     "1000000000000",
@@ -1997,7 +1997,7 @@
 <a href=#1997 id=1997 data-nosnippet>1997</a>    /// assert_eq!(res, Ok(Duration::new(2, 700_000_048)));
 <a href=#1998 id=1998 data-nosnippet>1998</a>    /// let res = Duration::try_from_secs_f32(3e10);
 <a href=#1999 id=1999 data-nosnippet>1999</a>    /// assert_eq!(res, Ok(Duration::new(30_000_001_024, 0)));
-<a href=#2000 id=2000 data-nosnippet>2000</a>    /// // subnormal float:
+<a href=#2000 id=2000 data-nosnippet>2000</a>    /// // 次正规（subnormal）浮点数：
 <a href=#2001 id=2001 data-nosnippet>2001</a>    /// let res = Duration::try_from_secs_f32(f32::from_bits(1));
 <a href=#2002 id=2002 data-nosnippet>2002</a>    /// assert_eq!(res, Ok(Duration::new(0, 0)));
 <a href=#2003 id=2003 data-nosnippet>2003</a>    ///
@@ -2008,26 +2008,26 @@
 <a href=#2008 id=2008 data-nosnippet>2008</a>    /// let res = Duration::try_from_secs_f32(2e19);
 <a href=#2009 id=2009 data-nosnippet>2009</a>    /// assert!(res.is_err());
 <a href=#2010 id=2010 data-nosnippet>2010</a>    ///
-<a href=#2011 id=2011 data-nosnippet>2011</a>    /// // the conversion uses rounding with tie resolution to even
+<a href=#2011 id=2011 data-nosnippet>2011</a>    /// // 转换时会做舍入，恰好落在正中时取偶数
 <a href=#2012 id=2012 data-nosnippet>2012</a>    /// let res = Duration::try_from_secs_f32(0.999e-9);
 <a href=#2013 id=2013 data-nosnippet>2013</a>    /// assert_eq!(res, Ok(Duration::new(0, 1)));
 <a href=#2014 id=2014 data-nosnippet>2014</a>    ///
-<a href=#2015 id=2015 data-nosnippet>2015</a>    /// // this float represents exactly 976562.5e-9
+<a href=#2015 id=2015 data-nosnippet>2015</a>    /// // 这个浮点数恰好表示 976562.5e-9
 <a href=#2016 id=2016 data-nosnippet>2016</a>    /// let val = f32::from_bits(0x3A80_0000);
 <a href=#2017 id=2017 data-nosnippet>2017</a>    /// let res = Duration::try_from_secs_f32(val);
 <a href=#2018 id=2018 data-nosnippet>2018</a>    /// assert_eq!(res, Ok(Duration::new(0, 976_562)));
 <a href=#2019 id=2019 data-nosnippet>2019</a>    ///
-<a href=#2020 id=2020 data-nosnippet>2020</a>    /// // this float represents exactly 2929687.5e-9
+<a href=#2020 id=2020 data-nosnippet>2020</a>    /// // 这个浮点数恰好表示 2929687.5e-9
 <a href=#2021 id=2021 data-nosnippet>2021</a>    /// let val = f32::from_bits(0x3B40_0000);
 <a href=#2022 id=2022 data-nosnippet>2022</a>    /// let res = Duration::try_from_secs_f32(val);
 <a href=#2023 id=2023 data-nosnippet>2023</a>    /// assert_eq!(res, Ok(Duration::new(0, 2_929_688)));
 <a href=#2024 id=2024 data-nosnippet>2024</a>    ///
-<a href=#2025 id=2025 data-nosnippet>2025</a>    /// // this float represents exactly 1.000_976_562_5
+<a href=#2025 id=2025 data-nosnippet>2025</a>    /// // 这个浮点数恰好表示 1.000_976_562_5
 <a href=#2026 id=2026 data-nosnippet>2026</a>    /// let val = f32::from_bits(0x3F802000);
 <a href=#2027 id=2027 data-nosnippet>2027</a>    /// let res = Duration::try_from_secs_f32(val);
 <a href=#2028 id=2028 data-nosnippet>2028</a>    /// assert_eq!(res, Ok(Duration::new(1, 976_562)));
 <a href=#2029 id=2029 data-nosnippet>2029</a>    ///
-<a href=#2030 id=2030 data-nosnippet>2030</a>    /// // this float represents exactly 1.002_929_687_5
+<a href=#2030 id=2030 data-nosnippet>2030</a>    /// // 这个浮点数恰好表示 1.002_929_687_5
 <a href=#2031 id=2031 data-nosnippet>2031</a>    /// let val = f32::from_bits(0x3F806000);
 <a href=#2032 id=2032 data-nosnippet>2032</a>    /// let res = Duration::try_from_secs_f32(val);
 <a href=#2033 id=2033 data-nosnippet>2033</a>    /// assert_eq!(res, Ok(Duration::new(1, 2_929_688)));
@@ -2065,7 +2065,7 @@
 <a href=#2065 id=2065 data-nosnippet>2065</a>    /// assert_eq!(res, Ok(Duration::new(2, 700_000_000)));
 <a href=#2066 id=2066 data-nosnippet>2066</a>    /// let res = Duration::try_from_secs_f64(3e10);
 <a href=#2067 id=2067 data-nosnippet>2067</a>    /// assert_eq!(res, Ok(Duration::new(30_000_000_000, 0)));
-<a href=#2068 id=2068 data-nosnippet>2068</a>    /// // subnormal float
+<a href=#2068 id=2068 data-nosnippet>2068</a>    /// // 次正规（subnormal）浮点数
 <a href=#2069 id=2069 data-nosnippet>2069</a>    /// let res = Duration::try_from_secs_f64(f64::from_bits(1));
 <a href=#2070 id=2070 data-nosnippet>2070</a>    /// assert_eq!(res, Ok(Duration::new(0, 0)));
 <a href=#2071 id=2071 data-nosnippet>2071</a>    ///
@@ -2076,7 +2076,7 @@
 <a href=#2076 id=2076 data-nosnippet>2076</a>    /// let res = Duration::try_from_secs_f64(2e19);
 <a href=#2077 id=2077 data-nosnippet>2077</a>    /// assert!(res.is_err());
 <a href=#2078 id=2078 data-nosnippet>2078</a>    ///
-<a href=#2079 id=2079 data-nosnippet>2079</a>    /// // the conversion uses rounding with tie resolution to even
+<a href=#2079 id=2079 data-nosnippet>2079</a>    /// // 转换时会做舍入，恰好落在正中时取偶数
 <a href=#2080 id=2080 data-nosnippet>2080</a>    /// let res = Duration::try_from_secs_f64(0.999e-9);
 <a href=#2081 id=2081 data-nosnippet>2081</a>    /// assert_eq!(res, Ok(Duration::new(0, 1)));
 <a href=#2082 id=2082 data-nosnippet>2082</a>    /// let res = Duration::try_from_secs_f64(0.999_999_999_499);
@@ -2088,22 +2088,22 @@
 <a href=#2088 id=2088 data-nosnippet>2088</a>    /// let res = Duration::try_from_secs_f64(42.999_999_999_501);
 <a href=#2089 id=2089 data-nosnippet>2089</a>    /// assert_eq!(res, Ok(Duration::new(43, 0)));
 <a href=#2090 id=2090 data-nosnippet>2090</a>    ///
-<a href=#2091 id=2091 data-nosnippet>2091</a>    /// // this float represents exactly 976562.5e-9
+<a href=#2091 id=2091 data-nosnippet>2091</a>    /// // 这个浮点数恰好表示 976562.5e-9
 <a href=#2092 id=2092 data-nosnippet>2092</a>    /// let val = f64::from_bits(0x3F50_0000_0000_0000);
 <a href=#2093 id=2093 data-nosnippet>2093</a>    /// let res = Duration::try_from_secs_f64(val);
 <a href=#2094 id=2094 data-nosnippet>2094</a>    /// assert_eq!(res, Ok(Duration::new(0, 976_562)));
 <a href=#2095 id=2095 data-nosnippet>2095</a>    ///
-<a href=#2096 id=2096 data-nosnippet>2096</a>    /// // this float represents exactly 2929687.5e-9
+<a href=#2096 id=2096 data-nosnippet>2096</a>    /// // 这个浮点数恰好表示 2929687.5e-9
 <a href=#2097 id=2097 data-nosnippet>2097</a>    /// let val = f64::from_bits(0x3F68_0000_0000_0000);
 <a href=#2098 id=2098 data-nosnippet>2098</a>    /// let res = Duration::try_from_secs_f64(val);
 <a href=#2099 id=2099 data-nosnippet>2099</a>    /// assert_eq!(res, Ok(Duration::new(0, 2_929_688)));
 <a href=#2100 id=2100 data-nosnippet>2100</a>    ///
-<a href=#2101 id=2101 data-nosnippet>2101</a>    /// // this float represents exactly 1.000_976_562_5
+<a href=#2101 id=2101 data-nosnippet>2101</a>    /// // 这个浮点数恰好表示 1.000_976_562_5
 <a href=#2102 id=2102 data-nosnippet>2102</a>    /// let val = f64::from_bits(0x3FF0_0400_0000_0000);
 <a href=#2103 id=2103 data-nosnippet>2103</a>    /// let res = Duration::try_from_secs_f64(val);
 <a href=#2104 id=2104 data-nosnippet>2104</a>    /// assert_eq!(res, Ok(Duration::new(1, 976_562)));
 <a href=#2105 id=2105 data-nosnippet>2105</a>    ///
-<a href=#2106 id=2106 data-nosnippet>2106</a>    /// // this float represents exactly 1.002_929_687_5
+<a href=#2106 id=2106 data-nosnippet>2106</a>    /// // 这个浮点数恰好表示 1.002_929_687_5
 <a href=#2107 id=2107 data-nosnippet>2107</a>    /// let val = f64::from_bits(0x3_FF00_C000_0000_000);
 <a href=#2108 id=2108 data-nosnippet>2108</a>    /// let res = Duration::try_from_secs_f64(val);
 <a href=#2109 id=2109 data-nosnippet>2109</a>    /// assert_eq!(res, Ok(Duration::new(1, 2_929_688)));

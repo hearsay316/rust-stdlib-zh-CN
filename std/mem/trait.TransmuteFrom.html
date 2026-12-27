@@ -43,13 +43,13 @@
 
 </span><span class="kw">use </span>core::mem::{Assume, TransmuteFrom};
 
-<span class="kw">let </span>src = <span class="number">42u8</span>; <span class="comment">// size = 1
+<span class="kw">let </span>src = <span class="number">42u8</span>; <span class="comment">// 大小 = 1
 
 </span><span class="attr">#[repr(C, align(<span class="number">2</span>))]
-</span><span class="kw">struct </span>Dst(u8); <span class="comment">// size = 2
+</span><span class="kw">struct </span>Dst(u8); <span class="comment">// 大小 = 2
 </span><span class="kw">let _ </span>= <span class="kw">unsafe </span>{
     &lt;Dst <span class="kw">as </span>TransmuteFrom&lt;u8, { Assume::SAFETY }&gt;&gt;::transmute(src)
-};</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(transmutability)%5D%0A%0A%0Afn+main()+%7B%0A++++use+core::mem::%7BAssume,+TransmuteFrom%7D;%0A++++%0A++++let+src+=+42u8;+//+size+=+1%0A++++%0A++++%23%5Brepr(C,+align(2))%5D%0A++++struct+Dst(u8);+//+size+=+2%0A++++let+_+=+unsafe+%7B%0A++++++++%3CDst+as+TransmuteFrom%3Cu8,+%7B+Assume::SAFETY+%7D%3E%3E::transmute(src)%0A++++%7D;%0A%7D&amp;version=nightly&amp;edition=2024"></a></div><h2 id="注意事项"><a class="doc-anchor" href="#%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9">§</a><a id="caveats"></a>注意事项</h2><h3 id="可移植性"><a class="doc-anchor" href="#%E5%8F%AF%E7%A7%BB%E6%A4%8D%E6%80%A7">§</a><a id="portability"></a>可移植性</h3>
+};</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(transmutability)%5D%0A%0A%0Afn+main()+%7B%0A++++use+core::mem::%7BAssume,+TransmuteFrom%7D;%0A++++%0A++++let+src+=+42u8;+//+%E5%A4%A7%E5%B0%8F+=+1%0A++++%0A++++%23%5Brepr(C,+align(2))%5D%0A++++struct+Dst(u8);+//+%E5%A4%A7%E5%B0%8F+=+2%0A++++let+_+=+unsafe+%7B%0A++++++++%3CDst+as+TransmuteFrom%3Cu8,+%7B+Assume::SAFETY+%7D%3E%3E::transmute(src)%0A++++%7D;%0A%7D&amp;version=nightly&amp;edition=2024"></a></div><h2 id="注意事项"><a class="doc-anchor" href="#%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9">§</a><a id="caveats"></a>注意事项</h2><h3 id="可移植性"><a class="doc-anchor" href="#%E5%8F%AF%E7%A7%BB%E6%A4%8D%E6%80%A7">§</a><a id="portability"></a>可移植性</h3>
 <p>这个 trait 的实现不提供任何可移植性（portability，指换一套环境后结果保持不变）方面的保证，
 无论是换一套工具链（toolchain，编译用的整套工具）、换个目标平台，还是重新编译一次。
 对于 <code>Src</code>、<code>Self</code> 和 <code>ASSUME</code> 的某些组合，这个 trait 可能只在

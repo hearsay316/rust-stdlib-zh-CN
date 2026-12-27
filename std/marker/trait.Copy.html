@@ -9,13 +9,13 @@
 
 <span class="kw">let </span>y = x;
 
-<span class="comment">// `x` has moved into `y`, and so cannot be used
+<span class="comment">// `x` 已经移动到了 `y` 里，所以不能再使用
 
-// println!("{x:?}"); // error: use of moved value</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++%23%5Bderive(Debug)%5D%0A++++struct+Foo;%0A++++%0A++++let+x+=+Foo;%0A++++%0A++++let+y+=+x;%0A%7D&amp;edition=2024"></a></div>
+// println!("{x:?}"); // 错误：使用了已经被移动的值</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++%23%5Bderive(Debug)%5D%0A++++struct+Foo;%0A++++%0A++++let+x+=+Foo;%0A++++%0A++++let+y+=+x;%0A%7D&amp;edition=2024"></a></div>
 <p>不过，如果一个类型实现了 <code>Copy</code>，它就改为具有“复制语义”（copy semantics）：</p>
 
-<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// We can derive a `Copy` implementation. `Clone` is also required, as it's
-// a supertrait of `Copy`.
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// 我们可以派生（derive，自动生成）出 `Copy` 的实现。同时还需要 `Clone`，因为它是
+// `Copy` 的超 trait（父 trait）。
 </span><span class="attr">#[derive(Debug, Copy, Clone)]
 </span><span class="kw">struct </span>Foo;
 
@@ -23,9 +23,9 @@
 
 <span class="kw">let </span>y = x;
 
-<span class="comment">// `y` is a copy of `x`
+<span class="comment">// `y` 是 `x` 的一份副本
 
-</span><span class="macro">println!</span>(<span class="string">"{x:?}"</span>); <span class="comment">// A-OK!</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++//+We+can+derive+a+%60Copy%60+implementation.+%60Clone%60+is+also+required,+as+it's%0A++++//+a+supertrait+of+%60Copy%60.%0A++++%23%5Bderive(Debug,+Copy,+Clone)%5D%0A++++struct+Foo;%0A++++%0A++++let+x+=+Foo;%0A++++%0A++++let+y+=+x;%0A++++%0A++++//+%60y%60+is+a+copy+of+%60x%60%0A++++%0A++++println!(%22%7Bx:?%7D%22);%0A%7D&amp;edition=2024"></a></div>
+</span><span class="macro">println!</span>(<span class="string">"{x:?}"</span>); <span class="comment">// 完全没问题！</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++//+%E6%88%91%E4%BB%AC%E5%8F%AF%E4%BB%A5%E6%B4%BE%E7%94%9F%EF%BC%88derive%EF%BC%8C%E8%87%AA%E5%8A%A8%E7%94%9F%E6%88%90%EF%BC%89%E5%87%BA+%60Copy%60+%E7%9A%84%E5%AE%9E%E7%8E%B0%E3%80%82%E5%90%8C%E6%97%B6%E8%BF%98%E9%9C%80%E8%A6%81+%60Clone%60%EF%BC%8C%E5%9B%A0%E4%B8%BA%E5%AE%83%E6%98%AF%0A++++//+%60Copy%60+%E7%9A%84%E8%B6%85+trait%EF%BC%88%E7%88%B6+trait%EF%BC%89%E3%80%82%0A++++%23%5Bderive(Debug,+Copy,+Clone)%5D%0A++++struct+Foo;%0A++++%0A++++let+x+=+Foo;%0A++++%0A++++let+y+=+x;%0A++++%0A++++//+%60y%60+%E6%98%AF+%60x%60+%E7%9A%84%E4%B8%80%E4%BB%BD%E5%89%AF%E6%9C%AC%0A++++%0A++++println!(%22%7Bx:?%7D%22);%0A%7D&amp;edition=2024"></a></div>
 <p>有一点很重要：在这两个例子里，唯一的区别就是赋值之后
 还允不允许你访问 <code>x</code>。在底层，复制和移动
 都可能导致内存里的位被复制一遍，不过这一步有时会被优化掉（编译器直接省去）。</p>

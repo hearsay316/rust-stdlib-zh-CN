@@ -56,7 +56,7 @@
 <a href=#56 id=56 data-nosnippet>56</a>/// use std::thread;
 <a href=#57 id=57 data-nosnippet>57</a>///
 <a href=#58 id=58 data-nosnippet>58</a>/// let handler = thread::spawn(|| {
-<a href=#59 id=59 data-nosnippet>59</a>///     // thread code
+<a href=#59 id=59 data-nosnippet>59</a>///     // 线程里要运行的代码
 <a href=#60 id=60 data-nosnippet>60</a>/// });
 <a href=#61 id=61 data-nosnippet>61</a>///
 <a href=#62 id=62 data-nosnippet>62</a>/// handler.join().unwrap();
@@ -96,7 +96,7 @@
 <a href=#96 id=96 data-nosnippet>96</a>/// use std::thread;
 <a href=#97 id=97 data-nosnippet>97</a>///
 <a href=#98 id=98 data-nosnippet>98</a>/// let computation = thread::spawn(|| {
-<a href=#99 id=99 data-nosnippet>99</a>///     // Some expensive computation.
+<a href=#99 id=99 data-nosnippet>99</a>///     // 一项很耗时的计算。
 <a href=#100 id=100 data-nosnippet>100</a>///     42
 <a href=#101 id=101 data-nosnippet>101</a>/// });
 <a href=#102 id=102 data-nosnippet>102</a>///
@@ -242,7 +242,7 @@
 <a href=#242 id=242 data-nosnippet>242</a>/// ```no_run
 <a href=#243 id=243 data-nosnippet>243</a>/// use std::thread;
 <a href=#244 id=244 data-nosnippet>244</a>///
-<a href=#245 id=245 data-nosnippet>245</a>/// // Let's sleep for 2 seconds:
+<a href=#245 id=245 data-nosnippet>245</a>/// // 我们来睡上 2 秒：
 <a href=#246 id=246 data-nosnippet>246</a>/// thread::sleep_ms(2000);
 <a href=#247 id=247 data-nosnippet>247</a>/// ```
 <a href=#248 id=248 data-nosnippet>248</a></span><span class="attr">#[stable(feature = <span class="string">"rust1"</span>, since = <span class="string">"1.0.0"</span>)]
@@ -485,38 +485,38 @@
 <a href=#485 id=485 data-nosnippet>485</a>///
 <a href=#486 id=486 data-nosnippet>486</a>/// let parked_thread = thread::spawn(move || {
 <a href=#487 id=487 data-nosnippet>487</a>///     println!("Thread spawned");
-<a href=#488 id=488 data-nosnippet>488</a>///     // Signal that we are going to `park`. Between this store and our `park`, there may
-<a href=#489 id=489 data-nosnippet>489</a>///     // be no other `park`, or else that `park` could consume our `unpark` token!
+<a href=#488 id=488 data-nosnippet>488</a>///     // 发信号说明我们要 `park`（让线程停下等待）了。在这次写入和我们的 `park` 之间，不能
+<a href=#489 id=489 data-nosnippet>489</a>///     // 有别的 `park`，否则那个 `park` 可能会消耗掉我们的 `unpark` 令牌！
 <a href=#490 id=490 data-nosnippet>490</a>///     QUEUED.store(true, Ordering::Release);
-<a href=#491 id=491 data-nosnippet>491</a>///     // We want to wait until the flag is set. We *could* just spin, but using
-<a href=#492 id=492 data-nosnippet>492</a>///     // park/unpark is more efficient.
+<a href=#491 id=491 data-nosnippet>491</a>///     // 我们想等到这个标志被设置为止。我们*可以*只是空转（spin，不停地循环检查），但用
+<a href=#492 id=492 data-nosnippet>492</a>///     // park/unpark 更有效率。
 <a href=#493 id=493 data-nosnippet>493</a>///     while !FLAG.load(Ordering::Acquire) {
-<a href=#494 id=494 data-nosnippet>494</a>///         // We can *not* use `println!` here since that could use thread parking internally.
+<a href=#494 id=494 data-nosnippet>494</a>///         // 我们*不能*在这里用 `println!`，因为它内部可能会用到线程 park（停下等待）。
 <a href=#495 id=495 data-nosnippet>495</a>///         thread::park();
-<a href=#496 id=496 data-nosnippet>496</a>///         // We *could* get here spuriously, i.e., way before the 10ms below are over!
-<a href=#497 id=497 data-nosnippet>497</a>///         // But that is no problem, we are in a loop until the flag is set anyway.
+<a href=#496 id=496 data-nosnippet>496</a>///         // 这里*有可能*是被意外唤醒的，也就是说，远在下面那 10ms 过完之前！
+<a href=#497 id=497 data-nosnippet>497</a>///         // 不过那没关系，反正我们一直在循环里，直到标志被设置为止。
 <a href=#498 id=498 data-nosnippet>498</a>///     }
 <a href=#499 id=499 data-nosnippet>499</a>///     println!("Flag received");
 <a href=#500 id=500 data-nosnippet>500</a>/// });
 <a href=#501 id=501 data-nosnippet>501</a>///
-<a href=#502 id=502 data-nosnippet>502</a>/// // Let some time pass for the thread to be spawned.
+<a href=#502 id=502 data-nosnippet>502</a>/// // 先过一小段时间，让那个线程被启动起来。
 <a href=#503 id=503 data-nosnippet>503</a>/// thread::sleep(Duration::from_millis(10));
 <a href=#504 id=504 data-nosnippet>504</a>///
-<a href=#505 id=505 data-nosnippet>505</a>/// // Ensure the thread is about to park.
-<a href=#506 id=506 data-nosnippet>506</a>/// // This is crucial! It guarantees that the `unpark` below is not consumed
-<a href=#507 id=507 data-nosnippet>507</a>/// // by some other code in the parked thread (e.g. inside `println!`).
+<a href=#505 id=505 data-nosnippet>505</a>/// // 确保那个线程马上就要 park（停下等待）了。
+<a href=#506 id=506 data-nosnippet>506</a>/// // 这一点很关键！它保证了下面的 `unpark` 不会
+<a href=#507 id=507 data-nosnippet>507</a>/// // 被停下等待中的线程里的其他代码（比如 `println!` 内部）消耗掉。
 <a href=#508 id=508 data-nosnippet>508</a>/// while !QUEUED.load(Ordering::Acquire) {
-<a href=#509 id=509 data-nosnippet>509</a>///     // Spinning is of course inefficient; in practice, this would more likely be
-<a href=#510 id=510 data-nosnippet>510</a>///     // a dequeue where we have no work to do if there's nobody queued.
+<a href=#509 id=509 data-nosnippet>509</a>///     // 空转当然效率不高；在实际中，这里更可能是一个
+<a href=#510 id=510 data-nosnippet>510</a>///     // 出队（dequeue，从队列里取出任务）操作：如果没有人排队，我们就无事可做。
 <a href=#511 id=511 data-nosnippet>511</a>///     std::hint::spin_loop();
 <a href=#512 id=512 data-nosnippet>512</a>/// }
 <a href=#513 id=513 data-nosnippet>513</a>///
-<a href=#514 id=514 data-nosnippet>514</a>/// // Set the flag, and let the thread wake up.
-<a href=#515 id=515 data-nosnippet>515</a>/// // There is no race condition here: if `unpark`
-<a href=#516 id=516 data-nosnippet>516</a>/// // happens first, `park` will return immediately.
-<a href=#517 id=517 data-nosnippet>517</a>/// // There is also no other `park` that could consume this token,
-<a href=#518 id=518 data-nosnippet>518</a>/// // since we waited until the other thread got queued.
-<a href=#519 id=519 data-nosnippet>519</a>/// // Hence there is no risk of a deadlock.
+<a href=#514 id=514 data-nosnippet>514</a>/// // 设置这个标志，让那个线程醒来。
+<a href=#515 id=515 data-nosnippet>515</a>/// // 这里不存在竞态条件（race condition，结果取决于几段代码谁先谁后）：如果 `unpark`
+<a href=#516 id=516 data-nosnippet>516</a>/// // 先发生，`park` 就会立刻返回。
+<a href=#517 id=517 data-nosnippet>517</a>/// // 这里也没有别的 `park` 能消耗这个令牌，
+<a href=#518 id=518 data-nosnippet>518</a>/// // 因为我们已经等到另一个线程排好队了。
+<a href=#519 id=519 data-nosnippet>519</a>/// // 所以不存在死锁的风险。
 <a href=#520 id=520 data-nosnippet>520</a>/// FLAG.store(true, Ordering::Release);
 <a href=#521 id=521 data-nosnippet>521</a>/// println!("Unpark the thread");
 <a href=#522 id=522 data-nosnippet>522</a>/// parked_thread.thread().unpark();

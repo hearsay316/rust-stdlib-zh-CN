@@ -38,30 +38,30 @@
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::ptr;
 
-<span class="doccomment">/// Moves all the elements of `src` into `dst`, leaving `src` empty.
+<span class="doccomment">/// 把 `src` 的所有元素移动到 `dst` 里，让 `src` 变空。
 </span><span class="kw">fn </span>append&lt;T&gt;(dst: <span class="kw-2">&amp;mut </span>Vec&lt;T&gt;, src: <span class="kw-2">&amp;mut </span>Vec&lt;T&gt;) {
     <span class="kw">let </span>src_len = src.len();
     <span class="kw">let </span>dst_len = dst.len();
 
-    <span class="comment">// Ensure that `dst` has enough capacity to hold all of `src`.
+    <span class="comment">// 确保 `dst` 有足够的容量容纳 `src` 的全部内容。
     </span>dst.reserve(src_len);
 
     <span class="kw">unsafe </span>{
-        <span class="comment">// The call to add is always safe because `Vec` will never
-        // allocate more than `isize::MAX` bytes.
+        <span class="comment">// 调用 add 总是安全的，因为 `Vec` 永远不会
+        // 分配超过 `isize::MAX` 字节的内存。
         </span><span class="kw">let </span>dst_ptr = dst.as_mut_ptr().add(dst_len);
         <span class="kw">let </span>src_ptr = src.as_ptr();
 
-        <span class="comment">// Truncate `src` without dropping its contents. We do this first,
-        // to avoid problems in case something further down panics.
+        <span class="comment">// 截断 `src`，但不丢弃它的内容。我们先做这一步，
+        // 以免后面有地方 panic 时出问题。
         </span>src.set_len(<span class="number">0</span>);
 
-        <span class="comment">// The two regions cannot overlap because mutable references do
-        // not alias, and two different vectors cannot own the same
-        // memory.
+        <span class="comment">// 这两块内存区域不可能重叠，因为可变引用不会
+        // 互为别名（指向同一块内存），而且两个不同的向量不能拥有同一块
+        // 内存。
         </span>ptr::copy_nonoverlapping(src_ptr, dst_ptr, src_len);
 
-        <span class="comment">// Notify `dst` that it now holds the contents of `src`.
+        <span class="comment">// 通知 `dst` 它现在持有 `src` 的内容了。
         </span>dst.set_len(dst_len + src_len);
     }
 }
@@ -72,4 +72,4 @@
 append(<span class="kw-2">&amp;mut </span>a, <span class="kw-2">&amp;mut </span>b);
 
 <span class="macro">assert_eq!</span>(a, <span class="kw-2">&amp;</span>[<span class="string">'r'</span>, <span class="string">'u'</span>, <span class="string">'s'</span>, <span class="string">'t'</span>]);
-<span class="macro">assert!</span>(b.is_empty());</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::ptr;%0A++++%0A++++///+Moves+all+the+elements+of+%60src%60+into+%60dst%60,+leaving+%60src%60+empty.%0A++++fn+append%3CT%3E(dst:+%26mut+Vec%3CT%3E,+src:+%26mut+Vec%3CT%3E)+%7B%0A++++++++let+src_len+=+src.len();%0A++++++++let+dst_len+=+dst.len();%0A++++%0A++++++++//+Ensure+that+%60dst%60+has+enough+capacity+to+hold+all+of+%60src%60.%0A++++++++dst.reserve(src_len);%0A++++%0A++++++++unsafe+%7B%0A++++++++++++//+The+call+to+add+is+always+safe+because+%60Vec%60+will+never%0A++++++++++++//+allocate+more+than+%60isize::MAX%60+bytes.%0A++++++++++++let+dst_ptr+=+dst.as_mut_ptr().add(dst_len);%0A++++++++++++let+src_ptr+=+src.as_ptr();%0A++++%0A++++++++++++//+Truncate+%60src%60+without+dropping+its+contents.+We+do+this+first,%0A++++++++++++//+to+avoid+problems+in+case+something+further+down+panics.%0A++++++++++++src.set_len(0);%0A++++%0A++++++++++++//+The+two+regions+cannot+overlap+because+mutable+references+do%0A++++++++++++//+not+alias,+and+two+different+vectors+cannot+own+the+same%0A++++++++++++//+memory.%0A++++++++++++ptr::copy_nonoverlapping(src_ptr,+dst_ptr,+src_len);%0A++++%0A++++++++++++//+Notify+%60dst%60+that+it+now+holds+the+contents+of+%60src%60.%0A++++++++++++dst.set_len(dst_len+%2B+src_len);%0A++++++++%7D%0A++++%7D%0A++++%0A++++let+mut+a+=+vec!%5B'r'%5D;%0A++++let+mut+b+=+vec!%5B'u',+'s',+'t'%5D;%0A++++%0A++++append(%26mut+a,+%26mut+b);%0A++++%0A++++assert_eq!(a,+%26%5B'r',+'u',+'s',+'t'%5D);%0A++++assert!(b.is_empty());%0A%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>
+<span class="macro">assert!</span>(b.is_empty());</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::ptr;%0A++++%0A++++///+%E6%8A%8A+%60src%60+%E7%9A%84%E6%89%80%E6%9C%89%E5%85%83%E7%B4%A0%E7%A7%BB%E5%8A%A8%E5%88%B0+%60dst%60+%E9%87%8C%EF%BC%8C%E8%AE%A9+%60src%60+%E5%8F%98%E7%A9%BA%E3%80%82%0A++++fn+append%3CT%3E(dst:+%26mut+Vec%3CT%3E,+src:+%26mut+Vec%3CT%3E)+%7B%0A++++++++let+src_len+=+src.len();%0A++++++++let+dst_len+=+dst.len();%0A++++%0A++++++++//+%E7%A1%AE%E4%BF%9D+%60dst%60+%E6%9C%89%E8%B6%B3%E5%A4%9F%E7%9A%84%E5%AE%B9%E9%87%8F%E5%AE%B9%E7%BA%B3+%60src%60+%E7%9A%84%E5%85%A8%E9%83%A8%E5%86%85%E5%AE%B9%E3%80%82%0A++++++++dst.reserve(src_len);%0A++++%0A++++++++unsafe+%7B%0A++++++++++++//+%E8%B0%83%E7%94%A8+add+%E6%80%BB%E6%98%AF%E5%AE%89%E5%85%A8%E7%9A%84%EF%BC%8C%E5%9B%A0%E4%B8%BA+%60Vec%60+%E6%B0%B8%E8%BF%9C%E4%B8%8D%E4%BC%9A%0A++++++++++++//+%E5%88%86%E9%85%8D%E8%B6%85%E8%BF%87+%60isize::MAX%60+%E5%AD%97%E8%8A%82%E7%9A%84%E5%86%85%E5%AD%98%E3%80%82%0A++++++++++++let+dst_ptr+=+dst.as_mut_ptr().add(dst_len);%0A++++++++++++let+src_ptr+=+src.as_ptr();%0A++++%0A++++++++++++//+%E6%88%AA%E6%96%AD+%60src%60%EF%BC%8C%E4%BD%86%E4%B8%8D%E4%B8%A2%E5%BC%83%E5%AE%83%E7%9A%84%E5%86%85%E5%AE%B9%E3%80%82%E6%88%91%E4%BB%AC%E5%85%88%E5%81%9A%E8%BF%99%E4%B8%80%E6%AD%A5%EF%BC%8C%0A++++++++++++//+%E4%BB%A5%E5%85%8D%E5%90%8E%E9%9D%A2%E6%9C%89%E5%9C%B0%E6%96%B9+panic+%E6%97%B6%E5%87%BA%E9%97%AE%E9%A2%98%E3%80%82%0A++++++++++++src.set_len(0);%0A++++%0A++++++++++++//+%E8%BF%99%E4%B8%A4%E5%9D%97%E5%86%85%E5%AD%98%E5%8C%BA%E5%9F%9F%E4%B8%8D%E5%8F%AF%E8%83%BD%E9%87%8D%E5%8F%A0%EF%BC%8C%E5%9B%A0%E4%B8%BA%E5%8F%AF%E5%8F%98%E5%BC%95%E7%94%A8%E4%B8%8D%E4%BC%9A%0A++++++++++++//+%E4%BA%92%E4%B8%BA%E5%88%AB%E5%90%8D%EF%BC%88%E6%8C%87%E5%90%91%E5%90%8C%E4%B8%80%E5%9D%97%E5%86%85%E5%AD%98%EF%BC%89%EF%BC%8C%E8%80%8C%E4%B8%94%E4%B8%A4%E4%B8%AA%E4%B8%8D%E5%90%8C%E7%9A%84%E5%90%91%E9%87%8F%E4%B8%8D%E8%83%BD%E6%8B%A5%E6%9C%89%E5%90%8C%E4%B8%80%E5%9D%97%0A++++++++++++//+%E5%86%85%E5%AD%98%E3%80%82%0A++++++++++++ptr::copy_nonoverlapping(src_ptr,+dst_ptr,+src_len);%0A++++%0A++++++++++++//+%E9%80%9A%E7%9F%A5+%60dst%60+%E5%AE%83%E7%8E%B0%E5%9C%A8%E6%8C%81%E6%9C%89+%60src%60+%E7%9A%84%E5%86%85%E5%AE%B9%E4%BA%86%E3%80%82%0A++++++++++++dst.set_len(dst_len+%2B+src_len);%0A++++++++%7D%0A++++%7D%0A++++%0A++++let+mut+a+=+vec!%5B'r'%5D;%0A++++let+mut+b+=+vec!%5B'u',+'s',+'t'%5D;%0A++++%0A++++append(%26mut+a,+%26mut+b);%0A++++%0A++++assert_eq!(a,+%26%5B'r',+'u',+'s',+'t'%5D);%0A++++assert!(b.is_empty());%0A%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>

@@ -6,7 +6,7 @@ crate 根（crate 的最顶层）：</p>
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#![recursion_limit = <span class="string">"256"</span>]
 
-</span><span class="comment">// Macros may now expand up to 256 levels deep.</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Brecursion_limit+=+%22256%22%5D%0Afn+main()+%7B%0A%0A%7D&amp;edition=2024"></a></div>
+</span><span class="comment">// 现在宏最多可以展开到 256 层深。</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Brecursion_limit+=+%22256%22%5D%0Afn+main()+%7B%0A%0A%7D&amp;edition=2024"></a></div>
 <p>它的值是一个字符串，里面写着新的上限。默认值是 128。</p>
 <p>这个上限只影响编译时的递归。它不会改变
 递归代码在运行时能递归到多深。</p>
@@ -34,9 +34,9 @@ crate 根（crate 的最顶层）：</p>
 
 <div class="example-wrap compile_fail"><a href="#" class="tooltip" title="This example deliberately fails to compile">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="attr">#![recursion_limit = <span class="string">"1"</span>]
 
-</span><span class="comment">// Error: two recursive steps are needed to auto-dereference `&amp;&amp;&amp;1` to `&amp;u8`.
+</span><span class="comment">// 错误：需要两步递归才能把 `&amp;&amp;&amp;1` 自动解引用为 `&amp;u8`。
 </span><span class="kw">let </span>f = |<span class="kw">_</span>: <span class="kw-2">&amp;</span>u8| {};
-f(&amp;&amp;<span class="kw-2">&amp;</span><span class="number">1</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Brecursion_limit+=+%221%22%5D%0A%0A%0A//+Error:+two+recursive+steps+are+needed+to+auto-dereference+%60%26%26%261%60+to+%60%26u8%60.%0Afn+main()+%7B%0A++++let+f+=+%7C_:+%26u8%7C+%7B%7D;%0A++++f(%26%26%261);%0A%7D&amp;edition=2024"></a></div>
+f(&amp;&amp;<span class="kw-2">&amp;</span><span class="number">1</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Brecursion_limit+=+%221%22%5D%0A%0A%0A//+%E9%94%99%E8%AF%AF%EF%BC%9A%E9%9C%80%E8%A6%81%E4%B8%A4%E6%AD%A5%E9%80%92%E5%BD%92%E6%89%8D%E8%83%BD%E6%8A%8A+%60%26%26%261%60+%E8%87%AA%E5%8A%A8%E8%A7%A3%E5%BC%95%E7%94%A8%E4%B8%BA+%60%26u8%60%E3%80%82%0Afn+main()+%7B%0A++++let+f+=+%7C_:+%26u8%7C+%7B%7D;%0A++++f(%26%26%261);%0A%7D&amp;edition=2024"></a></div>
 <p>最容易碰到上限的，是嵌套了很多层宏的代码，比如
 由 <code>derive</code> 宏展开出来的代码，或者嵌套得很深的 <code>async</code> 代码。调高上限是安全的，但
 数值太大会让编译器花更多时间和内存，而且嵌套很深的代码仍然可能

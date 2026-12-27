@@ -129,12 +129,12 @@
 <a href=#129 id=129 data-nosnippet>129</a>/// use std::mem;
 <a href=#130 id=130 data-nosnippet>130</a>///
 <a href=#131 id=131 data-nosnippet>131</a>/// let mut v = vec![65, 122];
-<a href=#132 id=132 data-nosnippet>132</a>/// // Build a `String` using the contents of `v`
+<a href=#132 id=132 data-nosnippet>132</a>/// // 用 `v` 的内容构建一个 `String`
 <a href=#133 id=133 data-nosnippet>133</a>/// let s = unsafe { String::from_raw_parts(v.as_mut_ptr(), v.len(), v.capacity()) };
-<a href=#134 id=134 data-nosnippet>134</a>/// // leak `v` because its memory is now managed by `s`
-<a href=#135 id=135 data-nosnippet>135</a>/// mem::forget(v);  // ERROR - v is invalid and must not be passed to a function
+<a href=#134 id=134 data-nosnippet>134</a>/// // 泄漏 `v`，因为它的内存现在由 `s` 管理
+<a href=#135 id=135 data-nosnippet>135</a>/// mem::forget(v);  // 错误 - v 已经无效，不能传给函数
 <a href=#136 id=136 data-nosnippet>136</a>/// assert_eq!(s, "Az");
-<a href=#137 id=137 data-nosnippet>137</a>/// // `s` is implicitly dropped and its memory deallocated.
+<a href=#137 id=137 data-nosnippet>137</a>/// // `s` 会被隐式丢弃，它的内存也会被释放。
 <a href=#138 id=138 data-nosnippet>138</a>/// ```
 <a href=#139 id=139 data-nosnippet>139</a>///
 <a href=#140 id=140 data-nosnippet>140</a>/// 上面这个例子有两个问题：
@@ -155,15 +155,15 @@
 <a href=#155 id=155 data-nosnippet>155</a>/// use std::mem::ManuallyDrop;
 <a href=#156 id=156 data-nosnippet>156</a>///
 <a href=#157 id=157 data-nosnippet>157</a>/// let v = vec![65, 122];
-<a href=#158 id=158 data-nosnippet>158</a>/// // Before we disassemble `v` into its raw parts, make sure it
-<a href=#159 id=159 data-nosnippet>159</a>/// // does not get dropped!
+<a href=#158 id=158 data-nosnippet>158</a>/// // 在把 `v` 拆成它的各个原始部分之前，先确保它
+<a href=#159 id=159 data-nosnippet>159</a>/// // 不会被丢弃！
 <a href=#160 id=160 data-nosnippet>160</a>/// let mut v = ManuallyDrop::new(v);
-<a href=#161 id=161 data-nosnippet>161</a>/// // Now disassemble `v`. These operations cannot panic, so there cannot be a leak.
+<a href=#161 id=161 data-nosnippet>161</a>/// // 现在拆解 `v`。这些操作不会 panic，所以不可能发生泄漏。
 <a href=#162 id=162 data-nosnippet>162</a>/// let (ptr, len, cap) = (v.as_mut_ptr(), v.len(), v.capacity());
-<a href=#163 id=163 data-nosnippet>163</a>/// // Finally, build a `String`.
+<a href=#163 id=163 data-nosnippet>163</a>/// // 最后，构建一个 `String`。
 <a href=#164 id=164 data-nosnippet>164</a>/// let s = unsafe { String::from_raw_parts(ptr, len, cap) };
 <a href=#165 id=165 data-nosnippet>165</a>/// assert_eq!(s, "Az");
-<a href=#166 id=166 data-nosnippet>166</a>/// // `s` is implicitly dropped and its memory deallocated.
+<a href=#166 id=166 data-nosnippet>166</a>/// // `s` 会被隐式丢弃，它的内存也会被释放。
 <a href=#167 id=167 data-nosnippet>167</a>/// ```
 <a href=#168 id=168 data-nosnippet>168</a>///
 <a href=#169 id=169 data-nosnippet>169</a>/// `ManuallyDrop` 能稳妥地防止重复释放，因为我们先禁用了 `v` 的析构函数，
@@ -298,18 +298,18 @@
 <a href=#298 id=298 data-nosnippet>298</a>/// # &lt;a id="examples"&gt;&lt;/a&gt;示例
 <a href=#299 id=299 data-nosnippet>299</a>///
 <a href=#300 id=300 data-nosnippet>300</a>/// ```
-<a href=#301 id=301 data-nosnippet>301</a>/// // Some primitives
+<a href=#301 id=301 data-nosnippet>301</a>/// // 一些基本类型（primitive）
 <a href=#302 id=302 data-nosnippet>302</a>/// assert_eq!(4, size_of::&lt;i32&gt;());
 <a href=#303 id=303 data-nosnippet>303</a>/// assert_eq!(8, size_of::&lt;f64&gt;());
 <a href=#304 id=304 data-nosnippet>304</a>/// assert_eq!(0, size_of::&lt;()&gt;());
 <a href=#305 id=305 data-nosnippet>305</a>///
-<a href=#306 id=306 data-nosnippet>306</a>/// // Some arrays
+<a href=#306 id=306 data-nosnippet>306</a>/// // 一些数组
 <a href=#307 id=307 data-nosnippet>307</a>/// assert_eq!(8, size_of::&lt;[i32; 2]&gt;());
 <a href=#308 id=308 data-nosnippet>308</a>/// assert_eq!(12, size_of::&lt;[i32; 3]&gt;());
 <a href=#309 id=309 data-nosnippet>309</a>/// assert_eq!(0, size_of::&lt;[i32; 0]&gt;());
 <a href=#310 id=310 data-nosnippet>310</a>///
 <a href=#311 id=311 data-nosnippet>311</a>///
-<a href=#312 id=312 data-nosnippet>312</a>/// // Pointer size equality
+<a href=#312 id=312 data-nosnippet>312</a>/// // 指针大小相等
 <a href=#313 id=313 data-nosnippet>313</a>/// assert_eq!(size_of::&lt;&amp;i32&gt;(), size_of::&lt;*const i32&gt;());
 <a href=#314 id=314 data-nosnippet>314</a>/// assert_eq!(size_of::&lt;&amp;i32&gt;(), size_of::&lt;Box&lt;i32&gt;&gt;());
 <a href=#315 id=315 data-nosnippet>315</a>/// assert_eq!(size_of::&lt;&amp;i32&gt;(), size_of::&lt;Option&lt;&amp;i32&gt;&gt;());
@@ -326,23 +326,23 @@
 <a href=#326 id=326 data-nosnippet>326</a>///     third: u8
 <a href=#327 id=327 data-nosnippet>327</a>/// }
 <a href=#328 id=328 data-nosnippet>328</a>///
-<a href=#329 id=329 data-nosnippet>329</a>/// // The size of the first field is 1, so add 1 to the size. Size is 1.
-<a href=#330 id=330 data-nosnippet>330</a>/// // The alignment of the second field is 2, so add 1 to the size for padding. Size is 2.
-<a href=#331 id=331 data-nosnippet>331</a>/// // The size of the second field is 2, so add 2 to the size. Size is 4.
-<a href=#332 id=332 data-nosnippet>332</a>/// // The alignment of the third field is 1, so add 0 to the size for padding. Size is 4.
-<a href=#333 id=333 data-nosnippet>333</a>/// // The size of the third field is 1, so add 1 to the size. Size is 5.
-<a href=#334 id=334 data-nosnippet>334</a>/// // Finally, the alignment of the struct is 2 (because the largest alignment amongst its
-<a href=#335 id=335 data-nosnippet>335</a>/// // fields is 2), so add 1 to the size for padding. Size is 6.
+<a href=#329 id=329 data-nosnippet>329</a>/// // 第一个字段的大小是 1，所以给大小加上 1。大小是 1。
+<a href=#330 id=330 data-nosnippet>330</a>/// // 第二个字段的对齐是 2，所以为填充（padding）给大小加上 1。大小是 2。
+<a href=#331 id=331 data-nosnippet>331</a>/// // 第二个字段的大小是 2，所以给大小加上 2。大小是 4。
+<a href=#332 id=332 data-nosnippet>332</a>/// // 第三个字段的对齐是 1，所以为填充给大小加上 0。大小是 4。
+<a href=#333 id=333 data-nosnippet>333</a>/// // 第三个字段的大小是 1，所以给大小加上 1。大小是 5。
+<a href=#334 id=334 data-nosnippet>334</a>/// // 最后，这个结构体的对齐是 2（因为在它的所有
+<a href=#335 id=335 data-nosnippet>335</a>/// // 字段中最大的对齐是 2），所以为填充给大小加上 1。大小是 6。
 <a href=#336 id=336 data-nosnippet>336</a>/// assert_eq!(6, size_of::&lt;FieldStruct&gt;());
 <a href=#337 id=337 data-nosnippet>337</a>///
 <a href=#338 id=338 data-nosnippet>338</a>/// #[repr(C)]
 <a href=#339 id=339 data-nosnippet>339</a>/// struct TupleStruct(u8, u16, u8);
 <a href=#340 id=340 data-nosnippet>340</a>///
-<a href=#341 id=341 data-nosnippet>341</a>/// // Tuple structs follow the same rules.
+<a href=#341 id=341 data-nosnippet>341</a>/// // 元组结构体（tuple struct）遵循同样的规则。
 <a href=#342 id=342 data-nosnippet>342</a>/// assert_eq!(6, size_of::&lt;TupleStruct&gt;());
 <a href=#343 id=343 data-nosnippet>343</a>///
-<a href=#344 id=344 data-nosnippet>344</a>/// // Note that reordering the fields can lower the size. We can remove both padding bytes
-<a href=#345 id=345 data-nosnippet>345</a>/// // by putting `third` before `second`.
+<a href=#344 id=344 data-nosnippet>344</a>/// // 注意，重新排列字段可以减小大小。我们可以去掉两个填充字节，
+<a href=#345 id=345 data-nosnippet>345</a>/// // 只要把 `third` 放在 `second` 之前。
 <a href=#346 id=346 data-nosnippet>346</a>/// #[repr(C)]
 <a href=#347 id=347 data-nosnippet>347</a>/// struct FieldStructOptimized {
 <a href=#348 id=348 data-nosnippet>348</a>///     first: u8,
@@ -352,7 +352,7 @@
 <a href=#352 id=352 data-nosnippet>352</a>///
 <a href=#353 id=353 data-nosnippet>353</a>/// assert_eq!(4, size_of::&lt;FieldStructOptimized&gt;());
 <a href=#354 id=354 data-nosnippet>354</a>///
-<a href=#355 id=355 data-nosnippet>355</a>/// // Union size is the size of the largest field.
+<a href=#355 id=355 data-nosnippet>355</a>/// // union 的大小就是最大字段的大小。
 <a href=#356 id=356 data-nosnippet>356</a>/// #[repr(C)]
 <a href=#357 id=357 data-nosnippet>357</a>/// union ExampleUnion {
 <a href=#358 id=358 data-nosnippet>358</a>///     smaller: u8,
@@ -688,7 +688,7 @@
 <a href=#688 id=688 data-nosnippet>688</a>/// impl&lt;T&gt; Drop for MyCollection&lt;T&gt; {
 <a href=#689 id=689 data-nosnippet>689</a>///     fn drop(&amp;mut self) {
 <a href=#690 id=690 data-nosnippet>690</a>///         unsafe {
-<a href=#691 id=691 data-nosnippet>691</a>///             // drop the data
+<a href=#691 id=691 data-nosnippet>691</a>///             // 丢弃这些数据
 <a href=#692 id=692 data-nosnippet>692</a>///             if mem::needs_drop::&lt;T&gt;() {
 <a href=#693 id=693 data-nosnippet>693</a>///                 for x in self.iter_mut() {
 <a href=#694 id=694 data-nosnippet>694</a>///                     ptr::drop_in_place(x);
@@ -746,8 +746,8 @@
 <a href=#746 id=746 data-nosnippet>746</a>/// # #![allow(invalid_value)]
 <a href=#747 id=747 data-nosnippet>747</a>/// use std::mem;
 <a href=#748 id=748 data-nosnippet>748</a>///
-<a href=#749 id=749 data-nosnippet>749</a>/// let _x: &amp;i32 = unsafe { mem::zeroed() }; // Undefined behavior!
-<a href=#750 id=750 data-nosnippet>750</a>/// let _y: fn() = unsafe { mem::zeroed() }; // And again!
+<a href=#749 id=749 data-nosnippet>749</a>/// let _x: &amp;i32 = unsafe { mem::zeroed() }; // 未定义行为！
+<a href=#750 id=750 data-nosnippet>750</a>/// let _y: fn() = unsafe { mem::zeroed() }; // 又是未定义行为！
 <a href=#751 id=751 data-nosnippet>751</a>/// ```
 <a href=#752 id=752 data-nosnippet>752</a></span><span class="attr">#[inline(always)]
 <a href=#753 id=753 data-nosnippet>753</a>#[must_use]
@@ -863,7 +863,7 @@
 <a href=#863 id=863 data-nosnippet>863</a>///
 <a href=#864 id=864 data-nosnippet>864</a>/// impl&lt;T&gt; Buffer&lt;T&gt; {
 <a href=#865 id=865 data-nosnippet>865</a>///     fn get_and_reset(&amp;mut self) -&gt; Vec&lt;T&gt; {
-<a href=#866 id=866 data-nosnippet>866</a>///         // error: cannot move out of dereference of `&amp;mut`-pointer
+<a href=#866 id=866 data-nosnippet>866</a>///         // 错误：不能从 `&amp;mut` 指针的解引用中移出值
 <a href=#867 id=867 data-nosnippet>867</a>///         let buf = self.buf;
 <a href=#868 id=868 data-nosnippet>868</a>///         self.buf = Vec::new();
 <a href=#869 id=869 data-nosnippet>869</a>///         buf
@@ -927,7 +927,7 @@
 <a href=#927 id=927 data-nosnippet>927</a>///
 <a href=#928 id=928 data-nosnippet>928</a>/// impl&lt;T&gt; Buffer&lt;T&gt; {
 <a href=#929 id=929 data-nosnippet>929</a>///     fn replace_index(&amp;mut self, i: usize, v: T) -&gt; T {
-<a href=#930 id=930 data-nosnippet>930</a>///         // error: cannot move out of dereference of `&amp;mut`-pointer
+<a href=#930 id=930 data-nosnippet>930</a>///         // 错误：不能从 `&amp;mut` 指针的解引用中移出值
 <a href=#931 id=931 data-nosnippet>931</a>///         let t = self.buf[i];
 <a href=#932 id=932 data-nosnippet>932</a>///         self.buf[i] = v;
 <a href=#933 id=933 data-nosnippet>933</a>///         t
@@ -1005,7 +1005,7 @@
 <a href=#1005 id=1005 data-nosnippet>1005</a>/// ```
 <a href=#1006 id=1006 data-nosnippet>1006</a>/// let v = vec![1, 2, 3];
 <a href=#1007 id=1007 data-nosnippet>1007</a>///
-<a href=#1008 id=1008 data-nosnippet>1008</a>/// drop(v); // explicitly drop the vector
+<a href=#1008 id=1008 data-nosnippet>1008</a>/// drop(v); // 显式丢弃这个向量
 <a href=#1009 id=1009 data-nosnippet>1009</a>/// ```
 <a href=#1010 id=1010 data-nosnippet>1010</a>///
 <a href=#1011 id=1011 data-nosnippet>1011</a>/// 由于 [`RefCell`] 是在程序运行时才检查借用规则的，所以 `drop` 可以
@@ -1019,7 +1019,7 @@
 <a href=#1019 id=1019 data-nosnippet>1019</a>/// let mut mutable_borrow = x.borrow_mut();
 <a href=#1020 id=1020 data-nosnippet>1020</a>/// *mutable_borrow = 1;
 <a href=#1021 id=1021 data-nosnippet>1021</a>///
-<a href=#1022 id=1022 data-nosnippet>1022</a>/// drop(mutable_borrow); // relinquish the mutable borrow on this slot
+<a href=#1022 id=1022 data-nosnippet>1022</a>/// drop(mutable_borrow); // 放弃对这个槽位的可变借用
 <a href=#1023 id=1023 data-nosnippet>1023</a>///
 <a href=#1024 id=1024 data-nosnippet>1024</a>/// let borrow = x.borrow();
 <a href=#1025 id=1025 data-nosnippet>1025</a>/// println!("{}", *borrow);
@@ -1034,10 +1034,10 @@
 <a href=#1034 id=1034 data-nosnippet>1034</a>///
 <a href=#1035 id=1035 data-nosnippet>1035</a>/// let x = 1;
 <a href=#1036 id=1036 data-nosnippet>1036</a>/// let y = Foo(2);
-<a href=#1037 id=1037 data-nosnippet>1037</a>/// drop(x); // a copy of `x` is moved and dropped
-<a href=#1038 id=1038 data-nosnippet>1038</a>/// drop(y); // a copy of `y` is moved and dropped
+<a href=#1037 id=1037 data-nosnippet>1037</a>/// drop(x); // `x` 的一份副本被移动并丢弃
+<a href=#1038 id=1038 data-nosnippet>1038</a>/// drop(y); // `y` 的一份副本被移动并丢弃
 <a href=#1039 id=1039 data-nosnippet>1039</a>///
-<a href=#1040 id=1040 data-nosnippet>1040</a>/// println!("x: {}, y: {}", x, y.0); // still available
+<a href=#1040 id=1040 data-nosnippet>1040</a>/// println!("x: {}, y: {}", x, y.0); // 仍然可用
 <a href=#1041 id=1041 data-nosnippet>1041</a>/// ```
 <a href=#1042 id=1042 data-nosnippet>1042</a>///
 <a href=#1043 id=1043 data-nosnippet>1043</a>/// [`RefCell`]: crate::cell::RefCell
@@ -1122,16 +1122,16 @@
 <a href=#1122 id=1122 data-nosnippet>1122</a>/// let foo_array = [10u8];
 <a href=#1123 id=1123 data-nosnippet>1123</a>///
 <a href=#1124 id=1124 data-nosnippet>1124</a>/// unsafe {
-<a href=#1125 id=1125 data-nosnippet>1125</a>///     // Copy the data from 'foo_array' and treat it as a 'Foo'
+<a href=#1125 id=1125 data-nosnippet>1125</a>///     // 从 'foo_array' 复制数据，并把它当作一个 'Foo'
 <a href=#1126 id=1126 data-nosnippet>1126</a>///     let mut foo_struct: Foo = mem::transmute_copy(&amp;foo_array);
 <a href=#1127 id=1127 data-nosnippet>1127</a>///     assert_eq!(foo_struct.bar, 10);
 <a href=#1128 id=1128 data-nosnippet>1128</a>///
-<a href=#1129 id=1129 data-nosnippet>1129</a>///     // Modify the copied data
+<a href=#1129 id=1129 data-nosnippet>1129</a>///     // 修改复制来的数据
 <a href=#1130 id=1130 data-nosnippet>1130</a>///     foo_struct.bar = 20;
 <a href=#1131 id=1131 data-nosnippet>1131</a>///     assert_eq!(foo_struct.bar, 20);
 <a href=#1132 id=1132 data-nosnippet>1132</a>/// }
 <a href=#1133 id=1133 data-nosnippet>1133</a>///
-<a href=#1134 id=1134 data-nosnippet>1134</a>/// // The contents of 'foo_array' should not have changed
+<a href=#1134 id=1134 data-nosnippet>1134</a>/// // 'foo_array' 的内容应该没有改变
 <a href=#1135 id=1135 data-nosnippet>1135</a>/// assert_eq!(foo_array, [10]);
 <a href=#1136 id=1136 data-nosnippet>1136</a>///
 <a href=#1137 id=1137 data-nosnippet>1137</a>/// let bytes: &amp;[u8] = &amp;[1, 2, 3, 4, 5, 6, 7];
@@ -1207,10 +1207,10 @@
 <a href=#1207 id=1207 data-nosnippet>1207</a>/// let expected = if cfg!(target_endian = "little") { 0x34 } else { 0x12 };
 <a href=#1208 id=1208 data-nosnippet>1208</a>/// assert_eq!(unsafe { transmute_prefix::&lt;u16, u8&gt;(0x1234) }, expected);
 <a href=#1209 id=1209 data-nosnippet>1209</a>///
-<a href=#1210 id=1210 data-nosnippet>1210</a>/// // Would be UB because the destination is incompletely initialized.
+<a href=#1210 id=1210 data-nosnippet>1210</a>/// // 这会是未定义行为（UB），因为目标没有被完全初始化。
 <a href=#1211 id=1211 data-nosnippet>1211</a>/// // transmute_prefix::&lt;u8, u16&gt;(123)
 <a href=#1212 id=1212 data-nosnippet>1212</a>///
-<a href=#1213 id=1213 data-nosnippet>1213</a>/// // OK because the destination is allowed to be partially initialized.
+<a href=#1213 id=1213 data-nosnippet>1213</a>/// // 这没问题，因为允许目标只是部分初始化。
 <a href=#1214 id=1214 data-nosnippet>1214</a>/// let _: std::mem::MaybeUninit&lt;u16&gt; = unsafe { transmute_prefix(123_u8) };
 <a href=#1215 id=1215 data-nosnippet>1215</a>/// ```
 <a href=#1216 id=1216 data-nosnippet>1216</a></span><span class="attr">#[unstable(feature = <span class="string">"transmute_prefix"</span>, issue = <span class="string">"155079"</span>)]
@@ -1320,13 +1320,13 @@
 <a href=#1320 id=1320 data-nosnippet>1320</a>    ///
 <a href=#1321 id=1321 data-nosnippet>1321</a>    /// enum Foo { A(i32), B(i32) }
 <a href=#1322 id=1322 data-nosnippet>1322</a>    ///
-<a href=#1323 id=1323 data-nosnippet>1323</a>    /// // Equivalent variants will compare equal regardless of contained data
+<a href=#1323 id=1323 data-nosnippet>1323</a>    /// // 等价的变体无论包含的数据是什么，比较结果都相等
 <a href=#1324 id=1324 data-nosnippet>1324</a>    /// assert_matches!(
 <a href=#1325 id=1325 data-nosnippet>1325</a>    ///     discriminant(&amp;Foo::A(1)).ord().cmp(&amp;discriminant(&amp;Foo::A(2)).ord()),
 <a href=#1326 id=1326 data-nosnippet>1326</a>    ///     Ordering::Equal,
 <a href=#1327 id=1327 data-nosnippet>1327</a>    /// );
 <a href=#1328 id=1328 data-nosnippet>1328</a>    ///
-<a href=#1329 id=1329 data-nosnippet>1329</a>    /// // Non-equivalent variants will compare not-equal
+<a href=#1329 id=1329 data-nosnippet>1329</a>    /// // 不等价的变体比较结果不相等
 <a href=#1330 id=1330 data-nosnippet>1330</a>    /// assert_matches!(
 <a href=#1331 id=1331 data-nosnippet>1331</a>    ///     discriminant(&amp;Foo::A(1)).ord().cmp(&amp;discriminant(&amp;Foo::B(1)).ord()),
 <a href=#1332 id=1332 data-nosnippet>1332</a>    ///     Ordering::Less | Ordering::Greater,
@@ -1346,7 +1346,7 @@
 <a href=#1346 id=1346 data-nosnippet>1346</a>    /// #
 <a href=#1347 id=1347 data-nosnippet>1347</a>    /// # enum Foo { B(i32), A(i32) } // Deliberately swapped so this example panics
 <a href=#1348 id=1348 data-nosnippet>1348</a>    /// #
-<a href=#1349 id=1349 data-nosnippet>1349</a>    /// // Foo::A is declared before Foo::B, but that ordering is not stable
+<a href=#1349 id=1349 data-nosnippet>1349</a>    /// // Foo::A 声明在 Foo::B 之前，但这个顺序并不是稳定的
 <a href=#1350 id=1350 data-nosnippet>1350</a>    /// assert_matches!(
 <a href=#1351 id=1351 data-nosnippet>1351</a>    ///     discriminant(&amp;Foo::A(0)).ord().cmp(&amp;discriminant(&amp;Foo::B(0)).ord()),
 <a href=#1352 id=1352 data-nosnippet>1352</a>    ///     Ordering::Less,
@@ -1527,9 +1527,9 @@
 <a href=#1527 id=1527 data-nosnippet>1527</a>///
 <a href=#1528 id=1528 data-nosnippet>1528</a>/// impl Enum {
 <a href=#1529 id=1529 data-nosnippet>1529</a>///     fn discriminant(&amp;self) -&gt; u8 {
-<a href=#1530 id=1530 data-nosnippet>1530</a>///         // SAFETY: Because `Self` is marked `repr(u8)`, its layout is a `repr(C)` `union`
-<a href=#1531 id=1531 data-nosnippet>1531</a>///         // between `repr(C)` structs, each of which has the `u8` discriminant as its first
-<a href=#1532 id=1532 data-nosnippet>1532</a>///         // field, so we can read the discriminant without offsetting the pointer.
+<a href=#1530 id=1530 data-nosnippet>1530</a>///         // SAFETY: 因为 `Self` 标记了 `repr(u8)`，它的布局是一个 `repr(C)` `union`，
+<a href=#1531 id=1531 data-nosnippet>1531</a>///         // 由多个 `repr(C)` 结构体组成，每个结构体都把 `u8` 判别值作为第一个
+<a href=#1532 id=1532 data-nosnippet>1532</a>///         // 字段，所以我们可以不用偏移指针就读取判别值。
 <a href=#1533 id=1533 data-nosnippet>1533</a>///         unsafe { *&lt;*const _&gt;::from(self).cast::&lt;u8&gt;() }
 <a href=#1534 id=1534 data-nosnippet>1534</a>///     }
 <a href=#1535 id=1535 data-nosnippet>1535</a>/// }
@@ -1541,7 +1541,7 @@
 <a href=#1541 id=1541 data-nosnippet>1541</a>/// assert_eq!(1, tuple_like.discriminant());
 <a href=#1542 id=1542 data-nosnippet>1542</a>/// assert_eq!(2, struct_like.discriminant());
 <a href=#1543 id=1543 data-nosnippet>1543</a>///
-<a href=#1544 id=1544 data-nosnippet>1544</a>/// // ⚠️ This is undefined behavior. Don't do this. ⚠️
+<a href=#1544 id=1544 data-nosnippet>1544</a>/// // ⚠️ 这是未定义行为。不要这样做。⚠️
 <a href=#1545 id=1545 data-nosnippet>1545</a>/// // assert_eq!(0, unsafe { std::mem::transmute::&lt;_, u8&gt;(std::mem::discriminant(&amp;unit_like)) });
 <a href=#1546 id=1546 data-nosnippet>1546</a>/// ```
 <a href=#1547 id=1547 data-nosnippet>1547</a></span><span class="attr">#[stable(feature = <span class="string">"discriminant_value"</span>, since = <span class="string">"1.21.0"</span>)]
@@ -1623,18 +1623,18 @@
 <a href=#1623 id=1623 data-nosnippet>1623</a>    ///
 <a href=#1624 id=1624 data-nosnippet>1624</a>    /// fn do_something_with&lt;T&gt;() {
 <a href=#1625 id=1625 data-nosnippet>1625</a>    ///     if T::IS_ZST {
-<a href=#1626 id=1626 data-nosnippet>1626</a>    ///         // ... special approach ...
+<a href=#1626 id=1626 data-nosnippet>1626</a>    ///         // ……特殊的做法……
 <a href=#1627 id=1627 data-nosnippet>1627</a>    ///     } else {
-<a href=#1628 id=1628 data-nosnippet>1628</a>    ///         // ... the normal thing ...
+<a href=#1628 id=1628 data-nosnippet>1628</a>    ///         // ……通常的做法……
 <a href=#1629 id=1629 data-nosnippet>1629</a>    ///     }
 <a href=#1630 id=1630 data-nosnippet>1630</a>    /// }
 <a href=#1631 id=1631 data-nosnippet>1631</a>    ///
 <a href=#1632 id=1632 data-nosnippet>1632</a>    /// struct MyUnit;
 <a href=#1633 id=1633 data-nosnippet>1633</a>    /// assert!(MyUnit::IS_ZST);
 <a href=#1634 id=1634 data-nosnippet>1634</a>    ///
-<a href=#1635 id=1635 data-nosnippet>1635</a>    /// // For negative checks, consider using UFCS to emphasize the negation
+<a href=#1635 id=1635 data-nosnippet>1635</a>    /// // 对于否定形式的检查，可以考虑用 UFCS（完全限定调用语法）来突出否定，
 <a href=#1636 id=1636 data-nosnippet>1636</a>    /// assert!(!&lt;i32&gt;::IS_ZST);
-<a href=#1637 id=1637 data-nosnippet>1637</a>    /// // As it can sometimes hide in the type otherwise
+<a href=#1637 id=1637 data-nosnippet>1637</a>    /// // 因为否则的话，否定有时会藏在类型里
 <a href=#1638 id=1638 data-nosnippet>1638</a>    /// assert!(!String::IS_ZST);
 <a href=#1639 id=1639 data-nosnippet>1639</a>    /// ```
 <a href=#1640 id=1640 data-nosnippet>1640</a>    </span><span class="attr">#[doc(hidden)]
@@ -1694,14 +1694,14 @@
 <a href=#1694 id=1694 data-nosnippet>1694</a>/// #[repr(C, align(4))]
 <a href=#1695 id=1695 data-nosnippet>1695</a>/// struct Align4(u32);
 <a href=#1696 id=1696 data-nosnippet>1696</a>///
-<a href=#1697 id=1697 data-nosnippet>1697</a>/// assert_eq!(mem::offset_of!(Struct&lt;dyn Debug&gt;, a), 0); // OK — Sized field
-<a href=#1698 id=1698 data-nosnippet>1698</a>/// assert_eq!(mem::offset_of!(Struct&lt;Align4&gt;, b), 4); // OK — not DST
+<a href=#1697 id=1697 data-nosnippet>1697</a>/// assert_eq!(mem::offset_of!(Struct&lt;dyn Debug&gt;, a), 0); // 没问题 — Sized 字段
+<a href=#1698 id=1698 data-nosnippet>1698</a>/// assert_eq!(mem::offset_of!(Struct&lt;Align4&gt;, b), 4); // 没问题 — 不是 DST（动态大小类型）
 <a href=#1699 id=1699 data-nosnippet>1699</a>///
 <a href=#1700 id=1700 data-nosnippet>1700</a>/// // assert_eq!(mem::offset_of!(Struct&lt;dyn Debug&gt;, b), 1);
 <a href=#1701 id=1701 data-nosnippet>1701</a>/// // ^^^ error[E0277]: ... cannot be known at compilation time
 <a href=#1702 id=1702 data-nosnippet>1702</a>///
-<a href=#1703 id=1703 data-nosnippet>1703</a>/// // To obtain the offset of a !Sized field, examine a concrete value
-<a href=#1704 id=1704 data-nosnippet>1704</a>/// // instead of using offset_of!.
+<a href=#1703 id=1703 data-nosnippet>1703</a>/// // 要得到一个 !Sized（大小不是编译期已知）字段的偏移量，请检查一个具体的值，
+<a href=#1704 id=1704 data-nosnippet>1704</a>/// // 而不是使用 offset_of!。
 <a href=#1705 id=1705 data-nosnippet>1705</a>/// let value: Struct&lt;Align4&gt; = Struct { a: 1, b: Align4(2) };
 <a href=#1706 id=1706 data-nosnippet>1706</a>/// let ref_unsized: &amp;Struct&lt;dyn Debug&gt; = &amp;value;
 <a href=#1707 id=1707 data-nosnippet>1707</a>/// let offset_of_b = unsafe {
@@ -1733,7 +1733,7 @@
 <a href=#1733 id=1733 data-nosnippet>1733</a>/// type A = Wrapper&lt;u8, u8&gt;;
 <a href=#1734 id=1734 data-nosnippet>1734</a>/// type B = Wrapper&lt;u8, i8&gt;;
 <a href=#1735 id=1735 data-nosnippet>1735</a>///
-<a href=#1736 id=1736 data-nosnippet>1736</a>/// // Not necessarily identical even though `u8` and `i8` have the same layout!
+<a href=#1736 id=1736 data-nosnippet>1736</a>/// // 即使 `u8` 和 `i8` 有相同的布局，也不一定相同！
 <a href=#1737 id=1737 data-nosnippet>1737</a>/// // assert_eq!(mem::offset_of!(A, 1), mem::offset_of!(B, 1));
 <a href=#1738 id=1738 data-nosnippet>1738</a>///
 <a href=#1739 id=1739 data-nosnippet>1739</a>/// #[repr(transparent)]
@@ -1741,12 +1741,12 @@
 <a href=#1741 id=1741 data-nosnippet>1741</a>///
 <a href=#1742 id=1742 data-nosnippet>1742</a>/// type C = Wrapper&lt;u8, U8&gt;;
 <a href=#1743 id=1743 data-nosnippet>1743</a>///
-<a href=#1744 id=1744 data-nosnippet>1744</a>/// // Not necessarily identical even though `u8` and `U8` have the same layout!
+<a href=#1744 id=1744 data-nosnippet>1744</a>/// // 即使 `u8` 和 `U8` 有相同的布局，也不一定相同！
 <a href=#1745 id=1745 data-nosnippet>1745</a>/// // assert_eq!(mem::offset_of!(A, 1), mem::offset_of!(C, 1));
 <a href=#1746 id=1746 data-nosnippet>1746</a>///
 <a href=#1747 id=1747 data-nosnippet>1747</a>/// struct Empty&lt;T&gt;(core::marker::PhantomData&lt;T&gt;);
 <a href=#1748 id=1748 data-nosnippet>1748</a>///
-<a href=#1749 id=1749 data-nosnippet>1749</a>/// // Not necessarily identical even though `PhantomData` always has the same layout!
+<a href=#1749 id=1749 data-nosnippet>1749</a>/// // 即使 `PhantomData` 总是有相同的布局，也不一定相同！
 <a href=#1750 id=1750 data-nosnippet>1750</a>/// // assert_eq!(mem::offset_of!(Empty&lt;u8&gt;, 0), mem::offset_of!(Empty&lt;i8&gt;, 0));
 <a href=#1751 id=1751 data-nosnippet>1751</a>/// ```
 <a href=#1752 id=1752 data-nosnippet>1752</a>///

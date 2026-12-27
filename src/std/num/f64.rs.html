@@ -213,9 +213,9 @@
 <a href=#213 id=213 data-nosnippet>213</a>    /// let one_minus_eps = 1.0_f64 - f64::EPSILON;
 <a href=#214 id=214 data-nosnippet>214</a>    /// let minus_one = -1.0_f64;
 <a href=#215 id=215 data-nosnippet>215</a>    ///
-<a href=#216 id=216 data-nosnippet>216</a>    /// // The exact result (1 + eps) * (1 - eps) = 1 - eps * eps.
+<a href=#216 id=216 data-nosnippet>216</a>    /// // 精确的结果是 (1 + eps) * (1 - eps) = 1 - eps * eps。
 <a href=#217 id=217 data-nosnippet>217</a>    /// assert_eq!(one_plus_eps.mul_add(one_minus_eps, minus_one), -f64::EPSILON * f64::EPSILON);
-<a href=#218 id=218 data-nosnippet>218</a>    /// // Different rounding with the non-fused multiply and add.
+<a href=#218 id=218 data-nosnippet>218</a>    /// // 用不融合（乘和加分两步进行）的乘法和加法时，舍入结果就不同。
 <a href=#219 id=219 data-nosnippet>219</a>    /// assert_eq!(one_plus_eps * one_minus_eps + minus_one, 0.0);
 <a href=#220 id=220 data-nosnippet>220</a>    /// ```
 <a href=#221 id=221 data-nosnippet>221</a>    </span><span class="attr">#[rustc_allow_incoherent_impl]
@@ -284,7 +284,7 @@
 <a href=#284 id=284 data-nosnippet>284</a>    /// assert_eq!((-a).rem_euclid(b), 1.0);
 <a href=#285 id=285 data-nosnippet>285</a>    /// assert_eq!(a.rem_euclid(-b), 3.0);
 <a href=#286 id=286 data-nosnippet>286</a>    /// assert_eq!((-a).rem_euclid(-b), 1.0);
-<a href=#287 id=287 data-nosnippet>287</a>    /// // limitation due to round-off error
+<a href=#287 id=287 data-nosnippet>287</a>    /// // 由于舍入误差（四舍五入带来的偏差）而存在的局限
 <a href=#288 id=288 data-nosnippet>288</a>    /// assert!((-f64::EPSILON).rem_euclid(3.0) != 0.0);
 <a href=#289 id=289 data-nosnippet>289</a>    /// ```
 <a href=#290 id=290 data-nosnippet>290</a>    </span><span class="attr">#[doc(alias = <span class="string">"modulo"</span>, alias = <span class="string">"mod"</span>)]
@@ -863,13 +863,13 @@
 <a href=#863 id=863 data-nosnippet>863</a>    /// # &lt;a id="examples"&gt;&lt;/a&gt;示例
 <a href=#864 id=864 data-nosnippet>864</a>    ///
 <a href=#865 id=865 data-nosnippet>865</a>    /// ```
-<a href=#866 id=866 data-nosnippet>866</a>    /// // Positive angles measured counter-clockwise
-<a href=#867 id=867 data-nosnippet>867</a>    /// // from positive x axis
-<a href=#868 id=868 data-nosnippet>868</a>    /// // -pi/4 radians (45 deg clockwise)
+<a href=#866 id=866 data-nosnippet>866</a>    /// // 正角度按逆时针方向度量
+<a href=#867 id=867 data-nosnippet>867</a>    /// // （从 x 轴正方向算起）
+<a href=#868 id=868 data-nosnippet>868</a>    /// // -pi/4 弧度（顺时针 45 度）
 <a href=#869 id=869 data-nosnippet>869</a>    /// let x1 = 3.0_f64;
 <a href=#870 id=870 data-nosnippet>870</a>    /// let y1 = -3.0_f64;
 <a href=#871 id=871 data-nosnippet>871</a>    ///
-<a href=#872 id=872 data-nosnippet>872</a>    /// // 3pi/4 radians (135 deg counter-clockwise)
+<a href=#872 id=872 data-nosnippet>872</a>    /// // 3pi/4 弧度（逆时针 135 度）
 <a href=#873 id=873 data-nosnippet>873</a>    /// let x2 = -3.0_f64;
 <a href=#874 id=874 data-nosnippet>874</a>    /// let y2 = 3.0_f64;
 <a href=#875 id=875 data-nosnippet>875</a>    ///
@@ -933,7 +933,7 @@
 <a href=#933 id=933 data-nosnippet>933</a>    /// ```
 <a href=#934 id=934 data-nosnippet>934</a>    /// let x = 1e-16_f64;
 <a href=#935 id=935 data-nosnippet>935</a>    ///
-<a href=#936 id=936 data-nosnippet>936</a>    /// // for very small x, e^x is approximately 1 + x + x^2 / 2
+<a href=#936 id=936 data-nosnippet>936</a>    /// // 对于很小的 x，e^x 约等于 1 + x + x^2 / 2
 <a href=#937 id=937 data-nosnippet>937</a>    /// let approx = x + x * x / 2.0;
 <a href=#938 id=938 data-nosnippet>938</a>    /// let abs_difference = (x.exp_m1() - approx).abs();
 <a href=#939 id=939 data-nosnippet>939</a>    ///
@@ -964,7 +964,7 @@
 <a href=#964 id=964 data-nosnippet>964</a>    /// ```
 <a href=#965 id=965 data-nosnippet>965</a>    /// let x = 1e-16_f64;
 <a href=#966 id=966 data-nosnippet>966</a>    ///
-<a href=#967 id=967 data-nosnippet>967</a>    /// // for very small x, ln(1 + x) is approximately x - x^2 / 2
+<a href=#967 id=967 data-nosnippet>967</a>    /// // 对于很小的 x，ln(1 + x) 约等于 x - x^2 / 2
 <a href=#968 id=968 data-nosnippet>968</a>    /// let approx = x - x * x / 2.0;
 <a href=#969 id=969 data-nosnippet>969</a>    /// let abs_difference = (x.ln_1p() - approx).abs();
 <a href=#970 id=970 data-nosnippet>970</a>    ///
@@ -1001,7 +1001,7 @@
 <a href=#1001 id=1001 data-nosnippet>1001</a>    /// let x = 1.0_f64;
 <a href=#1002 id=1002 data-nosnippet>1002</a>    ///
 <a href=#1003 id=1003 data-nosnippet>1003</a>    /// let f = x.sinh();
-<a href=#1004 id=1004 data-nosnippet>1004</a>    /// // Solving sinh() at 1 gives `(e^2-1)/(2e)`
+<a href=#1004 id=1004 data-nosnippet>1004</a>    /// // 在 1 处求解 sinh() 得到 `(e^2-1)/(2e)`
 <a href=#1005 id=1005 data-nosnippet>1005</a>    /// let g = ((e * e) - 1.0) / (2.0 * e);
 <a href=#1006 id=1006 data-nosnippet>1006</a>    /// let abs_difference = (f - g).abs();
 <a href=#1007 id=1007 data-nosnippet>1007</a>    ///
@@ -1030,11 +1030,11 @@
 <a href=#1030 id=1030 data-nosnippet>1030</a>    /// let e = std::f64::consts::E;
 <a href=#1031 id=1031 data-nosnippet>1031</a>    /// let x = 1.0_f64;
 <a href=#1032 id=1032 data-nosnippet>1032</a>    /// let f = x.cosh();
-<a href=#1033 id=1033 data-nosnippet>1033</a>    /// // Solving cosh() at 1 gives this result
+<a href=#1033 id=1033 data-nosnippet>1033</a>    /// // 在 1 处求解 cosh() 得到这个结果
 <a href=#1034 id=1034 data-nosnippet>1034</a>    /// let g = ((e * e) + 1.0) / (2.0 * e);
 <a href=#1035 id=1035 data-nosnippet>1035</a>    /// let abs_difference = (f - g).abs();
 <a href=#1036 id=1036 data-nosnippet>1036</a>    ///
-<a href=#1037 id=1037 data-nosnippet>1037</a>    /// // Same result
+<a href=#1037 id=1037 data-nosnippet>1037</a>    /// // 结果相同
 <a href=#1038 id=1038 data-nosnippet>1038</a>    /// assert!(abs_difference &lt; 1.0e-10);
 <a href=#1039 id=1039 data-nosnippet>1039</a>    /// ```
 <a href=#1040 id=1040 data-nosnippet>1040</a>    </span><span class="attr">#[rustc_allow_incoherent_impl]
@@ -1061,7 +1061,7 @@
 <a href=#1061 id=1061 data-nosnippet>1061</a>    /// let x = 1.0_f64;
 <a href=#1062 id=1062 data-nosnippet>1062</a>    ///
 <a href=#1063 id=1063 data-nosnippet>1063</a>    /// let f = x.tanh();
-<a href=#1064 id=1064 data-nosnippet>1064</a>    /// // Solving tanh() at 1 gives `(1 - e^(-2))/(1 + e^(-2))`
+<a href=#1064 id=1064 data-nosnippet>1064</a>    /// // 在 1 处求解 tanh() 得到 `(1 - e^(-2))/(1 + e^(-2))`
 <a href=#1065 id=1065 data-nosnippet>1065</a>    /// let g = (1.0 - e.powi(-2)) / (1.0 + e.powi(-2));
 <a href=#1066 id=1066 data-nosnippet>1066</a>    /// let abs_difference = (f - g).abs();
 <a href=#1067 id=1067 data-nosnippet>1067</a>    ///
@@ -1225,17 +1225,17 @@
 <a href=#1225 id=1225 data-nosnippet>1225</a>    ///
 <a href=#1226 id=1226 data-nosnippet>1226</a>    /// ```
 <a href=#1227 id=1227 data-nosnippet>1227</a>    /// #![feature(float_erf)]
-<a href=#1228 id=1228 data-nosnippet>1228</a>    /// /// The error function relates what percent of a normal distribution lies
-<a href=#1229 id=1229 data-nosnippet>1229</a>    /// /// within `x` standard deviations (scaled by `1/sqrt(2)`).
+<a href=#1228 id=1228 data-nosnippet>1228</a>    /// /// 误差函数描述的是：正态分布（钟形曲线那样的分布）中有百分之几落在
+<a href=#1229 id=1229 data-nosnippet>1229</a>    /// /// `x` 个标准差（衡量数据偏离平均值的程度）之内（按 `1/sqrt(2)` 缩放）。
 <a href=#1230 id=1230 data-nosnippet>1230</a>    /// fn within_standard_deviations(x: f64) -&gt; f64 {
 <a href=#1231 id=1231 data-nosnippet>1231</a>    ///     (x * std::f64::consts::FRAC_1_SQRT_2).erf() * 100.0
 <a href=#1232 id=1232 data-nosnippet>1232</a>    /// }
 <a href=#1233 id=1233 data-nosnippet>1233</a>    ///
-<a href=#1234 id=1234 data-nosnippet>1234</a>    /// // 68% of a normal distribution is within one standard deviation
+<a href=#1234 id=1234 data-nosnippet>1234</a>    /// // 正态分布的 68% 落在一个标准差之内
 <a href=#1235 id=1235 data-nosnippet>1235</a>    /// assert!((within_standard_deviations(1.0) - 68.269).abs() &lt; 0.01);
-<a href=#1236 id=1236 data-nosnippet>1236</a>    /// // 95% of a normal distribution is within two standard deviations
+<a href=#1236 id=1236 data-nosnippet>1236</a>    /// // 正态分布的 95% 落在两个标准差之内
 <a href=#1237 id=1237 data-nosnippet>1237</a>    /// assert!((within_standard_deviations(2.0) - 95.450).abs() &lt; 0.01);
-<a href=#1238 id=1238 data-nosnippet>1238</a>    /// // 99.7% of a normal distribution is within three standard deviations
+<a href=#1238 id=1238 data-nosnippet>1238</a>    /// // 正态分布的 99.7% 落在三个标准差之内
 <a href=#1239 id=1239 data-nosnippet>1239</a>    /// assert!((within_standard_deviations(3.0) - 99.730).abs() &lt; 0.01);
 <a href=#1240 id=1240 data-nosnippet>1240</a>    /// ```
 <a href=#1241 id=1241 data-nosnippet>1241</a>    </span><span class="attr">#[rustc_allow_incoherent_impl]

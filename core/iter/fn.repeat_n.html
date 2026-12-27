@@ -7,7 +7,7 @@
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::iter;
 
-<span class="comment">// four of the number four:
+<span class="comment">// 四个四：
 </span><span class="kw">let </span><span class="kw-2">mut </span>four_fours = iter::repeat_n(<span class="number">4</span>, <span class="number">4</span>);
 
 <span class="macro">assert_eq!</span>(<span class="prelude-val">Some</span>(<span class="number">4</span>), four_fours.next());
@@ -15,8 +15,8 @@
 <span class="macro">assert_eq!</span>(<span class="prelude-val">Some</span>(<span class="number">4</span>), four_fours.next());
 <span class="macro">assert_eq!</span>(<span class="prelude-val">Some</span>(<span class="number">4</span>), four_fours.next());
 
-<span class="comment">// no more fours
-</span><span class="macro">assert_eq!</span>(<span class="prelude-val">None</span>, four_fours.next());</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::iter;%0A++++%0A++++//+four+of+the+number+four:%0A++++let+mut+four_fours+=+iter::repeat_n(4,+4);%0A++++%0A++++assert_eq!(Some(4),+four_fours.next());%0A++++assert_eq!(Some(4),+four_fours.next());%0A++++assert_eq!(Some(4),+four_fours.next());%0A++++assert_eq!(Some(4),+four_fours.next());%0A++++%0A++++//+no+more+fours%0A++++assert_eq!(None,+four_fours.next());%0A%7D&amp;edition=2024"></a></div>
+<span class="comment">// 没有更多的四了
+</span><span class="macro">assert_eq!</span>(<span class="prelude-val">None</span>, four_fours.next());</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::iter;%0A++++%0A++++//+%E5%9B%9B%E4%B8%AA%E5%9B%9B%EF%BC%9A%0A++++let+mut+four_fours+=+iter::repeat_n(4,+4);%0A++++%0A++++assert_eq!(Some(4),+four_fours.next());%0A++++assert_eq!(Some(4),+four_fours.next());%0A++++assert_eq!(Some(4),+four_fours.next());%0A++++assert_eq!(Some(4),+four_fours.next());%0A++++%0A++++//+%E6%B2%A1%E6%9C%89%E6%9B%B4%E5%A4%9A%E7%9A%84%E5%9B%9B%E4%BA%86%0A++++assert_eq!(None,+four_fours.next());%0A%7D&amp;edition=2024"></a></div>
 <p>对于不是 <code>Copy</code> 的类型，</p>
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::iter;
@@ -25,16 +25,16 @@
 <span class="kw">let </span><span class="kw-2">mut </span>it = iter::repeat_n(v, <span class="number">5</span>);
 
 <span class="kw">for </span>i <span class="kw">in </span><span class="number">0</span>..<span class="number">4 </span>{
-    <span class="comment">// It starts by cloning things
+    <span class="comment">// 它一开始是靠克隆来产生元素的
     </span><span class="kw">let </span>cloned = it.next().unwrap();
     <span class="macro">assert_eq!</span>(cloned.len(), <span class="number">0</span>);
     <span class="macro">assert_eq!</span>(cloned.capacity(), <span class="number">0</span>);
 }
 
-<span class="comment">// ... but the last item is the original one
+<span class="comment">// ……但最后一个元素是原来的那一个
 </span><span class="kw">let </span>last = it.next().unwrap();
 <span class="macro">assert_eq!</span>(last.len(), <span class="number">0</span>);
 <span class="macro">assert_eq!</span>(last.capacity(), <span class="number">123</span>);
 
-<span class="comment">// ... and now we're done
-</span><span class="macro">assert_eq!</span>(<span class="prelude-val">None</span>, it.next());</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::iter;%0A++++%0A++++let+v:+Vec%3Ci32%3E+=+Vec::with_capacity(123);%0A++++let+mut+it+=+iter::repeat_n(v,+5);%0A++++%0A++++for+i+in+0..4+%7B%0A++++++++//+It+starts+by+cloning+things%0A++++++++let+cloned+=+it.next().unwrap();%0A++++++++assert_eq!(cloned.len(),+0);%0A++++++++assert_eq!(cloned.capacity(),+0);%0A++++%7D%0A++++%0A++++//+...+but+the+last+item+is+the+original+one%0A++++let+last+=+it.next().unwrap();%0A++++assert_eq!(last.len(),+0);%0A++++assert_eq!(last.capacity(),+123);%0A++++%0A++++//+...+and+now+we're+done%0A++++assert_eq!(None,+it.next());%0A%7D&amp;edition=2024"></a></div></div></details><script type="text/json" id="notable-traits-data">{"RepeatN<T>":"<h3>Notable traits for <code><a class=\"struct\" href=\"struct.RepeatN.html\" title=\"struct core::iter::RepeatN\">RepeatN</a>&lt;A&gt;</code></h3><pre><code><div class=\"where\">impl&lt;A: <a class=\"trait\" href=\"../clone/trait.Clone.html\" title=\"trait core::clone::Clone\">Clone</a>&gt; <a class=\"trait\" href=\"trait.Iterator.html\" title=\"trait core::iter::Iterator\">Iterator</a> for <a class=\"struct\" href=\"struct.RepeatN.html\" title=\"struct core::iter::RepeatN\">RepeatN</a>&lt;A&gt;</div><div class=\"where\">    type <a href=\"trait.Iterator.html#associatedtype.Item\" class=\"associatedtype\">Item</a> = A;</div></code></pre>"}</script></section></div></main></body></html>
+<span class="comment">// ……现在就结束了
+</span><span class="macro">assert_eq!</span>(<span class="prelude-val">None</span>, it.next());</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::iter;%0A++++%0A++++let+v:+Vec%3Ci32%3E+=+Vec::with_capacity(123);%0A++++let+mut+it+=+iter::repeat_n(v,+5);%0A++++%0A++++for+i+in+0..4+%7B%0A++++++++//+%E5%AE%83%E4%B8%80%E5%BC%80%E5%A7%8B%E6%98%AF%E9%9D%A0%E5%85%8B%E9%9A%86%E6%9D%A5%E4%BA%A7%E7%94%9F%E5%85%83%E7%B4%A0%E7%9A%84%0A++++++++let+cloned+=+it.next().unwrap();%0A++++++++assert_eq!(cloned.len(),+0);%0A++++++++assert_eq!(cloned.capacity(),+0);%0A++++%7D%0A++++%0A++++//+%E2%80%A6%E2%80%A6%E4%BD%86%E6%9C%80%E5%90%8E%E4%B8%80%E4%B8%AA%E5%85%83%E7%B4%A0%E6%98%AF%E5%8E%9F%E6%9D%A5%E7%9A%84%E9%82%A3%E4%B8%80%E4%B8%AA%0A++++let+last+=+it.next().unwrap();%0A++++assert_eq!(last.len(),+0);%0A++++assert_eq!(last.capacity(),+123);%0A++++%0A++++//+%E2%80%A6%E2%80%A6%E7%8E%B0%E5%9C%A8%E5%B0%B1%E7%BB%93%E6%9D%9F%E4%BA%86%0A++++assert_eq!(None,+it.next());%0A%7D&amp;edition=2024"></a></div></div></details><script type="text/json" id="notable-traits-data">{"RepeatN<T>":"<h3>Notable traits for <code><a class=\"struct\" href=\"struct.RepeatN.html\" title=\"struct core::iter::RepeatN\">RepeatN</a>&lt;A&gt;</code></h3><pre><code><div class=\"where\">impl&lt;A: <a class=\"trait\" href=\"../clone/trait.Clone.html\" title=\"trait core::clone::Clone\">Clone</a>&gt; <a class=\"trait\" href=\"trait.Iterator.html\" title=\"trait core::iter::Iterator\">Iterator</a> for <a class=\"struct\" href=\"struct.RepeatN.html\" title=\"struct core::iter::RepeatN\">RepeatN</a>&lt;A&gt;</div><div class=\"where\">    type <a href=\"trait.Iterator.html#associatedtype.Item\" class=\"associatedtype\">Item</a> = A;</div></code></pre>"}</script></section></div></main></body></html>

@@ -47,7 +47,7 @@
 <a href=#47 id=47 data-nosnippet>47</a>//! ```no_run
 <a href=#48 id=48 data-nosnippet>48</a>//! use std::process::{Command, Stdio};
 <a href=#49 id=49 data-nosnippet>49</a>//!
-<a href=#50 id=50 data-nosnippet>50</a>//! // stdout must be configured with `Stdio::piped` in order to use
+<a href=#50 id=50 data-nosnippet>50</a>//! // 必须把 stdout 配置成 `Stdio::piped`，才能使用
 <a href=#51 id=51 data-nosnippet>51</a>//! // `echo_child.stdout`
 <a href=#52 id=52 data-nosnippet>52</a>//! let echo_child = Command::new("echo")
 <a href=#53 id=53 data-nosnippet>53</a>//!     .arg("Oh no, a tpyo!")
@@ -55,8 +55,8 @@
 <a href=#55 id=55 data-nosnippet>55</a>//!     .spawn()
 <a href=#56 id=56 data-nosnippet>56</a>//!     .expect("echo command should start");
 <a href=#57 id=57 data-nosnippet>57</a>//!
-<a href=#58 id=58 data-nosnippet>58</a>//! // Note that `echo_child` is moved here, but we won't be needing
-<a href=#59 id=59 data-nosnippet>59</a>//! // `echo_child` anymore
+<a href=#58 id=58 data-nosnippet>58</a>//! // 注意，`echo_child` 在这里被移动（move）了，但我们之后不再需要
+<a href=#59 id=59 data-nosnippet>59</a>//! // `echo_child` 了
 <a href=#60 id=60 data-nosnippet>60</a>//! let echo_out = echo_child.stdout.expect("child stdout should open");
 <a href=#61 id=61 data-nosnippet>61</a>//!
 <a href=#62 id=62 data-nosnippet>62</a>//! let mut sed_child = Command::new("sed")
@@ -83,11 +83,11 @@
 <a href=#83 id=83 data-nosnippet>83</a>//!     .spawn()
 <a href=#84 id=84 data-nosnippet>84</a>//!     .expect("child should start");
 <a href=#85 id=85 data-nosnippet>85</a>//!
-<a href=#86 id=86 data-nosnippet>86</a>//! // If the child process fills its stdout buffer, it may end up
-<a href=#87 id=87 data-nosnippet>87</a>//! // waiting until the parent reads the stdout, and not be able to
-<a href=#88 id=88 data-nosnippet>88</a>//! // read stdin in the meantime, causing a deadlock.
-<a href=#89 id=89 data-nosnippet>89</a>//! // Writing from another thread ensures that stdout is being read
-<a href=#90 id=90 data-nosnippet>90</a>//! // at the same time, avoiding the problem.
+<a href=#86 id=86 data-nosnippet>86</a>//! // 如果子进程（本程序启动的程序）填满了它的 stdout 缓冲区（临时存数据的地方），它最终可能会
+<a href=#87 id=87 data-nosnippet>87</a>//! // 一直等着父进程来读取 stdout，同时却没法
+<a href=#88 id=88 data-nosnippet>88</a>//! // 读取 stdin，从而造成死锁（互相等待，卡住不动）。
+<a href=#89 id=89 data-nosnippet>89</a>//! // 从另一个线程（独立运行的执行流）来写入，就能保证 stdout 同时
+<a href=#90 id=90 data-nosnippet>90</a>//! // 被读取，从而避免了这个问题。
 <a href=#91 id=91 data-nosnippet>91</a>//! let mut stdin = child.stdin.take().expect("stdin should be able to be retrieved");
 <a href=#92 id=92 data-nosnippet>92</a>//! std::thread::spawn(move || {
 <a href=#93 id=93 data-nosnippet>93</a>//!     stdin.write_all(b"test").expect("writing to stdin should succeed");
@@ -590,15 +590,15 @@
 <a href=#590 id=590 data-nosnippet>590</a>///
 <a href=#591 id=591 data-nosnippet>591</a>/// let mut list_dir = Command::new("ls");
 <a href=#592 id=592 data-nosnippet>592</a>///
-<a href=#593 id=593 data-nosnippet>593</a>/// // Execute `ls` in the current directory of the program.
+<a href=#593 id=593 data-nosnippet>593</a>/// // 在程序的当前目录中执行 `ls`。
 <a href=#594 id=594 data-nosnippet>594</a>/// list_dir.status().expect("process should execute successfully");
 <a href=#595 id=595 data-nosnippet>595</a>///
 <a href=#596 id=596 data-nosnippet>596</a>/// println!();
 <a href=#597 id=597 data-nosnippet>597</a>///
-<a href=#598 id=598 data-nosnippet>598</a>/// // Change `ls` to execute in the root directory.
+<a href=#598 id=598 data-nosnippet>598</a>/// // 改成在根目录中执行 `ls`。
 <a href=#599 id=599 data-nosnippet>599</a>/// list_dir.current_dir("/");
 <a href=#600 id=600 data-nosnippet>600</a>///
-<a href=#601 id=601 data-nosnippet>601</a>/// // And then execute `ls` again but in the root directory.
+<a href=#601 id=601 data-nosnippet>601</a>/// // 然后再执行一次 `ls`，不过这次是在根目录中。
 <a href=#602 id=602 data-nosnippet>602</a>/// list_dir.status().expect("process should execute successfully");
 <a href=#603 id=603 data-nosnippet>603</a>/// ```
 <a href=#604 id=604 data-nosnippet>604</a></span><span class="attr">#[stable(feature = <span class="string">"process"</span>, since = <span class="string">"1.0.0"</span>)]
@@ -691,7 +691,7 @@
 <a href=#691 id=691 data-nosnippet>691</a>    /// use std::process::Command;
 <a href=#692 id=692 data-nosnippet>692</a>    ///
 <a href=#693 id=693 data-nosnippet>693</a>    /// Command::new("ls")
-<a href=#694 id=694 data-nosnippet>694</a>    ///     .arg("-l") // arg passed separately
+<a href=#694 id=694 data-nosnippet>694</a>    ///     .arg("-l") // 参数单独传入
 <a href=#695 id=695 data-nosnippet>695</a>    ///     .spawn()
 <a href=#696 id=696 data-nosnippet>696</a>    ///     .expect("ls command should start");
 <a href=#697 id=697 data-nosnippet>697</a>    /// ```
@@ -1576,7 +1576,7 @@
 <a href=#1576 id=1576 data-nosnippet>1576</a>    ///     .expect("process should execute successfully");
 <a href=#1577 id=1577 data-nosnippet>1577</a>    ///
 <a href=#1578 id=1578 data-nosnippet>1578</a>    /// assert_eq!(String::from_utf8_lossy(&amp;output.stdout), "Hello, world!\n");
-<a href=#1579 id=1579 data-nosnippet>1579</a>    /// // Nothing echoed to console
+<a href=#1579 id=1579 data-nosnippet>1579</a>    /// // 没有任何内容回显到控制台
 <a href=#1580 id=1580 data-nosnippet>1580</a>    /// ```
 <a href=#1581 id=1581 data-nosnippet>1581</a>    ///
 <a href=#1582 id=1582 data-nosnippet>1582</a>    /// 用 stdin 的情况：
@@ -1628,7 +1628,7 @@
 <a href=#1628 id=1628 data-nosnippet>1628</a>    ///     .expect("process should execute successfully");
 <a href=#1629 id=1629 data-nosnippet>1629</a>    ///
 <a href=#1630 id=1630 data-nosnippet>1630</a>    /// assert_eq!(String::from_utf8_lossy(&amp;output.stdout), "");
-<a href=#1631 id=1631 data-nosnippet>1631</a>    /// // "Hello, world!" echoed to console
+<a href=#1631 id=1631 data-nosnippet>1631</a>    /// // "Hello, world!" 回显到了控制台
 <a href=#1632 id=1632 data-nosnippet>1632</a>    /// ```
 <a href=#1633 id=1633 data-nosnippet>1633</a>    ///
 <a href=#1634 id=1634 data-nosnippet>1634</a>    /// 用 stdin 的情况：
@@ -1669,7 +1669,7 @@
 <a href=#1669 id=1669 data-nosnippet>1669</a>    ///     .expect("process should execute successfully");
 <a href=#1670 id=1670 data-nosnippet>1670</a>    ///
 <a href=#1671 id=1671 data-nosnippet>1671</a>    /// assert_eq!(String::from_utf8_lossy(&amp;output.stdout), "");
-<a href=#1672 id=1672 data-nosnippet>1672</a>    /// // Nothing echoed to console
+<a href=#1672 id=1672 data-nosnippet>1672</a>    /// // 没有任何内容回显到控制台
 <a href=#1673 id=1673 data-nosnippet>1673</a>    /// ```
 <a href=#1674 id=1674 data-nosnippet>1674</a>    ///
 <a href=#1675 id=1675 data-nosnippet>1675</a>    /// 用 stdin 的情况：
@@ -1684,7 +1684,7 @@
 <a href=#1684 id=1684 data-nosnippet>1684</a>    ///     .expect("process should execute successfully");
 <a href=#1685 id=1685 data-nosnippet>1685</a>    ///
 <a href=#1686 id=1686 data-nosnippet>1686</a>    /// assert_eq!(String::from_utf8_lossy(&amp;output.stdout), "");
-<a href=#1687 id=1687 data-nosnippet>1687</a>    /// // Ignores any piped-in input
+<a href=#1687 id=1687 data-nosnippet>1687</a>    /// // 忽略任何通过管道传进来的输入
 <a href=#1688 id=1688 data-nosnippet>1688</a>    /// ```
 <a href=#1689 id=1689 data-nosnippet>1689</a>    </span><span class="attr">#[must_use]
 <a href=#1690 id=1690 data-nosnippet>1690</a>    #[stable(feature = <span class="string">"process"</span>, since = <span class="string">"1.0.0"</span>)]
@@ -1740,11 +1740,11 @@
 <a href=#1740 id=1740 data-nosnippet>1740</a>    ///
 <a href=#1741 id=1741 data-nosnippet>1741</a>    /// let _echo = Command::new("echo")
 <a href=#1742 id=1742 data-nosnippet>1742</a>    ///     .arg("Hello, world!")
-<a href=#1743 id=1743 data-nosnippet>1743</a>    ///     .stdout(reverse.stdin.unwrap()) // Converted into a Stdio here
+<a href=#1743 id=1743 data-nosnippet>1743</a>    ///     .stdout(reverse.stdin.unwrap()) // 在这里被转换成了 Stdio
 <a href=#1744 id=1744 data-nosnippet>1744</a>    ///     .output()
 <a href=#1745 id=1745 data-nosnippet>1745</a>    ///     .expect("echo command should execute successfully");
 <a href=#1746 id=1746 data-nosnippet>1746</a>    ///
-<a href=#1747 id=1747 data-nosnippet>1747</a>    /// // "!dlrow ,olleH" echoed to console
+<a href=#1747 id=1747 data-nosnippet>1747</a>    /// // "!dlrow ,olleH" 回显到了控制台
 <a href=#1748 id=1748 data-nosnippet>1748</a>    /// ```
 <a href=#1749 id=1749 data-nosnippet>1749</a>    </span><span class="kw">fn </span>from(child: ChildStdin) -&gt; Stdio {
 <a href=#1750 id=1750 data-nosnippet>1750</a>        Stdio::from_inner(child.into_inner().into())
@@ -1769,7 +1769,7 @@
 <a href=#1769 id=1769 data-nosnippet>1769</a>    ///     .expect("echo command should start");
 <a href=#1770 id=1770 data-nosnippet>1770</a>    ///
 <a href=#1771 id=1771 data-nosnippet>1771</a>    /// let reverse = Command::new("rev")
-<a href=#1772 id=1772 data-nosnippet>1772</a>    ///     .stdin(hello.stdout.unwrap())  // Converted into a Stdio here
+<a href=#1772 id=1772 data-nosnippet>1772</a>    ///     .stdin(hello.stdout.unwrap())  // 在这里被转换成了 Stdio
 <a href=#1773 id=1773 data-nosnippet>1773</a>    ///     .output()
 <a href=#1774 id=1774 data-nosnippet>1774</a>    ///     .expect("rev command should execute successfully");
 <a href=#1775 id=1775 data-nosnippet>1775</a>    ///
@@ -1797,7 +1797,7 @@
 <a href=#1797 id=1797 data-nosnippet>1797</a>    ///
 <a href=#1798 id=1798 data-nosnippet>1798</a>    /// let cat = Command::new("cat")
 <a href=#1799 id=1799 data-nosnippet>1799</a>    ///     .arg("-")
-<a href=#1800 id=1800 data-nosnippet>1800</a>    ///     .stdin(reverse.stderr.unwrap()) // Converted into a Stdio here
+<a href=#1800 id=1800 data-nosnippet>1800</a>    ///     .stdin(reverse.stderr.unwrap()) // 在这里被转换成了 Stdio
 <a href=#1801 id=1801 data-nosnippet>1801</a>    ///     .output()
 <a href=#1802 id=1802 data-nosnippet>1802</a>    ///     .expect("cat command should execute successfully");
 <a href=#1803 id=1803 data-nosnippet>1803</a>    ///
@@ -1823,11 +1823,11 @@
 <a href=#1823 id=1823 data-nosnippet>1823</a>    /// use std::fs::File;
 <a href=#1824 id=1824 data-nosnippet>1824</a>    /// use std::process::Command;
 <a href=#1825 id=1825 data-nosnippet>1825</a>    ///
-<a href=#1826 id=1826 data-nosnippet>1826</a>    /// // With the `foo.txt` file containing "Hello, world!"
+<a href=#1826 id=1826 data-nosnippet>1826</a>    /// // 其中 `foo.txt` 文件的内容是 "Hello, world!"
 <a href=#1827 id=1827 data-nosnippet>1827</a>    /// let file = File::open("foo.txt")?;
 <a href=#1828 id=1828 data-nosnippet>1828</a>    ///
 <a href=#1829 id=1829 data-nosnippet>1829</a>    /// let reverse = Command::new("rev")
-<a href=#1830 id=1830 data-nosnippet>1830</a>    ///     .stdin(file)  // Implicit File conversion into a Stdio
+<a href=#1830 id=1830 data-nosnippet>1830</a>    ///     .stdin(file)  // 在这里隐式地把 File 转换成了 Stdio
 <a href=#1831 id=1831 data-nosnippet>1831</a>    ///     .output()?;
 <a href=#1832 id=1832 data-nosnippet>1832</a>    ///
 <a href=#1833 id=1833 data-nosnippet>1833</a>    /// assert_eq!(reverse.stdout, b"!dlrow ,olleH");
@@ -2294,8 +2294,8 @@
 <a href=#2294 id=2294 data-nosnippet>2294</a>    /// # impl fmt::Display for UhOhError {
 <a href=#2295 id=2295 data-nosnippet>2295</a>    /// #     fn fmt(&amp;self, _: &amp;mut fmt::Formatter&lt;'_&gt;) -&gt; fmt::Result { unimplemented!() }
 <a href=#2296 id=2296 data-nosnippet>2296</a>    /// # }
-<a href=#2297 id=2297 data-nosnippet>2297</a>    /// // there's no way to gracefully recover from an UhOhError, so we just
-<a href=#2298 id=2298 data-nosnippet>2298</a>    /// // print a message and exit
+<a href=#2297 id=2297 data-nosnippet>2297</a>    /// // 没有办法从 UhOhError 中优雅地恢复，所以我们只是
+<a href=#2298 id=2298 data-nosnippet>2298</a>    /// // 打印一条消息然后退出
 <a href=#2299 id=2299 data-nosnippet>2299</a>    /// fn handle_unrecoverable_error(err: UhOhError) -&gt; ! {
 <a href=#2300 id=2300 data-nosnippet>2300</a>    ///     eprintln!("UH OH! {err}");
 <a href=#2301 id=2301 data-nosnippet>2301</a>    ///     let code = match err {
@@ -2646,7 +2646,7 @@
 <a href=#2646 id=2646 data-nosnippet>2646</a>///
 <a href=#2647 id=2647 data-nosnippet>2647</a>///     process::abort();
 <a href=#2648 id=2648 data-nosnippet>2648</a>///
-<a href=#2649 id=2649 data-nosnippet>2649</a>///     // execution never gets here
+<a href=#2649 id=2649 data-nosnippet>2649</a>///     // 程序的执行永远不会走到这里
 <a href=#2650 id=2650 data-nosnippet>2650</a>/// }
 <a href=#2651 id=2651 data-nosnippet>2651</a>/// ```
 <a href=#2652 id=2652 data-nosnippet>2652</a>///
@@ -2667,7 +2667,7 @@
 <a href=#2667 id=2667 data-nosnippet>2667</a>/// fn main() {
 <a href=#2668 id=2668 data-nosnippet>2668</a>///     let _x = HasDrop;
 <a href=#2669 id=2669 data-nosnippet>2669</a>///     process::abort();
-<a href=#2670 id=2670 data-nosnippet>2670</a>///     // the destructor implemented for HasDrop will never get run
+<a href=#2670 id=2670 data-nosnippet>2670</a>///     // 为 HasDrop 实现的析构函数（值被销毁时运行的函数）永远不会被执行
 <a href=#2671 id=2671 data-nosnippet>2671</a>/// }
 <a href=#2672 id=2672 data-nosnippet>2672</a>/// ```
 <a href=#2673 id=2673 data-nosnippet>2673</a>///
@@ -2738,7 +2738,7 @@
 <a href=#2738 id=2738 data-nosnippet>2738</a>    ///
 <a href=#2739 id=2739 data-nosnippet>2739</a>    /// let result: Result&lt;(), &amp;'static str&gt; = Err("uh oh!");
 <a href=#2740 id=2740 data-nosnippet>2740</a>    ///
-<a href=#2741 id=2741 data-nosnippet>2741</a>    /// // Will also print 'Error: "uh oh!"' (including double quotes) to stderr
+<a href=#2741 id=2741 data-nosnippet>2741</a>    /// // 还会把 'Error: "uh oh!"'（包括双引号）打印到 stderr（标准错误）
 <a href=#2742 id=2742 data-nosnippet>2742</a>    /// assert_eq!(ExitCode::FAILURE, result.report());
 <a href=#2743 id=2743 data-nosnippet>2743</a>    /// ```
 <a href=#2744 id=2744 data-nosnippet>2744</a>    </span><span class="attr">#[stable(feature = <span class="string">"termination_trait_lib"</span>, since = <span class="string">"1.61.0"</span>)]

@@ -50,16 +50,16 @@
 <a href=#50 id=50 data-nosnippet>50</a>///     {
 <a href=#51 id=51 data-nosnippet>51</a>///         let socket = UdpSocket::bind("127.0.0.1:34254")?;
 <a href=#52 id=52 data-nosnippet>52</a>///
-<a href=#53 id=53 data-nosnippet>53</a>///         // Receives a single datagram message on the socket. If `buf` is too small to hold
-<a href=#54 id=54 data-nosnippet>54</a>///         // the message, it will be cut off.
+<a href=#53 id=53 data-nosnippet>53</a>///         // 在这个套接字上接收一条数据报（独立传送的数据包）消息。如果 `buf` 太小，装不下
+<a href=#54 id=54 data-nosnippet>54</a>///         // 整条消息，消息就会被截断。
 <a href=#55 id=55 data-nosnippet>55</a>///         let mut buf = [0; 10];
 <a href=#56 id=56 data-nosnippet>56</a>///         let (amt, src) = socket.recv_from(&amp;mut buf)?;
 <a href=#57 id=57 data-nosnippet>57</a>///
-<a href=#58 id=58 data-nosnippet>58</a>///         // Redeclare `buf` as slice of the received data and send reverse data back to origin.
+<a href=#58 id=58 data-nosnippet>58</a>///         // 把 `buf` 重新声明为已接收数据的切片，并把反转后的数据发回给来源。
 <a href=#59 id=59 data-nosnippet>59</a>///         let buf = &amp;mut buf[..amt];
 <a href=#60 id=60 data-nosnippet>60</a>///         buf.reverse();
 <a href=#61 id=61 data-nosnippet>61</a>///         socket.send_to(buf, &amp;src)?;
-<a href=#62 id=62 data-nosnippet>62</a>///     } // the socket is closed here
+<a href=#62 id=62 data-nosnippet>62</a>///     } // 套接字在这里被关闭
 <a href=#63 id=63 data-nosnippet>63</a>///     Ok(())
 <a href=#64 id=64 data-nosnippet>64</a>/// }
 <a href=#65 id=65 data-nosnippet>65</a>/// ```
@@ -902,8 +902,8 @@
 <a href=#902 id=902 data-nosnippet>902</a>    ///     match socket.recv_from(&amp;mut buf) {
 <a href=#903 id=903 data-nosnippet>903</a>    ///         Ok(n) =&gt; break n,
 <a href=#904 id=904 data-nosnippet>904</a>    ///         Err(ref e) if e.kind() == io::ErrorKind::WouldBlock =&gt; {
-<a href=#905 id=905 data-nosnippet>905</a>    ///             // wait until network socket is ready, typically implemented
-<a href=#906 id=906 data-nosnippet>906</a>    ///             // via platform-specific APIs such as epoll or IOCP
+<a href=#905 id=905 data-nosnippet>905</a>    ///             // 等待直到网络套接字（网络连接的端点）准备好，这通常是通过
+<a href=#906 id=906 data-nosnippet>906</a>    ///             // 平台特有的 API（例如 epoll 或 IOCP）来实现的
 <a href=#907 id=907 data-nosnippet>907</a>    ///             wait_for_fd();
 <a href=#908 id=908 data-nosnippet>908</a>    ///         }
 <a href=#909 id=909 data-nosnippet>909</a>    ///         Err(e) =&gt; panic!("encountered IO error: {e}"),

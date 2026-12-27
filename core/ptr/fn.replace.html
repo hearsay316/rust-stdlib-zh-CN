@@ -22,11 +22,11 @@
 
 <span class="kw">let </span><span class="kw-2">mut </span>rust = <span class="macro">vec!</span>[<span class="string">'b'</span>, <span class="string">'u'</span>, <span class="string">'s'</span>, <span class="string">'t'</span>];
 
-<span class="comment">// `mem::replace` would have the same effect without requiring the unsafe
-// block.
+<span class="comment">// 用 `mem::replace` 也能达到同样的效果，而且不需要 unsafe
+// 代码块。
 </span><span class="kw">let </span>b = <span class="kw">unsafe </span>{
     ptr::replace(<span class="kw-2">&amp;mut </span>rust[<span class="number">0</span>], <span class="string">'r'</span>)
 };
 
 <span class="macro">assert_eq!</span>(b, <span class="string">'b'</span>);
-<span class="macro">assert_eq!</span>(rust, <span class="kw-2">&amp;</span>[<span class="string">'r'</span>, <span class="string">'u'</span>, <span class="string">'s'</span>, <span class="string">'t'</span>]);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::ptr;%0A++++%0A++++let+mut+rust+=+vec!%5B'b',+'u',+'s',+'t'%5D;%0A++++%0A++++//+%60mem::replace%60+would+have+the+same+effect+without+requiring+the+unsafe%0A++++//+block.%0A++++let+b+=+unsafe+%7B%0A++++++++ptr::replace(%26mut+rust%5B0%5D,+'r')%0A++++%7D;%0A++++%0A++++assert_eq!(b,+'b');%0A++++assert_eq!(rust,+%26%5B'r',+'u',+'s',+'t'%5D);%0A%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>
+<span class="macro">assert_eq!</span>(rust, <span class="kw-2">&amp;</span>[<span class="string">'r'</span>, <span class="string">'u'</span>, <span class="string">'s'</span>, <span class="string">'t'</span>]);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::ptr;%0A++++%0A++++let+mut+rust+=+vec!%5B'b',+'u',+'s',+'t'%5D;%0A++++%0A++++//+%E7%94%A8+%60mem::replace%60+%E4%B9%9F%E8%83%BD%E8%BE%BE%E5%88%B0%E5%90%8C%E6%A0%B7%E7%9A%84%E6%95%88%E6%9E%9C%EF%BC%8C%E8%80%8C%E4%B8%94%E4%B8%8D%E9%9C%80%E8%A6%81+unsafe%0A++++//+%E4%BB%A3%E7%A0%81%E5%9D%97%E3%80%82%0A++++let+b+=+unsafe+%7B%0A++++++++ptr::replace(%26mut+rust%5B0%5D,+'r')%0A++++%7D;%0A++++%0A++++assert_eq!(b,+'b');%0A++++assert_eq!(rust,+%26%5B'r',+'u',+'s',+'t'%5D);%0A%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>

@@ -9,9 +9,9 @@
     <span class="kw">type </span>Error = Infallible;
 
     <span class="kw">fn </span>try_from(value: U) -&gt; <span class="prelude-ty">Result</span>&lt;<span class="self">Self</span>, Infallible&gt; {
-        <span class="prelude-val">Ok</span>(U::into(value))  <span class="comment">// Never returns `Err`
+        <span class="prelude-val">Ok</span>(U::into(value))  <span class="comment">// 永远不会返回 `Err`
     </span>}
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++impl%3CT,+U%3E+TryFrom%3CU%3E+for+T+where+U:+Into%3CT%3E+%7B%0A++++++++type+Error+=+Infallible;%0A++++%0A++++++++fn+try_from(value:+U)+-%3E+Result%3CSelf,+Infallible%3E+%7B%0A++++++++++++Ok(U::into(value))++//+Never+returns+%60Err%60%0A++++++++%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++impl%3CT,+U%3E+TryFrom%3CU%3E+for+T+where+U:+Into%3CT%3E+%7B%0A++++++++type+Error+=+Infallible;%0A++++%0A++++++++fn+try_from(value:+U)+-%3E+Result%3CSelf,+Infallible%3E+%7B%0A++++++++++++Ok(U::into(value))++//+%E6%B0%B8%E8%BF%9C%E4%B8%8D%E4%BC%9A%E8%BF%94%E5%9B%9E+%60Err%60%0A++++++++%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
 <p>注意：由于 <a href="../primitive.never.html" title="primitive never"><code>!</code></a>（“never”类型，即“永不”类型）已经在 Rust 1.100.0 中稳定下来，
 现在推荐直接使用 <code>!</code>，除非你的代码要支持更旧的 Rust 版本。<code>Infallible</code> 可能会在
 将来的某个 Rust 版本中被弃用（不再推荐使用）。</p>

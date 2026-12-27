@@ -146,7 +146,7 @@
 <a href=#146 id=146 data-nosnippet>146</a>/// 例如，我们把前面的代码稍微改一下：
 <a href=#147 id=147 data-nosnippet>147</a>///
 <a href=#148 id=148 data-nosnippet>148</a>/// ```
-<a href=#149 id=149 data-nosnippet>149</a>/// // The derive implements &lt;BookFormat&gt; == &lt;BookFormat&gt; comparisons
+<a href=#149 id=149 data-nosnippet>149</a>/// // derive（让编译器自动生成实现）实现的是 &lt;BookFormat&gt; == &lt;BookFormat&gt; 的比较
 <a href=#150 id=150 data-nosnippet>150</a>/// #[derive(PartialEq)]
 <a href=#151 id=151 data-nosnippet>151</a>/// enum BookFormat {
 <a href=#152 id=152 data-nosnippet>152</a>///     Paperback,
@@ -159,14 +159,14 @@
 <a href=#159 id=159 data-nosnippet>159</a>///     format: BookFormat,
 <a href=#160 id=160 data-nosnippet>160</a>/// }
 <a href=#161 id=161 data-nosnippet>161</a>///
-<a href=#162 id=162 data-nosnippet>162</a>/// // Implement &lt;Book&gt; == &lt;BookFormat&gt; comparisons
+<a href=#162 id=162 data-nosnippet>162</a>/// // 实现 &lt;Book&gt; == &lt;BookFormat&gt; 的比较
 <a href=#163 id=163 data-nosnippet>163</a>/// impl PartialEq&lt;BookFormat&gt; for Book {
 <a href=#164 id=164 data-nosnippet>164</a>///     fn eq(&amp;self, other: &amp;BookFormat) -&gt; bool {
 <a href=#165 id=165 data-nosnippet>165</a>///         self.format == *other
 <a href=#166 id=166 data-nosnippet>166</a>///     }
 <a href=#167 id=167 data-nosnippet>167</a>/// }
 <a href=#168 id=168 data-nosnippet>168</a>///
-<a href=#169 id=169 data-nosnippet>169</a>/// // Implement &lt;BookFormat&gt; == &lt;Book&gt; comparisons
+<a href=#169 id=169 data-nosnippet>169</a>/// // 实现 &lt;BookFormat&gt; == &lt;Book&gt; 的比较
 <a href=#170 id=170 data-nosnippet>170</a>/// impl PartialEq&lt;Book&gt; for BookFormat {
 <a href=#171 id=171 data-nosnippet>171</a>///     fn eq(&amp;self, other: &amp;Book) -&gt; bool {
 <a href=#172 id=172 data-nosnippet>172</a>///         *self == other.format
@@ -223,8 +223,8 @@
 <a href=#223 id=223 data-nosnippet>223</a>///     assert!(b1 == BookFormat::Paperback);
 <a href=#224 id=224 data-nosnippet>224</a>///     assert!(BookFormat::Paperback == b2);
 <a href=#225 id=225 data-nosnippet>225</a>///
-<a href=#226 id=226 data-nosnippet>226</a>///     // The following should hold by transitivity but doesn't.
-<a href=#227 id=227 data-nosnippet>227</a>///     assert!(b1 == b2); // &lt;-- PANICS
+<a href=#226 id=226 data-nosnippet>226</a>///     // 按传递性（a 等于 b、b 等于 c，则 a 等于 c），下面这条应当成立，但实际并不成立。
+<a href=#227 id=227 data-nosnippet>227</a>///     assert!(b1 == b2); // &lt;-- 这里会 panic
 <a href=#228 id=228 data-nosnippet>228</a>/// }
 <a href=#229 id=229 data-nosnippet>229</a>/// ```
 <a href=#230 id=230 data-nosnippet>230</a>///
@@ -578,7 +578,7 @@
 <a href=#578 id=578 data-nosnippet>578</a>    /// ```
 <a href=#579 id=579 data-nosnippet>579</a>    /// let data: &amp;mut [_] = &amp;mut [2, 10, 5, 8];
 <a href=#580 id=580 data-nosnippet>580</a>    ///
-<a href=#581 id=581 data-nosnippet>581</a>    /// // sort the array from largest to smallest.
+<a href=#581 id=581 data-nosnippet>581</a>    /// // 把数组从大到小排序。
 <a href=#582 id=582 data-nosnippet>582</a>    /// data.sort_by(|a, b| a.cmp(b).reverse());
 <a href=#583 id=583 data-nosnippet>583</a>    ///
 <a href=#584 id=584 data-nosnippet>584</a>    /// let b: &amp;mut [_] = &amp;mut [10, 8, 5, 2];
@@ -959,16 +959,16 @@
 <a href=#959 id=959 data-nosnippet>959</a>/// let a = Character { health: 4.5 };
 <a href=#960 id=960 data-nosnippet>960</a>/// let b = Character { health: f32::NAN };
 <a href=#961 id=961 data-nosnippet>961</a>///
-<a href=#962 id=962 data-nosnippet>962</a>/// // Mistake: floating-point values do not form a total order and using the built-in comparison
-<a href=#963 id=963 data-nosnippet>963</a>/// // operands to implement `Ord` irregardless of that reality does not change it. Use
-<a href=#964 id=964 data-nosnippet>964</a>/// // `f32::total_cmp` if you need a total order for floating-point values.
+<a href=#962 id=962 data-nosnippet>962</a>/// // 错误做法：浮点数并不构成全序（任意两个值都能比出先后），而无视这一点、用内置的
+<a href=#963 id=963 data-nosnippet>963</a>/// // 比较运算符去实现 `Ord` 也改变不了这个事实。如果需要浮点数的全序，请使用
+<a href=#964 id=964 data-nosnippet>964</a>/// // `f32::total_cmp`。
 <a href=#965 id=965 data-nosnippet>965</a>///
-<a href=#966 id=966 data-nosnippet>966</a>/// // Reflexivity requirement of `Ord` is not given.
+<a href=#966 id=966 data-nosnippet>966</a>/// // `Ord` 的自反性（每个值都等于它自己）要求不满足。
 <a href=#967 id=967 data-nosnippet>967</a>/// assert!(a == a);
 <a href=#968 id=968 data-nosnippet>968</a>/// assert!(b != b);
 <a href=#969 id=969 data-nosnippet>969</a>///
-<a href=#970 id=970 data-nosnippet>970</a>/// // Antisymmetry requirement of `Ord` is not given. Only one of a &lt; c and c &lt; a is allowed to be
-<a href=#971 id=971 data-nosnippet>971</a>/// // true, not both or neither.
+<a href=#970 id=970 data-nosnippet>970</a>/// // `Ord` 的反对称性要求不满足。a &lt; c 和 c &lt; a 当中只允许有一个是
+<a href=#971 id=971 data-nosnippet>971</a>/// // 成立，不能两个都成立，也不能两个都不成立。
 <a href=#972 id=972 data-nosnippet>972</a>/// assert_eq!((a &lt; b) as u8 + (b &lt; a) as u8, 0);
 <a href=#973 id=973 data-nosnippet>973</a>/// ```
 <a href=#974 id=974 data-nosnippet>974</a>///
@@ -997,8 +997,8 @@
 <a href=#997 id=997 data-nosnippet>997</a>///     }
 <a href=#998 id=998 data-nosnippet>998</a>/// }
 <a href=#999 id=999 data-nosnippet>999</a>///
-<a href=#1000 id=1000 data-nosnippet>1000</a>/// // For performance reasons implementing `PartialEq` this way is not the idiomatic way, but it
-<a href=#1001 id=1001 data-nosnippet>1001</a>/// // ensures consistent behavior between `PartialEq`, `PartialOrd` and `Ord` in this example.
+<a href=#1000 id=1000 data-nosnippet>1000</a>/// // 出于性能考虑，像这样实现 `PartialEq` 并不是惯用的写法，但它
+<a href=#1001 id=1001 data-nosnippet>1001</a>/// // 保证了这个示例里 `PartialEq`、`PartialOrd` 和 `Ord` 三者的行为一致。
 <a href=#1002 id=1002 data-nosnippet>1002</a>/// impl PartialEq for Character {
 <a href=#1003 id=1003 data-nosnippet>1003</a>///     fn eq(&amp;self, other: &amp;Self) -&gt; bool {
 <a href=#1004 id=1004 data-nosnippet>1004</a>///         self.cmp(other) == Ordering::Equal
@@ -1020,15 +1020,15 @@
 <a href=#1020 id=1020 data-nosnippet>1020</a>///     experience: 2,
 <a href=#1021 id=1021 data-nosnippet>1021</a>/// };
 <a href=#1022 id=1022 data-nosnippet>1022</a>///
-<a href=#1023 id=1023 data-nosnippet>1023</a>/// // Mistake: The implementation of `Ord` compares different fields depending on the value of
-<a href=#1024 id=1024 data-nosnippet>1024</a>/// // `self.health`, the resulting order is not total.
+<a href=#1023 id=1023 data-nosnippet>1023</a>/// // 错误做法：`Ord` 的实现会比较不同的字段，比较哪个取决于
+<a href=#1024 id=1024 data-nosnippet>1024</a>/// // `self.health` 的值，因此得到的顺序并不是全序。
 <a href=#1025 id=1025 data-nosnippet>1025</a>///
-<a href=#1026 id=1026 data-nosnippet>1026</a>/// // Transitivity requirement of `Ord` is not given. If a is smaller than b and b is smaller than
-<a href=#1027 id=1027 data-nosnippet>1027</a>/// // c, by transitive property a must also be smaller than c.
+<a href=#1026 id=1026 data-nosnippet>1026</a>/// // `Ord` 的传递性要求不满足。如果 a 小于 b，并且 b 小于
+<a href=#1027 id=1027 data-nosnippet>1027</a>/// // c，那么按传递性，a 也必须小于 c。
 <a href=#1028 id=1028 data-nosnippet>1028</a>/// assert!(a &lt; b &amp;&amp; b &lt; c &amp;&amp; c &lt; a);
 <a href=#1029 id=1029 data-nosnippet>1029</a>///
-<a href=#1030 id=1030 data-nosnippet>1030</a>/// // Antisymmetry requirement of `Ord` is not given. Only one of a &lt; c and c &lt; a is allowed to be
-<a href=#1031 id=1031 data-nosnippet>1031</a>/// // true, not both or neither.
+<a href=#1030 id=1030 data-nosnippet>1030</a>/// // `Ord` 的反对称性要求不满足。a &lt; c 和 c &lt; a 当中只允许有一个是
+<a href=#1031 id=1031 data-nosnippet>1031</a>/// // 成立，不能两个都成立，也不能两个都不成立。
 <a href=#1032 id=1032 data-nosnippet>1032</a>/// assert_eq!((a &lt; c) as u8 + (c &lt; a) as u8, 2);
 <a href=#1033 id=1033 data-nosnippet>1033</a>/// ```
 <a href=#1034 id=1034 data-nosnippet>1034</a>///
@@ -1425,10 +1425,10 @@
 <a href=#1425 id=1425 data-nosnippet>1425</a>///     experience: 77,
 <a href=#1426 id=1426 data-nosnippet>1426</a>/// };
 <a href=#1427 id=1427 data-nosnippet>1427</a>///
-<a href=#1428 id=1428 data-nosnippet>1428</a>/// // Mistake: `PartialEq` and `PartialOrd` disagree with each other.
+<a href=#1428 id=1428 data-nosnippet>1428</a>/// // 错误做法：`PartialEq` 和 `PartialOrd` 的结论互相矛盾。
 <a href=#1429 id=1429 data-nosnippet>1429</a>///
-<a href=#1430 id=1430 data-nosnippet>1430</a>/// assert_eq!(a.partial_cmp(&amp;b).unwrap(), Ordering::Equal); // a == b according to `PartialOrd`.
-<a href=#1431 id=1431 data-nosnippet>1431</a>/// assert_ne!(a, b); // a != b according to `PartialEq`.
+<a href=#1430 id=1430 data-nosnippet>1430</a>/// assert_eq!(a.partial_cmp(&amp;b).unwrap(), Ordering::Equal); // 按 `PartialOrd`，a == b。
+<a href=#1431 id=1431 data-nosnippet>1431</a>/// assert_ne!(a, b); // 按 `PartialEq`，a != b。
 <a href=#1432 id=1432 data-nosnippet>1432</a>/// ```
 <a href=#1433 id=1433 data-nosnippet>1433</a>///
 <a href=#1434 id=1434 data-nosnippet>1434</a>/// # &lt;a id="examples"&gt;&lt;/a&gt;示例
@@ -1840,7 +1840,7 @@
 <a href=#1840 id=1840 data-nosnippet>1840</a>/// assert_eq!(cmp::minmax(1, 2), [1, 2]);
 <a href=#1841 id=1841 data-nosnippet>1841</a>/// assert_eq!(cmp::minmax(2, 1), [1, 2]);
 <a href=#1842 id=1842 data-nosnippet>1842</a>///
-<a href=#1843 id=1843 data-nosnippet>1843</a>/// // You can destructure the result using array patterns
+<a href=#1843 id=1843 data-nosnippet>1843</a>/// // 你可以用数组模式来解构（把结果拆成几个变量）这个结果
 <a href=#1844 id=1844 data-nosnippet>1844</a>/// let [min, max] = cmp::minmax(42, 17);
 <a href=#1845 id=1845 data-nosnippet>1845</a>/// assert_eq!(min, 17);
 <a href=#1846 id=1846 data-nosnippet>1846</a>/// assert_eq!(max, 42);
@@ -1894,7 +1894,7 @@
 <a href=#1894 id=1894 data-nosnippet>1894</a>/// assert_eq!(cmp::minmax_by(-1, 2, abs_cmp), [-1, 2]);
 <a href=#1895 id=1895 data-nosnippet>1895</a>/// assert_eq!(cmp::minmax_by(-2, 2, abs_cmp), [-2, 2]);
 <a href=#1896 id=1896 data-nosnippet>1896</a>///
-<a href=#1897 id=1897 data-nosnippet>1897</a>/// // You can destructure the result using array patterns
+<a href=#1897 id=1897 data-nosnippet>1897</a>/// // 你可以用数组模式来解构（把结果拆成几个变量）这个结果
 <a href=#1898 id=1898 data-nosnippet>1898</a>/// let [min, max] = cmp::minmax_by(-42, 17, abs_cmp);
 <a href=#1899 id=1899 data-nosnippet>1899</a>/// assert_eq!(min, 17);
 <a href=#1900 id=1900 data-nosnippet>1900</a>/// assert_eq!(max, -42);
@@ -1923,7 +1923,7 @@
 <a href=#1923 id=1923 data-nosnippet>1923</a>/// assert_eq!(cmp::minmax_by_key(-2, 1, |x: &amp;i32| x.abs()), [1, -2]);
 <a href=#1924 id=1924 data-nosnippet>1924</a>/// assert_eq!(cmp::minmax_by_key(-2, 2, |x: &amp;i32| x.abs()), [-2, 2]);
 <a href=#1925 id=1925 data-nosnippet>1925</a>///
-<a href=#1926 id=1926 data-nosnippet>1926</a>/// // You can destructure the result using array patterns
+<a href=#1926 id=1926 data-nosnippet>1926</a>/// // 你可以用数组模式来解构（把结果拆成几个变量）这个结果
 <a href=#1927 id=1927 data-nosnippet>1927</a>/// let [min, max] = cmp::minmax_by_key(-42, 17, |x: &amp;i32| x.abs());
 <a href=#1928 id=1928 data-nosnippet>1928</a>/// assert_eq!(min, 17);
 <a href=#1929 id=1929 data-nosnippet>1929</a>/// assert_eq!(max, -42);

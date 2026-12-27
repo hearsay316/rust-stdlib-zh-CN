@@ -72,40 +72,40 @@
 
 <span class="kw">let </span>parked_thread = thread::spawn(<span class="kw">move </span>|| {
     <span class="macro">println!</span>(<span class="string">"Thread spawned"</span>);
-    <span class="comment">// Signal that we are going to `park`. Between this store and our `park`, there may
-    // be no other `park`, or else that `park` could consume our `unpark` token!
+    <span class="comment">// 发信号说明我们要 `park`（让线程停下等待）了。在这次写入和我们的 `park` 之间，不能
+    // 有别的 `park`，否则那个 `park` 可能会消耗掉我们的 `unpark` 令牌！
     </span>QUEUED.store(<span class="bool-val">true</span>, Ordering::Release);
-    <span class="comment">// We want to wait until the flag is set. We *could* just spin, but using
-    // park/unpark is more efficient.
+    <span class="comment">// 我们想等到这个标志被设置为止。我们*可以*只是空转（spin，不停地循环检查），但用
+    // park/unpark 更有效率。
     </span><span class="kw">while </span>!FLAG.load(Ordering::Acquire) {
-        <span class="comment">// We can *not* use `println!` here since that could use thread parking internally.
+        <span class="comment">// 我们*不能*在这里用 `println!`，因为它内部可能会用到线程 park（停下等待）。
         </span>thread::park();
-        <span class="comment">// We *could* get here spuriously, i.e., way before the 10ms below are over!
-        // But that is no problem, we are in a loop until the flag is set anyway.
+        <span class="comment">// 这里*有可能*是被意外唤醒的，也就是说，远在下面那 10ms 过完之前！
+        // 不过那没关系，反正我们一直在循环里，直到标志被设置为止。
     </span>}
     <span class="macro">println!</span>(<span class="string">"Flag received"</span>);
 });
 
-<span class="comment">// Let some time pass for the thread to be spawned.
+<span class="comment">// 先过一小段时间，让那个线程被启动起来。
 </span>thread::sleep(Duration::from_millis(<span class="number">10</span>));
 
-<span class="comment">// Ensure the thread is about to park.
-// This is crucial! It guarantees that the `unpark` below is not consumed
-// by some other code in the parked thread (e.g. inside `println!`).
+<span class="comment">// 确保那个线程马上就要 park（停下等待）了。
+// 这一点很关键！它保证了下面的 `unpark` 不会
+// 被停下等待中的线程里的其他代码（比如 `println!` 内部）消耗掉。
 </span><span class="kw">while </span>!QUEUED.load(Ordering::Acquire) {
-    <span class="comment">// Spinning is of course inefficient; in practice, this would more likely be
-    // a dequeue where we have no work to do if there's nobody queued.
+    <span class="comment">// 空转当然效率不高；在实际中，这里更可能是一个
+    // 出队（dequeue，从队列里取出任务）操作：如果没有人排队，我们就无事可做。
     </span>std::hint::spin_loop();
 }
 
-<span class="comment">// Set the flag, and let the thread wake up.
-// There is no race condition here: if `unpark`
-// happens first, `park` will return immediately.
-// There is also no other `park` that could consume this token,
-// since we waited until the other thread got queued.
-// Hence there is no risk of a deadlock.
+<span class="comment">// 设置这个标志，让那个线程醒来。
+// 这里不存在竞态条件（race condition，结果取决于几段代码谁先谁后）：如果 `unpark`
+// 先发生，`park` 就会立刻返回。
+// 这里也没有别的 `park` 能消耗这个令牌，
+// 因为我们已经等到另一个线程排好队了。
+// 所以不存在死锁的风险。
 </span>FLAG.store(<span class="bool-val">true</span>, Ordering::Release);
 <span class="macro">println!</span>(<span class="string">"Unpark the thread"</span>);
 parked_thread.thread().unpark();
 
-parked_thread.join().unwrap();</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::thread;%0A++++use+std::sync::atomic::%7BOrdering,+AtomicBool%7D;%0A++++use+std::time::Duration;%0A++++%0A++++static+QUEUED:+AtomicBool+=+AtomicBool::new(false);%0A++++static+FLAG:+AtomicBool+=+AtomicBool::new(false);%0A++++%0A++++let+parked_thread+=+thread::spawn(move+%7C%7C+%7B%0A++++++++println!(%22Thread+spawned%22);%0A++++++++//+Signal+that+we+are+going+to+%60park%60.+Between+this+store+and+our+%60park%60,+there+may%0A++++++++//+be+no+other+%60park%60,+or+else+that+%60park%60+could+consume+our+%60unpark%60+token!%0A++++++++QUEUED.store(true,+Ordering::Release);%0A++++++++//+We+want+to+wait+until+the+flag+is+set.+We+*could*+just+spin,+but+using%0A++++++++//+park/unpark+is+more+efficient.%0A++++++++while+!FLAG.load(Ordering::Acquire)+%7B%0A++++++++++++//+We+can+*not*+use+%60println!%60+here+since+that+could+use+thread+parking+internally.%0A++++++++++++thread::park();%0A++++++++++++//+We+*could*+get+here+spuriously,+i.e.,+way+before+the+10ms+below+are+over!%0A++++++++++++//+But+that+is+no+problem,+we+are+in+a+loop+until+the+flag+is+set+anyway.%0A++++++++%7D%0A++++++++println!(%22Flag+received%22);%0A++++%7D);%0A++++%0A++++//+Let+some+time+pass+for+the+thread+to+be+spawned.%0A++++thread::sleep(Duration::from_millis(10));%0A++++%0A++++//+Ensure+the+thread+is+about+to+park.%0A++++//+This+is+crucial!+It+guarantees+that+the+%60unpark%60+below+is+not+consumed%0A++++//+by+some+other+code+in+the+parked+thread+(e.g.+inside+%60println!%60).%0A++++while+!QUEUED.load(Ordering::Acquire)+%7B%0A++++++++//+Spinning+is+of+course+inefficient;+in+practice,+this+would+more+likely+be%0A++++++++//+a+dequeue+where+we+have+no+work+to+do+if+there's+nobody+queued.%0A++++++++std::hint::spin_loop();%0A++++%7D%0A++++%0A++++//+Set+the+flag,+and+let+the+thread+wake+up.%0A++++//+There+is+no+race+condition+here:+if+%60unpark%60%0A++++//+happens+first,+%60park%60+will+return+immediately.%0A++++//+There+is+also+no+other+%60park%60+that+could+consume+this+token,%0A++++//+since+we+waited+until+the+other+thread+got+queued.%0A++++//+Hence+there+is+no+risk+of+a+deadlock.%0A++++FLAG.store(true,+Ordering::Release);%0A++++println!(%22Unpark+the+thread%22);%0A++++parked_thread.thread().unpark();%0A++++%0A++++parked_thread.join().unwrap();%0A%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>
+parked_thread.join().unwrap();</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::thread;%0A++++use+std::sync::atomic::%7BOrdering,+AtomicBool%7D;%0A++++use+std::time::Duration;%0A++++%0A++++static+QUEUED:+AtomicBool+=+AtomicBool::new(false);%0A++++static+FLAG:+AtomicBool+=+AtomicBool::new(false);%0A++++%0A++++let+parked_thread+=+thread::spawn(move+%7C%7C+%7B%0A++++++++println!(%22Thread+spawned%22);%0A++++++++//+%E5%8F%91%E4%BF%A1%E5%8F%B7%E8%AF%B4%E6%98%8E%E6%88%91%E4%BB%AC%E8%A6%81+%60park%60%EF%BC%88%E8%AE%A9%E7%BA%BF%E7%A8%8B%E5%81%9C%E4%B8%8B%E7%AD%89%E5%BE%85%EF%BC%89%E4%BA%86%E3%80%82%E5%9C%A8%E8%BF%99%E6%AC%A1%E5%86%99%E5%85%A5%E5%92%8C%E6%88%91%E4%BB%AC%E7%9A%84+%60park%60+%E4%B9%8B%E9%97%B4%EF%BC%8C%E4%B8%8D%E8%83%BD%0A++++++++//+%E6%9C%89%E5%88%AB%E7%9A%84+%60park%60%EF%BC%8C%E5%90%A6%E5%88%99%E9%82%A3%E4%B8%AA+%60park%60+%E5%8F%AF%E8%83%BD%E4%BC%9A%E6%B6%88%E8%80%97%E6%8E%89%E6%88%91%E4%BB%AC%E7%9A%84+%60unpark%60+%E4%BB%A4%E7%89%8C%EF%BC%81%0A++++++++QUEUED.store(true,+Ordering::Release);%0A++++++++//+%E6%88%91%E4%BB%AC%E6%83%B3%E7%AD%89%E5%88%B0%E8%BF%99%E4%B8%AA%E6%A0%87%E5%BF%97%E8%A2%AB%E8%AE%BE%E7%BD%AE%E4%B8%BA%E6%AD%A2%E3%80%82%E6%88%91%E4%BB%AC*%E5%8F%AF%E4%BB%A5*%E5%8F%AA%E6%98%AF%E7%A9%BA%E8%BD%AC%EF%BC%88spin%EF%BC%8C%E4%B8%8D%E5%81%9C%E5%9C%B0%E5%BE%AA%E7%8E%AF%E6%A3%80%E6%9F%A5%EF%BC%89%EF%BC%8C%E4%BD%86%E7%94%A8%0A++++++++//+park/unpark+%E6%9B%B4%E6%9C%89%E6%95%88%E7%8E%87%E3%80%82%0A++++++++while+!FLAG.load(Ordering::Acquire)+%7B%0A++++++++++++//+%E6%88%91%E4%BB%AC*%E4%B8%8D%E8%83%BD*%E5%9C%A8%E8%BF%99%E9%87%8C%E7%94%A8+%60println!%60%EF%BC%8C%E5%9B%A0%E4%B8%BA%E5%AE%83%E5%86%85%E9%83%A8%E5%8F%AF%E8%83%BD%E4%BC%9A%E7%94%A8%E5%88%B0%E7%BA%BF%E7%A8%8B+park%EF%BC%88%E5%81%9C%E4%B8%8B%E7%AD%89%E5%BE%85%EF%BC%89%E3%80%82%0A++++++++++++thread::park();%0A++++++++++++//+%E8%BF%99%E9%87%8C*%E6%9C%89%E5%8F%AF%E8%83%BD*%E6%98%AF%E8%A2%AB%E6%84%8F%E5%A4%96%E5%94%A4%E9%86%92%E7%9A%84%EF%BC%8C%E4%B9%9F%E5%B0%B1%E6%98%AF%E8%AF%B4%EF%BC%8C%E8%BF%9C%E5%9C%A8%E4%B8%8B%E9%9D%A2%E9%82%A3+10ms+%E8%BF%87%E5%AE%8C%E4%B9%8B%E5%89%8D%EF%BC%81%0A++++++++++++//+%E4%B8%8D%E8%BF%87%E9%82%A3%E6%B2%A1%E5%85%B3%E7%B3%BB%EF%BC%8C%E5%8F%8D%E6%AD%A3%E6%88%91%E4%BB%AC%E4%B8%80%E7%9B%B4%E5%9C%A8%E5%BE%AA%E7%8E%AF%E9%87%8C%EF%BC%8C%E7%9B%B4%E5%88%B0%E6%A0%87%E5%BF%97%E8%A2%AB%E8%AE%BE%E7%BD%AE%E4%B8%BA%E6%AD%A2%E3%80%82%0A++++++++%7D%0A++++++++println!(%22Flag+received%22);%0A++++%7D);%0A++++%0A++++//+%E5%85%88%E8%BF%87%E4%B8%80%E5%B0%8F%E6%AE%B5%E6%97%B6%E9%97%B4%EF%BC%8C%E8%AE%A9%E9%82%A3%E4%B8%AA%E7%BA%BF%E7%A8%8B%E8%A2%AB%E5%90%AF%E5%8A%A8%E8%B5%B7%E6%9D%A5%E3%80%82%0A++++thread::sleep(Duration::from_millis(10));%0A++++%0A++++//+%E7%A1%AE%E4%BF%9D%E9%82%A3%E4%B8%AA%E7%BA%BF%E7%A8%8B%E9%A9%AC%E4%B8%8A%E5%B0%B1%E8%A6%81+park%EF%BC%88%E5%81%9C%E4%B8%8B%E7%AD%89%E5%BE%85%EF%BC%89%E4%BA%86%E3%80%82%0A++++//+%E8%BF%99%E4%B8%80%E7%82%B9%E5%BE%88%E5%85%B3%E9%94%AE%EF%BC%81%E5%AE%83%E4%BF%9D%E8%AF%81%E4%BA%86%E4%B8%8B%E9%9D%A2%E7%9A%84+%60unpark%60+%E4%B8%8D%E4%BC%9A%0A++++//+%E8%A2%AB%E5%81%9C%E4%B8%8B%E7%AD%89%E5%BE%85%E4%B8%AD%E7%9A%84%E7%BA%BF%E7%A8%8B%E9%87%8C%E7%9A%84%E5%85%B6%E4%BB%96%E4%BB%A3%E7%A0%81%EF%BC%88%E6%AF%94%E5%A6%82+%60println!%60+%E5%86%85%E9%83%A8%EF%BC%89%E6%B6%88%E8%80%97%E6%8E%89%E3%80%82%0A++++while+!QUEUED.load(Ordering::Acquire)+%7B%0A++++++++//+%E7%A9%BA%E8%BD%AC%E5%BD%93%E7%84%B6%E6%95%88%E7%8E%87%E4%B8%8D%E9%AB%98%EF%BC%9B%E5%9C%A8%E5%AE%9E%E9%99%85%E4%B8%AD%EF%BC%8C%E8%BF%99%E9%87%8C%E6%9B%B4%E5%8F%AF%E8%83%BD%E6%98%AF%E4%B8%80%E4%B8%AA%0A++++++++//+%E5%87%BA%E9%98%9F%EF%BC%88dequeue%EF%BC%8C%E4%BB%8E%E9%98%9F%E5%88%97%E9%87%8C%E5%8F%96%E5%87%BA%E4%BB%BB%E5%8A%A1%EF%BC%89%E6%93%8D%E4%BD%9C%EF%BC%9A%E5%A6%82%E6%9E%9C%E6%B2%A1%E6%9C%89%E4%BA%BA%E6%8E%92%E9%98%9F%EF%BC%8C%E6%88%91%E4%BB%AC%E5%B0%B1%E6%97%A0%E4%BA%8B%E5%8F%AF%E5%81%9A%E3%80%82%0A++++++++std::hint::spin_loop();%0A++++%7D%0A++++%0A++++//+%E8%AE%BE%E7%BD%AE%E8%BF%99%E4%B8%AA%E6%A0%87%E5%BF%97%EF%BC%8C%E8%AE%A9%E9%82%A3%E4%B8%AA%E7%BA%BF%E7%A8%8B%E9%86%92%E6%9D%A5%E3%80%82%0A++++//+%E8%BF%99%E9%87%8C%E4%B8%8D%E5%AD%98%E5%9C%A8%E7%AB%9E%E6%80%81%E6%9D%A1%E4%BB%B6%EF%BC%88race+condition%EF%BC%8C%E7%BB%93%E6%9E%9C%E5%8F%96%E5%86%B3%E4%BA%8E%E5%87%A0%E6%AE%B5%E4%BB%A3%E7%A0%81%E8%B0%81%E5%85%88%E8%B0%81%E5%90%8E%EF%BC%89%EF%BC%9A%E5%A6%82%E6%9E%9C+%60unpark%60%0A++++//+%E5%85%88%E5%8F%91%E7%94%9F%EF%BC%8C%60park%60+%E5%B0%B1%E4%BC%9A%E7%AB%8B%E5%88%BB%E8%BF%94%E5%9B%9E%E3%80%82%0A++++//+%E8%BF%99%E9%87%8C%E4%B9%9F%E6%B2%A1%E6%9C%89%E5%88%AB%E7%9A%84+%60park%60+%E8%83%BD%E6%B6%88%E8%80%97%E8%BF%99%E4%B8%AA%E4%BB%A4%E7%89%8C%EF%BC%8C%0A++++//+%E5%9B%A0%E4%B8%BA%E6%88%91%E4%BB%AC%E5%B7%B2%E7%BB%8F%E7%AD%89%E5%88%B0%E5%8F%A6%E4%B8%80%E4%B8%AA%E7%BA%BF%E7%A8%8B%E6%8E%92%E5%A5%BD%E9%98%9F%E4%BA%86%E3%80%82%0A++++//+%E6%89%80%E4%BB%A5%E4%B8%8D%E5%AD%98%E5%9C%A8%E6%AD%BB%E9%94%81%E7%9A%84%E9%A3%8E%E9%99%A9%E3%80%82%0A++++FLAG.store(true,+Ordering::Release);%0A++++println!(%22Unpark+the+thread%22);%0A++++parked_thread.thread().unpark();%0A++++%0A++++parked_thread.join().unwrap();%0A%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>

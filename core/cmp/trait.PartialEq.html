@@ -93,7 +93,7 @@
 <p>能拿来比较的类型由 <code>PartialEq</code> 的类型参数控制。
 例如，我们把前面的代码稍微改一下：</p>
 
-<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// The derive implements &lt;BookFormat&gt; == &lt;BookFormat&gt; comparisons
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// derive（让编译器自动生成实现）实现的是 &lt;BookFormat&gt; == &lt;BookFormat&gt; 的比较
 </span><span class="attr">#[derive(PartialEq)]
 </span><span class="kw">enum </span>BookFormat {
     Paperback,
@@ -106,14 +106,14 @@
     format: BookFormat,
 }
 
-<span class="comment">// Implement &lt;Book&gt; == &lt;BookFormat&gt; comparisons
+<span class="comment">// 实现 &lt;Book&gt; == &lt;BookFormat&gt; 的比较
 </span><span class="kw">impl </span>PartialEq&lt;BookFormat&gt; <span class="kw">for </span>Book {
     <span class="kw">fn </span>eq(<span class="kw-2">&amp;</span><span class="self">self</span>, other: <span class="kw-2">&amp;</span>BookFormat) -&gt; bool {
         <span class="self">self</span>.format == <span class="kw-2">*</span>other
     }
 }
 
-<span class="comment">// Implement &lt;BookFormat&gt; == &lt;Book&gt; comparisons
+<span class="comment">// 实现 &lt;BookFormat&gt; == &lt;Book&gt; 的比较
 </span><span class="kw">impl </span>PartialEq&lt;Book&gt; <span class="kw">for </span>BookFormat {
     <span class="kw">fn </span>eq(<span class="kw-2">&amp;</span><span class="self">self</span>, other: <span class="kw-2">&amp;</span>Book) -&gt; bool {
         <span class="kw-2">*</span><span class="self">self </span>== other.format
@@ -123,7 +123,7 @@
 <span class="kw">let </span>b1 = Book { isbn: <span class="number">3</span>, format: BookFormat::Paperback };
 
 <span class="macro">assert!</span>(b1 == BookFormat::Paperback);
-<span class="macro">assert!</span>(BookFormat::Ebook != b1);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++//+The+derive+implements+%3CBookFormat%3E+==+%3CBookFormat%3E+comparisons%0A++++%23%5Bderive(PartialEq)%5D%0A++++enum+BookFormat+%7B%0A++++++++Paperback,%0A++++++++Hardback,%0A++++++++Ebook,%0A++++%7D%0A++++%0A++++struct+Book+%7B%0A++++++++isbn:+i32,%0A++++++++format:+BookFormat,%0A++++%7D%0A++++%0A++++//+Implement+%3CBook%3E+==+%3CBookFormat%3E+comparisons%0A++++impl+PartialEq%3CBookFormat%3E+for+Book+%7B%0A++++++++fn+eq(%26self,+other:+%26BookFormat)+-%3E+bool+%7B%0A++++++++++++self.format+==+*other%0A++++++++%7D%0A++++%7D%0A++++%0A++++//+Implement+%3CBookFormat%3E+==+%3CBook%3E+comparisons%0A++++impl+PartialEq%3CBook%3E+for+BookFormat+%7B%0A++++++++fn+eq(%26self,+other:+%26Book)+-%3E+bool+%7B%0A++++++++++++*self+==+other.format%0A++++++++%7D%0A++++%7D%0A++++%0A++++let+b1+=+Book+%7B+isbn:+3,+format:+BookFormat::Paperback+%7D;%0A++++%0A++++assert!(b1+==+BookFormat::Paperback);%0A++++assert!(BookFormat::Ebook+!=+b1);%0A%7D&amp;edition=2024"></a></div>
+<span class="macro">assert!</span>(BookFormat::Ebook != b1);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++//+derive%EF%BC%88%E8%AE%A9%E7%BC%96%E8%AF%91%E5%99%A8%E8%87%AA%E5%8A%A8%E7%94%9F%E6%88%90%E5%AE%9E%E7%8E%B0%EF%BC%89%E5%AE%9E%E7%8E%B0%E7%9A%84%E6%98%AF+%3CBookFormat%3E+==+%3CBookFormat%3E+%E7%9A%84%E6%AF%94%E8%BE%83%0A++++%23%5Bderive(PartialEq)%5D%0A++++enum+BookFormat+%7B%0A++++++++Paperback,%0A++++++++Hardback,%0A++++++++Ebook,%0A++++%7D%0A++++%0A++++struct+Book+%7B%0A++++++++isbn:+i32,%0A++++++++format:+BookFormat,%0A++++%7D%0A++++%0A++++//+%E5%AE%9E%E7%8E%B0+%3CBook%3E+==+%3CBookFormat%3E+%E7%9A%84%E6%AF%94%E8%BE%83%0A++++impl+PartialEq%3CBookFormat%3E+for+Book+%7B%0A++++++++fn+eq(%26self,+other:+%26BookFormat)+-%3E+bool+%7B%0A++++++++++++self.format+==+*other%0A++++++++%7D%0A++++%7D%0A++++%0A++++//+%E5%AE%9E%E7%8E%B0+%3CBookFormat%3E+==+%3CBook%3E+%E7%9A%84%E6%AF%94%E8%BE%83%0A++++impl+PartialEq%3CBook%3E+for+BookFormat+%7B%0A++++++++fn+eq(%26self,+other:+%26Book)+-%3E+bool+%7B%0A++++++++++++*self+==+other.format%0A++++++++%7D%0A++++%7D%0A++++%0A++++let+b1+=+Book+%7B+isbn:+3,+format:+BookFormat::Paperback+%7D;%0A++++%0A++++assert!(b1+==+BookFormat::Paperback);%0A++++assert!(BookFormat::Ebook+!=+b1);%0A%7D&amp;edition=2024"></a></div>
 <p>把 <code>impl PartialEq for Book</code> 改成 <code>impl PartialEq&lt;BookFormat&gt; for Book</code>，
 就允许 <code>BookFormat</code> 类型的值和 <code>Book</code> 类型的值互相比较。</p>
 <p>上面这种比较忽略了结构体的某些字段，
@@ -166,9 +166,9 @@
     <span class="macro">assert!</span>(b1 == BookFormat::Paperback);
     <span class="macro">assert!</span>(BookFormat::Paperback == b2);
 
-    <span class="comment">// The following should hold by transitivity but doesn't.
-    </span><span class="macro">assert!</span>(b1 == b2); <span class="comment">// &lt;-- PANICS
-</span>}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23%5Bderive(PartialEq)%5D%0Aenum+BookFormat+%7B%0A++++Paperback,%0A++++Hardback,%0A++++Ebook,%0A%7D%0A%0A%23%5Bderive(PartialEq)%5D%0Astruct+Book+%7B%0A++++isbn:+i32,%0A++++format:+BookFormat,%0A%7D%0A%0Aimpl+PartialEq%3CBookFormat%3E+for+Book+%7B%0A++++fn+eq(%26self,+other:+%26BookFormat)+-%3E+bool+%7B%0A++++++++self.format+==+*other%0A++++%7D%0A%7D%0A%0Aimpl+PartialEq%3CBook%3E+for+BookFormat+%7B%0A++++fn+eq(%26self,+other:+%26Book)+-%3E+bool+%7B%0A++++++++*self+==+other.format%0A++++%7D%0A%7D%0A%0Afn+main()+%7B%0A++++let+b1+=+Book+%7B+isbn:+1,+format:+BookFormat::Paperback+%7D;%0A++++let+b2+=+Book+%7B+isbn:+2,+format:+BookFormat::Paperback+%7D;%0A%0A++++assert!(b1+==+BookFormat::Paperback);%0A++++assert!(BookFormat::Paperback+==+b2);%0A%0A++++//+The+following+should+hold+by+transitivity+but+doesn't.%0A++++assert!(b1+==+b2);+//+%3C--+PANICS%0A%7D&amp;edition=2024"></a></div><h2 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="examples"></a>示例</h2>
+    <span class="comment">// 按传递性（a 等于 b、b 等于 c，则 a 等于 c），下面这条应当成立，但实际并不成立。
+    </span><span class="macro">assert!</span>(b1 == b2); <span class="comment">// &lt;-- 这里会 panic
+</span>}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23%5Bderive(PartialEq)%5D%0Aenum+BookFormat+%7B%0A++++Paperback,%0A++++Hardback,%0A++++Ebook,%0A%7D%0A%0A%23%5Bderive(PartialEq)%5D%0Astruct+Book+%7B%0A++++isbn:+i32,%0A++++format:+BookFormat,%0A%7D%0A%0Aimpl+PartialEq%3CBookFormat%3E+for+Book+%7B%0A++++fn+eq(%26self,+other:+%26BookFormat)+-%3E+bool+%7B%0A++++++++self.format+==+*other%0A++++%7D%0A%7D%0A%0Aimpl+PartialEq%3CBook%3E+for+BookFormat+%7B%0A++++fn+eq(%26self,+other:+%26Book)+-%3E+bool+%7B%0A++++++++*self+==+other.format%0A++++%7D%0A%7D%0A%0Afn+main()+%7B%0A++++let+b1+=+Book+%7B+isbn:+1,+format:+BookFormat::Paperback+%7D;%0A++++let+b2+=+Book+%7B+isbn:+2,+format:+BookFormat::Paperback+%7D;%0A%0A++++assert!(b1+==+BookFormat::Paperback);%0A++++assert!(BookFormat::Paperback+==+b2);%0A%0A++++//+%E6%8C%89%E4%BC%A0%E9%80%92%E6%80%A7%EF%BC%88a+%E7%AD%89%E4%BA%8E+b%E3%80%81b+%E7%AD%89%E4%BA%8E+c%EF%BC%8C%E5%88%99+a+%E7%AD%89%E4%BA%8E+c%EF%BC%89%EF%BC%8C%E4%B8%8B%E9%9D%A2%E8%BF%99%E6%9D%A1%E5%BA%94%E5%BD%93%E6%88%90%E7%AB%8B%EF%BC%8C%E4%BD%86%E5%AE%9E%E9%99%85%E5%B9%B6%E4%B8%8D%E6%88%90%E7%AB%8B%E3%80%82%0A++++assert!(b1+==+b2);+//+%3C--+%E8%BF%99%E9%87%8C%E4%BC%9A+panic%0A%7D&amp;edition=2024"></a></div><h2 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="examples"></a>示例</h2>
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">let </span>x: u32 = <span class="number">0</span>;
 <span class="kw">let </span>y: u32 = <span class="number">1</span>;
 

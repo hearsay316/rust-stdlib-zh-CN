@@ -56,10 +56,10 @@ array[<span class="number">2</span>] = <span class="number">2</span>;
 
 <span class="macro">assert_eq!</span>([<span class="number">1</span>, <span class="number">2</span>], <span class="kw-2">&amp;</span>array[<span class="number">1</span>..]);
 
-<span class="comment">// This loop prints: 0 1 2
+<span class="comment">// 这个循环会打印：0 1 2
 </span><span class="kw">for </span>x <span class="kw">in </span>array {
     <span class="macro">print!</span>(<span class="string">"{x} "</span>);
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++let+mut+array:+%5Bi32;+3%5D+=+%5B0;+3%5D;%0A++++%0A++++array%5B1%5D+=+1;%0A++++array%5B2%5D+=+2;%0A++++%0A++++assert_eq!(%5B1,+2%5D,+%26array%5B1..%5D);%0A++++%0A++++//+This+loop+prints:+0+1+2%0A++++for+x+in+array+%7B%0A++++++++print!(%22%7Bx%7D+%22);%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++let+mut+array:+%5Bi32;+3%5D+=+%5B0;+3%5D;%0A++++%0A++++array%5B1%5D+=+1;%0A++++array%5B2%5D+=+2;%0A++++%0A++++assert_eq!(%5B1,+2%5D,+%26array%5B1..%5D);%0A++++%0A++++//+%E8%BF%99%E4%B8%AA%E5%BE%AA%E7%8E%AF%E4%BC%9A%E6%89%93%E5%8D%B0%EF%BC%9A0+1+2%0A++++for+x+in+array+%7B%0A++++++++print!(%22%7Bx%7D+%22);%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
 <p>你也可以遍历对数组元素的引用：</p>
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">let </span>array: [i32; <span class="number">3</span>] = [<span class="number">0</span>; <span class="number">3</span>];
@@ -88,45 +88,45 @@ move_away(roa);</code></pre><a class="test-arrow" target="_blank" title="Run cod
 按值的 <a href="iter/trait.IntoIterator.html" title="trait std::iter::IntoIterator"><code>IntoIterator</code></a>。将来，2015 和 2018 edition 上的行为
 可能会被改成和后来的 edition 的行为一致。</p>
 
-<div class="example-wrap edition"><a href="#" class="tooltip" title="This example runs with edition 2018">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="comment">// Rust 2015 and 2018:
+<div class="example-wrap edition"><a href="#" class="tooltip" title="This example runs with edition 2018">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="comment">// Rust 2015 和 2018：
 
 </span><span class="kw">let </span>array: [i32; <span class="number">3</span>] = [<span class="number">0</span>; <span class="number">3</span>];
 
-<span class="comment">// This creates a slice iterator, producing references to each value.
+<span class="comment">// 这会创建一个切片迭代器，逐个产生指向每个值的引用。
 </span><span class="kw">for </span>item <span class="kw">in </span>array.into_iter().enumerate() {
     <span class="kw">let </span>(i, x): (usize, <span class="kw-2">&amp;</span>i32) = item;
     <span class="macro">println!</span>(<span class="string">"array[{i}] = {x}"</span>);
 }
 
-<span class="comment">// The `array_into_iter` lint suggests this change for future compatibility:
+<span class="comment">// 为了将来的兼容性，`array_into_iter` lint（编译器的检查提示）建议这样改：
 </span><span class="kw">for </span>item <span class="kw">in </span>array.iter().enumerate() {
     <span class="kw">let </span>(i, x): (usize, <span class="kw-2">&amp;</span>i32) = item;
     <span class="macro">println!</span>(<span class="string">"array[{i}] = {x}"</span>);
 }
 
-<span class="comment">// You can explicitly iterate an array by value using `IntoIterator::into_iter`
+<span class="comment">// 你可以用 `IntoIterator::into_iter` 显式地按值迭代数组
 </span><span class="kw">for </span>item <span class="kw">in </span>IntoIterator::into_iter(array).enumerate() {
     <span class="kw">let </span>(i, x): (usize, i32) = item;
     <span class="macro">println!</span>(<span class="string">"array[{i}] = {x}"</span>);
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A//+Rust+2015+and+2018:%0A%0A%23!%5Ballow(array_into_iter)%5D%0A+//+override+our+%60deny(warnings)%60%0Afn+main()+%7B%0A++++let+array:+%5Bi32;+3%5D+=+%5B0;+3%5D;%0A++++%0A++++//+This+creates+a+slice+iterator,+producing+references+to+each+value.%0A++++for+item+in+array.into_iter().enumerate()+%7B%0A++++++++let+(i,+x):+(usize,+%26i32)+=+item;%0A++++++++println!(%22array%5B%7Bi%7D%5D+=+%7Bx%7D%22);%0A++++%7D%0A++++%0A++++//+The+%60array_into_iter%60+lint+suggests+this+change+for+future+compatibility:%0A++++for+item+in+array.iter().enumerate()+%7B%0A++++++++let+(i,+x):+(usize,+%26i32)+=+item;%0A++++++++println!(%22array%5B%7Bi%7D%5D+=+%7Bx%7D%22);%0A++++%7D%0A++++%0A++++//+You+can+explicitly+iterate+an+array+by+value+using+%60IntoIterator::into_iter%60%0A++++for+item+in+IntoIterator::into_iter(array).enumerate()+%7B%0A++++++++let+(i,+x):+(usize,+i32)+=+item;%0A++++++++println!(%22array%5B%7Bi%7D%5D+=+%7Bx%7D%22);%0A++++%7D%0A%7D&amp;edition=2018"></a></div>
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A//+Rust+2015+%E5%92%8C+2018%EF%BC%9A%0A%0A%23!%5Ballow(array_into_iter)%5D%0A+//+override+our+%60deny(warnings)%60%0Afn+main()+%7B%0A++++let+array:+%5Bi32;+3%5D+=+%5B0;+3%5D;%0A++++%0A++++//+%E8%BF%99%E4%BC%9A%E5%88%9B%E5%BB%BA%E4%B8%80%E4%B8%AA%E5%88%87%E7%89%87%E8%BF%AD%E4%BB%A3%E5%99%A8%EF%BC%8C%E9%80%90%E4%B8%AA%E4%BA%A7%E7%94%9F%E6%8C%87%E5%90%91%E6%AF%8F%E4%B8%AA%E5%80%BC%E7%9A%84%E5%BC%95%E7%94%A8%E3%80%82%0A++++for+item+in+array.into_iter().enumerate()+%7B%0A++++++++let+(i,+x):+(usize,+%26i32)+=+item;%0A++++++++println!(%22array%5B%7Bi%7D%5D+=+%7Bx%7D%22);%0A++++%7D%0A++++%0A++++//+%E4%B8%BA%E4%BA%86%E5%B0%86%E6%9D%A5%E7%9A%84%E5%85%BC%E5%AE%B9%E6%80%A7%EF%BC%8C%60array_into_iter%60+lint%EF%BC%88%E7%BC%96%E8%AF%91%E5%99%A8%E7%9A%84%E6%A3%80%E6%9F%A5%E6%8F%90%E7%A4%BA%EF%BC%89%E5%BB%BA%E8%AE%AE%E8%BF%99%E6%A0%B7%E6%94%B9%EF%BC%9A%0A++++for+item+in+array.iter().enumerate()+%7B%0A++++++++let+(i,+x):+(usize,+%26i32)+=+item;%0A++++++++println!(%22array%5B%7Bi%7D%5D+=+%7Bx%7D%22);%0A++++%7D%0A++++%0A++++//+%E4%BD%A0%E5%8F%AF%E4%BB%A5%E7%94%A8+%60IntoIterator::into_iter%60+%E6%98%BE%E5%BC%8F%E5%9C%B0%E6%8C%89%E5%80%BC%E8%BF%AD%E4%BB%A3%E6%95%B0%E7%BB%84%0A++++for+item+in+IntoIterator::into_iter(array).enumerate()+%7B%0A++++++++let+(i,+x):+(usize,+i32)+=+item;%0A++++++++println!(%22array%5B%7Bi%7D%5D+=+%7Bx%7D%22);%0A++++%7D%0A%7D&amp;edition=2018"></a></div>
 <p>从 2021 edition 开始，<code>array.into_iter()</code> 正常使用 <code>IntoIterator</code> 按值
 迭代，而按引用迭代应该像之前的 edition 那样使用 <code>iter()</code>。</p>
 
-<div class="example-wrap edition"><a href="#" class="tooltip" title="This example runs with edition 2021">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="comment">// Rust 2021:
+<div class="example-wrap edition"><a href="#" class="tooltip" title="This example runs with edition 2021">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="comment">// Rust 2021：
 
 </span><span class="kw">let </span>array: [i32; <span class="number">3</span>] = [<span class="number">0</span>; <span class="number">3</span>];
 
-<span class="comment">// This iterates by reference:
+<span class="comment">// 这是按引用迭代：
 </span><span class="kw">for </span>item <span class="kw">in </span>array.iter().enumerate() {
     <span class="kw">let </span>(i, x): (usize, <span class="kw-2">&amp;</span>i32) = item;
     <span class="macro">println!</span>(<span class="string">"array[{i}] = {x}"</span>);
 }
 
-<span class="comment">// This iterates by value:
+<span class="comment">// 这是按值迭代：
 </span><span class="kw">for </span>item <span class="kw">in </span>array.into_iter().enumerate() {
     <span class="kw">let </span>(i, x): (usize, i32) = item;
     <span class="macro">println!</span>(<span class="string">"array[{i}] = {x}"</span>);
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++//+Rust+2021:%0A++++%0A++++let+array:+%5Bi32;+3%5D+=+%5B0;+3%5D;%0A++++%0A++++//+This+iterates+by+reference:%0A++++for+item+in+array.iter().enumerate()+%7B%0A++++++++let+(i,+x):+(usize,+%26i32)+=+item;%0A++++++++println!(%22array%5B%7Bi%7D%5D+=+%7Bx%7D%22);%0A++++%7D%0A++++%0A++++//+This+iterates+by+value:%0A++++for+item+in+array.into_iter().enumerate()+%7B%0A++++++++let+(i,+x):+(usize,+i32)+=+item;%0A++++++++println!(%22array%5B%7Bi%7D%5D+=+%7Bx%7D%22);%0A++++%7D%0A%7D&amp;edition=2021"></a></div>
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++//+Rust+2021%EF%BC%9A%0A++++%0A++++let+array:+%5Bi32;+3%5D+=+%5B0;+3%5D;%0A++++%0A++++//+%E8%BF%99%E6%98%AF%E6%8C%89%E5%BC%95%E7%94%A8%E8%BF%AD%E4%BB%A3%EF%BC%9A%0A++++for+item+in+array.iter().enumerate()+%7B%0A++++++++let+(i,+x):+(usize,+%26i32)+=+item;%0A++++++++println!(%22array%5B%7Bi%7D%5D+=+%7Bx%7D%22);%0A++++%7D%0A++++%0A++++//+%E8%BF%99%E6%98%AF%E6%8C%89%E5%80%BC%E8%BF%AD%E4%BB%A3%EF%BC%9A%0A++++for+item+in+array.into_iter().enumerate()+%7B%0A++++++++let+(i,+x):+(usize,+i32)+=+item;%0A++++++++println!(%22array%5B%7Bi%7D%5D+=+%7Bx%7D%22);%0A++++%7D%0A%7D&amp;edition=2021"></a></div>
 <p>将来的语言版本可能会开始把 2015 和 2018 edition 上的 <code>array.into_iter()</code>
 语法当作和 2021 edition 上一样来处理。所以使用
 这些较旧 edition 的代码在编写时仍应考虑到这个变化，以
@@ -140,34 +140,34 @@ move_away(roa);</code></pre><a class="test-arrow" target="_blank" title="Run cod
 等价于 2021 之后的行为（Rust 1.53+）</li>
 </ul>
 
-<div class="example-wrap edition"><a href="#" class="tooltip" title="This example runs with edition 2018">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="comment">// Rust 2015 and 2018:
+<div class="example-wrap edition"><a href="#" class="tooltip" title="This example runs with edition 2018">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="comment">// Rust 2015 和 2018：
 
 </span><span class="kw">let </span>array: [i32; <span class="number">3</span>] = [<span class="number">0</span>; <span class="number">3</span>];
 
-<span class="comment">// This iterates by reference:
+<span class="comment">// 这是按引用迭代：
 </span><span class="kw">for </span>item <span class="kw">in </span>array.iter() {
     <span class="kw">let </span>x: <span class="kw-2">&amp;</span>i32 = item;
     <span class="macro">println!</span>(<span class="string">"{x}"</span>);
 }
 
-<span class="comment">// This iterates by value:
+<span class="comment">// 这是按值迭代：
 </span><span class="kw">for </span>item <span class="kw">in </span>IntoIterator::into_iter(array) {
     <span class="kw">let </span>x: i32 = item;
     <span class="macro">println!</span>(<span class="string">"{x}"</span>);
 }
 
-<span class="comment">// This iterates by value:
+<span class="comment">// 这是按值迭代：
 </span><span class="kw">for </span>item <span class="kw">in </span>array {
     <span class="kw">let </span>x: i32 = item;
     <span class="macro">println!</span>(<span class="string">"{x}"</span>);
 }
 
-<span class="comment">// IntoIter can also start a chain.
-// This iterates by value:
+<span class="comment">// IntoIter 也可以作为一个链的开头。
+// 这是按值迭代：
 </span><span class="kw">for </span>item <span class="kw">in </span>IntoIterator::into_iter(array).enumerate() {
     <span class="kw">let </span>(i, x): (usize, i32) = item;
     <span class="macro">println!</span>(<span class="string">"array[{i}] = {x}"</span>);
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++//+Rust+2015+and+2018:%0A++++%0A++++let+array:+%5Bi32;+3%5D+=+%5B0;+3%5D;%0A++++%0A++++//+This+iterates+by+reference:%0A++++for+item+in+array.iter()+%7B%0A++++++++let+x:+%26i32+=+item;%0A++++++++println!(%22%7Bx%7D%22);%0A++++%7D%0A++++%0A++++//+This+iterates+by+value:%0A++++for+item+in+IntoIterator::into_iter(array)+%7B%0A++++++++let+x:+i32+=+item;%0A++++++++println!(%22%7Bx%7D%22);%0A++++%7D%0A++++%0A++++//+This+iterates+by+value:%0A++++for+item+in+array+%7B%0A++++++++let+x:+i32+=+item;%0A++++++++println!(%22%7Bx%7D%22);%0A++++%7D%0A++++%0A++++//+IntoIter+can+also+start+a+chain.%0A++++//+This+iterates+by+value:%0A++++for+item+in+IntoIterator::into_iter(array).enumerate()+%7B%0A++++++++let+(i,+x):+(usize,+i32)+=+item;%0A++++++++println!(%22array%5B%7Bi%7D%5D+=+%7Bx%7D%22);%0A++++%7D%0A%7D&amp;edition=2018"></a></div></div></details><h2 id="implementations" class="section-header">Implementations<a href="#implementations" class="anchor">§</a></h2><div id="implementations-list"><details class="toggle implementors-toggle" open><summary><section id="impl-%5BMaybeUninit%3CT%3E;+N%5D" class="impl"><a class="src rightside" href="../src/core/mem/maybe_uninit.rs.html#1719">Source</a><a href="#impl-%5BMaybeUninit%3CT%3E;+N%5D" class="anchor">§</a><h3 class="code-header">impl&lt;T, const N: <a class="primitive" href="primitive.usize.html">usize</a>&gt; [<a class="union" href="mem/union.MaybeUninit.html" title="union std::mem::MaybeUninit">MaybeUninit</a>&lt;T&gt;; <a class="primitive" href="primitive.array.html">N</a>]</h3></section></summary><div class="impl-items"><details class="toggle method-toggle" open><summary><section id="method.transpose" class="method"><a class="src rightside" href="../src/core/mem/maybe_uninit.rs.html#1733">Source</a><h4 class="code-header">pub const fn <a href="#method.transpose" class="fn">transpose</a>(self) -&gt; <a class="union" href="mem/union.MaybeUninit.html" title="union std::mem::MaybeUninit">MaybeUninit</a>&lt;<a class="primitive" href="primitive.array.html">[T; N]</a>&gt;</h4></section><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>maybe_uninit_uninit_array_transpose</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/96097">#96097</a>)</span></div></span></summary><div class="docblock"><p>把 <code>[MaybeUninit&lt;T&gt;; N]</code> 转置（调换两层包装的里外顺序）成 <code>MaybeUninit&lt;[T; N]&gt;</code>。</p>
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++//+Rust+2015+%E5%92%8C+2018%EF%BC%9A%0A++++%0A++++let+array:+%5Bi32;+3%5D+=+%5B0;+3%5D;%0A++++%0A++++//+%E8%BF%99%E6%98%AF%E6%8C%89%E5%BC%95%E7%94%A8%E8%BF%AD%E4%BB%A3%EF%BC%9A%0A++++for+item+in+array.iter()+%7B%0A++++++++let+x:+%26i32+=+item;%0A++++++++println!(%22%7Bx%7D%22);%0A++++%7D%0A++++%0A++++//+%E8%BF%99%E6%98%AF%E6%8C%89%E5%80%BC%E8%BF%AD%E4%BB%A3%EF%BC%9A%0A++++for+item+in+IntoIterator::into_iter(array)+%7B%0A++++++++let+x:+i32+=+item;%0A++++++++println!(%22%7Bx%7D%22);%0A++++%7D%0A++++%0A++++//+%E8%BF%99%E6%98%AF%E6%8C%89%E5%80%BC%E8%BF%AD%E4%BB%A3%EF%BC%9A%0A++++for+item+in+array+%7B%0A++++++++let+x:+i32+=+item;%0A++++++++println!(%22%7Bx%7D%22);%0A++++%7D%0A++++%0A++++//+IntoIter+%E4%B9%9F%E5%8F%AF%E4%BB%A5%E4%BD%9C%E4%B8%BA%E4%B8%80%E4%B8%AA%E9%93%BE%E7%9A%84%E5%BC%80%E5%A4%B4%E3%80%82%0A++++//+%E8%BF%99%E6%98%AF%E6%8C%89%E5%80%BC%E8%BF%AD%E4%BB%A3%EF%BC%9A%0A++++for+item+in+IntoIterator::into_iter(array).enumerate()+%7B%0A++++++++let+(i,+x):+(usize,+i32)+=+item;%0A++++++++println!(%22array%5B%7Bi%7D%5D+=+%7Bx%7D%22);%0A++++%7D%0A%7D&amp;edition=2018"></a></div></div></details><h2 id="implementations" class="section-header">Implementations<a href="#implementations" class="anchor">§</a></h2><div id="implementations-list"><details class="toggle implementors-toggle" open><summary><section id="impl-%5BMaybeUninit%3CT%3E;+N%5D" class="impl"><a class="src rightside" href="../src/core/mem/maybe_uninit.rs.html#1719">Source</a><a href="#impl-%5BMaybeUninit%3CT%3E;+N%5D" class="anchor">§</a><h3 class="code-header">impl&lt;T, const N: <a class="primitive" href="primitive.usize.html">usize</a>&gt; [<a class="union" href="mem/union.MaybeUninit.html" title="union std::mem::MaybeUninit">MaybeUninit</a>&lt;T&gt;; <a class="primitive" href="primitive.array.html">N</a>]</h3></section></summary><div class="impl-items"><details class="toggle method-toggle" open><summary><section id="method.transpose" class="method"><a class="src rightside" href="../src/core/mem/maybe_uninit.rs.html#1733">Source</a><h4 class="code-header">pub const fn <a href="#method.transpose" class="fn">transpose</a>(self) -&gt; <a class="union" href="mem/union.MaybeUninit.html" title="union std::mem::MaybeUninit">MaybeUninit</a>&lt;<a class="primitive" href="primitive.array.html">[T; N]</a>&gt;</h4></section><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>maybe_uninit_uninit_array_transpose</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/96097">#96097</a>)</span></div></span></summary><div class="docblock"><p>把 <code>[MaybeUninit&lt;T&gt;; N]</code> 转置（调换两层包装的里外顺序）成 <code>MaybeUninit&lt;[T; N]&gt;</code>。</p>
 <h5 id="示例-1"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-1">§</a><a id="examples"></a>示例</h5>
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#![feature(maybe_uninit_uninit_array_transpose)]
 
@@ -275,8 +275,8 @@ move_away(roa);</code></pre><a class="test-arrow" target="_blank" title="Run cod
 <span class="kw">let </span>is_ascii = strings.each_ref().map(|s| s.is_ascii());
 <span class="macro">assert_eq!</span>(is_ascii, [<span class="bool-val">true</span>, <span class="bool-val">false</span>, <span class="bool-val">true</span>]);
 
-<span class="comment">// We can still access the original array: it has not been moved.
-</span><span class="macro">assert_eq!</span>(strings.len(), <span class="number">3</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++let+strings+=+%5B%22Ferris%22.to_string(),+%22%E2%99%A5%22.to_string(),+%22Rust%22.to_string()%5D;%0A++++let+is_ascii+=+strings.each_ref().map(%7Cs%7C+s.is_ascii());%0A++++assert_eq!(is_ascii,+%5Btrue,+false,+true%5D);%0A++++%0A++++//+We+can+still+access+the+original+array:+it+has+not+been+moved.%0A++++assert_eq!(strings.len(),+3);%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.each_mut" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.77.0, const since 1.91.0">1.77.0 (const: 1.91.0)</span> · <a class="src" href="../src/core/array/mod.rs.html#728">Source</a></span><h4 class="code-header">pub const fn <a href="#method.each_mut" class="fn">each_mut</a>(&amp;mut self) -&gt; [<a class="primitive" href="primitive.reference.html">&amp;mut T</a>; <a class="primitive" href="primitive.array.html">N</a>]</h4></section></summary><div class="docblock"><p>可变地借用每个元素，返回一个由可变引用组成的数组，它的大小
+<span class="comment">// 我们仍然可以访问原来的数组：它并没有被移动（所有权还在）。
+</span><span class="macro">assert_eq!</span>(strings.len(), <span class="number">3</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++let+strings+=+%5B%22Ferris%22.to_string(),+%22%E2%99%A5%22.to_string(),+%22Rust%22.to_string()%5D;%0A++++let+is_ascii+=+strings.each_ref().map(%7Cs%7C+s.is_ascii());%0A++++assert_eq!(is_ascii,+%5Btrue,+false,+true%5D);%0A++++%0A++++//+%E6%88%91%E4%BB%AC%E4%BB%8D%E7%84%B6%E5%8F%AF%E4%BB%A5%E8%AE%BF%E9%97%AE%E5%8E%9F%E6%9D%A5%E7%9A%84%E6%95%B0%E7%BB%84%EF%BC%9A%E5%AE%83%E5%B9%B6%E6%B2%A1%E6%9C%89%E8%A2%AB%E7%A7%BB%E5%8A%A8%EF%BC%88%E6%89%80%E6%9C%89%E6%9D%83%E8%BF%98%E5%9C%A8%EF%BC%89%E3%80%82%0A++++assert_eq!(strings.len(),+3);%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.each_mut" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.77.0, const since 1.91.0">1.77.0 (const: 1.91.0)</span> · <a class="src" href="../src/core/array/mod.rs.html#728">Source</a></span><h4 class="code-header">pub const fn <a href="#method.each_mut" class="fn">each_mut</a>(&amp;mut self) -&gt; [<a class="primitive" href="primitive.reference.html">&amp;mut T</a>; <a class="primitive" href="primitive.array.html">N</a>]</h4></section></summary><div class="docblock"><p>可变地借用每个元素，返回一个由可变引用组成的数组，它的大小
 和 <code>self</code> 相同。</p>
 <h5 id="示例-6"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-6">§</a><a id="example"></a>示例</h5>
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code>

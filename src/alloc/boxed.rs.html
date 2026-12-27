@@ -150,24 +150,24 @@
 <a href=#150 id=150 data-nosnippet>150</a>//! Rust 2024 之前的版次：
 <a href=#151 id=151 data-nosnippet>151</a>//!
 <a href=#152 id=152 data-nosnippet>152</a>//! ```rust,edition2021
-<a href=#153 id=153 data-nosnippet>153</a>//! // Rust 2015, 2018, and 2021:
+<a href=#153 id=153 data-nosnippet>153</a>//! // Rust 2015、2018 和 2021：
 <a href=#154 id=154 data-nosnippet>154</a>//!
 <a href=#155 id=155 data-nosnippet>155</a>//! # #![allow(boxed_slice_into_iter)] // override our `deny(warnings)`
 <a href=#156 id=156 data-nosnippet>156</a>//! let boxed_slice: Box&lt;[i32]&gt; = vec![0; 3].into_boxed_slice();
 <a href=#157 id=157 data-nosnippet>157</a>//!
-<a href=#158 id=158 data-nosnippet>158</a>//! // This creates a slice iterator, producing references to each value.
+<a href=#158 id=158 data-nosnippet>158</a>//! // 这会创建一个切片迭代器，逐个给出指向每个值的引用。
 <a href=#159 id=159 data-nosnippet>159</a>//! for item in boxed_slice.into_iter().enumerate() {
 <a href=#160 id=160 data-nosnippet>160</a>//!     let (i, x): (usize, &amp;i32) = item;
 <a href=#161 id=161 data-nosnippet>161</a>//!     println!("boxed_slice[{i}] = {x}");
 <a href=#162 id=162 data-nosnippet>162</a>//! }
 <a href=#163 id=163 data-nosnippet>163</a>//!
-<a href=#164 id=164 data-nosnippet>164</a>//! // The `boxed_slice_into_iter` lint suggests this change for future compatibility:
+<a href=#164 id=164 data-nosnippet>164</a>//! // `boxed_slice_into_iter` 这条 lint（编译器给出的代码检查提醒）建议这样改，以便兼容以后的版本：
 <a href=#165 id=165 data-nosnippet>165</a>//! for item in boxed_slice.iter().enumerate() {
 <a href=#166 id=166 data-nosnippet>166</a>//!     let (i, x): (usize, &amp;i32) = item;
 <a href=#167 id=167 data-nosnippet>167</a>//!     println!("boxed_slice[{i}] = {x}");
 <a href=#168 id=168 data-nosnippet>168</a>//! }
 <a href=#169 id=169 data-nosnippet>169</a>//!
-<a href=#170 id=170 data-nosnippet>170</a>//! // You can explicitly iterate a boxed slice by value using `IntoIterator::into_iter`
+<a href=#170 id=170 data-nosnippet>170</a>//! // 可以用 `IntoIterator::into_iter` 明确地按值逐个遍历盒装切片
 <a href=#171 id=171 data-nosnippet>171</a>//! for item in IntoIterator::into_iter(boxed_slice).enumerate() {
 <a href=#172 id=172 data-nosnippet>172</a>//!     let (i, x): (usize, i32) = item;
 <a href=#173 id=173 data-nosnippet>173</a>//!     println!("boxed_slice[{i}] = {x}");
@@ -380,7 +380,7 @@
 <a href=#380 id=380 data-nosnippet>380</a>    ///
 <a href=#381 id=381 data-nosnippet>381</a>    /// ```
 <a href=#382 id=382 data-nosnippet>382</a>    /// let mut five = Box::&lt;u32&gt;::new_uninit();
-<a href=#383 id=383 data-nosnippet>383</a>    /// // Deferred initialization:
+<a href=#383 id=383 data-nosnippet>383</a>    /// // 延后初始化：
 <a href=#384 id=384 data-nosnippet>384</a>    /// five.write(5);
 <a href=#385 id=385 data-nosnippet>385</a>    /// let five = unsafe { five.assume_init() };
 <a href=#386 id=386 data-nosnippet>386</a>    ///
@@ -471,7 +471,7 @@
 <a href=#471 id=471 data-nosnippet>471</a>    /// #![feature(allocator_ext)]
 <a href=#472 id=472 data-nosnippet>472</a>    ///
 <a href=#473 id=473 data-nosnippet>473</a>    /// let mut five = Box::&lt;u32&gt;::try_new_uninit()?;
-<a href=#474 id=474 data-nosnippet>474</a>    /// // Deferred initialization:
+<a href=#474 id=474 data-nosnippet>474</a>    /// // 延后初始化：
 <a href=#475 id=475 data-nosnippet>475</a>    /// five.write(5);
 <a href=#476 id=476 data-nosnippet>476</a>    /// let five = unsafe { five.assume_init() };
 <a href=#477 id=477 data-nosnippet>477</a>    ///
@@ -573,7 +573,7 @@
 <a href=#573 id=573 data-nosnippet>573</a>    /// use std::alloc::System;
 <a href=#574 id=574 data-nosnippet>574</a>    ///
 <a href=#575 id=575 data-nosnippet>575</a>    /// let mut five = Box::&lt;u32, _&gt;::new_uninit_in(System);
-<a href=#576 id=576 data-nosnippet>576</a>    /// // Deferred initialization:
+<a href=#576 id=576 data-nosnippet>576</a>    /// // 延后初始化：
 <a href=#577 id=577 data-nosnippet>577</a>    /// five.write(5);
 <a href=#578 id=578 data-nosnippet>578</a>    /// let five = unsafe { five.assume_init() };
 <a href=#579 id=579 data-nosnippet>579</a>    ///
@@ -603,7 +603,7 @@
 <a href=#603 id=603 data-nosnippet>603</a>    /// use std::alloc::System;
 <a href=#604 id=604 data-nosnippet>604</a>    ///
 <a href=#605 id=605 data-nosnippet>605</a>    /// let mut five = Box::&lt;u32, _&gt;::try_new_uninit_in(System)?;
-<a href=#606 id=606 data-nosnippet>606</a>    /// // Deferred initialization:
+<a href=#606 id=606 data-nosnippet>606</a>    /// // 延后初始化：
 <a href=#607 id=607 data-nosnippet>607</a>    /// five.write(5);
 <a href=#608 id=608 data-nosnippet>608</a>    /// let five = unsafe { five.assume_init() };
 <a href=#609 id=609 data-nosnippet>609</a>    ///
@@ -770,11 +770,11 @@
 <a href=#770 id=770 data-nosnippet>770</a>    /// ```
 <a href=#771 id=771 data-nosnippet>771</a>    /// let c = Box::new(5);
 <a href=#772 id=772 data-nosnippet>772</a>    ///
-<a href=#773 id=773 data-nosnippet>773</a>    /// // take the value out of the box
+<a href=#773 id=773 data-nosnippet>773</a>    /// // 把值从盒子里取出来
 <a href=#774 id=774 data-nosnippet>774</a>    /// let (value, uninit) = Box::take(c);
 <a href=#775 id=775 data-nosnippet>775</a>    /// assert_eq!(value, 5);
 <a href=#776 id=776 data-nosnippet>776</a>    ///
-<a href=#777 id=777 data-nosnippet>777</a>    /// // reuse the box for a second value
+<a href=#777 id=777 data-nosnippet>777</a>    /// // 复用这个盒子，再装第二个值
 <a href=#778 id=778 data-nosnippet>778</a>    /// let c = Box::write(uninit, 6);
 <a href=#779 id=779 data-nosnippet>779</a>    /// assert_eq!(*c, 6);
 <a href=#780 id=780 data-nosnippet>780</a>    /// ```
@@ -1008,7 +1008,7 @@
 <a href=#1008 id=1008 data-nosnippet>1008</a>    ///
 <a href=#1009 id=1009 data-nosnippet>1009</a>    /// ```
 <a href=#1010 id=1010 data-nosnippet>1010</a>    /// let mut values = Box::&lt;[u32]&gt;::new_uninit_slice(3);
-<a href=#1011 id=1011 data-nosnippet>1011</a>    /// // Deferred initialization:
+<a href=#1011 id=1011 data-nosnippet>1011</a>    /// // 延后初始化：
 <a href=#1012 id=1012 data-nosnippet>1012</a>    /// values[0].write(1);
 <a href=#1013 id=1013 data-nosnippet>1013</a>    /// values[1].write(2);
 <a href=#1014 id=1014 data-nosnippet>1014</a>    /// values[2].write(3);
@@ -1057,7 +1057,7 @@
 <a href=#1057 id=1057 data-nosnippet>1057</a>    /// #![feature(allocator_ext)]
 <a href=#1058 id=1058 data-nosnippet>1058</a>    ///
 <a href=#1059 id=1059 data-nosnippet>1059</a>    /// let mut values = Box::&lt;[u32]&gt;::try_new_uninit_slice(3)?;
-<a href=#1060 id=1060 data-nosnippet>1060</a>    /// // Deferred initialization:
+<a href=#1060 id=1060 data-nosnippet>1060</a>    /// // 延后初始化：
 <a href=#1061 id=1061 data-nosnippet>1061</a>    /// values[0].write(1);
 <a href=#1062 id=1062 data-nosnippet>1062</a>    /// values[1].write(2);
 <a href=#1063 id=1063 data-nosnippet>1063</a>    /// values[2].write(3);
@@ -1135,7 +1135,7 @@
 <a href=#1135 id=1135 data-nosnippet>1135</a>    /// use std::alloc::System;
 <a href=#1136 id=1136 data-nosnippet>1136</a>    ///
 <a href=#1137 id=1137 data-nosnippet>1137</a>    /// let mut values = Box::&lt;[u32], _&gt;::new_uninit_slice_in(3, System);
-<a href=#1138 id=1138 data-nosnippet>1138</a>    /// // Deferred initialization:
+<a href=#1138 id=1138 data-nosnippet>1138</a>    /// // 延后初始化：
 <a href=#1139 id=1139 data-nosnippet>1139</a>    /// values[0].write(1);
 <a href=#1140 id=1140 data-nosnippet>1140</a>    /// values[1].write(2);
 <a href=#1141 id=1141 data-nosnippet>1141</a>    /// values[2].write(3);
@@ -1190,7 +1190,7 @@
 <a href=#1190 id=1190 data-nosnippet>1190</a>    /// use std::alloc::System;
 <a href=#1191 id=1191 data-nosnippet>1191</a>    ///
 <a href=#1192 id=1192 data-nosnippet>1192</a>    /// let mut values = Box::&lt;[u32], _&gt;::try_new_uninit_slice_in(3, System)?;
-<a href=#1193 id=1193 data-nosnippet>1193</a>    /// // Deferred initialization:
+<a href=#1193 id=1193 data-nosnippet>1193</a>    /// // 延后初始化：
 <a href=#1194 id=1194 data-nosnippet>1194</a>    /// values[0].write(1);
 <a href=#1195 id=1195 data-nosnippet>1195</a>    /// values[1].write(2);
 <a href=#1196 id=1196 data-nosnippet>1196</a>    /// values[2].write(3);
@@ -1313,7 +1313,7 @@
 <a href=#1313 id=1313 data-nosnippet>1313</a>    ///
 <a href=#1314 id=1314 data-nosnippet>1314</a>    /// ```
 <a href=#1315 id=1315 data-nosnippet>1315</a>    /// let mut five = Box::&lt;u32&gt;::new_uninit();
-<a href=#1316 id=1316 data-nosnippet>1316</a>    /// // Deferred initialization:
+<a href=#1316 id=1316 data-nosnippet>1316</a>    /// // 延后初始化：
 <a href=#1317 id=1317 data-nosnippet>1317</a>    /// five.write(5);
 <a href=#1318 id=1318 data-nosnippet>1318</a>    /// let five: Box&lt;u32&gt; = unsafe { five.assume_init() };
 <a href=#1319 id=1319 data-nosnippet>1319</a>    ///
@@ -1346,8 +1346,8 @@
 <a href=#1346 id=1346 data-nosnippet>1346</a>    ///     *place = i;
 <a href=#1347 id=1347 data-nosnippet>1347</a>    /// }
 <a href=#1348 id=1348 data-nosnippet>1348</a>    ///
-<a href=#1349 id=1349 data-nosnippet>1349</a>    /// // The optimizer may be able to elide this copy, so previous code writes
-<a href=#1350 id=1350 data-nosnippet>1350</a>    /// // to heap directly.
+<a href=#1349 id=1349 data-nosnippet>1349</a>    /// // 优化器也许能省掉这次复制，所以前面的代码直接
+<a href=#1350 id=1350 data-nosnippet>1350</a>    /// // 写到堆上。
 <a href=#1351 id=1351 data-nosnippet>1351</a>    /// let big_box = Box::write(big_box, array);
 <a href=#1352 id=1352 data-nosnippet>1352</a>    ///
 <a href=#1353 id=1353 data-nosnippet>1353</a>    /// for (i, x) in big_box.iter().enumerate() {
@@ -1382,7 +1382,7 @@
 <a href=#1382 id=1382 data-nosnippet>1382</a>    ///
 <a href=#1383 id=1383 data-nosnippet>1383</a>    /// ```
 <a href=#1384 id=1384 data-nosnippet>1384</a>    /// let mut values = Box::&lt;[u32]&gt;::new_uninit_slice(3);
-<a href=#1385 id=1385 data-nosnippet>1385</a>    /// // Deferred initialization:
+<a href=#1385 id=1385 data-nosnippet>1385</a>    /// // 延后初始化：
 <a href=#1386 id=1386 data-nosnippet>1386</a>    /// values[0].write(1);
 <a href=#1387 id=1387 data-nosnippet>1387</a>    /// values[1].write(2);
 <a href=#1388 id=1388 data-nosnippet>1388</a>    /// values[2].write(3);
@@ -1441,9 +1441,9 @@
 <a href=#1441 id=1441 data-nosnippet>1441</a>    ///
 <a href=#1442 id=1442 data-nosnippet>1442</a>    /// unsafe {
 <a href=#1443 id=1443 data-nosnippet>1443</a>    ///     let ptr = alloc(Layout::new::&lt;i32&gt;()) as *mut i32;
-<a href=#1444 id=1444 data-nosnippet>1444</a>    ///     // In general .write is required to avoid attempting to destruct
-<a href=#1445 id=1445 data-nosnippet>1445</a>    ///     // the (uninitialized) previous contents of `ptr`, though for this
-<a href=#1446 id=1446 data-nosnippet>1446</a>    ///     // simple example `*ptr = 5` would have worked as well.
+<a href=#1444 id=1444 data-nosnippet>1444</a>    ///     // 一般来说必须用 .write，避免尝试析构
+<a href=#1445 id=1445 data-nosnippet>1445</a>    ///     // `ptr` 原来的（未初始化的）内容；不过在这个
+<a href=#1446 id=1446 data-nosnippet>1446</a>    ///     // 简单的例子里，直接写 `*ptr = 5` 也行。
 <a href=#1447 id=1447 data-nosnippet>1447</a>    ///     ptr.write(5);
 <a href=#1448 id=1448 data-nosnippet>1448</a>    ///     let x = Box::from_raw(ptr);
 <a href=#1449 id=1449 data-nosnippet>1449</a>    /// }
@@ -1502,8 +1502,8 @@
 <a href=#1502 id=1502 data-nosnippet>1502</a>    /// unsafe {
 <a href=#1503 id=1503 data-nosnippet>1503</a>    ///     let non_null = NonNull::new(alloc(Layout::new::&lt;i32&gt;()).cast::&lt;i32&gt;())
 <a href=#1504 id=1504 data-nosnippet>1504</a>    ///         .expect("alloc should have successfully allocated memory");
-<a href=#1505 id=1505 data-nosnippet>1505</a>    ///     // In general .write is required to avoid attempting to destruct
-<a href=#1506 id=1506 data-nosnippet>1506</a>    ///     // the (uninitialized) previous contents of `non_null`.
+<a href=#1505 id=1505 data-nosnippet>1505</a>    ///     // 一般来说必须用 .write，避免尝试析构
+<a href=#1506 id=1506 data-nosnippet>1506</a>    ///     // `non_null` 原来的（未初始化的）内容。
 <a href=#1507 id=1507 data-nosnippet>1507</a>    ///     non_null.write(5);
 <a href=#1508 id=1508 data-nosnippet>1508</a>    ///     let x = Box::from_non_null(non_null);
 <a href=#1509 id=1509 data-nosnippet>1509</a>    /// }
@@ -1697,9 +1697,9 @@
 <a href=#1697 id=1697 data-nosnippet>1697</a>    ///
 <a href=#1698 id=1698 data-nosnippet>1698</a>    /// unsafe {
 <a href=#1699 id=1699 data-nosnippet>1699</a>    ///     let ptr = System.allocate(Layout::new::&lt;i32&gt;())?.as_mut_ptr() as *mut i32;
-<a href=#1700 id=1700 data-nosnippet>1700</a>    ///     // In general .write is required to avoid attempting to destruct
-<a href=#1701 id=1701 data-nosnippet>1701</a>    ///     // the (uninitialized) previous contents of `ptr`, though for this
-<a href=#1702 id=1702 data-nosnippet>1702</a>    ///     // simple example `*ptr = 5` would have worked as well.
+<a href=#1700 id=1700 data-nosnippet>1700</a>    ///     // 一般来说必须用 .write，避免尝试析构
+<a href=#1701 id=1701 data-nosnippet>1701</a>    ///     // `ptr` 原来的（未初始化的）内容；不过在这个
+<a href=#1702 id=1702 data-nosnippet>1702</a>    ///     // 简单的例子里，直接写 `*ptr = 5` 也行。
 <a href=#1703 id=1703 data-nosnippet>1703</a>    ///     ptr.write(5);
 <a href=#1704 id=1704 data-nosnippet>1704</a>    ///     let x = Box::from_raw_in(ptr, System);
 <a href=#1705 id=1705 data-nosnippet>1705</a>    /// }
@@ -1757,8 +1757,8 @@
 <a href=#1757 id=1757 data-nosnippet>1757</a>    ///
 <a href=#1758 id=1758 data-nosnippet>1758</a>    /// unsafe {
 <a href=#1759 id=1759 data-nosnippet>1759</a>    ///     let non_null = System.allocate(Layout::new::&lt;i32&gt;())?.cast::&lt;i32&gt;();
-<a href=#1760 id=1760 data-nosnippet>1760</a>    ///     // In general .write is required to avoid attempting to destruct
-<a href=#1761 id=1761 data-nosnippet>1761</a>    ///     // the (uninitialized) previous contents of `non_null`.
+<a href=#1760 id=1760 data-nosnippet>1760</a>    ///     // 一般来说必须用 .write，以免试图析构（清理掉）
+<a href=#1761 id=1761 data-nosnippet>1761</a>    ///     // `non_null` 原先的内容（这部分还没有初始化）。
 <a href=#1762 id=1762 data-nosnippet>1762</a>    ///     non_null.write(5);
 <a href=#1763 id=1763 data-nosnippet>1763</a>    ///     let x = Box::from_non_null_in(non_null, System);
 <a href=#1764 id=1764 data-nosnippet>1764</a>    /// }
@@ -1918,7 +1918,7 @@
 <a href=#1918 id=1918 data-nosnippet>1918</a>    ///     ptr1.write(1);
 <a href=#1919 id=1919 data-nosnippet>1919</a>    ///     let ptr2 = Box::as_mut_ptr(&amp;mut b);
 <a href=#1920 id=1920 data-nosnippet>1920</a>    ///     ptr2.write(2);
-<a href=#1921 id=1921 data-nosnippet>1921</a>    ///     // Notably, the write to `ptr2` did *not* invalidate `ptr1`:
+<a href=#1921 id=1921 data-nosnippet>1921</a>    ///     // 注意，向 `ptr2` 写入并*没有*让 `ptr1` 失效：
 <a href=#1922 id=1922 data-nosnippet>1922</a>    ///     ptr1.write(3);
 <a href=#1923 id=1923 data-nosnippet>1923</a>    /// }
 <a href=#1924 id=1924 data-nosnippet>1924</a>    /// ```
@@ -1963,11 +1963,11 @@
 <a href=#1963 id=1963 data-nosnippet>1963</a>    ///     let ptr1 = Box::as_ptr(&amp;v);
 <a href=#1964 id=1964 data-nosnippet>1964</a>    ///     let ptr2 = Box::as_mut_ptr(&amp;mut v);
 <a href=#1965 id=1965 data-nosnippet>1965</a>    ///     let _val = ptr2.read();
-<a href=#1966 id=1966 data-nosnippet>1966</a>    ///     // No write to this memory has happened yet, so `ptr1` is still valid.
+<a href=#1966 id=1966 data-nosnippet>1966</a>    ///     // 还没有向这块内存写入过，所以 `ptr1` 仍然有效。
 <a href=#1967 id=1967 data-nosnippet>1967</a>    ///     let _val = ptr1.read();
-<a href=#1968 id=1968 data-nosnippet>1968</a>    ///     // However, once we do a write...
+<a href=#1968 id=1968 data-nosnippet>1968</a>    ///     // 然而，一旦我们执行写入……
 <a href=#1969 id=1969 data-nosnippet>1969</a>    ///     ptr2.write(1);
-<a href=#1970 id=1970 data-nosnippet>1970</a>    ///     // ... `ptr1` is no longer valid.
+<a href=#1970 id=1970 data-nosnippet>1970</a>    ///     // ……`ptr1` 就不再有效了。
 <a href=#1971 id=1971 data-nosnippet>1971</a>    ///     // This would be UB: let _val = ptr1.read();
 <a href=#1972 id=1972 data-nosnippet>1972</a>    /// }
 <a href=#1973 id=1973 data-nosnippet>1973</a>    /// ```
@@ -2011,7 +2011,7 @@
 <a href=#2011 id=2011 data-nosnippet>2011</a>    ///     ptr1.write(1);
 <a href=#2012 id=2012 data-nosnippet>2012</a>    ///     let ptr2 = Box::as_non_null(&amp;mut b);
 <a href=#2013 id=2013 data-nosnippet>2013</a>    ///     ptr2.write(2);
-<a href=#2014 id=2014 data-nosnippet>2014</a>    ///     // Notably, the write to `ptr2` did *not* invalidate `ptr1`:
+<a href=#2014 id=2014 data-nosnippet>2014</a>    ///     // 注意，向 `ptr2` 写入并*没有*让 `ptr1` 失效：
 <a href=#2015 id=2015 data-nosnippet>2015</a>    ///     ptr1.write(3);
 <a href=#2016 id=2016 data-nosnippet>2016</a>    /// }
 <a href=#2017 id=2017 data-nosnippet>2017</a>    /// ```
@@ -2115,7 +2115,7 @@
 <a href=#2115 id=2115 data-nosnippet>2115</a>    ///
 <a href=#2116 id=2116 data-nosnippet>2116</a>    /// ```compile_fail
 <a href=#2117 id=2117 data-nosnippet>2117</a>    /// # use std::pin::Pin;
-<a href=#2118 id=2118 data-nosnippet>2118</a>    /// struct Foo; // A type defined in this crate.
+<a href=#2118 id=2118 data-nosnippet>2118</a>    /// struct Foo; // 在本 crate 里定义的一个类型。
 <a href=#2119 id=2119 data-nosnippet>2119</a>    /// impl From&lt;Box&lt;()&gt;&gt; for Pin&lt;Foo&gt; {
 <a href=#2120 id=2120 data-nosnippet>2120</a>    ///     fn from(_: Box&lt;()&gt;) -&gt; Pin&lt;Foo&gt; {
 <a href=#2121 id=2121 data-nosnippet>2121</a>    ///         Pin::new(Foo)
@@ -2238,10 +2238,10 @@
 <a href=#2238 id=2238 data-nosnippet>2238</a>    /// let x = Box::new(5);
 <a href=#2239 id=2239 data-nosnippet>2239</a>    /// let y = x.clone();
 <a href=#2240 id=2240 data-nosnippet>2240</a>    ///
-<a href=#2241 id=2241 data-nosnippet>2241</a>    /// // The value is the same
+<a href=#2241 id=2241 data-nosnippet>2241</a>    /// // 值是相同的
 <a href=#2242 id=2242 data-nosnippet>2242</a>    /// assert_eq!(x, y);
 <a href=#2243 id=2243 data-nosnippet>2243</a>    ///
-<a href=#2244 id=2244 data-nosnippet>2244</a>    /// // But they are unique objects
+<a href=#2244 id=2244 data-nosnippet>2244</a>    /// // 但它们是各自独立的对象
 <a href=#2245 id=2245 data-nosnippet>2245</a>    /// assert_ne!(&amp;*x as *const i32, &amp;*y as *const i32);
 <a href=#2246 id=2246 data-nosnippet>2246</a>    /// ```
 <a href=#2247 id=2247 data-nosnippet>2247</a>    </span><span class="attr">#[inline]
@@ -2266,10 +2266,10 @@
 <a href=#2266 id=2266 data-nosnippet>2266</a>    ///
 <a href=#2267 id=2267 data-nosnippet>2267</a>    /// y.clone_from(&amp;x);
 <a href=#2268 id=2268 data-nosnippet>2268</a>    ///
-<a href=#2269 id=2269 data-nosnippet>2269</a>    /// // The value is the same
+<a href=#2269 id=2269 data-nosnippet>2269</a>    /// // 值是相同的
 <a href=#2270 id=2270 data-nosnippet>2270</a>    /// assert_eq!(x, y);
 <a href=#2271 id=2271 data-nosnippet>2271</a>    ///
-<a href=#2272 id=2272 data-nosnippet>2272</a>    /// // And no allocation occurred
+<a href=#2272 id=2272 data-nosnippet>2272</a>    /// // 而且没有发生分配
 <a href=#2273 id=2273 data-nosnippet>2273</a>    /// assert_eq!(yp, &amp;*y);
 <a href=#2274 id=2274 data-nosnippet>2274</a>    /// ```
 <a href=#2275 id=2275 data-nosnippet>2275</a>    </span><span class="attr">#[inline]
@@ -2298,10 +2298,10 @@
 <a href=#2298 id=2298 data-nosnippet>2298</a>    ///
 <a href=#2299 id=2299 data-nosnippet>2299</a>    /// y.clone_from(&amp;x);
 <a href=#2300 id=2300 data-nosnippet>2300</a>    ///
-<a href=#2301 id=2301 data-nosnippet>2301</a>    /// // The value is the same
+<a href=#2301 id=2301 data-nosnippet>2301</a>    /// // 值是相同的
 <a href=#2302 id=2302 data-nosnippet>2302</a>    /// assert_eq!(x, y);
 <a href=#2303 id=2303 data-nosnippet>2303</a>    ///
-<a href=#2304 id=2304 data-nosnippet>2304</a>    /// // And no allocation occurred
+<a href=#2304 id=2304 data-nosnippet>2304</a>    /// // 而且没有发生分配
 <a href=#2305 id=2305 data-nosnippet>2305</a>    /// assert_eq!(yp, &amp;*y);
 <a href=#2306 id=2306 data-nosnippet>2306</a>    /// ```
 <a href=#2307 id=2307 data-nosnippet>2307</a>    </span><span class="kw">fn </span>clone_from(<span class="kw-2">&amp;mut </span><span class="self">self</span>, source: <span class="kw-2">&amp;</span><span class="self">Self</span>) {

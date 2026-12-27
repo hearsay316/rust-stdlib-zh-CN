@@ -19,12 +19,12 @@
     <span class="kw">let </span><span class="kw-2">mut </span>f = File::open(<span class="string">"foo.txt"</span>)<span class="question-mark">?</span>;
     <span class="kw">let </span><span class="kw-2">mut </span>buffer = [<span class="number">0</span>; <span class="number">10</span>];
 
-    <span class="comment">// read up to 10 bytes
+    <span class="comment">// 最多读取 10 个字节
     </span><span class="kw">let </span>n = f.read(<span class="kw-2">&amp;mut </span>buffer)<span class="question-mark">?</span>;
 
     <span class="macro">println!</span>(<span class="string">"The bytes: {:?}"</span>, <span class="kw-2">&amp;</span>buffer[..n]);
     <span class="prelude-val">Ok</span>(())
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+std::io;%0Ause+std::io::prelude::*;%0Ause+std::fs::File;%0A%0Afn+main()+-%3E+io::Result%3C()%3E+%7B%0A++++let+mut+f+=+File::open(%22foo.txt%22)?;%0A++++let+mut+buffer+=+%5B0;+10%5D;%0A%0A++++//+read+up+to+10+bytes%0A++++let+n+=+f.read(%26mut+buffer)?;%0A%0A++++println!(%22The+bytes:+%7B:?%7D%22,+%26buffer%5B..n%5D);%0A++++Ok(())%0A%7D&amp;edition=2024"></a></div>
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+std::io;%0Ause+std::io::prelude::*;%0Ause+std::fs::File;%0A%0Afn+main()+-%3E+io::Result%3C()%3E+%7B%0A++++let+mut+f+=+File::open(%22foo.txt%22)?;%0A++++let+mut+buffer+=+%5B0;+10%5D;%0A%0A++++//+%E6%9C%80%E5%A4%9A%E8%AF%BB%E5%8F%96+10+%E4%B8%AA%E5%AD%97%E8%8A%82%0A++++let+n+=+f.read(%26mut+buffer)?;%0A%0A++++println!(%22The+bytes:+%7B:?%7D%22,+%26buffer%5B..n%5D);%0A++++Ok(())%0A%7D&amp;edition=2024"></a></div>
 <p><a href="trait.Read.html" title="trait alloc::io::Read"><code>Read</code></a> 和 <a href="trait.Write.html" title="trait alloc::io::prelude::Write"><code>Write</code></a> 实在太重要了，所以实现这两个 trait 的类型都有个
 昵称：读取器（reader）和写入器（writer）。所以有时你会看到文档写“某个读取器”，
 而不是“某个实现了 <a href="trait.Read.html" title="trait alloc::io::Read"><code>Read</code></a> trait 的类型”。这样省事多了！</p>
@@ -43,15 +43,15 @@
     <span class="kw">let </span><span class="kw-2">mut </span>f = File::open(<span class="string">"foo.txt"</span>)<span class="question-mark">?</span>;
     <span class="kw">let </span><span class="kw-2">mut </span>buffer = [<span class="number">0</span>; <span class="number">10</span>];
 
-    <span class="comment">// skip to the last 10 bytes of the file
+    <span class="comment">// 跳到文件最后 10 个字节处
     </span>f.seek(SeekFrom::End(-<span class="number">10</span>))<span class="question-mark">?</span>;
 
-    <span class="comment">// read up to 10 bytes
+    <span class="comment">// 最多读取 10 个字节
     </span><span class="kw">let </span>n = f.read(<span class="kw-2">&amp;mut </span>buffer)<span class="question-mark">?</span>;
 
     <span class="macro">println!</span>(<span class="string">"The bytes: {:?}"</span>, <span class="kw-2">&amp;</span>buffer[..n]);
     <span class="prelude-val">Ok</span>(())
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+std::io;%0Ause+std::io::prelude::*;%0Ause+std::io::SeekFrom;%0Ause+std::fs::File;%0A%0Afn+main()+-%3E+io::Result%3C()%3E+%7B%0A++++let+mut+f+=+File::open(%22foo.txt%22)?;%0A++++let+mut+buffer+=+%5B0;+10%5D;%0A%0A++++//+skip+to+the+last+10+bytes+of+the+file%0A++++f.seek(SeekFrom::End(-10))?;%0A%0A++++//+read+up+to+10+bytes%0A++++let+n+=+f.read(%26mut+buffer)?;%0A%0A++++println!(%22The+bytes:+%7B:?%7D%22,+%26buffer%5B..n%5D);%0A++++Ok(())%0A%7D&amp;edition=2024"></a></div>
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+std::io;%0Ause+std::io::prelude::*;%0Ause+std::io::SeekFrom;%0Ause+std::fs::File;%0A%0Afn+main()+-%3E+io::Result%3C()%3E+%7B%0A++++let+mut+f+=+File::open(%22foo.txt%22)?;%0A++++let+mut+buffer+=+%5B0;+10%5D;%0A%0A++++//+%E8%B7%B3%E5%88%B0%E6%96%87%E4%BB%B6%E6%9C%80%E5%90%8E+10+%E4%B8%AA%E5%AD%97%E8%8A%82%E5%A4%84%0A++++f.seek(SeekFrom::End(-10))?;%0A%0A++++//+%E6%9C%80%E5%A4%9A%E8%AF%BB%E5%8F%96+10+%E4%B8%AA%E5%AD%97%E8%8A%82%0A++++let+n+=+f.read(%26mut+buffer)?;%0A%0A++++println!(%22The+bytes:+%7B:?%7D%22,+%26buffer%5B..n%5D);%0A++++Ok(())%0A%7D&amp;edition=2024"></a></div>
 <p><a href="trait.BufRead.html" title="trait alloc::io::BufRead"><code>BufRead</code></a> 用一个内部缓冲区（临时存放数据的内存）提供了好几种别的读取方式。不过
 要展示它的本领，我们需要先笼统地谈谈缓冲区。请继续往下读！</p>
 <h3 id="bufreader-和-bufwriter"><a class="doc-anchor" href="#bufreader-%E5%92%8C-bufwriter">§</a><a id="bufreader-and-bufwriter"></a>BufReader 和 BufWriter</h3>
@@ -73,12 +73,12 @@
     <span class="kw">let </span><span class="kw-2">mut </span>reader = BufReader::new(f);
     <span class="kw">let </span><span class="kw-2">mut </span>buffer = String::new();
 
-    <span class="comment">// read a line into buffer
+    <span class="comment">// 把一行读进缓冲区
     </span>reader.read_line(<span class="kw-2">&amp;mut </span>buffer)<span class="question-mark">?</span>;
 
     <span class="macro">println!</span>(<span class="string">"{buffer}"</span>);
     <span class="prelude-val">Ok</span>(())
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+std::io;%0Ause+std::io::prelude::*;%0Ause+std::io::BufReader;%0Ause+std::fs::File;%0A%0Afn+main()+-%3E+io::Result%3C()%3E+%7B%0A++++let+f+=+File::open(%22foo.txt%22)?;%0A++++let+mut+reader+=+BufReader::new(f);%0A++++let+mut+buffer+=+String::new();%0A%0A++++//+read+a+line+into+buffer%0A++++reader.read_line(%26mut+buffer)?;%0A%0A++++println!(%22%7Bbuffer%7D%22);%0A++++Ok(())%0A%7D&amp;edition=2024"></a></div>
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+std::io;%0Ause+std::io::prelude::*;%0Ause+std::io::BufReader;%0Ause+std::fs::File;%0A%0Afn+main()+-%3E+io::Result%3C()%3E+%7B%0A++++let+f+=+File::open(%22foo.txt%22)?;%0A++++let+mut+reader+=+BufReader::new(f);%0A++++let+mut+buffer+=+String::new();%0A%0A++++//+%E6%8A%8A%E4%B8%80%E8%A1%8C%E8%AF%BB%E8%BF%9B%E7%BC%93%E5%86%B2%E5%8C%BA%0A++++reader.read_line(%26mut+buffer)?;%0A%0A++++println!(%22%7Bbuffer%7D%22);%0A++++Ok(())%0A%7D&amp;edition=2024"></a></div>
 <p><a href="struct.BufWriter.html" title="struct alloc::io::BufWriter"><code>BufWriter</code></a> 没有添加任何新的写入方式；它只是把每一次对
 <a href="trait.Write.html#tymethod.write" title="method alloc::io::Write::write"><code>write</code></a> 的调用都缓冲起来：</p>
 
@@ -92,13 +92,13 @@
     {
         <span class="kw">let </span><span class="kw-2">mut </span>writer = BufWriter::new(f);
 
-        <span class="comment">// write a byte to the buffer
+        <span class="comment">// 向缓冲区写入一个字节
         </span>writer.write(<span class="kw-2">&amp;</span>[<span class="number">42</span>])<span class="question-mark">?</span>;
 
-    } <span class="comment">// the buffer is flushed once writer goes out of scope
+    } <span class="comment">// writer 离开作用域（不再可用）时，缓冲区就会被刷新
 
     </span><span class="prelude-val">Ok</span>(())
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+std::io;%0Ause+std::io::prelude::*;%0Ause+std::io::BufWriter;%0Ause+std::fs::File;%0A%0Afn+main()+-%3E+io::Result%3C()%3E+%7B%0A++++let+f+=+File::create(%22foo.txt%22)?;%0A++++%7B%0A++++++++let+mut+writer+=+BufWriter::new(f);%0A%0A++++++++//+write+a+byte+to+the+buffer%0A++++++++writer.write(%26%5B42%5D)?;%0A%0A++++%7D+//+the+buffer+is+flushed+once+writer+goes+out+of+scope%0A%0A++++Ok(())%0A%7D&amp;edition=2024"></a></div><h3 id="迭代器类型"><a class="doc-anchor" href="#%E8%BF%AD%E4%BB%A3%E5%99%A8%E7%B1%BB%E5%9E%8B">§</a><a id="iterator-types"></a>迭代器类型</h3>
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+std::io;%0Ause+std::io::prelude::*;%0Ause+std::io::BufWriter;%0Ause+std::fs::File;%0A%0Afn+main()+-%3E+io::Result%3C()%3E+%7B%0A++++let+f+=+File::create(%22foo.txt%22)?;%0A++++%7B%0A++++++++let+mut+writer+=+BufWriter::new(f);%0A%0A++++++++//+%E5%90%91%E7%BC%93%E5%86%B2%E5%8C%BA%E5%86%99%E5%85%A5%E4%B8%80%E4%B8%AA%E5%AD%97%E8%8A%82%0A++++++++writer.write(%26%5B42%5D)?;%0A%0A++++%7D+//+writer+%E7%A6%BB%E5%BC%80%E4%BD%9C%E7%94%A8%E5%9F%9F%EF%BC%88%E4%B8%8D%E5%86%8D%E5%8F%AF%E7%94%A8%EF%BC%89%E6%97%B6%EF%BC%8C%E7%BC%93%E5%86%B2%E5%8C%BA%E5%B0%B1%E4%BC%9A%E8%A2%AB%E5%88%B7%E6%96%B0%0A%0A++++Ok(())%0A%7D&amp;edition=2024"></a></div><h3 id="迭代器类型"><a class="doc-anchor" href="#%E8%BF%AD%E4%BB%A3%E5%99%A8%E7%B1%BB%E5%9E%8B">§</a><a id="iterator-types"></a>迭代器类型</h3>
 <p><code>std::io</code> 提供的结构体里，有很大一部分是为各种
 逐个遍历 I/O 数据的方式准备的。例如，<a href="struct.Lines.html" title="struct alloc::io::Lines"><code>Lines</code></a> 用来把数据按
 行拆分开：</p>

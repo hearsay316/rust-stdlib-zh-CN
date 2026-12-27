@@ -41,10 +41,10 @@
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::rc::Rc;
 
 <span class="kw">let </span>rc = Rc::new(());
-<span class="comment">// Method-call syntax
+<span class="comment">// 方法调用语法
 </span><span class="kw">let </span>rc2 = rc.clone();
-<span class="comment">// Fully qualified syntax
-</span><span class="kw">let </span>rc3 = Rc::clone(<span class="kw-2">&amp;</span>rc);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::rc::Rc;%0A++++%0A++++let+rc+=+Rc::new(());%0A++++//+Method-call+syntax%0A++++let+rc2+=+rc.clone();%0A++++//+Fully+qualified+syntax%0A++++let+rc3+=+Rc::clone(%26rc);%0A%7D&amp;edition=2024"></a></div>
+<span class="comment">// 完全限定语法（把路径写全）
+</span><span class="kw">let </span>rc3 = Rc::clone(<span class="kw-2">&amp;</span>rc);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::rc::Rc;%0A++++%0A++++let+rc+=+Rc::new(());%0A++++//+%E6%96%B9%E6%B3%95%E8%B0%83%E7%94%A8%E8%AF%AD%E6%B3%95%0A++++let+rc2+=+rc.clone();%0A++++//+%E5%AE%8C%E5%85%A8%E9%99%90%E5%AE%9A%E8%AF%AD%E6%B3%95%EF%BC%88%E6%8A%8A%E8%B7%AF%E5%BE%84%E5%86%99%E5%85%A8%EF%BC%89%0A++++let+rc3+=+Rc::clone(%26rc);%0A%7D&amp;edition=2024"></a></div>
 <p><a href="struct.Weak.html" title="struct std::rc::Weak"><code>Weak&lt;T&gt;</code></a> 不会自动解引用为 <code>T</code>，因为里面的值可能
 已经被丢弃了。</p>
 <h2 id="克隆引用"><a class="doc-anchor" href="#%E5%85%8B%E9%9A%86%E5%BC%95%E7%94%A8">§</a><a id="cloning-references"></a>克隆引用</h2>
@@ -54,10 +54,10 @@
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::rc::Rc;
 
 <span class="kw">let </span>foo = Rc::new(<span class="macro">vec!</span>[<span class="number">1.0</span>, <span class="number">2.0</span>, <span class="number">3.0</span>]);
-<span class="comment">// The two syntaxes below are equivalent.
+<span class="comment">// 下面两种写法是等价的。
 </span><span class="kw">let </span>a = foo.clone();
 <span class="kw">let </span>b = Rc::clone(<span class="kw-2">&amp;</span>foo);
-<span class="comment">// a and b both point to the same memory location as foo.</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::rc::Rc;%0A++++%0A++++let+foo+=+Rc::new(vec!%5B1.0,+2.0,+3.0%5D);%0A++++//+The+two+syntaxes+below+are+equivalent.%0A++++let+a+=+foo.clone();%0A++++let+b+=+Rc::clone(%26foo);%0A%7D&amp;edition=2024"></a></div>
+<span class="comment">// a 和 b 都指向与 foo 相同的内存位置。</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::rc::Rc;%0A++++%0A++++let+foo+=+Rc::new(vec!%5B1.0,+2.0,+3.0%5D);%0A++++//+%E4%B8%8B%E9%9D%A2%E4%B8%A4%E7%A7%8D%E5%86%99%E6%B3%95%E6%98%AF%E7%AD%89%E4%BB%B7%E7%9A%84%E3%80%82%0A++++let+a+=+foo.clone();%0A++++let+b+=+Rc::clone(%26foo);%0A%7D&amp;edition=2024"></a></div>
 <p><code>Rc::clone(&amp;from)</code> 这种写法是最地道的（最符合 Rust 习惯），因为它更明确地表达了
 代码的含义。在上面的例子中，这种写法让人更容易看出：
 这段代码是在创建一个新的引用，而不是把 foo 的整个内容复制一遍。</p>
@@ -82,16 +82,16 @@
 </span>}
 
 <span class="kw">fn </span>main() {
-    <span class="comment">// Create a reference-counted `Owner`.
+    <span class="comment">// 创建一个引用计数（记录有多少处共用同一个值）的 `Owner`。
     </span><span class="kw">let </span>gadget_owner: Rc&lt;Owner&gt; = Rc::new(
         Owner {
             name: <span class="string">"Gadget Man"</span>.to_string(),
         }
     );
 
-    <span class="comment">// Create `Gadget`s belonging to `gadget_owner`. Cloning the `Rc&lt;Owner&gt;`
-    // gives us a new pointer to the same `Owner` allocation, incrementing
-    // the reference count in the process.
+    <span class="comment">// 创建属于 `gadget_owner` 的 `Gadget`。克隆 `Rc&lt;Owner&gt;`
+    // 会给我们一个指向同一块 `Owner` 内存的新指针，
+    // 并在这个过程中让引用计数加 1。
     </span><span class="kw">let </span>gadget1 = Gadget {
         id: <span class="number">1</span>,
         owner: Rc::clone(<span class="kw-2">&amp;</span>gadget_owner),
@@ -101,22 +101,22 @@
         owner: Rc::clone(<span class="kw-2">&amp;</span>gadget_owner),
     };
 
-    <span class="comment">// Dispose of our local variable `gadget_owner`.
+    <span class="comment">// 丢掉我们的局部变量 `gadget_owner`。
     </span>drop(gadget_owner);
 
-    <span class="comment">// Despite dropping `gadget_owner`, we're still able to print out the name
-    // of the `Owner` of the `Gadget`s. This is because we've only dropped a
-    // single `Rc&lt;Owner&gt;`, not the `Owner` it points to. As long as there are
-    // other `Rc&lt;Owner&gt;` pointing at the same `Owner` allocation, it will remain
-    // live. The field projection `gadget1.owner.name` works because
-    // `Rc&lt;Owner&gt;` automatically dereferences to `Owner`.
+    <span class="comment">// 尽管丢掉了 `gadget_owner`，我们仍然能打印出
+    // 那些 `Gadget` 的 `Owner` 的名字。这是因为我们只丢掉了一个
+    // `Rc&lt;Owner&gt;`，而没有丢掉它指向的 `Owner`。只要有
+    // 别的 `Rc&lt;Owner&gt;` 还指向同一块 `Owner` 内存，它就会
+    // 继续活着。字段访问 `gadget1.owner.name` 能用，是因为
+    // `Rc&lt;Owner&gt;` 会自动解引用（自动跳到它指向的值）变成 `Owner`。
     </span><span class="macro">println!</span>(<span class="string">"Gadget {} owned by {}"</span>, gadget1.id, gadget1.owner.name);
     <span class="macro">println!</span>(<span class="string">"Gadget {} owned by {}"</span>, gadget2.id, gadget2.owner.name);
 
-    <span class="comment">// At the end of the function, `gadget1` and `gadget2` are destroyed, and
-    // with them the last counted references to our `Owner`. Gadget Man now
-    // gets destroyed as well.
-</span>}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+std::rc::Rc;%0A%0Astruct+Owner+%7B%0A++++name:+String,%0A++++//+...other+fields%0A%7D%0A%0Astruct+Gadget+%7B%0A++++id:+i32,%0A++++owner:+Rc%3COwner%3E,%0A++++//+...other+fields%0A%7D%0A%0Afn+main()+%7B%0A++++//+Create+a+reference-counted+%60Owner%60.%0A++++let+gadget_owner:+Rc%3COwner%3E+=+Rc::new(%0A++++++++Owner+%7B%0A++++++++++++name:+%22Gadget+Man%22.to_string(),%0A++++++++%7D%0A++++);%0A%0A++++//+Create+%60Gadget%60s+belonging+to+%60gadget_owner%60.+Cloning+the+%60Rc%3COwner%3E%60%0A++++//+gives+us+a+new+pointer+to+the+same+%60Owner%60+allocation,+incrementing%0A++++//+the+reference+count+in+the+process.%0A++++let+gadget1+=+Gadget+%7B%0A++++++++id:+1,%0A++++++++owner:+Rc::clone(%26gadget_owner),%0A++++%7D;%0A++++let+gadget2+=+Gadget+%7B%0A++++++++id:+2,%0A++++++++owner:+Rc::clone(%26gadget_owner),%0A++++%7D;%0A%0A++++//+Dispose+of+our+local+variable+%60gadget_owner%60.%0A++++drop(gadget_owner);%0A%0A++++//+Despite+dropping+%60gadget_owner%60,+we're+still+able+to+print+out+the+name%0A++++//+of+the+%60Owner%60+of+the+%60Gadget%60s.+This+is+because+we've+only+dropped+a%0A++++//+single+%60Rc%3COwner%3E%60,+not+the+%60Owner%60+it+points+to.+As+long+as+there+are%0A++++//+other+%60Rc%3COwner%3E%60+pointing+at+the+same+%60Owner%60+allocation,+it+will+remain%0A++++//+live.+The+field+projection+%60gadget1.owner.name%60+works+because%0A++++//+%60Rc%3COwner%3E%60+automatically+dereferences+to+%60Owner%60.%0A++++println!(%22Gadget+%7B%7D+owned+by+%7B%7D%22,+gadget1.id,+gadget1.owner.name);%0A++++println!(%22Gadget+%7B%7D+owned+by+%7B%7D%22,+gadget2.id,+gadget2.owner.name);%0A%0A++++//+At+the+end+of+the+function,+%60gadget1%60+and+%60gadget2%60+are+destroyed,+and%0A++++//+with+them+the+last+counted+references+to+our+%60Owner%60.+Gadget+Man+now%0A++++//+gets+destroyed+as+well.%0A%7D&amp;edition=2024"></a></div>
+    <span class="comment">// 在函数末尾，`gadget1` 和 `gadget2` 被销毁，
+    // 随之消失的还有指向我们 `Owner` 的最后几个计数引用。Gadget Man 现在
+    // 也被销毁了。
+</span>}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+std::rc::Rc;%0A%0Astruct+Owner+%7B%0A++++name:+String,%0A++++//+...other+fields%0A%7D%0A%0Astruct+Gadget+%7B%0A++++id:+i32,%0A++++owner:+Rc%3COwner%3E,%0A++++//+...other+fields%0A%7D%0A%0Afn+main()+%7B%0A++++//+%E5%88%9B%E5%BB%BA%E4%B8%80%E4%B8%AA%E5%BC%95%E7%94%A8%E8%AE%A1%E6%95%B0%EF%BC%88%E8%AE%B0%E5%BD%95%E6%9C%89%E5%A4%9A%E5%B0%91%E5%A4%84%E5%85%B1%E7%94%A8%E5%90%8C%E4%B8%80%E4%B8%AA%E5%80%BC%EF%BC%89%E7%9A%84+%60Owner%60%E3%80%82%0A++++let+gadget_owner:+Rc%3COwner%3E+=+Rc::new(%0A++++++++Owner+%7B%0A++++++++++++name:+%22Gadget+Man%22.to_string(),%0A++++++++%7D%0A++++);%0A%0A++++//+%E5%88%9B%E5%BB%BA%E5%B1%9E%E4%BA%8E+%60gadget_owner%60+%E7%9A%84+%60Gadget%60%E3%80%82%E5%85%8B%E9%9A%86+%60Rc%3COwner%3E%60%0A++++//+%E4%BC%9A%E7%BB%99%E6%88%91%E4%BB%AC%E4%B8%80%E4%B8%AA%E6%8C%87%E5%90%91%E5%90%8C%E4%B8%80%E5%9D%97+%60Owner%60+%E5%86%85%E5%AD%98%E7%9A%84%E6%96%B0%E6%8C%87%E9%92%88%EF%BC%8C%0A++++//+%E5%B9%B6%E5%9C%A8%E8%BF%99%E4%B8%AA%E8%BF%87%E7%A8%8B%E4%B8%AD%E8%AE%A9%E5%BC%95%E7%94%A8%E8%AE%A1%E6%95%B0%E5%8A%A0+1%E3%80%82%0A++++let+gadget1+=+Gadget+%7B%0A++++++++id:+1,%0A++++++++owner:+Rc::clone(%26gadget_owner),%0A++++%7D;%0A++++let+gadget2+=+Gadget+%7B%0A++++++++id:+2,%0A++++++++owner:+Rc::clone(%26gadget_owner),%0A++++%7D;%0A%0A++++//+%E4%B8%A2%E6%8E%89%E6%88%91%E4%BB%AC%E7%9A%84%E5%B1%80%E9%83%A8%E5%8F%98%E9%87%8F+%60gadget_owner%60%E3%80%82%0A++++drop(gadget_owner);%0A%0A++++//+%E5%B0%BD%E7%AE%A1%E4%B8%A2%E6%8E%89%E4%BA%86+%60gadget_owner%60%EF%BC%8C%E6%88%91%E4%BB%AC%E4%BB%8D%E7%84%B6%E8%83%BD%E6%89%93%E5%8D%B0%E5%87%BA%0A++++//+%E9%82%A3%E4%BA%9B+%60Gadget%60+%E7%9A%84+%60Owner%60+%E7%9A%84%E5%90%8D%E5%AD%97%E3%80%82%E8%BF%99%E6%98%AF%E5%9B%A0%E4%B8%BA%E6%88%91%E4%BB%AC%E5%8F%AA%E4%B8%A2%E6%8E%89%E4%BA%86%E4%B8%80%E4%B8%AA%0A++++//+%60Rc%3COwner%3E%60%EF%BC%8C%E8%80%8C%E6%B2%A1%E6%9C%89%E4%B8%A2%E6%8E%89%E5%AE%83%E6%8C%87%E5%90%91%E7%9A%84+%60Owner%60%E3%80%82%E5%8F%AA%E8%A6%81%E6%9C%89%0A++++//+%E5%88%AB%E7%9A%84+%60Rc%3COwner%3E%60+%E8%BF%98%E6%8C%87%E5%90%91%E5%90%8C%E4%B8%80%E5%9D%97+%60Owner%60+%E5%86%85%E5%AD%98%EF%BC%8C%E5%AE%83%E5%B0%B1%E4%BC%9A%0A++++//+%E7%BB%A7%E7%BB%AD%E6%B4%BB%E7%9D%80%E3%80%82%E5%AD%97%E6%AE%B5%E8%AE%BF%E9%97%AE+%60gadget1.owner.name%60+%E8%83%BD%E7%94%A8%EF%BC%8C%E6%98%AF%E5%9B%A0%E4%B8%BA%0A++++//+%60Rc%3COwner%3E%60+%E4%BC%9A%E8%87%AA%E5%8A%A8%E8%A7%A3%E5%BC%95%E7%94%A8%EF%BC%88%E8%87%AA%E5%8A%A8%E8%B7%B3%E5%88%B0%E5%AE%83%E6%8C%87%E5%90%91%E7%9A%84%E5%80%BC%EF%BC%89%E5%8F%98%E6%88%90+%60Owner%60%E3%80%82%0A++++println!(%22Gadget+%7B%7D+owned+by+%7B%7D%22,+gadget1.id,+gadget1.owner.name);%0A++++println!(%22Gadget+%7B%7D+owned+by+%7B%7D%22,+gadget2.id,+gadget2.owner.name);%0A%0A++++//+%E5%9C%A8%E5%87%BD%E6%95%B0%E6%9C%AB%E5%B0%BE%EF%BC%8C%60gadget1%60+%E5%92%8C+%60gadget2%60+%E8%A2%AB%E9%94%80%E6%AF%81%EF%BC%8C%0A++++//+%E9%9A%8F%E4%B9%8B%E6%B6%88%E5%A4%B1%E7%9A%84%E8%BF%98%E6%9C%89%E6%8C%87%E5%90%91%E6%88%91%E4%BB%AC+%60Owner%60+%E7%9A%84%E6%9C%80%E5%90%8E%E5%87%A0%E4%B8%AA%E8%AE%A1%E6%95%B0%E5%BC%95%E7%94%A8%E3%80%82Gadget+Man+%E7%8E%B0%E5%9C%A8%0A++++//+%E4%B9%9F%E8%A2%AB%E9%94%80%E6%AF%81%E4%BA%86%E3%80%82%0A%7D&amp;edition=2024"></a></div>
 <p>如果我们的需求变了，还需要能从
 <code>Owner</code> 走到 <code>Gadget</code>，就会出问题。用 <a href="struct.Rc.html" title="struct std::rc::Rc"><code>Rc</code></a> 指针从 <code>Owner</code>
 指向 <code>Gadget</code>，就形成了循环引用（指针绕成一圈，互相指向）。这意味着它们的
@@ -149,9 +149,9 @@
 </span>}
 
 <span class="kw">fn </span>main() {
-    <span class="comment">// Create a reference-counted `Owner`. Note that we've put the `Owner`'s
-    // vector of `Gadget`s inside a `RefCell` so that we can mutate it through
-    // a shared reference.
+    <span class="comment">// 创建一个引用计数的 `Owner`。注意我们把 `Owner` 的
+    // `Gadget` 向量（能自动变长的列表）放进一个 `RefCell` 里，这样我们就能通过
+    // 一个共享引用来修改它。
     </span><span class="kw">let </span>gadget_owner: Rc&lt;Owner&gt; = Rc::new(
         Owner {
             name: <span class="string">"Gadget Man"</span>.to_string(),
@@ -159,7 +159,7 @@
         }
     );
 
-    <span class="comment">// Create `Gadget`s belonging to `gadget_owner`, as before.
+    <span class="comment">// 和之前一样，创建属于 `gadget_owner` 的 `Gadget`。
     </span><span class="kw">let </span>gadget1 = Rc::new(
         Gadget {
             id: <span class="number">1</span>,
@@ -173,33 +173,33 @@
         }
     );
 
-    <span class="comment">// Add the `Gadget`s to their `Owner`.
+    <span class="comment">// 把这些 `Gadget` 加到它们的 `Owner` 里。
     </span>{
         <span class="kw">let </span><span class="kw-2">mut </span>gadgets = gadget_owner.gadgets.borrow_mut();
         gadgets.push(Rc::downgrade(<span class="kw-2">&amp;</span>gadget1));
         gadgets.push(Rc::downgrade(<span class="kw-2">&amp;</span>gadget2));
 
-        <span class="comment">// `RefCell` dynamic borrow ends here.
+        <span class="comment">// `RefCell` 的动态借用（运行时才检查的借用）到这里结束。
     </span>}
 
-    <span class="comment">// Iterate over our `Gadget`s, printing their details out.
+    <span class="comment">// 遍历我们的 `Gadget`，把它们的详细信息打印出来。
     </span><span class="kw">for </span>gadget_weak <span class="kw">in </span>gadget_owner.gadgets.borrow().iter() {
 
-        <span class="comment">// `gadget_weak` is a `Weak&lt;Gadget&gt;`. Since `Weak` pointers can't
-        // guarantee the allocation still exists, we need to call
-        // `upgrade`, which returns an `Option&lt;Rc&lt;Gadget&gt;&gt;`.
+        <span class="comment">// `gadget_weak` 是一个 `Weak&lt;Gadget&gt;`。由于 `Weak` 指针不能
+        // 保证那块内存仍然存在，所以我们需要调用
+        // `upgrade`，它会返回一个 `Option&lt;Rc&lt;Gadget&gt;&gt;`。
         //
-        // In this case we know the allocation still exists, so we simply
-        // `unwrap` the `Option`. In a more complicated program, you might
-        // need graceful error handling for a `None` result.
+        // 在这个例子中，我们知道那块内存仍然存在，所以只需简单地
+        // 对这个 `Option` 调用 `unwrap`。在更复杂的程序里，你可能
+        // 需要对 `None` 结果做妥善的错误处理（而不是直接崩溃）。
 
         </span><span class="kw">let </span>gadget = gadget_weak.upgrade().unwrap();
         <span class="macro">println!</span>(<span class="string">"Gadget {} owned by {}"</span>, gadget.id, gadget.owner.name);
     }
 
-    <span class="comment">// At the end of the function, `gadget_owner`, `gadget1`, and `gadget2`
-    // are destroyed. There are now no strong (`Rc`) pointers to the
-    // gadgets, so they are destroyed. This zeroes the reference count on
-    // Gadget Man, so he gets destroyed as well.
-</span>}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+std::rc::Rc;%0Ause+std::rc::Weak;%0Ause+std::cell::RefCell;%0A%0Astruct+Owner+%7B%0A++++name:+String,%0A++++gadgets:+RefCell%3CVec%3CWeak%3CGadget%3E%3E%3E,%0A++++//+...other+fields%0A%7D%0A%0Astruct+Gadget+%7B%0A++++id:+i32,%0A++++owner:+Rc%3COwner%3E,%0A++++//+...other+fields%0A%7D%0A%0Afn+main()+%7B%0A++++//+Create+a+reference-counted+%60Owner%60.+Note+that+we've+put+the+%60Owner%60's%0A++++//+vector+of+%60Gadget%60s+inside+a+%60RefCell%60+so+that+we+can+mutate+it+through%0A++++//+a+shared+reference.%0A++++let+gadget_owner:+Rc%3COwner%3E+=+Rc::new(%0A++++++++Owner+%7B%0A++++++++++++name:+%22Gadget+Man%22.to_string(),%0A++++++++++++gadgets:+RefCell::new(vec!%5B%5D),%0A++++++++%7D%0A++++);%0A%0A++++//+Create+%60Gadget%60s+belonging+to+%60gadget_owner%60,+as+before.%0A++++let+gadget1+=+Rc::new(%0A++++++++Gadget+%7B%0A++++++++++++id:+1,%0A++++++++++++owner:+Rc::clone(%26gadget_owner),%0A++++++++%7D%0A++++);%0A++++let+gadget2+=+Rc::new(%0A++++++++Gadget+%7B%0A++++++++++++id:+2,%0A++++++++++++owner:+Rc::clone(%26gadget_owner),%0A++++++++%7D%0A++++);%0A%0A++++//+Add+the+%60Gadget%60s+to+their+%60Owner%60.%0A++++%7B%0A++++++++let+mut+gadgets+=+gadget_owner.gadgets.borrow_mut();%0A++++++++gadgets.push(Rc::downgrade(%26gadget1));%0A++++++++gadgets.push(Rc::downgrade(%26gadget2));%0A%0A++++++++//+%60RefCell%60+dynamic+borrow+ends+here.%0A++++%7D%0A%0A++++//+Iterate+over+our+%60Gadget%60s,+printing+their+details+out.%0A++++for+gadget_weak+in+gadget_owner.gadgets.borrow().iter()+%7B%0A%0A++++++++//+%60gadget_weak%60+is+a+%60Weak%3CGadget%3E%60.+Since+%60Weak%60+pointers+can't%0A++++++++//+guarantee+the+allocation+still+exists,+we+need+to+call%0A++++++++//+%60upgrade%60,+which+returns+an+%60Option%3CRc%3CGadget%3E%3E%60.%0A++++++++//%0A++++++++//+In+this+case+we+know+the+allocation+still+exists,+so+we+simply%0A++++++++//+%60unwrap%60+the+%60Option%60.+In+a+more+complicated+program,+you+might%0A++++++++//+need+graceful+error+handling+for+a+%60None%60+result.%0A%0A++++++++let+gadget+=+gadget_weak.upgrade().unwrap();%0A++++++++println!(%22Gadget+%7B%7D+owned+by+%7B%7D%22,+gadget.id,+gadget.owner.name);%0A++++%7D%0A%0A++++//+At+the+end+of+the+function,+%60gadget_owner%60,+%60gadget1%60,+and+%60gadget2%60%0A++++//+are+destroyed.+There+are+now+no+strong+(%60Rc%60)+pointers+to+the%0A++++//+gadgets,+so+they+are+destroyed.+This+zeroes+the+reference+count+on%0A++++//+Gadget+Man,+so+he+gets+destroyed+as+well.%0A%7D&amp;edition=2024"></a></div></div></details><h2 id="structs" class="section-header">Structs<a href="#structs" class="anchor">§</a></h2><dl class="item-table"><dt><a class="struct" href="struct.Rc.html" title="struct std::rc::Rc">Rc</a></dt><dd>一种单线程的引用计数（记录有多少个指针指向同一个值）指针。“Rc”是“Reference Counted”（引用计数）的缩写。</dd><dt><a class="struct" href="struct.Weak.html" title="struct std::rc::Weak">Weak</a></dt><dd><code>Weak</code> 是 <a href="struct.Rc.html" title="struct std::rc::Rc"><code>Rc</code></a> 的一个版本，它持有的是一个不拥有数据的引用，指向
+    <span class="comment">// 在函数末尾，`gadget_owner`、`gadget1` 和 `gadget2`
+    // 都被销毁了。现在没有任何强（`Rc`）指针指向这些
+    // gadget 了，所以它们也被销毁。于是 Gadget Man 的引用计数
+    // 变成 0，他也被销毁了。
+</span>}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+std::rc::Rc;%0Ause+std::rc::Weak;%0Ause+std::cell::RefCell;%0A%0Astruct+Owner+%7B%0A++++name:+String,%0A++++gadgets:+RefCell%3CVec%3CWeak%3CGadget%3E%3E%3E,%0A++++//+...other+fields%0A%7D%0A%0Astruct+Gadget+%7B%0A++++id:+i32,%0A++++owner:+Rc%3COwner%3E,%0A++++//+...other+fields%0A%7D%0A%0Afn+main()+%7B%0A++++//+%E5%88%9B%E5%BB%BA%E4%B8%80%E4%B8%AA%E5%BC%95%E7%94%A8%E8%AE%A1%E6%95%B0%E7%9A%84+%60Owner%60%E3%80%82%E6%B3%A8%E6%84%8F%E6%88%91%E4%BB%AC%E6%8A%8A+%60Owner%60+%E7%9A%84%0A++++//+%60Gadget%60+%E5%90%91%E9%87%8F%EF%BC%88%E8%83%BD%E8%87%AA%E5%8A%A8%E5%8F%98%E9%95%BF%E7%9A%84%E5%88%97%E8%A1%A8%EF%BC%89%E6%94%BE%E8%BF%9B%E4%B8%80%E4%B8%AA+%60RefCell%60+%E9%87%8C%EF%BC%8C%E8%BF%99%E6%A0%B7%E6%88%91%E4%BB%AC%E5%B0%B1%E8%83%BD%E9%80%9A%E8%BF%87%0A++++//+%E4%B8%80%E4%B8%AA%E5%85%B1%E4%BA%AB%E5%BC%95%E7%94%A8%E6%9D%A5%E4%BF%AE%E6%94%B9%E5%AE%83%E3%80%82%0A++++let+gadget_owner:+Rc%3COwner%3E+=+Rc::new(%0A++++++++Owner+%7B%0A++++++++++++name:+%22Gadget+Man%22.to_string(),%0A++++++++++++gadgets:+RefCell::new(vec!%5B%5D),%0A++++++++%7D%0A++++);%0A%0A++++//+%E5%92%8C%E4%B9%8B%E5%89%8D%E4%B8%80%E6%A0%B7%EF%BC%8C%E5%88%9B%E5%BB%BA%E5%B1%9E%E4%BA%8E+%60gadget_owner%60+%E7%9A%84+%60Gadget%60%E3%80%82%0A++++let+gadget1+=+Rc::new(%0A++++++++Gadget+%7B%0A++++++++++++id:+1,%0A++++++++++++owner:+Rc::clone(%26gadget_owner),%0A++++++++%7D%0A++++);%0A++++let+gadget2+=+Rc::new(%0A++++++++Gadget+%7B%0A++++++++++++id:+2,%0A++++++++++++owner:+Rc::clone(%26gadget_owner),%0A++++++++%7D%0A++++);%0A%0A++++//+%E6%8A%8A%E8%BF%99%E4%BA%9B+%60Gadget%60+%E5%8A%A0%E5%88%B0%E5%AE%83%E4%BB%AC%E7%9A%84+%60Owner%60+%E9%87%8C%E3%80%82%0A++++%7B%0A++++++++let+mut+gadgets+=+gadget_owner.gadgets.borrow_mut();%0A++++++++gadgets.push(Rc::downgrade(%26gadget1));%0A++++++++gadgets.push(Rc::downgrade(%26gadget2));%0A%0A++++++++//+%60RefCell%60+%E7%9A%84%E5%8A%A8%E6%80%81%E5%80%9F%E7%94%A8%EF%BC%88%E8%BF%90%E8%A1%8C%E6%97%B6%E6%89%8D%E6%A3%80%E6%9F%A5%E7%9A%84%E5%80%9F%E7%94%A8%EF%BC%89%E5%88%B0%E8%BF%99%E9%87%8C%E7%BB%93%E6%9D%9F%E3%80%82%0A++++%7D%0A%0A++++//+%E9%81%8D%E5%8E%86%E6%88%91%E4%BB%AC%E7%9A%84+%60Gadget%60%EF%BC%8C%E6%8A%8A%E5%AE%83%E4%BB%AC%E7%9A%84%E8%AF%A6%E7%BB%86%E4%BF%A1%E6%81%AF%E6%89%93%E5%8D%B0%E5%87%BA%E6%9D%A5%E3%80%82%0A++++for+gadget_weak+in+gadget_owner.gadgets.borrow().iter()+%7B%0A%0A++++++++//+%60gadget_weak%60+%E6%98%AF%E4%B8%80%E4%B8%AA+%60Weak%3CGadget%3E%60%E3%80%82%E7%94%B1%E4%BA%8E+%60Weak%60+%E6%8C%87%E9%92%88%E4%B8%8D%E8%83%BD%0A++++++++//+%E4%BF%9D%E8%AF%81%E9%82%A3%E5%9D%97%E5%86%85%E5%AD%98%E4%BB%8D%E7%84%B6%E5%AD%98%E5%9C%A8%EF%BC%8C%E6%89%80%E4%BB%A5%E6%88%91%E4%BB%AC%E9%9C%80%E8%A6%81%E8%B0%83%E7%94%A8%0A++++++++//+%60upgrade%60%EF%BC%8C%E5%AE%83%E4%BC%9A%E8%BF%94%E5%9B%9E%E4%B8%80%E4%B8%AA+%60Option%3CRc%3CGadget%3E%3E%60%E3%80%82%0A++++++++//%0A++++++++//+%E5%9C%A8%E8%BF%99%E4%B8%AA%E4%BE%8B%E5%AD%90%E4%B8%AD%EF%BC%8C%E6%88%91%E4%BB%AC%E7%9F%A5%E9%81%93%E9%82%A3%E5%9D%97%E5%86%85%E5%AD%98%E4%BB%8D%E7%84%B6%E5%AD%98%E5%9C%A8%EF%BC%8C%E6%89%80%E4%BB%A5%E5%8F%AA%E9%9C%80%E7%AE%80%E5%8D%95%E5%9C%B0%0A++++++++//+%E5%AF%B9%E8%BF%99%E4%B8%AA+%60Option%60+%E8%B0%83%E7%94%A8+%60unwrap%60%E3%80%82%E5%9C%A8%E6%9B%B4%E5%A4%8D%E6%9D%82%E7%9A%84%E7%A8%8B%E5%BA%8F%E9%87%8C%EF%BC%8C%E4%BD%A0%E5%8F%AF%E8%83%BD%0A++++++++//+%E9%9C%80%E8%A6%81%E5%AF%B9+%60None%60+%E7%BB%93%E6%9E%9C%E5%81%9A%E5%A6%A5%E5%96%84%E7%9A%84%E9%94%99%E8%AF%AF%E5%A4%84%E7%90%86%EF%BC%88%E8%80%8C%E4%B8%8D%E6%98%AF%E7%9B%B4%E6%8E%A5%E5%B4%A9%E6%BA%83%EF%BC%89%E3%80%82%0A%0A++++++++let+gadget+=+gadget_weak.upgrade().unwrap();%0A++++++++println!(%22Gadget+%7B%7D+owned+by+%7B%7D%22,+gadget.id,+gadget.owner.name);%0A++++%7D%0A%0A++++//+%E5%9C%A8%E5%87%BD%E6%95%B0%E6%9C%AB%E5%B0%BE%EF%BC%8C%60gadget_owner%60%E3%80%81%60gadget1%60+%E5%92%8C+%60gadget2%60%0A++++//+%E9%83%BD%E8%A2%AB%E9%94%80%E6%AF%81%E4%BA%86%E3%80%82%E7%8E%B0%E5%9C%A8%E6%B2%A1%E6%9C%89%E4%BB%BB%E4%BD%95%E5%BC%BA%EF%BC%88%60Rc%60%EF%BC%89%E6%8C%87%E9%92%88%E6%8C%87%E5%90%91%E8%BF%99%E4%BA%9B%0A++++//+gadget+%E4%BA%86%EF%BC%8C%E6%89%80%E4%BB%A5%E5%AE%83%E4%BB%AC%E4%B9%9F%E8%A2%AB%E9%94%80%E6%AF%81%E3%80%82%E4%BA%8E%E6%98%AF+Gadget+Man+%E7%9A%84%E5%BC%95%E7%94%A8%E8%AE%A1%E6%95%B0%0A++++//+%E5%8F%98%E6%88%90+0%EF%BC%8C%E4%BB%96%E4%B9%9F%E8%A2%AB%E9%94%80%E6%AF%81%E4%BA%86%E3%80%82%0A%7D&amp;edition=2024"></a></div></div></details><h2 id="structs" class="section-header">Structs<a href="#structs" class="anchor">§</a></h2><dl class="item-table"><dt><a class="struct" href="struct.Rc.html" title="struct std::rc::Rc">Rc</a></dt><dd>一种单线程的引用计数（记录有多少个指针指向同一个值）指针。“Rc”是“Reference Counted”（引用计数）的缩写。</dd><dt><a class="struct" href="struct.Weak.html" title="struct std::rc::Weak">Weak</a></dt><dd><code>Weak</code> 是 <a href="struct.Rc.html" title="struct std::rc::Rc"><code>Rc</code></a> 的一个版本，它持有的是一个不拥有数据的引用，指向
 被管理的那块分配的内存。</dd><dt><a class="struct" href="struct.UniqueRc.html" title="struct std::rc::UniqueRc">Unique<wbr>Rc</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>一个被独自拥有的 <a href="struct.Rc.html" title="struct std::rc::Rc"><code>Rc</code></a>。</dd></dl></section></div></main></body></html>

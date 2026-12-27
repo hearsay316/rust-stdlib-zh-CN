@@ -886,9 +886,9 @@
 <a href=#886 id=886 data-nosnippet>886</a>/// fn foo() -&gt; i32 {
 <a href=#887 id=887 data-nosnippet>887</a>///     0
 <a href=#888 id=888 data-nosnippet>888</a>/// }
-<a href=#889 id=889 data-nosnippet>889</a>/// // Crucially, we `as`-cast to a raw pointer before `transmute`ing to a function pointer.
-<a href=#890 id=890 data-nosnippet>890</a>/// // This avoids an integer-to-pointer `transmute`, which can be problematic.
-<a href=#891 id=891 data-nosnippet>891</a>/// // Transmuting between raw pointers and function pointers (i.e., two pointer types) is fine.
+<a href=#889 id=889 data-nosnippet>889</a>/// // 关键在于，我们在 `transmute` 成函数指针之前，先用 `as` 转换成裸指针。
+<a href=#890 id=890 data-nosnippet>890</a>/// // 这样就避免了从整数到指针的 `transmute`，那种做法可能有问题。
+<a href=#891 id=891 data-nosnippet>891</a>/// // 在裸指针和函数指针之间（也就是两种指针类型之间）做 transmute 是可以的。
 <a href=#892 id=892 data-nosnippet>892</a>/// let pointer = foo as fn() -&gt; i32 as *const ();
 <a href=#893 id=893 data-nosnippet>893</a>/// let function = unsafe {
 <a href=#894 id=894 data-nosnippet>894</a>///     std::mem::transmute::&lt;*const (), fn() -&gt; i32&gt;(pointer)
@@ -929,7 +929,7 @@
 <a href=#929 id=929 data-nosnippet>929</a>///
 <a href=#930 id=930 data-nosnippet>930</a>/// // use `u32::from_ne_bytes` instead
 <a href=#931 id=931 data-nosnippet>931</a>/// let num = u32::from_ne_bytes(raw_bytes);
-<a href=#932 id=932 data-nosnippet>932</a>/// // or use `u32::from_le_bytes` or `u32::from_be_bytes` to specify the endianness
+<a href=#932 id=932 data-nosnippet>932</a>/// // 或者使用 `u32::from_le_bytes` 或 `u32::from_be_bytes` 来指定字节序（多字节数据在内存里的排列顺序）
 <a href=#933 id=933 data-nosnippet>933</a>/// let num = u32::from_le_bytes(raw_bytes);
 <a href=#934 id=934 data-nosnippet>934</a>/// assert_eq!(num, 0x12345678);
 <a href=#935 id=935 data-nosnippet>935</a>/// let num = u32::from_be_bytes(raw_bytes);
@@ -944,7 +944,7 @@
 <a href=#944 id=944 data-nosnippet>944</a>///     std::mem::transmute::&lt;&amp;i32, usize&gt;(ptr)
 <a href=#945 id=945 data-nosnippet>945</a>/// };
 <a href=#946 id=946 data-nosnippet>946</a>///
-<a href=#947 id=947 data-nosnippet>947</a>/// // Use an `as` cast instead
+<a href=#947 id=947 data-nosnippet>947</a>/// // 改用 `as` 强制转换
 <a href=#948 id=948 data-nosnippet>948</a>/// let ptr_num_cast = ptr as *const i32 as usize;
 <a href=#949 id=949 data-nosnippet>949</a>/// ```
 <a href=#950 id=950 data-nosnippet>950</a>///
@@ -966,7 +966,7 @@
 <a href=#966 id=966 data-nosnippet>966</a>///     std::mem::transmute::&lt;*mut i32, &amp;mut i32&gt;(ptr)
 <a href=#967 id=967 data-nosnippet>967</a>/// };
 <a href=#968 id=968 data-nosnippet>968</a>///
-<a href=#969 id=969 data-nosnippet>969</a>/// // Use a reborrow instead
+<a href=#969 id=969 data-nosnippet>969</a>/// // 改用重借用（reborrow）
 <a href=#970 id=970 data-nosnippet>970</a>/// let ref_casted = unsafe { &amp;mut *ptr };
 <a href=#971 id=971 data-nosnippet>971</a>/// ```
 <a href=#972 id=972 data-nosnippet>972</a>///
@@ -978,24 +978,24 @@
 <a href=#978 id=978 data-nosnippet>978</a>///     std::mem::transmute::&lt;&amp;mut i32, &amp;mut u32&gt;(ptr)
 <a href=#979 id=979 data-nosnippet>979</a>/// };
 <a href=#980 id=980 data-nosnippet>980</a>///
-<a href=#981 id=981 data-nosnippet>981</a>/// // Now, put together `as` and reborrowing - note the chaining of `as`
-<a href=#982 id=982 data-nosnippet>982</a>/// // `as` is not transitive
+<a href=#981 id=981 data-nosnippet>981</a>/// // 现在，把 `as` 和重借用组合起来——注意 `as` 的链式调用
+<a href=#982 id=982 data-nosnippet>982</a>/// // `as` 不满足传递性
 <a href=#983 id=983 data-nosnippet>983</a>/// let val_casts = unsafe { &amp;mut *(ptr as *mut i32 as *mut u32) };
 <a href=#984 id=984 data-nosnippet>984</a>/// ```
 <a href=#985 id=985 data-nosnippet>985</a>///
 <a href=#986 id=986 data-nosnippet>986</a>/// 把 `&amp;str` 变成 `&amp;[u8]`：
 <a href=#987 id=987 data-nosnippet>987</a>///
 <a href=#988 id=988 data-nosnippet>988</a>/// ```
-<a href=#989 id=989 data-nosnippet>989</a>/// // this is not a good way to do this.
+<a href=#989 id=989 data-nosnippet>989</a>/// // 这不是做这件事的好办法。
 <a href=#990 id=990 data-nosnippet>990</a>/// let slice = unsafe { std::mem::transmute::&lt;&amp;str, &amp;[u8]&gt;("Rust") };
 <a href=#991 id=991 data-nosnippet>991</a>/// assert_eq!(slice, &amp;[82, 117, 115, 116]);
 <a href=#992 id=992 data-nosnippet>992</a>///
-<a href=#993 id=993 data-nosnippet>993</a>/// // You could use `str::as_bytes`
+<a href=#993 id=993 data-nosnippet>993</a>/// // 你可以使用 `str::as_bytes`
 <a href=#994 id=994 data-nosnippet>994</a>/// let slice = "Rust".as_bytes();
 <a href=#995 id=995 data-nosnippet>995</a>/// assert_eq!(slice, &amp;[82, 117, 115, 116]);
 <a href=#996 id=996 data-nosnippet>996</a>///
-<a href=#997 id=997 data-nosnippet>997</a>/// // Or, just use a byte string, if you have control over the string
-<a href=#998 id=998 data-nosnippet>998</a>/// // literal
+<a href=#997 id=997 data-nosnippet>997</a>/// // 或者直接用字节字符串，前提是你能控制这个字符串
+<a href=#998 id=998 data-nosnippet>998</a>/// // 字面量（直接写在代码里的值）。
 <a href=#999 id=999 data-nosnippet>999</a>/// assert_eq!(b"Rust", &amp;[82, 117, 115, 116]);
 <a href=#1000 id=1000 data-nosnippet>1000</a>/// ```
 <a href=#1001 id=1001 data-nosnippet>1001</a>///
@@ -1011,31 +1011,31 @@
 <a href=#1011 id=1011 data-nosnippet>1011</a>/// let store = [0, 1, 2, 3];
 <a href=#1012 id=1012 data-nosnippet>1012</a>/// let v_orig = store.iter().collect::&lt;Vec&lt;&amp;i32&gt;&gt;();
 <a href=#1013 id=1013 data-nosnippet>1013</a>///
-<a href=#1014 id=1014 data-nosnippet>1014</a>/// // clone the vector as we will reuse them later
+<a href=#1014 id=1014 data-nosnippet>1014</a>/// // 克隆这个向量，因为之后我们还要再用它
 <a href=#1015 id=1015 data-nosnippet>1015</a>/// let v_clone = v_orig.clone();
 <a href=#1016 id=1016 data-nosnippet>1016</a>///
-<a href=#1017 id=1017 data-nosnippet>1017</a>/// // Using transmute: this relies on the unspecified data layout of `Vec`, which is a
-<a href=#1018 id=1018 data-nosnippet>1018</a>/// // bad idea and could cause Undefined Behavior.
-<a href=#1019 id=1019 data-nosnippet>1019</a>/// // However, it is no-copy.
+<a href=#1017 id=1017 data-nosnippet>1017</a>/// // 使用 transmute：这依赖于 `Vec` 未明确规定的数据布局，这是个
+<a href=#1018 id=1018 data-nosnippet>1018</a>/// // 坏主意，而且可能导致未定义行为。
+<a href=#1019 id=1019 data-nosnippet>1019</a>/// // 不过，它不会产生拷贝。
 <a href=#1020 id=1020 data-nosnippet>1020</a>/// let v_transmuted = unsafe {
 <a href=#1021 id=1021 data-nosnippet>1021</a>///     std::mem::transmute::&lt;Vec&lt;&amp;i32&gt;, Vec&lt;Option&lt;&amp;i32&gt;&gt;&gt;(v_clone)
 <a href=#1022 id=1022 data-nosnippet>1022</a>/// };
 <a href=#1023 id=1023 data-nosnippet>1023</a>///
 <a href=#1024 id=1024 data-nosnippet>1024</a>/// let v_clone = v_orig.clone();
 <a href=#1025 id=1025 data-nosnippet>1025</a>///
-<a href=#1026 id=1026 data-nosnippet>1026</a>/// // This is the suggested, safe way.
-<a href=#1027 id=1027 data-nosnippet>1027</a>/// // It may copy the entire vector into a new one though, but also may not.
+<a href=#1026 id=1026 data-nosnippet>1026</a>/// // 这是推荐的、安全的做法。
+<a href=#1027 id=1027 data-nosnippet>1027</a>/// // 不过它可能会把整个向量拷贝到一个新向量里，也可能不会。
 <a href=#1028 id=1028 data-nosnippet>1028</a>/// let v_collected = v_clone.into_iter()
 <a href=#1029 id=1029 data-nosnippet>1029</a>///                          .map(Some)
 <a href=#1030 id=1030 data-nosnippet>1030</a>///                          .collect::&lt;Vec&lt;Option&lt;&amp;i32&gt;&gt;&gt;();
 <a href=#1031 id=1031 data-nosnippet>1031</a>///
 <a href=#1032 id=1032 data-nosnippet>1032</a>/// let v_clone = v_orig.clone();
 <a href=#1033 id=1033 data-nosnippet>1033</a>///
-<a href=#1034 id=1034 data-nosnippet>1034</a>/// // This is the proper no-copy, unsafe way of "transmuting" a `Vec`, without relying on the
-<a href=#1035 id=1035 data-nosnippet>1035</a>/// // data layout. Instead of literally calling `transmute`, we perform a pointer cast, but
-<a href=#1036 id=1036 data-nosnippet>1036</a>/// // in terms of converting the original inner type (`&amp;i32`) to the new one (`Option&lt;&amp;i32&gt;`),
-<a href=#1037 id=1037 data-nosnippet>1037</a>/// // this has all the same caveats. Besides the information provided above, also consult the
-<a href=#1038 id=1038 data-nosnippet>1038</a>/// // [`from_raw_parts`] documentation.
+<a href=#1034 id=1034 data-nosnippet>1034</a>/// // 这是对 `Vec` 做“transmute”的正确做法：不拷贝，但是 unsafe，而且不依赖于
+<a href=#1035 id=1035 data-nosnippet>1035</a>/// // 数据布局。我们并不是真的去调用 `transmute`，而是做一次指针转换，但
+<a href=#1036 id=1036 data-nosnippet>1036</a>/// // 就把原来的元素类型（`&amp;i32`）转换成新的类型（`Option&lt;&amp;i32&gt;`）这件事而言，
+<a href=#1037 id=1037 data-nosnippet>1037</a>/// // 它有着完全相同的注意事项。除了上面提供的信息之外，也请参阅
+<a href=#1038 id=1038 data-nosnippet>1038</a>/// // [`from_raw_parts`] 的文档。
 <a href=#1039 id=1039 data-nosnippet>1039</a>/// let (ptr, len, capacity) = v_clone.into_raw_parts();
 <a href=#1040 id=1040 data-nosnippet>1040</a>/// let v_from_raw = unsafe {
 <a href=#1041 id=1041 data-nosnippet>1041</a>///     Vec::from_raw_parts(ptr.cast::&lt;*mut Option&lt;&amp;i32&gt;&gt;(), len, capacity)
@@ -1049,37 +1049,37 @@
 <a href=#1049 id=1049 data-nosnippet>1049</a>/// ```
 <a href=#1050 id=1050 data-nosnippet>1050</a>/// use std::{slice, mem};
 <a href=#1051 id=1051 data-nosnippet>1051</a>///
-<a href=#1052 id=1052 data-nosnippet>1052</a>/// // There are multiple ways to do this, and there are multiple problems
-<a href=#1053 id=1053 data-nosnippet>1053</a>/// // with the following (transmute) way.
+<a href=#1052 id=1052 data-nosnippet>1052</a>/// // 做这件事有多种方法，而下面的（transmute）做法
+<a href=#1053 id=1053 data-nosnippet>1053</a>/// // 则有多个问题。
 <a href=#1054 id=1054 data-nosnippet>1054</a>/// fn split_at_mut_transmute&lt;T&gt;(slice: &amp;mut [T], mid: usize)
 <a href=#1055 id=1055 data-nosnippet>1055</a>///                              -&gt; (&amp;mut [T], &amp;mut [T]) {
 <a href=#1056 id=1056 data-nosnippet>1056</a>///     let len = slice.len();
 <a href=#1057 id=1057 data-nosnippet>1057</a>///     assert!(mid &lt;= len);
 <a href=#1058 id=1058 data-nosnippet>1058</a>///     unsafe {
 <a href=#1059 id=1059 data-nosnippet>1059</a>///         let slice2 = mem::transmute::&lt;&amp;mut [T], &amp;mut [T]&gt;(slice);
-<a href=#1060 id=1060 data-nosnippet>1060</a>///         // first: transmute is not type safe; all it checks is that T and
-<a href=#1061 id=1061 data-nosnippet>1061</a>///         // U are of the same size. Second, right here, you have two
-<a href=#1062 id=1062 data-nosnippet>1062</a>///         // mutable references pointing to the same memory.
+<a href=#1060 id=1060 data-nosnippet>1060</a>///         // 第一，transmute 不是类型安全的；它只检查 T 和
+<a href=#1061 id=1061 data-nosnippet>1061</a>///         // U 的大小相同。第二，就在这里，你有两个
+<a href=#1062 id=1062 data-nosnippet>1062</a>///         // 可变引用指向同一块内存。
 <a href=#1063 id=1063 data-nosnippet>1063</a>///         (&amp;mut slice[0..mid], &amp;mut slice2[mid..len])
 <a href=#1064 id=1064 data-nosnippet>1064</a>///     }
 <a href=#1065 id=1065 data-nosnippet>1065</a>/// }
 <a href=#1066 id=1066 data-nosnippet>1066</a>///
-<a href=#1067 id=1067 data-nosnippet>1067</a>/// // This gets rid of the type safety problems; `&amp;mut *` will *only* give
-<a href=#1068 id=1068 data-nosnippet>1068</a>/// // you a `&amp;mut T` from a `&amp;mut T` or `*mut T`.
+<a href=#1067 id=1067 data-nosnippet>1067</a>/// // 这样就消除了类型安全问题；`&amp;mut *` *只*会
+<a href=#1068 id=1068 data-nosnippet>1068</a>/// // 从 `&amp;mut T` 或 `*mut T` 给出一个 `&amp;mut T`。
 <a href=#1069 id=1069 data-nosnippet>1069</a>/// fn split_at_mut_casts&lt;T&gt;(slice: &amp;mut [T], mid: usize)
 <a href=#1070 id=1070 data-nosnippet>1070</a>///                          -&gt; (&amp;mut [T], &amp;mut [T]) {
 <a href=#1071 id=1071 data-nosnippet>1071</a>///     let len = slice.len();
 <a href=#1072 id=1072 data-nosnippet>1072</a>///     assert!(mid &lt;= len);
 <a href=#1073 id=1073 data-nosnippet>1073</a>///     unsafe {
 <a href=#1074 id=1074 data-nosnippet>1074</a>///         let slice2 = &amp;mut *(slice as *mut [T]);
-<a href=#1075 id=1075 data-nosnippet>1075</a>///         // however, you still have two mutable references pointing to
-<a href=#1076 id=1076 data-nosnippet>1076</a>///         // the same memory.
+<a href=#1075 id=1075 data-nosnippet>1075</a>///         // 不过，你仍然有两个可变引用指向
+<a href=#1076 id=1076 data-nosnippet>1076</a>///         // 同一块内存。
 <a href=#1077 id=1077 data-nosnippet>1077</a>///         (&amp;mut slice[0..mid], &amp;mut slice2[mid..len])
 <a href=#1078 id=1078 data-nosnippet>1078</a>///     }
 <a href=#1079 id=1079 data-nosnippet>1079</a>/// }
 <a href=#1080 id=1080 data-nosnippet>1080</a>///
-<a href=#1081 id=1081 data-nosnippet>1081</a>/// // This is how the standard library does it. This is the best method, if
-<a href=#1082 id=1082 data-nosnippet>1082</a>/// // you need to do something like this
+<a href=#1081 id=1081 data-nosnippet>1081</a>/// // 标准库就是这样做的。这是最好的方法，前提是
+<a href=#1082 id=1082 data-nosnippet>1082</a>/// // 你需要做类似的事情
 <a href=#1083 id=1083 data-nosnippet>1083</a>/// fn split_at_stdlib&lt;T&gt;(to_split: &amp;mut [T], mid: usize)
 <a href=#1084 id=1084 data-nosnippet>1084</a>///                       -&gt; (&amp;mut [T], &amp;mut [T]) {
 <a href=#1085 id=1085 data-nosnippet>1085</a>///     let len = to_split.len();
@@ -1088,10 +1088,10 @@
 <a href=#1088 id=1088 data-nosnippet>1088</a>///         let ptr = to_split.as_mut_ptr();
 <a href=#1089 id=1089 data-nosnippet>1089</a>///         let fst = slice::from_raw_parts_mut(ptr, mid);
 <a href=#1090 id=1090 data-nosnippet>1090</a>///         let snd = slice::from_raw_parts_mut(ptr.add(mid), len - mid);
-<a href=#1091 id=1091 data-nosnippet>1091</a>///         // The function now has three mutable references to overlapping memory:
-<a href=#1092 id=1092 data-nosnippet>1092</a>///         // `to_split`, `fst`, and `snd`.
-<a href=#1093 id=1093 data-nosnippet>1093</a>///         // `to_split` is never used after `let ptr = ...` so it can be treated as "dead".
-<a href=#1094 id=1094 data-nosnippet>1094</a>///         // This leaves two "live" mutable slice references, `fst` and `snd`, with no overlap.
+<a href=#1091 id=1091 data-nosnippet>1091</a>///         // 现在这个函数有三个指向重叠内存的可变引用：
+<a href=#1092 id=1092 data-nosnippet>1092</a>///         // `to_split`、`fst` 和 `snd`。
+<a href=#1093 id=1093 data-nosnippet>1093</a>///         // `to_split` 在 `let ptr = ...` 之后再也没被用到，所以可以把它当作"死的"。
+<a href=#1094 id=1094 data-nosnippet>1094</a>///         // 这样就剩下两个"活的"可变切片引用，`fst` 和 `snd`，它们互不重叠。
 <a href=#1095 id=1095 data-nosnippet>1095</a>///         (fst, snd)
 <a href=#1096 id=1096 data-nosnippet>1096</a>///     }
 <a href=#1097 id=1097 data-nosnippet>1097</a>/// }
@@ -2501,17 +2501,17 @@
 <a href=#2501 id=2501 data-nosnippet>2501</a>/// # #![allow(internal_features)]
 <a href=#2502 id=2502 data-nosnippet>2502</a>/// use std::intrinsics::const_eval_select;
 <a href=#2503 id=2503 data-nosnippet>2503</a>///
-<a href=#2504 id=2504 data-nosnippet>2504</a>/// // Standard library
+<a href=#2504 id=2504 data-nosnippet>2504</a>/// // 标准库
 <a href=#2505 id=2505 data-nosnippet>2505</a>/// pub const fn inconsistent() -&gt; i32 {
 <a href=#2506 id=2506 data-nosnippet>2506</a>///     fn runtime() -&gt; i32 { 1 }
 <a href=#2507 id=2507 data-nosnippet>2507</a>///     const fn compiletime() -&gt; i32 { 2 }
 <a href=#2508 id=2508 data-nosnippet>2508</a>///
-<a href=#2509 id=2509 data-nosnippet>2509</a>///     // ⚠ This code violates the required equivalence of `compiletime`
-<a href=#2510 id=2510 data-nosnippet>2510</a>///     // and `runtime`.
+<a href=#2509 id=2509 data-nosnippet>2509</a>///     // ⚠ 这段代码违反了 `compiletime`
+<a href=#2510 id=2510 data-nosnippet>2510</a>///     // 与 `runtime` 必须等价的要求。
 <a href=#2511 id=2511 data-nosnippet>2511</a>///     const_eval_select((), compiletime, runtime)
 <a href=#2512 id=2512 data-nosnippet>2512</a>/// }
 <a href=#2513 id=2513 data-nosnippet>2513</a>///
-<a href=#2514 id=2514 data-nosnippet>2514</a>/// // User Crate
+<a href=#2514 id=2514 data-nosnippet>2514</a>/// // 用户 crate
 <a href=#2515 id=2515 data-nosnippet>2515</a>/// const X: i32 = inconsistent();
 <a href=#2516 id=2516 data-nosnippet>2516</a>/// let x = inconsistent();
 <a href=#2517 id=2517 data-nosnippet>2517</a>/// assert_eq!(x, X);
@@ -2535,9 +2535,9 @@
 <a href=#2535 id=2535 data-nosnippet>2535</a>/// const_eval_select!(
 <a href=#2536 id=2536 data-nosnippet>2536</a>///     @capture { arg1: i32 = some_expr, arg2: T = other_expr } -&gt; U:
 <a href=#2537 id=2537 data-nosnippet>2537</a>///     if const #[attributes_for_const_arm] {
-<a href=#2538 id=2538 data-nosnippet>2538</a>///         // Compile-time code goes here.
+<a href=#2538 id=2538 data-nosnippet>2538</a>///         // 编译时执行的代码写在这里。
 <a href=#2539 id=2539 data-nosnippet>2539</a>///     } else #[attributes_for_runtime_arm] {
-<a href=#2540 id=2540 data-nosnippet>2540</a>///         // Run-time code goes here.
+<a href=#2540 id=2540 data-nosnippet>2540</a>///         // 运行时执行的代码写在这里。
 <a href=#2541 id=2541 data-nosnippet>2541</a>///     }
 <a href=#2542 id=2542 data-nosnippet>2542</a>/// )
 <a href=#2543 id=2543 data-nosnippet>2543</a>/// ```

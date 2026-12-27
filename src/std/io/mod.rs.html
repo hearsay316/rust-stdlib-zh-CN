@@ -23,7 +23,7 @@
 <a href=#23 id=23 data-nosnippet>23</a>//!     let mut f = File::open("foo.txt")?;
 <a href=#24 id=24 data-nosnippet>24</a>//!     let mut buffer = [0; 10];
 <a href=#25 id=25 data-nosnippet>25</a>//!
-<a href=#26 id=26 data-nosnippet>26</a>//!     // read up to 10 bytes
+<a href=#26 id=26 data-nosnippet>26</a>//!     // 最多读取 10 个字节
 <a href=#27 id=27 data-nosnippet>27</a>//!     let n = f.read(&amp;mut buffer)?;
 <a href=#28 id=28 data-nosnippet>28</a>//!
 <a href=#29 id=29 data-nosnippet>29</a>//!     println!("The bytes: {:?}", &amp;buffer[..n]);
@@ -52,10 +52,10 @@
 <a href=#52 id=52 data-nosnippet>52</a>//!     let mut f = File::open("foo.txt")?;
 <a href=#53 id=53 data-nosnippet>53</a>//!     let mut buffer = [0; 10];
 <a href=#54 id=54 data-nosnippet>54</a>//!
-<a href=#55 id=55 data-nosnippet>55</a>//!     // skip to the last 10 bytes of the file
+<a href=#55 id=55 data-nosnippet>55</a>//!     // 跳到文件的最后 10 个字节处
 <a href=#56 id=56 data-nosnippet>56</a>//!     f.seek(SeekFrom::End(-10))?;
 <a href=#57 id=57 data-nosnippet>57</a>//!
-<a href=#58 id=58 data-nosnippet>58</a>//!     // read up to 10 bytes
+<a href=#58 id=58 data-nosnippet>58</a>//!     // 最多读取 10 个字节
 <a href=#59 id=59 data-nosnippet>59</a>//!     let n = f.read(&amp;mut buffer)?;
 <a href=#60 id=60 data-nosnippet>60</a>//!
 <a href=#61 id=61 data-nosnippet>61</a>//!     println!("The bytes: {:?}", &amp;buffer[..n]);
@@ -88,7 +88,7 @@
 <a href=#88 id=88 data-nosnippet>88</a>//!     let mut reader = BufReader::new(f);
 <a href=#89 id=89 data-nosnippet>89</a>//!     let mut buffer = String::new();
 <a href=#90 id=90 data-nosnippet>90</a>//!
-<a href=#91 id=91 data-nosnippet>91</a>//!     // read a line into buffer
+<a href=#91 id=91 data-nosnippet>91</a>//!     // 把一行读进缓冲区（临时存放数据的地方）
 <a href=#92 id=92 data-nosnippet>92</a>//!     reader.read_line(&amp;mut buffer)?;
 <a href=#93 id=93 data-nosnippet>93</a>//!
 <a href=#94 id=94 data-nosnippet>94</a>//!     println!("{buffer}");
@@ -110,10 +110,10 @@
 <a href=#110 id=110 data-nosnippet>110</a>//!     {
 <a href=#111 id=111 data-nosnippet>111</a>//!         let mut writer = BufWriter::new(f);
 <a href=#112 id=112 data-nosnippet>112</a>//!
-<a href=#113 id=113 data-nosnippet>113</a>//!         // write a byte to the buffer
+<a href=#113 id=113 data-nosnippet>113</a>//!         // 往缓冲区写入一个字节
 <a href=#114 id=114 data-nosnippet>114</a>//!         writer.write(&amp;[42])?;
 <a href=#115 id=115 data-nosnippet>115</a>//!
-<a href=#116 id=116 data-nosnippet>116</a>//!     } // the buffer is flushed once writer goes out of scope
+<a href=#116 id=116 data-nosnippet>116</a>//!     } // writer 离开作用域（不再有效）时，缓冲区会被刷新（写出数据）
 <a href=#117 id=117 data-nosnippet>117</a>//!
 <a href=#118 id=118 data-nosnippet>118</a>//!     Ok(())
 <a href=#119 id=119 data-nosnippet>119</a>//! }

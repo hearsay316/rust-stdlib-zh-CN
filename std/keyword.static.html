@@ -17,8 +17,8 @@
     v
 }
 
-<span class="comment">// This line causes an error
-</span>move_vec(VEC);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++static+VEC:+Vec%3Cu32%3E+=+vec!%5B%5D;%0A++++%0A++++fn+move_vec(v:+Vec%3Cu32%3E)+-%3E+Vec%3Cu32%3E+%7B%0A++++++++v%0A++++%7D%0A++++%0A++++//+This+line+causes+an+error%0A++++move_vec(VEC);%0A%7D&amp;edition=2024"></a></div><h2 id="简单的-static"><a class="doc-anchor" href="#%E7%AE%80%E5%8D%95%E7%9A%84-static">§</a><a id="simple-statics"></a>简单的 <code>static</code></h2>
+<span class="comment">// 这一行会导致错误
+</span>move_vec(VEC);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++static+VEC:+Vec%3Cu32%3E+=+vec!%5B%5D;%0A++++%0A++++fn+move_vec(v:+Vec%3Cu32%3E)+-%3E+Vec%3Cu32%3E+%7B%0A++++++++v%0A++++%7D%0A++++%0A++++//+%E8%BF%99%E4%B8%80%E8%A1%8C%E4%BC%9A%E5%AF%BC%E8%87%B4%E9%94%99%E8%AF%AF%0A++++move_vec(VEC);%0A%7D&amp;edition=2024"></a></div><h2 id="简单的-static"><a class="doc-anchor" href="#%E7%AE%80%E5%8D%95%E7%9A%84-static">§</a><a id="simple-statics"></a>简单的 <code>static</code></h2>
 <p>访问不带 <a href="keyword.mut.html"><code>mut</code></a> 的 <code>static</code> 项被认为是安全的，但有一些
 限制。最值得注意的是，<code>static</code> 值的类型需要
 实现 <a href="marker/trait.Sync.html" title="trait std::marker::Sync"><code>Sync</code></a> trait，这就排除了内部可变性容器，
@@ -28,10 +28,10 @@
 
 <span class="kw">let </span>r1 = <span class="kw-2">&amp;</span>FOO <span class="kw">as </span><span class="kw-2">*const </span><span class="kw">_</span>;
 <span class="kw">let </span>r2 = <span class="kw-2">&amp;</span>FOO <span class="kw">as </span><span class="kw-2">*const </span><span class="kw">_</span>;
-<span class="comment">// With a strictly read-only static, references will have the same address
+<span class="comment">// 对于严格只读的 static，引用会有相同的地址
 </span><span class="macro">assert_eq!</span>(r1, r2);
-<span class="comment">// A static item can be used just like a variable in many cases
-</span><span class="macro">println!</span>(<span class="string">"{FOO:?}"</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++static+FOO:+%5Bi32;+5%5D+=+%5B1,+2,+3,+4,+5%5D;%0A++++%0A++++let+r1+=+%26FOO+as+*const+_;%0A++++let+r2+=+%26FOO+as+*const+_;%0A++++//+With+a+strictly+read-only+static,+references+will+have+the+same+address%0A++++assert_eq!(r1,+r2);%0A++++//+A+static+item+can+be+used+just+like+a+variable+in+many+cases%0A++++println!(%22%7BFOO:?%7D%22);%0A%7D&amp;edition=2024"></a></div><h2 id="可变的-static"><a class="doc-anchor" href="#%E5%8F%AF%E5%8F%98%E7%9A%84-static">§</a><a id="mutable-statics"></a>可变的 <code>static</code></h2>
+<span class="comment">// 很多情况下，static 项可以像变量一样使用
+</span><span class="macro">println!</span>(<span class="string">"{FOO:?}"</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++static+FOO:+%5Bi32;+5%5D+=+%5B1,+2,+3,+4,+5%5D;%0A++++%0A++++let+r1+=+%26FOO+as+*const+_;%0A++++let+r2+=+%26FOO+as+*const+_;%0A++++//+%E5%AF%B9%E4%BA%8E%E4%B8%A5%E6%A0%BC%E5%8F%AA%E8%AF%BB%E7%9A%84+static%EF%BC%8C%E5%BC%95%E7%94%A8%E4%BC%9A%E6%9C%89%E7%9B%B8%E5%90%8C%E7%9A%84%E5%9C%B0%E5%9D%80%0A++++assert_eq!(r1,+r2);%0A++++//+%E5%BE%88%E5%A4%9A%E6%83%85%E5%86%B5%E4%B8%8B%EF%BC%8Cstatic+%E9%A1%B9%E5%8F%AF%E4%BB%A5%E5%83%8F%E5%8F%98%E9%87%8F%E4%B8%80%E6%A0%B7%E4%BD%BF%E7%94%A8%0A++++println!(%22%7BFOO:?%7D%22);%0A%7D&amp;edition=2024"></a></div><h2 id="可变的-static"><a class="doc-anchor" href="#%E5%8F%AF%E5%8F%98%E7%9A%84-static">§</a><a id="mutable-statics"></a>可变的 <code>static</code></h2>
 <p>如果一个 <code>static</code> 项在声明时带上了 <a href="keyword.mut.html"><code>mut</code></a> 关键字，程序就
 可以修改它。然而，访问可变的 <code>static</code> 项可能在很多方面
 导致未定义行为（Rust 不规定会发生什么），比如在多线程环境里发生数据竞争（同时访问同一内存，至少一方在写且没有同步）。

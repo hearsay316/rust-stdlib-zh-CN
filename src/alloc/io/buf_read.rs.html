@@ -82,10 +82,10 @@
 <a href=#82 id=82 data-nosnippet>82</a>    ///
 <a href=#83 id=83 data-nosnippet>83</a>    /// let buffer = stdin.fill_buf()?;
 <a href=#84 id=84 data-nosnippet>84</a>    ///
-<a href=#85 id=85 data-nosnippet>85</a>    /// // work with buffer
+<a href=#85 id=85 data-nosnippet>85</a>    /// // 处理缓冲区（暂时存放数据的内存）里的数据
 <a href=#86 id=86 data-nosnippet>86</a>    /// println!("{buffer:?}");
 <a href=#87 id=87 data-nosnippet>87</a>    ///
-<a href=#88 id=88 data-nosnippet>88</a>    /// // mark the bytes we worked with as read
+<a href=#88 id=88 data-nosnippet>88</a>    /// // 把我们处理过的那些字节标记为已读取
 <a href=#89 id=89 data-nosnippet>89</a>    /// let length = buffer.len();
 <a href=#90 id=90 data-nosnippet>90</a>    /// stdin.consume(length);
 <a href=#91 id=91 data-nosnippet>91</a>    /// # std::io::Result::Ok(())
@@ -136,7 +136,7 @@
 <a href=#136 id=136 data-nosnippet>136</a>    /// while stdin.has_data_left()? {
 <a href=#137 id=137 data-nosnippet>137</a>    ///     let mut line = String::new();
 <a href=#138 id=138 data-nosnippet>138</a>    ///     stdin.read_line(&amp;mut line)?;
-<a href=#139 id=139 data-nosnippet>139</a>    ///     // work with line
+<a href=#139 id=139 data-nosnippet>139</a>    ///     // 处理这一行
 <a href=#140 id=140 data-nosnippet>140</a>    ///     println!("{line:?}");
 <a href=#141 id=141 data-nosnippet>141</a>    /// }
 <a href=#142 id=142 data-nosnippet>142</a>    /// # std::io::Result::Ok(())
@@ -182,21 +182,21 @@
 <a href=#182 id=182 data-nosnippet>182</a>    /// let mut cursor = io::Cursor::new(b"lorem-ipsum");
 <a href=#183 id=183 data-nosnippet>183</a>    /// let mut buf = vec![];
 <a href=#184 id=184 data-nosnippet>184</a>    ///
-<a href=#185 id=185 data-nosnippet>185</a>    /// // cursor is at 'l'
+<a href=#185 id=185 data-nosnippet>185</a>    /// // 游标（当前读写位置）在 'l' 处
 <a href=#186 id=186 data-nosnippet>186</a>    /// let num_bytes = cursor.read_until(b'-', &amp;mut buf)
 <a href=#187 id=187 data-nosnippet>187</a>    ///     .expect("reading from cursor won't fail");
 <a href=#188 id=188 data-nosnippet>188</a>    /// assert_eq!(num_bytes, 6);
 <a href=#189 id=189 data-nosnippet>189</a>    /// assert_eq!(buf, b"lorem-");
 <a href=#190 id=190 data-nosnippet>190</a>    /// buf.clear();
 <a href=#191 id=191 data-nosnippet>191</a>    ///
-<a href=#192 id=192 data-nosnippet>192</a>    /// // cursor is at 'i'
+<a href=#192 id=192 data-nosnippet>192</a>    /// // 游标在 'i' 处
 <a href=#193 id=193 data-nosnippet>193</a>    /// let num_bytes = cursor.read_until(b'-', &amp;mut buf)
 <a href=#194 id=194 data-nosnippet>194</a>    ///     .expect("reading from cursor won't fail");
 <a href=#195 id=195 data-nosnippet>195</a>    /// assert_eq!(num_bytes, 5);
 <a href=#196 id=196 data-nosnippet>196</a>    /// assert_eq!(buf, b"ipsum");
 <a href=#197 id=197 data-nosnippet>197</a>    /// buf.clear();
 <a href=#198 id=198 data-nosnippet>198</a>    ///
-<a href=#199 id=199 data-nosnippet>199</a>    /// // cursor is at EOF
+<a href=#199 id=199 data-nosnippet>199</a>    /// // 游标在 EOF（文件末尾）处
 <a href=#200 id=200 data-nosnippet>200</a>    /// let num_bytes = cursor.read_until(b'-', &amp;mut buf)
 <a href=#201 id=201 data-nosnippet>201</a>    ///     .expect("reading from cursor won't fail");
 <a href=#202 id=202 data-nosnippet>202</a>    /// assert_eq!(num_bytes, 0);
@@ -245,26 +245,26 @@
 <a href=#245 id=245 data-nosnippet>245</a>    ///
 <a href=#246 id=246 data-nosnippet>246</a>    /// let mut cursor = io::Cursor::new(b"Ferris\0Likes long walks on the beach\0Crustacean\0!");
 <a href=#247 id=247 data-nosnippet>247</a>    ///
-<a href=#248 id=248 data-nosnippet>248</a>    /// // read name
+<a href=#248 id=248 data-nosnippet>248</a>    /// // 读取名字
 <a href=#249 id=249 data-nosnippet>249</a>    /// let mut name = Vec::new();
 <a href=#250 id=250 data-nosnippet>250</a>    /// let num_bytes = cursor.read_until(b'\0', &amp;mut name)
 <a href=#251 id=251 data-nosnippet>251</a>    ///     .expect("reading from cursor won't fail");
 <a href=#252 id=252 data-nosnippet>252</a>    /// assert_eq!(num_bytes, 7);
 <a href=#253 id=253 data-nosnippet>253</a>    /// assert_eq!(name, b"Ferris\0");
 <a href=#254 id=254 data-nosnippet>254</a>    ///
-<a href=#255 id=255 data-nosnippet>255</a>    /// // skip fun fact
+<a href=#255 id=255 data-nosnippet>255</a>    /// // 跳过趣味小知识
 <a href=#256 id=256 data-nosnippet>256</a>    /// let num_bytes = cursor.skip_until(b'\0')
 <a href=#257 id=257 data-nosnippet>257</a>    ///     .expect("reading from cursor won't fail");
 <a href=#258 id=258 data-nosnippet>258</a>    /// assert_eq!(num_bytes, 30);
 <a href=#259 id=259 data-nosnippet>259</a>    ///
-<a href=#260 id=260 data-nosnippet>260</a>    /// // read animal type
+<a href=#260 id=260 data-nosnippet>260</a>    /// // 读取动物类型
 <a href=#261 id=261 data-nosnippet>261</a>    /// let mut animal = Vec::new();
 <a href=#262 id=262 data-nosnippet>262</a>    /// let num_bytes = cursor.read_until(b'\0', &amp;mut animal)
 <a href=#263 id=263 data-nosnippet>263</a>    ///     .expect("reading from cursor won't fail");
 <a href=#264 id=264 data-nosnippet>264</a>    /// assert_eq!(num_bytes, 11);
 <a href=#265 id=265 data-nosnippet>265</a>    /// assert_eq!(animal, b"Crustacean\0");
 <a href=#266 id=266 data-nosnippet>266</a>    ///
-<a href=#267 id=267 data-nosnippet>267</a>    /// // reach EOF
+<a href=#267 id=267 data-nosnippet>267</a>    /// // 到达 EOF
 <a href=#268 id=268 data-nosnippet>268</a>    /// let num_bytes = cursor.skip_until(b'\0')
 <a href=#269 id=269 data-nosnippet>269</a>    ///     .expect("reading from cursor won't fail");
 <a href=#270 id=270 data-nosnippet>270</a>    /// assert_eq!(num_bytes, 1);
@@ -319,21 +319,21 @@
 <a href=#319 id=319 data-nosnippet>319</a>    /// let mut cursor = io::Cursor::new(b"foo\nbar");
 <a href=#320 id=320 data-nosnippet>320</a>    /// let mut buf = String::new();
 <a href=#321 id=321 data-nosnippet>321</a>    ///
-<a href=#322 id=322 data-nosnippet>322</a>    /// // cursor is at 'f'
+<a href=#322 id=322 data-nosnippet>322</a>    /// // 游标在 'f' 处
 <a href=#323 id=323 data-nosnippet>323</a>    /// let num_bytes = cursor.read_line(&amp;mut buf)
 <a href=#324 id=324 data-nosnippet>324</a>    ///     .expect("reading from cursor won't fail");
 <a href=#325 id=325 data-nosnippet>325</a>    /// assert_eq!(num_bytes, 4);
 <a href=#326 id=326 data-nosnippet>326</a>    /// assert_eq!(buf, "foo\n");
 <a href=#327 id=327 data-nosnippet>327</a>    /// buf.clear();
 <a href=#328 id=328 data-nosnippet>328</a>    ///
-<a href=#329 id=329 data-nosnippet>329</a>    /// // cursor is at 'b'
+<a href=#329 id=329 data-nosnippet>329</a>    /// // 游标在 'b' 处
 <a href=#330 id=330 data-nosnippet>330</a>    /// let num_bytes = cursor.read_line(&amp;mut buf)
 <a href=#331 id=331 data-nosnippet>331</a>    ///     .expect("reading from cursor won't fail");
 <a href=#332 id=332 data-nosnippet>332</a>    /// assert_eq!(num_bytes, 3);
 <a href=#333 id=333 data-nosnippet>333</a>    /// assert_eq!(buf, "bar");
 <a href=#334 id=334 data-nosnippet>334</a>    /// buf.clear();
 <a href=#335 id=335 data-nosnippet>335</a>    ///
-<a href=#336 id=336 data-nosnippet>336</a>    /// // cursor is at EOF
+<a href=#336 id=336 data-nosnippet>336</a>    /// // 游标在 EOF 处
 <a href=#337 id=337 data-nosnippet>337</a>    /// let num_bytes = cursor.read_line(&amp;mut buf)
 <a href=#338 id=338 data-nosnippet>338</a>    ///     .expect("reading from cursor won't fail");
 <a href=#339 id=339 data-nosnippet>339</a>    /// assert_eq!(num_bytes, 0);

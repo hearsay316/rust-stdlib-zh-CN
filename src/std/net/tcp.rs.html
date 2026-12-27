@@ -51,7 +51,7 @@
 <a href=#51 id=51 data-nosnippet>51</a>///     stream.write(&amp;[1])?;
 <a href=#52 id=52 data-nosnippet>52</a>///     stream.read(&amp;mut [0; 128])?;
 <a href=#53 id=53 data-nosnippet>53</a>///     Ok(())
-<a href=#54 id=54 data-nosnippet>54</a>/// } // the stream is closed here
+<a href=#54 id=54 data-nosnippet>54</a>/// } // 数据流在这里被关闭
 <a href=#55 id=55 data-nosnippet>55</a>/// ```
 <a href=#56 id=56 data-nosnippet>56</a>///
 <a href=#57 id=57 data-nosnippet>57</a>/// # &lt;a id="platform-specific-behavior"&gt;&lt;/a&gt;平台特有的行为
@@ -88,7 +88,7 @@
 <a href=#88 id=88 data-nosnippet>88</a>/// fn main() -&gt; std::io::Result&lt;()&gt; {
 <a href=#89 id=89 data-nosnippet>89</a>///     let listener = TcpListener::bind("127.0.0.1:80")?;
 <a href=#90 id=90 data-nosnippet>90</a>///
-<a href=#91 id=91 data-nosnippet>91</a>///     // accept connections and process them serially
+<a href=#91 id=91 data-nosnippet>91</a>///     // 接受连接，并一个接一个地处理它们
 <a href=#92 id=92 data-nosnippet>92</a>///     for stream in listener.incoming() {
 <a href=#93 id=93 data-nosnippet>93</a>///         handle_client(stream?);
 <a href=#94 id=94 data-nosnippet>94</a>///     }
@@ -795,8 +795,8 @@
 <a href=#795 id=795 data-nosnippet>795</a>    ///     match stream.read_to_end(&amp;mut buf) {
 <a href=#796 id=796 data-nosnippet>796</a>    ///         Ok(_) =&gt; break,
 <a href=#797 id=797 data-nosnippet>797</a>    ///         Err(ref e) if e.kind() == io::ErrorKind::WouldBlock =&gt; {
-<a href=#798 id=798 data-nosnippet>798</a>    ///             // wait until network socket is ready, typically implemented
-<a href=#799 id=799 data-nosnippet>799</a>    ///             // via platform-specific APIs such as epoll or IOCP
+<a href=#798 id=798 data-nosnippet>798</a>    ///             // 等待直到网络套接字（网络连接的端点）准备好，这通常是通过
+<a href=#799 id=799 data-nosnippet>799</a>    ///             // 平台特有的 API（例如 epoll 或 IOCP）来实现的
 <a href=#800 id=800 data-nosnippet>800</a>    ///             wait_for_fd();
 <a href=#801 id=801 data-nosnippet>801</a>    ///         }
 <a href=#802 id=802 data-nosnippet>802</a>    ///         Err(e) =&gt; panic!("encountered IO error: {e}"),
@@ -1275,12 +1275,12 @@
 <a href=#1275 id=1275 data-nosnippet>1275</a>    /// for stream in listener.incoming() {
 <a href=#1276 id=1276 data-nosnippet>1276</a>    ///     match stream {
 <a href=#1277 id=1277 data-nosnippet>1277</a>    ///         Ok(s) =&gt; {
-<a href=#1278 id=1278 data-nosnippet>1278</a>    ///             // do something with the TcpStream
+<a href=#1278 id=1278 data-nosnippet>1278</a>    ///             // 用这个 TcpStream 做一些事情
 <a href=#1279 id=1279 data-nosnippet>1279</a>    ///             handle_connection(s);
 <a href=#1280 id=1280 data-nosnippet>1280</a>    ///         }
 <a href=#1281 id=1281 data-nosnippet>1281</a>    ///         Err(ref e) if e.kind() == io::ErrorKind::WouldBlock =&gt; {
-<a href=#1282 id=1282 data-nosnippet>1282</a>    ///             // wait until network socket is ready, typically implemented
-<a href=#1283 id=1283 data-nosnippet>1283</a>    ///             // via platform-specific APIs such as epoll or IOCP
+<a href=#1282 id=1282 data-nosnippet>1282</a>    ///             // 等待直到网络套接字（网络连接的端点）准备好，这通常是通过
+<a href=#1283 id=1283 data-nosnippet>1283</a>    ///             // 平台特有的 API（例如 epoll 或 IOCP）来实现的
 <a href=#1284 id=1284 data-nosnippet>1284</a>    ///             wait_for_fd();
 <a href=#1285 id=1285 data-nosnippet>1285</a>    ///             continue;
 <a href=#1286 id=1286 data-nosnippet>1286</a>    ///         }

@@ -17,7 +17,7 @@
 
 <span class="kw">for </span>i <span class="kw">in </span>std::iter::repeat(<span class="number">5</span>) {
     <span class="macro">println!</span>(<span class="string">"turns out {i} never stops being 5"</span>);
-    <span class="kw">break</span>; <span class="comment">// would loop forever otherwise
+    <span class="kw">break</span>; <span class="comment">// 否则会永远循环下去
 </span>}
 
 <span class="lifetime">'outer</span>: <span class="kw">for </span>x <span class="kw">in </span><span class="number">5</span>..<span class="number">50 </span>{
@@ -26,7 +26,7 @@
             <span class="kw">break </span><span class="lifetime">'outer</span>;
         }
     }
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++for+i+in+0..5+%7B%0A++++++++println!(%22%7B%7D%22,+i+*+2);%0A++++%7D%0A++++%0A++++for+i+in+std::iter::repeat(5)+%7B%0A++++++++println!(%22turns+out+%7Bi%7D+never+stops+being+5%22);%0A++++++++break;+//+would+loop+forever+otherwise%0A++++%7D%0A++++%0A++++'outer:+for+x+in+5..50+%7B%0A++++++++for+y+in+0..10+%7B%0A++++++++++++if+x+==+y+%7B%0A++++++++++++++++break+'outer;%0A++++++++++++%7D%0A++++++++%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++for+i+in+0..5+%7B%0A++++++++println!(%22%7B%7D%22,+i+*+2);%0A++++%7D%0A++++%0A++++for+i+in+std::iter::repeat(5)+%7B%0A++++++++println!(%22turns+out+%7Bi%7D+never+stops+being+5%22);%0A++++++++break;+//+%E5%90%A6%E5%88%99%E4%BC%9A%E6%B0%B8%E8%BF%9C%E5%BE%AA%E7%8E%AF%E4%B8%8B%E5%8E%BB%0A++++%7D%0A++++%0A++++'outer:+for+x+in+5..50+%7B%0A++++++++for+y+in+0..10+%7B%0A++++++++++++if+x+==+y+%7B%0A++++++++++++++++break+'outer;%0A++++++++++++%7D%0A++++++++%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
 <p>就像上面的例子所示，<code>for</code> 循环（以及其他所有循环）都可以被打上标签，用的是
 和生命周期（引用能使用的时间范围）相似的写法（只是看起来像，实际上完全是两回事）。如果给
 <code>break</code> 加上相同的标签，就能跳出带这个标签的循环，这在处理内层循环时很有用。它绝对

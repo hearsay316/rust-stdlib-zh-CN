@@ -82,7 +82,7 @@
 <a href=#82 id=82 data-nosnippet>82</a>    /// unsafe {
 <a href=#83 id=83 data-nosnippet>83</a>    ///     ptr = thin.add(8).with_metadata_of(ptr);
 <a href=#84 id=84 data-nosnippet>84</a>    ///     # assert_eq!(*(ptr as *mut i32), 3);
-<a href=#85 id=85 data-nosnippet>85</a>    ///     println!("{:?}", &amp;*ptr); // will print "3"
+<a href=#85 id=85 data-nosnippet>85</a>    ///     println!("{:?}", &amp;*ptr); // 会打印 "3"
 <a href=#86 id=86 data-nosnippet>86</a>    /// }
 <a href=#87 id=87 data-nosnippet>87</a>    /// ```
 <a href=#88 id=88 data-nosnippet>88</a>    ///
@@ -102,7 +102,7 @@
 <a href=#102 id=102 data-nosnippet>102</a>    /// let offset = (x as usize - y as usize) / 4;
 <a href=#103 id=103 data-nosnippet>103</a>    /// let bad = x.wrapping_add(offset).with_metadata_of(y);
 <a href=#104 id=104 data-nosnippet>104</a>    ///
-<a href=#105 id=105 data-nosnippet>105</a>    /// // This dereference is UB. The pointer only has provenance for `x` but points to `y`.
+<a href=#105 id=105 data-nosnippet>105</a>    /// // 这次解引用是 UB（未定义行为）。指针只对 `x` 有 provenance（来源信息，决定它能访问哪块内存），却指向 `y`。
 <a href=#106 id=106 data-nosnippet>106</a>    /// println!("{:?}", unsafe { &amp;*bad });
 <a href=#107 id=107 data-nosnippet>107</a>    /// ```
 <a href=#108 id=108 data-nosnippet>108</a>    </span><span class="attr">#[unstable(feature = <span class="string">"set_ptr_value"</span>, issue = <span class="string">"75091"</span>)]
@@ -450,7 +450,7 @@
 <a href=#450 id=450 data-nosnippet>450</a>    /// # &lt;a id="examples"&gt;&lt;/a&gt;示例
 <a href=#451 id=451 data-nosnippet>451</a>    ///
 <a href=#452 id=452 data-nosnippet>452</a>    /// ```
-<a href=#453 id=453 data-nosnippet>453</a>    /// // Iterate using a raw pointer in increments of two elements
+<a href=#453 id=453 data-nosnippet>453</a>    /// // 用裸指针遍历，每次跨两个元素
 <a href=#454 id=454 data-nosnippet>454</a>    /// let mut data = [1u8, 2, 3, 4, 5];
 <a href=#455 id=455 data-nosnippet>455</a>    /// let mut ptr: *mut u8 = data.as_mut_ptr();
 <a href=#456 id=456 data-nosnippet>456</a>    /// let step = 2;
@@ -508,20 +508,20 @@
 <a href=#508 id=508 data-nosnippet>508</a>    /// let mut v = 17_u32;
 <a href=#509 id=509 data-nosnippet>509</a>    /// let ptr: *mut u32 = &amp;mut v;
 <a href=#510 id=510 data-nosnippet>510</a>    ///
-<a href=#511 id=511 data-nosnippet>511</a>    /// // `u32` is 4 bytes aligned,
-<a href=#512 id=512 data-nosnippet>512</a>    /// // which means that lower 2 bits are always 0.
+<a href=#511 id=511 data-nosnippet>511</a>    /// // `u32` 是按 4 字节对齐的，
+<a href=#512 id=512 data-nosnippet>512</a>    /// // 也就是说它的低 2 位总是 0。
 <a href=#513 id=513 data-nosnippet>513</a>    /// let tag_mask = 0b11;
 <a href=#514 id=514 data-nosnippet>514</a>    /// let ptr_mask = !tag_mask;
 <a href=#515 id=515 data-nosnippet>515</a>    ///
-<a href=#516 id=516 data-nosnippet>516</a>    /// // We can store something in these lower bits
+<a href=#516 id=516 data-nosnippet>516</a>    /// // 我们可以在这些低位里存点东西
 <a href=#517 id=517 data-nosnippet>517</a>    /// let tagged_ptr = ptr.map_addr(|a| a | 0b10);
 <a href=#518 id=518 data-nosnippet>518</a>    ///
-<a href=#519 id=519 data-nosnippet>519</a>    /// // Get the "tag" back
+<a href=#519 id=519 data-nosnippet>519</a>    /// // 把“标记”取回来
 <a href=#520 id=520 data-nosnippet>520</a>    /// let tag = tagged_ptr.addr() &amp; tag_mask;
 <a href=#521 id=521 data-nosnippet>521</a>    /// assert_eq!(tag, 0b10);
 <a href=#522 id=522 data-nosnippet>522</a>    ///
-<a href=#523 id=523 data-nosnippet>523</a>    /// // Note that `tagged_ptr` is unaligned, it's UB to read from/write to it.
-<a href=#524 id=524 data-nosnippet>524</a>    /// // To get original pointer `mask` can be used:
+<a href=#523 id=523 data-nosnippet>523</a>    /// // 注意 `tagged_ptr` 是未对齐的，对它进行读写是 UB（未定义行为）。
+<a href=#524 id=524 data-nosnippet>524</a>    /// // 要得到原来的指针，可以用 `mask`：
 <a href=#525 id=525 data-nosnippet>525</a>    /// let masked_ptr = tagged_ptr.mask(ptr_mask);
 <a href=#526 id=526 data-nosnippet>526</a>    /// assert_eq!(unsafe { *masked_ptr }, 17);
 <a href=#527 id=527 data-nosnippet>527</a>    ///
@@ -567,7 +567,7 @@
 <a href=#567 id=567 data-nosnippet>567</a>    /// let first_value = unsafe { ptr.as_mut().unwrap() };
 <a href=#568 id=568 data-nosnippet>568</a>    /// *first_value = 4;
 <a href=#569 id=569 data-nosnippet>569</a>    /// # assert_eq!(s, [4, 2, 3]);
-<a href=#570 id=570 data-nosnippet>570</a>    /// println!("{s:?}"); // It'll print: "[4, 2, 3]".
+<a href=#570 id=570 data-nosnippet>570</a>    /// println!("{s:?}"); // 会打印 "[4, 2, 3]"。
 <a href=#571 id=571 data-nosnippet>571</a>    /// ```
 <a href=#572 id=572 data-nosnippet>572</a>    ///
 <a href=#573 id=573 data-nosnippet>573</a>    /// # &lt;a id="null-unchecked-version"&gt;&lt;/a&gt;不检查空指针的版本
@@ -581,7 +581,7 @@
 <a href=#581 id=581 data-nosnippet>581</a>    /// let first_value = unsafe { ptr.as_mut_unchecked() };
 <a href=#582 id=582 data-nosnippet>582</a>    /// *first_value = 4;
 <a href=#583 id=583 data-nosnippet>583</a>    /// # assert_eq!(s, [4, 2, 3]);
-<a href=#584 id=584 data-nosnippet>584</a>    /// println!("{s:?}"); // It'll print: "[4, 2, 3]".
+<a href=#584 id=584 data-nosnippet>584</a>    /// println!("{s:?}"); // 会打印 "[4, 2, 3]"。
 <a href=#585 id=585 data-nosnippet>585</a>    /// ```
 <a href=#586 id=586 data-nosnippet>586</a>    </span><span class="attr">#[stable(feature = <span class="string">"ptr_as_ref"</span>, since = <span class="string">"1.9.0"</span>)]
 <a href=#587 id=587 data-nosnippet>587</a>    #[rustc_const_stable(feature = <span class="string">"const_ptr_is_null"</span>, since = <span class="string">"1.84.0"</span>)]
@@ -615,7 +615,7 @@
 <a href=#615 id=615 data-nosnippet>615</a>    /// let first_value = unsafe { ptr.as_mut_unchecked() };
 <a href=#616 id=616 data-nosnippet>616</a>    /// *first_value = 4;
 <a href=#617 id=617 data-nosnippet>617</a>    /// # assert_eq!(s, [4, 2, 3]);
-<a href=#618 id=618 data-nosnippet>618</a>    /// println!("{s:?}"); // It'll print: "[4, 2, 3]".
+<a href=#618 id=618 data-nosnippet>618</a>    /// println!("{s:?}"); // 会打印 "[4, 2, 3]"。
 <a href=#619 id=619 data-nosnippet>619</a>    /// ```
 <a href=#620 id=620 data-nosnippet>620</a>    </span><span class="attr">#[stable(feature = <span class="string">"ptr_as_ref_unchecked"</span>, since = <span class="string">"1.95.0"</span>)]
 <a href=#621 id=621 data-nosnippet>621</a>    #[rustc_const_stable(feature = <span class="string">"ptr_as_ref_unchecked"</span>, since = <span class="string">"1.95.0"</span>)]
@@ -783,14 +783,14 @@
 <a href=#783 id=783 data-nosnippet>783</a>    /// let ptr1 = Box::into_raw(Box::new(0u8));
 <a href=#784 id=784 data-nosnippet>784</a>    /// let ptr2 = Box::into_raw(Box::new(1u8));
 <a href=#785 id=785 data-nosnippet>785</a>    /// let diff = (ptr2 as isize).wrapping_sub(ptr1 as isize);
-<a href=#786 id=786 data-nosnippet>786</a>    /// // Make ptr2_other an "alias" of ptr2.add(1), but derived from ptr1.
+<a href=#786 id=786 data-nosnippet>786</a>    /// // 让 ptr2_other 成为 ptr2.add(1) 的“别名”，但它是从 ptr1 推导出来的。
 <a href=#787 id=787 data-nosnippet>787</a>    /// let ptr2_other = (ptr1 as *mut u8).wrapping_offset(diff).wrapping_offset(1);
 <a href=#788 id=788 data-nosnippet>788</a>    /// assert_eq!(ptr2 as usize, ptr2_other as usize);
-<a href=#789 id=789 data-nosnippet>789</a>    /// // Since ptr2_other and ptr2 are derived from pointers to different objects,
-<a href=#790 id=790 data-nosnippet>790</a>    /// // computing their offset is undefined behavior, even though
-<a href=#791 id=791 data-nosnippet>791</a>    /// // they point to addresses that are in-bounds of the same object!
+<a href=#789 id=789 data-nosnippet>789</a>    /// // 由于 ptr2_other 和 ptr2 分别是从指向不同对象的指针推导出来的，
+<a href=#790 id=790 data-nosnippet>790</a>    /// // 计算它们之间的偏移量是未定义行为，即使
+<a href=#791 id=791 data-nosnippet>791</a>    /// // 它们指向的地址都在同一个对象的范围之内！
 <a href=#792 id=792 data-nosnippet>792</a>    /// unsafe {
-<a href=#793 id=793 data-nosnippet>793</a>    ///     let one = ptr2_other.offset_from(ptr2); // Undefined Behavior! ⚠️
+<a href=#793 id=793 data-nosnippet>793</a>    ///     let one = ptr2_other.offset_from(ptr2); // 未定义行为！⚠️
 <a href=#794 id=794 data-nosnippet>794</a>    /// }
 <a href=#795 id=795 data-nosnippet>795</a>    /// ```
 <a href=#796 id=796 data-nosnippet>796</a>    </span><span class="attr">#[stable(feature = <span class="string">"ptr_offset_from"</span>, since = <span class="string">"1.47.0"</span>)]
@@ -882,7 +882,7 @@
 <a href=#882 id=882 data-nosnippet>882</a>    ///     assert_eq!(ptr2.offset_from_unsigned(ptr2), 0);
 <a href=#883 id=883 data-nosnippet>883</a>    /// }
 <a href=#884 id=884 data-nosnippet>884</a>    ///
-<a href=#885 id=885 data-nosnippet>885</a>    /// // This would be incorrect, as the pointers are not correctly ordered:
+<a href=#885 id=885 data-nosnippet>885</a>    /// // 这样是不对的，因为这两个指针的顺序不对：
 <a href=#886 id=886 data-nosnippet>886</a>    /// // ptr1.offset_from(ptr2)
 <a href=#887 id=887 data-nosnippet>887</a>    /// ```
 <a href=#888 id=888 data-nosnippet>888</a>    </span><span class="attr">#[stable(feature = <span class="string">"ptr_sub_ptr"</span>, since = <span class="string">"1.87.0"</span>)]
@@ -1127,13 +1127,13 @@
 <a href=#1127 id=1127 data-nosnippet>1127</a>    /// # &lt;a id="examples"&gt;&lt;/a&gt;示例
 <a href=#1128 id=1128 data-nosnippet>1128</a>    ///
 <a href=#1129 id=1129 data-nosnippet>1129</a>    /// ```
-<a href=#1130 id=1130 data-nosnippet>1130</a>    /// // Iterate using a raw pointer in increments of two elements
+<a href=#1130 id=1130 data-nosnippet>1130</a>    /// // 用裸指针遍历，每次跨两个元素
 <a href=#1131 id=1131 data-nosnippet>1131</a>    /// let data = [1u8, 2, 3, 4, 5];
 <a href=#1132 id=1132 data-nosnippet>1132</a>    /// let mut ptr: *const u8 = data.as_ptr();
 <a href=#1133 id=1133 data-nosnippet>1133</a>    /// let step = 2;
 <a href=#1134 id=1134 data-nosnippet>1134</a>    /// let end_rounded_up = ptr.wrapping_add(6);
 <a href=#1135 id=1135 data-nosnippet>1135</a>    ///
-<a href=#1136 id=1136 data-nosnippet>1136</a>    /// // This loop prints "1, 3, 5, "
+<a href=#1136 id=1136 data-nosnippet>1136</a>    /// // 这个循环会打印 "1, 3, 5, "
 <a href=#1137 id=1137 data-nosnippet>1137</a>    /// while ptr != end_rounded_up {
 <a href=#1138 id=1138 data-nosnippet>1138</a>    ///     unsafe {
 <a href=#1139 id=1139 data-nosnippet>1139</a>    ///         print!("{}, ", *ptr);
@@ -1204,13 +1204,13 @@
 <a href=#1204 id=1204 data-nosnippet>1204</a>    /// # &lt;a id="examples"&gt;&lt;/a&gt;示例
 <a href=#1205 id=1205 data-nosnippet>1205</a>    ///
 <a href=#1206 id=1206 data-nosnippet>1206</a>    /// ```
-<a href=#1207 id=1207 data-nosnippet>1207</a>    /// // Iterate using a raw pointer in increments of two elements (backwards)
+<a href=#1207 id=1207 data-nosnippet>1207</a>    /// // 用裸指针遍历，每次跨两个元素（反向）
 <a href=#1208 id=1208 data-nosnippet>1208</a>    /// let data = [1u8, 2, 3, 4, 5];
 <a href=#1209 id=1209 data-nosnippet>1209</a>    /// let mut ptr: *const u8 = data.as_ptr();
 <a href=#1210 id=1210 data-nosnippet>1210</a>    /// let start_rounded_down = ptr.wrapping_sub(2);
 <a href=#1211 id=1211 data-nosnippet>1211</a>    /// ptr = ptr.wrapping_add(4);
 <a href=#1212 id=1212 data-nosnippet>1212</a>    /// let step = 2;
-<a href=#1213 id=1213 data-nosnippet>1213</a>    /// // This loop prints "5, 3, 1, "
+<a href=#1213 id=1213 data-nosnippet>1213</a>    /// // 这个循环会打印 "5, 3, 1, "
 <a href=#1214 id=1214 data-nosnippet>1214</a>    /// while ptr != start_rounded_down {
 <a href=#1215 id=1215 data-nosnippet>1215</a>    ///     unsafe {
 <a href=#1216 id=1216 data-nosnippet>1216</a>    ///         print!("{}, ", *ptr);
@@ -1602,8 +1602,8 @@
 <a href=#1602 id=1602 data-nosnippet>1602</a>    ///
 <a href=#1603 id=1603 data-nosnippet>1603</a>    ///     assert!(x == [0, 0, 7, 8, 9] || x == [5, 0, 0, 8, 9]);
 <a href=#1604 id=1604 data-nosnippet>1604</a>    /// } else {
-<a href=#1605 id=1605 data-nosnippet>1605</a>    ///     // while the pointer can be aligned via `offset`, it would point
-<a href=#1606 id=1606 data-nosnippet>1606</a>    ///     // outside the allocation
+<a href=#1605 id=1605 data-nosnippet>1605</a>    ///     // 虽然可以通过 `offset` 让这个指针对齐，但它会指向
+<a href=#1606 id=1606 data-nosnippet>1606</a>    ///     // 分配的内存之外
 <a href=#1607 id=1607 data-nosnippet>1607</a>    /// }
 <a href=#1608 id=1608 data-nosnippet>1608</a>    /// # }
 <a href=#1609 id=1609 data-nosnippet>1609</a>    /// ```
@@ -1638,7 +1638,7 @@
 <a href=#1638 id=1638 data-nosnippet>1638</a>    /// # &lt;a id="examples"&gt;&lt;/a&gt;示例
 <a href=#1639 id=1639 data-nosnippet>1639</a>    ///
 <a href=#1640 id=1640 data-nosnippet>1640</a>    /// ```
-<a href=#1641 id=1641 data-nosnippet>1641</a>    /// // On some platforms, the alignment of i32 is less than 4.
+<a href=#1641 id=1641 data-nosnippet>1641</a>    /// // 在某些平台上，i32 的对齐要求小于 4。
 <a href=#1642 id=1642 data-nosnippet>1642</a>    /// #[repr(align(4))]
 <a href=#1643 id=1643 data-nosnippet>1643</a>    /// struct AlignedI32(i32);
 <a href=#1644 id=1644 data-nosnippet>1644</a>    ///
@@ -1672,7 +1672,7 @@
 <a href=#1672 id=1672 data-nosnippet>1672</a>    /// ```
 <a href=#1673 id=1673 data-nosnippet>1673</a>    /// #![feature(pointer_is_aligned_to)]
 <a href=#1674 id=1674 data-nosnippet>1674</a>    ///
-<a href=#1675 id=1675 data-nosnippet>1675</a>    /// // On some platforms, the alignment of i32 is less than 4.
+<a href=#1675 id=1675 data-nosnippet>1675</a>    /// // 在某些平台上，i32 的对齐要求小于 4。
 <a href=#1676 id=1676 data-nosnippet>1676</a>    /// #[repr(align(4))]
 <a href=#1677 id=1677 data-nosnippet>1677</a>    /// struct AlignedI32(i32);
 <a href=#1678 id=1678 data-nosnippet>1678</a>    ///
@@ -1738,7 +1738,7 @@
 <a href=#1738 id=1738 data-nosnippet>1738</a>    /// let raw_mut_slice = x.as_mut_ptr().cast_slice(3);
 <a href=#1739 id=1739 data-nosnippet>1739</a>    ///
 <a href=#1740 id=1740 data-nosnippet>1740</a>    /// unsafe {
-<a href=#1741 id=1741 data-nosnippet>1741</a>    ///     (*raw_mut_slice)[2] = 99; // assign a value at an index in the slice
+<a href=#1741 id=1741 data-nosnippet>1741</a>    ///     (*raw_mut_slice)[2] = 99; // 给切片中的某个下标位置赋值
 <a href=#1742 id=1742 data-nosnippet>1742</a>    /// };
 <a href=#1743 id=1743 data-nosnippet>1743</a>    ///
 <a href=#1744 id=1744 data-nosnippet>1744</a>    /// assert_eq!(unsafe { &amp;*raw_mut_slice }[2], 99);
@@ -1904,7 +1904,7 @@
 <a href=#1904 id=1904 data-nosnippet>1904</a>    /// #![feature(raw_slice_split)]
 <a href=#1905 id=1905 data-nosnippet>1905</a>    ///
 <a href=#1906 id=1906 data-nosnippet>1906</a>    /// let mut v = [1, 0, 3, 0, 5, 6];
-<a href=#1907 id=1907 data-nosnippet>1907</a>    /// // scoped to restrict the lifetime of the borrows
+<a href=#1907 id=1907 data-nosnippet>1907</a>    /// // 用作用域来限制这些借用的生命周期
 <a href=#1908 id=1908 data-nosnippet>1908</a>    /// unsafe {
 <a href=#1909 id=1909 data-nosnippet>1909</a>    ///     let ptr = &amp;mut v as *mut [_];
 <a href=#1910 id=1910 data-nosnippet>1910</a>    ///     let (left, right) = ptr.split_at_mut_unchecked(2);

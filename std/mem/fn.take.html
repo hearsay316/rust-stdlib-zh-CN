@@ -21,12 +21,12 @@
 
 <span class="kw">impl</span>&lt;T&gt; Buffer&lt;T&gt; {
     <span class="kw">fn </span>get_and_reset(<span class="kw-2">&amp;mut </span><span class="self">self</span>) -&gt; Vec&lt;T&gt; {
-        <span class="comment">// error: cannot move out of dereference of `&amp;mut`-pointer
+        <span class="comment">// 错误：不能从 `&amp;mut` 指针的解引用中移出值
         </span><span class="kw">let </span>buf = <span class="self">self</span>.buf;
         <span class="self">self</span>.buf = Vec::new();
         buf
     }
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++struct+Buffer%3CT%3E+%7B+buf:+Vec%3CT%3E+%7D%0A++++%0A++++impl%3CT%3E+Buffer%3CT%3E+%7B%0A++++++++fn+get_and_reset(%26mut+self)+-%3E+Vec%3CT%3E+%7B%0A++++++++++++//+error:+cannot+move+out+of+dereference+of+%60%26mut%60-pointer%0A++++++++++++let+buf+=+self.buf;%0A++++++++++++self.buf+=+Vec::new();%0A++++++++++++buf%0A++++++++%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++struct+Buffer%3CT%3E+%7B+buf:+Vec%3CT%3E+%7D%0A++++%0A++++impl%3CT%3E+Buffer%3CT%3E+%7B%0A++++++++fn+get_and_reset(%26mut+self)+-%3E+Vec%3CT%3E+%7B%0A++++++++++++//+%E9%94%99%E8%AF%AF%EF%BC%9A%E4%B8%8D%E8%83%BD%E4%BB%8E+%60%26mut%60+%E6%8C%87%E9%92%88%E7%9A%84%E8%A7%A3%E5%BC%95%E7%94%A8%E4%B8%AD%E7%A7%BB%E5%87%BA%E5%80%BC%0A++++++++++++let+buf+=+self.buf;%0A++++++++++++self.buf+=+Vec::new();%0A++++++++++++buf%0A++++++++%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
 <p>注意，<code>T</code> 不一定实现了 <a href="../clone/trait.Clone.html" title="trait std::clone::Clone"><code>Clone</code></a>，所以这里连克隆后重置
 <code>self.buf</code> 这种办法都用不了。不过可以用 <code>take</code> 把 <code>self.buf</code> 原来的值与
 <code>self</code> 脱离开来，这样就能把它返回了：</p>

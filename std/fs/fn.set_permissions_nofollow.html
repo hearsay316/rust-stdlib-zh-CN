@@ -38,8 +38,8 @@
 <span class="kw">fn </span>main() -&gt; std::io::Result&lt;()&gt; {
     <span class="kw">let </span><span class="kw-2">mut </span>perms = fs::symlink_metadata(<span class="string">"foo.txt"</span>)<span class="question-mark">?</span>.permissions();
     perms.set_readonly(<span class="bool-val">true</span>);
-    <span class="comment">// This should result in an error on certain platforms or
-    // succeed in modifying the permissions of a symlink
+    <span class="comment">// 这在某些平台上应该会报错，或者
+    // 成功地修改符号链接（类似快捷方式）的权限
     </span>fs::set_permissions_nofollow(<span class="string">"foo.txt"</span>, perms)<span class="question-mark">?</span>;
     <span class="prelude-val">Ok</span>(())
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(set_permissions_nofollow)%5D%0A%0Ause+std::fs;%0A%0Afn+main()+-%3E+std::io::Result%3C()%3E+%7B%0A++++let+mut+perms+=+fs::symlink_metadata(%22foo.txt%22)?.permissions();%0A++++perms.set_readonly(true);%0A++++//+This+should+result+in+an+error+on+certain+platforms+or%0A++++//+succeed+in+modifying+the+permissions+of+a+symlink%0A++++fs::set_permissions_nofollow(%22foo.txt%22,+perms)?;%0A++++Ok(())%0A%7D&amp;version=nightly&amp;edition=2024"></a></div></div></details></section></div></main></body></html>
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(set_permissions_nofollow)%5D%0A%0Ause+std::fs;%0A%0Afn+main()+-%3E+std::io::Result%3C()%3E+%7B%0A++++let+mut+perms+=+fs::symlink_metadata(%22foo.txt%22)?.permissions();%0A++++perms.set_readonly(true);%0A++++//+%E8%BF%99%E5%9C%A8%E6%9F%90%E4%BA%9B%E5%B9%B3%E5%8F%B0%E4%B8%8A%E5%BA%94%E8%AF%A5%E4%BC%9A%E6%8A%A5%E9%94%99%EF%BC%8C%E6%88%96%E8%80%85%0A++++//+%E6%88%90%E5%8A%9F%E5%9C%B0%E4%BF%AE%E6%94%B9%E7%AC%A6%E5%8F%B7%E9%93%BE%E6%8E%A5%EF%BC%88%E7%B1%BB%E4%BC%BC%E5%BF%AB%E6%8D%B7%E6%96%B9%E5%BC%8F%EF%BC%89%E7%9A%84%E6%9D%83%E9%99%90%0A++++fs::set_permissions_nofollow(%22foo.txt%22,+perms)?;%0A++++Ok(())%0A%7D&amp;version=nightly&amp;edition=2024"></a></div></div></details></section></div></main></body></html>

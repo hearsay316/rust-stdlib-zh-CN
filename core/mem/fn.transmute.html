@@ -53,14 +53,14 @@
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">fn </span>foo() -&gt; i32 {
     <span class="number">0
 </span>}
-<span class="comment">// Crucially, we `as`-cast to a raw pointer before `transmute`ing to a function pointer.
-// This avoids an integer-to-pointer `transmute`, which can be problematic.
-// Transmuting between raw pointers and function pointers (i.e., two pointer types) is fine.
+<span class="comment">// 关键在于，我们在 `transmute` 成函数指针之前，先用 `as` 转换成裸指针。
+// 这样就避免了从整数到指针的 `transmute`，那种做法可能有问题。
+// 在裸指针和函数指针之间（也就是两种指针类型之间）做 transmute 是可以的。
 </span><span class="kw">let </span>pointer = foo <span class="kw">as fn</span>() -&gt; i32 <span class="kw">as </span><span class="kw-2">*const </span>();
 <span class="kw">let </span>function = <span class="kw">unsafe </span>{
     std::mem::transmute::&lt;<span class="kw-2">*const </span>(), <span class="kw">fn</span>() -&gt; i32&gt;(pointer)
 };
-<span class="macro">assert_eq!</span>(function(), <span class="number">0</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++fn+foo()+-%3E+i32+%7B%0A++++++++0%0A++++%7D%0A++++//+Crucially,+we+%60as%60-cast+to+a+raw+pointer+before+%60transmute%60ing+to+a+function+pointer.%0A++++//+This+avoids+an+integer-to-pointer+%60transmute%60,+which+can+be+problematic.%0A++++//+Transmuting+between+raw+pointers+and+function+pointers+(i.e.,+two+pointer+types)+is+fine.%0A++++let+pointer+=+foo+as+fn()+-%3E+i32+as+*const+();%0A++++let+function+=+unsafe+%7B%0A++++++++std::mem::transmute::%3C*const+(),+fn()+-%3E+i32%3E(pointer)%0A++++%7D;%0A++++assert_eq!(function(),+0);%0A%7D&amp;edition=2024"></a></div>
+<span class="macro">assert_eq!</span>(function(), <span class="number">0</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++fn+foo()+-%3E+i32+%7B%0A++++++++0%0A++++%7D%0A++++//+%E5%85%B3%E9%94%AE%E5%9C%A8%E4%BA%8E%EF%BC%8C%E6%88%91%E4%BB%AC%E5%9C%A8+%60transmute%60+%E6%88%90%E5%87%BD%E6%95%B0%E6%8C%87%E9%92%88%E4%B9%8B%E5%89%8D%EF%BC%8C%E5%85%88%E7%94%A8+%60as%60+%E8%BD%AC%E6%8D%A2%E6%88%90%E8%A3%B8%E6%8C%87%E9%92%88%E3%80%82%0A++++//+%E8%BF%99%E6%A0%B7%E5%B0%B1%E9%81%BF%E5%85%8D%E4%BA%86%E4%BB%8E%E6%95%B4%E6%95%B0%E5%88%B0%E6%8C%87%E9%92%88%E7%9A%84+%60transmute%60%EF%BC%8C%E9%82%A3%E7%A7%8D%E5%81%9A%E6%B3%95%E5%8F%AF%E8%83%BD%E6%9C%89%E9%97%AE%E9%A2%98%E3%80%82%0A++++//+%E5%9C%A8%E8%A3%B8%E6%8C%87%E9%92%88%E5%92%8C%E5%87%BD%E6%95%B0%E6%8C%87%E9%92%88%E4%B9%8B%E9%97%B4%EF%BC%88%E4%B9%9F%E5%B0%B1%E6%98%AF%E4%B8%A4%E7%A7%8D%E6%8C%87%E9%92%88%E7%B1%BB%E5%9E%8B%E4%B9%8B%E9%97%B4%EF%BC%89%E5%81%9A+transmute+%E6%98%AF%E5%8F%AF%E4%BB%A5%E7%9A%84%E3%80%82%0A++++let+pointer+=+foo+as+fn()+-%3E+i32+as+*const+();%0A++++let+function+=+unsafe+%7B%0A++++++++std::mem::transmute::%3C*const+(),+fn()+-%3E+i32%3E(pointer)%0A++++%7D;%0A++++assert_eq!(function(),+0);%0A%7D&amp;edition=2024"></a></div>
 <p>延长生命周期，或者缩短不变（invariant）的生命周期。这是
 高级的、非常不安全的 Rust 用法！</p>
 
@@ -86,11 +86,11 @@
 
 <span class="comment">// use `u32::from_ne_bytes` instead
 </span><span class="kw">let </span>num = u32::from_ne_bytes(raw_bytes);
-<span class="comment">// or use `u32::from_le_bytes` or `u32::from_be_bytes` to specify the endianness
+<span class="comment">// 或者使用 `u32::from_le_bytes` 或 `u32::from_be_bytes` 来指定字节序（多字节数据在内存里的排列顺序）
 </span><span class="kw">let </span>num = u32::from_le_bytes(raw_bytes);
 <span class="macro">assert_eq!</span>(num, <span class="number">0x12345678</span>);
 <span class="kw">let </span>num = u32::from_be_bytes(raw_bytes);
-<span class="macro">assert_eq!</span>(num, <span class="number">0x78563412</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Ballow(unnecessary_transmutes)%5D%0A%0Afn+main()+%7B%0A++++let+raw_bytes+=+%5B0x78,+0x56,+0x34,+0x12%5D;%0A++++%0A++++let+num+=+unsafe+%7B%0A++++++++std::mem::transmute::%3C%5Bu8;+4%5D,+u32%3E(raw_bytes)%0A++++%7D;%0A++++%0A++++//+use+%60u32::from_ne_bytes%60+instead%0A++++let+num+=+u32::from_ne_bytes(raw_bytes);%0A++++//+or+use+%60u32::from_le_bytes%60+or+%60u32::from_be_bytes%60+to+specify+the+endianness%0A++++let+num+=+u32::from_le_bytes(raw_bytes);%0A++++assert_eq!(num,+0x12345678);%0A++++let+num+=+u32::from_be_bytes(raw_bytes);%0A++++assert_eq!(num,+0x78563412);%0A%7D&amp;edition=2024"></a></div>
+<span class="macro">assert_eq!</span>(num, <span class="number">0x78563412</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Ballow(unnecessary_transmutes)%5D%0A%0Afn+main()+%7B%0A++++let+raw_bytes+=+%5B0x78,+0x56,+0x34,+0x12%5D;%0A++++%0A++++let+num+=+unsafe+%7B%0A++++++++std::mem::transmute::%3C%5Bu8;+4%5D,+u32%3E(raw_bytes)%0A++++%7D;%0A++++%0A++++//+use+%60u32::from_ne_bytes%60+instead%0A++++let+num+=+u32::from_ne_bytes(raw_bytes);%0A++++//+%E6%88%96%E8%80%85%E4%BD%BF%E7%94%A8+%60u32::from_le_bytes%60+%E6%88%96+%60u32::from_be_bytes%60+%E6%9D%A5%E6%8C%87%E5%AE%9A%E5%AD%97%E8%8A%82%E5%BA%8F%EF%BC%88%E5%A4%9A%E5%AD%97%E8%8A%82%E6%95%B0%E6%8D%AE%E5%9C%A8%E5%86%85%E5%AD%98%E9%87%8C%E7%9A%84%E6%8E%92%E5%88%97%E9%A1%BA%E5%BA%8F%EF%BC%89%0A++++let+num+=+u32::from_le_bytes(raw_bytes);%0A++++assert_eq!(num,+0x12345678);%0A++++let+num+=+u32::from_be_bytes(raw_bytes);%0A++++assert_eq!(num,+0x78563412);%0A%7D&amp;edition=2024"></a></div>
 <p>把指针变成 <code>usize</code>：</p>
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">let </span>ptr = <span class="kw-2">&amp;</span><span class="number">0</span>;
@@ -98,8 +98,8 @@
     std::mem::transmute::&lt;<span class="kw-2">&amp;</span>i32, usize&gt;(ptr)
 };
 
-<span class="comment">// Use an `as` cast instead
-</span><span class="kw">let </span>ptr_num_cast = ptr <span class="kw">as </span><span class="kw-2">*const </span>i32 <span class="kw">as </span>usize;</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++let+ptr+=+%260;%0A++++let+ptr_num_transmute+=+unsafe+%7B%0A++++++++std::mem::transmute::%3C%26i32,+usize%3E(ptr)%0A++++%7D;%0A++++%0A++++//+Use+an+%60as%60+cast+instead%0A++++let+ptr_num_cast+=+ptr+as+*const+i32+as+usize;%0A%7D&amp;edition=2024"></a></div>
+<span class="comment">// 改用 `as` 强制转换
+</span><span class="kw">let </span>ptr_num_cast = ptr <span class="kw">as </span><span class="kw-2">*const </span>i32 <span class="kw">as </span>usize;</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++let+ptr+=+%260;%0A++++let+ptr_num_transmute+=+unsafe+%7B%0A++++++++std::mem::transmute::%3C%26i32,+usize%3E(ptr)%0A++++%7D;%0A++++%0A++++//+%E6%94%B9%E7%94%A8+%60as%60+%E5%BC%BA%E5%88%B6%E8%BD%AC%E6%8D%A2%0A++++let+ptr_num_cast+=+ptr+as+*const+i32+as+usize;%0A%7D&amp;edition=2024"></a></div>
 <p>注意，用 <code>transmute</code> 把指针变成 <code>usize</code>（如上所述）是<a href="../../reference/behavior-considered-undefined.html">未定义
 行为</a>（在 <code>const</code> 上下文中）。而且就算在 const 之外，这个操作也可能表现得
 不像预期那样——它触及了 Rust 内存模型中许多未指定的方面。
@@ -118,8 +118,8 @@
     std::mem::transmute::&lt;<span class="kw-2">*mut </span>i32, <span class="kw-2">&amp;mut </span>i32&gt;(ptr)
 };
 
-<span class="comment">// Use a reborrow instead
-</span><span class="kw">let </span>ref_casted = <span class="kw">unsafe </span>{ <span class="kw-2">&amp;mut *</span>ptr };</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++let+ptr:+*mut+i32+=+%26mut+0;%0A++++let+ref_transmuted+=+unsafe+%7B%0A++++++++std::mem::transmute::%3C*mut+i32,+%26mut+i32%3E(ptr)%0A++++%7D;%0A++++%0A++++//+Use+a+reborrow+instead%0A++++let+ref_casted+=+unsafe+%7B+%26mut+*ptr+%7D;%0A%7D&amp;edition=2024"></a></div>
+<span class="comment">// 改用重借用（reborrow）
+</span><span class="kw">let </span>ref_casted = <span class="kw">unsafe </span>{ <span class="kw-2">&amp;mut *</span>ptr };</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++let+ptr:+*mut+i32+=+%26mut+0;%0A++++let+ref_transmuted+=+unsafe+%7B%0A++++++++std::mem::transmute::%3C*mut+i32,+%26mut+i32%3E(ptr)%0A++++%7D;%0A++++%0A++++//+%E6%94%B9%E7%94%A8%E9%87%8D%E5%80%9F%E7%94%A8%EF%BC%88reborrow%EF%BC%89%0A++++let+ref_casted+=+unsafe+%7B+%26mut+*ptr+%7D;%0A%7D&amp;edition=2024"></a></div>
 <p>把 <code>&amp;mut T</code> 变成 <code>&amp;mut U</code>：</p>
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">let </span>ptr = <span class="kw-2">&amp;mut </span><span class="number">0</span>;
@@ -127,22 +127,22 @@
     std::mem::transmute::&lt;<span class="kw-2">&amp;mut </span>i32, <span class="kw-2">&amp;mut </span>u32&gt;(ptr)
 };
 
-<span class="comment">// Now, put together `as` and reborrowing - note the chaining of `as`
-// `as` is not transitive
-</span><span class="kw">let </span>val_casts = <span class="kw">unsafe </span>{ <span class="kw-2">&amp;mut *</span>(ptr <span class="kw">as </span><span class="kw-2">*mut </span>i32 <span class="kw">as </span><span class="kw-2">*mut </span>u32) };</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++let+ptr+=+%26mut+0;%0A++++let+val_transmuted+=+unsafe+%7B%0A++++++++std::mem::transmute::%3C%26mut+i32,+%26mut+u32%3E(ptr)%0A++++%7D;%0A++++%0A++++//+Now,+put+together+%60as%60+and+reborrowing+-+note+the+chaining+of+%60as%60%0A++++//+%60as%60+is+not+transitive%0A++++let+val_casts+=+unsafe+%7B+%26mut+*(ptr+as+*mut+i32+as+*mut+u32)+%7D;%0A%7D&amp;edition=2024"></a></div>
+<span class="comment">// 现在，把 `as` 和重借用组合起来——注意 `as` 的链式调用
+// `as` 不满足传递性
+</span><span class="kw">let </span>val_casts = <span class="kw">unsafe </span>{ <span class="kw-2">&amp;mut *</span>(ptr <span class="kw">as </span><span class="kw-2">*mut </span>i32 <span class="kw">as </span><span class="kw-2">*mut </span>u32) };</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++let+ptr+=+%26mut+0;%0A++++let+val_transmuted+=+unsafe+%7B%0A++++++++std::mem::transmute::%3C%26mut+i32,+%26mut+u32%3E(ptr)%0A++++%7D;%0A++++%0A++++//+%E7%8E%B0%E5%9C%A8%EF%BC%8C%E6%8A%8A+%60as%60+%E5%92%8C%E9%87%8D%E5%80%9F%E7%94%A8%E7%BB%84%E5%90%88%E8%B5%B7%E6%9D%A5%E2%80%94%E2%80%94%E6%B3%A8%E6%84%8F+%60as%60+%E7%9A%84%E9%93%BE%E5%BC%8F%E8%B0%83%E7%94%A8%0A++++//+%60as%60+%E4%B8%8D%E6%BB%A1%E8%B6%B3%E4%BC%A0%E9%80%92%E6%80%A7%0A++++let+val_casts+=+unsafe+%7B+%26mut+*(ptr+as+*mut+i32+as+*mut+u32)+%7D;%0A%7D&amp;edition=2024"></a></div>
 <p>把 <code>&amp;str</code> 变成 <code>&amp;[u8]</code>：</p>
 
-<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// this is not a good way to do this.
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// 这不是做这件事的好办法。
 </span><span class="kw">let </span>slice = <span class="kw">unsafe </span>{ std::mem::transmute::&lt;<span class="kw-2">&amp;</span>str, <span class="kw-2">&amp;</span>[u8]&gt;(<span class="string">"Rust"</span>) };
 <span class="macro">assert_eq!</span>(slice, <span class="kw-2">&amp;</span>[<span class="number">82</span>, <span class="number">117</span>, <span class="number">115</span>, <span class="number">116</span>]);
 
-<span class="comment">// You could use `str::as_bytes`
+<span class="comment">// 你可以使用 `str::as_bytes`
 </span><span class="kw">let </span>slice = <span class="string">"Rust"</span>.as_bytes();
 <span class="macro">assert_eq!</span>(slice, <span class="kw-2">&amp;</span>[<span class="number">82</span>, <span class="number">117</span>, <span class="number">115</span>, <span class="number">116</span>]);
 
-<span class="comment">// Or, just use a byte string, if you have control over the string
-// literal
-</span><span class="macro">assert_eq!</span>(<span class="string">b"Rust"</span>, <span class="kw-2">&amp;</span>[<span class="number">82</span>, <span class="number">117</span>, <span class="number">115</span>, <span class="number">116</span>]);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++//+this+is+not+a+good+way+to+do+this.%0A++++let+slice+=+unsafe+%7B+std::mem::transmute::%3C%26str,+%26%5Bu8%5D%3E(%22Rust%22)+%7D;%0A++++assert_eq!(slice,+%26%5B82,+117,+115,+116%5D);%0A++++%0A++++//+You+could+use+%60str::as_bytes%60%0A++++let+slice+=+%22Rust%22.as_bytes();%0A++++assert_eq!(slice,+%26%5B82,+117,+115,+116%5D);%0A++++%0A++++//+Or,+just+use+a+byte+string,+if+you+have+control+over+the+string%0A++++//+literal%0A++++assert_eq!(b%22Rust%22,+%26%5B82,+117,+115,+116%5D);%0A%7D&amp;edition=2024"></a></div>
+<span class="comment">// 或者直接用字节字符串，前提是你能控制这个字符串
+// 字面量（直接写在代码里的值）。
+</span><span class="macro">assert_eq!</span>(<span class="string">b"Rust"</span>, <span class="kw-2">&amp;</span>[<span class="number">82</span>, <span class="number">117</span>, <span class="number">115</span>, <span class="number">116</span>]);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++//+%E8%BF%99%E4%B8%8D%E6%98%AF%E5%81%9A%E8%BF%99%E4%BB%B6%E4%BA%8B%E7%9A%84%E5%A5%BD%E5%8A%9E%E6%B3%95%E3%80%82%0A++++let+slice+=+unsafe+%7B+std::mem::transmute::%3C%26str,+%26%5Bu8%5D%3E(%22Rust%22)+%7D;%0A++++assert_eq!(slice,+%26%5B82,+117,+115,+116%5D);%0A++++%0A++++//+%E4%BD%A0%E5%8F%AF%E4%BB%A5%E4%BD%BF%E7%94%A8+%60str::as_bytes%60%0A++++let+slice+=+%22Rust%22.as_bytes();%0A++++assert_eq!(slice,+%26%5B82,+117,+115,+116%5D);%0A++++%0A++++//+%E6%88%96%E8%80%85%E7%9B%B4%E6%8E%A5%E7%94%A8%E5%AD%97%E8%8A%82%E5%AD%97%E7%AC%A6%E4%B8%B2%EF%BC%8C%E5%89%8D%E6%8F%90%E6%98%AF%E4%BD%A0%E8%83%BD%E6%8E%A7%E5%88%B6%E8%BF%99%E4%B8%AA%E5%AD%97%E7%AC%A6%E4%B8%B2%0A++++//+%E5%AD%97%E9%9D%A2%E9%87%8F%EF%BC%88%E7%9B%B4%E6%8E%A5%E5%86%99%E5%9C%A8%E4%BB%A3%E7%A0%81%E9%87%8C%E7%9A%84%E5%80%BC%EF%BC%89%E3%80%82%0A++++assert_eq!(b%22Rust%22,+%26%5B82,+117,+115,+116%5D);%0A%7D&amp;edition=2024"></a></div>
 <p>把 <code>Vec&lt;&amp;T&gt;</code> 变成 <code>Vec&lt;Option&lt;&amp;T&gt;&gt;</code>。</p>
 <p>要对容器里内容的内部类型做转换，你必须确保没有
 破坏这个容器的任何不变量。对于 <code>Vec</code>，这意味着内部类型的
@@ -153,70 +153,70 @@
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">let </span>store = [<span class="number">0</span>, <span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>];
 <span class="kw">let </span>v_orig = store.iter().collect::&lt;Vec&lt;<span class="kw-2">&amp;</span>i32&gt;&gt;();
 
-<span class="comment">// clone the vector as we will reuse them later
+<span class="comment">// 克隆这个向量，因为之后我们还要再用它
 </span><span class="kw">let </span>v_clone = v_orig.clone();
 
-<span class="comment">// Using transmute: this relies on the unspecified data layout of `Vec`, which is a
-// bad idea and could cause Undefined Behavior.
-// However, it is no-copy.
+<span class="comment">// 使用 transmute：这依赖于 `Vec` 未明确规定的数据布局，这是个
+// 坏主意，而且可能导致未定义行为。
+// 不过，它不会产生拷贝。
 </span><span class="kw">let </span>v_transmuted = <span class="kw">unsafe </span>{
     std::mem::transmute::&lt;Vec&lt;<span class="kw-2">&amp;</span>i32&gt;, Vec&lt;<span class="prelude-ty">Option</span>&lt;<span class="kw-2">&amp;</span>i32&gt;&gt;&gt;(v_clone)
 };
 
 <span class="kw">let </span>v_clone = v_orig.clone();
 
-<span class="comment">// This is the suggested, safe way.
-// It may copy the entire vector into a new one though, but also may not.
+<span class="comment">// 这是推荐的、安全的做法。
+// 不过它可能会把整个向量拷贝到一个新向量里，也可能不会。
 </span><span class="kw">let </span>v_collected = v_clone.into_iter()
                          .map(<span class="prelude-val">Some</span>)
                          .collect::&lt;Vec&lt;<span class="prelude-ty">Option</span>&lt;<span class="kw-2">&amp;</span>i32&gt;&gt;&gt;();
 
 <span class="kw">let </span>v_clone = v_orig.clone();
 
-<span class="comment">// This is the proper no-copy, unsafe way of "transmuting" a `Vec`, without relying on the
-// data layout. Instead of literally calling `transmute`, we perform a pointer cast, but
-// in terms of converting the original inner type (`&amp;i32`) to the new one (`Option&lt;&amp;i32&gt;`),
-// this has all the same caveats. Besides the information provided above, also consult the
-// [`from_raw_parts`] documentation.
+<span class="comment">// 这是对 `Vec` 做“transmute”的正确做法：不拷贝，但是 unsafe，而且不依赖于
+// 数据布局。我们并不是真的去调用 `transmute`，而是做一次指针转换，但
+// 就把原来的元素类型（`&amp;i32`）转换成新的类型（`Option&lt;&amp;i32&gt;`）这件事而言，
+// 它有着完全相同的注意事项。除了上面提供的信息之外，也请参阅
+// [`from_raw_parts`] 的文档。
 </span><span class="kw">let </span>(ptr, len, capacity) = v_clone.into_raw_parts();
 <span class="kw">let </span>v_from_raw = <span class="kw">unsafe </span>{
     Vec::from_raw_parts(ptr.cast::&lt;<span class="kw-2">*mut </span><span class="prelude-ty">Option</span>&lt;<span class="kw-2">&amp;</span>i32&gt;&gt;(), len, capacity)
-};</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++let+store+=+%5B0,+1,+2,+3%5D;%0A++++let+v_orig+=+store.iter().collect::%3CVec%3C%26i32%3E%3E();%0A++++%0A++++//+clone+the+vector+as+we+will+reuse+them+later%0A++++let+v_clone+=+v_orig.clone();%0A++++%0A++++//+Using+transmute:+this+relies+on+the+unspecified+data+layout+of+%60Vec%60,+which+is+a%0A++++//+bad+idea+and+could+cause+Undefined+Behavior.%0A++++//+However,+it+is+no-copy.%0A++++let+v_transmuted+=+unsafe+%7B%0A++++++++std::mem::transmute::%3CVec%3C%26i32%3E,+Vec%3COption%3C%26i32%3E%3E%3E(v_clone)%0A++++%7D;%0A++++%0A++++let+v_clone+=+v_orig.clone();%0A++++%0A++++//+This+is+the+suggested,+safe+way.%0A++++//+It+may+copy+the+entire+vector+into+a+new+one+though,+but+also+may+not.%0A++++let+v_collected+=+v_clone.into_iter()%0A+++++++++++++++++++++++++++++.map(Some)%0A+++++++++++++++++++++++++++++.collect::%3CVec%3COption%3C%26i32%3E%3E%3E();%0A++++%0A++++let+v_clone+=+v_orig.clone();%0A++++%0A++++//+This+is+the+proper+no-copy,+unsafe+way+of+%22transmuting%22+a+%60Vec%60,+without+relying+on+the%0A++++//+data+layout.+Instead+of+literally+calling+%60transmute%60,+we+perform+a+pointer+cast,+but%0A++++//+in+terms+of+converting+the+original+inner+type+(%60%26i32%60)+to+the+new+one+(%60Option%3C%26i32%3E%60),%0A++++//+this+has+all+the+same+caveats.+Besides+the+information+provided+above,+also+consult+the%0A++++//+%5B%60from_raw_parts%60%5D+documentation.%0A++++let+(ptr,+len,+capacity)+=+v_clone.into_raw_parts();%0A++++let+v_from_raw+=+unsafe+%7B%0A++++++++Vec::from_raw_parts(ptr.cast::%3C*mut+Option%3C%26i32%3E%3E(),+len,+capacity)%0A++++%7D;%0A%7D&amp;edition=2024"></a></div>
+};</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++let+store+=+%5B0,+1,+2,+3%5D;%0A++++let+v_orig+=+store.iter().collect::%3CVec%3C%26i32%3E%3E();%0A++++%0A++++//+%E5%85%8B%E9%9A%86%E8%BF%99%E4%B8%AA%E5%90%91%E9%87%8F%EF%BC%8C%E5%9B%A0%E4%B8%BA%E4%B9%8B%E5%90%8E%E6%88%91%E4%BB%AC%E8%BF%98%E8%A6%81%E5%86%8D%E7%94%A8%E5%AE%83%0A++++let+v_clone+=+v_orig.clone();%0A++++%0A++++//+%E4%BD%BF%E7%94%A8+transmute%EF%BC%9A%E8%BF%99%E4%BE%9D%E8%B5%96%E4%BA%8E+%60Vec%60+%E6%9C%AA%E6%98%8E%E7%A1%AE%E8%A7%84%E5%AE%9A%E7%9A%84%E6%95%B0%E6%8D%AE%E5%B8%83%E5%B1%80%EF%BC%8C%E8%BF%99%E6%98%AF%E4%B8%AA%0A++++//+%E5%9D%8F%E4%B8%BB%E6%84%8F%EF%BC%8C%E8%80%8C%E4%B8%94%E5%8F%AF%E8%83%BD%E5%AF%BC%E8%87%B4%E6%9C%AA%E5%AE%9A%E4%B9%89%E8%A1%8C%E4%B8%BA%E3%80%82%0A++++//+%E4%B8%8D%E8%BF%87%EF%BC%8C%E5%AE%83%E4%B8%8D%E4%BC%9A%E4%BA%A7%E7%94%9F%E6%8B%B7%E8%B4%9D%E3%80%82%0A++++let+v_transmuted+=+unsafe+%7B%0A++++++++std::mem::transmute::%3CVec%3C%26i32%3E,+Vec%3COption%3C%26i32%3E%3E%3E(v_clone)%0A++++%7D;%0A++++%0A++++let+v_clone+=+v_orig.clone();%0A++++%0A++++//+%E8%BF%99%E6%98%AF%E6%8E%A8%E8%8D%90%E7%9A%84%E3%80%81%E5%AE%89%E5%85%A8%E7%9A%84%E5%81%9A%E6%B3%95%E3%80%82%0A++++//+%E4%B8%8D%E8%BF%87%E5%AE%83%E5%8F%AF%E8%83%BD%E4%BC%9A%E6%8A%8A%E6%95%B4%E4%B8%AA%E5%90%91%E9%87%8F%E6%8B%B7%E8%B4%9D%E5%88%B0%E4%B8%80%E4%B8%AA%E6%96%B0%E5%90%91%E9%87%8F%E9%87%8C%EF%BC%8C%E4%B9%9F%E5%8F%AF%E8%83%BD%E4%B8%8D%E4%BC%9A%E3%80%82%0A++++let+v_collected+=+v_clone.into_iter()%0A+++++++++++++++++++++++++++++.map(Some)%0A+++++++++++++++++++++++++++++.collect::%3CVec%3COption%3C%26i32%3E%3E%3E();%0A++++%0A++++let+v_clone+=+v_orig.clone();%0A++++%0A++++//+%E8%BF%99%E6%98%AF%E5%AF%B9+%60Vec%60+%E5%81%9A%E2%80%9Ctransmute%E2%80%9D%E7%9A%84%E6%AD%A3%E7%A1%AE%E5%81%9A%E6%B3%95%EF%BC%9A%E4%B8%8D%E6%8B%B7%E8%B4%9D%EF%BC%8C%E4%BD%86%E6%98%AF+unsafe%EF%BC%8C%E8%80%8C%E4%B8%94%E4%B8%8D%E4%BE%9D%E8%B5%96%E4%BA%8E%0A++++//+%E6%95%B0%E6%8D%AE%E5%B8%83%E5%B1%80%E3%80%82%E6%88%91%E4%BB%AC%E5%B9%B6%E4%B8%8D%E6%98%AF%E7%9C%9F%E7%9A%84%E5%8E%BB%E8%B0%83%E7%94%A8+%60transmute%60%EF%BC%8C%E8%80%8C%E6%98%AF%E5%81%9A%E4%B8%80%E6%AC%A1%E6%8C%87%E9%92%88%E8%BD%AC%E6%8D%A2%EF%BC%8C%E4%BD%86%0A++++//+%E5%B0%B1%E6%8A%8A%E5%8E%9F%E6%9D%A5%E7%9A%84%E5%85%83%E7%B4%A0%E7%B1%BB%E5%9E%8B%EF%BC%88%60%26i32%60%EF%BC%89%E8%BD%AC%E6%8D%A2%E6%88%90%E6%96%B0%E7%9A%84%E7%B1%BB%E5%9E%8B%EF%BC%88%60Option%3C%26i32%3E%60%EF%BC%89%E8%BF%99%E4%BB%B6%E4%BA%8B%E8%80%8C%E8%A8%80%EF%BC%8C%0A++++//+%E5%AE%83%E6%9C%89%E7%9D%80%E5%AE%8C%E5%85%A8%E7%9B%B8%E5%90%8C%E7%9A%84%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9%E3%80%82%E9%99%A4%E4%BA%86%E4%B8%8A%E9%9D%A2%E6%8F%90%E4%BE%9B%E7%9A%84%E4%BF%A1%E6%81%AF%E4%B9%8B%E5%A4%96%EF%BC%8C%E4%B9%9F%E8%AF%B7%E5%8F%82%E9%98%85%0A++++//+%5B%60from_raw_parts%60%5D+%E7%9A%84%E6%96%87%E6%A1%A3%E3%80%82%0A++++let+(ptr,+len,+capacity)+=+v_clone.into_raw_parts();%0A++++let+v_from_raw+=+unsafe+%7B%0A++++++++Vec::from_raw_parts(ptr.cast::%3C*mut+Option%3C%26i32%3E%3E(),+len,+capacity)%0A++++%7D;%0A%7D&amp;edition=2024"></a></div>
 <p>实现 <code>split_at_mut</code>：</p>
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::{slice, mem};
 
-<span class="comment">// There are multiple ways to do this, and there are multiple problems
-// with the following (transmute) way.
+<span class="comment">// 做这件事有多种方法，而下面的（transmute）做法
+// 则有多个问题。
 </span><span class="kw">fn </span>split_at_mut_transmute&lt;T&gt;(slice: <span class="kw-2">&amp;mut </span>[T], mid: usize)
                              -&gt; (<span class="kw-2">&amp;mut </span>[T], <span class="kw-2">&amp;mut </span>[T]) {
     <span class="kw">let </span>len = slice.len();
     <span class="macro">assert!</span>(mid &lt;= len);
     <span class="kw">unsafe </span>{
         <span class="kw">let </span>slice2 = mem::transmute::&lt;<span class="kw-2">&amp;mut </span>[T], <span class="kw-2">&amp;mut </span>[T]&gt;(slice);
-        <span class="comment">// first: transmute is not type safe; all it checks is that T and
-        // U are of the same size. Second, right here, you have two
-        // mutable references pointing to the same memory.
+        <span class="comment">// 第一，transmute 不是类型安全的；它只检查 T 和
+        // U 的大小相同。第二，就在这里，你有两个
+        // 可变引用指向同一块内存。
         </span>(<span class="kw-2">&amp;mut </span>slice[<span class="number">0</span>..mid], <span class="kw-2">&amp;mut </span>slice2[mid..len])
     }
 }
 
-<span class="comment">// This gets rid of the type safety problems; `&amp;mut *` will *only* give
-// you a `&amp;mut T` from a `&amp;mut T` or `*mut T`.
+<span class="comment">// 这样就消除了类型安全问题；`&amp;mut *` *只*会
+// 从 `&amp;mut T` 或 `*mut T` 给出一个 `&amp;mut T`。
 </span><span class="kw">fn </span>split_at_mut_casts&lt;T&gt;(slice: <span class="kw-2">&amp;mut </span>[T], mid: usize)
                          -&gt; (<span class="kw-2">&amp;mut </span>[T], <span class="kw-2">&amp;mut </span>[T]) {
     <span class="kw">let </span>len = slice.len();
     <span class="macro">assert!</span>(mid &lt;= len);
     <span class="kw">unsafe </span>{
         <span class="kw">let </span>slice2 = <span class="kw-2">&amp;mut *</span>(slice <span class="kw">as </span><span class="kw-2">*mut </span>[T]);
-        <span class="comment">// however, you still have two mutable references pointing to
-        // the same memory.
+        <span class="comment">// 不过，你仍然有两个可变引用指向
+        // 同一块内存。
         </span>(<span class="kw-2">&amp;mut </span>slice[<span class="number">0</span>..mid], <span class="kw-2">&amp;mut </span>slice2[mid..len])
     }
 }
 
-<span class="comment">// This is how the standard library does it. This is the best method, if
-// you need to do something like this
+<span class="comment">// 标准库就是这样做的。这是最好的方法，前提是
+// 你需要做类似的事情
 </span><span class="kw">fn </span>split_at_stdlib&lt;T&gt;(to_split: <span class="kw-2">&amp;mut </span>[T], mid: usize)
                       -&gt; (<span class="kw-2">&amp;mut </span>[T], <span class="kw-2">&amp;mut </span>[T]) {
     <span class="kw">let </span>len = to_split.len();
@@ -225,10 +225,10 @@
         <span class="kw">let </span>ptr = to_split.as_mut_ptr();
         <span class="kw">let </span>fst = slice::from_raw_parts_mut(ptr, mid);
         <span class="kw">let </span>snd = slice::from_raw_parts_mut(ptr.add(mid), len - mid);
-        <span class="comment">// The function now has three mutable references to overlapping memory:
-        // `to_split`, `fst`, and `snd`.
-        // `to_split` is never used after `let ptr = ...` so it can be treated as "dead".
-        // This leaves two "live" mutable slice references, `fst` and `snd`, with no overlap.
+        <span class="comment">// 现在这个函数有三个指向重叠内存的可变引用：
+        // `to_split`、`fst` 和 `snd`。
+        // `to_split` 在 `let ptr = ...` 之后再也没被用到，所以可以把它当作"死的"。
+        // 这样就剩下两个"活的"可变切片引用，`fst` 和 `snd`，它们互不重叠。
         </span>(fst, snd)
     }
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::%7Bslice,+mem%7D;%0A++++%0A++++//+There+are+multiple+ways+to+do+this,+and+there+are+multiple+problems%0A++++//+with+the+following+(transmute)+way.%0A++++fn+split_at_mut_transmute%3CT%3E(slice:+%26mut+%5BT%5D,+mid:+usize)%0A+++++++++++++++++++++++++++++++++-%3E+(%26mut+%5BT%5D,+%26mut+%5BT%5D)+%7B%0A++++++++let+len+=+slice.len();%0A++++++++assert!(mid+%3C=+len);%0A++++++++unsafe+%7B%0A++++++++++++let+slice2+=+mem::transmute::%3C%26mut+%5BT%5D,+%26mut+%5BT%5D%3E(slice);%0A++++++++++++//+first:+transmute+is+not+type+safe;+all+it+checks+is+that+T+and%0A++++++++++++//+U+are+of+the+same+size.+Second,+right+here,+you+have+two%0A++++++++++++//+mutable+references+pointing+to+the+same+memory.%0A++++++++++++(%26mut+slice%5B0..mid%5D,+%26mut+slice2%5Bmid..len%5D)%0A++++++++%7D%0A++++%7D%0A++++%0A++++//+This+gets+rid+of+the+type+safety+problems;+%60%26mut+*%60+will+*only*+give%0A++++//+you+a+%60%26mut+T%60+from+a+%60%26mut+T%60+or+%60*mut+T%60.%0A++++fn+split_at_mut_casts%3CT%3E(slice:+%26mut+%5BT%5D,+mid:+usize)%0A+++++++++++++++++++++++++++++-%3E+(%26mut+%5BT%5D,+%26mut+%5BT%5D)+%7B%0A++++++++let+len+=+slice.len();%0A++++++++assert!(mid+%3C=+len);%0A++++++++unsafe+%7B%0A++++++++++++let+slice2+=+%26mut+*(slice+as+*mut+%5BT%5D);%0A++++++++++++//+however,+you+still+have+two+mutable+references+pointing+to%0A++++++++++++//+the+same+memory.%0A++++++++++++(%26mut+slice%5B0..mid%5D,+%26mut+slice2%5Bmid..len%5D)%0A++++++++%7D%0A++++%7D%0A++++%0A++++//+This+is+how+the+standard+library+does+it.+This+is+the+best+method,+if%0A++++//+you+need+to+do+something+like+this%0A++++fn+split_at_stdlib%3CT%3E(to_split:+%26mut+%5BT%5D,+mid:+usize)%0A++++++++++++++++++++++++++-%3E+(%26mut+%5BT%5D,+%26mut+%5BT%5D)+%7B%0A++++++++let+len+=+to_split.len();%0A++++++++assert!(mid+%3C=+len);%0A++++++++unsafe+%7B%0A++++++++++++let+ptr+=+to_split.as_mut_ptr();%0A++++++++++++let+fst+=+slice::from_raw_parts_mut(ptr,+mid);%0A++++++++++++let+snd+=+slice::from_raw_parts_mut(ptr.add(mid),+len+-+mid);%0A++++++++++++//+The+function+now+has+three+mutable+references+to+overlapping+memory:%0A++++++++++++//+%60to_split%60,+%60fst%60,+and+%60snd%60.%0A++++++++++++//+%60to_split%60+is+never+used+after+%60let+ptr+=+...%60+so+it+can+be+treated+as+%22dead%22.%0A++++++++++++//+This+leaves+two+%22live%22+mutable+slice+references,+%60fst%60+and+%60snd%60,+with+no+overlap.%0A++++++++++++(fst,+snd)%0A++++++++%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::%7Bslice,+mem%7D;%0A++++%0A++++//+%E5%81%9A%E8%BF%99%E4%BB%B6%E4%BA%8B%E6%9C%89%E5%A4%9A%E7%A7%8D%E6%96%B9%E6%B3%95%EF%BC%8C%E8%80%8C%E4%B8%8B%E9%9D%A2%E7%9A%84%EF%BC%88transmute%EF%BC%89%E5%81%9A%E6%B3%95%0A++++//+%E5%88%99%E6%9C%89%E5%A4%9A%E4%B8%AA%E9%97%AE%E9%A2%98%E3%80%82%0A++++fn+split_at_mut_transmute%3CT%3E(slice:+%26mut+%5BT%5D,+mid:+usize)%0A+++++++++++++++++++++++++++++++++-%3E+(%26mut+%5BT%5D,+%26mut+%5BT%5D)+%7B%0A++++++++let+len+=+slice.len();%0A++++++++assert!(mid+%3C=+len);%0A++++++++unsafe+%7B%0A++++++++++++let+slice2+=+mem::transmute::%3C%26mut+%5BT%5D,+%26mut+%5BT%5D%3E(slice);%0A++++++++++++//+%E7%AC%AC%E4%B8%80%EF%BC%8Ctransmute+%E4%B8%8D%E6%98%AF%E7%B1%BB%E5%9E%8B%E5%AE%89%E5%85%A8%E7%9A%84%EF%BC%9B%E5%AE%83%E5%8F%AA%E6%A3%80%E6%9F%A5+T+%E5%92%8C%0A++++++++++++//+U+%E7%9A%84%E5%A4%A7%E5%B0%8F%E7%9B%B8%E5%90%8C%E3%80%82%E7%AC%AC%E4%BA%8C%EF%BC%8C%E5%B0%B1%E5%9C%A8%E8%BF%99%E9%87%8C%EF%BC%8C%E4%BD%A0%E6%9C%89%E4%B8%A4%E4%B8%AA%0A++++++++++++//+%E5%8F%AF%E5%8F%98%E5%BC%95%E7%94%A8%E6%8C%87%E5%90%91%E5%90%8C%E4%B8%80%E5%9D%97%E5%86%85%E5%AD%98%E3%80%82%0A++++++++++++(%26mut+slice%5B0..mid%5D,+%26mut+slice2%5Bmid..len%5D)%0A++++++++%7D%0A++++%7D%0A++++%0A++++//+%E8%BF%99%E6%A0%B7%E5%B0%B1%E6%B6%88%E9%99%A4%E4%BA%86%E7%B1%BB%E5%9E%8B%E5%AE%89%E5%85%A8%E9%97%AE%E9%A2%98%EF%BC%9B%60%26mut+*%60+*%E5%8F%AA*%E4%BC%9A%0A++++//+%E4%BB%8E+%60%26mut+T%60+%E6%88%96+%60*mut+T%60+%E7%BB%99%E5%87%BA%E4%B8%80%E4%B8%AA+%60%26mut+T%60%E3%80%82%0A++++fn+split_at_mut_casts%3CT%3E(slice:+%26mut+%5BT%5D,+mid:+usize)%0A+++++++++++++++++++++++++++++-%3E+(%26mut+%5BT%5D,+%26mut+%5BT%5D)+%7B%0A++++++++let+len+=+slice.len();%0A++++++++assert!(mid+%3C=+len);%0A++++++++unsafe+%7B%0A++++++++++++let+slice2+=+%26mut+*(slice+as+*mut+%5BT%5D);%0A++++++++++++//+%E4%B8%8D%E8%BF%87%EF%BC%8C%E4%BD%A0%E4%BB%8D%E7%84%B6%E6%9C%89%E4%B8%A4%E4%B8%AA%E5%8F%AF%E5%8F%98%E5%BC%95%E7%94%A8%E6%8C%87%E5%90%91%0A++++++++++++//+%E5%90%8C%E4%B8%80%E5%9D%97%E5%86%85%E5%AD%98%E3%80%82%0A++++++++++++(%26mut+slice%5B0..mid%5D,+%26mut+slice2%5Bmid..len%5D)%0A++++++++%7D%0A++++%7D%0A++++%0A++++//+%E6%A0%87%E5%87%86%E5%BA%93%E5%B0%B1%E6%98%AF%E8%BF%99%E6%A0%B7%E5%81%9A%E7%9A%84%E3%80%82%E8%BF%99%E6%98%AF%E6%9C%80%E5%A5%BD%E7%9A%84%E6%96%B9%E6%B3%95%EF%BC%8C%E5%89%8D%E6%8F%90%E6%98%AF%0A++++//+%E4%BD%A0%E9%9C%80%E8%A6%81%E5%81%9A%E7%B1%BB%E4%BC%BC%E7%9A%84%E4%BA%8B%E6%83%85%0A++++fn+split_at_stdlib%3CT%3E(to_split:+%26mut+%5BT%5D,+mid:+usize)%0A++++++++++++++++++++++++++-%3E+(%26mut+%5BT%5D,+%26mut+%5BT%5D)+%7B%0A++++++++let+len+=+to_split.len();%0A++++++++assert!(mid+%3C=+len);%0A++++++++unsafe+%7B%0A++++++++++++let+ptr+=+to_split.as_mut_ptr();%0A++++++++++++let+fst+=+slice::from_raw_parts_mut(ptr,+mid);%0A++++++++++++let+snd+=+slice::from_raw_parts_mut(ptr.add(mid),+len+-+mid);%0A++++++++++++//+%E7%8E%B0%E5%9C%A8%E8%BF%99%E4%B8%AA%E5%87%BD%E6%95%B0%E6%9C%89%E4%B8%89%E4%B8%AA%E6%8C%87%E5%90%91%E9%87%8D%E5%8F%A0%E5%86%85%E5%AD%98%E7%9A%84%E5%8F%AF%E5%8F%98%E5%BC%95%E7%94%A8%EF%BC%9A%0A++++++++++++//+%60to_split%60%E3%80%81%60fst%60+%E5%92%8C+%60snd%60%E3%80%82%0A++++++++++++//+%60to_split%60+%E5%9C%A8+%60let+ptr+=+...%60+%E4%B9%8B%E5%90%8E%E5%86%8D%E4%B9%9F%E6%B2%A1%E8%A2%AB%E7%94%A8%E5%88%B0%EF%BC%8C%E6%89%80%E4%BB%A5%E5%8F%AF%E4%BB%A5%E6%8A%8A%E5%AE%83%E5%BD%93%E4%BD%9C%22%E6%AD%BB%E7%9A%84%22%E3%80%82%0A++++++++++++//+%E8%BF%99%E6%A0%B7%E5%B0%B1%E5%89%A9%E4%B8%8B%E4%B8%A4%E4%B8%AA%22%E6%B4%BB%E7%9A%84%22%E5%8F%AF%E5%8F%98%E5%88%87%E7%89%87%E5%BC%95%E7%94%A8%EF%BC%8C%60fst%60+%E5%92%8C+%60snd%60%EF%BC%8C%E5%AE%83%E4%BB%AC%E4%BA%92%E4%B8%8D%E9%87%8D%E5%8F%A0%E3%80%82%0A++++++++++++(fst,+snd)%0A++++++++%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>

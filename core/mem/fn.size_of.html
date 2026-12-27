@@ -50,22 +50,22 @@
 对齐值（也就是它所有字段的对齐值中最大的那个）的倍数。</p>
 <p>和 <code>C</code> 不同，大小为零的联合体的大小不会被向上取整到 1 个字节。</p>
 <h2 id="示例"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B">§</a><a id="examples"></a>示例</h2>
-<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// Some primitives
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// 一些基本类型（primitive）
 </span><span class="macro">assert_eq!</span>(<span class="number">4</span>, size_of::&lt;i32&gt;());
 <span class="macro">assert_eq!</span>(<span class="number">8</span>, size_of::&lt;f64&gt;());
 <span class="macro">assert_eq!</span>(<span class="number">0</span>, size_of::&lt;()&gt;());
 
-<span class="comment">// Some arrays
+<span class="comment">// 一些数组
 </span><span class="macro">assert_eq!</span>(<span class="number">8</span>, size_of::&lt;[i32; <span class="number">2</span>]&gt;());
 <span class="macro">assert_eq!</span>(<span class="number">12</span>, size_of::&lt;[i32; <span class="number">3</span>]&gt;());
 <span class="macro">assert_eq!</span>(<span class="number">0</span>, size_of::&lt;[i32; <span class="number">0</span>]&gt;());
 
 
-<span class="comment">// Pointer size equality
+<span class="comment">// 指针大小相等
 </span><span class="macro">assert_eq!</span>(size_of::&lt;<span class="kw-2">&amp;</span>i32&gt;(), size_of::&lt;<span class="kw-2">*const </span>i32&gt;());
 <span class="macro">assert_eq!</span>(size_of::&lt;<span class="kw-2">&amp;</span>i32&gt;(), size_of::&lt;Box&lt;i32&gt;&gt;());
 <span class="macro">assert_eq!</span>(size_of::&lt;<span class="kw-2">&amp;</span>i32&gt;(), size_of::&lt;<span class="prelude-ty">Option</span>&lt;<span class="kw-2">&amp;</span>i32&gt;&gt;());
-<span class="macro">assert_eq!</span>(size_of::&lt;Box&lt;i32&gt;&gt;(), size_of::&lt;<span class="prelude-ty">Option</span>&lt;Box&lt;i32&gt;&gt;&gt;());</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++//+Some+primitives%0A++++assert_eq!(4,+size_of::%3Ci32%3E());%0A++++assert_eq!(8,+size_of::%3Cf64%3E());%0A++++assert_eq!(0,+size_of::%3C()%3E());%0A++++%0A++++//+Some+arrays%0A++++assert_eq!(8,+size_of::%3C%5Bi32;+2%5D%3E());%0A++++assert_eq!(12,+size_of::%3C%5Bi32;+3%5D%3E());%0A++++assert_eq!(0,+size_of::%3C%5Bi32;+0%5D%3E());%0A++++%0A++++%0A++++//+Pointer+size+equality%0A++++assert_eq!(size_of::%3C%26i32%3E(),+size_of::%3C*const+i32%3E());%0A++++assert_eq!(size_of::%3C%26i32%3E(),+size_of::%3CBox%3Ci32%3E%3E());%0A++++assert_eq!(size_of::%3C%26i32%3E(),+size_of::%3COption%3C%26i32%3E%3E());%0A++++assert_eq!(size_of::%3CBox%3Ci32%3E%3E(),+size_of::%3COption%3CBox%3Ci32%3E%3E%3E());%0A%7D&amp;edition=2024"></a></div>
+<span class="macro">assert_eq!</span>(size_of::&lt;Box&lt;i32&gt;&gt;(), size_of::&lt;<span class="prelude-ty">Option</span>&lt;Box&lt;i32&gt;&gt;&gt;());</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++//+%E4%B8%80%E4%BA%9B%E5%9F%BA%E6%9C%AC%E7%B1%BB%E5%9E%8B%EF%BC%88primitive%EF%BC%89%0A++++assert_eq!(4,+size_of::%3Ci32%3E());%0A++++assert_eq!(8,+size_of::%3Cf64%3E());%0A++++assert_eq!(0,+size_of::%3C()%3E());%0A++++%0A++++//+%E4%B8%80%E4%BA%9B%E6%95%B0%E7%BB%84%0A++++assert_eq!(8,+size_of::%3C%5Bi32;+2%5D%3E());%0A++++assert_eq!(12,+size_of::%3C%5Bi32;+3%5D%3E());%0A++++assert_eq!(0,+size_of::%3C%5Bi32;+0%5D%3E());%0A++++%0A++++%0A++++//+%E6%8C%87%E9%92%88%E5%A4%A7%E5%B0%8F%E7%9B%B8%E7%AD%89%0A++++assert_eq!(size_of::%3C%26i32%3E(),+size_of::%3C*const+i32%3E());%0A++++assert_eq!(size_of::%3C%26i32%3E(),+size_of::%3CBox%3Ci32%3E%3E());%0A++++assert_eq!(size_of::%3C%26i32%3E(),+size_of::%3COption%3C%26i32%3E%3E());%0A++++assert_eq!(size_of::%3CBox%3Ci32%3E%3E(),+size_of::%3COption%3CBox%3Ci32%3E%3E%3E());%0A%7D&amp;edition=2024"></a></div>
 <p>使用 <code>#[repr(C)]</code>。</p>
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#[repr(C)]
@@ -75,23 +75,23 @@
     third: u8
 }
 
-<span class="comment">// The size of the first field is 1, so add 1 to the size. Size is 1.
-// The alignment of the second field is 2, so add 1 to the size for padding. Size is 2.
-// The size of the second field is 2, so add 2 to the size. Size is 4.
-// The alignment of the third field is 1, so add 0 to the size for padding. Size is 4.
-// The size of the third field is 1, so add 1 to the size. Size is 5.
-// Finally, the alignment of the struct is 2 (because the largest alignment amongst its
-// fields is 2), so add 1 to the size for padding. Size is 6.
+<span class="comment">// 第一个字段的大小是 1，所以给大小加上 1。大小是 1。
+// 第二个字段的对齐是 2，所以为填充（padding）给大小加上 1。大小是 2。
+// 第二个字段的大小是 2，所以给大小加上 2。大小是 4。
+// 第三个字段的对齐是 1，所以为填充给大小加上 0。大小是 4。
+// 第三个字段的大小是 1，所以给大小加上 1。大小是 5。
+// 最后，这个结构体的对齐是 2（因为在它的所有
+// 字段中最大的对齐是 2），所以为填充给大小加上 1。大小是 6。
 </span><span class="macro">assert_eq!</span>(<span class="number">6</span>, size_of::&lt;FieldStruct&gt;());
 
 <span class="attr">#[repr(C)]
 </span><span class="kw">struct </span>TupleStruct(u8, u16, u8);
 
-<span class="comment">// Tuple structs follow the same rules.
+<span class="comment">// 元组结构体（tuple struct）遵循同样的规则。
 </span><span class="macro">assert_eq!</span>(<span class="number">6</span>, size_of::&lt;TupleStruct&gt;());
 
-<span class="comment">// Note that reordering the fields can lower the size. We can remove both padding bytes
-// by putting `third` before `second`.
+<span class="comment">// 注意，重新排列字段可以减小大小。我们可以去掉两个填充字节，
+// 只要把 `third` 放在 `second` 之前。
 </span><span class="attr">#[repr(C)]
 </span><span class="kw">struct </span>FieldStructOptimized {
     first: u8,
@@ -101,11 +101,11 @@
 
 <span class="macro">assert_eq!</span>(<span class="number">4</span>, size_of::&lt;FieldStructOptimized&gt;());
 
-<span class="comment">// Union size is the size of the largest field.
+<span class="comment">// union 的大小就是最大字段的大小。
 </span><span class="attr">#[repr(C)]
 </span><span class="kw">union </span>ExampleUnion {
     smaller: u8,
     larger: u16
 }
 
-<span class="macro">assert_eq!</span>(<span class="number">2</span>, size_of::&lt;ExampleUnion&gt;());</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++%23%5Brepr(C)%5D%0A++++struct+FieldStruct+%7B%0A++++++++first:+u8,%0A++++++++second:+u16,%0A++++++++third:+u8%0A++++%7D%0A++++%0A++++//+The+size+of+the+first+field+is+1,+so+add+1+to+the+size.+Size+is+1.%0A++++//+The+alignment+of+the+second+field+is+2,+so+add+1+to+the+size+for+padding.+Size+is+2.%0A++++//+The+size+of+the+second+field+is+2,+so+add+2+to+the+size.+Size+is+4.%0A++++//+The+alignment+of+the+third+field+is+1,+so+add+0+to+the+size+for+padding.+Size+is+4.%0A++++//+The+size+of+the+third+field+is+1,+so+add+1+to+the+size.+Size+is+5.%0A++++//+Finally,+the+alignment+of+the+struct+is+2+(because+the+largest+alignment+amongst+its%0A++++//+fields+is+2),+so+add+1+to+the+size+for+padding.+Size+is+6.%0A++++assert_eq!(6,+size_of::%3CFieldStruct%3E());%0A++++%0A++++%23%5Brepr(C)%5D%0A++++struct+TupleStruct(u8,+u16,+u8);%0A++++%0A++++//+Tuple+structs+follow+the+same+rules.%0A++++assert_eq!(6,+size_of::%3CTupleStruct%3E());%0A++++%0A++++//+Note+that+reordering+the+fields+can+lower+the+size.+We+can+remove+both+padding+bytes%0A++++//+by+putting+%60third%60+before+%60second%60.%0A++++%23%5Brepr(C)%5D%0A++++struct+FieldStructOptimized+%7B%0A++++++++first:+u8,%0A++++++++third:+u8,%0A++++++++second:+u16%0A++++%7D%0A++++%0A++++assert_eq!(4,+size_of::%3CFieldStructOptimized%3E());%0A++++%0A++++//+Union+size+is+the+size+of+the+largest+field.%0A++++%23%5Brepr(C)%5D%0A++++union+ExampleUnion+%7B%0A++++++++smaller:+u8,%0A++++++++larger:+u16%0A++++%7D%0A++++%0A++++assert_eq!(2,+size_of::%3CExampleUnion%3E());%0A%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>
+<span class="macro">assert_eq!</span>(<span class="number">2</span>, size_of::&lt;ExampleUnion&gt;());</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++%23%5Brepr(C)%5D%0A++++struct+FieldStruct+%7B%0A++++++++first:+u8,%0A++++++++second:+u16,%0A++++++++third:+u8%0A++++%7D%0A++++%0A++++//+%E7%AC%AC%E4%B8%80%E4%B8%AA%E5%AD%97%E6%AE%B5%E7%9A%84%E5%A4%A7%E5%B0%8F%E6%98%AF+1%EF%BC%8C%E6%89%80%E4%BB%A5%E7%BB%99%E5%A4%A7%E5%B0%8F%E5%8A%A0%E4%B8%8A+1%E3%80%82%E5%A4%A7%E5%B0%8F%E6%98%AF+1%E3%80%82%0A++++//+%E7%AC%AC%E4%BA%8C%E4%B8%AA%E5%AD%97%E6%AE%B5%E7%9A%84%E5%AF%B9%E9%BD%90%E6%98%AF+2%EF%BC%8C%E6%89%80%E4%BB%A5%E4%B8%BA%E5%A1%AB%E5%85%85%EF%BC%88padding%EF%BC%89%E7%BB%99%E5%A4%A7%E5%B0%8F%E5%8A%A0%E4%B8%8A+1%E3%80%82%E5%A4%A7%E5%B0%8F%E6%98%AF+2%E3%80%82%0A++++//+%E7%AC%AC%E4%BA%8C%E4%B8%AA%E5%AD%97%E6%AE%B5%E7%9A%84%E5%A4%A7%E5%B0%8F%E6%98%AF+2%EF%BC%8C%E6%89%80%E4%BB%A5%E7%BB%99%E5%A4%A7%E5%B0%8F%E5%8A%A0%E4%B8%8A+2%E3%80%82%E5%A4%A7%E5%B0%8F%E6%98%AF+4%E3%80%82%0A++++//+%E7%AC%AC%E4%B8%89%E4%B8%AA%E5%AD%97%E6%AE%B5%E7%9A%84%E5%AF%B9%E9%BD%90%E6%98%AF+1%EF%BC%8C%E6%89%80%E4%BB%A5%E4%B8%BA%E5%A1%AB%E5%85%85%E7%BB%99%E5%A4%A7%E5%B0%8F%E5%8A%A0%E4%B8%8A+0%E3%80%82%E5%A4%A7%E5%B0%8F%E6%98%AF+4%E3%80%82%0A++++//+%E7%AC%AC%E4%B8%89%E4%B8%AA%E5%AD%97%E6%AE%B5%E7%9A%84%E5%A4%A7%E5%B0%8F%E6%98%AF+1%EF%BC%8C%E6%89%80%E4%BB%A5%E7%BB%99%E5%A4%A7%E5%B0%8F%E5%8A%A0%E4%B8%8A+1%E3%80%82%E5%A4%A7%E5%B0%8F%E6%98%AF+5%E3%80%82%0A++++//+%E6%9C%80%E5%90%8E%EF%BC%8C%E8%BF%99%E4%B8%AA%E7%BB%93%E6%9E%84%E4%BD%93%E7%9A%84%E5%AF%B9%E9%BD%90%E6%98%AF+2%EF%BC%88%E5%9B%A0%E4%B8%BA%E5%9C%A8%E5%AE%83%E7%9A%84%E6%89%80%E6%9C%89%0A++++//+%E5%AD%97%E6%AE%B5%E4%B8%AD%E6%9C%80%E5%A4%A7%E7%9A%84%E5%AF%B9%E9%BD%90%E6%98%AF+2%EF%BC%89%EF%BC%8C%E6%89%80%E4%BB%A5%E4%B8%BA%E5%A1%AB%E5%85%85%E7%BB%99%E5%A4%A7%E5%B0%8F%E5%8A%A0%E4%B8%8A+1%E3%80%82%E5%A4%A7%E5%B0%8F%E6%98%AF+6%E3%80%82%0A++++assert_eq!(6,+size_of::%3CFieldStruct%3E());%0A++++%0A++++%23%5Brepr(C)%5D%0A++++struct+TupleStruct(u8,+u16,+u8);%0A++++%0A++++//+%E5%85%83%E7%BB%84%E7%BB%93%E6%9E%84%E4%BD%93%EF%BC%88tuple+struct%EF%BC%89%E9%81%B5%E5%BE%AA%E5%90%8C%E6%A0%B7%E7%9A%84%E8%A7%84%E5%88%99%E3%80%82%0A++++assert_eq!(6,+size_of::%3CTupleStruct%3E());%0A++++%0A++++//+%E6%B3%A8%E6%84%8F%EF%BC%8C%E9%87%8D%E6%96%B0%E6%8E%92%E5%88%97%E5%AD%97%E6%AE%B5%E5%8F%AF%E4%BB%A5%E5%87%8F%E5%B0%8F%E5%A4%A7%E5%B0%8F%E3%80%82%E6%88%91%E4%BB%AC%E5%8F%AF%E4%BB%A5%E5%8E%BB%E6%8E%89%E4%B8%A4%E4%B8%AA%E5%A1%AB%E5%85%85%E5%AD%97%E8%8A%82%EF%BC%8C%0A++++//+%E5%8F%AA%E8%A6%81%E6%8A%8A+%60third%60+%E6%94%BE%E5%9C%A8+%60second%60+%E4%B9%8B%E5%89%8D%E3%80%82%0A++++%23%5Brepr(C)%5D%0A++++struct+FieldStructOptimized+%7B%0A++++++++first:+u8,%0A++++++++third:+u8,%0A++++++++second:+u16%0A++++%7D%0A++++%0A++++assert_eq!(4,+size_of::%3CFieldStructOptimized%3E());%0A++++%0A++++//+union+%E7%9A%84%E5%A4%A7%E5%B0%8F%E5%B0%B1%E6%98%AF%E6%9C%80%E5%A4%A7%E5%AD%97%E6%AE%B5%E7%9A%84%E5%A4%A7%E5%B0%8F%E3%80%82%0A++++%23%5Brepr(C)%5D%0A++++union+ExampleUnion+%7B%0A++++++++smaller:+u8,%0A++++++++larger:+u16%0A++++%7D%0A++++%0A++++assert_eq!(2,+size_of::%3CExampleUnion%3E());%0A%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>

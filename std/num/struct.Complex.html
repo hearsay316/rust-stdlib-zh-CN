@@ -13,21 +13,21 @@
 <span class="kw">let </span>x = Complex { re: <span class="number">5.0</span>, im: <span class="number">9.0 </span>};
 <span class="kw">let </span>y = Complex::new(<span class="number">2.0</span>, <span class="number">3.0</span>);
 
-<span class="comment">// Scalar addition and subtraction operate on the real component.
+<span class="comment">// 标量（普通的数）的加法和减法作用在实部上。
 </span><span class="macro">assert_eq!</span>(x + <span class="number">1.0</span>, Complex::new(<span class="number">6.0</span>, <span class="number">9.0</span>));
 <span class="macro">assert_eq!</span>(x - <span class="number">1.0</span>, Complex::new(<span class="number">4.0</span>, <span class="number">9.0</span>));
 
-<span class="comment">// Complex addition and subtraction operate on each component separately.
+<span class="comment">// 复数的加法和减法分别作用在各个分量上。
 </span><span class="macro">assert_eq!</span>(x + y, Complex::new(<span class="number">7.0</span>, <span class="number">12.0</span>));
 <span class="macro">assert_eq!</span>(x - y, Complex::new(<span class="number">3.0</span>, <span class="number">6.0</span>));
 
-<span class="comment">// Negation occurs on both components.
-// Geometrically this is a rotation by 180 degrees.
+<span class="comment">// 取负会同时作用在两个分量上。
+// 从几何上看，这是旋转 180 度。
 </span><span class="macro">assert_eq!</span>(-x, Complex::new(-<span class="number">5.0</span>, -<span class="number">9.0</span>));
 
-<span class="comment">// The conjugate negates only the imaginary component.
-// Geometrically this is a reflection across the real axis.
-</span><span class="macro">assert_eq!</span>(x.conjugate(), Complex::new(<span class="number">5.0</span>, -<span class="number">9.0</span>));</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(complex_numbers)%5D%0A%0A%0Afn+main()+%7B%0A++++use+std::num::Complex;%0A++++%0A++++let+x+=+Complex+%7B+re:+5.0,+im:+9.0+%7D;%0A++++let+y+=+Complex::new(2.0,+3.0);%0A++++%0A++++//+Scalar+addition+and+subtraction+operate+on+the+real+component.%0A++++assert_eq!(x+%2B+1.0,+Complex::new(6.0,+9.0));%0A++++assert_eq!(x+-+1.0,+Complex::new(4.0,+9.0));%0A++++%0A++++//+Complex+addition+and+subtraction+operate+on+each+component+separately.%0A++++assert_eq!(x+%2B+y,+Complex::new(7.0,+12.0));%0A++++assert_eq!(x+-+y,+Complex::new(3.0,+6.0));%0A++++%0A++++//+Negation+occurs+on+both+components.%0A++++//+Geometrically+this+is+a+rotation+by+180+degrees.%0A++++assert_eq!(-x,+Complex::new(-5.0,+-9.0));%0A++++%0A++++//+The+conjugate+negates+only+the+imaginary+component.%0A++++//+Geometrically+this+is+a+reflection+across+the+real+axis.%0A++++assert_eq!(x.conjugate(),+Complex::new(5.0,+-9.0));%0A%7D&amp;version=nightly&amp;edition=2024"></a></div><h2 id="浮点复数的乘法和除法"><a class="doc-anchor" href="#%E6%B5%AE%E7%82%B9%E5%A4%8D%E6%95%B0%E7%9A%84%E4%B9%98%E6%B3%95%E5%92%8C%E9%99%A4%E6%B3%95">§</a><a id="complex-multiplication-and-division-of-floating-points"></a>浮点复数的乘法和除法</h2>
+<span class="comment">// 求共轭只会把虚部取负。
+// 从几何上看，这是关于实轴的镜像反射。
+</span><span class="macro">assert_eq!</span>(x.conjugate(), Complex::new(<span class="number">5.0</span>, -<span class="number">9.0</span>));</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(complex_numbers)%5D%0A%0A%0Afn+main()+%7B%0A++++use+std::num::Complex;%0A++++%0A++++let+x+=+Complex+%7B+re:+5.0,+im:+9.0+%7D;%0A++++let+y+=+Complex::new(2.0,+3.0);%0A++++%0A++++//+%E6%A0%87%E9%87%8F%EF%BC%88%E6%99%AE%E9%80%9A%E7%9A%84%E6%95%B0%EF%BC%89%E7%9A%84%E5%8A%A0%E6%B3%95%E5%92%8C%E5%87%8F%E6%B3%95%E4%BD%9C%E7%94%A8%E5%9C%A8%E5%AE%9E%E9%83%A8%E4%B8%8A%E3%80%82%0A++++assert_eq!(x+%2B+1.0,+Complex::new(6.0,+9.0));%0A++++assert_eq!(x+-+1.0,+Complex::new(4.0,+9.0));%0A++++%0A++++//+%E5%A4%8D%E6%95%B0%E7%9A%84%E5%8A%A0%E6%B3%95%E5%92%8C%E5%87%8F%E6%B3%95%E5%88%86%E5%88%AB%E4%BD%9C%E7%94%A8%E5%9C%A8%E5%90%84%E4%B8%AA%E5%88%86%E9%87%8F%E4%B8%8A%E3%80%82%0A++++assert_eq!(x+%2B+y,+Complex::new(7.0,+12.0));%0A++++assert_eq!(x+-+y,+Complex::new(3.0,+6.0));%0A++++%0A++++//+%E5%8F%96%E8%B4%9F%E4%BC%9A%E5%90%8C%E6%97%B6%E4%BD%9C%E7%94%A8%E5%9C%A8%E4%B8%A4%E4%B8%AA%E5%88%86%E9%87%8F%E4%B8%8A%E3%80%82%0A++++//+%E4%BB%8E%E5%87%A0%E4%BD%95%E4%B8%8A%E7%9C%8B%EF%BC%8C%E8%BF%99%E6%98%AF%E6%97%8B%E8%BD%AC+180+%E5%BA%A6%E3%80%82%0A++++assert_eq!(-x,+Complex::new(-5.0,+-9.0));%0A++++%0A++++//+%E6%B1%82%E5%85%B1%E8%BD%AD%E5%8F%AA%E4%BC%9A%E6%8A%8A%E8%99%9A%E9%83%A8%E5%8F%96%E8%B4%9F%E3%80%82%0A++++//+%E4%BB%8E%E5%87%A0%E4%BD%95%E4%B8%8A%E7%9C%8B%EF%BC%8C%E8%BF%99%E6%98%AF%E5%85%B3%E4%BA%8E%E5%AE%9E%E8%BD%B4%E7%9A%84%E9%95%9C%E5%83%8F%E5%8F%8D%E5%B0%84%E3%80%82%0A++++assert_eq!(x.conjugate(),+Complex::new(5.0,+-9.0));%0A%7D&amp;version=nightly&amp;edition=2024"></a></div><h2 id="浮点复数的乘法和除法"><a class="doc-anchor" href="#%E6%B5%AE%E7%82%B9%E5%A4%8D%E6%95%B0%E7%9A%84%E4%B9%98%E6%B3%95%E5%92%8C%E9%99%A4%E6%B3%95">§</a><a id="complex-multiplication-and-division-of-floating-points"></a>浮点复数的乘法和除法</h2>
 <p>乘法和除法按照教科书上的公式来做，只是它们会试图
 修正计算过程中间步骤的溢出（结果超出了能表示的范围）。</p>
 <p>这种做法和 C 标准是一致的，不过这个标准并没有明确规定应该在什么时候
@@ -40,7 +40,7 @@
 <span class="macro">assert_eq!</span>(Complex::new(<span class="number">1.0</span>, <span class="number">2.0</span>) * Complex::new(<span class="number">3.0</span>, <span class="number">4.0</span>), Complex::new(-<span class="number">5.0</span>, <span class="number">10.0</span>));
 <span class="macro">assert_eq!</span>(Complex::new(<span class="number">2.0</span>, <span class="number">11.0</span>) / Complex::new(<span class="number">2.0</span>, <span class="number">1.0</span>), Complex::new(<span class="number">3.0</span>, <span class="number">4.0</span>));
 
-<span class="comment">// The textbook algorithm would return NaN + NaNi for these inputs.
+<span class="comment">// 按教科书上的算法，对这些输入会得到 NaN + NaNi。
 </span><span class="macro">assert_eq!</span>(
     Complex::new(<span class="number">1.0</span>, <span class="number">0.0</span>) * Complex::new(f64::INFINITY, f64::INFINITY),
     Complex::new(f64::INFINITY, f64::INFINITY)
@@ -48,7 +48,7 @@
 <span class="macro">assert_eq!</span>(
     Complex::new(<span class="number">1.0</span>, <span class="number">1.0</span>) / Complex::new(f64::INFINITY, <span class="number">0.0</span>),
     Complex::new(<span class="number">0.0</span>, <span class="number">0.0</span>)
-);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(complex_numbers)%5D%0A%0A%0Afn+main()+%7B%0A++++use+std::num::Complex;%0A++++%0A++++assert_eq!(Complex::new(1.0,+2.0)+*+Complex::new(3.0,+4.0),+Complex::new(-5.0,+10.0));%0A++++assert_eq!(Complex::new(2.0,+11.0)+/+Complex::new(2.0,+1.0),+Complex::new(3.0,+4.0));%0A++++%0A++++//+The+textbook+algorithm+would+return+NaN+%2B+NaNi+for+these+inputs.%0A++++assert_eq!(%0A++++++++Complex::new(1.0,+0.0)+*+Complex::new(f64::INFINITY,+f64::INFINITY),%0A++++++++Complex::new(f64::INFINITY,+f64::INFINITY)%0A++++);%0A++++assert_eq!(%0A++++++++Complex::new(1.0,+1.0)+/+Complex::new(f64::INFINITY,+0.0),%0A++++++++Complex::new(0.0,+0.0)%0A++++);%0A%7D&amp;version=nightly&amp;edition=2024"></a></div><h2 id="ffi-兼容性"><a class="doc-anchor" href="#ffi-%E5%85%BC%E5%AE%B9%E6%80%A7">§</a><a id="ffi-compatibility"></a>FFI 兼容性</h2>
+);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(complex_numbers)%5D%0A%0A%0Afn+main()+%7B%0A++++use+std::num::Complex;%0A++++%0A++++assert_eq!(Complex::new(1.0,+2.0)+*+Complex::new(3.0,+4.0),+Complex::new(-5.0,+10.0));%0A++++assert_eq!(Complex::new(2.0,+11.0)+/+Complex::new(2.0,+1.0),+Complex::new(3.0,+4.0));%0A++++%0A++++//+%E6%8C%89%E6%95%99%E7%A7%91%E4%B9%A6%E4%B8%8A%E7%9A%84%E7%AE%97%E6%B3%95%EF%BC%8C%E5%AF%B9%E8%BF%99%E4%BA%9B%E8%BE%93%E5%85%A5%E4%BC%9A%E5%BE%97%E5%88%B0+NaN+%2B+NaNi%E3%80%82%0A++++assert_eq!(%0A++++++++Complex::new(1.0,+0.0)+*+Complex::new(f64::INFINITY,+f64::INFINITY),%0A++++++++Complex::new(f64::INFINITY,+f64::INFINITY)%0A++++);%0A++++assert_eq!(%0A++++++++Complex::new(1.0,+1.0)+/+Complex::new(f64::INFINITY,+0.0),%0A++++++++Complex::new(0.0,+0.0)%0A++++);%0A%7D&amp;version=nightly&amp;edition=2024"></a></div><h2 id="ffi-兼容性"><a class="doc-anchor" href="#ffi-%E5%85%BC%E5%AE%B9%E6%80%A7">§</a><a id="ffi-compatibility"></a>FFI 兼容性</h2>
 <p>下面这些类型保证在布局（数据在内存里怎样排布）和 ABI（二进制接口，编译好的代码之间互相调用、传递数据时要遵守的约定）两方面，都与平台上的 <code>_Complex</code> 完全一致：</p>
 <ul>
 <li><code>Complex&lt;</code><a href="../ffi/type.c_float.html" title="type std::ffi::c_float"><code>c_float</code></a><code>&gt;</code></li>

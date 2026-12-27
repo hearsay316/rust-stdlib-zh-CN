@@ -63,9 +63,9 @@
 <a href=#63 id=63 data-nosnippet>63</a>/// let localhost = Ipv4Addr::new(127, 0, 0, 1);
 <a href=#64 id=64 data-nosnippet>64</a>/// assert_eq!("127.0.0.1".parse(), Ok(localhost));
 <a href=#65 id=65 data-nosnippet>65</a>/// assert_eq!(localhost.is_loopback(), true);
-<a href=#66 id=66 data-nosnippet>66</a>/// assert!("012.004.002.000".parse::&lt;Ipv4Addr&gt;().is_err()); // all octets are in octal
-<a href=#67 id=67 data-nosnippet>67</a>/// assert!("0000000.0.0.0".parse::&lt;Ipv4Addr&gt;().is_err()); // first octet is a zero in octal
-<a href=#68 id=68 data-nosnippet>68</a>/// assert!("0xcb.0x0.0x71.0x00".parse::&lt;Ipv4Addr&gt;().is_err()); // all octets are in hex
+<a href=#66 id=66 data-nosnippet>66</a>/// assert!("012.004.002.000".parse::&lt;Ipv4Addr&gt;().is_err()); // 所有八位组（点分开的每一段）都是八进制
+<a href=#67 id=67 data-nosnippet>67</a>/// assert!("0000000.0.0.0".parse::&lt;Ipv4Addr&gt;().is_err()); // 第一个八位组是八进制的零
+<a href=#68 id=68 data-nosnippet>68</a>/// assert!("0xcb.0x0.0x71.0x00".parse::&lt;Ipv4Addr&gt;().is_err()); // 所有八位组都是十六进制
 <a href=#69 id=69 data-nosnippet>69</a>/// ```
 <a href=#70 id=70 data-nosnippet>70</a></span><span class="attr">#[rustc_diagnostic_item = <span class="string">"Ipv4Addr"</span>]
 <a href=#71 id=71 data-nosnippet>71</a>#[derive(Copy)]
@@ -198,10 +198,10 @@
 <a href=#198 id=198 data-nosnippet>198</a>/// use std::net::Ipv6Addr;
 <a href=#199 id=199 data-nosnippet>199</a>/// use std::net::Ipv6MulticastScope::*;
 <a href=#200 id=200 data-nosnippet>200</a>///
-<a href=#201 id=201 data-nosnippet>201</a>/// // An IPv6 multicast address with global scope (`ff0e::`).
+<a href=#201 id=201 data-nosnippet>201</a>/// // 一个全局范围的 IPv6 多播（一次发给一组主机）地址（`ff0e::`）。
 <a href=#202 id=202 data-nosnippet>202</a>/// let address = Ipv6Addr::new(0xff0e, 0, 0, 0, 0, 0, 0, 0);
 <a href=#203 id=203 data-nosnippet>203</a>///
-<a href=#204 id=204 data-nosnippet>204</a>/// // Will print "Global scope".
+<a href=#204 id=204 data-nosnippet>204</a>/// // 会打印 "Global scope"。
 <a href=#205 id=205 data-nosnippet>205</a>/// match address.multicast_scope() {
 <a href=#206 id=206 data-nosnippet>206</a>///     Some(InterfaceLocal) =&gt; println!("Interface-Local scope"),
 <a href=#207 id=207 data-nosnippet>207</a>///     Some(LinkLocal) =&gt; println!("Link-Local scope"),
@@ -875,44 +875,44 @@
 <a href=#875 id=875 data-nosnippet>875</a>    ///
 <a href=#876 id=876 data-nosnippet>876</a>    /// use std::net::Ipv4Addr;
 <a href=#877 id=877 data-nosnippet>877</a>    ///
-<a href=#878 id=878 data-nosnippet>878</a>    /// // Most IPv4 addresses are globally reachable:
+<a href=#878 id=878 data-nosnippet>878</a>    /// // 大多数 IPv4 地址都能从全球访问到：
 <a href=#879 id=879 data-nosnippet>879</a>    /// assert_eq!(Ipv4Addr::new(80, 9, 12, 3).is_global(), true);
 <a href=#880 id=880 data-nosnippet>880</a>    ///
-<a href=#881 id=881 data-nosnippet>881</a>    /// // However some addresses have been assigned a special meaning
-<a href=#882 id=882 data-nosnippet>882</a>    /// // that makes them not globally reachable. Some examples are:
+<a href=#881 id=881 data-nosnippet>881</a>    /// // 不过，有些地址被赋予了特殊含义，
+<a href=#882 id=882 data-nosnippet>882</a>    /// // 因此它们不能从全球访问到。举几个例子：
 <a href=#883 id=883 data-nosnippet>883</a>    ///
-<a href=#884 id=884 data-nosnippet>884</a>    /// // The unspecified address (`0.0.0.0`)
+<a href=#884 id=884 data-nosnippet>884</a>    /// // 未指定地址（`0.0.0.0`）
 <a href=#885 id=885 data-nosnippet>885</a>    /// assert_eq!(Ipv4Addr::UNSPECIFIED.is_global(), false);
 <a href=#886 id=886 data-nosnippet>886</a>    ///
-<a href=#887 id=887 data-nosnippet>887</a>    /// // Addresses reserved for private use (`10.0.0.0/8`, `172.16.0.0/12`, 192.168.0.0/16)
+<a href=#887 id=887 data-nosnippet>887</a>    /// // 保留给私有网络（内部网络）使用的地址（`10.0.0.0/8`, `172.16.0.0/12`, 192.168.0.0/16）
 <a href=#888 id=888 data-nosnippet>888</a>    /// assert_eq!(Ipv4Addr::new(10, 254, 0, 0).is_global(), false);
 <a href=#889 id=889 data-nosnippet>889</a>    /// assert_eq!(Ipv4Addr::new(192, 168, 10, 65).is_global(), false);
 <a href=#890 id=890 data-nosnippet>890</a>    /// assert_eq!(Ipv4Addr::new(172, 16, 10, 65).is_global(), false);
 <a href=#891 id=891 data-nosnippet>891</a>    ///
-<a href=#892 id=892 data-nosnippet>892</a>    /// // Addresses in the shared address space (`100.64.0.0/10`)
+<a href=#892 id=892 data-nosnippet>892</a>    /// // 共享地址空间（`100.64.0.0/10`）里的地址
 <a href=#893 id=893 data-nosnippet>893</a>    /// assert_eq!(Ipv4Addr::new(100, 100, 0, 0).is_global(), false);
 <a href=#894 id=894 data-nosnippet>894</a>    ///
-<a href=#895 id=895 data-nosnippet>895</a>    /// // The loopback addresses (`127.0.0.0/8`)
+<a href=#895 id=895 data-nosnippet>895</a>    /// // 环回地址（本机发给自己的地址，`127.0.0.0/8`）
 <a href=#896 id=896 data-nosnippet>896</a>    /// assert_eq!(Ipv4Addr::LOCALHOST.is_global(), false);
 <a href=#897 id=897 data-nosnippet>897</a>    ///
-<a href=#898 id=898 data-nosnippet>898</a>    /// // Link-local addresses (`169.254.0.0/16`)
+<a href=#898 id=898 data-nosnippet>898</a>    /// // 链路本地地址（只在直接相连的网络里有效，`169.254.0.0/16`）
 <a href=#899 id=899 data-nosnippet>899</a>    /// assert_eq!(Ipv4Addr::new(169, 254, 45, 1).is_global(), false);
 <a href=#900 id=900 data-nosnippet>900</a>    ///
-<a href=#901 id=901 data-nosnippet>901</a>    /// // Addresses reserved for documentation (`192.0.2.0/24`, `198.51.100.0/24`, `203.0.113.0/24`)
+<a href=#901 id=901 data-nosnippet>901</a>    /// // 保留给文档示例使用的地址（`192.0.2.0/24`, `198.51.100.0/24`, `203.0.113.0/24`）
 <a href=#902 id=902 data-nosnippet>902</a>    /// assert_eq!(Ipv4Addr::new(192, 0, 2, 255).is_global(), false);
 <a href=#903 id=903 data-nosnippet>903</a>    /// assert_eq!(Ipv4Addr::new(198, 51, 100, 65).is_global(), false);
 <a href=#904 id=904 data-nosnippet>904</a>    /// assert_eq!(Ipv4Addr::new(203, 0, 113, 6).is_global(), false);
 <a href=#905 id=905 data-nosnippet>905</a>    ///
-<a href=#906 id=906 data-nosnippet>906</a>    /// // Addresses reserved for benchmarking (`198.18.0.0/15`)
+<a href=#906 id=906 data-nosnippet>906</a>    /// // 保留给基准测试（性能测试）使用的地址（`198.18.0.0/15`）
 <a href=#907 id=907 data-nosnippet>907</a>    /// assert_eq!(Ipv4Addr::new(198, 18, 0, 0).is_global(), false);
 <a href=#908 id=908 data-nosnippet>908</a>    ///
-<a href=#909 id=909 data-nosnippet>909</a>    /// // Reserved addresses (`240.0.0.0/4`)
+<a href=#909 id=909 data-nosnippet>909</a>    /// // 保留地址（`240.0.0.0/4`）
 <a href=#910 id=910 data-nosnippet>910</a>    /// assert_eq!(Ipv4Addr::new(250, 10, 20, 30).is_global(), false);
 <a href=#911 id=911 data-nosnippet>911</a>    ///
-<a href=#912 id=912 data-nosnippet>912</a>    /// // The broadcast address (`255.255.255.255`)
+<a href=#912 id=912 data-nosnippet>912</a>    /// // 广播地址（发给网络里所有设备的地址，`255.255.255.255`）
 <a href=#913 id=913 data-nosnippet>913</a>    /// assert_eq!(Ipv4Addr::BROADCAST.is_global(), false);
 <a href=#914 id=914 data-nosnippet>914</a>    ///
-<a href=#915 id=915 data-nosnippet>915</a>    /// // For a complete overview see the IANA IPv4 Special-Purpose Address Registry.
+<a href=#915 id=915 data-nosnippet>915</a>    /// // 完整的概览请参阅 IANA IPv4 特殊用途地址注册表。
 <a href=#916 id=916 data-nosnippet>916</a>    /// ```
 <a href=#917 id=917 data-nosnippet>917</a>    </span><span class="attr">#[unstable(feature = <span class="string">"ip"</span>, issue = <span class="string">"27709"</span>)]
 <a href=#918 id=918 data-nosnippet>918</a>    #[must_use]
@@ -1012,7 +1012,7 @@
 <a href=#1012 id=1012 data-nosnippet>1012</a>    /// assert_eq!(Ipv4Addr::new(255, 255, 255, 254).is_reserved(), true);
 <a href=#1013 id=1013 data-nosnippet>1013</a>    ///
 <a href=#1014 id=1014 data-nosnippet>1014</a>    /// assert_eq!(Ipv4Addr::new(239, 255, 255, 255).is_reserved(), false);
-<a href=#1015 id=1015 data-nosnippet>1015</a>    /// // The broadcast address is not considered as reserved for future use by this implementation
+<a href=#1015 id=1015 data-nosnippet>1015</a>    /// // 在这个实现里，广播地址不算作“保留以备将来使用”
 <a href=#1016 id=1016 data-nosnippet>1016</a>    /// assert_eq!(Ipv4Addr::new(255, 255, 255, 255).is_reserved(), false);
 <a href=#1017 id=1017 data-nosnippet>1017</a>    /// ```
 <a href=#1018 id=1018 data-nosnippet>1018</a>    </span><span class="attr">#[unstable(feature = <span class="string">"ip"</span>, issue = <span class="string">"27709"</span>)]
@@ -1654,35 +1654,35 @@
 <a href=#1654 id=1654 data-nosnippet>1654</a>    ///
 <a href=#1655 id=1655 data-nosnippet>1655</a>    /// use std::net::Ipv6Addr;
 <a href=#1656 id=1656 data-nosnippet>1656</a>    ///
-<a href=#1657 id=1657 data-nosnippet>1657</a>    /// // Most IPv6 addresses are globally reachable:
+<a href=#1657 id=1657 data-nosnippet>1657</a>    /// // 大多数 IPv6 地址都能从全球访问到：
 <a href=#1658 id=1658 data-nosnippet>1658</a>    /// assert_eq!(Ipv6Addr::new(0x26, 0, 0x1c9, 0, 0, 0xafc8, 0x10, 0x1).is_global(), true);
 <a href=#1659 id=1659 data-nosnippet>1659</a>    ///
-<a href=#1660 id=1660 data-nosnippet>1660</a>    /// // However some addresses have been assigned a special meaning
-<a href=#1661 id=1661 data-nosnippet>1661</a>    /// // that makes them not globally reachable. Some examples are:
+<a href=#1660 id=1660 data-nosnippet>1660</a>    /// // 不过，有些地址被赋予了特殊含义，
+<a href=#1661 id=1661 data-nosnippet>1661</a>    /// // 因此它们不能从全球访问到。举几个例子：
 <a href=#1662 id=1662 data-nosnippet>1662</a>    ///
-<a href=#1663 id=1663 data-nosnippet>1663</a>    /// // The unspecified address (`::`)
+<a href=#1663 id=1663 data-nosnippet>1663</a>    /// // 未指定地址（`::`）
 <a href=#1664 id=1664 data-nosnippet>1664</a>    /// assert_eq!(Ipv6Addr::UNSPECIFIED.is_global(), false);
 <a href=#1665 id=1665 data-nosnippet>1665</a>    ///
-<a href=#1666 id=1666 data-nosnippet>1666</a>    /// // The loopback address (`::1`)
+<a href=#1666 id=1666 data-nosnippet>1666</a>    /// // 环回地址（`::1`）
 <a href=#1667 id=1667 data-nosnippet>1667</a>    /// assert_eq!(Ipv6Addr::LOCALHOST.is_global(), false);
 <a href=#1668 id=1668 data-nosnippet>1668</a>    ///
-<a href=#1669 id=1669 data-nosnippet>1669</a>    /// // IPv4-mapped addresses (`::ffff:0:0/96`)
+<a href=#1669 id=1669 data-nosnippet>1669</a>    /// // IPv4 映射地址（把 IPv4 地址写成 IPv6 的形式，`::ffff:0:0/96`）
 <a href=#1670 id=1670 data-nosnippet>1670</a>    /// assert_eq!(Ipv6Addr::new(0, 0, 0, 0, 0, 0xffff, 0xc00a, 0x2ff).is_global(), false);
 <a href=#1671 id=1671 data-nosnippet>1671</a>    ///
-<a href=#1672 id=1672 data-nosnippet>1672</a>    /// // Addresses reserved for benchmarking (`2001:2::/48`)
+<a href=#1672 id=1672 data-nosnippet>1672</a>    /// // 保留给基准测试使用的地址（`2001:2::/48`）
 <a href=#1673 id=1673 data-nosnippet>1673</a>    /// assert_eq!(Ipv6Addr::new(0x2001, 2, 0, 0, 0, 0, 0, 1).is_global(), false);
 <a href=#1674 id=1674 data-nosnippet>1674</a>    ///
-<a href=#1675 id=1675 data-nosnippet>1675</a>    /// // Addresses reserved for documentation (`2001:db8::/32` and `3fff::/20`)
+<a href=#1675 id=1675 data-nosnippet>1675</a>    /// // 保留给文档示例使用的地址（`2001:db8::/32` 和 `3fff::/20`）
 <a href=#1676 id=1676 data-nosnippet>1676</a>    /// assert_eq!(Ipv6Addr::new(0x2001, 0xdb8, 0, 0, 0, 0, 0, 1).is_global(), false);
 <a href=#1677 id=1677 data-nosnippet>1677</a>    /// assert_eq!(Ipv6Addr::new(0x3fff, 0, 0, 0, 0, 0, 0, 0).is_global(), false);
 <a href=#1678 id=1678 data-nosnippet>1678</a>    ///
-<a href=#1679 id=1679 data-nosnippet>1679</a>    /// // Unique local addresses (`fc00::/7`)
+<a href=#1679 id=1679 data-nosnippet>1679</a>    /// // 唯一本地地址（内部网络专用，`fc00::/7`）
 <a href=#1680 id=1680 data-nosnippet>1680</a>    /// assert_eq!(Ipv6Addr::new(0xfc02, 0, 0, 0, 0, 0, 0, 1).is_global(), false);
 <a href=#1681 id=1681 data-nosnippet>1681</a>    ///
-<a href=#1682 id=1682 data-nosnippet>1682</a>    /// // Unicast addresses with link-local scope (`fe80::/10`)
+<a href=#1682 id=1682 data-nosnippet>1682</a>    /// // 属于链路本地范围的单播（只发给一台设备）地址（`fe80::/10`）
 <a href=#1683 id=1683 data-nosnippet>1683</a>    /// assert_eq!(Ipv6Addr::new(0xfe81, 0, 0, 0, 0, 0, 0, 1).is_global(), false);
 <a href=#1684 id=1684 data-nosnippet>1684</a>    ///
-<a href=#1685 id=1685 data-nosnippet>1685</a>    /// // For a complete overview see the IANA IPv6 Special-Purpose Address Registry.
+<a href=#1685 id=1685 data-nosnippet>1685</a>    /// // 完整的概览请参阅 IANA IPv6 特殊用途地址注册表。
 <a href=#1686 id=1686 data-nosnippet>1686</a>    /// ```
 <a href=#1687 id=1687 data-nosnippet>1687</a>    </span><span class="attr">#[unstable(feature = <span class="string">"ip"</span>, issue = <span class="string">"27709"</span>)]
 <a href=#1688 id=1688 data-nosnippet>1688</a>    #[must_use]
@@ -1760,11 +1760,11 @@
 <a href=#1760 id=1760 data-nosnippet>1760</a>    ///
 <a href=#1761 id=1761 data-nosnippet>1761</a>    /// use std::net::Ipv6Addr;
 <a href=#1762 id=1762 data-nosnippet>1762</a>    ///
-<a href=#1763 id=1763 data-nosnippet>1763</a>    /// // The unspecified and loopback addresses are unicast.
+<a href=#1763 id=1763 data-nosnippet>1763</a>    /// // 未指定地址和环回地址都是单播地址。
 <a href=#1764 id=1764 data-nosnippet>1764</a>    /// assert_eq!(Ipv6Addr::UNSPECIFIED.is_unicast(), true);
 <a href=#1765 id=1765 data-nosnippet>1765</a>    /// assert_eq!(Ipv6Addr::LOCALHOST.is_unicast(), true);
 <a href=#1766 id=1766 data-nosnippet>1766</a>    ///
-<a href=#1767 id=1767 data-nosnippet>1767</a>    /// // Any address that is not a multicast address (`ff00::/8`) is unicast.
+<a href=#1767 id=1767 data-nosnippet>1767</a>    /// // 任何不是多播地址（`ff00::/8`）的地址都是单播地址。
 <a href=#1768 id=1768 data-nosnippet>1768</a>    /// assert_eq!(Ipv6Addr::new(0x2001, 0xdb8, 0, 0, 0, 0, 0, 0).is_unicast(), true);
 <a href=#1769 id=1769 data-nosnippet>1769</a>    /// assert_eq!(Ipv6Addr::new(0xff00, 0, 0, 0, 0, 0, 0, 0).is_unicast(), false);
 <a href=#1770 id=1770 data-nosnippet>1770</a>    /// ```
@@ -1806,14 +1806,14 @@
 <a href=#1806 id=1806 data-nosnippet>1806</a>    /// ```
 <a href=#1807 id=1807 data-nosnippet>1807</a>    /// use std::net::Ipv6Addr;
 <a href=#1808 id=1808 data-nosnippet>1808</a>    ///
-<a href=#1809 id=1809 data-nosnippet>1809</a>    /// // The loopback address (`::1`) does not actually have link-local scope.
+<a href=#1809 id=1809 data-nosnippet>1809</a>    /// // 环回地址（`::1`）其实并不属于链路本地范围。
 <a href=#1810 id=1810 data-nosnippet>1810</a>    /// assert_eq!(Ipv6Addr::LOCALHOST.is_unicast_link_local(), false);
 <a href=#1811 id=1811 data-nosnippet>1811</a>    ///
-<a href=#1812 id=1812 data-nosnippet>1812</a>    /// // Only addresses in `fe80::/10` have link-local scope.
+<a href=#1812 id=1812 data-nosnippet>1812</a>    /// // 只有 `fe80::/10` 里的地址才属于链路本地范围。
 <a href=#1813 id=1813 data-nosnippet>1813</a>    /// assert_eq!(Ipv6Addr::new(0x2001, 0xdb8, 0, 0, 0, 0, 0, 0).is_unicast_link_local(), false);
 <a href=#1814 id=1814 data-nosnippet>1814</a>    /// assert_eq!(Ipv6Addr::new(0xfe80, 0, 0, 0, 0, 0, 0, 0).is_unicast_link_local(), true);
 <a href=#1815 id=1815 data-nosnippet>1815</a>    ///
-<a href=#1816 id=1816 data-nosnippet>1816</a>    /// // Addresses outside the stricter `fe80::/64` also have link-local scope.
+<a href=#1816 id=1816 data-nosnippet>1816</a>    /// // 在更严格的 `fe80::/64` 之外的地址也属于链路本地范围。
 <a href=#1817 id=1817 data-nosnippet>1817</a>    /// assert_eq!(Ipv6Addr::new(0xfe80, 0, 0, 1, 0, 0, 0, 0).is_unicast_link_local(), true);
 <a href=#1818 id=1818 data-nosnippet>1818</a>    /// assert_eq!(Ipv6Addr::new(0xfe81, 0, 0, 0, 0, 0, 0, 0).is_unicast_link_local(), true);
 <a href=#1819 id=1819 data-nosnippet>1819</a>    /// ```

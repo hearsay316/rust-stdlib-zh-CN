@@ -27,10 +27,10 @@
 <a href="../ops/trait.Deref.html#deref-coercion" title="trait core::ops::Deref"><code>Deref</code> 强制转换</a>：</p>
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">let </span>x = Box::new(<span class="number">5i32</span>);
-<span class="comment">// Avoid this:
+<span class="comment">// 避免这样写：
 // let y: &amp;i32 = x.as_ref();
-// Better just write:
-</span><span class="kw">let </span>y: <span class="kw-2">&amp;</span>i32 = <span class="kw-2">&amp;</span>x;</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++let+x+=+Box::new(5i32);%0A++++//+Avoid+this:%0A++++//+let+y:+%26i32+=+x.as_ref();%0A++++//+Better+just+write:%0A++++let+y:+%26i32+=+%26x;%0A%7D&amp;edition=2024"></a></div>
+// 直接这样写更好：
+</span><span class="kw">let </span>y: <span class="kw-2">&amp;</span>i32 = <span class="kw-2">&amp;</span>x;</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++let+x+=+Box::new(5i32);%0A++++//+%E9%81%BF%E5%85%8D%E8%BF%99%E6%A0%B7%E5%86%99%EF%BC%9A%0A++++//+let+y:+%26i32+=+x.as_ref();%0A++++//+%E7%9B%B4%E6%8E%A5%E8%BF%99%E6%A0%B7%E5%86%99%E6%9B%B4%E5%A5%BD%EF%BC%9A%0A++++let+y:+%26i32+=+%26x;%0A%7D&amp;edition=2024"></a></div>
 <p>实现了 <a href="../ops/trait.Deref.html" title="trait core::ops::Deref"><code>Deref</code></a> 的类型，可以考虑按下面的方式实现 <code>AsRef&lt;T&gt;</code>：</p>
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">impl</span>&lt;T&gt; AsRef&lt;T&gt; <span class="kw">for </span>SomeType

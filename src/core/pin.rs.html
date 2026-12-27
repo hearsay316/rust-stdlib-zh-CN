@@ -69,9 +69,9 @@
 <a href=#69 id=69 data-nosnippet>69</a>//! struct AddrTracker(Option&lt;usize&gt;);
 <a href=#70 id=70 data-nosnippet>70</a>//!
 <a href=#71 id=71 data-nosnippet>71</a>//! impl AddrTracker {
-<a href=#72 id=72 data-nosnippet>72</a>//!     // If we haven't checked the addr of self yet, store the current
-<a href=#73 id=73 data-nosnippet>73</a>//!     // address. If we have, confirm that the current address is the same
-<a href=#74 id=74 data-nosnippet>74</a>//!     // as it was last time, or else panic.
+<a href=#72 id=72 data-nosnippet>72</a>//!     // 如果还没有检查过 self 的地址，就记下当前的
+<a href=#73 id=73 data-nosnippet>73</a>//!     // 地址。如果已经检查过，就确认当前的地址与
+<a href=#74 id=74 data-nosnippet>74</a>//!     // 上一次相同，否则 panic。
 <a href=#75 id=75 data-nosnippet>75</a>//!     fn check_for_move(&amp;mut self) {
 <a href=#76 id=76 data-nosnippet>76</a>//!         let current_addr = self as *mut Self as usize;
 <a href=#77 id=77 data-nosnippet>77</a>//!         match self.0 {
@@ -81,15 +81,15 @@
 <a href=#81 id=81 data-nosnippet>81</a>//!     }
 <a href=#82 id=82 data-nosnippet>82</a>//! }
 <a href=#83 id=83 data-nosnippet>83</a>//!
-<a href=#84 id=84 data-nosnippet>84</a>//! // Create a tracker and store the initial address
+<a href=#84 id=84 data-nosnippet>84</a>//! // 创建一个跟踪器，并记下初始地址
 <a href=#85 id=85 data-nosnippet>85</a>//! let mut tracker = AddrTracker::default();
 <a href=#86 id=86 data-nosnippet>86</a>//! tracker.check_for_move();
 <a href=#87 id=87 data-nosnippet>87</a>//!
-<a href=#88 id=88 data-nosnippet>88</a>//! // Here we shadow the variable. This carries a semantic move, and may therefore also
-<a href=#89 id=89 data-nosnippet>89</a>//! // come with a mechanical memory *move*
+<a href=#88 id=88 data-nosnippet>88</a>//! // 这里我们遮蔽（用同名新变量盖住旧变量）了这个变量。这代表一次语义上的移动，因此也可能
+<a href=#89 id=89 data-nosnippet>89</a>//! // 带来一次物理上的内存*移动*
 <a href=#90 id=90 data-nosnippet>90</a>//! let mut tracker = tracker;
 <a href=#91 id=91 data-nosnippet>91</a>//!
-<a href=#92 id=92 data-nosnippet>92</a>//! // May panic!
+<a href=#92 id=92 data-nosnippet>92</a>//! // 可能会 panic！
 <a href=#93 id=93 data-nosnippet>93</a>//! // tracker.check_for_move();
 <a href=#94 id=94 data-nosnippet>94</a>//! ```
 <a href=#95 id=95 data-nosnippet>95</a>//!
@@ -293,9 +293,9 @@
 <a href=#293 id=293 data-nosnippet>293</a>//! #[derive(Default)]
 <a href=#294 id=294 data-nosnippet>294</a>//! struct AddrTracker {
 <a href=#295 id=295 data-nosnippet>295</a>//!     prev_addr: Option&lt;usize&gt;,
-<a href=#296 id=296 data-nosnippet>296</a>//!     // remove auto-implemented `Unpin` bound to mark this type as having some
-<a href=#297 id=297 data-nosnippet>297</a>//!     // address-sensitive state. This is essential for our expected pinning
-<a href=#298 id=298 data-nosnippet>298</a>//!     // guarantees to work, and is discussed more below.
+<a href=#296 id=296 data-nosnippet>296</a>//!     // 去掉自动实现的 `Unpin` 约束，以表明这个类型带有一些
+<a href=#297 id=297 data-nosnippet>297</a>//!     // 对地址敏感的状态。这对我们期望的固定（pinning）
+<a href=#298 id=298 data-nosnippet>298</a>//!     // 保证能够成立必不可少，下文会进一步讨论。
 <a href=#299 id=299 data-nosnippet>299</a>//!     _pin: PhantomPinned,
 <a href=#300 id=300 data-nosnippet>300</a>//! }
 <a href=#301 id=301 data-nosnippet>301</a>//!
@@ -304,7 +304,7 @@
 <a href=#304 id=304 data-nosnippet>304</a>//!         let current_addr = &amp;*self as *const Self as usize;
 <a href=#305 id=305 data-nosnippet>305</a>//!         match self.prev_addr {
 <a href=#306 id=306 data-nosnippet>306</a>//!             None =&gt; {
-<a href=#307 id=307 data-nosnippet>307</a>//!                 // SAFETY: we do not move out of self
+<a href=#307 id=307 data-nosnippet>307</a>//!                 // SAFETY: 我们不会把值从 self 中移出
 <a href=#308 id=308 data-nosnippet>308</a>//!                 let self_data_mut = unsafe { self.get_unchecked_mut() };
 <a href=#309 id=309 data-nosnippet>309</a>//!                 self_data_mut.prev_addr = Some(current_addr);
 <a href=#310 id=310 data-nosnippet>310</a>//!             },
@@ -313,19 +313,19 @@
 <a href=#313 id=313 data-nosnippet>313</a>//!     }
 <a href=#314 id=314 data-nosnippet>314</a>//! }
 <a href=#315 id=315 data-nosnippet>315</a>//!
-<a href=#316 id=316 data-nosnippet>316</a>//! // 1. Create the value, not yet in an address-sensitive state
+<a href=#316 id=316 data-nosnippet>316</a>//! // 1. 创建这个值，此时它还没有进入对地址敏感的状态
 <a href=#317 id=317 data-nosnippet>317</a>//! let tracker = AddrTracker::default();
 <a href=#318 id=318 data-nosnippet>318</a>//!
-<a href=#319 id=319 data-nosnippet>319</a>//! // 2. Pin the value by putting it behind a pinning pointer, thus putting
-<a href=#320 id=320 data-nosnippet>320</a>//! // it into an address-sensitive state
+<a href=#319 id=319 data-nosnippet>319</a>//! // 2. 把这个值放到一个固定指针后面来固定（pin）它，从而使它
+<a href=#320 id=320 data-nosnippet>320</a>//! // 进入对地址敏感的状态
 <a href=#321 id=321 data-nosnippet>321</a>//! let mut ptr_to_pinned_tracker: Pin&lt;&amp;mut AddrTracker&gt; = pin!(tracker);
 <a href=#322 id=322 data-nosnippet>322</a>//! ptr_to_pinned_tracker.as_mut().check_for_move();
 <a href=#323 id=323 data-nosnippet>323</a>//!
-<a href=#324 id=324 data-nosnippet>324</a>//! // Trying to access `tracker` or pass `ptr_to_pinned_tracker` to anything that requires
-<a href=#325 id=325 data-nosnippet>325</a>//! // mutable access to a non-pinned version of it will no longer compile
+<a href=#324 id=324 data-nosnippet>324</a>//! // 试图访问 `tracker`，或者把 `ptr_to_pinned_tracker` 传给任何需要
+<a href=#325 id=325 data-nosnippet>325</a>//! // 以可变方式访问它未固定版本的东西，都不再能通过编译
 <a href=#326 id=326 data-nosnippet>326</a>//!
-<a href=#327 id=327 data-nosnippet>327</a>//! // 3. We can now assume that the tracker value will never be moved, thus
-<a href=#328 id=328 data-nosnippet>328</a>//! // this will never panic!
+<a href=#327 id=327 data-nosnippet>327</a>//! // 3. 现在我们可以认为这个跟踪器的值永远不会被移动，因此
+<a href=#328 id=328 data-nosnippet>328</a>//! // 这永远不会 panic！
 <a href=#329 id=329 data-nosnippet>329</a>//! ptr_to_pinned_tracker.as_mut().check_for_move();
 <a href=#330 id=330 data-nosnippet>330</a>//! ```
 <a href=#331 id=331 data-nosnippet>331</a>//!
@@ -409,62 +409,62 @@
 <a href=#409 id=409 data-nosnippet>409</a>//! use std::marker::PhantomPinned;
 <a href=#410 id=410 data-nosnippet>410</a>//! use std::ptr::NonNull;
 <a href=#411 id=411 data-nosnippet>411</a>//!
-<a href=#412 id=412 data-nosnippet>412</a>//! /// This is a self-referential struct because `self.slice` points into `self.data`.
+<a href=#412 id=412 data-nosnippet>412</a>//! /// 这是一个自引用（自己的字段指向自己内部）的结构体，因为 `self.slice` 指向 `self.data` 的内部。
 <a href=#413 id=413 data-nosnippet>413</a>//! struct Unmovable {
-<a href=#414 id=414 data-nosnippet>414</a>//!     /// Backing buffer.
+<a href=#414 id=414 data-nosnippet>414</a>//!     /// 底层缓冲区（真正存放数据的地方）。
 <a href=#415 id=415 data-nosnippet>415</a>//!     data: [u8; 64],
-<a href=#416 id=416 data-nosnippet>416</a>//!     /// Points at `self.data` which we know is itself non-null. Raw pointer because we can't do
-<a href=#417 id=417 data-nosnippet>417</a>//!     /// this with a normal reference.
+<a href=#416 id=416 data-nosnippet>416</a>//!     /// 指向 `self.data`，我们知道它本身不为空。用裸指针（不经安全检查的指针）是因为用普通引用
+<a href=#417 id=417 data-nosnippet>417</a>//!     /// 做不到这一点。
 <a href=#418 id=418 data-nosnippet>418</a>//!     slice: NonNull&lt;[u8]&gt;,
-<a href=#419 id=419 data-nosnippet>419</a>//!     /// Suppress `Unpin` so that this cannot be moved out of a `Pin` once constructed.
+<a href=#419 id=419 data-nosnippet>419</a>//!     /// 去掉 `Unpin`，这样它一旦构造完成，就不能再从 `Pin` 里被移出去。
 <a href=#420 id=420 data-nosnippet>420</a>//!     _pin: PhantomPinned,
 <a href=#421 id=421 data-nosnippet>421</a>//! }
 <a href=#422 id=422 data-nosnippet>422</a>//!
 <a href=#423 id=423 data-nosnippet>423</a>//! impl Unmovable {
-<a href=#424 id=424 data-nosnippet>424</a>//!     /// Creates a new `Unmovable`.
+<a href=#424 id=424 data-nosnippet>424</a>//!     /// 创建一个新的 `Unmovable`。
 <a href=#425 id=425 data-nosnippet>425</a>//!     ///
-<a href=#426 id=426 data-nosnippet>426</a>//!     /// To ensure the data doesn't move we place it on the heap behind a pinning Box.
-<a href=#427 id=427 data-nosnippet>427</a>//!     /// Note that the data is pinned, but the `Pin&lt;Box&lt;Self&gt;&gt;` which is pinning it can
-<a href=#428 id=428 data-nosnippet>428</a>//!     /// itself still be moved. This is important because it means we can return the pinning
-<a href=#429 id=429 data-nosnippet>429</a>//!     /// pointer from the function, which is itself a kind of move!
+<a href=#426 id=426 data-nosnippet>426</a>//!     /// 为了确保数据不会移动，我们把它放到堆上，装进一个固定用的 Box 里。
+<a href=#427 id=427 data-nosnippet>427</a>//!     /// 注意，数据被固定了，但负责固定它的 `Pin&lt;Box&lt;Self&gt;&gt;`
+<a href=#428 id=428 data-nosnippet>428</a>//!     /// 自己仍然可以被移动。这很重要，因为它意味着我们可以把这个固定用的
+<a href=#429 id=429 data-nosnippet>429</a>//!     /// 指针从函数中返回，而这本身就是一种移动！
 <a href=#430 id=430 data-nosnippet>430</a>//!     fn new() -&gt; Pin&lt;Box&lt;Self&gt;&gt; {
 <a href=#431 id=431 data-nosnippet>431</a>//!         let res = Unmovable {
 <a href=#432 id=432 data-nosnippet>432</a>//!             data: [0; 64],
-<a href=#433 id=433 data-nosnippet>433</a>//!             // We only create the pointer once the data is in place
-<a href=#434 id=434 data-nosnippet>434</a>//!             // otherwise it will have already moved before we even started.
+<a href=#433 id=433 data-nosnippet>433</a>//!             // 我们等数据就位之后才创建这个指针，
+<a href=#434 id=434 data-nosnippet>434</a>//!             // 否则它在开始之前就已经移动过了。
 <a href=#435 id=435 data-nosnippet>435</a>//!             slice: NonNull::from(&amp;[]),
 <a href=#436 id=436 data-nosnippet>436</a>//!             _pin: PhantomPinned,
 <a href=#437 id=437 data-nosnippet>437</a>//!         };
-<a href=#438 id=438 data-nosnippet>438</a>//!         // First we put the data in a box, which will be its final resting place
+<a href=#438 id=438 data-nosnippet>438</a>//!         // 首先我们把数据放进一个 Box 里，这里就是它最终的安身之处
 <a href=#439 id=439 data-nosnippet>439</a>//!         let mut boxed = Box::new(res);
 <a href=#440 id=440 data-nosnippet>440</a>//!
-<a href=#441 id=441 data-nosnippet>441</a>//!         // Then we make the slice field point to the proper part of that boxed data.
-<a href=#442 id=442 data-nosnippet>442</a>//!         // From now on we need to make sure we don't move the boxed data.
+<a href=#441 id=441 data-nosnippet>441</a>//!         // 然后让 slice 字段指向 box 里那份数据中正确的部分。
+<a href=#442 id=442 data-nosnippet>442</a>//!         // 从现在起，我们必须确保不移动 box 里的数据。
 <a href=#443 id=443 data-nosnippet>443</a>//!         boxed.slice = NonNull::from(&amp;boxed.data);
 <a href=#444 id=444 data-nosnippet>444</a>//!
-<a href=#445 id=445 data-nosnippet>445</a>//!         // To do that, we pin the data in place by pointing to it with a pinning
-<a href=#446 id=446 data-nosnippet>446</a>//!         // (`Pin`-wrapped) pointer.
+<a href=#445 id=445 data-nosnippet>445</a>//!         // 为此，我们用一个固定用的
+<a href=#446 id=446 data-nosnippet>446</a>//!         // （用 `Pin` 包装的）指针指向它，把数据原地固定住。
 <a href=#447 id=447 data-nosnippet>447</a>//!         //
-<a href=#448 id=448 data-nosnippet>448</a>//!         // `Box::into_pin` makes existing `Box` pin the data in-place without moving it,
-<a href=#449 id=449 data-nosnippet>449</a>//!         // so we can safely do this now *after* inserting the slice pointer above, but we have
-<a href=#450 id=450 data-nosnippet>450</a>//!         // to take care that we haven't performed any other semantic moves of `res` in between.
+<a href=#448 id=448 data-nosnippet>448</a>//!         // `Box::into_pin` 让已有的 `Box` 原地固定数据而不移动它，
+<a href=#449 id=449 data-nosnippet>449</a>//!         // 所以我们可以放心地在上面插入 slice 指针*之后*再这么做，但我们必须
+<a href=#450 id=450 data-nosnippet>450</a>//!         // 注意，在这期间没有对 `res` 做过任何其他语义上的移动。
 <a href=#451 id=451 data-nosnippet>451</a>//!         let pin = Box::into_pin(boxed);
 <a href=#452 id=452 data-nosnippet>452</a>//!
-<a href=#453 id=453 data-nosnippet>453</a>//!         // Now we can return the pinned (through a pinning Box) data
+<a href=#453 id=453 data-nosnippet>453</a>//!         // 现在我们可以返回这份（通过固定用的 Box）固定住的数据了
 <a href=#454 id=454 data-nosnippet>454</a>//!         pin
 <a href=#455 id=455 data-nosnippet>455</a>//!     }
 <a href=#456 id=456 data-nosnippet>456</a>//! }
 <a href=#457 id=457 data-nosnippet>457</a>//!
 <a href=#458 id=458 data-nosnippet>458</a>//! let unmovable: Pin&lt;Box&lt;Unmovable&gt;&gt; = Unmovable::new();
 <a href=#459 id=459 data-nosnippet>459</a>//!
-<a href=#460 id=460 data-nosnippet>460</a>//! // The inner pointee `Unmovable` struct will now never be allowed to move.
-<a href=#461 id=461 data-nosnippet>461</a>//! // Meanwhile, we are free to move the pointer around.
+<a href=#460 id=460 data-nosnippet>460</a>//! // 指针所指向的内部 `Unmovable` 结构体现在绝不允许被移动。
+<a href=#461 id=461 data-nosnippet>461</a>//! // 与此同时，我们可以随意移动这个指针。
 <a href=#462 id=462 data-nosnippet>462</a>//! # #[allow(unused_mut)]
 <a href=#463 id=463 data-nosnippet>463</a>//! let mut still_unmoved = unmovable;
 <a href=#464 id=464 data-nosnippet>464</a>//! assert_eq!(still_unmoved.slice, NonNull::from(&amp;still_unmoved.data));
 <a href=#465 id=465 data-nosnippet>465</a>//!
-<a href=#466 id=466 data-nosnippet>466</a>//! // We cannot mutably dereference a `Pin&lt;Ptr&gt;` unless the pointee is `Unpin` or we use unsafe.
-<a href=#467 id=467 data-nosnippet>467</a>//! // Since our type doesn't implement `Unpin`, this will fail to compile.
+<a href=#466 id=466 data-nosnippet>466</a>//! // 除非被指向的类型是 `Unpin`，或者我们用了 unsafe，否则不能对 `Pin&lt;Ptr&gt;` 做可变解引用（通过它可变地访问所指的值）。
+<a href=#467 id=467 data-nosnippet>467</a>//! // 由于我们的类型没有实现 `Unpin`，这样做将无法编译。
 <a href=#468 id=468 data-nosnippet>468</a>//! // let mut new_unmoved = Unmovable::new();
 <a href=#469 id=469 data-nosnippet>469</a>//! // std::mem::swap(&amp;mut *still_unmoved, &amp;mut *new_unmoved);
 <a href=#470 id=470 data-nosnippet>470</a>//! ```
@@ -567,11 +567,11 @@
 <a href=#567 id=567 data-nosnippet>567</a>//! # use std::mem::ManuallyDrop;
 <a href=#568 id=568 data-nosnippet>568</a>//! # use std::pin::Pin;
 <a href=#569 id=569 data-nosnippet>569</a>//! # struct Type;
-<a href=#570 id=570 data-nosnippet>570</a>//! // Pin something inside a `ManuallyDrop`. This is fine on its own.
+<a href=#570 id=570 data-nosnippet>570</a>//! // 把一个东西固定在 `ManuallyDrop` 里面。单这样做是没问题的。
 <a href=#571 id=571 data-nosnippet>571</a>//! let mut pin: Pin&lt;Box&lt;ManuallyDrop&lt;Type&gt;&gt;&gt; = Box::pin(ManuallyDrop::new(Type));
 <a href=#572 id=572 data-nosnippet>572</a>//!
-<a href=#573 id=573 data-nosnippet>573</a>//! // However, creating a pinning mutable reference to the type *inside*
-<a href=#574 id=574 data-nosnippet>574</a>//! // the `ManuallyDrop` is not!
+<a href=#573 id=573 data-nosnippet>573</a>//! // 然而，为*内部*的类型创建一个固定用的可变引用
+<a href=#574 id=574 data-nosnippet>574</a>//! // （即 `ManuallyDrop` 里面的类型）是不行的！
 <a href=#575 id=575 data-nosnippet>575</a>//! let inner: Pin&lt;&amp;mut Type&gt; = unsafe {
 <a href=#576 id=576 data-nosnippet>576</a>//!     Pin::map_unchecked_mut(pin.as_mut(), |x| &amp;mut **x)
 <a href=#577 id=577 data-nosnippet>577</a>//! };
@@ -613,11 +613,11 @@
 <a href=#613 id=613 data-nosnippet>613</a>//! # struct Type;
 <a href=#614 id=614 data-nosnippet>614</a>//! impl Drop for Type {
 <a href=#615 id=615 data-nosnippet>615</a>//!     fn drop(&amp;mut self) {
-<a href=#616 id=616 data-nosnippet>616</a>//!         // `new_unchecked` is okay because we know this value is never used
-<a href=#617 id=617 data-nosnippet>617</a>//!         // again after being dropped.
+<a href=#616 id=616 data-nosnippet>616</a>//!         // 用 `new_unchecked` 没问题，因为我们知道这个值永远不会再
+<a href=#617 id=617 data-nosnippet>617</a>//!         // 在丢弃之后被使用。
 <a href=#618 id=618 data-nosnippet>618</a>//!         inner_drop(unsafe { Pin::new_unchecked(self)});
 <a href=#619 id=619 data-nosnippet>619</a>//!         fn inner_drop(this: Pin&lt;&amp;mut Type&gt;) {
-<a href=#620 id=620 data-nosnippet>620</a>//!             // Actual drop code goes here.
+<a href=#620 id=620 data-nosnippet>620</a>//!             // 真正的 drop 代码写在这里。
 <a href=#621 id=621 data-nosnippet>621</a>//!         }
 <a href=#622 id=622 data-nosnippet>622</a>//!     }
 <a href=#623 id=623 data-nosnippet>623</a>//! }
@@ -661,8 +661,8 @@
 <a href=#661 id=661 data-nosnippet>661</a>//! # }
 <a href=#662 id=662 data-nosnippet>662</a>//! #
 <a href=#663 id=663 data-nosnippet>663</a>//! impl Unmovable {
-<a href=#664 id=664 data-nosnippet>664</a>//!     // Copies the contents of `src` into `self`, fixing up the self-pointer
-<a href=#665 id=665 data-nosnippet>665</a>//!     // in the process.
+<a href=#664 id=664 data-nosnippet>664</a>//!     // 把 `src` 的内容复制到 `self` 里，并在这一过程中
+<a href=#665 id=665 data-nosnippet>665</a>//!     // 修正自指针（指向自身的指针）。
 <a href=#666 id=666 data-nosnippet>666</a>//!     fn assign(self: Pin&lt;&amp;mut Self&gt;, src: Pin&lt;&amp;mut Self&gt;) {
 <a href=#667 id=667 data-nosnippet>667</a>//!         unsafe {
 <a href=#668 id=668 data-nosnippet>668</a>//!             let unpinned_self = Pin::into_inner_unchecked(self);
@@ -754,10 +754,10 @@
 <a href=#754 id=754 data-nosnippet>754</a>//! # struct Struct { field: Field }
 <a href=#755 id=755 data-nosnippet>755</a>//! impl Struct {
 <a href=#756 id=756 data-nosnippet>756</a>//!     fn field(self: Pin&lt;&amp;mut Self&gt;) -&gt; &amp;mut Field {
-<a href=#757 id=757 data-nosnippet>757</a>//!         // This is okay because `field` is never considered pinned, therefore we do not
-<a href=#758 id=758 data-nosnippet>758</a>//!         // need to uphold any pinning guarantees for this field in particular. Of course,
-<a href=#759 id=759 data-nosnippet>759</a>//!         // we must not elsewhere assume this field *is* pinned if we choose to expose
-<a href=#760 id=760 data-nosnippet>760</a>//!         // such a method!
+<a href=#757 id=757 data-nosnippet>757</a>//!         // 这样做没问题，因为 `field` 从来不被认为是已固定的，因此我们不需要
+<a href=#758 id=758 data-nosnippet>758</a>//!         // 专门为这个字段维护任何固定保证。当然，
+<a href=#759 id=759 data-nosnippet>759</a>//!         // 如果我们选择公开这样一个方法，就不能在别处假设这个字段
+<a href=#760 id=760 data-nosnippet>760</a>//!         // *确实*是固定的！
 <a href=#761 id=761 data-nosnippet>761</a>//!         unsafe { &amp;mut self.get_unchecked_mut().field }
 <a href=#762 id=762 data-nosnippet>762</a>//!     }
 <a href=#763 id=763 data-nosnippet>763</a>//! }
@@ -782,7 +782,7 @@
 <a href=#782 id=782 data-nosnippet>782</a>//! # struct Struct { field: Field }
 <a href=#783 id=783 data-nosnippet>783</a>//! impl Struct {
 <a href=#784 id=784 data-nosnippet>784</a>//!     fn field(self: Pin&lt;&amp;mut Self&gt;) -&gt; Pin&lt;&amp;mut Field&gt; {
-<a href=#785 id=785 data-nosnippet>785</a>//!         // This is okay because `field` is pinned when `self` is.
+<a href=#785 id=785 data-nosnippet>785</a>//!         // 这样做没问题，因为 `self` 被固定时，`field` 也就被固定了。
 <a href=#786 id=786 data-nosnippet>786</a>//!         unsafe { self.map_unchecked_mut(|s| &amp;mut s.field) }
 <a href=#787 id=787 data-nosnippet>787</a>//!     }
 <a href=#788 id=788 data-nosnippet>788</a>//! }
@@ -832,10 +832,10 @@
 <a href=#832 id=832 data-nosnippet>832</a>//!     那么我们可以这样做：
 <a href=#833 id=833 data-nosnippet>833</a>//!     ```compile_fail
 <a href=#834 id=834 data-nosnippet>834</a>//!     fn exploit_ref_cell&lt;T&gt;(mut rc: Pin&lt;&amp;mut RefCell&lt;T&gt;&gt;) {
-<a href=#835 id=835 data-nosnippet>835</a>//!         // Here we get pinned access to the `T`.
+<a href=#835 id=835 data-nosnippet>835</a>//!         // 这里我们对 `T` 进行的是固定访问。
 <a href=#836 id=836 data-nosnippet>836</a>//!         let _: Pin&lt;&amp;mut T&gt; = rc.as_mut().get_pin_mut();
 <a href=#837 id=837 data-nosnippet>837</a>//!
-<a href=#838 id=838 data-nosnippet>838</a>//!         // And here we have `&amp;mut T` to the same data.
+<a href=#838 id=838 data-nosnippet>838</a>//!         // 而在这里，我们又拿到了指向同一份数据的 `&amp;mut T`。
 <a href=#839 id=839 data-nosnippet>839</a>//!         let shared: &amp;RefCell&lt;T&gt; = rc.into_ref().get_ref();
 <a href=#840 id=840 data-nosnippet>840</a>//!         let mut borrow = shared.borrow_mut();
 <a href=#841 id=841 data-nosnippet>841</a>//!         let content = &amp;mut *borrow;
@@ -998,10 +998,10 @@
 <a href=#998 id=998 data-nosnippet>998</a>/// ```
 <a href=#999 id=999 data-nosnippet>999</a>/// use std::pin::Pin;
 <a href=#1000 id=1000 data-nosnippet>1000</a>///
-<a href=#1001 id=1001 data-nosnippet>1001</a>/// // Create a value of a type that implements `Unpin`
+<a href=#1001 id=1001 data-nosnippet>1001</a>/// // 创建一个实现了 `Unpin` 的类型的值
 <a href=#1002 id=1002 data-nosnippet>1002</a>/// let mut unpin_future = std::future::ready(5);
 <a href=#1003 id=1003 data-nosnippet>1003</a>///
-<a href=#1004 id=1004 data-nosnippet>1004</a>/// // Pin it by creating a pinning mutable reference to it (ready to be `poll`ed!)
+<a href=#1004 id=1004 data-nosnippet>1004</a>/// // 为它创建一个起固定作用的可变引用来把它固定住（可以 `poll` 它了！）
 <a href=#1005 id=1005 data-nosnippet>1005</a>/// let my_pinned_unpin_future: Pin&lt;&amp;mut _&gt; = Pin::new(&amp;mut unpin_future);
 <a href=#1006 id=1006 data-nosnippet>1006</a>/// ```
 <a href=#1007 id=1007 data-nosnippet>1007</a>///
@@ -1020,10 +1020,10 @@
 <a href=#1020 id=1020 data-nosnippet>1020</a>///     x + 1
 <a href=#1021 id=1021 data-nosnippet>1021</a>/// }
 <a href=#1022 id=1022 data-nosnippet>1022</a>///
-<a href=#1023 id=1023 data-nosnippet>1023</a>/// // Call the async function to get a future back
+<a href=#1023 id=1023 data-nosnippet>1023</a>/// // 调用这个 async 函数，得到一个 future（异步计算）
 <a href=#1024 id=1024 data-nosnippet>1024</a>/// let fut = add_one(42);
 <a href=#1025 id=1025 data-nosnippet>1025</a>///
-<a href=#1026 id=1026 data-nosnippet>1026</a>/// // Pin the future inside a pinning box
+<a href=#1026 id=1026 data-nosnippet>1026</a>/// // 把这个 future 固定在一个起固定作用的 box 里
 <a href=#1027 id=1027 data-nosnippet>1027</a>/// let pinned_fut: Pin&lt;Box&lt;_&gt;&gt; = Box::pin(fut);
 <a href=#1028 id=1028 data-nosnippet>1028</a>/// ```
 <a href=#1029 id=1029 data-nosnippet>1029</a>///
@@ -1044,7 +1044,7 @@
 <a href=#1044 id=1044 data-nosnippet>1044</a>///
 <a href=#1045 id=1045 data-nosnippet>1045</a>/// let boxed_fut = boxed_add_one(42);
 <a href=#1046 id=1046 data-nosnippet>1046</a>///
-<a href=#1047 id=1047 data-nosnippet>1047</a>/// // Pin the future inside the existing box
+<a href=#1047 id=1047 data-nosnippet>1047</a>/// // 把这个 future 固定在已有的 box 里
 <a href=#1048 id=1048 data-nosnippet>1048</a>/// let pinned_fut: Pin&lt;Box&lt;_&gt;&gt; = Box::into_pin(boxed_fut);
 <a href=#1049 id=1049 data-nosnippet>1049</a>/// ```
 <a href=#1050 id=1050 data-nosnippet>1050</a>///
@@ -1170,9 +1170,9 @@
 <a href=#1170 id=1170 data-nosnippet>1170</a>    ///
 <a href=#1171 id=1171 data-nosnippet>1171</a>    /// let mut val: u8 = 5;
 <a href=#1172 id=1172 data-nosnippet>1172</a>    ///
-<a href=#1173 id=1173 data-nosnippet>1173</a>    /// // Since `val` doesn't care about being moved, we can safely create a "facade" `Pin`
-<a href=#1174 id=1174 data-nosnippet>1174</a>    /// // which will allow `val` to participate in `Pin`-bound apis  without checking that
-<a href=#1175 id=1175 data-nosnippet>1175</a>    /// // pinning guarantees are actually upheld.
+<a href=#1173 id=1173 data-nosnippet>1173</a>    /// // 由于 `val` 不在乎被移动，我们可以安全地创建一个“门面”（只是形式上的）`Pin`
+<a href=#1174 id=1174 data-nosnippet>1174</a>    /// // 它让 `val` 能用上以 `Pin` 为约束的 api，而不用检查
+<a href=#1175 id=1175 data-nosnippet>1175</a>    /// // 固定保证是否真的得到了维护。
 <a href=#1176 id=1176 data-nosnippet>1176</a>    /// let mut pinned: Pin&lt;&amp;mut u8&gt; = Pin::new(&amp;mut val);
 <a href=#1177 id=1177 data-nosnippet>1177</a>    /// ```
 <a href=#1178 id=1178 data-nosnippet>1178</a>    </span><span class="attr">#[inline(always)]
@@ -1197,9 +1197,9 @@
 <a href=#1197 id=1197 data-nosnippet>1197</a>    /// let mut val: u8 = 5;
 <a href=#1198 id=1198 data-nosnippet>1198</a>    /// let pinned: Pin&lt;&amp;mut u8&gt; = Pin::new(&amp;mut val);
 <a href=#1199 id=1199 data-nosnippet>1199</a>    ///
-<a href=#1200 id=1200 data-nosnippet>1200</a>    /// // Unwrap the pin to get the underlying mutable reference to the value. We can do
-<a href=#1201 id=1201 data-nosnippet>1201</a>    /// // this because `val` doesn't care about being moved, so the `Pin` was just
-<a href=#1202 id=1202 data-nosnippet>1202</a>    /// // a "facade" anyway.
+<a href=#1200 id=1200 data-nosnippet>1200</a>    /// // 拆开这个 pin，取出指向该值的底层可变引用。我们可以
+<a href=#1201 id=1201 data-nosnippet>1201</a>    /// // 这样做，因为 `val` 不在乎被移动，所以那个 `Pin` 本来
+<a href=#1202 id=1202 data-nosnippet>1202</a>    /// // 就只是个“门面”。
 <a href=#1203 id=1203 data-nosnippet>1203</a>    /// let r = Pin::into_inner(pinned);
 <a href=#1204 id=1204 data-nosnippet>1204</a>    /// assert_eq!(*r, 5);
 <a href=#1205 id=1205 data-nosnippet>1205</a>    /// ```
@@ -1256,11 +1256,11 @@
 <a href=#1256 id=1256 data-nosnippet>1256</a>    /// fn move_pinned_ref&lt;T&gt;(mut a: T, mut b: T) {
 <a href=#1257 id=1257 data-nosnippet>1257</a>    ///     unsafe {
 <a href=#1258 id=1258 data-nosnippet>1258</a>    ///         let p: Pin&lt;&amp;mut T&gt; = Pin::new_unchecked(&amp;mut a);
-<a href=#1259 id=1259 data-nosnippet>1259</a>    ///         // This should mean the pointee `a` can never move again.
+<a href=#1259 id=1259 data-nosnippet>1259</a>    ///         // 这应该意味着被指向的 `a` 再也不能被移动了。
 <a href=#1260 id=1260 data-nosnippet>1260</a>    ///     }
-<a href=#1261 id=1261 data-nosnippet>1261</a>    ///     mem::swap(&amp;mut a, &amp;mut b); // Potential UB down the road ⚠️
-<a href=#1262 id=1262 data-nosnippet>1262</a>    ///     // The address of `a` changed to `b`'s stack slot, so `a` got moved even
-<a href=#1263 id=1263 data-nosnippet>1263</a>    ///     // though we have previously pinned it! We have violated the pinning API contract.
+<a href=#1261 id=1261 data-nosnippet>1261</a>    ///     mem::swap(&amp;mut a, &amp;mut b); // 往后可能有 UB（未定义行为） ⚠️
+<a href=#1262 id=1262 data-nosnippet>1262</a>    ///     // `a` 的地址变成了 `b` 的栈槽（栈上的位置），所以 `a` 被移动了，
+<a href=#1263 id=1263 data-nosnippet>1263</a>    ///     // 尽管我们之前已经固定过它！我们违反了固定 API 的约定。
 <a href=#1264 id=1264 data-nosnippet>1264</a>    /// }
 <a href=#1265 id=1265 data-nosnippet>1265</a>    /// ```
 <a href=#1266 id=1266 data-nosnippet>1266</a>    /// 一个值一旦被固定，就必须保持固定直到它被丢弃（除非它的类型实现了
@@ -1275,7 +1275,7 @@
 <a href=#1275 id=1275 data-nosnippet>1275</a>    /// use std::pin::Pin;
 <a href=#1276 id=1276 data-nosnippet>1276</a>    ///
 <a href=#1277 id=1277 data-nosnippet>1277</a>    /// fn move_pinned_rc&lt;T&gt;(mut x: Rc&lt;T&gt;) {
-<a href=#1278 id=1278 data-nosnippet>1278</a>    ///     // This should mean the pointee can never move again.
+<a href=#1278 id=1278 data-nosnippet>1278</a>    ///     // 这应该意味着被指向的东西再也不能被移动了。
 <a href=#1279 id=1279 data-nosnippet>1279</a>    ///     let pin = unsafe { Pin::new_unchecked(Rc::clone(&amp;x)) };
 <a href=#1280 id=1280 data-nosnippet>1280</a>    ///     {
 <a href=#1281 id=1281 data-nosnippet>1281</a>    ///         let p: Pin&lt;&amp;T&gt; = pin.as_ref();
@@ -1283,10 +1283,10 @@
 <a href=#1283 id=1283 data-nosnippet>1283</a>    ///     }
 <a href=#1284 id=1284 data-nosnippet>1284</a>    ///     drop(pin);
 <a href=#1285 id=1285 data-nosnippet>1285</a>    ///
-<a href=#1286 id=1286 data-nosnippet>1286</a>    ///     let content = Rc::get_mut(&amp;mut x).unwrap(); // Potential UB down the road ⚠️
-<a href=#1287 id=1287 data-nosnippet>1287</a>    ///     // Now, if `x` was the only reference, we have a mutable reference to
-<a href=#1288 id=1288 data-nosnippet>1288</a>    ///     // data that we pinned above, which we could use to move it as we have
-<a href=#1289 id=1289 data-nosnippet>1289</a>    ///     // seen in the previous example. We have violated the pinning API contract.
+<a href=#1286 id=1286 data-nosnippet>1286</a>    ///     let content = Rc::get_mut(&amp;mut x).unwrap(); // 往后可能有 UB（未定义行为） ⚠️
+<a href=#1287 id=1287 data-nosnippet>1287</a>    ///     // 现在，如果 `x` 是唯一的引用，我们就拿到了一个可变引用，它指向
+<a href=#1288 id=1288 data-nosnippet>1288</a>    ///     // 上面固定过的数据，我们可以用它来移动这份数据，就像在
+<a href=#1289 id=1289 data-nosnippet>1289</a>    ///     // 上一个例子中看到的那样。我们违反了固定 API 的约定。
 <a href=#1290 id=1290 data-nosnippet>1290</a>    /// }
 <a href=#1291 id=1291 data-nosnippet>1291</a>    /// ```
 <a href=#1292 id=1292 data-nosnippet>1292</a>    ///
@@ -1302,17 +1302,17 @@
 <a href=#1302 id=1302 data-nosnippet>1302</a>    /// use std::future::Future;
 <a href=#1303 id=1303 data-nosnippet>1303</a>    ///
 <a href=#1304 id=1304 data-nosnippet>1304</a>    /// fn move_pinned_closure(mut x: impl Future, cx: &amp;mut Context&lt;'_&gt;) {
-<a href=#1305 id=1305 data-nosnippet>1305</a>    ///     // Create a closure that moves `x`, and then internally uses it in a pinned way.
+<a href=#1305 id=1305 data-nosnippet>1305</a>    ///     // 创建一个把 `x` 移动进去的闭包，然后在闭包内部以固定的方式使用它。
 <a href=#1306 id=1306 data-nosnippet>1306</a>    ///     let mut closure = move || unsafe {
 <a href=#1307 id=1307 data-nosnippet>1307</a>    ///         let _ignore = Pin::new_unchecked(&amp;mut x).poll(cx);
 <a href=#1308 id=1308 data-nosnippet>1308</a>    ///     };
-<a href=#1309 id=1309 data-nosnippet>1309</a>    ///     // Call the closure, so the future can assume it has been pinned.
+<a href=#1309 id=1309 data-nosnippet>1309</a>    ///     // 调用这个闭包，这样这个 future 就可以认为自己已经被固定了。
 <a href=#1310 id=1310 data-nosnippet>1310</a>    ///     closure();
-<a href=#1311 id=1311 data-nosnippet>1311</a>    ///     // Move the closure somewhere else. This also moves `x`!
+<a href=#1311 id=1311 data-nosnippet>1311</a>    ///     // 把这个闭包移到别处。这也会把 `x` 移走！
 <a href=#1312 id=1312 data-nosnippet>1312</a>    ///     let mut moved = closure;
-<a href=#1313 id=1313 data-nosnippet>1313</a>    ///     // Calling it again means we polled the future from two different locations,
-<a href=#1314 id=1314 data-nosnippet>1314</a>    ///     // violating the pinning API contract.
-<a href=#1315 id=1315 data-nosnippet>1315</a>    ///     moved(); // Potential UB ⚠️
+<a href=#1313 id=1313 data-nosnippet>1313</a>    ///     // 再次调用它，意味着我们从两个不同的位置 poll 了同一个 future，
+<a href=#1314 id=1314 data-nosnippet>1314</a>    ///     // 这违反了固定 API 的约定。
+<a href=#1315 id=1315 data-nosnippet>1315</a>    ///     moved(); // 潜在的 UB（未定义行为） ⚠️
 <a href=#1316 id=1316 data-nosnippet>1316</a>    /// }
 <a href=#1317 id=1317 data-nosnippet>1317</a>    /// ```
 <a href=#1318 id=1318 data-nosnippet>1318</a>    /// 当把一个闭包传给另一个 API 时，它可能随时移动这个闭包，所以
@@ -1328,16 +1328,16 @@
 <a href=#1328 id=1328 data-nosnippet>1328</a>    ///
 <a href=#1329 id=1329 data-nosnippet>1329</a>    /// fn move_pinned_closure(mut x: impl Future, cx: &amp;mut Context&lt;'_&gt;) {
 <a href=#1330 id=1330 data-nosnippet>1330</a>    ///     let mut x = pin!(x);
-<a href=#1331 id=1331 data-nosnippet>1331</a>    ///     // Create a closure that captures `x: Pin&lt;&amp;mut _&gt;`, which is safe to move.
+<a href=#1331 id=1331 data-nosnippet>1331</a>    ///     // 创建一个捕获了 `x: Pin&lt;&amp;mut _&gt;` 的闭包，它是可以安全移动的。
 <a href=#1332 id=1332 data-nosnippet>1332</a>    ///     let mut closure = move || {
 <a href=#1333 id=1333 data-nosnippet>1333</a>    ///         let _ignore = x.as_mut().poll(cx);
 <a href=#1334 id=1334 data-nosnippet>1334</a>    ///     };
-<a href=#1335 id=1335 data-nosnippet>1335</a>    ///     // Call the closure, so the future can assume it has been pinned.
+<a href=#1335 id=1335 data-nosnippet>1335</a>    ///     // 调用这个闭包，这样这个 future 就可以认为自己已经被固定了。
 <a href=#1336 id=1336 data-nosnippet>1336</a>    ///     closure();
-<a href=#1337 id=1337 data-nosnippet>1337</a>    ///     // Move the closure somewhere else.
+<a href=#1337 id=1337 data-nosnippet>1337</a>    ///     // 把这个闭包移到别处。
 <a href=#1338 id=1338 data-nosnippet>1338</a>    ///     let mut moved = closure;
-<a href=#1339 id=1339 data-nosnippet>1339</a>    ///     // Calling it again here is fine (except that we might be polling a future that already
-<a href=#1340 id=1340 data-nosnippet>1340</a>    ///     // returned `Poll::Ready`, but that is a separate problem).
+<a href=#1339 id=1339 data-nosnippet>1339</a>    ///     // 在这里再次调用它没问题（只不过我们可能正在 poll 一个已经
+<a href=#1340 id=1340 data-nosnippet>1340</a>    ///     // 返回了 `Poll::Ready` 的 future，但那是另一个问题）。
 <a href=#1341 id=1341 data-nosnippet>1341</a>    ///     moved();
 <a href=#1342 id=1342 data-nosnippet>1342</a>    /// }
 <a href=#1343 id=1343 data-nosnippet>1343</a>    /// ```
@@ -1397,11 +1397,11 @@
 <a href=#1397 id=1397 data-nosnippet>1397</a>    /// # struct Type {}
 <a href=#1398 id=1398 data-nosnippet>1398</a>    /// impl Type {
 <a href=#1399 id=1399 data-nosnippet>1399</a>    ///     fn method(self: Pin&lt;&amp;mut Self&gt;) {
-<a href=#1400 id=1400 data-nosnippet>1400</a>    ///         // do something
+<a href=#1400 id=1400 data-nosnippet>1400</a>    ///         // 做一些事情
 <a href=#1401 id=1401 data-nosnippet>1401</a>    ///     }
 <a href=#1402 id=1402 data-nosnippet>1402</a>    ///
 <a href=#1403 id=1403 data-nosnippet>1403</a>    ///     fn call_method_twice(mut self: Pin&lt;&amp;mut Self&gt;) {
-<a href=#1404 id=1404 data-nosnippet>1404</a>    ///         // `method` consumes `self`, so reborrow the `Pin&lt;&amp;mut Self&gt;` via `as_mut`.
+<a href=#1404 id=1404 data-nosnippet>1404</a>    ///         // `method` 会消耗 `self`，所以要通过 `as_mut` 对 `Pin&lt;&amp;mut Self&gt;` 重新借用。
 <a href=#1405 id=1405 data-nosnippet>1405</a>    ///         self.as_mut().method();
 <a href=#1406 id=1406 data-nosnippet>1406</a>    ///         self.as_mut().method();
 <a href=#1407 id=1407 data-nosnippet>1407</a>    ///     }
@@ -2005,7 +2005,7 @@
 <a href=#2005 id=2005 data-nosnippet>2005</a>///
 <a href=#2006 id=2006 data-nosnippet>2006</a>/// let pinned_foo = pin!(Foo { /* … */ });
 <a href=#2007 id=2007 data-nosnippet>2007</a>/// stuff(pinned_foo);
-<a href=#2008 id=2008 data-nosnippet>2008</a>/// // or, directly:
+<a href=#2008 id=2008 data-nosnippet>2008</a>/// // 或者，直接这样写：
 <a href=#2009 id=2009 data-nosnippet>2009</a>/// stuff(pin!(Foo { /* … */ }));
 <a href=#2010 id=2010 data-nosnippet>2010</a>/// ```
 <a href=#2011 id=2011 data-nosnippet>2011</a>///
@@ -2029,12 +2029,12 @@
 <a href=#2029 id=2029 data-nosnippet>2029</a>/// #     }
 <a href=#2030 id=2030 data-nosnippet>2030</a>/// # }
 <a href=#2031 id=2031 data-nosnippet>2031</a>/// #
-<a href=#2032 id=2032 data-nosnippet>2032</a>/// /// Runs a future to completion.
+<a href=#2032 id=2032 data-nosnippet>2032</a>/// /// 把一个 future 运行到结束。
 <a href=#2033 id=2033 data-nosnippet>2033</a>/// fn block_on&lt;Fut: Future&gt;(fut: Fut) -&gt; Fut::Output {
 <a href=#2034 id=2034 data-nosnippet>2034</a>///     let waker_that_unparks_thread = // …
 <a href=#2035 id=2035 data-nosnippet>2035</a>///         # Arc::new(ThreadWaker(thread::current())).into();
 <a href=#2036 id=2036 data-nosnippet>2036</a>///     let mut cx = Context::from_waker(&amp;waker_that_unparks_thread);
-<a href=#2037 id=2037 data-nosnippet>2037</a>///     // Pin the future so it can be polled.
+<a href=#2037 id=2037 data-nosnippet>2037</a>///     // 把这个 future 固定住，这样就能 poll 它了。
 <a href=#2038 id=2038 data-nosnippet>2038</a>///     let mut pinned_fut = pin!(fut);
 <a href=#2039 id=2039 data-nosnippet>2039</a>///     loop {
 <a href=#2040 id=2040 data-nosnippet>2040</a>///         match pinned_fut.as_mut().poll(&amp;mut cx) {
@@ -2058,8 +2058,8 @@
 <a href=#2058 id=2058 data-nosnippet>2058</a>/// };
 <a href=#2059 id=2059 data-nosnippet>2059</a>///
 <a href=#2060 id=2060 data-nosnippet>2060</a>/// fn coroutine_fn() -&gt; impl Coroutine&lt;Yield = usize, Return = ()&gt; /* not Unpin */ {
-<a href=#2061 id=2061 data-nosnippet>2061</a>///  // Allow coroutine to be self-referential (not `Unpin`)
-<a href=#2062 id=2062 data-nosnippet>2062</a>///  // vvvvvv        so that locals can cross yield points.
+<a href=#2061 id=2061 data-nosnippet>2061</a>///  // 允许协程是自引用的（不实现 `Unpin`）
+<a href=#2062 id=2062 data-nosnippet>2062</a>///  // vvvvvv        这样局部变量就能跨越 yield 点。
 <a href=#2063 id=2063 data-nosnippet>2063</a>///     #[coroutine] static || {
 <a href=#2064 id=2064 data-nosnippet>2064</a>///         let foo = String::from("foo");
 <a href=#2065 id=2065 data-nosnippet>2065</a>///         let foo_ref = &amp;foo; // ------+
@@ -2100,8 +2100,8 @@
 <a href=#2100 id=2100 data-nosnippet>2100</a>/// let x: Pin&lt;&amp;mut Foo&gt; = {
 <a href=#2101 id=2101 data-nosnippet>2101</a>///     let x: Pin&lt;&amp;mut Foo&gt; = pin!(Foo { /* … */ });
 <a href=#2102 id=2102 data-nosnippet>2102</a>///     x
-<a href=#2103 id=2103 data-nosnippet>2103</a>/// }; // &lt;- Foo is dropped
-<a href=#2104 id=2104 data-nosnippet>2104</a>/// stuff(x); // Error: use of dropped value
+<a href=#2103 id=2103 data-nosnippet>2103</a>/// }; // &lt;- Foo 在这里被丢弃
+<a href=#2104 id=2104 data-nosnippet>2104</a>/// stuff(x); // 错误：使用了已被丢弃的值
 <a href=#2105 id=2105 data-nosnippet>2105</a>/// ```
 <a href=#2106 id=2106 data-nosnippet>2106</a>///
 <a href=#2107 id=2107 data-nosnippet>2107</a>/// &lt;details&gt;&lt;summary&gt;错误信息&lt;/summary&gt;

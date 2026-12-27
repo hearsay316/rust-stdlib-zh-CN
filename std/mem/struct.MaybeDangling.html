@@ -11,10 +11,10 @@
 <span class="kw">let </span><span class="kw-2">mut </span>boxed = Box::new(<span class="number">0_u32</span>);
 <span class="kw">let </span>ptr = Box::as_mut_ptr(<span class="kw-2">&amp;mut </span>boxed);
 
-<span class="comment">// Safety: the pointer comes from a box and thus was allocated before; `box` is not used afterwards
+<span class="comment">// Safety: 这个指针来自一个 box，所以之前已经分配过；之后不再使用 `box`
 </span><span class="kw">unsafe </span>{ dealloc(ptr.cast(), Layout::new::&lt;u32&gt;()) };
 
-mem::forget(boxed); <span class="comment">// &lt;-- this is UB!</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::alloc::%7Bdealloc,+Layout%7D;%0A++++use+std::mem;%0A++++%0A++++let+mut+boxed+=+Box::new(0_u32);%0A++++let+ptr+=+Box::as_mut_ptr(%26mut+boxed);%0A++++%0A++++//+Safety:+the+pointer+comes+from+a+box+and+thus+was+allocated+before;+%60box%60+is+not+used+afterwards%0A++++unsafe+%7B+dealloc(ptr.cast(),+Layout::new::%3Cu32%3E())+%7D;%0A++++%0A++++mem::forget(boxed);%0A%7D&amp;edition=2024"></a></div>
+mem::forget(boxed); <span class="comment">// &lt;-- 这是未定义行为（UB）！</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::alloc::%7Bdealloc,+Layout%7D;%0A++++use+std::mem;%0A++++%0A++++let+mut+boxed+=+Box::new(0_u32);%0A++++let+ptr+=+Box::as_mut_ptr(%26mut+boxed);%0A++++%0A++++//+Safety:+%E8%BF%99%E4%B8%AA%E6%8C%87%E9%92%88%E6%9D%A5%E8%87%AA%E4%B8%80%E4%B8%AA+box%EF%BC%8C%E6%89%80%E4%BB%A5%E4%B9%8B%E5%89%8D%E5%B7%B2%E7%BB%8F%E5%88%86%E9%85%8D%E8%BF%87%EF%BC%9B%E4%B9%8B%E5%90%8E%E4%B8%8D%E5%86%8D%E4%BD%BF%E7%94%A8+%60box%60%0A++++unsafe+%7B+dealloc(ptr.cast(),+Layout::new::%3Cu32%3E())+%7D;%0A++++%0A++++mem::forget(boxed);%0A%7D&amp;edition=2024"></a></div>
 <p>虽然没有运行 <code>Box</code> 的析构函数（所以不会误把同一块内存释放两次），但这段
 代码仍有未定义行为（UB，也就是程序不再保证按预期运行）。因为把 <code>boxed</code> 移入 <code>forget</code> 时，程序会假定它满足有效性要求。
 可此时 <code>Box</code> 已经悬垂，于是触发了 UB。因此，那条讲安全性的注释说错了：
@@ -26,10 +26,10 @@ mem::forget(boxed); <span class="comment">// &lt;-- this is UB!</span></code></p
 </span><span class="kw">let </span><span class="kw-2">mut </span>boxed = MaybeDangling::new(Box::new(<span class="number">0_u32</span>));
 <span class="kw">let </span>ptr = Box::as_mut_ptr(boxed.as_mut());
 
-<span class="comment">// Safety: the pointer comes from a box and thus was allocated before; `box` is not used afterwards
+<span class="comment">// Safety: 这个指针来自一个 box，所以之前已经分配过；之后不再使用 `box`
 </span><span class="kw">unsafe </span>{ dealloc(ptr.cast(), Layout::new::&lt;u32&gt;()) };
 
-mem::forget(boxed); <span class="comment">// &lt;-- this is OK!</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(maybe_dangling)%5D%0A%0Afn+main()+%7B%0A++++use+std::alloc::%7Bdealloc,+Layout%7D;%0A++++use+std::mem::%7Bself,+MaybeDangling%7D;%0A++++%0A++++let+mut+boxed+=+MaybeDangling::new(Box::new(0_u32));%0A++++let+ptr+=+Box::as_mut_ptr(boxed.as_mut());%0A++++%0A++++//+Safety:+the+pointer+comes+from+a+box+and+thus+was+allocated+before;+%60box%60+is+not+used+afterwards%0A++++unsafe+%7B+dealloc(ptr.cast(),+Layout::new::%3Cu32%3E())+%7D;%0A++++%0A++++mem::forget(boxed);%0A%7D&amp;version=nightly&amp;edition=2024"></a></div>
+mem::forget(boxed); <span class="comment">// &lt;-- 这样没问题！</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(maybe_dangling)%5D%0A%0Afn+main()+%7B%0A++++use+std::alloc::%7Bdealloc,+Layout%7D;%0A++++use+std::mem::%7Bself,+MaybeDangling%7D;%0A++++%0A++++let+mut+boxed+=+MaybeDangling::new(Box::new(0_u32));%0A++++let+ptr+=+Box::as_mut_ptr(boxed.as_mut());%0A++++%0A++++//+Safety:+%E8%BF%99%E4%B8%AA%E6%8C%87%E9%92%88%E6%9D%A5%E8%87%AA%E4%B8%80%E4%B8%AA+box%EF%BC%8C%E6%89%80%E4%BB%A5%E4%B9%8B%E5%89%8D%E5%B7%B2%E7%BB%8F%E5%88%86%E9%85%8D%E8%BF%87%EF%BC%9B%E4%B9%8B%E5%90%8E%E4%B8%8D%E5%86%8D%E4%BD%BF%E7%94%A8+%60box%60%0A++++unsafe+%7B+dealloc(ptr.cast(),+Layout::new::%3Cu32%3E())+%7D;%0A++++%0A++++mem::forget(boxed);%0A%7D&amp;version=nightly&amp;edition=2024"></a></div>
 <p>注意，其中的位模式（内存里的那串二进制位）对被包起来的类型仍须有效。也就是说，<a href="../primitive.reference.html" title="primitive reference">引用</a>
 （和 <a href="../../std/boxed/struct.Box.html">Box</a>）仍须对齐（地址符合类型要求），也不能是空指针。</p>
 <p>还要注意：安全代码仍可以假定 <code>MaybeDangling</code> 里的值

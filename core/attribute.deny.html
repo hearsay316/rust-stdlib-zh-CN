@@ -3,16 +3,16 @@
 
 <div class="example-wrap compile_fail"><a href="#" class="tooltip" title="This example deliberately fails to compile">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="attr">#[deny(unused)]
 </span><span class="kw">fn </span>foo() {
-    <span class="kw">let </span>x = <span class="number">42</span>; <span class="comment">// Emits an error because x is unused.
-</span>}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++%23%5Bdeny(unused)%5D%0A++++fn+foo()+%7B%0A++++++++let+x+=+42;+//+Emits+an+error+because+x+is+unused.%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+    <span class="kw">let </span>x = <span class="number">42</span>; <span class="comment">// 因为 x 没用到，所以会报错。
+</span>}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++%23%5Bdeny(unused)%5D%0A++++fn+foo()+%7B%0A++++++++let+x+=+42;+//+%E5%9B%A0%E4%B8%BA+x+%E6%B2%A1%E7%94%A8%E5%88%B0%EF%BC%8C%E6%89%80%E4%BB%A5%E4%BC%9A%E6%8A%A5%E9%94%99%E3%80%82%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
 <p><code>deny</code> 可以被 <a href="./attribute.allow.html"><code>allow</code></a>、<a href="./attribute.warn.html"><code>warn</code></a> 和 <a href="./attribute.forbid.html"><code>forbid</code></a> 覆盖：</p>
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#![deny(unused)]
 
-#[allow(unused)] </span><span class="comment">// We override the `deny` for this function.
+#[allow(unused)] </span><span class="comment">// 我们针对这个函数覆盖了 `deny`。
 </span><span class="kw">fn </span>foo() {
-    <span class="kw">let </span>x = <span class="number">42</span>; <span class="comment">// No lint emitted even though `x` is unused.
-</span>}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bdeny(unused)%5D%0A%0A%0Afn+main()+%7B%0A++++%23%5Ballow(unused)%5D+//+We+override+the+%60deny%60+for+this+function.%0A++++fn+foo()+%7B%0A++++++++let+x+=+42;+//+No+lint+emitted+even+though+%60x%60+is+unused.%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+    <span class="kw">let </span>x = <span class="number">42</span>; <span class="comment">// 即使 `x` 没用到，也不会发出 lint 警告。
+</span>}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bdeny(unused)%5D%0A%0A%0Afn+main()+%7B%0A++++%23%5Ballow(unused)%5D+//+%E6%88%91%E4%BB%AC%E9%92%88%E5%AF%B9%E8%BF%99%E4%B8%AA%E5%87%BD%E6%95%B0%E8%A6%86%E7%9B%96%E4%BA%86+%60deny%60%E3%80%82%0A++++fn+foo()+%7B%0A++++++++let+x+=+42;+//+%E5%8D%B3%E4%BD%BF+%60x%60+%E6%B2%A1%E7%94%A8%E5%88%B0%EF%BC%8C%E4%B9%9F%E4%B8%8D%E4%BC%9A%E5%8F%91%E5%87%BA+lint+%E8%AD%A6%E5%91%8A%E3%80%82%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
 <p>也可以一次把多条 lint 设为 <code>deny</code>：</p>
 
 <div class="example-wrap compile_fail"><a href="#" class="tooltip" title="This example deliberately fails to compile">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="attr">#![deny(unused_imports, unused_variables)]

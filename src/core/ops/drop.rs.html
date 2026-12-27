@@ -150,20 +150,20 @@
 <a href=#150 id=150 data-nosnippet>150</a>/// impl Drop for S&lt;'_&gt; {
 <a href=#151 id=151 data-nosnippet>151</a>///     fn drop(&amp;mut self) {
 <a href=#152 id=152 data-nosnippet>152</a>///         if let Some(r) = self.0.get() {
-<a href=#153 id=153 data-nosnippet>153</a>///             // Print the contents of the `Box` in `r`.
+<a href=#153 id=153 data-nosnippet>153</a>///             // 打印 `r` 里那个 `Box` 中的内容。
 <a href=#154 id=154 data-nosnippet>154</a>///             println!("{}", r.1);
 <a href=#155 id=155 data-nosnippet>155</a>///         }
 <a href=#156 id=156 data-nosnippet>156</a>///     }
 <a href=#157 id=157 data-nosnippet>157</a>/// }
 <a href=#158 id=158 data-nosnippet>158</a>///
 <a href=#159 id=159 data-nosnippet>159</a>/// fn main() {
-<a href=#160 id=160 data-nosnippet>160</a>///     // Set up two `S` that point to each other.
+<a href=#160 id=160 data-nosnippet>160</a>///     // 创建两个互相指向的 `S`。
 <a href=#161 id=161 data-nosnippet>161</a>///     let s1 = S(Cell::new(None), Box::new(42));
 <a href=#162 id=162 data-nosnippet>162</a>///     let s2 = S(Cell::new(Some(&amp;s1)), Box::new(42));
 <a href=#163 id=163 data-nosnippet>163</a>///     s1.0.set(Some(&amp;s2));
-<a href=#164 id=164 data-nosnippet>164</a>///     // Now they both get dropped. But whichever is the 2nd one
-<a href=#165 id=165 data-nosnippet>165</a>///     // to be dropped will access the `Box` in the first one,
-<a href=#166 id=166 data-nosnippet>166</a>///     // which is a use-after-free!
+<a href=#164 id=164 data-nosnippet>164</a>///     // 现在它们两个都会被丢弃（drop）。但不管哪个是第 2 个
+<a href=#165 id=165 data-nosnippet>165</a>///     // 被丢弃的，它都会去访问第 1 个里面的 `Box`，
+<a href=#166 id=166 data-nosnippet>166</a>///     // 这就是“释放后使用”（use-after-free）！
 <a href=#167 id=167 data-nosnippet>167</a>/// }
 <a href=#168 id=168 data-nosnippet>168</a>/// ```
 <a href=#169 id=169 data-nosnippet>169</a>///

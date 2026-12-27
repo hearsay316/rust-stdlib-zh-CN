@@ -25,7 +25,7 @@
 <a href=#25 id=25 data-nosnippet>25</a>/// static START: Once = Once::new();
 <a href=#26 id=26 data-nosnippet>26</a>///
 <a href=#27 id=27 data-nosnippet>27</a>/// START.call_once(|| {
-<a href=#28 id=28 data-nosnippet>28</a>///     // run initialization here
+<a href=#28 id=28 data-nosnippet>28</a>///     // 在这里运行初始化
 <a href=#29 id=29 data-nosnippet>29</a>/// });
 <a href=#30 id=30 data-nosnippet>30</a>/// ```
 <a href=#31 id=31 data-nosnippet>31</a>///
@@ -118,12 +118,12 @@
 <a href=#118 id=118 data-nosnippet>118</a>    /// static mut VAL: usize = 0;
 <a href=#119 id=119 data-nosnippet>119</a>    /// static INIT: Once = Once::new();
 <a href=#120 id=120 data-nosnippet>120</a>    ///
-<a href=#121 id=121 data-nosnippet>121</a>    /// // Accessing a `static mut` is unsafe much of the time, but if we do so
-<a href=#122 id=122 data-nosnippet>122</a>    /// // in a synchronized fashion (e.g., write once or read all) then we're
-<a href=#123 id=123 data-nosnippet>123</a>    /// // good to go!
+<a href=#121 id=121 data-nosnippet>121</a>    /// // 访问 `static mut` 大多数时候都是不安全的，但如果我们是
+<a href=#122 id=122 data-nosnippet>122</a>    /// // 以同步（不会同时撞在一起）的方式访问的（比如只写一次，或者其余时候都只读），那我们就
+<a href=#123 id=123 data-nosnippet>123</a>    /// // 没问题了！
 <a href=#124 id=124 data-nosnippet>124</a>    /// //
-<a href=#125 id=125 data-nosnippet>125</a>    /// // This function will only call `expensive_computation` once, and will
-<a href=#126 id=126 data-nosnippet>126</a>    /// // otherwise always return the value returned from the first invocation.
+<a href=#125 id=125 data-nosnippet>125</a>    /// // 这个函数只会调用 `expensive_computation` 一次，
+<a href=#126 id=126 data-nosnippet>126</a>    /// // 其余时候总是返回第一次调用时得到的值。
 <a href=#127 id=127 data-nosnippet>127</a>    /// fn get_cached_val() -&gt; usize {
 <a href=#128 id=128 data-nosnippet>128</a>    ///     unsafe {
 <a href=#129 id=129 data-nosnippet>129</a>    ///         INIT.call_once(|| {
@@ -191,24 +191,24 @@
 <a href=#191 id=191 data-nosnippet>191</a>    ///
 <a href=#192 id=192 data-nosnippet>192</a>    /// static INIT: Once = Once::new();
 <a href=#193 id=193 data-nosnippet>193</a>    ///
-<a href=#194 id=194 data-nosnippet>194</a>    /// // poison the once
+<a href=#194 id=194 data-nosnippet>194</a>    /// // 把这个 once 毒化（poison，标记成“出过错”）
 <a href=#195 id=195 data-nosnippet>195</a>    /// let handle = thread::spawn(|| {
 <a href=#196 id=196 data-nosnippet>196</a>    ///     INIT.call_once(|| panic!());
 <a href=#197 id=197 data-nosnippet>197</a>    /// });
 <a href=#198 id=198 data-nosnippet>198</a>    /// assert!(handle.join().is_err());
 <a href=#199 id=199 data-nosnippet>199</a>    ///
-<a href=#200 id=200 data-nosnippet>200</a>    /// // poisoning propagates
+<a href=#200 id=200 data-nosnippet>200</a>    /// // 毒化会传播下去
 <a href=#201 id=201 data-nosnippet>201</a>    /// let handle = thread::spawn(|| {
 <a href=#202 id=202 data-nosnippet>202</a>    ///     INIT.call_once(|| {});
 <a href=#203 id=203 data-nosnippet>203</a>    /// });
 <a href=#204 id=204 data-nosnippet>204</a>    /// assert!(handle.join().is_err());
 <a href=#205 id=205 data-nosnippet>205</a>    ///
-<a href=#206 id=206 data-nosnippet>206</a>    /// // call_once_force will still run and reset the poisoned state
+<a href=#206 id=206 data-nosnippet>206</a>    /// // call_once_force 仍然会运行，并重置毒化状态
 <a href=#207 id=207 data-nosnippet>207</a>    /// INIT.call_once_force(|state| {
 <a href=#208 id=208 data-nosnippet>208</a>    ///     assert!(state.is_poisoned());
 <a href=#209 id=209 data-nosnippet>209</a>    /// });
 <a href=#210 id=210 data-nosnippet>210</a>    ///
-<a href=#211 id=211 data-nosnippet>211</a>    /// // once any success happens, we stop propagating the poison
+<a href=#211 id=211 data-nosnippet>211</a>    /// // 一旦有任何一次成功，我们就不再传播毒化
 <a href=#212 id=212 data-nosnippet>212</a>    /// INIT.call_once(|| {});
 <a href=#213 id=213 data-nosnippet>213</a>    /// ```
 <a href=#214 id=214 data-nosnippet>214</a>    </span><span class="attr">#[inline]
@@ -372,7 +372,7 @@
 <a href=#372 id=372 data-nosnippet>372</a>    ///
 <a href=#373 id=373 data-nosnippet>373</a>    /// static INIT: Once = Once::new();
 <a href=#374 id=374 data-nosnippet>374</a>    ///
-<a href=#375 id=375 data-nosnippet>375</a>    /// // poison the once
+<a href=#375 id=375 data-nosnippet>375</a>    /// // 把这个 once 毒化
 <a href=#376 id=376 data-nosnippet>376</a>    /// let handle = thread::spawn(|| {
 <a href=#377 id=377 data-nosnippet>377</a>    ///     INIT.call_once(|| panic!());
 <a href=#378 id=378 data-nosnippet>378</a>    /// });

@@ -41,26 +41,26 @@
 <a href=#41 id=41 data-nosnippet>41</a>/// ```
 <a href=#42 id=42 data-nosnippet>42</a>/// use std::collections::BTreeSet;
 <a href=#43 id=43 data-nosnippet>43</a>///
-<a href=#44 id=44 data-nosnippet>44</a>/// // Type inference lets us omit an explicit type signature (which
-<a href=#45 id=45 data-nosnippet>45</a>/// // would be `BTreeSet&lt;&amp;str&gt;` in this example).
+<a href=#44 id=44 data-nosnippet>44</a>/// // 类型推断（编译器自动判断类型）让我们可以省略显式的类型标注（在本例中
+<a href=#45 id=45 data-nosnippet>45</a>/// // 它会是 `BTreeSet&lt;&amp;str&gt;`）。
 <a href=#46 id=46 data-nosnippet>46</a>/// let mut books = BTreeSet::new();
 <a href=#47 id=47 data-nosnippet>47</a>///
-<a href=#48 id=48 data-nosnippet>48</a>/// // Add some books.
+<a href=#48 id=48 data-nosnippet>48</a>/// // 添加几本书。
 <a href=#49 id=49 data-nosnippet>49</a>/// books.insert("A Dance With Dragons");
 <a href=#50 id=50 data-nosnippet>50</a>/// books.insert("To Kill a Mockingbird");
 <a href=#51 id=51 data-nosnippet>51</a>/// books.insert("The Odyssey");
 <a href=#52 id=52 data-nosnippet>52</a>/// books.insert("The Great Gatsby");
 <a href=#53 id=53 data-nosnippet>53</a>///
-<a href=#54 id=54 data-nosnippet>54</a>/// // Check for a specific one.
+<a href=#54 id=54 data-nosnippet>54</a>/// // 检查某一本特定的书。
 <a href=#55 id=55 data-nosnippet>55</a>/// if !books.contains("The Winds of Winter") {
 <a href=#56 id=56 data-nosnippet>56</a>///     println!("We have {} books, but The Winds of Winter ain't one.",
 <a href=#57 id=57 data-nosnippet>57</a>///              books.len());
 <a href=#58 id=58 data-nosnippet>58</a>/// }
 <a href=#59 id=59 data-nosnippet>59</a>///
-<a href=#60 id=60 data-nosnippet>60</a>/// // Remove a book.
+<a href=#60 id=60 data-nosnippet>60</a>/// // 移除一本书。
 <a href=#61 id=61 data-nosnippet>61</a>/// books.remove("The Odyssey");
 <a href=#62 id=62 data-nosnippet>62</a>///
-<a href=#63 id=63 data-nosnippet>63</a>/// // Iterate over everything.
+<a href=#63 id=63 data-nosnippet>63</a>/// // 遍历所有内容。
 <a href=#64 id=64 data-nosnippet>64</a>/// for book in &amp;books {
 <a href=#65 id=65 data-nosnippet>65</a>///     println!("{book}");
 <a href=#66 id=66 data-nosnippet>66</a>/// }
@@ -948,7 +948,7 @@
 <a href=#948 id=948 data-nosnippet>948</a>    /// assert_eq!(set.len(), 3);
 <a href=#949 id=949 data-nosnippet>949</a>    /// assert_eq!(set.get_or_insert(2), &amp;2);
 <a href=#950 id=950 data-nosnippet>950</a>    /// assert_eq!(set.get_or_insert(100), &amp;100);
-<a href=#951 id=951 data-nosnippet>951</a>    /// assert_eq!(set.len(), 4); // 100 was inserted
+<a href=#951 id=951 data-nosnippet>951</a>    /// assert_eq!(set.len(), 4); // 100 已被插入
 <a href=#952 id=952 data-nosnippet>952</a>    /// ```
 <a href=#953 id=953 data-nosnippet>953</a>    </span><span class="attr">#[inline]
 <a href=#954 id=954 data-nosnippet>954</a>    #[unstable(feature = <span class="string">"btree_set_entry"</span>, issue = <span class="string">"133549"</span>)]
@@ -977,7 +977,7 @@
 <a href=#977 id=977 data-nosnippet>977</a>    ///     let value = set.get_or_insert_with(pet, str::to_owned);
 <a href=#978 id=978 data-nosnippet>978</a>    ///     assert_eq!(value, pet);
 <a href=#979 id=979 data-nosnippet>979</a>    /// }
-<a href=#980 id=980 data-nosnippet>980</a>    /// assert_eq!(set.len(), 4); // a new "fish" was inserted
+<a href=#980 id=980 data-nosnippet>980</a>    /// assert_eq!(set.len(), 4); // 插入了一个新的 "fish"
 <a href=#981 id=981 data-nosnippet>981</a>    /// ```
 <a href=#982 id=982 data-nosnippet>982</a>    </span><span class="attr">#[inline]
 <a href=#983 id=983 data-nosnippet>983</a>    #[unstable(feature = <span class="string">"btree_set_entry"</span>, issue = <span class="string">"133549"</span>)]
@@ -1005,15 +1005,15 @@
 <a href=#1005 id=1005 data-nosnippet>1005</a>    ///
 <a href=#1006 id=1006 data-nosnippet>1006</a>    /// for ch in "a short treatise on fungi".chars() {
 <a href=#1007 id=1007 data-nosnippet>1007</a>    ///     if let Vacant(dupe_entry) = dupes.entry(ch) {
-<a href=#1008 id=1008 data-nosnippet>1008</a>    ///         // We haven't already seen a duplicate, so
-<a href=#1009 id=1009 data-nosnippet>1009</a>    ///         // check if we've at least seen it once.
+<a href=#1008 id=1008 data-nosnippet>1008</a>    ///         // 我们之前还没见过重复的字符，所以
+<a href=#1009 id=1009 data-nosnippet>1009</a>    ///         // 检查我们是否至少见过它一次。
 <a href=#1010 id=1010 data-nosnippet>1010</a>    ///         match singles.entry(ch) {
 <a href=#1011 id=1011 data-nosnippet>1011</a>    ///             Vacant(single_entry) =&gt; {
-<a href=#1012 id=1012 data-nosnippet>1012</a>    ///                 // We found a new character for the first time.
+<a href=#1012 id=1012 data-nosnippet>1012</a>    ///                 // 我们第一次发现一个新字符。
 <a href=#1013 id=1013 data-nosnippet>1013</a>    ///                 single_entry.insert()
 <a href=#1014 id=1014 data-nosnippet>1014</a>    ///             }
 <a href=#1015 id=1015 data-nosnippet>1015</a>    ///             Occupied(single_entry) =&gt; {
-<a href=#1016 id=1016 data-nosnippet>1016</a>    ///                 // We've already seen this once, "move" it to dupes.
+<a href=#1016 id=1016 data-nosnippet>1016</a>    ///                 // 我们已经见过它一次了，把它"移动"到 dupes 里。
 <a href=#1017 id=1017 data-nosnippet>1017</a>    ///                 single_entry.remove();
 <a href=#1018 id=1018 data-nosnippet>1018</a>    ///                 dupe_entry.insert();
 <a href=#1019 id=1019 data-nosnippet>1019</a>    ///             }
@@ -1100,7 +1100,7 @@
 <a href=#1100 id=1100 data-nosnippet>1100</a>    /// use std::collections::BTreeSet;
 <a href=#1101 id=1101 data-nosnippet>1101</a>    ///
 <a href=#1102 id=1102 data-nosnippet>1102</a>    /// let mut set = BTreeSet::from([1, 2, 3, 4, 5, 6]);
-<a href=#1103 id=1103 data-nosnippet>1103</a>    /// // Keep only the even numbers.
+<a href=#1103 id=1103 data-nosnippet>1103</a>    /// // 只保留偶数。
 <a href=#1104 id=1104 data-nosnippet>1104</a>    /// set.retain(|&amp;k| k % 2 == 0);
 <a href=#1105 id=1105 data-nosnippet>1105</a>    /// assert!(set.iter().eq([2, 4, 6].iter()));
 <a href=#1106 id=1106 data-nosnippet>1106</a>    /// ```
@@ -1209,14 +1209,14 @@
 <a href=#1209 id=1209 data-nosnippet>1209</a>    /// ```
 <a href=#1210 id=1210 data-nosnippet>1210</a>    /// use std::collections::BTreeSet;
 <a href=#1211 id=1211 data-nosnippet>1211</a>    ///
-<a href=#1212 id=1212 data-nosnippet>1212</a>    /// // Splitting a set into even and odd values, reusing the original set:
+<a href=#1212 id=1212 data-nosnippet>1212</a>    /// // 把一个集合拆成奇偶两部分，并复用原来的集合：
 <a href=#1213 id=1213 data-nosnippet>1213</a>    /// let mut set: BTreeSet&lt;i32&gt; = (0..8).collect();
 <a href=#1214 id=1214 data-nosnippet>1214</a>    /// let evens: BTreeSet&lt;_&gt; = set.extract_if(.., |v| v % 2 == 0).collect();
 <a href=#1215 id=1215 data-nosnippet>1215</a>    /// let odds = set;
 <a href=#1216 id=1216 data-nosnippet>1216</a>    /// assert_eq!(evens.into_iter().collect::&lt;Vec&lt;_&gt;&gt;(), vec![0, 2, 4, 6]);
 <a href=#1217 id=1217 data-nosnippet>1217</a>    /// assert_eq!(odds.into_iter().collect::&lt;Vec&lt;_&gt;&gt;(), vec![1, 3, 5, 7]);
 <a href=#1218 id=1218 data-nosnippet>1218</a>    ///
-<a href=#1219 id=1219 data-nosnippet>1219</a>    /// // Splitting a set into low and high halves, reusing the original set:
+<a href=#1219 id=1219 data-nosnippet>1219</a>    /// // 把一个集合拆成较小和较大的两半，并复用原来的集合：
 <a href=#1220 id=1220 data-nosnippet>1220</a>    /// let mut set: BTreeSet&lt;i32&gt; = (0..8).collect();
 <a href=#1221 id=1221 data-nosnippet>1221</a>    /// let low: BTreeSet&lt;_&gt; = set.extract_if(0..4, |_v| true).collect();
 <a href=#1222 id=1222 data-nosnippet>1222</a>    /// let high = set;

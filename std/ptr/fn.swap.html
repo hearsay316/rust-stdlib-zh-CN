@@ -38,13 +38,13 @@
 <span class="kw">let </span><span class="kw-2">mut </span>array = [<span class="number">0</span>, <span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>];
 
 <span class="kw">let </span>(x, y) = array.split_at_mut(<span class="number">2</span>);
-<span class="kw">let </span>x = x.as_mut_ptr().cast::&lt;[u32; <span class="number">2</span>]&gt;(); <span class="comment">// this is `array[0..2]`
-</span><span class="kw">let </span>y = y.as_mut_ptr().cast::&lt;[u32; <span class="number">2</span>]&gt;(); <span class="comment">// this is `array[2..4]`
+<span class="kw">let </span>x = x.as_mut_ptr().cast::&lt;[u32; <span class="number">2</span>]&gt;(); <span class="comment">// 这就是 `array[0..2]`
+</span><span class="kw">let </span>y = y.as_mut_ptr().cast::&lt;[u32; <span class="number">2</span>]&gt;(); <span class="comment">// 这就是 `array[2..4]`
 
 </span><span class="kw">unsafe </span>{
     ptr::swap(x, y);
     <span class="macro">assert_eq!</span>([<span class="number">2</span>, <span class="number">3</span>, <span class="number">0</span>, <span class="number">1</span>], array);
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::ptr;%0A++++%0A++++let+mut+array+=+%5B0,+1,+2,+3%5D;%0A++++%0A++++let+(x,+y)+=+array.split_at_mut(2);%0A++++let+x+=+x.as_mut_ptr().cast::%3C%5Bu32;+2%5D%3E();+//+this+is+%60array%5B0..2%5D%60%0A++++let+y+=+y.as_mut_ptr().cast::%3C%5Bu32;+2%5D%3E();+//+this+is+%60array%5B2..4%5D%60%0A++++%0A++++unsafe+%7B%0A++++++++ptr::swap(x,+y);%0A++++++++assert_eq!(%5B2,+3,+0,+1%5D,+array);%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::ptr;%0A++++%0A++++let+mut+array+=+%5B0,+1,+2,+3%5D;%0A++++%0A++++let+(x,+y)+=+array.split_at_mut(2);%0A++++let+x+=+x.as_mut_ptr().cast::%3C%5Bu32;+2%5D%3E();+//+%E8%BF%99%E5%B0%B1%E6%98%AF+%60array%5B0..2%5D%60%0A++++let+y+=+y.as_mut_ptr().cast::%3C%5Bu32;+2%5D%3E();+//+%E8%BF%99%E5%B0%B1%E6%98%AF+%60array%5B2..4%5D%60%0A++++%0A++++unsafe+%7B%0A++++++++ptr::swap(x,+y);%0A++++++++assert_eq!(%5B2,+3,+0,+1%5D,+array);%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
 <p>交换两个重叠的区域：</p>
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::ptr;
@@ -53,15 +53,15 @@
 
 <span class="kw">let </span>array_ptr: <span class="kw-2">*mut </span>i32 = array.as_mut_ptr();
 
-<span class="kw">let </span>x = array_ptr <span class="kw">as </span><span class="kw-2">*mut </span>[i32; <span class="number">3</span>]; <span class="comment">// this is `array[0..3]`
-</span><span class="kw">let </span>y = <span class="kw">unsafe </span>{ array_ptr.add(<span class="number">1</span>) } <span class="kw">as </span><span class="kw-2">*mut </span>[i32; <span class="number">3</span>]; <span class="comment">// this is `array[1..4]`
+<span class="kw">let </span>x = array_ptr <span class="kw">as </span><span class="kw-2">*mut </span>[i32; <span class="number">3</span>]; <span class="comment">// 这就是 `array[0..3]`
+</span><span class="kw">let </span>y = <span class="kw">unsafe </span>{ array_ptr.add(<span class="number">1</span>) } <span class="kw">as </span><span class="kw-2">*mut </span>[i32; <span class="number">3</span>]; <span class="comment">// 这就是 `array[1..4]`
 
 </span><span class="kw">unsafe </span>{
     ptr::swap(x, y);
-    <span class="comment">// The indices `1..3` of the slice overlap between `x` and `y`.
-    // Reasonable results would be for to them be `[2, 3]`, so that indices `0..3` are
-    // `[1, 2, 3]` (matching `y` before the `swap`); or for them to be `[0, 1]`
-    // so that indices `1..4` are `[0, 1, 2]` (matching `x` before the `swap`).
-    // This implementation is defined to make the latter choice.
+    <span class="comment">// `x` 和 `y` 在切片的 `1..3` 这些下标上是重叠的。
+    // 合理的结果是让它们变成 `[2, 3]`，这样下标 `0..3` 就是
+    // `[1, 2, 3]`（与 `swap` 之前的 `y` 相同）；或者让它们变成 `[0, 1]`，
+    // 这样下标 `1..4` 就是 `[0, 1, 2]`（与 `swap` 之前的 `x` 相同）。
+    // 本实现规定采用后一种选择。
     </span><span class="macro">assert_eq!</span>([<span class="number">1</span>, <span class="number">0</span>, <span class="number">1</span>, <span class="number">2</span>], array);
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::ptr;%0A++++%0A++++let+mut+array:+%5Bi32;+4%5D+=+%5B0,+1,+2,+3%5D;%0A++++%0A++++let+array_ptr:+*mut+i32+=+array.as_mut_ptr();%0A++++%0A++++let+x+=+array_ptr+as+*mut+%5Bi32;+3%5D;+//+this+is+%60array%5B0..3%5D%60%0A++++let+y+=+unsafe+%7B+array_ptr.add(1)+%7D+as+*mut+%5Bi32;+3%5D;+//+this+is+%60array%5B1..4%5D%60%0A++++%0A++++unsafe+%7B%0A++++++++ptr::swap(x,+y);%0A++++++++//+The+indices+%601..3%60+of+the+slice+overlap+between+%60x%60+and+%60y%60.%0A++++++++//+Reasonable+results+would+be+for+to+them+be+%60%5B2,+3%5D%60,+so+that+indices+%600..3%60+are%0A++++++++//+%60%5B1,+2,+3%5D%60+(matching+%60y%60+before+the+%60swap%60);+or+for+them+to+be+%60%5B0,+1%5D%60%0A++++++++//+so+that+indices+%601..4%60+are+%60%5B0,+1,+2%5D%60+(matching+%60x%60+before+the+%60swap%60).%0A++++++++//+This+implementation+is+defined+to+make+the+latter+choice.%0A++++++++assert_eq!(%5B1,+0,+1,+2%5D,+array);%0A++++%7D%0A%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::ptr;%0A++++%0A++++let+mut+array:+%5Bi32;+4%5D+=+%5B0,+1,+2,+3%5D;%0A++++%0A++++let+array_ptr:+*mut+i32+=+array.as_mut_ptr();%0A++++%0A++++let+x+=+array_ptr+as+*mut+%5Bi32;+3%5D;+//+%E8%BF%99%E5%B0%B1%E6%98%AF+%60array%5B0..3%5D%60%0A++++let+y+=+unsafe+%7B+array_ptr.add(1)+%7D+as+*mut+%5Bi32;+3%5D;+//+%E8%BF%99%E5%B0%B1%E6%98%AF+%60array%5B1..4%5D%60%0A++++%0A++++unsafe+%7B%0A++++++++ptr::swap(x,+y);%0A++++++++//+%60x%60+%E5%92%8C+%60y%60+%E5%9C%A8%E5%88%87%E7%89%87%E7%9A%84+%601..3%60+%E8%BF%99%E4%BA%9B%E4%B8%8B%E6%A0%87%E4%B8%8A%E6%98%AF%E9%87%8D%E5%8F%A0%E7%9A%84%E3%80%82%0A++++++++//+%E5%90%88%E7%90%86%E7%9A%84%E7%BB%93%E6%9E%9C%E6%98%AF%E8%AE%A9%E5%AE%83%E4%BB%AC%E5%8F%98%E6%88%90+%60%5B2,+3%5D%60%EF%BC%8C%E8%BF%99%E6%A0%B7%E4%B8%8B%E6%A0%87+%600..3%60+%E5%B0%B1%E6%98%AF%0A++++++++//+%60%5B1,+2,+3%5D%60%EF%BC%88%E4%B8%8E+%60swap%60+%E4%B9%8B%E5%89%8D%E7%9A%84+%60y%60+%E7%9B%B8%E5%90%8C%EF%BC%89%EF%BC%9B%E6%88%96%E8%80%85%E8%AE%A9%E5%AE%83%E4%BB%AC%E5%8F%98%E6%88%90+%60%5B0,+1%5D%60%EF%BC%8C%0A++++++++//+%E8%BF%99%E6%A0%B7%E4%B8%8B%E6%A0%87+%601..4%60+%E5%B0%B1%E6%98%AF+%60%5B0,+1,+2%5D%60%EF%BC%88%E4%B8%8E+%60swap%60+%E4%B9%8B%E5%89%8D%E7%9A%84+%60x%60+%E7%9B%B8%E5%90%8C%EF%BC%89%E3%80%82%0A++++++++//+%E6%9C%AC%E5%AE%9E%E7%8E%B0%E8%A7%84%E5%AE%9A%E9%87%87%E7%94%A8%E5%90%8E%E4%B8%80%E7%A7%8D%E9%80%89%E6%8B%A9%E3%80%82%0A++++++++assert_eq!(%5B1,+0,+1,+2%5D,+array);%0A++++%7D%0A%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>

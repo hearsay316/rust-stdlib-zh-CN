@@ -11,16 +11,16 @@
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">fn </span>meow() -&gt; u32 {
     <span class="kw">let _</span>: ! = <span class="kw">return </span><span class="number">123</span>;
-    <span class="comment">// code following the `return` is unreachable...
-    // since it returns from the function
-</span>}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++fn+meow()+-%3E+u32+%7B%0A++++++++let+_:+!+=+return+123;%0A++++++++//+code+following+the+%60return%60+is+unreachable...%0A++++++++//+since+it+returns+from+the+function%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+    <span class="comment">// `return` 后面的代码不可达（永远执行不到）……
+    // 因为它已经从函数里返回了
+</span>}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++fn+meow()+-%3E+u32+%7B%0A++++++++let+_:+!+=+return+123;%0A++++++++//+%60return%60+%E5%90%8E%E9%9D%A2%E7%9A%84%E4%BB%A3%E7%A0%81%E4%B8%8D%E5%8F%AF%E8%BE%BE%EF%BC%88%E6%B0%B8%E8%BF%9C%E6%89%A7%E8%A1%8C%E4%B8%8D%E5%88%B0%EF%BC%89%E2%80%A6%E2%80%A6%0A++++++++//+%E5%9B%A0%E4%B8%BA%E5%AE%83%E5%B7%B2%E7%BB%8F%E4%BB%8E%E5%87%BD%E6%95%B0%E9%87%8C%E8%BF%94%E5%9B%9E%E4%BA%86%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
 <p>上面的 <code>let</code> 绑定没有意义，但它表明 <code>return</code> 表达式的类型是 <code>!</code>。</p>
 <h2 id="never-到任何类型的强制转换"><a class="doc-anchor" href="#never-%E5%88%B0%E4%BB%BB%E4%BD%95%E7%B1%BB%E5%9E%8B%E7%9A%84%E5%BC%BA%E5%88%B6%E8%BD%AC%E6%8D%A2">§</a><a id="never-to-any-coercion"></a>never 到任何类型的强制转换</h2>
 <p>never 类型可以强制转换为任何类型：</p>
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">fn </span>nyaa&lt;T&gt;(x: !) -&gt; T {
-    x <span class="comment">// there is an implicit ! -&gt; T coercion here
-</span>}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++fn+nyaa%3CT%3E(x:+!)+-%3E+T+%7B%0A++++++++x+//+there+is+an+implicit+!+-%3E+T+coercion+here%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+    x <span class="comment">// 这里存在一次隐式的 ! -&gt; T 强制转换
+</span>}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++fn+nyaa%3CT%3E(x:+!)+-%3E+T+%7B%0A++++++++x+//+%E8%BF%99%E9%87%8C%E5%AD%98%E5%9C%A8%E4%B8%80%E6%AC%A1%E9%9A%90%E5%BC%8F%E7%9A%84+!+-%3E+T+%E5%BC%BA%E5%88%B6%E8%BD%AC%E6%8D%A2%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
 <p>这是健全的，因为 <code>!</code> 类型的值永远不可能存在，对这样一个值的任何强制转换
 永远不会真正执行。</p>
 <p>这在 <code>if</code> 分支或 <code>match</code> 分支提前返回（或者 panic，或者陷入
@@ -28,10 +28,10 @@
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">fn </span>mrrrow(option: <span class="prelude-ty">Option</span>&lt;u32&gt;) {
     <span class="kw">let </span>value = <span class="kw">match </span>option {
-        <span class="comment">// `x` has type `u32`
+        <span class="comment">// `x` 的类型是 `u32`
         </span><span class="prelude-val">Some</span>(x) =&gt; x,
-        <span class="comment">// `return` has type `!`, which is then coerced to `u32`,
-        // allowing the `match` to pass type checking.
+        <span class="comment">// `return` 的类型是 `!`，随后它被强制转换为 `u32`，
+        // 从而让这个 `match` 通过类型检查。
         </span><span class="prelude-val">None </span>=&gt; <span class="kw">return</span>,
     };
     <span class="comment">// ...
@@ -43,9 +43,9 @@
              <span class="prelude-val">Ok</span>(res) =&gt; <span class="kw">break </span>res,
              <span class="prelude-val">Err</span>(err) =&gt; err,
         };
-        <span class="comment">// retry logic...
+        <span class="comment">// 重试逻辑……
     </span>}
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++fn+mrrrow(option:+Option%3Cu32%3E)+%7B%0A++++++++let+value+=+match+option+%7B%0A++++++++++++//+%60x%60+has+type+%60u32%60%0A++++++++++++Some(x)+=%3E+x,%0A++++++++++++//+%60return%60+has+type+%60!%60,+which+is+then+coerced+to+%60u32%60,%0A++++++++++++//+allowing+the+%60match%60+to+pass+type+checking.%0A++++++++++++None+=%3E+return,%0A++++++++%7D;%0A++++++++//+...%0A++++++_+=+value;%0A++++%7D%0A++++%0A++++fn+miau(fallible:+impl+Fn()+-%3E+Result%3Ci64,+u32%3E)+-%3E+i64+%7B%0A++++++++loop+%7B%0A++++++++++++let+err+=+match+fallible()+%7B%0A+++++++++++++++++Ok(res)+=%3E+break+res,%0A+++++++++++++++++Err(err)+=%3E+err,%0A++++++++++++%7D;%0A++++++++++++//+retry+logic...%0A++++++++++_+=+err;%0A++++++++%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div><h2 id="不会失败的错误和禁用枚举变体"><a class="doc-anchor" href="#%E4%B8%8D%E4%BC%9A%E5%A4%B1%E8%B4%A5%E7%9A%84%E9%94%99%E8%AF%AF%E5%92%8C%E7%A6%81%E7%94%A8%E6%9E%9A%E4%B8%BE%E5%8F%98%E4%BD%93">§</a><a id="infallible-errors--disabling-enum-variants"></a>不会失败的错误和禁用枚举变体</h2>
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++fn+mrrrow(option:+Option%3Cu32%3E)+%7B%0A++++++++let+value+=+match+option+%7B%0A++++++++++++//+%60x%60+%E7%9A%84%E7%B1%BB%E5%9E%8B%E6%98%AF+%60u32%60%0A++++++++++++Some(x)+=%3E+x,%0A++++++++++++//+%60return%60+%E7%9A%84%E7%B1%BB%E5%9E%8B%E6%98%AF+%60!%60%EF%BC%8C%E9%9A%8F%E5%90%8E%E5%AE%83%E8%A2%AB%E5%BC%BA%E5%88%B6%E8%BD%AC%E6%8D%A2%E4%B8%BA+%60u32%60%EF%BC%8C%0A++++++++++++//+%E4%BB%8E%E8%80%8C%E8%AE%A9%E8%BF%99%E4%B8%AA+%60match%60+%E9%80%9A%E8%BF%87%E7%B1%BB%E5%9E%8B%E6%A3%80%E6%9F%A5%E3%80%82%0A++++++++++++None+=%3E+return,%0A++++++++%7D;%0A++++++++//+...%0A++++++_+=+value;%0A++++%7D%0A++++%0A++++fn+miau(fallible:+impl+Fn()+-%3E+Result%3Ci64,+u32%3E)+-%3E+i64+%7B%0A++++++++loop+%7B%0A++++++++++++let+err+=+match+fallible()+%7B%0A+++++++++++++++++Ok(res)+=%3E+break+res,%0A+++++++++++++++++Err(err)+=%3E+err,%0A++++++++++++%7D;%0A++++++++++++//+%E9%87%8D%E8%AF%95%E9%80%BB%E8%BE%91%E2%80%A6%E2%80%A6%0A++++++++++_+=+err;%0A++++++++%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div><h2 id="不会失败的错误和禁用枚举变体"><a class="doc-anchor" href="#%E4%B8%8D%E4%BC%9A%E5%A4%B1%E8%B4%A5%E7%9A%84%E9%94%99%E8%AF%AF%E5%92%8C%E7%A6%81%E7%94%A8%E6%9E%9A%E4%B8%BE%E5%8F%98%E4%BD%93">§</a><a id="infallible-errors--disabling-enum-variants"></a>不会失败的错误和禁用枚举变体</h2>
 <p>never 类型还可以用来把操作标记为不会失败的。</p>
 <p>考虑 <a href="str/trait.FromStr.html" title="trait core::str::FromStr"><code>FromStr</code></a> trait：</p>
 
@@ -60,26 +60,26 @@
 <a href="result/enum.Result.html" title="enum core::result::Result"><code>Result&lt;T, !&gt;</code></a> 的 <a href="result/enum.Result.html#variant.Err" title="variant core::result::Result::Err"><code>Err</code></a> 变体也无法被构造。而且，编译器
 能认出这个事实，不要求你处理 <a href="result/enum.Result.html#variant.Err" title="variant core::result::Result::Err"><code>Err</code></a> 的情况：</p>
 
-<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// we can exhaustively pattern match with just `Ok`
-</span><span class="kw">let </span><span class="prelude-val">Ok</span>(s) = String::from_str(<span class="string">"hello"</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::str::FromStr;%0A++++//+we+can+exhaustively+pattern+match+with+just+%60Ok%60%0A++++let+Ok(s)+=+String::from_str(%22hello%22);%0A%7D&amp;edition=2024"></a></div>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// 我们可以只用 `Ok` 就做穷尽（覆盖所有情况）的模式匹配
+</span><span class="kw">let </span><span class="prelude-val">Ok</span>(s) = String::from_str(<span class="string">"hello"</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::str::FromStr;%0A++++//+%E6%88%91%E4%BB%AC%E5%8F%AF%E4%BB%A5%E5%8F%AA%E7%94%A8+%60Ok%60+%E5%B0%B1%E5%81%9A%E7%A9%B7%E5%B0%BD%EF%BC%88%E8%A6%86%E7%9B%96%E6%89%80%E6%9C%89%E6%83%85%E5%86%B5%EF%BC%89%E7%9A%84%E6%A8%A1%E5%BC%8F%E5%8C%B9%E9%85%8D%0A++++let+Ok(s)+=+String::from_str(%22hello%22);%0A%7D&amp;edition=2024"></a></div>
 <p>同样的做法对任何枚举都有效，不只是 <a href="result/enum.Result.html" title="enum core::result::Result"><code>Result</code></a>，对任何无值类型也都有效，不只是
 <code>!</code>：</p>
 
-<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// An enum with no variants is an example of an uninhabited type
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// 没有任何变体的枚举就是“无人类型”（不可能存在任何值的类型）的一个例子
 </span><span class="kw">enum </span>Void {}
 
 <span class="kw">enum </span>Onomatopoeias {
-    <span class="comment">// This variant can't be created and thus doesn't have to be matched
+    <span class="comment">// 这个变体不可能被创建出来，所以不用去匹配它
     </span>Miu(!),
-    <span class="comment">// It doesn't matter if there are other fields,
-    // as long as at least one of them is uninhabited
+    <span class="comment">// 有其他字段也没关系，
+    // 只要其中至少有一个是无人类型（不可能存在任何值的类型）
     </span>Nya(u32, !),
-    <span class="comment">// Other uninhabited types have the same effect as the never type
+    <span class="comment">// 其他无人类型和 never 类型效果相同
     </span>Mjau(Void),
 
-    <span class="comment">// Variants without uninhabited fields have to be handled as usual of course
+    <span class="comment">// 不含无人类型字段的变体当然还得照常处理
     </span>Miaow,
-    <span class="comment">// Even though `!` is uninhabited, `Option&lt;!&gt;` is inhabited by the `None` variant
+    <span class="comment">// 尽管 `!` 是无人类型，`Option&lt;!&gt;` 却因为有 `None` 变体而可以有值
     </span>Myaaoo(<span class="prelude-ty">Option</span>&lt;!&gt;)
 }
 
@@ -88,7 +88,7 @@
 <span class="kw">_ </span>= |x: Onomatopoeias| <span class="kw">match </span>x {
     Miaow =&gt; <span class="number">0</span>,
     Myaaoo(<span class="prelude-val">None</span>) =&gt; <span class="number">1</span>,
-};</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++//+An+enum+with+no+variants+is+an+example+of+an+uninhabited+type%0A++++enum+Void+%7B%7D%0A++++%0A++++enum+Onomatopoeias+%7B%0A++++++++//+This+variant+can't+be+created+and+thus+doesn't+have+to+be+matched%0A++++++++Miu(!),%0A++++++++//+It+doesn't+matter+if+there+are+other+fields,%0A++++++++//+as+long+as+at+least+one+of+them+is+uninhabited%0A++++++++Nya(u32,+!),%0A++++++++//+Other+uninhabited+types+have+the+same+effect+as+the+never+type%0A++++++++Mjau(Void),%0A++++%0A++++++++//+Variants+without+uninhabited+fields+have+to+be+handled+as+usual+of+course%0A++++++++Miaow,%0A++++++++//+Even+though+%60!%60+is+uninhabited,+%60Option%3C!%3E%60+is+inhabited+by+the+%60None%60+variant%0A++++++++Myaaoo(Option%3C!%3E)%0A++++%7D%0A++++%0A++++use+Onomatopoeias::*;%0A++++%0A++++_+=+%7Cx:+Onomatopoeias%7C+match+x+%7B%0A++++++++Miaow+=%3E+0,%0A++++++++Myaaoo(None)+=%3E+1,%0A++++%7D;%0A%7D&amp;edition=2024"></a></div><h2 id="为--实现-trait"><a class="doc-anchor" href="#%E4%B8%BA--%E5%AE%9E%E7%8E%B0-trait">§</a><a id="implementing-traits-for-"></a>为 <code>!</code> 实现 trait</h2>
+};</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++//+%E6%B2%A1%E6%9C%89%E4%BB%BB%E4%BD%95%E5%8F%98%E4%BD%93%E7%9A%84%E6%9E%9A%E4%B8%BE%E5%B0%B1%E6%98%AF%E2%80%9C%E6%97%A0%E4%BA%BA%E7%B1%BB%E5%9E%8B%E2%80%9D%EF%BC%88%E4%B8%8D%E5%8F%AF%E8%83%BD%E5%AD%98%E5%9C%A8%E4%BB%BB%E4%BD%95%E5%80%BC%E7%9A%84%E7%B1%BB%E5%9E%8B%EF%BC%89%E7%9A%84%E4%B8%80%E4%B8%AA%E4%BE%8B%E5%AD%90%0A++++enum+Void+%7B%7D%0A++++%0A++++enum+Onomatopoeias+%7B%0A++++++++//+%E8%BF%99%E4%B8%AA%E5%8F%98%E4%BD%93%E4%B8%8D%E5%8F%AF%E8%83%BD%E8%A2%AB%E5%88%9B%E5%BB%BA%E5%87%BA%E6%9D%A5%EF%BC%8C%E6%89%80%E4%BB%A5%E4%B8%8D%E7%94%A8%E5%8E%BB%E5%8C%B9%E9%85%8D%E5%AE%83%0A++++++++Miu(!),%0A++++++++//+%E6%9C%89%E5%85%B6%E4%BB%96%E5%AD%97%E6%AE%B5%E4%B9%9F%E6%B2%A1%E5%85%B3%E7%B3%BB%EF%BC%8C%0A++++++++//+%E5%8F%AA%E8%A6%81%E5%85%B6%E4%B8%AD%E8%87%B3%E5%B0%91%E6%9C%89%E4%B8%80%E4%B8%AA%E6%98%AF%E6%97%A0%E4%BA%BA%E7%B1%BB%E5%9E%8B%EF%BC%88%E4%B8%8D%E5%8F%AF%E8%83%BD%E5%AD%98%E5%9C%A8%E4%BB%BB%E4%BD%95%E5%80%BC%E7%9A%84%E7%B1%BB%E5%9E%8B%EF%BC%89%0A++++++++Nya(u32,+!),%0A++++++++//+%E5%85%B6%E4%BB%96%E6%97%A0%E4%BA%BA%E7%B1%BB%E5%9E%8B%E5%92%8C+never+%E7%B1%BB%E5%9E%8B%E6%95%88%E6%9E%9C%E7%9B%B8%E5%90%8C%0A++++++++Mjau(Void),%0A++++%0A++++++++//+%E4%B8%8D%E5%90%AB%E6%97%A0%E4%BA%BA%E7%B1%BB%E5%9E%8B%E5%AD%97%E6%AE%B5%E7%9A%84%E5%8F%98%E4%BD%93%E5%BD%93%E7%84%B6%E8%BF%98%E5%BE%97%E7%85%A7%E5%B8%B8%E5%A4%84%E7%90%86%0A++++++++Miaow,%0A++++++++//+%E5%B0%BD%E7%AE%A1+%60!%60+%E6%98%AF%E6%97%A0%E4%BA%BA%E7%B1%BB%E5%9E%8B%EF%BC%8C%60Option%3C!%3E%60+%E5%8D%B4%E5%9B%A0%E4%B8%BA%E6%9C%89+%60None%60+%E5%8F%98%E4%BD%93%E8%80%8C%E5%8F%AF%E4%BB%A5%E6%9C%89%E5%80%BC%0A++++++++Myaaoo(Option%3C!%3E)%0A++++%7D%0A++++%0A++++use+Onomatopoeias::*;%0A++++%0A++++_+=+%7Cx:+Onomatopoeias%7C+match+x+%7B%0A++++++++Miaow+=%3E+0,%0A++++++++Myaaoo(None)+=%3E+1,%0A++++%7D;%0A%7D&amp;edition=2024"></a></div><h2 id="为--实现-trait"><a class="doc-anchor" href="#%E4%B8%BA--%E5%AE%9E%E7%8E%B0-trait">§</a><a id="implementing-traits-for-"></a>为 <code>!</code> 实现 trait</h2>
 <p>乍一看，没有理由为 <code>!</code> 实现任何 trait。很多 trait 方法
 接受 <code>self</code> 作为参数，所以不可能在 <code>!</code> 上调用它们。</p>
 <p>不过，当 <code>!</code> 被用作泛型参数时，它仍然必须满足施加在
@@ -100,11 +100,11 @@
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">impl </span>Debug <span class="kw">for </span>! {
     <span class="kw">fn </span>fmt(<span class="kw-2">&amp;</span><span class="self">self</span>, <span class="kw">_</span>: <span class="kw-2">&amp;mut </span>fmt::Formatter&lt;<span class="lifetime">'_</span>&gt;) -&gt; fmt::Result {
-        <span class="comment">// we can dereference `self` (which has type `&amp;!`) to get `!`,
-        // which then coerces to `fmt::Result`
+        <span class="comment">// 我们可以解引用 `self`（它的类型是 `&amp;!`）得到 `!`，
+        // 它随后会被强制转换为 `fmt::Result`
         </span><span class="kw-2">*</span><span class="self">self
     </span>}
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::fmt;%0A++++trait+Debug+%7B%0A++++++++fn+fmt(%26self,+formatter:+%26mut+fmt::Formatter%3C'_%3E)+-%3E+fmt::Result;%0A++++%7D%0A++++impl+Debug+for+!+%7B%0A++++++++fn+fmt(%26self,+_:+%26mut+fmt::Formatter%3C'_%3E)+-%3E+fmt::Result+%7B%0A++++++++++++//+we+can+dereference+%60self%60+(which+has+type+%60%26!%60)+to+get+%60!%60,%0A++++++++++++//+which+then+coerces+to+%60fmt::Result%60%0A++++++++++++*self%0A++++++++%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::fmt;%0A++++trait+Debug+%7B%0A++++++++fn+fmt(%26self,+formatter:+%26mut+fmt::Formatter%3C'_%3E)+-%3E+fmt::Result;%0A++++%7D%0A++++impl+Debug+for+!+%7B%0A++++++++fn+fmt(%26self,+_:+%26mut+fmt::Formatter%3C'_%3E)+-%3E+fmt::Result+%7B%0A++++++++++++//+%E6%88%91%E4%BB%AC%E5%8F%AF%E4%BB%A5%E8%A7%A3%E5%BC%95%E7%94%A8+%60self%60%EF%BC%88%E5%AE%83%E7%9A%84%E7%B1%BB%E5%9E%8B%E6%98%AF+%60%26!%60%EF%BC%89%E5%BE%97%E5%88%B0+%60!%60%EF%BC%8C%0A++++++++++++//+%E5%AE%83%E9%9A%8F%E5%90%8E%E4%BC%9A%E8%A2%AB%E5%BC%BA%E5%88%B6%E8%BD%AC%E6%8D%A2%E4%B8%BA+%60fmt::Result%60%0A++++++++++++*self%0A++++++++%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
 <p>另一方面，一个不适合为 <code>!</code> 实现的 trait 是 <a href="default/trait.Default.html" title="trait core::default::Default"><code>Default</code></a>：</p>
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">trait </span>Default {
@@ -119,8 +119,8 @@
 代码通过类型检查：</p>
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">fn </span>mrnjau() -&gt; u32 {
-    <span class="macro">todo!</span>() <span class="comment">// `!` coerces to `u32`
-</span>}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++fn+mrnjau()+-%3E+u32+%7B%0A++++++++todo!()+//+%60!%60+coerces+to+%60u32%60%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+    <span class="macro">todo!</span>() <span class="comment">// `!` 被强制转换为 `u32`
+</span>}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++fn+mrnjau()+-%3E+u32+%7B%0A++++++++todo!()+//+%60!%60+%E8%A2%AB%E5%BC%BA%E5%88%B6%E8%BD%AC%E6%8D%A2%E4%B8%BA+%60u32%60%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
 <p>不过，即使 <code>!</code> 可以强制转换为任何类型，这对返回
 <code>impl Trait</code> 的函数并不总是有效：</p>
 

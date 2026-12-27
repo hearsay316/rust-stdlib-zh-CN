@@ -28,8 +28,8 @@
 <a href=#28 id=28 data-nosnippet>28</a>    /// true.then_some(function_with_side_effects());
 <a href=#29 id=29 data-nosnippet>29</a>    /// false.then_some(function_with_side_effects());
 <a href=#30 id=30 data-nosnippet>30</a>    ///
-<a href=#31 id=31 data-nosnippet>31</a>    /// // `a` is incremented twice because the value passed to `then_some` is
-<a href=#32 id=32 data-nosnippet>32</a>    /// // evaluated eagerly.
+<a href=#31 id=31 data-nosnippet>31</a>    /// // `a` 被加了两次，因为传给 `then_some` 的值
+<a href=#32 id=32 data-nosnippet>32</a>    /// // 会立即被求值（急切求值）。
 <a href=#33 id=33 data-nosnippet>33</a>    /// assert_eq!(a, 2);
 <a href=#34 id=34 data-nosnippet>34</a>    /// ```
 <a href=#35 id=35 data-nosnippet>35</a>    </span><span class="attr">#[stable(feature = <span class="string">"bool_to_option"</span>, since = <span class="string">"1.62.0"</span>)]
@@ -55,8 +55,8 @@
 <a href=#55 id=55 data-nosnippet>55</a>    /// true.then(|| { a += 1; });
 <a href=#56 id=56 data-nosnippet>56</a>    /// false.then(|| { a += 1; });
 <a href=#57 id=57 data-nosnippet>57</a>    ///
-<a href=#58 id=58 data-nosnippet>58</a>    /// // `a` is incremented once because the closure is evaluated lazily by
-<a href=#59 id=59 data-nosnippet>59</a>    /// // `then`.
+<a href=#58 id=58 data-nosnippet>58</a>    /// // `a` 只被加了一次，因为这个闭包是惰性求值的，求值它的是
+<a href=#59 id=59 data-nosnippet>59</a>    /// // `then`。
 <a href=#60 id=60 data-nosnippet>60</a>    /// assert_eq!(a, 1);
 <a href=#61 id=61 data-nosnippet>61</a>    /// ```
 <a href=#62 id=62 data-nosnippet>62</a>    </span><span class="attr">#[doc(alias = <span class="string">"then_with"</span>)]
@@ -91,8 +91,8 @@
 <a href=#91 id=91 data-nosnippet>91</a>    /// assert!(true.ok_or(function_with_side_effects()).is_ok());
 <a href=#92 id=92 data-nosnippet>92</a>    /// assert!(false.ok_or(function_with_side_effects()).is_err());
 <a href=#93 id=93 data-nosnippet>93</a>    ///
-<a href=#94 id=94 data-nosnippet>94</a>    /// // `a` is incremented twice because the value passed to `ok_or` is
-<a href=#95 id=95 data-nosnippet>95</a>    /// // evaluated eagerly.
+<a href=#94 id=94 data-nosnippet>94</a>    /// // `a` 被加了两次，因为传给 `ok_or` 的值
+<a href=#95 id=95 data-nosnippet>95</a>    /// // 会立即被求值（急切求值）。
 <a href=#96 id=96 data-nosnippet>96</a>    /// assert_eq!(a, 2);
 <a href=#97 id=97 data-nosnippet>97</a>    /// ```
 <a href=#98 id=98 data-nosnippet>98</a>    </span><span class="attr">#[stable(feature = <span class="string">"bool_to_result"</span>, since = <span class="string">"1.98.0"</span>)]
@@ -118,8 +118,8 @@
 <a href=#118 id=118 data-nosnippet>118</a>    /// assert!(true.ok_or_else(|| { a += 1; }).is_ok());
 <a href=#119 id=119 data-nosnippet>119</a>    /// assert!(false.ok_or_else(|| { a += 1; }).is_err());
 <a href=#120 id=120 data-nosnippet>120</a>    ///
-<a href=#121 id=121 data-nosnippet>121</a>    /// // `a` is incremented once because the closure is evaluated lazily by
-<a href=#122 id=122 data-nosnippet>122</a>    /// // `ok_or_else`.
+<a href=#121 id=121 data-nosnippet>121</a>    /// // `a` 只被加了一次，因为这个闭包是惰性求值的，求值它的是
+<a href=#122 id=122 data-nosnippet>122</a>    /// // `ok_or_else`。
 <a href=#123 id=123 data-nosnippet>123</a>    /// assert_eq!(a, 1);
 <a href=#124 id=124 data-nosnippet>124</a>    /// ```
 <a href=#125 id=125 data-nosnippet>125</a>    </span><span class="attr">#[stable(feature = <span class="string">"bool_to_result"</span>, since = <span class="string">"1.98.0"</span>)]
@@ -172,13 +172,13 @@
 <a href=#172 id=172 data-nosnippet>172</a>    /// #![feature(disjoint_bitor)]
 <a href=#173 id=173 data-nosnippet>173</a>    ///
 <a href=#174 id=174 data-nosnippet>174</a>    /// assert_eq!(
-<a href=#175 id=175 data-nosnippet>175</a>    ///     // SAFETY: Only one, true value is passed.
+<a href=#175 id=175 data-nosnippet>175</a>    ///     // SAFETY: 只传入了一个为 true 的值。
 <a href=#176 id=176 data-nosnippet>176</a>    ///     unsafe { false.unchecked_disjoint_bitor(true) },
 <a href=#177 id=177 data-nosnippet>177</a>    ///     true,
 <a href=#178 id=178 data-nosnippet>178</a>    /// );
 <a href=#179 id=179 data-nosnippet>179</a>    ///
 <a href=#180 id=180 data-nosnippet>180</a>    /// assert_eq!(
-<a href=#181 id=181 data-nosnippet>181</a>    ///     // SAFETY: No true values are passed.
+<a href=#181 id=181 data-nosnippet>181</a>    ///     // SAFETY: 没有传入任何为 true 的值。
 <a href=#182 id=182 data-nosnippet>182</a>    ///     unsafe { false.unchecked_disjoint_bitor(false) },
 <a href=#183 id=183 data-nosnippet>183</a>    ///     false,
 <a href=#184 id=184 data-nosnippet>184</a>    /// );

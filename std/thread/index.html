@@ -31,8 +31,8 @@
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::thread;
 
 thread::spawn(<span class="kw">move </span>|| {
-    <span class="comment">// some work here
-</span>});</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::thread;%0A++++%0A++++thread::spawn(move+%7C%7C+%7B%0A++++++++//+some+work+here%0A++++%7D);%0A%7D&amp;edition=2024"></a></div>
+    <span class="comment">// 这里做一些工作
+</span>});</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::thread;%0A++++%0A++++thread::spawn(move+%7C%7C+%7B%0A++++++++//+%E8%BF%99%E9%87%8C%E5%81%9A%E4%B8%80%E4%BA%9B%E5%B7%A5%E4%BD%9C%0A++++%7D);%0A%7D&amp;edition=2024"></a></div>
 <p>在这个例子中，新创建的线程是“分离的”（detached），意思是程序
 没有办法知道这个线程什么时候运行完毕，或者以别的
 方式终止。</p>
@@ -44,10 +44,10 @@ thread::spawn(<span class="kw">move </span>|| {
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::thread;
 
 <span class="kw">let </span>thread_join_handle = thread::spawn(<span class="kw">move </span>|| {
-    <span class="comment">// some work here
+    <span class="comment">// 这里做一些工作
 </span>});
-<span class="comment">// some work here
-</span><span class="kw">let </span>res = thread_join_handle.join();</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::thread;%0A++++%0A++++let+thread_join_handle+=+thread::spawn(move+%7C%7C+%7B%0A++++++++//+some+work+here%0A++++%7D);%0A++++//+some+work+here%0A++++let+res+=+thread_join_handle.join();%0A%7D&amp;edition=2024"></a></div>
+<span class="comment">// 这里做一些工作
+</span><span class="kw">let </span>res = thread_join_handle.join();</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::thread;%0A++++%0A++++let+thread_join_handle+=+thread::spawn(move+%7C%7C+%7B%0A++++++++//+%E8%BF%99%E9%87%8C%E5%81%9A%E4%B8%80%E4%BA%9B%E5%B7%A5%E4%BD%9C%0A++++%7D);%0A++++//+%E8%BF%99%E9%87%8C%E5%81%9A%E4%B8%80%E4%BA%9B%E5%B7%A5%E4%BD%9C%0A++++let+res+=+thread_join_handle.join();%0A%7D&amp;edition=2024"></a></div>
 <p><a href="struct.JoinHandle.html#method.join" title="method std::thread::JoinHandle::join"><code>join</code></a> 方法返回一个 <a href="type.Result.html" title="type std::thread::Result"><code>thread::Result</code></a>：如果线程正常结束，里面是 <a href="../result/enum.Result.html#variant.Ok" title="variant std::result::Result::Ok"><code>Ok</code></a>，装着新创建的线程
 最后产生的值；如果线程 panic 了，里面是 <a href="../result/enum.Result.html#variant.Err" title="variant std::result::Result::Err"><code>Err</code></a>，装着传给
 <a href="../macro.panic.html" title="macro std::panic"><code>panic!</code></a> 调用的那个值。</p>

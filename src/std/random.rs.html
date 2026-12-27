@@ -17,8 +17,8 @@
 <a href=#17 id=17 data-nosnippet>17</a>//! ```compile_fail
 <a href=#18 id=18 data-nosnippet>18</a>//! let mut buf = [0; 2];
 <a href=#19 id=19 data-nosnippet>19</a>//! rng.fill_bytes(&amp;mut buf);
-<a href=#20 id=20 data-nosnippet>20</a>//! // 💀 **DO NOT DO THIS** 💀
-<a href=#21 id=21 data-nosnippet>21</a>//! // Numbers below ca. 22000 will be twice as likely.
+<a href=#20 id=20 data-nosnippet>20</a>//! // 💀 **千万不要这样做** 💀
+<a href=#21 id=21 data-nosnippet>21</a>//! // 大约 22000 以下的数字出现的概率会翻倍。
 <a href=#22 id=22 data-nosnippet>22</a>//! let very_bad_random_number = u16::from_ne_bytes(buf) % 45000;
 <a href=#23 id=23 data-nosnippet>23</a>//! ```
 <a href=#24 id=24 data-nosnippet>24</a>//!
@@ -33,7 +33,7 @@
 <a href=#33 id=33 data-nosnippet>33</a>//! fn uuid(rng: &amp;mut impl Rng) -&gt; String {
 <a href=#34 id=34 data-nosnippet>34</a>//!     let mut buf = [0; 16];
 <a href=#35 id=35 data-nosnippet>35</a>//!     rng.fill_bytes(&amp;mut buf);
-<a href=#36 id=36 data-nosnippet>36</a>//!     // Use little-endian to make the result reproducible across architectures.
+<a href=#36 id=36 data-nosnippet>36</a>//!     // 使用小端序（little-endian，低位字节在前），让结果在不同架构上都能复现。
 <a href=#37 id=37 data-nosnippet>37</a>//!     let bits = u128::from_le_bytes(buf);
 <a href=#38 id=38 data-nosnippet>38</a>//!     let g1 = (bits &gt;&gt; 96) as u32;
 <a href=#39 id=39 data-nosnippet>39</a>//!     let g2 = (bits &gt;&gt; 80) as u16;

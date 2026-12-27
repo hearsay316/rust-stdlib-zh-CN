@@ -35,29 +35,29 @@
 但 <a href="enum.Result.html" title="enum std::result::Result"><code>Result</code></a> 也附带了一些方便的方法，
 让处理它变得更简洁。</p>
 
-<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// The `is_ok` and `is_err` methods do what they say.
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// `is_ok` 和 `is_err` 这两个方法，看名字就知道是做什么的。
 </span><span class="kw">let </span>good_result: <span class="prelude-ty">Result</span>&lt;i32, i32&gt; = <span class="prelude-val">Ok</span>(<span class="number">10</span>);
 <span class="kw">let </span>bad_result: <span class="prelude-ty">Result</span>&lt;i32, i32&gt; = <span class="prelude-val">Err</span>(<span class="number">10</span>);
 <span class="macro">assert!</span>(good_result.is_ok() &amp;&amp; !good_result.is_err());
 <span class="macro">assert!</span>(bad_result.is_err() &amp;&amp; !bad_result.is_ok());
 
-<span class="comment">// `map` and `map_err` consume the `Result` and produce another.
+<span class="comment">// `map` 和 `map_err` 会消耗掉 `Result`，再产生一个新的。
 </span><span class="kw">let </span>good_result: <span class="prelude-ty">Result</span>&lt;i32, i32&gt; = good_result.map(|i| i + <span class="number">1</span>);
 <span class="kw">let </span>bad_result: <span class="prelude-ty">Result</span>&lt;i32, i32&gt; = bad_result.map_err(|i| i - <span class="number">1</span>);
 <span class="macro">assert_eq!</span>(good_result, <span class="prelude-val">Ok</span>(<span class="number">11</span>));
 <span class="macro">assert_eq!</span>(bad_result, <span class="prelude-val">Err</span>(<span class="number">9</span>));
 
-<span class="comment">// Use `and_then` to continue the computation.
+<span class="comment">// 用 `and_then` 继续计算。
 </span><span class="kw">let </span>good_result: <span class="prelude-ty">Result</span>&lt;bool, i32&gt; = good_result.and_then(|i| <span class="prelude-val">Ok</span>(i == <span class="number">11</span>));
 <span class="macro">assert_eq!</span>(good_result, <span class="prelude-val">Ok</span>(<span class="bool-val">true</span>));
 
-<span class="comment">// Use `or_else` to handle the error.
+<span class="comment">// 用 `or_else` 处理错误。
 </span><span class="kw">let </span>bad_result: <span class="prelude-ty">Result</span>&lt;i32, i32&gt; = bad_result.or_else(|i| <span class="prelude-val">Ok</span>(i + <span class="number">20</span>));
 <span class="macro">assert_eq!</span>(bad_result, <span class="prelude-val">Ok</span>(<span class="number">29</span>));
 
-<span class="comment">// Consume the result and return the contents with `unwrap`.
+<span class="comment">// 用 `unwrap` 消耗这个结果并返回里面的内容。
 </span><span class="kw">let </span>final_awesome_result = good_result.unwrap();
-<span class="macro">assert!</span>(final_awesome_result)</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++//+The+%60is_ok%60+and+%60is_err%60+methods+do+what+they+say.%0A++++let+good_result:+Result%3Ci32,+i32%3E+=+Ok(10);%0A++++let+bad_result:+Result%3Ci32,+i32%3E+=+Err(10);%0A++++assert!(good_result.is_ok()+%26%26+!good_result.is_err());%0A++++assert!(bad_result.is_err()+%26%26+!bad_result.is_ok());%0A++++%0A++++//+%60map%60+and+%60map_err%60+consume+the+%60Result%60+and+produce+another.%0A++++let+good_result:+Result%3Ci32,+i32%3E+=+good_result.map(%7Ci%7C+i+%2B+1);%0A++++let+bad_result:+Result%3Ci32,+i32%3E+=+bad_result.map_err(%7Ci%7C+i+-+1);%0A++++assert_eq!(good_result,+Ok(11));%0A++++assert_eq!(bad_result,+Err(9));%0A++++%0A++++//+Use+%60and_then%60+to+continue+the+computation.%0A++++let+good_result:+Result%3Cbool,+i32%3E+=+good_result.and_then(%7Ci%7C+Ok(i+==+11));%0A++++assert_eq!(good_result,+Ok(true));%0A++++%0A++++//+Use+%60or_else%60+to+handle+the+error.%0A++++let+bad_result:+Result%3Ci32,+i32%3E+=+bad_result.or_else(%7Ci%7C+Ok(i+%2B+20));%0A++++assert_eq!(bad_result,+Ok(29));%0A++++%0A++++//+Consume+the+result+and+return+the+contents+with+%60unwrap%60.%0A++++let+final_awesome_result+=+good_result.unwrap();%0A++++assert!(final_awesome_result)%0A%7D&amp;edition=2024"></a></div><h2 id="result-必须被使用"><a class="doc-anchor" href="#result-%E5%BF%85%E9%A1%BB%E8%A2%AB%E4%BD%BF%E7%94%A8">§</a><a id="results-must-be-used"></a>Result 必须被使用</h2>
+<span class="macro">assert!</span>(final_awesome_result)</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++//+%60is_ok%60+%E5%92%8C+%60is_err%60+%E8%BF%99%E4%B8%A4%E4%B8%AA%E6%96%B9%E6%B3%95%EF%BC%8C%E7%9C%8B%E5%90%8D%E5%AD%97%E5%B0%B1%E7%9F%A5%E9%81%93%E6%98%AF%E5%81%9A%E4%BB%80%E4%B9%88%E7%9A%84%E3%80%82%0A++++let+good_result:+Result%3Ci32,+i32%3E+=+Ok(10);%0A++++let+bad_result:+Result%3Ci32,+i32%3E+=+Err(10);%0A++++assert!(good_result.is_ok()+%26%26+!good_result.is_err());%0A++++assert!(bad_result.is_err()+%26%26+!bad_result.is_ok());%0A++++%0A++++//+%60map%60+%E5%92%8C+%60map_err%60+%E4%BC%9A%E6%B6%88%E8%80%97%E6%8E%89+%60Result%60%EF%BC%8C%E5%86%8D%E4%BA%A7%E7%94%9F%E4%B8%80%E4%B8%AA%E6%96%B0%E7%9A%84%E3%80%82%0A++++let+good_result:+Result%3Ci32,+i32%3E+=+good_result.map(%7Ci%7C+i+%2B+1);%0A++++let+bad_result:+Result%3Ci32,+i32%3E+=+bad_result.map_err(%7Ci%7C+i+-+1);%0A++++assert_eq!(good_result,+Ok(11));%0A++++assert_eq!(bad_result,+Err(9));%0A++++%0A++++//+%E7%94%A8+%60and_then%60+%E7%BB%A7%E7%BB%AD%E8%AE%A1%E7%AE%97%E3%80%82%0A++++let+good_result:+Result%3Cbool,+i32%3E+=+good_result.and_then(%7Ci%7C+Ok(i+==+11));%0A++++assert_eq!(good_result,+Ok(true));%0A++++%0A++++//+%E7%94%A8+%60or_else%60+%E5%A4%84%E7%90%86%E9%94%99%E8%AF%AF%E3%80%82%0A++++let+bad_result:+Result%3Ci32,+i32%3E+=+bad_result.or_else(%7Ci%7C+Ok(i+%2B+20));%0A++++assert_eq!(bad_result,+Ok(29));%0A++++%0A++++//+%E7%94%A8+%60unwrap%60+%E6%B6%88%E8%80%97%E8%BF%99%E4%B8%AA%E7%BB%93%E6%9E%9C%E5%B9%B6%E8%BF%94%E5%9B%9E%E9%87%8C%E9%9D%A2%E7%9A%84%E5%86%85%E5%AE%B9%E3%80%82%0A++++let+final_awesome_result+=+good_result.unwrap();%0A++++assert!(final_awesome_result)%0A%7D&amp;edition=2024"></a></div><h2 id="result-必须被使用"><a class="doc-anchor" href="#result-%E5%BF%85%E9%A1%BB%E8%A2%AB%E4%BD%BF%E7%94%A8">§</a><a id="results-must-be-used"></a>Result 必须被使用</h2>
 <p>用返回值来表示错误的一个常见问题是，
 很容易忽略返回值，从而没有处理
 错误。<a href="enum.Result.html" title="enum std::result::Result"><code>Result</code></a> 标注了 <code>#[must_use]</code> 属性，
@@ -83,9 +83,9 @@
 <span class="kw">use </span>std::io::prelude::<span class="kw-2">*</span>;
 
 <span class="kw">let </span><span class="kw-2">mut </span>file = File::create(<span class="string">"valuable_data.txt"</span>).unwrap();
-<span class="comment">// If `write_all` errors, then we'll never know, because the return
-// value is ignored.
-</span>file.write_all(<span class="string">b"important message"</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Ballow(unused_must_use)%5D%0A+//+%5Co/%0Afn+main()+%7B%0A++++use+std::fs::File;%0A++++use+std::io::prelude::*;%0A++++%0A++++let+mut+file+=+File::create(%22valuable_data.txt%22).unwrap();%0A++++//+If+%60write_all%60+errors,+then+we'll+never+know,+because+the+return%0A++++//+value+is+ignored.%0A++++file.write_all(b%22important+message%22);%0A%7D&amp;edition=2024"></a></div>
+<span class="comment">// 如果 `write_all` 出了错，我们也永远不会知道，因为返回值
+// 被忽略了。
+</span>file.write_all(<span class="string">b"important message"</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Ballow(unused_must_use)%5D%0A+//+%5Co/%0Afn+main()+%7B%0A++++use+std::fs::File;%0A++++use+std::io::prelude::*;%0A++++%0A++++let+mut+file+=+File::create(%22valuable_data.txt%22).unwrap();%0A++++//+%E5%A6%82%E6%9E%9C+%60write_all%60+%E5%87%BA%E4%BA%86%E9%94%99%EF%BC%8C%E6%88%91%E4%BB%AC%E4%B9%9F%E6%B0%B8%E8%BF%9C%E4%B8%8D%E4%BC%9A%E7%9F%A5%E9%81%93%EF%BC%8C%E5%9B%A0%E4%B8%BA%E8%BF%94%E5%9B%9E%E5%80%BC%0A++++//+%E8%A2%AB%E5%BF%BD%E7%95%A5%E4%BA%86%E3%80%82%0A++++file.write_all(b%22important+message%22);%0A%7D&amp;edition=2024"></a></div>
 <p>如果你<em>真的</em>在 Rust 中这样写了，编译器会给你一条
 警告（默认如此，由 <code>unused_must_use</code> lint 控制）。</p>
 <p>另一种做法是，如果你不想处理错误，就简单地
@@ -125,7 +125,7 @@ file.write_all(<span class="string">b"important message"</span>).expect(<span cl
 }
 
 <span class="kw">fn </span>write_info(info: <span class="kw-2">&amp;</span>Info) -&gt; io::Result&lt;()&gt; {
-    <span class="comment">// Early return on error
+    <span class="comment">// 出错时提前返回
     </span><span class="kw">let </span><span class="kw-2">mut </span>file = <span class="kw">match </span>File::create(<span class="string">"my_best_friends.txt"</span>) {
            <span class="prelude-val">Err</span>(e) =&gt; <span class="kw">return </span><span class="prelude-val">Err</span>(e),
            <span class="prelude-val">Ok</span>(f) =&gt; f,
@@ -140,7 +140,7 @@ file.write_all(<span class="string">b"important message"</span>).expect(<span cl
         <span class="kw">return </span><span class="prelude-val">Err</span>(e)
     }
     <span class="prelude-val">Ok</span>(())
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Ballow(dead_code)%5D%0A%0Afn+main()+%7B%0A++++use+std::fs::File;%0A++++use+std::io::prelude::*;%0A++++use+std::io;%0A++++%0A++++struct+Info+%7B%0A++++++++name:+String,%0A++++++++age:+i32,%0A++++++++rating:+i32,%0A++++%7D%0A++++%0A++++fn+write_info(info:+%26Info)+-%3E+io::Result%3C()%3E+%7B%0A++++++++//+Early+return+on+error%0A++++++++let+mut+file+=+match+File::create(%22my_best_friends.txt%22)+%7B%0A+++++++++++++++Err(e)+=%3E+return+Err(e),%0A+++++++++++++++Ok(f)+=%3E+f,%0A++++++++%7D;%0A++++++++if+let+Err(e)+=+file.write_all(format!(%22name:+%7B%7D%5Cn%22,+info.name).as_bytes())+%7B%0A++++++++++++return+Err(e)%0A++++++++%7D%0A++++++++if+let+Err(e)+=+file.write_all(format!(%22age:+%7B%7D%5Cn%22,+info.age).as_bytes())+%7B%0A++++++++++++return+Err(e)%0A++++++++%7D%0A++++++++if+let+Err(e)+=+file.write_all(format!(%22rating:+%7B%7D%5Cn%22,+info.rating).as_bytes())+%7B%0A++++++++++++return+Err(e)%0A++++++++%7D%0A++++++++Ok(())%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Ballow(dead_code)%5D%0A%0Afn+main()+%7B%0A++++use+std::fs::File;%0A++++use+std::io::prelude::*;%0A++++use+std::io;%0A++++%0A++++struct+Info+%7B%0A++++++++name:+String,%0A++++++++age:+i32,%0A++++++++rating:+i32,%0A++++%7D%0A++++%0A++++fn+write_info(info:+%26Info)+-%3E+io::Result%3C()%3E+%7B%0A++++++++//+%E5%87%BA%E9%94%99%E6%97%B6%E6%8F%90%E5%89%8D%E8%BF%94%E5%9B%9E%0A++++++++let+mut+file+=+match+File::create(%22my_best_friends.txt%22)+%7B%0A+++++++++++++++Err(e)+=%3E+return+Err(e),%0A+++++++++++++++Ok(f)+=%3E+f,%0A++++++++%7D;%0A++++++++if+let+Err(e)+=+file.write_all(format!(%22name:+%7B%7D%5Cn%22,+info.name).as_bytes())+%7B%0A++++++++++++return+Err(e)%0A++++++++%7D%0A++++++++if+let+Err(e)+=+file.write_all(format!(%22age:+%7B%7D%5Cn%22,+info.age).as_bytes())+%7B%0A++++++++++++return+Err(e)%0A++++++++%7D%0A++++++++if+let+Err(e)+=+file.write_all(format!(%22rating:+%7B%7D%5Cn%22,+info.rating).as_bytes())+%7B%0A++++++++++++return+Err(e)%0A++++++++%7D%0A++++++++Ok(())%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
 <p>替换为这种写法：</p>
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::fs::File;
@@ -155,12 +155,12 @@ file.write_all(<span class="string">b"important message"</span>).expect(<span cl
 
 <span class="kw">fn </span>write_info(info: <span class="kw-2">&amp;</span>Info) -&gt; io::Result&lt;()&gt; {
     <span class="kw">let </span><span class="kw-2">mut </span>file = File::create(<span class="string">"my_best_friends.txt"</span>)<span class="question-mark">?</span>;
-    <span class="comment">// Early return on error
+    <span class="comment">// 出错时提前返回
     </span>file.write_all(<span class="macro">format!</span>(<span class="string">"name: {}\n"</span>, info.name).as_bytes())<span class="question-mark">?</span>;
     file.write_all(<span class="macro">format!</span>(<span class="string">"age: {}\n"</span>, info.age).as_bytes())<span class="question-mark">?</span>;
     file.write_all(<span class="macro">format!</span>(<span class="string">"rating: {}\n"</span>, info.rating).as_bytes())<span class="question-mark">?</span>;
     <span class="prelude-val">Ok</span>(())
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Ballow(dead_code)%5D%0A%0Afn+main()+%7B%0A++++use+std::fs::File;%0A++++use+std::io::prelude::*;%0A++++use+std::io;%0A++++%0A++++struct+Info+%7B%0A++++++++name:+String,%0A++++++++age:+i32,%0A++++++++rating:+i32,%0A++++%7D%0A++++%0A++++fn+write_info(info:+%26Info)+-%3E+io::Result%3C()%3E+%7B%0A++++++++let+mut+file+=+File::create(%22my_best_friends.txt%22)?;%0A++++++++//+Early+return+on+error%0A++++++++file.write_all(format!(%22name:+%7B%7D%5Cn%22,+info.name).as_bytes())?;%0A++++++++file.write_all(format!(%22age:+%7B%7D%5Cn%22,+info.age).as_bytes())?;%0A++++++++file.write_all(format!(%22rating:+%7B%7D%5Cn%22,+info.rating).as_bytes())?;%0A++++++++Ok(())%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Ballow(dead_code)%5D%0A%0Afn+main()+%7B%0A++++use+std::fs::File;%0A++++use+std::io::prelude::*;%0A++++use+std::io;%0A++++%0A++++struct+Info+%7B%0A++++++++name:+String,%0A++++++++age:+i32,%0A++++++++rating:+i32,%0A++++%7D%0A++++%0A++++fn+write_info(info:+%26Info)+-%3E+io::Result%3C()%3E+%7B%0A++++++++let+mut+file+=+File::create(%22my_best_friends.txt%22)?;%0A++++++++//+%E5%87%BA%E9%94%99%E6%97%B6%E6%8F%90%E5%89%8D%E8%BF%94%E5%9B%9E%0A++++++++file.write_all(format!(%22name:+%7B%7D%5Cn%22,+info.name).as_bytes())?;%0A++++++++file.write_all(format!(%22age:+%7B%7D%5Cn%22,+info.age).as_bytes())?;%0A++++++++file.write_all(format!(%22rating:+%7B%7D%5Cn%22,+info.rating).as_bytes())?;%0A++++++++Ok(())%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
 <p><em>这样好多了！</em></p>
 <p>在表达式末尾加上 <a href="../ops/trait.Try.html" title="trait std::ops::Try"><code>?</code></a>，得到的就是 <a href="enum.Result.html#variant.Ok" title="variant std::result::Result::Ok"><code>Ok</code></a> 解包出来的值，除非结果
 是 <a href="enum.Result.html#variant.Err" title="variant std::result::Result::Err"><code>Err</code></a>，在这种情况下，<a href="enum.Result.html#variant.Err" title="variant std::result::Result::Err"><code>Err</code></a> 会从外层的函数提前返回。</p>
@@ -340,9 +340,9 @@ trait。如果 <a href="enum.Result.html" title="enum std::result::Result"><code
 <span class="kw">let </span>nums: Vec&lt;<span class="kw">_</span>&gt; = [<span class="string">"17"</span>, <span class="string">"not a number"</span>, <span class="string">"99"</span>, <span class="string">"-27"</span>, <span class="string">"768"</span>]
    .into_iter()
    .map(u8::from_str)
-   <span class="comment">// Save clones of the raw `Result` values to inspect
+   <span class="comment">// 保存原始 `Result` 值的克隆，以便检查
    </span>.inspect(|x| results.push(x.clone()))
-   <span class="comment">// Challenge: explain how this captures only the `Err` values
+   <span class="comment">// 挑战：解释一下为什么这里只捕获到了 `Err` 值
    </span>.inspect(|x| errs.extend(x.clone().err()))
    .flatten()
    .collect();
@@ -350,7 +350,7 @@ trait。如果 <a href="enum.Result.html" title="enum std::result::Result"><code
 <span class="macro">assert_eq!</span>(nums, [<span class="number">17</span>, <span class="number">99</span>]);
 <span class="macro">println!</span>(<span class="string">"results {results:?}"</span>);
 <span class="macro">println!</span>(<span class="string">"errs {errs:?}"</span>);
-<span class="macro">println!</span>(<span class="string">"nums {nums:?}"</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::str::FromStr;%0A++++let+mut+results+=+vec!%5B%5D;%0A++++let+mut+errs+=+vec!%5B%5D;%0A++++let+nums:+Vec%3C_%3E+=+%5B%2217%22,+%22not+a+number%22,+%2299%22,+%22-27%22,+%22768%22%5D%0A+++++++.into_iter()%0A+++++++.map(u8::from_str)%0A+++++++//+Save+clones+of+the+raw+%60Result%60+values+to+inspect%0A+++++++.inspect(%7Cx%7C+results.push(x.clone()))%0A+++++++//+Challenge:+explain+how+this+captures+only+the+%60Err%60+values%0A+++++++.inspect(%7Cx%7C+errs.extend(x.clone().err()))%0A+++++++.flatten()%0A+++++++.collect();%0A++++assert_eq!(errs.len(),+3);%0A++++assert_eq!(nums,+%5B17,+99%5D);%0A++++println!(%22results+%7Bresults:?%7D%22);%0A++++println!(%22errs+%7Berrs:?%7D%22);%0A++++println!(%22nums+%7Bnums:?%7D%22);%0A%7D&amp;edition=2024"></a></div><h3 id="收集到-result-中"><a class="doc-anchor" href="#%E6%94%B6%E9%9B%86%E5%88%B0-result-%E4%B8%AD">§</a><a id="collecting-into-result"></a>收集到 <code>Result</code> 中</h3>
+<span class="macro">println!</span>(<span class="string">"nums {nums:?}"</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::str::FromStr;%0A++++let+mut+results+=+vec!%5B%5D;%0A++++let+mut+errs+=+vec!%5B%5D;%0A++++let+nums:+Vec%3C_%3E+=+%5B%2217%22,+%22not+a+number%22,+%2299%22,+%22-27%22,+%22768%22%5D%0A+++++++.into_iter()%0A+++++++.map(u8::from_str)%0A+++++++//+%E4%BF%9D%E5%AD%98%E5%8E%9F%E5%A7%8B+%60Result%60+%E5%80%BC%E7%9A%84%E5%85%8B%E9%9A%86%EF%BC%8C%E4%BB%A5%E4%BE%BF%E6%A3%80%E6%9F%A5%0A+++++++.inspect(%7Cx%7C+results.push(x.clone()))%0A+++++++//+%E6%8C%91%E6%88%98%EF%BC%9A%E8%A7%A3%E9%87%8A%E4%B8%80%E4%B8%8B%E4%B8%BA%E4%BB%80%E4%B9%88%E8%BF%99%E9%87%8C%E5%8F%AA%E6%8D%95%E8%8E%B7%E5%88%B0%E4%BA%86+%60Err%60+%E5%80%BC%0A+++++++.inspect(%7Cx%7C+errs.extend(x.clone().err()))%0A+++++++.flatten()%0A+++++++.collect();%0A++++assert_eq!(errs.len(),+3);%0A++++assert_eq!(nums,+%5B17,+99%5D);%0A++++println!(%22results+%7Bresults:?%7D%22);%0A++++println!(%22errs+%7Berrs:?%7D%22);%0A++++println!(%22nums+%7Bnums:?%7D%22);%0A%7D&amp;edition=2024"></a></div><h3 id="收集到-result-中"><a class="doc-anchor" href="#%E6%94%B6%E9%9B%86%E5%88%B0-result-%E4%B8%AD">§</a><a id="collecting-into-result"></a>收集到 <code>Result</code> 中</h3>
 <p><a href="enum.Result.html" title="enum std::result::Result"><code>Result</code></a> 实现了 <a href="enum.Result.html#impl-FromIterator%3CResult%3CT,+E%3E%3E-for-Result%3CV,+E%3E" title="enum std::result::Result"><code>FromIterator</code></a> trait，
 这使得一个遍历 <a href="enum.Result.html" title="enum std::result::Result"><code>Result</code></a> 值的迭代器可以被收集成一个
 <a href="enum.Result.html" title="enum std::result::Result"><code>Result</code></a>，其中是一个集合，包含原来的各个

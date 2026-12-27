@@ -115,8 +115,8 @@
 <a href=#115 id=115 data-nosnippet>115</a>/// struct Foo&lt;T&gt;(T);
 <a href=#116 id=116 data-nosnippet>116</a>/// struct Bar&lt;T: ?Sized&gt;(T);
 <a href=#117 id=117 data-nosnippet>117</a>///
-<a href=#118 id=118 data-nosnippet>118</a>/// // struct FooUse(Foo&lt;[i32]&gt;); // error: Sized is not implemented for [i32]
-<a href=#119 id=119 data-nosnippet>119</a>/// struct BarUse(Bar&lt;[i32]&gt;); // OK
+<a href=#118 id=118 data-nosnippet>118</a>/// // struct FooUse(Foo&lt;[i32]&gt;); // 错误：[i32] 没有实现 Sized
+<a href=#119 id=119 data-nosnippet>119</a>/// struct BarUse(Bar&lt;[i32]&gt;); // 没问题
 <a href=#120 id=120 data-nosnippet>120</a>/// ```
 <a href=#121 id=121 data-nosnippet>121</a>///
 <a href=#122 id=122 data-nosnippet>122</a>/// 唯一的例外是 trait 隐式拥有的 `Self` 类型。trait 本身
@@ -136,8 +136,8 @@
 <a href=#136 id=136 data-nosnippet>136</a>/// impl Foo for Impl { }
 <a href=#137 id=137 data-nosnippet>137</a>/// impl Bar for Impl { }
 <a href=#138 id=138 data-nosnippet>138</a>///
-<a href=#139 id=139 data-nosnippet>139</a>/// let x: &amp;dyn Foo = &amp;Impl;    // OK
-<a href=#140 id=140 data-nosnippet>140</a>/// // let y: &amp;dyn Bar = &amp;Impl; // error: the trait `Bar` cannot be made into an object
+<a href=#139 id=139 data-nosnippet>139</a>/// let x: &amp;dyn Foo = &amp;Impl;    // 没问题
+<a href=#140 id=140 data-nosnippet>140</a>/// // let y: &amp;dyn Bar = &amp;Impl; // 错误：trait `Bar` 不能被做成对象（trait 对象）
 <a href=#141 id=141 data-nosnippet>141</a>/// ```
 <a href=#142 id=142 data-nosnippet>142</a>///
 <a href=#143 id=143 data-nosnippet>143</a>/// [trait object]: ../../book/ch17-02-trait-objects.html
@@ -286,16 +286,16 @@
 <a href=#286 id=286 data-nosnippet>286</a>///
 <a href=#287 id=287 data-nosnippet>287</a>/// let y = x;
 <a href=#288 id=288 data-nosnippet>288</a>///
-<a href=#289 id=289 data-nosnippet>289</a>/// // `x` has moved into `y`, and so cannot be used
+<a href=#289 id=289 data-nosnippet>289</a>/// // `x` 已经移动到了 `y` 里，所以不能再使用
 <a href=#290 id=290 data-nosnippet>290</a>///
-<a href=#291 id=291 data-nosnippet>291</a>/// // println!("{x:?}"); // error: use of moved value
+<a href=#291 id=291 data-nosnippet>291</a>/// // println!("{x:?}"); // 错误：使用了已经被移动的值
 <a href=#292 id=292 data-nosnippet>292</a>/// ```
 <a href=#293 id=293 data-nosnippet>293</a>///
 <a href=#294 id=294 data-nosnippet>294</a>/// 不过，如果一个类型实现了 `Copy`，它就改为具有“复制语义”（copy semantics）：
 <a href=#295 id=295 data-nosnippet>295</a>///
 <a href=#296 id=296 data-nosnippet>296</a>/// ```
-<a href=#297 id=297 data-nosnippet>297</a>/// // We can derive a `Copy` implementation. `Clone` is also required, as it's
-<a href=#298 id=298 data-nosnippet>298</a>/// // a supertrait of `Copy`.
+<a href=#297 id=297 data-nosnippet>297</a>/// // 我们可以派生（derive，自动生成）出 `Copy` 的实现。同时还需要 `Clone`，因为它是
+<a href=#298 id=298 data-nosnippet>298</a>/// // `Copy` 的超 trait（父 trait）。
 <a href=#299 id=299 data-nosnippet>299</a>/// #[derive(Debug, Copy, Clone)]
 <a href=#300 id=300 data-nosnippet>300</a>/// struct Foo;
 <a href=#301 id=301 data-nosnippet>301</a>///
@@ -303,9 +303,9 @@
 <a href=#303 id=303 data-nosnippet>303</a>///
 <a href=#304 id=304 data-nosnippet>304</a>/// let y = x;
 <a href=#305 id=305 data-nosnippet>305</a>///
-<a href=#306 id=306 data-nosnippet>306</a>/// // `y` is a copy of `x`
+<a href=#306 id=306 data-nosnippet>306</a>/// // `y` 是 `x` 的一份副本
 <a href=#307 id=307 data-nosnippet>307</a>///
-<a href=#308 id=308 data-nosnippet>308</a>/// println!("{x:?}"); // A-OK!
+<a href=#308 id=308 data-nosnippet>308</a>/// println!("{x:?}"); // 完全没问题！
 <a href=#309 id=309 data-nosnippet>309</a>/// ```
 <a href=#310 id=310 data-nosnippet>310</a>///
 <a href=#311 id=311 data-nosnippet>311</a>/// 有一点很重要：在这两个例子里，唯一的区别就是赋值之后
@@ -984,9 +984,9 @@
 <a href=#984 id=984 data-nosnippet>984</a>/// let mut string = "this".to_string();
 <a href=#985 id=985 data-nosnippet>985</a>/// let mut pinned_string = Pin::new(&amp;mut string);
 <a href=#986 id=986 data-nosnippet>986</a>///
-<a href=#987 id=987 data-nosnippet>987</a>/// // We need a mutable reference to call `mem::replace`.
-<a href=#988 id=988 data-nosnippet>988</a>/// // We can obtain such a reference by (implicitly) invoking `Pin::deref_mut`,
-<a href=#989 id=989 data-nosnippet>989</a>/// // but that is only possible because `String` implements `Unpin`.
+<a href=#987 id=987 data-nosnippet>987</a>/// // 调用 `mem::replace` 需要一个可变引用。
+<a href=#988 id=988 data-nosnippet>988</a>/// // 调用 `Pin::deref_mut`（这里是隐式调用）可以得到这样的引用，
+<a href=#989 id=989 data-nosnippet>989</a>/// // 但这之所以可行，只是因为 `String` 实现了 `Unpin`。
 <a href=#990 id=990 data-nosnippet>990</a>/// mem::replace(&amp;mut *pinned_string, "other".to_string());
 <a href=#991 id=991 data-nosnippet>991</a>/// ```
 <a href=#992 id=992 data-nosnippet>992</a>///
@@ -1175,7 +1175,7 @@
 <a href=#1175 id=1175 data-nosnippet>1175</a>/// fn main() {
 <a href=#1176 id=1176 data-nosnippet>1176</a>///     let ptr: MySmartPointer&lt;i32&gt; = MySmartPointer(Box::new(4));
 <a href=#1177 id=1177 data-nosnippet>1177</a>///
-<a href=#1178 id=1178 data-nosnippet>1178</a>///     // This coercion would be an error without the derive.
+<a href=#1178 id=1178 data-nosnippet>1178</a>///     // 如果没有这个派生（derive），这里的强制转换就会报错。
 <a href=#1179 id=1179 data-nosnippet>1179</a>///     let ptr: MySmartPointer&lt;dyn MyTrait&gt; = ptr;
 <a href=#1180 id=1180 data-nosnippet>1180</a>/// }
 <a href=#1181 id=1181 data-nosnippet>1181</a>/// ```
@@ -1215,12 +1215,12 @@
 <a href=#1215 id=1215 data-nosnippet>1215</a>///     }
 <a href=#1216 id=1216 data-nosnippet>1216</a>/// }
 <a href=#1217 id=1217 data-nosnippet>1217</a>///
-<a href=#1218 id=1218 data-nosnippet>1218</a>/// // You can always define this trait. (as long as you have #![feature(arbitrary_self_types)])
+<a href=#1218 id=1218 data-nosnippet>1218</a>/// // 你总是可以定义这个 trait。（只要你有 #![feature(arbitrary_self_types)]）
 <a href=#1219 id=1219 data-nosnippet>1219</a>/// trait MyTrait {
 <a href=#1220 id=1220 data-nosnippet>1220</a>///     fn func(self: MySmartPointer&lt;Self&gt;);
 <a href=#1221 id=1221 data-nosnippet>1221</a>/// }
 <a href=#1222 id=1222 data-nosnippet>1222</a>///
-<a href=#1223 id=1223 data-nosnippet>1223</a>/// // But using `dyn MyTrait` requires #[derive(CoercePointee)].
+<a href=#1223 id=1223 data-nosnippet>1223</a>/// // 但要使用 `dyn MyTrait`，就需要 #[derive(CoercePointee)]。
 <a href=#1224 id=1224 data-nosnippet>1224</a>/// fn call_func(value: MySmartPointer&lt;dyn MyTrait&gt;) {
 <a href=#1225 id=1225 data-nosnippet>1225</a>///     value.func();
 <a href=#1226 id=1226 data-nosnippet>1226</a>/// }
@@ -1315,7 +1315,7 @@
 <a href=#1315 id=1315 data-nosnippet>1315</a>///
 <a href=#1316 id=1316 data-nosnippet>1316</a>/// impl&lt;T: ?Sized&gt; Clone for Rc&lt;T&gt; {
 <a href=#1317 id=1317 data-nosnippet>1317</a>///     fn clone(&amp;self) -&gt; Self {
-<a href=#1318 id=1318 data-nosnippet>1318</a>///         // A real implementation would handle overflow here.
+<a href=#1318 id=1318 data-nosnippet>1318</a>///         // 真正的实现会在这里处理溢出。
 <a href=#1319 id=1319 data-nosnippet>1319</a>///         unsafe { (*self.inner.as_ptr()).refcount += 1 };
 <a href=#1320 id=1320 data-nosnippet>1320</a>///         Self { inner: self.inner }
 <a href=#1321 id=1321 data-nosnippet>1321</a>///     }

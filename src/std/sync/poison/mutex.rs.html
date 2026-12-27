@@ -69,12 +69,12 @@
 <a href=#69 id=69 data-nosnippet>69</a>///
 <a href=#70 id=70 data-nosnippet>70</a>///     pub fn replace_with(&amp;self, f: impl FnOnce(T) -&gt; T) {
 <a href=#71 id=71 data-nosnippet>71</a>///         let ptr = self.data.lock().expect("`Mutex` should not be poisoned");
-<a href=#72 id=72 data-nosnippet>72</a>///         // While `f` is running, the data is moved out of `*ptr`. If `f`
-<a href=#73 id=73 data-nosnippet>73</a>///         // panics, `*ptr` keeps pointing at a dropped value. The intention
-<a href=#74 id=74 data-nosnippet>74</a>///         // is that this will poison the mutex, so the following calls to
-<a href=#75 id=75 data-nosnippet>75</a>///         // `replace_with` will panic without reading `*ptr`. But since
-<a href=#76 id=76 data-nosnippet>76</a>///         // poisoning is not guaranteed to occur if this is run from a panic
-<a href=#77 id=77 data-nosnippet>77</a>///         // hook, this can lead to use-after-free.
+<a href=#72 id=72 data-nosnippet>72</a>///         // 在 `f` 运行期间，数据已经被从 `*ptr` 里移走了。如果 `f`
+<a href=#73 id=73 data-nosnippet>73</a>///         // panic 了，`*ptr` 仍指向一个已经被丢弃的值。这样做的意图
+<a href=#74 id=74 data-nosnippet>74</a>///         // 是让这个互斥锁（mutex）被毒化（poison，标记成“出过错”），于是接下来对
+<a href=#75 id=75 data-nosnippet>75</a>///         // `replace_with` 的调用会在读取 `*ptr` 之前就 panic。但由于
+<a href=#76 id=76 data-nosnippet>76</a>///         // 如果这段代码是在 panic 钩子（hook，panic 时会被调用的函数）里运行的，毒化并不保证一定发生，
+<a href=#77 id=77 data-nosnippet>77</a>///         // 这就可能导致释放后使用（use-after-free）。
 <a href=#78 id=78 data-nosnippet>78</a>///         unsafe {
 <a href=#79 id=79 data-nosnippet>79</a>///             (*ptr).write(f((*ptr).read()));
 <a href=#80 id=80 data-nosnippet>80</a>///         }
@@ -101,29 +101,29 @@
 <a href=#101 id=101 data-nosnippet>101</a>///
 <a href=#102 id=102 data-nosnippet>102</a>/// const N: usize = 10;
 <a href=#103 id=103 data-nosnippet>103</a>///
-<a href=#104 id=104 data-nosnippet>104</a>/// // Spawn a few threads to increment a shared variable (non-atomically), and
-<a href=#105 id=105 data-nosnippet>105</a>/// // let the main thread know once all increments are done.
+<a href=#104 id=104 data-nosnippet>104</a>/// // 另起几个线程（独立运行的一段程序），给一个共享的变量做加一（非原子地，也就是中间可能被别的线程插进来），
+<a href=#105 id=105 data-nosnippet>105</a>/// // 等所有的加一都做完以后，再让主线程知道。
 <a href=#106 id=106 data-nosnippet>106</a>/// //
-<a href=#107 id=107 data-nosnippet>107</a>/// // Here we're using an Arc to share memory among threads, and the data inside
-<a href=#108 id=108 data-nosnippet>108</a>/// // the Arc is protected with a mutex.
+<a href=#107 id=107 data-nosnippet>107</a>/// // 这里我们用 Arc（一种可以在线程之间共享的指针）来在线程之间共享内存，而 Arc 里面的数据
+<a href=#108 id=108 data-nosnippet>108</a>/// // 是用互斥锁（mutex，一次只让一个线程进入的锁）保护起来的。
 <a href=#109 id=109 data-nosnippet>109</a>/// let data = Arc::new(Mutex::new(0));
 <a href=#110 id=110 data-nosnippet>110</a>///
 <a href=#111 id=111 data-nosnippet>111</a>/// let (tx, rx) = channel();
 <a href=#112 id=112 data-nosnippet>112</a>/// for _ in 0..N {
 <a href=#113 id=113 data-nosnippet>113</a>///     let (data, tx) = (Arc::clone(&amp;data), tx.clone());
 <a href=#114 id=114 data-nosnippet>114</a>///     thread::spawn(move || {
-<a href=#115 id=115 data-nosnippet>115</a>///         // The shared state can only be accessed once the lock is held.
-<a href=#116 id=116 data-nosnippet>116</a>///         // Our non-atomic increment is safe because we're the only thread
-<a href=#117 id=117 data-nosnippet>117</a>///         // which can access the shared state when the lock is held.
+<a href=#115 id=115 data-nosnippet>115</a>///         // 只有拿到锁之后，才能访问共享状态。
+<a href=#116 id=116 data-nosnippet>116</a>///         // 我们这个非原子的加一是安全的，因为在持有锁的时候
+<a href=#117 id=117 data-nosnippet>117</a>///         // 只有我们这个线程能访问共享状态。
 <a href=#118 id=118 data-nosnippet>118</a>///         //
-<a href=#119 id=119 data-nosnippet>119</a>///         // We unwrap() the return value to assert that we are not expecting
-<a href=#120 id=120 data-nosnippet>120</a>///         // threads to ever fail while holding the lock.
+<a href=#119 id=119 data-nosnippet>119</a>///         // 我们对返回值调用 unwrap()，是为了表明我们并不预期
+<a href=#120 id=120 data-nosnippet>120</a>///         // 线程会在持有锁的时候出错。
 <a href=#121 id=121 data-nosnippet>121</a>///         let mut data = data.lock().unwrap();
 <a href=#122 id=122 data-nosnippet>122</a>///         *data += 1;
 <a href=#123 id=123 data-nosnippet>123</a>///         if *data == N {
 <a href=#124 id=124 data-nosnippet>124</a>///             tx.send(()).unwrap();
 <a href=#125 id=125 data-nosnippet>125</a>///         }
-<a href=#126 id=126 data-nosnippet>126</a>///         // the lock is unlocked here when `data` goes out of scope.
+<a href=#126 id=126 data-nosnippet>126</a>///         // 到这里 `data` 离开作用域时，锁就被解开了。
 <a href=#127 id=127 data-nosnippet>127</a>///     });
 <a href=#128 id=128 data-nosnippet>128</a>/// }
 <a href=#129 id=129 data-nosnippet>129</a>///
@@ -140,17 +140,17 @@
 <a href=#140 id=140 data-nosnippet>140</a>/// let lock2 = Arc::clone(&amp;lock);
 <a href=#141 id=141 data-nosnippet>141</a>///
 <a href=#142 id=142 data-nosnippet>142</a>/// let _ = thread::spawn(move || -&gt; () {
-<a href=#143 id=143 data-nosnippet>143</a>///     // This thread will acquire the mutex first, unwrapping the result of
-<a href=#144 id=144 data-nosnippet>144</a>///     // `lock` because the lock has not been poisoned.
+<a href=#143 id=143 data-nosnippet>143</a>///     // 这个线程会最先拿到这个互斥锁，并对
+<a href=#144 id=144 data-nosnippet>144</a>///     // `lock` 返回的结果做了 unwrap，因为这把锁还没有被毒化（poison，标记成“出过错”）。
 <a href=#145 id=145 data-nosnippet>145</a>///     let _guard = lock2.lock().unwrap();
 <a href=#146 id=146 data-nosnippet>146</a>///
-<a href=#147 id=147 data-nosnippet>147</a>///     // This panic while holding the lock (`_guard` is in scope) will poison
-<a href=#148 id=148 data-nosnippet>148</a>///     // the mutex.
+<a href=#147 id=147 data-nosnippet>147</a>///     // 在持有锁的时候发生这次 panic（`_guard` 还在作用域内），就会毒化
+<a href=#148 id=148 data-nosnippet>148</a>///     // 这个互斥锁。
 <a href=#149 id=149 data-nosnippet>149</a>///     panic!();
 <a href=#150 id=150 data-nosnippet>150</a>/// }).join();
 <a href=#151 id=151 data-nosnippet>151</a>///
-<a href=#152 id=152 data-nosnippet>152</a>/// // The lock is poisoned by this point, but the returned result can be
-<a href=#153 id=153 data-nosnippet>153</a>/// // pattern matched on to return the underlying guard on both branches.
+<a href=#152 id=152 data-nosnippet>152</a>/// // 到这个时候锁已经被毒化了，不过返回的结果可以
+<a href=#153 id=153 data-nosnippet>153</a>/// // 用模式匹配来处理，在两个分支里都能拿到里面的守卫（guard，持锁期间用来访问数据）。
 <a href=#154 id=154 data-nosnippet>154</a>/// let mut guard = match lock.lock() {
 <a href=#155 id=155 data-nosnippet>155</a>///     Ok(guard) =&gt; guard,
 <a href=#156 id=156 data-nosnippet>156</a>///     Err(poisoned) =&gt; poisoned.into_inner(),
@@ -177,40 +177,40 @@
 <a href=#177 id=177 data-nosnippet>177</a>///     let res_mutex_clone = Arc::clone(&amp;res_mutex);
 <a href=#178 id=178 data-nosnippet>178</a>///
 <a href=#179 id=179 data-nosnippet>179</a>///     threads.push(thread::spawn(move || {
-<a href=#180 id=180 data-nosnippet>180</a>///         // Here we use a block to limit the lifetime of the lock guard.
+<a href=#180 id=180 data-nosnippet>180</a>///         // 这里我们用了一个代码块，用来限制锁守卫的生命周期（它能存活多久）。
 <a href=#181 id=181 data-nosnippet>181</a>///         let result = {
 <a href=#182 id=182 data-nosnippet>182</a>///             let mut data = data_mutex_clone.lock().unwrap();
-<a href=#183 id=183 data-nosnippet>183</a>///             // This is the result of some important and long-ish work.
+<a href=#183 id=183 data-nosnippet>183</a>///             // 这是一项重要而有点耗时的工作的结果。
 <a href=#184 id=184 data-nosnippet>184</a>///             let result = data.iter().fold(0, |acc, x| acc + x * 2);
 <a href=#185 id=185 data-nosnippet>185</a>///             data.push(result);
 <a href=#186 id=186 data-nosnippet>186</a>///             result
-<a href=#187 id=187 data-nosnippet>187</a>///             // The mutex guard gets dropped here, together with any other values
-<a href=#188 id=188 data-nosnippet>188</a>///             // created in the critical section.
+<a href=#187 id=187 data-nosnippet>187</a>///             // 互斥锁的守卫在这里被丢弃，同时被丢弃的还有在临界区（持锁期间的那段代码）里
+<a href=#188 id=188 data-nosnippet>188</a>///             // 创建的任何其他值。
 <a href=#189 id=189 data-nosnippet>189</a>///         };
-<a href=#190 id=190 data-nosnippet>190</a>///         // The guard created here is a temporary dropped at the end of the statement, i.e.
-<a href=#191 id=191 data-nosnippet>191</a>///         // the lock would not remain being held even if the thread did some additional work.
+<a href=#190 id=190 data-nosnippet>190</a>///         // 这里创建的守卫是一个临时值，在这条语句结束时就会被丢弃，也就是说，
+<a href=#191 id=191 data-nosnippet>191</a>///         // 即使这个线程还做了些额外的工作，这把锁也不会一直被持有。
 <a href=#192 id=192 data-nosnippet>192</a>///         *res_mutex_clone.lock().unwrap() += result;
 <a href=#193 id=193 data-nosnippet>193</a>///     }));
 <a href=#194 id=194 data-nosnippet>194</a>/// });
 <a href=#195 id=195 data-nosnippet>195</a>///
 <a href=#196 id=196 data-nosnippet>196</a>/// let mut data = data_mutex.lock().unwrap();
-<a href=#197 id=197 data-nosnippet>197</a>/// // This is the result of some important and long-ish work.
+<a href=#197 id=197 data-nosnippet>197</a>/// // 这是一项重要而有点耗时的工作的结果。
 <a href=#198 id=198 data-nosnippet>198</a>/// let result = data.iter().fold(0, |acc, x| acc + x * 2);
 <a href=#199 id=199 data-nosnippet>199</a>/// data.push(result);
-<a href=#200 id=200 data-nosnippet>200</a>/// // We drop the `data` explicitly because it's not necessary anymore and the
-<a href=#201 id=201 data-nosnippet>201</a>/// // thread still has work to do. This allows other threads to start working on
-<a href=#202 id=202 data-nosnippet>202</a>/// // the data immediately, without waiting for the rest of the unrelated work
-<a href=#203 id=203 data-nosnippet>203</a>/// // to be done here.
+<a href=#200 id=200 data-nosnippet>200</a>/// // 我们显式地丢弃 `data`，因为它已经不再需要了，而这个
+<a href=#201 id=201 data-nosnippet>201</a>/// // 线程还有活要干。这样其他线程就能立刻开始处理
+<a href=#202 id=202 data-nosnippet>202</a>/// // 这些数据，不用等这里剩下的那些无关的工作
+<a href=#203 id=203 data-nosnippet>203</a>/// // 做完。
 <a href=#204 id=204 data-nosnippet>204</a>/// //
-<a href=#205 id=205 data-nosnippet>205</a>/// // It's even more important here than in the threads because we `.join` the
-<a href=#206 id=206 data-nosnippet>206</a>/// // threads after that. If we had not dropped the mutex guard, a thread could
-<a href=#207 id=207 data-nosnippet>207</a>/// // be waiting forever for it, causing a deadlock.
-<a href=#208 id=208 data-nosnippet>208</a>/// // As in the threads, a block could have been used instead of calling the
-<a href=#209 id=209 data-nosnippet>209</a>/// // `drop` function.
+<a href=#205 id=205 data-nosnippet>205</a>/// // 这一点在这里比在线程里还要紧，因为在这之后我们会用 `.join` 去等待
+<a href=#206 id=206 data-nosnippet>206</a>/// // 这些线程结束。如果我们没有丢弃互斥锁的守卫，某个线程可能会
+<a href=#207 id=207 data-nosnippet>207</a>/// // 永远等着它，从而造成死锁（deadlock，互相等待、谁也动不了）。
+<a href=#208 id=208 data-nosnippet>208</a>/// // 和在线程里一样，这里本可以用一个代码块来代替调用
+<a href=#209 id=209 data-nosnippet>209</a>/// // `drop` 函数。
 <a href=#210 id=210 data-nosnippet>210</a>/// drop(data);
-<a href=#211 id=211 data-nosnippet>211</a>/// // Here the mutex guard is not assigned to a variable and so, even if the
-<a href=#212 id=212 data-nosnippet>212</a>/// // scope does not end after this line, the mutex is still released: there is
-<a href=#213 id=213 data-nosnippet>213</a>/// // no deadlock.
+<a href=#211 id=211 data-nosnippet>211</a>/// // 这里的互斥锁守卫没有被赋给任何变量，所以即使
+<a href=#212 id=212 data-nosnippet>212</a>/// // 这一行之后作用域没有结束，互斥锁也仍然会被释放：因此不会
+<a href=#213 id=213 data-nosnippet>213</a>/// // 发生死锁。
 <a href=#214 id=214 data-nosnippet>214</a>/// *res_mutex.lock().unwrap() += result;
 <a href=#215 id=215 data-nosnippet>215</a>///
 <a href=#216 id=216 data-nosnippet>216</a>/// threads.into_iter().for_each(|thread| {
@@ -588,7 +588,7 @@
 <a href=#588 id=588 data-nosnippet>588</a>    ///
 <a href=#589 id=589 data-nosnippet>589</a>    /// let _ = thread::spawn(move || {
 <a href=#590 id=590 data-nosnippet>590</a>    ///     let _lock = c_mutex.lock().unwrap();
-<a href=#591 id=591 data-nosnippet>591</a>    ///     panic!(); // the mutex gets poisoned
+<a href=#591 id=591 data-nosnippet>591</a>    ///     panic!(); // 这个互斥锁被毒化
 <a href=#592 id=592 data-nosnippet>592</a>    /// }).join();
 <a href=#593 id=593 data-nosnippet>593</a>    /// assert_eq!(mutex.is_poisoned(), true);
 <a href=#594 id=594 data-nosnippet>594</a>    /// ```
@@ -617,7 +617,7 @@
 <a href=#617 id=617 data-nosnippet>617</a>    ///
 <a href=#618 id=618 data-nosnippet>618</a>    /// let _ = thread::spawn(move || {
 <a href=#619 id=619 data-nosnippet>619</a>    ///     let _lock = c_mutex.lock().unwrap();
-<a href=#620 id=620 data-nosnippet>620</a>    ///     panic!(); // the mutex gets poisoned
+<a href=#620 id=620 data-nosnippet>620</a>    ///     panic!(); // 这个互斥锁被毒化
 <a href=#621 id=621 data-nosnippet>621</a>    /// }).join();
 <a href=#622 id=622 data-nosnippet>622</a>    ///
 <a href=#623 id=623 data-nosnippet>623</a>    /// assert_eq!(mutex.is_poisoned(), true);

@@ -40,9 +40,9 @@
 }
 
 <span class="kw">let </span>packed = Packed { f1: <span class="number">1</span>, f2: <span class="number">2 </span>};
-<span class="comment">// `&amp;packed.f2` would create an unaligned reference, and thus be Undefined Behavior!
+<span class="comment">// `&amp;packed.f2` 会创建一个未对齐的引用，因此是未定义行为！
 </span><span class="kw">let </span>raw_f2 = <span class="macro">ptr::addr_of!</span>(packed.f2);
-<span class="macro">assert_eq!</span>(<span class="kw">unsafe </span>{ raw_f2.read_unaligned() }, <span class="number">2</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::ptr;%0A++++%0A++++%23%5Brepr(packed)%5D%0A++++struct+Packed+%7B%0A++++++++f1:+u8,%0A++++++++f2:+u16,%0A++++%7D%0A++++%0A++++let+packed+=+Packed+%7B+f1:+1,+f2:+2+%7D;%0A++++//+%60%26packed.f2%60+would+create+an+unaligned+reference,+and+thus+be+Undefined+Behavior!%0A++++let+raw_f2+=+ptr::addr_of!(packed.f2);%0A++++assert_eq!(unsafe+%7B+raw_f2.read_unaligned()+%7D,+2);%0A%7D&amp;edition=2024"></a></div>
+<span class="macro">assert_eq!</span>(<span class="kw">unsafe </span>{ raw_f2.read_unaligned() }, <span class="number">2</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::ptr;%0A++++%0A++++%23%5Brepr(packed)%5D%0A++++struct+Packed+%7B%0A++++++++f1:+u8,%0A++++++++f2:+u16,%0A++++%7D%0A++++%0A++++let+packed+=+Packed+%7B+f1:+1,+f2:+2+%7D;%0A++++//+%60%26packed.f2%60+%E4%BC%9A%E5%88%9B%E5%BB%BA%E4%B8%80%E4%B8%AA%E6%9C%AA%E5%AF%B9%E9%BD%90%E7%9A%84%E5%BC%95%E7%94%A8%EF%BC%8C%E5%9B%A0%E6%AD%A4%E6%98%AF%E6%9C%AA%E5%AE%9A%E4%B9%89%E8%A1%8C%E4%B8%BA%EF%BC%81%0A++++let+raw_f2+=+ptr::addr_of!(packed.f2);%0A++++assert_eq!(unsafe+%7B+raw_f2.read_unaligned()+%7D,+2);%0A%7D&amp;edition=2024"></a></div>
 <p><strong>不正确用法：越界的字段投影</strong></p>
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::ptr;
@@ -54,7 +54,7 @@
 }
 
 <span class="kw">let </span>ptr: <span class="kw-2">*const </span>MyStruct = ptr::null();
-<span class="kw">let </span>fieldptr = <span class="kw">unsafe </span>{ <span class="macro">ptr::addr_of!</span>((<span class="kw-2">*</span>ptr).field2) }; <span class="comment">// Undefined Behavior ⚠️</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::ptr;%0A++++%0A++++%23%5Brepr(C)%5D%0A++++struct+MyStruct+%7B%0A++++++++field1:+i32,%0A++++++++field2:+i32,%0A++++%7D%0A++++%0A++++let+ptr:+*const+MyStruct+=+ptr::null();%0A++++let+fieldptr+=+unsafe+%7B+ptr::addr_of!((*ptr).field2)+%7D;%0A%7D&amp;edition=2024"></a></div>
+<span class="kw">let </span>fieldptr = <span class="kw">unsafe </span>{ <span class="macro">ptr::addr_of!</span>((<span class="kw-2">*</span>ptr).field2) }; <span class="comment">// 未定义行为 ⚠️</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::ptr;%0A++++%0A++++%23%5Brepr(C)%5D%0A++++struct+MyStruct+%7B%0A++++++++field1:+i32,%0A++++++++field2:+i32,%0A++++%7D%0A++++%0A++++let+ptr:+*const+MyStruct+=+ptr::null();%0A++++let+fieldptr+=+unsafe+%7B+ptr::addr_of!((*ptr).field2)+%7D;%0A%7D&amp;edition=2024"></a></div>
 <p>字段投影 <code>.field2</code> 会把指针偏移 4 个字节，
 但对于 4 个字节来说，这个指针并不在一次分配的边界之内，
 所以这个偏移是未定义行为。

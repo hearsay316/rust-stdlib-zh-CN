@@ -56,9 +56,9 @@
 <a href=#56 id=56 data-nosnippet>56</a>/// #![feature(thread_spawn_hook)]
 <a href=#57 id=57 data-nosnippet>57</a>///
 <a href=#58 id=58 data-nosnippet>58</a>/// std::thread::add_spawn_hook(|_| {
-<a href=#59 id=59 data-nosnippet>59</a>///     ..; // This will run in the parent (spawning) thread.
+<a href=#59 id=59 data-nosnippet>59</a>///     ..; // 这会在父线程（发起 spawn 的那个线程）里运行。
 <a href=#60 id=60 data-nosnippet>60</a>///     move || {
-<a href=#61 id=61 data-nosnippet>61</a>///         ..; // This will run it the child (spawned) thread.
+<a href=#61 id=61 data-nosnippet>61</a>///         ..; // 这会在子线程（被 spawn 出来的那个线程）里运行。
 <a href=#62 id=62 data-nosnippet>62</a>///     }
 <a href=#63 id=63 data-nosnippet>63</a>/// });
 <a href=#64 id=64 data-nosnippet>64</a>/// ```
@@ -76,11 +76,11 @@
 <a href=#76 id=76 data-nosnippet>76</a>///     static X: Cell&lt;u32&gt; = Cell::new(0);
 <a href=#77 id=77 data-nosnippet>77</a>/// }
 <a href=#78 id=78 data-nosnippet>78</a>///
-<a href=#79 id=79 data-nosnippet>79</a>/// // This needs to be done once in the main thread before spawning any threads.
+<a href=#79 id=79 data-nosnippet>79</a>/// // 这一步需要在主线程里做一次，而且要在启动任何线程之前。
 <a href=#80 id=80 data-nosnippet>80</a>/// std::thread::add_spawn_hook(|_| {
-<a href=#81 id=81 data-nosnippet>81</a>///     // Get the value of X in the spawning thread.
+<a href=#81 id=81 data-nosnippet>81</a>///     // 在发起 spawn 的线程里取出 X 的值。
 <a href=#82 id=82 data-nosnippet>82</a>///     let value = X.get();
-<a href=#83 id=83 data-nosnippet>83</a>///     // Set the value of X in the newly spawned thread.
+<a href=#83 id=83 data-nosnippet>83</a>///     // 在新 spawn 出来的线程里设置 X 的值。
 <a href=#84 id=84 data-nosnippet>84</a>///     move || X.set(value)
 <a href=#85 id=85 data-nosnippet>85</a>/// });
 <a href=#86 id=86 data-nosnippet>86</a>///

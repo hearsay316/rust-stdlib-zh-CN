@@ -21,29 +21,29 @@
 就更有可能出现。</p>
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">fn </span>prepare_inputs(divisors: <span class="kw-2">&amp;mut </span>Vec&lt;u32&gt;) {
-    <span class="comment">// Note to future-self when making changes: The invariant established
-    // here is NOT checked in `do_computation()`; if this changes, you HAVE
-    // to change `do_computation()`.
+    <span class="comment">// 给以后要修改代码的自己留个备注：这里建立的不变量（始终要成立的条件）
+    // 在 `do_computation()` 里并没有被检查；如果这一点变了，你必须
+    // 修改 `do_computation()`。
     </span>divisors.retain(|divisor| <span class="kw-2">*</span>divisor != <span class="number">0</span>)
 }
 
-<span class="doccomment">/// # Safety
-/// All elements of `divisor` must be non-zero.
+<span class="doccomment">/// # 安全要求
+/// `divisor` 的所有元素都必须非零。
 </span><span class="kw">unsafe fn </span>do_computation(i: u32, divisors: <span class="kw-2">&amp;</span>[u32]) -&gt; u32 {
     divisors.iter().fold(i, |acc, divisor| {
-        <span class="comment">// Convince the compiler that a division by zero can't happen here
-        // and a check is not needed below.
+        <span class="comment">// 让编译器相信这里不会发生除以零
+        // 因此下面不需要检查。
         </span><span class="kw">if </span><span class="kw-2">*</span>divisor == <span class="number">0 </span>{
-            <span class="comment">// Safety: `divisor` can't be zero because of `prepare_inputs`,
-            // but the compiler does not know about this. We *promise*
-            // that we always call `prepare_inputs`.
+            <span class="comment">// Safety: 由于有 `prepare_inputs`，`divisor` 不可能为零，
+            // 但编译器并不知道这一点。我们*承诺*
+            // 总会调用 `prepare_inputs`。
             </span><span class="kw">unsafe </span>{ std::hint::unreachable_unchecked() }
         }
-        <span class="comment">// The compiler would normally introduce a check here that prevents
-        // a division by zero. However, if `divisor` was zero, the branch
-        // above would reach what we explicitly marked as unreachable.
-        // The compiler concludes that `divisor` can't be zero at this point
-        // and removes the - now proven useless - check.
+        <span class="comment">// 正常情况下，编译器会在这里加入一个检查，用来防止
+        // 除以零。然而，如果 `divisor` 是零，那么上面这个分支
+        // 就会到达我们明确标记为不可到达的地方。
+        // 于是编译器推断出 `divisor` 在这里不可能是零，
+        // 并删掉了这个现在已经证明没有用的检查。
         </span>acc / divisor
     })
 }
@@ -51,11 +51,11 @@
 <span class="kw">let </span><span class="kw-2">mut </span>divisors = <span class="macro">vec!</span>[<span class="number">2</span>, <span class="number">0</span>, <span class="number">4</span>];
 prepare_inputs(<span class="kw-2">&amp;mut </span>divisors);
 <span class="kw">let </span>result = <span class="kw">unsafe </span>{
-    <span class="comment">// Safety: prepare_inputs() guarantees that divisors is non-zero
+    <span class="comment">// Safety: prepare_inputs() 保证 divisors 不为零
     </span>do_computation(<span class="number">100</span>, <span class="kw-2">&amp;</span>divisors)
 };
 <span class="macro">assert_eq!</span>(result, <span class="number">12</span>);
-</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++fn+prepare_inputs(divisors:+%26mut+Vec%3Cu32%3E)+%7B%0A++++++++//+Note+to+future-self+when+making+changes:+The+invariant+established%0A++++++++//+here+is+NOT+checked+in+%60do_computation()%60;+if+this+changes,+you+HAVE%0A++++++++//+to+change+%60do_computation()%60.%0A++++++++divisors.retain(%7Cdivisor%7C+*divisor+!=+0)%0A++++%7D%0A++++%0A++++///+%23+Safety%0A++++///+All+elements+of+%60divisor%60+must+be+non-zero.%0A++++unsafe+fn+do_computation(i:+u32,+divisors:+%26%5Bu32%5D)+-%3E+u32+%7B%0A++++++++divisors.iter().fold(i,+%7Cacc,+divisor%7C+%7B%0A++++++++++++//+Convince+the+compiler+that+a+division+by+zero+can't+happen+here%0A++++++++++++//+and+a+check+is+not+needed+below.%0A++++++++++++if+*divisor+==+0+%7B%0A++++++++++++++++//+Safety:+%60divisor%60+can't+be+zero+because+of+%60prepare_inputs%60,%0A++++++++++++++++//+but+the+compiler+does+not+know+about+this.+We+*promise*%0A++++++++++++++++//+that+we+always+call+%60prepare_inputs%60.%0A++++++++++++++++unsafe+%7B+std::hint::unreachable_unchecked()+%7D%0A++++++++++++%7D%0A++++++++++++//+The+compiler+would+normally+introduce+a+check+here+that+prevents%0A++++++++++++//+a+division+by+zero.+However,+if+%60divisor%60+was+zero,+the+branch%0A++++++++++++//+above+would+reach+what+we+explicitly+marked+as+unreachable.%0A++++++++++++//+The+compiler+concludes+that+%60divisor%60+can't+be+zero+at+this+point%0A++++++++++++//+and+removes+the+-+now+proven+useless+-+check.%0A++++++++++++acc+/+divisor%0A++++++++%7D)%0A++++%7D%0A++++%0A++++let+mut+divisors+=+vec!%5B2,+0,+4%5D;%0A++++prepare_inputs(%26mut+divisors);%0A++++let+result+=+unsafe+%7B%0A++++++++//+Safety:+prepare_inputs()+guarantees+that+divisors+is+non-zero%0A++++++++do_computation(100,+%26divisors)%0A++++%7D;%0A++++assert_eq!(result,+12);%0A%7D&amp;edition=2024"></a></div>
+</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++fn+prepare_inputs(divisors:+%26mut+Vec%3Cu32%3E)+%7B%0A++++++++//+%E7%BB%99%E4%BB%A5%E5%90%8E%E8%A6%81%E4%BF%AE%E6%94%B9%E4%BB%A3%E7%A0%81%E7%9A%84%E8%87%AA%E5%B7%B1%E7%95%99%E4%B8%AA%E5%A4%87%E6%B3%A8%EF%BC%9A%E8%BF%99%E9%87%8C%E5%BB%BA%E7%AB%8B%E7%9A%84%E4%B8%8D%E5%8F%98%E9%87%8F%EF%BC%88%E5%A7%8B%E7%BB%88%E8%A6%81%E6%88%90%E7%AB%8B%E7%9A%84%E6%9D%A1%E4%BB%B6%EF%BC%89%0A++++++++//+%E5%9C%A8+%60do_computation()%60+%E9%87%8C%E5%B9%B6%E6%B2%A1%E6%9C%89%E8%A2%AB%E6%A3%80%E6%9F%A5%EF%BC%9B%E5%A6%82%E6%9E%9C%E8%BF%99%E4%B8%80%E7%82%B9%E5%8F%98%E4%BA%86%EF%BC%8C%E4%BD%A0%E5%BF%85%E9%A1%BB%0A++++++++//+%E4%BF%AE%E6%94%B9+%60do_computation()%60%E3%80%82%0A++++++++divisors.retain(%7Cdivisor%7C+*divisor+!=+0)%0A++++%7D%0A++++%0A++++///+%23+%E5%AE%89%E5%85%A8%E8%A6%81%E6%B1%82%0A++++///+%60divisor%60+%E7%9A%84%E6%89%80%E6%9C%89%E5%85%83%E7%B4%A0%E9%83%BD%E5%BF%85%E9%A1%BB%E9%9D%9E%E9%9B%B6%E3%80%82%0A++++unsafe+fn+do_computation(i:+u32,+divisors:+%26%5Bu32%5D)+-%3E+u32+%7B%0A++++++++divisors.iter().fold(i,+%7Cacc,+divisor%7C+%7B%0A++++++++++++//+%E8%AE%A9%E7%BC%96%E8%AF%91%E5%99%A8%E7%9B%B8%E4%BF%A1%E8%BF%99%E9%87%8C%E4%B8%8D%E4%BC%9A%E5%8F%91%E7%94%9F%E9%99%A4%E4%BB%A5%E9%9B%B6%0A++++++++++++//+%E5%9B%A0%E6%AD%A4%E4%B8%8B%E9%9D%A2%E4%B8%8D%E9%9C%80%E8%A6%81%E6%A3%80%E6%9F%A5%E3%80%82%0A++++++++++++if+*divisor+==+0+%7B%0A++++++++++++++++//+Safety:+%E7%94%B1%E4%BA%8E%E6%9C%89+%60prepare_inputs%60%EF%BC%8C%60divisor%60+%E4%B8%8D%E5%8F%AF%E8%83%BD%E4%B8%BA%E9%9B%B6%EF%BC%8C%0A++++++++++++++++//+%E4%BD%86%E7%BC%96%E8%AF%91%E5%99%A8%E5%B9%B6%E4%B8%8D%E7%9F%A5%E9%81%93%E8%BF%99%E4%B8%80%E7%82%B9%E3%80%82%E6%88%91%E4%BB%AC*%E6%89%BF%E8%AF%BA*%0A++++++++++++++++//+%E6%80%BB%E4%BC%9A%E8%B0%83%E7%94%A8+%60prepare_inputs%60%E3%80%82%0A++++++++++++++++unsafe+%7B+std::hint::unreachable_unchecked()+%7D%0A++++++++++++%7D%0A++++++++++++//+%E6%AD%A3%E5%B8%B8%E6%83%85%E5%86%B5%E4%B8%8B%EF%BC%8C%E7%BC%96%E8%AF%91%E5%99%A8%E4%BC%9A%E5%9C%A8%E8%BF%99%E9%87%8C%E5%8A%A0%E5%85%A5%E4%B8%80%E4%B8%AA%E6%A3%80%E6%9F%A5%EF%BC%8C%E7%94%A8%E6%9D%A5%E9%98%B2%E6%AD%A2%0A++++++++++++//+%E9%99%A4%E4%BB%A5%E9%9B%B6%E3%80%82%E7%84%B6%E8%80%8C%EF%BC%8C%E5%A6%82%E6%9E%9C+%60divisor%60+%E6%98%AF%E9%9B%B6%EF%BC%8C%E9%82%A3%E4%B9%88%E4%B8%8A%E9%9D%A2%E8%BF%99%E4%B8%AA%E5%88%86%E6%94%AF%0A++++++++++++//+%E5%B0%B1%E4%BC%9A%E5%88%B0%E8%BE%BE%E6%88%91%E4%BB%AC%E6%98%8E%E7%A1%AE%E6%A0%87%E8%AE%B0%E4%B8%BA%E4%B8%8D%E5%8F%AF%E5%88%B0%E8%BE%BE%E7%9A%84%E5%9C%B0%E6%96%B9%E3%80%82%0A++++++++++++//+%E4%BA%8E%E6%98%AF%E7%BC%96%E8%AF%91%E5%99%A8%E6%8E%A8%E6%96%AD%E5%87%BA+%60divisor%60+%E5%9C%A8%E8%BF%99%E9%87%8C%E4%B8%8D%E5%8F%AF%E8%83%BD%E6%98%AF%E9%9B%B6%EF%BC%8C%0A++++++++++++//+%E5%B9%B6%E5%88%A0%E6%8E%89%E4%BA%86%E8%BF%99%E4%B8%AA%E7%8E%B0%E5%9C%A8%E5%B7%B2%E7%BB%8F%E8%AF%81%E6%98%8E%E6%B2%A1%E6%9C%89%E7%94%A8%E7%9A%84%E6%A3%80%E6%9F%A5%E3%80%82%0A++++++++++++acc+/+divisor%0A++++++++%7D)%0A++++%7D%0A++++%0A++++let+mut+divisors+=+vec!%5B2,+0,+4%5D;%0A++++prepare_inputs(%26mut+divisors);%0A++++let+result+=+unsafe+%7B%0A++++++++//+Safety:+prepare_inputs()+%E4%BF%9D%E8%AF%81+divisors+%E4%B8%8D%E4%B8%BA%E9%9B%B6%0A++++++++do_computation(100,+%26divisors)%0A++++%7D;%0A++++assert_eq!(result,+12);%0A%7D&amp;edition=2024"></a></div>
 <p>虽然在下面这个例子里使用 <code>unreachable_unchecked()</code> 是完全健全的（不会导致未定义行为），
 因为编译器能够证明这里不可能发生除以零，但是基准测试（测量代码运行快慢的测试）表明，
 <code>unreachable_unchecked()</code> 相比
@@ -65,13 +65,13 @@ prepare_inputs(<span class="kw-2">&amp;mut </span>divisors);
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">fn </span>div_1(a: u32, b: u32) -&gt; u32 {
     <span class="kw">use </span>std::hint::unreachable_unchecked;
 
-    <span class="comment">// `b.saturating_add(1)` is always positive (not zero),
-    // hence `checked_div` will never return `None`.
-    // Therefore, the else branch is unreachable.
+    <span class="comment">// `b.saturating_add(1)` 总是正数（不为零），
+    // 因此 `checked_div` 永远不会返回 `None`。
+    // 所以，else 分支是不可到达的。
     </span>a.checked_div(b.saturating_add(<span class="number">1</span>))
         .unwrap_or_else(|| <span class="kw">unsafe </span>{ unreachable_unchecked() })
 }
 
 <span class="macro">assert_eq!</span>(div_1(<span class="number">7</span>, <span class="number">0</span>), <span class="number">7</span>);
 <span class="macro">assert_eq!</span>(div_1(<span class="number">9</span>, <span class="number">1</span>), <span class="number">4</span>);
-<span class="macro">assert_eq!</span>(div_1(<span class="number">11</span>, u32::MAX), <span class="number">0</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++fn+div_1(a:+u32,+b:+u32)+-%3E+u32+%7B%0A++++++++use+std::hint::unreachable_unchecked;%0A++++%0A++++++++//+%60b.saturating_add(1)%60+is+always+positive+(not+zero),%0A++++++++//+hence+%60checked_div%60+will+never+return+%60None%60.%0A++++++++//+Therefore,+the+else+branch+is+unreachable.%0A++++++++a.checked_div(b.saturating_add(1))%0A++++++++++++.unwrap_or_else(%7C%7C+unsafe+%7B+unreachable_unchecked()+%7D)%0A++++%7D%0A++++%0A++++assert_eq!(div_1(7,+0),+7);%0A++++assert_eq!(div_1(9,+1),+4);%0A++++assert_eq!(div_1(11,+u32::MAX),+0);%0A%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>
+<span class="macro">assert_eq!</span>(div_1(<span class="number">11</span>, u32::MAX), <span class="number">0</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++fn+div_1(a:+u32,+b:+u32)+-%3E+u32+%7B%0A++++++++use+std::hint::unreachable_unchecked;%0A++++%0A++++++++//+%60b.saturating_add(1)%60+%E6%80%BB%E6%98%AF%E6%AD%A3%E6%95%B0%EF%BC%88%E4%B8%8D%E4%B8%BA%E9%9B%B6%EF%BC%89%EF%BC%8C%0A++++++++//+%E5%9B%A0%E6%AD%A4+%60checked_div%60+%E6%B0%B8%E8%BF%9C%E4%B8%8D%E4%BC%9A%E8%BF%94%E5%9B%9E+%60None%60%E3%80%82%0A++++++++//+%E6%89%80%E4%BB%A5%EF%BC%8Celse+%E5%88%86%E6%94%AF%E6%98%AF%E4%B8%8D%E5%8F%AF%E5%88%B0%E8%BE%BE%E7%9A%84%E3%80%82%0A++++++++a.checked_div(b.saturating_add(1))%0A++++++++++++.unwrap_or_else(%7C%7C+unsafe+%7B+unreachable_unchecked()+%7D)%0A++++%7D%0A++++%0A++++assert_eq!(div_1(7,+0),+7);%0A++++assert_eq!(div_1(9,+1),+4);%0A++++assert_eq!(div_1(11,+u32::MAX),+0);%0A%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>

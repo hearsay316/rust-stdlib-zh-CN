@@ -50,9 +50,9 @@
 
 <span class="kw">impl </span>Enum {
     <span class="kw">fn </span>discriminant(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; u8 {
-        <span class="comment">// SAFETY: Because `Self` is marked `repr(u8)`, its layout is a `repr(C)` `union`
-        // between `repr(C)` structs, each of which has the `u8` discriminant as its first
-        // field, so we can read the discriminant without offsetting the pointer.
+        <span class="comment">// SAFETY: 因为 `Self` 标记了 `repr(u8)`，它的布局是一个 `repr(C)` `union`，
+        // 由多个 `repr(C)` 结构体组成，每个结构体都把 `u8` 判别值作为第一个
+        // 字段，所以我们可以不用偏移指针就读取判别值。
         </span><span class="kw">unsafe </span>{ <span class="kw-2">*</span>&lt;<span class="kw-2">*const </span><span class="kw">_</span>&gt;::from(<span class="self">self</span>).cast::&lt;u8&gt;() }
     }
 }
@@ -64,5 +64,5 @@
 <span class="macro">assert_eq!</span>(<span class="number">1</span>, tuple_like.discriminant());
 <span class="macro">assert_eq!</span>(<span class="number">2</span>, struct_like.discriminant());
 
-<span class="comment">// ⚠️ This is undefined behavior. Don't do this. ⚠️
-// assert_eq!(0, unsafe { std::mem::transmute::&lt;_, u8&gt;(std::mem::discriminant(&amp;unit_like)) });</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++%23%5Brepr(u8)%5D%0A++++enum+Enum+%7B%0A++++++++Unit,%0A++++++++Tuple(bool),%0A++++++++Struct+%7B+a:+bool+%7D,%0A++++%7D%0A++++%0A++++impl+Enum+%7B%0A++++++++fn+discriminant(%26self)+-%3E+u8+%7B%0A++++++++++++//+SAFETY:+Because+%60Self%60+is+marked+%60repr(u8)%60,+its+layout+is+a+%60repr(C)%60+%60union%60%0A++++++++++++//+between+%60repr(C)%60+structs,+each+of+which+has+the+%60u8%60+discriminant+as+its+first%0A++++++++++++//+field,+so+we+can+read+the+discriminant+without+offsetting+the+pointer.%0A++++++++++++unsafe+%7B+*%3C*const+_%3E::from(self).cast::%3Cu8%3E()+%7D%0A++++++++%7D%0A++++%7D%0A++++%0A++++let+unit_like+=+Enum::Unit;%0A++++let+tuple_like+=+Enum::Tuple(true);%0A++++let+struct_like+=+Enum::Struct+%7B+a:+false+%7D;%0A++++assert_eq!(0,+unit_like.discriminant());%0A++++assert_eq!(1,+tuple_like.discriminant());%0A++++assert_eq!(2,+struct_like.discriminant());%0A%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>
+<span class="comment">// ⚠️ 这是未定义行为。不要这样做。⚠️
+// assert_eq!(0, unsafe { std::mem::transmute::&lt;_, u8&gt;(std::mem::discriminant(&amp;unit_like)) });</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++%23%5Brepr(u8)%5D%0A++++enum+Enum+%7B%0A++++++++Unit,%0A++++++++Tuple(bool),%0A++++++++Struct+%7B+a:+bool+%7D,%0A++++%7D%0A++++%0A++++impl+Enum+%7B%0A++++++++fn+discriminant(%26self)+-%3E+u8+%7B%0A++++++++++++//+SAFETY:+%E5%9B%A0%E4%B8%BA+%60Self%60+%E6%A0%87%E8%AE%B0%E4%BA%86+%60repr(u8)%60%EF%BC%8C%E5%AE%83%E7%9A%84%E5%B8%83%E5%B1%80%E6%98%AF%E4%B8%80%E4%B8%AA+%60repr(C)%60+%60union%60%EF%BC%8C%0A++++++++++++//+%E7%94%B1%E5%A4%9A%E4%B8%AA+%60repr(C)%60+%E7%BB%93%E6%9E%84%E4%BD%93%E7%BB%84%E6%88%90%EF%BC%8C%E6%AF%8F%E4%B8%AA%E7%BB%93%E6%9E%84%E4%BD%93%E9%83%BD%E6%8A%8A+%60u8%60+%E5%88%A4%E5%88%AB%E5%80%BC%E4%BD%9C%E4%B8%BA%E7%AC%AC%E4%B8%80%E4%B8%AA%0A++++++++++++//+%E5%AD%97%E6%AE%B5%EF%BC%8C%E6%89%80%E4%BB%A5%E6%88%91%E4%BB%AC%E5%8F%AF%E4%BB%A5%E4%B8%8D%E7%94%A8%E5%81%8F%E7%A7%BB%E6%8C%87%E9%92%88%E5%B0%B1%E8%AF%BB%E5%8F%96%E5%88%A4%E5%88%AB%E5%80%BC%E3%80%82%0A++++++++++++unsafe+%7B+*%3C*const+_%3E::from(self).cast::%3Cu8%3E()+%7D%0A++++++++%7D%0A++++%7D%0A++++%0A++++let+unit_like+=+Enum::Unit;%0A++++let+tuple_like+=+Enum::Tuple(true);%0A++++let+struct_like+=+Enum::Struct+%7B+a:+false+%7D;%0A++++assert_eq!(0,+unit_like.discriminant());%0A++++assert_eq!(1,+tuple_like.discriminant());%0A++++assert_eq!(2,+struct_like.discriminant());%0A%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>

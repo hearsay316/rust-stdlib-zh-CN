@@ -957,7 +957,7 @@
 <a href=#957 id=957 data-nosnippet>957</a>    /// #![feature(slice_swap_unchecked)]
 <a href=#958 id=958 data-nosnippet>958</a>    ///
 <a href=#959 id=959 data-nosnippet>959</a>    /// let mut v = ["a", "b", "c", "d"];
-<a href=#960 id=960 data-nosnippet>960</a>    /// // SAFETY: we know that 1 and 3 are both indices of the slice
+<a href=#960 id=960 data-nosnippet>960</a>    /// // SAFETY: 我们知道 1 和 3 都是这个切片的下标
 <a href=#961 id=961 data-nosnippet>961</a>    /// unsafe { v.swap_unchecked(1, 3) };
 <a href=#962 id=962 data-nosnippet>962</a>    /// assert!(v == ["a", "d", "c", "b"]);
 <a href=#963 id=963 data-nosnippet>963</a>    /// ```
@@ -1364,17 +1364,17 @@
 <a href=#1364 id=1364 data-nosnippet>1364</a>    /// ```
 <a href=#1365 id=1365 data-nosnippet>1365</a>    /// let slice: &amp;[char] = &amp;['l', 'o', 'r', 'e', 'm', '!'];
 <a href=#1366 id=1366 data-nosnippet>1366</a>    /// let chunks: &amp;[[char; 1]] =
-<a href=#1367 id=1367 data-nosnippet>1367</a>    ///     // SAFETY: 1-element chunks never have remainder
+<a href=#1367 id=1367 data-nosnippet>1367</a>    ///     // SAFETY: 每块 1 个元素时永远不会有剩余
 <a href=#1368 id=1368 data-nosnippet>1368</a>    ///     unsafe { slice.as_chunks_unchecked() };
 <a href=#1369 id=1369 data-nosnippet>1369</a>    /// assert_eq!(chunks, &amp;[['l'], ['o'], ['r'], ['e'], ['m'], ['!']]);
 <a href=#1370 id=1370 data-nosnippet>1370</a>    /// let chunks: &amp;[[char; 3]] =
-<a href=#1371 id=1371 data-nosnippet>1371</a>    ///     // SAFETY: The slice length (6) is a multiple of 3
+<a href=#1371 id=1371 data-nosnippet>1371</a>    ///     // SAFETY: 切片的长度（6）是 3 的倍数
 <a href=#1372 id=1372 data-nosnippet>1372</a>    ///     unsafe { slice.as_chunks_unchecked() };
 <a href=#1373 id=1373 data-nosnippet>1373</a>    /// assert_eq!(chunks, &amp;[['l', 'o', 'r'], ['e', 'm', '!']]);
 <a href=#1374 id=1374 data-nosnippet>1374</a>    ///
-<a href=#1375 id=1375 data-nosnippet>1375</a>    /// // These would be unsound:
-<a href=#1376 id=1376 data-nosnippet>1376</a>    /// // let chunks: &amp;[[_; 5]] = slice.as_chunks_unchecked() // The slice length is not a multiple of 5
-<a href=#1377 id=1377 data-nosnippet>1377</a>    /// // let chunks: &amp;[[_; 0]] = slice.as_chunks_unchecked() // Zero-length chunks are never allowed
+<a href=#1375 id=1375 data-nosnippet>1375</a>    /// // 下面这些写法都不健全（会导致未定义行为）：
+<a href=#1376 id=1376 data-nosnippet>1376</a>    /// // let chunks: &amp;[[_; 5]] = slice.as_chunks_unchecked() // 切片长度不是 5 的倍数
+<a href=#1377 id=1377 data-nosnippet>1377</a>    /// // let chunks: &amp;[[_; 0]] = slice.as_chunks_unchecked() // 长度为零的块永远不被允许
 <a href=#1378 id=1378 data-nosnippet>1378</a>    /// ```
 <a href=#1379 id=1379 data-nosnippet>1379</a>    </span><span class="attr">#[stable(feature = <span class="string">"slice_as_chunks"</span>, since = <span class="string">"1.88.0"</span>)]
 <a href=#1380 id=1380 data-nosnippet>1380</a>    #[rustc_const_stable(feature = <span class="string">"slice_as_chunks"</span>, since = <span class="string">"1.88.0"</span>)]
@@ -1524,19 +1524,19 @@
 <a href=#1524 id=1524 data-nosnippet>1524</a>    /// ```
 <a href=#1525 id=1525 data-nosnippet>1525</a>    /// let slice: &amp;mut [char] = &amp;mut ['l', 'o', 'r', 'e', 'm', '!'];
 <a href=#1526 id=1526 data-nosnippet>1526</a>    /// let chunks: &amp;mut [[char; 1]] =
-<a href=#1527 id=1527 data-nosnippet>1527</a>    ///     // SAFETY: 1-element chunks never have remainder
+<a href=#1527 id=1527 data-nosnippet>1527</a>    ///     // SAFETY: 每块 1 个元素时永远不会有剩余
 <a href=#1528 id=1528 data-nosnippet>1528</a>    ///     unsafe { slice.as_chunks_unchecked_mut() };
 <a href=#1529 id=1529 data-nosnippet>1529</a>    /// chunks[0] = ['L'];
 <a href=#1530 id=1530 data-nosnippet>1530</a>    /// assert_eq!(chunks, &amp;[['L'], ['o'], ['r'], ['e'], ['m'], ['!']]);
 <a href=#1531 id=1531 data-nosnippet>1531</a>    /// let chunks: &amp;mut [[char; 3]] =
-<a href=#1532 id=1532 data-nosnippet>1532</a>    ///     // SAFETY: The slice length (6) is a multiple of 3
+<a href=#1532 id=1532 data-nosnippet>1532</a>    ///     // SAFETY: 切片的长度（6）是 3 的倍数
 <a href=#1533 id=1533 data-nosnippet>1533</a>    ///     unsafe { slice.as_chunks_unchecked_mut() };
 <a href=#1534 id=1534 data-nosnippet>1534</a>    /// chunks[1] = ['a', 'x', '?'];
 <a href=#1535 id=1535 data-nosnippet>1535</a>    /// assert_eq!(slice, &amp;['L', 'o', 'r', 'a', 'x', '?']);
 <a href=#1536 id=1536 data-nosnippet>1536</a>    ///
-<a href=#1537 id=1537 data-nosnippet>1537</a>    /// // These would be unsound:
-<a href=#1538 id=1538 data-nosnippet>1538</a>    /// // let chunks: &amp;[[_; 5]] = slice.as_chunks_unchecked_mut() // The slice length is not a multiple of 5
-<a href=#1539 id=1539 data-nosnippet>1539</a>    /// // let chunks: &amp;[[_; 0]] = slice.as_chunks_unchecked_mut() // Zero-length chunks are never allowed
+<a href=#1537 id=1537 data-nosnippet>1537</a>    /// // 下面这些写法都不健全（会导致未定义行为）：
+<a href=#1538 id=1538 data-nosnippet>1538</a>    /// // let chunks: &amp;[[_; 5]] = slice.as_chunks_unchecked_mut() // 切片长度不是 5 的倍数
+<a href=#1539 id=1539 data-nosnippet>1539</a>    /// // let chunks: &amp;[[_; 0]] = slice.as_chunks_unchecked_mut() // 长度为零的块永远不被允许
 <a href=#1540 id=1540 data-nosnippet>1540</a>    /// ```
 <a href=#1541 id=1541 data-nosnippet>1541</a>    </span><span class="attr">#[stable(feature = <span class="string">"slice_as_chunks"</span>, since = <span class="string">"1.88.0"</span>)]
 <a href=#1542 id=1542 data-nosnippet>1542</a>    #[rustc_const_stable(feature = <span class="string">"slice_as_chunks"</span>, since = <span class="string">"1.88.0"</span>)]
@@ -2130,7 +2130,7 @@
 <a href=#2130 id=2130 data-nosnippet>2130</a>    ///
 <a href=#2131 id=2131 data-nosnippet>2131</a>    /// ```
 <a href=#2132 id=2132 data-nosnippet>2132</a>    /// let mut v = [1, 0, 3, 0, 5, 6];
-<a href=#2133 id=2133 data-nosnippet>2133</a>    /// // scoped to restrict the lifetime of the borrows
+<a href=#2133 id=2133 data-nosnippet>2133</a>    /// // 用作用域来限制这些借用的生命周期
 <a href=#2134 id=2134 data-nosnippet>2134</a>    /// unsafe {
 <a href=#2135 id=2135 data-nosnippet>2135</a>    ///     let (left, right) = v.split_at_mut_unchecked(2);
 <a href=#2136 id=2136 data-nosnippet>2136</a>    ///     assert_eq!(left, [1, 0]);
@@ -2635,8 +2635,8 @@
 <a href=#2635 id=2635 data-nosnippet>2635</a>    /// 使用 `iter().any`：
 <a href=#2636 id=2636 data-nosnippet>2636</a>    ///
 <a href=#2637 id=2637 data-nosnippet>2637</a>    /// ```
-<a href=#2638 id=2638 data-nosnippet>2638</a>    /// let v = [String::from("hello"), String::from("world")]; // slice of `String`
-<a href=#2639 id=2639 data-nosnippet>2639</a>    /// assert!(v.iter().any(|e| e == "hello")); // search with `&amp;str`
+<a href=#2638 id=2638 data-nosnippet>2638</a>    /// let v = [String::from("hello"), String::from("world")]; // 由 `String` 组成的切片
+<a href=#2639 id=2639 data-nosnippet>2639</a>    /// assert!(v.iter().any(|e| e == "hello")); // 用 `&amp;str` 来查找
 <a href=#2640 id=2640 data-nosnippet>2640</a>    /// assert!(!v.iter().any(|e| e == "hi"));
 <a href=#2641 id=2641 data-nosnippet>2641</a>    /// ```
 <a href=#2642 id=2642 data-nosnippet>2642</a>    </span><span class="attr">#[stable(feature = <span class="string">"rust1"</span>, since = <span class="string">"1.0.0"</span>)]
@@ -2831,12 +2831,12 @@
 <a href=#2831 id=2831 data-nosnippet>2831</a>    /// ```
 <a href=#2832 id=2832 data-nosnippet>2832</a>    /// let v = &amp;[10, 40, 30];
 <a href=#2833 id=2833 data-nosnippet>2833</a>    ///
-<a href=#2834 id=2834 data-nosnippet>2834</a>    /// // Prefix present - removes it
+<a href=#2834 id=2834 data-nosnippet>2834</a>    /// // 前缀（开头的那一段）存在，会去掉它
 <a href=#2835 id=2835 data-nosnippet>2835</a>    /// assert_eq!(v.trim_prefix(&amp;[10]), &amp;[40, 30][..]);
 <a href=#2836 id=2836 data-nosnippet>2836</a>    /// assert_eq!(v.trim_prefix(&amp;[10, 40]), &amp;[30][..]);
 <a href=#2837 id=2837 data-nosnippet>2837</a>    /// assert_eq!(v.trim_prefix(&amp;[10, 40, 30]), &amp;[][..]);
 <a href=#2838 id=2838 data-nosnippet>2838</a>    ///
-<a href=#2839 id=2839 data-nosnippet>2839</a>    /// // Prefix absent - returns original slice
+<a href=#2839 id=2839 data-nosnippet>2839</a>    /// // 前缀不存在，会返回原来的切片
 <a href=#2840 id=2840 data-nosnippet>2840</a>    /// assert_eq!(v.trim_prefix(&amp;[50]), &amp;[10, 40, 30][..]);
 <a href=#2841 id=2841 data-nosnippet>2841</a>    /// assert_eq!(v.trim_prefix(&amp;[10, 50]), &amp;[10, 40, 30][..]);
 <a href=#2842 id=2842 data-nosnippet>2842</a>    ///
@@ -2872,12 +2872,12 @@
 <a href=#2872 id=2872 data-nosnippet>2872</a>    /// ```
 <a href=#2873 id=2873 data-nosnippet>2873</a>    /// let v = &amp;[10, 40, 30];
 <a href=#2874 id=2874 data-nosnippet>2874</a>    ///
-<a href=#2875 id=2875 data-nosnippet>2875</a>    /// // Suffix present - removes it
+<a href=#2875 id=2875 data-nosnippet>2875</a>    /// // 后缀（结尾的那一段）存在，会去掉它
 <a href=#2876 id=2876 data-nosnippet>2876</a>    /// assert_eq!(v.trim_suffix(&amp;[30]), &amp;[10, 40][..]);
 <a href=#2877 id=2877 data-nosnippet>2877</a>    /// assert_eq!(v.trim_suffix(&amp;[40, 30]), &amp;[10][..]);
 <a href=#2878 id=2878 data-nosnippet>2878</a>    /// assert_eq!(v.trim_suffix(&amp;[10, 40, 30]), &amp;[][..]);
 <a href=#2879 id=2879 data-nosnippet>2879</a>    ///
-<a href=#2880 id=2880 data-nosnippet>2880</a>    /// // Suffix absent - returns original slice
+<a href=#2880 id=2880 data-nosnippet>2880</a>    /// // 后缀不存在，会返回原来的切片
 <a href=#2881 id=2881 data-nosnippet>2881</a>    /// assert_eq!(v.trim_suffix(&amp;[50]), &amp;[10, 40, 30][..]);
 <a href=#2882 id=2882 data-nosnippet>2882</a>    /// assert_eq!(v.trim_suffix(&amp;[50, 30]), &amp;[10, 40, 30][..]);
 <a href=#2883 id=2883 data-nosnippet>2883</a>    /// ```
@@ -2949,7 +2949,7 @@
 <a href=#2949 id=2949 data-nosnippet>2949</a>    /// assert!(s[low..high].iter().all(|&amp;x| x == 1));
 <a href=#2950 id=2950 data-nosnippet>2950</a>    /// assert!(s[high..].iter().all(|&amp;x| x &gt; 1));
 <a href=#2951 id=2951 data-nosnippet>2951</a>    ///
-<a href=#2952 id=2952 data-nosnippet>2952</a>    /// // For something not found, the "range" of equal items is empty
+<a href=#2952 id=2952 data-nosnippet>2952</a>    /// // 对于找不到的值，与它相等的元素组成的“范围”是空的
 <a href=#2953 id=2953 data-nosnippet>2953</a>    /// assert_eq!(s.partition_point(|x| x &lt; &amp;11), 9);
 <a href=#2954 id=2954 data-nosnippet>2954</a>    /// assert_eq!(s.partition_point(|x| x &lt;= &amp;11), 9);
 <a href=#2955 id=2955 data-nosnippet>2955</a>    /// assert_eq!(s.binary_search(&amp;11), Err(9));
@@ -2962,9 +2962,9 @@
 <a href=#2962 id=2962 data-nosnippet>2962</a>    /// let mut s = vec![0, 1, 1, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55];
 <a href=#2963 id=2963 data-nosnippet>2963</a>    /// let num = 42;
 <a href=#2964 id=2964 data-nosnippet>2964</a>    /// let idx = s.partition_point(|&amp;x| x &lt;= num);
-<a href=#2965 id=2965 data-nosnippet>2965</a>    /// // If `num` is unique, `s.partition_point(|&amp;x| x &lt; num)` (with `&lt;`) is equivalent to
-<a href=#2966 id=2966 data-nosnippet>2966</a>    /// // `s.binary_search(&amp;num).unwrap_or_else(|x| x)`, but using `&lt;=` will allow `insert`
-<a href=#2967 id=2967 data-nosnippet>2967</a>    /// // to shift less elements.
+<a href=#2965 id=2965 data-nosnippet>2965</a>    /// // 如果 `num` 是唯一的，那么 `s.partition_point(|&amp;x| x &lt; num)`（用的是 `&lt;`）等价于
+<a href=#2966 id=2966 data-nosnippet>2966</a>    /// // `s.binary_search(&amp;num).unwrap_or_else(|x| x)`，但用 `&lt;=` 可以让 `insert`
+<a href=#2967 id=2967 data-nosnippet>2967</a>    /// // 少移动一些元素。
 <a href=#2968 id=2968 data-nosnippet>2968</a>    /// s.insert(idx, num);
 <a href=#2969 id=2969 data-nosnippet>2969</a>    /// assert_eq!(s, [0, 1, 1, 1, 1, 2, 3, 5, 8, 13, 21, 34, 42, 55]);
 <a href=#2970 id=2970 data-nosnippet>2970</a>    /// ```
@@ -3232,7 +3232,7 @@
 <a href=#3232 id=3232 data-nosnippet>3232</a>    /// v.sort_unstable_by(|a, b| a.cmp(b));
 <a href=#3233 id=3233 data-nosnippet>3233</a>    /// assert_eq!(v, [-5, -3, 1, 2, 4]);
 <a href=#3234 id=3234 data-nosnippet>3234</a>    ///
-<a href=#3235 id=3235 data-nosnippet>3235</a>    /// // reverse sorting
+<a href=#3235 id=3235 data-nosnippet>3235</a>    /// // 反向排序
 <a href=#3236 id=3236 data-nosnippet>3236</a>    /// v.sort_unstable_by(|a, b| b.cmp(a));
 <a href=#3237 id=3237 data-nosnippet>3237</a>    /// assert_eq!(v, [4, 2, 1, -3, -5]);
 <a href=#3238 id=3238 data-nosnippet>3238</a>    /// ```
@@ -3329,11 +3329,11 @@
 <a href=#3329 id=3329 data-nosnippet>3329</a>    ///
 <a href=#3330 id=3330 data-nosnippet>3330</a>    /// let mut v = [4, -5, 1, -3, 2];
 <a href=#3331 id=3331 data-nosnippet>3331</a>    ///
-<a href=#3332 id=3332 data-nosnippet>3332</a>    /// // empty range at the beginning, nothing changed
+<a href=#3332 id=3332 data-nosnippet>3332</a>    /// // 开头是空范围，什么都没变
 <a href=#3333 id=3333 data-nosnippet>3333</a>    /// v.partial_sort_unstable(0..0);
 <a href=#3334 id=3334 data-nosnippet>3334</a>    /// assert_eq!(v, [4, -5, 1, -3, 2]);
 <a href=#3335 id=3335 data-nosnippet>3335</a>    ///
-<a href=#3336 id=3336 data-nosnippet>3336</a>    /// // empty range in the middle, partitioning the slice
+<a href=#3336 id=3336 data-nosnippet>3336</a>    /// // 中间是空范围，会把切片分区
 <a href=#3337 id=3337 data-nosnippet>3337</a>    /// v.partial_sort_unstable(2..2);
 <a href=#3338 id=3338 data-nosnippet>3338</a>    /// for i in 0..2 {
 <a href=#3339 id=3339 data-nosnippet>3339</a>    ///    assert!(v[i] &lt;= v[2]);
@@ -3342,7 +3342,7 @@
 <a href=#3342 id=3342 data-nosnippet>3342</a>    ///   assert!(v[2] &lt;= v[i]);
 <a href=#3343 id=3343 data-nosnippet>3343</a>    /// }
 <a href=#3344 id=3344 data-nosnippet>3344</a>    ///
-<a href=#3345 id=3345 data-nosnippet>3345</a>    /// // single element range, same as select_nth_unstable
+<a href=#3345 id=3345 data-nosnippet>3345</a>    /// // 只有一个元素的范围，和 select_nth_unstable 一样
 <a href=#3346 id=3346 data-nosnippet>3346</a>    /// v.partial_sort_unstable(2..3);
 <a href=#3347 id=3347 data-nosnippet>3347</a>    /// for i in 0..2 {
 <a href=#3348 id=3348 data-nosnippet>3348</a>    ///    assert!(v[i] &lt;= v[2]);
@@ -3351,11 +3351,11 @@
 <a href=#3351 id=3351 data-nosnippet>3351</a>    ///   assert!(v[2] &lt;= v[i]);
 <a href=#3352 id=3352 data-nosnippet>3352</a>    /// }
 <a href=#3353 id=3353 data-nosnippet>3353</a>    ///
-<a href=#3354 id=3354 data-nosnippet>3354</a>    /// // partial sort a subrange
+<a href=#3354 id=3354 data-nosnippet>3354</a>    /// // 对一个子范围做部分排序
 <a href=#3355 id=3355 data-nosnippet>3355</a>    /// v.partial_sort_unstable(1..4);
 <a href=#3356 id=3356 data-nosnippet>3356</a>    /// assert_eq!(&amp;v[1..4], [-3, 1, 2]);
 <a href=#3357 id=3357 data-nosnippet>3357</a>    ///
-<a href=#3358 id=3358 data-nosnippet>3358</a>    /// // partial sort the whole range, same as sort_unstable
+<a href=#3358 id=3358 data-nosnippet>3358</a>    /// // 对整个范围做部分排序，和 sort_unstable 一样
 <a href=#3359 id=3359 data-nosnippet>3359</a>    /// v.partial_sort_unstable(..);
 <a href=#3360 id=3360 data-nosnippet>3360</a>    /// assert_eq!(v, [-5, -3, 1, 2, 4]);
 <a href=#3361 id=3361 data-nosnippet>3361</a>    /// ```
@@ -3400,11 +3400,11 @@
 <a href=#3400 id=3400 data-nosnippet>3400</a>    ///
 <a href=#3401 id=3401 data-nosnippet>3401</a>    /// let mut v = [4, -5, 1, -3, 2];
 <a href=#3402 id=3402 data-nosnippet>3402</a>    ///
-<a href=#3403 id=3403 data-nosnippet>3403</a>    /// // empty range at the beginning, nothing changed
+<a href=#3403 id=3403 data-nosnippet>3403</a>    /// // 开头是空范围，什么都没变
 <a href=#3404 id=3404 data-nosnippet>3404</a>    /// v.partial_sort_unstable_by(0..0, |a, b| b.cmp(a));
 <a href=#3405 id=3405 data-nosnippet>3405</a>    /// assert_eq!(v, [4, -5, 1, -3, 2]);
 <a href=#3406 id=3406 data-nosnippet>3406</a>    ///
-<a href=#3407 id=3407 data-nosnippet>3407</a>    /// // empty range in the middle, partitioning the slice
+<a href=#3407 id=3407 data-nosnippet>3407</a>    /// // 中间是空范围，会把切片分区
 <a href=#3408 id=3408 data-nosnippet>3408</a>    /// v.partial_sort_unstable_by(2..2, |a, b| b.cmp(a));
 <a href=#3409 id=3409 data-nosnippet>3409</a>    /// for i in 0..2 {
 <a href=#3410 id=3410 data-nosnippet>3410</a>    ///    assert!(v[i] &gt;= v[2]);
@@ -3413,7 +3413,7 @@
 <a href=#3413 id=3413 data-nosnippet>3413</a>    ///   assert!(v[2] &gt;= v[i]);
 <a href=#3414 id=3414 data-nosnippet>3414</a>    /// }
 <a href=#3415 id=3415 data-nosnippet>3415</a>    ///
-<a href=#3416 id=3416 data-nosnippet>3416</a>    /// // single element range, same as select_nth_unstable
+<a href=#3416 id=3416 data-nosnippet>3416</a>    /// // 只有一个元素的范围，和 select_nth_unstable 一样
 <a href=#3417 id=3417 data-nosnippet>3417</a>    /// v.partial_sort_unstable_by(2..3, |a, b| b.cmp(a));
 <a href=#3418 id=3418 data-nosnippet>3418</a>    /// for i in 0..2 {
 <a href=#3419 id=3419 data-nosnippet>3419</a>    ///    assert!(v[i] &gt;= v[2]);
@@ -3422,11 +3422,11 @@
 <a href=#3422 id=3422 data-nosnippet>3422</a>    ///   assert!(v[2] &gt;= v[i]);
 <a href=#3423 id=3423 data-nosnippet>3423</a>    /// }
 <a href=#3424 id=3424 data-nosnippet>3424</a>    ///
-<a href=#3425 id=3425 data-nosnippet>3425</a>    /// // partial sort a subrange
+<a href=#3425 id=3425 data-nosnippet>3425</a>    /// // 对一个子范围做部分排序
 <a href=#3426 id=3426 data-nosnippet>3426</a>    /// v.partial_sort_unstable_by(1..4, |a, b| b.cmp(a));
 <a href=#3427 id=3427 data-nosnippet>3427</a>    /// assert_eq!(&amp;v[1..4], [2, 1, -3]);
 <a href=#3428 id=3428 data-nosnippet>3428</a>    ///
-<a href=#3429 id=3429 data-nosnippet>3429</a>    /// // partial sort the whole range, same as sort_unstable
+<a href=#3429 id=3429 data-nosnippet>3429</a>    /// // 对整个范围做部分排序，和 sort_unstable 一样
 <a href=#3430 id=3430 data-nosnippet>3430</a>    /// v.partial_sort_unstable_by(.., |a, b| b.cmp(a));
 <a href=#3431 id=3431 data-nosnippet>3431</a>    /// assert_eq!(v, [4, 2, 1, -3, -5]);
 <a href=#3432 id=3432 data-nosnippet>3432</a>    /// ```
@@ -3471,11 +3471,11 @@
 <a href=#3471 id=3471 data-nosnippet>3471</a>    ///
 <a href=#3472 id=3472 data-nosnippet>3472</a>    /// let mut v = [4i32, -5, 1, -3, 2];
 <a href=#3473 id=3473 data-nosnippet>3473</a>    ///
-<a href=#3474 id=3474 data-nosnippet>3474</a>    /// // empty range at the beginning, nothing changed
+<a href=#3474 id=3474 data-nosnippet>3474</a>    /// // 开头是空范围，什么都没变
 <a href=#3475 id=3475 data-nosnippet>3475</a>    /// v.partial_sort_unstable_by_key(0..0, |k| k.abs());
 <a href=#3476 id=3476 data-nosnippet>3476</a>    /// assert_eq!(v, [4, -5, 1, -3, 2]);
 <a href=#3477 id=3477 data-nosnippet>3477</a>    ///
-<a href=#3478 id=3478 data-nosnippet>3478</a>    /// // empty range in the middle, partitioning the slice
+<a href=#3478 id=3478 data-nosnippet>3478</a>    /// // 中间是空范围，会把切片分区
 <a href=#3479 id=3479 data-nosnippet>3479</a>    /// v.partial_sort_unstable_by_key(2..2, |k| k.abs());
 <a href=#3480 id=3480 data-nosnippet>3480</a>    /// for i in 0..2 {
 <a href=#3481 id=3481 data-nosnippet>3481</a>    ///    assert!(v[i].abs() &lt;= v[2].abs());
@@ -3484,7 +3484,7 @@
 <a href=#3484 id=3484 data-nosnippet>3484</a>    ///   assert!(v[2].abs() &lt;= v[i].abs());
 <a href=#3485 id=3485 data-nosnippet>3485</a>    /// }
 <a href=#3486 id=3486 data-nosnippet>3486</a>    ///
-<a href=#3487 id=3487 data-nosnippet>3487</a>    /// // single element range, same as select_nth_unstable
+<a href=#3487 id=3487 data-nosnippet>3487</a>    /// // 只有一个元素的范围，和 select_nth_unstable 一样
 <a href=#3488 id=3488 data-nosnippet>3488</a>    /// v.partial_sort_unstable_by_key(2..3, |k| k.abs());
 <a href=#3489 id=3489 data-nosnippet>3489</a>    /// for i in 0..2 {
 <a href=#3490 id=3490 data-nosnippet>3490</a>    ///    assert!(v[i].abs() &lt;= v[2].abs());
@@ -3493,11 +3493,11 @@
 <a href=#3493 id=3493 data-nosnippet>3493</a>    ///   assert!(v[2].abs() &lt;= v[i].abs());
 <a href=#3494 id=3494 data-nosnippet>3494</a>    /// }
 <a href=#3495 id=3495 data-nosnippet>3495</a>    ///
-<a href=#3496 id=3496 data-nosnippet>3496</a>    /// // partial sort a subrange
+<a href=#3496 id=3496 data-nosnippet>3496</a>    /// // 对一个子范围做部分排序
 <a href=#3497 id=3497 data-nosnippet>3497</a>    /// v.partial_sort_unstable_by_key(1..4, |k| k.abs());
 <a href=#3498 id=3498 data-nosnippet>3498</a>    /// assert_eq!(&amp;v[1..4], [2, -3, 4]);
 <a href=#3499 id=3499 data-nosnippet>3499</a>    ///
-<a href=#3500 id=3500 data-nosnippet>3500</a>    /// // partial sort the whole range, same as sort_unstable
+<a href=#3500 id=3500 data-nosnippet>3500</a>    /// // 对整个范围做部分排序，和 sort_unstable 一样
 <a href=#3501 id=3501 data-nosnippet>3501</a>    /// v.partial_sort_unstable_by_key(.., |k| k.abs());
 <a href=#3502 id=3502 data-nosnippet>3502</a>    /// assert_eq!(v, [1, 2, -3, 4, -5]);
 <a href=#3503 id=3503 data-nosnippet>3503</a>    /// ```
@@ -3550,15 +3550,15 @@
 <a href=#3550 id=3550 data-nosnippet>3550</a>    /// ```
 <a href=#3551 id=3551 data-nosnippet>3551</a>    /// let mut v = [-5i32, 4, 2, -3, 1];
 <a href=#3552 id=3552 data-nosnippet>3552</a>    ///
-<a href=#3553 id=3553 data-nosnippet>3553</a>    /// // Find the items `&lt;=` to the median, the median itself, and the items `&gt;=` to it.
+<a href=#3553 id=3553 data-nosnippet>3553</a>    /// // 找出 `&lt;=` 中位数的元素、中位数本身，以及 `&gt;=` 它的元素。
 <a href=#3554 id=3554 data-nosnippet>3554</a>    /// let (lesser, median, greater) = v.select_nth_unstable(2);
 <a href=#3555 id=3555 data-nosnippet>3555</a>    ///
 <a href=#3556 id=3556 data-nosnippet>3556</a>    /// assert!(lesser == [-3, -5] || lesser == [-5, -3]);
 <a href=#3557 id=3557 data-nosnippet>3557</a>    /// assert_eq!(median, &amp;mut 1);
 <a href=#3558 id=3558 data-nosnippet>3558</a>    /// assert!(greater == [4, 2] || greater == [2, 4]);
 <a href=#3559 id=3559 data-nosnippet>3559</a>    ///
-<a href=#3560 id=3560 data-nosnippet>3560</a>    /// // We are only guaranteed the slice will be one of the following, based on the way we sort
-<a href=#3561 id=3561 data-nosnippet>3561</a>    /// // about the specified index.
+<a href=#3560 id=3560 data-nosnippet>3560</a>    /// // 我们只能保证切片会是下面这几种情况之一，具体是哪种取决于我们
+<a href=#3561 id=3561 data-nosnippet>3561</a>    /// // 围绕指定下标排序的方式。
 <a href=#3562 id=3562 data-nosnippet>3562</a>    /// assert!(v == [-3, -5, 1, 2, 4] ||
 <a href=#3563 id=3563 data-nosnippet>3563</a>    ///         v == [-5, -3, 1, 2, 4] ||
 <a href=#3564 id=3564 data-nosnippet>3564</a>    ///         v == [-3, -5, 1, 4, 2] ||
@@ -3614,16 +3614,16 @@
 <a href=#3614 id=3614 data-nosnippet>3614</a>    /// ```
 <a href=#3615 id=3615 data-nosnippet>3615</a>    /// let mut v = [-5i32, 4, 2, -3, 1];
 <a href=#3616 id=3616 data-nosnippet>3616</a>    ///
-<a href=#3617 id=3617 data-nosnippet>3617</a>    /// // Find the items `&gt;=` to the median, the median itself, and the items `&lt;=` to it, by using
-<a href=#3618 id=3618 data-nosnippet>3618</a>    /// // a reversed comparator.
+<a href=#3617 id=3617 data-nosnippet>3617</a>    /// // 找出 `&gt;=` 中位数的元素、中位数本身，以及 `&lt;=` 它的元素，
+<a href=#3618 id=3618 data-nosnippet>3618</a>    /// // 方法是使用一个反向的比较器（比较大小用的函数）。
 <a href=#3619 id=3619 data-nosnippet>3619</a>    /// let (before, median, after) = v.select_nth_unstable_by(2, |a, b| b.cmp(a));
 <a href=#3620 id=3620 data-nosnippet>3620</a>    ///
 <a href=#3621 id=3621 data-nosnippet>3621</a>    /// assert!(before == [4, 2] || before == [2, 4]);
 <a href=#3622 id=3622 data-nosnippet>3622</a>    /// assert_eq!(median, &amp;mut 1);
 <a href=#3623 id=3623 data-nosnippet>3623</a>    /// assert!(after == [-3, -5] || after == [-5, -3]);
 <a href=#3624 id=3624 data-nosnippet>3624</a>    ///
-<a href=#3625 id=3625 data-nosnippet>3625</a>    /// // We are only guaranteed the slice will be one of the following, based on the way we sort
-<a href=#3626 id=3626 data-nosnippet>3626</a>    /// // about the specified index.
+<a href=#3625 id=3625 data-nosnippet>3625</a>    /// // 我们只能保证切片会是下面这几种情况之一，具体是哪种取决于我们
+<a href=#3626 id=3626 data-nosnippet>3626</a>    /// // 围绕指定下标排序的方式。
 <a href=#3627 id=3627 data-nosnippet>3627</a>    /// assert!(v == [2, 4, 1, -5, -3] ||
 <a href=#3628 id=3628 data-nosnippet>3628</a>    ///         v == [2, 4, 1, -3, -5] ||
 <a href=#3629 id=3629 data-nosnippet>3629</a>    ///         v == [4, 2, 1, -5, -3] ||
@@ -3681,16 +3681,16 @@
 <a href=#3681 id=3681 data-nosnippet>3681</a>    /// ```
 <a href=#3682 id=3682 data-nosnippet>3682</a>    /// let mut v = [-5i32, 4, 1, -3, 2];
 <a href=#3683 id=3683 data-nosnippet>3683</a>    ///
-<a href=#3684 id=3684 data-nosnippet>3684</a>    /// // Find the items `&lt;=` to the absolute median, the absolute median itself, and the items
-<a href=#3685 id=3685 data-nosnippet>3685</a>    /// // `&gt;=` to it.
+<a href=#3684 id=3684 data-nosnippet>3684</a>    /// // 找出 `&lt;=` 绝对值中位数的元素、绝对值中位数本身，以及
+<a href=#3685 id=3685 data-nosnippet>3685</a>    /// // `&gt;=` 它的元素。
 <a href=#3686 id=3686 data-nosnippet>3686</a>    /// let (lesser, median, greater) = v.select_nth_unstable_by_key(2, |a| a.abs());
 <a href=#3687 id=3687 data-nosnippet>3687</a>    ///
 <a href=#3688 id=3688 data-nosnippet>3688</a>    /// assert!(lesser == [1, 2] || lesser == [2, 1]);
 <a href=#3689 id=3689 data-nosnippet>3689</a>    /// assert_eq!(median, &amp;mut -3);
 <a href=#3690 id=3690 data-nosnippet>3690</a>    /// assert!(greater == [4, -5] || greater == [-5, 4]);
 <a href=#3691 id=3691 data-nosnippet>3691</a>    ///
-<a href=#3692 id=3692 data-nosnippet>3692</a>    /// // We are only guaranteed the slice will be one of the following, based on the way we sort
-<a href=#3693 id=3693 data-nosnippet>3693</a>    /// // about the specified index.
+<a href=#3692 id=3692 data-nosnippet>3692</a>    /// // 我们只能保证切片会是下面这几种情况之一，具体是哪种取决于我们
+<a href=#3693 id=3693 data-nosnippet>3693</a>    /// // 围绕指定下标排序的方式。
 <a href=#3694 id=3694 data-nosnippet>3694</a>    /// assert!(v == [1, 2, -3, 4, -5] ||
 <a href=#3695 id=3695 data-nosnippet>3695</a>    ///         v == [1, 2, -3, -5, 4] ||
 <a href=#3696 id=3696 data-nosnippet>3696</a>    ///         v == [2, 1, -3, 4, -5] ||
@@ -4022,19 +4022,19 @@
 <a href=#4022 id=4022 data-nosnippet>4022</a>    /// ```
 <a href=#4023 id=4023 data-nosnippet>4023</a>    /// #![feature(slice_shift)]
 <a href=#4024 id=4024 data-nosnippet>4024</a>    ///
-<a href=#4025 id=4025 data-nosnippet>4025</a>    /// // Same as the diagram above
+<a href=#4025 id=4025 data-nosnippet>4025</a>    /// // 和上面的示意图一样
 <a href=#4026 id=4026 data-nosnippet>4026</a>    /// let mut a = [1, 2, 3, 4, 5];
 <a href=#4027 id=4027 data-nosnippet>4027</a>    /// let inserted = [9];
 <a href=#4028 id=4028 data-nosnippet>4028</a>    /// let returned = a.shift_left(inserted);
 <a href=#4029 id=4029 data-nosnippet>4029</a>    /// assert_eq!(returned, [1]);
 <a href=#4030 id=4030 data-nosnippet>4030</a>    /// assert_eq!(a, [2, 3, 4, 5, 9]);
 <a href=#4031 id=4031 data-nosnippet>4031</a>    ///
-<a href=#4032 id=4032 data-nosnippet>4032</a>    /// // You can shift multiple items at a time
+<a href=#4032 id=4032 data-nosnippet>4032</a>    /// // 你可以一次移动多个元素
 <a href=#4033 id=4033 data-nosnippet>4033</a>    /// let mut a = *b"Hello world";
 <a href=#4034 id=4034 data-nosnippet>4034</a>    /// assert_eq!(a.shift_left(*b" peace"), *b"Hello ");
 <a href=#4035 id=4035 data-nosnippet>4035</a>    /// assert_eq!(a, *b"world peace");
 <a href=#4036 id=4036 data-nosnippet>4036</a>    ///
-<a href=#4037 id=4037 data-nosnippet>4037</a>    /// // The name comes from this operation's similarity to bitshifts
+<a href=#4037 id=4037 data-nosnippet>4037</a>    /// // 这个名字来自于这个操作和位移（bitshift，把二进制位整体移动）很相似
 <a href=#4038 id=4038 data-nosnippet>4038</a>    /// let mut a: u8 = 0b10010110;
 <a href=#4039 id=4039 data-nosnippet>4039</a>    /// a &lt;&lt;= 3;
 <a href=#4040 id=4040 data-nosnippet>4040</a>    /// assert_eq!(a, 0b10110000_u8);
@@ -4042,18 +4042,18 @@
 <a href=#4042 id=4042 data-nosnippet>4042</a>    /// a.shift_left([0; 3]);
 <a href=#4043 id=4043 data-nosnippet>4043</a>    /// assert_eq!(a, [1, 0, 1, 1, 0, 0, 0, 0]);
 <a href=#4044 id=4044 data-nosnippet>4044</a>    ///
-<a href=#4045 id=4045 data-nosnippet>4045</a>    /// // Remember you can sub-slice to affect less that the whole slice.
-<a href=#4046 id=4046 data-nosnippet>4046</a>    /// // For example, this is similar to `.remove(1)` + `.insert(4, 'Z')`
+<a href=#4045 id=4045 data-nosnippet>4045</a>    /// // 记住，你可以取子切片（截取切片的一部分），这样影响的就不到整个切片。（译注：原文这里写作 less that）
+<a href=#4046 id=4046 data-nosnippet>4046</a>    /// // 例如，这就类似于 `.remove(1)` + `.insert(4, 'Z')`
 <a href=#4047 id=4047 data-nosnippet>4047</a>    /// let mut a = ['a', 'b', 'c', 'd', 'e', 'f'];
 <a href=#4048 id=4048 data-nosnippet>4048</a>    /// assert_eq!(a[1..=4].shift_left(['Z']), ['b']);
 <a href=#4049 id=4049 data-nosnippet>4049</a>    /// assert_eq!(a, ['a', 'c', 'd', 'e', 'Z', 'f']);
 <a href=#4050 id=4050 data-nosnippet>4050</a>    ///
-<a href=#4051 id=4051 data-nosnippet>4051</a>    /// // If the size matches it's equivalent to `mem::replace`
+<a href=#4051 id=4051 data-nosnippet>4051</a>    /// // 如果长度相同，它就等价于 `mem::replace`
 <a href=#4052 id=4052 data-nosnippet>4052</a>    /// let mut a = [1, 2, 3];
 <a href=#4053 id=4053 data-nosnippet>4053</a>    /// assert_eq!(a.shift_left([7, 8, 9]), [1, 2, 3]);
 <a href=#4054 id=4054 data-nosnippet>4054</a>    /// assert_eq!(a, [7, 8, 9]);
 <a href=#4055 id=4055 data-nosnippet>4055</a>    ///
-<a href=#4056 id=4056 data-nosnippet>4056</a>    /// // Some of the "inserted" elements end up returned if the slice is too short
+<a href=#4056 id=4056 data-nosnippet>4056</a>    /// // 如果切片太短，一部分“插入”的元素最后会被返回
 <a href=#4057 id=4057 data-nosnippet>4057</a>    /// let mut a = [];
 <a href=#4058 id=4058 data-nosnippet>4058</a>    /// assert_eq!(a.shift_left([1, 2, 3]), [1, 2, 3]);
 <a href=#4059 id=4059 data-nosnippet>4059</a>    /// let mut a = [9];
@@ -4131,14 +4131,14 @@
 <a href=#4131 id=4131 data-nosnippet>4131</a>    /// ```
 <a href=#4132 id=4132 data-nosnippet>4132</a>    /// #![feature(slice_shift)]
 <a href=#4133 id=4133 data-nosnippet>4133</a>    ///
-<a href=#4134 id=4134 data-nosnippet>4134</a>    /// // Same as the diagram above
+<a href=#4134 id=4134 data-nosnippet>4134</a>    /// // 和上面的示意图一样
 <a href=#4135 id=4135 data-nosnippet>4135</a>    /// let mut a = [5, 6, 7, 8, 9];
 <a href=#4136 id=4136 data-nosnippet>4136</a>    /// let inserted = [0];
 <a href=#4137 id=4137 data-nosnippet>4137</a>    /// let returned = a.shift_right(inserted);
 <a href=#4138 id=4138 data-nosnippet>4138</a>    /// assert_eq!(returned, [9]);
 <a href=#4139 id=4139 data-nosnippet>4139</a>    /// assert_eq!(a, [0, 5, 6, 7, 8]);
 <a href=#4140 id=4140 data-nosnippet>4140</a>    ///
-<a href=#4141 id=4141 data-nosnippet>4141</a>    /// // The name comes from this operation's similarity to bitshifts
+<a href=#4141 id=4141 data-nosnippet>4141</a>    /// // 这个名字来自于这个操作和位移（bitshift，把二进制位整体移动）很相似
 <a href=#4142 id=4142 data-nosnippet>4142</a>    /// let mut a: u8 = 0b10010110;
 <a href=#4143 id=4143 data-nosnippet>4143</a>    /// a &gt;&gt;= 3;
 <a href=#4144 id=4144 data-nosnippet>4144</a>    /// assert_eq!(a, 0b00010010_u8);
@@ -4146,18 +4146,18 @@
 <a href=#4146 id=4146 data-nosnippet>4146</a>    /// a.shift_right([0; 3]);
 <a href=#4147 id=4147 data-nosnippet>4147</a>    /// assert_eq!(a, [0, 0, 0, 1, 0, 0, 1, 0]);
 <a href=#4148 id=4148 data-nosnippet>4148</a>    ///
-<a href=#4149 id=4149 data-nosnippet>4149</a>    /// // Remember you can sub-slice to affect less that the whole slice.
-<a href=#4150 id=4150 data-nosnippet>4150</a>    /// // For example, this is similar to `.remove(4)` + `.insert(1, 'Z')`
+<a href=#4149 id=4149 data-nosnippet>4149</a>    /// // 记住，你可以取子切片（截取切片的一部分），这样影响的就不到整个切片。（译注：原文这里写作 less that）
+<a href=#4150 id=4150 data-nosnippet>4150</a>    /// // 例如，这就类似于 `.remove(4)` + `.insert(1, 'Z')`
 <a href=#4151 id=4151 data-nosnippet>4151</a>    /// let mut a = ['a', 'b', 'c', 'd', 'e', 'f'];
 <a href=#4152 id=4152 data-nosnippet>4152</a>    /// assert_eq!(a[1..=4].shift_right(['Z']), ['e']);
 <a href=#4153 id=4153 data-nosnippet>4153</a>    /// assert_eq!(a, ['a', 'Z', 'b', 'c', 'd', 'f']);
 <a href=#4154 id=4154 data-nosnippet>4154</a>    ///
-<a href=#4155 id=4155 data-nosnippet>4155</a>    /// // If the size matches it's equivalent to `mem::replace`
+<a href=#4155 id=4155 data-nosnippet>4155</a>    /// // 如果长度相同，它就等价于 `mem::replace`
 <a href=#4156 id=4156 data-nosnippet>4156</a>    /// let mut a = [1, 2, 3];
 <a href=#4157 id=4157 data-nosnippet>4157</a>    /// assert_eq!(a.shift_right([7, 8, 9]), [1, 2, 3]);
 <a href=#4158 id=4158 data-nosnippet>4158</a>    /// assert_eq!(a, [7, 8, 9]);
 <a href=#4159 id=4159 data-nosnippet>4159</a>    ///
-<a href=#4160 id=4160 data-nosnippet>4160</a>    /// // Some of the "inserted" elements end up returned if the slice is too short
+<a href=#4160 id=4160 data-nosnippet>4160</a>    /// // 如果切片太短，一部分“插入”的元素最后会被返回
 <a href=#4161 id=4161 data-nosnippet>4161</a>    /// let mut a = [];
 <a href=#4162 id=4162 data-nosnippet>4162</a>    /// assert_eq!(a.shift_right([1, 2, 3]), [1, 2, 3]);
 <a href=#4163 id=4163 data-nosnippet>4163</a>    /// let mut a = [9];
@@ -4272,9 +4272,9 @@
 <a href=#4272 id=4272 data-nosnippet>4272</a>    /// let src = [1, 2, 3, 4];
 <a href=#4273 id=4273 data-nosnippet>4273</a>    /// let mut dst = [0, 0];
 <a href=#4274 id=4274 data-nosnippet>4274</a>    ///
-<a href=#4275 id=4275 data-nosnippet>4275</a>    /// // Because the slices have to be the same length,
-<a href=#4276 id=4276 data-nosnippet>4276</a>    /// // we slice the source slice from four elements
-<a href=#4277 id=4277 data-nosnippet>4277</a>    /// // to two. It will panic if we don't do this.
+<a href=#4275 id=4275 data-nosnippet>4275</a>    /// // 因为两个切片必须长度相同，
+<a href=#4276 id=4276 data-nosnippet>4276</a>    /// // 我们把源切片从四个元素
+<a href=#4277 id=4277 data-nosnippet>4277</a>    /// // 截成两个。如果不这样做，就会 panic。
 <a href=#4278 id=4278 data-nosnippet>4278</a>    /// dst.clone_from_slice(&amp;src[2..]);
 <a href=#4279 id=4279 data-nosnippet>4279</a>    ///
 <a href=#4280 id=4280 data-nosnippet>4280</a>    /// assert_eq!(src, [1, 2, 3, 4]);
@@ -4289,7 +4289,7 @@
 <a href=#4289 id=4289 data-nosnippet>4289</a>    /// ```compile_fail
 <a href=#4290 id=4290 data-nosnippet>4290</a>    /// let mut slice = [1, 2, 3, 4, 5];
 <a href=#4291 id=4291 data-nosnippet>4291</a>    ///
-<a href=#4292 id=4292 data-nosnippet>4292</a>    /// slice[..2].clone_from_slice(&amp;slice[3..]); // compile fail!
+<a href=#4292 id=4292 data-nosnippet>4292</a>    /// slice[..2].clone_from_slice(&amp;slice[3..]); // 编译不通过！
 <a href=#4293 id=4293 data-nosnippet>4293</a>    /// ```
 <a href=#4294 id=4294 data-nosnippet>4294</a>    ///
 <a href=#4295 id=4295 data-nosnippet>4295</a>    /// 要解决这个问题，我们可以用 [`split_at_mut`] 从一个切片里创建两个不同的
@@ -4336,9 +4336,9 @@
 <a href=#4336 id=4336 data-nosnippet>4336</a>    /// let src = [1, 2, 3, 4];
 <a href=#4337 id=4337 data-nosnippet>4337</a>    /// let mut dst = [0, 0];
 <a href=#4338 id=4338 data-nosnippet>4338</a>    ///
-<a href=#4339 id=4339 data-nosnippet>4339</a>    /// // Because the slices have to be the same length,
-<a href=#4340 id=4340 data-nosnippet>4340</a>    /// // we slice the source slice from four elements
-<a href=#4341 id=4341 data-nosnippet>4341</a>    /// // to two. It will panic if we don't do this.
+<a href=#4339 id=4339 data-nosnippet>4339</a>    /// // 因为两个切片必须长度相同，
+<a href=#4340 id=4340 data-nosnippet>4340</a>    /// // 我们把源切片从四个元素
+<a href=#4341 id=4341 data-nosnippet>4341</a>    /// // 截成两个。如果不这样做，就会 panic。
 <a href=#4342 id=4342 data-nosnippet>4342</a>    /// dst.copy_from_slice(&amp;src[2..]);
 <a href=#4343 id=4343 data-nosnippet>4343</a>    ///
 <a href=#4344 id=4344 data-nosnippet>4344</a>    /// assert_eq!(src, [1, 2, 3, 4]);
@@ -4353,7 +4353,7 @@
 <a href=#4353 id=4353 data-nosnippet>4353</a>    /// ```compile_fail
 <a href=#4354 id=4354 data-nosnippet>4354</a>    /// let mut slice = [1, 2, 3, 4, 5];
 <a href=#4355 id=4355 data-nosnippet>4355</a>    ///
-<a href=#4356 id=4356 data-nosnippet>4356</a>    /// slice[..2].copy_from_slice(&amp;slice[3..]); // compile fail!
+<a href=#4356 id=4356 data-nosnippet>4356</a>    /// slice[..2].copy_from_slice(&amp;slice[3..]); // 编译不通过！
 <a href=#4357 id=4357 data-nosnippet>4357</a>    /// ```
 <a href=#4358 id=4358 data-nosnippet>4358</a>    ///
 <a href=#4359 id=4359 data-nosnippet>4359</a>    /// 要解决这个问题，我们可以用 [`split_at_mut`] 从一个切片里创建两个不同的
@@ -4459,7 +4459,7 @@
 <a href=#4459 id=4459 data-nosnippet>4459</a>    ///
 <a href=#4460 id=4460 data-nosnippet>4460</a>    /// ```compile_fail
 <a href=#4461 id=4461 data-nosnippet>4461</a>    /// let mut slice = [1, 2, 3, 4, 5];
-<a href=#4462 id=4462 data-nosnippet>4462</a>    /// slice[..2].swap_with_slice(&amp;mut slice[3..]); // compile fail!
+<a href=#4462 id=4462 data-nosnippet>4462</a>    /// slice[..2].swap_with_slice(&amp;mut slice[3..]); // 编译不通过！
 <a href=#4463 id=4463 data-nosnippet>4463</a>    /// ```
 <a href=#4464 id=4464 data-nosnippet>4464</a>    ///
 <a href=#4465 id=4465 data-nosnippet>4465</a>    /// 要解决这个问题，我们可以用 [`split_at_mut`] 从一个切片里创建两个不同的
@@ -4689,9 +4689,9 @@
 <a href=#4689 id=4689 data-nosnippet>4689</a>    ///
 <a href=#4690 id=4690 data-nosnippet>4690</a>    /// let short = &amp;[1, 2, 3];
 <a href=#4691 id=4691 data-nosnippet>4691</a>    /// let (prefix, middle, suffix) = short.as_simd::&lt;4&gt;();
-<a href=#4692 id=4692 data-nosnippet>4692</a>    /// assert_eq!(middle, []); // Not enough elements for anything in the middle
+<a href=#4692 id=4692 data-nosnippet>4692</a>    /// assert_eq!(middle, []); // 元素不够多，中间放不下任何东西
 <a href=#4693 id=4693 data-nosnippet>4693</a>    ///
-<a href=#4694 id=4694 data-nosnippet>4694</a>    /// // They might be split in any possible way between prefix and suffix
+<a href=#4694 id=4694 data-nosnippet>4694</a>    /// // 它们可能以任何可能的方式被分到前缀和后缀里
 <a href=#4695 id=4695 data-nosnippet>4695</a>    /// let it = prefix.iter().chain(suffix).copied();
 <a href=#4696 id=4696 data-nosnippet>4696</a>    /// assert_eq!(it.collect::&lt;Vec&lt;_&gt;&gt;(), vec![1, 2, 3]);
 <a href=#4697 id=4697 data-nosnippet>4697</a>    ///
@@ -5315,8 +5315,8 @@
 <a href=#5315 id=5315 data-nosnippet>5315</a>    /// assert_eq!(ok_elm, &amp;[0, 1]);
 <a href=#5316 id=5316 data-nosnippet>5316</a>    /// assert_eq!(weird_elm, &amp;[1, 2]);
 <a href=#5317 id=5317 data-nosnippet>5317</a>    ///
-<a href=#5318 id=5318 data-nosnippet>5318</a>    /// assert_eq!(arr.element_offset(ok_elm), Some(0)); // Points to element 0
-<a href=#5319 id=5319 data-nosnippet>5319</a>    /// assert_eq!(arr.element_offset(weird_elm), None); // Points between element 0 and 1
+<a href=#5318 id=5318 data-nosnippet>5318</a>    /// assert_eq!(arr.element_offset(ok_elm), Some(0)); // 指向元素 0
+<a href=#5319 id=5319 data-nosnippet>5319</a>    /// assert_eq!(arr.element_offset(weird_elm), None); // 指向元素 0 和 1 之间
 <a href=#5320 id=5320 data-nosnippet>5320</a>    /// ```
 <a href=#5321 id=5321 data-nosnippet>5321</a>    </span><span class="attr">#[must_use]
 <a href=#5322 id=5322 data-nosnippet>5322</a>    #[stable(feature = <span class="string">"element_offset"</span>, since = <span class="string">"1.94.0"</span>)]
@@ -5380,22 +5380,22 @@
 <a href=#5380 id=5380 data-nosnippet>5380</a>    /// let arr: &amp;[[u8; 4]] = &amp;[[0, 1, 2, 3], [4, 5, 6, 7]];
 <a href=#5381 id=5381 data-nosnippet>5381</a>    /// let flattened: &amp;[u8] = arr.as_flattened();
 <a href=#5382 id=5382 data-nosnippet>5382</a>    ///
-<a href=#5383 id=5383 data-nosnippet>5383</a>    /// // This sub-slice is aligned with the first element of `arr`:
+<a href=#5383 id=5383 data-nosnippet>5383</a>    /// // 这个子切片与 `arr` 的第一个元素是对齐的：
 <a href=#5384 id=5384 data-nosnippet>5384</a>    /// // &amp;[[0, 1, 2, 3], [4, 5, 6, 7]]
 <a href=#5385 id=5385 data-nosnippet>5385</a>    /// // &amp;[[0, 1, 2, 3]]
 <a href=#5386 id=5386 data-nosnippet>5386</a>    /// let aligned_elem: &amp;[u8; 4] = flattened[0..4].try_into().unwrap();
 <a href=#5387 id=5387 data-nosnippet>5387</a>    /// let aligned_slice: &amp;[[u8; 4]] = from_ref(aligned_elem);
 <a href=#5388 id=5388 data-nosnippet>5388</a>    ///
-<a href=#5389 id=5389 data-nosnippet>5389</a>    /// // `aligned_slice` is `&amp;arr[0..1]`
+<a href=#5389 id=5389 data-nosnippet>5389</a>    /// // `aligned_slice` 就是 `&amp;arr[0..1]`
 <a href=#5390 id=5390 data-nosnippet>5390</a>    /// assert_eq!(arr.subslice_range(aligned_slice), Some(Range { start: 0, end: 1 }));
 <a href=#5391 id=5391 data-nosnippet>5391</a>    ///
-<a href=#5392 id=5392 data-nosnippet>5392</a>    /// // This sub-slice is **not** aligned to the elements of `arr`, despite pointing inside it:
+<a href=#5392 id=5392 data-nosnippet>5392</a>    /// // 这个子切片虽然指向 `arr` 内部，但与它的元素是**不**对齐的：
 <a href=#5393 id=5393 data-nosnippet>5393</a>    /// // &amp;[[0, 1, 2, 3], [4, 5, 6, 7]]
 <a href=#5394 id=5394 data-nosnippet>5394</a>    /// //    &amp;[[1, 2, 3,   4]]
 <a href=#5395 id=5395 data-nosnippet>5395</a>    /// let misaligned_elem: &amp;[u8; 4] = flattened[1..5].try_into().unwrap();
 <a href=#5396 id=5396 data-nosnippet>5396</a>    /// let misaligned_slice: &amp;[[u8; 4]] = from_ref(misaligned_elem);
 <a href=#5397 id=5397 data-nosnippet>5397</a>    ///
-<a href=#5398 id=5398 data-nosnippet>5398</a>    /// // `misaligned_slice` has no corresponding slice of `arr`
+<a href=#5398 id=5398 data-nosnippet>5398</a>    /// // `misaligned_slice` 在 `arr` 中没有对应的切片
 <a href=#5399 id=5399 data-nosnippet>5399</a>    /// assert_eq!(arr.subslice_range(misaligned_slice), None);
 <a href=#5400 id=5400 data-nosnippet>5400</a>    /// ```
 <a href=#5401 id=5401 data-nosnippet>5401</a>    </span><span class="attr">#[must_use]

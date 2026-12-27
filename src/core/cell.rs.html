@@ -128,7 +128,7 @@
 <a href=#128 id=128 data-nosnippet>128</a>//!
 <a href=#129 id=129 data-nosnippet>129</a>//! fn main() {
 <a href=#130 id=130 data-nosnippet>130</a>//!     let shared_map: Rc&lt;RefCell&lt;_&gt;&gt; = Rc::new(RefCell::new(HashMap::new()));
-<a href=#131 id=131 data-nosnippet>131</a>//!     // Create a new block to limit the scope of the dynamic borrow
+<a href=#131 id=131 data-nosnippet>131</a>//!     // 新建一个块，用来限制这次动态借用的作用域
 <a href=#132 id=132 data-nosnippet>132</a>//!     {
 <a href=#133 id=133 data-nosnippet>133</a>//!         let mut map: RefMut&lt;'_, _&gt; = shared_map.borrow_mut();
 <a href=#134 id=134 data-nosnippet>134</a>//!         map.insert("africa", 92388);
@@ -137,9 +137,9 @@
 <a href=#137 id=137 data-nosnippet>137</a>//!         map.insert("marbles", 38);
 <a href=#138 id=138 data-nosnippet>138</a>//!     }
 <a href=#139 id=139 data-nosnippet>139</a>//!
-<a href=#140 id=140 data-nosnippet>140</a>//!     // Note that if we had not let the previous borrow of the cache fall out
-<a href=#141 id=141 data-nosnippet>141</a>//!     // of scope then the subsequent borrow would cause a dynamic thread panic.
-<a href=#142 id=142 data-nosnippet>142</a>//!     // This is the major hazard of using `RefCell`.
+<a href=#140 id=140 data-nosnippet>140</a>//!     // 注意，如果我们没有让之前对缓存的那次借用离开
+<a href=#141 id=141 data-nosnippet>141</a>//!     // 作用域，那么后面的借用就会在运行时引发线程 panic。
+<a href=#142 id=142 data-nosnippet>142</a>//!     // 这是使用 `RefCell` 的主要风险。
 <a href=#143 id=143 data-nosnippet>143</a>//!     let total: i32 = shared_map.borrow().values().sum();
 <a href=#144 id=144 data-nosnippet>144</a>//!     println!("{total}");
 <a href=#145 id=145 data-nosnippet>145</a>//! }
@@ -173,7 +173,7 @@
 <a href=#173 id=173 data-nosnippet>173</a>//!     }
 <a href=#174 id=174 data-nosnippet>174</a>//!
 <a href=#175 id=175 data-nosnippet>175</a>//!     fn calc_span_tree(&amp;self) -&gt; Vec&lt;(i32, i32)&gt; {
-<a href=#176 id=176 data-nosnippet>176</a>//!         // Expensive computation goes here
+<a href=#176 id=176 data-nosnippet>176</a>//!         // 耗时的计算放在这里
 <a href=#177 id=177 data-nosnippet>177</a>//!         vec![]
 <a href=#178 id=178 data-nosnippet>178</a>//!     }
 <a href=#179 id=179 data-nosnippet>179</a>//! }
@@ -300,11 +300,11 @@
 <a href=#300 id=300 data-nosnippet>300</a>///
 <a href=#301 id=301 data-nosnippet>301</a>/// let new_value = 100;
 <a href=#302 id=302 data-nosnippet>302</a>///
-<a href=#303 id=303 data-nosnippet>303</a>/// // ERROR: `my_struct` is immutable
+<a href=#303 id=303 data-nosnippet>303</a>/// // 错误：`my_struct` 是不可变的
 <a href=#304 id=304 data-nosnippet>304</a>/// // my_struct.regular_field = new_value;
 <a href=#305 id=305 data-nosnippet>305</a>///
-<a href=#306 id=306 data-nosnippet>306</a>/// // WORKS: although `my_struct` is immutable, `special_field` is a `Cell`,
-<a href=#307 id=307 data-nosnippet>307</a>/// // which can always be mutated
+<a href=#306 id=306 data-nosnippet>306</a>/// // 可行：虽然 `my_struct` 是不可变的，但 `special_field` 是一个 `Cell`，
+<a href=#307 id=307 data-nosnippet>307</a>/// // 而它总是可以被修改
 <a href=#308 id=308 data-nosnippet>308</a>/// my_struct.special_field.set(new_value);
 <a href=#309 id=309 data-nosnippet>309</a>/// assert_eq!(my_struct.special_field.get(), new_value);
 <a href=#310 id=310 data-nosnippet>310</a>/// ```
@@ -787,15 +787,15 @@
 <a href=#787 id=787 data-nosnippet>787</a>/// impl Clone for Bad&lt;'_&gt; {
 <a href=#788 id=788 data-nosnippet>788</a>///     fn clone(&amp;self) -&gt; Self {
 <a href=#789 id=789 data-nosnippet>789</a>///         let a: &amp;u8 = &amp;self.1;
-<a href=#790 id=790 data-nosnippet>790</a>///         // when self.0 points to self, we write to self.1 while we have a live `&amp;u8` pointing to
-<a href=#791 id=791 data-nosnippet>791</a>///         // it -- this is UB
+<a href=#790 id=790 data-nosnippet>790</a>///         // 当 self.0 指向 self 时，我们写入了 self.1，而此时还有一个活着的 `&amp;u8` 指向
+<a href=#791 id=791 data-nosnippet>791</a>///         // 它——这就是未定义行为（UB）
 <a href=#792 id=792 data-nosnippet>792</a>///         self.0.unwrap().set(Self(None, 1));
 <a href=#793 id=793 data-nosnippet>793</a>///         dbg!((a, self));
 <a href=#794 id=794 data-nosnippet>794</a>///         Self(None, 0)
 <a href=#795 id=795 data-nosnippet>795</a>///     }
 <a href=#796 id=796 data-nosnippet>796</a>/// }
 <a href=#797 id=797 data-nosnippet>797</a>///
-<a href=#798 id=798 data-nosnippet>798</a>/// // this is not sound
+<a href=#798 id=798 data-nosnippet>798</a>/// // 这样写是不健全的
 <a href=#799 id=799 data-nosnippet>799</a>/// // unsafe impl CloneFromCell for Bad&lt;'_&gt; {}
 <a href=#800 id=800 data-nosnippet>800</a>/// ```
 <a href=#801 id=801 data-nosnippet>801</a></span><span class="attr">#[unstable(feature = <span class="string">"cell_get_cloned"</span>, issue = <span class="string">"145329"</span>)]
@@ -1116,7 +1116,7 @@
 <a href=#1116 id=1116 data-nosnippet>1116</a>    /// let c = RefCell::new(5);
 <a href=#1117 id=1117 data-nosnippet>1117</a>    ///
 <a href=#1118 id=1118 data-nosnippet>1118</a>    /// let m = c.borrow_mut();
-<a href=#1119 id=1119 data-nosnippet>1119</a>    /// let b = c.borrow(); // this causes a panic
+<a href=#1119 id=1119 data-nosnippet>1119</a>    /// let b = c.borrow(); // 这会引发 panic
 <a href=#1120 id=1120 data-nosnippet>1120</a>    /// ```
 <a href=#1121 id=1121 data-nosnippet>1121</a>    </span><span class="attr">#[stable(feature = <span class="string">"rust1"</span>, since = <span class="string">"1.0.0"</span>)]
 <a href=#1122 id=1122 data-nosnippet>1122</a>    #[inline]
@@ -1216,7 +1216,7 @@
 <a href=#1216 id=1216 data-nosnippet>1216</a>    /// let c = RefCell::new(5);
 <a href=#1217 id=1217 data-nosnippet>1217</a>    /// let m = c.borrow();
 <a href=#1218 id=1218 data-nosnippet>1218</a>    ///
-<a href=#1219 id=1219 data-nosnippet>1219</a>    /// let b = c.borrow_mut(); // this causes a panic
+<a href=#1219 id=1219 data-nosnippet>1219</a>    /// let b = c.borrow_mut(); // 这会引发 panic
 <a href=#1220 id=1220 data-nosnippet>1220</a>    /// ```
 <a href=#1221 id=1221 data-nosnippet>1221</a>    </span><span class="attr">#[stable(feature = <span class="string">"rust1"</span>, since = <span class="string">"1.0.0"</span>)]
 <a href=#1222 id=1222 data-nosnippet>1222</a>    #[inline]
@@ -2235,9 +2235,9 @@
 <a href=#2235 id=2235 data-nosnippet>2235</a>///
 <a href=#2236 id=2236 data-nosnippet>2236</a>/// ```rust
 <a href=#2237 id=2237 data-nosnippet>2237</a>/// # use std::cell::UnsafeCell;
-<a href=#2238 id=2238 data-nosnippet>2238</a>/// /// # Safety
-<a href=#2239 id=2239 data-nosnippet>2239</a>/// /// The caller must not call `get_mut_unchecked` again (on any alias of `ptr`) for the duration
-<a href=#2240 id=2240 data-nosnippet>2240</a>/// /// of the lifetime of the returned reference.
+<a href=#2238 id=2238 data-nosnippet>2238</a>/// /// # 安全要求
+<a href=#2239 id=2239 data-nosnippet>2239</a>/// /// 在下面这段时间内，调用者不得再次调用 `get_mut_unchecked`（通过 `ptr` 的任何别名，也就是指向同一位置的其他指针，都不行）：
+<a href=#2240 id=2240 data-nosnippet>2240</a>/// /// 也就是返回的引用的整个存活期。
 <a href=#2241 id=2241 data-nosnippet>2241</a>/// unsafe fn get_mut_unchecked&lt;T&gt;(ptr: &amp;UnsafeCell&lt;T&gt;) -&gt; &amp;mut T {
 <a href=#2242 id=2242 data-nosnippet>2242</a>///   let t = ptr as *const UnsafeCell&lt;T&gt; as *mut T;
 <a href=#2243 id=2243 data-nosnippet>2243</a>///   unsafe { &amp;mut *t }
@@ -2248,7 +2248,7 @@
 <a href=#2248 id=2248 data-nosnippet>2248</a>/// # use std::cell::UnsafeCell;
 <a href=#2249 id=2249 data-nosnippet>2249</a>/// fn get_shared&lt;T&gt;(ptr: &amp;mut T) -&gt; &amp;UnsafeCell&lt;T&gt; {
 <a href=#2250 id=2250 data-nosnippet>2250</a>///   let t = ptr as *mut T as *const UnsafeCell&lt;T&gt;;
-<a href=#2251 id=2251 data-nosnippet>2251</a>///   // SAFETY: `T` and `UnsafeCell&lt;T&gt;` have the same memory layout
+<a href=#2251 id=2251 data-nosnippet>2251</a>///   // SAFETY: `T` 和 `UnsafeCell&lt;T&gt;` 具有相同的内存布局
 <a href=#2252 id=2252 data-nosnippet>2252</a>///   unsafe { &amp;*t }
 <a href=#2253 id=2253 data-nosnippet>2253</a>/// }
 <a href=#2254 id=2254 data-nosnippet>2254</a>/// ```
@@ -2264,19 +2264,19 @@
 <a href=#2264 id=2264 data-nosnippet>2264</a>/// use std::cell::UnsafeCell;
 <a href=#2265 id=2265 data-nosnippet>2265</a>///
 <a href=#2266 id=2266 data-nosnippet>2266</a>/// let x: UnsafeCell&lt;i32&gt; = 42.into();
-<a href=#2267 id=2267 data-nosnippet>2267</a>/// // Get multiple / concurrent / shared references to the same `x`.
+<a href=#2267 id=2267 data-nosnippet>2267</a>/// // 得到指向同一个 `x` 的多个 / 并发的 / 共享的引用。
 <a href=#2268 id=2268 data-nosnippet>2268</a>/// let (p1, p2): (&amp;UnsafeCell&lt;i32&gt;, &amp;UnsafeCell&lt;i32&gt;) = (&amp;x, &amp;x);
 <a href=#2269 id=2269 data-nosnippet>2269</a>///
 <a href=#2270 id=2270 data-nosnippet>2270</a>/// unsafe {
-<a href=#2271 id=2271 data-nosnippet>2271</a>///     // SAFETY: within this scope there are no other references to `x`'s contents,
-<a href=#2272 id=2272 data-nosnippet>2272</a>///     // so ours is effectively unique.
+<a href=#2271 id=2271 data-nosnippet>2271</a>///     // SAFETY: 在这个作用域内，没有其他引用指向 `x` 的内容，
+<a href=#2272 id=2272 data-nosnippet>2272</a>///     // 所以我们这个引用实际上是独占的。
 <a href=#2273 id=2273 data-nosnippet>2273</a>///     let p1_exclusive: &amp;mut i32 = &amp;mut *p1.get(); // -- borrow --+
 <a href=#2274 id=2274 data-nosnippet>2274</a>///     *p1_exclusive += 27; //                                     |
-<a href=#2275 id=2275 data-nosnippet>2275</a>/// } // &lt;---------- cannot go beyond this point -------------------+
+<a href=#2275 id=2275 data-nosnippet>2275</a>/// } // &lt;---------- 不能越过这个点 --------------------------------+
 <a href=#2276 id=2276 data-nosnippet>2276</a>///
 <a href=#2277 id=2277 data-nosnippet>2277</a>/// unsafe {
-<a href=#2278 id=2278 data-nosnippet>2278</a>///     // SAFETY: within this scope nobody expects to have exclusive access to `x`'s contents,
-<a href=#2279 id=2279 data-nosnippet>2279</a>///     // so we can have multiple shared accesses concurrently.
+<a href=#2278 id=2278 data-nosnippet>2278</a>///     // SAFETY: 在这个作用域内，没有人指望能独占访问 `x` 的内容，
+<a href=#2279 id=2279 data-nosnippet>2279</a>///     // 所以我们可以同时进行多次共享访问。
 <a href=#2280 id=2280 data-nosnippet>2280</a>///     let p2_shared: &amp;i32 = &amp;*p2.get();
 <a href=#2281 id=2281 data-nosnippet>2281</a>///     assert_eq!(*p2_shared, 42 + 27);
 <a href=#2282 id=2282 data-nosnippet>2282</a>///     let p1_shared: &amp;i32 = &amp;*p1.get();
@@ -2289,20 +2289,20 @@
 <a href=#2289 id=2289 data-nosnippet>2289</a>///
 <a href=#2290 id=2290 data-nosnippet>2290</a>/// ```rust
 <a href=#2291 id=2291 data-nosnippet>2291</a>/// #![forbid(unsafe_code)]
-<a href=#2292 id=2292 data-nosnippet>2292</a>/// // with exclusive accesses, `UnsafeCell` is a transparent no-op wrapper, so no need for
-<a href=#2293 id=2293 data-nosnippet>2293</a>/// // `unsafe` here.
+<a href=#2292 id=2292 data-nosnippet>2292</a>/// // 对于独占访问，`UnsafeCell` 只是一个透明的、什么都不做的包装，所以这里不需要
+<a href=#2293 id=2293 data-nosnippet>2293</a>/// // 写 `unsafe`。
 <a href=#2294 id=2294 data-nosnippet>2294</a>/// use std::cell::UnsafeCell;
 <a href=#2295 id=2295 data-nosnippet>2295</a>///
 <a href=#2296 id=2296 data-nosnippet>2296</a>/// let mut x: UnsafeCell&lt;i32&gt; = 42.into();
 <a href=#2297 id=2297 data-nosnippet>2297</a>///
-<a href=#2298 id=2298 data-nosnippet>2298</a>/// // Get a compile-time-checked unique reference to `x`.
+<a href=#2298 id=2298 data-nosnippet>2298</a>/// // 得到一个经编译期检查的、指向 `x` 的独占引用。
 <a href=#2299 id=2299 data-nosnippet>2299</a>/// let p_unique: &amp;mut UnsafeCell&lt;i32&gt; = &amp;mut x;
-<a href=#2300 id=2300 data-nosnippet>2300</a>/// // With an exclusive reference, we can mutate the contents for free.
+<a href=#2300 id=2300 data-nosnippet>2300</a>/// // 有了独占引用，我们就可以零开销地修改里面的内容。
 <a href=#2301 id=2301 data-nosnippet>2301</a>/// *p_unique.get_mut() = 0;
-<a href=#2302 id=2302 data-nosnippet>2302</a>/// // Or, equivalently:
+<a href=#2302 id=2302 data-nosnippet>2302</a>/// // 或者，等价的写法：
 <a href=#2303 id=2303 data-nosnippet>2303</a>/// x = UnsafeCell::new(0);
 <a href=#2304 id=2304 data-nosnippet>2304</a>///
-<a href=#2305 id=2305 data-nosnippet>2305</a>/// // When we own the value, we can extract the contents for free.
+<a href=#2305 id=2305 data-nosnippet>2305</a>/// // 当我们自己拥有这个值时，可以零开销地取出里面的内容。
 <a href=#2306 id=2306 data-nosnippet>2306</a>/// let contents: i32 = x.into_inner();
 <a href=#2307 id=2307 data-nosnippet>2307</a>/// assert_eq!(contents, 0);
 <a href=#2308 id=2308 data-nosnippet>2308</a>/// ```
@@ -2484,7 +2484,7 @@
 <a href=#2484 id=2484 data-nosnippet>2484</a>    ///
 <a href=#2485 id=2485 data-nosnippet>2485</a>    /// let m = MaybeUninit::&lt;UnsafeCell&lt;i32&gt;&gt;::uninit();
 <a href=#2486 id=2486 data-nosnippet>2486</a>    /// unsafe { UnsafeCell::raw_get(m.as_ptr()).write(5); }
-<a href=#2487 id=2487 data-nosnippet>2487</a>    /// // avoid below which references to uninitialized data
+<a href=#2487 id=2487 data-nosnippet>2487</a>    /// // 要避免下面这种写法，它引用了未初始化的数据
 <a href=#2488 id=2488 data-nosnippet>2488</a>    /// // unsafe { UnsafeCell::get(&amp;*m.as_ptr()).write(5); }
 <a href=#2489 id=2489 data-nosnippet>2489</a>    /// let uc = unsafe { m.assume_init() };
 <a href=#2490 id=2490 data-nosnippet>2490</a>    ///

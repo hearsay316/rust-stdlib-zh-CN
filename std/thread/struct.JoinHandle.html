@@ -12,8 +12,8 @@
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::thread;
 
 <span class="kw">let </span>join_handle: thread::JoinHandle&lt;<span class="kw">_</span>&gt; = thread::spawn(|| {
-    <span class="comment">// some work here
-</span>});</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::thread;%0A++++%0A++++let+join_handle:+thread::JoinHandle%3C_%3E+=+thread::spawn(%7C%7C+%7B%0A++++++++//+some+work+here%0A++++%7D);%0A%7D&amp;edition=2024"></a></div>
+    <span class="comment">// 这里做一些工作
+</span>});</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::thread;%0A++++%0A++++let+join_handle:+thread::JoinHandle%3C_%3E+=+thread::spawn(%7C%7C+%7B%0A++++++++//+%E8%BF%99%E9%87%8C%E5%81%9A%E4%B8%80%E4%BA%9B%E5%B7%A5%E4%BD%9C%0A++++%7D);%0A%7D&amp;edition=2024"></a></div>
 <p>用 <a href="struct.Builder.html#method.spawn" title="method std::thread::Builder::spawn"><code>thread::Builder::spawn</code></a> 创建线程：</p>
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::thread;
@@ -21,8 +21,8 @@
 <span class="kw">let </span>builder = thread::Builder::new();
 
 <span class="kw">let </span>join_handle: thread::JoinHandle&lt;<span class="kw">_</span>&gt; = builder.spawn(|| {
-    <span class="comment">// some work here
-</span>}).unwrap();</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::thread;%0A++++%0A++++let+builder+=+thread::Builder::new();%0A++++%0A++++let+join_handle:+thread::JoinHandle%3C_%3E+=+builder.spawn(%7C%7C+%7B%0A++++++++//+some+work+here%0A++++%7D).unwrap();%0A%7D&amp;edition=2024"></a></div>
+    <span class="comment">// 这里做一些工作
+</span>}).unwrap();</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::thread;%0A++++%0A++++let+builder+=+thread::Builder::new();%0A++++%0A++++let+join_handle:+thread::JoinHandle%3C_%3E+=+builder.spawn(%7C%7C+%7B%0A++++++++//+%E8%BF%99%E9%87%8C%E5%81%9A%E4%B8%80%E4%BA%9B%E5%B7%A5%E4%BD%9C%0A++++%7D).unwrap();%0A%7D&amp;edition=2024"></a></div>
 <p>一个线程被分离出去，并且比创建它的线程活得更久：</p>
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::thread;
@@ -30,9 +30,9 @@
 
 <span class="kw">let </span>original_thread = thread::spawn(|| {
     <span class="kw">let </span>_detached_thread = thread::spawn(|| {
-        <span class="comment">// Here we sleep to make sure that the first thread returns before.
+        <span class="comment">// 这里我们睡一会儿，确保第一个线程先返回。
         </span>thread::sleep(Duration::from_millis(<span class="number">10</span>));
-        <span class="comment">// This will be called, even though the JoinHandle is dropped.
+        <span class="comment">// 即使 JoinHandle 被丢弃了，这一句也照样会被执行。
         </span><span class="macro">println!</span>(<span class="string">"♫ Still alive ♫"</span>);
     });
 });
@@ -40,21 +40,21 @@
 original_thread.join().expect(<span class="string">"The thread being joined has panicked"</span>);
 <span class="macro">println!</span>(<span class="string">"Original thread is joined."</span>);
 
-<span class="comment">// We make sure that the new thread has time to run, before the main
-// thread returns.
+<span class="comment">// 我们确保新线程有时间运行，然后主
+// 线程才返回。
 
-</span>thread::sleep(Duration::from_millis(<span class="number">1000</span>));</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::thread;%0A++++use+std::time::Duration;%0A++++%0A++++let+original_thread+=+thread::spawn(%7C%7C+%7B%0A++++++++let+_detached_thread+=+thread::spawn(%7C%7C+%7B%0A++++++++++++//+Here+we+sleep+to+make+sure+that+the+first+thread+returns+before.%0A++++++++++++thread::sleep(Duration::from_millis(10));%0A++++++++++++//+This+will+be+called,+even+though+the+JoinHandle+is+dropped.%0A++++++++++++println!(%22%E2%99%AB+Still+alive+%E2%99%AB%22);%0A++++++++%7D);%0A++++%7D);%0A++++%0A++++original_thread.join().expect(%22The+thread+being+joined+has+panicked%22);%0A++++println!(%22Original+thread+is+joined.%22);%0A++++%0A++++//+We+make+sure+that+the+new+thread+has+time+to+run,+before+the+main%0A++++//+thread+returns.%0A++++%0A++++thread::sleep(Duration::from_millis(1000));%0A%7D&amp;edition=2024"></a></div></div></details><h2 id="implementations" class="section-header">Implementations<a href="#implementations" class="anchor">§</a></h2><div id="implementations-list"><details class="toggle implementors-toggle" open><summary><section id="impl-JoinHandle%3CT%3E" class="impl"><a class="src rightside" href="../../src/std/thread/join_handle.rs.html#78-169">Source</a><a href="#impl-JoinHandle%3CT%3E" class="anchor">§</a><h3 class="code-header">impl&lt;T&gt; <a class="struct" href="struct.JoinHandle.html" title="struct std::thread::JoinHandle">JoinHandle</a>&lt;T&gt;</h3></section></summary><div class="impl-items"><details class="toggle method-toggle" open><summary><section id="method.thread" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../src/std/thread/join_handle.rs.html#97-99">Source</a></span><h4 class="code-header">pub fn <a href="#method.thread" class="fn">thread</a>(&amp;self) -&gt; &amp;<a class="struct" href="struct.Thread.html" title="struct std::thread::Thread">Thread</a></h4></section></summary><div class="docblock"><p>取出指向底层线程的句柄。</p>
+</span>thread::sleep(Duration::from_millis(<span class="number">1000</span>));</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::thread;%0A++++use+std::time::Duration;%0A++++%0A++++let+original_thread+=+thread::spawn(%7C%7C+%7B%0A++++++++let+_detached_thread+=+thread::spawn(%7C%7C+%7B%0A++++++++++++//+%E8%BF%99%E9%87%8C%E6%88%91%E4%BB%AC%E7%9D%A1%E4%B8%80%E4%BC%9A%E5%84%BF%EF%BC%8C%E7%A1%AE%E4%BF%9D%E7%AC%AC%E4%B8%80%E4%B8%AA%E7%BA%BF%E7%A8%8B%E5%85%88%E8%BF%94%E5%9B%9E%E3%80%82%0A++++++++++++thread::sleep(Duration::from_millis(10));%0A++++++++++++//+%E5%8D%B3%E4%BD%BF+JoinHandle+%E8%A2%AB%E4%B8%A2%E5%BC%83%E4%BA%86%EF%BC%8C%E8%BF%99%E4%B8%80%E5%8F%A5%E4%B9%9F%E7%85%A7%E6%A0%B7%E4%BC%9A%E8%A2%AB%E6%89%A7%E8%A1%8C%E3%80%82%0A++++++++++++println!(%22%E2%99%AB+Still+alive+%E2%99%AB%22);%0A++++++++%7D);%0A++++%7D);%0A++++%0A++++original_thread.join().expect(%22The+thread+being+joined+has+panicked%22);%0A++++println!(%22Original+thread+is+joined.%22);%0A++++%0A++++//+%E6%88%91%E4%BB%AC%E7%A1%AE%E4%BF%9D%E6%96%B0%E7%BA%BF%E7%A8%8B%E6%9C%89%E6%97%B6%E9%97%B4%E8%BF%90%E8%A1%8C%EF%BC%8C%E7%84%B6%E5%90%8E%E4%B8%BB%0A++++//+%E7%BA%BF%E7%A8%8B%E6%89%8D%E8%BF%94%E5%9B%9E%E3%80%82%0A++++%0A++++thread::sleep(Duration::from_millis(1000));%0A%7D&amp;edition=2024"></a></div></div></details><h2 id="implementations" class="section-header">Implementations<a href="#implementations" class="anchor">§</a></h2><div id="implementations-list"><details class="toggle implementors-toggle" open><summary><section id="impl-JoinHandle%3CT%3E" class="impl"><a class="src rightside" href="../../src/std/thread/join_handle.rs.html#78-169">Source</a><a href="#impl-JoinHandle%3CT%3E" class="anchor">§</a><h3 class="code-header">impl&lt;T&gt; <a class="struct" href="struct.JoinHandle.html" title="struct std::thread::JoinHandle">JoinHandle</a>&lt;T&gt;</h3></section></summary><div class="impl-items"><details class="toggle method-toggle" open><summary><section id="method.thread" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../src/std/thread/join_handle.rs.html#97-99">Source</a></span><h4 class="code-header">pub fn <a href="#method.thread" class="fn">thread</a>(&amp;self) -&gt; &amp;<a class="struct" href="struct.Thread.html" title="struct std::thread::Thread">Thread</a></h4></section></summary><div class="docblock"><p>取出指向底层线程的句柄。</p>
 <h5 id="示例-1"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-1">§</a><a id="examples"></a>示例</h5>
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::thread;
 
 <span class="kw">let </span>builder = thread::Builder::new();
 
 <span class="kw">let </span>join_handle: thread::JoinHandle&lt;<span class="kw">_</span>&gt; = builder.spawn(|| {
-    <span class="comment">// some work here
+    <span class="comment">// 这里做一些工作
 </span>}).unwrap();
 
 <span class="kw">let </span>thread = join_handle.thread();
-<span class="macro">println!</span>(<span class="string">"thread id: {:?}"</span>, thread.id());</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::thread;%0A++++%0A++++let+builder+=+thread::Builder::new();%0A++++%0A++++let+join_handle:+thread::JoinHandle%3C_%3E+=+builder.spawn(%7C%7C+%7B%0A++++++++//+some+work+here%0A++++%7D).unwrap();%0A++++%0A++++let+thread+=+join_handle.thread();%0A++++println!(%22thread+id:+%7B:?%7D%22,+thread.id());%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.join" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../src/std/thread/join_handle.rs.html#149-151">Source</a></span><h4 class="code-header">pub fn <a href="#method.join" class="fn">join</a>(self) -&gt; <a class="type" href="type.Result.html" title="type std::thread::Result">Result</a>&lt;T&gt;</h4></section></summary><div class="docblock"><p>等待与之关联的线程结束。</p>
+<span class="macro">println!</span>(<span class="string">"thread id: {:?}"</span>, thread.id());</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::thread;%0A++++%0A++++let+builder+=+thread::Builder::new();%0A++++%0A++++let+join_handle:+thread::JoinHandle%3C_%3E+=+builder.spawn(%7C%7C+%7B%0A++++++++//+%E8%BF%99%E9%87%8C%E5%81%9A%E4%B8%80%E4%BA%9B%E5%B7%A5%E4%BD%9C%0A++++%7D).unwrap();%0A++++%0A++++let+thread+=+join_handle.thread();%0A++++println!(%22thread+id:+%7B:?%7D%22,+thread.id());%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.join" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../src/std/thread/join_handle.rs.html#149-151">Source</a></span><h4 class="code-header">pub fn <a href="#method.join" class="fn">join</a>(self) -&gt; <a class="type" href="type.Result.html" title="type std::thread::Result">Result</a>&lt;T&gt;</h4></section></summary><div class="docblock"><p>等待与之关联的线程结束。</p>
 <p>如果关联的线程已经结束，这个函数会立即返回。
 否则，它会完整地等到线程结束为止，包括等完
 线程的主函数返回之后可能还在运行的所有线程本地变量的析构函数。</p>
@@ -74,9 +74,9 @@ original_thread.join().expect(<span class="string">"The thread being joined has 
 <span class="kw">let </span>builder = thread::Builder::new();
 
 <span class="kw">let </span>join_handle: thread::JoinHandle&lt;<span class="kw">_</span>&gt; = builder.spawn(|| {
-    <span class="comment">// some work here
+    <span class="comment">// 这里做一些工作
 </span>}).unwrap();
-join_handle.join().expect(<span class="string">"Couldn't join on the associated thread"</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::thread;%0A++++%0A++++let+builder+=+thread::Builder::new();%0A++++%0A++++let+join_handle:+thread::JoinHandle%3C_%3E+=+builder.spawn(%7C%7C+%7B%0A++++++++//+some+work+here%0A++++%7D).unwrap();%0A++++join_handle.join().expect(%22Couldn't+join+on+the+associated+thread%22);%0A%7D&amp;edition=2024"></a></div><h5 id="注意"><a class="doc-anchor" href="#%E6%B3%A8%E6%84%8F">§</a><a id="notes"></a>注意</h5>
+join_handle.join().expect(<span class="string">"Couldn't join on the associated thread"</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::thread;%0A++++%0A++++let+builder+=+thread::Builder::new();%0A++++%0A++++let+join_handle:+thread::JoinHandle%3C_%3E+=+builder.spawn(%7C%7C+%7B%0A++++++++//+%E8%BF%99%E9%87%8C%E5%81%9A%E4%B8%80%E4%BA%9B%E5%B7%A5%E4%BD%9C%0A++++%7D).unwrap();%0A++++join_handle.join().expect(%22Couldn't+join+on+the+associated+thread%22);%0A%7D&amp;edition=2024"></a></div><h5 id="注意"><a class="doc-anchor" href="#%E6%B3%A8%E6%84%8F">§</a><a id="notes"></a>注意</h5>
 <p>如果一次“外来的”栈回退展开操作（比如 C++ 代码抛出的异常，
 或者用不同的运行时编译或链接的 Rust 代码里的 <code>panic!</code>）
 一路展开到线程的根部，进程可能会

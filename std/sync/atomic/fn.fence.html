@@ -113,7 +113,7 @@ m.store(3, Relaxed); X ---------    |
 <span class="kw">use </span>std::sync::atomic::fence;
 <span class="kw">use </span>std::sync::atomic::Ordering;
 
-<span class="comment">// A mutual exclusion primitive based on spinlock.
+<span class="comment">// 一个基于自旋锁（spinlock，反复循环等待的锁）的互斥原语。
 </span><span class="kw">pub struct </span>Mutex {
     flag: AtomicBool,
 }
@@ -126,17 +126,17 @@ m.store(3, Relaxed); X ---------    |
     }
 
     <span class="kw">pub fn </span>lock(<span class="kw-2">&amp;</span><span class="self">self</span>) {
-        <span class="comment">// Wait until the old value is `false`.
+        <span class="comment">// 等到旧值为 `false` 为止。
         </span><span class="kw">while </span><span class="self">self
             </span>.flag
             .compare_exchange_weak(<span class="bool-val">false</span>, <span class="bool-val">true</span>, Ordering::Relaxed, Ordering::Relaxed)
             .is_err()
         {}
-        <span class="comment">// This fence synchronizes-with store in `unlock`.
+        <span class="comment">// 这个栅栏与 `unlock` 里的存储操作同步（synchronizes-with）。
         </span>fence(Ordering::Acquire);
     }
 
     <span class="kw">pub fn </span>unlock(<span class="kw-2">&amp;</span><span class="self">self</span>) {
         <span class="self">self</span>.flag.store(<span class="bool-val">false</span>, Ordering::Release);
     }
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::sync::atomic::AtomicBool;%0A++++use+std::sync::atomic::fence;%0A++++use+std::sync::atomic::Ordering;%0A++++%0A++++//+A+mutual+exclusion+primitive+based+on+spinlock.%0A++++pub+struct+Mutex+%7B%0A++++++++flag:+AtomicBool,%0A++++%7D%0A++++%0A++++impl+Mutex+%7B%0A++++++++pub+fn+new()+-%3E+Mutex+%7B%0A++++++++++++Mutex+%7B%0A++++++++++++++++flag:+AtomicBool::new(false),%0A++++++++++++%7D%0A++++++++%7D%0A++++%0A++++++++pub+fn+lock(%26self)+%7B%0A++++++++++++//+Wait+until+the+old+value+is+%60false%60.%0A++++++++++++while+self%0A++++++++++++++++.flag%0A++++++++++++++++.compare_exchange_weak(false,+true,+Ordering::Relaxed,+Ordering::Relaxed)%0A++++++++++++++++.is_err()%0A++++++++++++%7B%7D%0A++++++++++++//+This+fence+synchronizes-with+store+in+%60unlock%60.%0A++++++++++++fence(Ordering::Acquire);%0A++++++++%7D%0A++++%0A++++++++pub+fn+unlock(%26self)+%7B%0A++++++++++++self.flag.store(false,+Ordering::Release);%0A++++++++%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::sync::atomic::AtomicBool;%0A++++use+std::sync::atomic::fence;%0A++++use+std::sync::atomic::Ordering;%0A++++%0A++++//+%E4%B8%80%E4%B8%AA%E5%9F%BA%E4%BA%8E%E8%87%AA%E6%97%8B%E9%94%81%EF%BC%88spinlock%EF%BC%8C%E5%8F%8D%E5%A4%8D%E5%BE%AA%E7%8E%AF%E7%AD%89%E5%BE%85%E7%9A%84%E9%94%81%EF%BC%89%E7%9A%84%E4%BA%92%E6%96%A5%E5%8E%9F%E8%AF%AD%E3%80%82%0A++++pub+struct+Mutex+%7B%0A++++++++flag:+AtomicBool,%0A++++%7D%0A++++%0A++++impl+Mutex+%7B%0A++++++++pub+fn+new()+-%3E+Mutex+%7B%0A++++++++++++Mutex+%7B%0A++++++++++++++++flag:+AtomicBool::new(false),%0A++++++++++++%7D%0A++++++++%7D%0A++++%0A++++++++pub+fn+lock(%26self)+%7B%0A++++++++++++//+%E7%AD%89%E5%88%B0%E6%97%A7%E5%80%BC%E4%B8%BA+%60false%60+%E4%B8%BA%E6%AD%A2%E3%80%82%0A++++++++++++while+self%0A++++++++++++++++.flag%0A++++++++++++++++.compare_exchange_weak(false,+true,+Ordering::Relaxed,+Ordering::Relaxed)%0A++++++++++++++++.is_err()%0A++++++++++++%7B%7D%0A++++++++++++//+%E8%BF%99%E4%B8%AA%E6%A0%85%E6%A0%8F%E4%B8%8E+%60unlock%60+%E9%87%8C%E7%9A%84%E5%AD%98%E5%82%A8%E6%93%8D%E4%BD%9C%E5%90%8C%E6%AD%A5%EF%BC%88synchronizes-with%EF%BC%89%E3%80%82%0A++++++++++++fence(Ordering::Acquire);%0A++++++++%7D%0A++++%0A++++++++pub+fn+unlock(%26self)+%7B%0A++++++++++++self.flag.store(false,+Ordering::Release);%0A++++++++%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>

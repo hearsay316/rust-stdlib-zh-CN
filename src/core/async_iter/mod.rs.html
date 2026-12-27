@@ -73,34 +73,34 @@
 <a href=#73 id=73 data-nosnippet>73</a>//! # use core::task::{Context, Poll};
 <a href=#74 id=74 data-nosnippet>74</a>//! # use core::pin::Pin;
 <a href=#75 id=75 data-nosnippet>75</a>//!
-<a href=#76 id=76 data-nosnippet>76</a>//! // First, the struct:
+<a href=#76 id=76 data-nosnippet>76</a>//! // 首先，是结构体：
 <a href=#77 id=77 data-nosnippet>77</a>//!
-<a href=#78 id=78 data-nosnippet>78</a>//! /// An async iterator which counts from one to five
+<a href=#78 id=78 data-nosnippet>78</a>//! /// 一个从一数到五的异步迭代器（异步地逐个给出值）
 <a href=#79 id=79 data-nosnippet>79</a>//! struct Counter {
 <a href=#80 id=80 data-nosnippet>80</a>//!     count: usize,
 <a href=#81 id=81 data-nosnippet>81</a>//! }
 <a href=#82 id=82 data-nosnippet>82</a>//!
-<a href=#83 id=83 data-nosnippet>83</a>//! // we want our count to start at one, so let's add a new() method to help.
-<a href=#84 id=84 data-nosnippet>84</a>//! // This isn't strictly necessary, but is convenient. Note that we start
-<a href=#85 id=85 data-nosnippet>85</a>//! // `count` at zero, we'll see why in `poll_next()`'s implementation below.
+<a href=#83 id=83 data-nosnippet>83</a>//! // 我们希望计数从一开始，所以加一个 new() 方法来帮忙。
+<a href=#84 id=84 data-nosnippet>84</a>//! // 这不是严格必需的，但很方便。注意我们让
+<a href=#85 id=85 data-nosnippet>85</a>//! // `count` 从零开始，为什么这样做，看看下面 `poll_next()` 的实现就明白了。
 <a href=#86 id=86 data-nosnippet>86</a>//! impl Counter {
 <a href=#87 id=87 data-nosnippet>87</a>//!     fn new() -&gt; Counter {
 <a href=#88 id=88 data-nosnippet>88</a>//!         Counter { count: 0 }
 <a href=#89 id=89 data-nosnippet>89</a>//!     }
 <a href=#90 id=90 data-nosnippet>90</a>//! }
 <a href=#91 id=91 data-nosnippet>91</a>//!
-<a href=#92 id=92 data-nosnippet>92</a>//! // Then, we implement `AsyncIterator` for our `Counter`:
+<a href=#92 id=92 data-nosnippet>92</a>//! // 然后，我们为 `Counter` 实现 `AsyncIterator`：
 <a href=#93 id=93 data-nosnippet>93</a>//!
 <a href=#94 id=94 data-nosnippet>94</a>//! impl AsyncIterator for Counter {
-<a href=#95 id=95 data-nosnippet>95</a>//!     // we will be counting with usize
+<a href=#95 id=95 data-nosnippet>95</a>//!     // 我们将用 usize 来计数
 <a href=#96 id=96 data-nosnippet>96</a>//!     type Item = usize;
 <a href=#97 id=97 data-nosnippet>97</a>//!
-<a href=#98 id=98 data-nosnippet>98</a>//!     // poll_next() is the only required method
+<a href=#98 id=98 data-nosnippet>98</a>//!     // poll_next() 是唯一必须实现的方法
 <a href=#99 id=99 data-nosnippet>99</a>//!     fn poll_next(mut self: Pin&lt;&amp;mut Self&gt;, cx: &amp;mut Context&lt;'_&gt;) -&gt; Poll&lt;Option&lt;Self::Item&gt;&gt; {
-<a href=#100 id=100 data-nosnippet>100</a>//!         // Increment our count. This is why we started at zero.
+<a href=#100 id=100 data-nosnippet>100</a>//!         // 把计数加一。这就是我们从零开始的原因。
 <a href=#101 id=101 data-nosnippet>101</a>//!         self.count += 1;
 <a href=#102 id=102 data-nosnippet>102</a>//!
-<a href=#103 id=103 data-nosnippet>103</a>//!         // Check to see if we've finished counting or not.
+<a href=#103 id=103 data-nosnippet>103</a>//!         // 检查我们是否已经数完了。
 <a href=#104 id=104 data-nosnippet>104</a>//!         if self.count &lt; 6 {
 <a href=#105 id=105 data-nosnippet>105</a>//!             Poll::Ready(Some(self.count))
 <a href=#106 id=106 data-nosnippet>106</a>//!         } else {

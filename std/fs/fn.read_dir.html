@@ -25,7 +25,7 @@
 <span class="kw">use </span>std::fs::{<span class="self">self</span>, DirEntry};
 <span class="kw">use </span>std::path::Path;
 
-<span class="comment">// one possible implementation of walking a directory only visiting files
+<span class="comment">// 一种可行的实现：遍历目录，只访问文件
 </span><span class="kw">fn </span>visit_dirs(dir: <span class="kw-2">&amp;</span>Path, cb: <span class="kw-2">&amp;</span><span class="kw">dyn </span>Fn(<span class="kw-2">&amp;</span>DirEntry)) -&gt; io::Result&lt;()&gt; {
     <span class="kw">if </span>dir.is_dir() {
         <span class="kw">for </span>entry <span class="kw">in </span>fs::read_dir(dir)<span class="question-mark">? </span>{
@@ -39,7 +39,7 @@
         }
     }
     <span class="prelude-val">Ok</span>(())
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::io;%0A++++use+std::fs::%7Bself,+DirEntry%7D;%0A++++use+std::path::Path;%0A++++%0A++++//+one+possible+implementation+of+walking+a+directory+only+visiting+files%0A++++fn+visit_dirs(dir:+%26Path,+cb:+%26dyn+Fn(%26DirEntry))+-%3E+io::Result%3C()%3E+%7B%0A++++++++if+dir.is_dir()+%7B%0A++++++++++++for+entry+in+fs::read_dir(dir)?+%7B%0A++++++++++++++++let+entry+=+entry?;%0A++++++++++++++++let+path+=+entry.path();%0A++++++++++++++++if+path.is_dir()+%7B%0A++++++++++++++++++++visit_dirs(%26path,+cb)?;%0A++++++++++++++++%7D+else+%7B%0A++++++++++++++++++++cb(%26entry);%0A++++++++++++++++%7D%0A++++++++++++%7D%0A++++++++%7D%0A++++++++Ok(())%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::io;%0A++++use+std::fs::%7Bself,+DirEntry%7D;%0A++++use+std::path::Path;%0A++++%0A++++//+%E4%B8%80%E7%A7%8D%E5%8F%AF%E8%A1%8C%E7%9A%84%E5%AE%9E%E7%8E%B0%EF%BC%9A%E9%81%8D%E5%8E%86%E7%9B%AE%E5%BD%95%EF%BC%8C%E5%8F%AA%E8%AE%BF%E9%97%AE%E6%96%87%E4%BB%B6%0A++++fn+visit_dirs(dir:+%26Path,+cb:+%26dyn+Fn(%26DirEntry))+-%3E+io::Result%3C()%3E+%7B%0A++++++++if+dir.is_dir()+%7B%0A++++++++++++for+entry+in+fs::read_dir(dir)?+%7B%0A++++++++++++++++let+entry+=+entry?;%0A++++++++++++++++let+path+=+entry.path();%0A++++++++++++++++if+path.is_dir()+%7B%0A++++++++++++++++++++visit_dirs(%26path,+cb)?;%0A++++++++++++++++%7D+else+%7B%0A++++++++++++++++++++cb(%26entry);%0A++++++++++++++++%7D%0A++++++++++++%7D%0A++++++++%7D%0A++++++++Ok(())%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::{fs, io};
 
 <span class="kw">fn </span>main() -&gt; io::Result&lt;()&gt; {
@@ -47,12 +47,12 @@
         </span>.map(|res| res.map(|e| e.path()))
         .collect::&lt;<span class="prelude-ty">Result</span>&lt;Vec&lt;<span class="kw">_</span>&gt;, io::Error&gt;&gt;()<span class="question-mark">?</span>;
 
-    <span class="comment">// The order in which `read_dir` returns entries is not guaranteed. If reproducible
-    // ordering is required the entries should be explicitly sorted.
+    <span class="comment">// `read_dir` 返回条目的顺序是没有保证的。如果需要可复现的
+    // 顺序，就应该对这些条目显式地排序。
 
     </span>entries.sort();
 
-    <span class="comment">// The entries have now been sorted by their path.
+    <span class="comment">// 现在这些条目已经按路径排好序了。
 
     </span><span class="prelude-val">Ok</span>(())
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+std::%7Bfs,+io%7D;%0A%0Afn+main()+-%3E+io::Result%3C()%3E+%7B%0A++++let+mut+entries+=+fs::read_dir(%22.%22)?%0A++++++++.map(%7Cres%7C+res.map(%7Ce%7C+e.path()))%0A++++++++.collect::%3CResult%3CVec%3C_%3E,+io::Error%3E%3E()?;%0A%0A++++//+The+order+in+which+%60read_dir%60+returns+entries+is+not+guaranteed.+If+reproducible%0A++++//+ordering+is+required+the+entries+should+be+explicitly+sorted.%0A%0A++++entries.sort();%0A%0A++++//+The+entries+have+now+been+sorted+by+their+path.%0A%0A++++Ok(())%0A%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+std::%7Bfs,+io%7D;%0A%0Afn+main()+-%3E+io::Result%3C()%3E+%7B%0A++++let+mut+entries+=+fs::read_dir(%22.%22)?%0A++++++++.map(%7Cres%7C+res.map(%7Ce%7C+e.path()))%0A++++++++.collect::%3CResult%3CVec%3C_%3E,+io::Error%3E%3E()?;%0A%0A++++//+%60read_dir%60+%E8%BF%94%E5%9B%9E%E6%9D%A1%E7%9B%AE%E7%9A%84%E9%A1%BA%E5%BA%8F%E6%98%AF%E6%B2%A1%E6%9C%89%E4%BF%9D%E8%AF%81%E7%9A%84%E3%80%82%E5%A6%82%E6%9E%9C%E9%9C%80%E8%A6%81%E5%8F%AF%E5%A4%8D%E7%8E%B0%E7%9A%84%0A++++//+%E9%A1%BA%E5%BA%8F%EF%BC%8C%E5%B0%B1%E5%BA%94%E8%AF%A5%E5%AF%B9%E8%BF%99%E4%BA%9B%E6%9D%A1%E7%9B%AE%E6%98%BE%E5%BC%8F%E5%9C%B0%E6%8E%92%E5%BA%8F%E3%80%82%0A%0A++++entries.sort();%0A%0A++++//+%E7%8E%B0%E5%9C%A8%E8%BF%99%E4%BA%9B%E6%9D%A1%E7%9B%AE%E5%B7%B2%E7%BB%8F%E6%8C%89%E8%B7%AF%E5%BE%84%E6%8E%92%E5%A5%BD%E5%BA%8F%E4%BA%86%E3%80%82%0A%0A++++Ok(())%0A%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>

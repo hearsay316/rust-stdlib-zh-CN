@@ -29,9 +29,9 @@
 <a href=#29 id=29 data-nosnippet>29</a>//!
 <a href=#30 id=30 data-nosnippet>30</a>//! let boxed: Box&lt;dyn Any&gt; = Box::new(3_i32);
 <a href=#31 id=31 data-nosnippet>31</a>//!
-<a href=#32 id=32 data-nosnippet>32</a>//! // You're more likely to want this:
+<a href=#32 id=32 data-nosnippet>32</a>//! // 你更可能想要的是这样：
 <a href=#33 id=33 data-nosnippet>33</a>//! let actual_id = (&amp;*boxed).type_id();
-<a href=#34 id=34 data-nosnippet>34</a>//! // ... than this:
+<a href=#34 id=34 data-nosnippet>34</a>//! // ……而不是这样：
 <a href=#35 id=35 data-nosnippet>35</a>//! let boxed_id = boxed.type_id();
 <a href=#36 id=36 data-nosnippet>36</a>//!
 <a href=#37 id=37 data-nosnippet>37</a>//! assert_eq!(actual_id, TypeId::of::&lt;i32&gt;());
@@ -51,13 +51,13 @@
 <a href=#51 id=51 data-nosnippet>51</a>//! use std::fmt::Debug;
 <a href=#52 id=52 data-nosnippet>52</a>//! use std::any::Any;
 <a href=#53 id=53 data-nosnippet>53</a>//!
-<a href=#54 id=54 data-nosnippet>54</a>//! // Logger function for any type that implements `Debug`.
+<a href=#54 id=54 data-nosnippet>54</a>//! // 适用于任何实现了 `Debug` 的类型的日志函数。
 <a href=#55 id=55 data-nosnippet>55</a>//! fn log&lt;T: Any + Debug&gt;(value: &amp;T) {
 <a href=#56 id=56 data-nosnippet>56</a>//!     let value_any = value as &amp;dyn Any;
 <a href=#57 id=57 data-nosnippet>57</a>//!
-<a href=#58 id=58 data-nosnippet>58</a>//!     // Try to convert our value to a `String`. If successful, we want to
-<a href=#59 id=59 data-nosnippet>59</a>//!     // output the `String`'s length as well as its value. If not, it's a
-<a href=#60 id=60 data-nosnippet>60</a>//!     // different type: just print it out unadorned.
+<a href=#58 id=58 data-nosnippet>58</a>//!     // 试着把我们的值转换成 `String`。如果成功，我们想
+<a href=#59 id=59 data-nosnippet>59</a>//!     // 输出这个 `String` 的长度和它的值。如果不成功，说明它是
+<a href=#60 id=60 data-nosnippet>60</a>//!     // 另一种类型：那就直接把它不加修饰地打印出来。
 <a href=#61 id=61 data-nosnippet>61</a>//!     match value_any.downcast_ref::&lt;String&gt;() {
 <a href=#62 id=62 data-nosnippet>62</a>//!         Some(as_string) =&gt; {
 <a href=#63 id=63 data-nosnippet>63</a>//!             println!("String ({}): {}", as_string.len(), as_string);
@@ -68,10 +68,10 @@
 <a href=#68 id=68 data-nosnippet>68</a>//!     }
 <a href=#69 id=69 data-nosnippet>69</a>//! }
 <a href=#70 id=70 data-nosnippet>70</a>//!
-<a href=#71 id=71 data-nosnippet>71</a>//! // This function wants to log its parameter out prior to doing work with it.
+<a href=#71 id=71 data-nosnippet>71</a>//! // 这个函数想在着手处理参数之前，先把参数打印记录下来。
 <a href=#72 id=72 data-nosnippet>72</a>//! fn do_work&lt;T: Any + Debug&gt;(value: &amp;T) {
 <a href=#73 id=73 data-nosnippet>73</a>//!     log(value);
-<a href=#74 id=74 data-nosnippet>74</a>//!     // ...do some other work
+<a href=#74 id=74 data-nosnippet>74</a>//!     // ……做一些其他的工作
 <a href=#75 id=75 data-nosnippet>75</a>//! }
 <a href=#76 id=76 data-nosnippet>76</a>//!
 <a href=#77 id=77 data-nosnippet>77</a>//! fn main() {
@@ -657,11 +657,11 @@
 <a href=#657 id=657 data-nosnippet>657</a>/// ```
 <a href=#658 id=658 data-nosnippet>658</a>/// type SubType = fn(&amp;());
 <a href=#659 id=659 data-nosnippet>659</a>/// type SuperType = fn(&amp;'static ());
-<a href=#660 id=660 data-nosnippet>660</a>/// type CoVar&lt;T&gt; = Vec&lt;T&gt;; // imagine something more complicated
+<a href=#660 id=660 data-nosnippet>660</a>/// type CoVar&lt;T&gt; = Vec&lt;T&gt;; // 想象它要更复杂一些
 <a href=#661 id=661 data-nosnippet>661</a>///
 <a href=#662 id=662 data-nosnippet>662</a>/// let sub: CoVar&lt;SubType&gt; = CoVar::new();
-<a href=#663 id=663 data-nosnippet>663</a>/// // we have a `CoVar&lt;SuperType&gt;` instance without
-<a href=#664 id=664 data-nosnippet>664</a>/// // *ever* having called `CoVar::&lt;SuperType&gt;::new()`!
+<a href=#663 id=663 data-nosnippet>663</a>/// // 我们手上有一个 `CoVar&lt;SuperType&gt;` 实例，但却
+<a href=#664 id=664 data-nosnippet>664</a>/// // *从来没有*调用过 `CoVar::&lt;SuperType&gt;::new()`！
 <a href=#665 id=665 data-nosnippet>665</a>/// let fake_super: CoVar&lt;SuperType&gt; = sub;
 <a href=#666 id=666 data-nosnippet>666</a>/// ```
 <a href=#667 id=667 data-nosnippet>667</a>///
@@ -678,10 +678,10 @@
 <a href=#678 id=678 data-nosnippet>678</a>///
 <a href=#679 id=679 data-nosnippet>679</a>///     static ID_SET: Mutex&lt;BTreeSet&lt;TypeId&gt;&gt; = Mutex::new(BTreeSet::new());
 <a href=#680 id=680 data-nosnippet>680</a>///
-<a href=#681 id=681 data-nosnippet>681</a>///     // TypeId has only covariant uses, which makes Unique covariant over TypeAsId 🚨
+<a href=#681 id=681 data-nosnippet>681</a>///     // TypeId 只有协变（允许子类型当父类型用）的用法，这让 Unique 对 TypeAsId 也是协变的 🚨
 <a href=#682 id=682 data-nosnippet>682</a>///     #[derive(Debug, PartialEq)]
 <a href=#683 id=683 data-nosnippet>683</a>///     pub struct Unique&lt;TypeAsId: 'static&gt;(
-<a href=#684 id=684 data-nosnippet>684</a>///         // private field prevents creation without `new` outside this module
+<a href=#684 id=684 data-nosnippet>684</a>///         // 私有字段使得在本模块之外不通过 `new` 就无法创建
 <a href=#685 id=685 data-nosnippet>685</a>///         PhantomData&lt;TypeAsId&gt;,
 <a href=#686 id=686 data-nosnippet>686</a>///     );
 <a href=#687 id=687 data-nosnippet>687</a>///
@@ -702,7 +702,7 @@
 <a href=#702 id=702 data-nosnippet>702</a>///
 <a href=#703 id=703 data-nosnippet>703</a>/// use unique::Unique;
 <a href=#704 id=704 data-nosnippet>704</a>///
-<a href=#705 id=705 data-nosnippet>705</a>/// // `OtherRing` is a subtype of `TheOneRing`. Both are 'static, and thus have a TypeId.
+<a href=#705 id=705 data-nosnippet>705</a>/// // `OtherRing` 是 `TheOneRing` 的子类型。两者都是 'static 的，因此都有 TypeId。
 <a href=#706 id=706 data-nosnippet>706</a>/// type TheOneRing = fn(&amp;'static ());
 <a href=#707 id=707 data-nosnippet>707</a>/// type OtherRing = fn(&amp;());
 <a href=#708 id=708 data-nosnippet>708</a>///
@@ -711,7 +711,7 @@
 <a href=#711 id=711 data-nosnippet>711</a>///     assert_eq!(Unique::&lt;TheOneRing&gt;::new(), None);
 <a href=#712 id=712 data-nosnippet>712</a>///
 <a href=#713 id=713 data-nosnippet>713</a>///     let other_ring: Unique&lt;OtherRing&gt; = Unique::new().unwrap();
-<a href=#714 id=714 data-nosnippet>714</a>///     // Use that `Unique&lt;OtherRing&gt;` is a subtype of `Unique&lt;TheOneRing&gt;` 🚨
+<a href=#714 id=714 data-nosnippet>714</a>///     // 利用 `Unique&lt;OtherRing&gt;` 是 `Unique&lt;TheOneRing&gt;` 的子类型这一点 🚨
 <a href=#715 id=715 data-nosnippet>715</a>///     let fake_one_ring: Unique&lt;TheOneRing&gt; = other_ring;
 <a href=#716 id=716 data-nosnippet>716</a>///     assert_eq!(fake_one_ring, the_one_ring);
 <a href=#717 id=717 data-nosnippet>717</a>///
@@ -1005,7 +1005,7 @@
 <a href=#1005 id=1005 data-nosnippet>1005</a>/// # trait Trait&lt;'a, T&gt; {}
 <a href=#1006 id=1006 data-nosnippet>1006</a>/// # struct Type&lt;'b, U&gt;(&amp;'b U);
 <a href=#1007 id=1007 data-nosnippet>1007</a>/// # use std::fmt::{Debug, Display};
-<a href=#1008 id=1008 data-nosnippet>1008</a>/// // impl mentions a 'static lifetime
+<a href=#1008 id=1008 data-nosnippet>1008</a>/// // impl 提到了 'static 生命周期
 <a href=#1009 id=1009 data-nosnippet>1009</a>/// impl&lt;'a, T: Debug, U: Display&gt; Trait&lt;'a, T&gt; for Type&lt;'static, U&gt; {}
 <a href=#1010 id=1010 data-nosnippet>1010</a>/// ```
 <a href=#1011 id=1011 data-nosnippet>1011</a>///
@@ -1013,7 +1013,7 @@
 <a href=#1013 id=1013 data-nosnippet>1013</a>/// # trait Trait&lt;'a, T&gt; {}
 <a href=#1014 id=1014 data-nosnippet>1014</a>/// # struct Type&lt;'b, U&gt;(&amp;'b U);
 <a href=#1015 id=1015 data-nosnippet>1015</a>/// # use std::fmt::{Debug, Display};
-<a href=#1016 id=1016 data-nosnippet>1016</a>/// // impl contains an outlives bound
+<a href=#1016 id=1016 data-nosnippet>1016</a>/// // impl 里包含一个 outlives（比……活得久）约束
 <a href=#1017 id=1017 data-nosnippet>1017</a>/// impl&lt;'a, 'b, T: Debug, U: Display&gt; Trait&lt;'a, T&gt; for Type&lt;'b, U&gt;
 <a href=#1018 id=1018 data-nosnippet>1018</a>///     where 'b: 'a {}
 <a href=#1019 id=1019 data-nosnippet>1019</a>/// ```
@@ -1023,7 +1023,7 @@
 <a href=#1023 id=1023 data-nosnippet>1023</a>///
 <a href=#1024 id=1024 data-nosnippet>1024</a>/// ```rust
 <a href=#1025 id=1025 data-nosnippet>1025</a>/// # trait Trait&lt;T&gt; {}
-<a href=#1026 id=1026 data-nosnippet>1026</a>/// // impl mentions T more than once, creating an implied lifetime dependence
+<a href=#1026 id=1026 data-nosnippet>1026</a>/// // impl 提到 T 不止一次，造成了隐式的生命周期依赖
 <a href=#1027 id=1027 data-nosnippet>1027</a>/// impl&lt;T&gt; Trait&lt;T&gt; for T {}
 <a href=#1028 id=1028 data-nosnippet>1028</a>/// ```
 <a href=#1029 id=1029 data-nosnippet>1029</a>///
@@ -1066,15 +1066,15 @@
 <a href=#1066 id=1066 data-nosnippet>1066</a>///
 <a href=#1067 id=1067 data-nosnippet>1067</a>/// use core::any::try_as_dyn;
 <a href=#1068 id=1068 data-nosnippet>1068</a>///
-<a href=#1069 id=1069 data-nosnippet>1069</a>/// /// Compares two objects for equality,
+<a href=#1069 id=1069 data-nosnippet>1069</a>/// /// 比较两个对象是否相等，
 <a href=#1070 id=1070 data-nosnippet>1070</a>/// fn eq&lt;T: PartialEq + ?Sized&gt;(x: &amp;T, y: &amp;T) -&gt; bool {
 <a href=#1071 id=1071 data-nosnippet>1071</a>///     if try_as_dyn::&lt;T, dyn BytewiseEq&gt;(&amp;x).is_some() {
-<a href=#1072 id=1072 data-nosnippet>1072</a>///         // T implements BytewiseEq, so we cast the slices to u8 and compare their bytes
-<a href=#1073 id=1073 data-nosnippet>1073</a>///         // instead of calling PartialEq on each individual element.
+<a href=#1072 id=1072 data-nosnippet>1072</a>///         // T 实现了 BytewiseEq，所以我们把切片转换成 u8 并逐字节比较，
+<a href=#1073 id=1073 data-nosnippet>1073</a>///         // 而不是对每个元素分别调用 PartialEq。
 <a href=#1074 id=1074 data-nosnippet>1074</a>///         unsafe {
-<a href=#1075 id=1075 data-nosnippet>1075</a>///             // SAFETY: x and y are valid for reads of size_of::&lt;T&gt;() bytes
-<a href=#1076 id=1076 data-nosnippet>1076</a>///             // BytewiseEq trait guarantees we can interperet these bytes as u8's
-<a href=#1077 id=1077 data-nosnippet>1077</a>///             // and compare them for equality
+<a href=#1075 id=1075 data-nosnippet>1075</a>///             // SAFETY: 对 x 和 y 读取 size_of::&lt;T&gt;() 个字节是有效的
+<a href=#1076 id=1076 data-nosnippet>1076</a>///             // BytewiseEq trait 保证我们可以把这些字节当作 u8 来解释，
+<a href=#1077 id=1077 data-nosnippet>1077</a>///             // 并比较它们是否相等
 <a href=#1078 id=1078 data-nosnippet>1078</a>///             let x = &amp;*core::ptr::slice_from_raw_parts(
 <a href=#1079 id=1079 data-nosnippet>1079</a>///                 (&amp;raw const *x).cast::&lt;u8&gt;(),
 <a href=#1080 id=1080 data-nosnippet>1080</a>///                 core::mem::size_of_val(x),
@@ -1087,31 +1087,31 @@
 <a href=#1087 id=1087 data-nosnippet>1087</a>///             x == y
 <a href=#1088 id=1088 data-nosnippet>1088</a>///         }
 <a href=#1089 id=1089 data-nosnippet>1089</a>///     } else {
-<a href=#1090 id=1090 data-nosnippet>1090</a>///         // T does not implement BytewiseEq, or try_as_dyn returned a false negative.
-<a href=#1091 id=1091 data-nosnippet>1091</a>///         // Fallback to PartialEq.
+<a href=#1090 id=1090 data-nosnippet>1090</a>///         // T 没有实现 BytewiseEq，或者 try_as_dyn 返回了假阴性（漏判）。
+<a href=#1091 id=1091 data-nosnippet>1091</a>///         // 退而使用 PartialEq。
 <a href=#1092 id=1092 data-nosnippet>1092</a>///         //
-<a href=#1093 id=1093 data-nosnippet>1093</a>///         // BytewiseEq guarantees bytewise comparison and PartialEq will produce the same
-<a href=#1094 id=1094 data-nosnippet>1094</a>///         // results, so our code behaves correctly if try_as_dyn produces false negatives.
+<a href=#1093 id=1093 data-nosnippet>1093</a>///         // BytewiseEq 保证逐字节比较和 PartialEq 会得到相同的
+<a href=#1094 id=1094 data-nosnippet>1094</a>///         // 结果，所以即使 try_as_dyn 出现假阴性，我们的代码也能正确运行。
 <a href=#1095 id=1095 data-nosnippet>1095</a>///         x == y
 <a href=#1096 id=1096 data-nosnippet>1096</a>///     }
 <a href=#1097 id=1097 data-nosnippet>1097</a>/// }
 <a href=#1098 id=1098 data-nosnippet>1098</a>///
-<a href=#1099 id=1099 data-nosnippet>1099</a>/// /// Marker trait for types that can be compared for equality
-<a href=#1100 id=1100 data-nosnippet>1100</a>/// /// using a bytewise comparison (i.e. memcmp).
+<a href=#1099 id=1099 data-nosnippet>1099</a>/// /// 标记 trait（自身不带方法的 trait），表示这类类型可以比较是否相等，
+<a href=#1100 id=1100 data-nosnippet>1100</a>/// /// 比较方式是逐字节比较（即 memcmp）。
 <a href=#1101 id=1101 data-nosnippet>1101</a>/// ///
-<a href=#1102 id=1102 data-nosnippet>1102</a>/// /// Implementations must ensure the type contains no uninitialized bytes,
-<a href=#1103 id=1103 data-nosnippet>1103</a>/// /// and that a bytewise comparison will produce the same result as PartialEq.
+<a href=#1102 id=1102 data-nosnippet>1102</a>/// /// 实现者必须保证这个类型里不包含未初始化的字节，
+<a href=#1103 id=1103 data-nosnippet>1103</a>/// /// 并且逐字节比较和 PartialEq 会得到相同的结果。
 <a href=#1104 id=1104 data-nosnippet>1104</a>/// unsafe trait BytewiseEq {}
 <a href=#1105 id=1105 data-nosnippet>1105</a>///
 <a href=#1106 id=1106 data-nosnippet>1106</a>/// unsafe impl BytewiseEq for u8 {}
 <a href=#1107 id=1107 data-nosnippet>1107</a>/// unsafe impl BytewiseEq for u16 {}
 <a href=#1108 id=1108 data-nosnippet>1108</a>/// unsafe impl BytewiseEq for u32 {}
 <a href=#1109 id=1109 data-nosnippet>1109</a>///
-<a href=#1110 id=1110 data-nosnippet>1110</a>/// // u16 implements BytewiseEq, so eq::&lt;u16&gt; will use bytewise comparison
-<a href=#1111 id=1111 data-nosnippet>1111</a>/// // (unless try_as_dyn returns a false negative)
+<a href=#1110 id=1110 data-nosnippet>1110</a>/// // u16 实现了 BytewiseEq，所以 eq::&lt;u16&gt; 会使用逐字节比较
+<a href=#1111 id=1111 data-nosnippet>1111</a>/// // （除非 try_as_dyn 返回了假阴性）
 <a href=#1112 id=1112 data-nosnippet>1112</a>/// assert!(eq(&amp;5u16, &amp;5u16));
 <a href=#1113 id=1113 data-nosnippet>1113</a>///
-<a href=#1114 id=1114 data-nosnippet>1114</a>/// // f32 does not implement BytewiseEq, so eq::&lt;f32&gt; will use element-wise comparison
+<a href=#1114 id=1114 data-nosnippet>1114</a>/// // f32 没有实现 BytewiseEq，所以 eq::&lt;f32&gt; 会使用逐个元素比较
 <a href=#1115 id=1115 data-nosnippet>1115</a>/// assert!(eq(&amp;5f32, &amp;5f32));
 <a href=#1116 id=1116 data-nosnippet>1116</a>/// ```
 <a href=#1117 id=1117 data-nosnippet>1117</a>///
@@ -1123,30 +1123,30 @@
 <a href=#1123 id=1123 data-nosnippet>1123</a>/// use core::any::{try_as_dyn, type_name};
 <a href=#1124 id=1124 data-nosnippet>1124</a>/// use core::fmt::Debug;
 <a href=#1125 id=1125 data-nosnippet>1125</a>///
-<a href=#1126 id=1126 data-nosnippet>1126</a>/// /// Prints a value of type T, attempting to use its Debug implementation with try_as_dyn.
+<a href=#1126 id=1126 data-nosnippet>1126</a>/// /// 打印一个类型为 T 的值，会尝试借助 try_as_dyn 使用它的 Debug 实现。
 <a href=#1127 id=1127 data-nosnippet>1127</a>/// fn debug_println&lt;T: ?Sized&gt;(x: &amp;T) {
 <a href=#1128 id=1128 data-nosnippet>1128</a>///     if let Some(debug) = try_as_dyn::&lt;T, dyn Debug&gt;(x) {
 <a href=#1129 id=1129 data-nosnippet>1129</a>///         println!("{:?}", debug);
 <a href=#1130 id=1130 data-nosnippet>1130</a>///     } else {
-<a href=#1131 id=1131 data-nosnippet>1131</a>///         // T does not implement Debug, or try_as_dyn returned a false negative.
-<a href=#1132 id=1132 data-nosnippet>1132</a>///         // Print the name of the type instead.
+<a href=#1131 id=1131 data-nosnippet>1131</a>///         // T 没有实现 Debug，或者 try_as_dyn 返回了假阴性。
+<a href=#1132 id=1132 data-nosnippet>1132</a>///         // 改为打印类型名。
 <a href=#1133 id=1133 data-nosnippet>1133</a>///         //
-<a href=#1134 id=1134 data-nosnippet>1134</a>///         // We're not relying on this for correctness; it's just for debugging,
-<a href=#1135 id=1135 data-nosnippet>1135</a>///         // so we can tolerate false negatives.
+<a href=#1134 id=1134 data-nosnippet>1134</a>///         // 我们并不靠它来保证正确性；它只是用于调试，
+<a href=#1135 id=1135 data-nosnippet>1135</a>///         // 所以我们可以容忍假阴性。
 <a href=#1136 id=1136 data-nosnippet>1136</a>///         println!("&lt;{}&gt;", type_name::&lt;T&gt;());
 <a href=#1137 id=1137 data-nosnippet>1137</a>///     }
 <a href=#1138 id=1138 data-nosnippet>1138</a>/// }
 <a href=#1139 id=1139 data-nosnippet>1139</a>///
-<a href=#1140 id=1140 data-nosnippet>1140</a>/// /// This type does not implement Debug.
+<a href=#1140 id=1140 data-nosnippet>1140</a>/// /// 这个类型没有实现 Debug。
 <a href=#1141 id=1141 data-nosnippet>1141</a>/// struct NoDebug;
 <a href=#1142 id=1142 data-nosnippet>1142</a>///
-<a href=#1143 id=1143 data-nosnippet>1143</a>/// // Prints "Hello, world!" unless try_as_dyn returns a false negative.
+<a href=#1143 id=1143 data-nosnippet>1143</a>/// // 打印 "Hello, world!"，除非 try_as_dyn 返回了假阴性。
 <a href=#1144 id=1144 data-nosnippet>1144</a>/// debug_println(&amp;"Hello, world!");
 <a href=#1145 id=1145 data-nosnippet>1145</a>///
-<a href=#1146 id=1146 data-nosnippet>1146</a>/// // Prints the name of the type, since it does not have a Debug implementation.
+<a href=#1146 id=1146 data-nosnippet>1146</a>/// // 打印类型名，因为它没有 Debug 实现。
 <a href=#1147 id=1147 data-nosnippet>1147</a>/// debug_println(&amp;NoDebug);
 <a href=#1148 id=1148 data-nosnippet>1148</a>///
-<a href=#1149 id=1149 data-nosnippet>1149</a>/// // The current implementation of try_as_dyn gives a false positive in this case!
+<a href=#1149 id=1149 data-nosnippet>1149</a>/// // 在这种情况下，try_as_dyn 目前的实现会给出假阳性（误判）！
 <a href=#1150 id=1150 data-nosnippet>1150</a>/// debug_println(&amp;"Hello, world!" as &amp;dyn Debug);
 <a href=#1151 id=1151 data-nosnippet>1151</a>/// ```
 <a href=#1152 id=1152 data-nosnippet>1152</a></span><span class="attr">#[must_use]

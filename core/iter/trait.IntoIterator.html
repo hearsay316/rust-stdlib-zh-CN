@@ -23,12 +23,12 @@ Rust 的 <code>for</code> 循环语法</a>。</p>
 <span class="macro">assert_eq!</span>(<span class="prelude-val">None</span>, iter.next());</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++let+v+=+%5B1,+2,+3%5D;%0A++++let+mut+iter+=+v.into_iter();%0A++++%0A++++assert_eq!(Some(1),+iter.next());%0A++++assert_eq!(Some(2),+iter.next());%0A++++assert_eq!(Some(3),+iter.next());%0A++++assert_eq!(None,+iter.next());%0A%7D&amp;edition=2024"></a></div>
 <p>为你自己的类型实现 <code>IntoIterator</code>：</p>
 
-<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// A sample collection, that's just a wrapper over Vec&lt;T&gt;
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// 一个示例集合，它只是对 Vec&lt;T&gt; 的一层包装
 </span><span class="attr">#[derive(Debug)]
 </span><span class="kw">struct </span>MyCollection(Vec&lt;i32&gt;);
 
-<span class="comment">// Let's give it some methods so we can create one and add things
-// to it.
+<span class="comment">// 我们给它加几个方法，用来创建它并往里面
+// 添加东西。
 </span><span class="kw">impl </span>MyCollection {
     <span class="kw">fn </span>new() -&gt; MyCollection {
         MyCollection(Vec::new())
@@ -39,7 +39,7 @@ Rust 的 <code>for</code> 循环语法</a>。</p>
     }
 }
 
-<span class="comment">// and we'll implement IntoIterator
+<span class="comment">// 我们再来实现 IntoIterator
 </span><span class="kw">impl </span>IntoIterator <span class="kw">for </span>MyCollection {
     <span class="kw">type </span>Item = i32;
     <span class="kw">type </span>IntoIter = std::vec::IntoIter&lt;<span class="self">Self</span>::Item&gt;;
@@ -49,18 +49,18 @@ Rust 的 <code>for</code> 循环语法</a>。</p>
     }
 }
 
-<span class="comment">// Now we can make a new collection...
+<span class="comment">// 现在我们可以创建一个新的集合……
 </span><span class="kw">let </span><span class="kw-2">mut </span>c = MyCollection::new();
 
-<span class="comment">// ... add some stuff to it ...
+<span class="comment">// ……往里面加一些东西……
 </span>c.add(<span class="number">0</span>);
 c.add(<span class="number">1</span>);
 c.add(<span class="number">2</span>);
 
-<span class="comment">// ... and then turn it into an Iterator:
+<span class="comment">// ……然后把它变成一个 Iterator：
 </span><span class="kw">for </span>(i, n) <span class="kw">in </span>c.into_iter().enumerate() {
     <span class="macro">assert_eq!</span>(i <span class="kw">as </span>i32, n);
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++//+A+sample+collection,+that's+just+a+wrapper+over+Vec%3CT%3E%0A++++%23%5Bderive(Debug)%5D%0A++++struct+MyCollection(Vec%3Ci32%3E);%0A++++%0A++++//+Let's+give+it+some+methods+so+we+can+create+one+and+add+things%0A++++//+to+it.%0A++++impl+MyCollection+%7B%0A++++++++fn+new()+-%3E+MyCollection+%7B%0A++++++++++++MyCollection(Vec::new())%0A++++++++%7D%0A++++%0A++++++++fn+add(%26mut+self,+elem:+i32)+%7B%0A++++++++++++self.0.push(elem);%0A++++++++%7D%0A++++%7D%0A++++%0A++++//+and+we'll+implement+IntoIterator%0A++++impl+IntoIterator+for+MyCollection+%7B%0A++++++++type+Item+=+i32;%0A++++++++type+IntoIter+=+std::vec::IntoIter%3CSelf::Item%3E;%0A++++%0A++++++++fn+into_iter(self)+-%3E+Self::IntoIter+%7B%0A++++++++++++self.0.into_iter()%0A++++++++%7D%0A++++%7D%0A++++%0A++++//+Now+we+can+make+a+new+collection...%0A++++let+mut+c+=+MyCollection::new();%0A++++%0A++++//+...+add+some+stuff+to+it+...%0A++++c.add(0);%0A++++c.add(1);%0A++++c.add(2);%0A++++%0A++++//+...+and+then+turn+it+into+an+Iterator:%0A++++for+(i,+n)+in+c.into_iter().enumerate()+%7B%0A++++++++assert_eq!(i+as+i32,+n);%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++//+%E4%B8%80%E4%B8%AA%E7%A4%BA%E4%BE%8B%E9%9B%86%E5%90%88%EF%BC%8C%E5%AE%83%E5%8F%AA%E6%98%AF%E5%AF%B9+Vec%3CT%3E+%E7%9A%84%E4%B8%80%E5%B1%82%E5%8C%85%E8%A3%85%0A++++%23%5Bderive(Debug)%5D%0A++++struct+MyCollection(Vec%3Ci32%3E);%0A++++%0A++++//+%E6%88%91%E4%BB%AC%E7%BB%99%E5%AE%83%E5%8A%A0%E5%87%A0%E4%B8%AA%E6%96%B9%E6%B3%95%EF%BC%8C%E7%94%A8%E6%9D%A5%E5%88%9B%E5%BB%BA%E5%AE%83%E5%B9%B6%E5%BE%80%E9%87%8C%E9%9D%A2%0A++++//+%E6%B7%BB%E5%8A%A0%E4%B8%9C%E8%A5%BF%E3%80%82%0A++++impl+MyCollection+%7B%0A++++++++fn+new()+-%3E+MyCollection+%7B%0A++++++++++++MyCollection(Vec::new())%0A++++++++%7D%0A++++%0A++++++++fn+add(%26mut+self,+elem:+i32)+%7B%0A++++++++++++self.0.push(elem);%0A++++++++%7D%0A++++%7D%0A++++%0A++++//+%E6%88%91%E4%BB%AC%E5%86%8D%E6%9D%A5%E5%AE%9E%E7%8E%B0+IntoIterator%0A++++impl+IntoIterator+for+MyCollection+%7B%0A++++++++type+Item+=+i32;%0A++++++++type+IntoIter+=+std::vec::IntoIter%3CSelf::Item%3E;%0A++++%0A++++++++fn+into_iter(self)+-%3E+Self::IntoIter+%7B%0A++++++++++++self.0.into_iter()%0A++++++++%7D%0A++++%7D%0A++++%0A++++//+%E7%8E%B0%E5%9C%A8%E6%88%91%E4%BB%AC%E5%8F%AF%E4%BB%A5%E5%88%9B%E5%BB%BA%E4%B8%80%E4%B8%AA%E6%96%B0%E7%9A%84%E9%9B%86%E5%90%88%E2%80%A6%E2%80%A6%0A++++let+mut+c+=+MyCollection::new();%0A++++%0A++++//+%E2%80%A6%E2%80%A6%E5%BE%80%E9%87%8C%E9%9D%A2%E5%8A%A0%E4%B8%80%E4%BA%9B%E4%B8%9C%E8%A5%BF%E2%80%A6%E2%80%A6%0A++++c.add(0);%0A++++c.add(1);%0A++++c.add(2);%0A++++%0A++++//+%E2%80%A6%E2%80%A6%E7%84%B6%E5%90%8E%E6%8A%8A%E5%AE%83%E5%8F%98%E6%88%90%E4%B8%80%E4%B8%AA+Iterator%EF%BC%9A%0A++++for+(i,+n)+in+c.into_iter().enumerate()+%7B%0A++++++++assert_eq!(i+as+i32,+n);%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
 <p>人们经常把 <code>IntoIterator</code> 用作 trait 约束（要求传入的类型必须实现某个 trait，也就是具备它规定的能力）。这样一来，
 输入的集合类型就可以更换，只要它仍然是一个
 迭代器（逐个提供元素的工具）。要指定更多的约束，可以对

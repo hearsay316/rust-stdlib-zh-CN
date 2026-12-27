@@ -115,9 +115,9 @@
 <a href=#115 id=115 data-nosnippet>115</a>    ///
 <a href=#116 id=116 data-nosnippet>116</a>    /// let mut iter = "lorem".chars();
 <a href=#117 id=117 data-nosnippet>117</a>    ///
-<a href=#118 id=118 data-nosnippet>118</a>    /// assert_eq!(iter.next_chunk_back().unwrap(), ['e', 'm']);              // N is inferred as 2
-<a href=#119 id=119 data-nosnippet>119</a>    /// assert_eq!(iter.next_chunk_back().unwrap(), ['l', 'o', 'r']);         // N is inferred as 3
-<a href=#120 id=120 data-nosnippet>120</a>    /// assert_eq!(iter.next_chunk_back::&lt;4&gt;().unwrap_err().as_slice(), &amp;[]); // N is explicitly 4
+<a href=#118 id=118 data-nosnippet>118</a>    /// assert_eq!(iter.next_chunk_back().unwrap(), ['e', 'm']);              // N 被推断为 2
+<a href=#119 id=119 data-nosnippet>119</a>    /// assert_eq!(iter.next_chunk_back().unwrap(), ['l', 'o', 'r']);         // N 被推断为 3
+<a href=#120 id=120 data-nosnippet>120</a>    /// assert_eq!(iter.next_chunk_back::&lt;4&gt;().unwrap_err().as_slice(), &amp;[]); // N 被显式指定为 4
 <a href=#121 id=121 data-nosnippet>121</a>    /// ```
 <a href=#122 id=122 data-nosnippet>122</a>    ///
 <a href=#123 id=123 data-nosnippet>123</a>    /// 拆分一个字符串，并按顺序取出最后三项。
@@ -178,7 +178,7 @@
 <a href=#178 id=178 data-nosnippet>178</a>    /// assert_eq!(iter.advance_back_by(2), Ok(()));
 <a href=#179 id=179 data-nosnippet>179</a>    /// assert_eq!(iter.next_back(), Some(&amp;4));
 <a href=#180 id=180 data-nosnippet>180</a>    /// assert_eq!(iter.advance_back_by(0), Ok(()));
-<a href=#181 id=181 data-nosnippet>181</a>    /// assert_eq!(iter.advance_back_by(100), Err(NonZero::new(99).unwrap())); // only `&amp;3` was skipped
+<a href=#181 id=181 data-nosnippet>181</a>    /// assert_eq!(iter.advance_back_by(100), Err(NonZero::new(99).unwrap())); // 只有 `&amp;3` 被跳过了
 <a href=#182 id=182 data-nosnippet>182</a>    /// ```
 <a href=#183 id=183 data-nosnippet>183</a>    ///
 <a href=#184 id=184 data-nosnippet>184</a>    /// [`Ok(())`]: Ok
@@ -297,8 +297,8 @@
 <a href=#297 id=297 data-nosnippet>297</a>    ///     .try_rfold(0, |acc, x| x.and_then(|y| Ok(acc + y)));
 <a href=#298 id=298 data-nosnippet>298</a>    /// assert!(sum.is_err());
 <a href=#299 id=299 data-nosnippet>299</a>    ///
-<a href=#300 id=300 data-nosnippet>300</a>    /// // Because it short-circuited, the remaining elements are still
-<a href=#301 id=301 data-nosnippet>301</a>    /// // available through the iterator.
+<a href=#300 id=300 data-nosnippet>300</a>    /// // 因为它短路（提前结束）了，剩下的元素仍然
+<a href=#301 id=301 data-nosnippet>301</a>    /// // 可以通过这个迭代器拿到。
 <a href=#302 id=302 data-nosnippet>302</a>    /// assert_eq!(it.next_back(), Some(&amp;"1"));
 <a href=#303 id=303 data-nosnippet>303</a>    /// ```
 <a href=#304 id=304 data-nosnippet>304</a>    </span><span class="attr">#[inline]
@@ -349,7 +349,7 @@
 <a href=#349 id=349 data-nosnippet>349</a>    /// ```
 <a href=#350 id=350 data-nosnippet>350</a>    /// let a = [1, 2, 3];
 <a href=#351 id=351 data-nosnippet>351</a>    ///
-<a href=#352 id=352 data-nosnippet>352</a>    /// // the sum of all of the elements of a
+<a href=#352 id=352 data-nosnippet>352</a>    /// // a 的所有元素的和
 <a href=#353 id=353 data-nosnippet>353</a>    /// let sum = a.iter()
 <a href=#354 id=354 data-nosnippet>354</a>    ///            .rfold(0, |acc, &amp;x| acc + x);
 <a href=#355 id=355 data-nosnippet>355</a>    ///
@@ -419,8 +419,8 @@
 <a href=#419 id=419 data-nosnippet>419</a>    /// ```
 <a href=#420 id=420 data-nosnippet>420</a>    /// let a = [1, 2, 3];
 <a href=#421 id=421 data-nosnippet>421</a>    ///
-<a href=#422 id=422 data-nosnippet>422</a>    /// // `iter()` yields references i.e. `&amp;i32` and `rfind()` takes a
-<a href=#423 id=423 data-nosnippet>423</a>    /// // reference to each element.
+<a href=#422 id=422 data-nosnippet>422</a>    /// // `iter()` 产生的是引用，也就是 `&amp;i32`，而 `rfind()` 接受的是
+<a href=#423 id=423 data-nosnippet>423</a>    /// // 指向每个元素的引用。
 <a href=#424 id=424 data-nosnippet>424</a>    /// assert_eq!(a.iter().rfind(|&amp;&amp;x| x == 2), Some(&amp;2));
 <a href=#425 id=425 data-nosnippet>425</a>    /// assert_eq!(a.iter().rfind(|&amp;&amp;x| x == 5), None);
 <a href=#426 id=426 data-nosnippet>426</a>    /// ```
@@ -434,7 +434,7 @@
 <a href=#434 id=434 data-nosnippet>434</a>    ///
 <a href=#435 id=435 data-nosnippet>435</a>    /// assert_eq!(iter.rfind(|&amp;&amp;x| x == 2), Some(&amp;2));
 <a href=#436 id=436 data-nosnippet>436</a>    ///
-<a href=#437 id=437 data-nosnippet>437</a>    /// // we can still use `iter`, as there are more elements.
+<a href=#437 id=437 data-nosnippet>437</a>    /// // 我们仍然可以使用 `iter`，因为还有更多的元素。
 <a href=#438 id=438 data-nosnippet>438</a>    /// assert_eq!(iter.next_back(), Some(&amp;1));
 <a href=#439 id=439 data-nosnippet>439</a>    /// ```
 <a href=#440 id=440 data-nosnippet>440</a>    </span><span class="attr">#[inline]

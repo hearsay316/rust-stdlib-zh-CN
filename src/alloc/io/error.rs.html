@@ -25,13 +25,13 @@
 <a href=#25 id=25 data-nosnippet>25</a>    /// ```
 <a href=#26 id=26 data-nosnippet>26</a>    /// use std::io::{Error, ErrorKind};
 <a href=#27 id=27 data-nosnippet>27</a>    ///
-<a href=#28 id=28 data-nosnippet>28</a>    /// // errors can be created from strings
+<a href=#28 id=28 data-nosnippet>28</a>    /// // 错误可以用字符串创建
 <a href=#29 id=29 data-nosnippet>29</a>    /// let custom_error = Error::new(ErrorKind::Other, "oh no!");
 <a href=#30 id=30 data-nosnippet>30</a>    ///
-<a href=#31 id=31 data-nosnippet>31</a>    /// // errors can also be created from other errors
+<a href=#31 id=31 data-nosnippet>31</a>    /// // 错误也可以用其他错误创建
 <a href=#32 id=32 data-nosnippet>32</a>    /// let custom_error2 = Error::new(ErrorKind::Interrupted, custom_error);
 <a href=#33 id=33 data-nosnippet>33</a>    ///
-<a href=#34 id=34 data-nosnippet>34</a>    /// // creating an error without payload (and without memory allocation)
+<a href=#34 id=34 data-nosnippet>34</a>    /// // 创建一个不带载荷（附加数据）、也不分配内存的错误
 <a href=#35 id=35 data-nosnippet>35</a>    /// let eof_error = Error::from(ErrorKind::UnexpectedEof);
 <a href=#36 id=36 data-nosnippet>36</a>    /// ```
 <a href=#37 id=37 data-nosnippet>37</a>    </span><span class="attr">#[cfg(not(no_global_oom_handling))]
@@ -63,10 +63,10 @@
 <a href=#63 id=63 data-nosnippet>63</a>    /// ```
 <a href=#64 id=64 data-nosnippet>64</a>    /// use std::io::Error;
 <a href=#65 id=65 data-nosnippet>65</a>    ///
-<a href=#66 id=66 data-nosnippet>66</a>    /// // errors can be created from strings
+<a href=#66 id=66 data-nosnippet>66</a>    /// // 错误可以用字符串创建
 <a href=#67 id=67 data-nosnippet>67</a>    /// let custom_error = Error::other("oh no!");
 <a href=#68 id=68 data-nosnippet>68</a>    ///
-<a href=#69 id=69 data-nosnippet>69</a>    /// // errors can also be created from other errors
+<a href=#69 id=69 data-nosnippet>69</a>    /// // 错误也可以用其他错误创建
 <a href=#70 id=70 data-nosnippet>70</a>    /// let custom_error2 = Error::other(custom_error);
 <a href=#71 id=71 data-nosnippet>71</a>    /// ```
 <a href=#72 id=72 data-nosnippet>72</a>    </span><span class="attr">#[cfg(not(no_global_oom_handling))]
@@ -103,9 +103,9 @@
 <a href=#103 id=103 data-nosnippet>103</a>    /// }
 <a href=#104 id=104 data-nosnippet>104</a>    ///
 <a href=#105 id=105 data-nosnippet>105</a>    /// fn main() {
-<a href=#106 id=106 data-nosnippet>106</a>    ///     // Will print "No inner error".
+<a href=#106 id=106 data-nosnippet>106</a>    ///     // 会打印 "No inner error"。
 <a href=#107 id=107 data-nosnippet>107</a>    ///     print_error(Error::last_os_error());
-<a href=#108 id=108 data-nosnippet>108</a>    ///     // Will print "Inner error: ...".
+<a href=#108 id=108 data-nosnippet>108</a>    ///     // 会打印 "Inner error: ..."。
 <a href=#109 id=109 data-nosnippet>109</a>    ///     print_error(Error::new(ErrorKind::Other, "oh no!"));
 <a href=#110 id=110 data-nosnippet>110</a>    /// }
 <a href=#111 id=111 data-nosnippet>111</a>    /// ```
@@ -185,16 +185,16 @@
 <a href=#185 id=185 data-nosnippet>185</a>    ///
 <a href=#186 id=186 data-nosnippet>186</a>    /// # fn main() {
 <a href=#187 id=187 data-nosnippet>187</a>    /// let e = E::SomeOtherVariant;
-<a href=#188 id=188 data-nosnippet>188</a>    /// // Convert it to an io::Error
+<a href=#188 id=188 data-nosnippet>188</a>    /// // 把它转换成 io::Error
 <a href=#189 id=189 data-nosnippet>189</a>    /// let io_error = io::Error::from(e);
-<a href=#190 id=190 data-nosnippet>190</a>    /// // Cast it back to the original variant
+<a href=#190 id=190 data-nosnippet>190</a>    /// // 把它转回原来的变体（枚举里的一种情况）
 <a href=#191 id=191 data-nosnippet>191</a>    /// let e = E::from(io_error);
 <a href=#192 id=192 data-nosnippet>192</a>    /// assert!(matches!(e, E::SomeOtherVariant));
 <a href=#193 id=193 data-nosnippet>193</a>    ///
 <a href=#194 id=194 data-nosnippet>194</a>    /// let io_error = io::Error::from(io::ErrorKind::AlreadyExists);
-<a href=#195 id=195 data-nosnippet>195</a>    /// // Convert it to E
+<a href=#195 id=195 data-nosnippet>195</a>    /// // 把它转换成 E
 <a href=#196 id=196 data-nosnippet>196</a>    /// let e = E::from(io_error);
-<a href=#197 id=197 data-nosnippet>197</a>    /// // Cast it back to the original variant
+<a href=#197 id=197 data-nosnippet>197</a>    /// // 把它转回原来的变体
 <a href=#198 id=198 data-nosnippet>198</a>    /// let io_error = io::Error::from(e);
 <a href=#199 id=199 data-nosnippet>199</a>    /// assert_eq!(io_error.kind(), io::ErrorKind::AlreadyExists);
 <a href=#200 id=200 data-nosnippet>200</a>    /// assert!(io_error.get_ref().is_none());

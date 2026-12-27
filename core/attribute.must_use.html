@@ -8,11 +8,11 @@
 可能失败的迹象：</p>
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">fn </span>write_message() -&gt; std::io::Result&lt;()&gt; {
-    <span class="comment">// Write the message...
+    <span class="comment">// 写入消息……
     </span><span class="prelude-val">Ok</span>(())
 }
 
-write_message();</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Ballow(unused_must_use)%5D%0A%0Afn+main()+%7B%0A++++fn+write_message()+-%3E+std::io::Result%3C()%3E+%7B%0A++++++++//+Write+the+message...%0A++++++++Ok(())%0A++++%7D%0A++++%0A++++write_message();%0A%7D&amp;edition=2024"></a></div>
+write_message();</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Ballow(unused_must_use)%5D%0A%0Afn+main()+%7B%0A++++fn+write_message()+-%3E+std::io::Result%3C()%3E+%7B%0A++++++++//+%E5%86%99%E5%85%A5%E6%B6%88%E6%81%AF%E2%80%A6%E2%80%A6%0A++++++++Ok(())%0A++++%7D%0A++++%0A++++write_message();%0A%7D&amp;edition=2024"></a></div>
 <p>忽略这个 <a href="result/enum.Result.html" title="enum core::result::Result"><code>Result</code></a> 就会触发下面的警告：</p>
 <div class="example-wrap"><pre class="language-text"><code>warning: unused `Result` that must be used
   = note: this `Result` may be an `Err` variant, which should be handled
@@ -28,8 +28,8 @@ help: use `let _ = ...` to ignore the resulting value</code></pre></div>
     String::from(<span class="string">"token"</span>)
 }
 
-<span class="comment">// Ignoring this call's return value triggers `unused_must_use`.
-</span>make_token();</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Ballow(unused_must_use)%5D%0A%0Afn+main()+%7B%0A++++%23%5Bmust_use%5D%0A++++fn+make_token()+-%3E+String+%7B%0A++++++++String::from(%22token%22)%0A++++%7D%0A++++%0A++++//+Ignoring+this+call's+return+value+triggers+%60unused_must_use%60.%0A++++make_token();%0A%7D&amp;edition=2024"></a></div>
+<span class="comment">// 忽略这次调用的返回值会触发 `unused_must_use`。
+</span>make_token();</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Ballow(unused_must_use)%5D%0A%0Afn+main()+%7B%0A++++%23%5Bmust_use%5D%0A++++fn+make_token()+-%3E+String+%7B%0A++++++++String::from(%22token%22)%0A++++%7D%0A++++%0A++++//+%E5%BF%BD%E7%95%A5%E8%BF%99%E6%AC%A1%E8%B0%83%E7%94%A8%E7%9A%84%E8%BF%94%E5%9B%9E%E5%80%BC%E4%BC%9A%E8%A7%A6%E5%8F%91+%60unused_must_use%60%E3%80%82%0A++++make_token();%0A%7D&amp;edition=2024"></a></div>
 <p>放在 trait 上时，如果函数返回的是不透明类型（opaque type，只告诉你它实现了哪些 trait、不告诉你具体是什么类型，写作 <code>impl Trait</code>）或者 trait
 对象（trait object，写作 <code>dyn Trait</code>），并且它的约束（要求它必须实现哪些 trait）里包含这个 trait，就会发出警告。你创建了一个 future
 却从不去轮询（poll，主动问它好了没有）或 await 它时会收到警告，原因就在这里：<code>async fn</code> 返回的是一个实现了 <a href="future/trait.Future.html" title="trait core::future::Future"><code>Future</code></a> 的不透明类型。</p>

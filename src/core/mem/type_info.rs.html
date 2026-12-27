@@ -313,7 +313,7 @@
 <a href=#313 id=313 data-nosnippet>313</a>    /// use std::any::TypeId;
 <a href=#314 id=314 data-nosnippet>314</a>    ///
 <a href=#315 id=315 data-nosnippet>315</a>    /// assert_eq!(const { TypeId::of::&lt;[u32; 16]&gt;().element_ty() }, Some(TypeId::of::&lt;u32&gt;()));
-<a href=#316 id=316 data-nosnippet>316</a>    /// assert_eq!(const { TypeId::of::&lt;u8&gt;().element_ty() }, None); // not an array or slice
+<a href=#316 id=316 data-nosnippet>316</a>    /// assert_eq!(const { TypeId::of::&lt;u8&gt;().element_ty() }, None); // 不是数组或切片
 <a href=#317 id=317 data-nosnippet>317</a>    /// ```
 <a href=#318 id=318 data-nosnippet>318</a>    </span><span class="attr">#[unstable(feature = <span class="string">"type_info"</span>, issue = <span class="string">"146922"</span>)]
 <a href=#319 id=319 data-nosnippet>319</a>    #[rustc_const_unstable(feature = <span class="string">"type_info"</span>, issue = <span class="string">"146922"</span>)]
@@ -365,7 +365,7 @@
 <a href=#365 id=365 data-nosnippet>365</a>    /// use std::any::TypeId;
 <a href=#366 id=366 data-nosnippet>366</a>    ///
 <a href=#367 id=367 data-nosnippet>367</a>    /// assert_eq!(const { TypeId::of::&lt;[u32; 16]&gt;().array_len() }, 16);
-<a href=#368 id=368 data-nosnippet>368</a>    /// assert_eq!(const { TypeId::of::&lt;u8&gt;().array_len() }, 0); // not an array
+<a href=#368 id=368 data-nosnippet>368</a>    /// assert_eq!(const { TypeId::of::&lt;u8&gt;().array_len() }, 0); // 不是数组
 <a href=#369 id=369 data-nosnippet>369</a>    /// ```
 <a href=#370 id=370 data-nosnippet>370</a>    </span><span class="attr">#[unstable(feature = <span class="string">"type_info"</span>, issue = <span class="string">"146922"</span>)]
 <a href=#371 id=371 data-nosnippet>371</a>    #[rustc_const_unstable(feature = <span class="string">"type_info"</span>, issue = <span class="string">"146922"</span>)]
@@ -467,8 +467,8 @@
 <a href=#467 id=467 data-nosnippet>467</a>    ///
 <a href=#468 id=468 data-nosnippet>468</a>    /// ```
 <a href=#469 id=469 data-nosnippet>469</a>    /// enum Enum {
-<a href=#470 id=470 data-nosnippet>470</a>    ///     Foo,  // variant index == 0
-<a href=#471 id=471 data-nosnippet>471</a>    ///     Bar,  // variant index == 1
+<a href=#470 id=470 data-nosnippet>470</a>    ///     Foo,  // 变体（枚举的一种取值）序号 == 0
+<a href=#471 id=471 data-nosnippet>471</a>    ///     Bar,  // 变体序号 == 1
 <a href=#472 id=472 data-nosnippet>472</a>    /// }
 <a href=#473 id=473 data-nosnippet>473</a>    /// ```
 <a href=#474 id=474 data-nosnippet>474</a>    ///
@@ -489,8 +489,8 @@
 <a href=#489 id=489 data-nosnippet>489</a>    /// #     Struct { x: u32, y: u32, z: String },
 <a href=#490 id=490 data-nosnippet>490</a>    /// # }
 <a href=#491 id=491 data-nosnippet>491</a>    /// const {
-<a href=#492 id=492 data-nosnippet>492</a>    ///     _ = TypeId::of::&lt;Point&gt;().variant(0); // error: cannot get the variant of a struct
-<a href=#493 id=493 data-nosnippet>493</a>    ///     _ = TypeId::of::&lt;Enum&gt;().variant(10); // error: indexing out of bounds: the len is 3 but the index is 10
+<a href=#492 id=492 data-nosnippet>492</a>    ///     _ = TypeId::of::&lt;Point&gt;().variant(0); // 错误：无法获取结构体的变体
+<a href=#493 id=493 data-nosnippet>493</a>    ///     _ = TypeId::of::&lt;Enum&gt;().variant(10); // 错误：索引越界：长度是 3，但索引是 10
 <a href=#494 id=494 data-nosnippet>494</a>    /// }
 <a href=#495 id=495 data-nosnippet>495</a>    /// ```
 <a href=#496 id=496 data-nosnippet>496</a>    </span><span class="attr">#[unstable(feature = <span class="string">"type_info"</span>, issue = <span class="string">"146922"</span>)]
@@ -532,8 +532,8 @@
 <a href=#532 id=532 data-nosnippet>532</a>    ///
 <a href=#533 id=533 data-nosnippet>533</a>    /// ```
 <a href=#534 id=534 data-nosnippet>534</a>    /// enum Number {
-<a href=#535 id=535 data-nosnippet>535</a>    ///     Seven = 7, // variant index == 0
-<a href=#536 id=536 data-nosnippet>536</a>    ///     Six = 6,   // variant index == 1
+<a href=#535 id=535 data-nosnippet>535</a>    ///     Seven = 7, // 变体序号 == 0
+<a href=#536 id=536 data-nosnippet>536</a>    ///     Six = 6,   // 变体序号 == 1
 <a href=#537 id=537 data-nosnippet>537</a>    /// }
 <a href=#538 id=538 data-nosnippet>538</a>    /// ```
 <a href=#539 id=539 data-nosnippet>539</a>    ///
@@ -553,8 +553,8 @@
 <a href=#553 id=553 data-nosnippet>553</a>    /// #     Struct { x: u32, y: u32, z: String },
 <a href=#554 id=554 data-nosnippet>554</a>    /// # }
 <a href=#555 id=555 data-nosnippet>555</a>    /// const {
-<a href=#556 id=556 data-nosnippet>556</a>    ///     _ = TypeId::of::&lt;Point&gt;().fields(10); // error: indexing out of bounds: the len is 2 but the index is 10
-<a href=#557 id=557 data-nosnippet>557</a>    ///     _ = TypeId::of::&lt;Enum&gt;().fields(10); // error: indexing out of bounds: the len is 3 but the index is 10
+<a href=#556 id=556 data-nosnippet>556</a>    ///     _ = TypeId::of::&lt;Point&gt;().fields(10); // 错误：索引越界：长度是 2，但索引是 10
+<a href=#557 id=557 data-nosnippet>557</a>    ///     _ = TypeId::of::&lt;Enum&gt;().fields(10); // 错误：索引越界：长度是 3，但索引是 10
 <a href=#558 id=558 data-nosnippet>558</a>    /// }
 <a href=#559 id=559 data-nosnippet>559</a>    /// ```
 <a href=#560 id=560 data-nosnippet>560</a>    </span><span class="attr">#[unstable(feature = <span class="string">"type_info"</span>, issue = <span class="string">"146922"</span>)]
@@ -600,10 +600,10 @@
 <a href=#600 id=600 data-nosnippet>600</a>    ///
 <a href=#601 id=601 data-nosnippet>601</a>    /// ```
 <a href=#602 id=602 data-nosnippet>602</a>    /// enum Enum {
-<a href=#603 id=603 data-nosnippet>603</a>    ///     Foo,  // variant index == 0
-<a href=#604 id=604 data-nosnippet>604</a>    ///     Bar { // variant index == 1
-<a href=#605 id=605 data-nosnippet>605</a>    ///         a: (), // field index == 0 in `Bar`
-<a href=#606 id=606 data-nosnippet>606</a>    ///         b: (), // field index == 1 in `Bar`
+<a href=#603 id=603 data-nosnippet>603</a>    ///     Foo,  // 变体序号 == 0
+<a href=#604 id=604 data-nosnippet>604</a>    ///     Bar { // 变体序号 == 1
+<a href=#605 id=605 data-nosnippet>605</a>    ///         a: (), // `Bar` 里的字段序号 == 0
+<a href=#606 id=606 data-nosnippet>606</a>    ///         b: (), // `Bar` 里的字段序号 == 1
 <a href=#607 id=607 data-nosnippet>607</a>    ///     }
 <a href=#608 id=608 data-nosnippet>608</a>    /// }
 <a href=#609 id=609 data-nosnippet>609</a>    /// ```
@@ -624,8 +624,8 @@
 <a href=#624 id=624 data-nosnippet>624</a>    /// #     Struct { x: u32, y: u32, z: String },
 <a href=#625 id=625 data-nosnippet>625</a>    /// # }
 <a href=#626 id=626 data-nosnippet>626</a>    /// const {
-<a href=#627 id=627 data-nosnippet>627</a>    ///     _ = TypeId::of::&lt;Point&gt;().field(0, 10); // error: indexing out of bounds: the len is 2 but the index is 10
-<a href=#628 id=628 data-nosnippet>628</a>    ///     _ = TypeId::of::&lt;Enum&gt;().field(2, 10); // error: indexing out of bounds: the len is 3 but the index is 10
+<a href=#627 id=627 data-nosnippet>627</a>    ///     _ = TypeId::of::&lt;Point&gt;().field(0, 10); // 错误：索引越界：长度是 2，但索引是 10
+<a href=#628 id=628 data-nosnippet>628</a>    ///     _ = TypeId::of::&lt;Enum&gt;().field(2, 10); // 错误：索引越界：长度是 3，但索引是 10
 <a href=#629 id=629 data-nosnippet>629</a>    /// }
 <a href=#630 id=630 data-nosnippet>630</a>    /// ```
 <a href=#631 id=631 data-nosnippet>631</a>    </span><span class="attr">#[unstable(feature = <span class="string">"type_info"</span>, issue = <span class="string">"146922"</span>)]
@@ -978,8 +978,8 @@
 <a href=#978 id=978 data-nosnippet>978</a>    /// let variant_getter = const { TypeId::of::&lt;Kitty&gt;().variant_getter() };
 <a href=#979 id=979 data-nosnippet>979</a>
 <a href=#980 id=980 data-nosnippet>980</a>    /// let kitty = Kitty::Playful;
-<a href=#981 id=981 data-nosnippet>981</a>    /// // Normally when using the getter you are manually offsetting pointers and you have no type.
-<a href=#982 id=982 data-nosnippet>982</a>    /// // We'll pretend here for brevity.
+<a href=#981 id=981 data-nosnippet>981</a>    /// // 通常在使用这个获取函数时，你要手动给指针加偏移量，而且手头没有类型信息。
+<a href=#982 id=982 data-nosnippet>982</a>    /// // 为了简洁，这里我们就假装一下。
 <a href=#983 id=983 data-nosnippet>983</a>    /// let kitty_ptr = &amp;kitty as *const Kitty;
 <a href=#984 id=984 data-nosnippet>984</a>    /// let kitty_ptr = kitty_ptr.cast::&lt;()&gt;();
 <a href=#985 id=985 data-nosnippet>985</a>

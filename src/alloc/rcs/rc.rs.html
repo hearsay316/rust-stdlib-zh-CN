@@ -51,9 +51,9 @@
 <a href=#51 id=51 data-nosnippet>51</a>//! use std::rc::Rc;
 <a href=#52 id=52 data-nosnippet>52</a>//!
 <a href=#53 id=53 data-nosnippet>53</a>//! let rc = Rc::new(());
-<a href=#54 id=54 data-nosnippet>54</a>//! // Method-call syntax
+<a href=#54 id=54 data-nosnippet>54</a>//! // 方法调用语法
 <a href=#55 id=55 data-nosnippet>55</a>//! let rc2 = rc.clone();
-<a href=#56 id=56 data-nosnippet>56</a>//! // Fully qualified syntax
+<a href=#56 id=56 data-nosnippet>56</a>//! // 完全限定语法（把路径写全）
 <a href=#57 id=57 data-nosnippet>57</a>//! let rc3 = Rc::clone(&amp;rc);
 <a href=#58 id=58 data-nosnippet>58</a>//! ```
 <a href=#59 id=59 data-nosnippet>59</a>//!
@@ -69,10 +69,10 @@
 <a href=#69 id=69 data-nosnippet>69</a>//! use std::rc::Rc;
 <a href=#70 id=70 data-nosnippet>70</a>//!
 <a href=#71 id=71 data-nosnippet>71</a>//! let foo = Rc::new(vec![1.0, 2.0, 3.0]);
-<a href=#72 id=72 data-nosnippet>72</a>//! // The two syntaxes below are equivalent.
+<a href=#72 id=72 data-nosnippet>72</a>//! // 下面两种写法是等价的。
 <a href=#73 id=73 data-nosnippet>73</a>//! let a = foo.clone();
 <a href=#74 id=74 data-nosnippet>74</a>//! let b = Rc::clone(&amp;foo);
-<a href=#75 id=75 data-nosnippet>75</a>//! // a and b both point to the same memory location as foo.
+<a href=#75 id=75 data-nosnippet>75</a>//! // a 和 b 都指向与 foo 相同的内存位置。
 <a href=#76 id=76 data-nosnippet>76</a>//! ```
 <a href=#77 id=77 data-nosnippet>77</a>//!
 <a href=#78 id=78 data-nosnippet>78</a>//! `Rc::clone(&amp;from)` 这种写法是最地道的（最符合 Rust 习惯），因为它更明确地表达了
@@ -102,16 +102,16 @@
 <a href=#102 id=102 data-nosnippet>102</a>//! }
 <a href=#103 id=103 data-nosnippet>103</a>//!
 <a href=#104 id=104 data-nosnippet>104</a>//! fn main() {
-<a href=#105 id=105 data-nosnippet>105</a>//!     // Create a reference-counted `Owner`.
+<a href=#105 id=105 data-nosnippet>105</a>//!     // 创建一个引用计数（记录有多少处共用同一个值）的 `Owner`。
 <a href=#106 id=106 data-nosnippet>106</a>//!     let gadget_owner: Rc&lt;Owner&gt; = Rc::new(
 <a href=#107 id=107 data-nosnippet>107</a>//!         Owner {
 <a href=#108 id=108 data-nosnippet>108</a>//!             name: "Gadget Man".to_string(),
 <a href=#109 id=109 data-nosnippet>109</a>//!         }
 <a href=#110 id=110 data-nosnippet>110</a>//!     );
 <a href=#111 id=111 data-nosnippet>111</a>//!
-<a href=#112 id=112 data-nosnippet>112</a>//!     // Create `Gadget`s belonging to `gadget_owner`. Cloning the `Rc&lt;Owner&gt;`
-<a href=#113 id=113 data-nosnippet>113</a>//!     // gives us a new pointer to the same `Owner` allocation, incrementing
-<a href=#114 id=114 data-nosnippet>114</a>//!     // the reference count in the process.
+<a href=#112 id=112 data-nosnippet>112</a>//!     // 创建属于 `gadget_owner` 的 `Gadget`。克隆 `Rc&lt;Owner&gt;`
+<a href=#113 id=113 data-nosnippet>113</a>//!     // 会给我们一个指向同一块 `Owner` 内存的新指针，
+<a href=#114 id=114 data-nosnippet>114</a>//!     // 并在这个过程中让引用计数加 1。
 <a href=#115 id=115 data-nosnippet>115</a>//!     let gadget1 = Gadget {
 <a href=#116 id=116 data-nosnippet>116</a>//!         id: 1,
 <a href=#117 id=117 data-nosnippet>117</a>//!         owner: Rc::clone(&amp;gadget_owner),
@@ -121,21 +121,21 @@
 <a href=#121 id=121 data-nosnippet>121</a>//!         owner: Rc::clone(&amp;gadget_owner),
 <a href=#122 id=122 data-nosnippet>122</a>//!     };
 <a href=#123 id=123 data-nosnippet>123</a>//!
-<a href=#124 id=124 data-nosnippet>124</a>//!     // Dispose of our local variable `gadget_owner`.
+<a href=#124 id=124 data-nosnippet>124</a>//!     // 丢掉我们的局部变量 `gadget_owner`。
 <a href=#125 id=125 data-nosnippet>125</a>//!     drop(gadget_owner);
 <a href=#126 id=126 data-nosnippet>126</a>//!
-<a href=#127 id=127 data-nosnippet>127</a>//!     // Despite dropping `gadget_owner`, we're still able to print out the name
-<a href=#128 id=128 data-nosnippet>128</a>//!     // of the `Owner` of the `Gadget`s. This is because we've only dropped a
-<a href=#129 id=129 data-nosnippet>129</a>//!     // single `Rc&lt;Owner&gt;`, not the `Owner` it points to. As long as there are
-<a href=#130 id=130 data-nosnippet>130</a>//!     // other `Rc&lt;Owner&gt;` pointing at the same `Owner` allocation, it will remain
-<a href=#131 id=131 data-nosnippet>131</a>//!     // live. The field projection `gadget1.owner.name` works because
-<a href=#132 id=132 data-nosnippet>132</a>//!     // `Rc&lt;Owner&gt;` automatically dereferences to `Owner`.
+<a href=#127 id=127 data-nosnippet>127</a>//!     // 尽管丢掉了 `gadget_owner`，我们仍然能打印出
+<a href=#128 id=128 data-nosnippet>128</a>//!     // 那些 `Gadget` 的 `Owner` 的名字。这是因为我们只丢掉了一个
+<a href=#129 id=129 data-nosnippet>129</a>//!     // `Rc&lt;Owner&gt;`，而没有丢掉它指向的 `Owner`。只要有
+<a href=#130 id=130 data-nosnippet>130</a>//!     // 别的 `Rc&lt;Owner&gt;` 还指向同一块 `Owner` 内存，它就会
+<a href=#131 id=131 data-nosnippet>131</a>//!     // 继续活着。字段访问 `gadget1.owner.name` 能用，是因为
+<a href=#132 id=132 data-nosnippet>132</a>//!     // `Rc&lt;Owner&gt;` 会自动解引用（自动跳到它指向的值）变成 `Owner`。
 <a href=#133 id=133 data-nosnippet>133</a>//!     println!("Gadget {} owned by {}", gadget1.id, gadget1.owner.name);
 <a href=#134 id=134 data-nosnippet>134</a>//!     println!("Gadget {} owned by {}", gadget2.id, gadget2.owner.name);
 <a href=#135 id=135 data-nosnippet>135</a>//!
-<a href=#136 id=136 data-nosnippet>136</a>//!     // At the end of the function, `gadget1` and `gadget2` are destroyed, and
-<a href=#137 id=137 data-nosnippet>137</a>//!     // with them the last counted references to our `Owner`. Gadget Man now
-<a href=#138 id=138 data-nosnippet>138</a>//!     // gets destroyed as well.
+<a href=#136 id=136 data-nosnippet>136</a>//!     // 在函数末尾，`gadget1` 和 `gadget2` 被销毁，
+<a href=#137 id=137 data-nosnippet>137</a>//!     // 随之消失的还有指向我们 `Owner` 的最后几个计数引用。Gadget Man 现在
+<a href=#138 id=138 data-nosnippet>138</a>//!     // 也被销毁了。
 <a href=#139 id=139 data-nosnippet>139</a>//! }
 <a href=#140 id=140 data-nosnippet>140</a>//! ```
 <a href=#141 id=141 data-nosnippet>141</a>//!
@@ -173,9 +173,9 @@
 <a href=#173 id=173 data-nosnippet>173</a>//! }
 <a href=#174 id=174 data-nosnippet>174</a>//!
 <a href=#175 id=175 data-nosnippet>175</a>//! fn main() {
-<a href=#176 id=176 data-nosnippet>176</a>//!     // Create a reference-counted `Owner`. Note that we've put the `Owner`'s
-<a href=#177 id=177 data-nosnippet>177</a>//!     // vector of `Gadget`s inside a `RefCell` so that we can mutate it through
-<a href=#178 id=178 data-nosnippet>178</a>//!     // a shared reference.
+<a href=#176 id=176 data-nosnippet>176</a>//!     // 创建一个引用计数的 `Owner`。注意我们把 `Owner` 的
+<a href=#177 id=177 data-nosnippet>177</a>//!     // `Gadget` 向量（能自动变长的列表）放进一个 `RefCell` 里，这样我们就能通过
+<a href=#178 id=178 data-nosnippet>178</a>//!     // 一个共享引用来修改它。
 <a href=#179 id=179 data-nosnippet>179</a>//!     let gadget_owner: Rc&lt;Owner&gt; = Rc::new(
 <a href=#180 id=180 data-nosnippet>180</a>//!         Owner {
 <a href=#181 id=181 data-nosnippet>181</a>//!             name: "Gadget Man".to_string(),
@@ -183,7 +183,7 @@
 <a href=#183 id=183 data-nosnippet>183</a>//!         }
 <a href=#184 id=184 data-nosnippet>184</a>//!     );
 <a href=#185 id=185 data-nosnippet>185</a>//!
-<a href=#186 id=186 data-nosnippet>186</a>//!     // Create `Gadget`s belonging to `gadget_owner`, as before.
+<a href=#186 id=186 data-nosnippet>186</a>//!     // 和之前一样，创建属于 `gadget_owner` 的 `Gadget`。
 <a href=#187 id=187 data-nosnippet>187</a>//!     let gadget1 = Rc::new(
 <a href=#188 id=188 data-nosnippet>188</a>//!         Gadget {
 <a href=#189 id=189 data-nosnippet>189</a>//!             id: 1,
@@ -197,34 +197,34 @@
 <a href=#197 id=197 data-nosnippet>197</a>//!         }
 <a href=#198 id=198 data-nosnippet>198</a>//!     );
 <a href=#199 id=199 data-nosnippet>199</a>//!
-<a href=#200 id=200 data-nosnippet>200</a>//!     // Add the `Gadget`s to their `Owner`.
+<a href=#200 id=200 data-nosnippet>200</a>//!     // 把这些 `Gadget` 加到它们的 `Owner` 里。
 <a href=#201 id=201 data-nosnippet>201</a>//!     {
 <a href=#202 id=202 data-nosnippet>202</a>//!         let mut gadgets = gadget_owner.gadgets.borrow_mut();
 <a href=#203 id=203 data-nosnippet>203</a>//!         gadgets.push(Rc::downgrade(&amp;gadget1));
 <a href=#204 id=204 data-nosnippet>204</a>//!         gadgets.push(Rc::downgrade(&amp;gadget2));
 <a href=#205 id=205 data-nosnippet>205</a>//!
-<a href=#206 id=206 data-nosnippet>206</a>//!         // `RefCell` dynamic borrow ends here.
+<a href=#206 id=206 data-nosnippet>206</a>//!         // `RefCell` 的动态借用（运行时才检查的借用）到这里结束。
 <a href=#207 id=207 data-nosnippet>207</a>//!     }
 <a href=#208 id=208 data-nosnippet>208</a>//!
-<a href=#209 id=209 data-nosnippet>209</a>//!     // Iterate over our `Gadget`s, printing their details out.
+<a href=#209 id=209 data-nosnippet>209</a>//!     // 遍历我们的 `Gadget`，把它们的详细信息打印出来。
 <a href=#210 id=210 data-nosnippet>210</a>//!     for gadget_weak in gadget_owner.gadgets.borrow().iter() {
 <a href=#211 id=211 data-nosnippet>211</a>//!
-<a href=#212 id=212 data-nosnippet>212</a>//!         // `gadget_weak` is a `Weak&lt;Gadget&gt;`. Since `Weak` pointers can't
-<a href=#213 id=213 data-nosnippet>213</a>//!         // guarantee the allocation still exists, we need to call
-<a href=#214 id=214 data-nosnippet>214</a>//!         // `upgrade`, which returns an `Option&lt;Rc&lt;Gadget&gt;&gt;`.
+<a href=#212 id=212 data-nosnippet>212</a>//!         // `gadget_weak` 是一个 `Weak&lt;Gadget&gt;`。由于 `Weak` 指针不能
+<a href=#213 id=213 data-nosnippet>213</a>//!         // 保证那块内存仍然存在，所以我们需要调用
+<a href=#214 id=214 data-nosnippet>214</a>//!         // `upgrade`，它会返回一个 `Option&lt;Rc&lt;Gadget&gt;&gt;`。
 <a href=#215 id=215 data-nosnippet>215</a>//!         //
-<a href=#216 id=216 data-nosnippet>216</a>//!         // In this case we know the allocation still exists, so we simply
-<a href=#217 id=217 data-nosnippet>217</a>//!         // `unwrap` the `Option`. In a more complicated program, you might
-<a href=#218 id=218 data-nosnippet>218</a>//!         // need graceful error handling for a `None` result.
+<a href=#216 id=216 data-nosnippet>216</a>//!         // 在这个例子中，我们知道那块内存仍然存在，所以只需简单地
+<a href=#217 id=217 data-nosnippet>217</a>//!         // 对这个 `Option` 调用 `unwrap`。在更复杂的程序里，你可能
+<a href=#218 id=218 data-nosnippet>218</a>//!         // 需要对 `None` 结果做妥善的错误处理（而不是直接崩溃）。
 <a href=#219 id=219 data-nosnippet>219</a>//!
 <a href=#220 id=220 data-nosnippet>220</a>//!         let gadget = gadget_weak.upgrade().unwrap();
 <a href=#221 id=221 data-nosnippet>221</a>//!         println!("Gadget {} owned by {}", gadget.id, gadget.owner.name);
 <a href=#222 id=222 data-nosnippet>222</a>//!     }
 <a href=#223 id=223 data-nosnippet>223</a>//!
-<a href=#224 id=224 data-nosnippet>224</a>//!     // At the end of the function, `gadget_owner`, `gadget1`, and `gadget2`
-<a href=#225 id=225 data-nosnippet>225</a>//!     // are destroyed. There are now no strong (`Rc`) pointers to the
-<a href=#226 id=226 data-nosnippet>226</a>//!     // gadgets, so they are destroyed. This zeroes the reference count on
-<a href=#227 id=227 data-nosnippet>227</a>//!     // Gadget Man, so he gets destroyed as well.
+<a href=#224 id=224 data-nosnippet>224</a>//!     // 在函数末尾，`gadget_owner`、`gadget1` 和 `gadget2`
+<a href=#225 id=225 data-nosnippet>225</a>//!     // 都被销毁了。现在没有任何强（`Rc`）指针指向这些
+<a href=#226 id=226 data-nosnippet>226</a>//!     // gadget 了，所以它们也被销毁。于是 Gadget Man 的引用计数
+<a href=#227 id=227 data-nosnippet>227</a>//!     // 变成 0，他也被销毁了。
 <a href=#228 id=228 data-nosnippet>228</a>//! }
 <a href=#229 id=229 data-nosnippet>229</a>//! ```
 <a href=#230 id=230 data-nosnippet>230</a>//!
@@ -474,17 +474,17 @@
 <a href=#474 id=474 data-nosnippet>474</a>    /// }
 <a href=#475 id=475 data-nosnippet>475</a>    ///
 <a href=#476 id=476 data-nosnippet>476</a>    /// impl Gadget {
-<a href=#477 id=477 data-nosnippet>477</a>    ///     /// Constructs a reference counted Gadget.
+<a href=#477 id=477 data-nosnippet>477</a>    ///     /// 构造一个引用计数（记录有多少处共用同一个值）的 Gadget。
 <a href=#478 id=478 data-nosnippet>478</a>    ///     fn new() -&gt; Rc&lt;Self&gt; {
-<a href=#479 id=479 data-nosnippet>479</a>    ///         // `me` is a `Weak&lt;Gadget&gt;` pointing at the new allocation of the
-<a href=#480 id=480 data-nosnippet>480</a>    ///         // `Rc` we're constructing.
+<a href=#479 id=479 data-nosnippet>479</a>    ///         // `me` 是一个 `Weak&lt;Gadget&gt;`，指向我们正在构造的
+<a href=#480 id=480 data-nosnippet>480</a>    ///         // `Rc` 新分配出来的那块内存。
 <a href=#481 id=481 data-nosnippet>481</a>    ///         Rc::new_cyclic(|me| {
-<a href=#482 id=482 data-nosnippet>482</a>    ///             // Create the actual struct here.
+<a href=#482 id=482 data-nosnippet>482</a>    ///             // 在这里创建真正的结构体。
 <a href=#483 id=483 data-nosnippet>483</a>    ///             Gadget { me: me.clone() }
 <a href=#484 id=484 data-nosnippet>484</a>    ///         })
 <a href=#485 id=485 data-nosnippet>485</a>    ///     }
 <a href=#486 id=486 data-nosnippet>486</a>    ///
-<a href=#487 id=487 data-nosnippet>487</a>    ///     /// Returns a reference counted pointer to Self.
+<a href=#487 id=487 data-nosnippet>487</a>    ///     /// 返回一个指向 Self 的引用计数指针。
 <a href=#488 id=488 data-nosnippet>488</a>    ///     fn me(&amp;self) -&gt; Rc&lt;Self&gt; {
 <a href=#489 id=489 data-nosnippet>489</a>    ///         self.me.upgrade().unwrap()
 <a href=#490 id=490 data-nosnippet>490</a>    ///     }
@@ -509,7 +509,7 @@
 <a href=#509 id=509 data-nosnippet>509</a>    ///
 <a href=#510 id=510 data-nosnippet>510</a>    /// let mut five = Rc::&lt;u32&gt;::new_uninit();
 <a href=#511 id=511 data-nosnippet>511</a>    ///
-<a href=#512 id=512 data-nosnippet>512</a>    /// // Deferred initialization:
+<a href=#512 id=512 data-nosnippet>512</a>    /// // 延迟初始化（先创建，之后再写入值）：
 <a href=#513 id=513 data-nosnippet>513</a>    /// Rc::get_mut(&amp;mut five).unwrap().write(5);
 <a href=#514 id=514 data-nosnippet>514</a>    ///
 <a href=#515 id=515 data-nosnippet>515</a>    /// let five = unsafe { five.assume_init() };
@@ -599,7 +599,7 @@
 <a href=#599 id=599 data-nosnippet>599</a>    ///
 <a href=#600 id=600 data-nosnippet>600</a>    /// let mut five = Rc::&lt;u32&gt;::try_new_uninit()?;
 <a href=#601 id=601 data-nosnippet>601</a>    ///
-<a href=#602 id=602 data-nosnippet>602</a>    /// // Deferred initialization:
+<a href=#602 id=602 data-nosnippet>602</a>    /// // 延迟初始化：
 <a href=#603 id=603 data-nosnippet>603</a>    /// Rc::get_mut(&amp;mut five).unwrap().write(5);
 <a href=#604 id=604 data-nosnippet>604</a>    ///
 <a href=#605 id=605 data-nosnippet>605</a>    /// let five = unsafe { five.assume_init() };
@@ -702,7 +702,7 @@
 <a href=#702 id=702 data-nosnippet>702</a>    /// let mut five = Rc::&lt;u32, _&gt;::new_uninit_in(System);
 <a href=#703 id=703 data-nosnippet>703</a>    ///
 <a href=#704 id=704 data-nosnippet>704</a>    /// let five = unsafe {
-<a href=#705 id=705 data-nosnippet>705</a>    ///     // Deferred initialization:
+<a href=#705 id=705 data-nosnippet>705</a>    ///     // 延迟初始化：
 <a href=#706 id=706 data-nosnippet>706</a>    ///     Rc::get_mut_unchecked(&amp;mut five).as_mut_ptr().write(5);
 <a href=#707 id=707 data-nosnippet>707</a>    ///
 <a href=#708 id=708 data-nosnippet>708</a>    ///     five.assume_init()
@@ -884,7 +884,7 @@
 <a href=#884 id=884 data-nosnippet>884</a>    /// let mut five = Rc::&lt;u32, _&gt;::try_new_uninit_in(System)?;
 <a href=#885 id=885 data-nosnippet>885</a>    ///
 <a href=#886 id=886 data-nosnippet>886</a>    /// let five = unsafe {
-<a href=#887 id=887 data-nosnippet>887</a>    ///     // Deferred initialization:
+<a href=#887 id=887 data-nosnippet>887</a>    ///     // 延迟初始化：
 <a href=#888 id=888 data-nosnippet>888</a>    ///     Rc::get_mut_unchecked(&amp;mut five).as_mut_ptr().write(5);
 <a href=#889 id=889 data-nosnippet>889</a>    ///
 <a href=#890 id=890 data-nosnippet>890</a>    ///     five.assume_init()
@@ -1149,7 +1149,7 @@
 <a href=#1149 id=1149 data-nosnippet>1149</a>    ///
 <a href=#1150 id=1150 data-nosnippet>1150</a>    /// let mut values = Rc::&lt;[u32]&gt;::new_uninit_slice(3);
 <a href=#1151 id=1151 data-nosnippet>1151</a>    ///
-<a href=#1152 id=1152 data-nosnippet>1152</a>    /// // Deferred initialization:
+<a href=#1152 id=1152 data-nosnippet>1152</a>    /// // 延迟初始化：
 <a href=#1153 id=1153 data-nosnippet>1153</a>    /// let data = Rc::get_mut(&amp;mut values).unwrap();
 <a href=#1154 id=1154 data-nosnippet>1154</a>    /// data[0].write(1);
 <a href=#1155 id=1155 data-nosnippet>1155</a>    /// data[1].write(2);
@@ -1215,7 +1215,7 @@
 <a href=#1215 id=1215 data-nosnippet>1215</a>    /// let mut values = Rc::&lt;[u32], _&gt;::new_uninit_slice_in(3, System);
 <a href=#1216 id=1216 data-nosnippet>1216</a>    ///
 <a href=#1217 id=1217 data-nosnippet>1217</a>    /// let values = unsafe {
-<a href=#1218 id=1218 data-nosnippet>1218</a>    ///     // Deferred initialization:
+<a href=#1218 id=1218 data-nosnippet>1218</a>    ///     // 延迟初始化：
 <a href=#1219 id=1219 data-nosnippet>1219</a>    ///     Rc::get_mut_unchecked(&amp;mut values)[0].as_mut_ptr().write(1);
 <a href=#1220 id=1220 data-nosnippet>1220</a>    ///     Rc::get_mut_unchecked(&amp;mut values)[1].as_mut_ptr().write(2);
 <a href=#1221 id=1221 data-nosnippet>1221</a>    ///     Rc::get_mut_unchecked(&amp;mut values)[2].as_mut_ptr().write(3);
@@ -1325,7 +1325,7 @@
 <a href=#1325 id=1325 data-nosnippet>1325</a>    ///
 <a href=#1326 id=1326 data-nosnippet>1326</a>    /// let mut five = Rc::&lt;u32&gt;::new_uninit();
 <a href=#1327 id=1327 data-nosnippet>1327</a>    ///
-<a href=#1328 id=1328 data-nosnippet>1328</a>    /// // Deferred initialization:
+<a href=#1328 id=1328 data-nosnippet>1328</a>    /// // 延迟初始化：
 <a href=#1329 id=1329 data-nosnippet>1329</a>    /// Rc::get_mut(&amp;mut five).unwrap().write(5);
 <a href=#1330 id=1330 data-nosnippet>1330</a>    ///
 <a href=#1331 id=1331 data-nosnippet>1331</a>    /// let five = unsafe { five.assume_init() };
@@ -1458,7 +1458,7 @@
 <a href=#1458 id=1458 data-nosnippet>1458</a>    ///
 <a href=#1459 id=1459 data-nosnippet>1459</a>    /// let mut values = Rc::&lt;[u32]&gt;::new_uninit_slice(3);
 <a href=#1460 id=1460 data-nosnippet>1460</a>    ///
-<a href=#1461 id=1461 data-nosnippet>1461</a>    /// // Deferred initialization:
+<a href=#1461 id=1461 data-nosnippet>1461</a>    /// // 延迟初始化：
 <a href=#1462 id=1462 data-nosnippet>1462</a>    /// let data = Rc::get_mut(&amp;mut values).unwrap();
 <a href=#1463 id=1463 data-nosnippet>1463</a>    /// data[0].write(1);
 <a href=#1464 id=1464 data-nosnippet>1464</a>    /// data[1].write(2);
@@ -1519,14 +1519,14 @@
 <a href=#1519 id=1519 data-nosnippet>1519</a>    /// let x_ptr = Rc::into_raw(x);
 <a href=#1520 id=1520 data-nosnippet>1520</a>    ///
 <a href=#1521 id=1521 data-nosnippet>1521</a>    /// unsafe {
-<a href=#1522 id=1522 data-nosnippet>1522</a>    ///     // Convert back to an `Rc` to prevent leak.
+<a href=#1522 id=1522 data-nosnippet>1522</a>    ///     // 转回 `Rc`，避免内存泄漏（内存一直没被释放）。
 <a href=#1523 id=1523 data-nosnippet>1523</a>    ///     let x = Rc::from_raw(x_ptr);
 <a href=#1524 id=1524 data-nosnippet>1524</a>    ///     assert_eq!(&amp;*x, "hello");
 <a href=#1525 id=1525 data-nosnippet>1525</a>    ///
-<a href=#1526 id=1526 data-nosnippet>1526</a>    ///     // Further calls to `Rc::from_raw(x_ptr)` would be memory-unsafe.
+<a href=#1526 id=1526 data-nosnippet>1526</a>    ///     // 再调用 `Rc::from_raw(x_ptr)` 就是内存不安全的（可能访问无效的内存）。
 <a href=#1527 id=1527 data-nosnippet>1527</a>    /// }
 <a href=#1528 id=1528 data-nosnippet>1528</a>    ///
-<a href=#1529 id=1529 data-nosnippet>1529</a>    /// // The memory was freed when `x` went out of scope above, so `x_ptr` is now dangling!
+<a href=#1529 id=1529 data-nosnippet>1529</a>    /// // 上面 `x` 离开作用域（所在代码块结束）时，这块内存已经被释放了，所以 `x_ptr` 现在悬空（指向已释放的内存）！
 <a href=#1530 id=1530 data-nosnippet>1530</a>    /// ```
 <a href=#1531 id=1531 data-nosnippet>1531</a>    ///
 <a href=#1532 id=1532 data-nosnippet>1532</a>    /// 把切片转换回它原来的数组：
@@ -1672,7 +1672,7 @@
 <a href=#1672 id=1672 data-nosnippet>1672</a>    /// unsafe {
 <a href=#1673 id=1673 data-nosnippet>1673</a>    ///     assert_eq!(2, Rc::strong_count_from_raw(ptr));
 <a href=#1674 id=1674 data-nosnippet>1674</a>    ///
-<a href=#1675 id=1675 data-nosnippet>1675</a>    ///     // Convert back to an `Rc` to avoid leaking memory.
+<a href=#1675 id=1675 data-nosnippet>1675</a>    ///     // 转回 `Rc`，避免内存泄漏。
 <a href=#1676 id=1676 data-nosnippet>1676</a>    ///     let five = Rc::from_raw(ptr);
 <a href=#1677 id=1677 data-nosnippet>1677</a>    ///     assert_eq!(2, Rc::strong_count(&amp;five));
 <a href=#1678 id=1678 data-nosnippet>1678</a>    /// }
@@ -1803,14 +1803,14 @@
 <a href=#1803 id=1803 data-nosnippet>1803</a>    /// let (x_ptr, _alloc) = Rc::into_raw_with_allocator(x);
 <a href=#1804 id=1804 data-nosnippet>1804</a>    ///
 <a href=#1805 id=1805 data-nosnippet>1805</a>    /// unsafe {
-<a href=#1806 id=1806 data-nosnippet>1806</a>    ///     // Convert back to an `Rc` to prevent leak.
+<a href=#1806 id=1806 data-nosnippet>1806</a>    ///     // 转回 `Rc`，避免内存泄漏（内存一直没被释放）。
 <a href=#1807 id=1807 data-nosnippet>1807</a>    ///     let x = Rc::from_raw_in(x_ptr, System);
 <a href=#1808 id=1808 data-nosnippet>1808</a>    ///     assert_eq!(&amp;*x, "hello");
 <a href=#1809 id=1809 data-nosnippet>1809</a>    ///
-<a href=#1810 id=1810 data-nosnippet>1810</a>    ///     // Further calls to `Rc::from_raw(x_ptr)` would be memory-unsafe.
+<a href=#1810 id=1810 data-nosnippet>1810</a>    ///     // 再调用 `Rc::from_raw(x_ptr)` 就是内存不安全的（可能访问无效的内存）。
 <a href=#1811 id=1811 data-nosnippet>1811</a>    /// }
 <a href=#1812 id=1812 data-nosnippet>1812</a>    ///
-<a href=#1813 id=1813 data-nosnippet>1813</a>    /// // The memory was freed when `x` went out of scope above, so `x_ptr` is now dangling!
+<a href=#1813 id=1813 data-nosnippet>1813</a>    /// // 上面 `x` 离开作用域（所在代码块结束）时，这块内存已经被释放了，所以 `x_ptr` 现在悬空（指向已释放的内存）！
 <a href=#1814 id=1814 data-nosnippet>1814</a>    /// ```
 <a href=#1815 id=1815 data-nosnippet>1815</a>    ///
 <a href=#1816 id=1816 data-nosnippet>1816</a>    /// 把切片（一段连续的元素）转回原来的数组：
@@ -2017,7 +2017,7 @@
 <a href=#2017 id=2017 data-nosnippet>2017</a>    /// assert!(!Rc::is_unique(&amp;x));
 <a href=#2018 id=2018 data-nosnippet>2018</a>    /// drop(y);
 <a href=#2019 id=2019 data-nosnippet>2019</a>    ///
-<a href=#2020 id=2020 data-nosnippet>2020</a>    /// // Weak references also count, because they could be upgraded at any time.
+<a href=#2020 id=2020 data-nosnippet>2020</a>    /// // Weak 引用也要算在内，因为它们随时都可能被升级（变回强引用）。
 <a href=#2021 id=2021 data-nosnippet>2021</a>    /// let z = Rc::downgrade(&amp;x);
 <a href=#2022 id=2022 data-nosnippet>2022</a>    /// assert!(!Rc::is_unique(&amp;x));
 <a href=#2023 id=2023 data-nosnippet>2023</a>    /// ```
@@ -2121,10 +2121,10 @@
 <a href=#2121 id=2121 data-nosnippet>2121</a>    /// let x: Rc&lt;str&gt; = Rc::from("Hello, world!");
 <a href=#2122 id=2122 data-nosnippet>2122</a>    /// let mut y: Rc&lt;[u8]&gt; = x.clone().into();
 <a href=#2123 id=2123 data-nosnippet>2123</a>    /// unsafe {
-<a href=#2124 id=2124 data-nosnippet>2124</a>    ///     // this is Undefined Behavior, because x's inner type is str, not [u8]
-<a href=#2125 id=2125 data-nosnippet>2125</a>    ///     Rc::get_mut_unchecked(&amp;mut y).fill(0xff); // 0xff is invalid in UTF-8
+<a href=#2124 id=2124 data-nosnippet>2124</a>    ///     // 这是未定义行为（不保证结果的操作），因为 x 里面的类型是 str，而不是 [u8]
+<a href=#2125 id=2125 data-nosnippet>2125</a>    ///     Rc::get_mut_unchecked(&amp;mut y).fill(0xff); // 0xff 在 UTF-8 中是无效的
 <a href=#2126 id=2126 data-nosnippet>2126</a>    /// }
-<a href=#2127 id=2127 data-nosnippet>2127</a>    /// println!("{}", &amp;*x); // Invalid UTF-8 in a str
+<a href=#2127 id=2127 data-nosnippet>2127</a>    /// println!("{}", &amp;*x); // str 里装有无效的 UTF-8
 <a href=#2128 id=2128 data-nosnippet>2128</a>    /// ```
 <a href=#2129 id=2129 data-nosnippet>2129</a>    /// 其他指向同一块分配的内存的 `Rc` 指针，必须是完全相同的类型，包括生命周期。
 <a href=#2130 id=2130 data-nosnippet>2130</a>    /// ```no_run
@@ -2137,12 +2137,12 @@
 <a href=#2137 id=2137 data-nosnippet>2137</a>    ///     let s = String::from("Oh, no!");
 <a href=#2138 id=2138 data-nosnippet>2138</a>    ///     let mut y: Rc&lt;&amp;str&gt; = x.clone();
 <a href=#2139 id=2139 data-nosnippet>2139</a>    ///     unsafe {
-<a href=#2140 id=2140 data-nosnippet>2140</a>    ///         // this is Undefined Behavior, because x's inner type
-<a href=#2141 id=2141 data-nosnippet>2141</a>    ///         // is &amp;'long str, not &amp;'short str
+<a href=#2140 id=2140 data-nosnippet>2140</a>    ///         // 这是未定义行为（不保证结果的操作），因为 x 里面的类型
+<a href=#2141 id=2141 data-nosnippet>2141</a>    ///         // 是 &amp;'long str，而不是 &amp;'short str
 <a href=#2142 id=2142 data-nosnippet>2142</a>    ///         *Rc::get_mut_unchecked(&amp;mut y) = &amp;s;
 <a href=#2143 id=2143 data-nosnippet>2143</a>    ///     }
 <a href=#2144 id=2144 data-nosnippet>2144</a>    /// }
-<a href=#2145 id=2145 data-nosnippet>2145</a>    /// println!("{}", &amp;*x); // Use-after-free
+<a href=#2145 id=2145 data-nosnippet>2145</a>    /// println!("{}", &amp;*x); // 释放后使用（用了已经释放的内存）
 <a href=#2146 id=2146 data-nosnippet>2146</a>    /// ```
 <a href=#2147 id=2147 data-nosnippet>2147</a>    </span><span class="attr">#[inline]
 <a href=#2148 id=2148 data-nosnippet>2148</a>    #[unstable(feature = <span class="string">"get_mut_unchecked"</span>, issue = <span class="string">"63292"</span>)]
@@ -2200,13 +2200,13 @@
 <a href=#2200 id=2200 data-nosnippet>2200</a>    ///
 <a href=#2201 id=2201 data-nosnippet>2201</a>    /// let mut data = Rc::new(5);
 <a href=#2202 id=2202 data-nosnippet>2202</a>    ///
-<a href=#2203 id=2203 data-nosnippet>2203</a>    /// *Rc::make_mut(&amp;mut data) += 1;         // Won't clone anything
-<a href=#2204 id=2204 data-nosnippet>2204</a>    /// let mut other_data = Rc::clone(&amp;data); // Won't clone inner data
-<a href=#2205 id=2205 data-nosnippet>2205</a>    /// *Rc::make_mut(&amp;mut data) += 1;         // Clones inner data
-<a href=#2206 id=2206 data-nosnippet>2206</a>    /// *Rc::make_mut(&amp;mut data) += 1;         // Won't clone anything
-<a href=#2207 id=2207 data-nosnippet>2207</a>    /// *Rc::make_mut(&amp;mut other_data) *= 2;   // Won't clone anything
+<a href=#2203 id=2203 data-nosnippet>2203</a>    /// *Rc::make_mut(&amp;mut data) += 1;         // 不会克隆任何东西
+<a href=#2204 id=2204 data-nosnippet>2204</a>    /// let mut other_data = Rc::clone(&amp;data); // 不会克隆内部的数据
+<a href=#2205 id=2205 data-nosnippet>2205</a>    /// *Rc::make_mut(&amp;mut data) += 1;         // 会克隆内部的数据
+<a href=#2206 id=2206 data-nosnippet>2206</a>    /// *Rc::make_mut(&amp;mut data) += 1;         // 不会克隆任何东西
+<a href=#2207 id=2207 data-nosnippet>2207</a>    /// *Rc::make_mut(&amp;mut other_data) *= 2;   // 不会克隆任何东西
 <a href=#2208 id=2208 data-nosnippet>2208</a>    ///
-<a href=#2209 id=2209 data-nosnippet>2209</a>    /// // Now `data` and `other_data` point to different allocations.
+<a href=#2209 id=2209 data-nosnippet>2209</a>    /// // 现在 `data` 和 `other_data` 指向不同的分配（各自一块内存）。
 <a href=#2210 id=2210 data-nosnippet>2210</a>    /// assert_eq!(*data, 8);
 <a href=#2211 id=2211 data-nosnippet>2211</a>    /// assert_eq!(*other_data, 12);
 <a href=#2212 id=2212 data-nosnippet>2212</a>    /// ```
@@ -2292,16 +2292,16 @@
 <a href=#2292 id=2292 data-nosnippet>2292</a>    ///
 <a href=#2293 id=2293 data-nosnippet>2293</a>    /// let rc = Rc::new(inner);
 <a href=#2294 id=2294 data-nosnippet>2294</a>    /// let inner = Rc::unwrap_or_clone(rc);
-<a href=#2295 id=2295 data-nosnippet>2295</a>    /// // The inner value was not cloned
+<a href=#2295 id=2295 data-nosnippet>2295</a>    /// // 内部的值没有被克隆
 <a href=#2296 id=2296 data-nosnippet>2296</a>    /// assert!(ptr::eq(ptr, inner.as_ptr()));
 <a href=#2297 id=2297 data-nosnippet>2297</a>    ///
 <a href=#2298 id=2298 data-nosnippet>2298</a>    /// let rc = Rc::new(inner);
 <a href=#2299 id=2299 data-nosnippet>2299</a>    /// let rc2 = rc.clone();
 <a href=#2300 id=2300 data-nosnippet>2300</a>    /// let inner = Rc::unwrap_or_clone(rc);
-<a href=#2301 id=2301 data-nosnippet>2301</a>    /// // Because there were 2 references, we had to clone the inner value.
+<a href=#2301 id=2301 data-nosnippet>2301</a>    /// // 因为有 2 个引用，所以不得不克隆内部的值。
 <a href=#2302 id=2302 data-nosnippet>2302</a>    /// assert!(!ptr::eq(ptr, inner.as_ptr()));
-<a href=#2303 id=2303 data-nosnippet>2303</a>    /// // `rc2` is the last reference, so when we unwrap it we get back
-<a href=#2304 id=2304 data-nosnippet>2304</a>    /// // the original `String`.
+<a href=#2303 id=2303 data-nosnippet>2303</a>    /// // `rc2` 是最后一个引用，所以对它解包（取出里面的值）时，拿回来的是
+<a href=#2304 id=2304 data-nosnippet>2304</a>    /// // 原来的那个 `String`。
 <a href=#2305 id=2305 data-nosnippet>2305</a>    /// let inner = Rc::unwrap_or_clone(rc2);
 <a href=#2306 id=2306 data-nosnippet>2306</a>    /// assert!(ptr::eq(ptr, inner.as_ptr()));
 <a href=#2307 id=2307 data-nosnippet>2307</a>    /// ```
@@ -2651,8 +2651,8 @@
 <a href=#2651 id=2651 data-nosnippet>2651</a>    /// let foo  = Rc::new(Foo);
 <a href=#2652 id=2652 data-nosnippet>2652</a>    /// let foo2 = Rc::clone(&amp;foo);
 <a href=#2653 id=2653 data-nosnippet>2653</a>    ///
-<a href=#2654 id=2654 data-nosnippet>2654</a>    /// drop(foo);    // Doesn't print anything
-<a href=#2655 id=2655 data-nosnippet>2655</a>    /// drop(foo2);   // Prints "dropped!"
+<a href=#2654 id=2654 data-nosnippet>2654</a>    /// drop(foo);    // 不会打印任何东西
+<a href=#2655 id=2655 data-nosnippet>2655</a>    /// drop(foo2);   // 打印 "dropped!"
 <a href=#2656 id=2656 data-nosnippet>2656</a>    /// ```
 <a href=#2657 id=2657 data-nosnippet>2657</a>    </span><span class="attr">#[inline]
 <a href=#2658 id=2658 data-nosnippet>2658</a>    </span><span class="kw">fn </span>drop(<span class="kw-2">&amp;mut </span><span class="self">self</span>) {
@@ -3276,8 +3276,8 @@
 <a href=#3276 id=3276 data-nosnippet>3276</a>    /// ```rust
 <a href=#3277 id=3277 data-nosnippet>3277</a>    /// # use std::rc::Rc;
 <a href=#3278 id=3278 data-nosnippet>3278</a>    /// let evens: Rc&lt;[u8]&gt; = (0..10).filter(|&amp;x| x % 2 == 0)
-<a href=#3279 id=3279 data-nosnippet>3279</a>    ///     .collect::&lt;Vec&lt;_&gt;&gt;() // The first set of allocations happens here.
-<a href=#3280 id=3280 data-nosnippet>3280</a>    ///     .into(); // A second allocation for `Rc&lt;[T]&gt;` happens here.
+<a href=#3279 id=3279 data-nosnippet>3279</a>    ///     .collect::&lt;Vec&lt;_&gt;&gt;() // 第一组内存分配（申请内存）就发生在这里。
+<a href=#3280 id=3280 data-nosnippet>3280</a>    ///     .into(); // 这里发生第二次分配，是为 `Rc&lt;[T]&gt;` 做的。
 <a href=#3281 id=3281 data-nosnippet>3281</a>    /// # assert_eq!(&amp;*evens, &amp;[0, 2, 4, 6, 8]);
 <a href=#3282 id=3282 data-nosnippet>3282</a>    /// ```
 <a href=#3283 id=3283 data-nosnippet>3283</a>    ///
@@ -3291,7 +3291,7 @@
 <a href=#3291 id=3291 data-nosnippet>3291</a>    ///
 <a href=#3292 id=3292 data-nosnippet>3292</a>    /// ```rust
 <a href=#3293 id=3293 data-nosnippet>3293</a>    /// # use std::rc::Rc;
-<a href=#3294 id=3294 data-nosnippet>3294</a>    /// let evens: Rc&lt;[u8]&gt; = (0..10).collect(); // Just a single allocation happens here.
+<a href=#3294 id=3294 data-nosnippet>3294</a>    /// let evens: Rc&lt;[u8]&gt; = (0..10).collect(); // 这里只发生一次分配。
 <a href=#3295 id=3295 data-nosnippet>3295</a>    /// # assert_eq!(&amp;*evens, &amp;*(0..10).collect::&lt;Vec&lt;_&gt;&gt;());
 <a href=#3296 id=3296 data-nosnippet>3296</a>    /// ```
 <a href=#3297 id=3297 data-nosnippet>3297</a>    </span><span class="kw">fn </span>from_iter&lt;I: IntoIterator&lt;Item = T&gt;&gt;(iter: I) -&gt; <span class="self">Self </span>{
@@ -3482,7 +3482,7 @@
 <a href=#3482 id=3482 data-nosnippet>3482</a>    ///
 <a href=#3483 id=3483 data-nosnippet>3483</a>    /// drop(strong);
 <a href=#3484 id=3484 data-nosnippet>3484</a>    ///
-<a href=#3485 id=3485 data-nosnippet>3485</a>    /// // Decrement the last weak count.
+<a href=#3485 id=3485 data-nosnippet>3485</a>    /// // 把最后的弱引用计数减 1。
 <a href=#3486 id=3486 data-nosnippet>3486</a>    /// assert!(unsafe { Weak::from_raw(raw_2) }.upgrade().is_none());
 <a href=#3487 id=3487 data-nosnippet>3487</a>    /// ```
 <a href=#3488 id=3488 data-nosnippet>3488</a>    ///
@@ -3551,14 +3551,14 @@
 <a href=#3551 id=3551 data-nosnippet>3551</a>    ///
 <a href=#3552 id=3552 data-nosnippet>3552</a>    /// let strong = Rc::new("hello".to_owned());
 <a href=#3553 id=3553 data-nosnippet>3553</a>    /// let weak = Rc::downgrade(&amp;strong);
-<a href=#3554 id=3554 data-nosnippet>3554</a>    /// // Both point to the same object
+<a href=#3554 id=3554 data-nosnippet>3554</a>    /// // 两者指向同一个对象
 <a href=#3555 id=3555 data-nosnippet>3555</a>    /// assert!(ptr::eq(&amp;*strong, weak.as_ptr()));
-<a href=#3556 id=3556 data-nosnippet>3556</a>    /// // The strong here keeps it alive, so we can still access the object.
+<a href=#3556 id=3556 data-nosnippet>3556</a>    /// // 这里的 strong 让它保持存活，所以我们仍然可以访问这个对象。
 <a href=#3557 id=3557 data-nosnippet>3557</a>    /// assert_eq!("hello", unsafe { &amp;*weak.as_ptr() });
 <a href=#3558 id=3558 data-nosnippet>3558</a>    ///
 <a href=#3559 id=3559 data-nosnippet>3559</a>    /// drop(strong);
-<a href=#3560 id=3560 data-nosnippet>3560</a>    /// // But not any more. We can do weak.as_ptr(), but accessing the pointer would lead to
-<a href=#3561 id=3561 data-nosnippet>3561</a>    /// // undefined behavior.
+<a href=#3560 id=3560 data-nosnippet>3560</a>    /// // 但现在不行了。我们还是可以写 weak.as_ptr()，但访问这个指针会导致
+<a href=#3561 id=3561 data-nosnippet>3561</a>    /// // 未定义行为（不保证结果的操作）。
 <a href=#3562 id=3562 data-nosnippet>3562</a>    /// // assert_eq!("hello", unsafe { &amp;*weak.as_ptr() });
 <a href=#3563 id=3563 data-nosnippet>3563</a>    /// ```
 <a href=#3564 id=3564 data-nosnippet>3564</a>    ///
@@ -3655,7 +3655,7 @@
 <a href=#3655 id=3655 data-nosnippet>3655</a>    ///
 <a href=#3656 id=3656 data-nosnippet>3656</a>    /// drop(strong);
 <a href=#3657 id=3657 data-nosnippet>3657</a>    ///
-<a href=#3658 id=3658 data-nosnippet>3658</a>    /// // Decrement the last weak count.
+<a href=#3658 id=3658 data-nosnippet>3658</a>    /// // 把最后的弱引用计数减 1。
 <a href=#3659 id=3659 data-nosnippet>3659</a>    /// assert!(unsafe { Weak::from_raw(raw_2) }.upgrade().is_none());
 <a href=#3660 id=3660 data-nosnippet>3660</a>    /// ```
 <a href=#3661 id=3661 data-nosnippet>3661</a>    ///
@@ -3706,7 +3706,7 @@
 <a href=#3706 id=3706 data-nosnippet>3706</a>    /// let strong_five: Option&lt;Rc&lt;_&gt;&gt; = weak_five.upgrade();
 <a href=#3707 id=3707 data-nosnippet>3707</a>    /// assert!(strong_five.is_some());
 <a href=#3708 id=3708 data-nosnippet>3708</a>    ///
-<a href=#3709 id=3709 data-nosnippet>3709</a>    /// // Destroy all strong pointers.
+<a href=#3709 id=3709 data-nosnippet>3709</a>    /// // 销毁所有强指针。
 <a href=#3710 id=3710 data-nosnippet>3710</a>    /// drop(strong_five);
 <a href=#3711 id=3711 data-nosnippet>3711</a>    /// drop(five);
 <a href=#3712 id=3712 data-nosnippet>3712</a>    ///
@@ -3845,8 +3845,8 @@
 <a href=#3845 id=3845 data-nosnippet>3845</a>    /// let weak_foo = Rc::downgrade(&amp;foo);
 <a href=#3846 id=3846 data-nosnippet>3846</a>    /// let other_weak_foo = Weak::clone(&amp;weak_foo);
 <a href=#3847 id=3847 data-nosnippet>3847</a>    ///
-<a href=#3848 id=3848 data-nosnippet>3848</a>    /// drop(weak_foo);   // Doesn't print anything
-<a href=#3849 id=3849 data-nosnippet>3849</a>    /// drop(foo);        // Prints "dropped!"
+<a href=#3848 id=3848 data-nosnippet>3848</a>    /// drop(weak_foo);   // 不会打印任何东西
+<a href=#3849 id=3849 data-nosnippet>3849</a>    /// drop(foo);        // 打印 "dropped!"
 <a href=#3850 id=3850 data-nosnippet>3850</a>    ///
 <a href=#3851 id=3851 data-nosnippet>3851</a>    /// assert!(other_weak_foo.upgrade().is_none());
 <a href=#3852 id=3852 data-nosnippet>3852</a>    /// ```

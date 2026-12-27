@@ -47,7 +47,7 @@
 <span class="kw">use </span>std::hash::Hash;
 
 <span class="kw">pub struct </span>HashMap&lt;K, V&gt; {
-    <span class="comment">// fields omitted
+    <span class="comment">// 字段省略
 </span>}
 
 <span class="kw">impl</span>&lt;K, V&gt; HashMap&lt;K, V&gt; {
@@ -64,7 +64,7 @@
     {
         <span class="comment">// ...
     </span>}
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::borrow::Borrow;%0A++++use+std::hash::Hash;%0A++++%0A++++pub+struct+HashMap%3CK,+V%3E+%7B%0A++++marker:+::std::marker::PhantomData%3C(K,+V)%3E,%0A++++++++//+fields+omitted%0A++++%7D%0A++++%0A++++impl%3CK,+V%3E+HashMap%3CK,+V%3E+%7B%0A++++++++pub+fn+insert(%26self,+key:+K,+value:+V)+-%3E+Option%3CV%3E%0A++++++++where+K:+Hash+%2B+Eq%0A++++++++%7B%0A++++unimplemented!()%0A++++++++++++//+...%0A++++++++%7D%0A++++%0A++++++++pub+fn+get%3CQ%3E(%26self,+k:+%26Q)+-%3E+Option%3C%26V%3E%0A++++++++where%0A++++++++++++K:+Borrow%3CQ%3E,%0A++++++++++++Q:+Hash+%2B+Eq+%2B+?Sized%0A++++++++%7B%0A++++unimplemented!()%0A++++++++++++//+...%0A++++++++%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::borrow::Borrow;%0A++++use+std::hash::Hash;%0A++++%0A++++pub+struct+HashMap%3CK,+V%3E+%7B%0A++++marker:+::std::marker::PhantomData%3C(K,+V)%3E,%0A++++++++//+%E5%AD%97%E6%AE%B5%E7%9C%81%E7%95%A5%0A++++%7D%0A++++%0A++++impl%3CK,+V%3E+HashMap%3CK,+V%3E+%7B%0A++++++++pub+fn+insert(%26self,+key:+K,+value:+V)+-%3E+Option%3CV%3E%0A++++++++where+K:+Hash+%2B+Eq%0A++++++++%7B%0A++++unimplemented!()%0A++++++++++++//+...%0A++++++++%7D%0A++++%0A++++++++pub+fn+get%3CQ%3E(%26self,+k:+%26Q)+-%3E+Option%3C%26V%3E%0A++++++++where%0A++++++++++++K:+Borrow%3CQ%3E,%0A++++++++++++Q:+Hash+%2B+Eq+%2B+?Sized%0A++++++++%7B%0A++++unimplemented!()%0A++++++++++++//+...%0A++++++++%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
 <p>整个哈希表对键的类型 <code>K</code> 是泛型的（可以让同一份代码适用于多种类型）。由于这些键
 要存放在哈希表里，所以这个类型必须拥有键的数据。
 插入键值对时，哈希表会拿到一个这样的 <code>K</code>，它需要

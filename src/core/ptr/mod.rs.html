@@ -338,21 +338,21 @@
 <a href=#338 id=338 data-nosnippet>338</a>//! 把带标记的指针表示成一个真正的指针而不是 `usize`*。例如：
 <a href=#339 id=339 data-nosnippet>339</a>//!
 <a href=#340 id=340 data-nosnippet>340</a>//! ```
-<a href=#341 id=341 data-nosnippet>341</a>//! // A flag we want to pack into our pointer
+<a href=#341 id=341 data-nosnippet>341</a>//! // 一个我们想打包进指针里的标志位
 <a href=#342 id=342 data-nosnippet>342</a>//! static HAS_DATA: usize = 0x1;
 <a href=#343 id=343 data-nosnippet>343</a>//! static FLAG_MASK: usize = !HAS_DATA;
 <a href=#344 id=344 data-nosnippet>344</a>//!
-<a href=#345 id=345 data-nosnippet>345</a>//! // Our value, which must have enough alignment to have spare least-significant-bits.
+<a href=#345 id=345 data-nosnippet>345</a>//! // 我们的值，它必须有足够大的对齐要求，才能空出几个最低位来用。
 <a href=#346 id=346 data-nosnippet>346</a>//! let my_precious_data: u32 = 17;
 <a href=#347 id=347 data-nosnippet>347</a>//! assert!(align_of::&lt;u32&gt;() &gt; 1);
 <a href=#348 id=348 data-nosnippet>348</a>//!
-<a href=#349 id=349 data-nosnippet>349</a>//! // Create a tagged pointer
+<a href=#349 id=349 data-nosnippet>349</a>//! // 创建一个带标记的指针
 <a href=#350 id=350 data-nosnippet>350</a>//! let ptr = &amp;my_precious_data as *const u32;
 <a href=#351 id=351 data-nosnippet>351</a>//! let tagged = ptr.map_addr(|addr| addr | HAS_DATA);
 <a href=#352 id=352 data-nosnippet>352</a>//!
-<a href=#353 id=353 data-nosnippet>353</a>//! // Check the flag:
+<a href=#353 id=353 data-nosnippet>353</a>//! // 检查这个标志位：
 <a href=#354 id=354 data-nosnippet>354</a>//! if tagged.addr() &amp; HAS_DATA != 0 {
-<a href=#355 id=355 data-nosnippet>355</a>//!     // Untag and read the pointer
+<a href=#355 id=355 data-nosnippet>355</a>//!     // 去掉标记并读取这个指针
 <a href=#356 id=356 data-nosnippet>356</a>//!     let data = unsafe { *tagged.map_addr(|addr| addr &amp; FLAG_MASK) };
 <a href=#357 id=357 data-nosnippet>357</a>//!     assert_eq!(data, 17);
 <a href=#358 id=358 data-nosnippet>358</a>//! } else {
@@ -511,30 +511,30 @@
 <a href=#511 id=511 data-nosnippet>511</a>/// ```
 <a href=#512 id=512 data-nosnippet>512</a>/// use std::ptr;
 <a href=#513 id=513 data-nosnippet>513</a>///
-<a href=#514 id=514 data-nosnippet>514</a>/// /// Moves all the elements of `src` into `dst`, leaving `src` empty.
+<a href=#514 id=514 data-nosnippet>514</a>/// /// 把 `src` 的所有元素移动到 `dst` 里，让 `src` 变空。
 <a href=#515 id=515 data-nosnippet>515</a>/// fn append&lt;T&gt;(dst: &amp;mut Vec&lt;T&gt;, src: &amp;mut Vec&lt;T&gt;) {
 <a href=#516 id=516 data-nosnippet>516</a>///     let src_len = src.len();
 <a href=#517 id=517 data-nosnippet>517</a>///     let dst_len = dst.len();
 <a href=#518 id=518 data-nosnippet>518</a>///
-<a href=#519 id=519 data-nosnippet>519</a>///     // Ensure that `dst` has enough capacity to hold all of `src`.
+<a href=#519 id=519 data-nosnippet>519</a>///     // 确保 `dst` 有足够的容量容纳 `src` 的全部内容。
 <a href=#520 id=520 data-nosnippet>520</a>///     dst.reserve(src_len);
 <a href=#521 id=521 data-nosnippet>521</a>///
 <a href=#522 id=522 data-nosnippet>522</a>///     unsafe {
-<a href=#523 id=523 data-nosnippet>523</a>///         // The call to add is always safe because `Vec` will never
-<a href=#524 id=524 data-nosnippet>524</a>///         // allocate more than `isize::MAX` bytes.
+<a href=#523 id=523 data-nosnippet>523</a>///         // 调用 add 总是安全的，因为 `Vec` 永远不会
+<a href=#524 id=524 data-nosnippet>524</a>///         // 分配超过 `isize::MAX` 字节的内存。
 <a href=#525 id=525 data-nosnippet>525</a>///         let dst_ptr = dst.as_mut_ptr().add(dst_len);
 <a href=#526 id=526 data-nosnippet>526</a>///         let src_ptr = src.as_ptr();
 <a href=#527 id=527 data-nosnippet>527</a>///
-<a href=#528 id=528 data-nosnippet>528</a>///         // Truncate `src` without dropping its contents. We do this first,
-<a href=#529 id=529 data-nosnippet>529</a>///         // to avoid problems in case something further down panics.
+<a href=#528 id=528 data-nosnippet>528</a>///         // 截断 `src`，但不丢弃它的内容。我们先做这一步，
+<a href=#529 id=529 data-nosnippet>529</a>///         // 以免后面有地方 panic 时出问题。
 <a href=#530 id=530 data-nosnippet>530</a>///         src.set_len(0);
 <a href=#531 id=531 data-nosnippet>531</a>///
-<a href=#532 id=532 data-nosnippet>532</a>///         // The two regions cannot overlap because mutable references do
-<a href=#533 id=533 data-nosnippet>533</a>///         // not alias, and two different vectors cannot own the same
-<a href=#534 id=534 data-nosnippet>534</a>///         // memory.
+<a href=#532 id=532 data-nosnippet>532</a>///         // 这两块内存区域不可能重叠，因为可变引用不会
+<a href=#533 id=533 data-nosnippet>533</a>///         // 互为别名（指向同一块内存），而且两个不同的向量不能拥有同一块
+<a href=#534 id=534 data-nosnippet>534</a>///         // 内存。
 <a href=#535 id=535 data-nosnippet>535</a>///         ptr::copy_nonoverlapping(src_ptr, dst_ptr, src_len);
 <a href=#536 id=536 data-nosnippet>536</a>///
-<a href=#537 id=537 data-nosnippet>537</a>///         // Notify `dst` that it now holds the contents of `src`.
+<a href=#537 id=537 data-nosnippet>537</a>///         // 通知 `dst` 它现在持有 `src` 的内容了。
 <a href=#538 id=538 data-nosnippet>538</a>///         dst.set_len(dst_len + src_len);
 <a href=#539 id=539 data-nosnippet>539</a>///     }
 <a href=#540 id=540 data-nosnippet>540</a>/// }
@@ -627,21 +627,21 @@
 <a href=#627 id=627 data-nosnippet>627</a>/// ```
 <a href=#628 id=628 data-nosnippet>628</a>/// use std::ptr;
 <a href=#629 id=629 data-nosnippet>629</a>///
-<a href=#630 id=630 data-nosnippet>630</a>/// /// # Safety
+<a href=#630 id=630 data-nosnippet>630</a>/// /// # 安全要求
 <a href=#631 id=631 data-nosnippet>631</a>/// ///
-<a href=#632 id=632 data-nosnippet>632</a>/// /// * `ptr` must be correctly aligned for its type and non-zero.
-<a href=#633 id=633 data-nosnippet>633</a>/// /// * `ptr` must be valid for reads of `elts` contiguous elements of type `T`.
-<a href=#634 id=634 data-nosnippet>634</a>/// /// * Those elements must not be used after calling this function unless `T: Copy`.
+<a href=#632 id=632 data-nosnippet>632</a>/// /// * `ptr` 必须按其类型正确对齐，并且不为零。
+<a href=#633 id=633 data-nosnippet>633</a>/// /// * `ptr` 必须对读取 `elts` 个类型为 `T` 的连续元素有效。
+<a href=#634 id=634 data-nosnippet>634</a>/// /// * 调用这个函数之后，那些元素就不能再使用了，除非 `T: Copy`。
 <a href=#635 id=635 data-nosnippet>635</a>/// # #[allow(dead_code)]
 <a href=#636 id=636 data-nosnippet>636</a>/// unsafe fn from_buf_raw&lt;T&gt;(ptr: *const T, elts: usize) -&gt; Vec&lt;T&gt; {
 <a href=#637 id=637 data-nosnippet>637</a>///     let mut dst = Vec::with_capacity(elts);
 <a href=#638 id=638 data-nosnippet>638</a>///
-<a href=#639 id=639 data-nosnippet>639</a>///     // SAFETY: Our precondition ensures the source is aligned and valid,
-<a href=#640 id=640 data-nosnippet>640</a>///     // and `Vec::with_capacity` ensures that we have usable space to write them.
+<a href=#639 id=639 data-nosnippet>639</a>///     // SAFETY: 我们的前置条件保证了源数据是对齐且有效的，
+<a href=#640 id=640 data-nosnippet>640</a>///     // 而 `Vec::with_capacity` 保证了我们有可用的空间来写入它们。
 <a href=#641 id=641 data-nosnippet>641</a>///     unsafe { ptr::copy(ptr, dst.as_mut_ptr(), elts); }
 <a href=#642 id=642 data-nosnippet>642</a>///
-<a href=#643 id=643 data-nosnippet>643</a>///     // SAFETY: We created it with this much capacity earlier,
-<a href=#644 id=644 data-nosnippet>644</a>///     // and the previous `copy` has initialized these elements.
+<a href=#643 id=643 data-nosnippet>643</a>///     // SAFETY: 我们之前就是以这么大的容量创建它的，
+<a href=#644 id=644 data-nosnippet>644</a>///     // 而且前面的 `copy` 已经初始化了这些元素。
 <a href=#645 id=645 data-nosnippet>645</a>///     unsafe { dst.set_len(elts); }
 <a href=#646 id=646 data-nosnippet>646</a>///     dst
 <a href=#647 id=647 data-nosnippet>647</a>/// }
@@ -698,9 +698,9 @@
 <a href=#698 id=698 data-nosnippet>698</a>/// unsafe {
 <a href=#699 id=699 data-nosnippet>699</a>///     let mut value: u8 = 0;
 <a href=#700 id=700 data-nosnippet>700</a>///     let ptr: *mut bool = &amp;mut value as *mut u8 as *mut bool;
-<a href=#701 id=701 data-nosnippet>701</a>///     let _bool = ptr.read(); // This is fine, `ptr` points to a valid `bool`.
-<a href=#702 id=702 data-nosnippet>702</a>///     ptr.write_bytes(42u8, 1); // This function itself does not cause UB...
-<a href=#703 id=703 data-nosnippet>703</a>///     let _bool = ptr.read(); // ...but it makes this operation UB! ⚠️
+<a href=#701 id=701 data-nosnippet>701</a>///     let _bool = ptr.read(); // 这没问题，`ptr` 指向一个有效的 `bool`。
+<a href=#702 id=702 data-nosnippet>702</a>///     ptr.write_bytes(42u8, 1); // 这个函数本身不会导致 UB（未定义行为）……
+<a href=#703 id=703 data-nosnippet>703</a>///     let _bool = ptr.read(); // ……但它使这个操作变成了 UB！ ⚠️
 <a href=#704 id=704 data-nosnippet>704</a>/// }
 <a href=#705 id=705 data-nosnippet>705</a>/// ```
 <a href=#706 id=706 data-nosnippet>706</a>///
@@ -814,19 +814,19 @@
 <a href=#814 id=814 data-nosnippet>814</a>/// let mut v = vec![Rc::new(0), last];
 <a href=#815 id=815 data-nosnippet>815</a>///
 <a href=#816 id=816 data-nosnippet>816</a>/// unsafe {
-<a href=#817 id=817 data-nosnippet>817</a>///     // Get a raw pointer to the last element in `v`.
+<a href=#817 id=817 data-nosnippet>817</a>///     // 拿到一个指向 `v` 中最后一个元素的裸指针。
 <a href=#818 id=818 data-nosnippet>818</a>///     let ptr = &amp;mut v[1] as *mut _;
-<a href=#819 id=819 data-nosnippet>819</a>///     // Shorten `v` to prevent the last item from being dropped. We do that first,
-<a href=#820 id=820 data-nosnippet>820</a>///     // to prevent issues if the `drop_in_place` below panics.
+<a href=#819 id=819 data-nosnippet>819</a>///     // 缩短 `v`，防止最后一个元素被丢弃。我们先做这一步，
+<a href=#820 id=820 data-nosnippet>820</a>///     // 以免下面的 `drop_in_place` panic 时出问题。
 <a href=#821 id=821 data-nosnippet>821</a>///     v.set_len(1);
-<a href=#822 id=822 data-nosnippet>822</a>///     // Without a call `drop_in_place`, the last item would never be dropped,
-<a href=#823 id=823 data-nosnippet>823</a>///     // and the memory it manages would be leaked.
+<a href=#822 id=822 data-nosnippet>822</a>///     // 如果不调用 `drop_in_place`，最后一个元素就永远不会被丢弃，
+<a href=#823 id=823 data-nosnippet>823</a>///     // 它管理的内存也会泄漏。
 <a href=#824 id=824 data-nosnippet>824</a>///     ptr::drop_in_place(ptr);
 <a href=#825 id=825 data-nosnippet>825</a>/// }
 <a href=#826 id=826 data-nosnippet>826</a>///
 <a href=#827 id=827 data-nosnippet>827</a>/// assert_eq!(v, &amp;[0.into()]);
 <a href=#828 id=828 data-nosnippet>828</a>///
-<a href=#829 id=829 data-nosnippet>829</a>/// // Ensure that the last item was dropped.
+<a href=#829 id=829 data-nosnippet>829</a>/// // 确认最后一个元素确实被丢弃了。
 <a href=#830 id=830 data-nosnippet>830</a>/// assert!(weak.upgrade().is_none());
 <a href=#831 id=831 data-nosnippet>831</a>/// ```
 <a href=#832 id=832 data-nosnippet>832</a></span><span class="attr">#[inline(always)]
@@ -871,7 +871,7 @@
 <a href=#871 id=871 data-nosnippet>871</a>///
 <a href=#872 id=872 data-nosnippet>872</a>/// let p: *const i32 = ptr::null();
 <a href=#873 id=873 data-nosnippet>873</a>/// assert!(p.is_null());
-<a href=#874 id=874 data-nosnippet>874</a>/// assert_eq!(p as usize, 0); // this pointer has the address 0
+<a href=#874 id=874 data-nosnippet>874</a>/// assert_eq!(p as usize, 0); // 这个指针的地址是 0
 <a href=#875 id=875 data-nosnippet>875</a>/// ```
 <a href=#876 id=876 data-nosnippet>876</a></span><span class="attr">#[inline(always)]
 <a href=#877 id=877 data-nosnippet>877</a>#[must_use]
@@ -896,7 +896,7 @@
 <a href=#896 id=896 data-nosnippet>896</a>///
 <a href=#897 id=897 data-nosnippet>897</a>/// let p: *mut i32 = ptr::null_mut();
 <a href=#898 id=898 data-nosnippet>898</a>/// assert!(p.is_null());
-<a href=#899 id=899 data-nosnippet>899</a>/// assert_eq!(p as usize, 0); // this pointer has the address 0
+<a href=#899 id=899 data-nosnippet>899</a>/// assert_eq!(p as usize, 0); // 这个指针的地址是 0
 <a href=#900 id=900 data-nosnippet>900</a>/// ```
 <a href=#901 id=901 data-nosnippet>901</a></span><span class="attr">#[inline(always)]
 <a href=#902 id=902 data-nosnippet>902</a>#[must_use]
@@ -1096,8 +1096,8 @@
 <a href=#1096 id=1096 data-nosnippet>1096</a>/// ```rust
 <a href=#1097 id=1097 data-nosnippet>1097</a>/// # type T = i32;
 <a href=#1098 id=1098 data-nosnippet>1098</a>/// # fn foo() -&gt; T { 42 }
-<a href=#1099 id=1099 data-nosnippet>1099</a>/// // The temporary holding the return value of `foo` has its lifetime extended,
-<a href=#1100 id=1100 data-nosnippet>1100</a>/// // because the surrounding expression involves no function call.
+<a href=#1099 id=1099 data-nosnippet>1099</a>/// // 存放 `foo` 返回值的那个临时值的生命周期被延长了，
+<a href=#1100 id=1100 data-nosnippet>1100</a>/// // 因为外层的表达式不涉及任何函数调用。
 <a href=#1101 id=1101 data-nosnippet>1101</a>/// let p = &amp;foo() as *const T;
 <a href=#1102 id=1102 data-nosnippet>1102</a>/// unsafe { p.read() };
 <a href=#1103 id=1103 data-nosnippet>1103</a>/// ```
@@ -1106,10 +1106,10 @@
 <a href=#1106 id=1106 data-nosnippet>1106</a>/// # use std::ptr;
 <a href=#1107 id=1107 data-nosnippet>1107</a>/// # type T = i32;
 <a href=#1108 id=1108 data-nosnippet>1108</a>/// # fn foo() -&gt; T { 42 }
-<a href=#1109 id=1109 data-nosnippet>1109</a>/// // The temporary holding the return value of `foo` does *not* have its lifetime extended,
-<a href=#1110 id=1110 data-nosnippet>1110</a>/// // because the surrounding expression involves a function call.
+<a href=#1109 id=1109 data-nosnippet>1109</a>/// // 存放 `foo` 返回值的那个临时值的生命周期*没有*被延长，
+<a href=#1110 id=1110 data-nosnippet>1110</a>/// // 因为外层的表达式涉及函数调用。
 <a href=#1111 id=1111 data-nosnippet>1111</a>/// let p = ptr::from_ref(&amp;foo());
-<a href=#1112 id=1112 data-nosnippet>1112</a>/// unsafe { p.read() }; // UB! Reading from a dangling pointer ⚠️
+<a href=#1112 id=1112 data-nosnippet>1112</a>/// unsafe { p.read() }; // UB（未定义行为）！从一个悬空指针读取数据 ⚠️
 <a href=#1113 id=1113 data-nosnippet>1113</a>/// ```
 <a href=#1114 id=1114 data-nosnippet>1114</a>/// 推荐的写法是在涉及裸指针时
 <a href=#1115 id=1115 data-nosnippet>1115</a>/// 避免依赖生命周期延长：
@@ -1147,8 +1147,8 @@
 <a href=#1147 id=1147 data-nosnippet>1147</a>/// ```rust
 <a href=#1148 id=1148 data-nosnippet>1148</a>/// # type T = i32;
 <a href=#1149 id=1149 data-nosnippet>1149</a>/// # fn foo() -&gt; T { 42 }
-<a href=#1150 id=1150 data-nosnippet>1150</a>/// // The temporary holding the return value of `foo` has its lifetime extended,
-<a href=#1151 id=1151 data-nosnippet>1151</a>/// // because the surrounding expression involves no function call.
+<a href=#1150 id=1150 data-nosnippet>1150</a>/// // 存放 `foo` 返回值的那个临时值的生命周期被延长了，
+<a href=#1151 id=1151 data-nosnippet>1151</a>/// // 因为外层的表达式不涉及任何函数调用。
 <a href=#1152 id=1152 data-nosnippet>1152</a>/// let p = &amp;mut foo() as *mut T;
 <a href=#1153 id=1153 data-nosnippet>1153</a>/// unsafe { p.write(T::default()) };
 <a href=#1154 id=1154 data-nosnippet>1154</a>/// ```
@@ -1157,10 +1157,10 @@
 <a href=#1157 id=1157 data-nosnippet>1157</a>/// # use std::ptr;
 <a href=#1158 id=1158 data-nosnippet>1158</a>/// # type T = i32;
 <a href=#1159 id=1159 data-nosnippet>1159</a>/// # fn foo() -&gt; T { 42 }
-<a href=#1160 id=1160 data-nosnippet>1160</a>/// // The temporary holding the return value of `foo` does *not* have its lifetime extended,
-<a href=#1161 id=1161 data-nosnippet>1161</a>/// // because the surrounding expression involves a function call.
+<a href=#1160 id=1160 data-nosnippet>1160</a>/// // 存放 `foo` 返回值的那个临时值的生命周期*没有*被延长，
+<a href=#1161 id=1161 data-nosnippet>1161</a>/// // 因为外层的表达式涉及函数调用。
 <a href=#1162 id=1162 data-nosnippet>1162</a>/// let p = ptr::from_mut(&amp;mut foo());
-<a href=#1163 id=1163 data-nosnippet>1163</a>/// unsafe { p.write(T::default()) }; // UB! Writing to a dangling pointer ⚠️
+<a href=#1163 id=1163 data-nosnippet>1163</a>/// unsafe { p.write(T::default()) }; // UB（未定义行为）！向一个悬空指针写入数据 ⚠️
 <a href=#1164 id=1164 data-nosnippet>1164</a>/// ```
 <a href=#1165 id=1165 data-nosnippet>1165</a>/// 推荐的写法是在涉及裸指针时
 <a href=#1166 id=1166 data-nosnippet>1166</a>/// 避免依赖生命周期延长：
@@ -1195,7 +1195,7 @@
 <a href=#1195 id=1195 data-nosnippet>1195</a>/// ```rust
 <a href=#1196 id=1196 data-nosnippet>1196</a>/// use std::ptr;
 <a href=#1197 id=1197 data-nosnippet>1197</a>///
-<a href=#1198 id=1198 data-nosnippet>1198</a>/// // create a slice pointer when starting out with a pointer to the first element
+<a href=#1198 id=1198 data-nosnippet>1198</a>/// // 从一个指向第一个元素的指针出发，创建一个切片指针
 <a href=#1199 id=1199 data-nosnippet>1199</a>/// let x = [5, 6, 7];
 <a href=#1200 id=1200 data-nosnippet>1200</a>/// let raw_pointer = x.as_ptr();
 <a href=#1201 id=1201 data-nosnippet>1201</a>/// let slice = ptr::slice_from_raw_parts(raw_pointer, 3);
@@ -1242,7 +1242,7 @@
 <a href=#1242 id=1242 data-nosnippet>1242</a>/// let slice = ptr::slice_from_raw_parts_mut(raw_pointer, 3);
 <a href=#1243 id=1243 data-nosnippet>1243</a>///
 <a href=#1244 id=1244 data-nosnippet>1244</a>/// unsafe {
-<a href=#1245 id=1245 data-nosnippet>1245</a>///     (*slice)[2] = 99; // assign a value at an index in the slice
+<a href=#1245 id=1245 data-nosnippet>1245</a>///     (*slice)[2] = 99; // 给切片中某个下标处的元素赋值
 <a href=#1246 id=1246 data-nosnippet>1246</a>/// };
 <a href=#1247 id=1247 data-nosnippet>1247</a>///
 <a href=#1248 id=1248 data-nosnippet>1248</a>/// assert_eq!(unsafe { &amp;*slice }[2], 99);
@@ -1306,8 +1306,8 @@
 <a href=#1306 id=1306 data-nosnippet>1306</a>/// let mut array = [0, 1, 2, 3];
 <a href=#1307 id=1307 data-nosnippet>1307</a>///
 <a href=#1308 id=1308 data-nosnippet>1308</a>/// let (x, y) = array.split_at_mut(2);
-<a href=#1309 id=1309 data-nosnippet>1309</a>/// let x = x.as_mut_ptr().cast::&lt;[u32; 2]&gt;(); // this is `array[0..2]`
-<a href=#1310 id=1310 data-nosnippet>1310</a>/// let y = y.as_mut_ptr().cast::&lt;[u32; 2]&gt;(); // this is `array[2..4]`
+<a href=#1309 id=1309 data-nosnippet>1309</a>/// let x = x.as_mut_ptr().cast::&lt;[u32; 2]&gt;(); // 这就是 `array[0..2]`
+<a href=#1310 id=1310 data-nosnippet>1310</a>/// let y = y.as_mut_ptr().cast::&lt;[u32; 2]&gt;(); // 这就是 `array[2..4]`
 <a href=#1311 id=1311 data-nosnippet>1311</a>///
 <a href=#1312 id=1312 data-nosnippet>1312</a>/// unsafe {
 <a href=#1313 id=1313 data-nosnippet>1313</a>///     ptr::swap(x, y);
@@ -1324,16 +1324,16 @@
 <a href=#1324 id=1324 data-nosnippet>1324</a>///
 <a href=#1325 id=1325 data-nosnippet>1325</a>/// let array_ptr: *mut i32 = array.as_mut_ptr();
 <a href=#1326 id=1326 data-nosnippet>1326</a>///
-<a href=#1327 id=1327 data-nosnippet>1327</a>/// let x = array_ptr as *mut [i32; 3]; // this is `array[0..3]`
-<a href=#1328 id=1328 data-nosnippet>1328</a>/// let y = unsafe { array_ptr.add(1) } as *mut [i32; 3]; // this is `array[1..4]`
+<a href=#1327 id=1327 data-nosnippet>1327</a>/// let x = array_ptr as *mut [i32; 3]; // 这就是 `array[0..3]`
+<a href=#1328 id=1328 data-nosnippet>1328</a>/// let y = unsafe { array_ptr.add(1) } as *mut [i32; 3]; // 这就是 `array[1..4]`
 <a href=#1329 id=1329 data-nosnippet>1329</a>///
 <a href=#1330 id=1330 data-nosnippet>1330</a>/// unsafe {
 <a href=#1331 id=1331 data-nosnippet>1331</a>///     ptr::swap(x, y);
-<a href=#1332 id=1332 data-nosnippet>1332</a>///     // The indices `1..3` of the slice overlap between `x` and `y`.
-<a href=#1333 id=1333 data-nosnippet>1333</a>///     // Reasonable results would be for to them be `[2, 3]`, so that indices `0..3` are
-<a href=#1334 id=1334 data-nosnippet>1334</a>///     // `[1, 2, 3]` (matching `y` before the `swap`); or for them to be `[0, 1]`
-<a href=#1335 id=1335 data-nosnippet>1335</a>///     // so that indices `1..4` are `[0, 1, 2]` (matching `x` before the `swap`).
-<a href=#1336 id=1336 data-nosnippet>1336</a>///     // This implementation is defined to make the latter choice.
+<a href=#1332 id=1332 data-nosnippet>1332</a>///     // `x` 和 `y` 在切片的 `1..3` 这些下标上是重叠的。
+<a href=#1333 id=1333 data-nosnippet>1333</a>///     // 合理的结果是让它们变成 `[2, 3]`，这样下标 `0..3` 就是
+<a href=#1334 id=1334 data-nosnippet>1334</a>///     // `[1, 2, 3]`（与 `swap` 之前的 `y` 相同）；或者让它们变成 `[0, 1]`，
+<a href=#1335 id=1335 data-nosnippet>1335</a>///     // 这样下标 `1..4` 就是 `[0, 1, 2]`（与 `swap` 之前的 `x` 相同）。
+<a href=#1336 id=1336 data-nosnippet>1336</a>///     // 本实现规定采用后一种选择。
 <a href=#1337 id=1337 data-nosnippet>1337</a>///     assert_eq!([1, 0, 1, 2], array);
 <a href=#1338 id=1338 data-nosnippet>1338</a>/// }
 <a href=#1339 id=1339 data-nosnippet>1339</a>/// ```
@@ -1570,8 +1570,8 @@
 <a href=#1570 id=1570 data-nosnippet>1570</a>///
 <a href=#1571 id=1571 data-nosnippet>1571</a>/// let mut rust = vec!['b', 'u', 's', 't'];
 <a href=#1572 id=1572 data-nosnippet>1572</a>///
-<a href=#1573 id=1573 data-nosnippet>1573</a>/// // `mem::replace` would have the same effect without requiring the unsafe
-<a href=#1574 id=1574 data-nosnippet>1574</a>/// // block.
+<a href=#1573 id=1573 data-nosnippet>1573</a>/// // 用 `mem::replace` 也能达到同样的效果，而且不需要 unsafe
+<a href=#1574 id=1574 data-nosnippet>1574</a>/// // 代码块。
 <a href=#1575 id=1575 data-nosnippet>1575</a>/// let b = unsafe {
 <a href=#1576 id=1576 data-nosnippet>1576</a>///     ptr::replace(&amp;mut rust[0], 'r')
 <a href=#1577 id=1577 data-nosnippet>1577</a>/// };
@@ -1649,26 +1649,26 @@
 <a href=#1649 id=1649 data-nosnippet>1649</a>///
 <a href=#1650 id=1650 data-nosnippet>1650</a>/// fn swap&lt;T&gt;(a: &amp;mut T, b: &amp;mut T) {
 <a href=#1651 id=1651 data-nosnippet>1651</a>///     unsafe {
-<a href=#1652 id=1652 data-nosnippet>1652</a>///         // Create a bitwise copy of the value at `a` in `tmp`.
+<a href=#1652 id=1652 data-nosnippet>1652</a>///         // 在 `tmp` 中创建 `a` 处值的一份按位副本。
 <a href=#1653 id=1653 data-nosnippet>1653</a>///         let tmp = ptr::read(a);
 <a href=#1654 id=1654 data-nosnippet>1654</a>///
-<a href=#1655 id=1655 data-nosnippet>1655</a>///         // Exiting at this point (either by explicitly returning or by
-<a href=#1656 id=1656 data-nosnippet>1656</a>///         // calling a function which panics) would cause the value in `tmp` to
-<a href=#1657 id=1657 data-nosnippet>1657</a>///         // be dropped while the same value is still referenced by `a`. This
-<a href=#1658 id=1658 data-nosnippet>1658</a>///         // could trigger undefined behavior if `T` is not `Copy`.
+<a href=#1655 id=1655 data-nosnippet>1655</a>///         // 在这里退出（无论是显式 return，还是
+<a href=#1656 id=1656 data-nosnippet>1656</a>///         // 通过调用一个会 panic 的函数）都会导致 `tmp` 中的值
+<a href=#1657 id=1657 data-nosnippet>1657</a>///         // 在同一个值仍被 `a` 引用时被丢弃。这
+<a href=#1658 id=1658 data-nosnippet>1658</a>///         // 在 `T` 不是 `Copy` 时可能触发未定义行为。
 <a href=#1659 id=1659 data-nosnippet>1659</a>///
-<a href=#1660 id=1660 data-nosnippet>1660</a>///         // Create a bitwise copy of the value at `b` in `a`.
-<a href=#1661 id=1661 data-nosnippet>1661</a>///         // This is safe because mutable references cannot alias.
+<a href=#1660 id=1660 data-nosnippet>1660</a>///         // 在 `a` 中创建 `b` 处值的一份按位副本。
+<a href=#1661 id=1661 data-nosnippet>1661</a>///         // 这是安全的，因为可变引用不能互为别名（指向同一块内存）。
 <a href=#1662 id=1662 data-nosnippet>1662</a>///         ptr::copy_nonoverlapping(b, a, 1);
 <a href=#1663 id=1663 data-nosnippet>1663</a>///
-<a href=#1664 id=1664 data-nosnippet>1664</a>///         // As above, exiting here could trigger undefined behavior because
-<a href=#1665 id=1665 data-nosnippet>1665</a>///         // the same value is referenced by `a` and `b`.
+<a href=#1664 id=1664 data-nosnippet>1664</a>///         // 和上面一样，在这里退出可能触发未定义行为，因为
+<a href=#1665 id=1665 data-nosnippet>1665</a>///         // 同一个值同时被 `a` 和 `b` 引用。
 <a href=#1666 id=1666 data-nosnippet>1666</a>///
-<a href=#1667 id=1667 data-nosnippet>1667</a>///         // Move `tmp` into `b`.
+<a href=#1667 id=1667 data-nosnippet>1667</a>///         // 把 `tmp` 移动到 `b` 中。
 <a href=#1668 id=1668 data-nosnippet>1668</a>///         ptr::write(b, tmp);
 <a href=#1669 id=1669 data-nosnippet>1669</a>///
-<a href=#1670 id=1670 data-nosnippet>1670</a>///         // `tmp` has been moved (`write` takes ownership of its second argument),
-<a href=#1671 id=1671 data-nosnippet>1671</a>///         // so nothing is dropped implicitly here.
+<a href=#1670 id=1670 data-nosnippet>1670</a>///         // `tmp` 已经被移走了（`write` 会取得它第二个参数的所有权），
+<a href=#1671 id=1671 data-nosnippet>1671</a>///         // 所以这里不会有任何东西被隐式丢弃。
 <a href=#1672 id=1672 data-nosnippet>1672</a>///     }
 <a href=#1673 id=1673 data-nosnippet>1673</a>/// }
 <a href=#1674 id=1674 data-nosnippet>1674</a>///
@@ -1695,22 +1695,22 @@
 <a href=#1695 id=1695 data-nosnippet>1695</a>///
 <a href=#1696 id=1696 data-nosnippet>1696</a>/// let mut s = String::from("foo");
 <a href=#1697 id=1697 data-nosnippet>1697</a>/// unsafe {
-<a href=#1698 id=1698 data-nosnippet>1698</a>///     // `s2` now points to the same underlying memory as `s`.
+<a href=#1698 id=1698 data-nosnippet>1698</a>///     // `s2` 现在指向与 `s` 相同的底层内存。
 <a href=#1699 id=1699 data-nosnippet>1699</a>///     let mut s2: String = ptr::read(&amp;s);
 <a href=#1700 id=1700 data-nosnippet>1700</a>///
 <a href=#1701 id=1701 data-nosnippet>1701</a>///     assert_eq!(s2, "foo");
 <a href=#1702 id=1702 data-nosnippet>1702</a>///
-<a href=#1703 id=1703 data-nosnippet>1703</a>///     // Assigning to `s2` causes its original value to be dropped. Beyond
-<a href=#1704 id=1704 data-nosnippet>1704</a>///     // this point, `s` must no longer be used, as the underlying memory has
-<a href=#1705 id=1705 data-nosnippet>1705</a>///     // been freed.
+<a href=#1703 id=1703 data-nosnippet>1703</a>///     // 给 `s2` 赋值会导致它原来的值被丢弃。过了这一点
+<a href=#1704 id=1704 data-nosnippet>1704</a>///     // 之后，就不能再使用 `s` 了，因为底层内存已经
+<a href=#1705 id=1705 data-nosnippet>1705</a>///     // 被释放了。
 <a href=#1706 id=1706 data-nosnippet>1706</a>///     s2 = String::default();
 <a href=#1707 id=1707 data-nosnippet>1707</a>///     assert_eq!(s2, "");
 <a href=#1708 id=1708 data-nosnippet>1708</a>///
-<a href=#1709 id=1709 data-nosnippet>1709</a>///     // Assigning to `s` would cause the old value to be dropped again,
-<a href=#1710 id=1710 data-nosnippet>1710</a>///     // resulting in undefined behavior.
-<a href=#1711 id=1711 data-nosnippet>1711</a>///     // s = String::from("bar"); // ERROR
+<a href=#1709 id=1709 data-nosnippet>1709</a>///     // 给 `s` 赋值会导致旧值再次被丢弃，
+<a href=#1710 id=1710 data-nosnippet>1710</a>///     // 从而造成未定义行为。
+<a href=#1711 id=1711 data-nosnippet>1711</a>///     // s = String::from("bar"); // 错误
 <a href=#1712 id=1712 data-nosnippet>1712</a>///
-<a href=#1713 id=1713 data-nosnippet>1713</a>///     // `ptr::write` can be used to overwrite a value without dropping it.
+<a href=#1713 id=1713 data-nosnippet>1713</a>///     // `ptr::write` 可以用来覆盖一个值而不丢弃它。
 <a href=#1714 id=1714 data-nosnippet>1714</a>///     ptr::write(&amp;mut s, String::from("bar"));
 <a href=#1715 id=1715 data-nosnippet>1715</a>/// }
 <a href=#1716 id=1716 data-nosnippet>1716</a>///
@@ -1813,8 +1813,8 @@
 <a href=#1813 id=1813 data-nosnippet>1813</a>///     unaligned: 0x01020304,
 <a href=#1814 id=1814 data-nosnippet>1814</a>/// };
 <a href=#1815 id=1815 data-nosnippet>1815</a>///
-<a href=#1816 id=1816 data-nosnippet>1816</a>/// // Take the address of a 32-bit integer which is not aligned.
-<a href=#1817 id=1817 data-nosnippet>1817</a>/// // In contrast to `&amp;packed.unaligned as *const _`, this has no undefined behavior.
+<a href=#1816 id=1816 data-nosnippet>1816</a>/// // 取一个未对齐（地址不满足对齐要求）的 32 位整数的地址。
+<a href=#1817 id=1817 data-nosnippet>1817</a>/// // 与 `&amp;packed.unaligned as *const _` 不同，这样做没有未定义行为。
 <a href=#1818 id=1818 data-nosnippet>1818</a>/// let unaligned = &amp;raw const packed.unaligned;
 <a href=#1819 id=1819 data-nosnippet>1819</a>///
 <a href=#1820 id=1820 data-nosnippet>1820</a>/// let v = unsafe { std::ptr::read_unaligned(unaligned) };
@@ -1911,26 +1911,26 @@
 <a href=#1911 id=1911 data-nosnippet>1911</a>///
 <a href=#1912 id=1912 data-nosnippet>1912</a>/// fn swap&lt;T&gt;(a: &amp;mut T, b: &amp;mut T) {
 <a href=#1913 id=1913 data-nosnippet>1913</a>///     unsafe {
-<a href=#1914 id=1914 data-nosnippet>1914</a>///         // Create a bitwise copy of the value at `a` in `tmp`.
+<a href=#1914 id=1914 data-nosnippet>1914</a>///         // 把 `a` 处的值按位复制（逐位原样复制）到 `tmp` 中。
 <a href=#1915 id=1915 data-nosnippet>1915</a>///         let tmp = ptr::read(a);
 <a href=#1916 id=1916 data-nosnippet>1916</a>///
-<a href=#1917 id=1917 data-nosnippet>1917</a>///         // Exiting at this point (either by explicitly returning or by
-<a href=#1918 id=1918 data-nosnippet>1918</a>///         // calling a function which panics) would cause the value in `tmp` to
-<a href=#1919 id=1919 data-nosnippet>1919</a>///         // be dropped while the same value is still referenced by `a`. This
-<a href=#1920 id=1920 data-nosnippet>1920</a>///         // could trigger undefined behavior if `T` is not `Copy`.
+<a href=#1917 id=1917 data-nosnippet>1917</a>///         // 此时退出（无论是显式返回，还是
+<a href=#1918 id=1918 data-nosnippet>1918</a>///         // 调用了一个会 panic 的函数）都会让 `tmp` 里的值
+<a href=#1919 id=1919 data-nosnippet>1919</a>///         // 在同一个值仍被 `a` 引用时就被丢弃。如果
+<a href=#1920 id=1920 data-nosnippet>1920</a>///         // `T` 不是 `Copy`，这就可能触发未定义行为。
 <a href=#1921 id=1921 data-nosnippet>1921</a>///
-<a href=#1922 id=1922 data-nosnippet>1922</a>///         // Create a bitwise copy of the value at `b` in `a`.
-<a href=#1923 id=1923 data-nosnippet>1923</a>///         // This is safe because mutable references cannot alias.
+<a href=#1922 id=1922 data-nosnippet>1922</a>///         // 把 `b` 处的值按位复制到 `a` 中。
+<a href=#1923 id=1923 data-nosnippet>1923</a>///         // 这是安全的，因为可变引用不能与别的引用互为别名（指向同一个值）。
 <a href=#1924 id=1924 data-nosnippet>1924</a>///         ptr::copy_nonoverlapping(b, a, 1);
 <a href=#1925 id=1925 data-nosnippet>1925</a>///
-<a href=#1926 id=1926 data-nosnippet>1926</a>///         // As above, exiting here could trigger undefined behavior because
-<a href=#1927 id=1927 data-nosnippet>1927</a>///         // the same value is referenced by `a` and `b`.
+<a href=#1926 id=1926 data-nosnippet>1926</a>///         // 和上面一样，在这里退出可能触发未定义行为，因为
+<a href=#1927 id=1927 data-nosnippet>1927</a>///         // 同一个值同时被 `a` 和 `b` 引用着。
 <a href=#1928 id=1928 data-nosnippet>1928</a>///
-<a href=#1929 id=1929 data-nosnippet>1929</a>///         // Move `tmp` into `b`.
+<a href=#1929 id=1929 data-nosnippet>1929</a>///         // 把 `tmp` 移动（移交所有权）到 `b` 中。
 <a href=#1930 id=1930 data-nosnippet>1930</a>///         ptr::write(b, tmp);
 <a href=#1931 id=1931 data-nosnippet>1931</a>///
-<a href=#1932 id=1932 data-nosnippet>1932</a>///         // `tmp` has been moved (`write` takes ownership of its second argument),
-<a href=#1933 id=1933 data-nosnippet>1933</a>///         // so nothing is dropped implicitly here.
+<a href=#1932 id=1932 data-nosnippet>1932</a>///         // `tmp` 已经被移动了（`write` 会取得它第二个参数的所有权），
+<a href=#1933 id=1933 data-nosnippet>1933</a>///         // 所以这里不会隐式丢弃任何东西。
 <a href=#1934 id=1934 data-nosnippet>1934</a>///     }
 <a href=#1935 id=1935 data-nosnippet>1935</a>/// }
 <a href=#1936 id=1936 data-nosnippet>1936</a>///
@@ -2021,13 +2021,13 @@
 <a href=#2021 id=2021 data-nosnippet>2021</a>///
 <a href=#2022 id=2022 data-nosnippet>2022</a>/// let mut packed: Packed = unsafe { std::mem::zeroed() };
 <a href=#2023 id=2023 data-nosnippet>2023</a>///
-<a href=#2024 id=2024 data-nosnippet>2024</a>/// // Take the address of a 32-bit integer which is not aligned.
-<a href=#2025 id=2025 data-nosnippet>2025</a>/// // In contrast to `&amp;packed.unaligned as *mut _`, this has no undefined behavior.
+<a href=#2024 id=2024 data-nosnippet>2024</a>/// // 取一个未对齐（地址不满足对齐要求）的 32 位整数的地址。
+<a href=#2025 id=2025 data-nosnippet>2025</a>/// // 与 `&amp;packed.unaligned as *mut _` 不同，这样做没有未定义行为。
 <a href=#2026 id=2026 data-nosnippet>2026</a>/// let unaligned = &amp;raw mut packed.unaligned;
 <a href=#2027 id=2027 data-nosnippet>2027</a>///
 <a href=#2028 id=2028 data-nosnippet>2028</a>/// unsafe { std::ptr::write_unaligned(unaligned, 42) };
 <a href=#2029 id=2029 data-nosnippet>2029</a>///
-<a href=#2030 id=2030 data-nosnippet>2030</a>/// assert_eq!({packed.unaligned}, 42); // `{...}` forces copying the field instead of creating a reference.
+<a href=#2030 id=2030 data-nosnippet>2030</a>/// assert_eq!({packed.unaligned}, 42); // `{...}` 强制复制这个字段，而不是创建引用。
 <a href=#2031 id=2031 data-nosnippet>2031</a>/// ```
 <a href=#2032 id=2032 data-nosnippet>2032</a>///
 <a href=#2033 id=2033 data-nosnippet>2033</a>/// 不过，直接访问未对齐的字段，例如用 `packed.unaligned`，是安全的
@@ -2661,9 +2661,9 @@
 <a href=#2661 id=2661 data-nosnippet>2661</a>///   use std::hint::assert_unchecked;
 <a href=#2662 id=2662 data-nosnippet>2662</a>///
 <a href=#2663 id=2663 data-nosnippet>2663</a>///   let f: fn(i32) -&gt; i32 = |x| x;
-<a href=#2664 id=2664 data-nosnippet>2664</a>///   let g: fn(u32) -&gt; u32 = |x| x + 0;  // different type, different body
-<a href=#2665 id=2665 data-nosnippet>2665</a>///   let h: unsafe fn(i32) -&gt; i32 = |x| unsafe { assert_unchecked(x != 0); x };  // different unsafe preconditions
-<a href=#2666 id=2666 data-nosnippet>2666</a>///   // These three functions are allowed but not guaranteed to compare equal.
+<a href=#2664 id=2664 data-nosnippet>2664</a>///   let g: fn(u32) -&gt; u32 = |x| x + 0;  // 类型不同，函数体不同
+<a href=#2665 id=2665 data-nosnippet>2665</a>///   let h: unsafe fn(i32) -&gt; i32 = |x| unsafe { assert_unchecked(x != 0); x };  // unsafe 前置条件不同
+<a href=#2666 id=2666 data-nosnippet>2666</a>///   // 这三个函数允许比较结果为相等，但不保证一定相等。
 <a href=#2667 id=2667 data-nosnippet>2667</a>///   dbg!(std::ptr::fn_addr_eq(f, g), std::ptr::fn_addr_eq(f, h));
 <a href=#2668 id=2668 data-nosnippet>2668</a>///   ```
 <a href=#2669 id=2669 data-nosnippet>2669</a>///
@@ -2840,7 +2840,7 @@
 <a href=#2840 id=2840 data-nosnippet>2840</a>/// }
 <a href=#2841 id=2841 data-nosnippet>2841</a>///
 <a href=#2842 id=2842 data-nosnippet>2842</a>/// let packed = Packed { f1: 1, f2: 2 };
-<a href=#2843 id=2843 data-nosnippet>2843</a>/// // `&amp;packed.f2` would create an unaligned reference, and thus be Undefined Behavior!
+<a href=#2843 id=2843 data-nosnippet>2843</a>/// // `&amp;packed.f2` 会创建一个未对齐的引用，因此是未定义行为！
 <a href=#2844 id=2844 data-nosnippet>2844</a>/// let raw_f2 = ptr::addr_of!(packed.f2);
 <a href=#2845 id=2845 data-nosnippet>2845</a>/// assert_eq!(unsafe { raw_f2.read_unaligned() }, 2);
 <a href=#2846 id=2846 data-nosnippet>2846</a>/// ```
@@ -2857,7 +2857,7 @@
 <a href=#2857 id=2857 data-nosnippet>2857</a>/// }
 <a href=#2858 id=2858 data-nosnippet>2858</a>///
 <a href=#2859 id=2859 data-nosnippet>2859</a>/// let ptr: *const MyStruct = ptr::null();
-<a href=#2860 id=2860 data-nosnippet>2860</a>/// let fieldptr = unsafe { ptr::addr_of!((*ptr).field2) }; // Undefined Behavior ⚠️
+<a href=#2860 id=2860 data-nosnippet>2860</a>/// let fieldptr = unsafe { ptr::addr_of!((*ptr).field2) }; // 未定义行为 ⚠️
 <a href=#2861 id=2861 data-nosnippet>2861</a>/// ```
 <a href=#2862 id=2862 data-nosnippet>2862</a>///
 <a href=#2863 id=2863 data-nosnippet>2863</a>/// 字段投影 `.field2` 会把指针偏移 4 个字节，
@@ -2912,10 +2912,10 @@
 <a href=#2912 id=2912 data-nosnippet>2912</a>/// }
 <a href=#2913 id=2913 data-nosnippet>2913</a>///
 <a href=#2914 id=2914 data-nosnippet>2914</a>/// let mut packed = Packed { f1: 1, f2: 2 };
-<a href=#2915 id=2915 data-nosnippet>2915</a>/// // `&amp;mut packed.f2` would create an unaligned reference, and thus be Undefined Behavior!
+<a href=#2915 id=2915 data-nosnippet>2915</a>/// // `&amp;mut packed.f2` 会创建一个未对齐的引用，因此是未定义行为！
 <a href=#2916 id=2916 data-nosnippet>2916</a>/// let raw_f2 = ptr::addr_of_mut!(packed.f2);
 <a href=#2917 id=2917 data-nosnippet>2917</a>/// unsafe { raw_f2.write_unaligned(42); }
-<a href=#2918 id=2918 data-nosnippet>2918</a>/// assert_eq!({packed.f2}, 42); // `{...}` forces copying the field instead of creating a reference.
+<a href=#2918 id=2918 data-nosnippet>2918</a>/// assert_eq!({packed.f2}, 42); // `{...}` 强制复制这个字段，而不是创建引用。
 <a href=#2919 id=2919 data-nosnippet>2919</a>/// ```
 <a href=#2920 id=2920 data-nosnippet>2920</a>///
 <a href=#2921 id=2921 data-nosnippet>2921</a>/// **正确用法：创建一个指向未初始化数据的指针**
@@ -2928,8 +2928,8 @@
 <a href=#2928 id=2928 data-nosnippet>2928</a>/// }
 <a href=#2929 id=2929 data-nosnippet>2929</a>///
 <a href=#2930 id=2930 data-nosnippet>2930</a>/// let mut uninit = MaybeUninit::&lt;Demo&gt;::uninit();
-<a href=#2931 id=2931 data-nosnippet>2931</a>/// // `&amp;uninit.as_mut().field` would create a reference to an uninitialized `bool`,
-<a href=#2932 id=2932 data-nosnippet>2932</a>/// // and thus be Undefined Behavior!
+<a href=#2931 id=2931 data-nosnippet>2931</a>/// // `&amp;uninit.as_mut().field` 会创建一个指向未初始化 `bool` 的引用，
+<a href=#2932 id=2932 data-nosnippet>2932</a>/// // 因此是未定义行为！
 <a href=#2933 id=2933 data-nosnippet>2933</a>/// let f1_ptr = unsafe { ptr::addr_of_mut!((*uninit.as_mut_ptr()).field) };
 <a href=#2934 id=2934 data-nosnippet>2934</a>/// unsafe { f1_ptr.write(true); }
 <a href=#2935 id=2935 data-nosnippet>2935</a>/// let init = unsafe { uninit.assume_init() };
@@ -2947,7 +2947,7 @@
 <a href=#2947 id=2947 data-nosnippet>2947</a>/// }
 <a href=#2948 id=2948 data-nosnippet>2948</a>///
 <a href=#2949 id=2949 data-nosnippet>2949</a>/// let ptr: *mut MyStruct = ptr::null_mut();
-<a href=#2950 id=2950 data-nosnippet>2950</a>/// let fieldptr = unsafe { ptr::addr_of_mut!((*ptr).field2) }; // Undefined Behavior ⚠️
+<a href=#2950 id=2950 data-nosnippet>2950</a>/// let fieldptr = unsafe { ptr::addr_of_mut!((*ptr).field2) }; // 未定义行为 ⚠️
 <a href=#2951 id=2951 data-nosnippet>2951</a>/// ```
 <a href=#2952 id=2952 data-nosnippet>2952</a>///
 <a href=#2953 id=2953 data-nosnippet>2953</a>/// 字段投影 `.field2` 会把指针偏移 4 个字节，

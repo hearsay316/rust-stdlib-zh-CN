@@ -18,20 +18,20 @@
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::convert::identity;
 
 <span class="kw">fn </span>manipulation(x: u32) -&gt; u32 {
-    <span class="comment">// Let's pretend that adding one is an interesting function.
+    <span class="comment">// 假设“加一”是一个很有意思的函数。
     </span>x + <span class="number">1
 </span>}
 
-<span class="kw">let </span>_arr = <span class="kw-2">&amp;</span>[identity, manipulation];</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::convert::identity;%0A++++%0A++++fn+manipulation(x:+u32)+-%3E+u32+%7B%0A++++++++//+Let's+pretend+that+adding+one+is+an+interesting+function.%0A++++++++x+%2B+1%0A++++%7D%0A++++%0A++++let+_arr+=+%26%5Bidentity,+manipulation%5D;%0A%7D&amp;edition=2024"></a></div>
+<span class="kw">let </span>_arr = <span class="kw-2">&amp;</span>[identity, manipulation];</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::convert::identity;%0A++++%0A++++fn+manipulation(x:+u32)+-%3E+u32+%7B%0A++++++++//+%E5%81%87%E8%AE%BE%E2%80%9C%E5%8A%A0%E4%B8%80%E2%80%9D%E6%98%AF%E4%B8%80%E4%B8%AA%E5%BE%88%E6%9C%89%E6%84%8F%E6%80%9D%E7%9A%84%E5%87%BD%E6%95%B0%E3%80%82%0A++++++++x+%2B+1%0A++++%7D%0A++++%0A++++let+_arr+=+%26%5Bidentity,+manipulation%5D;%0A%7D&amp;edition=2024"></a></div>
 <p>在条件判断里，把 <code>identity</code> 当作“什么都不做”的兜底选择：</p>
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::convert::identity;
 
 <span class="kw">let </span>do_stuff = <span class="kw">if </span>condition { manipulation } <span class="kw">else </span>{ identity };
 
-<span class="comment">// Do more interesting stuff...
+<span class="comment">// 做更多有意思的事情……
 
-</span><span class="kw">let </span>_results = do_stuff(<span class="number">42</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::convert::identity;%0A++++%0A++++let+condition+=+true;%0A++++%0A++++fn+manipulation(x:+u32)+-%3E+u32+%7B+x+%2B+1+%7D%0A++++%0A++++let+do_stuff+=+if+condition+%7B+manipulation+%7D+else+%7B+identity+%7D;%0A++++%0A++++//+Do+more+interesting+stuff...%0A++++%0A++++let+_results+=+do_stuff(42);%0A%7D&amp;edition=2024"></a></div>
+</span><span class="kw">let </span>_results = do_stuff(<span class="number">42</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::convert::identity;%0A++++%0A++++let+condition+=+true;%0A++++%0A++++fn+manipulation(x:+u32)+-%3E+u32+%7B+x+%2B+1+%7D%0A++++%0A++++let+do_stuff+=+if+condition+%7B+manipulation+%7D+else+%7B+identity+%7D;%0A++++%0A++++//+%E5%81%9A%E6%9B%B4%E5%A4%9A%E6%9C%89%E6%84%8F%E6%80%9D%E7%9A%84%E4%BA%8B%E6%83%85%E2%80%A6%E2%80%A6%0A++++%0A++++let+_results+=+do_stuff(42);%0A%7D&amp;edition=2024"></a></div>
 <p>用 <code>identity</code> 保留 <code>Option&lt;T&gt;</code> 迭代器中的 <code>Some</code> 变体：</p>
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::convert::identity;

@@ -34,11 +34,11 @@
 
 <span class="kw">let </span>safe_ptr: <span class="kw">fn</span>(usize) -&gt; usize = add_one;
 
-<span class="comment">//ERROR: mismatched types: expected normal fn, found unsafe fn
+<span class="comment">//错误：类型不匹配：期望的是普通的 fn，找到的是 unsafe fn
 //let bad_ptr: fn(usize) -&gt; usize = add_one_unsafely;
 
 </span><span class="kw">let </span>unsafe_ptr: <span class="kw">unsafe fn</span>(usize) -&gt; usize = add_one_unsafely;
-<span class="kw">let </span>really_safe_ptr: <span class="kw">unsafe fn</span>(usize) -&gt; usize = add_one;</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++fn+add_one(x:+usize)+-%3E+usize+%7B%0A++++++++x+%2B+1%0A++++%7D%0A++++%0A++++unsafe+fn+add_one_unsafely(x:+usize)+-%3E+usize+%7B%0A++++++++x+%2B+1%0A++++%7D%0A++++%0A++++let+safe_ptr:+fn(usize)+-%3E+usize+=+add_one;%0A++++%0A++++//ERROR:+mismatched+types:+expected+normal+fn,+found+unsafe+fn%0A++++//let+bad_ptr:+fn(usize)+-%3E+usize+=+add_one_unsafely;%0A++++%0A++++let+unsafe_ptr:+unsafe+fn(usize)+-%3E+usize+=+add_one_unsafely;%0A++++let+really_safe_ptr:+unsafe+fn(usize)+-%3E+usize+=+add_one;%0A%7D&amp;edition=2024"></a></div><h4 id="abi"><a class="doc-anchor" href="#abi">§</a>ABI</h4>
+<span class="kw">let </span>really_safe_ptr: <span class="kw">unsafe fn</span>(usize) -&gt; usize = add_one;</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++fn+add_one(x:+usize)+-%3E+usize+%7B%0A++++++++x+%2B+1%0A++++%7D%0A++++%0A++++unsafe+fn+add_one_unsafely(x:+usize)+-%3E+usize+%7B%0A++++++++x+%2B+1%0A++++%7D%0A++++%0A++++let+safe_ptr:+fn(usize)+-%3E+usize+=+add_one;%0A++++%0A++++//%E9%94%99%E8%AF%AF%EF%BC%9A%E7%B1%BB%E5%9E%8B%E4%B8%8D%E5%8C%B9%E9%85%8D%EF%BC%9A%E6%9C%9F%E6%9C%9B%E7%9A%84%E6%98%AF%E6%99%AE%E9%80%9A%E7%9A%84+fn%EF%BC%8C%E6%89%BE%E5%88%B0%E7%9A%84%E6%98%AF+unsafe+fn%0A++++//let+bad_ptr:+fn(usize)+-%3E+usize+=+add_one_unsafely;%0A++++%0A++++let+unsafe_ptr:+unsafe+fn(usize)+-%3E+usize+=+add_one_unsafely;%0A++++let+really_safe_ptr:+unsafe+fn(usize)+-%3E+usize+=+add_one;%0A%7D&amp;edition=2024"></a></div><h4 id="abi"><a class="doc-anchor" href="#abi">§</a>ABI</h4>
 <p>除此之外，函数指针还可以根据它们使用的 ABI 而不同。这是
 通过在类型前加上 <code>extern</code> 关键字，后面跟上
 相应的 ABI 来实现的。默认的 ABI 是 “Rust”，也就是说，<code>fn()</code> 和
@@ -65,13 +65,13 @@ ABI。</p>
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">fn </span>bar(x: i32) {}
 
-<span class="kw">let </span>not_bar_ptr = bar; <span class="comment">// `not_bar_ptr` is zero-sized, uniquely identifying `bar`
+<span class="kw">let </span>not_bar_ptr = bar; <span class="comment">// `not_bar_ptr` 是零大小（不占任何字节）的，唯一地标识着 `bar`
 </span><span class="macro">assert_eq!</span>(size_of_val(<span class="kw-2">&amp;</span>not_bar_ptr), <span class="number">0</span>);
 
-<span class="kw">let </span>bar_ptr: <span class="kw">fn</span>(i32) = not_bar_ptr; <span class="comment">// force coercion to function pointer
+<span class="kw">let </span>bar_ptr: <span class="kw">fn</span>(i32) = not_bar_ptr; <span class="comment">// 强制转换成函数指针
 </span><span class="macro">assert_eq!</span>(size_of_val(<span class="kw-2">&amp;</span>bar_ptr), size_of::&lt;usize&gt;());
 
-<span class="kw">let </span>footgun = <span class="kw-2">&amp;</span>bar; <span class="comment">// this is a shared reference to the zero-sized type identifying `bar`</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++fn+bar(x:+i32)+%7B%7D%0A++++%0A++++let+not_bar_ptr+=+bar;+//+%60not_bar_ptr%60+is+zero-sized,+uniquely+identifying+%60bar%60%0A++++assert_eq!(size_of_val(%26not_bar_ptr),+0);%0A++++%0A++++let+bar_ptr:+fn(i32)+=+not_bar_ptr;+//+force+coercion+to+function+pointer%0A++++assert_eq!(size_of_val(%26bar_ptr),+size_of::%3Cusize%3E());%0A++++%0A++++let+footgun+=+%26bar;%0A%7D&amp;edition=2024"></a></div>
+<span class="kw">let </span>footgun = <span class="kw-2">&amp;</span>bar; <span class="comment">// 这是指向那个标识 `bar` 的零大小类型的共享引用</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++fn+bar(x:+i32)+%7B%7D%0A++++%0A++++let+not_bar_ptr+=+bar;+//+%60not_bar_ptr%60+%E6%98%AF%E9%9B%B6%E5%A4%A7%E5%B0%8F%EF%BC%88%E4%B8%8D%E5%8D%A0%E4%BB%BB%E4%BD%95%E5%AD%97%E8%8A%82%EF%BC%89%E7%9A%84%EF%BC%8C%E5%94%AF%E4%B8%80%E5%9C%B0%E6%A0%87%E8%AF%86%E7%9D%80+%60bar%60%0A++++assert_eq!(size_of_val(%26not_bar_ptr),+0);%0A++++%0A++++let+bar_ptr:+fn(i32)+=+not_bar_ptr;+//+%E5%BC%BA%E5%88%B6%E8%BD%AC%E6%8D%A2%E6%88%90%E5%87%BD%E6%95%B0%E6%8C%87%E9%92%88%0A++++assert_eq!(size_of_val(%26bar_ptr),+size_of::%3Cusize%3E());%0A++++%0A++++let+footgun+=+%26bar;%0A%7D&amp;edition=2024"></a></div>
 <p>最后一行表明 <code>&amp;bar</code> 也不是函数指针。相反，它
 是一个指向该函数特有的 ZST 的引用。<code>&amp;bar</code> 基本上从来不是你
 想要的东西，当 <code>bar</code> 是一个函数时。</p>

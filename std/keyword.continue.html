@@ -2,17 +2,17 @@
 <p>遇到 <code>continue</code> 时，当前这一轮迭代会立刻结束，控制权交回到
 循环的开头，通常是接着进行下一轮迭代。</p>
 
-<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// Printing odd numbers by skipping even ones
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// 跳过偶数来打印奇数
 </span><span class="kw">for </span>number <span class="kw">in </span><span class="number">1</span>..=<span class="number">10 </span>{
     <span class="kw">if </span>number % <span class="number">2 </span>== <span class="number">0 </span>{
         <span class="kw">continue</span>;
     }
     <span class="macro">println!</span>(<span class="string">"{number}"</span>);
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++//+Printing+odd+numbers+by+skipping+even+ones%0A++++for+number+in+1..=10+%7B%0A++++++++if+number+%25+2+==+0+%7B%0A++++++++++++continue;%0A++++++++%7D%0A++++++++println!(%22%7Bnumber%7D%22);%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++//+%E8%B7%B3%E8%BF%87%E5%81%B6%E6%95%B0%E6%9D%A5%E6%89%93%E5%8D%B0%E5%A5%87%E6%95%B0%0A++++for+number+in+1..=10+%7B%0A++++++++if+number+%25+2+==+0+%7B%0A++++++++++++continue;%0A++++++++%7D%0A++++++++println!(%22%7Bnumber%7D%22);%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
 <p>和 <code>break</code> 一样，<code>continue</code> 通常作用于包着它的最内层循环，不过可以用标签（label，给循环起的名字）
 来指定受影响的是哪个循环。</p>
 
-<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// Print Odd numbers under 30 with unit &lt;= 5
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// 打印 30 以内、个位数 &lt;= 5 的奇数
 </span><span class="lifetime">'tens</span>: <span class="kw">for </span>ten <span class="kw">in </span><span class="number">0</span>..<span class="number">3 </span>{
     <span class="lifetime">'_units</span>: <span class="kw">for </span>unit <span class="kw">in </span><span class="number">0</span>..=<span class="number">9 </span>{
         <span class="kw">if </span>unit % <span class="number">2 </span>== <span class="number">0 </span>{
@@ -23,6 +23,6 @@
         }
         <span class="macro">println!</span>(<span class="string">"{}"</span>, ten * <span class="number">10 </span>+ unit);
     }
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++//+Print+Odd+numbers+under+30+with+unit+%3C=+5%0A++++'tens:+for+ten+in+0..3+%7B%0A++++++++'_units:+for+unit+in+0..=9+%7B%0A++++++++++++if+unit+%25+2+==+0+%7B%0A++++++++++++++++continue;%0A++++++++++++%7D%0A++++++++++++if+unit+%3E+5+%7B%0A++++++++++++++++continue+'tens;%0A++++++++++++%7D%0A++++++++++++println!(%22%7B%7D%22,+ten+*+10+%2B+unit);%0A++++++++%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++//+%E6%89%93%E5%8D%B0+30+%E4%BB%A5%E5%86%85%E3%80%81%E4%B8%AA%E4%BD%8D%E6%95%B0+%3C=+5+%E7%9A%84%E5%A5%87%E6%95%B0%0A++++'tens:+for+ten+in+0..3+%7B%0A++++++++'_units:+for+unit+in+0..=9+%7B%0A++++++++++++if+unit+%25+2+==+0+%7B%0A++++++++++++++++continue;%0A++++++++++++%7D%0A++++++++++++if+unit+%3E+5+%7B%0A++++++++++++++++continue+'tens;%0A++++++++++++%7D%0A++++++++++++println!(%22%7B%7D%22,+ten+*+10+%2B+unit);%0A++++++++%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
 <p>更多细节请看 Rust 参考手册里的 <a href="../reference/expressions/loop-expr.html#continue-expressions">continue 表达式</a>。</p>
 </div></details></section></div></main></body></html>

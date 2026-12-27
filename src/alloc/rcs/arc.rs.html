@@ -101,7 +101,7 @@
 <a href=#101 id=101 data-nosnippet>101</a>///
 <a href=#102 id=102 data-nosnippet>102</a>/// let mut data = Arc::new(vec![1, 2, 3]);
 <a href=#103 id=103 data-nosnippet>103</a>///
-<a href=#104 id=104 data-nosnippet>104</a>/// // This will clone the vector only if there are other references to it
+<a href=#104 id=104 data-nosnippet>104</a>/// // 只有当还有其他引用指向这个向量（能自动变长的列表）时，这一步才会克隆它
 <a href=#105 id=105 data-nosnippet>105</a>/// Arc::make_mut(&amp;mut data).push(4);
 <a href=#106 id=106 data-nosnippet>106</a>///
 <a href=#107 id=107 data-nosnippet>107</a>/// assert_eq!(*data, vec![1, 2, 3, 4]);
@@ -159,10 +159,10 @@
 <a href=#159 id=159 data-nosnippet>159</a>/// ```
 <a href=#160 id=160 data-nosnippet>160</a>/// use std::sync::Arc;
 <a href=#161 id=161 data-nosnippet>161</a>/// let foo = Arc::new(vec![1.0, 2.0, 3.0]);
-<a href=#162 id=162 data-nosnippet>162</a>/// // The two syntaxes below are equivalent.
+<a href=#162 id=162 data-nosnippet>162</a>/// // 下面两种写法是等价的。
 <a href=#163 id=163 data-nosnippet>163</a>/// let a = foo.clone();
 <a href=#164 id=164 data-nosnippet>164</a>/// let b = Arc::clone(&amp;foo);
-<a href=#165 id=165 data-nosnippet>165</a>/// // a, b, and foo are all Arcs that point to the same memory location
+<a href=#165 id=165 data-nosnippet>165</a>/// // a、b 和 foo 都是指向同一块内存位置的 Arc
 <a href=#166 id=166 data-nosnippet>166</a>/// ```
 <a href=#167 id=167 data-nosnippet>167</a>///
 <a href=#168 id=168 data-nosnippet>168</a>/// ## &lt;a id="deref-behavior"&gt;&lt;/a&gt;`Deref` 的行为
@@ -187,9 +187,9 @@
 <a href=#187 id=187 data-nosnippet>187</a>/// use std::sync::Arc;
 <a href=#188 id=188 data-nosnippet>188</a>///
 <a href=#189 id=189 data-nosnippet>189</a>/// let arc = Arc::new(());
-<a href=#190 id=190 data-nosnippet>190</a>/// // Method-call syntax
+<a href=#190 id=190 data-nosnippet>190</a>/// // 方法调用写法
 <a href=#191 id=191 data-nosnippet>191</a>/// let arc2 = arc.clone();
-<a href=#192 id=192 data-nosnippet>192</a>/// // Fully qualified syntax
+<a href=#192 id=192 data-nosnippet>192</a>/// // 完全限定写法（写全路径）
 <a href=#193 id=193 data-nosnippet>193</a>/// let arc3 = Arc::clone(&amp;arc);
 <a href=#194 id=194 data-nosnippet>194</a>/// ```
 <a href=#195 id=195 data-nosnippet>195</a>///
@@ -481,17 +481,17 @@
 <a href=#481 id=481 data-nosnippet>481</a>    /// }
 <a href=#482 id=482 data-nosnippet>482</a>    ///
 <a href=#483 id=483 data-nosnippet>483</a>    /// impl Gadget {
-<a href=#484 id=484 data-nosnippet>484</a>    ///     /// Constructs a reference counted Gadget.
+<a href=#484 id=484 data-nosnippet>484</a>    ///     /// 构造一个引用计数（记录被多少个引用指向）的 Gadget。
 <a href=#485 id=485 data-nosnippet>485</a>    ///     fn new() -&gt; Arc&lt;Self&gt; {
-<a href=#486 id=486 data-nosnippet>486</a>    ///         // `me` is a `Weak&lt;Gadget&gt;` pointing at the new allocation of the
-<a href=#487 id=487 data-nosnippet>487</a>    ///         // `Arc` we're constructing.
+<a href=#486 id=486 data-nosnippet>486</a>    ///         // `me` 是一个 `Weak&lt;Gadget&gt;`，它指向那块新分配的内存，
+<a href=#487 id=487 data-nosnippet>487</a>    ///         // 也就是我们正在构造的这个 `Arc` 所在的内存。
 <a href=#488 id=488 data-nosnippet>488</a>    ///         Arc::new_cyclic(|me| {
-<a href=#489 id=489 data-nosnippet>489</a>    ///             // Create the actual struct here.
+<a href=#489 id=489 data-nosnippet>489</a>    ///             // 在这里创建真正的结构体。
 <a href=#490 id=490 data-nosnippet>490</a>    ///             Gadget { me: me.clone() }
 <a href=#491 id=491 data-nosnippet>491</a>    ///         })
 <a href=#492 id=492 data-nosnippet>492</a>    ///     }
 <a href=#493 id=493 data-nosnippet>493</a>    ///
-<a href=#494 id=494 data-nosnippet>494</a>    ///     /// Returns a reference counted pointer to Self.
+<a href=#494 id=494 data-nosnippet>494</a>    ///     /// 返回一个指向 Self 的引用计数（记录有多少处共用同一个值）指针。
 <a href=#495 id=495 data-nosnippet>495</a>    ///     fn me(&amp;self) -&gt; Arc&lt;Self&gt; {
 <a href=#496 id=496 data-nosnippet>496</a>    ///         self.me.upgrade().unwrap()
 <a href=#497 id=497 data-nosnippet>497</a>    ///     }
@@ -517,7 +517,7 @@
 <a href=#517 id=517 data-nosnippet>517</a>    ///
 <a href=#518 id=518 data-nosnippet>518</a>    /// let mut five = Arc::&lt;u32&gt;::new_uninit();
 <a href=#519 id=519 data-nosnippet>519</a>    ///
-<a href=#520 id=520 data-nosnippet>520</a>    /// // Deferred initialization:
+<a href=#520 id=520 data-nosnippet>520</a>    /// // 延迟初始化（先创建，之后再写入值）：
 <a href=#521 id=521 data-nosnippet>521</a>    /// Arc::get_mut(&amp;mut five).unwrap().write(5);
 <a href=#522 id=522 data-nosnippet>522</a>    ///
 <a href=#523 id=523 data-nosnippet>523</a>    /// let five = unsafe { five.assume_init() };
@@ -627,7 +627,7 @@
 <a href=#627 id=627 data-nosnippet>627</a>    ///
 <a href=#628 id=628 data-nosnippet>628</a>    /// let mut five = Arc::&lt;u32&gt;::try_new_uninit()?;
 <a href=#629 id=629 data-nosnippet>629</a>    ///
-<a href=#630 id=630 data-nosnippet>630</a>    /// // Deferred initialization:
+<a href=#630 id=630 data-nosnippet>630</a>    /// // 延迟初始化：
 <a href=#631 id=631 data-nosnippet>631</a>    /// Arc::get_mut(&amp;mut five).unwrap().write(5);
 <a href=#632 id=632 data-nosnippet>632</a>    ///
 <a href=#633 id=633 data-nosnippet>633</a>    /// let five = unsafe { five.assume_init() };
@@ -727,7 +727,7 @@
 <a href=#727 id=727 data-nosnippet>727</a>    /// let mut five = Arc::&lt;u32, _&gt;::new_uninit_in(System);
 <a href=#728 id=728 data-nosnippet>728</a>    ///
 <a href=#729 id=729 data-nosnippet>729</a>    /// let five = unsafe {
-<a href=#730 id=730 data-nosnippet>730</a>    ///     // Deferred initialization:
+<a href=#730 id=730 data-nosnippet>730</a>    ///     // 延迟初始化：
 <a href=#731 id=731 data-nosnippet>731</a>    ///     Arc::get_mut_unchecked(&amp;mut five).as_mut_ptr().write(5);
 <a href=#732 id=732 data-nosnippet>732</a>    ///
 <a href=#733 id=733 data-nosnippet>733</a>    ///     five.assume_init()
@@ -951,7 +951,7 @@
 <a href=#951 id=951 data-nosnippet>951</a>    /// let mut five = Arc::&lt;u32, _&gt;::try_new_uninit_in(System)?;
 <a href=#952 id=952 data-nosnippet>952</a>    ///
 <a href=#953 id=953 data-nosnippet>953</a>    /// let five = unsafe {
-<a href=#954 id=954 data-nosnippet>954</a>    ///     // Deferred initialization:
+<a href=#954 id=954 data-nosnippet>954</a>    ///     // 延迟初始化：
 <a href=#955 id=955 data-nosnippet>955</a>    ///     Arc::get_mut_unchecked(&amp;mut five).as_mut_ptr().write(5);
 <a href=#956 id=956 data-nosnippet>956</a>    ///
 <a href=#957 id=957 data-nosnippet>957</a>    ///     five.assume_init()
@@ -1097,34 +1097,34 @@
 <a href=#1097 id=1097 data-nosnippet>1097</a>    /// let x = Arc::new(3);
 <a href=#1098 id=1098 data-nosnippet>1098</a>    /// let y = Arc::clone(&amp;x);
 <a href=#1099 id=1099 data-nosnippet>1099</a>    ///
-<a href=#1100 id=1100 data-nosnippet>1100</a>    /// // Two threads calling `Arc::into_inner` on both clones of an `Arc`:
+<a href=#1100 id=1100 data-nosnippet>1100</a>    /// // 两个线程分别在一个 `Arc` 的两个克隆上调用 `Arc::into_inner`：
 <a href=#1101 id=1101 data-nosnippet>1101</a>    /// let x_thread = std::thread::spawn(|| Arc::into_inner(x));
 <a href=#1102 id=1102 data-nosnippet>1102</a>    /// let y_thread = std::thread::spawn(|| Arc::into_inner(y));
 <a href=#1103 id=1103 data-nosnippet>1103</a>    ///
 <a href=#1104 id=1104 data-nosnippet>1104</a>    /// let x_inner_value = x_thread.join().unwrap();
 <a href=#1105 id=1105 data-nosnippet>1105</a>    /// let y_inner_value = y_thread.join().unwrap();
 <a href=#1106 id=1106 data-nosnippet>1106</a>    ///
-<a href=#1107 id=1107 data-nosnippet>1107</a>    /// // One of the threads is guaranteed to receive the inner value:
+<a href=#1107 id=1107 data-nosnippet>1107</a>    /// // 保证其中一个线程会拿到内部的值：
 <a href=#1108 id=1108 data-nosnippet>1108</a>    /// assert!(matches!(
 <a href=#1109 id=1109 data-nosnippet>1109</a>    ///     (x_inner_value, y_inner_value),
 <a href=#1110 id=1110 data-nosnippet>1110</a>    ///     (None, Some(3)) | (Some(3), None)
 <a href=#1111 id=1111 data-nosnippet>1111</a>    /// ));
-<a href=#1112 id=1112 data-nosnippet>1112</a>    /// // The result could also be `(None, None)` if the threads called
-<a href=#1113 id=1113 data-nosnippet>1113</a>    /// // `Arc::try_unwrap(x).ok()` and `Arc::try_unwrap(y).ok()` instead.
+<a href=#1112 id=1112 data-nosnippet>1112</a>    /// // 结果也可能是 `(None, None)`，如果这两个线程调用的是
+<a href=#1113 id=1113 data-nosnippet>1113</a>    /// // `Arc::try_unwrap(x).ok()` 和 `Arc::try_unwrap(y).ok()` 而不是前面的写法。
 <a href=#1114 id=1114 data-nosnippet>1114</a>    /// ```
 <a href=#1115 id=1115 data-nosnippet>1115</a>    ///
 <a href=#1116 id=1116 data-nosnippet>1116</a>    /// 一个更贴近实际的示例，用来说明为什么需要 `Arc::into_inner`：
 <a href=#1117 id=1117 data-nosnippet>1117</a>    /// ```ignore-wasm
 <a href=#1118 id=1118 data-nosnippet>1118</a>    /// use std::sync::Arc;
 <a href=#1119 id=1119 data-nosnippet>1119</a>    ///
-<a href=#1120 id=1120 data-nosnippet>1120</a>    /// // Definition of a simple singly linked list using `Arc`:
+<a href=#1120 id=1120 data-nosnippet>1120</a>    /// // 用 `Arc` 定义一个简单的单链表（每个节点只指向下一个节点）：
 <a href=#1121 id=1121 data-nosnippet>1121</a>    /// #[derive(Clone)]
 <a href=#1122 id=1122 data-nosnippet>1122</a>    /// struct LinkedList&lt;T&gt;(Option&lt;Arc&lt;Node&lt;T&gt;&gt;&gt;);
 <a href=#1123 id=1123 data-nosnippet>1123</a>    /// struct Node&lt;T&gt;(T, Option&lt;Arc&lt;Node&lt;T&gt;&gt;&gt;);
 <a href=#1124 id=1124 data-nosnippet>1124</a>    ///
-<a href=#1125 id=1125 data-nosnippet>1125</a>    /// // Dropping a long `LinkedList&lt;T&gt;` relying on the destructor of `Arc`
-<a href=#1126 id=1126 data-nosnippet>1126</a>    /// // can cause a stack overflow. To prevent this, we can provide a
-<a href=#1127 id=1127 data-nosnippet>1127</a>    /// // manual `Drop` implementation that does the destruction in a loop:
+<a href=#1125 id=1125 data-nosnippet>1125</a>    /// // 丢弃一个很长的 `LinkedList&lt;T&gt;` 时，如果只靠 `Arc` 的析构函数（值被销毁时自动运行的清理代码），
+<a href=#1126 id=1126 data-nosnippet>1126</a>    /// // 就可能导致栈溢出（嵌套调用太深，用光了栈空间）。为了避免这一点，我们可以提供一个
+<a href=#1127 id=1127 data-nosnippet>1127</a>    /// // 手写的 `Drop` 实现，在循环里完成销毁：
 <a href=#1128 id=1128 data-nosnippet>1128</a>    /// impl&lt;T&gt; Drop for LinkedList&lt;T&gt; {
 <a href=#1129 id=1129 data-nosnippet>1129</a>    ///     fn drop(&amp;mut self) {
 <a href=#1130 id=1130 data-nosnippet>1130</a>    ///         let mut link = self.0.take();
@@ -1136,7 +1136,7 @@
 <a href=#1136 id=1136 data-nosnippet>1136</a>    ///     }
 <a href=#1137 id=1137 data-nosnippet>1137</a>    /// }
 <a href=#1138 id=1138 data-nosnippet>1138</a>    ///
-<a href=#1139 id=1139 data-nosnippet>1139</a>    /// // Implementation of `new` and `push` omitted
+<a href=#1139 id=1139 data-nosnippet>1139</a>    /// // 省略了 `new` 和 `push` 的实现
 <a href=#1140 id=1140 data-nosnippet>1140</a>    /// impl&lt;T&gt; LinkedList&lt;T&gt; {
 <a href=#1141 id=1141 data-nosnippet>1141</a>    ///     /* ... */
 <a href=#1142 id=1142 data-nosnippet>1142</a>    /// #   fn new() -&gt; Self {
@@ -1147,20 +1147,20 @@
 <a href=#1147 id=1147 data-nosnippet>1147</a>    /// #   }
 <a href=#1148 id=1148 data-nosnippet>1148</a>    /// }
 <a href=#1149 id=1149 data-nosnippet>1149</a>    ///
-<a href=#1150 id=1150 data-nosnippet>1150</a>    /// // The following code could have still caused a stack overflow
-<a href=#1151 id=1151 data-nosnippet>1151</a>    /// // despite the manual `Drop` impl if that `Drop` impl had used
-<a href=#1152 id=1152 data-nosnippet>1152</a>    /// // `Arc::try_unwrap(arc).ok()` instead of `Arc::into_inner(arc)`.
+<a href=#1150 id=1150 data-nosnippet>1150</a>    /// // 下面的代码本来仍然可能栈溢出，
+<a href=#1151 id=1151 data-nosnippet>1151</a>    /// // 尽管已经有手写的 `Drop` 实现，只要那个 `Drop` 实现用的是
+<a href=#1152 id=1152 data-nosnippet>1152</a>    /// // `Arc::try_unwrap(arc).ok()` 而不是 `Arc::into_inner(arc)`。
 <a href=#1153 id=1153 data-nosnippet>1153</a>    ///
-<a href=#1154 id=1154 data-nosnippet>1154</a>    /// // Create a long list and clone it
+<a href=#1154 id=1154 data-nosnippet>1154</a>    /// // 创建一个很长的链表并克隆它
 <a href=#1155 id=1155 data-nosnippet>1155</a>    /// let mut x = LinkedList::new();
 <a href=#1156 id=1156 data-nosnippet>1156</a>    /// let size = 100000;
 <a href=#1157 id=1157 data-nosnippet>1157</a>    /// # let size = if cfg!(miri) { 100 } else { size };
 <a href=#1158 id=1158 data-nosnippet>1158</a>    /// for i in 0..size {
-<a href=#1159 id=1159 data-nosnippet>1159</a>    ///     x.push(i); // Adds i to the front of x
+<a href=#1159 id=1159 data-nosnippet>1159</a>    ///     x.push(i); // 把 i 加到 x 的最前面
 <a href=#1160 id=1160 data-nosnippet>1160</a>    /// }
 <a href=#1161 id=1161 data-nosnippet>1161</a>    /// let y = x.clone();
 <a href=#1162 id=1162 data-nosnippet>1162</a>    ///
-<a href=#1163 id=1163 data-nosnippet>1163</a>    /// // Drop the clones in parallel
+<a href=#1163 id=1163 data-nosnippet>1163</a>    /// // 并行丢弃这些克隆
 <a href=#1164 id=1164 data-nosnippet>1164</a>    /// let x_thread = std::thread::spawn(|| drop(x));
 <a href=#1165 id=1165 data-nosnippet>1165</a>    /// let y_thread = std::thread::spawn(|| drop(y));
 <a href=#1166 id=1166 data-nosnippet>1166</a>    /// x_thread.join().unwrap();
@@ -1306,7 +1306,7 @@
 <a href=#1306 id=1306 data-nosnippet>1306</a>    ///
 <a href=#1307 id=1307 data-nosnippet>1307</a>    /// let mut values = Arc::&lt;[u32]&gt;::new_uninit_slice(3);
 <a href=#1308 id=1308 data-nosnippet>1308</a>    ///
-<a href=#1309 id=1309 data-nosnippet>1309</a>    /// // Deferred initialization:
+<a href=#1309 id=1309 data-nosnippet>1309</a>    /// // 延迟初始化：
 <a href=#1310 id=1310 data-nosnippet>1310</a>    /// let data = Arc::get_mut(&amp;mut values).unwrap();
 <a href=#1311 id=1311 data-nosnippet>1311</a>    /// data[0].write(1);
 <a href=#1312 id=1312 data-nosnippet>1312</a>    /// data[1].write(2);
@@ -1375,7 +1375,7 @@
 <a href=#1375 id=1375 data-nosnippet>1375</a>    /// let mut values = Arc::&lt;[u32], _&gt;::new_uninit_slice_in(3, System);
 <a href=#1376 id=1376 data-nosnippet>1376</a>    ///
 <a href=#1377 id=1377 data-nosnippet>1377</a>    /// let values = unsafe {
-<a href=#1378 id=1378 data-nosnippet>1378</a>    ///     // Deferred initialization:
+<a href=#1378 id=1378 data-nosnippet>1378</a>    ///     // 延迟初始化：
 <a href=#1379 id=1379 data-nosnippet>1379</a>    ///     Arc::get_mut_unchecked(&amp;mut values)[0].as_mut_ptr().write(1);
 <a href=#1380 id=1380 data-nosnippet>1380</a>    ///     Arc::get_mut_unchecked(&amp;mut values)[1].as_mut_ptr().write(2);
 <a href=#1381 id=1381 data-nosnippet>1381</a>    ///     Arc::get_mut_unchecked(&amp;mut values)[2].as_mut_ptr().write(3);
@@ -1485,7 +1485,7 @@
 <a href=#1485 id=1485 data-nosnippet>1485</a>    ///
 <a href=#1486 id=1486 data-nosnippet>1486</a>    /// let mut five = Arc::&lt;u32&gt;::new_uninit();
 <a href=#1487 id=1487 data-nosnippet>1487</a>    ///
-<a href=#1488 id=1488 data-nosnippet>1488</a>    /// // Deferred initialization:
+<a href=#1488 id=1488 data-nosnippet>1488</a>    /// // 延迟初始化：
 <a href=#1489 id=1489 data-nosnippet>1489</a>    /// Arc::get_mut(&amp;mut five).unwrap().write(5);
 <a href=#1490 id=1490 data-nosnippet>1490</a>    ///
 <a href=#1491 id=1491 data-nosnippet>1491</a>    /// let five = unsafe { five.assume_init() };
@@ -1619,7 +1619,7 @@
 <a href=#1619 id=1619 data-nosnippet>1619</a>    ///
 <a href=#1620 id=1620 data-nosnippet>1620</a>    /// let mut values = Arc::&lt;[u32]&gt;::new_uninit_slice(3);
 <a href=#1621 id=1621 data-nosnippet>1621</a>    ///
-<a href=#1622 id=1622 data-nosnippet>1622</a>    /// // Deferred initialization:
+<a href=#1622 id=1622 data-nosnippet>1622</a>    /// // 延迟初始化：
 <a href=#1623 id=1623 data-nosnippet>1623</a>    /// let data = Arc::get_mut(&amp;mut values).unwrap();
 <a href=#1624 id=1624 data-nosnippet>1624</a>    /// data[0].write(1);
 <a href=#1625 id=1625 data-nosnippet>1625</a>    /// data[1].write(2);
@@ -1681,14 +1681,14 @@
 <a href=#1681 id=1681 data-nosnippet>1681</a>    /// let x_ptr = Arc::into_raw(x);
 <a href=#1682 id=1682 data-nosnippet>1682</a>    ///
 <a href=#1683 id=1683 data-nosnippet>1683</a>    /// unsafe {
-<a href=#1684 id=1684 data-nosnippet>1684</a>    ///     // Convert back to an `Arc` to prevent leak.
+<a href=#1684 id=1684 data-nosnippet>1684</a>    ///     // 转回 `Arc`，避免内存泄漏（内存一直没被释放）。
 <a href=#1685 id=1685 data-nosnippet>1685</a>    ///     let x = Arc::from_raw(x_ptr);
 <a href=#1686 id=1686 data-nosnippet>1686</a>    ///     assert_eq!(&amp;*x, "hello");
 <a href=#1687 id=1687 data-nosnippet>1687</a>    ///
-<a href=#1688 id=1688 data-nosnippet>1688</a>    ///     // Further calls to `Arc::from_raw(x_ptr)` would be memory-unsafe.
+<a href=#1688 id=1688 data-nosnippet>1688</a>    ///     // 再调用 `Arc::from_raw(x_ptr)` 就是内存不安全的（可能访问无效的内存）。
 <a href=#1689 id=1689 data-nosnippet>1689</a>    /// }
 <a href=#1690 id=1690 data-nosnippet>1690</a>    ///
-<a href=#1691 id=1691 data-nosnippet>1691</a>    /// // The memory was freed when `x` went out of scope above, so `x_ptr` is now dangling!
+<a href=#1691 id=1691 data-nosnippet>1691</a>    /// // 上面 `x` 离开作用域（所在代码块结束）时，这块内存已经被释放了，所以 `x_ptr` 现在悬空（指向已释放的内存）！
 <a href=#1692 id=1692 data-nosnippet>1692</a>    /// ```
 <a href=#1693 id=1693 data-nosnippet>1693</a>    ///
 <a href=#1694 id=1694 data-nosnippet>1694</a>    /// 把切片转换回它原来的数组：
@@ -1759,8 +1759,8 @@
 <a href=#1759 id=1759 data-nosnippet>1759</a>    ///     let ptr = Arc::into_raw(five);
 <a href=#1760 id=1760 data-nosnippet>1760</a>    ///     Arc::increment_strong_count(ptr);
 <a href=#1761 id=1761 data-nosnippet>1761</a>    ///
-<a href=#1762 id=1762 data-nosnippet>1762</a>    ///     // This assertion is deterministic because we haven't shared
-<a href=#1763 id=1763 data-nosnippet>1763</a>    ///     // the `Arc` between threads.
+<a href=#1762 id=1762 data-nosnippet>1762</a>    ///     // 这个断言（检查条件是否成立的语句）的结果是确定的，因为我们没有在线程之间共享
+<a href=#1763 id=1763 data-nosnippet>1763</a>    ///     // 这个 `Arc`。
 <a href=#1764 id=1764 data-nosnippet>1764</a>    ///     let five = Arc::from_raw(ptr);
 <a href=#1765 id=1765 data-nosnippet>1765</a>    ///     assert_eq!(2, Arc::strong_count(&amp;five));
 <a href=#1766 id=1766 data-nosnippet>1766</a>    /// #   // Prevent leaks for Miri.
@@ -1800,8 +1800,8 @@
 <a href=#1800 id=1800 data-nosnippet>1800</a>    ///     let ptr = Arc::into_raw(five);
 <a href=#1801 id=1801 data-nosnippet>1801</a>    ///     Arc::increment_strong_count(ptr);
 <a href=#1802 id=1802 data-nosnippet>1802</a>    ///
-<a href=#1803 id=1803 data-nosnippet>1803</a>    ///     // Those assertions are deterministic because we haven't shared
-<a href=#1804 id=1804 data-nosnippet>1804</a>    ///     // the `Arc` between threads.
+<a href=#1803 id=1803 data-nosnippet>1803</a>    ///     // 这些断言的结果是确定的，因为我们没有在线程之间共享
+<a href=#1804 id=1804 data-nosnippet>1804</a>    ///     // 这个 `Arc`。
 <a href=#1805 id=1805 data-nosnippet>1805</a>    ///     let five = Arc::from_raw(ptr);
 <a href=#1806 id=1806 data-nosnippet>1806</a>    ///     assert_eq!(2, Arc::strong_count(&amp;five));
 <a href=#1807 id=1807 data-nosnippet>1807</a>    ///     Arc::decrement_strong_count(ptr);
@@ -1844,11 +1844,11 @@
 <a href=#1844 id=1844 data-nosnippet>1844</a>    /// let ptr = Arc::into_raw(five);
 <a href=#1845 id=1845 data-nosnippet>1845</a>    ///
 <a href=#1846 id=1846 data-nosnippet>1846</a>    /// unsafe {
-<a href=#1847 id=1847 data-nosnippet>1847</a>    ///     // This assertion is deterministic because we haven't shared
-<a href=#1848 id=1848 data-nosnippet>1848</a>    ///     // the `Arc` between threads.
+<a href=#1847 id=1847 data-nosnippet>1847</a>    ///     // 这个断言的结果是确定的，因为我们没有在线程之间共享
+<a href=#1848 id=1848 data-nosnippet>1848</a>    ///     // 这个 `Arc`。
 <a href=#1849 id=1849 data-nosnippet>1849</a>    ///     assert_eq!(2, Arc::strong_count_from_raw(ptr));
 <a href=#1850 id=1850 data-nosnippet>1850</a>    ///
-<a href=#1851 id=1851 data-nosnippet>1851</a>    ///     // Convert back to an `Arc` to avoid leaking memory.
+<a href=#1851 id=1851 data-nosnippet>1851</a>    ///     // 转回 `Arc`，避免内存泄漏（内存一直没被释放）。
 <a href=#1852 id=1852 data-nosnippet>1852</a>    ///     let five = Arc::from_raw(ptr);
 <a href=#1853 id=1853 data-nosnippet>1853</a>    ///     assert_eq!(2, Arc::strong_count(&amp;five));
 <a href=#1854 id=1854 data-nosnippet>1854</a>    /// }
@@ -1980,14 +1980,14 @@
 <a href=#1980 id=1980 data-nosnippet>1980</a>    /// let (x_ptr, alloc) = Arc::into_raw_with_allocator(x);
 <a href=#1981 id=1981 data-nosnippet>1981</a>    ///
 <a href=#1982 id=1982 data-nosnippet>1982</a>    /// unsafe {
-<a href=#1983 id=1983 data-nosnippet>1983</a>    ///     // Convert back to an `Arc` to prevent leak.
+<a href=#1983 id=1983 data-nosnippet>1983</a>    ///     // 转回 `Arc`，避免内存泄漏。
 <a href=#1984 id=1984 data-nosnippet>1984</a>    ///     let x = Arc::from_raw_in(x_ptr, System);
 <a href=#1985 id=1985 data-nosnippet>1985</a>    ///     assert_eq!(&amp;*x, "hello");
 <a href=#1986 id=1986 data-nosnippet>1986</a>    ///
-<a href=#1987 id=1987 data-nosnippet>1987</a>    ///     // Further calls to `Arc::from_raw(x_ptr)` would be memory-unsafe.
+<a href=#1987 id=1987 data-nosnippet>1987</a>    ///     // 再调用 `Arc::from_raw(x_ptr)` 就是内存不安全的（可能访问无效的内存）。
 <a href=#1988 id=1988 data-nosnippet>1988</a>    /// }
 <a href=#1989 id=1989 data-nosnippet>1989</a>    ///
-<a href=#1990 id=1990 data-nosnippet>1990</a>    /// // The memory was freed when `x` went out of scope above, so `x_ptr` is now dangling!
+<a href=#1990 id=1990 data-nosnippet>1990</a>    /// // 上面 `x` 离开作用域（所在代码块结束）时，这块内存已经被释放了，所以 `x_ptr` 现在悬空（指向已释放的内存）！
 <a href=#1991 id=1991 data-nosnippet>1991</a>    /// ```
 <a href=#1992 id=1992 data-nosnippet>1992</a>    ///
 <a href=#1993 id=1993 data-nosnippet>1993</a>    /// 把切片（一段连续数据的视图）转换回它原来的数组：
@@ -2088,8 +2088,8 @@
 <a href=#2088 id=2088 data-nosnippet>2088</a>    /// let five = Arc::new(5);
 <a href=#2089 id=2089 data-nosnippet>2089</a>    /// let _weak_five = Arc::downgrade(&amp;five);
 <a href=#2090 id=2090 data-nosnippet>2090</a>    ///
-<a href=#2091 id=2091 data-nosnippet>2091</a>    /// // This assertion is deterministic because we haven't shared
-<a href=#2092 id=2092 data-nosnippet>2092</a>    /// // the `Arc` or `Weak` between threads.
+<a href=#2091 id=2091 data-nosnippet>2091</a>    /// // 这个断言（检查条件是否成立的语句）的结果是确定的，因为我们没有在线程之间共享
+<a href=#2092 id=2092 data-nosnippet>2092</a>    /// // 这个 `Arc` 或 `Weak`。
 <a href=#2093 id=2093 data-nosnippet>2093</a>    /// assert_eq!(1, Arc::weak_count(&amp;five));
 <a href=#2094 id=2094 data-nosnippet>2094</a>    /// ```
 <a href=#2095 id=2095 data-nosnippet>2095</a>    </span><span class="attr">#[inline]
@@ -2118,8 +2118,8 @@
 <a href=#2118 id=2118 data-nosnippet>2118</a>    /// let five = Arc::new(5);
 <a href=#2119 id=2119 data-nosnippet>2119</a>    /// let _also_five = Arc::clone(&amp;five);
 <a href=#2120 id=2120 data-nosnippet>2120</a>    ///
-<a href=#2121 id=2121 data-nosnippet>2121</a>    /// // This assertion is deterministic because we haven't shared
-<a href=#2122 id=2122 data-nosnippet>2122</a>    /// // the `Arc` between threads.
+<a href=#2121 id=2121 data-nosnippet>2121</a>    /// // 这个断言的结果是确定的，因为我们没有在线程之间共享
+<a href=#2122 id=2122 data-nosnippet>2122</a>    /// // 这个 `Arc`。
 <a href=#2123 id=2123 data-nosnippet>2123</a>    /// assert_eq!(2, Arc::strong_count(&amp;five));
 <a href=#2124 id=2124 data-nosnippet>2124</a>    /// ```
 <a href=#2125 id=2125 data-nosnippet>2125</a>    </span><span class="attr">#[inline]
@@ -2156,8 +2156,8 @@
 <a href=#2156 id=2156 data-nosnippet>2156</a>    ///     let (ptr, _alloc) = Arc::into_raw_with_allocator(five);
 <a href=#2157 id=2157 data-nosnippet>2157</a>    ///     Arc::increment_strong_count_in(ptr, System);
 <a href=#2158 id=2158 data-nosnippet>2158</a>    ///
-<a href=#2159 id=2159 data-nosnippet>2159</a>    ///     // This assertion is deterministic because we haven't shared
-<a href=#2160 id=2160 data-nosnippet>2160</a>    ///     // the `Arc` between threads.
+<a href=#2159 id=2159 data-nosnippet>2159</a>    ///     // 这个断言的结果是确定的，因为我们没有在线程之间共享
+<a href=#2160 id=2160 data-nosnippet>2160</a>    ///     // 这个 `Arc`。
 <a href=#2161 id=2161 data-nosnippet>2161</a>    ///     let five = Arc::from_raw_in(ptr, System);
 <a href=#2162 id=2162 data-nosnippet>2162</a>    ///     assert_eq!(2, Arc::strong_count(&amp;five));
 <a href=#2163 id=2163 data-nosnippet>2163</a>    /// #   // Prevent leaks for Miri.
@@ -2206,8 +2206,8 @@
 <a href=#2206 id=2206 data-nosnippet>2206</a>    ///     let (ptr, _alloc) = Arc::into_raw_with_allocator(five);
 <a href=#2207 id=2207 data-nosnippet>2207</a>    ///     Arc::increment_strong_count_in(ptr, System);
 <a href=#2208 id=2208 data-nosnippet>2208</a>    ///
-<a href=#2209 id=2209 data-nosnippet>2209</a>    ///     // Those assertions are deterministic because we haven't shared
-<a href=#2210 id=2210 data-nosnippet>2210</a>    ///     // the `Arc` between threads.
+<a href=#2209 id=2209 data-nosnippet>2209</a>    ///     // 这些断言的结果是确定的，因为我们没有在线程之间共享
+<a href=#2210 id=2210 data-nosnippet>2210</a>    ///     // 这个 `Arc`。
 <a href=#2211 id=2211 data-nosnippet>2211</a>    ///     let five = Arc::from_raw_in(ptr, System);
 <a href=#2212 id=2212 data-nosnippet>2212</a>    ///     assert_eq!(2, Arc::strong_count(&amp;five));
 <a href=#2213 id=2213 data-nosnippet>2213</a>    ///     Arc::decrement_strong_count_in(ptr, System);
@@ -2609,13 +2609,13 @@
 <a href=#2609 id=2609 data-nosnippet>2609</a>    ///
 <a href=#2610 id=2610 data-nosnippet>2610</a>    /// let mut data = Arc::new(5);
 <a href=#2611 id=2611 data-nosnippet>2611</a>    ///
-<a href=#2612 id=2612 data-nosnippet>2612</a>    /// *Arc::make_mut(&amp;mut data) += 1;         // Won't clone anything
-<a href=#2613 id=2613 data-nosnippet>2613</a>    /// let mut other_data = Arc::clone(&amp;data); // Won't clone inner data
-<a href=#2614 id=2614 data-nosnippet>2614</a>    /// *Arc::make_mut(&amp;mut data) += 1;         // Clones inner data
-<a href=#2615 id=2615 data-nosnippet>2615</a>    /// *Arc::make_mut(&amp;mut data) += 1;         // Won't clone anything
-<a href=#2616 id=2616 data-nosnippet>2616</a>    /// *Arc::make_mut(&amp;mut other_data) *= 2;   // Won't clone anything
+<a href=#2612 id=2612 data-nosnippet>2612</a>    /// *Arc::make_mut(&amp;mut data) += 1;         // 不会克隆任何东西
+<a href=#2613 id=2613 data-nosnippet>2613</a>    /// let mut other_data = Arc::clone(&amp;data); // 不会克隆内部的数据
+<a href=#2614 id=2614 data-nosnippet>2614</a>    /// *Arc::make_mut(&amp;mut data) += 1;         // 会克隆内部的数据
+<a href=#2615 id=2615 data-nosnippet>2615</a>    /// *Arc::make_mut(&amp;mut data) += 1;         // 不会克隆任何东西
+<a href=#2616 id=2616 data-nosnippet>2616</a>    /// *Arc::make_mut(&amp;mut other_data) *= 2;   // 不会克隆任何东西
 <a href=#2617 id=2617 data-nosnippet>2617</a>    ///
-<a href=#2618 id=2618 data-nosnippet>2618</a>    /// // Now `data` and `other_data` point to different allocations.
+<a href=#2618 id=2618 data-nosnippet>2618</a>    /// // 现在 `data` 和 `other_data` 指向不同的分配（各自一块内存）。
 <a href=#2619 id=2619 data-nosnippet>2619</a>    /// assert_eq!(*data, 8);
 <a href=#2620 id=2620 data-nosnippet>2620</a>    /// assert_eq!(*other_data, 12);
 <a href=#2621 id=2621 data-nosnippet>2621</a>    /// ```
@@ -2736,16 +2736,16 @@
 <a href=#2736 id=2736 data-nosnippet>2736</a>    ///
 <a href=#2737 id=2737 data-nosnippet>2737</a>    /// let arc = Arc::new(inner);
 <a href=#2738 id=2738 data-nosnippet>2738</a>    /// let inner = Arc::unwrap_or_clone(arc);
-<a href=#2739 id=2739 data-nosnippet>2739</a>    /// // The inner value was not cloned
+<a href=#2739 id=2739 data-nosnippet>2739</a>    /// // 内部的值没有被克隆
 <a href=#2740 id=2740 data-nosnippet>2740</a>    /// assert!(ptr::eq(ptr, inner.as_ptr()));
 <a href=#2741 id=2741 data-nosnippet>2741</a>    ///
 <a href=#2742 id=2742 data-nosnippet>2742</a>    /// let arc = Arc::new(inner);
 <a href=#2743 id=2743 data-nosnippet>2743</a>    /// let arc2 = arc.clone();
 <a href=#2744 id=2744 data-nosnippet>2744</a>    /// let inner = Arc::unwrap_or_clone(arc);
-<a href=#2745 id=2745 data-nosnippet>2745</a>    /// // Because there were 2 references, we had to clone the inner value.
+<a href=#2745 id=2745 data-nosnippet>2745</a>    /// // 因为有 2 个引用，所以不得不克隆内部的值。
 <a href=#2746 id=2746 data-nosnippet>2746</a>    /// assert!(!ptr::eq(ptr, inner.as_ptr()));
-<a href=#2747 id=2747 data-nosnippet>2747</a>    /// // `arc2` is the last reference, so when we unwrap it we get back
-<a href=#2748 id=2748 data-nosnippet>2748</a>    /// // the original `String`.
+<a href=#2747 id=2747 data-nosnippet>2747</a>    /// // `arc2` 是最后一个引用，所以对它解包（取出里面的值）时，拿回来的是
+<a href=#2748 id=2748 data-nosnippet>2748</a>    /// // 原来的那个 `String`。
 <a href=#2749 id=2749 data-nosnippet>2749</a>    /// let inner = Arc::unwrap_or_clone(arc2);
 <a href=#2750 id=2750 data-nosnippet>2750</a>    /// assert!(ptr::eq(ptr, inner.as_ptr()));
 <a href=#2751 id=2751 data-nosnippet>2751</a>    /// ```
@@ -2833,10 +2833,10 @@
 <a href=#2833 id=2833 data-nosnippet>2833</a>    /// let x: Arc&lt;str&gt; = Arc::from("Hello, world!");
 <a href=#2834 id=2834 data-nosnippet>2834</a>    /// let mut y: Arc&lt;[u8]&gt; = x.clone().into();
 <a href=#2835 id=2835 data-nosnippet>2835</a>    /// unsafe {
-<a href=#2836 id=2836 data-nosnippet>2836</a>    ///     // this is Undefined Behavior, because x's inner type is str, not [u8]
-<a href=#2837 id=2837 data-nosnippet>2837</a>    ///     Arc::get_mut_unchecked(&amp;mut y).fill(0xff); // 0xff is invalid in UTF-8
+<a href=#2836 id=2836 data-nosnippet>2836</a>    ///     // 这是未定义行为（不保证结果的操作），因为 x 里面的类型是 str，而不是 [u8]
+<a href=#2837 id=2837 data-nosnippet>2837</a>    ///     Arc::get_mut_unchecked(&amp;mut y).fill(0xff); // 0xff 在 UTF-8 中是无效的
 <a href=#2838 id=2838 data-nosnippet>2838</a>    /// }
-<a href=#2839 id=2839 data-nosnippet>2839</a>    /// println!("{}", &amp;*x); // Invalid UTF-8 in a str
+<a href=#2839 id=2839 data-nosnippet>2839</a>    /// println!("{}", &amp;*x); // str 里装有无效的 UTF-8
 <a href=#2840 id=2840 data-nosnippet>2840</a>    /// ```
 <a href=#2841 id=2841 data-nosnippet>2841</a>    /// 指向同一块已分配内存的其他 `Arc` 指针，必须是完全相同的类型，包括生命周期也要相同。
 <a href=#2842 id=2842 data-nosnippet>2842</a>    /// ```no_run
@@ -2849,12 +2849,12 @@
 <a href=#2849 id=2849 data-nosnippet>2849</a>    ///     let s = String::from("Oh, no!");
 <a href=#2850 id=2850 data-nosnippet>2850</a>    ///     let mut y: Arc&lt;&amp;str&gt; = x.clone();
 <a href=#2851 id=2851 data-nosnippet>2851</a>    ///     unsafe {
-<a href=#2852 id=2852 data-nosnippet>2852</a>    ///         // this is Undefined Behavior, because x's inner type
-<a href=#2853 id=2853 data-nosnippet>2853</a>    ///         // is &amp;'long str, not &amp;'short str
+<a href=#2852 id=2852 data-nosnippet>2852</a>    ///         // 这是未定义行为（不保证结果的操作），因为 x 里面的类型
+<a href=#2853 id=2853 data-nosnippet>2853</a>    ///         // 是 &amp;'long str，而不是 &amp;'short str
 <a href=#2854 id=2854 data-nosnippet>2854</a>    ///         *Arc::get_mut_unchecked(&amp;mut y) = &amp;s;
 <a href=#2855 id=2855 data-nosnippet>2855</a>    ///     }
 <a href=#2856 id=2856 data-nosnippet>2856</a>    /// }
-<a href=#2857 id=2857 data-nosnippet>2857</a>    /// println!("{}", &amp;*x); // Use-after-free
+<a href=#2857 id=2857 data-nosnippet>2857</a>    /// println!("{}", &amp;*x); // 释放后使用（用了已经释放的内存）
 <a href=#2858 id=2858 data-nosnippet>2858</a>    /// ```
 <a href=#2859 id=2859 data-nosnippet>2859</a>    </span><span class="attr">#[inline]
 <a href=#2860 id=2860 data-nosnippet>2860</a>    #[unstable(feature = <span class="string">"get_mut_unchecked"</span>, issue = <span class="string">"63292"</span>)]
@@ -2891,7 +2891,7 @@
 <a href=#2891 id=2891 data-nosnippet>2891</a>    /// assert!(!Arc::is_unique(&amp;x));
 <a href=#2892 id=2892 data-nosnippet>2892</a>    /// drop(y);
 <a href=#2893 id=2893 data-nosnippet>2893</a>    ///
-<a href=#2894 id=2894 data-nosnippet>2894</a>    /// // Weak references also count, because they could be upgraded at any time.
+<a href=#2894 id=2894 data-nosnippet>2894</a>    /// // Weak 引用也要算在内，因为它们随时都可能被升级（变回强引用）。
 <a href=#2895 id=2895 data-nosnippet>2895</a>    /// let z = Arc::downgrade(&amp;x);
 <a href=#2896 id=2896 data-nosnippet>2896</a>    /// assert!(!Arc::is_unique(&amp;x));
 <a href=#2897 id=2897 data-nosnippet>2897</a>    /// ```
@@ -2981,8 +2981,8 @@
 <a href=#2981 id=2981 data-nosnippet>2981</a>    /// let foo  = Arc::new(Foo);
 <a href=#2982 id=2982 data-nosnippet>2982</a>    /// let foo2 = Arc::clone(&amp;foo);
 <a href=#2983 id=2983 data-nosnippet>2983</a>    ///
-<a href=#2984 id=2984 data-nosnippet>2984</a>    /// drop(foo);    // Doesn't print anything
-<a href=#2985 id=2985 data-nosnippet>2985</a>    /// drop(foo2);   // Prints "dropped!"
+<a href=#2984 id=2984 data-nosnippet>2984</a>    /// drop(foo);    // 不会打印任何东西
+<a href=#2985 id=2985 data-nosnippet>2985</a>    /// drop(foo2);   // 打印 "dropped!"
 <a href=#2986 id=2986 data-nosnippet>2986</a>    /// ```
 <a href=#2987 id=2987 data-nosnippet>2987</a>    </span><span class="attr">#[inline]
 <a href=#2988 id=2988 data-nosnippet>2988</a>    </span><span class="kw">fn </span>drop(<span class="kw-2">&amp;mut </span><span class="self">self</span>) {
@@ -3204,7 +3204,7 @@
 <a href=#3204 id=3204 data-nosnippet>3204</a>    ///
 <a href=#3205 id=3205 data-nosnippet>3205</a>    /// drop(strong);
 <a href=#3206 id=3206 data-nosnippet>3206</a>    ///
-<a href=#3207 id=3207 data-nosnippet>3207</a>    /// // Decrement the last weak count.
+<a href=#3207 id=3207 data-nosnippet>3207</a>    /// // 把最后的弱引用计数减 1。
 <a href=#3208 id=3208 data-nosnippet>3208</a>    /// assert!(unsafe { Weak::from_raw(raw_2) }.upgrade().is_none());
 <a href=#3209 id=3209 data-nosnippet>3209</a>    /// ```
 <a href=#3210 id=3210 data-nosnippet>3210</a>    ///
@@ -3273,14 +3273,14 @@
 <a href=#3273 id=3273 data-nosnippet>3273</a>    ///
 <a href=#3274 id=3274 data-nosnippet>3274</a>    /// let strong = Arc::new("hello".to_owned());
 <a href=#3275 id=3275 data-nosnippet>3275</a>    /// let weak = Arc::downgrade(&amp;strong);
-<a href=#3276 id=3276 data-nosnippet>3276</a>    /// // Both point to the same object
+<a href=#3276 id=3276 data-nosnippet>3276</a>    /// // 两者指向同一个对象
 <a href=#3277 id=3277 data-nosnippet>3277</a>    /// assert!(ptr::eq(&amp;*strong, weak.as_ptr()));
-<a href=#3278 id=3278 data-nosnippet>3278</a>    /// // The strong here keeps it alive, so we can still access the object.
+<a href=#3278 id=3278 data-nosnippet>3278</a>    /// // 这里的 strong 让它保持存活，所以我们仍然可以访问这个对象。
 <a href=#3279 id=3279 data-nosnippet>3279</a>    /// assert_eq!("hello", unsafe { &amp;*weak.as_ptr() });
 <a href=#3280 id=3280 data-nosnippet>3280</a>    ///
 <a href=#3281 id=3281 data-nosnippet>3281</a>    /// drop(strong);
-<a href=#3282 id=3282 data-nosnippet>3282</a>    /// // But not any more. We can do weak.as_ptr(), but accessing the pointer would lead to
-<a href=#3283 id=3283 data-nosnippet>3283</a>    /// // undefined behavior.
+<a href=#3282 id=3282 data-nosnippet>3282</a>    /// // 但现在不行了。我们还是可以写 weak.as_ptr()，但访问这个指针会导致
+<a href=#3283 id=3283 data-nosnippet>3283</a>    /// // 未定义行为（不保证结果的操作）。
 <a href=#3284 id=3284 data-nosnippet>3284</a>    /// // assert_eq!("hello", unsafe { &amp;*weak.as_ptr() });
 <a href=#3285 id=3285 data-nosnippet>3285</a>    /// ```
 <a href=#3286 id=3286 data-nosnippet>3286</a>    ///
@@ -3376,7 +3376,7 @@
 <a href=#3376 id=3376 data-nosnippet>3376</a>    ///
 <a href=#3377 id=3377 data-nosnippet>3377</a>    /// drop(strong);
 <a href=#3378 id=3378 data-nosnippet>3378</a>    ///
-<a href=#3379 id=3379 data-nosnippet>3379</a>    /// // Decrement the last weak count.
+<a href=#3379 id=3379 data-nosnippet>3379</a>    /// // 把最后的弱引用计数减 1。
 <a href=#3380 id=3380 data-nosnippet>3380</a>    /// assert!(unsafe { Weak::from_raw(raw_2) }.upgrade().is_none());
 <a href=#3381 id=3381 data-nosnippet>3381</a>    /// ```
 <a href=#3382 id=3382 data-nosnippet>3382</a>    ///
@@ -3429,7 +3429,7 @@
 <a href=#3429 id=3429 data-nosnippet>3429</a>    /// let strong_five: Option&lt;Arc&lt;_&gt;&gt; = weak_five.upgrade();
 <a href=#3430 id=3430 data-nosnippet>3430</a>    /// assert!(strong_five.is_some());
 <a href=#3431 id=3431 data-nosnippet>3431</a>    ///
-<a href=#3432 id=3432 data-nosnippet>3432</a>    /// // Destroy all strong pointers.
+<a href=#3432 id=3432 data-nosnippet>3432</a>    /// // 销毁所有强指针。
 <a href=#3433 id=3433 data-nosnippet>3433</a>    /// drop(strong_five);
 <a href=#3434 id=3434 data-nosnippet>3434</a>    /// drop(five);
 <a href=#3435 id=3435 data-nosnippet>3435</a>    ///
@@ -3654,8 +3654,8 @@
 <a href=#3654 id=3654 data-nosnippet>3654</a>    /// let weak_foo = Arc::downgrade(&amp;foo);
 <a href=#3655 id=3655 data-nosnippet>3655</a>    /// let other_weak_foo = Weak::clone(&amp;weak_foo);
 <a href=#3656 id=3656 data-nosnippet>3656</a>    ///
-<a href=#3657 id=3657 data-nosnippet>3657</a>    /// drop(weak_foo);   // Doesn't print anything
-<a href=#3658 id=3658 data-nosnippet>3658</a>    /// drop(foo);        // Prints "dropped!"
+<a href=#3657 id=3657 data-nosnippet>3657</a>    /// drop(weak_foo);   // 不会打印任何东西
+<a href=#3658 id=3658 data-nosnippet>3658</a>    /// drop(foo);        // 打印 "dropped!"
 <a href=#3659 id=3659 data-nosnippet>3659</a>    ///
 <a href=#3660 id=3660 data-nosnippet>3660</a>    /// assert!(other_weak_foo.upgrade().is_none());
 <a href=#3661 id=3661 data-nosnippet>3661</a>    /// ```
@@ -4315,8 +4315,8 @@
 <a href=#4315 id=4315 data-nosnippet>4315</a>    /// ```rust
 <a href=#4316 id=4316 data-nosnippet>4316</a>    /// # use std::sync::Arc;
 <a href=#4317 id=4317 data-nosnippet>4317</a>    /// let evens: Arc&lt;[u8]&gt; = (0..10).filter(|&amp;x| x % 2 == 0)
-<a href=#4318 id=4318 data-nosnippet>4318</a>    ///     .collect::&lt;Vec&lt;_&gt;&gt;() // The first set of allocations happens here.
-<a href=#4319 id=4319 data-nosnippet>4319</a>    ///     .into(); // A second allocation for `Arc&lt;[T]&gt;` happens here.
+<a href=#4318 id=4318 data-nosnippet>4318</a>    ///     .collect::&lt;Vec&lt;_&gt;&gt;() // 第一组内存分配（申请内存）就发生在这里。
+<a href=#4319 id=4319 data-nosnippet>4319</a>    ///     .into(); // 这里发生第二次分配，是为 `Arc&lt;[T]&gt;` 做的。
 <a href=#4320 id=4320 data-nosnippet>4320</a>    /// # assert_eq!(&amp;*evens, &amp;[0, 2, 4, 6, 8]);
 <a href=#4321 id=4321 data-nosnippet>4321</a>    /// ```
 <a href=#4322 id=4322 data-nosnippet>4322</a>    ///
@@ -4330,7 +4330,7 @@
 <a href=#4330 id=4330 data-nosnippet>4330</a>    ///
 <a href=#4331 id=4331 data-nosnippet>4331</a>    /// ```rust
 <a href=#4332 id=4332 data-nosnippet>4332</a>    /// # use std::sync::Arc;
-<a href=#4333 id=4333 data-nosnippet>4333</a>    /// let evens: Arc&lt;[u8]&gt; = (0..10).collect(); // Just a single allocation happens here.
+<a href=#4333 id=4333 data-nosnippet>4333</a>    /// let evens: Arc&lt;[u8]&gt; = (0..10).collect(); // 这里只发生一次分配。
 <a href=#4334 id=4334 data-nosnippet>4334</a>    /// # assert_eq!(&amp;*evens, &amp;*(0..10).collect::&lt;Vec&lt;_&gt;&gt;());
 <a href=#4335 id=4335 data-nosnippet>4335</a>    /// ```
 <a href=#4336 id=4336 data-nosnippet>4336</a>    </span><span class="kw">fn </span>from_iter&lt;I: IntoIterator&lt;Item = T&gt;&gt;(iter: I) -&gt; <span class="self">Self </span>{

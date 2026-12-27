@@ -195,19 +195,19 @@
 <a href=#195 id=195 data-nosnippet>195</a>    ///
 <a href=#196 id=196 data-nosnippet>196</a>    /// let mut iter = xs.iter().peekable();
 <a href=#197 id=197 data-nosnippet>197</a>    ///
-<a href=#198 id=198 data-nosnippet>198</a>    /// // peek() lets us see into the future
+<a href=#198 id=198 data-nosnippet>198</a>    /// // peek() 让我们能预先看到接下来的值
 <a href=#199 id=199 data-nosnippet>199</a>    /// assert_eq!(iter.peek(), Some(&amp;&amp;1));
 <a href=#200 id=200 data-nosnippet>200</a>    /// assert_eq!(iter.next(), Some(&amp;1));
 <a href=#201 id=201 data-nosnippet>201</a>    ///
 <a href=#202 id=202 data-nosnippet>202</a>    /// assert_eq!(iter.next(), Some(&amp;2));
 <a href=#203 id=203 data-nosnippet>203</a>    ///
-<a href=#204 id=204 data-nosnippet>204</a>    /// // The iterator does not advance even if we `peek` multiple times
+<a href=#204 id=204 data-nosnippet>204</a>    /// // 即使我们多次调用 `peek`，迭代器也不会前进
 <a href=#205 id=205 data-nosnippet>205</a>    /// assert_eq!(iter.peek(), Some(&amp;&amp;3));
 <a href=#206 id=206 data-nosnippet>206</a>    /// assert_eq!(iter.peek(), Some(&amp;&amp;3));
 <a href=#207 id=207 data-nosnippet>207</a>    ///
 <a href=#208 id=208 data-nosnippet>208</a>    /// assert_eq!(iter.next(), Some(&amp;3));
 <a href=#209 id=209 data-nosnippet>209</a>    ///
-<a href=#210 id=210 data-nosnippet>210</a>    /// // After the iterator is finished, so is `peek()`
+<a href=#210 id=210 data-nosnippet>210</a>    /// // 迭代器结束之后，`peek()` 也就结束了
 <a href=#211 id=211 data-nosnippet>211</a>    /// assert_eq!(iter.peek(), None);
 <a href=#212 id=212 data-nosnippet>212</a>    /// assert_eq!(iter.next(), None);
 <a href=#213 id=213 data-nosnippet>213</a>    /// ```
@@ -237,18 +237,18 @@
 <a href=#237 id=237 data-nosnippet>237</a>    /// ```
 <a href=#238 id=238 data-nosnippet>238</a>    /// let mut iter = [1, 2, 3].iter().peekable();
 <a href=#239 id=239 data-nosnippet>239</a>    ///
-<a href=#240 id=240 data-nosnippet>240</a>    /// // Like with `peek()`, we can see into the future without advancing the iterator.
+<a href=#240 id=240 data-nosnippet>240</a>    /// // 和 `peek()` 一样，我们可以预先看到接下来的值，而不用推进迭代器。
 <a href=#241 id=241 data-nosnippet>241</a>    /// assert_eq!(iter.peek_mut(), Some(&amp;mut &amp;1));
 <a href=#242 id=242 data-nosnippet>242</a>    /// assert_eq!(iter.peek_mut(), Some(&amp;mut &amp;1));
 <a href=#243 id=243 data-nosnippet>243</a>    /// assert_eq!(iter.next(), Some(&amp;1));
 <a href=#244 id=244 data-nosnippet>244</a>    ///
-<a href=#245 id=245 data-nosnippet>245</a>    /// // Peek into the iterator and set the value behind the mutable reference.
+<a href=#245 id=245 data-nosnippet>245</a>    /// // 窥视迭代器，并修改这个可变引用背后的值。
 <a href=#246 id=246 data-nosnippet>246</a>    /// if let Some(p) = iter.peek_mut() {
 <a href=#247 id=247 data-nosnippet>247</a>    ///     assert_eq!(*p, &amp;2);
 <a href=#248 id=248 data-nosnippet>248</a>    ///     *p = &amp;5;
 <a href=#249 id=249 data-nosnippet>249</a>    /// }
 <a href=#250 id=250 data-nosnippet>250</a>    ///
-<a href=#251 id=251 data-nosnippet>251</a>    /// // The value we put in reappears as the iterator continues.
+<a href=#251 id=251 data-nosnippet>251</a>    /// // 我们放进去的值在迭代器继续迭代时会再次出现。
 <a href=#252 id=252 data-nosnippet>252</a>    /// assert_eq!(iter.collect::&lt;Vec&lt;_&gt;&gt;(), vec![&amp;5, &amp;3]);
 <a href=#253 id=253 data-nosnippet>253</a>    /// ```
 <a href=#254 id=254 data-nosnippet>254</a>    </span><span class="attr">#[inline]
@@ -267,20 +267,20 @@
 <a href=#267 id=267 data-nosnippet>267</a>    /// 如果一个数等于 0，就取走它。
 <a href=#268 id=268 data-nosnippet>268</a>    /// ```
 <a href=#269 id=269 data-nosnippet>269</a>    /// let mut iter = (0..5).peekable();
-<a href=#270 id=270 data-nosnippet>270</a>    /// // The first item of the iterator is 0; consume it.
+<a href=#270 id=270 data-nosnippet>270</a>    /// // 迭代器的第一个元素是 0；把它消费掉。
 <a href=#271 id=271 data-nosnippet>271</a>    /// assert_eq!(iter.next_if(|&amp;x| x == 0), Some(0));
-<a href=#272 id=272 data-nosnippet>272</a>    /// // The next item returned is now 1, so `next_if` will return `None`.
+<a href=#272 id=272 data-nosnippet>272</a>    /// // 现在下一个返回的元素是 1，所以 `next_if` 会返回 `None`。
 <a href=#273 id=273 data-nosnippet>273</a>    /// assert_eq!(iter.next_if(|&amp;x| x == 0), None);
-<a href=#274 id=274 data-nosnippet>274</a>    /// // `next_if` retains the next item if the predicate evaluates to `false` for it.
+<a href=#274 id=274 data-nosnippet>274</a>    /// // 如果谓词（判断条件）对下一个元素的求值结果是 `false`，`next_if` 会保留这个元素。
 <a href=#275 id=275 data-nosnippet>275</a>    /// assert_eq!(iter.next(), Some(1));
 <a href=#276 id=276 data-nosnippet>276</a>    /// ```
 <a href=#277 id=277 data-nosnippet>277</a>    ///
 <a href=#278 id=278 data-nosnippet>278</a>    /// 取走任何小于 10 的数。
 <a href=#279 id=279 data-nosnippet>279</a>    /// ```
 <a href=#280 id=280 data-nosnippet>280</a>    /// let mut iter = (1..20).peekable();
-<a href=#281 id=281 data-nosnippet>281</a>    /// // Consume all numbers less than 10
+<a href=#281 id=281 data-nosnippet>281</a>    /// // 把所有小于 10 的数字都消费掉
 <a href=#282 id=282 data-nosnippet>282</a>    /// while iter.next_if(|&amp;x| x &lt; 10).is_some() {}
-<a href=#283 id=283 data-nosnippet>283</a>    /// // The next value returned will be 10
+<a href=#283 id=283 data-nosnippet>283</a>    /// // 接下来返回的值会是 10
 <a href=#284 id=284 data-nosnippet>284</a>    /// assert_eq!(iter.next(), Some(10));
 <a href=#285 id=285 data-nosnippet>285</a>    /// ```
 <a href=#286 id=286 data-nosnippet>286</a>    </span><span class="attr">#[stable(feature = <span class="string">"peekable_next_if"</span>, since = <span class="string">"1.51.0"</span>)]
@@ -302,11 +302,11 @@
 <a href=#302 id=302 data-nosnippet>302</a>    /// 如果一个数等于 0，就取走它。
 <a href=#303 id=303 data-nosnippet>303</a>    /// ```
 <a href=#304 id=304 data-nosnippet>304</a>    /// let mut iter = (0..5).peekable();
-<a href=#305 id=305 data-nosnippet>305</a>    /// // The first item of the iterator is 0; consume it.
+<a href=#305 id=305 data-nosnippet>305</a>    /// // 迭代器的第一个元素是 0；把它消费掉。
 <a href=#306 id=306 data-nosnippet>306</a>    /// assert_eq!(iter.next_if_eq(&amp;0), Some(0));
-<a href=#307 id=307 data-nosnippet>307</a>    /// // The next item returned is now 1, so `next_if_eq` will return `None`.
+<a href=#307 id=307 data-nosnippet>307</a>    /// // 现在下一个返回的元素是 1，所以 `next_if_eq` 会返回 `None`。
 <a href=#308 id=308 data-nosnippet>308</a>    /// assert_eq!(iter.next_if_eq(&amp;0), None);
-<a href=#309 id=309 data-nosnippet>309</a>    /// // `next_if_eq` retains the next item if it was not equal to `expected`.
+<a href=#309 id=309 data-nosnippet>309</a>    /// // 如果下一个元素不等于 `expected`，`next_if_eq` 会保留这个元素。
 <a href=#310 id=310 data-nosnippet>310</a>    /// assert_eq!(iter.next(), Some(1));
 <a href=#311 id=311 data-nosnippet>311</a>    /// ```
 <a href=#312 id=312 data-nosnippet>312</a>    </span><span class="attr">#[stable(feature = <span class="string">"peekable_next_if"</span>, since = <span class="string">"1.51.0"</span>)]
@@ -357,15 +357,15 @@
 <a href=#357 id=357 data-nosnippet>357</a>    ///     Blue(String),
 <a href=#358 id=358 data-nosnippet>358</a>    /// }
 <a href=#359 id=359 data-nosnippet>359</a>    ///
-<a href=#360 id=360 data-nosnippet>360</a>    /// /// Combines all consecutive `Comment` nodes into a single one.
+<a href=#360 id=360 data-nosnippet>360</a>    /// /// 把所有连续的 `Comment` 节点合并成一个。
 <a href=#361 id=361 data-nosnippet>361</a>    /// fn combine_comments(nodes: Vec&lt;Node&gt;) -&gt; Vec&lt;Node&gt; {
 <a href=#362 id=362 data-nosnippet>362</a>    ///     let mut result = Vec::with_capacity(nodes.len());
 <a href=#363 id=363 data-nosnippet>363</a>    ///     let mut iter = nodes.into_iter().peekable();
 <a href=#364 id=364 data-nosnippet>364</a>    ///     let mut comment_text = None::&lt;String&gt;;
 <a href=#365 id=365 data-nosnippet>365</a>    ///     loop {
-<a href=#366 id=366 data-nosnippet>366</a>    ///         // Typically the closure in .next_if_map() matches on the input,
-<a href=#367 id=367 data-nosnippet>367</a>    ///         //  extracts the desired pattern into an `Ok`,
-<a href=#368 id=368 data-nosnippet>368</a>    ///         //  and puts the rest into an `Err`.
+<a href=#366 id=366 data-nosnippet>366</a>    ///         // 通常，.next_if_map() 里的闭包会对输入进行匹配，
+<a href=#367 id=367 data-nosnippet>367</a>    ///         //  把想要的模式提取到一个 `Ok` 里，
+<a href=#368 id=368 data-nosnippet>368</a>    ///         //  把其余的放进一个 `Err`。
 <a href=#369 id=369 data-nosnippet>369</a>    ///         while let Some(text) = iter.next_if_map(|node| match node {
 <a href=#370 id=370 data-nosnippet>370</a>    ///             Node::Comment(text) =&gt; Ok(text),
 <a href=#371 id=371 data-nosnippet>371</a>    ///             other =&gt; Err(other),

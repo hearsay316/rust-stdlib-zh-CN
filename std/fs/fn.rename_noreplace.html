@@ -38,11 +38,11 @@
 <span class="kw">use </span>std::io::ErrorKind;
 
 <span class="kw">fn </span>main() -&gt; std::io::Result&lt;()&gt; {
-    <span class="comment">// Renames a.txt to b.txt, b.txt does not exist yet.
+    <span class="comment">// 把 a.txt 重命名为 b.txt，此时 b.txt 还不存在。
     </span>fs::rename_noreplace(<span class="string">"a.txt"</span>, <span class="string">"b.txt"</span>)<span class="question-mark">?</span>;
 
-    <span class="comment">// b.txt exists now, so this fails instead of silently overwriting it.
+    <span class="comment">// 现在 b.txt 已经存在了，所以这次会失败，而不是悄悄地覆盖它。
     </span><span class="kw">let </span>err = fs::rename_noreplace(<span class="string">"c.txt"</span>, <span class="string">"b.txt"</span>).unwrap_err();
     <span class="macro">assert_eq!</span>(err.kind(), ErrorKind::AlreadyExists);
     <span class="prelude-val">Ok</span>(())
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(rename_noreplace)%5D%0A%0Ause+std::fs;%0Ause+std::io::ErrorKind;%0A%0Afn+main()+-%3E+std::io::Result%3C()%3E+%7B%0A++++//+Renames+a.txt+to+b.txt,+b.txt+does+not+exist+yet.%0A++++fs::rename_noreplace(%22a.txt%22,+%22b.txt%22)?;%0A%0A++++//+b.txt+exists+now,+so+this+fails+instead+of+silently+overwriting+it.%0A++++let+err+=+fs::rename_noreplace(%22c.txt%22,+%22b.txt%22).unwrap_err();%0A++++assert_eq!(err.kind(),+ErrorKind::AlreadyExists);%0A++++Ok(())%0A%7D&amp;version=nightly&amp;edition=2024"></a></div></div></details></section></div></main></body></html>
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(rename_noreplace)%5D%0A%0Ause+std::fs;%0Ause+std::io::ErrorKind;%0A%0Afn+main()+-%3E+std::io::Result%3C()%3E+%7B%0A++++//+%E6%8A%8A+a.txt+%E9%87%8D%E5%91%BD%E5%90%8D%E4%B8%BA+b.txt%EF%BC%8C%E6%AD%A4%E6%97%B6+b.txt+%E8%BF%98%E4%B8%8D%E5%AD%98%E5%9C%A8%E3%80%82%0A++++fs::rename_noreplace(%22a.txt%22,+%22b.txt%22)?;%0A%0A++++//+%E7%8E%B0%E5%9C%A8+b.txt+%E5%B7%B2%E7%BB%8F%E5%AD%98%E5%9C%A8%E4%BA%86%EF%BC%8C%E6%89%80%E4%BB%A5%E8%BF%99%E6%AC%A1%E4%BC%9A%E5%A4%B1%E8%B4%A5%EF%BC%8C%E8%80%8C%E4%B8%8D%E6%98%AF%E6%82%84%E6%82%84%E5%9C%B0%E8%A6%86%E7%9B%96%E5%AE%83%E3%80%82%0A++++let+err+=+fs::rename_noreplace(%22c.txt%22,+%22b.txt%22).unwrap_err();%0A++++assert_eq!(err.kind(),+ErrorKind::AlreadyExists);%0A++++Ok(())%0A%7D&amp;version=nightly&amp;edition=2024"></a></div></div></details></section></div></main></body></html>

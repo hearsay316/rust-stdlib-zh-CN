@@ -330,29 +330,29 @@
 <a href=#330 id=330 data-nosnippet>330</a>//! ```
 <a href=#331 id=331 data-nosnippet>331</a>//! use std::collections::btree_map::BTreeMap;
 <a href=#332 id=332 data-nosnippet>332</a>//!
-<a href=#333 id=333 data-nosnippet>333</a>//! // A client of the bar. They have a blood alcohol level.
+<a href=#333 id=333 data-nosnippet>333</a>//! // 酒吧的一位客人。他有一个血液酒精浓度。
 <a href=#334 id=334 data-nosnippet>334</a>//! struct Person { blood_alcohol: f32 }
 <a href=#335 id=335 data-nosnippet>335</a>//!
-<a href=#336 id=336 data-nosnippet>336</a>//! // All the orders made to the bar, by client ID.
+<a href=#336 id=336 data-nosnippet>336</a>//! // 向酒吧下的所有订单，用客人的编号表示。
 <a href=#337 id=337 data-nosnippet>337</a>//! let orders = vec![1, 2, 1, 2, 3, 4, 1, 2, 2, 3, 4, 1, 1, 1];
 <a href=#338 id=338 data-nosnippet>338</a>//!
-<a href=#339 id=339 data-nosnippet>339</a>//! // Our clients.
+<a href=#339 id=339 data-nosnippet>339</a>//! // 我们的客人。
 <a href=#340 id=340 data-nosnippet>340</a>//! let mut blood_alcohol = BTreeMap::new();
 <a href=#341 id=341 data-nosnippet>341</a>//!
 <a href=#342 id=342 data-nosnippet>342</a>//! for id in orders {
-<a href=#343 id=343 data-nosnippet>343</a>//!     // If this is the first time we've seen this customer, initialize them
-<a href=#344 id=344 data-nosnippet>344</a>//!     // with no blood alcohol. Otherwise, just retrieve them.
+<a href=#343 id=343 data-nosnippet>343</a>//!     // 如果这是我们第一次见到这位客人，就先把他初始化
+<a href=#344 id=344 data-nosnippet>344</a>//!     // 让他体内没有酒精。否则，就直接把他取出来。
 <a href=#345 id=345 data-nosnippet>345</a>//!     let person = blood_alcohol.entry(id).or_insert(Person { blood_alcohol: 0.0 });
 <a href=#346 id=346 data-nosnippet>346</a>//!
-<a href=#347 id=347 data-nosnippet>347</a>//!     // Reduce their blood alcohol level. It takes time to order and drink a beer!
+<a href=#347 id=347 data-nosnippet>347</a>//!     // 降低他的血液酒精浓度。点一杯啤酒、把它喝掉都是要花时间的！
 <a href=#348 id=348 data-nosnippet>348</a>//!     person.blood_alcohol *= 0.9;
 <a href=#349 id=349 data-nosnippet>349</a>//!
-<a href=#350 id=350 data-nosnippet>350</a>//!     // Check if they're sober enough to have another beer.
+<a href=#350 id=350 data-nosnippet>350</a>//!     // 检查他是否足够清醒，可以再来一杯啤酒。
 <a href=#351 id=351 data-nosnippet>351</a>//!     if person.blood_alcohol &gt; 0.3 {
-<a href=#352 id=352 data-nosnippet>352</a>//!         // Too drunk... for now.
+<a href=#352 id=352 data-nosnippet>352</a>//!         // 喝太多了……至少现在不行。
 <a href=#353 id=353 data-nosnippet>353</a>//!         println!("Sorry {id}, I have to cut you off");
 <a href=#354 id=354 data-nosnippet>354</a>//!     } else {
-<a href=#355 id=355 data-nosnippet>355</a>//!         // Have another!
+<a href=#355 id=355 data-nosnippet>355</a>//!         // 再来一杯！
 <a href=#356 id=356 data-nosnippet>356</a>//!         person.blood_alcohol += 0.1;
 <a href=#357 id=357 data-nosnippet>357</a>//!     }
 <a href=#358 id=358 data-nosnippet>358</a>//! }
@@ -374,14 +374,14 @@
 <a href=#374 id=374 data-nosnippet>374</a>//!     b: &amp;'static str,
 <a href=#375 id=375 data-nosnippet>375</a>//! }
 <a href=#376 id=376 data-nosnippet>376</a>//!
-<a href=#377 id=377 data-nosnippet>377</a>//! // we will compare `Foo`s by their `a` value only.
+<a href=#377 id=377 data-nosnippet>377</a>//! // 我们只按 `a` 的值来比较各个 `Foo`。
 <a href=#378 id=378 data-nosnippet>378</a>//! impl PartialEq for Foo {
 <a href=#379 id=379 data-nosnippet>379</a>//!     fn eq(&amp;self, other: &amp;Self) -&gt; bool { self.a == other.a }
 <a href=#380 id=380 data-nosnippet>380</a>//! }
 <a href=#381 id=381 data-nosnippet>381</a>//!
 <a href=#382 id=382 data-nosnippet>382</a>//! impl Eq for Foo {}
 <a href=#383 id=383 data-nosnippet>383</a>//!
-<a href=#384 id=384 data-nosnippet>384</a>//! // we will hash `Foo`s by their `a` value only.
+<a href=#384 id=384 data-nosnippet>384</a>//! // 我们只按 `a` 的值来计算各个 `Foo` 的哈希值。
 <a href=#385 id=385 data-nosnippet>385</a>//! impl Hash for Foo {
 <a href=#386 id=386 data-nosnippet>386</a>//!     fn hash&lt;H: Hasher&gt;(&amp;self, h: &amp;mut H) { self.a.hash(h); }
 <a href=#387 id=387 data-nosnippet>387</a>//! }
@@ -397,13 +397,13 @@
 <a href=#397 id=397 data-nosnippet>397</a>//! let mut map = BTreeMap::new();
 <a href=#398 id=398 data-nosnippet>398</a>//! map.insert(Foo { a: 1, b: "baz" }, 99);
 <a href=#399 id=399 data-nosnippet>399</a>//!
-<a href=#400 id=400 data-nosnippet>400</a>//! // We already have a Foo with an a of 1, so this will be updating the value.
+<a href=#400 id=400 data-nosnippet>400</a>//! // 我们已经有一个 a 为 1 的 Foo 了，所以这一步是在更新它的值。
 <a href=#401 id=401 data-nosnippet>401</a>//! map.insert(Foo { a: 1, b: "xyz" }, 100);
 <a href=#402 id=402 data-nosnippet>402</a>//!
-<a href=#403 id=403 data-nosnippet>403</a>//! // The value has been updated...
+<a href=#403 id=403 data-nosnippet>403</a>//! // 值已经被更新了……
 <a href=#404 id=404 data-nosnippet>404</a>//! assert_eq!(map.values().next().unwrap(), &amp;100);
 <a href=#405 id=405 data-nosnippet>405</a>//!
-<a href=#406 id=406 data-nosnippet>406</a>//! // ...but the key hasn't changed. b is still "baz", not "xyz".
+<a href=#406 id=406 data-nosnippet>406</a>//! // ……但键没有变。b 仍然是 "baz"，而不是 "xyz"。
 <a href=#407 id=407 data-nosnippet>407</a>//! assert_eq!(map.keys().next().unwrap().b, "baz");
 <a href=#408 id=408 data-nosnippet>408</a>//! ```
 <a href=#409 id=409 data-nosnippet>409</a>

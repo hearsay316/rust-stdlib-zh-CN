@@ -19,9 +19,9 @@
 <a href=#19 id=19 data-nosnippet>19</a>/// # #![allow(invalid_value)]
 <a href=#20 id=20 data-nosnippet>20</a>/// use std::mem::{self, MaybeUninit};
 <a href=#21 id=21 data-nosnippet>21</a>///
-<a href=#22 id=22 data-nosnippet>22</a>/// let x: &amp;i32 = unsafe { mem::zeroed() }; // undefined behavior! ⚠️
-<a href=#23 id=23 data-nosnippet>23</a>/// // The equivalent code with `MaybeUninit&lt;&amp;i32&gt;`:
-<a href=#24 id=24 data-nosnippet>24</a>/// let x: &amp;i32 = unsafe { MaybeUninit::zeroed().assume_init() }; // undefined behavior! ⚠️
+<a href=#22 id=22 data-nosnippet>22</a>/// let x: &amp;i32 = unsafe { mem::zeroed() }; // 未定义行为！⚠️
+<a href=#23 id=23 data-nosnippet>23</a>/// // 使用 `MaybeUninit&lt;&amp;i32&gt;` 的等价代码：
+<a href=#24 id=24 data-nosnippet>24</a>/// let x: &amp;i32 = unsafe { MaybeUninit::zeroed().assume_init() }; // 未定义行为！⚠️
 <a href=#25 id=25 data-nosnippet>25</a>/// ```
 <a href=#26 id=26 data-nosnippet>26</a>///
 <a href=#27 id=27 data-nosnippet>27</a>/// 编译器会利用这条规则来做各种优化，比如省去
@@ -34,9 +34,9 @@
 <a href=#34 id=34 data-nosnippet>34</a>/// # #![allow(invalid_value)]
 <a href=#35 id=35 data-nosnippet>35</a>/// use std::mem::{self, MaybeUninit};
 <a href=#36 id=36 data-nosnippet>36</a>///
-<a href=#37 id=37 data-nosnippet>37</a>/// let b: bool = unsafe { mem::uninitialized() }; // undefined behavior! ⚠️
-<a href=#38 id=38 data-nosnippet>38</a>/// // The equivalent code with `MaybeUninit&lt;bool&gt;`:
-<a href=#39 id=39 data-nosnippet>39</a>/// let b: bool = unsafe { MaybeUninit::uninit().assume_init() }; // undefined behavior! ⚠️
+<a href=#37 id=37 data-nosnippet>37</a>/// let b: bool = unsafe { mem::uninitialized() }; // 未定义行为！⚠️
+<a href=#38 id=38 data-nosnippet>38</a>/// // 使用 `MaybeUninit&lt;bool&gt;` 的等价代码：
+<a href=#39 id=39 data-nosnippet>39</a>/// let b: bool = unsafe { MaybeUninit::uninit().assume_init() }; // 未定义行为！⚠️
 <a href=#40 id=40 data-nosnippet>40</a>/// ```
 <a href=#41 id=41 data-nosnippet>41</a>///
 <a href=#42 id=42 data-nosnippet>42</a>/// 未初始化的内存还有一点特殊：它没有固定值（这里说的“固定”，
@@ -49,9 +49,9 @@
 <a href=#49 id=49 data-nosnippet>49</a>/// # #![allow(invalid_value)]
 <a href=#50 id=50 data-nosnippet>50</a>/// use std::mem::{self, MaybeUninit};
 <a href=#51 id=51 data-nosnippet>51</a>///
-<a href=#52 id=52 data-nosnippet>52</a>/// let x: i32 = unsafe { mem::uninitialized() }; // undefined behavior! ⚠️
-<a href=#53 id=53 data-nosnippet>53</a>/// // The equivalent code with `MaybeUninit&lt;i32&gt;`:
-<a href=#54 id=54 data-nosnippet>54</a>/// let x: i32 = unsafe { MaybeUninit::uninit().assume_init() }; // undefined behavior! ⚠️
+<a href=#52 id=52 data-nosnippet>52</a>/// let x: i32 = unsafe { mem::uninitialized() }; // 未定义行为！⚠️
+<a href=#53 id=53 data-nosnippet>53</a>/// // 使用 `MaybeUninit&lt;i32&gt;` 的等价代码：
+<a href=#54 id=54 data-nosnippet>54</a>/// let x: i32 = unsafe { MaybeUninit::uninit().assume_init() }; // 未定义行为！⚠️
 <a href=#55 id=55 data-nosnippet>55</a>/// ```
 <a href=#56 id=56 data-nosnippet>56</a>///
 <a href=#57 id=57 data-nosnippet>57</a>/// 反过来，有时不必把 `MaybeUninit` 里的*所有*字节都初始化，
@@ -77,13 +77,13 @@
 <a href=#77 id=77 data-nosnippet>77</a>/// ```rust
 <a href=#78 id=78 data-nosnippet>78</a>/// use std::mem::MaybeUninit;
 <a href=#79 id=79 data-nosnippet>79</a>///
-<a href=#80 id=80 data-nosnippet>80</a>/// // Create an explicitly uninitialized reference. The compiler knows that data inside
-<a href=#81 id=81 data-nosnippet>81</a>/// // a `MaybeUninit&lt;T&gt;` may be invalid, and hence this is not UB:
+<a href=#80 id=80 data-nosnippet>80</a>/// // 创建一个显式未初始化的引用。编译器知道，
+<a href=#81 id=81 data-nosnippet>81</a>/// // `MaybeUninit&lt;T&gt;` 里面的数据可能是无效的，所以这不是未定义行为（UB）：
 <a href=#82 id=82 data-nosnippet>82</a>/// let mut x = MaybeUninit::&lt;&amp;i32&gt;::uninit();
-<a href=#83 id=83 data-nosnippet>83</a>/// // Set it to a valid value.
+<a href=#83 id=83 data-nosnippet>83</a>/// // 把它设成一个有效的值。
 <a href=#84 id=84 data-nosnippet>84</a>/// x.write(&amp;0);
-<a href=#85 id=85 data-nosnippet>85</a>/// // Extract the initialized data -- this is only allowed *after* properly
-<a href=#86 id=86 data-nosnippet>86</a>/// // initializing `x`!
+<a href=#85 id=85 data-nosnippet>85</a>/// // 取出已经初始化的数据——这*只有*在正确地
+<a href=#86 id=86 data-nosnippet>86</a>/// // 初始化 `x` 之后才允许！
 <a href=#87 id=87 data-nosnippet>87</a>/// let x = unsafe { x.assume_init() };
 <a href=#88 id=88 data-nosnippet>88</a>/// ```
 <a href=#89 id=89 data-nosnippet>89</a>///
@@ -104,14 +104,14 @@
 <a href=#104 id=104 data-nosnippet>104</a>/// use std::mem::MaybeUninit;
 <a href=#105 id=105 data-nosnippet>105</a>///
 <a href=#106 id=106 data-nosnippet>106</a>/// unsafe fn make_vec(out: *mut Vec&lt;i32&gt;) {
-<a href=#107 id=107 data-nosnippet>107</a>///     // `write` does not drop the old contents, which is important.
+<a href=#107 id=107 data-nosnippet>107</a>///     // `write` 不会丢弃原来的内容，这一点很重要。
 <a href=#108 id=108 data-nosnippet>108</a>///     unsafe { out.write(vec![1, 2, 3]); }
 <a href=#109 id=109 data-nosnippet>109</a>/// }
 <a href=#110 id=110 data-nosnippet>110</a>///
 <a href=#111 id=111 data-nosnippet>111</a>/// let mut v = MaybeUninit::uninit();
 <a href=#112 id=112 data-nosnippet>112</a>/// unsafe { make_vec(v.as_mut_ptr()); }
-<a href=#113 id=113 data-nosnippet>113</a>/// // Now we know `v` is initialized! This also makes sure the vector gets
-<a href=#114 id=114 data-nosnippet>114</a>/// // properly dropped.
+<a href=#113 id=113 data-nosnippet>113</a>/// // 现在我们知道 `v` 已经初始化了！这也确保向量会被
+<a href=#114 id=114 data-nosnippet>114</a>/// // 正确地丢弃。
 <a href=#115 id=115 data-nosnippet>115</a>/// let v = unsafe { v.assume_init() };
 <a href=#116 id=116 data-nosnippet>116</a>/// assert_eq!(&amp;v, &amp;[1, 2, 3]);
 <a href=#117 id=117 data-nosnippet>117</a>/// ```
@@ -124,17 +124,17 @@
 <a href=#124 id=124 data-nosnippet>124</a>/// use std::mem::{self, MaybeUninit};
 <a href=#125 id=125 data-nosnippet>125</a>///
 <a href=#126 id=126 data-nosnippet>126</a>/// let data = {
-<a href=#127 id=127 data-nosnippet>127</a>///     // Create an uninitialized array of `MaybeUninit`.
+<a href=#127 id=127 data-nosnippet>127</a>///     // 创建一个未初始化的 `MaybeUninit` 数组。
 <a href=#128 id=128 data-nosnippet>128</a>///     let mut data: [MaybeUninit&lt;Vec&lt;u32&gt;&gt;; 1000] = [const { MaybeUninit::uninit() }; 1000];
 <a href=#129 id=129 data-nosnippet>129</a>///
-<a href=#130 id=130 data-nosnippet>130</a>///     // Dropping a `MaybeUninit` does nothing, so if there is a panic during this loop,
-<a href=#131 id=131 data-nosnippet>131</a>///     // we have a memory leak, but there is no memory safety issue.
+<a href=#130 id=130 data-nosnippet>130</a>///     // 丢弃一个 `MaybeUninit` 什么也不会做，所以如果这个循环中发生了 panic，
+<a href=#131 id=131 data-nosnippet>131</a>///     // 会造成内存泄漏，但不会有内存安全问题。
 <a href=#132 id=132 data-nosnippet>132</a>///     for elem in &amp;mut data[..] {
 <a href=#133 id=133 data-nosnippet>133</a>///         elem.write(vec![42]);
 <a href=#134 id=134 data-nosnippet>134</a>///     }
 <a href=#135 id=135 data-nosnippet>135</a>///
-<a href=#136 id=136 data-nosnippet>136</a>///     // Everything is initialized. Transmute the array to the
-<a href=#137 id=137 data-nosnippet>137</a>///     // initialized type.
+<a href=#136 id=136 data-nosnippet>136</a>///     // 一切都已初始化。把这个数组 transmute（按位重新解释）成
+<a href=#137 id=137 data-nosnippet>137</a>///     // 已初始化的类型。
 <a href=#138 id=138 data-nosnippet>138</a>///     unsafe { mem::transmute::&lt;_, [Vec&lt;u32&gt;; 1000]&gt;(data) }
 <a href=#139 id=139 data-nosnippet>139</a>/// };
 <a href=#140 id=140 data-nosnippet>140</a>///
@@ -147,9 +147,9 @@
 <a href=#147 id=147 data-nosnippet>147</a>/// ```
 <a href=#148 id=148 data-nosnippet>148</a>/// use std::mem::MaybeUninit;
 <a href=#149 id=149 data-nosnippet>149</a>///
-<a href=#150 id=150 data-nosnippet>150</a>/// // Create an uninitialized array of `MaybeUninit`.
+<a href=#150 id=150 data-nosnippet>150</a>/// // 创建一个未初始化的 `MaybeUninit` 数组。
 <a href=#151 id=151 data-nosnippet>151</a>/// let mut data: [MaybeUninit&lt;String&gt;; 1000] = [const { MaybeUninit::uninit() }; 1000];
-<a href=#152 id=152 data-nosnippet>152</a>/// // Count the number of elements we have assigned.
+<a href=#152 id=152 data-nosnippet>152</a>/// // 统计我们已经赋值过的元素个数。
 <a href=#153 id=153 data-nosnippet>153</a>/// let mut data_len: usize = 0;
 <a href=#154 id=154 data-nosnippet>154</a>///
 <a href=#155 id=155 data-nosnippet>155</a>/// for elem in &amp;mut data[0..500] {
@@ -157,7 +157,7 @@
 <a href=#157 id=157 data-nosnippet>157</a>///     data_len += 1;
 <a href=#158 id=158 data-nosnippet>158</a>/// }
 <a href=#159 id=159 data-nosnippet>159</a>///
-<a href=#160 id=160 data-nosnippet>160</a>/// // For each item in the array, drop if we allocated it.
+<a href=#160 id=160 data-nosnippet>160</a>/// // 对数组中的每个元素，如果是我们分配的，就丢弃它。
 <a href=#161 id=161 data-nosnippet>161</a>/// for elem in &amp;mut data[0..data_len] {
 <a href=#162 id=162 data-nosnippet>162</a>///     unsafe { elem.assume_init_drop(); }
 <a href=#163 id=163 data-nosnippet>163</a>/// }
@@ -180,16 +180,16 @@
 <a href=#180 id=180 data-nosnippet>180</a>///     let mut uninit: MaybeUninit&lt;Foo&gt; = MaybeUninit::uninit();
 <a href=#181 id=181 data-nosnippet>181</a>///     let ptr = uninit.as_mut_ptr();
 <a href=#182 id=182 data-nosnippet>182</a>///
-<a href=#183 id=183 data-nosnippet>183</a>///     // Initializing the `name` field
-<a href=#184 id=184 data-nosnippet>184</a>///     // Using `write` instead of assignment via `=` to not call `drop` on the
-<a href=#185 id=185 data-nosnippet>185</a>///     // old, uninitialized value.
+<a href=#183 id=183 data-nosnippet>183</a>///     // 初始化 `name` 字段
+<a href=#184 id=184 data-nosnippet>184</a>///     // 这里用 `write` 而不是用 `=` 赋值，是为了不调用 `drop` 去
+<a href=#185 id=185 data-nosnippet>185</a>///     // 丢弃旧的、未初始化的值。
 <a href=#186 id=186 data-nosnippet>186</a>///     unsafe { (&amp;raw mut (*ptr).name).write("Bob".to_string()); }
 <a href=#187 id=187 data-nosnippet>187</a>///
-<a href=#188 id=188 data-nosnippet>188</a>///     // Initializing the `list` field
-<a href=#189 id=189 data-nosnippet>189</a>///     // If there is a panic here, then the `String` in the `name` field leaks.
+<a href=#188 id=188 data-nosnippet>188</a>///     // 初始化 `list` 字段
+<a href=#189 id=189 data-nosnippet>189</a>///     // 如果这里发生了 panic，那么 `name` 字段里的 `String` 就会泄漏。
 <a href=#190 id=190 data-nosnippet>190</a>///     unsafe { (&amp;raw mut (*ptr).list).write(vec![0, 1, 2]); }
 <a href=#191 id=191 data-nosnippet>191</a>///
-<a href=#192 id=192 data-nosnippet>192</a>///     // All the fields are initialized, so we call `assume_init` to get an initialized Foo.
+<a href=#192 id=192 data-nosnippet>192</a>///     // 所有字段都初始化好了，所以我们调用 `assume_init` 来得到一个已初始化的 Foo。
 <a href=#193 id=193 data-nosnippet>193</a>///     unsafe { uninit.assume_init() }
 <a href=#194 id=194 data-nosnippet>194</a>/// };
 <a href=#195 id=195 data-nosnippet>195</a>///
@@ -260,7 +260,7 @@
 <a href=#260 id=260 data-nosnippet>260</a>///     let code = &amp;mut code;
 <a href=#261 id=261 data-nosnippet>261</a>///     let code2 = unsound_transmute(code);
 <a href=#262 id=262 data-nosnippet>262</a>///     *code2 = MaybeUninit::uninit();
-<a href=#263 id=263 data-nosnippet>263</a>///     std::process::exit(*code); // UB! Accessing uninitialized memory.
+<a href=#263 id=263 data-nosnippet>263</a>///     std::process::exit(*code); // 未定义行为（UB）！访问了未初始化的内存。
 <a href=#264 id=264 data-nosnippet>264</a>/// }
 <a href=#265 id=265 data-nosnippet>265</a>/// ```
 <a href=#266 id=266 data-nosnippet>266</a>///
@@ -292,7 +292,7 @@
 <a href=#292 id=292 data-nosnippet>292</a>/// fn identity(t: T) -&gt; T {
 <a href=#293 id=293 data-nosnippet>293</a>///     unsafe {
 <a href=#294 id=294 data-nosnippet>294</a>///         let u: MaybeUninit&lt;[u8; size_of::&lt;T&gt;()]&gt; = transmute(t);
-<a href=#295 id=295 data-nosnippet>295</a>///         transmute(u) // OK.
+<a href=#295 id=295 data-nosnippet>295</a>///         transmute(u) // 没问题。
 <a href=#296 id=296 data-nosnippet>296</a>///     }
 <a href=#297 id=297 data-nosnippet>297</a>/// }
 <a href=#298 id=298 data-nosnippet>298</a>/// ```
@@ -323,7 +323,7 @@
 <a href=#323 id=323 data-nosnippet>323</a>/// fn unsound_identity(t: T) -&gt; T {
 <a href=#324 id=324 data-nosnippet>324</a>///     unsafe {
 <a href=#325 id=325 data-nosnippet>325</a>///         let u: MaybeUninit&lt;U&gt; = transmute(t);
-<a href=#326 id=326 data-nosnippet>326</a>///         transmute(u) // UB.
+<a href=#326 id=326 data-nosnippet>326</a>///         transmute(u) // 未定义行为（UB）。
 <a href=#327 id=327 data-nosnippet>327</a>///     }
 <a href=#328 id=328 data-nosnippet>328</a>/// }
 <a href=#329 id=329 data-nosnippet>329</a>/// ```
@@ -337,7 +337,7 @@
 <a href=#337 id=337 data-nosnippet>337</a>/// #[repr(C)] struct U(u8, u16);
 <a href=#338 id=338 data-nosnippet>338</a>/// fn non_identity(t: T) -&gt; T {
 <a href=#339 id=339 data-nosnippet>339</a>///     unsafe {
-<a href=#340 id=340 data-nosnippet>340</a>///         // May lose an initialized byte.
+<a href=#340 id=340 data-nosnippet>340</a>///         // 可能会丢失一个已初始化的字节。
 <a href=#341 id=341 data-nosnippet>341</a>///         let u: MaybeUninit&lt;U&gt; = transmute(t);
 <a href=#342 id=342 data-nosnippet>342</a>///         transmute(u)
 <a href=#343 id=343 data-nosnippet>343</a>///     }
@@ -469,8 +469,8 @@
 <a href=#469 id=469 data-nosnippet>469</a>    ///
 <a href=#470 id=470 data-nosnippet>470</a>    /// let x = MaybeUninit::&lt;(u8, NotZero)&gt;::zeroed();
 <a href=#471 id=471 data-nosnippet>471</a>    /// let x = unsafe { x.assume_init() };
-<a href=#472 id=472 data-nosnippet>472</a>    /// // Inside a pair, we create a `NotZero` that does not have a valid discriminant.
-<a href=#473 id=473 data-nosnippet>473</a>    /// // This is undefined behavior. ⚠️
+<a href=#472 id=472 data-nosnippet>472</a>    /// // 在这个 pair（一对值）里，我们创建了一个没有有效判别值（discriminant）的 `NotZero`。
+<a href=#473 id=473 data-nosnippet>473</a>    /// // 这是未定义行为。⚠️
 <a href=#474 id=474 data-nosnippet>474</a>    /// ```
 <a href=#475 id=475 data-nosnippet>475</a>    </span><span class="attr">#[inline]
 <a href=#476 id=476 data-nosnippet>476</a>    #[must_use]
@@ -514,11 +514,11 @@
 <a href=#514 id=514 data-nosnippet>514</a>    ///
 <a href=#515 id=515 data-nosnippet>515</a>    /// {
 <a href=#516 id=516 data-nosnippet>516</a>    ///     let hello = x.write((&amp;b"Hello, world!").to_vec());
-<a href=#517 id=517 data-nosnippet>517</a>    ///     // Setting hello does not leak prior allocations, but drops them
+<a href=#517 id=517 data-nosnippet>517</a>    ///     // 重新设置 hello 不会让之前分配的内存泄漏，而是会丢弃它们
 <a href=#518 id=518 data-nosnippet>518</a>    ///     *hello = (&amp;b"Hello").to_vec();
 <a href=#519 id=519 data-nosnippet>519</a>    ///     hello[0] = 'h' as u8;
 <a href=#520 id=520 data-nosnippet>520</a>    /// }
-<a href=#521 id=521 data-nosnippet>521</a>    /// // x is initialized now:
+<a href=#521 id=521 data-nosnippet>521</a>    /// // 现在 x 已经初始化了：
 <a href=#522 id=522 data-nosnippet>522</a>    /// let s = unsafe { x.assume_init() };
 <a href=#523 id=523 data-nosnippet>523</a>    /// assert_eq!(b"hello", s.as_slice());
 <a href=#524 id=524 data-nosnippet>524</a>    /// ```
@@ -534,9 +534,9 @@
 <a href=#534 id=534 data-nosnippet>534</a>    /// # // FIXME(https://github.com/rust-lang/miri/issues/3670):
 <a href=#535 id=535 data-nosnippet>535</a>    /// # // use -Zmiri-disable-leak-check instead of unleaking in tests meant to leak.
 <a href=#536 id=536 data-nosnippet>536</a>    /// # unsafe { MaybeUninit::assume_init_drop(&amp;mut x); }
-<a href=#537 id=537 data-nosnippet>537</a>    /// // This leaks the contained string:
+<a href=#537 id=537 data-nosnippet>537</a>    /// // 这会让里面包含的字符串泄漏：
 <a href=#538 id=538 data-nosnippet>538</a>    /// x.write("hello".to_string());
-<a href=#539 id=539 data-nosnippet>539</a>    /// // x is initialized now:
+<a href=#539 id=539 data-nosnippet>539</a>    /// // 现在 x 已经初始化了：
 <a href=#540 id=540 data-nosnippet>540</a>    /// let s = unsafe { x.assume_init() };
 <a href=#541 id=541 data-nosnippet>541</a>    /// ```
 <a href=#542 id=542 data-nosnippet>542</a>    ///
@@ -591,7 +591,7 @@
 <a href=#591 id=591 data-nosnippet>591</a>    ///
 <a href=#592 id=592 data-nosnippet>592</a>    /// let mut x = MaybeUninit::&lt;Vec&lt;u32&gt;&gt;::uninit();
 <a href=#593 id=593 data-nosnippet>593</a>    /// x.write(vec![0, 1, 2]);
-<a href=#594 id=594 data-nosnippet>594</a>    /// // Create a reference into the `MaybeUninit&lt;T&gt;`. This is okay because we initialized it.
+<a href=#594 id=594 data-nosnippet>594</a>    /// // 创建一个指向 `MaybeUninit&lt;T&gt;` 内部的引用。这没问题，因为我们已经初始化它了。
 <a href=#595 id=595 data-nosnippet>595</a>    /// let x_vec = unsafe { &amp;*x.as_ptr() };
 <a href=#596 id=596 data-nosnippet>596</a>    /// assert_eq!(x_vec.len(), 3);
 <a href=#597 id=597 data-nosnippet>597</a>    /// # // Prevent leaks for Miri
@@ -605,7 +605,7 @@
 <a href=#605 id=605 data-nosnippet>605</a>    ///
 <a href=#606 id=606 data-nosnippet>606</a>    /// let x = MaybeUninit::&lt;Vec&lt;u32&gt;&gt;::uninit();
 <a href=#607 id=607 data-nosnippet>607</a>    /// let x_vec = unsafe { &amp;*x.as_ptr() };
-<a href=#608 id=608 data-nosnippet>608</a>    /// // We have created a reference to an uninitialized vector! This is undefined behavior. ⚠️
+<a href=#608 id=608 data-nosnippet>608</a>    /// // 我们创建了一个指向未初始化向量的引用！这是未定义行为。⚠️
 <a href=#609 id=609 data-nosnippet>609</a>    /// ```
 <a href=#610 id=610 data-nosnippet>610</a>    ///
 <a href=#611 id=611 data-nosnippet>611</a>    /// （注意：关于“指向未初始化数据的引用”的规则还没有最终确定，
@@ -631,8 +631,8 @@
 <a href=#631 id=631 data-nosnippet>631</a>    ///
 <a href=#632 id=632 data-nosnippet>632</a>    /// let mut x = MaybeUninit::&lt;Vec&lt;u32&gt;&gt;::uninit();
 <a href=#633 id=633 data-nosnippet>633</a>    /// x.write(vec![0, 1, 2]);
-<a href=#634 id=634 data-nosnippet>634</a>    /// // Create a reference into the `MaybeUninit&lt;Vec&lt;u32&gt;&gt;`.
-<a href=#635 id=635 data-nosnippet>635</a>    /// // This is okay because we initialized it.
+<a href=#634 id=634 data-nosnippet>634</a>    /// // 创建一个指向 `MaybeUninit&lt;Vec&lt;u32&gt;&gt;` 内部的引用。
+<a href=#635 id=635 data-nosnippet>635</a>    /// // 这没问题，因为我们已经初始化它了。
 <a href=#636 id=636 data-nosnippet>636</a>    /// let x_vec = unsafe { &amp;mut *x.as_mut_ptr() };
 <a href=#637 id=637 data-nosnippet>637</a>    /// x_vec.push(3);
 <a href=#638 id=638 data-nosnippet>638</a>    /// assert_eq!(x_vec.len(), 4);
@@ -647,7 +647,7 @@
 <a href=#647 id=647 data-nosnippet>647</a>    ///
 <a href=#648 id=648 data-nosnippet>648</a>    /// let mut x = MaybeUninit::&lt;Vec&lt;u32&gt;&gt;::uninit();
 <a href=#649 id=649 data-nosnippet>649</a>    /// let x_vec = unsafe { &amp;mut *x.as_mut_ptr() };
-<a href=#650 id=650 data-nosnippet>650</a>    /// // We have created a reference to an uninitialized vector! This is undefined behavior. ⚠️
+<a href=#650 id=650 data-nosnippet>650</a>    /// // 我们创建了一个指向未初始化向量的引用！这是未定义行为。⚠️
 <a href=#651 id=651 data-nosnippet>651</a>    /// ```
 <a href=#652 id=652 data-nosnippet>652</a>    ///
 <a href=#653 id=653 data-nosnippet>653</a>    /// （注意：关于“指向未初始化数据的引用”的规则还没有最终确定，
@@ -710,7 +710,7 @@
 <a href=#710 id=710 data-nosnippet>710</a>    /// # #![allow(invalid_value)]
 <a href=#711 id=711 data-nosnippet>711</a>    /// use std::mem::MaybeUninit;
 <a href=#712 id=712 data-nosnippet>712</a>    ///
-<a href=#713 id=713 data-nosnippet>713</a>    /// let x: i32 = unsafe { MaybeUninit::uninit().assume_init() }; // undefined behavior! ⚠️
+<a href=#713 id=713 data-nosnippet>713</a>    /// let x: i32 = unsafe { MaybeUninit::uninit().assume_init() }; // 未定义行为！⚠️
 <a href=#714 id=714 data-nosnippet>714</a>    /// ```
 <a href=#715 id=715 data-nosnippet>715</a>    ///
 <a href=#716 id=716 data-nosnippet>716</a>    /// 更多示例可以看[类型文档][#examples]。
@@ -763,14 +763,14 @@
 <a href=#763 id=763 data-nosnippet>763</a>    /// let mut x = MaybeUninit::&lt;u32&gt;::uninit();
 <a href=#764 id=764 data-nosnippet>764</a>    /// x.write(13);
 <a href=#765 id=765 data-nosnippet>765</a>    /// let x1 = unsafe { x.assume_init_read() };
-<a href=#766 id=766 data-nosnippet>766</a>    /// // `u32` is `Copy`, so we may read multiple times.
+<a href=#766 id=766 data-nosnippet>766</a>    /// // `u32` 是 `Copy`（可以按位复制的类型），所以我们可以多次读取。
 <a href=#767 id=767 data-nosnippet>767</a>    /// let x2 = unsafe { x.assume_init_read() };
 <a href=#768 id=768 data-nosnippet>768</a>    /// assert_eq!(x1, x2);
 <a href=#769 id=769 data-nosnippet>769</a>    ///
 <a href=#770 id=770 data-nosnippet>770</a>    /// let mut x = MaybeUninit::&lt;Option&lt;Vec&lt;u32&gt;&gt;&gt;::uninit();
 <a href=#771 id=771 data-nosnippet>771</a>    /// x.write(None);
 <a href=#772 id=772 data-nosnippet>772</a>    /// let x1 = unsafe { x.assume_init_read() };
-<a href=#773 id=773 data-nosnippet>773</a>    /// // Duplicating a `None` value is okay, so we may read multiple times.
+<a href=#773 id=773 data-nosnippet>773</a>    /// // 复制一个 `None` 值没有问题，所以我们可以多次读取。
 <a href=#774 id=774 data-nosnippet>774</a>    /// let x2 = unsafe { x.assume_init_read() };
 <a href=#775 id=775 data-nosnippet>775</a>    /// assert_eq!(x1, x2);
 <a href=#776 id=776 data-nosnippet>776</a>    /// ```
@@ -784,8 +784,8 @@
 <a href=#784 id=784 data-nosnippet>784</a>    /// x.write(Some(vec![0, 1, 2]));
 <a href=#785 id=785 data-nosnippet>785</a>    /// let x1 = unsafe { x.assume_init_read() };
 <a href=#786 id=786 data-nosnippet>786</a>    /// let x2 = unsafe { x.assume_init_read() };
-<a href=#787 id=787 data-nosnippet>787</a>    /// // We now created two copies of the same vector, leading to a double-free ⚠️ when
-<a href=#788 id=788 data-nosnippet>788</a>    /// // they both get dropped!
+<a href=#787 id=787 data-nosnippet>787</a>    /// // 现在我们创建了同一个向量的两份副本，于是当它们两个都被
+<a href=#788 id=788 data-nosnippet>788</a>    /// // 丢弃时，就会发生重复释放（double-free）⚠️！
 <a href=#789 id=789 data-nosnippet>789</a>    /// ```
 <a href=#790 id=790 data-nosnippet>790</a>    </span><span class="attr">#[stable(feature = <span class="string">"maybe_uninit_extra"</span>, since = <span class="string">"1.60.0"</span>)]
 <a href=#791 id=791 data-nosnippet>791</a>    #[rustc_const_stable(feature = <span class="string">"const_maybe_uninit_assume_init_read"</span>, since = <span class="string">"1.75.0"</span>)]
@@ -855,12 +855,12 @@
 <a href=#855 id=855 data-nosnippet>855</a>    /// let mut x = MaybeUninit::&lt;Vec&lt;u32&gt;&gt;::uninit();
 <a href=#856 id=856 data-nosnippet>856</a>    /// # let mut x_mu = x;
 <a href=#857 id=857 data-nosnippet>857</a>    /// # let mut x = &amp;mut x_mu;
-<a href=#858 id=858 data-nosnippet>858</a>    /// // Initialize `x`:
+<a href=#858 id=858 data-nosnippet>858</a>    /// // 初始化 `x`：
 <a href=#859 id=859 data-nosnippet>859</a>    /// x.write(vec![1, 2, 3]);
-<a href=#860 id=860 data-nosnippet>860</a>    /// // Now that our `MaybeUninit&lt;_&gt;` is known to be initialized, it is okay to
-<a href=#861 id=861 data-nosnippet>861</a>    /// // create a shared reference to it:
+<a href=#860 id=860 data-nosnippet>860</a>    /// // 既然已经知道我们的 `MaybeUninit&lt;_&gt;` 初始化好了，就可以
+<a href=#861 id=861 data-nosnippet>861</a>    /// // 创建一个指向它的共享引用：
 <a href=#862 id=862 data-nosnippet>862</a>    /// let x: &amp;Vec&lt;u32&gt; = unsafe {
-<a href=#863 id=863 data-nosnippet>863</a>    ///     // SAFETY: `x` has been initialized.
+<a href=#863 id=863 data-nosnippet>863</a>    ///     // SAFETY: `x` 已经初始化了。
 <a href=#864 id=864 data-nosnippet>864</a>    ///     x.assume_init_ref()
 <a href=#865 id=865 data-nosnippet>865</a>    /// };
 <a href=#866 id=866 data-nosnippet>866</a>    /// assert_eq!(x, &amp;vec![1, 2, 3]);
@@ -875,14 +875,14 @@
 <a href=#875 id=875 data-nosnippet>875</a>    ///
 <a href=#876 id=876 data-nosnippet>876</a>    /// let x = MaybeUninit::&lt;Vec&lt;u32&gt;&gt;::uninit();
 <a href=#877 id=877 data-nosnippet>877</a>    /// let x_vec: &amp;Vec&lt;u32&gt; = unsafe { x.assume_init_ref() };
-<a href=#878 id=878 data-nosnippet>878</a>    /// // We have created a reference to an uninitialized vector! This is undefined behavior. ⚠️
+<a href=#878 id=878 data-nosnippet>878</a>    /// // 我们创建了一个指向未初始化向量的引用！这是未定义行为。⚠️
 <a href=#879 id=879 data-nosnippet>879</a>    /// ```
 <a href=#880 id=880 data-nosnippet>880</a>    ///
 <a href=#881 id=881 data-nosnippet>881</a>    /// ```rust,no_run
 <a href=#882 id=882 data-nosnippet>882</a>    /// use std::{cell::Cell, mem::MaybeUninit};
 <a href=#883 id=883 data-nosnippet>883</a>    ///
 <a href=#884 id=884 data-nosnippet>884</a>    /// let b = MaybeUninit::&lt;Cell&lt;bool&gt;&gt;::uninit();
-<a href=#885 id=885 data-nosnippet>885</a>    /// // Initialize the `MaybeUninit` using `Cell::set`:
+<a href=#885 id=885 data-nosnippet>885</a>    /// // 使用 `Cell::set` 初始化这个 `MaybeUninit`：
 <a href=#886 id=886 data-nosnippet>886</a>    /// unsafe {
 <a href=#887 id=887 data-nosnippet>887</a>    ///     b.assume_init_ref().set(true);
 <a href=#888 id=888 data-nosnippet>888</a>    ///     //^^^^^^^^^^^^^^^ Reference to an uninitialized `Cell&lt;bool&gt;`: UB!
@@ -924,24 +924,24 @@
 <a href=#924 id=924 data-nosnippet>924</a>    /// # unsafe extern "C" fn initialize_buffer(buf: *mut [u8; 1024]) { unsafe { *buf = [0; 1024] } }
 <a href=#925 id=925 data-nosnippet>925</a>    /// # #[cfg(FALSE)]
 <a href=#926 id=926 data-nosnippet>926</a>    /// extern "C" {
-<a href=#927 id=927 data-nosnippet>927</a>    ///     /// Initializes *all* the bytes of the input buffer.
+<a href=#927 id=927 data-nosnippet>927</a>    ///     /// 初始化输入缓冲区的*所有*字节。
 <a href=#928 id=928 data-nosnippet>928</a>    ///     fn initialize_buffer(buf: *mut [u8; 1024]);
 <a href=#929 id=929 data-nosnippet>929</a>    /// }
 <a href=#930 id=930 data-nosnippet>930</a>    ///
 <a href=#931 id=931 data-nosnippet>931</a>    /// let mut buf = MaybeUninit::&lt;[u8; 1024]&gt;::uninit();
 <a href=#932 id=932 data-nosnippet>932</a>    ///
-<a href=#933 id=933 data-nosnippet>933</a>    /// // Initialize `buf`:
+<a href=#933 id=933 data-nosnippet>933</a>    /// // 初始化 `buf`：
 <a href=#934 id=934 data-nosnippet>934</a>    /// unsafe { initialize_buffer(buf.as_mut_ptr()); }
-<a href=#935 id=935 data-nosnippet>935</a>    /// // Now we know that `buf` has been initialized, so we could `.assume_init()` it.
-<a href=#936 id=936 data-nosnippet>936</a>    /// // However, using `.assume_init()` may trigger a `memcpy` of the 1024 bytes.
-<a href=#937 id=937 data-nosnippet>937</a>    /// // To assert our buffer has been initialized without copying it, we upgrade
-<a href=#938 id=938 data-nosnippet>938</a>    /// // the `&amp;mut MaybeUninit&lt;[u8; 1024]&gt;` to a `&amp;mut [u8; 1024]`:
+<a href=#935 id=935 data-nosnippet>935</a>    /// // 现在我们知道 `buf` 已经初始化了，所以可以对它调用 `.assume_init()`。
+<a href=#936 id=936 data-nosnippet>936</a>    /// // 然而，使用 `.assume_init()` 可能会引发一次对这 1024 个字节的 `memcpy`（内存复制）。
+<a href=#937 id=937 data-nosnippet>937</a>    /// // 为了在不复制缓冲区的情况下断言它已经初始化，我们把
+<a href=#938 id=938 data-nosnippet>938</a>    /// // `&amp;mut MaybeUninit&lt;[u8; 1024]&gt;` 升级为 `&amp;mut [u8; 1024]`：
 <a href=#939 id=939 data-nosnippet>939</a>    /// let buf: &amp;mut [u8; 1024] = unsafe {
-<a href=#940 id=940 data-nosnippet>940</a>    ///     // SAFETY: `buf` has been initialized.
+<a href=#940 id=940 data-nosnippet>940</a>    ///     // SAFETY: `buf` 已经初始化了。
 <a href=#941 id=941 data-nosnippet>941</a>    ///     buf.assume_init_mut()
 <a href=#942 id=942 data-nosnippet>942</a>    /// };
 <a href=#943 id=943 data-nosnippet>943</a>    ///
-<a href=#944 id=944 data-nosnippet>944</a>    /// // Now we can use `buf` as a normal slice:
+<a href=#944 id=944 data-nosnippet>944</a>    /// // 现在我们可以把 `buf` 当作普通切片使用：
 <a href=#945 id=945 data-nosnippet>945</a>    /// buf.sort_unstable();
 <a href=#946 id=946 data-nosnippet>946</a>    /// assert!(
 <a href=#947 id=947 data-nosnippet>947</a>    ///     buf.windows(2).all(|pair| pair[0] &lt;= pair[1]),
@@ -959,8 +959,8 @@
 <a href=#959 id=959 data-nosnippet>959</a>    /// let mut b = MaybeUninit::&lt;bool&gt;::uninit();
 <a href=#960 id=960 data-nosnippet>960</a>    /// unsafe {
 <a href=#961 id=961 data-nosnippet>961</a>    ///     *b.assume_init_mut() = true;
-<a href=#962 id=962 data-nosnippet>962</a>    ///     // We have created a (mutable) reference to an uninitialized `bool`!
-<a href=#963 id=963 data-nosnippet>963</a>    ///     // This is undefined behavior. ⚠️
+<a href=#962 id=962 data-nosnippet>962</a>    ///     // 我们创建了一个指向未初始化 `bool` 的（可变）引用！
+<a href=#963 id=963 data-nosnippet>963</a>    ///     // 这是未定义行为。⚠️
 <a href=#964 id=964 data-nosnippet>964</a>    /// }
 <a href=#965 id=965 data-nosnippet>965</a>    /// ```
 <a href=#966 id=966 data-nosnippet>966</a>    ///
@@ -976,8 +976,8 @@
 <a href=#976 id=976 data-nosnippet>976</a>    ///     let mut buffer = MaybeUninit::&lt;[u8; 64]&gt;::uninit();
 <a href=#977 id=977 data-nosnippet>977</a>    ///     reader.read_exact(unsafe { buffer.assume_init_mut() })?;
 <a href=#978 id=978 data-nosnippet>978</a>    ///     //                         ^^^^^^^^^^^^^^^^^^^^^^^^
-<a href=#979 id=979 data-nosnippet>979</a>    ///     // (mutable) reference to uninitialized memory!
-<a href=#980 id=980 data-nosnippet>980</a>    ///     // This is undefined behavior.
+<a href=#979 id=979 data-nosnippet>979</a>    ///     // 指向未初始化内存的（可变）引用！
+<a href=#980 id=980 data-nosnippet>980</a>    ///     // 这是未定义行为。
 <a href=#981 id=981 data-nosnippet>981</a>    ///     Ok(unsafe { buffer.assume_init() })
 <a href=#982 id=982 data-nosnippet>982</a>    /// }
 <a href=#983 id=983 data-nosnippet>983</a>    /// ```
@@ -996,12 +996,12 @@
 <a href=#996 id=996 data-nosnippet>996</a>    ///     let mut foo = MaybeUninit::&lt;Foo&gt;::uninit();
 <a href=#997 id=997 data-nosnippet>997</a>    ///     ptr::write(&amp;mut foo.assume_init_mut().a as *mut u32, 1337);
 <a href=#998 id=998 data-nosnippet>998</a>    ///     //              ^^^^^^^^^^^^^^^^^^^^^
-<a href=#999 id=999 data-nosnippet>999</a>    ///     // (mutable) reference to uninitialized memory!
-<a href=#1000 id=1000 data-nosnippet>1000</a>    ///     // This is undefined behavior.
+<a href=#999 id=999 data-nosnippet>999</a>    ///     // 指向未初始化内存的（可变）引用！
+<a href=#1000 id=1000 data-nosnippet>1000</a>    ///     // 这是未定义行为。
 <a href=#1001 id=1001 data-nosnippet>1001</a>    ///     ptr::write(&amp;mut foo.assume_init_mut().b as *mut u8, 42);
 <a href=#1002 id=1002 data-nosnippet>1002</a>    ///     //              ^^^^^^^^^^^^^^^^^^^^^
-<a href=#1003 id=1003 data-nosnippet>1003</a>    ///     // (mutable) reference to uninitialized memory!
-<a href=#1004 id=1004 data-nosnippet>1004</a>    ///     // This is undefined behavior.
+<a href=#1003 id=1003 data-nosnippet>1003</a>    ///     // 指向未初始化内存的（可变）引用！
+<a href=#1004 id=1004 data-nosnippet>1004</a>    ///     // 这是未定义行为。
 <a href=#1005 id=1005 data-nosnippet>1005</a>    ///     foo.assume_init()
 <a href=#1006 id=1006 data-nosnippet>1006</a>    /// };
 <a href=#1007 id=1007 data-nosnippet>1007</a>    /// ```
@@ -1035,7 +1035,7 @@
 <a href=#1035 id=1035 data-nosnippet>1035</a>    /// array[1].write(1);
 <a href=#1036 id=1036 data-nosnippet>1036</a>    /// array[2].write(2);
 <a href=#1037 id=1037 data-nosnippet>1037</a>    ///
-<a href=#1038 id=1038 data-nosnippet>1038</a>    /// // SAFETY: Now safe as we initialised all elements
+<a href=#1038 id=1038 data-nosnippet>1038</a>    /// // SAFETY: 现在是安全的，因为我们已经初始化了所有元素
 <a href=#1039 id=1039 data-nosnippet>1039</a>    /// let array = unsafe {
 <a href=#1040 id=1040 data-nosnippet>1040</a>    ///     MaybeUninit::array_assume_init(array)
 <a href=#1041 id=1041 data-nosnippet>1041</a>    /// };
@@ -1139,7 +1139,7 @@
 <a href=#1139 id=1139 data-nosnippet>1139</a>    /// let uninit = MaybeUninit::from_ref(&amp;val);
 <a href=#1140 id=1140 data-nosnippet>1140</a>    /// let bytes = uninit.as_bytes();
 <a href=#1141 id=1141 data-nosnippet>1141</a>    ///
-<a href=#1142 id=1142 data-nosnippet>1142</a>    /// // All bytes of a u32 are initialized, so assume_init is sound here:
+<a href=#1142 id=1142 data-nosnippet>1142</a>    /// // u32 的所有字节都已初始化，所以这里调用 assume_init 是健全（sound）的：
 <a href=#1143 id=1143 data-nosnippet>1143</a>    /// let byte_val = unsafe { bytes[0].assume_init() };
 <a href=#1144 id=1144 data-nosnippet>1144</a>    /// assert_eq!(byte_val, val.to_ne_bytes()[0]);
 <a href=#1145 id=1145 data-nosnippet>1145</a>    /// ```
@@ -1183,8 +1183,8 @@
 <a href=#1183 id=1183 data-nosnippet>1183</a>    ///
 <a href=#1184 id=1184 data-nosnippet>1184</a>    /// vec.spare_capacity_mut()[..src.len()].write_copy_of_slice(&amp;src);
 <a href=#1185 id=1185 data-nosnippet>1185</a>    ///
-<a href=#1186 id=1186 data-nosnippet>1186</a>    /// // SAFETY: we have just copied all the elements of len into the spare capacity
-<a href=#1187 id=1187 data-nosnippet>1187</a>    /// // the first src.len() elements of the vec are valid now.
+<a href=#1186 id=1186 data-nosnippet>1186</a>    /// // SAFETY: 我们刚刚把全部 len 个元素复制进了空闲的容量里，
+<a href=#1187 id=1187 data-nosnippet>1187</a>    /// // 所以这个 vec 的前 src.len() 个元素现在是有效的。
 <a href=#1188 id=1188 data-nosnippet>1188</a>    /// unsafe {
 <a href=#1189 id=1189 data-nosnippet>1189</a>    ///     vec.set_len(src.len());
 <a href=#1190 id=1190 data-nosnippet>1190</a>    /// }
@@ -1244,8 +1244,8 @@
 <a href=#1244 id=1244 data-nosnippet>1244</a>    ///
 <a href=#1245 id=1245 data-nosnippet>1245</a>    /// vec.spare_capacity_mut()[..src.len()].write_clone_of_slice(&amp;src);
 <a href=#1246 id=1246 data-nosnippet>1246</a>    ///
-<a href=#1247 id=1247 data-nosnippet>1247</a>    /// // SAFETY: we have just cloned all the elements of len into the spare capacity
-<a href=#1248 id=1248 data-nosnippet>1248</a>    /// // the first src.len() elements of the vec are valid now.
+<a href=#1247 id=1247 data-nosnippet>1247</a>    /// // SAFETY: 我们刚刚把全部 len 个元素克隆进了空闲的容量里，
+<a href=#1248 id=1248 data-nosnippet>1248</a>    /// // 所以这个 vec 的前 src.len() 个元素现在是有效的。
 <a href=#1249 id=1249 data-nosnippet>1249</a>    /// unsafe {
 <a href=#1250 id=1250 data-nosnippet>1250</a>    ///     vec.set_len(src.len());
 <a href=#1251 id=1251 data-nosnippet>1251</a>    /// }

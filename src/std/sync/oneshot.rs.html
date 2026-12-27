@@ -18,19 +18,19 @@
 <a href=#18 id=18 data-nosnippet>18</a>///
 <a href=#19 id=19 data-nosnippet>19</a>/// let (sender, receiver) = oneshot::channel();
 <a href=#20 id=20 data-nosnippet>20</a>///
-<a href=#21 id=21 data-nosnippet>21</a>/// // Spawn off an expensive computation.
+<a href=#21 id=21 data-nosnippet>21</a>/// // 另起一个线程，做一项很耗时的计算。
 <a href=#22 id=22 data-nosnippet>22</a>/// thread::spawn(move || {
 <a href=#23 id=23 data-nosnippet>23</a>/// #   fn expensive_computation() -&gt; i32 { 42 }
 <a href=#24 id=24 data-nosnippet>24</a>///     sender.send(expensive_computation()).unwrap();
-<a href=#25 id=25 data-nosnippet>25</a>///     // `sender` is consumed by `send`, so we cannot use it anymore.
+<a href=#25 id=25 data-nosnippet>25</a>///     // `sender` 被 `send` 消耗掉了，所以我们不能再使用它了。
 <a href=#26 id=26 data-nosnippet>26</a>/// });
 <a href=#27 id=27 data-nosnippet>27</a>///
 <a href=#28 id=28 data-nosnippet>28</a>/// # fn do_other_work() -&gt; i32 { 42 }
 <a href=#29 id=29 data-nosnippet>29</a>/// do_other_work();
 <a href=#30 id=30 data-nosnippet>30</a>///
-<a href=#31 id=31 data-nosnippet>31</a>/// // Let's see what that answer was...
+<a href=#31 id=31 data-nosnippet>31</a>/// // 来看看刚才那个答案是什么……
 <a href=#32 id=32 data-nosnippet>32</a>/// println!("{:?}", receiver.recv().unwrap());
-<a href=#33 id=33 data-nosnippet>33</a>/// // `receiver` is consumed by `recv`, so we cannot use it anymore.
+<a href=#33 id=33 data-nosnippet>33</a>/// // `receiver` 被 `recv` 消耗掉了，所以我们不能再使用它了。
 <a href=#34 id=34 data-nosnippet>34</a>/// ```
 <a href=#35 id=35 data-nosnippet>35</a></span><span class="attr">#[must_use]
 <a href=#36 id=36 data-nosnippet>36</a>#[unstable(feature = <span class="string">"oneshot_channel"</span>, issue = <span class="string">"143674"</span>)]
@@ -107,7 +107,7 @@
 <a href=#107 id=107 data-nosnippet>107</a>    /// let (tx, rx) = oneshot::channel();
 <a href=#108 id=108 data-nosnippet>108</a>    ///
 <a href=#109 id=109 data-nosnippet>109</a>    /// thread::spawn(move || {
-<a href=#110 id=110 data-nosnippet>110</a>    ///     // Perform some computation.
+<a href=#110 id=110 data-nosnippet>110</a>    ///     // 做一些计算。
 <a href=#111 id=111 data-nosnippet>111</a>    ///     let result = 2 + 2;
 <a href=#112 id=112 data-nosnippet>112</a>    ///     tx.send(result).unwrap();
 <a href=#113 id=113 data-nosnippet>113</a>    /// });
@@ -214,7 +214,7 @@
 <a href=#214 id=214 data-nosnippet>214</a>    ///     tx.send("Done!").unwrap();
 <a href=#215 id=215 data-nosnippet>215</a>    /// });
 <a href=#216 id=216 data-nosnippet>216</a>    ///
-<a href=#217 id=217 data-nosnippet>217</a>    /// // This will block until the message arrives.
+<a href=#217 id=217 data-nosnippet>217</a>    /// // 这里会阻塞（停下来等待），直到消息到来。
 <a href=#218 id=218 data-nosnippet>218</a>    /// println!("{}", rx.recv().unwrap());
 <a href=#219 id=219 data-nosnippet>219</a>    /// ```
 <a href=#220 id=220 data-nosnippet>220</a>    </span><span class="attr">#[unstable(feature = <span class="string">"oneshot_channel"</span>, issue = <span class="string">"143674"</span>)]
@@ -273,7 +273,7 @@
 <a href=#273 id=273 data-nosnippet>273</a>    ///     sender.send(42).unwrap();
 <a href=#274 id=274 data-nosnippet>274</a>    /// });
 <a href=#275 id=275 data-nosnippet>275</a>    ///
-<a href=#276 id=276 data-nosnippet>276</a>    /// // Keep trying until we get the message, doing other work in the process.
+<a href=#276 id=276 data-nosnippet>276</a>    /// // 不断尝试，直到拿到消息为止，中间顺便做点别的工作。
 <a href=#277 id=277 data-nosnippet>277</a>    /// loop {
 <a href=#278 id=278 data-nosnippet>278</a>    ///     match receiver.try_recv() {
 <a href=#279 id=279 data-nosnippet>279</a>    ///         Ok(value) =&gt; {
@@ -281,7 +281,7 @@
 <a href=#281 id=281 data-nosnippet>281</a>    ///             break;
 <a href=#282 id=282 data-nosnippet>282</a>    ///         }
 <a href=#283 id=283 data-nosnippet>283</a>    ///         Err(oneshot::TryRecvError::Empty(rx)) =&gt; {
-<a href=#284 id=284 data-nosnippet>284</a>    ///             // Retake ownership of the receiver.
+<a href=#284 id=284 data-nosnippet>284</a>    ///             // 重新拿回接收端的所有权。
 <a href=#285 id=285 data-nosnippet>285</a>    ///             receiver = rx;
 <a href=#286 id=286 data-nosnippet>286</a>    /// #           fn do_other_work() { thread::sleep(Duration::from_millis(25)); }
 <a href=#287 id=287 data-nosnippet>287</a>    ///             do_other_work();
@@ -316,7 +316,7 @@
 <a href=#316 id=316 data-nosnippet>316</a>    ///     sender.send("Success!").unwrap();
 <a href=#317 id=317 data-nosnippet>317</a>    /// });
 <a href=#318 id=318 data-nosnippet>318</a>    ///
-<a href=#319 id=319 data-nosnippet>319</a>    /// // Wait up to 1 second for the message
+<a href=#319 id=319 data-nosnippet>319</a>    /// // 等待消息，最多等 1 秒
 <a href=#320 id=320 data-nosnippet>320</a>    /// match receiver.recv_timeout(Duration::from_secs(1)) {
 <a href=#321 id=321 data-nosnippet>321</a>    ///     Ok(msg) =&gt; println!("Received: {}", msg),
 <a href=#322 id=322 data-nosnippet>322</a>    ///     Err(oneshot::RecvTimeoutError::Timeout(_)) =&gt; println!("Timed out!"),
@@ -408,20 +408,20 @@
 <a href=#408 id=408 data-nosnippet>408</a>/// let (sender, receiver) = oneshot::channel();
 <a href=#409 id=409 data-nosnippet>409</a>///
 <a href=#410 id=410 data-nosnippet>410</a>/// let send_failure = thread::spawn(move || {
-<a href=#411 id=411 data-nosnippet>411</a>///     // Simulate a long computation that takes longer than our timeout.
+<a href=#411 id=411 data-nosnippet>411</a>///     // 模拟一次很长的计算，它花的时间比我们设置的超时时间还长。
 <a href=#412 id=412 data-nosnippet>412</a>///     thread::sleep(Duration::from_millis(250));
 <a href=#413 id=413 data-nosnippet>413</a>///
-<a href=#414 id=414 data-nosnippet>414</a>///     // This will likely fail to send because we drop the receiver in the main thread.
+<a href=#414 id=414 data-nosnippet>414</a>///     // 这里的发送很可能会失败，因为我们在主线程里丢弃了接收端。
 <a href=#415 id=415 data-nosnippet>415</a>///     sender.send("Goodbye!".to_string()).unwrap();
 <a href=#416 id=416 data-nosnippet>416</a>/// });
 <a href=#417 id=417 data-nosnippet>417</a>///
-<a href=#418 id=418 data-nosnippet>418</a>/// // Try to receive the message with a short timeout.
+<a href=#418 id=418 data-nosnippet>418</a>/// // 用一个较短的超时时间试着接收消息。
 <a href=#419 id=419 data-nosnippet>419</a>/// match receiver.recv_timeout(Duration::from_millis(10)) {
 <a href=#420 id=420 data-nosnippet>420</a>///     Ok(msg) =&gt; println!("Received: {}", msg),
 <a href=#421 id=421 data-nosnippet>421</a>///     Err(RecvTimeoutError::Timeout(rx)) =&gt; {
 <a href=#422 id=422 data-nosnippet>422</a>///         println!("Timed out waiting for message!");
 <a href=#423 id=423 data-nosnippet>423</a>///
-<a href=#424 id=424 data-nosnippet>424</a>///         // Note that you can reuse the receiver without dropping it.
+<a href=#424 id=424 data-nosnippet>424</a>///         // 注意，你可以复用接收端，不需要丢弃它。
 <a href=#425 id=425 data-nosnippet>425</a>///         drop(rx);
 <a href=#426 id=426 data-nosnippet>426</a>///     },
 <a href=#427 id=427 data-nosnippet>427</a>///     Err(RecvTimeoutError::Disconnected) =&gt; println!("Sender dropped!"),

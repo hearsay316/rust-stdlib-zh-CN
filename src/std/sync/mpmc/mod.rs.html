@@ -53,7 +53,7 @@
 <a href=#53 id=53 data-nosnippet>53</a>//! use std::thread;
 <a href=#54 id=54 data-nosnippet>54</a>//! use std::sync::mpmc::channel;
 <a href=#55 id=55 data-nosnippet>55</a>//!
-<a href=#56 id=56 data-nosnippet>56</a>//! // Create a simple streaming channel
+<a href=#56 id=56 data-nosnippet>56</a>//! // 创建一个简单的流式通道（channel，用来在线程间传消息）
 <a href=#57 id=57 data-nosnippet>57</a>//! let (tx, rx) = channel();
 <a href=#58 id=58 data-nosnippet>58</a>//! thread::spawn(move || {
 <a href=#59 id=59 data-nosnippet>59</a>//!     tx.send(10).unwrap();
@@ -70,9 +70,9 @@
 <a href=#70 id=70 data-nosnippet>70</a>//! use std::sync::mpmc::channel;
 <a href=#71 id=71 data-nosnippet>71</a>//!
 <a href=#72 id=72 data-nosnippet>72</a>//! thread::scope(|s| {
-<a href=#73 id=73 data-nosnippet>73</a>//!     // Create a shared channel that can be sent along from many threads
-<a href=#74 id=74 data-nosnippet>74</a>//!     // where tx is the sending half (tx for transmission), and rx is the receiving
-<a href=#75 id=75 data-nosnippet>75</a>//!     // half (rx for receiving).
+<a href=#73 id=73 data-nosnippet>73</a>//!     // 创建一个共享的通道，可以从很多线程往里面发消息
+<a href=#74 id=74 data-nosnippet>74</a>//!     // 其中 tx 是发送的那一半（tx 指 transmission，发送），rx 是接收的
+<a href=#75 id=75 data-nosnippet>75</a>//!     // 那一半（rx 指 receiving，接收）。
 <a href=#76 id=76 data-nosnippet>76</a>//!     let (tx, rx) = channel();
 <a href=#77 id=77 data-nosnippet>77</a>//!     for i in 0..10 {
 <a href=#78 id=78 data-nosnippet>78</a>//!         let tx = tx.clone();
@@ -103,8 +103,8 @@
 <a href=#103 id=103 data-nosnippet>103</a>//!
 <a href=#104 id=104 data-nosnippet>104</a>//! use std::sync::mpmc::channel;
 <a href=#105 id=105 data-nosnippet>105</a>//!
-<a href=#106 id=106 data-nosnippet>106</a>//! // The call to recv() will return an error because the channel has already
-<a href=#107 id=107 data-nosnippet>107</a>//! // hung up (or been deallocated)
+<a href=#106 id=106 data-nosnippet>106</a>//! // 调用 recv() 会返回一个错误，因为这个通道已经
+<a href=#107 id=107 data-nosnippet>107</a>//! // 挂断了（或者已经被释放）
 <a href=#108 id=108 data-nosnippet>108</a>//! let (tx, rx) = channel::&lt;i32&gt;();
 <a href=#109 id=109 data-nosnippet>109</a>//! drop(tx);
 <a href=#110 id=110 data-nosnippet>110</a>//! assert!(rx.recv().is_err());
@@ -184,15 +184,15 @@
 <a href=#184 id=184 data-nosnippet>184</a>///
 <a href=#185 id=185 data-nosnippet>185</a>/// let (sender, receiver) = channel();
 <a href=#186 id=186 data-nosnippet>186</a>///
-<a href=#187 id=187 data-nosnippet>187</a>/// // Spawn off an expensive computation
+<a href=#187 id=187 data-nosnippet>187</a>/// // 另起一个线程（独立运行的执行流），做一项耗时的计算
 <a href=#188 id=188 data-nosnippet>188</a>/// thread::spawn(move || {
 <a href=#189 id=189 data-nosnippet>189</a>/// #   fn expensive_computation() {}
 <a href=#190 id=190 data-nosnippet>190</a>///     sender.send(expensive_computation()).unwrap();
 <a href=#191 id=191 data-nosnippet>191</a>/// });
 <a href=#192 id=192 data-nosnippet>192</a>///
-<a href=#193 id=193 data-nosnippet>193</a>/// // Do some useful work for a while
+<a href=#193 id=193 data-nosnippet>193</a>/// // 做一些有用的工作，做一阵子
 <a href=#194 id=194 data-nosnippet>194</a>///
-<a href=#195 id=195 data-nosnippet>195</a>/// // Let's see what that answer was
+<a href=#195 id=195 data-nosnippet>195</a>/// // 来看看那个答案是什么
 <a href=#196 id=196 data-nosnippet>196</a>/// println!("{:?}", receiver.recv().unwrap());
 <a href=#197 id=197 data-nosnippet>197</a>/// ```
 <a href=#198 id=198 data-nosnippet>198</a></span><span class="attr">#[must_use]
@@ -236,11 +236,11 @@
 <a href=#236 id=236 data-nosnippet>236</a>///
 <a href=#237 id=237 data-nosnippet>237</a>/// let (sender, receiver) = sync_channel(1);
 <a href=#238 id=238 data-nosnippet>238</a>///
-<a href=#239 id=239 data-nosnippet>239</a>/// // this returns immediately
+<a href=#239 id=239 data-nosnippet>239</a>/// // 这会立即返回
 <a href=#240 id=240 data-nosnippet>240</a>/// sender.send(1).unwrap();
 <a href=#241 id=241 data-nosnippet>241</a>///
 <a href=#242 id=242 data-nosnippet>242</a>/// thread::spawn(move || {
-<a href=#243 id=243 data-nosnippet>243</a>///     // this will block until the previous message has been received
+<a href=#243 id=243 data-nosnippet>243</a>///     // 这会阻塞（停下来等待），直到上一条消息被接收
 <a href=#244 id=244 data-nosnippet>244</a>///     sender.send(2).unwrap();
 <a href=#245 id=245 data-nosnippet>245</a>/// });
 <a href=#246 id=246 data-nosnippet>246</a>///
@@ -283,12 +283,12 @@
 <a href=#283 id=283 data-nosnippet>283</a>/// let (sender, receiver) = channel();
 <a href=#284 id=284 data-nosnippet>284</a>/// let sender2 = sender.clone();
 <a href=#285 id=285 data-nosnippet>285</a>///
-<a href=#286 id=286 data-nosnippet>286</a>/// // First thread owns sender
+<a href=#286 id=286 data-nosnippet>286</a>/// // 第一个线程拥有 sender
 <a href=#287 id=287 data-nosnippet>287</a>/// thread::spawn(move || {
 <a href=#288 id=288 data-nosnippet>288</a>///     sender.send(1).unwrap();
 <a href=#289 id=289 data-nosnippet>289</a>/// });
 <a href=#290 id=290 data-nosnippet>290</a>///
-<a href=#291 id=291 data-nosnippet>291</a>/// // Second thread owns sender2
+<a href=#291 id=291 data-nosnippet>291</a>/// // 第二个线程拥有 sender2
 <a href=#292 id=292 data-nosnippet>292</a>/// thread::spawn(move || {
 <a href=#293 id=293 data-nosnippet>293</a>///     sender2.send(2).unwrap();
 <a href=#294 id=294 data-nosnippet>294</a>/// });
@@ -390,10 +390,10 @@
 <a href=#390 id=390 data-nosnippet>390</a>    ///
 <a href=#391 id=391 data-nosnippet>391</a>    /// let (tx, rx) = channel();
 <a href=#392 id=392 data-nosnippet>392</a>    ///
-<a href=#393 id=393 data-nosnippet>393</a>    /// // This send is always successful
+<a href=#393 id=393 data-nosnippet>393</a>    /// // 这次发送总是会成功
 <a href=#394 id=394 data-nosnippet>394</a>    /// tx.send(1).unwrap();
 <a href=#395 id=395 data-nosnippet>395</a>    ///
-<a href=#396 id=396 data-nosnippet>396</a>    /// // This send will fail because the receiver is gone
+<a href=#396 id=396 data-nosnippet>396</a>    /// // 这次发送会失败，因为接收端已经不在了
 <a href=#397 id=397 data-nosnippet>397</a>    /// drop(rx);
 <a href=#398 id=398 data-nosnippet>398</a>    /// assert!(tx.send(1).is_err());
 <a href=#399 id=399 data-nosnippet>399</a>    /// ```
@@ -713,16 +713,16 @@
 <a href=#713 id=713 data-nosnippet>713</a>///
 <a href=#714 id=714 data-nosnippet>714</a>/// let tx_thread = thread::spawn(move || {
 <a href=#715 id=715 data-nosnippet>715</a>///     send.send("Hello world!").unwrap();
-<a href=#716 id=716 data-nosnippet>716</a>///     thread::sleep(Duration::from_secs(2)); // block for two seconds
+<a href=#716 id=716 data-nosnippet>716</a>///     thread::sleep(Duration::from_secs(2)); // 阻塞两秒钟
 <a href=#717 id=717 data-nosnippet>717</a>///     send.send("Delayed for 2 seconds").unwrap();
 <a href=#718 id=718 data-nosnippet>718</a>/// });
 <a href=#719 id=719 data-nosnippet>719</a>///
 <a href=#720 id=720 data-nosnippet>720</a>/// let (rx1, rx2) = (recv.clone(), recv.clone());
 <a href=#721 id=721 data-nosnippet>721</a>/// let rx_thread_1 = thread::spawn(move || {
-<a href=#722 id=722 data-nosnippet>722</a>///     println!("{}", rx1.recv().unwrap()); // Received immediately
+<a href=#722 id=722 data-nosnippet>722</a>///     println!("{}", rx1.recv().unwrap()); // 立刻就收到
 <a href=#723 id=723 data-nosnippet>723</a>/// });
 <a href=#724 id=724 data-nosnippet>724</a>/// let rx_thread_2 = thread::spawn(move || {
-<a href=#725 id=725 data-nosnippet>725</a>///     println!("{}", rx2.recv().unwrap()); // Received after 2 seconds
+<a href=#725 id=725 data-nosnippet>725</a>///     println!("{}", rx2.recv().unwrap()); // 2 秒后收到
 <a href=#726 id=726 data-nosnippet>726</a>/// });
 <a href=#727 id=727 data-nosnippet>727</a>///
 <a href=#728 id=728 data-nosnippet>728</a>/// tx_thread.join().unwrap();
@@ -794,7 +794,7 @@
 <a href=#794 id=794 data-nosnippet>794</a>///
 <a href=#795 id=795 data-nosnippet>795</a>/// let (sender, receiver) = channel();
 <a href=#796 id=796 data-nosnippet>796</a>///
-<a href=#797 id=797 data-nosnippet>797</a>/// // Nothing is in the buffer yet
+<a href=#797 id=797 data-nosnippet>797</a>/// // 此时缓冲区（临时存放数据的地方）里还没有任何东西
 <a href=#798 id=798 data-nosnippet>798</a>/// assert!(receiver.try_iter().next().is_none());
 <a href=#799 id=799 data-nosnippet>799</a>/// println!("Nothing in the buffer...");
 <a href=#800 id=800 data-nosnippet>800</a>///
@@ -805,7 +805,7 @@
 <a href=#805 id=805 data-nosnippet>805</a>/// });
 <a href=#806 id=806 data-nosnippet>806</a>///
 <a href=#807 id=807 data-nosnippet>807</a>/// println!("Going to sleep...");
-<a href=#808 id=808 data-nosnippet>808</a>/// thread::sleep(Duration::from_secs(2)); // block for two seconds
+<a href=#808 id=808 data-nosnippet>808</a>/// thread::sleep(Duration::from_secs(2)); // 阻塞两秒钟
 <a href=#809 id=809 data-nosnippet>809</a>///
 <a href=#810 id=810 data-nosnippet>810</a>/// for x in receiver.try_iter() {
 <a href=#811 id=811 data-nosnippet>811</a>///     println!("Got: {x}");
@@ -1010,7 +1010,7 @@
 <a href=#1010 id=1010 data-nosnippet>1010</a>    ///     drop(send);
 <a href=#1011 id=1011 data-nosnippet>1011</a>    /// });
 <a href=#1012 id=1012 data-nosnippet>1012</a>    ///
-<a href=#1013 id=1013 data-nosnippet>1013</a>    /// // wait for the thread to join so we ensure the sender is dropped
+<a href=#1013 id=1013 data-nosnippet>1013</a>    /// // 等待线程结束（join），以确保 sender 已经被丢弃
 <a href=#1014 id=1014 data-nosnippet>1014</a>    /// handle.join().unwrap();
 <a href=#1015 id=1015 data-nosnippet>1015</a>    ///
 <a href=#1016 id=1016 data-nosnippet>1016</a>    /// assert_eq!(Ok(1), recv.recv());
@@ -1178,7 +1178,7 @@
 <a href=#1178 id=1178 data-nosnippet>1178</a>    ///
 <a href=#1179 id=1179 data-nosnippet>1179</a>    /// let (sender, receiver) = channel();
 <a href=#1180 id=1180 data-nosnippet>1180</a>    ///
-<a href=#1181 id=1181 data-nosnippet>1181</a>    /// // nothing is in the buffer yet
+<a href=#1181 id=1181 data-nosnippet>1181</a>    /// // 此时缓冲区里还没有任何东西
 <a href=#1182 id=1182 data-nosnippet>1182</a>    /// assert!(receiver.try_iter().next().is_none());
 <a href=#1183 id=1183 data-nosnippet>1183</a>    ///
 <a href=#1184 id=1184 data-nosnippet>1184</a>    /// thread::spawn(move || {
@@ -1188,10 +1188,10 @@
 <a href=#1188 id=1188 data-nosnippet>1188</a>    ///     sender.send(3).unwrap();
 <a href=#1189 id=1189 data-nosnippet>1189</a>    /// });
 <a href=#1190 id=1190 data-nosnippet>1190</a>    ///
-<a href=#1191 id=1191 data-nosnippet>1191</a>    /// // nothing is in the buffer yet
+<a href=#1191 id=1191 data-nosnippet>1191</a>    /// // 此时缓冲区里还没有任何东西
 <a href=#1192 id=1192 data-nosnippet>1192</a>    /// assert!(receiver.try_iter().next().is_none());
 <a href=#1193 id=1193 data-nosnippet>1193</a>    ///
-<a href=#1194 id=1194 data-nosnippet>1194</a>    /// // block for two seconds
+<a href=#1194 id=1194 data-nosnippet>1194</a>    /// // 阻塞两秒钟
 <a href=#1195 id=1195 data-nosnippet>1195</a>    /// thread::sleep(Duration::from_secs(2));
 <a href=#1196 id=1196 data-nosnippet>1196</a>    ///
 <a href=#1197 id=1197 data-nosnippet>1197</a>    /// let mut iter = receiver.try_iter();

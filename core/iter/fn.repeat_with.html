@@ -14,24 +14,24 @@
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::iter;
 
-<span class="comment">// let's assume we have some value of a type that is not `Clone`
-// or which we don't want to have in memory just yet because it is expensive:
+<span class="comment">// 假设我们有一个类型未实现 `Clone` 的值，
+// 或者因为它创建起来代价很高，我们还不想让它现在就出现在内存里：
 </span><span class="attr">#[derive(PartialEq, Debug)]
 </span><span class="kw">struct </span>Expensive;
 
-<span class="comment">// a particular value forever:
+<span class="comment">// 永远重复某个特定的值：
 </span><span class="kw">let </span><span class="kw-2">mut </span>things = iter::repeat_with(|| Expensive);
 
 <span class="macro">assert_eq!</span>(<span class="prelude-val">Some</span>(Expensive), things.next());
 <span class="macro">assert_eq!</span>(<span class="prelude-val">Some</span>(Expensive), things.next());
 <span class="macro">assert_eq!</span>(<span class="prelude-val">Some</span>(Expensive), things.next());
 <span class="macro">assert_eq!</span>(<span class="prelude-val">Some</span>(Expensive), things.next());
-<span class="macro">assert_eq!</span>(<span class="prelude-val">Some</span>(Expensive), things.next());</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::iter;%0A++++%0A++++//+let's+assume+we+have+some+value+of+a+type+that+is+not+%60Clone%60%0A++++//+or+which+we+don't+want+to+have+in+memory+just+yet+because+it+is+expensive:%0A++++%23%5Bderive(PartialEq,+Debug)%5D%0A++++struct+Expensive;%0A++++%0A++++//+a+particular+value+forever:%0A++++let+mut+things+=+iter::repeat_with(%7C%7C+Expensive);%0A++++%0A++++assert_eq!(Some(Expensive),+things.next());%0A++++assert_eq!(Some(Expensive),+things.next());%0A++++assert_eq!(Some(Expensive),+things.next());%0A++++assert_eq!(Some(Expensive),+things.next());%0A++++assert_eq!(Some(Expensive),+things.next());%0A%7D&amp;edition=2024"></a></div>
+<span class="macro">assert_eq!</span>(<span class="prelude-val">Some</span>(Expensive), things.next());</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::iter;%0A++++%0A++++//+%E5%81%87%E8%AE%BE%E6%88%91%E4%BB%AC%E6%9C%89%E4%B8%80%E4%B8%AA%E7%B1%BB%E5%9E%8B%E6%9C%AA%E5%AE%9E%E7%8E%B0+%60Clone%60+%E7%9A%84%E5%80%BC%EF%BC%8C%0A++++//+%E6%88%96%E8%80%85%E5%9B%A0%E4%B8%BA%E5%AE%83%E5%88%9B%E5%BB%BA%E8%B5%B7%E6%9D%A5%E4%BB%A3%E4%BB%B7%E5%BE%88%E9%AB%98%EF%BC%8C%E6%88%91%E4%BB%AC%E8%BF%98%E4%B8%8D%E6%83%B3%E8%AE%A9%E5%AE%83%E7%8E%B0%E5%9C%A8%E5%B0%B1%E5%87%BA%E7%8E%B0%E5%9C%A8%E5%86%85%E5%AD%98%E9%87%8C%EF%BC%9A%0A++++%23%5Bderive(PartialEq,+Debug)%5D%0A++++struct+Expensive;%0A++++%0A++++//+%E6%B0%B8%E8%BF%9C%E9%87%8D%E5%A4%8D%E6%9F%90%E4%B8%AA%E7%89%B9%E5%AE%9A%E7%9A%84%E5%80%BC%EF%BC%9A%0A++++let+mut+things+=+iter::repeat_with(%7C%7C+Expensive);%0A++++%0A++++assert_eq!(Some(Expensive),+things.next());%0A++++assert_eq!(Some(Expensive),+things.next());%0A++++assert_eq!(Some(Expensive),+things.next());%0A++++assert_eq!(Some(Expensive),+things.next());%0A++++assert_eq!(Some(Expensive),+things.next());%0A%7D&amp;edition=2024"></a></div>
 <p>使用会变化的变量，并让迭代器变成有限的：</p>
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::iter;
 
-<span class="comment">// From the zeroth to the third power of two:
+<span class="comment">// 从二的零次方到三次方：
 </span><span class="kw">let </span><span class="kw-2">mut </span>curr = <span class="number">1</span>;
 <span class="kw">let </span><span class="kw-2">mut </span>pow2 = iter::repeat_with(|| { <span class="kw">let </span>tmp = curr; curr <span class="kw-2">*</span>= <span class="number">2</span>; tmp })
                     .take(<span class="number">4</span>);
@@ -41,5 +41,5 @@
 <span class="macro">assert_eq!</span>(<span class="prelude-val">Some</span>(<span class="number">4</span>), pow2.next());
 <span class="macro">assert_eq!</span>(<span class="prelude-val">Some</span>(<span class="number">8</span>), pow2.next());
 
-<span class="comment">// ... and now we're done
-</span><span class="macro">assert_eq!</span>(<span class="prelude-val">None</span>, pow2.next());</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::iter;%0A++++%0A++++//+From+the+zeroth+to+the+third+power+of+two:%0A++++let+mut+curr+=+1;%0A++++let+mut+pow2+=+iter::repeat_with(%7C%7C+%7B+let+tmp+=+curr;+curr+*=+2;+tmp+%7D)%0A++++++++++++++++++++++++.take(4);%0A++++%0A++++assert_eq!(Some(1),+pow2.next());%0A++++assert_eq!(Some(2),+pow2.next());%0A++++assert_eq!(Some(4),+pow2.next());%0A++++assert_eq!(Some(8),+pow2.next());%0A++++%0A++++//+...+and+now+we're+done%0A++++assert_eq!(None,+pow2.next());%0A%7D&amp;edition=2024"></a></div></div></details><script type="text/json" id="notable-traits-data">{"RepeatWith<F>":"<h3>Notable traits for <code><a class=\"struct\" href=\"struct.RepeatWith.html\" title=\"struct core::iter::RepeatWith\">RepeatWith</a>&lt;F&gt;</code></h3><pre><code><div class=\"where\">impl&lt;A, F: <a class=\"trait\" href=\"../ops/trait.FnMut.html\" title=\"trait core::ops::FnMut\">FnMut</a>() -&gt; A&gt; <a class=\"trait\" href=\"trait.Iterator.html\" title=\"trait core::iter::Iterator\">Iterator</a> for <a class=\"struct\" href=\"struct.RepeatWith.html\" title=\"struct core::iter::RepeatWith\">RepeatWith</a>&lt;F&gt;</div><div class=\"where\">    type <a href=\"trait.Iterator.html#associatedtype.Item\" class=\"associatedtype\">Item</a> = A;</div></code></pre>"}</script></section></div></main></body></html>
+<span class="comment">// ……现在就结束了
+</span><span class="macro">assert_eq!</span>(<span class="prelude-val">None</span>, pow2.next());</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::iter;%0A++++%0A++++//+%E4%BB%8E%E4%BA%8C%E7%9A%84%E9%9B%B6%E6%AC%A1%E6%96%B9%E5%88%B0%E4%B8%89%E6%AC%A1%E6%96%B9%EF%BC%9A%0A++++let+mut+curr+=+1;%0A++++let+mut+pow2+=+iter::repeat_with(%7C%7C+%7B+let+tmp+=+curr;+curr+*=+2;+tmp+%7D)%0A++++++++++++++++++++++++.take(4);%0A++++%0A++++assert_eq!(Some(1),+pow2.next());%0A++++assert_eq!(Some(2),+pow2.next());%0A++++assert_eq!(Some(4),+pow2.next());%0A++++assert_eq!(Some(8),+pow2.next());%0A++++%0A++++//+%E2%80%A6%E2%80%A6%E7%8E%B0%E5%9C%A8%E5%B0%B1%E7%BB%93%E6%9D%9F%E4%BA%86%0A++++assert_eq!(None,+pow2.next());%0A%7D&amp;edition=2024"></a></div></div></details><script type="text/json" id="notable-traits-data">{"RepeatWith<F>":"<h3>Notable traits for <code><a class=\"struct\" href=\"struct.RepeatWith.html\" title=\"struct core::iter::RepeatWith\">RepeatWith</a>&lt;F&gt;</code></h3><pre><code><div class=\"where\">impl&lt;A, F: <a class=\"trait\" href=\"../ops/trait.FnMut.html\" title=\"trait core::ops::FnMut\">FnMut</a>() -&gt; A&gt; <a class=\"trait\" href=\"trait.Iterator.html\" title=\"trait core::iter::Iterator\">Iterator</a> for <a class=\"struct\" href=\"struct.RepeatWith.html\" title=\"struct core::iter::RepeatWith\">RepeatWith</a>&lt;F&gt;</div><div class=\"where\">    type <a href=\"trait.Iterator.html#associatedtype.Item\" class=\"associatedtype\">Item</a> = A;</div></code></pre>"}</script></section></div></main></body></html>

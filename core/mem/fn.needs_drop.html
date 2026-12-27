@@ -28,7 +28,7 @@
 <span class="kw">impl</span>&lt;T&gt; Drop <span class="kw">for </span>MyCollection&lt;T&gt; {
     <span class="kw">fn </span>drop(<span class="kw-2">&amp;mut </span><span class="self">self</span>) {
         <span class="kw">unsafe </span>{
-            <span class="comment">// drop the data
+            <span class="comment">// 丢弃这些数据
             </span><span class="kw">if </span>mem::needs_drop::&lt;T&gt;() {
                 <span class="kw">for </span>x <span class="kw">in </span><span class="self">self</span>.iter_mut() {
                     ptr::drop_in_place(x);
@@ -37,4 +37,4 @@
             <span class="self">self</span>.free_buffer();
         }
     }
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::%7Bmem,+ptr%7D;%0A++++%0A++++pub+struct+MyCollection%3CT%3E+%7B%0A++++++data:+%5BT;+1%5D,%0A++++++++/*+...+*/%0A++++%7D%0A++++impl%3CT%3E+MyCollection%3CT%3E+%7B%0A++++++fn+iter_mut(%26mut+self)+-%3E+%26mut+%5BT%5D+%7B+%26mut+self.data+%7D%0A++++++fn+free_buffer(%26mut+self)+%7B%7D%0A++++%7D%0A++++%0A++++impl%3CT%3E+Drop+for+MyCollection%3CT%3E+%7B%0A++++++++fn+drop(%26mut+self)+%7B%0A++++++++++++unsafe+%7B%0A++++++++++++++++//+drop+the+data%0A++++++++++++++++if+mem::needs_drop::%3CT%3E()+%7B%0A++++++++++++++++++++for+x+in+self.iter_mut()+%7B%0A++++++++++++++++++++++++ptr::drop_in_place(x);%0A++++++++++++++++++++%7D%0A++++++++++++++++%7D%0A++++++++++++++++self.free_buffer();%0A++++++++++++%7D%0A++++++++%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::%7Bmem,+ptr%7D;%0A++++%0A++++pub+struct+MyCollection%3CT%3E+%7B%0A++++++data:+%5BT;+1%5D,%0A++++++++/*+...+*/%0A++++%7D%0A++++impl%3CT%3E+MyCollection%3CT%3E+%7B%0A++++++fn+iter_mut(%26mut+self)+-%3E+%26mut+%5BT%5D+%7B+%26mut+self.data+%7D%0A++++++fn+free_buffer(%26mut+self)+%7B%7D%0A++++%7D%0A++++%0A++++impl%3CT%3E+Drop+for+MyCollection%3CT%3E+%7B%0A++++++++fn+drop(%26mut+self)+%7B%0A++++++++++++unsafe+%7B%0A++++++++++++++++//+%E4%B8%A2%E5%BC%83%E8%BF%99%E4%BA%9B%E6%95%B0%E6%8D%AE%0A++++++++++++++++if+mem::needs_drop::%3CT%3E()+%7B%0A++++++++++++++++++++for+x+in+self.iter_mut()+%7B%0A++++++++++++++++++++++++ptr::drop_in_place(x);%0A++++++++++++++++++++%7D%0A++++++++++++++++%7D%0A++++++++++++++++self.free_buffer();%0A++++++++++++%7D%0A++++++++%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>

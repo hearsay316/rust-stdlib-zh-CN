@@ -12,7 +12,7 @@
 <span class="kw">fn </span>main() -&gt; IoResult&lt;()&gt; {
     <span class="kw">let </span>name = <span class="string">"test_file_for_permissions"</span>;
 
-    <span class="comment">// make sure file does not exist
+    <span class="comment">// 确保文件不存在
     </span><span class="kw">let _ </span>= std::fs::remove_file(name);
     <span class="macro">assert_eq!</span>(
         File::open(name).unwrap_err().kind(),
@@ -20,55 +20,55 @@
         <span class="string">"file already exists"
     </span>);
 
-    <span class="comment">// full read/write/execute mode bits for owner of file
-    // that we want to add to existing mode bits
+    <span class="comment">// 文件所有者的完整读/写/执行权限位（用二进制位表示的权限），
+    // 我们想把它加到已有的权限位上
     </span><span class="kw">let </span>my_mode = <span class="number">0o700</span>;
 
-    <span class="comment">// create new file with specified permissions
+    <span class="comment">// 用指定的权限创建新文件
     </span>{
         <span class="kw">let </span>file = File::create(name)<span class="question-mark">?</span>;
         <span class="kw">let </span><span class="kw-2">mut </span>permissions = file.metadata()<span class="question-mark">?</span>.permissions();
         <span class="macro">eprintln!</span>(<span class="string">"Current permissions: {:o}"</span>, permissions.mode());
 
-        <span class="comment">// make sure new permissions are not already set
+        <span class="comment">// 确保新的权限还没有被设置过
         </span><span class="macro">assert!</span>(
             permissions.mode() &amp; my_mode != my_mode,
             <span class="string">"permissions already set"
         </span>);
 
-        <span class="comment">// either use `set_mode` to change an existing Permissions struct
+        <span class="comment">// 要么用 `set_mode` 修改一个已有的 Permissions 结构体
         </span>permissions.set_mode(permissions.mode() | my_mode);
 
-        <span class="comment">// or use `from_mode` to construct a new Permissions struct
+        <span class="comment">// 要么用 `from_mode` 构造一个新的 Permissions 结构体
         </span>permissions = Permissions::from_mode(permissions.mode() | my_mode);
 
-        <span class="comment">// write new permissions to file
+        <span class="comment">// 把新的权限写入文件
         </span>file.set_permissions(permissions)<span class="question-mark">?</span>;
     }
 
     <span class="kw">let </span>permissions = File::open(name)<span class="question-mark">?</span>.metadata()<span class="question-mark">?</span>.permissions();
     <span class="macro">eprintln!</span>(<span class="string">"New permissions: {:o}"</span>, permissions.mode());
 
-    <span class="comment">// assert new permissions were set
+    <span class="comment">// 断言新的权限已经被设置
     </span><span class="macro">assert_eq!</span>(
         permissions.mode() &amp; my_mode,
         my_mode,
         <span class="string">"new permissions not set"
     </span>);
     <span class="prelude-val">Ok</span>(())
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+std::fs::%7BFile,+Permissions%7D;%0Ause+std::io::%7BErrorKind,+Result+as+IoResult%7D;%0Ause+std::os::unix::fs::PermissionsExt;%0A%0Afn+main()+-%3E+IoResult%3C()%3E+%7B%0A++++let+name+=+%22test_file_for_permissions%22;%0A%0A++++//+make+sure+file+does+not+exist%0A++++let+_+=+std::fs::remove_file(name);%0A++++assert_eq!(%0A++++++++File::open(name).unwrap_err().kind(),%0A++++++++ErrorKind::NotFound,%0A++++++++%22file+already+exists%22%0A++++);%0A%0A++++//+full+read/write/execute+mode+bits+for+owner+of+file%0A++++//+that+we+want+to+add+to+existing+mode+bits%0A++++let+my_mode+=+0o700;%0A%0A++++//+create+new+file+with+specified+permissions%0A++++%7B%0A++++++++let+file+=+File::create(name)?;%0A++++++++let+mut+permissions+=+file.metadata()?.permissions();%0A++++++++eprintln!(%22Current+permissions:+%7B:o%7D%22,+permissions.mode());%0A%0A++++++++//+make+sure+new+permissions+are+not+already+set%0A++++++++assert!(%0A++++++++++++permissions.mode()+%26+my_mode+!=+my_mode,%0A++++++++++++%22permissions+already+set%22%0A++++++++);%0A%0A++++++++//+either+use+%60set_mode%60+to+change+an+existing+Permissions+struct%0A++++++++permissions.set_mode(permissions.mode()+%7C+my_mode);%0A%0A++++++++//+or+use+%60from_mode%60+to+construct+a+new+Permissions+struct%0A++++++++permissions+=+Permissions::from_mode(permissions.mode()+%7C+my_mode);%0A%0A++++++++//+write+new+permissions+to+file%0A++++++++file.set_permissions(permissions)?;%0A++++%7D%0A%0A++++let+permissions+=+File::open(name)?.metadata()?.permissions();%0A++++eprintln!(%22New+permissions:+%7B:o%7D%22,+permissions.mode());%0A%0A++++//+assert+new+permissions+were+set%0A++++assert_eq!(%0A++++++++permissions.mode()+%26+my_mode,%0A++++++++my_mode,%0A++++++++%22new+permissions+not+set%22%0A++++);%0A++++Ok(())%0A%7D&amp;edition=2024"></a></div>
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+std::fs::%7BFile,+Permissions%7D;%0Ause+std::io::%7BErrorKind,+Result+as+IoResult%7D;%0Ause+std::os::unix::fs::PermissionsExt;%0A%0Afn+main()+-%3E+IoResult%3C()%3E+%7B%0A++++let+name+=+%22test_file_for_permissions%22;%0A%0A++++//+%E7%A1%AE%E4%BF%9D%E6%96%87%E4%BB%B6%E4%B8%8D%E5%AD%98%E5%9C%A8%0A++++let+_+=+std::fs::remove_file(name);%0A++++assert_eq!(%0A++++++++File::open(name).unwrap_err().kind(),%0A++++++++ErrorKind::NotFound,%0A++++++++%22file+already+exists%22%0A++++);%0A%0A++++//+%E6%96%87%E4%BB%B6%E6%89%80%E6%9C%89%E8%80%85%E7%9A%84%E5%AE%8C%E6%95%B4%E8%AF%BB/%E5%86%99/%E6%89%A7%E8%A1%8C%E6%9D%83%E9%99%90%E4%BD%8D%EF%BC%88%E7%94%A8%E4%BA%8C%E8%BF%9B%E5%88%B6%E4%BD%8D%E8%A1%A8%E7%A4%BA%E7%9A%84%E6%9D%83%E9%99%90%EF%BC%89%EF%BC%8C%0A++++//+%E6%88%91%E4%BB%AC%E6%83%B3%E6%8A%8A%E5%AE%83%E5%8A%A0%E5%88%B0%E5%B7%B2%E6%9C%89%E7%9A%84%E6%9D%83%E9%99%90%E4%BD%8D%E4%B8%8A%0A++++let+my_mode+=+0o700;%0A%0A++++//+%E7%94%A8%E6%8C%87%E5%AE%9A%E7%9A%84%E6%9D%83%E9%99%90%E5%88%9B%E5%BB%BA%E6%96%B0%E6%96%87%E4%BB%B6%0A++++%7B%0A++++++++let+file+=+File::create(name)?;%0A++++++++let+mut+permissions+=+file.metadata()?.permissions();%0A++++++++eprintln!(%22Current+permissions:+%7B:o%7D%22,+permissions.mode());%0A%0A++++++++//+%E7%A1%AE%E4%BF%9D%E6%96%B0%E7%9A%84%E6%9D%83%E9%99%90%E8%BF%98%E6%B2%A1%E6%9C%89%E8%A2%AB%E8%AE%BE%E7%BD%AE%E8%BF%87%0A++++++++assert!(%0A++++++++++++permissions.mode()+%26+my_mode+!=+my_mode,%0A++++++++++++%22permissions+already+set%22%0A++++++++);%0A%0A++++++++//+%E8%A6%81%E4%B9%88%E7%94%A8+%60set_mode%60+%E4%BF%AE%E6%94%B9%E4%B8%80%E4%B8%AA%E5%B7%B2%E6%9C%89%E7%9A%84+Permissions+%E7%BB%93%E6%9E%84%E4%BD%93%0A++++++++permissions.set_mode(permissions.mode()+%7C+my_mode);%0A%0A++++++++//+%E8%A6%81%E4%B9%88%E7%94%A8+%60from_mode%60+%E6%9E%84%E9%80%A0%E4%B8%80%E4%B8%AA%E6%96%B0%E7%9A%84+Permissions+%E7%BB%93%E6%9E%84%E4%BD%93%0A++++++++permissions+=+Permissions::from_mode(permissions.mode()+%7C+my_mode);%0A%0A++++++++//+%E6%8A%8A%E6%96%B0%E7%9A%84%E6%9D%83%E9%99%90%E5%86%99%E5%85%A5%E6%96%87%E4%BB%B6%0A++++++++file.set_permissions(permissions)?;%0A++++%7D%0A%0A++++let+permissions+=+File::open(name)?.metadata()?.permissions();%0A++++eprintln!(%22New+permissions:+%7B:o%7D%22,+permissions.mode());%0A%0A++++//+%E6%96%AD%E8%A8%80%E6%96%B0%E7%9A%84%E6%9D%83%E9%99%90%E5%B7%B2%E7%BB%8F%E8%A2%AB%E8%AE%BE%E7%BD%AE%0A++++assert_eq!(%0A++++++++permissions.mode()+%26+my_mode,%0A++++++++my_mode,%0A++++++++%22new+permissions+not+set%22%0A++++);%0A++++Ok(())%0A%7D&amp;edition=2024"></a></div>
 <div class="example-wrap ignore"><a href="#" class="tooltip" title="This example is not tested">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::fs::Permissions;
 <span class="kw">use </span>std::os::unix::fs::PermissionsExt;
 
-<span class="comment">// read/write for owner and read for others
+<span class="comment">// 所有者可读/写，其他人可读
 </span><span class="kw">let </span>my_mode = <span class="number">0o644</span>;
 <span class="kw">let </span><span class="kw-2">mut </span>permissions = Permissions::from_mode(my_mode);
 <span class="macro">assert_eq!</span>(permissions.mode(), my_mode);
 
-<span class="comment">// read/write/execute for owner
+<span class="comment">// 所有者可读/写/执行
 </span><span class="kw">let </span>other_mode = <span class="number">0o700</span>;
 permissions.set_mode(other_mode);
-<span class="macro">assert_eq!</span>(permissions.mode(), other_mode);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::fs::Permissions;%0A++++use+std::os::unix::fs::PermissionsExt;%0A++++%0A++++//+read/write+for+owner+and+read+for+others%0A++++let+my_mode+=+0o644;%0A++++let+mut+permissions+=+Permissions::from_mode(my_mode);%0A++++assert_eq!(permissions.mode(),+my_mode);%0A++++%0A++++//+read/write/execute+for+owner%0A++++let+other_mode+=+0o700;%0A++++permissions.set_mode(other_mode);%0A++++assert_eq!(permissions.mode(),+other_mode);%0A%7D&amp;edition=2024"></a></div></div></details><h2 id="required-methods" class="section-header">Required Methods<a href="#required-methods" class="anchor">§</a></h2><div class="methods"><details class="toggle method-toggle" open><summary><section id="tymethod.mode" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.1.0">1.1.0</span> · <a class="src" href="../../../../src/std/os/unix/fs.rs.html#519">Source</a></span><h4 class="code-header">fn <a href="#tymethod.mode" class="fn">mode</a>(&amp;self) -&gt; <a class="primitive" href="../../../primitive.u32.html">u32</a></h4></section></summary><div class="docblock"><p>返回模式（mode）权限位</p>
+<span class="macro">assert_eq!</span>(permissions.mode(), other_mode);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::fs::Permissions;%0A++++use+std::os::unix::fs::PermissionsExt;%0A++++%0A++++//+%E6%89%80%E6%9C%89%E8%80%85%E5%8F%AF%E8%AF%BB/%E5%86%99%EF%BC%8C%E5%85%B6%E4%BB%96%E4%BA%BA%E5%8F%AF%E8%AF%BB%0A++++let+my_mode+=+0o644;%0A++++let+mut+permissions+=+Permissions::from_mode(my_mode);%0A++++assert_eq!(permissions.mode(),+my_mode);%0A++++%0A++++//+%E6%89%80%E6%9C%89%E8%80%85%E5%8F%AF%E8%AF%BB/%E5%86%99/%E6%89%A7%E8%A1%8C%0A++++let+other_mode+=+0o700;%0A++++permissions.set_mode(other_mode);%0A++++assert_eq!(permissions.mode(),+other_mode);%0A%7D&amp;edition=2024"></a></div></div></details><h2 id="required-methods" class="section-header">Required Methods<a href="#required-methods" class="anchor">§</a></h2><div class="methods"><details class="toggle method-toggle" open><summary><section id="tymethod.mode" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.1.0">1.1.0</span> · <a class="src" href="../../../../src/std/os/unix/fs.rs.html#519">Source</a></span><h4 class="code-header">fn <a href="#tymethod.mode" class="fn">mode</a>(&amp;self) -&gt; <a class="primitive" href="../../../primitive.u32.html">u32</a></h4></section></summary><div class="docblock"><p>返回模式（mode）权限位</p>
 </div></details><details class="toggle method-toggle" open><summary><section id="tymethod.set_mode" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.1.0">1.1.0</span> · <a class="src" href="../../../../src/std/os/unix/fs.rs.html#523">Source</a></span><h4 class="code-header">fn <a href="#tymethod.set_mode" class="fn">set_mode</a>(&amp;mut self, mode: <a class="primitive" href="../../../primitive.u32.html">u32</a>)</h4></section></summary><div class="docblock"><p>设置模式权限位。</p>
 </div></details><details class="toggle method-toggle" open><summary><section id="tymethod.from_mode" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.1.0">1.1.0</span> · <a class="src" href="../../../../src/std/os/unix/fs.rs.html#528">Source</a></span><h4 class="code-header">fn <a href="#tymethod.from_mode" class="fn">from_mode</a>(mode: <a class="primitive" href="../../../primitive.u32.html">u32</a>) -&gt; Self</h4></section></summary><div class="docblock"><p>用给定的模式权限位创建一个新实例。</p>
 </div></details></div><h2 id="dyn-compatibility" class="section-header">Dyn Compatibility<a href="#dyn-compatibility" class="anchor">§</a></h2><div class="dyn-compatibility-info"><p>This trait is <b>not</b> <a href="https://doc.rust-lang.org/nightly/reference/items/traits.html#dyn-compatibility">dyn compatible</a>.</p><p><i>In older versions of Rust, dyn compatibility was called "object safety".</i></p></div><h2 id="implementors" class="section-header">Implementors<a href="#implementors" class="anchor">§</a></h2><div id="implementors-list"><div class="negative-marker"></div><section id="impl-PermissionsExt-for-Permissions" class="impl"><span class="rightside"><span class="since" title="Stable since Rust version 1.1.0">1.1.0</span> · <a class="src" href="../../../../src/std/os/unix/fs.rs.html#532-545">Source</a></span><a href="#impl-PermissionsExt-for-Permissions" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.PermissionsExt.html" title="trait std::os::unix::fs::PermissionsExt">PermissionsExt</a> for <a class="struct" href="../../../fs/struct.Permissions.html" title="struct std::fs::Permissions">Permissions</a></h3></section></div><script src="../../../../trait.impl/std/os/unix/fs/trait.PermissionsExt.js" async></script></section></div></main></body></html>

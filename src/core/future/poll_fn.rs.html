@@ -34,7 +34,7 @@
 <a href=#34 id=34 data-nosnippet>34</a>/// use core::future::{self, Future};
 <a href=#35 id=35 data-nosnippet>35</a>/// use core::task::Poll;
 <a href=#36 id=36 data-nosnippet>36</a>///
-<a href=#37 id=37 data-nosnippet>37</a>/// /// Resolves to the first future that completes. In the event of a tie, `a` wins.
+<a href=#37 id=37 data-nosnippet>37</a>/// /// 以最先完成的那个 future 的结果为准。如果同时完成，则 `a` 获胜。
 <a href=#38 id=38 data-nosnippet>38</a>/// fn naive_select&lt;T&gt;(
 <a href=#39 id=39 data-nosnippet>39</a>///     a: impl Future&lt;Output = T&gt;,
 <a href=#40 id=40 data-nosnippet>40</a>///     b: impl Future&lt;Output = T&gt;,
@@ -65,7 +65,7 @@
 <a href=#65 id=65 data-nosnippet>65</a>/// let a = async { 42 };
 <a href=#66 id=66 data-nosnippet>66</a>/// let b = async { 27 };
 <a href=#67 id=67 data-nosnippet>67</a>/// let v = naive_select(a, b).await;
-<a href=#68 id=68 data-nosnippet>68</a>/// assert_eq!(v, 42); // biased towards `a` in case of tie!
+<a href=#68 id=68 data-nosnippet>68</a>/// assert_eq!(v, 42); // 同时完成时偏向 `a`！
 <a href=#69 id=69 data-nosnippet>69</a>/// # }
 <a href=#70 id=70 data-nosnippet>70</a>/// ```
 <a href=#71 id=71 data-nosnippet>71</a>///
@@ -79,7 +79,7 @@
 <a href=#79 id=79 data-nosnippet>79</a>/// use core::pin::pin;
 <a href=#80 id=80 data-nosnippet>80</a>/// use core::task::Poll;
 <a href=#81 id=81 data-nosnippet>81</a>///
-<a href=#82 id=82 data-nosnippet>82</a>/// /// Resolves to the first future that completes. In the event of a tie, `a` wins.
+<a href=#82 id=82 data-nosnippet>82</a>/// /// 以最先完成的那个 future 的结果为准。如果同时完成，则 `a` 获胜。
 <a href=#83 id=83 data-nosnippet>83</a>/// fn naive_select&lt;T&gt;(
 <a href=#84 id=84 data-nosnippet>84</a>///     a: impl Future&lt;Output = T&gt;,
 <a href=#85 id=85 data-nosnippet>85</a>///     b: impl Future&lt;Output = T&gt;,

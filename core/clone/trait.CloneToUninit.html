@@ -38,10 +38,10 @@
 <span class="kw">let </span>first: Rc&lt;<span class="kw">dyn </span>Foo&gt; = Rc::new(<span class="number">1234</span>);
 
 <span class="kw">let </span><span class="kw-2">mut </span>second = first.clone();
-Rc::make_mut(<span class="kw-2">&amp;mut </span>second).modify(); <span class="comment">// make_mut() will call clone_to_uninit()
+Rc::make_mut(<span class="kw-2">&amp;mut </span>second).modify(); <span class="comment">// make_mut() 会调用 clone_to_uninit()
 
 </span><span class="macro">assert_eq!</span>(first.value(), <span class="number">1234</span>);
-<span class="macro">assert_eq!</span>(second.value(), <span class="number">12340</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(clone_to_uninit)%5D%0A%0Afn+main()+%7B%0A++++use+std::rc::Rc;%0A++++%0A++++trait+Foo:+std::fmt::Debug+%2B+std::clone::CloneToUninit+%7B%0A++++++++fn+modify(%26mut+self);%0A++++++++fn+value(%26self)+-%3E+i32;%0A++++%7D%0A++++%0A++++impl+Foo+for+i32+%7B%0A++++++++fn+modify(%26mut+self)+%7B%0A++++++++++++*self+*=+10;%0A++++++++%7D%0A++++++++fn+value(%26self)+-%3E+i32+%7B%0A++++++++++++*self%0A++++++++%7D%0A++++%7D%0A++++%0A++++let+first:+Rc%3Cdyn+Foo%3E+=+Rc::new(1234);%0A++++%0A++++let+mut+second+=+first.clone();%0A++++Rc::make_mut(%26mut+second).modify();+//+make_mut()+will+call+clone_to_uninit()%0A++++%0A++++assert_eq!(first.value(),+1234);%0A++++assert_eq!(second.value(),+12340);%0A%7D&amp;version=nightly&amp;edition=2024"></a></div>
+<span class="macro">assert_eq!</span>(second.value(), <span class="number">12340</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(clone_to_uninit)%5D%0A%0Afn+main()+%7B%0A++++use+std::rc::Rc;%0A++++%0A++++trait+Foo:+std::fmt::Debug+%2B+std::clone::CloneToUninit+%7B%0A++++++++fn+modify(%26mut+self);%0A++++++++fn+value(%26self)+-%3E+i32;%0A++++%7D%0A++++%0A++++impl+Foo+for+i32+%7B%0A++++++++fn+modify(%26mut+self)+%7B%0A++++++++++++*self+*=+10;%0A++++++++%7D%0A++++++++fn+value(%26self)+-%3E+i32+%7B%0A++++++++++++*self%0A++++++++%7D%0A++++%7D%0A++++%0A++++let+first:+Rc%3Cdyn+Foo%3E+=+Rc::new(1234);%0A++++%0A++++let+mut+second+=+first.clone();%0A++++Rc::make_mut(%26mut+second).modify();+//+make_mut()+%E4%BC%9A%E8%B0%83%E7%94%A8+clone_to_uninit()%0A++++%0A++++assert_eq!(first.value(),+1234);%0A++++assert_eq!(second.value(),+12340);%0A%7D&amp;version=nightly&amp;edition=2024"></a></div>
 <p>下面是一个为自定义 DST（动态大小类型）实现 <code>CloneToUninit</code> 的例子。
 （它本质上是一种简化版，模拟了 <code>derive(CloneToUninit)</code> 会做的事，
 如果真有这样的派生宏的话。）</p>
@@ -59,49 +59,49 @@ Rc::make_mut(<span class="kw-2">&amp;mut </span>second).modify(); <span class="c
 
 <span class="kw">unsafe impl</span>&lt;T: <span class="question-mark">?</span>Sized + CloneToUninit&gt; CloneToUninit <span class="kw">for </span>MyDst&lt;T&gt; {
     <span class="kw">unsafe fn </span>clone_to_uninit(<span class="kw-2">&amp;</span><span class="self">self</span>, dest: <span class="kw-2">*mut </span>u8) {
-        <span class="comment">// The offset of `self.contents` is dynamic because it depends on the alignment of T
-        // which can be dynamic (if `T = dyn SomeTrait`). Therefore, we have to obtain it
-        // dynamically by examining `self`, rather than using `offset_of!`.
+        <span class="comment">// `self.contents` 的偏移量（离结构体开头的字节数）是动态的，因为它取决于 T 的对齐（地址须是某数的倍数）
+        // 而对齐可能是动态的（如果 `T = dyn SomeTrait`）。因此，我们必须动态地获取它，
+        // 办法是检查 `self`，而不是使用 `offset_of!`。
         //
-        // SAFETY: `self` by definition points somewhere before `&amp;self.contents` in the same
-        // allocation.
+        // SAFETY: 按照定义，`self` 指向同一块已分配内存里位于 `&amp;self.contents` 之前的
+        // 某个位置。
         </span><span class="kw">let </span>offset_of_contents = <span class="kw">unsafe </span>{
             (<span class="kw-2">&amp;</span><span class="kw">raw const </span><span class="self">self</span>.contents).byte_offset_from_unsigned(<span class="self">self</span>)
         };
 
-        <span class="comment">// Clone the *sized* fields of `self` (just one, in this example).
-        // (By cloning this first and storing it temporarily in a local variable, we avoid
-        // leaking it in case of any panic, using the ordinary automatic cleanup of local
-        // variables. Such a leak would be sound, but undesirable.)
+        <span class="comment">// 克隆 `self` 中*大小固定*的字段（本例中只有一个）。
+        // （先克隆它，并暂时把它存放在局部变量里，这样就能利用局部变量
+        // 常规的自动清理，避免在发生 panic 时把它泄漏出去。
+        // 这样的泄漏虽然是健全的（不会导致未定义行为），但并不理想。）
         </span><span class="kw">let </span>label = <span class="self">self</span>.label.clone();
 
-        <span class="comment">// SAFETY: The caller must provide a `dest` such that these field offsets are valid
-        // to write to.
+        <span class="comment">// SAFETY: 调用者必须提供一个 `dest`，保证这些字段的偏移量都是可以
+        // 合法写入的。
         </span><span class="kw">unsafe </span>{
-            <span class="comment">// Clone the unsized field directly from `self` to `dest`.
+            <span class="comment">// 直接把大小不固定的字段从 `self` 克隆到 `dest`。
             </span><span class="self">self</span>.contents.clone_to_uninit(dest.add(offset_of_contents));
 
-            <span class="comment">// Now write all the sized fields.
+            <span class="comment">// 现在写入所有大小固定的字段。
             //
-            // Note that we only do this once all of the clone() and clone_to_uninit() calls
-            // have completed, and therefore we know that there are no more possible panics;
-            // this ensures no memory leaks in case of panic.
+            // 注意，我们是在所有 clone() 和 clone_to_uninit() 调用
+            // 都完成之后才这样做，因此我们知道不会再有可能的 panic；
+            // 这保证了发生 panic 时不会泄漏内存。
             </span>dest.add(<span class="macro">offset_of!</span>(<span class="self">Self</span>, label)).cast::&lt;String&gt;().write(label);
         }
-        <span class="comment">// All fields of the struct have been initialized; therefore, the struct is initialized,
-        // and we have satisfied our `unsafe impl CloneToUninit` obligations.
+        <span class="comment">// 结构体的所有字段都已初始化（已经有了有效值）；因此，整个结构体都已初始化，
+        // 我们也履行了 `unsafe impl CloneToUninit` 要我们承担的义务。
     </span>}
 }
 
 <span class="kw">fn </span>main() {
-    <span class="comment">// Construct MyDst&lt;[u8; 4]&gt;, then coerce to MyDst&lt;[u8]&gt;.
+    <span class="comment">// 构造 MyDst&lt;[u8; 4]&gt;，再强制转换（自动换成更通用的类型）成 MyDst&lt;[u8]&gt;。
     </span><span class="kw">let </span>first: Rc&lt;MyDst&lt;[u8]&gt;&gt; = Rc::new(MyDst {
         label: String::from(<span class="string">"hello"</span>),
         contents: [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>],
     });
 
     <span class="kw">let </span><span class="kw-2">mut </span>second = first.clone();
-    <span class="comment">// make_mut() will call clone_to_uninit().
+    <span class="comment">// make_mut() 会调用 clone_to_uninit()。
     </span><span class="kw">for </span>elem <span class="kw">in </span>Rc::make_mut(<span class="kw-2">&amp;mut </span>second).contents.iter_mut() {
         <span class="kw-2">*</span>elem <span class="kw-2">*</span>= <span class="number">10</span>;
     }
@@ -109,7 +109,7 @@ Rc::make_mut(<span class="kw-2">&amp;mut </span>second).modify(); <span class="c
     <span class="macro">assert_eq!</span>(first.contents, [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>]);
     <span class="macro">assert_eq!</span>(second.contents, [<span class="number">10</span>, <span class="number">20</span>, <span class="number">30</span>, <span class="number">40</span>]);
     <span class="macro">assert_eq!</span>(second.label, <span class="string">"hello"</span>);
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(clone_to_uninit)%5D%0A%0Ause+std::clone::CloneToUninit;%0Ause+std::mem::offset_of;%0Ause+std::rc::Rc;%0A%0A%23%5Bderive(PartialEq)%5D%0Astruct+MyDst%3CT:+?Sized%3E+%7B%0A++++label:+String,%0A++++contents:+T,%0A%7D%0A%0Aunsafe+impl%3CT:+?Sized+%2B+CloneToUninit%3E+CloneToUninit+for+MyDst%3CT%3E+%7B%0A++++unsafe+fn+clone_to_uninit(%26self,+dest:+*mut+u8)+%7B%0A++++++++//+The+offset+of+%60self.contents%60+is+dynamic+because+it+depends+on+the+alignment+of+T%0A++++++++//+which+can+be+dynamic+(if+%60T+=+dyn+SomeTrait%60).+Therefore,+we+have+to+obtain+it%0A++++++++//+dynamically+by+examining+%60self%60,+rather+than+using+%60offset_of!%60.%0A++++++++//%0A++++++++//+SAFETY:+%60self%60+by+definition+points+somewhere+before+%60%26self.contents%60+in+the+same%0A++++++++//+allocation.%0A++++++++let+offset_of_contents+=+unsafe+%7B%0A++++++++++++(%26raw+const+self.contents).byte_offset_from_unsigned(self)%0A++++++++%7D;%0A%0A++++++++//+Clone+the+*sized*+fields+of+%60self%60+(just+one,+in+this+example).%0A++++++++//+(By+cloning+this+first+and+storing+it+temporarily+in+a+local+variable,+we+avoid%0A++++++++//+leaking+it+in+case+of+any+panic,+using+the+ordinary+automatic+cleanup+of+local%0A++++++++//+variables.+Such+a+leak+would+be+sound,+but+undesirable.)%0A++++++++let+label+=+self.label.clone();%0A%0A++++++++//+SAFETY:+The+caller+must+provide+a+%60dest%60+such+that+these+field+offsets+are+valid%0A++++++++//+to+write+to.%0A++++++++unsafe+%7B%0A++++++++++++//+Clone+the+unsized+field+directly+from+%60self%60+to+%60dest%60.%0A++++++++++++self.contents.clone_to_uninit(dest.add(offset_of_contents));%0A%0A++++++++++++//+Now+write+all+the+sized+fields.%0A++++++++++++//%0A++++++++++++//+Note+that+we+only+do+this+once+all+of+the+clone()+and+clone_to_uninit()+calls%0A++++++++++++//+have+completed,+and+therefore+we+know+that+there+are+no+more+possible+panics;%0A++++++++++++//+this+ensures+no+memory+leaks+in+case+of+panic.%0A++++++++++++dest.add(offset_of!(Self,+label)).cast::%3CString%3E().write(label);%0A++++++++%7D%0A++++++++//+All+fields+of+the+struct+have+been+initialized;+therefore,+the+struct+is+initialized,%0A++++++++//+and+we+have+satisfied+our+%60unsafe+impl+CloneToUninit%60+obligations.%0A++++%7D%0A%7D%0A%0Afn+main()+%7B%0A++++//+Construct+MyDst%3C%5Bu8;+4%5D%3E,+then+coerce+to+MyDst%3C%5Bu8%5D%3E.%0A++++let+first:+Rc%3CMyDst%3C%5Bu8%5D%3E%3E+=+Rc::new(MyDst+%7B%0A++++++++label:+String::from(%22hello%22),%0A++++++++contents:+%5B1,+2,+3,+4%5D,%0A++++%7D);%0A%0A++++let+mut+second+=+first.clone();%0A++++//+make_mut()+will+call+clone_to_uninit().%0A++++for+elem+in+Rc::make_mut(%26mut+second).contents.iter_mut()+%7B%0A++++++++*elem+*=+10;%0A++++%7D%0A%0A++++assert_eq!(first.contents,+%5B1,+2,+3,+4%5D);%0A++++assert_eq!(second.contents,+%5B10,+20,+30,+40%5D);%0A++++assert_eq!(second.label,+%22hello%22);%0A%7D&amp;version=nightly&amp;edition=2024"></a></div><h2 id="另请参阅"><a class="doc-anchor" href="#%E5%8F%A6%E8%AF%B7%E5%8F%82%E9%98%85">§</a><a id="see-also"></a>另请参阅</h2>
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(clone_to_uninit)%5D%0A%0Ause+std::clone::CloneToUninit;%0Ause+std::mem::offset_of;%0Ause+std::rc::Rc;%0A%0A%23%5Bderive(PartialEq)%5D%0Astruct+MyDst%3CT:+?Sized%3E+%7B%0A++++label:+String,%0A++++contents:+T,%0A%7D%0A%0Aunsafe+impl%3CT:+?Sized+%2B+CloneToUninit%3E+CloneToUninit+for+MyDst%3CT%3E+%7B%0A++++unsafe+fn+clone_to_uninit(%26self,+dest:+*mut+u8)+%7B%0A++++++++//+%60self.contents%60+%E7%9A%84%E5%81%8F%E7%A7%BB%E9%87%8F%EF%BC%88%E7%A6%BB%E7%BB%93%E6%9E%84%E4%BD%93%E5%BC%80%E5%A4%B4%E7%9A%84%E5%AD%97%E8%8A%82%E6%95%B0%EF%BC%89%E6%98%AF%E5%8A%A8%E6%80%81%E7%9A%84%EF%BC%8C%E5%9B%A0%E4%B8%BA%E5%AE%83%E5%8F%96%E5%86%B3%E4%BA%8E+T+%E7%9A%84%E5%AF%B9%E9%BD%90%EF%BC%88%E5%9C%B0%E5%9D%80%E9%A1%BB%E6%98%AF%E6%9F%90%E6%95%B0%E7%9A%84%E5%80%8D%E6%95%B0%EF%BC%89%0A++++++++//+%E8%80%8C%E5%AF%B9%E9%BD%90%E5%8F%AF%E8%83%BD%E6%98%AF%E5%8A%A8%E6%80%81%E7%9A%84%EF%BC%88%E5%A6%82%E6%9E%9C+%60T+=+dyn+SomeTrait%60%EF%BC%89%E3%80%82%E5%9B%A0%E6%AD%A4%EF%BC%8C%E6%88%91%E4%BB%AC%E5%BF%85%E9%A1%BB%E5%8A%A8%E6%80%81%E5%9C%B0%E8%8E%B7%E5%8F%96%E5%AE%83%EF%BC%8C%0A++++++++//+%E5%8A%9E%E6%B3%95%E6%98%AF%E6%A3%80%E6%9F%A5+%60self%60%EF%BC%8C%E8%80%8C%E4%B8%8D%E6%98%AF%E4%BD%BF%E7%94%A8+%60offset_of!%60%E3%80%82%0A++++++++//%0A++++++++//+SAFETY:+%E6%8C%89%E7%85%A7%E5%AE%9A%E4%B9%89%EF%BC%8C%60self%60+%E6%8C%87%E5%90%91%E5%90%8C%E4%B8%80%E5%9D%97%E5%B7%B2%E5%88%86%E9%85%8D%E5%86%85%E5%AD%98%E9%87%8C%E4%BD%8D%E4%BA%8E+%60%26self.contents%60+%E4%B9%8B%E5%89%8D%E7%9A%84%0A++++++++//+%E6%9F%90%E4%B8%AA%E4%BD%8D%E7%BD%AE%E3%80%82%0A++++++++let+offset_of_contents+=+unsafe+%7B%0A++++++++++++(%26raw+const+self.contents).byte_offset_from_unsigned(self)%0A++++++++%7D;%0A%0A++++++++//+%E5%85%8B%E9%9A%86+%60self%60+%E4%B8%AD*%E5%A4%A7%E5%B0%8F%E5%9B%BA%E5%AE%9A*%E7%9A%84%E5%AD%97%E6%AE%B5%EF%BC%88%E6%9C%AC%E4%BE%8B%E4%B8%AD%E5%8F%AA%E6%9C%89%E4%B8%80%E4%B8%AA%EF%BC%89%E3%80%82%0A++++++++//+%EF%BC%88%E5%85%88%E5%85%8B%E9%9A%86%E5%AE%83%EF%BC%8C%E5%B9%B6%E6%9A%82%E6%97%B6%E6%8A%8A%E5%AE%83%E5%AD%98%E6%94%BE%E5%9C%A8%E5%B1%80%E9%83%A8%E5%8F%98%E9%87%8F%E9%87%8C%EF%BC%8C%E8%BF%99%E6%A0%B7%E5%B0%B1%E8%83%BD%E5%88%A9%E7%94%A8%E5%B1%80%E9%83%A8%E5%8F%98%E9%87%8F%0A++++++++//+%E5%B8%B8%E8%A7%84%E7%9A%84%E8%87%AA%E5%8A%A8%E6%B8%85%E7%90%86%EF%BC%8C%E9%81%BF%E5%85%8D%E5%9C%A8%E5%8F%91%E7%94%9F+panic+%E6%97%B6%E6%8A%8A%E5%AE%83%E6%B3%84%E6%BC%8F%E5%87%BA%E5%8E%BB%E3%80%82%0A++++++++//+%E8%BF%99%E6%A0%B7%E7%9A%84%E6%B3%84%E6%BC%8F%E8%99%BD%E7%84%B6%E6%98%AF%E5%81%A5%E5%85%A8%E7%9A%84%EF%BC%88%E4%B8%8D%E4%BC%9A%E5%AF%BC%E8%87%B4%E6%9C%AA%E5%AE%9A%E4%B9%89%E8%A1%8C%E4%B8%BA%EF%BC%89%EF%BC%8C%E4%BD%86%E5%B9%B6%E4%B8%8D%E7%90%86%E6%83%B3%E3%80%82%EF%BC%89%0A++++++++let+label+=+self.label.clone();%0A%0A++++++++//+SAFETY:+%E8%B0%83%E7%94%A8%E8%80%85%E5%BF%85%E9%A1%BB%E6%8F%90%E4%BE%9B%E4%B8%80%E4%B8%AA+%60dest%60%EF%BC%8C%E4%BF%9D%E8%AF%81%E8%BF%99%E4%BA%9B%E5%AD%97%E6%AE%B5%E7%9A%84%E5%81%8F%E7%A7%BB%E9%87%8F%E9%83%BD%E6%98%AF%E5%8F%AF%E4%BB%A5%0A++++++++//+%E5%90%88%E6%B3%95%E5%86%99%E5%85%A5%E7%9A%84%E3%80%82%0A++++++++unsafe+%7B%0A++++++++++++//+%E7%9B%B4%E6%8E%A5%E6%8A%8A%E5%A4%A7%E5%B0%8F%E4%B8%8D%E5%9B%BA%E5%AE%9A%E7%9A%84%E5%AD%97%E6%AE%B5%E4%BB%8E+%60self%60+%E5%85%8B%E9%9A%86%E5%88%B0+%60dest%60%E3%80%82%0A++++++++++++self.contents.clone_to_uninit(dest.add(offset_of_contents));%0A%0A++++++++++++//+%E7%8E%B0%E5%9C%A8%E5%86%99%E5%85%A5%E6%89%80%E6%9C%89%E5%A4%A7%E5%B0%8F%E5%9B%BA%E5%AE%9A%E7%9A%84%E5%AD%97%E6%AE%B5%E3%80%82%0A++++++++++++//%0A++++++++++++//+%E6%B3%A8%E6%84%8F%EF%BC%8C%E6%88%91%E4%BB%AC%E6%98%AF%E5%9C%A8%E6%89%80%E6%9C%89+clone()+%E5%92%8C+clone_to_uninit()+%E8%B0%83%E7%94%A8%0A++++++++++++//+%E9%83%BD%E5%AE%8C%E6%88%90%E4%B9%8B%E5%90%8E%E6%89%8D%E8%BF%99%E6%A0%B7%E5%81%9A%EF%BC%8C%E5%9B%A0%E6%AD%A4%E6%88%91%E4%BB%AC%E7%9F%A5%E9%81%93%E4%B8%8D%E4%BC%9A%E5%86%8D%E6%9C%89%E5%8F%AF%E8%83%BD%E7%9A%84+panic%EF%BC%9B%0A++++++++++++//+%E8%BF%99%E4%BF%9D%E8%AF%81%E4%BA%86%E5%8F%91%E7%94%9F+panic+%E6%97%B6%E4%B8%8D%E4%BC%9A%E6%B3%84%E6%BC%8F%E5%86%85%E5%AD%98%E3%80%82%0A++++++++++++dest.add(offset_of!(Self,+label)).cast::%3CString%3E().write(label);%0A++++++++%7D%0A++++++++//+%E7%BB%93%E6%9E%84%E4%BD%93%E7%9A%84%E6%89%80%E6%9C%89%E5%AD%97%E6%AE%B5%E9%83%BD%E5%B7%B2%E5%88%9D%E5%A7%8B%E5%8C%96%EF%BC%88%E5%B7%B2%E7%BB%8F%E6%9C%89%E4%BA%86%E6%9C%89%E6%95%88%E5%80%BC%EF%BC%89%EF%BC%9B%E5%9B%A0%E6%AD%A4%EF%BC%8C%E6%95%B4%E4%B8%AA%E7%BB%93%E6%9E%84%E4%BD%93%E9%83%BD%E5%B7%B2%E5%88%9D%E5%A7%8B%E5%8C%96%EF%BC%8C%0A++++++++//+%E6%88%91%E4%BB%AC%E4%B9%9F%E5%B1%A5%E8%A1%8C%E4%BA%86+%60unsafe+impl+CloneToUninit%60+%E8%A6%81%E6%88%91%E4%BB%AC%E6%89%BF%E6%8B%85%E7%9A%84%E4%B9%89%E5%8A%A1%E3%80%82%0A++++%7D%0A%7D%0A%0Afn+main()+%7B%0A++++//+%E6%9E%84%E9%80%A0+MyDst%3C%5Bu8;+4%5D%3E%EF%BC%8C%E5%86%8D%E5%BC%BA%E5%88%B6%E8%BD%AC%E6%8D%A2%EF%BC%88%E8%87%AA%E5%8A%A8%E6%8D%A2%E6%88%90%E6%9B%B4%E9%80%9A%E7%94%A8%E7%9A%84%E7%B1%BB%E5%9E%8B%EF%BC%89%E6%88%90+MyDst%3C%5Bu8%5D%3E%E3%80%82%0A++++let+first:+Rc%3CMyDst%3C%5Bu8%5D%3E%3E+=+Rc::new(MyDst+%7B%0A++++++++label:+String::from(%22hello%22),%0A++++++++contents:+%5B1,+2,+3,+4%5D,%0A++++%7D);%0A%0A++++let+mut+second+=+first.clone();%0A++++//+make_mut()+%E4%BC%9A%E8%B0%83%E7%94%A8+clone_to_uninit()%E3%80%82%0A++++for+elem+in+Rc::make_mut(%26mut+second).contents.iter_mut()+%7B%0A++++++++*elem+*=+10;%0A++++%7D%0A%0A++++assert_eq!(first.contents,+%5B1,+2,+3,+4%5D);%0A++++assert_eq!(second.contents,+%5B10,+20,+30,+40%5D);%0A++++assert_eq!(second.label,+%22hello%22);%0A%7D&amp;version=nightly&amp;edition=2024"></a></div><h2 id="另请参阅"><a class="doc-anchor" href="#%E5%8F%A6%E8%AF%B7%E5%8F%82%E9%98%85">§</a><a id="see-also"></a>另请参阅</h2>
 <ul>
 <li><a href="trait.Clone.html#method.clone_from" title="method core::clone::Clone::clone_from"><code>Clone::clone_from</code></a> 是一个安全的函数，当 <a href="../marker/trait.Sized.html" title="trait core::marker::Sized"><code>Self: Sized</code></a>
 且目标位置已经初始化时，可以用它来代替；它也许能复用

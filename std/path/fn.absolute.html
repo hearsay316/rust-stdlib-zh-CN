@@ -28,27 +28,27 @@
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">fn </span>main() -&gt; std::io::Result&lt;()&gt; {
     <span class="kw">use </span>std::path::{<span class="self">self</span>, Path};
 
-    <span class="comment">// Relative to absolute
+    <span class="comment">// 从相对路径（从当前位置算起）变成绝对路径（从根目录算起的完整路径）
     </span><span class="kw">let </span>absolute = path::absolute(<span class="string">"foo/./bar"</span>)<span class="question-mark">?</span>;
     <span class="macro">assert!</span>(absolute.ends_with(<span class="string">"foo/bar"</span>));
 
-    <span class="comment">// Absolute to absolute
+    <span class="comment">// 从绝对路径变成绝对路径
     </span><span class="kw">let </span>absolute = path::absolute(<span class="string">"/foo//test/.././bar.rs"</span>)<span class="question-mark">?</span>;
     <span class="macro">assert_eq!</span>(absolute, Path::new(<span class="string">"/foo/test/../bar.rs"</span>));
     <span class="prelude-val">Ok</span>(())
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23%5Bcfg(unix)%5D%0Afn+main()+-%3E+std::io::Result%3C()%3E+%7B%0A++++use+std::path::%7Bself,+Path%7D;%0A%0A++++//+Relative+to+absolute%0A++++let+absolute+=+path::absolute(%22foo/./bar%22)?;%0A++++assert!(absolute.ends_with(%22foo/bar%22));%0A%0A++++//+Absolute+to+absolute%0A++++let+absolute+=+path::absolute(%22/foo//test/.././bar.rs%22)?;%0A++++assert_eq!(absolute,+Path::new(%22/foo/test/../bar.rs%22));%0A++++Ok(())%0A%7D%0A%23%5Bcfg(not(unix))%5D%0Afn+main()+%7B%7D&amp;edition=2024"></a></div><h3 id="windows-路径"><a class="doc-anchor" href="#windows-%E8%B7%AF%E5%BE%84">§</a><a id="windows-paths"></a>Windows 路径</h3>
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23%5Bcfg(unix)%5D%0Afn+main()+-%3E+std::io::Result%3C()%3E+%7B%0A++++use+std::path::%7Bself,+Path%7D;%0A%0A++++//+%E4%BB%8E%E7%9B%B8%E5%AF%B9%E8%B7%AF%E5%BE%84%EF%BC%88%E4%BB%8E%E5%BD%93%E5%89%8D%E4%BD%8D%E7%BD%AE%E7%AE%97%E8%B5%B7%EF%BC%89%E5%8F%98%E6%88%90%E7%BB%9D%E5%AF%B9%E8%B7%AF%E5%BE%84%EF%BC%88%E4%BB%8E%E6%A0%B9%E7%9B%AE%E5%BD%95%E7%AE%97%E8%B5%B7%E7%9A%84%E5%AE%8C%E6%95%B4%E8%B7%AF%E5%BE%84%EF%BC%89%0A++++let+absolute+=+path::absolute(%22foo/./bar%22)?;%0A++++assert!(absolute.ends_with(%22foo/bar%22));%0A%0A++++//+%E4%BB%8E%E7%BB%9D%E5%AF%B9%E8%B7%AF%E5%BE%84%E5%8F%98%E6%88%90%E7%BB%9D%E5%AF%B9%E8%B7%AF%E5%BE%84%0A++++let+absolute+=+path::absolute(%22/foo//test/.././bar.rs%22)?;%0A++++assert_eq!(absolute,+Path::new(%22/foo/test/../bar.rs%22));%0A++++Ok(())%0A%7D%0A%23%5Bcfg(not(unix))%5D%0Afn+main()+%7B%7D&amp;edition=2024"></a></div><h3 id="windows-路径"><a class="doc-anchor" href="#windows-%E8%B7%AF%E5%BE%84">§</a><a id="windows-paths"></a>Windows 路径</h3>
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">fn </span>main() -&gt; std::io::Result&lt;()&gt; {
     <span class="kw">use </span>std::path::{<span class="self">self</span>, Path};
 
-    <span class="comment">// Relative to absolute
+    <span class="comment">// 从相对路径（从当前位置算起）变成绝对路径（从根目录算起的完整路径）
     </span><span class="kw">let </span>absolute = path::absolute(<span class="string">"foo/./bar"</span>)<span class="question-mark">?</span>;
     <span class="macro">assert!</span>(absolute.ends_with(<span class="string">r"foo\bar"</span>));
 
-    <span class="comment">// Absolute to absolute
+    <span class="comment">// 从绝对路径变成绝对路径
     </span><span class="kw">let </span>absolute = path::absolute(<span class="string">r"C:\foo//test\..\./bar.rs"</span>)<span class="question-mark">?</span>;
 
     <span class="macro">assert_eq!</span>(absolute, Path::new(<span class="string">r"C:\foo\bar.rs"</span>));
     <span class="prelude-val">Ok</span>(())
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23%5Bcfg(windows)%5D%0Afn+main()+-%3E+std::io::Result%3C()%3E+%7B%0A++++use+std::path::%7Bself,+Path%7D;%0A%0A++++//+Relative+to+absolute%0A++++let+absolute+=+path::absolute(%22foo/./bar%22)?;%0A++++assert!(absolute.ends_with(r%22foo%5Cbar%22));%0A%0A++++//+Absolute+to+absolute%0A++++let+absolute+=+path::absolute(r%22C:%5Cfoo//test%5C..%5C./bar.rs%22)?;%0A%0A++++assert_eq!(absolute,+Path::new(r%22C:%5Cfoo%5Cbar.rs%22));%0A++++Ok(())%0A%7D%0A%23%5Bcfg(not(windows))%5D%0Afn+main()+%7B%7D&amp;edition=2024"></a></div>
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23%5Bcfg(windows)%5D%0Afn+main()+-%3E+std::io::Result%3C()%3E+%7B%0A++++use+std::path::%7Bself,+Path%7D;%0A%0A++++//+%E4%BB%8E%E7%9B%B8%E5%AF%B9%E8%B7%AF%E5%BE%84%EF%BC%88%E4%BB%8E%E5%BD%93%E5%89%8D%E4%BD%8D%E7%BD%AE%E7%AE%97%E8%B5%B7%EF%BC%89%E5%8F%98%E6%88%90%E7%BB%9D%E5%AF%B9%E8%B7%AF%E5%BE%84%EF%BC%88%E4%BB%8E%E6%A0%B9%E7%9B%AE%E5%BD%95%E7%AE%97%E8%B5%B7%E7%9A%84%E5%AE%8C%E6%95%B4%E8%B7%AF%E5%BE%84%EF%BC%89%0A++++let+absolute+=+path::absolute(%22foo/./bar%22)?;%0A++++assert!(absolute.ends_with(r%22foo%5Cbar%22));%0A%0A++++//+%E4%BB%8E%E7%BB%9D%E5%AF%B9%E8%B7%AF%E5%BE%84%E5%8F%98%E6%88%90%E7%BB%9D%E5%AF%B9%E8%B7%AF%E5%BE%84%0A++++let+absolute+=+path::absolute(r%22C:%5Cfoo//test%5C..%5C./bar.rs%22)?;%0A%0A++++assert_eq!(absolute,+Path::new(r%22C:%5Cfoo%5Cbar.rs%22));%0A++++Ok(())%0A%7D%0A%23%5Bcfg(not(windows))%5D%0Afn+main()+%7B%7D&amp;edition=2024"></a></div>
 <p>注意，这一点<a href="../io/index.html#platform-specific-behavior" title="mod std::io">将来可能会变</a>。</p>
 </div></details></section></div></main></body></html>

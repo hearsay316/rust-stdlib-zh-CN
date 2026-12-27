@@ -24,7 +24,7 @@
 <a href=#24 id=24 data-nosnippet>24</a>    /// std::thread::scope(|s| {
 <a href=#25 id=25 data-nosnippet>25</a>    ///     s.spawn(|| {
 <a href=#26 id=26 data-nosnippet>26</a>    ///         let a = String::from("abcd");
-<a href=#27 id=27 data-nosnippet>27</a>    ///         s.spawn(|| println!("{a:?}")); // might run after `a` is dropped
+<a href=#27 id=27 data-nosnippet>27</a>    ///         s.spawn(|| println!("{a:?}")); // 可能在 `a` 被丢弃之后才运行
 <a href=#28 id=28 data-nosnippet>28</a>    ///     });
 <a href=#29 id=29 data-nosnippet>29</a>    /// });
 <a href=#30 id=30 data-nosnippet>30</a>    /// ```
@@ -102,19 +102,19 @@
 <a href=#102 id=102 data-nosnippet>102</a>/// thread::scope(|s| {
 <a href=#103 id=103 data-nosnippet>103</a>///     s.spawn(|| {
 <a href=#104 id=104 data-nosnippet>104</a>///         println!("hello from the first scoped thread");
-<a href=#105 id=105 data-nosnippet>105</a>///         // We can borrow `a` here.
+<a href=#105 id=105 data-nosnippet>105</a>///         // 在这里我们可以借用（临时用一下，不拿走所有权）`a`。
 <a href=#106 id=106 data-nosnippet>106</a>///         dbg!(&amp;a);
 <a href=#107 id=107 data-nosnippet>107</a>///     });
 <a href=#108 id=108 data-nosnippet>108</a>///     s.spawn(|| {
 <a href=#109 id=109 data-nosnippet>109</a>///         println!("hello from the second scoped thread");
-<a href=#110 id=110 data-nosnippet>110</a>///         // We can even mutably borrow `x` here,
-<a href=#111 id=111 data-nosnippet>111</a>///         // because no other threads are using it.
+<a href=#110 id=110 data-nosnippet>110</a>///         // 在这里我们甚至可以可变地借用 `x`，
+<a href=#111 id=111 data-nosnippet>111</a>///         // 因为没有别的线程在使用它。
 <a href=#112 id=112 data-nosnippet>112</a>///         x += a[0] + a[2];
 <a href=#113 id=113 data-nosnippet>113</a>///     });
 <a href=#114 id=114 data-nosnippet>114</a>///     println!("hello from the main thread");
 <a href=#115 id=115 data-nosnippet>115</a>/// });
 <a href=#116 id=116 data-nosnippet>116</a>///
-<a href=#117 id=117 data-nosnippet>117</a>/// // After the scope, we can modify and access our variables again:
+<a href=#117 id=117 data-nosnippet>117</a>/// // 在这个作用域（scope）结束之后，我们又可以修改和访问我们的变量了：
 <a href=#118 id=118 data-nosnippet>118</a>/// a.push(4);
 <a href=#119 id=119 data-nosnippet>119</a>/// assert_eq!(x, a.len());
 <a href=#120 id=120 data-nosnippet>120</a>/// ```
@@ -231,7 +231,7 @@
 <a href=#231 id=231 data-nosnippet>231</a>    ///         .spawn_scoped(s, ||
 <a href=#232 id=232 data-nosnippet>232</a>    ///     {
 <a href=#233 id=233 data-nosnippet>233</a>    ///         println!("hello from the {:?} scoped thread", thread::current().name());
-<a href=#234 id=234 data-nosnippet>234</a>    ///         // We can borrow `a` here.
+<a href=#234 id=234 data-nosnippet>234</a>    ///         // 在这里我们可以借用 `a`。
 <a href=#235 id=235 data-nosnippet>235</a>    ///         dbg!(&amp;a);
 <a href=#236 id=236 data-nosnippet>236</a>    ///     })
 <a href=#237 id=237 data-nosnippet>237</a>    ///     .unwrap();
@@ -240,15 +240,15 @@
 <a href=#240 id=240 data-nosnippet>240</a>    ///         .spawn_scoped(s, ||
 <a href=#241 id=241 data-nosnippet>241</a>    ///     {
 <a href=#242 id=242 data-nosnippet>242</a>    ///         println!("hello from the {:?} scoped thread", thread::current().name());
-<a href=#243 id=243 data-nosnippet>243</a>    ///         // We can even mutably borrow `x` here,
-<a href=#244 id=244 data-nosnippet>244</a>    ///         // because no other threads are using it.
+<a href=#243 id=243 data-nosnippet>243</a>    ///         // 在这里我们甚至可以可变地借用 `x`，
+<a href=#244 id=244 data-nosnippet>244</a>    ///         // 因为没有别的线程在使用它。
 <a href=#245 id=245 data-nosnippet>245</a>    ///         x += a[0] + a[2];
 <a href=#246 id=246 data-nosnippet>246</a>    ///     })
 <a href=#247 id=247 data-nosnippet>247</a>    ///     .unwrap();
 <a href=#248 id=248 data-nosnippet>248</a>    ///     println!("hello from the main thread");
 <a href=#249 id=249 data-nosnippet>249</a>    /// });
 <a href=#250 id=250 data-nosnippet>250</a>    ///
-<a href=#251 id=251 data-nosnippet>251</a>    /// // After the scope, we can modify and access our variables again:
+<a href=#251 id=251 data-nosnippet>251</a>    /// // 在这个作用域结束之后，我们又可以修改和访问我们的变量了：
 <a href=#252 id=252 data-nosnippet>252</a>    /// a.push(4);
 <a href=#253 id=253 data-nosnippet>253</a>    /// assert_eq!(x, a.len());
 <a href=#254 id=254 data-nosnippet>254</a>    /// ```

@@ -23,20 +23,20 @@
 <a href=#23 id=23 data-nosnippet>23</a>///
 <a href=#24 id=24 data-nosnippet>24</a>/// let lock = RwLock::new(5);
 <a href=#25 id=25 data-nosnippet>25</a>///
-<a href=#26 id=26 data-nosnippet>26</a>/// // many reader locks can be held at once
+<a href=#26 id=26 data-nosnippet>26</a>/// // 一次可以同时持有很多个读锁（只用来读数据的锁）
 <a href=#27 id=27 data-nosnippet>27</a>/// {
 <a href=#28 id=28 data-nosnippet>28</a>///     let r1 = lock.read();
 <a href=#29 id=29 data-nosnippet>29</a>///     let r2 = lock.read();
 <a href=#30 id=30 data-nosnippet>30</a>///     assert_eq!(*r1, 5);
 <a href=#31 id=31 data-nosnippet>31</a>///     assert_eq!(*r2, 5);
-<a href=#32 id=32 data-nosnippet>32</a>/// } // read locks are dropped at this point
+<a href=#32 id=32 data-nosnippet>32</a>/// } // 读锁到这个时候就被丢弃了
 <a href=#33 id=33 data-nosnippet>33</a>///
-<a href=#34 id=34 data-nosnippet>34</a>/// // only one write lock may be held, however
+<a href=#34 id=34 data-nosnippet>34</a>/// // 不过，写锁（用来改数据的锁）一次只能持有一个
 <a href=#35 id=35 data-nosnippet>35</a>/// {
 <a href=#36 id=36 data-nosnippet>36</a>///     let mut w = lock.write();
 <a href=#37 id=37 data-nosnippet>37</a>///     *w += 1;
 <a href=#38 id=38 data-nosnippet>38</a>///     assert_eq!(*w, 6);
-<a href=#39 id=39 data-nosnippet>39</a>/// } // write lock is dropped here
+<a href=#39 id=39 data-nosnippet>39</a>/// } // 写锁在这里被丢弃
 <a href=#40 id=40 data-nosnippet>40</a>/// ```
 <a href=#41 id=41 data-nosnippet>41</a></span><span class="attr">#[unstable(feature = <span class="string">"nonpoison_rwlock"</span>, issue = <span class="string">"134645"</span>)]
 <a href=#42 id=42 data-nosnippet>42</a>#[cfg_attr(not(test), rustc_diagnostic_item = <span class="string">"NonPoisonRwLock"</span>)]
@@ -736,12 +736,12 @@
 <a href=#736 id=736 data-nosnippet>736</a>    ///
 <a href=#737 id=737 data-nosnippet>737</a>    /// let rw = Arc::new(RwLock::new(1));
 <a href=#738 id=738 data-nosnippet>738</a>    ///
-<a href=#739 id=739 data-nosnippet>739</a>    /// // Put the lock in write mode.
+<a href=#739 id=739 data-nosnippet>739</a>    /// // 把这把锁切到写模式。
 <a href=#740 id=740 data-nosnippet>740</a>    /// let mut main_write_guard = rw.write();
 <a href=#741 id=741 data-nosnippet>741</a>    ///
 <a href=#742 id=742 data-nosnippet>742</a>    /// let rw_clone = rw.clone();
 <a href=#743 id=743 data-nosnippet>743</a>    /// let evil_handle = std::thread::spawn(move || {
-<a href=#744 id=744 data-nosnippet>744</a>    ///     // This will not return until the main thread drops the `main_read_guard`.
+<a href=#744 id=744 data-nosnippet>744</a>    ///     // 在主线程丢弃 `main_read_guard` 之前，这里不会返回。
 <a href=#745 id=745 data-nosnippet>745</a>    ///     let mut evil_guard = rw_clone.write();
 <a href=#746 id=746 data-nosnippet>746</a>    ///
 <a href=#747 id=747 data-nosnippet>747</a>    ///     assert_eq!(*evil_guard, 2);
@@ -750,10 +750,10 @@
 <a href=#750 id=750 data-nosnippet>750</a>    ///
 <a href=#751 id=751 data-nosnippet>751</a>    /// *main_write_guard = 2;
 <a href=#752 id=752 data-nosnippet>752</a>    ///
-<a href=#753 id=753 data-nosnippet>753</a>    /// // Atomically downgrade the write guard into a read guard.
+<a href=#753 id=753 data-nosnippet>753</a>    /// // 以原子（atomic，一步完成、中间不会被打断）的方式，把写守卫（guard）降级成读守卫。
 <a href=#754 id=754 data-nosnippet>754</a>    /// let main_read_guard = RwLockWriteGuard::downgrade(main_write_guard);
 <a href=#755 id=755 data-nosnippet>755</a>    ///
-<a href=#756 id=756 data-nosnippet>756</a>    /// // Since `downgrade` is atomic, the writer thread cannot have changed the protected data.
+<a href=#756 id=756 data-nosnippet>756</a>    /// // 因为 `downgrade` 是原子的，写线程不可能改动过被保护的数据。
 <a href=#757 id=757 data-nosnippet>757</a>    /// assert_eq!(*main_read_guard, 2, "`downgrade` was not atomic");
 <a href=#758 id=758 data-nosnippet>758</a>    /// #
 <a href=#759 id=759 data-nosnippet>759</a>    /// # drop(main_read_guard);

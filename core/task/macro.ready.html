@@ -12,10 +12,10 @@
     <span class="kw">let </span>fut = Pin::new(<span class="kw-2">&amp;mut </span>fut);
 
     <span class="kw">let </span>num = <span class="macro">ready!</span>(fut.poll(cx));
-    <span class="comment">// ... use num
+    <span class="comment">// ……使用 num
 
     </span>Poll::Ready(())
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::task::%7Bready,+Context,+Poll%7D;%0A++++use+std::future::%7Bself,+Future%7D;%0A++++use+std::pin::Pin;%0A++++%0A++++pub+fn+do_poll(cx:+%26mut+Context%3C'_%3E)+-%3E+Poll%3C()%3E+%7B%0A++++++++let+mut+fut+=+future::ready(42);%0A++++++++let+fut+=+Pin::new(%26mut+fut);%0A++++%0A++++++++let+num+=+ready!(fut.poll(cx));%0A++++let+_+=+num;%0A++++++++//+...+use+num%0A++++%0A++++++++Poll::Ready(())%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::task::%7Bready,+Context,+Poll%7D;%0A++++use+std::future::%7Bself,+Future%7D;%0A++++use+std::pin::Pin;%0A++++%0A++++pub+fn+do_poll(cx:+%26mut+Context%3C'_%3E)+-%3E+Poll%3C()%3E+%7B%0A++++++++let+mut+fut+=+future::ready(42);%0A++++++++let+fut+=+Pin::new(%26mut+fut);%0A++++%0A++++++++let+num+=+ready!(fut.poll(cx));%0A++++let+_+=+num;%0A++++++++//+%E2%80%A6%E2%80%A6%E4%BD%BF%E7%94%A8+num%0A++++%0A++++++++Poll::Ready(())%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
 <p><code>ready!</code> 调用会展开成：</p>
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">let </span>num = <span class="kw">match </span>fut.poll(cx) {

@@ -45,27 +45,27 @@
 <a href=#45 id=45 data-nosnippet>45</a>//! 让处理它变得更简洁。
 <a href=#46 id=46 data-nosnippet>46</a>//!
 <a href=#47 id=47 data-nosnippet>47</a>//! ```
-<a href=#48 id=48 data-nosnippet>48</a>//! // The `is_ok` and `is_err` methods do what they say.
+<a href=#48 id=48 data-nosnippet>48</a>//! // `is_ok` 和 `is_err` 这两个方法，看名字就知道是做什么的。
 <a href=#49 id=49 data-nosnippet>49</a>//! let good_result: Result&lt;i32, i32&gt; = Ok(10);
 <a href=#50 id=50 data-nosnippet>50</a>//! let bad_result: Result&lt;i32, i32&gt; = Err(10);
 <a href=#51 id=51 data-nosnippet>51</a>//! assert!(good_result.is_ok() &amp;&amp; !good_result.is_err());
 <a href=#52 id=52 data-nosnippet>52</a>//! assert!(bad_result.is_err() &amp;&amp; !bad_result.is_ok());
 <a href=#53 id=53 data-nosnippet>53</a>//!
-<a href=#54 id=54 data-nosnippet>54</a>//! // `map` and `map_err` consume the `Result` and produce another.
+<a href=#54 id=54 data-nosnippet>54</a>//! // `map` 和 `map_err` 会消耗掉 `Result`，再产生一个新的。
 <a href=#55 id=55 data-nosnippet>55</a>//! let good_result: Result&lt;i32, i32&gt; = good_result.map(|i| i + 1);
 <a href=#56 id=56 data-nosnippet>56</a>//! let bad_result: Result&lt;i32, i32&gt; = bad_result.map_err(|i| i - 1);
 <a href=#57 id=57 data-nosnippet>57</a>//! assert_eq!(good_result, Ok(11));
 <a href=#58 id=58 data-nosnippet>58</a>//! assert_eq!(bad_result, Err(9));
 <a href=#59 id=59 data-nosnippet>59</a>//!
-<a href=#60 id=60 data-nosnippet>60</a>//! // Use `and_then` to continue the computation.
+<a href=#60 id=60 data-nosnippet>60</a>//! // 用 `and_then` 继续计算。
 <a href=#61 id=61 data-nosnippet>61</a>//! let good_result: Result&lt;bool, i32&gt; = good_result.and_then(|i| Ok(i == 11));
 <a href=#62 id=62 data-nosnippet>62</a>//! assert_eq!(good_result, Ok(true));
 <a href=#63 id=63 data-nosnippet>63</a>//!
-<a href=#64 id=64 data-nosnippet>64</a>//! // Use `or_else` to handle the error.
+<a href=#64 id=64 data-nosnippet>64</a>//! // 用 `or_else` 处理错误。
 <a href=#65 id=65 data-nosnippet>65</a>//! let bad_result: Result&lt;i32, i32&gt; = bad_result.or_else(|i| Ok(i + 20));
 <a href=#66 id=66 data-nosnippet>66</a>//! assert_eq!(bad_result, Ok(29));
 <a href=#67 id=67 data-nosnippet>67</a>//!
-<a href=#68 id=68 data-nosnippet>68</a>//! // Consume the result and return the contents with `unwrap`.
+<a href=#68 id=68 data-nosnippet>68</a>//! // 用 `unwrap` 消耗这个结果并返回里面的内容。
 <a href=#69 id=69 data-nosnippet>69</a>//! let final_awesome_result = good_result.unwrap();
 <a href=#70 id=70 data-nosnippet>70</a>//! assert!(final_awesome_result)
 <a href=#71 id=71 data-nosnippet>71</a>//! ```
@@ -104,8 +104,8 @@
 <a href=#104 id=104 data-nosnippet>104</a>//! use std::io::prelude::*;
 <a href=#105 id=105 data-nosnippet>105</a>//!
 <a href=#106 id=106 data-nosnippet>106</a>//! let mut file = File::create("valuable_data.txt").unwrap();
-<a href=#107 id=107 data-nosnippet>107</a>//! // If `write_all` errors, then we'll never know, because the return
-<a href=#108 id=108 data-nosnippet>108</a>//! // value is ignored.
+<a href=#107 id=107 data-nosnippet>107</a>//! // 如果 `write_all` 出了错，我们也永远不会知道，因为返回值
+<a href=#108 id=108 data-nosnippet>108</a>//! // 被忽略了。
 <a href=#109 id=109 data-nosnippet>109</a>//! file.write_all(b"important message");
 <a href=#110 id=110 data-nosnippet>110</a>//! ```
 <a href=#111 id=111 data-nosnippet>111</a>//!
@@ -170,7 +170,7 @@
 <a href=#170 id=170 data-nosnippet>170</a>//! }
 <a href=#171 id=171 data-nosnippet>171</a>//!
 <a href=#172 id=172 data-nosnippet>172</a>//! fn write_info(info: &amp;Info) -&gt; io::Result&lt;()&gt; {
-<a href=#173 id=173 data-nosnippet>173</a>//!     // Early return on error
+<a href=#173 id=173 data-nosnippet>173</a>//!     // 出错时提前返回
 <a href=#174 id=174 data-nosnippet>174</a>//!     let mut file = match File::create("my_best_friends.txt") {
 <a href=#175 id=175 data-nosnippet>175</a>//!            Err(e) =&gt; return Err(e),
 <a href=#176 id=176 data-nosnippet>176</a>//!            Ok(f) =&gt; f,
@@ -204,7 +204,7 @@
 <a href=#204 id=204 data-nosnippet>204</a>//!
 <a href=#205 id=205 data-nosnippet>205</a>//! fn write_info(info: &amp;Info) -&gt; io::Result&lt;()&gt; {
 <a href=#206 id=206 data-nosnippet>206</a>//!     let mut file = File::create("my_best_friends.txt")?;
-<a href=#207 id=207 data-nosnippet>207</a>//!     // Early return on error
+<a href=#207 id=207 data-nosnippet>207</a>//!     // 出错时提前返回
 <a href=#208 id=208 data-nosnippet>208</a>//!     file.write_all(format!("name: {}\n", info.name).as_bytes())?;
 <a href=#209 id=209 data-nosnippet>209</a>//!     file.write_all(format!("age: {}\n", info.age).as_bytes())?;
 <a href=#210 id=210 data-nosnippet>210</a>//!     file.write_all(format!("rating: {}\n", info.rating).as_bytes())?;
@@ -491,9 +491,9 @@
 <a href=#491 id=491 data-nosnippet>491</a>//! let nums: Vec&lt;_&gt; = ["17", "not a number", "99", "-27", "768"]
 <a href=#492 id=492 data-nosnippet>492</a>//!    .into_iter()
 <a href=#493 id=493 data-nosnippet>493</a>//!    .map(u8::from_str)
-<a href=#494 id=494 data-nosnippet>494</a>//!    // Save clones of the raw `Result` values to inspect
+<a href=#494 id=494 data-nosnippet>494</a>//!    // 保存原始 `Result` 值的克隆，以便检查
 <a href=#495 id=495 data-nosnippet>495</a>//!    .inspect(|x| results.push(x.clone()))
-<a href=#496 id=496 data-nosnippet>496</a>//!    // Challenge: explain how this captures only the `Err` values
+<a href=#496 id=496 data-nosnippet>496</a>//!    // 挑战：解释一下为什么这里只捕获到了 `Err` 值
 <a href=#497 id=497 data-nosnippet>497</a>//!    .inspect(|x| errs.extend(x.clone().err()))
 <a href=#498 id=498 data-nosnippet>498</a>//!    .flatten()
 <a href=#499 id=499 data-nosnippet>499</a>//!    .collect();
@@ -1222,7 +1222,7 @@
 <a href=#1222 id=1222 data-nosnippet>1222</a>    ///
 <a href=#1223 id=1223 data-nosnippet>1223</a>    /// ```should_panic
 <a href=#1224 id=1224 data-nosnippet>1224</a>    /// let x: Result&lt;u32, &amp;str&gt; = Err("emergency failure");
-<a href=#1225 id=1225 data-nosnippet>1225</a>    /// x.expect("Testing expect"); // panics with `Testing expect: emergency failure`
+<a href=#1225 id=1225 data-nosnippet>1225</a>    /// x.expect("Testing expect"); // 会 panic，消息是 `Testing expect: emergency failure`
 <a href=#1226 id=1226 data-nosnippet>1226</a>    /// ```
 <a href=#1227 id=1227 data-nosnippet>1227</a>    ///
 <a href=#1228 id=1228 data-nosnippet>1228</a>    /// # &lt;a id="recommended-message-style"&gt;&lt;/a&gt;推荐的消息风格
@@ -1290,7 +1290,7 @@
 <a href=#1290 id=1290 data-nosnippet>1290</a>    ///
 <a href=#1291 id=1291 data-nosnippet>1291</a>    /// ```should_panic
 <a href=#1292 id=1292 data-nosnippet>1292</a>    /// let x: Result&lt;u32, &amp;str&gt; = Err("emergency failure");
-<a href=#1293 id=1293 data-nosnippet>1293</a>    /// x.unwrap(); // panics with `emergency failure`
+<a href=#1293 id=1293 data-nosnippet>1293</a>    /// x.unwrap(); // 会 panic，消息是 `emergency failure`
 <a href=#1294 id=1294 data-nosnippet>1294</a>    /// ```
 <a href=#1295 id=1295 data-nosnippet>1295</a>    </span><span class="attr">#[inline(always)]
 <a href=#1296 id=1296 data-nosnippet>1296</a>    #[track_caller]
@@ -1356,7 +1356,7 @@
 <a href=#1356 id=1356 data-nosnippet>1356</a>    ///
 <a href=#1357 id=1357 data-nosnippet>1357</a>    /// ```should_panic
 <a href=#1358 id=1358 data-nosnippet>1358</a>    /// let x: Result&lt;u32, &amp;str&gt; = Ok(10);
-<a href=#1359 id=1359 data-nosnippet>1359</a>    /// x.expect_err("Testing expect_err"); // panics with `Testing expect_err: 10`
+<a href=#1359 id=1359 data-nosnippet>1359</a>    /// x.expect_err("Testing expect_err"); // 会 panic，消息是 `Testing expect_err: 10`
 <a href=#1360 id=1360 data-nosnippet>1360</a>    /// ```
 <a href=#1361 id=1361 data-nosnippet>1361</a>    </span><span class="attr">#[inline]
 <a href=#1362 id=1362 data-nosnippet>1362</a>    #[track_caller]
@@ -1382,7 +1382,7 @@
 <a href=#1382 id=1382 data-nosnippet>1382</a>    ///
 <a href=#1383 id=1383 data-nosnippet>1383</a>    /// ```should_panic
 <a href=#1384 id=1384 data-nosnippet>1384</a>    /// let x: Result&lt;u32, &amp;str&gt; = Ok(2);
-<a href=#1385 id=1385 data-nosnippet>1385</a>    /// x.unwrap_err(); // panics with `2`
+<a href=#1385 id=1385 data-nosnippet>1385</a>    /// x.unwrap_err(); // 会 panic，消息是 `2`
 <a href=#1386 id=1386 data-nosnippet>1386</a>    /// ```
 <a href=#1387 id=1387 data-nosnippet>1387</a>    ///
 <a href=#1388 id=1388 data-nosnippet>1388</a>    /// ```
@@ -1538,7 +1538,7 @@
 <a href=#1538 id=1538 data-nosnippet>1538</a>    /// ```
 <a href=#1539 id=1539 data-nosnippet>1539</a>    /// use std::{io::ErrorKind, path::Path};
 <a href=#1540 id=1540 data-nosnippet>1540</a>    ///
-<a href=#1541 id=1541 data-nosnippet>1541</a>    /// // Note: on Windows "/" maps to "C:\"
+<a href=#1541 id=1541 data-nosnippet>1541</a>    /// // 注意：在 Windows 上，"/" 会被映射为 "C:\"
 <a href=#1542 id=1542 data-nosnippet>1542</a>    /// let root_modified_time = Path::new("/").metadata().and_then(|md| md.modified());
 <a href=#1543 id=1543 data-nosnippet>1543</a>    /// assert!(root_modified_time.is_ok());
 <a href=#1544 id=1544 data-nosnippet>1544</a>    ///
@@ -1706,7 +1706,7 @@
 <a href=#1706 id=1706 data-nosnippet>1706</a>    ///
 <a href=#1707 id=1707 data-nosnippet>1707</a>    /// ```no_run
 <a href=#1708 id=1708 data-nosnippet>1708</a>    /// let x: Result&lt;u32, &amp;str&gt; = Err("emergency failure");
-<a href=#1709 id=1709 data-nosnippet>1709</a>    /// unsafe { x.unwrap_unchecked() }; // Undefined behavior!
+<a href=#1709 id=1709 data-nosnippet>1709</a>    /// unsafe { x.unwrap_unchecked() }; // 未定义行为！
 <a href=#1710 id=1710 data-nosnippet>1710</a>    /// ```
 <a href=#1711 id=1711 data-nosnippet>1711</a>    </span><span class="attr">#[inline]
 <a href=#1712 id=1712 data-nosnippet>1712</a>    #[track_caller]
@@ -1737,7 +1737,7 @@
 <a href=#1737 id=1737 data-nosnippet>1737</a>    ///
 <a href=#1738 id=1738 data-nosnippet>1738</a>    /// ```no_run
 <a href=#1739 id=1739 data-nosnippet>1739</a>    /// let x: Result&lt;u32, &amp;str&gt; = Ok(2);
-<a href=#1740 id=1740 data-nosnippet>1740</a>    /// unsafe { x.unwrap_err_unchecked() }; // Undefined behavior!
+<a href=#1740 id=1740 data-nosnippet>1740</a>    /// unsafe { x.unwrap_err_unchecked() }; // 未定义行为！
 <a href=#1741 id=1741 data-nosnippet>1741</a>    /// ```
 <a href=#1742 id=1742 data-nosnippet>1742</a>    ///
 <a href=#1743 id=1743 data-nosnippet>1743</a>    /// ```

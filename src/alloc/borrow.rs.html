@@ -109,23 +109,23 @@
 <a href=#109 id=109 data-nosnippet>109</a>///     for i in 0..input.len() {
 <a href=#110 id=110 data-nosnippet>110</a>///         let v = input[i];
 <a href=#111 id=111 data-nosnippet>111</a>///         if v &lt; 0 {
-<a href=#112 id=112 data-nosnippet>112</a>///             // Clones into a vector if not already owned.
+<a href=#112 id=112 data-nosnippet>112</a>///             // 如果还不是自己拥有的，就克隆（复制一份）到一个向量里
 <a href=#113 id=113 data-nosnippet>113</a>///             input.to_mut()[i] = -v;
 <a href=#114 id=114 data-nosnippet>114</a>///         }
 <a href=#115 id=115 data-nosnippet>115</a>///     }
 <a href=#116 id=116 data-nosnippet>116</a>/// }
 <a href=#117 id=117 data-nosnippet>117</a>///
-<a href=#118 id=118 data-nosnippet>118</a>/// // No clone occurs because `input` doesn't need to be mutated.
+<a href=#118 id=118 data-nosnippet>118</a>/// // 不需要修改 `input`，所以不会发生克隆。
 <a href=#119 id=119 data-nosnippet>119</a>/// let slice = [0, 1, 2];
 <a href=#120 id=120 data-nosnippet>120</a>/// let mut input = Cow::from(&amp;slice[..]);
 <a href=#121 id=121 data-nosnippet>121</a>/// abs_all(&amp;mut input);
 <a href=#122 id=122 data-nosnippet>122</a>///
-<a href=#123 id=123 data-nosnippet>123</a>/// // Clone occurs because `input` needs to be mutated.
+<a href=#123 id=123 data-nosnippet>123</a>/// // 需要修改 `input`，所以会发生克隆。
 <a href=#124 id=124 data-nosnippet>124</a>/// let slice = [-1, 0, 1];
 <a href=#125 id=125 data-nosnippet>125</a>/// let mut input = Cow::from(&amp;slice[..]);
 <a href=#126 id=126 data-nosnippet>126</a>/// abs_all(&amp;mut input);
 <a href=#127 id=127 data-nosnippet>127</a>///
-<a href=#128 id=128 data-nosnippet>128</a>/// // No clone occurs because `input` is already owned.
+<a href=#128 id=128 data-nosnippet>128</a>/// // `input` 已经是自己拥有的，所以不会发生克隆。
 <a href=#129 id=129 data-nosnippet>129</a>/// let mut input = Cow::from(vec![-1, 0, 1]);
 <a href=#130 id=130 data-nosnippet>130</a>/// abs_all(&amp;mut input);
 <a href=#131 id=131 data-nosnippet>131</a>/// ```
@@ -145,7 +145,7 @@
 <a href=#145 id=145 data-nosnippet>145</a>///     }
 <a href=#146 id=146 data-nosnippet>146</a>/// }
 <a href=#147 id=147 data-nosnippet>147</a>///
-<a href=#148 id=148 data-nosnippet>148</a>/// // Creates a container from borrowed values of a slice
+<a href=#148 id=148 data-nosnippet>148</a>/// // 用切片里借来的值创建一个容器
 <a href=#149 id=149 data-nosnippet>149</a>/// let readonly = [1, 2];
 <a href=#150 id=150 data-nosnippet>150</a>/// let borrowed = Items::new((&amp;readonly[..]).into());
 <a href=#151 id=151 data-nosnippet>151</a>/// match borrowed {
@@ -154,11 +154,11 @@
 <a href=#154 id=154 data-nosnippet>154</a>/// }
 <a href=#155 id=155 data-nosnippet>155</a>///
 <a href=#156 id=156 data-nosnippet>156</a>/// let mut clone_on_write = borrowed;
-<a href=#157 id=157 data-nosnippet>157</a>/// // Mutates the data from slice into owned vec and pushes a new value on top
+<a href=#157 id=157 data-nosnippet>157</a>/// // 把切片里的数据变成自己拥有的 Vec，再在末尾压入一个新值
 <a href=#158 id=158 data-nosnippet>158</a>/// clone_on_write.values.to_mut().push(3);
 <a href=#159 id=159 data-nosnippet>159</a>/// println!("clone_on_write = {:?}", clone_on_write.values);
 <a href=#160 id=160 data-nosnippet>160</a>///
-<a href=#161 id=161 data-nosnippet>161</a>/// // The data was mutated. Let's check it out.
+<a href=#161 id=161 data-nosnippet>161</a>/// // 数据被修改了。来看一下结果。
 <a href=#162 id=162 data-nosnippet>162</a>/// match clone_on_write {
 <a href=#163 id=163 data-nosnippet>163</a>///     Items { values: Cow::Owned(_) } =&gt; println!("clone_on_write contains owned data"),
 <a href=#164 id=164 data-nosnippet>164</a>///     _ =&gt; panic!("expect owned data"),

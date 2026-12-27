@@ -11,9 +11,9 @@
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::mem::{<span class="self">self</span>, MaybeUninit};
 
-<span class="kw">let </span>x: <span class="kw-2">&amp;</span>i32 = <span class="kw">unsafe </span>{ mem::zeroed() }; <span class="comment">// undefined behavior! ⚠️
-// The equivalent code with `MaybeUninit&lt;&amp;i32&gt;`:
-</span><span class="kw">let </span>x: <span class="kw-2">&amp;</span>i32 = <span class="kw">unsafe </span>{ MaybeUninit::zeroed().assume_init() }; <span class="comment">// undefined behavior! ⚠️</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Ballow(invalid_value)%5D%0A%0Afn+main()+%7B%0A++++use+std::mem::%7Bself,+MaybeUninit%7D;%0A++++%0A++++let+x:+%26i32+=+unsafe+%7B+mem::zeroed()+%7D;+//+undefined+behavior!+%E2%9A%A0%EF%B8%8F%0A++++//+The+equivalent+code+with+%60MaybeUninit%3C%26i32%3E%60:%0A++++let+x:+%26i32+=+unsafe+%7B+MaybeUninit::zeroed().assume_init()+%7D;%0A%7D&amp;edition=2024"></a></div>
+<span class="kw">let </span>x: <span class="kw-2">&amp;</span>i32 = <span class="kw">unsafe </span>{ mem::zeroed() }; <span class="comment">// 未定义行为！⚠️
+// 使用 `MaybeUninit&lt;&amp;i32&gt;` 的等价代码：
+</span><span class="kw">let </span>x: <span class="kw-2">&amp;</span>i32 = <span class="kw">unsafe </span>{ MaybeUninit::zeroed().assume_init() }; <span class="comment">// 未定义行为！⚠️</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Ballow(invalid_value)%5D%0A%0Afn+main()+%7B%0A++++use+std::mem::%7Bself,+MaybeUninit%7D;%0A++++%0A++++let+x:+%26i32+=+unsafe+%7B+mem::zeroed()+%7D;+//+%E6%9C%AA%E5%AE%9A%E4%B9%89%E8%A1%8C%E4%B8%BA%EF%BC%81%E2%9A%A0%EF%B8%8F%0A++++//+%E4%BD%BF%E7%94%A8+%60MaybeUninit%3C%26i32%3E%60+%E7%9A%84%E7%AD%89%E4%BB%B7%E4%BB%A3%E7%A0%81%EF%BC%9A%0A++++let+x:+%26i32+=+unsafe+%7B+MaybeUninit::zeroed().assume_init()+%7D;%0A%7D&amp;edition=2024"></a></div>
 <p>编译器会利用这条规则来做各种优化，比如省去
 运行时检查（程序运行时才做的检查），以及改进 <code>enum</code> 的内存布局（各部分在内存中的排法）。</p>
 <p>同样，完全未初始化的内存里可以有任意内容，而 <code>bool</code>
@@ -21,9 +21,9 @@
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::mem::{<span class="self">self</span>, MaybeUninit};
 
-<span class="kw">let </span>b: bool = <span class="kw">unsafe </span>{ mem::uninitialized() }; <span class="comment">// undefined behavior! ⚠️
-// The equivalent code with `MaybeUninit&lt;bool&gt;`:
-</span><span class="kw">let </span>b: bool = <span class="kw">unsafe </span>{ MaybeUninit::uninit().assume_init() }; <span class="comment">// undefined behavior! ⚠️</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Ballow(invalid_value)%5D%0A%0Afn+main()+%7B%0A++++use+std::mem::%7Bself,+MaybeUninit%7D;%0A++++%0A++++let+b:+bool+=+unsafe+%7B+mem::uninitialized()+%7D;+//+undefined+behavior!+%E2%9A%A0%EF%B8%8F%0A++++//+The+equivalent+code+with+%60MaybeUninit%3Cbool%3E%60:%0A++++let+b:+bool+=+unsafe+%7B+MaybeUninit::uninit().assume_init()+%7D;%0A%7D&amp;edition=2024"></a></div>
+<span class="kw">let </span>b: bool = <span class="kw">unsafe </span>{ mem::uninitialized() }; <span class="comment">// 未定义行为！⚠️
+// 使用 `MaybeUninit&lt;bool&gt;` 的等价代码：
+</span><span class="kw">let </span>b: bool = <span class="kw">unsafe </span>{ MaybeUninit::uninit().assume_init() }; <span class="comment">// 未定义行为！⚠️</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Ballow(invalid_value)%5D%0A%0Afn+main()+%7B%0A++++use+std::mem::%7Bself,+MaybeUninit%7D;%0A++++%0A++++let+b:+bool+=+unsafe+%7B+mem::uninitialized()+%7D;+//+%E6%9C%AA%E5%AE%9A%E4%B9%89%E8%A1%8C%E4%B8%BA%EF%BC%81%E2%9A%A0%EF%B8%8F%0A++++//+%E4%BD%BF%E7%94%A8+%60MaybeUninit%3Cbool%3E%60+%E7%9A%84%E7%AD%89%E4%BB%B7%E4%BB%A3%E7%A0%81%EF%BC%9A%0A++++let+b:+bool+=+unsafe+%7B+MaybeUninit::uninit().assume_init()+%7D;%0A%7D&amp;edition=2024"></a></div>
 <p>未初始化的内存还有一点特殊：它没有固定值（这里说的“固定”，
 意思是“不写入就不会变”）。反复读取同一个未初始化的字节，
 每次可能得到不同结果。因此，变量里含有
@@ -32,9 +32,9 @@
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::mem::{<span class="self">self</span>, MaybeUninit};
 
-<span class="kw">let </span>x: i32 = <span class="kw">unsafe </span>{ mem::uninitialized() }; <span class="comment">// undefined behavior! ⚠️
-// The equivalent code with `MaybeUninit&lt;i32&gt;`:
-</span><span class="kw">let </span>x: i32 = <span class="kw">unsafe </span>{ MaybeUninit::uninit().assume_init() }; <span class="comment">// undefined behavior! ⚠️</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Ballow(invalid_value)%5D%0A%0Afn+main()+%7B%0A++++use+std::mem::%7Bself,+MaybeUninit%7D;%0A++++%0A++++let+x:+i32+=+unsafe+%7B+mem::uninitialized()+%7D;+//+undefined+behavior!+%E2%9A%A0%EF%B8%8F%0A++++//+The+equivalent+code+with+%60MaybeUninit%3Ci32%3E%60:%0A++++let+x:+i32+=+unsafe+%7B+MaybeUninit::uninit().assume_init()+%7D;%0A%7D&amp;edition=2024"></a></div>
+<span class="kw">let </span>x: i32 = <span class="kw">unsafe </span>{ mem::uninitialized() }; <span class="comment">// 未定义行为！⚠️
+// 使用 `MaybeUninit&lt;i32&gt;` 的等价代码：
+</span><span class="kw">let </span>x: i32 = <span class="kw">unsafe </span>{ MaybeUninit::uninit().assume_init() }; <span class="comment">// 未定义行为！⚠️</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Ballow(invalid_value)%5D%0A%0Afn+main()+%7B%0A++++use+std::mem::%7Bself,+MaybeUninit%7D;%0A++++%0A++++let+x:+i32+=+unsafe+%7B+mem::uninitialized()+%7D;+//+%E6%9C%AA%E5%AE%9A%E4%B9%89%E8%A1%8C%E4%B8%BA%EF%BC%81%E2%9A%A0%EF%B8%8F%0A++++//+%E4%BD%BF%E7%94%A8+%60MaybeUninit%3Ci32%3E%60+%E7%9A%84%E7%AD%89%E4%BB%B7%E4%BB%A3%E7%A0%81%EF%BC%9A%0A++++let+x:+i32+=+unsafe+%7B+MaybeUninit::uninit().assume_init()+%7D;%0A%7D&amp;edition=2024"></a></div>
 <p>反过来，有时不必把 <code>MaybeUninit</code> 里的<em>所有</em>字节都初始化，
 就可以调用 <code>assume_init</code>。例如，不必初始化填充字节（为了对齐而留出的字节）。
 下面逐字段初始化结构体的例子就展示了这一点。</p>
@@ -52,14 +52,14 @@
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::mem::MaybeUninit;
 
-<span class="comment">// Create an explicitly uninitialized reference. The compiler knows that data inside
-// a `MaybeUninit&lt;T&gt;` may be invalid, and hence this is not UB:
+<span class="comment">// 创建一个显式未初始化的引用。编译器知道，
+// `MaybeUninit&lt;T&gt;` 里面的数据可能是无效的，所以这不是未定义行为（UB）：
 </span><span class="kw">let </span><span class="kw-2">mut </span>x = MaybeUninit::&lt;<span class="kw-2">&amp;</span>i32&gt;::uninit();
-<span class="comment">// Set it to a valid value.
+<span class="comment">// 把它设成一个有效的值。
 </span>x.write(<span class="kw-2">&amp;</span><span class="number">0</span>);
-<span class="comment">// Extract the initialized data -- this is only allowed *after* properly
-// initializing `x`!
-</span><span class="kw">let </span>x = <span class="kw">unsafe </span>{ x.assume_init() };</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::mem::MaybeUninit;%0A++++%0A++++//+Create+an+explicitly+uninitialized+reference.+The+compiler+knows+that+data+inside%0A++++//+a+%60MaybeUninit%3CT%3E%60+may+be+invalid,+and+hence+this+is+not+UB:%0A++++let+mut+x+=+MaybeUninit::%3C%26i32%3E::uninit();%0A++++//+Set+it+to+a+valid+value.%0A++++x.write(%260);%0A++++//+Extract+the+initialized+data+--+this+is+only+allowed+*after*+properly%0A++++//+initializing+%60x%60!%0A++++let+x+=+unsafe+%7B+x.assume_init()+%7D;%0A%7D&amp;edition=2024"></a></div>
+<span class="comment">// 取出已经初始化的数据——这*只有*在正确地
+// 初始化 `x` 之后才允许！
+</span><span class="kw">let </span>x = <span class="kw">unsafe </span>{ x.assume_init() };</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::mem::MaybeUninit;%0A++++%0A++++//+%E5%88%9B%E5%BB%BA%E4%B8%80%E4%B8%AA%E6%98%BE%E5%BC%8F%E6%9C%AA%E5%88%9D%E5%A7%8B%E5%8C%96%E7%9A%84%E5%BC%95%E7%94%A8%E3%80%82%E7%BC%96%E8%AF%91%E5%99%A8%E7%9F%A5%E9%81%93%EF%BC%8C%0A++++//+%60MaybeUninit%3CT%3E%60+%E9%87%8C%E9%9D%A2%E7%9A%84%E6%95%B0%E6%8D%AE%E5%8F%AF%E8%83%BD%E6%98%AF%E6%97%A0%E6%95%88%E7%9A%84%EF%BC%8C%E6%89%80%E4%BB%A5%E8%BF%99%E4%B8%8D%E6%98%AF%E6%9C%AA%E5%AE%9A%E4%B9%89%E8%A1%8C%E4%B8%BA%EF%BC%88UB%EF%BC%89%EF%BC%9A%0A++++let+mut+x+=+MaybeUninit::%3C%26i32%3E::uninit();%0A++++//+%E6%8A%8A%E5%AE%83%E8%AE%BE%E6%88%90%E4%B8%80%E4%B8%AA%E6%9C%89%E6%95%88%E7%9A%84%E5%80%BC%E3%80%82%0A++++x.write(%260);%0A++++//+%E5%8F%96%E5%87%BA%E5%B7%B2%E7%BB%8F%E5%88%9D%E5%A7%8B%E5%8C%96%E7%9A%84%E6%95%B0%E6%8D%AE%E2%80%94%E2%80%94%E8%BF%99*%E5%8F%AA%E6%9C%89*%E5%9C%A8%E6%AD%A3%E7%A1%AE%E5%9C%B0%0A++++//+%E5%88%9D%E5%A7%8B%E5%8C%96+%60x%60+%E4%B9%8B%E5%90%8E%E6%89%8D%E5%85%81%E8%AE%B8%EF%BC%81%0A++++let+x+=+unsafe+%7B+x.assume_init()+%7D;%0A%7D&amp;edition=2024"></a></div>
 <p>编译器知道这一点，就不会对这段代码作出错误的假设或据此进行优化。</p>
 <p>可以把 <code>MaybeUninit&lt;T&gt;</code> 想象成有点像 <code>Option&lt;T&gt;</code>，但它
 不会在运行时记录状态，也不做安全检查。</p>
@@ -73,44 +73,44 @@
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::mem::MaybeUninit;
 
 <span class="kw">unsafe fn </span>make_vec(out: <span class="kw-2">*mut </span>Vec&lt;i32&gt;) {
-    <span class="comment">// `write` does not drop the old contents, which is important.
+    <span class="comment">// `write` 不会丢弃原来的内容，这一点很重要。
     </span><span class="kw">unsafe </span>{ out.write(<span class="macro">vec!</span>[<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>]); }
 }
 
 <span class="kw">let </span><span class="kw-2">mut </span>v = MaybeUninit::uninit();
 <span class="kw">unsafe </span>{ make_vec(v.as_mut_ptr()); }
-<span class="comment">// Now we know `v` is initialized! This also makes sure the vector gets
-// properly dropped.
+<span class="comment">// 现在我们知道 `v` 已经初始化了！这也确保向量会被
+// 正确地丢弃。
 </span><span class="kw">let </span>v = <span class="kw">unsafe </span>{ v.assume_init() };
-<span class="macro">assert_eq!</span>(<span class="kw-2">&amp;</span>v, <span class="kw-2">&amp;</span>[<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>]);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::mem::MaybeUninit;%0A++++%0A++++unsafe+fn+make_vec(out:+*mut+Vec%3Ci32%3E)+%7B%0A++++++++//+%60write%60+does+not+drop+the+old+contents,+which+is+important.%0A++++++++unsafe+%7B+out.write(vec!%5B1,+2,+3%5D);+%7D%0A++++%7D%0A++++%0A++++let+mut+v+=+MaybeUninit::uninit();%0A++++unsafe+%7B+make_vec(v.as_mut_ptr());+%7D%0A++++//+Now+we+know+%60v%60+is+initialized!+This+also+makes+sure+the+vector+gets%0A++++//+properly+dropped.%0A++++let+v+=+unsafe+%7B+v.assume_init()+%7D;%0A++++assert_eq!(%26v,+%26%5B1,+2,+3%5D);%0A%7D&amp;edition=2024"></a></div><h3 id="逐个元素初始化数组"><a class="doc-anchor" href="#%E9%80%90%E4%B8%AA%E5%85%83%E7%B4%A0%E5%88%9D%E5%A7%8B%E5%8C%96%E6%95%B0%E7%BB%84">§</a><a id="initializing-an-array-element-by-element"></a>逐个元素初始化数组</h3>
+<span class="macro">assert_eq!</span>(<span class="kw-2">&amp;</span>v, <span class="kw-2">&amp;</span>[<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>]);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::mem::MaybeUninit;%0A++++%0A++++unsafe+fn+make_vec(out:+*mut+Vec%3Ci32%3E)+%7B%0A++++++++//+%60write%60+%E4%B8%8D%E4%BC%9A%E4%B8%A2%E5%BC%83%E5%8E%9F%E6%9D%A5%E7%9A%84%E5%86%85%E5%AE%B9%EF%BC%8C%E8%BF%99%E4%B8%80%E7%82%B9%E5%BE%88%E9%87%8D%E8%A6%81%E3%80%82%0A++++++++unsafe+%7B+out.write(vec!%5B1,+2,+3%5D);+%7D%0A++++%7D%0A++++%0A++++let+mut+v+=+MaybeUninit::uninit();%0A++++unsafe+%7B+make_vec(v.as_mut_ptr());+%7D%0A++++//+%E7%8E%B0%E5%9C%A8%E6%88%91%E4%BB%AC%E7%9F%A5%E9%81%93+%60v%60+%E5%B7%B2%E7%BB%8F%E5%88%9D%E5%A7%8B%E5%8C%96%E4%BA%86%EF%BC%81%E8%BF%99%E4%B9%9F%E7%A1%AE%E4%BF%9D%E5%90%91%E9%87%8F%E4%BC%9A%E8%A2%AB%0A++++//+%E6%AD%A3%E7%A1%AE%E5%9C%B0%E4%B8%A2%E5%BC%83%E3%80%82%0A++++let+v+=+unsafe+%7B+v.assume_init()+%7D;%0A++++assert_eq!(%26v,+%26%5B1,+2,+3%5D);%0A%7D&amp;edition=2024"></a></div><h3 id="逐个元素初始化数组"><a class="doc-anchor" href="#%E9%80%90%E4%B8%AA%E5%85%83%E7%B4%A0%E5%88%9D%E5%A7%8B%E5%8C%96%E6%95%B0%E7%BB%84">§</a><a id="initializing-an-array-element-by-element"></a>逐个元素初始化数组</h3>
 <p>可以用 <code>MaybeUninit&lt;T&gt;</code> 逐个初始化大型数组中的元素：</p>
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::mem::{<span class="self">self</span>, MaybeUninit};
 
 <span class="kw">let </span>data = {
-    <span class="comment">// Create an uninitialized array of `MaybeUninit`.
+    <span class="comment">// 创建一个未初始化的 `MaybeUninit` 数组。
     </span><span class="kw">let </span><span class="kw-2">mut </span>data: [MaybeUninit&lt;Vec&lt;u32&gt;&gt;; <span class="number">1000</span>] = [<span class="kw">const </span>{ MaybeUninit::uninit() }; <span class="number">1000</span>];
 
-    <span class="comment">// Dropping a `MaybeUninit` does nothing, so if there is a panic during this loop,
-    // we have a memory leak, but there is no memory safety issue.
+    <span class="comment">// 丢弃一个 `MaybeUninit` 什么也不会做，所以如果这个循环中发生了 panic，
+    // 会造成内存泄漏，但不会有内存安全问题。
     </span><span class="kw">for </span>elem <span class="kw">in </span><span class="kw-2">&amp;mut </span>data[..] {
         elem.write(<span class="macro">vec!</span>[<span class="number">42</span>]);
     }
 
-    <span class="comment">// Everything is initialized. Transmute the array to the
-    // initialized type.
+    <span class="comment">// 一切都已初始化。把这个数组 transmute（按位重新解释）成
+    // 已初始化的类型。
     </span><span class="kw">unsafe </span>{ mem::transmute::&lt;<span class="kw">_</span>, [Vec&lt;u32&gt;; <span class="number">1000</span>]&gt;(data) }
 };
 
-<span class="macro">assert_eq!</span>(<span class="kw-2">&amp;</span>data[<span class="number">0</span>], <span class="kw-2">&amp;</span>[<span class="number">42</span>]);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::mem::%7Bself,+MaybeUninit%7D;%0A++++%0A++++let+data+=+%7B%0A++++++++//+Create+an+uninitialized+array+of+%60MaybeUninit%60.%0A++++++++let+mut+data:+%5BMaybeUninit%3CVec%3Cu32%3E%3E;+1000%5D+=+%5Bconst+%7B+MaybeUninit::uninit()+%7D;+1000%5D;%0A++++%0A++++++++//+Dropping+a+%60MaybeUninit%60+does+nothing,+so+if+there+is+a+panic+during+this+loop,%0A++++++++//+we+have+a+memory+leak,+but+there+is+no+memory+safety+issue.%0A++++++++for+elem+in+%26mut+data%5B..%5D+%7B%0A++++++++++++elem.write(vec!%5B42%5D);%0A++++++++%7D%0A++++%0A++++++++//+Everything+is+initialized.+Transmute+the+array+to+the%0A++++++++//+initialized+type.%0A++++++++unsafe+%7B+mem::transmute::%3C_,+%5BVec%3Cu32%3E;+1000%5D%3E(data)+%7D%0A++++%7D;%0A++++%0A++++assert_eq!(%26data%5B0%5D,+%26%5B42%5D);%0A%7D&amp;edition=2024"></a></div>
+<span class="macro">assert_eq!</span>(<span class="kw-2">&amp;</span>data[<span class="number">0</span>], <span class="kw-2">&amp;</span>[<span class="number">42</span>]);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::mem::%7Bself,+MaybeUninit%7D;%0A++++%0A++++let+data+=+%7B%0A++++++++//+%E5%88%9B%E5%BB%BA%E4%B8%80%E4%B8%AA%E6%9C%AA%E5%88%9D%E5%A7%8B%E5%8C%96%E7%9A%84+%60MaybeUninit%60+%E6%95%B0%E7%BB%84%E3%80%82%0A++++++++let+mut+data:+%5BMaybeUninit%3CVec%3Cu32%3E%3E;+1000%5D+=+%5Bconst+%7B+MaybeUninit::uninit()+%7D;+1000%5D;%0A++++%0A++++++++//+%E4%B8%A2%E5%BC%83%E4%B8%80%E4%B8%AA+%60MaybeUninit%60+%E4%BB%80%E4%B9%88%E4%B9%9F%E4%B8%8D%E4%BC%9A%E5%81%9A%EF%BC%8C%E6%89%80%E4%BB%A5%E5%A6%82%E6%9E%9C%E8%BF%99%E4%B8%AA%E5%BE%AA%E7%8E%AF%E4%B8%AD%E5%8F%91%E7%94%9F%E4%BA%86+panic%EF%BC%8C%0A++++++++//+%E4%BC%9A%E9%80%A0%E6%88%90%E5%86%85%E5%AD%98%E6%B3%84%E6%BC%8F%EF%BC%8C%E4%BD%86%E4%B8%8D%E4%BC%9A%E6%9C%89%E5%86%85%E5%AD%98%E5%AE%89%E5%85%A8%E9%97%AE%E9%A2%98%E3%80%82%0A++++++++for+elem+in+%26mut+data%5B..%5D+%7B%0A++++++++++++elem.write(vec!%5B42%5D);%0A++++++++%7D%0A++++%0A++++++++//+%E4%B8%80%E5%88%87%E9%83%BD%E5%B7%B2%E5%88%9D%E5%A7%8B%E5%8C%96%E3%80%82%E6%8A%8A%E8%BF%99%E4%B8%AA%E6%95%B0%E7%BB%84+transmute%EF%BC%88%E6%8C%89%E4%BD%8D%E9%87%8D%E6%96%B0%E8%A7%A3%E9%87%8A%EF%BC%89%E6%88%90%0A++++++++//+%E5%B7%B2%E5%88%9D%E5%A7%8B%E5%8C%96%E7%9A%84%E7%B1%BB%E5%9E%8B%E3%80%82%0A++++++++unsafe+%7B+mem::transmute::%3C_,+%5BVec%3Cu32%3E;+1000%5D%3E(data)+%7D%0A++++%7D;%0A++++%0A++++assert_eq!(%26data%5B0%5D,+%26%5B42%5D);%0A%7D&amp;edition=2024"></a></div>
 <p>也可以使用只初始化了一部分元素的数组。
 这类数组可能出现在底层数据结构里。</p>
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::mem::MaybeUninit;
 
-<span class="comment">// Create an uninitialized array of `MaybeUninit`.
+<span class="comment">// 创建一个未初始化的 `MaybeUninit` 数组。
 </span><span class="kw">let </span><span class="kw-2">mut </span>data: [MaybeUninit&lt;String&gt;; <span class="number">1000</span>] = [<span class="kw">const </span>{ MaybeUninit::uninit() }; <span class="number">1000</span>];
-<span class="comment">// Count the number of elements we have assigned.
+<span class="comment">// 统计我们已经赋值过的元素个数。
 </span><span class="kw">let </span><span class="kw-2">mut </span>data_len: usize = <span class="number">0</span>;
 
 <span class="kw">for </span>elem <span class="kw">in </span><span class="kw-2">&amp;mut </span>data[<span class="number">0</span>..<span class="number">500</span>] {
@@ -118,10 +118,10 @@
     data_len += <span class="number">1</span>;
 }
 
-<span class="comment">// For each item in the array, drop if we allocated it.
+<span class="comment">// 对数组中的每个元素，如果是我们分配的，就丢弃它。
 </span><span class="kw">for </span>elem <span class="kw">in </span><span class="kw-2">&amp;mut </span>data[<span class="number">0</span>..data_len] {
     <span class="kw">unsafe </span>{ elem.assume_init_drop(); }
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::mem::MaybeUninit;%0A++++%0A++++//+Create+an+uninitialized+array+of+%60MaybeUninit%60.%0A++++let+mut+data:+%5BMaybeUninit%3CString%3E;+1000%5D+=+%5Bconst+%7B+MaybeUninit::uninit()+%7D;+1000%5D;%0A++++//+Count+the+number+of+elements+we+have+assigned.%0A++++let+mut+data_len:+usize+=+0;%0A++++%0A++++for+elem+in+%26mut+data%5B0..500%5D+%7B%0A++++++++elem.write(String::from(%22hello%22));%0A++++++++data_len+%2B=+1;%0A++++%7D%0A++++%0A++++//+For+each+item+in+the+array,+drop+if+we+allocated+it.%0A++++for+elem+in+%26mut+data%5B0..data_len%5D+%7B%0A++++++++unsafe+%7B+elem.assume_init_drop();+%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div><h3 id="逐个字段初始化结构体"><a class="doc-anchor" href="#%E9%80%90%E4%B8%AA%E5%AD%97%E6%AE%B5%E5%88%9D%E5%A7%8B%E5%8C%96%E7%BB%93%E6%9E%84%E4%BD%93">§</a><a id="initializing-a-struct-field-by-field"></a>逐个字段初始化结构体</h3>
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::mem::MaybeUninit;%0A++++%0A++++//+%E5%88%9B%E5%BB%BA%E4%B8%80%E4%B8%AA%E6%9C%AA%E5%88%9D%E5%A7%8B%E5%8C%96%E7%9A%84+%60MaybeUninit%60+%E6%95%B0%E7%BB%84%E3%80%82%0A++++let+mut+data:+%5BMaybeUninit%3CString%3E;+1000%5D+=+%5Bconst+%7B+MaybeUninit::uninit()+%7D;+1000%5D;%0A++++//+%E7%BB%9F%E8%AE%A1%E6%88%91%E4%BB%AC%E5%B7%B2%E7%BB%8F%E8%B5%8B%E5%80%BC%E8%BF%87%E7%9A%84%E5%85%83%E7%B4%A0%E4%B8%AA%E6%95%B0%E3%80%82%0A++++let+mut+data_len:+usize+=+0;%0A++++%0A++++for+elem+in+%26mut+data%5B0..500%5D+%7B%0A++++++++elem.write(String::from(%22hello%22));%0A++++++++data_len+%2B=+1;%0A++++%7D%0A++++%0A++++//+%E5%AF%B9%E6%95%B0%E7%BB%84%E4%B8%AD%E7%9A%84%E6%AF%8F%E4%B8%AA%E5%85%83%E7%B4%A0%EF%BC%8C%E5%A6%82%E6%9E%9C%E6%98%AF%E6%88%91%E4%BB%AC%E5%88%86%E9%85%8D%E7%9A%84%EF%BC%8C%E5%B0%B1%E4%B8%A2%E5%BC%83%E5%AE%83%E3%80%82%0A++++for+elem+in+%26mut+data%5B0..data_len%5D+%7B%0A++++++++unsafe+%7B+elem.assume_init_drop();+%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div><h3 id="逐个字段初始化结构体"><a class="doc-anchor" href="#%E9%80%90%E4%B8%AA%E5%AD%97%E6%AE%B5%E5%88%9D%E5%A7%8B%E5%8C%96%E7%BB%93%E6%9E%84%E4%BD%93">§</a><a id="initializing-a-struct-field-by-field"></a>逐个字段初始化结构体</h3>
 <p>可以使用 <code>MaybeUninit&lt;T&gt;</code> 和 <a href="https://doc.rust-lang.org/reference/types/pointer.html#r-type.pointer.raw.constructor"><code>&amp;raw mut</code></a> 语法，逐个初始化结构体的字段：</p>
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::mem::MaybeUninit;
@@ -136,16 +136,16 @@
     <span class="kw">let </span><span class="kw-2">mut </span>uninit: MaybeUninit&lt;Foo&gt; = MaybeUninit::uninit();
     <span class="kw">let </span>ptr = uninit.as_mut_ptr();
 
-    <span class="comment">// Initializing the `name` field
-    // Using `write` instead of assignment via `=` to not call `drop` on the
-    // old, uninitialized value.
+    <span class="comment">// 初始化 `name` 字段
+    // 这里用 `write` 而不是用 `=` 赋值，是为了不调用 `drop` 去
+    // 丢弃旧的、未初始化的值。
     </span><span class="kw">unsafe </span>{ (<span class="kw-2">&amp;</span><span class="kw">raw </span><span class="kw-2">mut </span>(<span class="kw-2">*</span>ptr).name).write(<span class="string">"Bob"</span>.to_string()); }
 
-    <span class="comment">// Initializing the `list` field
-    // If there is a panic here, then the `String` in the `name` field leaks.
+    <span class="comment">// 初始化 `list` 字段
+    // 如果这里发生了 panic，那么 `name` 字段里的 `String` 就会泄漏。
     </span><span class="kw">unsafe </span>{ (<span class="kw-2">&amp;</span><span class="kw">raw </span><span class="kw-2">mut </span>(<span class="kw-2">*</span>ptr).list).write(<span class="macro">vec!</span>[<span class="number">0</span>, <span class="number">1</span>, <span class="number">2</span>]); }
 
-    <span class="comment">// All the fields are initialized, so we call `assume_init` to get an initialized Foo.
+    <span class="comment">// 所有字段都初始化好了，所以我们调用 `assume_init` 来得到一个已初始化的 Foo。
     </span><span class="kw">unsafe </span>{ uninit.assume_init() }
 };
 
@@ -155,7 +155,7 @@
         name: <span class="string">"Bob"</span>.to_string(),
         list: <span class="macro">vec!</span>[<span class="number">0</span>, <span class="number">1</span>, <span class="number">2</span>]
     }
-);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::mem::MaybeUninit;%0A++++%0A++++%23%5Bderive(Debug,+PartialEq)%5D%0A++++pub+struct+Foo+%7B%0A++++++++name:+String,%0A++++++++list:+Vec%3Cu8%3E,%0A++++%7D%0A++++%0A++++let+foo+=+%7B%0A++++++++let+mut+uninit:+MaybeUninit%3CFoo%3E+=+MaybeUninit::uninit();%0A++++++++let+ptr+=+uninit.as_mut_ptr();%0A++++%0A++++++++//+Initializing+the+%60name%60+field%0A++++++++//+Using+%60write%60+instead+of+assignment+via+%60=%60+to+not+call+%60drop%60+on+the%0A++++++++//+old,+uninitialized+value.%0A++++++++unsafe+%7B+(%26raw+mut+(*ptr).name).write(%22Bob%22.to_string());+%7D%0A++++%0A++++++++//+Initializing+the+%60list%60+field%0A++++++++//+If+there+is+a+panic+here,+then+the+%60String%60+in+the+%60name%60+field+leaks.%0A++++++++unsafe+%7B+(%26raw+mut+(*ptr).list).write(vec!%5B0,+1,+2%5D);+%7D%0A++++%0A++++++++//+All+the+fields+are+initialized,+so+we+call+%60assume_init%60+to+get+an+initialized+Foo.%0A++++++++unsafe+%7B+uninit.assume_init()+%7D%0A++++%7D;%0A++++%0A++++assert_eq!(%0A++++++++foo,%0A++++++++Foo+%7B%0A++++++++++++name:+%22Bob%22.to_string(),%0A++++++++++++list:+vec!%5B0,+1,+2%5D%0A++++++++%7D%0A++++);%0A%7D&amp;edition=2024"></a></div>
+);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::mem::MaybeUninit;%0A++++%0A++++%23%5Bderive(Debug,+PartialEq)%5D%0A++++pub+struct+Foo+%7B%0A++++++++name:+String,%0A++++++++list:+Vec%3Cu8%3E,%0A++++%7D%0A++++%0A++++let+foo+=+%7B%0A++++++++let+mut+uninit:+MaybeUninit%3CFoo%3E+=+MaybeUninit::uninit();%0A++++++++let+ptr+=+uninit.as_mut_ptr();%0A++++%0A++++++++//+%E5%88%9D%E5%A7%8B%E5%8C%96+%60name%60+%E5%AD%97%E6%AE%B5%0A++++++++//+%E8%BF%99%E9%87%8C%E7%94%A8+%60write%60+%E8%80%8C%E4%B8%8D%E6%98%AF%E7%94%A8+%60=%60+%E8%B5%8B%E5%80%BC%EF%BC%8C%E6%98%AF%E4%B8%BA%E4%BA%86%E4%B8%8D%E8%B0%83%E7%94%A8+%60drop%60+%E5%8E%BB%0A++++++++//+%E4%B8%A2%E5%BC%83%E6%97%A7%E7%9A%84%E3%80%81%E6%9C%AA%E5%88%9D%E5%A7%8B%E5%8C%96%E7%9A%84%E5%80%BC%E3%80%82%0A++++++++unsafe+%7B+(%26raw+mut+(*ptr).name).write(%22Bob%22.to_string());+%7D%0A++++%0A++++++++//+%E5%88%9D%E5%A7%8B%E5%8C%96+%60list%60+%E5%AD%97%E6%AE%B5%0A++++++++//+%E5%A6%82%E6%9E%9C%E8%BF%99%E9%87%8C%E5%8F%91%E7%94%9F%E4%BA%86+panic%EF%BC%8C%E9%82%A3%E4%B9%88+%60name%60+%E5%AD%97%E6%AE%B5%E9%87%8C%E7%9A%84+%60String%60+%E5%B0%B1%E4%BC%9A%E6%B3%84%E6%BC%8F%E3%80%82%0A++++++++unsafe+%7B+(%26raw+mut+(*ptr).list).write(vec!%5B0,+1,+2%5D);+%7D%0A++++%0A++++++++//+%E6%89%80%E6%9C%89%E5%AD%97%E6%AE%B5%E9%83%BD%E5%88%9D%E5%A7%8B%E5%8C%96%E5%A5%BD%E4%BA%86%EF%BC%8C%E6%89%80%E4%BB%A5%E6%88%91%E4%BB%AC%E8%B0%83%E7%94%A8+%60assume_init%60+%E6%9D%A5%E5%BE%97%E5%88%B0%E4%B8%80%E4%B8%AA%E5%B7%B2%E5%88%9D%E5%A7%8B%E5%8C%96%E7%9A%84+Foo%E3%80%82%0A++++++++unsafe+%7B+uninit.assume_init()+%7D%0A++++%7D;%0A++++%0A++++assert_eq!(%0A++++++++foo,%0A++++++++Foo+%7B%0A++++++++++++name:+%22Bob%22.to_string(),%0A++++++++++++list:+vec!%5B0,+1,+2%5D%0A++++++++%7D%0A++++);%0A%7D&amp;edition=2024"></a></div>
 <p>注意，这里没初始化填充字节（为了对齐留下的字节）。这没关系，因为它们不用
 初始化。事实上，就算初始化了 <code>uninit</code> 的填充字节，复制结果时也会丢掉这些字节：
 无论 <code>uninit</code> 的填充字节里原来是什么，
@@ -200,8 +200,8 @@ issue</a>）。随着时间推移，
     <span class="kw">let </span>code = <span class="kw-2">&amp;mut </span>code;
     <span class="kw">let </span>code2 = unsound_transmute(code);
     <span class="kw-2">*</span>code2 = MaybeUninit::uninit();
-    std::process::exit(<span class="kw-2">*</span>code); <span class="comment">// UB! Accessing uninitialized memory.
-</span>}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23%5Ballow(unused_extern_crates)%5D%0Aextern+crate+r%23core;%0Ause+core::mem::MaybeUninit;%0A%0Afn+unsound_transmute%3CT%3E(val:+%26mut+T)+-%3E+%26mut+MaybeUninit%3CT%3E+%7B%0A++++unsafe+%7B+core::mem::transmute(val)+%7D%0A%7D%0A%0Afn+main()+%7B%0A++++let+mut+code+=+0;%0A++++let+code+=+%26mut+code;%0A++++let+code2+=+unsound_transmute(code);%0A++++*code2+=+MaybeUninit::uninit();%0A++++std::process::exit(*code);+//+UB!+Accessing+uninitialized+memory.%0A%7D&amp;edition=2024"></a></div><h2 id="有效性"><a class="doc-anchor" href="#%E6%9C%89%E6%95%88%E6%80%A7">§</a><a id="validity"></a>有效性</h2>
+    std::process::exit(<span class="kw-2">*</span>code); <span class="comment">// 未定义行为（UB）！访问了未初始化的内存。
+</span>}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23%5Ballow(unused_extern_crates)%5D%0Aextern+crate+r%23core;%0Ause+core::mem::MaybeUninit;%0A%0Afn+unsound_transmute%3CT%3E(val:+%26mut+T)+-%3E+%26mut+MaybeUninit%3CT%3E+%7B%0A++++unsafe+%7B+core::mem::transmute(val)+%7D%0A%7D%0A%0Afn+main()+%7B%0A++++let+mut+code+=+0;%0A++++let+code+=+%26mut+code;%0A++++let+code2+=+unsound_transmute(code);%0A++++*code2+=+MaybeUninit::uninit();%0A++++std::process::exit(*code);+//+%E6%9C%AA%E5%AE%9A%E4%B9%89%E8%A1%8C%E4%B8%BA%EF%BC%88UB%EF%BC%89%EF%BC%81%E8%AE%BF%E9%97%AE%E4%BA%86%E6%9C%AA%E5%88%9D%E5%A7%8B%E5%8C%96%E7%9A%84%E5%86%85%E5%AD%98%E3%80%82%0A%7D&amp;edition=2024"></a></div><h2 id="有效性"><a class="doc-anchor" href="#%E6%9C%89%E6%95%88%E6%80%A7">§</a><a id="validity"></a>有效性</h2>
 <p><code>MaybeUninit&lt;T&gt;</code> 没有有效性要求——任何长度合适的<a href="../../reference/memory-model.html#bytes">字节</a>
 序列，不管已经初始化还是未初始化，都是一种有效的
 表示形式。</p>
@@ -222,9 +222,9 @@ issue</a>）。随着时间推移，
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">fn </span>identity(t: T) -&gt; T {
     <span class="kw">unsafe </span>{
         <span class="kw">let </span>u: MaybeUninit&lt;[u8; size_of::&lt;T&gt;()]&gt; = transmute(t);
-        transmute(u) <span class="comment">// OK.
+        transmute(u) <span class="comment">// 没问题。
     </span>}
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23%5Ballow(unused_extern_crates)%5D%0Aextern+crate+r%23core;%0Afn+main()+%7B%0A++++use+core::mem::%7BMaybeUninit,+transmute%7D;%0A++++struct+T;%0A++++fn+identity(t:+T)+-%3E+T+%7B%0A++++++++unsafe+%7B%0A++++++++++++let+u:+MaybeUninit%3C%5Bu8;+size_of::%3CT%3E()%5D%3E+=+transmute(t);%0A++++++++++++transmute(u)+//+OK.%0A++++++++%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23%5Ballow(unused_extern_crates)%5D%0Aextern+crate+r%23core;%0Afn+main()+%7B%0A++++use+core::mem::%7BMaybeUninit,+transmute%7D;%0A++++struct+T;%0A++++fn+identity(t:+T)+-%3E+T+%7B%0A++++++++unsafe+%7B%0A++++++++++++let+u:+MaybeUninit%3C%5Bu8;+size_of::%3CT%3E()%5D%3E+=+transmute(t);%0A++++++++++++transmute(u)+//+%E6%B2%A1%E9%97%AE%E9%A2%98%E3%80%82%0A++++++++%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
 <p>注意：复制一个含有引用的值时，可能会隐式地重新借用（reborrow，以原引用为基础再借一次）这些引用，
 这样一来，返回值的来源（指针附带的内存访问权限信息）可能不同于原值。
 即使是直接返回传入值的恒等函数，也是一样：</p>
@@ -245,9 +245,9 @@ issue</a>）。随着时间推移，
 <span class="kw">fn </span>unsound_identity(t: T) -&gt; T {
     <span class="kw">unsafe </span>{
         <span class="kw">let </span>u: MaybeUninit&lt;U&gt; = transmute(t);
-        transmute(u) <span class="comment">// UB.
+        transmute(u) <span class="comment">// 未定义行为（UB）。
     </span>}
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23%5Ballow(unused_extern_crates)%5D%0Aextern+crate+r%23core;%0Afn+main()+%7B%0A++++use+core::mem::%7BMaybeUninit,+transmute%7D;%0A++++%23%5Brepr(C)%5D+struct+T(%5Bu8;+4%5D);%0A++++%23%5Brepr(C)%5D+struct+U(u8,+u16);%0A++++fn+unsound_identity(t:+T)+-%3E+T+%7B%0A++++++++unsafe+%7B%0A++++++++++++let+u:+MaybeUninit%3CU%3E+=+transmute(t);%0A++++++++++++transmute(u)+//+UB.%0A++++++++%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23%5Ballow(unused_extern_crates)%5D%0Aextern+crate+r%23core;%0Afn+main()+%7B%0A++++use+core::mem::%7BMaybeUninit,+transmute%7D;%0A++++%23%5Brepr(C)%5D+struct+T(%5Bu8;+4%5D);%0A++++%23%5Brepr(C)%5D+struct+U(u8,+u16);%0A++++fn+unsound_identity(t:+T)+-%3E+T+%7B%0A++++++++unsafe+%7B%0A++++++++++++let+u:+MaybeUninit%3CU%3E+=+transmute(t);%0A++++++++++++transmute(u)+//+%E6%9C%AA%E5%AE%9A%E4%B9%89%E8%A1%8C%E4%B8%BA%EF%BC%88UB%EF%BC%89%E3%80%82%0A++++++++%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
 <p>反过来，下面的做法符合安全要求，因为 <code>T</code> 允许值的表示中
 有未初始化的字节。不过，来回转换可能会改变这个值：</p>
 
@@ -255,11 +255,11 @@ issue</a>）。随着时间推移，
 <span class="attr">#[repr(C)] </span><span class="kw">struct </span>U(u8, u16);
 <span class="kw">fn </span>non_identity(t: T) -&gt; T {
     <span class="kw">unsafe </span>{
-        <span class="comment">// May lose an initialized byte.
+        <span class="comment">// 可能会丢失一个已初始化的字节。
         </span><span class="kw">let </span>u: MaybeUninit&lt;U&gt; = transmute(t);
         transmute(u)
     }
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23%5Ballow(unused_extern_crates)%5D%0Aextern+crate+r%23core;%0Afn+main()+%7B%0A++++use+core::mem::%7BMaybeUninit,+transmute%7D;%0A++++%23%5Brepr(C)%5D+struct+T(MaybeUninit%3C%5Bu8;+4%5D%3E);%0A++++%23%5Brepr(C)%5D+struct+U(u8,+u16);%0A++++fn+non_identity(t:+T)+-%3E+T+%7B%0A++++++++unsafe+%7B%0A++++++++++++//+May+lose+an+initialized+byte.%0A++++++++++++let+u:+MaybeUninit%3CU%3E+=+transmute(t);%0A++++++++++++transmute(u)%0A++++++++%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div></div></details><h2 id="implementations" class="section-header">Implementations<a href="#implementations" class="anchor">§</a></h2><div id="implementations-list"><details class="toggle implementors-toggle" open><summary><section id="impl-MaybeUninit%3CT%3E" class="impl"><a class="src rightside" href="../../src/core/mem/maybe_uninit.rs.html#384-1153">Source</a><a href="#impl-MaybeUninit%3CT%3E" class="anchor">§</a><h3 class="code-header">impl&lt;T&gt; <a class="union" href="union.MaybeUninit.html" title="union core::mem::MaybeUninit">MaybeUninit</a>&lt;T&gt;</h3></section></summary><div class="impl-items"><details class="toggle method-toggle" open><summary><section id="method.new" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.36.0, const since 1.36.0">1.36.0 (const: 1.36.0)</span> · <a class="src" href="../../src/core/mem/maybe_uninit.rs.html#406-408">Source</a></span><h4 class="code-header">pub const fn <a href="#method.new" class="fn">new</a>(val: T) -&gt; <a class="union" href="union.MaybeUninit.html" title="union core::mem::MaybeUninit">MaybeUninit</a>&lt;T&gt;</h4></section></summary><div class="docblock"><p>用给定值初始化并创建一个新的 <code>MaybeUninit&lt;T&gt;</code>。
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23%5Ballow(unused_extern_crates)%5D%0Aextern+crate+r%23core;%0Afn+main()+%7B%0A++++use+core::mem::%7BMaybeUninit,+transmute%7D;%0A++++%23%5Brepr(C)%5D+struct+T(MaybeUninit%3C%5Bu8;+4%5D%3E);%0A++++%23%5Brepr(C)%5D+struct+U(u8,+u16);%0A++++fn+non_identity(t:+T)+-%3E+T+%7B%0A++++++++unsafe+%7B%0A++++++++++++//+%E5%8F%AF%E8%83%BD%E4%BC%9A%E4%B8%A2%E5%A4%B1%E4%B8%80%E4%B8%AA%E5%B7%B2%E5%88%9D%E5%A7%8B%E5%8C%96%E7%9A%84%E5%AD%97%E8%8A%82%E3%80%82%0A++++++++++++let+u:+MaybeUninit%3CU%3E+=+transmute(t);%0A++++++++++++transmute(u)%0A++++++++%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div></div></details><h2 id="implementations" class="section-header">Implementations<a href="#implementations" class="anchor">§</a></h2><div id="implementations-list"><details class="toggle implementors-toggle" open><summary><section id="impl-MaybeUninit%3CT%3E" class="impl"><a class="src rightside" href="../../src/core/mem/maybe_uninit.rs.html#384-1153">Source</a><a href="#impl-MaybeUninit%3CT%3E" class="anchor">§</a><h3 class="code-header">impl&lt;T&gt; <a class="union" href="union.MaybeUninit.html" title="union core::mem::MaybeUninit">MaybeUninit</a>&lt;T&gt;</h3></section></summary><div class="impl-items"><details class="toggle method-toggle" open><summary><section id="method.new" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.36.0, const since 1.36.0">1.36.0 (const: 1.36.0)</span> · <a class="src" href="../../src/core/mem/maybe_uninit.rs.html#406-408">Source</a></span><h4 class="code-header">pub const fn <a href="#method.new" class="fn">new</a>(val: T) -&gt; <a class="union" href="union.MaybeUninit.html" title="union core::mem::MaybeUninit">MaybeUninit</a>&lt;T&gt;</h4></section></summary><div class="docblock"><p>用给定值初始化并创建一个新的 <code>MaybeUninit&lt;T&gt;</code>。
 可以安全地对这个函数的返回值调用 <a href="union.MaybeUninit.html#method.assume_init" title="method core::mem::MaybeUninit::assume_init"><code>assume_init</code></a>。</p>
 <p>注意：销毁 <code>MaybeUninit&lt;T&gt;</code> 时，绝不会运行 <code>T</code> 的析构代码（用来清理值的代码）。
 如果 <code>T</code> 已初始化，你得负责让它得到清理。</p>
@@ -303,8 +303,8 @@ issue</a>）。随着时间推移，
 
 <span class="kw">let </span>x = MaybeUninit::&lt;(u8, NotZero)&gt;::zeroed();
 <span class="kw">let </span>x = <span class="kw">unsafe </span>{ x.assume_init() };
-<span class="comment">// Inside a pair, we create a `NotZero` that does not have a valid discriminant.
-// This is undefined behavior. ⚠️</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::mem::MaybeUninit;%0A++++%0A++++enum+NotZero+%7B+One+=+1,+Two+=+2+%7D%0A++++%0A++++let+x+=+MaybeUninit::%3C(u8,+NotZero)%3E::zeroed();%0A++++let+x+=+unsafe+%7B+x.assume_init()+%7D;%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.write" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.55.0, const since 1.85.0">1.55.0 (const: 1.85.0)</span> · <a class="src" href="../../src/core/mem/maybe_uninit.rs.html#574-578">Source</a></span><h4 class="code-header">pub const fn <a href="#method.write" class="fn">write</a>(&amp;mut self, val: T) -&gt; <a class="primitive" href="../primitive.reference.html">&amp;mut T</a></h4></section></summary><div class="docblock"><p>设置 <code>MaybeUninit&lt;T&gt;</code> 中的值。</p>
+<span class="comment">// 在这个 pair（一对值）里，我们创建了一个没有有效判别值（discriminant）的 `NotZero`。
+// 这是未定义行为。⚠️</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::mem::MaybeUninit;%0A++++%0A++++enum+NotZero+%7B+One+=+1,+Two+=+2+%7D%0A++++%0A++++let+x+=+MaybeUninit::%3C(u8,+NotZero)%3E::zeroed();%0A++++let+x+=+unsafe+%7B+x.assume_init()+%7D;%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.write" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.55.0, const since 1.85.0">1.55.0 (const: 1.85.0)</span> · <a class="src" href="../../src/core/mem/maybe_uninit.rs.html#574-578">Source</a></span><h4 class="code-header">pub const fn <a href="#method.write" class="fn">write</a>(&amp;mut self, val: T) -&gt; <a class="primitive" href="../primitive.reference.html">&amp;mut T</a></h4></section></summary><div class="docblock"><p>设置 <code>MaybeUninit&lt;T&gt;</code> 中的值。</p>
 <p>这会覆盖旧值，但不销毁它。所以别调用两次，
 除非你有意跳过析构函数（清理旧值的函数）。
 为方便使用，这还会返回一个可变引用（可以通过它修改值），
@@ -326,13 +326,13 @@ issue</a>）。随着时间推移，
 
 {
     <span class="kw">let </span>hello = x.write((<span class="kw-2">&amp;</span><span class="string">b"Hello, world!"</span>).to_vec());
-    <span class="comment">// Setting hello does not leak prior allocations, but drops them
+    <span class="comment">// 重新设置 hello 不会让之前分配的内存泄漏，而是会丢弃它们
     </span><span class="kw-2">*</span>hello = (<span class="kw-2">&amp;</span><span class="string">b"Hello"</span>).to_vec();
     hello[<span class="number">0</span>] = <span class="string">'h' </span><span class="kw">as </span>u8;
 }
-<span class="comment">// x is initialized now:
+<span class="comment">// 现在 x 已经初始化了：
 </span><span class="kw">let </span>s = <span class="kw">unsafe </span>{ x.assume_init() };
-<span class="macro">assert_eq!</span>(<span class="string">b"hello"</span>, s.as_slice());</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::mem::MaybeUninit;%0A++++%0A++++let+mut+x+=+MaybeUninit::%3CVec%3Cu8%3E%3E::uninit();%0A++++%0A++++%7B%0A++++++++let+hello+=+x.write((%26b%22Hello,+world!%22).to_vec());%0A++++++++//+Setting+hello+does+not+leak+prior+allocations,+but+drops+them%0A++++++++*hello+=+(%26b%22Hello%22).to_vec();%0A++++++++hello%5B0%5D+=+'h'+as+u8;%0A++++%7D%0A++++//+x+is+initialized+now:%0A++++let+s+=+unsafe+%7B+x.assume_init()+%7D;%0A++++assert_eq!(b%22hello%22,+s.as_slice());%0A%7D&amp;edition=2024"></a></div>
+<span class="macro">assert_eq!</span>(<span class="string">b"hello"</span>, s.as_slice());</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::mem::MaybeUninit;%0A++++%0A++++let+mut+x+=+MaybeUninit::%3CVec%3Cu8%3E%3E::uninit();%0A++++%0A++++%7B%0A++++++++let+hello+=+x.write((%26b%22Hello,+world!%22).to_vec());%0A++++++++//+%E9%87%8D%E6%96%B0%E8%AE%BE%E7%BD%AE+hello+%E4%B8%8D%E4%BC%9A%E8%AE%A9%E4%B9%8B%E5%89%8D%E5%88%86%E9%85%8D%E7%9A%84%E5%86%85%E5%AD%98%E6%B3%84%E6%BC%8F%EF%BC%8C%E8%80%8C%E6%98%AF%E4%BC%9A%E4%B8%A2%E5%BC%83%E5%AE%83%E4%BB%AC%0A++++++++*hello+=+(%26b%22Hello%22).to_vec();%0A++++++++hello%5B0%5D+=+'h'+as+u8;%0A++++%7D%0A++++//+%E7%8E%B0%E5%9C%A8+x+%E5%B7%B2%E7%BB%8F%E5%88%9D%E5%A7%8B%E5%8C%96%E4%BA%86%EF%BC%9A%0A++++let+s+=+unsafe+%7B+x.assume_init()+%7D;%0A++++assert_eq!(b%22hello%22,+s.as_slice());%0A%7D&amp;edition=2024"></a></div>
 <p>这样使用这个方法会造成泄漏（不再用的内存没有被释放）：</p>
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::mem::MaybeUninit;
@@ -340,10 +340,10 @@ issue</a>）。随着时间推移，
 <span class="kw">let </span><span class="kw-2">mut </span>x = MaybeUninit::&lt;String&gt;::uninit();
 
 x.write(<span class="string">"Hello"</span>.to_string());
-<span class="comment">// This leaks the contained string:
+<span class="comment">// 这会让里面包含的字符串泄漏：
 </span>x.write(<span class="string">"hello"</span>.to_string());
-<span class="comment">// x is initialized now:
-</span><span class="kw">let </span>s = <span class="kw">unsafe </span>{ x.assume_init() };</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::mem::MaybeUninit;%0A++++%0A++++let+mut+x+=+MaybeUninit::%3CString%3E::uninit();%0A++++%0A++++x.write(%22Hello%22.to_string());%0A++++//+FIXME(https://github.com/rust-lang/miri/issues/3670):%0A++++//+use+-Zmiri-disable-leak-check+instead+of+unleaking+in+tests+meant+to+leak.%0A++++unsafe+%7B+MaybeUninit::assume_init_drop(%26mut+x);+%7D%0A++++//+This+leaks+the+contained+string:%0A++++x.write(%22hello%22.to_string());%0A++++//+x+is+initialized+now:%0A++++let+s+=+unsafe+%7B+x.assume_init()+%7D;%0A%7D&amp;edition=2024"></a></div>
+<span class="comment">// 现在 x 已经初始化了：
+</span><span class="kw">let </span>s = <span class="kw">unsafe </span>{ x.assume_init() };</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::mem::MaybeUninit;%0A++++%0A++++let+mut+x+=+MaybeUninit::%3CString%3E::uninit();%0A++++%0A++++x.write(%22Hello%22.to_string());%0A++++//+FIXME(https://github.com/rust-lang/miri/issues/3670):%0A++++//+use+-Zmiri-disable-leak-check+instead+of+unleaking+in+tests+meant+to+leak.%0A++++unsafe+%7B+MaybeUninit::assume_init_drop(%26mut+x);+%7D%0A++++//+%E8%BF%99%E4%BC%9A%E8%AE%A9%E9%87%8C%E9%9D%A2%E5%8C%85%E5%90%AB%E7%9A%84%E5%AD%97%E7%AC%A6%E4%B8%B2%E6%B3%84%E6%BC%8F%EF%BC%9A%0A++++x.write(%22hello%22.to_string());%0A++++//+%E7%8E%B0%E5%9C%A8+x+%E5%B7%B2%E7%BB%8F%E5%88%9D%E5%A7%8B%E5%8C%96%E4%BA%86%EF%BC%9A%0A++++let+s+=+unsafe+%7B+x.assume_init()+%7D;%0A%7D&amp;edition=2024"></a></div>
 <p>在某些情况下，可以用这个方法来避免写 unsafe 代码（不安全代码）。下面的示例
 展示了一个固定大小的 arena（事先划好的一整块内存，对象都放在里面）的部分实现，它借出的是
 被固定的引用（留在内存中的同一个位置，不能移动）。
@@ -380,16 +380,16 @@ x.write(<span class="string">"Hello"</span>.to_string());
 
 <span class="kw">let </span><span class="kw-2">mut </span>x = MaybeUninit::&lt;Vec&lt;u32&gt;&gt;::uninit();
 x.write(<span class="macro">vec!</span>[<span class="number">0</span>, <span class="number">1</span>, <span class="number">2</span>]);
-<span class="comment">// Create a reference into the `MaybeUninit&lt;T&gt;`. This is okay because we initialized it.
+<span class="comment">// 创建一个指向 `MaybeUninit&lt;T&gt;` 内部的引用。这没问题，因为我们已经初始化它了。
 </span><span class="kw">let </span>x_vec = <span class="kw">unsafe </span>{ <span class="kw-2">&amp;*</span>x.as_ptr() };
-<span class="macro">assert_eq!</span>(x_vec.len(), <span class="number">3</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::mem::MaybeUninit;%0A++++%0A++++let+mut+x+=+MaybeUninit::%3CVec%3Cu32%3E%3E::uninit();%0A++++x.write(vec!%5B0,+1,+2%5D);%0A++++//+Create+a+reference+into+the+%60MaybeUninit%3CT%3E%60.+This+is+okay+because+we+initialized+it.%0A++++let+x_vec+=+unsafe+%7B+%26*x.as_ptr()+%7D;%0A++++assert_eq!(x_vec.len(),+3);%0A++++//+Prevent+leaks+for+Miri%0A++++unsafe+%7B+MaybeUninit::assume_init_drop(%26mut+x);+%7D%0A%7D&amp;edition=2024"></a></div>
+<span class="macro">assert_eq!</span>(x_vec.len(), <span class="number">3</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::mem::MaybeUninit;%0A++++%0A++++let+mut+x+=+MaybeUninit::%3CVec%3Cu32%3E%3E::uninit();%0A++++x.write(vec!%5B0,+1,+2%5D);%0A++++//+%E5%88%9B%E5%BB%BA%E4%B8%80%E4%B8%AA%E6%8C%87%E5%90%91+%60MaybeUninit%3CT%3E%60+%E5%86%85%E9%83%A8%E7%9A%84%E5%BC%95%E7%94%A8%E3%80%82%E8%BF%99%E6%B2%A1%E9%97%AE%E9%A2%98%EF%BC%8C%E5%9B%A0%E4%B8%BA%E6%88%91%E4%BB%AC%E5%B7%B2%E7%BB%8F%E5%88%9D%E5%A7%8B%E5%8C%96%E5%AE%83%E4%BA%86%E3%80%82%0A++++let+x_vec+=+unsafe+%7B+%26*x.as_ptr()+%7D;%0A++++assert_eq!(x_vec.len(),+3);%0A++++//+Prevent+leaks+for+Miri%0A++++unsafe+%7B+MaybeUninit::assume_init_drop(%26mut+x);+%7D%0A%7D&amp;edition=2024"></a></div>
 <p>这个方法的<em>错误</em>用法：</p>
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::mem::MaybeUninit;
 
 <span class="kw">let </span>x = MaybeUninit::&lt;Vec&lt;u32&gt;&gt;::uninit();
 <span class="kw">let </span>x_vec = <span class="kw">unsafe </span>{ <span class="kw-2">&amp;*</span>x.as_ptr() };
-<span class="comment">// We have created a reference to an uninitialized vector! This is undefined behavior. ⚠️</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::mem::MaybeUninit;%0A++++%0A++++let+x+=+MaybeUninit::%3CVec%3Cu32%3E%3E::uninit();%0A++++let+x_vec+=+unsafe+%7B+%26*x.as_ptr()+%7D;%0A%7D&amp;edition=2024"></a></div>
+<span class="comment">// 我们创建了一个指向未初始化向量的引用！这是未定义行为。⚠️</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::mem::MaybeUninit;%0A++++%0A++++let+x+=+MaybeUninit::%3CVec%3Cu32%3E%3E::uninit();%0A++++let+x_vec+=+unsafe+%7B+%26*x.as_ptr()+%7D;%0A%7D&amp;edition=2024"></a></div>
 <p>（注意：关于“指向未初始化数据的引用”的规则还没有最终确定，
 但在确定之前，最好避免使用这样的引用。）</p>
 </div></details><details class="toggle method-toggle" open><summary><section id="method.as_mut_ptr" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.36.0, const since 1.83.0">1.36.0 (const: 1.83.0)</span> · <a class="src" href="../../src/core/mem/maybe_uninit.rs.html#659-662">Source</a></span><h4 class="code-header">pub const fn <a href="#method.as_mut_ptr" class="fn">as_mut_ptr</a>(&amp;mut self) -&gt; <a class="primitive" href="../primitive.pointer.html">*mut T</a></h4></section></summary><div class="docblock"><p>取得一个指向里面装的值的可变指针。从这个指针读取数据，或者把它变成引用，
@@ -401,18 +401,18 @@ x.write(<span class="macro">vec!</span>[<span class="number">0</span>, <span cla
 
 <span class="kw">let </span><span class="kw-2">mut </span>x = MaybeUninit::&lt;Vec&lt;u32&gt;&gt;::uninit();
 x.write(<span class="macro">vec!</span>[<span class="number">0</span>, <span class="number">1</span>, <span class="number">2</span>]);
-<span class="comment">// Create a reference into the `MaybeUninit&lt;Vec&lt;u32&gt;&gt;`.
-// This is okay because we initialized it.
+<span class="comment">// 创建一个指向 `MaybeUninit&lt;Vec&lt;u32&gt;&gt;` 内部的引用。
+// 这没问题，因为我们已经初始化它了。
 </span><span class="kw">let </span>x_vec = <span class="kw">unsafe </span>{ <span class="kw-2">&amp;mut *</span>x.as_mut_ptr() };
 x_vec.push(<span class="number">3</span>);
-<span class="macro">assert_eq!</span>(x_vec.len(), <span class="number">4</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::mem::MaybeUninit;%0A++++%0A++++let+mut+x+=+MaybeUninit::%3CVec%3Cu32%3E%3E::uninit();%0A++++x.write(vec!%5B0,+1,+2%5D);%0A++++//+Create+a+reference+into+the+%60MaybeUninit%3CVec%3Cu32%3E%3E%60.%0A++++//+This+is+okay+because+we+initialized+it.%0A++++let+x_vec+=+unsafe+%7B+%26mut+*x.as_mut_ptr()+%7D;%0A++++x_vec.push(3);%0A++++assert_eq!(x_vec.len(),+4);%0A++++//+Prevent+leaks+for+Miri%0A++++unsafe+%7B+MaybeUninit::assume_init_drop(%26mut+x);+%7D%0A%7D&amp;edition=2024"></a></div>
+<span class="macro">assert_eq!</span>(x_vec.len(), <span class="number">4</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::mem::MaybeUninit;%0A++++%0A++++let+mut+x+=+MaybeUninit::%3CVec%3Cu32%3E%3E::uninit();%0A++++x.write(vec!%5B0,+1,+2%5D);%0A++++//+%E5%88%9B%E5%BB%BA%E4%B8%80%E4%B8%AA%E6%8C%87%E5%90%91+%60MaybeUninit%3CVec%3Cu32%3E%3E%60+%E5%86%85%E9%83%A8%E7%9A%84%E5%BC%95%E7%94%A8%E3%80%82%0A++++//+%E8%BF%99%E6%B2%A1%E9%97%AE%E9%A2%98%EF%BC%8C%E5%9B%A0%E4%B8%BA%E6%88%91%E4%BB%AC%E5%B7%B2%E7%BB%8F%E5%88%9D%E5%A7%8B%E5%8C%96%E5%AE%83%E4%BA%86%E3%80%82%0A++++let+x_vec+=+unsafe+%7B+%26mut+*x.as_mut_ptr()+%7D;%0A++++x_vec.push(3);%0A++++assert_eq!(x_vec.len(),+4);%0A++++//+Prevent+leaks+for+Miri%0A++++unsafe+%7B+MaybeUninit::assume_init_drop(%26mut+x);+%7D%0A%7D&amp;edition=2024"></a></div>
 <p>这个方法的<em>错误</em>用法：</p>
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::mem::MaybeUninit;
 
 <span class="kw">let </span><span class="kw-2">mut </span>x = MaybeUninit::&lt;Vec&lt;u32&gt;&gt;::uninit();
 <span class="kw">let </span>x_vec = <span class="kw">unsafe </span>{ <span class="kw-2">&amp;mut *</span>x.as_mut_ptr() };
-<span class="comment">// We have created a reference to an uninitialized vector! This is undefined behavior. ⚠️</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::mem::MaybeUninit;%0A++++%0A++++let+mut+x+=+MaybeUninit::%3CVec%3Cu32%3E%3E::uninit();%0A++++let+x_vec+=+unsafe+%7B+%26mut+*x.as_mut_ptr()+%7D;%0A%7D&amp;edition=2024"></a></div>
+<span class="comment">// 我们创建了一个指向未初始化向量的引用！这是未定义行为。⚠️</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::mem::MaybeUninit;%0A++++%0A++++let+mut+x+=+MaybeUninit::%3CVec%3Cu32%3E%3E::uninit();%0A++++let+x_vec+=+unsafe+%7B+%26mut+*x.as_mut_ptr()+%7D;%0A%7D&amp;edition=2024"></a></div>
 <p>（注意：关于“指向未初始化数据的引用”的规则还没有最终确定，
 但在确定之前，最好避免使用这样的引用。）</p>
 </div></details><details class="toggle method-toggle" open><summary><section id="method.assume_init" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.36.0, const since 1.59.0">1.36.0 (const: 1.59.0)</span> · <a class="src" href="../../src/core/mem/maybe_uninit.rs.html#722-731">Source</a></span><h4 class="code-header">pub const unsafe fn <a href="#method.assume_init" class="fn">assume_init</a>(self) -&gt; T</h4></section></summary><div class="docblock"><p>从 <code>MaybeUninit&lt;T&gt;</code> 容器里取出值。这是一个确保数据会被
@@ -448,7 +448,7 @@ x.write(<span class="bool-val">true</span>);
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::mem::MaybeUninit;
 
-<span class="kw">let </span>x: i32 = <span class="kw">unsafe </span>{ MaybeUninit::uninit().assume_init() }; <span class="comment">// undefined behavior! ⚠️</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Ballow(invalid_value)%5D%0A%0Afn+main()+%7B%0A++++use+std::mem::MaybeUninit;%0A++++%0A++++let+x:+i32+=+unsafe+%7B+MaybeUninit::uninit().assume_init()+%7D;%0A%7D&amp;edition=2024"></a></div>
+<span class="kw">let </span>x: i32 = <span class="kw">unsafe </span>{ MaybeUninit::uninit().assume_init() }; <span class="comment">// 未定义行为！⚠️</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Ballow(invalid_value)%5D%0A%0Afn+main()+%7B%0A++++use+std::mem::MaybeUninit;%0A++++%0A++++let+x:+i32+=+unsafe+%7B+MaybeUninit::uninit().assume_init()+%7D;%0A%7D&amp;edition=2024"></a></div>
 <p>更多示例可以看[类型文档][#examples]。</p>
 </div></details><details class="toggle method-toggle" open><summary><section id="method.assume_init_read" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.60.0, const since 1.75.0">1.60.0 (const: 1.75.0)</span> · <a class="src" href="../../src/core/mem/maybe_uninit.rs.html#794-801">Source</a></span><h4 class="code-header">pub const unsafe fn <a href="#method.assume_init_read" class="fn">assume_init_read</a>(&amp;self) -&gt; T</h4></section></summary><div class="docblock"><p>读取 <code>MaybeUninit&lt;T&gt;</code> 容器里的值。得到的 <code>T</code> 会
 按通常的方式被销毁。</p>
@@ -473,16 +473,16 @@ x.write(<span class="bool-val">true</span>);
 <span class="kw">let </span><span class="kw-2">mut </span>x = MaybeUninit::&lt;u32&gt;::uninit();
 x.write(<span class="number">13</span>);
 <span class="kw">let </span>x1 = <span class="kw">unsafe </span>{ x.assume_init_read() };
-<span class="comment">// `u32` is `Copy`, so we may read multiple times.
+<span class="comment">// `u32` 是 `Copy`（可以按位复制的类型），所以我们可以多次读取。
 </span><span class="kw">let </span>x2 = <span class="kw">unsafe </span>{ x.assume_init_read() };
 <span class="macro">assert_eq!</span>(x1, x2);
 
 <span class="kw">let </span><span class="kw-2">mut </span>x = MaybeUninit::&lt;<span class="prelude-ty">Option</span>&lt;Vec&lt;u32&gt;&gt;&gt;::uninit();
 x.write(<span class="prelude-val">None</span>);
 <span class="kw">let </span>x1 = <span class="kw">unsafe </span>{ x.assume_init_read() };
-<span class="comment">// Duplicating a `None` value is okay, so we may read multiple times.
+<span class="comment">// 复制一个 `None` 值没有问题，所以我们可以多次读取。
 </span><span class="kw">let </span>x2 = <span class="kw">unsafe </span>{ x.assume_init_read() };
-<span class="macro">assert_eq!</span>(x1, x2);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::mem::MaybeUninit;%0A++++%0A++++let+mut+x+=+MaybeUninit::%3Cu32%3E::uninit();%0A++++x.write(13);%0A++++let+x1+=+unsafe+%7B+x.assume_init_read()+%7D;%0A++++//+%60u32%60+is+%60Copy%60,+so+we+may+read+multiple+times.%0A++++let+x2+=+unsafe+%7B+x.assume_init_read()+%7D;%0A++++assert_eq!(x1,+x2);%0A++++%0A++++let+mut+x+=+MaybeUninit::%3COption%3CVec%3Cu32%3E%3E%3E::uninit();%0A++++x.write(None);%0A++++let+x1+=+unsafe+%7B+x.assume_init_read()+%7D;%0A++++//+Duplicating+a+%60None%60+value+is+okay,+so+we+may+read+multiple+times.%0A++++let+x2+=+unsafe+%7B+x.assume_init_read()+%7D;%0A++++assert_eq!(x1,+x2);%0A%7D&amp;edition=2024"></a></div>
+<span class="macro">assert_eq!</span>(x1, x2);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::mem::MaybeUninit;%0A++++%0A++++let+mut+x+=+MaybeUninit::%3Cu32%3E::uninit();%0A++++x.write(13);%0A++++let+x1+=+unsafe+%7B+x.assume_init_read()+%7D;%0A++++//+%60u32%60+%E6%98%AF+%60Copy%60%EF%BC%88%E5%8F%AF%E4%BB%A5%E6%8C%89%E4%BD%8D%E5%A4%8D%E5%88%B6%E7%9A%84%E7%B1%BB%E5%9E%8B%EF%BC%89%EF%BC%8C%E6%89%80%E4%BB%A5%E6%88%91%E4%BB%AC%E5%8F%AF%E4%BB%A5%E5%A4%9A%E6%AC%A1%E8%AF%BB%E5%8F%96%E3%80%82%0A++++let+x2+=+unsafe+%7B+x.assume_init_read()+%7D;%0A++++assert_eq!(x1,+x2);%0A++++%0A++++let+mut+x+=+MaybeUninit::%3COption%3CVec%3Cu32%3E%3E%3E::uninit();%0A++++x.write(None);%0A++++let+x1+=+unsafe+%7B+x.assume_init_read()+%7D;%0A++++//+%E5%A4%8D%E5%88%B6%E4%B8%80%E4%B8%AA+%60None%60+%E5%80%BC%E6%B2%A1%E6%9C%89%E9%97%AE%E9%A2%98%EF%BC%8C%E6%89%80%E4%BB%A5%E6%88%91%E4%BB%AC%E5%8F%AF%E4%BB%A5%E5%A4%9A%E6%AC%A1%E8%AF%BB%E5%8F%96%E3%80%82%0A++++let+x2+=+unsafe+%7B+x.assume_init_read()+%7D;%0A++++assert_eq!(x1,+x2);%0A%7D&amp;edition=2024"></a></div>
 <p>这个方法的<em>错误</em>用法：</p>
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::mem::MaybeUninit;
@@ -491,8 +491,8 @@ x.write(<span class="prelude-val">None</span>);
 x.write(<span class="prelude-val">Some</span>(<span class="macro">vec!</span>[<span class="number">0</span>, <span class="number">1</span>, <span class="number">2</span>]));
 <span class="kw">let </span>x1 = <span class="kw">unsafe </span>{ x.assume_init_read() };
 <span class="kw">let </span>x2 = <span class="kw">unsafe </span>{ x.assume_init_read() };
-<span class="comment">// We now created two copies of the same vector, leading to a double-free ⚠️ when
-// they both get dropped!</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::mem::MaybeUninit;%0A++++%0A++++let+mut+x+=+MaybeUninit::%3COption%3CVec%3Cu32%3E%3E%3E::uninit();%0A++++x.write(Some(vec!%5B0,+1,+2%5D));%0A++++let+x1+=+unsafe+%7B+x.assume_init_read()+%7D;%0A++++let+x2+=+unsafe+%7B+x.assume_init_read()+%7D;%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.assume_init_drop" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.60.0, const unstable">1.60.0 (const: <a href="https://github.com/rust-lang/rust/issues/109342" title="Tracking issue for const_drop_in_place">unstable</a>)</span> · <a class="src" href="../../src/core/mem/maybe_uninit.rs.html#826-834">Source</a></span><h4 class="code-header">pub unsafe fn <a href="#method.assume_init_drop" class="fn">assume_init_drop</a>(&amp;mut self)</h4></section></summary><div class="docblock"><p>在原地销毁里面装的值。</p>
+<span class="comment">// 现在我们创建了同一个向量的两份副本，于是当它们两个都被
+// 丢弃时，就会发生重复释放（double-free）⚠️！</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::mem::MaybeUninit;%0A++++%0A++++let+mut+x+=+MaybeUninit::%3COption%3CVec%3Cu32%3E%3E%3E::uninit();%0A++++x.write(Some(vec!%5B0,+1,+2%5D));%0A++++let+x1+=+unsafe+%7B+x.assume_init_read()+%7D;%0A++++let+x2+=+unsafe+%7B+x.assume_init_read()+%7D;%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.assume_init_drop" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.60.0, const unstable">1.60.0 (const: <a href="https://github.com/rust-lang/rust/issues/109342" title="Tracking issue for const_drop_in_place">unstable</a>)</span> · <a class="src" href="../../src/core/mem/maybe_uninit.rs.html#826-834">Source</a></span><h4 class="code-header">pub unsafe fn <a href="#method.assume_init_drop" class="fn">assume_init_drop</a>(&amp;mut self)</h4></section></summary><div class="docblock"><p>在原地销毁里面装的值。</p>
 <p>如果你拥有这个 <code>MaybeUninit</code> 的所有权，也可以改用
 <a href="union.MaybeUninit.html#method.assume_init" title="method core::mem::MaybeUninit::assume_init"><code>assume_init</code></a>。</p>
 <h5 id="安全要求-2"><a class="doc-anchor" href="#%E5%AE%89%E5%85%A8%E8%A6%81%E6%B1%82-2">§</a><a id="safety"></a>安全要求</h5>
@@ -519,28 +519,28 @@ x.write(<span class="prelude-val">Some</span>(<span class="macro">vec!</span>[<s
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::mem::MaybeUninit;
 
 <span class="kw">let </span><span class="kw-2">mut </span>x = MaybeUninit::&lt;Vec&lt;u32&gt;&gt;::uninit();
-<span class="comment">// Initialize `x`:
+<span class="comment">// 初始化 `x`：
 </span>x.write(<span class="macro">vec!</span>[<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>]);
-<span class="comment">// Now that our `MaybeUninit&lt;_&gt;` is known to be initialized, it is okay to
-// create a shared reference to it:
+<span class="comment">// 既然已经知道我们的 `MaybeUninit&lt;_&gt;` 初始化好了，就可以
+// 创建一个指向它的共享引用：
 </span><span class="kw">let </span>x: <span class="kw-2">&amp;</span>Vec&lt;u32&gt; = <span class="kw">unsafe </span>{
-    <span class="comment">// SAFETY: `x` has been initialized.
+    <span class="comment">// SAFETY: `x` 已经初始化了。
     </span>x.assume_init_ref()
 };
-<span class="macro">assert_eq!</span>(x, <span class="kw-2">&amp;</span><span class="macro">vec!</span>[<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>]);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::mem::MaybeUninit;%0A++++%0A++++let+mut+x+=+MaybeUninit::%3CVec%3Cu32%3E%3E::uninit();%0A++++let+mut+x_mu+=+x;%0A++++let+mut+x+=+%26mut+x_mu;%0A++++//+Initialize+%60x%60:%0A++++x.write(vec!%5B1,+2,+3%5D);%0A++++//+Now+that+our+%60MaybeUninit%3C_%3E%60+is+known+to+be+initialized,+it+is+okay+to%0A++++//+create+a+shared+reference+to+it:%0A++++let+x:+%26Vec%3Cu32%3E+=+unsafe+%7B%0A++++++++//+SAFETY:+%60x%60+has+been+initialized.%0A++++++++x.assume_init_ref()%0A++++%7D;%0A++++assert_eq!(x,+%26vec!%5B1,+2,+3%5D);%0A++++//+Prevent+leaks+for+Miri%0A++++unsafe+%7B+MaybeUninit::assume_init_drop(%26mut+x_mu);+%7D%0A%7D&amp;edition=2024"></a></div><h6 id="这个方法的错误用法"><a class="doc-anchor" href="#%E8%BF%99%E4%B8%AA%E6%96%B9%E6%B3%95%E7%9A%84%E9%94%99%E8%AF%AF%E7%94%A8%E6%B3%95">§</a><a id="incorrect-usages-of-this-method"></a>这个方法的<em>错误</em>用法：</h6>
+<span class="macro">assert_eq!</span>(x, <span class="kw-2">&amp;</span><span class="macro">vec!</span>[<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>]);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::mem::MaybeUninit;%0A++++%0A++++let+mut+x+=+MaybeUninit::%3CVec%3Cu32%3E%3E::uninit();%0A++++let+mut+x_mu+=+x;%0A++++let+mut+x+=+%26mut+x_mu;%0A++++//+%E5%88%9D%E5%A7%8B%E5%8C%96+%60x%60%EF%BC%9A%0A++++x.write(vec!%5B1,+2,+3%5D);%0A++++//+%E6%97%A2%E7%84%B6%E5%B7%B2%E7%BB%8F%E7%9F%A5%E9%81%93%E6%88%91%E4%BB%AC%E7%9A%84+%60MaybeUninit%3C_%3E%60+%E5%88%9D%E5%A7%8B%E5%8C%96%E5%A5%BD%E4%BA%86%EF%BC%8C%E5%B0%B1%E5%8F%AF%E4%BB%A5%0A++++//+%E5%88%9B%E5%BB%BA%E4%B8%80%E4%B8%AA%E6%8C%87%E5%90%91%E5%AE%83%E7%9A%84%E5%85%B1%E4%BA%AB%E5%BC%95%E7%94%A8%EF%BC%9A%0A++++let+x:+%26Vec%3Cu32%3E+=+unsafe+%7B%0A++++++++//+SAFETY:+%60x%60+%E5%B7%B2%E7%BB%8F%E5%88%9D%E5%A7%8B%E5%8C%96%E4%BA%86%E3%80%82%0A++++++++x.assume_init_ref()%0A++++%7D;%0A++++assert_eq!(x,+%26vec!%5B1,+2,+3%5D);%0A++++//+Prevent+leaks+for+Miri%0A++++unsafe+%7B+MaybeUninit::assume_init_drop(%26mut+x_mu);+%7D%0A%7D&amp;edition=2024"></a></div><h6 id="这个方法的错误用法"><a class="doc-anchor" href="#%E8%BF%99%E4%B8%AA%E6%96%B9%E6%B3%95%E7%9A%84%E9%94%99%E8%AF%AF%E7%94%A8%E6%B3%95">§</a><a id="incorrect-usages-of-this-method"></a>这个方法的<em>错误</em>用法：</h6>
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::mem::MaybeUninit;
 
 <span class="kw">let </span>x = MaybeUninit::&lt;Vec&lt;u32&gt;&gt;::uninit();
 <span class="kw">let </span>x_vec: <span class="kw-2">&amp;</span>Vec&lt;u32&gt; = <span class="kw">unsafe </span>{ x.assume_init_ref() };
-<span class="comment">// We have created a reference to an uninitialized vector! This is undefined behavior. ⚠️</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::mem::MaybeUninit;%0A++++%0A++++let+x+=+MaybeUninit::%3CVec%3Cu32%3E%3E::uninit();%0A++++let+x_vec:+%26Vec%3Cu32%3E+=+unsafe+%7B+x.assume_init_ref()+%7D;%0A%7D&amp;edition=2024"></a></div>
+<span class="comment">// 我们创建了一个指向未初始化向量的引用！这是未定义行为。⚠️</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::mem::MaybeUninit;%0A++++%0A++++let+x+=+MaybeUninit::%3CVec%3Cu32%3E%3E::uninit();%0A++++let+x_vec:+%26Vec%3Cu32%3E+=+unsafe+%7B+x.assume_init_ref()+%7D;%0A%7D&amp;edition=2024"></a></div>
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::{cell::Cell, mem::MaybeUninit};
 
 <span class="kw">let </span>b = MaybeUninit::&lt;Cell&lt;bool&gt;&gt;::uninit();
-<span class="comment">// Initialize the `MaybeUninit` using `Cell::set`:
+<span class="comment">// 使用 `Cell::set` 初始化这个 `MaybeUninit`：
 </span><span class="kw">unsafe </span>{
     b.assume_init_ref().set(<span class="bool-val">true</span>);
     <span class="comment">//^^^^^^^^^^^^^^^ Reference to an uninitialized `Cell&lt;bool&gt;`: UB!
-</span>}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::%7Bcell::Cell,+mem::MaybeUninit%7D;%0A++++%0A++++let+b+=+MaybeUninit::%3CCell%3Cbool%3E%3E::uninit();%0A++++//+Initialize+the+%60MaybeUninit%60+using+%60Cell::set%60:%0A++++unsafe+%7B%0A++++++++b.assume_init_ref().set(true);%0A++++++++//%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E+Reference+to+an+uninitialized+%60Cell%3Cbool%3E%60:+UB!%0A++++%7D%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.assume_init_mut" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.55.0, const since 1.84.0">1.55.0 (const: 1.84.0)</span> · <a class="src" href="../../src/core/mem/maybe_uninit.rs.html#1011-1018">Source</a></span><h4 class="code-header">pub const unsafe fn <a href="#method.assume_init_mut" class="fn">assume_init_mut</a>(&amp;mut self) -&gt; <a class="primitive" href="../primitive.reference.html">&amp;mut T</a></h4></section></summary><div class="docblock"><p>取得一个指向里面装的值的可变（独占的）引用。</p>
+</span>}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::%7Bcell::Cell,+mem::MaybeUninit%7D;%0A++++%0A++++let+b+=+MaybeUninit::%3CCell%3Cbool%3E%3E::uninit();%0A++++//+%E4%BD%BF%E7%94%A8+%60Cell::set%60+%E5%88%9D%E5%A7%8B%E5%8C%96%E8%BF%99%E4%B8%AA+%60MaybeUninit%60%EF%BC%9A%0A++++unsafe+%7B%0A++++++++b.assume_init_ref().set(true);%0A++++++++//%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E+Reference+to+an+uninitialized+%60Cell%3Cbool%3E%60:+UB!%0A++++%7D%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.assume_init_mut" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.55.0, const since 1.84.0">1.55.0 (const: 1.84.0)</span> · <a class="src" href="../../src/core/mem/maybe_uninit.rs.html#1011-1018">Source</a></span><h4 class="code-header">pub const unsafe fn <a href="#method.assume_init_mut" class="fn">assume_init_mut</a>(&amp;mut self) -&gt; <a class="primitive" href="../primitive.reference.html">&amp;mut T</a></h4></section></summary><div class="docblock"><p>取得一个指向里面装的值的可变（独占的）引用。</p>
 <p>当我们想访问一个 <code>MaybeUninit</code>，它已经初始化了，但我们并不拥有这个
 <code>MaybeUninit</code>（这样就用不了
 <code>.assume_init()</code>）时，这个方法会很有用。</p>
@@ -553,29 +553,29 @@ x.write(<span class="prelude-val">Some</span>(<span class="macro">vec!</span>[<s
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::mem::MaybeUninit;
 
 <span class="kw">extern </span><span class="string">"C" </span>{
-    <span class="doccomment">/// Initializes *all* the bytes of the input buffer.
+    <span class="doccomment">/// 初始化输入缓冲区的*所有*字节。
     </span><span class="kw">fn </span>initialize_buffer(buf: <span class="kw-2">*mut </span>[u8; <span class="number">1024</span>]);
 }
 
 <span class="kw">let </span><span class="kw-2">mut </span>buf = MaybeUninit::&lt;[u8; <span class="number">1024</span>]&gt;::uninit();
 
-<span class="comment">// Initialize `buf`:
+<span class="comment">// 初始化 `buf`：
 </span><span class="kw">unsafe </span>{ initialize_buffer(buf.as_mut_ptr()); }
-<span class="comment">// Now we know that `buf` has been initialized, so we could `.assume_init()` it.
-// However, using `.assume_init()` may trigger a `memcpy` of the 1024 bytes.
-// To assert our buffer has been initialized without copying it, we upgrade
-// the `&amp;mut MaybeUninit&lt;[u8; 1024]&gt;` to a `&amp;mut [u8; 1024]`:
+<span class="comment">// 现在我们知道 `buf` 已经初始化了，所以可以对它调用 `.assume_init()`。
+// 然而，使用 `.assume_init()` 可能会引发一次对这 1024 个字节的 `memcpy`（内存复制）。
+// 为了在不复制缓冲区的情况下断言它已经初始化，我们把
+// `&amp;mut MaybeUninit&lt;[u8; 1024]&gt;` 升级为 `&amp;mut [u8; 1024]`：
 </span><span class="kw">let </span>buf: <span class="kw-2">&amp;mut </span>[u8; <span class="number">1024</span>] = <span class="kw">unsafe </span>{
-    <span class="comment">// SAFETY: `buf` has been initialized.
+    <span class="comment">// SAFETY: `buf` 已经初始化了。
     </span>buf.assume_init_mut()
 };
 
-<span class="comment">// Now we can use `buf` as a normal slice:
+<span class="comment">// 现在我们可以把 `buf` 当作普通切片使用：
 </span>buf.sort_unstable();
 <span class="macro">assert!</span>(
     buf.windows(<span class="number">2</span>).all(|pair| pair[<span class="number">0</span>] &lt;= pair[<span class="number">1</span>]),
     <span class="string">"buffer is sorted"</span>,
-);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Ballow(unexpected_cfgs)%5D%0A%0Afn+main()+%7B%0A++++use+std::mem::MaybeUninit;%0A++++%0A++++unsafe+extern+%22C%22+fn+initialize_buffer(buf:+*mut+%5Bu8;+1024%5D)+%7B+unsafe+%7B+*buf+=+%5B0;+1024%5D+%7D+%7D%0A++++%23%5Bcfg(FALSE)%5D%0A++++extern+%22C%22+%7B%0A++++++++///+Initializes+*all*+the+bytes+of+the+input+buffer.%0A++++++++fn+initialize_buffer(buf:+*mut+%5Bu8;+1024%5D);%0A++++%7D%0A++++%0A++++let+mut+buf+=+MaybeUninit::%3C%5Bu8;+1024%5D%3E::uninit();%0A++++%0A++++//+Initialize+%60buf%60:%0A++++unsafe+%7B+initialize_buffer(buf.as_mut_ptr());+%7D%0A++++//+Now+we+know+that+%60buf%60+has+been+initialized,+so+we+could+%60.assume_init()%60+it.%0A++++//+However,+using+%60.assume_init()%60+may+trigger+a+%60memcpy%60+of+the+1024+bytes.%0A++++//+To+assert+our+buffer+has+been+initialized+without+copying+it,+we+upgrade%0A++++//+the+%60%26mut+MaybeUninit%3C%5Bu8;+1024%5D%3E%60+to+a+%60%26mut+%5Bu8;+1024%5D%60:%0A++++let+buf:+%26mut+%5Bu8;+1024%5D+=+unsafe+%7B%0A++++++++//+SAFETY:+%60buf%60+has+been+initialized.%0A++++++++buf.assume_init_mut()%0A++++%7D;%0A++++%0A++++//+Now+we+can+use+%60buf%60+as+a+normal+slice:%0A++++buf.sort_unstable();%0A++++assert!(%0A++++++++buf.windows(2).all(%7Cpair%7C+pair%5B0%5D+%3C=+pair%5B1%5D),%0A++++++++%22buffer+is+sorted%22,%0A++++);%0A%7D&amp;edition=2024"></a></div><h6 id="这个方法的错误用法-1"><a class="doc-anchor" href="#%E8%BF%99%E4%B8%AA%E6%96%B9%E6%B3%95%E7%9A%84%E9%94%99%E8%AF%AF%E7%94%A8%E6%B3%95-1">§</a><a id="incorrect-usages-of-this-method"></a>这个方法的<em>错误</em>用法：</h6>
+);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Ballow(unexpected_cfgs)%5D%0A%0Afn+main()+%7B%0A++++use+std::mem::MaybeUninit;%0A++++%0A++++unsafe+extern+%22C%22+fn+initialize_buffer(buf:+*mut+%5Bu8;+1024%5D)+%7B+unsafe+%7B+*buf+=+%5B0;+1024%5D+%7D+%7D%0A++++%23%5Bcfg(FALSE)%5D%0A++++extern+%22C%22+%7B%0A++++++++///+%E5%88%9D%E5%A7%8B%E5%8C%96%E8%BE%93%E5%85%A5%E7%BC%93%E5%86%B2%E5%8C%BA%E7%9A%84*%E6%89%80%E6%9C%89*%E5%AD%97%E8%8A%82%E3%80%82%0A++++++++fn+initialize_buffer(buf:+*mut+%5Bu8;+1024%5D);%0A++++%7D%0A++++%0A++++let+mut+buf+=+MaybeUninit::%3C%5Bu8;+1024%5D%3E::uninit();%0A++++%0A++++//+%E5%88%9D%E5%A7%8B%E5%8C%96+%60buf%60%EF%BC%9A%0A++++unsafe+%7B+initialize_buffer(buf.as_mut_ptr());+%7D%0A++++//+%E7%8E%B0%E5%9C%A8%E6%88%91%E4%BB%AC%E7%9F%A5%E9%81%93+%60buf%60+%E5%B7%B2%E7%BB%8F%E5%88%9D%E5%A7%8B%E5%8C%96%E4%BA%86%EF%BC%8C%E6%89%80%E4%BB%A5%E5%8F%AF%E4%BB%A5%E5%AF%B9%E5%AE%83%E8%B0%83%E7%94%A8+%60.assume_init()%60%E3%80%82%0A++++//+%E7%84%B6%E8%80%8C%EF%BC%8C%E4%BD%BF%E7%94%A8+%60.assume_init()%60+%E5%8F%AF%E8%83%BD%E4%BC%9A%E5%BC%95%E5%8F%91%E4%B8%80%E6%AC%A1%E5%AF%B9%E8%BF%99+1024+%E4%B8%AA%E5%AD%97%E8%8A%82%E7%9A%84+%60memcpy%60%EF%BC%88%E5%86%85%E5%AD%98%E5%A4%8D%E5%88%B6%EF%BC%89%E3%80%82%0A++++//+%E4%B8%BA%E4%BA%86%E5%9C%A8%E4%B8%8D%E5%A4%8D%E5%88%B6%E7%BC%93%E5%86%B2%E5%8C%BA%E7%9A%84%E6%83%85%E5%86%B5%E4%B8%8B%E6%96%AD%E8%A8%80%E5%AE%83%E5%B7%B2%E7%BB%8F%E5%88%9D%E5%A7%8B%E5%8C%96%EF%BC%8C%E6%88%91%E4%BB%AC%E6%8A%8A%0A++++//+%60%26mut+MaybeUninit%3C%5Bu8;+1024%5D%3E%60+%E5%8D%87%E7%BA%A7%E4%B8%BA+%60%26mut+%5Bu8;+1024%5D%60%EF%BC%9A%0A++++let+buf:+%26mut+%5Bu8;+1024%5D+=+unsafe+%7B%0A++++++++//+SAFETY:+%60buf%60+%E5%B7%B2%E7%BB%8F%E5%88%9D%E5%A7%8B%E5%8C%96%E4%BA%86%E3%80%82%0A++++++++buf.assume_init_mut()%0A++++%7D;%0A++++%0A++++//+%E7%8E%B0%E5%9C%A8%E6%88%91%E4%BB%AC%E5%8F%AF%E4%BB%A5%E6%8A%8A+%60buf%60+%E5%BD%93%E4%BD%9C%E6%99%AE%E9%80%9A%E5%88%87%E7%89%87%E4%BD%BF%E7%94%A8%EF%BC%9A%0A++++buf.sort_unstable();%0A++++assert!(%0A++++++++buf.windows(2).all(%7Cpair%7C+pair%5B0%5D+%3C=+pair%5B1%5D),%0A++++++++%22buffer+is+sorted%22,%0A++++);%0A%7D&amp;edition=2024"></a></div><h6 id="这个方法的错误用法-1"><a class="doc-anchor" href="#%E8%BF%99%E4%B8%AA%E6%96%B9%E6%B3%95%E7%9A%84%E9%94%99%E8%AF%AF%E7%94%A8%E6%B3%95-1">§</a><a id="incorrect-usages-of-this-method"></a>这个方法的<em>错误</em>用法：</h6>
 <p>你不能用 <code>.assume_init_mut()</code> 来初始化一个值：</p>
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::mem::MaybeUninit;
@@ -583,9 +583,9 @@ x.write(<span class="prelude-val">Some</span>(<span class="macro">vec!</span>[<s
 <span class="kw">let </span><span class="kw-2">mut </span>b = MaybeUninit::&lt;bool&gt;::uninit();
 <span class="kw">unsafe </span>{
     <span class="kw-2">*</span>b.assume_init_mut() = <span class="bool-val">true</span>;
-    <span class="comment">// We have created a (mutable) reference to an uninitialized `bool`!
-    // This is undefined behavior. ⚠️
-</span>}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::mem::MaybeUninit;%0A++++%0A++++let+mut+b+=+MaybeUninit::%3Cbool%3E::uninit();%0A++++unsafe+%7B%0A++++++++*b.assume_init_mut()+=+true;%0A++++++++//+We+have+created+a+(mutable)+reference+to+an+uninitialized+%60bool%60!%0A++++++++//+This+is+undefined+behavior.+%E2%9A%A0%EF%B8%8F%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+    <span class="comment">// 我们创建了一个指向未初始化 `bool` 的（可变）引用！
+    // 这是未定义行为。⚠️
+</span>}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::mem::MaybeUninit;%0A++++%0A++++let+mut+b+=+MaybeUninit::%3Cbool%3E::uninit();%0A++++unsafe+%7B%0A++++++++*b.assume_init_mut()+=+true;%0A++++++++//+%E6%88%91%E4%BB%AC%E5%88%9B%E5%BB%BA%E4%BA%86%E4%B8%80%E4%B8%AA%E6%8C%87%E5%90%91%E6%9C%AA%E5%88%9D%E5%A7%8B%E5%8C%96+%60bool%60+%E7%9A%84%EF%BC%88%E5%8F%AF%E5%8F%98%EF%BC%89%E5%BC%95%E7%94%A8%EF%BC%81%0A++++++++//+%E8%BF%99%E6%98%AF%E6%9C%AA%E5%AE%9A%E4%B9%89%E8%A1%8C%E4%B8%BA%E3%80%82%E2%9A%A0%EF%B8%8F%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
 <p>举例来说，你不能用 <a href="../../std/io/trait.Read.html"><code>Read</code></a> 往一个未初始化的缓冲区里读入数据：</p>
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::{io, mem::MaybeUninit};
@@ -595,10 +595,10 @@ x.write(<span class="prelude-val">Some</span>(<span class="macro">vec!</span>[<s
     <span class="kw">let </span><span class="kw-2">mut </span>buffer = MaybeUninit::&lt;[u8; <span class="number">64</span>]&gt;::uninit();
     reader.read_exact(<span class="kw">unsafe </span>{ buffer.assume_init_mut() })<span class="question-mark">?</span>;
     <span class="comment">//                         ^^^^^^^^^^^^^^^^^^^^^^^^
-    // (mutable) reference to uninitialized memory!
-    // This is undefined behavior.
+    // 指向未初始化内存的（可变）引用！
+    // 这是未定义行为。
     </span><span class="prelude-val">Ok</span>(<span class="kw">unsafe </span>{ buffer.assume_init() })
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::%7Bio,+mem::MaybeUninit%7D;%0A++++%0A++++fn+read_chunk+(reader:+%26'_+mut+dyn+io::Read)+-%3E+io::Result%3C%5Bu8;+64%5D%3E%0A++++%7B%0A++++++++let+mut+buffer+=+MaybeUninit::%3C%5Bu8;+64%5D%3E::uninit();%0A++++++++reader.read_exact(unsafe+%7B+buffer.assume_init_mut()+%7D)?;%0A++++++++//+++++++++++++++++++++++++%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%0A++++++++//+(mutable)+reference+to+uninitialized+memory!%0A++++++++//+This+is+undefined+behavior.%0A++++++++Ok(unsafe+%7B+buffer.assume_init()+%7D)%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::%7Bio,+mem::MaybeUninit%7D;%0A++++%0A++++fn+read_chunk+(reader:+%26'_+mut+dyn+io::Read)+-%3E+io::Result%3C%5Bu8;+64%5D%3E%0A++++%7B%0A++++++++let+mut+buffer+=+MaybeUninit::%3C%5Bu8;+64%5D%3E::uninit();%0A++++++++reader.read_exact(unsafe+%7B+buffer.assume_init_mut()+%7D)?;%0A++++++++//+++++++++++++++++++++++++%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%0A++++++++//+%E6%8C%87%E5%90%91%E6%9C%AA%E5%88%9D%E5%A7%8B%E5%8C%96%E5%86%85%E5%AD%98%E7%9A%84%EF%BC%88%E5%8F%AF%E5%8F%98%EF%BC%89%E5%BC%95%E7%94%A8%EF%BC%81%0A++++++++//+%E8%BF%99%E6%98%AF%E6%9C%AA%E5%AE%9A%E4%B9%89%E8%A1%8C%E4%B8%BA%E3%80%82%0A++++++++Ok(unsafe+%7B+buffer.assume_init()+%7D)%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
 <p>你也不能通过直接访问字段来一个字段一个字段地逐步初始化：</p>
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::{mem::MaybeUninit, ptr};
@@ -612,14 +612,14 @@ x.write(<span class="prelude-val">Some</span>(<span class="macro">vec!</span>[<s
     <span class="kw">let </span><span class="kw-2">mut </span>foo = MaybeUninit::&lt;Foo&gt;::uninit();
     ptr::write(<span class="kw-2">&amp;mut </span>foo.assume_init_mut().a <span class="kw">as </span><span class="kw-2">*mut </span>u32, <span class="number">1337</span>);
     <span class="comment">//              ^^^^^^^^^^^^^^^^^^^^^
-    // (mutable) reference to uninitialized memory!
-    // This is undefined behavior.
+    // 指向未初始化内存的（可变）引用！
+    // 这是未定义行为。
     </span>ptr::write(<span class="kw-2">&amp;mut </span>foo.assume_init_mut().b <span class="kw">as </span><span class="kw-2">*mut </span>u8, <span class="number">42</span>);
     <span class="comment">//              ^^^^^^^^^^^^^^^^^^^^^
-    // (mutable) reference to uninitialized memory!
-    // This is undefined behavior.
+    // 指向未初始化内存的（可变）引用！
+    // 这是未定义行为。
     </span>foo.assume_init()
-};</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::%7Bmem::MaybeUninit,+ptr%7D;%0A++++%0A++++struct+Foo+%7B%0A++++++++a:+u32,%0A++++++++b:+u8,%0A++++%7D%0A++++%0A++++let+foo:+Foo+=+unsafe+%7B%0A++++++++let+mut+foo+=+MaybeUninit::%3CFoo%3E::uninit();%0A++++++++ptr::write(%26mut+foo.assume_init_mut().a+as+*mut+u32,+1337);%0A++++++++//++++++++++++++%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%0A++++++++//+(mutable)+reference+to+uninitialized+memory!%0A++++++++//+This+is+undefined+behavior.%0A++++++++ptr::write(%26mut+foo.assume_init_mut().b+as+*mut+u8,+42);%0A++++++++//++++++++++++++%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%0A++++++++//+(mutable)+reference+to+uninitialized+memory!%0A++++++++//+This+is+undefined+behavior.%0A++++++++foo.assume_init()%0A++++%7D;%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.array_assume_init" class="method"><a class="src rightside" href="../../src/core/mem/maybe_uninit.rs.html#1048-1058">Source</a><h4 class="code-header">pub const unsafe fn <a href="#method.array_assume_init" class="fn">array_assume_init</a>&lt;const N: <a class="primitive" href="../primitive.usize.html">usize</a>&gt;(
+};</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::%7Bmem::MaybeUninit,+ptr%7D;%0A++++%0A++++struct+Foo+%7B%0A++++++++a:+u32,%0A++++++++b:+u8,%0A++++%7D%0A++++%0A++++let+foo:+Foo+=+unsafe+%7B%0A++++++++let+mut+foo+=+MaybeUninit::%3CFoo%3E::uninit();%0A++++++++ptr::write(%26mut+foo.assume_init_mut().a+as+*mut+u32,+1337);%0A++++++++//++++++++++++++%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%0A++++++++//+%E6%8C%87%E5%90%91%E6%9C%AA%E5%88%9D%E5%A7%8B%E5%8C%96%E5%86%85%E5%AD%98%E7%9A%84%EF%BC%88%E5%8F%AF%E5%8F%98%EF%BC%89%E5%BC%95%E7%94%A8%EF%BC%81%0A++++++++//+%E8%BF%99%E6%98%AF%E6%9C%AA%E5%AE%9A%E4%B9%89%E8%A1%8C%E4%B8%BA%E3%80%82%0A++++++++ptr::write(%26mut+foo.assume_init_mut().b+as+*mut+u8,+42);%0A++++++++//++++++++++++++%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%5E%0A++++++++//+%E6%8C%87%E5%90%91%E6%9C%AA%E5%88%9D%E5%A7%8B%E5%8C%96%E5%86%85%E5%AD%98%E7%9A%84%EF%BC%88%E5%8F%AF%E5%8F%98%EF%BC%89%E5%BC%95%E7%94%A8%EF%BC%81%0A++++++++//+%E8%BF%99%E6%98%AF%E6%9C%AA%E5%AE%9A%E4%B9%89%E8%A1%8C%E4%B8%BA%E3%80%82%0A++++++++foo.assume_init()%0A++++%7D;%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.array_assume_init" class="method"><a class="src rightside" href="../../src/core/mem/maybe_uninit.rs.html#1048-1058">Source</a><h4 class="code-header">pub const unsafe fn <a href="#method.array_assume_init" class="fn">array_assume_init</a>&lt;const N: <a class="primitive" href="../primitive.usize.html">usize</a>&gt;(
     array: [Self; <a class="primitive" href="../primitive.array.html">N</a>],
 ) -&gt; <a class="primitive" href="../primitive.array.html">[T; N]</a></h4></section><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>maybe_uninit_array_assume_init</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/96097">#96097</a>)</span></div></span></summary><div class="docblock"><p>从一个由 <code>MaybeUninit</code> 容器组成的数组中取出所有的值。</p>
 <h5 id="安全要求-5"><a class="doc-anchor" href="#%E5%AE%89%E5%85%A8%E8%A6%81%E6%B1%82-5">§</a><a id="safety"></a>安全要求</h5>
@@ -634,12 +634,12 @@ array[<span class="number">0</span>].write(<span class="number">0</span>);
 array[<span class="number">1</span>].write(<span class="number">1</span>);
 array[<span class="number">2</span>].write(<span class="number">2</span>);
 
-<span class="comment">// SAFETY: Now safe as we initialised all elements
+<span class="comment">// SAFETY: 现在是安全的，因为我们已经初始化了所有元素
 </span><span class="kw">let </span>array = <span class="kw">unsafe </span>{
     MaybeUninit::array_assume_init(array)
 };
 
-<span class="macro">assert_eq!</span>(array, [<span class="number">0</span>, <span class="number">1</span>, <span class="number">2</span>]);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(maybe_uninit_array_assume_init)%5D%0A%0Afn+main()+%7B%0A++++use+std::mem::MaybeUninit;%0A++++%0A++++let+mut+array:+%5BMaybeUninit%3Ci32%3E;+3%5D+=+%5BMaybeUninit::uninit();+3%5D;%0A++++array%5B0%5D.write(0);%0A++++array%5B1%5D.write(1);%0A++++array%5B2%5D.write(2);%0A++++%0A++++//+SAFETY:+Now+safe+as+we+initialised+all+elements%0A++++let+array+=+unsafe+%7B%0A++++++++MaybeUninit::array_assume_init(array)%0A++++%7D;%0A++++%0A++++assert_eq!(array,+%5B0,+1,+2%5D);%0A%7D&amp;version=nightly&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.as_bytes" class="method"><a class="src rightside" href="../../src/core/mem/maybe_uninit.rs.html#1081-1089">Source</a><h4 class="code-header">pub const fn <a href="#method.as_bytes" class="fn">as_bytes</a>(&amp;self) -&gt; &amp;[<a class="union" href="union.MaybeUninit.html" title="union core::mem::MaybeUninit">MaybeUninit</a>&lt;<a class="primitive" href="../primitive.u8.html">u8</a>&gt;]<div class="where">where
+<span class="macro">assert_eq!</span>(array, [<span class="number">0</span>, <span class="number">1</span>, <span class="number">2</span>]);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(maybe_uninit_array_assume_init)%5D%0A%0Afn+main()+%7B%0A++++use+std::mem::MaybeUninit;%0A++++%0A++++let+mut+array:+%5BMaybeUninit%3Ci32%3E;+3%5D+=+%5BMaybeUninit::uninit();+3%5D;%0A++++array%5B0%5D.write(0);%0A++++array%5B1%5D.write(1);%0A++++array%5B2%5D.write(2);%0A++++%0A++++//+SAFETY:+%E7%8E%B0%E5%9C%A8%E6%98%AF%E5%AE%89%E5%85%A8%E7%9A%84%EF%BC%8C%E5%9B%A0%E4%B8%BA%E6%88%91%E4%BB%AC%E5%B7%B2%E7%BB%8F%E5%88%9D%E5%A7%8B%E5%8C%96%E4%BA%86%E6%89%80%E6%9C%89%E5%85%83%E7%B4%A0%0A++++let+array+=+unsafe+%7B%0A++++++++MaybeUninit::array_assume_init(array)%0A++++%7D;%0A++++%0A++++assert_eq!(array,+%5B0,+1,+2%5D);%0A%7D&amp;version=nightly&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.as_bytes" class="method"><a class="src rightside" href="../../src/core/mem/maybe_uninit.rs.html#1081-1089">Source</a><h4 class="code-header">pub const fn <a href="#method.as_bytes" class="fn">as_bytes</a>(&amp;self) -&gt; &amp;[<a class="union" href="union.MaybeUninit.html" title="union core::mem::MaybeUninit">MaybeUninit</a>&lt;<a class="primitive" href="../primitive.u8.html">u8</a>&gt;]<div class="where">where
     T: <a class="trait" href="../marker/trait.Freeze.html" title="trait core::marker::Freeze">Freeze</a>,</div></h4></section><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>maybe_uninit_as_bytes</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/93092">#93092</a>)</span></div></span></summary><div class="docblock"><p>把这个 <code>MaybeUninit</code> 的内容作为一个切片返回，切片中的字节可能是未初始化的。</p>
 <p>注意，即使 <code>MaybeUninit</code> 的内容已经初始化，这个值里仍可能
 含有填充字节（为对齐而留出的字节），它们是没有初始化的。</p>
@@ -682,9 +682,9 @@ array[<span class="number">2</span>].write(<span class="number">2</span>);
 <span class="kw">let </span>uninit = MaybeUninit::from_ref(<span class="kw-2">&amp;</span>val);
 <span class="kw">let </span>bytes = uninit.as_bytes();
 
-<span class="comment">// All bytes of a u32 are initialized, so assume_init is sound here:
+<span class="comment">// u32 的所有字节都已初始化，所以这里调用 assume_init 是健全（sound）的：
 </span><span class="kw">let </span>byte_val = <span class="kw">unsafe </span>{ bytes[<span class="number">0</span>].assume_init() };
-<span class="macro">assert_eq!</span>(byte_val, val.to_ne_bytes()[<span class="number">0</span>]);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(maybe_uninit_from_ref,+maybe_uninit_as_bytes)%5D%0A%0Afn+main()+%7B%0A++++use+std::mem::MaybeUninit;%0A++++%0A++++let+val+=+0x12345678_u32;%0A++++let+uninit+=+MaybeUninit::from_ref(%26val);%0A++++let+bytes+=+uninit.as_bytes();%0A++++%0A++++//+All+bytes+of+a+u32+are+initialized,+so+assume_init+is+sound+here:%0A++++let+byte_val+=+unsafe+%7B+bytes%5B0%5D.assume_init()+%7D;%0A++++assert_eq!(byte_val,+val.to_ne_bytes()%5B0%5D);%0A%7D&amp;version=nightly&amp;edition=2024"></a></div></div></details></div></details><details class="toggle implementors-toggle" open><summary><section id="impl-MaybeUninit%3C%5BT;+N%5D%3E" class="impl"><a class="src rightside" href="../../src/core/mem/maybe_uninit.rs.html#1650-1667">Source</a><a href="#impl-MaybeUninit%3C%5BT;+N%5D%3E" class="anchor">§</a><h3 class="code-header">impl&lt;T, const N: <a class="primitive" href="../primitive.usize.html">usize</a>&gt; <a class="union" href="union.MaybeUninit.html" title="union core::mem::MaybeUninit">MaybeUninit</a>&lt;<a class="primitive" href="../primitive.array.html">[T; N]</a>&gt;</h3></section></summary><div class="impl-items"><details class="toggle method-toggle" open><summary><section id="method.transpose" class="method"><a class="src rightside" href="../../src/core/mem/maybe_uninit.rs.html#1663-1666">Source</a><h4 class="code-header">pub const fn <a href="#method.transpose" class="fn">transpose</a>(self) -&gt; [<a class="union" href="union.MaybeUninit.html" title="union core::mem::MaybeUninit">MaybeUninit</a>&lt;T&gt;; <a class="primitive" href="../primitive.array.html">N</a>]</h4></section><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>maybe_uninit_uninit_array_transpose</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/96097">#96097</a>)</span></div></span></summary><div class="docblock"><p>把 <code>MaybeUninit&lt;[T; N]&gt;</code> 转置（调换两层包装的里外顺序）成 <code>[MaybeUninit&lt;T&gt;; N]</code>。</p>
+<span class="macro">assert_eq!</span>(byte_val, val.to_ne_bytes()[<span class="number">0</span>]);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(maybe_uninit_from_ref,+maybe_uninit_as_bytes)%5D%0A%0Afn+main()+%7B%0A++++use+std::mem::MaybeUninit;%0A++++%0A++++let+val+=+0x12345678_u32;%0A++++let+uninit+=+MaybeUninit::from_ref(%26val);%0A++++let+bytes+=+uninit.as_bytes();%0A++++%0A++++//+u32+%E7%9A%84%E6%89%80%E6%9C%89%E5%AD%97%E8%8A%82%E9%83%BD%E5%B7%B2%E5%88%9D%E5%A7%8B%E5%8C%96%EF%BC%8C%E6%89%80%E4%BB%A5%E8%BF%99%E9%87%8C%E8%B0%83%E7%94%A8+assume_init+%E6%98%AF%E5%81%A5%E5%85%A8%EF%BC%88sound%EF%BC%89%E7%9A%84%EF%BC%9A%0A++++let+byte_val+=+unsafe+%7B+bytes%5B0%5D.assume_init()+%7D;%0A++++assert_eq!(byte_val,+val.to_ne_bytes()%5B0%5D);%0A%7D&amp;version=nightly&amp;edition=2024"></a></div></div></details></div></details><details class="toggle implementors-toggle" open><summary><section id="impl-MaybeUninit%3C%5BT;+N%5D%3E" class="impl"><a class="src rightside" href="../../src/core/mem/maybe_uninit.rs.html#1650-1667">Source</a><a href="#impl-MaybeUninit%3C%5BT;+N%5D%3E" class="anchor">§</a><h3 class="code-header">impl&lt;T, const N: <a class="primitive" href="../primitive.usize.html">usize</a>&gt; <a class="union" href="union.MaybeUninit.html" title="union core::mem::MaybeUninit">MaybeUninit</a>&lt;<a class="primitive" href="../primitive.array.html">[T; N]</a>&gt;</h3></section></summary><div class="impl-items"><details class="toggle method-toggle" open><summary><section id="method.transpose" class="method"><a class="src rightside" href="../../src/core/mem/maybe_uninit.rs.html#1663-1666">Source</a><h4 class="code-header">pub const fn <a href="#method.transpose" class="fn">transpose</a>(self) -&gt; [<a class="union" href="union.MaybeUninit.html" title="union core::mem::MaybeUninit">MaybeUninit</a>&lt;T&gt;; <a class="primitive" href="../primitive.array.html">N</a>]</h4></section><span class="item-info"><div class="stab unstable"><span class="emoji">🔬</span><span>This is a nightly-only experimental API. (<code>maybe_uninit_uninit_array_transpose</code>&nbsp;<a href="https://github.com/rust-lang/rust/issues/96097">#96097</a>)</span></div></span></summary><div class="docblock"><p>把 <code>MaybeUninit&lt;[T; N]&gt;</code> 转置（调换两层包装的里外顺序）成 <code>[MaybeUninit&lt;T&gt;; N]</code>。</p>
 <h5 id="示例-15"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-15">§</a><a id="examples"></a>示例</h5>
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#![feature(maybe_uninit_uninit_array_transpose)]
 

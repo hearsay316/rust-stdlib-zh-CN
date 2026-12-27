@@ -67,13 +67,13 @@ foo(<span class="number">3</span>)</code></pre><a class="test-arrow" target="_bl
 [src/main.rs:9:1] factorial(4) = 24</code></pre></div>
 <p><code>dbg!(..)</code> 宏会移动输入：</p>
 
-<div class="example-wrap compile_fail"><a href="#" class="tooltip" title="This example deliberately fails to compile">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="doccomment">/// A wrapper around `usize` which importantly is not Copyable.
+<div class="example-wrap compile_fail"><a href="#" class="tooltip" title="This example deliberately fails to compile">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="doccomment">/// 一个包着 `usize` 的包装类型，重要的是它不能 Copy（复制）。
 </span><span class="attr">#[derive(Debug)]
 </span><span class="kw">struct </span>NoCopy(usize);
 
 <span class="kw">let </span>a = NoCopy(<span class="number">42</span>);
-<span class="kw">let _ </span>= <span class="macro">dbg!</span>(a); <span class="comment">// &lt;-- `a` is moved here.
-</span><span class="kw">let _ </span>= <span class="macro">dbg!</span>(a); <span class="comment">// &lt;-- `a` is moved again; error!</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++///+A+wrapper+around+%60usize%60+which+importantly+is+not+Copyable.%0A++++%23%5Bderive(Debug)%5D%0A++++struct+NoCopy(usize);%0A++++%0A++++let+a+=+NoCopy(42);%0A++++let+_+=+dbg!(a);+//+%3C--+%60a%60+is+moved+here.%0A++++let+_+=+dbg!(a);%0A%7D&amp;edition=2024"></a></div>
+<span class="kw">let _ </span>= <span class="macro">dbg!</span>(a); <span class="comment">// &lt;-- `a` 在这里被移动（move）。
+</span><span class="kw">let _ </span>= <span class="macro">dbg!</span>(a); <span class="comment">// &lt;-- `a` 再次被移动；出错！</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++///+%E4%B8%80%E4%B8%AA%E5%8C%85%E7%9D%80+%60usize%60+%E7%9A%84%E5%8C%85%E8%A3%85%E7%B1%BB%E5%9E%8B%EF%BC%8C%E9%87%8D%E8%A6%81%E7%9A%84%E6%98%AF%E5%AE%83%E4%B8%8D%E8%83%BD+Copy%EF%BC%88%E5%A4%8D%E5%88%B6%EF%BC%89%E3%80%82%0A++++%23%5Bderive(Debug)%5D%0A++++struct+NoCopy(usize);%0A++++%0A++++let+a+=+NoCopy(42);%0A++++let+_+=+dbg!(a);+//+%3C--+%60a%60+%E5%9C%A8%E8%BF%99%E9%87%8C%E8%A2%AB%E7%A7%BB%E5%8A%A8%EF%BC%88move%EF%BC%89%E3%80%82%0A++++let+_+=+dbg!(a);%0A%7D&amp;edition=2024"></a></div>
 <p>你也可以不带值地使用 <code>dbg!()</code>，只是
 在执行到它时打印文件和行号。</p>
 <p>最后，如果你想用 <code>dbg!(..)</code> 处理多个值，它会
@@ -84,5 +84,5 @@ foo(<span class="number">3</span>)</code></pre><a class="test-arrow" target="_bl
 元组，这遵循了宏
 调用中忽略尾随逗号的惯例。如果你需要一个一元组（只含一个元素的元组），可以直接使用它：</p>
 
-<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="macro">assert_eq!</span>(<span class="number">1</span>, <span class="macro">dbg!</span>(<span class="number">1u32</span>,)); <span class="comment">// trailing comma ignored
-</span><span class="macro">assert_eq!</span>((<span class="number">1</span>,), <span class="macro">dbg!</span>((<span class="number">1u32</span>,))); <span class="comment">// 1-tuple</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++assert_eq!(1,+dbg!(1u32,));+//+trailing+comma+ignored%0A++++assert_eq!((1,),+dbg!((1u32,)));%0A%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="macro">assert_eq!</span>(<span class="number">1</span>, <span class="macro">dbg!</span>(<span class="number">1u32</span>,)); <span class="comment">// 末尾的逗号被忽略
+</span><span class="macro">assert_eq!</span>((<span class="number">1</span>,), <span class="macro">dbg!</span>((<span class="number">1u32</span>,))); <span class="comment">// 1 元组（只含一个元素的元组）</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++assert_eq!(1,+dbg!(1u32,));+//+%E6%9C%AB%E5%B0%BE%E7%9A%84%E9%80%97%E5%8F%B7%E8%A2%AB%E5%BF%BD%E7%95%A5%0A++++assert_eq!((1,),+dbg!((1u32,)));%0A%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>

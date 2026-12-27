@@ -21,20 +21,20 @@
 #[repr(C, align(<span class="number">4</span>))]
 </span><span class="kw">struct </span>Align4(u32);
 
-<span class="macro">assert_eq!</span>(<span class="macro">mem::offset_of!</span>(Struct&lt;<span class="kw">dyn </span>Debug&gt;, a), <span class="number">0</span>); <span class="comment">// OK — Sized field
-</span><span class="macro">assert_eq!</span>(<span class="macro">mem::offset_of!</span>(Struct&lt;Align4&gt;, b), <span class="number">4</span>); <span class="comment">// OK — not DST
+<span class="macro">assert_eq!</span>(<span class="macro">mem::offset_of!</span>(Struct&lt;<span class="kw">dyn </span>Debug&gt;, a), <span class="number">0</span>); <span class="comment">// 没问题 — Sized 字段
+</span><span class="macro">assert_eq!</span>(<span class="macro">mem::offset_of!</span>(Struct&lt;Align4&gt;, b), <span class="number">4</span>); <span class="comment">// 没问题 — 不是 DST（动态大小类型）
 
 // assert_eq!(mem::offset_of!(Struct&lt;dyn Debug&gt;, b), 1);
 // ^^^ error[E0277]: ... cannot be known at compilation time
 
-// To obtain the offset of a !Sized field, examine a concrete value
-// instead of using offset_of!.
+// 要得到一个 !Sized（大小不是编译期已知）字段的偏移量，请检查一个具体的值，
+// 而不是使用 offset_of!。
 </span><span class="kw">let </span>value: Struct&lt;Align4&gt; = Struct { a: <span class="number">1</span>, b: Align4(<span class="number">2</span>) };
 <span class="kw">let </span>ref_unsized: <span class="kw-2">&amp;</span>Struct&lt;<span class="kw">dyn </span>Debug&gt; = <span class="kw-2">&amp;</span>value;
 <span class="kw">let </span>offset_of_b = <span class="kw">unsafe </span>{
     (<span class="kw-2">&amp;</span><span class="kw">raw const </span>ref_unsized.b).byte_offset_from_unsigned(ref_unsized)
 };
-<span class="macro">assert_eq!</span>(offset_of_b, <span class="number">4</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+core::mem;%0A++++use+core::fmt::Debug;%0A++++%23%5Brepr(C)%5D%0A++++pub+struct+Struct%3CT:+?Sized%3E+%7B%0A++++++++a:+u8,%0A++++++++b:+T,%0A++++%7D%0A++++%0A++++%23%5Bderive(Debug)%5D%0A++++%23%5Brepr(C,+align(4))%5D%0A++++struct+Align4(u32);%0A++++%0A++++assert_eq!(mem::offset_of!(Struct%3Cdyn+Debug%3E,+a),+0);+//+OK+%E2%80%94+Sized+field%0A++++assert_eq!(mem::offset_of!(Struct%3CAlign4%3E,+b),+4);+//+OK+%E2%80%94+not+DST%0A++++%0A++++//+assert_eq!(mem::offset_of!(Struct%3Cdyn+Debug%3E,+b),+1);%0A++++//+%5E%5E%5E+error%5BE0277%5D:+...+cannot+be+known+at+compilation+time%0A++++%0A++++//+To+obtain+the+offset+of+a+!Sized+field,+examine+a+concrete+value%0A++++//+instead+of+using+offset_of!.%0A++++let+value:+Struct%3CAlign4%3E+=+Struct+%7B+a:+1,+b:+Align4(2)+%7D;%0A++++let+ref_unsized:+%26Struct%3Cdyn+Debug%3E+=+%26value;%0A++++let+offset_of_b+=+unsafe+%7B%0A++++++++(%26raw+const+ref_unsized.b).byte_offset_from_unsigned(ref_unsized)%0A++++%7D;%0A++++assert_eq!(offset_of_b,+4);%0A%7D&amp;edition=2024"></a></div>
+<span class="macro">assert_eq!</span>(offset_of_b, <span class="number">4</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+core::mem;%0A++++use+core::fmt::Debug;%0A++++%23%5Brepr(C)%5D%0A++++pub+struct+Struct%3CT:+?Sized%3E+%7B%0A++++++++a:+u8,%0A++++++++b:+T,%0A++++%7D%0A++++%0A++++%23%5Bderive(Debug)%5D%0A++++%23%5Brepr(C,+align(4))%5D%0A++++struct+Align4(u32);%0A++++%0A++++assert_eq!(mem::offset_of!(Struct%3Cdyn+Debug%3E,+a),+0);+//+%E6%B2%A1%E9%97%AE%E9%A2%98+%E2%80%94+Sized+%E5%AD%97%E6%AE%B5%0A++++assert_eq!(mem::offset_of!(Struct%3CAlign4%3E,+b),+4);+//+%E6%B2%A1%E9%97%AE%E9%A2%98+%E2%80%94+%E4%B8%8D%E6%98%AF+DST%EF%BC%88%E5%8A%A8%E6%80%81%E5%A4%A7%E5%B0%8F%E7%B1%BB%E5%9E%8B%EF%BC%89%0A++++%0A++++//+assert_eq!(mem::offset_of!(Struct%3Cdyn+Debug%3E,+b),+1);%0A++++//+%5E%5E%5E+error%5BE0277%5D:+...+cannot+be+known+at+compilation+time%0A++++%0A++++//+%E8%A6%81%E5%BE%97%E5%88%B0%E4%B8%80%E4%B8%AA+!Sized%EF%BC%88%E5%A4%A7%E5%B0%8F%E4%B8%8D%E6%98%AF%E7%BC%96%E8%AF%91%E6%9C%9F%E5%B7%B2%E7%9F%A5%EF%BC%89%E5%AD%97%E6%AE%B5%E7%9A%84%E5%81%8F%E7%A7%BB%E9%87%8F%EF%BC%8C%E8%AF%B7%E6%A3%80%E6%9F%A5%E4%B8%80%E4%B8%AA%E5%85%B7%E4%BD%93%E7%9A%84%E5%80%BC%EF%BC%8C%0A++++//+%E8%80%8C%E4%B8%8D%E6%98%AF%E4%BD%BF%E7%94%A8+offset_of!%E3%80%82%0A++++let+value:+Struct%3CAlign4%3E+=+Struct+%7B+a:+1,+b:+Align4(2)+%7D;%0A++++let+ref_unsized:+%26Struct%3Cdyn+Debug%3E+=+%26value;%0A++++let+offset_of_b+=+unsafe+%7B%0A++++++++(%26raw+const+ref_unsized.b).byte_offset_from_unsigned(ref_unsized)%0A++++%7D;%0A++++assert_eq!(offset_of_b,+4);%0A%7D&amp;edition=2024"></a></div>
 <p>如果你需要取得某个 <code>!Sized</code> 类型中一个字段的偏移量，那么，由于这个偏移量可能
 取决于实际存储的那个值（特别是，<code>dyn Trait</code> 的值的
 对齐方式是动态确定的），你必须从一个具体的引用
@@ -54,7 +54,7 @@
 <span class="kw">type </span>A = Wrapper&lt;u8, u8&gt;;
 <span class="kw">type </span>B = Wrapper&lt;u8, i8&gt;;
 
-<span class="comment">// Not necessarily identical even though `u8` and `i8` have the same layout!
+<span class="comment">// 即使 `u8` 和 `i8` 有相同的布局，也不一定相同！
 // assert_eq!(mem::offset_of!(A, 1), mem::offset_of!(B, 1));
 
 </span><span class="attr">#[repr(transparent)]
@@ -62,13 +62,13 @@
 
 <span class="kw">type </span>C = Wrapper&lt;u8, U8&gt;;
 
-<span class="comment">// Not necessarily identical even though `u8` and `U8` have the same layout!
+<span class="comment">// 即使 `u8` 和 `U8` 有相同的布局，也不一定相同！
 // assert_eq!(mem::offset_of!(A, 1), mem::offset_of!(C, 1));
 
 </span><span class="kw">struct </span>Empty&lt;T&gt;(core::marker::PhantomData&lt;T&gt;);
 
-<span class="comment">// Not necessarily identical even though `PhantomData` always has the same layout!
-// assert_eq!(mem::offset_of!(Empty&lt;u8&gt;, 0), mem::offset_of!(Empty&lt;i8&gt;, 0));</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++struct+Wrapper%3CT,+U%3E(T,+U);%0A++++%0A++++type+A+=+Wrapper%3Cu8,+u8%3E;%0A++++type+B+=+Wrapper%3Cu8,+i8%3E;%0A++++%0A++++//+Not+necessarily+identical+even+though+%60u8%60+and+%60i8%60+have+the+same+layout!%0A++++//+assert_eq!(mem::offset_of!(A,+1),+mem::offset_of!(B,+1));%0A++++%0A++++%23%5Brepr(transparent)%5D%0A++++struct+U8(u8);%0A++++%0A++++type+C+=+Wrapper%3Cu8,+U8%3E;%0A++++%0A++++//+Not+necessarily+identical+even+though+%60u8%60+and+%60U8%60+have+the+same+layout!%0A++++//+assert_eq!(mem::offset_of!(A,+1),+mem::offset_of!(C,+1));%0A++++%0A++++struct+Empty%3CT%3E(core::marker::PhantomData%3CT%3E);%0A%7D&amp;edition=2024"></a></div><h2 id="不稳定特性"><a class="doc-anchor" href="#%E4%B8%8D%E7%A8%B3%E5%AE%9A%E7%89%B9%E6%80%A7">§</a><a id="unstable-features"></a>不稳定特性</h2>
+<span class="comment">// 即使 `PhantomData` 总是有相同的布局，也不一定相同！
+// assert_eq!(mem::offset_of!(Empty&lt;u8&gt;, 0), mem::offset_of!(Empty&lt;i8&gt;, 0));</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++struct+Wrapper%3CT,+U%3E(T,+U);%0A++++%0A++++type+A+=+Wrapper%3Cu8,+u8%3E;%0A++++type+B+=+Wrapper%3Cu8,+i8%3E;%0A++++%0A++++//+%E5%8D%B3%E4%BD%BF+%60u8%60+%E5%92%8C+%60i8%60+%E6%9C%89%E7%9B%B8%E5%90%8C%E7%9A%84%E5%B8%83%E5%B1%80%EF%BC%8C%E4%B9%9F%E4%B8%8D%E4%B8%80%E5%AE%9A%E7%9B%B8%E5%90%8C%EF%BC%81%0A++++//+assert_eq!(mem::offset_of!(A,+1),+mem::offset_of!(B,+1));%0A++++%0A++++%23%5Brepr(transparent)%5D%0A++++struct+U8(u8);%0A++++%0A++++type+C+=+Wrapper%3Cu8,+U8%3E;%0A++++%0A++++//+%E5%8D%B3%E4%BD%BF+%60u8%60+%E5%92%8C+%60U8%60+%E6%9C%89%E7%9B%B8%E5%90%8C%E7%9A%84%E5%B8%83%E5%B1%80%EF%BC%8C%E4%B9%9F%E4%B8%8D%E4%B8%80%E5%AE%9A%E7%9B%B8%E5%90%8C%EF%BC%81%0A++++//+assert_eq!(mem::offset_of!(A,+1),+mem::offset_of!(C,+1));%0A++++%0A++++struct+Empty%3CT%3E(core::marker::PhantomData%3CT%3E);%0A%7D&amp;edition=2024"></a></div><h2 id="不稳定特性"><a class="doc-anchor" href="#%E4%B8%8D%E7%A8%B3%E5%AE%9A%E7%89%B9%E6%80%A7">§</a><a id="unstable-features"></a>不稳定特性</h2>
 <p>下面这些不稳定特性扩展了 <code>offset_of!</code> 的功能：</p>
 <ul>
 <li><a href="https://doc.rust-lang.org/nightly/unstable-book/language-features/offset-of-enum.html"><code>offset_of_enum</code></a>——允许像访问字段那样访问 <code>enum</code> 的变体。</li>

@@ -8,9 +8,9 @@
 
 <span class="kw">fn </span>foo(x: <span class="kw-2">&amp;</span>[i32]) {
     <span class="kw">if let </span><span class="prelude-val">Some</span>(first) = x.get(<span class="number">0</span>) {
-        <span class="comment">// this is the fast path
+        <span class="comment">// 这是快速路径
     </span>} <span class="kw">else </span>{
-        <span class="comment">// this path is unlikely
+        <span class="comment">// 这条路径不太可能走到
         </span>cold_path();
     }
 }
@@ -19,10 +19,10 @@
     <span class="kw">match </span>x {
         <span class="number">1 </span>=&gt; <span class="number">10</span>,
         <span class="number">2 </span>=&gt; <span class="number">100</span>,
-        <span class="number">3 </span>=&gt; { cold_path(); <span class="number">1000 </span>}, <span class="comment">// this branch is unlikely
-        </span><span class="kw">_ </span>=&gt; { cold_path(); <span class="number">10000 </span>}, <span class="comment">// this is also unlikely
+        <span class="number">3 </span>=&gt; { cold_path(); <span class="number">1000 </span>}, <span class="comment">// 这个分支不太可能走到
+        </span><span class="kw">_ </span>=&gt; { cold_path(); <span class="number">10000 </span>}, <span class="comment">// 这个也不太可能
     </span>}
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23%5Ballow(unused_extern_crates)%5D%0Aextern+crate+r%23core;%0Afn+main()+%7B%0A++++use+core::hint::cold_path;%0A++++%0A++++fn+foo(x:+%26%5Bi32%5D)+%7B%0A++++++++if+let+Some(first)+=+x.get(0)+%7B%0A++++++++++++//+this+is+the+fast+path%0A++++++++%7D+else+%7B%0A++++++++++++//+this+path+is+unlikely%0A++++++++++++cold_path();%0A++++++++%7D%0A++++%7D%0A++++%0A++++fn+bar(x:+i32)+-%3E+i32+%7B%0A++++++++match+x+%7B%0A++++++++++++1+=%3E+10,%0A++++++++++++2+=%3E+100,%0A++++++++++++3+=%3E+%7B+cold_path();+1000+%7D,+//+this+branch+is+unlikely%0A++++++++++++_+=%3E+%7B+cold_path();+10000+%7D,+//+this+is+also+unlikely%0A++++++++%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23%5Ballow(unused_extern_crates)%5D%0Aextern+crate+r%23core;%0Afn+main()+%7B%0A++++use+core::hint::cold_path;%0A++++%0A++++fn+foo(x:+%26%5Bi32%5D)+%7B%0A++++++++if+let+Some(first)+=+x.get(0)+%7B%0A++++++++++++//+%E8%BF%99%E6%98%AF%E5%BF%AB%E9%80%9F%E8%B7%AF%E5%BE%84%0A++++++++%7D+else+%7B%0A++++++++++++//+%E8%BF%99%E6%9D%A1%E8%B7%AF%E5%BE%84%E4%B8%8D%E5%A4%AA%E5%8F%AF%E8%83%BD%E8%B5%B0%E5%88%B0%0A++++++++++++cold_path();%0A++++++++%7D%0A++++%7D%0A++++%0A++++fn+bar(x:+i32)+-%3E+i32+%7B%0A++++++++match+x+%7B%0A++++++++++++1+=%3E+10,%0A++++++++++++2+=%3E+100,%0A++++++++++++3+=%3E+%7B+cold_path();+1000+%7D,+//+%E8%BF%99%E4%B8%AA%E5%88%86%E6%94%AF%E4%B8%8D%E5%A4%AA%E5%8F%AF%E8%83%BD%E8%B5%B0%E5%88%B0%0A++++++++++++_+=%3E+%7B+cold_path();+10000+%7D,+//+%E8%BF%99%E4%B8%AA%E4%B9%9F%E4%B8%8D%E5%A4%AA%E5%8F%AF%E8%83%BD%0A++++++++%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
 <p>它还可以用来实现 <code>likely</code> 和 <code>unlikely</code> 这两个辅助函数，这样提示的就是条件，
 而不是分支：</p>
 

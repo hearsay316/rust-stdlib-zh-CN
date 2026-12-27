@@ -22,48 +22,48 @@
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">struct </span>Foo(i32);
 
 <span class="kw">impl </span>Foo {
-    <span class="comment">// No `self`.
+    <span class="comment">// 没有 `self`。
     </span><span class="kw">fn </span>new() -&gt; <span class="self">Self </span>{
         <span class="self">Self</span>(<span class="number">0</span>)
     }
 
-    <span class="comment">// Consuming `self`.
+    <span class="comment">// 消耗 `self`（按值拿走它）。
     </span><span class="kw">fn </span>consume(<span class="self">self</span>) -&gt; <span class="self">Self </span>{
         <span class="self">Self</span>(<span class="self">self</span>.<span class="number">0 </span>+ <span class="number">1</span>)
     }
 
-    <span class="comment">// Borrowing `self`.
+    <span class="comment">// 借用 `self`。
     </span><span class="kw">fn </span>borrow(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; <span class="kw-2">&amp;</span>i32 {
         <span class="kw-2">&amp;</span><span class="self">self</span>.<span class="number">0
     </span>}
 
-    <span class="comment">// Borrowing `self` mutably.
+    <span class="comment">// 可变地借用 `self`。
     </span><span class="kw">fn </span>borrow_mut(<span class="kw-2">&amp;mut </span><span class="self">self</span>) -&gt; <span class="kw-2">&amp;mut </span>i32 {
         <span class="kw-2">&amp;mut </span><span class="self">self</span>.<span class="number">0
     </span>}
 }
 
-<span class="comment">// This method must be called with a `Type::` prefix.
+<span class="comment">// 调用这个方法时必须带上 `Type::` 前缀。
 </span><span class="kw">let </span>foo = Foo::new();
 <span class="macro">assert_eq!</span>(foo.<span class="number">0</span>, <span class="number">0</span>);
 
-<span class="comment">// Those two calls produces the same result.
+<span class="comment">// 这两种调用方式得到的结果相同。
 </span><span class="kw">let </span>foo = Foo::consume(foo);
 <span class="macro">assert_eq!</span>(foo.<span class="number">0</span>, <span class="number">1</span>);
 <span class="kw">let </span>foo = foo.consume();
 <span class="macro">assert_eq!</span>(foo.<span class="number">0</span>, <span class="number">2</span>);
 
-<span class="comment">// Borrowing is handled automatically with the second syntax.
+<span class="comment">// 用第二种写法时，借用会自动处理。
 </span><span class="kw">let </span>borrow_1 = Foo::borrow(<span class="kw-2">&amp;</span>foo);
 <span class="kw">let </span>borrow_2 = foo.borrow();
 <span class="macro">assert_eq!</span>(borrow_1, borrow_2);
 
-<span class="comment">// Borrowing mutably is handled automatically too with the second syntax.
+<span class="comment">// 用第二种写法时，可变借用也会自动处理。
 </span><span class="kw">let </span><span class="kw-2">mut </span>foo = Foo::new();
 <span class="kw-2">*</span>Foo::borrow_mut(<span class="kw-2">&amp;mut </span>foo) += <span class="number">1</span>;
 <span class="macro">assert_eq!</span>(foo.<span class="number">0</span>, <span class="number">1</span>);
 <span class="kw-2">*</span>foo.borrow_mut() += <span class="number">1</span>;
-<span class="macro">assert_eq!</span>(foo.<span class="number">0</span>, <span class="number">2</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++struct+Foo(i32);%0A++++%0A++++impl+Foo+%7B%0A++++++++//+No+%60self%60.%0A++++++++fn+new()+-%3E+Self+%7B%0A++++++++++++Self(0)%0A++++++++%7D%0A++++%0A++++++++//+Consuming+%60self%60.%0A++++++++fn+consume(self)+-%3E+Self+%7B%0A++++++++++++Self(self.0+%2B+1)%0A++++++++%7D%0A++++%0A++++++++//+Borrowing+%60self%60.%0A++++++++fn+borrow(%26self)+-%3E+%26i32+%7B%0A++++++++++++%26self.0%0A++++++++%7D%0A++++%0A++++++++//+Borrowing+%60self%60+mutably.%0A++++++++fn+borrow_mut(%26mut+self)+-%3E+%26mut+i32+%7B%0A++++++++++++%26mut+self.0%0A++++++++%7D%0A++++%7D%0A++++%0A++++//+This+method+must+be+called+with+a+%60Type::%60+prefix.%0A++++let+foo+=+Foo::new();%0A++++assert_eq!(foo.0,+0);%0A++++%0A++++//+Those+two+calls+produces+the+same+result.%0A++++let+foo+=+Foo::consume(foo);%0A++++assert_eq!(foo.0,+1);%0A++++let+foo+=+foo.consume();%0A++++assert_eq!(foo.0,+2);%0A++++%0A++++//+Borrowing+is+handled+automatically+with+the+second+syntax.%0A++++let+borrow_1+=+Foo::borrow(%26foo);%0A++++let+borrow_2+=+foo.borrow();%0A++++assert_eq!(borrow_1,+borrow_2);%0A++++%0A++++//+Borrowing+mutably+is+handled+automatically+too+with+the+second+syntax.%0A++++let+mut+foo+=+Foo::new();%0A++++*Foo::borrow_mut(%26mut+foo)+%2B=+1;%0A++++assert_eq!(foo.0,+1);%0A++++*foo.borrow_mut()+%2B=+1;%0A++++assert_eq!(foo.0,+2);%0A%7D&amp;edition=2024"></a></div>
+<span class="macro">assert_eq!</span>(foo.<span class="number">0</span>, <span class="number">2</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++struct+Foo(i32);%0A++++%0A++++impl+Foo+%7B%0A++++++++//+%E6%B2%A1%E6%9C%89+%60self%60%E3%80%82%0A++++++++fn+new()+-%3E+Self+%7B%0A++++++++++++Self(0)%0A++++++++%7D%0A++++%0A++++++++//+%E6%B6%88%E8%80%97+%60self%60%EF%BC%88%E6%8C%89%E5%80%BC%E6%8B%BF%E8%B5%B0%E5%AE%83%EF%BC%89%E3%80%82%0A++++++++fn+consume(self)+-%3E+Self+%7B%0A++++++++++++Self(self.0+%2B+1)%0A++++++++%7D%0A++++%0A++++++++//+%E5%80%9F%E7%94%A8+%60self%60%E3%80%82%0A++++++++fn+borrow(%26self)+-%3E+%26i32+%7B%0A++++++++++++%26self.0%0A++++++++%7D%0A++++%0A++++++++//+%E5%8F%AF%E5%8F%98%E5%9C%B0%E5%80%9F%E7%94%A8+%60self%60%E3%80%82%0A++++++++fn+borrow_mut(%26mut+self)+-%3E+%26mut+i32+%7B%0A++++++++++++%26mut+self.0%0A++++++++%7D%0A++++%7D%0A++++%0A++++//+%E8%B0%83%E7%94%A8%E8%BF%99%E4%B8%AA%E6%96%B9%E6%B3%95%E6%97%B6%E5%BF%85%E9%A1%BB%E5%B8%A6%E4%B8%8A+%60Type::%60+%E5%89%8D%E7%BC%80%E3%80%82%0A++++let+foo+=+Foo::new();%0A++++assert_eq!(foo.0,+0);%0A++++%0A++++//+%E8%BF%99%E4%B8%A4%E7%A7%8D%E8%B0%83%E7%94%A8%E6%96%B9%E5%BC%8F%E5%BE%97%E5%88%B0%E7%9A%84%E7%BB%93%E6%9E%9C%E7%9B%B8%E5%90%8C%E3%80%82%0A++++let+foo+=+Foo::consume(foo);%0A++++assert_eq!(foo.0,+1);%0A++++let+foo+=+foo.consume();%0A++++assert_eq!(foo.0,+2);%0A++++%0A++++//+%E7%94%A8%E7%AC%AC%E4%BA%8C%E7%A7%8D%E5%86%99%E6%B3%95%E6%97%B6%EF%BC%8C%E5%80%9F%E7%94%A8%E4%BC%9A%E8%87%AA%E5%8A%A8%E5%A4%84%E7%90%86%E3%80%82%0A++++let+borrow_1+=+Foo::borrow(%26foo);%0A++++let+borrow_2+=+foo.borrow();%0A++++assert_eq!(borrow_1,+borrow_2);%0A++++%0A++++//+%E7%94%A8%E7%AC%AC%E4%BA%8C%E7%A7%8D%E5%86%99%E6%B3%95%E6%97%B6%EF%BC%8C%E5%8F%AF%E5%8F%98%E5%80%9F%E7%94%A8%E4%B9%9F%E4%BC%9A%E8%87%AA%E5%8A%A8%E5%A4%84%E7%90%86%E3%80%82%0A++++let+mut+foo+=+Foo::new();%0A++++*Foo::borrow_mut(%26mut+foo)+%2B=+1;%0A++++assert_eq!(foo.0,+1);%0A++++*foo.borrow_mut()+%2B=+1;%0A++++assert_eq!(foo.0,+2);%0A%7D&amp;edition=2024"></a></div>
 <p>注意，调用 <code>foo.method()</code> 时发生的这种自动转换并不限于
 上面这些例子。更多信息请看 <a href="../reference/items/associated-items.html#methods">Rust 参考手册</a>。</p>
 </div></details></section></div></main></body></html>

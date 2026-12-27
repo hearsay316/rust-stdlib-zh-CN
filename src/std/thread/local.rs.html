@@ -59,22 +59,22 @@
 <a href=#59 id=59 data-nosnippet>59</a>/// use std::cell::Cell;
 <a href=#60 id=60 data-nosnippet>60</a>/// use std::thread;
 <a href=#61 id=61 data-nosnippet>61</a>///
-<a href=#62 id=62 data-nosnippet>62</a>/// // explicit `const {}` block enables more efficient initialization
+<a href=#62 id=62 data-nosnippet>62</a>/// // 显式写出 `const {}` 代码块，可以让初始化更有效率
 <a href=#63 id=63 data-nosnippet>63</a>/// thread_local!(static FOO: Cell&lt;u32&gt; = const { Cell::new(1) });
 <a href=#64 id=64 data-nosnippet>64</a>///
 <a href=#65 id=65 data-nosnippet>65</a>/// assert_eq!(FOO.get(), 1);
 <a href=#66 id=66 data-nosnippet>66</a>/// FOO.set(2);
 <a href=#67 id=67 data-nosnippet>67</a>///
-<a href=#68 id=68 data-nosnippet>68</a>/// // each thread starts out with the initial value of 1
+<a href=#68 id=68 data-nosnippet>68</a>/// // 每个线程一开始的初始值都是 1
 <a href=#69 id=69 data-nosnippet>69</a>/// let t = thread::spawn(move || {
 <a href=#70 id=70 data-nosnippet>70</a>///     assert_eq!(FOO.get(), 1);
 <a href=#71 id=71 data-nosnippet>71</a>///     FOO.set(3);
 <a href=#72 id=72 data-nosnippet>72</a>/// });
 <a href=#73 id=73 data-nosnippet>73</a>///
-<a href=#74 id=74 data-nosnippet>74</a>/// // wait for the thread to complete and bail out on panic
+<a href=#74 id=74 data-nosnippet>74</a>/// // 等这个线程运行结束，如果它 panic 了就在这里退出
 <a href=#75 id=75 data-nosnippet>75</a>/// t.join().unwrap();
 <a href=#76 id=76 data-nosnippet>76</a>///
-<a href=#77 id=77 data-nosnippet>77</a>/// // we retain our original value of 2 despite the child thread
+<a href=#77 id=77 data-nosnippet>77</a>/// // 尽管有子线程，我们仍然保有原来的值 2
 <a href=#78 id=78 data-nosnippet>78</a>/// assert_eq!(FOO.get(), 2);
 <a href=#79 id=79 data-nosnippet>79</a>/// ```
 <a href=#80 id=80 data-nosnippet>80</a>///
@@ -520,9 +520,9 @@
 <a href=#520 id=520 data-nosnippet>520</a>    ///     static X: Cell&lt;i32&gt; = panic!("!");
 <a href=#521 id=521 data-nosnippet>521</a>    /// }
 <a href=#522 id=522 data-nosnippet>522</a>    ///
-<a href=#523 id=523 data-nosnippet>523</a>    /// // Calling X.get() here would result in a panic.
+<a href=#523 id=523 data-nosnippet>523</a>    /// // 在这里调用 X.get() 会导致 panic。
 <a href=#524 id=524 data-nosnippet>524</a>    ///
-<a href=#525 id=525 data-nosnippet>525</a>    /// X.set(123); // But X.set() is fine, as it skips the initializer above.
+<a href=#525 id=525 data-nosnippet>525</a>    /// X.set(123); // 不过 X.set() 没问题，因为它会跳过上面的初始化代码。
 <a href=#526 id=526 data-nosnippet>526</a>    ///
 <a href=#527 id=527 data-nosnippet>527</a>    /// assert_eq!(X.get(), 123);
 <a href=#528 id=528 data-nosnippet>528</a>    /// ```
@@ -743,9 +743,9 @@
 <a href=#743 id=743 data-nosnippet>743</a>    ///     static X: RefCell&lt;Vec&lt;i32&gt;&gt; = panic!("!");
 <a href=#744 id=744 data-nosnippet>744</a>    /// }
 <a href=#745 id=745 data-nosnippet>745</a>    ///
-<a href=#746 id=746 data-nosnippet>746</a>    /// // Calling X.with() here would result in a panic.
+<a href=#746 id=746 data-nosnippet>746</a>    /// // 在这里调用 X.with() 会导致 panic。
 <a href=#747 id=747 data-nosnippet>747</a>    ///
-<a href=#748 id=748 data-nosnippet>748</a>    /// X.set(vec![1, 2, 3]); // But X.set() is fine, as it skips the initializer above.
+<a href=#748 id=748 data-nosnippet>748</a>    /// X.set(vec![1, 2, 3]); // 不过 X.set() 没问题，因为它会跳过上面的初始化代码。
 <a href=#749 id=749 data-nosnippet>749</a>    ///
 <a href=#750 id=750 data-nosnippet>750</a>    /// X.with_borrow(|v| assert_eq!(*v, vec![1, 2, 3]));
 <a href=#751 id=751 data-nosnippet>751</a>    /// ```

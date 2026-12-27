@@ -120,8 +120,8 @@
 <a href=#120 id=120 data-nosnippet>120</a>    /// use std::ptr::NonNull;
 <a href=#121 id=121 data-nosnippet>121</a>    ///
 <a href=#122 id=122 data-nosnippet>122</a>    /// let ptr = NonNull::&lt;u32&gt;::dangling();
-<a href=#123 id=123 data-nosnippet>123</a>    /// // Important: don't try to access the value of `ptr` without
-<a href=#124 id=124 data-nosnippet>124</a>    /// // initializing it first! The pointer is not null but isn't valid either!
+<a href=#123 id=123 data-nosnippet>123</a>    /// // 重要：不要去访问 `ptr` 的值，
+<a href=#124 id=124 data-nosnippet>124</a>    /// // 要先初始化它才行！这个指针不是 null，但也不是有效的！
 <a href=#125 id=125 data-nosnippet>125</a>    /// ```
 <a href=#126 id=126 data-nosnippet>126</a>    </span><span class="attr">#[stable(feature = <span class="string">"nonnull"</span>, since = <span class="string">"1.25.0"</span>)]
 <a href=#127 id=127 data-nosnippet>127</a>    #[rustc_const_stable(feature = <span class="string">"const_nonnull_dangling"</span>, since = <span class="string">"1.36.0"</span>)]
@@ -228,7 +228,7 @@
 <a href=#228 id=228 data-nosnippet>228</a>    /// ```rust,no_run
 <a href=#229 id=229 data-nosnippet>229</a>    /// use std::ptr::NonNull;
 <a href=#230 id=230 data-nosnippet>230</a>    ///
-<a href=#231 id=231 data-nosnippet>231</a>    /// // NEVER DO THAT!!! This is undefined behavior. ⚠️
+<a href=#231 id=231 data-nosnippet>231</a>    /// // 千万不要这样做！！！这是未定义行为。⚠️
 <a href=#232 id=232 data-nosnippet>232</a>    /// let ptr = unsafe { NonNull::&lt;u32&gt;::new_unchecked(std::ptr::null_mut()) };
 <a href=#233 id=233 data-nosnippet>233</a>    /// ```
 <a href=#234 id=234 data-nosnippet>234</a>    </span><span class="attr">#[stable(feature = <span class="string">"nonnull"</span>, since = <span class="string">"1.25.0"</span>)]
@@ -792,15 +792,15 @@
 <a href=#792 id=792 data-nosnippet>792</a>    /// let ptr1 = NonNull::new(Box::into_raw(Box::new(0u8))).unwrap();
 <a href=#793 id=793 data-nosnippet>793</a>    /// let ptr2 = NonNull::new(Box::into_raw(Box::new(1u8))).unwrap();
 <a href=#794 id=794 data-nosnippet>794</a>    /// let diff = (ptr2.addr().get() as isize).wrapping_sub(ptr1.addr().get() as isize);
-<a href=#795 id=795 data-nosnippet>795</a>    /// // Make ptr2_other an "alias" of ptr2.add(1), but derived from ptr1.
+<a href=#795 id=795 data-nosnippet>795</a>    /// // 让 ptr2_other 成为 ptr2.add(1) 的“别名”，但它是从 ptr1 推导出来的。
 <a href=#796 id=796 data-nosnippet>796</a>    /// let diff_plus_1 = diff.wrapping_add(1);
 <a href=#797 id=797 data-nosnippet>797</a>    /// let ptr2_other = NonNull::new(ptr1.as_ptr().wrapping_byte_offset(diff_plus_1)).unwrap();
 <a href=#798 id=798 data-nosnippet>798</a>    /// assert_eq!(ptr2.addr(), ptr2_other.addr());
-<a href=#799 id=799 data-nosnippet>799</a>    /// // Since ptr2_other and ptr2 are derived from pointers to different objects,
-<a href=#800 id=800 data-nosnippet>800</a>    /// // computing their offset is undefined behavior, even though
-<a href=#801 id=801 data-nosnippet>801</a>    /// // they point to addresses that are in-bounds of the same object!
+<a href=#799 id=799 data-nosnippet>799</a>    /// // 由于 ptr2_other 和 ptr2 分别是从指向不同对象的指针推导出来的，
+<a href=#800 id=800 data-nosnippet>800</a>    /// // 计算它们之间的偏移量是未定义行为，即使
+<a href=#801 id=801 data-nosnippet>801</a>    /// // 它们指向的地址都在同一个对象的范围之内！
 <a href=#802 id=802 data-nosnippet>802</a>    ///
-<a href=#803 id=803 data-nosnippet>803</a>    /// let one = unsafe { ptr2_other.offset_from(ptr2) }; // Undefined Behavior! ⚠️
+<a href=#803 id=803 data-nosnippet>803</a>    /// let one = unsafe { ptr2_other.offset_from(ptr2) }; // 未定义行为！⚠️
 <a href=#804 id=804 data-nosnippet>804</a>    /// ```
 <a href=#805 id=805 data-nosnippet>805</a>    </span><span class="attr">#[inline]
 <a href=#806 id=806 data-nosnippet>806</a>    #[cfg_attr(miri, track_caller)] </span><span class="comment">// even without panics, this helps for Miri backtraces
@@ -893,7 +893,7 @@
 <a href=#893 id=893 data-nosnippet>893</a>    ///     assert_eq!(ptr2.offset_from_unsigned(ptr2), 0);
 <a href=#894 id=894 data-nosnippet>894</a>    /// }
 <a href=#895 id=895 data-nosnippet>895</a>    ///
-<a href=#896 id=896 data-nosnippet>896</a>    /// // This would be incorrect, as the pointers are not correctly ordered:
+<a href=#896 id=896 data-nosnippet>896</a>    /// // 这样是不对的，因为这两个指针的顺序不对：
 <a href=#897 id=897 data-nosnippet>897</a>    /// // ptr1.offset_from_unsigned(ptr2)
 <a href=#898 id=898 data-nosnippet>898</a>    /// ```
 <a href=#899 id=899 data-nosnippet>899</a>    </span><span class="attr">#[inline]
@@ -1269,8 +1269,8 @@
 <a href=#1269 id=1269 data-nosnippet>1269</a>    ///     let u16_ptr = ptr.add(offset).cast::&lt;u16&gt;();
 <a href=#1270 id=1270 data-nosnippet>1270</a>    ///     assert!(u16_ptr.read() == u16::from_ne_bytes([5, 6]) || u16_ptr.read() == u16::from_ne_bytes([6, 7]));
 <a href=#1271 id=1271 data-nosnippet>1271</a>    /// } else {
-<a href=#1272 id=1272 data-nosnippet>1272</a>    ///     // while the pointer can be aligned via `offset`, it would point
-<a href=#1273 id=1273 data-nosnippet>1273</a>    ///     // outside the allocation
+<a href=#1272 id=1272 data-nosnippet>1272</a>    ///     // 虽然可以通过 `offset` 让这个指针对齐，但它会指向
+<a href=#1273 id=1273 data-nosnippet>1273</a>    ///     // 分配的内存之外
 <a href=#1274 id=1274 data-nosnippet>1274</a>    /// }
 <a href=#1275 id=1275 data-nosnippet>1275</a>    /// # }
 <a href=#1276 id=1276 data-nosnippet>1276</a>    /// ```
@@ -1298,7 +1298,7 @@
 <a href=#1298 id=1298 data-nosnippet>1298</a>    /// ```
 <a href=#1299 id=1299 data-nosnippet>1299</a>    /// use std::ptr::NonNull;
 <a href=#1300 id=1300 data-nosnippet>1300</a>    ///
-<a href=#1301 id=1301 data-nosnippet>1301</a>    /// // On some platforms, the alignment of i32 is less than 4.
+<a href=#1301 id=1301 data-nosnippet>1301</a>    /// // 在某些平台上，i32 的对齐要求小于 4。
 <a href=#1302 id=1302 data-nosnippet>1302</a>    /// #[repr(align(4))]
 <a href=#1303 id=1303 data-nosnippet>1303</a>    /// struct AlignedI32(i32);
 <a href=#1304 id=1304 data-nosnippet>1304</a>    ///
@@ -1332,7 +1332,7 @@
 <a href=#1332 id=1332 data-nosnippet>1332</a>    /// ```
 <a href=#1333 id=1333 data-nosnippet>1333</a>    /// #![feature(pointer_is_aligned_to)]
 <a href=#1334 id=1334 data-nosnippet>1334</a>    ///
-<a href=#1335 id=1335 data-nosnippet>1335</a>    /// // On some platforms, the alignment of i32 is less than 4.
+<a href=#1335 id=1335 data-nosnippet>1335</a>    /// // 在某些平台上，i32 的对齐要求小于 4。
 <a href=#1336 id=1336 data-nosnippet>1336</a>    /// #[repr(align(4))]
 <a href=#1337 id=1337 data-nosnippet>1337</a>    /// struct AlignedI32(i32);
 <a href=#1338 id=1338 data-nosnippet>1338</a>    ///
@@ -1378,7 +1378,7 @@
 <a href=#1378 id=1378 data-nosnippet>1378</a>    /// ```rust
 <a href=#1379 id=1379 data-nosnippet>1379</a>    /// use std::ptr::NonNull;
 <a href=#1380 id=1380 data-nosnippet>1380</a>    ///
-<a href=#1381 id=1381 data-nosnippet>1381</a>    /// // create a slice pointer when starting out with a pointer to the first element
+<a href=#1381 id=1381 data-nosnippet>1381</a>    /// // 从指向第一个元素的指针出发，创建一个切片指针
 <a href=#1382 id=1382 data-nosnippet>1382</a>    /// let mut x = [5, 6, 7];
 <a href=#1383 id=1383 data-nosnippet>1383</a>    /// let nonnull_pointer = NonNull::new(x.as_mut_ptr()).unwrap();
 <a href=#1384 id=1384 data-nosnippet>1384</a>    /// let slice = nonnull_pointer.cast_slice(3);
@@ -1421,7 +1421,7 @@
 <a href=#1421 id=1421 data-nosnippet>1421</a>    /// ```rust
 <a href=#1422 id=1422 data-nosnippet>1422</a>    /// use std::ptr::NonNull;
 <a href=#1423 id=1423 data-nosnippet>1423</a>    ///
-<a href=#1424 id=1424 data-nosnippet>1424</a>    /// // create a slice pointer when starting out with a pointer to the first element
+<a href=#1424 id=1424 data-nosnippet>1424</a>    /// // 从指向第一个元素的指针出发，创建一个切片指针
 <a href=#1425 id=1425 data-nosnippet>1425</a>    /// let mut x = [5, 6, 7];
 <a href=#1426 id=1426 data-nosnippet>1426</a>    /// let nonnull_pointer = NonNull::new(x.as_mut_ptr()).unwrap();
 <a href=#1427 id=1427 data-nosnippet>1427</a>    /// let slice = NonNull::slice_from_raw_parts(nonnull_pointer, 3);
@@ -1610,8 +1610,8 @@
 <a href=#1610 id=1610 data-nosnippet>1610</a>    /// use std::ptr::NonNull;
 <a href=#1611 id=1611 data-nosnippet>1611</a>    ///
 <a href=#1612 id=1612 data-nosnippet>1612</a>    /// let memory: NonNull&lt;[u8]&gt; = Global.allocate(Layout::new::&lt;[u8; 32]&gt;())?;
-<a href=#1613 id=1613 data-nosnippet>1613</a>    /// // This is safe as `memory` is valid for reads and writes for `memory.len()` many bytes.
-<a href=#1614 id=1614 data-nosnippet>1614</a>    /// // Note that calling `memory.as_mut()` is not allowed here as the content may be uninitialized.
+<a href=#1613 id=1613 data-nosnippet>1613</a>    /// // 这是安全的，因为 `memory` 在 `memory.len()` 个字节的范围内读写都是有效的。
+<a href=#1614 id=1614 data-nosnippet>1614</a>    /// // 注意，这里不允许调用 `memory.as_mut()`，因为内容可能还没有初始化。
 <a href=#1615 id=1615 data-nosnippet>1615</a>    /// # #[allow(unused_variables)]
 <a href=#1616 id=1616 data-nosnippet>1616</a>    /// let slice: &amp;mut [MaybeUninit&lt;u8&gt;] = unsafe { memory.as_uninit_slice_mut() };
 <a href=#1617 id=1617 data-nosnippet>1617</a>    /// # // Prevent leaks for Miri.

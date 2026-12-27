@@ -30,16 +30,16 @@
 <p>下面这些实现是依赖生命周期的，把它们用于
 <code>try_as_dyn</code> 时会产生假阴性：</p>
 
-<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// impl mentions a 'static lifetime
-</span><span class="kw">impl</span>&lt;<span class="lifetime">'a</span>, T: Debug, U: Display&gt; Trait&lt;<span class="lifetime">'a</span>, T&gt; <span class="kw">for </span>Type&lt;<span class="lifetime">'static</span>, U&gt; {}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++trait+Trait%3C'a,+T%3E+%7B%7D%0A++++struct+Type%3C'b,+U%3E(%26'b+U);%0A++++use+std::fmt::%7BDebug,+Display%7D;%0A++++//+impl+mentions+a+'static+lifetime%0A++++impl%3C'a,+T:+Debug,+U:+Display%3E+Trait%3C'a,+T%3E+for+Type%3C'static,+U%3E+%7B%7D%0A%7D&amp;edition=2024"></a></div>
-<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// impl contains an outlives bound
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// impl 提到了 'static 生命周期
+</span><span class="kw">impl</span>&lt;<span class="lifetime">'a</span>, T: Debug, U: Display&gt; Trait&lt;<span class="lifetime">'a</span>, T&gt; <span class="kw">for </span>Type&lt;<span class="lifetime">'static</span>, U&gt; {}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++trait+Trait%3C'a,+T%3E+%7B%7D%0A++++struct+Type%3C'b,+U%3E(%26'b+U);%0A++++use+std::fmt::%7BDebug,+Display%7D;%0A++++//+impl+%E6%8F%90%E5%88%B0%E4%BA%86+'static+%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F%0A++++impl%3C'a,+T:+Debug,+U:+Display%3E+Trait%3C'a,+T%3E+for+Type%3C'static,+U%3E+%7B%7D%0A%7D&amp;edition=2024"></a></div>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// impl 里包含一个 outlives（比……活得久）约束
 </span><span class="kw">impl</span>&lt;<span class="lifetime">'a</span>, <span class="lifetime">'b</span>, T: Debug, U: Display&gt; Trait&lt;<span class="lifetime">'a</span>, T&gt; <span class="kw">for </span>Type&lt;<span class="lifetime">'b</span>, U&gt;
-    <span class="kw">where </span><span class="lifetime">'b</span>: <span class="lifetime">'a </span>{}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++trait+Trait%3C'a,+T%3E+%7B%7D%0A++++struct+Type%3C'b,+U%3E(%26'b+U);%0A++++use+std::fmt::%7BDebug,+Display%7D;%0A++++//+impl+contains+an+outlives+bound%0A++++impl%3C'a,+'b,+T:+Debug,+U:+Display%3E+Trait%3C'a,+T%3E+for+Type%3C'b,+U%3E%0A++++++++where+'b:+'a+%7B%7D%0A%7D&amp;edition=2024"></a></div>
+    <span class="kw">where </span><span class="lifetime">'b</span>: <span class="lifetime">'a </span>{}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++trait+Trait%3C'a,+T%3E+%7B%7D%0A++++struct+Type%3C'b,+U%3E(%26'b+U);%0A++++use+std::fmt::%7BDebug,+Display%7D;%0A++++//+impl+%E9%87%8C%E5%8C%85%E5%90%AB%E4%B8%80%E4%B8%AA+outlives%EF%BC%88%E6%AF%94%E2%80%A6%E2%80%A6%E6%B4%BB%E5%BE%97%E4%B9%85%EF%BC%89%E7%BA%A6%E6%9D%9F%0A++++impl%3C'a,+'b,+T:+Debug,+U:+Display%3E+Trait%3C'a,+T%3E+for+Type%3C'b,+U%3E%0A++++++++where+'b:+'a+%7B%7D%0A%7D&amp;edition=2024"></a></div>
 <p>如果一个实现里同一个泛型参数出现了不止一次，它就是依赖生命周期的，会产生
 假阴性，即使它根本没有明确提到任何生命周期：</p>
 
-<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// impl mentions T more than once, creating an implied lifetime dependence
-</span><span class="kw">impl</span>&lt;T&gt; Trait&lt;T&gt; <span class="kw">for </span>T {}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++trait+Trait%3CT%3E+%7B%7D%0A++++//+impl+mentions+T+more+than+once,+creating+an+implied+lifetime+dependence%0A++++impl%3CT%3E+Trait%3CT%3E+for+T+%7B%7D%0A%7D&amp;edition=2024"></a></div>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// impl 提到 T 不止一次，造成了隐式的生命周期依赖
+</span><span class="kw">impl</span>&lt;T&gt; Trait&lt;T&gt; <span class="kw">for </span>T {}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++trait+Trait%3CT%3E+%7B%7D%0A++++//+impl+%E6%8F%90%E5%88%B0+T+%E4%B8%8D%E6%AD%A2%E4%B8%80%E6%AC%A1%EF%BC%8C%E9%80%A0%E6%88%90%E4%BA%86%E9%9A%90%E5%BC%8F%E7%9A%84%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F%E4%BE%9D%E8%B5%96%0A++++impl%3CT%3E+Trait%3CT%3E+for+T+%7B%7D%0A%7D&amp;edition=2024"></a></div>
 <p>下面这个实现<strong>不</strong>依赖生命周期，因为尽管它<em>提到</em>了生命周期，
 这个 trait 的实现却并不<em>以</em>生命周期<em>为条件</em>：</p>
 
@@ -67,15 +67,15 @@
 
 </span><span class="kw">use </span>core::any::try_as_dyn;
 
-<span class="doccomment">/// Compares two objects for equality,
+<span class="doccomment">/// 比较两个对象是否相等，
 </span><span class="kw">fn </span>eq&lt;T: PartialEq + <span class="question-mark">?</span>Sized&gt;(x: <span class="kw-2">&amp;</span>T, y: <span class="kw-2">&amp;</span>T) -&gt; bool {
     <span class="kw">if </span>try_as_dyn::&lt;T, <span class="kw">dyn </span>BytewiseEq&gt;(<span class="kw-2">&amp;</span>x).is_some() {
-        <span class="comment">// T implements BytewiseEq, so we cast the slices to u8 and compare their bytes
-        // instead of calling PartialEq on each individual element.
+        <span class="comment">// T 实现了 BytewiseEq，所以我们把切片转换成 u8 并逐字节比较，
+        // 而不是对每个元素分别调用 PartialEq。
         </span><span class="kw">unsafe </span>{
-            <span class="comment">// SAFETY: x and y are valid for reads of size_of::&lt;T&gt;() bytes
-            // BytewiseEq trait guarantees we can interperet these bytes as u8's
-            // and compare them for equality
+            <span class="comment">// SAFETY: 对 x 和 y 读取 size_of::&lt;T&gt;() 个字节是有效的
+            // BytewiseEq trait 保证我们可以把这些字节当作 u8 来解释，
+            // 并比较它们是否相等
             </span><span class="kw">let </span>x = <span class="kw-2">&amp;*</span>core::ptr::slice_from_raw_parts(
                 (<span class="kw-2">&amp;</span><span class="kw">raw const </span><span class="kw-2">*</span>x).cast::&lt;u8&gt;(),
                 core::mem::size_of_val(x),
@@ -88,32 +88,32 @@
             x == y
         }
     } <span class="kw">else </span>{
-        <span class="comment">// T does not implement BytewiseEq, or try_as_dyn returned a false negative.
-        // Fallback to PartialEq.
+        <span class="comment">// T 没有实现 BytewiseEq，或者 try_as_dyn 返回了假阴性（漏判）。
+        // 退而使用 PartialEq。
         //
-        // BytewiseEq guarantees bytewise comparison and PartialEq will produce the same
-        // results, so our code behaves correctly if try_as_dyn produces false negatives.
+        // BytewiseEq 保证逐字节比较和 PartialEq 会得到相同的
+        // 结果，所以即使 try_as_dyn 出现假阴性，我们的代码也能正确运行。
         </span>x == y
     }
 }
 
-<span class="doccomment">/// Marker trait for types that can be compared for equality
-/// using a bytewise comparison (i.e. memcmp).
+<span class="doccomment">/// 标记 trait（自身不带方法的 trait），表示这类类型可以比较是否相等，
+/// 比较方式是逐字节比较（即 memcmp）。
 ///
-/// Implementations must ensure the type contains no uninitialized bytes,
-/// and that a bytewise comparison will produce the same result as PartialEq.
+/// 实现者必须保证这个类型里不包含未初始化的字节，
+/// 并且逐字节比较和 PartialEq 会得到相同的结果。
 </span><span class="kw">unsafe trait </span>BytewiseEq {}
 
 <span class="kw">unsafe impl </span>BytewiseEq <span class="kw">for </span>u8 {}
 <span class="kw">unsafe impl </span>BytewiseEq <span class="kw">for </span>u16 {}
 <span class="kw">unsafe impl </span>BytewiseEq <span class="kw">for </span>u32 {}
 
-<span class="comment">// u16 implements BytewiseEq, so eq::&lt;u16&gt; will use bytewise comparison
-// (unless try_as_dyn returns a false negative)
+<span class="comment">// u16 实现了 BytewiseEq，所以 eq::&lt;u16&gt; 会使用逐字节比较
+// （除非 try_as_dyn 返回了假阴性）
 </span><span class="macro">assert!</span>(eq(<span class="kw-2">&amp;</span><span class="number">5u16</span>, <span class="kw-2">&amp;</span><span class="number">5u16</span>));
 
-<span class="comment">// f32 does not implement BytewiseEq, so eq::&lt;f32&gt; will use element-wise comparison
-</span><span class="macro">assert!</span>(eq(<span class="kw-2">&amp;</span><span class="number">5f32</span>, <span class="kw-2">&amp;</span><span class="number">5f32</span>));</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(try_as_dyn)%5D%0A%0A%0A%23%5Ballow(unused_extern_crates)%5D%0Aextern+crate+r%23core;%0Afn+main()+%7B%0A++++use+core::any::try_as_dyn;%0A++++%0A++++///+Compares+two+objects+for+equality,%0A++++fn+eq%3CT:+PartialEq+%2B+?Sized%3E(x:+%26T,+y:+%26T)+-%3E+bool+%7B%0A++++++++if+try_as_dyn::%3CT,+dyn+BytewiseEq%3E(%26x).is_some()+%7B%0A++++++++++++//+T+implements+BytewiseEq,+so+we+cast+the+slices+to+u8+and+compare+their+bytes%0A++++++++++++//+instead+of+calling+PartialEq+on+each+individual+element.%0A++++++++++++unsafe+%7B%0A++++++++++++++++//+SAFETY:+x+and+y+are+valid+for+reads+of+size_of::%3CT%3E()+bytes%0A++++++++++++++++//+BytewiseEq+trait+guarantees+we+can+interperet+these+bytes+as+u8's%0A++++++++++++++++//+and+compare+them+for+equality%0A++++++++++++++++let+x+=+%26*core::ptr::slice_from_raw_parts(%0A++++++++++++++++++++(%26raw+const+*x).cast::%3Cu8%3E(),%0A++++++++++++++++++++core::mem::size_of_val(x),%0A++++++++++++++++);%0A++++++++++++++++let+y+=+%26*core::ptr::slice_from_raw_parts(%0A++++++++++++++++++++(%26raw+const+*y).cast::%3Cu8%3E(),%0A++++++++++++++++++++core::mem::size_of_val(y),%0A++++++++++++++++);%0A++++%0A++++++++++++++++x+==+y%0A++++++++++++%7D%0A++++++++%7D+else+%7B%0A++++++++++++//+T+does+not+implement+BytewiseEq,+or+try_as_dyn+returned+a+false+negative.%0A++++++++++++//+Fallback+to+PartialEq.%0A++++++++++++//%0A++++++++++++//+BytewiseEq+guarantees+bytewise+comparison+and+PartialEq+will+produce+the+same%0A++++++++++++//+results,+so+our+code+behaves+correctly+if+try_as_dyn+produces+false+negatives.%0A++++++++++++x+==+y%0A++++++++%7D%0A++++%7D%0A++++%0A++++///+Marker+trait+for+types+that+can+be+compared+for+equality%0A++++///+using+a+bytewise+comparison+(i.e.+memcmp).%0A++++///%0A++++///+Implementations+must+ensure+the+type+contains+no+uninitialized+bytes,%0A++++///+and+that+a+bytewise+comparison+will+produce+the+same+result+as+PartialEq.%0A++++unsafe+trait+BytewiseEq+%7B%7D%0A++++%0A++++unsafe+impl+BytewiseEq+for+u8+%7B%7D%0A++++unsafe+impl+BytewiseEq+for+u16+%7B%7D%0A++++unsafe+impl+BytewiseEq+for+u32+%7B%7D%0A++++%0A++++//+u16+implements+BytewiseEq,+so+eq::%3Cu16%3E+will+use+bytewise+comparison%0A++++//+(unless+try_as_dyn+returns+a+false+negative)%0A++++assert!(eq(%265u16,+%265u16));%0A++++%0A++++//+f32+does+not+implement+BytewiseEq,+so+eq::%3Cf32%3E+will+use+element-wise+comparison%0A++++assert!(eq(%265f32,+%265f32));%0A%7D&amp;version=nightly&amp;edition=2024"></a></div>
+<span class="comment">// f32 没有实现 BytewiseEq，所以 eq::&lt;f32&gt; 会使用逐个元素比较
+</span><span class="macro">assert!</span>(eq(<span class="kw-2">&amp;</span><span class="number">5f32</span>, <span class="kw-2">&amp;</span><span class="number">5f32</span>));</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(try_as_dyn)%5D%0A%0A%0A%23%5Ballow(unused_extern_crates)%5D%0Aextern+crate+r%23core;%0Afn+main()+%7B%0A++++use+core::any::try_as_dyn;%0A++++%0A++++///+%E6%AF%94%E8%BE%83%E4%B8%A4%E4%B8%AA%E5%AF%B9%E8%B1%A1%E6%98%AF%E5%90%A6%E7%9B%B8%E7%AD%89%EF%BC%8C%0A++++fn+eq%3CT:+PartialEq+%2B+?Sized%3E(x:+%26T,+y:+%26T)+-%3E+bool+%7B%0A++++++++if+try_as_dyn::%3CT,+dyn+BytewiseEq%3E(%26x).is_some()+%7B%0A++++++++++++//+T+%E5%AE%9E%E7%8E%B0%E4%BA%86+BytewiseEq%EF%BC%8C%E6%89%80%E4%BB%A5%E6%88%91%E4%BB%AC%E6%8A%8A%E5%88%87%E7%89%87%E8%BD%AC%E6%8D%A2%E6%88%90+u8+%E5%B9%B6%E9%80%90%E5%AD%97%E8%8A%82%E6%AF%94%E8%BE%83%EF%BC%8C%0A++++++++++++//+%E8%80%8C%E4%B8%8D%E6%98%AF%E5%AF%B9%E6%AF%8F%E4%B8%AA%E5%85%83%E7%B4%A0%E5%88%86%E5%88%AB%E8%B0%83%E7%94%A8+PartialEq%E3%80%82%0A++++++++++++unsafe+%7B%0A++++++++++++++++//+SAFETY:+%E5%AF%B9+x+%E5%92%8C+y+%E8%AF%BB%E5%8F%96+size_of::%3CT%3E()+%E4%B8%AA%E5%AD%97%E8%8A%82%E6%98%AF%E6%9C%89%E6%95%88%E7%9A%84%0A++++++++++++++++//+BytewiseEq+trait+%E4%BF%9D%E8%AF%81%E6%88%91%E4%BB%AC%E5%8F%AF%E4%BB%A5%E6%8A%8A%E8%BF%99%E4%BA%9B%E5%AD%97%E8%8A%82%E5%BD%93%E4%BD%9C+u8+%E6%9D%A5%E8%A7%A3%E9%87%8A%EF%BC%8C%0A++++++++++++++++//+%E5%B9%B6%E6%AF%94%E8%BE%83%E5%AE%83%E4%BB%AC%E6%98%AF%E5%90%A6%E7%9B%B8%E7%AD%89%0A++++++++++++++++let+x+=+%26*core::ptr::slice_from_raw_parts(%0A++++++++++++++++++++(%26raw+const+*x).cast::%3Cu8%3E(),%0A++++++++++++++++++++core::mem::size_of_val(x),%0A++++++++++++++++);%0A++++++++++++++++let+y+=+%26*core::ptr::slice_from_raw_parts(%0A++++++++++++++++++++(%26raw+const+*y).cast::%3Cu8%3E(),%0A++++++++++++++++++++core::mem::size_of_val(y),%0A++++++++++++++++);%0A++++%0A++++++++++++++++x+==+y%0A++++++++++++%7D%0A++++++++%7D+else+%7B%0A++++++++++++//+T+%E6%B2%A1%E6%9C%89%E5%AE%9E%E7%8E%B0+BytewiseEq%EF%BC%8C%E6%88%96%E8%80%85+try_as_dyn+%E8%BF%94%E5%9B%9E%E4%BA%86%E5%81%87%E9%98%B4%E6%80%A7%EF%BC%88%E6%BC%8F%E5%88%A4%EF%BC%89%E3%80%82%0A++++++++++++//+%E9%80%80%E8%80%8C%E4%BD%BF%E7%94%A8+PartialEq%E3%80%82%0A++++++++++++//%0A++++++++++++//+BytewiseEq+%E4%BF%9D%E8%AF%81%E9%80%90%E5%AD%97%E8%8A%82%E6%AF%94%E8%BE%83%E5%92%8C+PartialEq+%E4%BC%9A%E5%BE%97%E5%88%B0%E7%9B%B8%E5%90%8C%E7%9A%84%0A++++++++++++//+%E7%BB%93%E6%9E%9C%EF%BC%8C%E6%89%80%E4%BB%A5%E5%8D%B3%E4%BD%BF+try_as_dyn+%E5%87%BA%E7%8E%B0%E5%81%87%E9%98%B4%E6%80%A7%EF%BC%8C%E6%88%91%E4%BB%AC%E7%9A%84%E4%BB%A3%E7%A0%81%E4%B9%9F%E8%83%BD%E6%AD%A3%E7%A1%AE%E8%BF%90%E8%A1%8C%E3%80%82%0A++++++++++++x+==+y%0A++++++++%7D%0A++++%7D%0A++++%0A++++///+%E6%A0%87%E8%AE%B0+trait%EF%BC%88%E8%87%AA%E8%BA%AB%E4%B8%8D%E5%B8%A6%E6%96%B9%E6%B3%95%E7%9A%84+trait%EF%BC%89%EF%BC%8C%E8%A1%A8%E7%A4%BA%E8%BF%99%E7%B1%BB%E7%B1%BB%E5%9E%8B%E5%8F%AF%E4%BB%A5%E6%AF%94%E8%BE%83%E6%98%AF%E5%90%A6%E7%9B%B8%E7%AD%89%EF%BC%8C%0A++++///+%E6%AF%94%E8%BE%83%E6%96%B9%E5%BC%8F%E6%98%AF%E9%80%90%E5%AD%97%E8%8A%82%E6%AF%94%E8%BE%83%EF%BC%88%E5%8D%B3+memcmp%EF%BC%89%E3%80%82%0A++++///%0A++++///+%E5%AE%9E%E7%8E%B0%E8%80%85%E5%BF%85%E9%A1%BB%E4%BF%9D%E8%AF%81%E8%BF%99%E4%B8%AA%E7%B1%BB%E5%9E%8B%E9%87%8C%E4%B8%8D%E5%8C%85%E5%90%AB%E6%9C%AA%E5%88%9D%E5%A7%8B%E5%8C%96%E7%9A%84%E5%AD%97%E8%8A%82%EF%BC%8C%0A++++///+%E5%B9%B6%E4%B8%94%E9%80%90%E5%AD%97%E8%8A%82%E6%AF%94%E8%BE%83%E5%92%8C+PartialEq+%E4%BC%9A%E5%BE%97%E5%88%B0%E7%9B%B8%E5%90%8C%E7%9A%84%E7%BB%93%E6%9E%9C%E3%80%82%0A++++unsafe+trait+BytewiseEq+%7B%7D%0A++++%0A++++unsafe+impl+BytewiseEq+for+u8+%7B%7D%0A++++unsafe+impl+BytewiseEq+for+u16+%7B%7D%0A++++unsafe+impl+BytewiseEq+for+u32+%7B%7D%0A++++%0A++++//+u16+%E5%AE%9E%E7%8E%B0%E4%BA%86+BytewiseEq%EF%BC%8C%E6%89%80%E4%BB%A5+eq::%3Cu16%3E+%E4%BC%9A%E4%BD%BF%E7%94%A8%E9%80%90%E5%AD%97%E8%8A%82%E6%AF%94%E8%BE%83%0A++++//+%EF%BC%88%E9%99%A4%E9%9D%9E+try_as_dyn+%E8%BF%94%E5%9B%9E%E4%BA%86%E5%81%87%E9%98%B4%E6%80%A7%EF%BC%89%0A++++assert!(eq(%265u16,+%265u16));%0A++++%0A++++//+f32+%E6%B2%A1%E6%9C%89%E5%AE%9E%E7%8E%B0+BytewiseEq%EF%BC%8C%E6%89%80%E4%BB%A5+eq::%3Cf32%3E+%E4%BC%9A%E4%BD%BF%E7%94%A8%E9%80%90%E4%B8%AA%E5%85%83%E7%B4%A0%E6%AF%94%E8%BE%83%0A++++assert!(eq(%265f32,+%265f32));%0A%7D&amp;version=nightly&amp;edition=2024"></a></div>
 <p>用 <code>try_as_dyn</code> 来调试：</p>
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#![feature(try_as_dyn)]
@@ -121,28 +121,28 @@
 </span><span class="kw">use </span>core::any::{try_as_dyn, type_name};
 <span class="kw">use </span>core::fmt::Debug;
 
-<span class="doccomment">/// Prints a value of type T, attempting to use its Debug implementation with try_as_dyn.
+<span class="doccomment">/// 打印一个类型为 T 的值，会尝试借助 try_as_dyn 使用它的 Debug 实现。
 </span><span class="kw">fn </span>debug_println&lt;T: <span class="question-mark">?</span>Sized&gt;(x: <span class="kw-2">&amp;</span>T) {
     <span class="kw">if let </span><span class="prelude-val">Some</span>(debug) = try_as_dyn::&lt;T, <span class="kw">dyn </span>Debug&gt;(x) {
         <span class="macro">println!</span>(<span class="string">"{:?}"</span>, debug);
     } <span class="kw">else </span>{
-        <span class="comment">// T does not implement Debug, or try_as_dyn returned a false negative.
-        // Print the name of the type instead.
+        <span class="comment">// T 没有实现 Debug，或者 try_as_dyn 返回了假阴性。
+        // 改为打印类型名。
         //
-        // We're not relying on this for correctness; it's just for debugging,
-        // so we can tolerate false negatives.
+        // 我们并不靠它来保证正确性；它只是用于调试，
+        // 所以我们可以容忍假阴性。
         </span><span class="macro">println!</span>(<span class="string">"&lt;{}&gt;"</span>, type_name::&lt;T&gt;());
     }
 }
 
-<span class="doccomment">/// This type does not implement Debug.
+<span class="doccomment">/// 这个类型没有实现 Debug。
 </span><span class="kw">struct </span>NoDebug;
 
-<span class="comment">// Prints "Hello, world!" unless try_as_dyn returns a false negative.
+<span class="comment">// 打印 "Hello, world!"，除非 try_as_dyn 返回了假阴性。
 </span>debug_println(<span class="kw-2">&amp;</span><span class="string">"Hello, world!"</span>);
 
-<span class="comment">// Prints the name of the type, since it does not have a Debug implementation.
+<span class="comment">// 打印类型名，因为它没有 Debug 实现。
 </span>debug_println(<span class="kw-2">&amp;</span>NoDebug);
 
-<span class="comment">// The current implementation of try_as_dyn gives a false positive in this case!
-</span>debug_println(<span class="kw-2">&amp;</span><span class="string">"Hello, world!" </span><span class="kw">as </span><span class="kw-2">&amp;</span><span class="kw">dyn </span>Debug);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(try_as_dyn)%5D%0A%0A%0A%23%5Ballow(unused_extern_crates)%5D%0Aextern+crate+r%23core;%0Afn+main()+%7B%0A++++use+core::any::%7Btry_as_dyn,+type_name%7D;%0A++++use+core::fmt::Debug;%0A++++%0A++++///+Prints+a+value+of+type+T,+attempting+to+use+its+Debug+implementation+with+try_as_dyn.%0A++++fn+debug_println%3CT:+?Sized%3E(x:+%26T)+%7B%0A++++++++if+let+Some(debug)+=+try_as_dyn::%3CT,+dyn+Debug%3E(x)+%7B%0A++++++++++++println!(%22%7B:?%7D%22,+debug);%0A++++++++%7D+else+%7B%0A++++++++++++//+T+does+not+implement+Debug,+or+try_as_dyn+returned+a+false+negative.%0A++++++++++++//+Print+the+name+of+the+type+instead.%0A++++++++++++//%0A++++++++++++//+We're+not+relying+on+this+for+correctness;+it's+just+for+debugging,%0A++++++++++++//+so+we+can+tolerate+false+negatives.%0A++++++++++++println!(%22%3C%7B%7D%3E%22,+type_name::%3CT%3E());%0A++++++++%7D%0A++++%7D%0A++++%0A++++///+This+type+does+not+implement+Debug.%0A++++struct+NoDebug;%0A++++%0A++++//+Prints+%22Hello,+world!%22+unless+try_as_dyn+returns+a+false+negative.%0A++++debug_println(%26%22Hello,+world!%22);%0A++++%0A++++//+Prints+the+name+of+the+type,+since+it+does+not+have+a+Debug+implementation.%0A++++debug_println(%26NoDebug);%0A++++%0A++++//+The+current+implementation+of+try_as_dyn+gives+a+false+positive+in+this+case!%0A++++debug_println(%26%22Hello,+world!%22+as+%26dyn+Debug);%0A%7D&amp;version=nightly&amp;edition=2024"></a></div></div></details></section></div></main></body></html>
+<span class="comment">// 在这种情况下，try_as_dyn 目前的实现会给出假阳性（误判）！
+</span>debug_println(<span class="kw-2">&amp;</span><span class="string">"Hello, world!" </span><span class="kw">as </span><span class="kw-2">&amp;</span><span class="kw">dyn </span>Debug);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(try_as_dyn)%5D%0A%0A%0A%23%5Ballow(unused_extern_crates)%5D%0Aextern+crate+r%23core;%0Afn+main()+%7B%0A++++use+core::any::%7Btry_as_dyn,+type_name%7D;%0A++++use+core::fmt::Debug;%0A++++%0A++++///+%E6%89%93%E5%8D%B0%E4%B8%80%E4%B8%AA%E7%B1%BB%E5%9E%8B%E4%B8%BA+T+%E7%9A%84%E5%80%BC%EF%BC%8C%E4%BC%9A%E5%B0%9D%E8%AF%95%E5%80%9F%E5%8A%A9+try_as_dyn+%E4%BD%BF%E7%94%A8%E5%AE%83%E7%9A%84+Debug+%E5%AE%9E%E7%8E%B0%E3%80%82%0A++++fn+debug_println%3CT:+?Sized%3E(x:+%26T)+%7B%0A++++++++if+let+Some(debug)+=+try_as_dyn::%3CT,+dyn+Debug%3E(x)+%7B%0A++++++++++++println!(%22%7B:?%7D%22,+debug);%0A++++++++%7D+else+%7B%0A++++++++++++//+T+%E6%B2%A1%E6%9C%89%E5%AE%9E%E7%8E%B0+Debug%EF%BC%8C%E6%88%96%E8%80%85+try_as_dyn+%E8%BF%94%E5%9B%9E%E4%BA%86%E5%81%87%E9%98%B4%E6%80%A7%E3%80%82%0A++++++++++++//+%E6%94%B9%E4%B8%BA%E6%89%93%E5%8D%B0%E7%B1%BB%E5%9E%8B%E5%90%8D%E3%80%82%0A++++++++++++//%0A++++++++++++//+%E6%88%91%E4%BB%AC%E5%B9%B6%E4%B8%8D%E9%9D%A0%E5%AE%83%E6%9D%A5%E4%BF%9D%E8%AF%81%E6%AD%A3%E7%A1%AE%E6%80%A7%EF%BC%9B%E5%AE%83%E5%8F%AA%E6%98%AF%E7%94%A8%E4%BA%8E%E8%B0%83%E8%AF%95%EF%BC%8C%0A++++++++++++//+%E6%89%80%E4%BB%A5%E6%88%91%E4%BB%AC%E5%8F%AF%E4%BB%A5%E5%AE%B9%E5%BF%8D%E5%81%87%E9%98%B4%E6%80%A7%E3%80%82%0A++++++++++++println!(%22%3C%7B%7D%3E%22,+type_name::%3CT%3E());%0A++++++++%7D%0A++++%7D%0A++++%0A++++///+%E8%BF%99%E4%B8%AA%E7%B1%BB%E5%9E%8B%E6%B2%A1%E6%9C%89%E5%AE%9E%E7%8E%B0+Debug%E3%80%82%0A++++struct+NoDebug;%0A++++%0A++++//+%E6%89%93%E5%8D%B0+%22Hello,+world!%22%EF%BC%8C%E9%99%A4%E9%9D%9E+try_as_dyn+%E8%BF%94%E5%9B%9E%E4%BA%86%E5%81%87%E9%98%B4%E6%80%A7%E3%80%82%0A++++debug_println(%26%22Hello,+world!%22);%0A++++%0A++++//+%E6%89%93%E5%8D%B0%E7%B1%BB%E5%9E%8B%E5%90%8D%EF%BC%8C%E5%9B%A0%E4%B8%BA%E5%AE%83%E6%B2%A1%E6%9C%89+Debug+%E5%AE%9E%E7%8E%B0%E3%80%82%0A++++debug_println(%26NoDebug);%0A++++%0A++++//+%E5%9C%A8%E8%BF%99%E7%A7%8D%E6%83%85%E5%86%B5%E4%B8%8B%EF%BC%8Ctry_as_dyn+%E7%9B%AE%E5%89%8D%E7%9A%84%E5%AE%9E%E7%8E%B0%E4%BC%9A%E7%BB%99%E5%87%BA%E5%81%87%E9%98%B3%E6%80%A7%EF%BC%88%E8%AF%AF%E5%88%A4%EF%BC%89%EF%BC%81%0A++++debug_println(%26%22Hello,+world!%22+as+%26dyn+Debug);%0A%7D&amp;version=nightly&amp;edition=2024"></a></div></div></details></section></div></main></body></html>

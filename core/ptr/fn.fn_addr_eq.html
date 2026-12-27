@@ -13,10 +13,10 @@
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::hint::assert_unchecked;
 
 <span class="kw">let </span>f: <span class="kw">fn</span>(i32) -&gt; i32 = |x| x;
-<span class="kw">let </span>g: <span class="kw">fn</span>(u32) -&gt; u32 = |x| x + <span class="number">0</span>;  <span class="comment">// different type, different body
-</span><span class="kw">let </span>h: <span class="kw">unsafe fn</span>(i32) -&gt; i32 = |x| <span class="kw">unsafe </span>{ assert_unchecked(x != <span class="number">0</span>); x };  <span class="comment">// different unsafe preconditions
-// These three functions are allowed but not guaranteed to compare equal.
-</span><span class="macro">dbg!</span>(std::ptr::fn_addr_eq(f, g), std::ptr::fn_addr_eq(f, h));</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::hint::assert_unchecked;%0A++++%0A++++let+f:+fn(i32)+-%3E+i32+=+%7Cx%7C+x;%0A++++let+g:+fn(u32)+-%3E+u32+=+%7Cx%7C+x+%2B+0;++//+different+type,+different+body%0A++++let+h:+unsafe+fn(i32)+-%3E+i32+=+%7Cx%7C+unsafe+%7B+assert_unchecked(x+!=+0);+x+%7D;++//+different+unsafe+preconditions%0A++++//+These+three+functions+are+allowed+but+not+guaranteed+to+compare+equal.%0A++++dbg!(std::ptr::fn_addr_eq(f,+g),+std::ptr::fn_addr_eq(f,+h));%0A%7D&amp;edition=2024"></a></div>
+<span class="kw">let </span>g: <span class="kw">fn</span>(u32) -&gt; u32 = |x| x + <span class="number">0</span>;  <span class="comment">// 类型不同，函数体不同
+</span><span class="kw">let </span>h: <span class="kw">unsafe fn</span>(i32) -&gt; i32 = |x| <span class="kw">unsafe </span>{ assert_unchecked(x != <span class="number">0</span>); x };  <span class="comment">// unsafe 前置条件不同
+// 这三个函数允许比较结果为相等，但不保证一定相等。
+</span><span class="macro">dbg!</span>(std::ptr::fn_addr_eq(f, g), std::ptr::fn_addr_eq(f, h));</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::hint::assert_unchecked;%0A++++%0A++++let+f:+fn(i32)+-%3E+i32+=+%7Cx%7C+x;%0A++++let+g:+fn(u32)+-%3E+u32+=+%7Cx%7C+x+%2B+0;++//+%E7%B1%BB%E5%9E%8B%E4%B8%8D%E5%90%8C%EF%BC%8C%E5%87%BD%E6%95%B0%E4%BD%93%E4%B8%8D%E5%90%8C%0A++++let+h:+unsafe+fn(i32)+-%3E+i32+=+%7Cx%7C+unsafe+%7B+assert_unchecked(x+!=+0);+x+%7D;++//+unsafe+%E5%89%8D%E7%BD%AE%E6%9D%A1%E4%BB%B6%E4%B8%8D%E5%90%8C%0A++++//+%E8%BF%99%E4%B8%89%E4%B8%AA%E5%87%BD%E6%95%B0%E5%85%81%E8%AE%B8%E6%AF%94%E8%BE%83%E7%BB%93%E6%9E%9C%E4%B8%BA%E7%9B%B8%E7%AD%89%EF%BC%8C%E4%BD%86%E4%B8%8D%E4%BF%9D%E8%AF%81%E4%B8%80%E5%AE%9A%E7%9B%B8%E7%AD%89%E3%80%82%0A++++dbg!(std::ptr::fn_addr_eq(f,+g),+std::ptr::fn_addr_eq(f,+h));%0A%7D&amp;edition=2024"></a></div>
 <p>换句话说，比较相等的函数可能有着不同的行为！即使
 <code>fn_addr_eq(f, h)</code> 为 true，调用 <code>h(0)</code> 仍然是未定义行为，而 <code>f(0)</code>
 是可以安全调用的。</p>

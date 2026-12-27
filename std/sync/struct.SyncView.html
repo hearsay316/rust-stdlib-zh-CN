@@ -24,7 +24,7 @@ Rust 编译器：实际上某个东西满足 <code>Sync</code> 的要求。</p>
 <span class="kw">fn </span>require_send_sync&lt;T: Send + Sync&gt;() {}
 
 require_send::&lt;Inbox&gt;();      <span class="comment">// compiled
-</span>require_send_sync::&lt;Inbox&gt;(); <span class="comment">// compile-failed</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::sync::mpsc::%7Bself,+Receiver%7D;%0A++++%0A++++struct+Inbox+%7B%0A++++++++name:+%26'static+str,%0A++++++++receiver:+Receiver%3Cu32%3E,%0A++++%7D%0A++++%0A++++fn+require_send%3CT:+Send%3E()+%7B%7D%0A++++fn+require_send_sync%3CT:+Send+%2B+Sync%3E()+%7B%7D%0A++++%0A++++require_send::%3CInbox%3E();++++++//+compiled%0A++++require_send_sync::%3CInbox%3E();%0A%7D&amp;edition=2024"></a></div>
+</span>require_send_sync::&lt;Inbox&gt;(); <span class="comment">// 编译失败</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::sync::mpsc::%7Bself,+Receiver%7D;%0A++++%0A++++struct+Inbox+%7B%0A++++++++name:+%26'static+str,%0A++++++++receiver:+Receiver%3Cu32%3E,%0A++++%7D%0A++++%0A++++fn+require_send%3CT:+Send%3E()+%7B%7D%0A++++fn+require_send_sync%3CT:+Send+%2B+Sync%3E()+%7B%7D%0A++++%0A++++require_send::%3CInbox%3E();++++++//+compiled%0A++++require_send_sync::%3CInbox%3E();%0A%7D&amp;edition=2024"></a></div>
 <p><code>SyncView</code> 让这个值变成 <code>Sync</code> 的，同时又不会夺走这个结构体
 的功能：</p>
 

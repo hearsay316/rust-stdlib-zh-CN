@@ -11,25 +11,25 @@
 <h5 id="示例-1"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-1">§</a><a id="examples"></a>示例</h5>
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::sync::atomic::{<span class="self">self</span>, AtomicBool};
 
-<span class="comment">// Get a pointer to an allocated value
+<span class="comment">// 得到一个指向已分配值的指针
 </span><span class="kw">let </span>ptr: <span class="kw-2">*mut </span>bool = Box::into_raw(Box::new(<span class="bool-val">false</span>));
 
 <span class="macro">assert!</span>(ptr.cast::&lt;AtomicBool&gt;().is_aligned());
 
 {
-    <span class="comment">// Create an atomic view of the allocated value
+    <span class="comment">// 为这个已分配的值创建一个原子视图
     </span><span class="kw">let </span>atomic = <span class="kw">unsafe </span>{ AtomicBool::from_ptr(ptr) };
 
-    <span class="comment">// Use `atomic` for atomic operations, possibly share it with other threads
+    <span class="comment">// 用 `atomic` 做原子操作，也可以把它共享给其他线程
     </span>atomic.store(<span class="bool-val">true</span>, atomic::Ordering::Relaxed);
 }
 
-<span class="comment">// It's ok to non-atomically access the value behind `ptr`,
-// since the reference to the atomic ended its lifetime in the block above
+<span class="comment">// 对 `ptr` 指向的值进行非原子访问是可以的，
+// 因为指向这个原子变量的引用在上面那个块里就已经结束了生命周期
 </span><span class="macro">assert_eq!</span>(<span class="kw">unsafe </span>{ <span class="kw-2">*</span>ptr }, <span class="bool-val">true</span>);
 
-<span class="comment">// Deallocate the value
-</span><span class="kw">unsafe </span>{ drop(Box::from_raw(ptr)) }</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::sync::atomic::%7Bself,+AtomicBool%7D;%0A++++%0A++++//+Get+a+pointer+to+an+allocated+value%0A++++let+ptr:+*mut+bool+=+Box::into_raw(Box::new(false));%0A++++%0A++++assert!(ptr.cast::%3CAtomicBool%3E().is_aligned());%0A++++%0A++++%7B%0A++++++++//+Create+an+atomic+view+of+the+allocated+value%0A++++++++let+atomic+=+unsafe+%7B+AtomicBool::from_ptr(ptr)+%7D;%0A++++%0A++++++++//+Use+%60atomic%60+for+atomic+operations,+possibly+share+it+with+other+threads%0A++++++++atomic.store(true,+atomic::Ordering::Relaxed);%0A++++%7D%0A++++%0A++++//+It's+ok+to+non-atomically+access+the+value+behind+%60ptr%60,%0A++++//+since+the+reference+to+the+atomic+ended+its+lifetime+in+the+block+above%0A++++assert_eq!(unsafe+%7B+*ptr+%7D,+true);%0A++++%0A++++//+Deallocate+the+value%0A++++unsafe+%7B+drop(Box::from_raw(ptr))+%7D%0A%7D&amp;edition=2024"></a></div><h5 id="安全要求"><a class="doc-anchor" href="#%E5%AE%89%E5%85%A8%E8%A6%81%E6%B1%82">§</a><a id="safety"></a>安全要求</h5>
+<span class="comment">// 释放这个值占用的内存
+</span><span class="kw">unsafe </span>{ drop(Box::from_raw(ptr)) }</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::sync::atomic::%7Bself,+AtomicBool%7D;%0A++++%0A++++//+%E5%BE%97%E5%88%B0%E4%B8%80%E4%B8%AA%E6%8C%87%E5%90%91%E5%B7%B2%E5%88%86%E9%85%8D%E5%80%BC%E7%9A%84%E6%8C%87%E9%92%88%0A++++let+ptr:+*mut+bool+=+Box::into_raw(Box::new(false));%0A++++%0A++++assert!(ptr.cast::%3CAtomicBool%3E().is_aligned());%0A++++%0A++++%7B%0A++++++++//+%E4%B8%BA%E8%BF%99%E4%B8%AA%E5%B7%B2%E5%88%86%E9%85%8D%E7%9A%84%E5%80%BC%E5%88%9B%E5%BB%BA%E4%B8%80%E4%B8%AA%E5%8E%9F%E5%AD%90%E8%A7%86%E5%9B%BE%0A++++++++let+atomic+=+unsafe+%7B+AtomicBool::from_ptr(ptr)+%7D;%0A++++%0A++++++++//+%E7%94%A8+%60atomic%60+%E5%81%9A%E5%8E%9F%E5%AD%90%E6%93%8D%E4%BD%9C%EF%BC%8C%E4%B9%9F%E5%8F%AF%E4%BB%A5%E6%8A%8A%E5%AE%83%E5%85%B1%E4%BA%AB%E7%BB%99%E5%85%B6%E4%BB%96%E7%BA%BF%E7%A8%8B%0A++++++++atomic.store(true,+atomic::Ordering::Relaxed);%0A++++%7D%0A++++%0A++++//+%E5%AF%B9+%60ptr%60+%E6%8C%87%E5%90%91%E7%9A%84%E5%80%BC%E8%BF%9B%E8%A1%8C%E9%9D%9E%E5%8E%9F%E5%AD%90%E8%AE%BF%E9%97%AE%E6%98%AF%E5%8F%AF%E4%BB%A5%E7%9A%84%EF%BC%8C%0A++++//+%E5%9B%A0%E4%B8%BA%E6%8C%87%E5%90%91%E8%BF%99%E4%B8%AA%E5%8E%9F%E5%AD%90%E5%8F%98%E9%87%8F%E7%9A%84%E5%BC%95%E7%94%A8%E5%9C%A8%E4%B8%8A%E9%9D%A2%E9%82%A3%E4%B8%AA%E5%9D%97%E9%87%8C%E5%B0%B1%E5%B7%B2%E7%BB%8F%E7%BB%93%E6%9D%9F%E4%BA%86%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F%0A++++assert_eq!(unsafe+%7B+*ptr+%7D,+true);%0A++++%0A++++//+%E9%87%8A%E6%94%BE%E8%BF%99%E4%B8%AA%E5%80%BC%E5%8D%A0%E7%94%A8%E7%9A%84%E5%86%85%E5%AD%98%0A++++unsafe+%7B+drop(Box::from_raw(ptr))+%7D%0A%7D&amp;edition=2024"></a></div><h5 id="安全要求"><a class="doc-anchor" href="#%E5%AE%89%E5%85%A8%E8%A6%81%E6%B1%82">§</a><a id="safety"></a>安全要求</h5>
 <ul>
 <li><code>ptr</code> 必须对齐到 <code>align_of::&lt;AtomicBool&gt;()</code>（注意这一点总是成立，因为
 <code>align_of::&lt;AtomicBool&gt;() == 1</code>）。</li>

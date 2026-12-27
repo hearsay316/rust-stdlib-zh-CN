@@ -23,8 +23,8 @@ crate 的 Cargo.toml 中），<a href="../macro.panic.html" title="macro std::pa
 
     process::abort();
 
-    <span class="comment">// execution never gets here
-</span>}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+std::process;%0A%0Afn+main()+%7B%0A++++println!(%22aborting%22);%0A%0A++++process::abort();%0A%0A++++//+execution+never+gets+here%0A%7D&amp;edition=2024"></a></div>
+    <span class="comment">// 程序的执行永远不会走到这里
+</span>}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+std::process;%0A%0Afn+main()+%7B%0A++++println!(%22aborting%22);%0A%0A++++process::abort();%0A%0A++++//+%E7%A8%8B%E5%BA%8F%E7%9A%84%E6%89%A7%E8%A1%8C%E6%B0%B8%E8%BF%9C%E4%B8%8D%E4%BC%9A%E8%B5%B0%E5%88%B0%E8%BF%99%E9%87%8C%0A%7D&amp;edition=2024"></a></div>
 <p><code>abort</code> 函数会终止进程，所以在下面的例子中，析构函数不会
 被运行：</p>
 
@@ -41,5 +41,5 @@ crate 的 Cargo.toml 中），<a href="../macro.panic.html" title="macro std::pa
 <span class="kw">fn </span>main() {
     <span class="kw">let </span>_x = HasDrop;
     process::abort();
-    <span class="comment">// the destructor implemented for HasDrop will never get run
-</span>}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+std::process;%0A%0Astruct+HasDrop;%0A%0Aimpl+Drop+for+HasDrop+%7B%0A++++fn+drop(%26mut+self)+%7B%0A++++++++println!(%22This+will+never+be+printed!%22);%0A++++%7D%0A%7D%0A%0Afn+main()+%7B%0A++++let+_x+=+HasDrop;%0A++++process::abort();%0A++++//+the+destructor+implemented+for+HasDrop+will+never+get+run%0A%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>
+    <span class="comment">// 为 HasDrop 实现的析构函数（值被销毁时运行的函数）永远不会被执行
+</span>}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Ause+std::process;%0A%0Astruct+HasDrop;%0A%0Aimpl+Drop+for+HasDrop+%7B%0A++++fn+drop(%26mut+self)+%7B%0A++++++++println!(%22This+will+never+be+printed!%22);%0A++++%7D%0A%7D%0A%0Afn+main()+%7B%0A++++let+_x+=+HasDrop;%0A++++process::abort();%0A++++//+%E4%B8%BA+HasDrop+%E5%AE%9E%E7%8E%B0%E7%9A%84%E6%9E%90%E6%9E%84%E5%87%BD%E6%95%B0%EF%BC%88%E5%80%BC%E8%A2%AB%E9%94%80%E6%AF%81%E6%97%B6%E8%BF%90%E8%A1%8C%E7%9A%84%E5%87%BD%E6%95%B0%EF%BC%89%E6%B0%B8%E8%BF%9C%E4%B8%8D%E4%BC%9A%E8%A2%AB%E6%89%A7%E8%A1%8C%0A%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>

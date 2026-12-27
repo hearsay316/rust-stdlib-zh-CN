@@ -36,11 +36,11 @@
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::ffi::{OsStr, OsString};
 
 <span class="kw">fn </span>concat_os_strings(a: <span class="kw-2">&amp;</span>OsStr, b: <span class="kw-2">&amp;</span>OsStr) -&gt; OsString {
-    <span class="kw">let </span><span class="kw-2">mut </span>ret = OsString::with_capacity(a.len() + b.len()); <span class="comment">// This will allocate
-    </span>ret.push(a); <span class="comment">// This will not allocate further
-    </span>ret.push(b); <span class="comment">// This will not allocate further
+    <span class="kw">let </span><span class="kw-2">mut </span>ret = OsString::with_capacity(a.len() + b.len()); <span class="comment">// 这里会分配内存
+    </span>ret.push(a); <span class="comment">// 这里不会再分配内存
+    </span>ret.push(b); <span class="comment">// 这里不会再分配内存
     </span>ret
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::ffi::%7BOsStr,+OsString%7D;%0A++++%0A++++fn+concat_os_strings(a:+%26OsStr,+b:+%26OsStr)+-%3E+OsString+%7B%0A++++++++let+mut+ret+=+OsString::with_capacity(a.len()+%2B+b.len());+//+This+will+allocate%0A++++++++ret.push(a);+//+This+will+not+allocate+further%0A++++++++ret.push(b);+//+This+will+not+allocate+further%0A++++++++ret%0A++++%7D%0A%7D&amp;edition=2024"></a></div><h2 id="创建-osstring"><a class="doc-anchor" href="#%E5%88%9B%E5%BB%BA-osstring">§</a><a id="creating-an-osstring"></a>创建 <code>OsString</code></h2>
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::ffi::%7BOsStr,+OsString%7D;%0A++++%0A++++fn+concat_os_strings(a:+%26OsStr,+b:+%26OsStr)+-%3E+OsString+%7B%0A++++++++let+mut+ret+=+OsString::with_capacity(a.len()+%2B+b.len());+//+%E8%BF%99%E9%87%8C%E4%BC%9A%E5%88%86%E9%85%8D%E5%86%85%E5%AD%98%0A++++++++ret.push(a);+//+%E8%BF%99%E9%87%8C%E4%B8%8D%E4%BC%9A%E5%86%8D%E5%88%86%E9%85%8D%E5%86%85%E5%AD%98%0A++++++++ret.push(b);+//+%E8%BF%99%E9%87%8C%E4%B8%8D%E4%BC%9A%E5%86%8D%E5%88%86%E9%85%8D%E5%86%85%E5%AD%98%0A++++++++ret%0A++++%7D%0A%7D&amp;edition=2024"></a></div><h2 id="创建-osstring"><a class="doc-anchor" href="#%E5%88%9B%E5%BB%BA-osstring">§</a><a id="creating-an-osstring"></a>创建 <code>OsString</code></h2>
 <p><strong>从 Rust 字符串创建</strong>：<code>OsString</code> 实现了
 <code><a href="../../convert/trait.From.html" title="trait std::convert::From">From</a>&lt;<a href="../../string/struct.String.html" title="struct std::string::String">String</a>&gt;</code>，所以你可以用 <code>my_string.<a href="../../convert/trait.Into.html#tymethod.into" title="method std::convert::Into::into">into</a>()</code>
 从一个普通的 Rust 字符串创建一个 <code>OsString</code>。</p>
@@ -82,10 +82,10 @@ UTF-8，以及来自 <a href="../struct.OsStr.html#method.as_encoded_bytes" titl
 <span class="kw">let </span>words = bytes.split(|b| <span class="kw-2">*</span>b == <span class="string">b' '</span>);
 <span class="kw">let </span>words: Vec&lt;<span class="kw-2">&amp;</span>OsStr&gt; = words.map(|word| {
     <span class="comment">// SAFETY:
-    // - Each `word` only contains content that originated from `OsStr::as_encoded_bytes`
-    // - Only split with ASCII whitespace which is a non-empty UTF-8 substring
+    // - 每个 `word` 只包含源自 `OsStr::as_encoded_bytes` 的内容
+    // - 只用 ASCII 空白字符来切分，而它是非空的 UTF-8 子串
     </span><span class="kw">unsafe </span>{ OsStr::from_encoded_bytes_unchecked(word) }
-}).collect();</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::ffi::OsStr;%0A++++%0A++++let+os_str+=+OsStr::new(%22Mary+had+a+little+lamb%22);%0A++++let+bytes+=+os_str.as_encoded_bytes();%0A++++let+words+=+bytes.split(%7Cb%7C+*b+==+b'+');%0A++++let+words:+Vec%3C%26OsStr%3E+=+words.map(%7Cword%7C+%7B%0A++++++++//+SAFETY:%0A++++++++//+-+Each+%60word%60+only+contains+content+that+originated+from+%60OsStr::as_encoded_bytes%60%0A++++++++//+-+Only+split+with+ASCII+whitespace+which+is+a+non-empty+UTF-8+substring%0A++++++++unsafe+%7B+OsStr::from_encoded_bytes_unchecked(word)+%7D%0A++++%7D).collect();%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.as_os_str" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../../src/std/ffi/os_str.rs.html#196-198">Source</a></span><h4 class="code-header">pub fn <a href="#method.as_os_str" class="fn">as_os_str</a>(&amp;self) -&gt; &amp;<a class="struct" href="../struct.OsStr.html" title="struct std::ffi::OsStr">OsStr</a></h4></section></summary><div class="docblock"><p>转换成一个 <a href="../struct.OsStr.html" title="struct std::ffi::OsStr"><code>OsStr</code></a> 切片。</p>
+}).collect();</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::ffi::OsStr;%0A++++%0A++++let+os_str+=+OsStr::new(%22Mary+had+a+little+lamb%22);%0A++++let+bytes+=+os_str.as_encoded_bytes();%0A++++let+words+=+bytes.split(%7Cb%7C+*b+==+b'+');%0A++++let+words:+Vec%3C%26OsStr%3E+=+words.map(%7Cword%7C+%7B%0A++++++++//+SAFETY:%0A++++++++//+-+%E6%AF%8F%E4%B8%AA+%60word%60+%E5%8F%AA%E5%8C%85%E5%90%AB%E6%BA%90%E8%87%AA+%60OsStr::as_encoded_bytes%60+%E7%9A%84%E5%86%85%E5%AE%B9%0A++++++++//+-+%E5%8F%AA%E7%94%A8+ASCII+%E7%A9%BA%E7%99%BD%E5%AD%97%E7%AC%A6%E6%9D%A5%E5%88%87%E5%88%86%EF%BC%8C%E8%80%8C%E5%AE%83%E6%98%AF%E9%9D%9E%E7%A9%BA%E7%9A%84+UTF-8+%E5%AD%90%E4%B8%B2%0A++++++++unsafe+%7B+OsStr::from_encoded_bytes_unchecked(word)+%7D%0A++++%7D).collect();%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.as_os_str" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../../src/std/ffi/os_str.rs.html#196-198">Source</a></span><h4 class="code-header">pub fn <a href="#method.as_os_str" class="fn">as_os_str</a>(&amp;self) -&gt; &amp;<a class="struct" href="../struct.OsStr.html" title="struct std::ffi::OsStr">OsStr</a></h4></section></summary><div class="docblock"><p>转换成一个 <a href="../struct.OsStr.html" title="struct std::ffi::OsStr"><code>OsStr</code></a> 切片。</p>
 <h5 id="示例-2"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-2">§</a><a id="examples"></a>示例</h5>
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::ffi::{OsString, OsStr};
 
@@ -126,10 +126,10 @@ OS 字符串。这个方法允许为
 <span class="kw">let </span><span class="kw-2">mut </span>os_string = OsString::with_capacity(<span class="number">10</span>);
 <span class="kw">let </span>capacity = os_string.capacity();
 
-<span class="comment">// This push is done without reallocating
+<span class="comment">// 这次 push 不会重新分配内存
 </span>os_string.push(<span class="string">"foo"</span>);
 
-<span class="macro">assert_eq!</span>(capacity, os_string.capacity());</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::ffi::OsString;%0A++++%0A++++let+mut+os_string+=+OsString::with_capacity(10);%0A++++let+capacity+=+os_string.capacity();%0A++++%0A++++//+This+push+is+done+without+reallocating%0A++++os_string.push(%22foo%22);%0A++++%0A++++assert_eq!(capacity,+os_string.capacity());%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.clear" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.9.0">1.9.0</span> · <a class="src" href="../../../src/std/ffi/os_str.rs.html#324-326">Source</a></span><h4 class="code-header">pub fn <a href="#method.clear" class="fn">clear</a>(&amp;mut self)</h4></section></summary><div class="docblock"><p>把这个 <code>OsString</code> 截断为零长度。</p>
+<span class="macro">assert_eq!</span>(capacity, os_string.capacity());</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::ffi::OsString;%0A++++%0A++++let+mut+os_string+=+OsString::with_capacity(10);%0A++++let+capacity+=+os_string.capacity();%0A++++%0A++++//+%E8%BF%99%E6%AC%A1+push+%E4%B8%8D%E4%BC%9A%E9%87%8D%E6%96%B0%E5%88%86%E9%85%8D%E5%86%85%E5%AD%98%0A++++os_string.push(%22foo%22);%0A++++%0A++++assert_eq!(capacity,+os_string.capacity());%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.clear" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.9.0">1.9.0</span> · <a class="src" href="../../../src/std/ffi/os_str.rs.html#324-326">Source</a></span><h4 class="code-header">pub fn <a href="#method.clear" class="fn">clear</a>(&amp;mut self)</h4></section></summary><div class="docblock"><p>把这个 <code>OsString</code> 截断为零长度。</p>
 <h5 id="示例-6"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-6">§</a><a id="examples"></a>示例</h5>
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::ffi::OsString;
 
@@ -170,14 +170,14 @@ s.reserve(<span class="number">10</span>);
 <span class="kw">fn </span>process_data(data: <span class="kw-2">&amp;</span>str) -&gt; <span class="prelude-ty">Result</span>&lt;OsString, TryReserveError&gt; {
     <span class="kw">let </span><span class="kw-2">mut </span>s = OsString::new();
 
-    <span class="comment">// Pre-reserve the memory, exiting if we can't
+    <span class="comment">// 预先保留好内存，做不到就退出
     </span>s.try_reserve(OsStr::new(data).len())<span class="question-mark">?</span>;
 
-    <span class="comment">// Now we know this can't OOM in the middle of our complex work
+    <span class="comment">// 现在我们知道，在处理复杂工作的中途不会出现 OOM（内存耗尽）
     </span>s.push(data);
 
     <span class="prelude-val">Ok</span>(s)
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::ffi::%7BOsStr,+OsString%7D;%0A++++use+std::collections::TryReserveError;%0A++++%0A++++fn+process_data(data:+%26str)+-%3E+Result%3COsString,+TryReserveError%3E+%7B%0A++++++++let+mut+s+=+OsString::new();%0A++++%0A++++++++//+Pre-reserve+the+memory,+exiting+if+we+can't%0A++++++++s.try_reserve(OsStr::new(data).len())?;%0A++++%0A++++++++//+Now+we+know+this+can't+OOM+in+the+middle+of+our+complex+work%0A++++++++s.push(data);%0A++++%0A++++++++Ok(s)%0A++++%7D%0A++++process_data(%22123%22).expect(%22why+is+the+test+harness+OOMing+on+3+bytes?%22);%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.reserve_exact" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.9.0">1.9.0</span> · <a class="src" href="../../../src/std/ffi/os_str.rs.html#432-434">Source</a></span><h4 class="code-header">pub fn <a href="#method.reserve_exact" class="fn">reserve_exact</a>(&amp;mut self, additional: <a class="primitive" href="../../primitive.usize.html">usize</a>)</h4></section></summary><div class="docblock"><p>为至少再插入 <code>additional</code> 个容量单位预留最少的容量，
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::ffi::%7BOsStr,+OsString%7D;%0A++++use+std::collections::TryReserveError;%0A++++%0A++++fn+process_data(data:+%26str)+-%3E+Result%3COsString,+TryReserveError%3E+%7B%0A++++++++let+mut+s+=+OsString::new();%0A++++%0A++++++++//+%E9%A2%84%E5%85%88%E4%BF%9D%E7%95%99%E5%A5%BD%E5%86%85%E5%AD%98%EF%BC%8C%E5%81%9A%E4%B8%8D%E5%88%B0%E5%B0%B1%E9%80%80%E5%87%BA%0A++++++++s.try_reserve(OsStr::new(data).len())?;%0A++++%0A++++++++//+%E7%8E%B0%E5%9C%A8%E6%88%91%E4%BB%AC%E7%9F%A5%E9%81%93%EF%BC%8C%E5%9C%A8%E5%A4%84%E7%90%86%E5%A4%8D%E6%9D%82%E5%B7%A5%E4%BD%9C%E7%9A%84%E4%B8%AD%E9%80%94%E4%B8%8D%E4%BC%9A%E5%87%BA%E7%8E%B0+OOM%EF%BC%88%E5%86%85%E5%AD%98%E8%80%97%E5%B0%BD%EF%BC%89%0A++++++++s.push(data);%0A++++%0A++++++++Ok(s)%0A++++%7D%0A++++process_data(%22123%22).expect(%22why+is+the+test+harness+OOMing+on+3+bytes?%22);%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.reserve_exact" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.9.0">1.9.0</span> · <a class="src" href="../../../src/std/ffi/os_str.rs.html#432-434">Source</a></span><h4 class="code-header">pub fn <a href="#method.reserve_exact" class="fn">reserve_exact</a>(&amp;mut self, additional: <a class="primitive" href="../../primitive.usize.html">usize</a>)</h4></section></summary><div class="docblock"><p>为至少再插入 <code>additional</code> 个容量单位预留最少的容量，
 插入到给定的 <code>OsString</code> 里。如果容量已经
 足够了，就什么也不做。</p>
 <p>注意，分配器给这个集合的空间可能比它
@@ -211,14 +211,14 @@ s.reserve_exact(<span class="number">10</span>);
 <span class="kw">fn </span>process_data(data: <span class="kw-2">&amp;</span>str) -&gt; <span class="prelude-ty">Result</span>&lt;OsString, TryReserveError&gt; {
     <span class="kw">let </span><span class="kw-2">mut </span>s = OsString::new();
 
-    <span class="comment">// Pre-reserve the memory, exiting if we can't
+    <span class="comment">// 预先保留好内存，做不到就退出
     </span>s.try_reserve_exact(OsStr::new(data).len())<span class="question-mark">?</span>;
 
-    <span class="comment">// Now we know this can't OOM in the middle of our complex work
+    <span class="comment">// 现在我们知道，在处理复杂工作的中途不会出现 OOM（内存耗尽）
     </span>s.push(data);
 
     <span class="prelude-val">Ok</span>(s)
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::ffi::%7BOsStr,+OsString%7D;%0A++++use+std::collections::TryReserveError;%0A++++%0A++++fn+process_data(data:+%26str)+-%3E+Result%3COsString,+TryReserveError%3E+%7B%0A++++++++let+mut+s+=+OsString::new();%0A++++%0A++++++++//+Pre-reserve+the+memory,+exiting+if+we+can't%0A++++++++s.try_reserve_exact(OsStr::new(data).len())?;%0A++++%0A++++++++//+Now+we+know+this+can't+OOM+in+the+middle+of+our+complex+work%0A++++++++s.push(data);%0A++++%0A++++++++Ok(s)%0A++++%7D%0A++++process_data(%22123%22).expect(%22why+is+the+test+harness+OOMing+on+3+bytes?%22);%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.shrink_to_fit" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.19.0">1.19.0</span> · <a class="src" href="../../../src/std/ffi/os_str.rs.html#499-501">Source</a></span><h4 class="code-header">pub fn <a href="#method.shrink_to_fit" class="fn">shrink_to_fit</a>(&amp;mut self)</h4></section></summary><div class="docblock"><p>缩小这个 <code>OsString</code> 的容量，使它和长度相匹配。</p>
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::ffi::%7BOsStr,+OsString%7D;%0A++++use+std::collections::TryReserveError;%0A++++%0A++++fn+process_data(data:+%26str)+-%3E+Result%3COsString,+TryReserveError%3E+%7B%0A++++++++let+mut+s+=+OsString::new();%0A++++%0A++++++++//+%E9%A2%84%E5%85%88%E4%BF%9D%E7%95%99%E5%A5%BD%E5%86%85%E5%AD%98%EF%BC%8C%E5%81%9A%E4%B8%8D%E5%88%B0%E5%B0%B1%E9%80%80%E5%87%BA%0A++++++++s.try_reserve_exact(OsStr::new(data).len())?;%0A++++%0A++++++++//+%E7%8E%B0%E5%9C%A8%E6%88%91%E4%BB%AC%E7%9F%A5%E9%81%93%EF%BC%8C%E5%9C%A8%E5%A4%84%E7%90%86%E5%A4%8D%E6%9D%82%E5%B7%A5%E4%BD%9C%E7%9A%84%E4%B8%AD%E9%80%94%E4%B8%8D%E4%BC%9A%E5%87%BA%E7%8E%B0+OOM%EF%BC%88%E5%86%85%E5%AD%98%E8%80%97%E5%B0%BD%EF%BC%89%0A++++++++s.push(data);%0A++++%0A++++++++Ok(s)%0A++++%7D%0A++++process_data(%22123%22).expect(%22why+is+the+test+harness+OOMing+on+3+bytes?%22);%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.shrink_to_fit" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.19.0">1.19.0</span> · <a class="src" href="../../../src/std/ffi/os_str.rs.html#499-501">Source</a></span><h4 class="code-header">pub fn <a href="#method.shrink_to_fit" class="fn">shrink_to_fit</a>(&amp;mut self)</h4></section></summary><div class="docblock"><p>缩小这个 <code>OsString</code> 的容量，使它和长度相匹配。</p>
 <p>关于编码和容量单位的信息，请参阅 <code>OsString</code> 的主文档。</p>
 <h5 id="示例-12"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-12">§</a><a id="examples"></a>示例</h5>
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::ffi::OsString;
@@ -278,20 +278,20 @@ s.shrink_to(<span class="number">0</span>);
 <h5 id="示例-16"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-16">§</a><a id="examples"></a>示例</h5>
 <p>在一个含有无效 Unicode 的 <code>OsStr</code> 上调用 <code>to_string_lossy</code>：</p>
 
-<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// Note, due to differences in how Unix and Windows represent strings,
-// we are forced to complicate this example, setting up example `OsStr`s
-// with different source data and via different platform extensions.
-// Understand that in reality you could end up with such example invalid
-// sequences simply through collecting user command line arguments, for
-// example.
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// 注意，由于 Unix 和 Windows 表示字符串的方式不同，
+// 我们不得不把这个例子写得复杂一些，准备好一些示例用的 `OsStr`，
+// 它们有不同的源数据，并且是通过不同的平台扩展得到的。
+// 要明白，在现实中你也可能得到这样的无效
+// 序列，例如只是收集用户的命令行参数，就可能
+// 得到它。
 
 </span><span class="attr">#[cfg(unix)] </span>{
     <span class="kw">use </span>std::ffi::OsStr;
     <span class="kw">use </span>std::os::unix::ffi::OsStrExt;
 
-    <span class="comment">// Here, the values 0x66 and 0x6f correspond to 'f' and 'o'
-    // respectively. The value 0x80 is a lone continuation byte, invalid
-    // in a UTF-8 sequence.
+    <span class="comment">// 这里，值 0x66 和 0x6f 对应的是 'f' 和 'o'
+    // （分别对应）。值 0x80 是一个孤立的延续字节，它在
+    // UTF-8 序列中是无效的。
     </span><span class="kw">let </span>source = [<span class="number">0x66</span>, <span class="number">0x6f</span>, <span class="number">0x80</span>, <span class="number">0x6f</span>];
     <span class="kw">let </span>os_str = OsStr::from_bytes(<span class="kw-2">&amp;</span>source[..]);
 
@@ -301,15 +301,15 @@ s.shrink_to(<span class="number">0</span>);
     <span class="kw">use </span>std::ffi::OsString;
     <span class="kw">use </span>std::os::windows::prelude::<span class="kw-2">*</span>;
 
-    <span class="comment">// Here the values 0x0066 and 0x006f correspond to 'f' and 'o'
-    // respectively. The value 0xD800 is a lone surrogate half, invalid
-    // in a UTF-16 sequence.
+    <span class="comment">// 这里，值 0x0066 和 0x006f 对应的是 'f' 和 'o'
+    // （分别对应）。值 0xD800 是一个孤立的半个代理项，它在
+    // UTF-16 序列中是无效的。
     </span><span class="kw">let </span>source = [<span class="number">0x0066</span>, <span class="number">0x006f</span>, <span class="number">0xD800</span>, <span class="number">0x006f</span>];
     <span class="kw">let </span>os_string = OsString::from_wide(<span class="kw-2">&amp;</span>source[..]);
     <span class="kw">let </span>os_str = os_string.as_os_str();
 
     <span class="macro">assert_eq!</span>(os_str.to_string_lossy(), <span class="string">"fo�o"</span>);
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++//+Note,+due+to+differences+in+how+Unix+and+Windows+represent+strings,%0A++++//+we+are+forced+to+complicate+this+example,+setting+up+example+%60OsStr%60s%0A++++//+with+different+source+data+and+via+different+platform+extensions.%0A++++//+Understand+that+in+reality+you+could+end+up+with+such+example+invalid%0A++++//+sequences+simply+through+collecting+user+command+line+arguments,+for%0A++++//+example.%0A++++%0A++++%23%5Bcfg(unix)%5D+%7B%0A++++++++use+std::ffi::OsStr;%0A++++++++use+std::os::unix::ffi::OsStrExt;%0A++++%0A++++++++//+Here,+the+values+0x66+and+0x6f+correspond+to+'f'+and+'o'%0A++++++++//+respectively.+The+value+0x80+is+a+lone+continuation+byte,+invalid%0A++++++++//+in+a+UTF-8+sequence.%0A++++++++let+source+=+%5B0x66,+0x6f,+0x80,+0x6f%5D;%0A++++++++let+os_str+=+OsStr::from_bytes(%26source%5B..%5D);%0A++++%0A++++++++assert_eq!(os_str.to_string_lossy(),+%22fo%EF%BF%BDo%22);%0A++++%7D%0A++++%23%5Bcfg(windows)%5D+%7B%0A++++++++use+std::ffi::OsString;%0A++++++++use+std::os::windows::prelude::*;%0A++++%0A++++++++//+Here+the+values+0x0066+and+0x006f+correspond+to+'f'+and+'o'%0A++++++++//+respectively.+The+value+0xD800+is+a+lone+surrogate+half,+invalid%0A++++++++//+in+a+UTF-16+sequence.%0A++++++++let+source+=+%5B0x0066,+0x006f,+0xD800,+0x006f%5D;%0A++++++++let+os_string+=+OsString::from_wide(%26source%5B..%5D);%0A++++++++let+os_str+=+os_string.as_os_str();%0A++++%0A++++++++assert_eq!(os_str.to_string_lossy(),+%22fo%EF%BF%BDo%22);%0A++++%7D%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.to_os_string" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../../src/std/ffi/os_str.rs.html#986-988">Source</a></span><h4 class="code-header">pub fn <a href="#method.to_os_string" class="fn">to_os_string</a>(&amp;self) -&gt; <a class="struct" href="../struct.OsString.html" title="struct std::ffi::OsString">OsString</a></h4></section></summary><div class="docblock"><p>把这个切片复制到一个拥有所有权的 <a href="../struct.OsString.html" title="struct std::ffi::OsString"><code>OsString</code></a> 里。</p>
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++//+%E6%B3%A8%E6%84%8F%EF%BC%8C%E7%94%B1%E4%BA%8E+Unix+%E5%92%8C+Windows+%E8%A1%A8%E7%A4%BA%E5%AD%97%E7%AC%A6%E4%B8%B2%E7%9A%84%E6%96%B9%E5%BC%8F%E4%B8%8D%E5%90%8C%EF%BC%8C%0A++++//+%E6%88%91%E4%BB%AC%E4%B8%8D%E5%BE%97%E4%B8%8D%E6%8A%8A%E8%BF%99%E4%B8%AA%E4%BE%8B%E5%AD%90%E5%86%99%E5%BE%97%E5%A4%8D%E6%9D%82%E4%B8%80%E4%BA%9B%EF%BC%8C%E5%87%86%E5%A4%87%E5%A5%BD%E4%B8%80%E4%BA%9B%E7%A4%BA%E4%BE%8B%E7%94%A8%E7%9A%84+%60OsStr%60%EF%BC%8C%0A++++//+%E5%AE%83%E4%BB%AC%E6%9C%89%E4%B8%8D%E5%90%8C%E7%9A%84%E6%BA%90%E6%95%B0%E6%8D%AE%EF%BC%8C%E5%B9%B6%E4%B8%94%E6%98%AF%E9%80%9A%E8%BF%87%E4%B8%8D%E5%90%8C%E7%9A%84%E5%B9%B3%E5%8F%B0%E6%89%A9%E5%B1%95%E5%BE%97%E5%88%B0%E7%9A%84%E3%80%82%0A++++//+%E8%A6%81%E6%98%8E%E7%99%BD%EF%BC%8C%E5%9C%A8%E7%8E%B0%E5%AE%9E%E4%B8%AD%E4%BD%A0%E4%B9%9F%E5%8F%AF%E8%83%BD%E5%BE%97%E5%88%B0%E8%BF%99%E6%A0%B7%E7%9A%84%E6%97%A0%E6%95%88%0A++++//+%E5%BA%8F%E5%88%97%EF%BC%8C%E4%BE%8B%E5%A6%82%E5%8F%AA%E6%98%AF%E6%94%B6%E9%9B%86%E7%94%A8%E6%88%B7%E7%9A%84%E5%91%BD%E4%BB%A4%E8%A1%8C%E5%8F%82%E6%95%B0%EF%BC%8C%E5%B0%B1%E5%8F%AF%E8%83%BD%0A++++//+%E5%BE%97%E5%88%B0%E5%AE%83%E3%80%82%0A++++%0A++++%23%5Bcfg(unix)%5D+%7B%0A++++++++use+std::ffi::OsStr;%0A++++++++use+std::os::unix::ffi::OsStrExt;%0A++++%0A++++++++//+%E8%BF%99%E9%87%8C%EF%BC%8C%E5%80%BC+0x66+%E5%92%8C+0x6f+%E5%AF%B9%E5%BA%94%E7%9A%84%E6%98%AF+'f'+%E5%92%8C+'o'%0A++++++++//+%EF%BC%88%E5%88%86%E5%88%AB%E5%AF%B9%E5%BA%94%EF%BC%89%E3%80%82%E5%80%BC+0x80+%E6%98%AF%E4%B8%80%E4%B8%AA%E5%AD%A4%E7%AB%8B%E7%9A%84%E5%BB%B6%E7%BB%AD%E5%AD%97%E8%8A%82%EF%BC%8C%E5%AE%83%E5%9C%A8%0A++++++++//+UTF-8+%E5%BA%8F%E5%88%97%E4%B8%AD%E6%98%AF%E6%97%A0%E6%95%88%E7%9A%84%E3%80%82%0A++++++++let+source+=+%5B0x66,+0x6f,+0x80,+0x6f%5D;%0A++++++++let+os_str+=+OsStr::from_bytes(%26source%5B..%5D);%0A++++%0A++++++++assert_eq!(os_str.to_string_lossy(),+%22fo%EF%BF%BDo%22);%0A++++%7D%0A++++%23%5Bcfg(windows)%5D+%7B%0A++++++++use+std::ffi::OsString;%0A++++++++use+std::os::windows::prelude::*;%0A++++%0A++++++++//+%E8%BF%99%E9%87%8C%EF%BC%8C%E5%80%BC+0x0066+%E5%92%8C+0x006f+%E5%AF%B9%E5%BA%94%E7%9A%84%E6%98%AF+'f'+%E5%92%8C+'o'%0A++++++++//+%EF%BC%88%E5%88%86%E5%88%AB%E5%AF%B9%E5%BA%94%EF%BC%89%E3%80%82%E5%80%BC+0xD800+%E6%98%AF%E4%B8%80%E4%B8%AA%E5%AD%A4%E7%AB%8B%E7%9A%84%E5%8D%8A%E4%B8%AA%E4%BB%A3%E7%90%86%E9%A1%B9%EF%BC%8C%E5%AE%83%E5%9C%A8%0A++++++++//+UTF-16+%E5%BA%8F%E5%88%97%E4%B8%AD%E6%98%AF%E6%97%A0%E6%95%88%E7%9A%84%E3%80%82%0A++++++++let+source+=+%5B0x0066,+0x006f,+0xD800,+0x006f%5D;%0A++++++++let+os_string+=+OsString::from_wide(%26source%5B..%5D);%0A++++++++let+os_str+=+os_string.as_os_str();%0A++++%0A++++++++assert_eq!(os_str.to_string_lossy(),+%22fo%EF%BF%BDo%22);%0A++++%7D%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.to_os_string" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../../src/std/ffi/os_str.rs.html#986-988">Source</a></span><h4 class="code-header">pub fn <a href="#method.to_os_string" class="fn">to_os_string</a>(&amp;self) -&gt; <a class="struct" href="../struct.OsString.html" title="struct std::ffi::OsString">OsString</a></h4></section></summary><div class="docblock"><p>把这个切片复制到一个拥有所有权的 <a href="../struct.OsString.html" title="struct std::ffi::OsString"><code>OsString</code></a> 里。</p>
 <h5 id="示例-17"><a class="doc-anchor" href="#%E7%A4%BA%E4%BE%8B-17">§</a><a id="examples"></a>示例</h5>
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::ffi::{OsStr, OsString};
 

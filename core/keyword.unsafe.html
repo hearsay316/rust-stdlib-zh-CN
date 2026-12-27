@@ -89,49 +89,49 @@
 <a href="../std/vec/struct.Vec.html#method.set_len"><code>Vec::set_len</code></a>。其中的 <code># Safety</code> 一节解释了
 要安全地调用这个函数必须满足的约定。</p>
 
-<div class="example-wrap ignore"><a href="#" class="tooltip" title="This example is not tested">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="doccomment">/// Forces the length of the vector to `new_len`.
+<div class="example-wrap ignore"><a href="#" class="tooltip" title="This example is not tested">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="doccomment">/// 把向量的长度强制设为 `new_len`。
 ///
-/// This is a low-level operation that maintains none of the normal
-/// invariants of the type. Normally changing the length of a vector
-/// is done using one of the safe operations instead, such as
-/// `truncate`, `resize`, `extend`, or `clear`.
+/// 这是一个底层操作，它不会维护该类型通常应满足的任何
+/// 不变量（必须始终成立的规则）。通常，修改向量的长度
+/// 应该改用安全的操作来完成，例如
+/// `truncate`、`resize`、`extend` 或 `clear`。
 ///
-/// # Safety
+/// # 安全要求
 ///
-/// - `new_len` must be less than or equal to `capacity()`.
-/// - The elements at `old_len..new_len` must be initialized.
-</span><span class="kw">pub unsafe fn </span>set_len(<span class="kw-2">&amp;mut </span><span class="self">self</span>, new_len: usize)</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++///+Forces+the+length+of+the+vector+to+%60new_len%60.%0A++++///%0A++++///+This+is+a+low-level+operation+that+maintains+none+of+the+normal%0A++++///+invariants+of+the+type.+Normally+changing+the+length+of+a+vector%0A++++///+is+done+using+one+of+the+safe+operations+instead,+such+as%0A++++///+%60truncate%60,+%60resize%60,+%60extend%60,+or+%60clear%60.%0A++++///%0A++++///+%23+Safety%0A++++///%0A++++///+-+%60new_len%60+must+be+less+than+or+equal+to+%60capacity()%60.%0A++++///+-+The+elements+at+%60old_len..new_len%60+must+be+initialized.%0A++++pub+unsafe+fn+set_len(%26mut+self,+new_len:+usize)%0A%7D&amp;edition=2024"></a></div><h3 id="使用-unsafe--块和-impl"><a class="doc-anchor" href="#%E4%BD%BF%E7%94%A8-unsafe--%E5%9D%97%E5%92%8C-impl">§</a><a id="using-unsafe--blocks-and-impls"></a>使用 <code>unsafe {}</code> 块和 <code>impl</code></h3>
+/// - `new_len` 必须小于或等于 `capacity()`。
+/// - `old_len..new_len` 范围内的元素必须已经初始化。
+</span><span class="kw">pub unsafe fn </span>set_len(<span class="kw-2">&amp;mut </span><span class="self">self</span>, new_len: usize)</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++///+%E6%8A%8A%E5%90%91%E9%87%8F%E7%9A%84%E9%95%BF%E5%BA%A6%E5%BC%BA%E5%88%B6%E8%AE%BE%E4%B8%BA+%60new_len%60%E3%80%82%0A++++///%0A++++///+%E8%BF%99%E6%98%AF%E4%B8%80%E4%B8%AA%E5%BA%95%E5%B1%82%E6%93%8D%E4%BD%9C%EF%BC%8C%E5%AE%83%E4%B8%8D%E4%BC%9A%E7%BB%B4%E6%8A%A4%E8%AF%A5%E7%B1%BB%E5%9E%8B%E9%80%9A%E5%B8%B8%E5%BA%94%E6%BB%A1%E8%B6%B3%E7%9A%84%E4%BB%BB%E4%BD%95%0A++++///+%E4%B8%8D%E5%8F%98%E9%87%8F%EF%BC%88%E5%BF%85%E9%A1%BB%E5%A7%8B%E7%BB%88%E6%88%90%E7%AB%8B%E7%9A%84%E8%A7%84%E5%88%99%EF%BC%89%E3%80%82%E9%80%9A%E5%B8%B8%EF%BC%8C%E4%BF%AE%E6%94%B9%E5%90%91%E9%87%8F%E7%9A%84%E9%95%BF%E5%BA%A6%0A++++///+%E5%BA%94%E8%AF%A5%E6%94%B9%E7%94%A8%E5%AE%89%E5%85%A8%E7%9A%84%E6%93%8D%E4%BD%9C%E6%9D%A5%E5%AE%8C%E6%88%90%EF%BC%8C%E4%BE%8B%E5%A6%82%0A++++///+%60truncate%60%E3%80%81%60resize%60%E3%80%81%60extend%60+%E6%88%96+%60clear%60%E3%80%82%0A++++///%0A++++///+%23+%E5%AE%89%E5%85%A8%E8%A6%81%E6%B1%82%0A++++///%0A++++///+-+%60new_len%60+%E5%BF%85%E9%A1%BB%E5%B0%8F%E4%BA%8E%E6%88%96%E7%AD%89%E4%BA%8E+%60capacity()%60%E3%80%82%0A++++///+-+%60old_len..new_len%60+%E8%8C%83%E5%9B%B4%E5%86%85%E7%9A%84%E5%85%83%E7%B4%A0%E5%BF%85%E9%A1%BB%E5%B7%B2%E7%BB%8F%E5%88%9D%E5%A7%8B%E5%8C%96%E3%80%82%0A++++pub+unsafe+fn+set_len(%26mut+self,+new_len:+usize)%0A%7D&amp;edition=2024"></a></div><h3 id="使用-unsafe--块和-impl"><a class="doc-anchor" href="#%E4%BD%BF%E7%94%A8-unsafe--%E5%9D%97%E5%92%8C-impl">§</a><a id="using-unsafe--blocks-and-impls"></a>使用 <code>unsafe {}</code> 块和 <code>impl</code></h3>
 <p>执行 <code>unsafe</code> 操作需要一个 <code>unsafe {}</code> 块：</p>
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#![deny(unsafe_op_in_unsafe_fn)]
 
-</span><span class="doccomment">/// Dereference the given pointer.
+</span><span class="doccomment">/// 对给定的指针解引用（取出它指向的值）。
 ///
-/// # Safety
+/// # 安全要求
 ///
-/// `ptr` must be aligned and must not be dangling.
+/// `ptr` 必须是对齐的，且不能是悬垂（已经失效）指针。
 </span><span class="kw">unsafe fn </span>deref_unchecked(ptr: <span class="kw-2">*const </span>i32) -&gt; i32 {
-    <span class="comment">// SAFETY: the caller is required to ensure that `ptr` is aligned and dereferenceable.
+    <span class="comment">// SAFETY: 调用者必须确保 `ptr` 是对齐的，并且可以解引用（能安全取值）。
     </span><span class="kw">unsafe </span>{ <span class="kw-2">*</span>ptr }
 }
 
 <span class="kw">let </span>a = <span class="number">3</span>;
 <span class="kw">let </span>b = <span class="kw-2">&amp;</span>a <span class="kw">as </span><span class="kw-2">*const </span><span class="kw">_</span>;
-<span class="comment">// SAFETY: `a` has not been dropped and references are always aligned,
-// so `b` is a valid address.
-</span><span class="kw">unsafe </span>{ <span class="macro">assert_eq!</span>(<span class="kw-2">*</span>b, deref_unchecked(b)); };</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Ballow(dead_code)%5D%0A%23!%5Bdeny(unsafe_op_in_unsafe_fn)%5D%0A%0A%0Afn+main()+%7B%0A++++///+Dereference+the+given+pointer.%0A++++///%0A++++///+%23+Safety%0A++++///%0A++++///+%60ptr%60+must+be+aligned+and+must+not+be+dangling.%0A++++unsafe+fn+deref_unchecked(ptr:+*const+i32)+-%3E+i32+%7B%0A++++++++//+SAFETY:+the+caller+is+required+to+ensure+that+%60ptr%60+is+aligned+and+dereferenceable.%0A++++++++unsafe+%7B+*ptr+%7D%0A++++%7D%0A++++%0A++++let+a+=+3;%0A++++let+b+=+%26a+as+*const+_;%0A++++//+SAFETY:+%60a%60+has+not+been+dropped+and+references+are+always+aligned,%0A++++//+so+%60b%60+is+a+valid+address.%0A++++unsafe+%7B+assert_eq!(*b,+deref_unchecked(b));+%7D;%0A%7D&amp;edition=2024"></a></div><h3 id="unsafe-与-trait"><a class="doc-anchor" href="#unsafe-%E4%B8%8E-trait">§</a><a id="unsafe-and-traits"></a><code>unsafe</code> 与 trait</h3>
+<span class="comment">// SAFETY: `a` 还没有被丢弃（drop），而且引用总是对齐的，
+// 所以 `b` 是一个有效的地址。
+</span><span class="kw">unsafe </span>{ <span class="macro">assert_eq!</span>(<span class="kw-2">*</span>b, deref_unchecked(b)); };</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Ballow(dead_code)%5D%0A%23!%5Bdeny(unsafe_op_in_unsafe_fn)%5D%0A%0A%0Afn+main()+%7B%0A++++///+%E5%AF%B9%E7%BB%99%E5%AE%9A%E7%9A%84%E6%8C%87%E9%92%88%E8%A7%A3%E5%BC%95%E7%94%A8%EF%BC%88%E5%8F%96%E5%87%BA%E5%AE%83%E6%8C%87%E5%90%91%E7%9A%84%E5%80%BC%EF%BC%89%E3%80%82%0A++++///%0A++++///+%23+%E5%AE%89%E5%85%A8%E8%A6%81%E6%B1%82%0A++++///%0A++++///+%60ptr%60+%E5%BF%85%E9%A1%BB%E6%98%AF%E5%AF%B9%E9%BD%90%E7%9A%84%EF%BC%8C%E4%B8%94%E4%B8%8D%E8%83%BD%E6%98%AF%E6%82%AC%E5%9E%82%EF%BC%88%E5%B7%B2%E7%BB%8F%E5%A4%B1%E6%95%88%EF%BC%89%E6%8C%87%E9%92%88%E3%80%82%0A++++unsafe+fn+deref_unchecked(ptr:+*const+i32)+-%3E+i32+%7B%0A++++++++//+SAFETY:+%E8%B0%83%E7%94%A8%E8%80%85%E5%BF%85%E9%A1%BB%E7%A1%AE%E4%BF%9D+%60ptr%60+%E6%98%AF%E5%AF%B9%E9%BD%90%E7%9A%84%EF%BC%8C%E5%B9%B6%E4%B8%94%E5%8F%AF%E4%BB%A5%E8%A7%A3%E5%BC%95%E7%94%A8%EF%BC%88%E8%83%BD%E5%AE%89%E5%85%A8%E5%8F%96%E5%80%BC%EF%BC%89%E3%80%82%0A++++++++unsafe+%7B+*ptr+%7D%0A++++%7D%0A++++%0A++++let+a+=+3;%0A++++let+b+=+%26a+as+*const+_;%0A++++//+SAFETY:+%60a%60+%E8%BF%98%E6%B2%A1%E6%9C%89%E8%A2%AB%E4%B8%A2%E5%BC%83%EF%BC%88drop%EF%BC%89%EF%BC%8C%E8%80%8C%E4%B8%94%E5%BC%95%E7%94%A8%E6%80%BB%E6%98%AF%E5%AF%B9%E9%BD%90%E7%9A%84%EF%BC%8C%0A++++//+%E6%89%80%E4%BB%A5+%60b%60+%E6%98%AF%E4%B8%80%E4%B8%AA%E6%9C%89%E6%95%88%E7%9A%84%E5%9C%B0%E5%9D%80%E3%80%82%0A++++unsafe+%7B+assert_eq!(*b,+deref_unchecked(b));+%7D;%0A%7D&amp;edition=2024"></a></div><h3 id="unsafe-与-trait"><a class="doc-anchor" href="#unsafe-%E4%B8%8E-trait">§</a><a id="unsafe-and-traits"></a><code>unsafe</code> 与 trait</h3>
 <p><code>unsafe</code> 和 trait 结合起来的效果可能会让人意外，所以我们来对比一下
 两种组合：<code>unsafe trait</code> 里的安全 <code>fn</code>，以及安全 trait 里的 <code>unsafe fn</code>，我们要用两个
 例子来说明：</p>
 
-<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="doccomment">/// # Safety
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="doccomment">/// # 安全要求
 ///
-/// `make_even` must return an even number.
+/// `make_even` 必须返回一个偶数。
 </span><span class="kw">unsafe trait </span>MakeEven {
     <span class="kw">fn </span>make_even(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; i32;
 }
 
-<span class="comment">// SAFETY: Our `make_even` always returns something even.
+<span class="comment">// SAFETY: 我们的 `make_even` 总是返回偶数。
 </span><span class="kw">unsafe impl </span>MakeEven <span class="kw">for </span>i32 {
     <span class="kw">fn </span>make_even(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; i32 {
         <span class="self">self </span>&lt;&lt; <span class="number">1
@@ -140,11 +140,11 @@
 
 <span class="kw">fn </span>use_make_even(x: <span class="kw">impl </span>MakeEven) {
     <span class="kw">if </span>x.make_even() % <span class="number">2 </span>== <span class="number">1 </span>{
-        <span class="comment">// SAFETY: this can never happen, because all `MakeEven` implementations
-        // ensure that `make_even` returns something even.
+        <span class="comment">// SAFETY: 这种情况永远不会发生，因为所有 `MakeEven` 的实现
+        // 都确保 `make_even` 返回偶数。
         </span><span class="kw">unsafe </span>{ std::hint::unreachable_unchecked() };
     }
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++///+%23+Safety%0A++++///%0A++++///+%60make_even%60+must+return+an+even+number.%0A++++unsafe+trait+MakeEven+%7B%0A++++++++fn+make_even(%26self)+-%3E+i32;%0A++++%7D%0A++++%0A++++//+SAFETY:+Our+%60make_even%60+always+returns+something+even.%0A++++unsafe+impl+MakeEven+for+i32+%7B%0A++++++++fn+make_even(%26self)+-%3E+i32+%7B%0A++++++++++++self+%3C%3C+1%0A++++++++%7D%0A++++%7D%0A++++%0A++++fn+use_make_even(x:+impl+MakeEven)+%7B%0A++++++++if+x.make_even()+%25+2+==+1+%7B%0A++++++++++++//+SAFETY:+this+can+never+happen,+because+all+%60MakeEven%60+implementations%0A++++++++++++//+ensure+that+%60make_even%60+returns+something+even.%0A++++++++++++unsafe+%7B+std::hint::unreachable_unchecked()+%7D;%0A++++++++%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++///+%23+%E5%AE%89%E5%85%A8%E8%A6%81%E6%B1%82%0A++++///%0A++++///+%60make_even%60+%E5%BF%85%E9%A1%BB%E8%BF%94%E5%9B%9E%E4%B8%80%E4%B8%AA%E5%81%B6%E6%95%B0%E3%80%82%0A++++unsafe+trait+MakeEven+%7B%0A++++++++fn+make_even(%26self)+-%3E+i32;%0A++++%7D%0A++++%0A++++//+SAFETY:+%E6%88%91%E4%BB%AC%E7%9A%84+%60make_even%60+%E6%80%BB%E6%98%AF%E8%BF%94%E5%9B%9E%E5%81%B6%E6%95%B0%E3%80%82%0A++++unsafe+impl+MakeEven+for+i32+%7B%0A++++++++fn+make_even(%26self)+-%3E+i32+%7B%0A++++++++++++self+%3C%3C+1%0A++++++++%7D%0A++++%7D%0A++++%0A++++fn+use_make_even(x:+impl+MakeEven)+%7B%0A++++++++if+x.make_even()+%25+2+==+1+%7B%0A++++++++++++//+SAFETY:+%E8%BF%99%E7%A7%8D%E6%83%85%E5%86%B5%E6%B0%B8%E8%BF%9C%E4%B8%8D%E4%BC%9A%E5%8F%91%E7%94%9F%EF%BC%8C%E5%9B%A0%E4%B8%BA%E6%89%80%E6%9C%89+%60MakeEven%60+%E7%9A%84%E5%AE%9E%E7%8E%B0%0A++++++++++++//+%E9%83%BD%E7%A1%AE%E4%BF%9D+%60make_even%60+%E8%BF%94%E5%9B%9E%E5%81%B6%E6%95%B0%E3%80%82%0A++++++++++++unsafe+%7B+std::hint::unreachable_unchecked()+%7D;%0A++++++++%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
 <p>注意看，这个 trait 的安全约定是如何由实现来遵守的，而实现又用它来
 满足 unsafe 函数 <code>unreachable_unchecked</code> 的安全约定，这个函数是由
 <code>use_make_even</code> 调用的。<code>make_even</code> 本身是一个安全函数，因为它的<em>调用者</em>不必
@@ -158,57 +158,57 @@
 </span><span class="kw">trait </span>Indexable {
     <span class="kw">const </span>LEN: usize;
 
-    <span class="doccomment">/// # Safety
+    <span class="doccomment">/// # 安全要求
     ///
-    /// The caller must ensure that `idx &lt; LEN`.
+    /// 调用者必须确保 `idx &lt; LEN`。
     </span><span class="kw">unsafe fn </span>idx_unchecked(<span class="kw-2">&amp;</span><span class="self">self</span>, idx: usize) -&gt; i32;
 }
 
-<span class="comment">// The implementation for `i32` doesn't need to do any contract reasoning.
+<span class="comment">// `i32` 的实现不需要根据契约（调用方要遵守的约定）做任何推理。
 </span><span class="kw">impl </span>Indexable <span class="kw">for </span>i32 {
     <span class="kw">const </span>LEN: usize = <span class="number">1</span>;
 
-    <span class="doccomment">/// See `Indexable` for the safety contract.
+    <span class="doccomment">/// 安全契约（调用前必须满足的条件）见 `Indexable`。
     </span><span class="kw">unsafe fn </span>idx_unchecked(<span class="kw-2">&amp;</span><span class="self">self</span>, idx: usize) -&gt; i32 {
         <span class="macro">debug_assert_eq!</span>(idx, <span class="number">0</span>);
         <span class="kw-2">*</span><span class="self">self
     </span>}
 }
 
-<span class="comment">// The implementation for arrays exploits the function contract to
-// make use of `get_unchecked` on slices and avoid a run-time check.
+<span class="comment">// 数组的实现利用函数契约，
+// 在切片上使用 `get_unchecked`，从而省去一次运行时检查。
 </span><span class="kw">impl </span>Indexable <span class="kw">for </span>[i32; <span class="number">42</span>] {
     <span class="kw">const </span>LEN: usize = <span class="number">42</span>;
 
-    <span class="doccomment">/// See `Indexable` for the safety contract.
+    <span class="doccomment">/// 安全契约见 `Indexable`。
     </span><span class="kw">unsafe fn </span>idx_unchecked(<span class="kw-2">&amp;</span><span class="self">self</span>, idx: usize) -&gt; i32 {
-        <span class="comment">// SAFETY: As per this trait's documentation, the caller ensures
-        // that `idx &lt; 42`.
+        <span class="comment">// SAFETY: 按照这个 trait 的文档，调用者确保
+        // 即 `idx &lt; 42`。
         </span><span class="kw">unsafe </span>{ <span class="kw-2">*</span><span class="self">self</span>.get_unchecked(idx) }
     }
 }
 
-<span class="comment">// The implementation for the never type declares a length of 0,
-// which means `idx_unchecked` can never be called.
+<span class="comment">// never 类型（永远不会产生值的类型）的实现声明的长度是 0，
+// 这意味着 `idx_unchecked` 永远不可能被调用。
 </span><span class="kw">impl </span>Indexable <span class="kw">for </span>! {
     <span class="kw">const </span>LEN: usize = <span class="number">0</span>;
 
-    <span class="doccomment">/// See `Indexable` for the safety contract.
+    <span class="doccomment">/// 安全契约见 `Indexable`。
     </span><span class="kw">unsafe fn </span>idx_unchecked(<span class="kw-2">&amp;</span><span class="self">self</span>, idx: usize) -&gt; i32 {
-        <span class="comment">// SAFETY: As per this trait's documentation, the caller ensures
-        // that `idx &lt; 0`, which is impossible, so this is dead code.
+        <span class="comment">// SAFETY: 按照这个 trait 的文档，调用者确保
+        // 即 `idx &lt; 0`，这不可能成立，所以这里是死代码（永远不会执行的代码）。
         </span><span class="kw">unsafe </span>{ std::hint::unreachable_unchecked() }
     }
 }
 
 <span class="kw">fn </span>use_indexable&lt;I: Indexable&gt;(x: I, idx: usize) -&gt; i32 {
     <span class="kw">if </span>idx &lt; I::LEN {
-        <span class="comment">// SAFETY: We have checked that `idx &lt; I::LEN`.
+        <span class="comment">// SAFETY: 我们已经检查过 `idx &lt; I::LEN`。
         </span><span class="kw">unsafe </span>{ x.idx_unchecked(idx) }
     } <span class="kw">else </span>{
         <span class="macro">panic!</span>(<span class="string">"index out-of-bounds"</span>)
     }
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bdeny(unsafe_op_in_unsafe_fn)%5D%0A%0A%0Afn+main()+%7B%0A++++trait+Indexable+%7B%0A++++++++const+LEN:+usize;%0A++++%0A++++++++///+%23+Safety%0A++++++++///%0A++++++++///+The+caller+must+ensure+that+%60idx+%3C+LEN%60.%0A++++++++unsafe+fn+idx_unchecked(%26self,+idx:+usize)+-%3E+i32;%0A++++%7D%0A++++%0A++++//+The+implementation+for+%60i32%60+doesn't+need+to+do+any+contract+reasoning.%0A++++impl+Indexable+for+i32+%7B%0A++++++++const+LEN:+usize+=+1;%0A++++%0A++++++++///+See+%60Indexable%60+for+the+safety+contract.%0A++++++++unsafe+fn+idx_unchecked(%26self,+idx:+usize)+-%3E+i32+%7B%0A++++++++++++debug_assert_eq!(idx,+0);%0A++++++++++++*self%0A++++++++%7D%0A++++%7D%0A++++%0A++++//+The+implementation+for+arrays+exploits+the+function+contract+to%0A++++//+make+use+of+%60get_unchecked%60+on+slices+and+avoid+a+run-time+check.%0A++++impl+Indexable+for+%5Bi32;+42%5D+%7B%0A++++++++const+LEN:+usize+=+42;%0A++++%0A++++++++///+See+%60Indexable%60+for+the+safety+contract.%0A++++++++unsafe+fn+idx_unchecked(%26self,+idx:+usize)+-%3E+i32+%7B%0A++++++++++++//+SAFETY:+As+per+this+trait's+documentation,+the+caller+ensures%0A++++++++++++//+that+%60idx+%3C+42%60.%0A++++++++++++unsafe+%7B+*self.get_unchecked(idx)+%7D%0A++++++++%7D%0A++++%7D%0A++++%0A++++//+The+implementation+for+the+never+type+declares+a+length+of+0,%0A++++//+which+means+%60idx_unchecked%60+can+never+be+called.%0A++++impl+Indexable+for+!+%7B%0A++++++++const+LEN:+usize+=+0;%0A++++%0A++++++++///+See+%60Indexable%60+for+the+safety+contract.%0A++++++++unsafe+fn+idx_unchecked(%26self,+idx:+usize)+-%3E+i32+%7B%0A++++++++++++//+SAFETY:+As+per+this+trait's+documentation,+the+caller+ensures%0A++++++++++++//+that+%60idx+%3C+0%60,+which+is+impossible,+so+this+is+dead+code.%0A++++++++++++unsafe+%7B+std::hint::unreachable_unchecked()+%7D%0A++++++++%7D%0A++++%7D%0A++++%0A++++fn+use_indexable%3CI:+Indexable%3E(x:+I,+idx:+usize)+-%3E+i32+%7B%0A++++++++if+idx+%3C+I::LEN+%7B%0A++++++++++++//+SAFETY:+We+have+checked+that+%60idx+%3C+I::LEN%60.%0A++++++++++++unsafe+%7B+x.idx_unchecked(idx)+%7D%0A++++++++%7D+else+%7B%0A++++++++++++panic!(%22index+out-of-bounds%22)%0A++++++++%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bdeny(unsafe_op_in_unsafe_fn)%5D%0A%0A%0Afn+main()+%7B%0A++++trait+Indexable+%7B%0A++++++++const+LEN:+usize;%0A++++%0A++++++++///+%23+%E5%AE%89%E5%85%A8%E8%A6%81%E6%B1%82%0A++++++++///%0A++++++++///+%E8%B0%83%E7%94%A8%E8%80%85%E5%BF%85%E9%A1%BB%E7%A1%AE%E4%BF%9D+%60idx+%3C+LEN%60%E3%80%82%0A++++++++unsafe+fn+idx_unchecked(%26self,+idx:+usize)+-%3E+i32;%0A++++%7D%0A++++%0A++++//+%60i32%60+%E7%9A%84%E5%AE%9E%E7%8E%B0%E4%B8%8D%E9%9C%80%E8%A6%81%E6%A0%B9%E6%8D%AE%E5%A5%91%E7%BA%A6%EF%BC%88%E8%B0%83%E7%94%A8%E6%96%B9%E8%A6%81%E9%81%B5%E5%AE%88%E7%9A%84%E7%BA%A6%E5%AE%9A%EF%BC%89%E5%81%9A%E4%BB%BB%E4%BD%95%E6%8E%A8%E7%90%86%E3%80%82%0A++++impl+Indexable+for+i32+%7B%0A++++++++const+LEN:+usize+=+1;%0A++++%0A++++++++///+%E5%AE%89%E5%85%A8%E5%A5%91%E7%BA%A6%EF%BC%88%E8%B0%83%E7%94%A8%E5%89%8D%E5%BF%85%E9%A1%BB%E6%BB%A1%E8%B6%B3%E7%9A%84%E6%9D%A1%E4%BB%B6%EF%BC%89%E8%A7%81+%60Indexable%60%E3%80%82%0A++++++++unsafe+fn+idx_unchecked(%26self,+idx:+usize)+-%3E+i32+%7B%0A++++++++++++debug_assert_eq!(idx,+0);%0A++++++++++++*self%0A++++++++%7D%0A++++%7D%0A++++%0A++++//+%E6%95%B0%E7%BB%84%E7%9A%84%E5%AE%9E%E7%8E%B0%E5%88%A9%E7%94%A8%E5%87%BD%E6%95%B0%E5%A5%91%E7%BA%A6%EF%BC%8C%0A++++//+%E5%9C%A8%E5%88%87%E7%89%87%E4%B8%8A%E4%BD%BF%E7%94%A8+%60get_unchecked%60%EF%BC%8C%E4%BB%8E%E8%80%8C%E7%9C%81%E5%8E%BB%E4%B8%80%E6%AC%A1%E8%BF%90%E8%A1%8C%E6%97%B6%E6%A3%80%E6%9F%A5%E3%80%82%0A++++impl+Indexable+for+%5Bi32;+42%5D+%7B%0A++++++++const+LEN:+usize+=+42;%0A++++%0A++++++++///+%E5%AE%89%E5%85%A8%E5%A5%91%E7%BA%A6%E8%A7%81+%60Indexable%60%E3%80%82%0A++++++++unsafe+fn+idx_unchecked(%26self,+idx:+usize)+-%3E+i32+%7B%0A++++++++++++//+SAFETY:+%E6%8C%89%E7%85%A7%E8%BF%99%E4%B8%AA+trait+%E7%9A%84%E6%96%87%E6%A1%A3%EF%BC%8C%E8%B0%83%E7%94%A8%E8%80%85%E7%A1%AE%E4%BF%9D%0A++++++++++++//+%E5%8D%B3+%60idx+%3C+42%60%E3%80%82%0A++++++++++++unsafe+%7B+*self.get_unchecked(idx)+%7D%0A++++++++%7D%0A++++%7D%0A++++%0A++++//+never+%E7%B1%BB%E5%9E%8B%EF%BC%88%E6%B0%B8%E8%BF%9C%E4%B8%8D%E4%BC%9A%E4%BA%A7%E7%94%9F%E5%80%BC%E7%9A%84%E7%B1%BB%E5%9E%8B%EF%BC%89%E7%9A%84%E5%AE%9E%E7%8E%B0%E5%A3%B0%E6%98%8E%E7%9A%84%E9%95%BF%E5%BA%A6%E6%98%AF+0%EF%BC%8C%0A++++//+%E8%BF%99%E6%84%8F%E5%91%B3%E7%9D%80+%60idx_unchecked%60+%E6%B0%B8%E8%BF%9C%E4%B8%8D%E5%8F%AF%E8%83%BD%E8%A2%AB%E8%B0%83%E7%94%A8%E3%80%82%0A++++impl+Indexable+for+!+%7B%0A++++++++const+LEN:+usize+=+0;%0A++++%0A++++++++///+%E5%AE%89%E5%85%A8%E5%A5%91%E7%BA%A6%E8%A7%81+%60Indexable%60%E3%80%82%0A++++++++unsafe+fn+idx_unchecked(%26self,+idx:+usize)+-%3E+i32+%7B%0A++++++++++++//+SAFETY:+%E6%8C%89%E7%85%A7%E8%BF%99%E4%B8%AA+trait+%E7%9A%84%E6%96%87%E6%A1%A3%EF%BC%8C%E8%B0%83%E7%94%A8%E8%80%85%E7%A1%AE%E4%BF%9D%0A++++++++++++//+%E5%8D%B3+%60idx+%3C+0%60%EF%BC%8C%E8%BF%99%E4%B8%8D%E5%8F%AF%E8%83%BD%E6%88%90%E7%AB%8B%EF%BC%8C%E6%89%80%E4%BB%A5%E8%BF%99%E9%87%8C%E6%98%AF%E6%AD%BB%E4%BB%A3%E7%A0%81%EF%BC%88%E6%B0%B8%E8%BF%9C%E4%B8%8D%E4%BC%9A%E6%89%A7%E8%A1%8C%E7%9A%84%E4%BB%A3%E7%A0%81%EF%BC%89%E3%80%82%0A++++++++++++unsafe+%7B+std::hint::unreachable_unchecked()+%7D%0A++++++++%7D%0A++++%7D%0A++++%0A++++fn+use_indexable%3CI:+Indexable%3E(x:+I,+idx:+usize)+-%3E+i32+%7B%0A++++++++if+idx+%3C+I::LEN+%7B%0A++++++++++++//+SAFETY:+%E6%88%91%E4%BB%AC%E5%B7%B2%E7%BB%8F%E6%A3%80%E6%9F%A5%E8%BF%87+%60idx+%3C+I::LEN%60%E3%80%82%0A++++++++++++unsafe+%7B+x.idx_unchecked(idx)+%7D%0A++++++++%7D+else+%7B%0A++++++++++++panic!(%22index+out-of-bounds%22)%0A++++++++%7D%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
 <p>这一次，<code>use_indexable</code> 是安全的，因为它用一次运行时检查履行了
 <code>idx_unchecked</code> 的安全约定。实现 <code>Indexable</code> 也是安全的，因为在编写
 <code>idx_unchecked</code> 时，我们不用担心：需要履行证明义务（proof obligation，必须证明条件已经满足的责任）的是我们的<em>调用者</em>，

@@ -53,34 +53,34 @@
 迭代器和迭代器适配器（把一个迭代器变成另一个迭代器的类型）都各自对应着一个。</p>
 <p>我们来做一个名为 <code>Counter</code> 的迭代器，让它从 <code>1</code> 数到 <code>5</code>：</p>
 
-<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// First, the struct:
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// 首先是结构体：
 
-</span><span class="doccomment">/// An iterator which counts from one to five
+</span><span class="doccomment">/// 一个从一数到五的迭代器
 </span><span class="kw">struct </span>Counter {
     count: usize,
 }
 
-<span class="comment">// we want our count to start at one, so let's add a new() method to help.
-// This isn't strictly necessary, but is convenient. Note that we start
-// `count` at zero, we'll see why in `next()`'s implementation below.
+<span class="comment">// 我们希望计数从一开始，所以加一个 new() 方法来帮忙。
+// 这并不是严格必需的，但很方便。注意，我们让
+// `count` 从零开始，至于为什么，看看下面 `next()` 的实现就知道了。
 </span><span class="kw">impl </span>Counter {
     <span class="kw">fn </span>new() -&gt; Counter {
         Counter { count: <span class="number">0 </span>}
     }
 }
 
-<span class="comment">// Then, we implement `Iterator` for our `Counter`:
+<span class="comment">// 接着，我们为我们的 `Counter` 实现 `Iterator`：
 
 </span><span class="kw">impl </span>Iterator <span class="kw">for </span>Counter {
-    <span class="comment">// we will be counting with usize
+    <span class="comment">// 我们将用 usize 来计数
     </span><span class="kw">type </span>Item = usize;
 
-    <span class="comment">// next() is the only required method
+    <span class="comment">// next() 是唯一必须实现的方法
     </span><span class="kw">fn </span>next(<span class="kw-2">&amp;mut </span><span class="self">self</span>) -&gt; <span class="prelude-ty">Option</span>&lt;<span class="self">Self</span>::Item&gt; {
-        <span class="comment">// Increment our count. This is why we started at zero.
+        <span class="comment">// 把我们的计数加一。这就是我们从零开始的原因。
         </span><span class="self">self</span>.count += <span class="number">1</span>;
 
-        <span class="comment">// Check to see if we've finished counting or not.
+        <span class="comment">// 检查我们是否已经数完了。
         </span><span class="kw">if </span><span class="self">self</span>.count &lt; <span class="number">6 </span>{
             <span class="prelude-val">Some</span>(<span class="self">self</span>.count)
         } <span class="kw">else </span>{
@@ -89,7 +89,7 @@
     }
 }
 
-<span class="comment">// And now we can use it!
+<span class="comment">// 现在我们可以使用它了！
 
 </span><span class="kw">let </span><span class="kw-2">mut </span>counter = Counter::new();
 
@@ -98,7 +98,7 @@
 <span class="macro">assert_eq!</span>(counter.next(), <span class="prelude-val">Some</span>(<span class="number">3</span>));
 <span class="macro">assert_eq!</span>(counter.next(), <span class="prelude-val">Some</span>(<span class="number">4</span>));
 <span class="macro">assert_eq!</span>(counter.next(), <span class="prelude-val">Some</span>(<span class="number">5</span>));
-<span class="macro">assert_eq!</span>(counter.next(), <span class="prelude-val">None</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++//+First,+the+struct:%0A++++%0A++++///+An+iterator+which+counts+from+one+to+five%0A++++struct+Counter+%7B%0A++++++++count:+usize,%0A++++%7D%0A++++%0A++++//+we+want+our+count+to+start+at+one,+so+let's+add+a+new()+method+to+help.%0A++++//+This+isn't+strictly+necessary,+but+is+convenient.+Note+that+we+start%0A++++//+%60count%60+at+zero,+we'll+see+why+in+%60next()%60's+implementation+below.%0A++++impl+Counter+%7B%0A++++++++fn+new()+-%3E+Counter+%7B%0A++++++++++++Counter+%7B+count:+0+%7D%0A++++++++%7D%0A++++%7D%0A++++%0A++++//+Then,+we+implement+%60Iterator%60+for+our+%60Counter%60:%0A++++%0A++++impl+Iterator+for+Counter+%7B%0A++++++++//+we+will+be+counting+with+usize%0A++++++++type+Item+=+usize;%0A++++%0A++++++++//+next()+is+the+only+required+method%0A++++++++fn+next(%26mut+self)+-%3E+Option%3CSelf::Item%3E+%7B%0A++++++++++++//+Increment+our+count.+This+is+why+we+started+at+zero.%0A++++++++++++self.count+%2B=+1;%0A++++%0A++++++++++++//+Check+to+see+if+we've+finished+counting+or+not.%0A++++++++++++if+self.count+%3C+6+%7B%0A++++++++++++++++Some(self.count)%0A++++++++++++%7D+else+%7B%0A++++++++++++++++None%0A++++++++++++%7D%0A++++++++%7D%0A++++%7D%0A++++%0A++++//+And+now+we+can+use+it!%0A++++%0A++++let+mut+counter+=+Counter::new();%0A++++%0A++++assert_eq!(counter.next(),+Some(1));%0A++++assert_eq!(counter.next(),+Some(2));%0A++++assert_eq!(counter.next(),+Some(3));%0A++++assert_eq!(counter.next(),+Some(4));%0A++++assert_eq!(counter.next(),+Some(5));%0A++++assert_eq!(counter.next(),+None);%0A%7D&amp;edition=2024"></a></div>
+<span class="macro">assert_eq!</span>(counter.next(), <span class="prelude-val">None</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++//+%E9%A6%96%E5%85%88%E6%98%AF%E7%BB%93%E6%9E%84%E4%BD%93%EF%BC%9A%0A++++%0A++++///+%E4%B8%80%E4%B8%AA%E4%BB%8E%E4%B8%80%E6%95%B0%E5%88%B0%E4%BA%94%E7%9A%84%E8%BF%AD%E4%BB%A3%E5%99%A8%0A++++struct+Counter+%7B%0A++++++++count:+usize,%0A++++%7D%0A++++%0A++++//+%E6%88%91%E4%BB%AC%E5%B8%8C%E6%9C%9B%E8%AE%A1%E6%95%B0%E4%BB%8E%E4%B8%80%E5%BC%80%E5%A7%8B%EF%BC%8C%E6%89%80%E4%BB%A5%E5%8A%A0%E4%B8%80%E4%B8%AA+new()+%E6%96%B9%E6%B3%95%E6%9D%A5%E5%B8%AE%E5%BF%99%E3%80%82%0A++++//+%E8%BF%99%E5%B9%B6%E4%B8%8D%E6%98%AF%E4%B8%A5%E6%A0%BC%E5%BF%85%E9%9C%80%E7%9A%84%EF%BC%8C%E4%BD%86%E5%BE%88%E6%96%B9%E4%BE%BF%E3%80%82%E6%B3%A8%E6%84%8F%EF%BC%8C%E6%88%91%E4%BB%AC%E8%AE%A9%0A++++//+%60count%60+%E4%BB%8E%E9%9B%B6%E5%BC%80%E5%A7%8B%EF%BC%8C%E8%87%B3%E4%BA%8E%E4%B8%BA%E4%BB%80%E4%B9%88%EF%BC%8C%E7%9C%8B%E7%9C%8B%E4%B8%8B%E9%9D%A2+%60next()%60+%E7%9A%84%E5%AE%9E%E7%8E%B0%E5%B0%B1%E7%9F%A5%E9%81%93%E4%BA%86%E3%80%82%0A++++impl+Counter+%7B%0A++++++++fn+new()+-%3E+Counter+%7B%0A++++++++++++Counter+%7B+count:+0+%7D%0A++++++++%7D%0A++++%7D%0A++++%0A++++//+%E6%8E%A5%E7%9D%80%EF%BC%8C%E6%88%91%E4%BB%AC%E4%B8%BA%E6%88%91%E4%BB%AC%E7%9A%84+%60Counter%60+%E5%AE%9E%E7%8E%B0+%60Iterator%60%EF%BC%9A%0A++++%0A++++impl+Iterator+for+Counter+%7B%0A++++++++//+%E6%88%91%E4%BB%AC%E5%B0%86%E7%94%A8+usize+%E6%9D%A5%E8%AE%A1%E6%95%B0%0A++++++++type+Item+=+usize;%0A++++%0A++++++++//+next()+%E6%98%AF%E5%94%AF%E4%B8%80%E5%BF%85%E9%A1%BB%E5%AE%9E%E7%8E%B0%E7%9A%84%E6%96%B9%E6%B3%95%0A++++++++fn+next(%26mut+self)+-%3E+Option%3CSelf::Item%3E+%7B%0A++++++++++++//+%E6%8A%8A%E6%88%91%E4%BB%AC%E7%9A%84%E8%AE%A1%E6%95%B0%E5%8A%A0%E4%B8%80%E3%80%82%E8%BF%99%E5%B0%B1%E6%98%AF%E6%88%91%E4%BB%AC%E4%BB%8E%E9%9B%B6%E5%BC%80%E5%A7%8B%E7%9A%84%E5%8E%9F%E5%9B%A0%E3%80%82%0A++++++++++++self.count+%2B=+1;%0A++++%0A++++++++++++//+%E6%A3%80%E6%9F%A5%E6%88%91%E4%BB%AC%E6%98%AF%E5%90%A6%E5%B7%B2%E7%BB%8F%E6%95%B0%E5%AE%8C%E4%BA%86%E3%80%82%0A++++++++++++if+self.count+%3C+6+%7B%0A++++++++++++++++Some(self.count)%0A++++++++++++%7D+else+%7B%0A++++++++++++++++None%0A++++++++++++%7D%0A++++++++%7D%0A++++%7D%0A++++%0A++++//+%E7%8E%B0%E5%9C%A8%E6%88%91%E4%BB%AC%E5%8F%AF%E4%BB%A5%E4%BD%BF%E7%94%A8%E5%AE%83%E4%BA%86%EF%BC%81%0A++++%0A++++let+mut+counter+=+Counter::new();%0A++++%0A++++assert_eq!(counter.next(),+Some(1));%0A++++assert_eq!(counter.next(),+Some(2));%0A++++assert_eq!(counter.next(),+Some(3));%0A++++assert_eq!(counter.next(),+Some(4));%0A++++assert_eq!(counter.next(),+Some(5));%0A++++assert_eq!(counter.next(),+None);%0A%7D&amp;edition=2024"></a></div>
 <p>像这样调用 <a href="trait.Iterator.html#tymethod.next" title="method core::iter::Iterator::next"><code>next</code></a> 实在很重复。Rust 有一种语法结构，可以
 替你对你的迭代器调用 <a href="trait.Iterator.html#tymethod.next" title="method core::iter::Iterator::next"><code>next</code></a>，直到它得到 <code>None</code>。接下来
 我们就来讲讲它。</p>
@@ -174,7 +174,7 @@
 <span class="kw">for </span>x <span class="kw">in </span>values.iter() {
     <span class="macro">assert_eq!</span>(<span class="kw-2">*</span>x, <span class="number">42</span>);
 }
-<span class="macro">assert_eq!</span>(values.len(), <span class="number">1</span>); <span class="comment">// `values` is still owned by this function.</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++let+mut+values+=+vec!%5B41%5D;%0A++++for+x+in+values.iter_mut()+%7B%0A++++++++*x+%2B=+1;%0A++++%7D%0A++++for+x+in+values.iter()+%7B%0A++++++++assert_eq!(*x,+42);%0A++++%7D%0A++++assert_eq!(values.len(),+1);%0A%7D&amp;edition=2024"></a></div>
+<span class="macro">assert_eq!</span>(values.len(), <span class="number">1</span>); <span class="comment">// `values` 仍然由这个函数自己拥有。</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++let+mut+values+=+vec!%5B41%5D;%0A++++for+x+in+values.iter_mut()+%7B%0A++++++++*x+%2B=+1;%0A++++%7D%0A++++for+x+in+values.iter()+%7B%0A++++++++assert_eq!(*x,+42);%0A++++%7D%0A++++assert_eq!(values.len(),+1);%0A%7D&amp;edition=2024"></a></div>
 <p>如果一个集合类型 <code>C</code> 提供了 <code>iter()</code>，那么它通常也会
 为 <code>&amp;C</code> 实现 <code>IntoIterator</code>，实现方式就是直接调用 <code>iter()</code>。
 同样，提供了 <code>iter_mut()</code> 的集合 <code>C</code> 一般也会
@@ -224,10 +224,10 @@ do nothing unless consumed</code></pre></div>
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">let </span>v = <span class="macro">vec!</span>[<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>, <span class="number">5</span>];
 
 v.iter().for_each(|x| <span class="macro">println!</span>(<span class="string">"{x}"</span>));
-<span class="comment">// or
+<span class="comment">// 或者
 </span><span class="kw">for </span>x <span class="kw">in </span><span class="kw-2">&amp;</span>v {
     <span class="macro">println!</span>(<span class="string">"{x}"</span>);
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++let+v+=+vec!%5B1,+2,+3,+4,+5%5D;%0A++++%0A++++v.iter().for_each(%7Cx%7C+println!(%22%7Bx%7D%22));%0A++++//+or%0A++++for+x+in+%26v+%7B%0A++++++++println!(%22%7Bx%7D%22);%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++let+v+=+vec!%5B1,+2,+3,+4,+5%5D;%0A++++%0A++++v.iter().for_each(%7Cx%7C+println!(%22%7Bx%7D%22));%0A++++//+%E6%88%96%E8%80%85%0A++++for+x+in+%26v+%7B%0A++++++++println!(%22%7Bx%7D%22);%0A++++%7D%0A%7D&amp;edition=2024"></a></div>
 <p>另一种常见的对迭代器求值（让它真正开始计算）的方法是使用 <a href="trait.Iterator.html#method.collect" title="method core::iter::Iterator::collect"><code>collect</code></a>
 方法来生成一个新的集合。</p>
 <h2 id="无限"><a class="doc-anchor" href="#%E6%97%A0%E9%99%90">§</a><a id="infinity"></a>无限</h2>
@@ -252,9 +252,9 @@ v.iter().for_each(|x| <span class="macro">println!</span>(<span class="string">"
 都很可能无法成功地返回。</p>
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">let </span>ones = std::iter::repeat(<span class="number">1</span>);
-<span class="kw">let </span>least = ones.min().unwrap(); <span class="comment">// Oh no! An infinite loop!
-// `ones.min()` causes an infinite loop, so we won't reach this point!
-</span><span class="macro">println!</span>(<span class="string">"The smallest number one is {least}."</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++let+ones+=+std::iter::repeat(1);%0A++++let+least+=+ones.min().unwrap();+//+Oh+no!+An+infinite+loop!%0A++++//+%60ones.min()%60+causes+an+infinite+loop,+so+we+won't+reach+this+point!%0A++++println!(%22The+smallest+number+one+is+%7Bleast%7D.%22);%0A%7D&amp;edition=2024"></a></div></div></details><h2 id="macros" class="section-header">Macros<a href="#macros" class="anchor">§</a></h2><dl class="item-table"><dt><a class="macro" href="macro.iter.html" title="macro core::iter::iter">iter</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>创建一个新的闭包（可以当作值传来传去的函数），它返回一个迭代器（逐个提供元素的工具）；每次迭代都会让给定的
+<span class="kw">let </span>least = ones.min().unwrap(); <span class="comment">// 糟了！这是无限循环！
+// `ones.min()` 会导致无限循环，所以我们永远到不了这里！
+</span><span class="macro">println!</span>(<span class="string">"The smallest number one is {least}."</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++let+ones+=+std::iter::repeat(1);%0A++++let+least+=+ones.min().unwrap();+//+%E7%B3%9F%E4%BA%86%EF%BC%81%E8%BF%99%E6%98%AF%E6%97%A0%E9%99%90%E5%BE%AA%E7%8E%AF%EF%BC%81%0A++++//+%60ones.min()%60+%E4%BC%9A%E5%AF%BC%E8%87%B4%E6%97%A0%E9%99%90%E5%BE%AA%E7%8E%AF%EF%BC%8C%E6%89%80%E4%BB%A5%E6%88%91%E4%BB%AC%E6%B0%B8%E8%BF%9C%E5%88%B0%E4%B8%8D%E4%BA%86%E8%BF%99%E9%87%8C%EF%BC%81%0A++++println!(%22The+smallest+number+one+is+%7Bleast%7D.%22);%0A%7D&amp;edition=2024"></a></div></div></details><h2 id="macros" class="section-header">Macros<a href="#macros" class="anchor">§</a></h2><dl class="item-table"><dt><a class="macro" href="macro.iter.html" title="macro core::iter::iter">iter</a><wbr><span class="stab unstable" title="">Experimental</span></dt><dd>创建一个新的闭包（可以当作值传来传去的函数），它返回一个迭代器（逐个提供元素的工具）；每次迭代都会让给定的
 生成器（generator，一种可以在中途暂停、之后再从暂停处继续执行的函数）前进到下一条 <code>yield</code> 语句。</dd></dl><h2 id="structs" class="section-header">Structs<a href="#structs" class="anchor">§</a></h2><dl class="item-table"><dt><a class="struct" href="struct.Chain.html" title="struct core::iter::Chain">Chain</a></dt><dd>一个迭代器（逐个提供元素的工具），它把两个迭代器连成一条链。</dd><dt><a class="struct" href="struct.Cloned.html" title="struct core::iter::Cloned">Cloned</a></dt><dd>一个迭代器（逐个提供元素的工具），它克隆（复制一份）底层迭代器的元素。</dd><dt><a class="struct" href="struct.Copied.html" title="struct core::iter::Copied">Copied</a></dt><dd>一个迭代器（逐个提供元素的工具），它把底层迭代器的元素复制出来。</dd><dt><a class="struct" href="struct.Cycle.html" title="struct core::iter::Cycle">Cycle</a></dt><dd>一个迭代器（逐个提供元素的工具），它会不停地重复。</dd><dt><a class="struct" href="struct.Empty.html" title="struct core::iter::Empty">Empty</a></dt><dd>一个不给出任何元素的迭代器。</dd><dt><a class="struct" href="struct.Enumerate.html" title="struct core::iter::Enumerate">Enumerate</a></dt><dd>一个迭代器（逐个提供元素的工具），它在迭代过程中同时给出当前的计数和元素。</dd><dt><a class="struct" href="struct.Filter.html" title="struct core::iter::Filter">Filter</a></dt><dd>一个迭代器（逐个提供元素的工具），它用 <code>predicate</code>（判断条件）筛选 <code>iter</code> 里的元素。</dd><dt><a class="struct" href="struct.FilterMap.html" title="struct core::iter::FilterMap">Filter<wbr>Map</a></dt><dd>一个迭代器（逐个提供元素的工具），它用 <code>f</code> 同时对 <code>iter</code> 里的元素做筛选和映射（把每个元素变成另一个值）。</dd><dt><a class="struct" href="struct.FlatMap.html" title="struct core::iter::FlatMap">FlatMap</a></dt><dd>一个迭代器（逐个提供元素的工具），它把每个元素映射（变成另一个值）成一个迭代器，
 并给出所产生的各个迭代器里的元素。</dd><dt><a class="struct" href="struct.Flatten.html" title="struct core::iter::Flatten">Flatten</a></dt><dd>一个迭代器（逐个提供元素的工具），它把迭代器中的一层嵌套摊平，这个迭代器的元素
 都是可以变成迭代器的东西。</dd><dt><a class="struct" href="struct.FromFn.html" title="struct core::iter::FromFn">FromFn</a></dt><dd>一个迭代器（逐个提供元素的工具），每次迭代都会调用给定的闭包 <code>F: FnMut() -&gt; Option&lt;T&gt;</code>。</dd><dt><a class="struct" href="struct.Fuse.html" title="struct core::iter::Fuse">Fuse</a></dt><dd>一个迭代器（逐个提供元素的工具），一旦底层迭代器给出过一次 <code>None</code>，

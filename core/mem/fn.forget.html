@@ -41,12 +41,12 @@ mem::forget(file);</code></pre><a class="test-arrow" target="_blank" title="Run 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::mem;
 
 <span class="kw">let </span><span class="kw-2">mut </span>v = <span class="macro">vec!</span>[<span class="number">65</span>, <span class="number">122</span>];
-<span class="comment">// Build a `String` using the contents of `v`
+<span class="comment">// 用 `v` 的内容构建一个 `String`
 </span><span class="kw">let </span>s = <span class="kw">unsafe </span>{ String::from_raw_parts(v.as_mut_ptr(), v.len(), v.capacity()) };
-<span class="comment">// leak `v` because its memory is now managed by `s`
-</span>mem::forget(v);  <span class="comment">// ERROR - v is invalid and must not be passed to a function
+<span class="comment">// 泄漏 `v`，因为它的内存现在由 `s` 管理
+</span>mem::forget(v);  <span class="comment">// 错误 - v 已经无效，不能传给函数
 </span><span class="macro">assert_eq!</span>(s, <span class="string">"Az"</span>);
-<span class="comment">// `s` is implicitly dropped and its memory deallocated.</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::mem;%0A++++%0A++++let+mut+v+=+vec!%5B65,+122%5D;%0A++++//+Build+a+%60String%60+using+the+contents+of+%60v%60%0A++++let+s+=+unsafe+%7B+String::from_raw_parts(v.as_mut_ptr(),+v.len(),+v.capacity())+%7D;%0A++++//+leak+%60v%60+because+its+memory+is+now+managed+by+%60s%60%0A++++mem::forget(v);++//+ERROR+-+v+is+invalid+and+must+not+be+passed+to+a+function%0A++++assert_eq!(s,+%22Az%22);%0A%7D&amp;edition=2024"></a></div>
+<span class="comment">// `s` 会被隐式丢弃，它的内存也会被释放。</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::mem;%0A++++%0A++++let+mut+v+=+vec!%5B65,+122%5D;%0A++++//+%E7%94%A8+%60v%60+%E7%9A%84%E5%86%85%E5%AE%B9%E6%9E%84%E5%BB%BA%E4%B8%80%E4%B8%AA+%60String%60%0A++++let+s+=+unsafe+%7B+String::from_raw_parts(v.as_mut_ptr(),+v.len(),+v.capacity())+%7D;%0A++++//+%E6%B3%84%E6%BC%8F+%60v%60%EF%BC%8C%E5%9B%A0%E4%B8%BA%E5%AE%83%E7%9A%84%E5%86%85%E5%AD%98%E7%8E%B0%E5%9C%A8%E7%94%B1+%60s%60+%E7%AE%A1%E7%90%86%0A++++mem::forget(v);++//+%E9%94%99%E8%AF%AF+-+v+%E5%B7%B2%E7%BB%8F%E6%97%A0%E6%95%88%EF%BC%8C%E4%B8%8D%E8%83%BD%E4%BC%A0%E7%BB%99%E5%87%BD%E6%95%B0%0A++++assert_eq!(s,+%22Az%22);%0A%7D&amp;edition=2024"></a></div>
 <p>上面这个例子有两个问题：</p>
 <ul>
 <li>如果在创建 <code>String</code> 和调用
@@ -64,15 +64,15 @@ mem::forget(file);</code></pre><a class="test-arrow" target="_blank" title="Run 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::mem::ManuallyDrop;
 
 <span class="kw">let </span>v = <span class="macro">vec!</span>[<span class="number">65</span>, <span class="number">122</span>];
-<span class="comment">// Before we disassemble `v` into its raw parts, make sure it
-// does not get dropped!
+<span class="comment">// 在把 `v` 拆成它的各个原始部分之前，先确保它
+// 不会被丢弃！
 </span><span class="kw">let </span><span class="kw-2">mut </span>v = ManuallyDrop::new(v);
-<span class="comment">// Now disassemble `v`. These operations cannot panic, so there cannot be a leak.
+<span class="comment">// 现在拆解 `v`。这些操作不会 panic，所以不可能发生泄漏。
 </span><span class="kw">let </span>(ptr, len, cap) = (v.as_mut_ptr(), v.len(), v.capacity());
-<span class="comment">// Finally, build a `String`.
+<span class="comment">// 最后，构建一个 `String`。
 </span><span class="kw">let </span>s = <span class="kw">unsafe </span>{ String::from_raw_parts(ptr, len, cap) };
 <span class="macro">assert_eq!</span>(s, <span class="string">"Az"</span>);
-<span class="comment">// `s` is implicitly dropped and its memory deallocated.</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::mem::ManuallyDrop;%0A++++%0A++++let+v+=+vec!%5B65,+122%5D;%0A++++//+Before+we+disassemble+%60v%60+into+its+raw+parts,+make+sure+it%0A++++//+does+not+get+dropped!%0A++++let+mut+v+=+ManuallyDrop::new(v);%0A++++//+Now+disassemble+%60v%60.+These+operations+cannot+panic,+so+there+cannot+be+a+leak.%0A++++let+(ptr,+len,+cap)+=+(v.as_mut_ptr(),+v.len(),+v.capacity());%0A++++//+Finally,+build+a+%60String%60.%0A++++let+s+=+unsafe+%7B+String::from_raw_parts(ptr,+len,+cap)+%7D;%0A++++assert_eq!(s,+%22Az%22);%0A%7D&amp;edition=2024"></a></div>
+<span class="comment">// `s` 会被隐式丢弃，它的内存也会被释放。</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::mem::ManuallyDrop;%0A++++%0A++++let+v+=+vec!%5B65,+122%5D;%0A++++//+%E5%9C%A8%E6%8A%8A+%60v%60+%E6%8B%86%E6%88%90%E5%AE%83%E7%9A%84%E5%90%84%E4%B8%AA%E5%8E%9F%E5%A7%8B%E9%83%A8%E5%88%86%E4%B9%8B%E5%89%8D%EF%BC%8C%E5%85%88%E7%A1%AE%E4%BF%9D%E5%AE%83%0A++++//+%E4%B8%8D%E4%BC%9A%E8%A2%AB%E4%B8%A2%E5%BC%83%EF%BC%81%0A++++let+mut+v+=+ManuallyDrop::new(v);%0A++++//+%E7%8E%B0%E5%9C%A8%E6%8B%86%E8%A7%A3+%60v%60%E3%80%82%E8%BF%99%E4%BA%9B%E6%93%8D%E4%BD%9C%E4%B8%8D%E4%BC%9A+panic%EF%BC%8C%E6%89%80%E4%BB%A5%E4%B8%8D%E5%8F%AF%E8%83%BD%E5%8F%91%E7%94%9F%E6%B3%84%E6%BC%8F%E3%80%82%0A++++let+(ptr,+len,+cap)+=+(v.as_mut_ptr(),+v.len(),+v.capacity());%0A++++//+%E6%9C%80%E5%90%8E%EF%BC%8C%E6%9E%84%E5%BB%BA%E4%B8%80%E4%B8%AA+%60String%60%E3%80%82%0A++++let+s+=+unsafe+%7B+String::from_raw_parts(ptr,+len,+cap)+%7D;%0A++++assert_eq!(s,+%22Az%22);%0A%7D&amp;edition=2024"></a></div>
 <p><code>ManuallyDrop</code> 能稳妥地防止重复释放，因为我们先禁用了 <code>v</code> 的析构函数，
 然后才做别的。<code>mem::forget()</code> 做不到这一点，因为它会消耗掉自己的
 参数，所以我们只能先从 <code>v</code> 里取出需要的一切，然后才能调用它。即使

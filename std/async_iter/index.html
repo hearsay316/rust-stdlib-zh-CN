@@ -47,41 +47,41 @@
 
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="attr">#![feature(async_iterator)]
 
-</span><span class="comment">// First, the struct:
+</span><span class="comment">// 首先，是结构体：
 
-</span><span class="doccomment">/// An async iterator which counts from one to five
+</span><span class="doccomment">/// 一个从一数到五的异步迭代器（异步地逐个给出值）
 </span><span class="kw">struct </span>Counter {
     count: usize,
 }
 
-<span class="comment">// we want our count to start at one, so let's add a new() method to help.
-// This isn't strictly necessary, but is convenient. Note that we start
-// `count` at zero, we'll see why in `poll_next()`'s implementation below.
+<span class="comment">// 我们希望计数从一开始，所以加一个 new() 方法来帮忙。
+// 这不是严格必需的，但很方便。注意我们让
+// `count` 从零开始，为什么这样做，看看下面 `poll_next()` 的实现就明白了。
 </span><span class="kw">impl </span>Counter {
     <span class="kw">fn </span>new() -&gt; Counter {
         Counter { count: <span class="number">0 </span>}
     }
 }
 
-<span class="comment">// Then, we implement `AsyncIterator` for our `Counter`:
+<span class="comment">// 然后，我们为 `Counter` 实现 `AsyncIterator`：
 
 </span><span class="kw">impl </span>AsyncIterator <span class="kw">for </span>Counter {
-    <span class="comment">// we will be counting with usize
+    <span class="comment">// 我们将用 usize 来计数
     </span><span class="kw">type </span>Item = usize;
 
-    <span class="comment">// poll_next() is the only required method
+    <span class="comment">// poll_next() 是唯一必须实现的方法
     </span><span class="kw">fn </span>poll_next(<span class="kw-2">mut </span><span class="self">self</span>: Pin&lt;<span class="kw-2">&amp;mut </span><span class="self">Self</span>&gt;, cx: <span class="kw-2">&amp;mut </span>Context&lt;<span class="lifetime">'_</span>&gt;) -&gt; Poll&lt;<span class="prelude-ty">Option</span>&lt;<span class="self">Self</span>::Item&gt;&gt; {
-        <span class="comment">// Increment our count. This is why we started at zero.
+        <span class="comment">// 把计数加一。这就是我们从零开始的原因。
         </span><span class="self">self</span>.count += <span class="number">1</span>;
 
-        <span class="comment">// Check to see if we've finished counting or not.
+        <span class="comment">// 检查我们是否已经数完了。
         </span><span class="kw">if </span><span class="self">self</span>.count &lt; <span class="number">6 </span>{
             Poll::Ready(<span class="prelude-val">Some</span>(<span class="self">self</span>.count))
         } <span class="kw">else </span>{
             Poll::Ready(<span class="prelude-val">None</span>)
         }
     }
-}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(async_iterator)%5D%0A%0Afn+main()+%7B%0A++++use+core::async_iter::AsyncIterator;%0A++++use+core::task::%7BContext,+Poll%7D;%0A++++use+core::pin::Pin;%0A++++%0A++++//+First,+the+struct:%0A++++%0A++++///+An+async+iterator+which+counts+from+one+to+five%0A++++struct+Counter+%7B%0A++++++++count:+usize,%0A++++%7D%0A++++%0A++++//+we+want+our+count+to+start+at+one,+so+let's+add+a+new()+method+to+help.%0A++++//+This+isn't+strictly+necessary,+but+is+convenient.+Note+that+we+start%0A++++//+%60count%60+at+zero,+we'll+see+why+in+%60poll_next()%60's+implementation+below.%0A++++impl+Counter+%7B%0A++++++++fn+new()+-%3E+Counter+%7B%0A++++++++++++Counter+%7B+count:+0+%7D%0A++++++++%7D%0A++++%7D%0A++++%0A++++//+Then,+we+implement+%60AsyncIterator%60+for+our+%60Counter%60:%0A++++%0A++++impl+AsyncIterator+for+Counter+%7B%0A++++++++//+we+will+be+counting+with+usize%0A++++++++type+Item+=+usize;%0A++++%0A++++++++//+poll_next()+is+the+only+required+method%0A++++++++fn+poll_next(mut+self:+Pin%3C%26mut+Self%3E,+cx:+%26mut+Context%3C'_%3E)+-%3E+Poll%3COption%3CSelf::Item%3E%3E+%7B%0A++++++++++++//+Increment+our+count.+This+is+why+we+started+at+zero.%0A++++++++++++self.count+%2B=+1;%0A++++%0A++++++++++++//+Check+to+see+if+we've+finished+counting+or+not.%0A++++++++++++if+self.count+%3C+6+%7B%0A++++++++++++++++Poll::Ready(Some(self.count))%0A++++++++++++%7D+else+%7B%0A++++++++++++++++Poll::Ready(None)%0A++++++++++++%7D%0A++++++++%7D%0A++++%7D%0A%7D&amp;version=nightly&amp;edition=2024"></a></div><h2 id="惰性"><a class="doc-anchor" href="#%E6%83%B0%E6%80%A7">§</a><a id="laziness"></a>惰性</h2>
+}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0A%23!%5Bfeature(async_iterator)%5D%0A%0Afn+main()+%7B%0A++++use+core::async_iter::AsyncIterator;%0A++++use+core::task::%7BContext,+Poll%7D;%0A++++use+core::pin::Pin;%0A++++%0A++++//+%E9%A6%96%E5%85%88%EF%BC%8C%E6%98%AF%E7%BB%93%E6%9E%84%E4%BD%93%EF%BC%9A%0A++++%0A++++///+%E4%B8%80%E4%B8%AA%E4%BB%8E%E4%B8%80%E6%95%B0%E5%88%B0%E4%BA%94%E7%9A%84%E5%BC%82%E6%AD%A5%E8%BF%AD%E4%BB%A3%E5%99%A8%EF%BC%88%E5%BC%82%E6%AD%A5%E5%9C%B0%E9%80%90%E4%B8%AA%E7%BB%99%E5%87%BA%E5%80%BC%EF%BC%89%0A++++struct+Counter+%7B%0A++++++++count:+usize,%0A++++%7D%0A++++%0A++++//+%E6%88%91%E4%BB%AC%E5%B8%8C%E6%9C%9B%E8%AE%A1%E6%95%B0%E4%BB%8E%E4%B8%80%E5%BC%80%E5%A7%8B%EF%BC%8C%E6%89%80%E4%BB%A5%E5%8A%A0%E4%B8%80%E4%B8%AA+new()+%E6%96%B9%E6%B3%95%E6%9D%A5%E5%B8%AE%E5%BF%99%E3%80%82%0A++++//+%E8%BF%99%E4%B8%8D%E6%98%AF%E4%B8%A5%E6%A0%BC%E5%BF%85%E9%9C%80%E7%9A%84%EF%BC%8C%E4%BD%86%E5%BE%88%E6%96%B9%E4%BE%BF%E3%80%82%E6%B3%A8%E6%84%8F%E6%88%91%E4%BB%AC%E8%AE%A9%0A++++//+%60count%60+%E4%BB%8E%E9%9B%B6%E5%BC%80%E5%A7%8B%EF%BC%8C%E4%B8%BA%E4%BB%80%E4%B9%88%E8%BF%99%E6%A0%B7%E5%81%9A%EF%BC%8C%E7%9C%8B%E7%9C%8B%E4%B8%8B%E9%9D%A2+%60poll_next()%60+%E7%9A%84%E5%AE%9E%E7%8E%B0%E5%B0%B1%E6%98%8E%E7%99%BD%E4%BA%86%E3%80%82%0A++++impl+Counter+%7B%0A++++++++fn+new()+-%3E+Counter+%7B%0A++++++++++++Counter+%7B+count:+0+%7D%0A++++++++%7D%0A++++%7D%0A++++%0A++++//+%E7%84%B6%E5%90%8E%EF%BC%8C%E6%88%91%E4%BB%AC%E4%B8%BA+%60Counter%60+%E5%AE%9E%E7%8E%B0+%60AsyncIterator%60%EF%BC%9A%0A++++%0A++++impl+AsyncIterator+for+Counter+%7B%0A++++++++//+%E6%88%91%E4%BB%AC%E5%B0%86%E7%94%A8+usize+%E6%9D%A5%E8%AE%A1%E6%95%B0%0A++++++++type+Item+=+usize;%0A++++%0A++++++++//+poll_next()+%E6%98%AF%E5%94%AF%E4%B8%80%E5%BF%85%E9%A1%BB%E5%AE%9E%E7%8E%B0%E7%9A%84%E6%96%B9%E6%B3%95%0A++++++++fn+poll_next(mut+self:+Pin%3C%26mut+Self%3E,+cx:+%26mut+Context%3C'_%3E)+-%3E+Poll%3COption%3CSelf::Item%3E%3E+%7B%0A++++++++++++//+%E6%8A%8A%E8%AE%A1%E6%95%B0%E5%8A%A0%E4%B8%80%E3%80%82%E8%BF%99%E5%B0%B1%E6%98%AF%E6%88%91%E4%BB%AC%E4%BB%8E%E9%9B%B6%E5%BC%80%E5%A7%8B%E7%9A%84%E5%8E%9F%E5%9B%A0%E3%80%82%0A++++++++++++self.count+%2B=+1;%0A++++%0A++++++++++++//+%E6%A3%80%E6%9F%A5%E6%88%91%E4%BB%AC%E6%98%AF%E5%90%A6%E5%B7%B2%E7%BB%8F%E6%95%B0%E5%AE%8C%E4%BA%86%E3%80%82%0A++++++++++++if+self.count+%3C+6+%7B%0A++++++++++++++++Poll::Ready(Some(self.count))%0A++++++++++++%7D+else+%7B%0A++++++++++++++++Poll::Ready(None)%0A++++++++++++%7D%0A++++++++%7D%0A++++%7D%0A%7D&amp;version=nightly&amp;edition=2024"></a></div><h2 id="惰性"><a class="doc-anchor" href="#%E6%83%B0%E6%80%A7">§</a><a id="laziness"></a>惰性</h2>
 <p>异步迭代器是<em>惰性</em>（lazy，不催就不动）的。这意味着，仅仅创建一个异步迭代器
 <em>并不会真的做什么</em>。在你调用 <code>poll_next</code> 之前，什么事都不会真正发生。如果你创建
 异步迭代器只是为了它的副作用（side effect，除了给出元素之外顺带造成的其他影响），

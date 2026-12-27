@@ -25,16 +25,16 @@
 <a href=#25 id=25 data-nosnippet>25</a>/// let pair = Arc::new((Mutex::new(false), Condvar::new()));
 <a href=#26 id=26 data-nosnippet>26</a>/// let pair2 = Arc::clone(&amp;pair);
 <a href=#27 id=27 data-nosnippet>27</a>///
-<a href=#28 id=28 data-nosnippet>28</a>/// // Inside of our lock, spawn a new thread, and then wait for it to start.
+<a href=#28 id=28 data-nosnippet>28</a>/// // 在我们的锁（一次只让一个线程进入）里面，另起一个新线程（独立运行的一段程序），然后等它启动。
 <a href=#29 id=29 data-nosnippet>29</a>/// thread::spawn(move || {
 <a href=#30 id=30 data-nosnippet>30</a>///     let (lock, cvar) = &amp;*pair2;
 <a href=#31 id=31 data-nosnippet>31</a>///     let mut started = lock.lock().unwrap();
 <a href=#32 id=32 data-nosnippet>32</a>///     *started = true;
-<a href=#33 id=33 data-nosnippet>33</a>///     // We notify the condvar that the value has changed.
+<a href=#33 id=33 data-nosnippet>33</a>///     // 我们通知条件变量（condvar）：值已经变了。
 <a href=#34 id=34 data-nosnippet>34</a>///     cvar.notify_one();
 <a href=#35 id=35 data-nosnippet>35</a>/// });
 <a href=#36 id=36 data-nosnippet>36</a>///
-<a href=#37 id=37 data-nosnippet>37</a>/// // Wait for the thread to start up.
+<a href=#37 id=37 data-nosnippet>37</a>/// // 等这个线程启动。
 <a href=#38 id=38 data-nosnippet>38</a>/// let (lock, cvar) = &amp;*pair;
 <a href=#39 id=39 data-nosnippet>39</a>/// let mut started = lock.lock().unwrap();
 <a href=#40 id=40 data-nosnippet>40</a>/// while !*started {
@@ -108,14 +108,14 @@
 <a href=#108 id=108 data-nosnippet>108</a>    ///     let (lock, cvar) = &amp;*pair2;
 <a href=#109 id=109 data-nosnippet>109</a>    ///     let mut started = lock.lock().unwrap();
 <a href=#110 id=110 data-nosnippet>110</a>    ///     *started = true;
-<a href=#111 id=111 data-nosnippet>111</a>    ///     // We notify the condvar that the value has changed.
+<a href=#111 id=111 data-nosnippet>111</a>    ///     // 我们通知条件变量：值已经变了。
 <a href=#112 id=112 data-nosnippet>112</a>    ///     cvar.notify_one();
 <a href=#113 id=113 data-nosnippet>113</a>    /// });
 <a href=#114 id=114 data-nosnippet>114</a>    ///
-<a href=#115 id=115 data-nosnippet>115</a>    /// // Wait for the thread to start up.
+<a href=#115 id=115 data-nosnippet>115</a>    /// // 等这个线程启动。
 <a href=#116 id=116 data-nosnippet>116</a>    /// let (lock, cvar) = &amp;*pair;
 <a href=#117 id=117 data-nosnippet>117</a>    /// let mut started = lock.lock().unwrap();
-<a href=#118 id=118 data-nosnippet>118</a>    /// // As long as the value inside the `Mutex&lt;bool&gt;` is `false`, we wait.
+<a href=#118 id=118 data-nosnippet>118</a>    /// // 只要 `Mutex&lt;bool&gt;` 里面的值是 `false`，我们就等待。
 <a href=#119 id=119 data-nosnippet>119</a>    /// while !*started {
 <a href=#120 id=120 data-nosnippet>120</a>    ///     started = cvar.wait(started).unwrap();
 <a href=#121 id=121 data-nosnippet>121</a>    /// }
@@ -168,13 +168,13 @@
 <a href=#168 id=168 data-nosnippet>168</a>    ///     let (lock, cvar) = &amp;*pair2;
 <a href=#169 id=169 data-nosnippet>169</a>    ///     let mut pending = lock.lock().unwrap();
 <a href=#170 id=170 data-nosnippet>170</a>    ///     *pending = false;
-<a href=#171 id=171 data-nosnippet>171</a>    ///     // We notify the condvar that the value has changed.
+<a href=#171 id=171 data-nosnippet>171</a>    ///     // 我们通知条件变量（condvar）：值已经变了。
 <a href=#172 id=172 data-nosnippet>172</a>    ///     cvar.notify_one();
 <a href=#173 id=173 data-nosnippet>173</a>    /// });
 <a href=#174 id=174 data-nosnippet>174</a>    ///
-<a href=#175 id=175 data-nosnippet>175</a>    /// // Wait for the thread to start up.
+<a href=#175 id=175 data-nosnippet>175</a>    /// // 等这个线程（独立运行的一段程序）启动。
 <a href=#176 id=176 data-nosnippet>176</a>    /// let (lock, cvar) = &amp;*pair;
-<a href=#177 id=177 data-nosnippet>177</a>    /// // As long as the value inside the `Mutex&lt;bool&gt;` is `true`, we wait.
+<a href=#177 id=177 data-nosnippet>177</a>    /// // 只要 `Mutex&lt;bool&gt;` 里面的值是 `true`，我们就等待。
 <a href=#178 id=178 data-nosnippet>178</a>    /// let _guard = cvar.wait_while(lock.lock().unwrap(), |pending| { *pending }).unwrap();
 <a href=#179 id=179 data-nosnippet>179</a>    /// ```
 <a href=#180 id=180 data-nosnippet>180</a>    </span><span class="attr">#[stable(feature = <span class="string">"wait_until"</span>, since = <span class="string">"1.42.0"</span>)]
@@ -228,20 +228,20 @@
 <a href=#228 id=228 data-nosnippet>228</a>    ///     let (lock, cvar) = &amp;*pair2;
 <a href=#229 id=229 data-nosnippet>229</a>    ///     let mut started = lock.lock().unwrap();
 <a href=#230 id=230 data-nosnippet>230</a>    ///     *started = true;
-<a href=#231 id=231 data-nosnippet>231</a>    ///     // We notify the condvar that the value has changed.
+<a href=#231 id=231 data-nosnippet>231</a>    ///     // 我们通知条件变量：值已经变了。
 <a href=#232 id=232 data-nosnippet>232</a>    ///     cvar.notify_one();
 <a href=#233 id=233 data-nosnippet>233</a>    /// });
 <a href=#234 id=234 data-nosnippet>234</a>    ///
-<a href=#235 id=235 data-nosnippet>235</a>    /// // Wait for the thread to start up.
+<a href=#235 id=235 data-nosnippet>235</a>    /// // 等这个线程启动。
 <a href=#236 id=236 data-nosnippet>236</a>    /// let (lock, cvar) = &amp;*pair;
 <a href=#237 id=237 data-nosnippet>237</a>    /// let mut started = lock.lock().unwrap();
-<a href=#238 id=238 data-nosnippet>238</a>    /// // As long as the value inside the `Mutex&lt;bool&gt;` is `false`, we wait.
+<a href=#238 id=238 data-nosnippet>238</a>    /// // 只要 `Mutex&lt;bool&gt;` 里面的值是 `false`，我们就等待。
 <a href=#239 id=239 data-nosnippet>239</a>    /// loop {
 <a href=#240 id=240 data-nosnippet>240</a>    ///     let result = cvar.wait_timeout_ms(started, 10).unwrap();
-<a href=#241 id=241 data-nosnippet>241</a>    ///     // 10 milliseconds have passed, or maybe the value changed!
+<a href=#241 id=241 data-nosnippet>241</a>    ///     // 10 毫秒已经过去，也可能是值已经变了！
 <a href=#242 id=242 data-nosnippet>242</a>    ///     started = result.0;
 <a href=#243 id=243 data-nosnippet>243</a>    ///     if *started == true {
-<a href=#244 id=244 data-nosnippet>244</a>    ///         // We received the notification and the value has been updated, we can leave.
+<a href=#244 id=244 data-nosnippet>244</a>    ///         // 我们收到了通知，值也已经更新了，可以离开了。
 <a href=#245 id=245 data-nosnippet>245</a>    ///         break
 <a href=#246 id=246 data-nosnippet>246</a>    ///     }
 <a href=#247 id=247 data-nosnippet>247</a>    /// }
@@ -300,20 +300,20 @@
 <a href=#300 id=300 data-nosnippet>300</a>    ///     let (lock, cvar) = &amp;*pair2;
 <a href=#301 id=301 data-nosnippet>301</a>    ///     let mut started = lock.lock().unwrap();
 <a href=#302 id=302 data-nosnippet>302</a>    ///     *started = true;
-<a href=#303 id=303 data-nosnippet>303</a>    ///     // We notify the condvar that the value has changed.
+<a href=#303 id=303 data-nosnippet>303</a>    ///     // 我们通知条件变量：值已经变了。
 <a href=#304 id=304 data-nosnippet>304</a>    ///     cvar.notify_one();
 <a href=#305 id=305 data-nosnippet>305</a>    /// });
 <a href=#306 id=306 data-nosnippet>306</a>    ///
-<a href=#307 id=307 data-nosnippet>307</a>    /// // wait for the thread to start up
+<a href=#307 id=307 data-nosnippet>307</a>    /// // 等这个线程启动
 <a href=#308 id=308 data-nosnippet>308</a>    /// let (lock, cvar) = &amp;*pair;
 <a href=#309 id=309 data-nosnippet>309</a>    /// let mut started = lock.lock().unwrap();
-<a href=#310 id=310 data-nosnippet>310</a>    /// // as long as the value inside the `Mutex&lt;bool&gt;` is `false`, we wait
+<a href=#310 id=310 data-nosnippet>310</a>    /// // 只要 `Mutex&lt;bool&gt;` 里面的值是 `false`，我们就等待
 <a href=#311 id=311 data-nosnippet>311</a>    /// loop {
 <a href=#312 id=312 data-nosnippet>312</a>    ///     let result = cvar.wait_timeout(started, Duration::from_millis(10)).unwrap();
-<a href=#313 id=313 data-nosnippet>313</a>    ///     // 10 milliseconds have passed, or maybe the value changed!
+<a href=#313 id=313 data-nosnippet>313</a>    ///     // 10 毫秒已经过去，也可能是值已经变了！
 <a href=#314 id=314 data-nosnippet>314</a>    ///     started = result.0;
 <a href=#315 id=315 data-nosnippet>315</a>    ///     if *started == true {
-<a href=#316 id=316 data-nosnippet>316</a>    ///         // We received the notification and the value has been updated, we can leave.
+<a href=#316 id=316 data-nosnippet>316</a>    ///         // 我们收到了通知，值也已经更新了，可以离开了。
 <a href=#317 id=317 data-nosnippet>317</a>    ///         break
 <a href=#318 id=318 data-nosnippet>318</a>    ///     }
 <a href=#319 id=319 data-nosnippet>319</a>    /// }
@@ -369,11 +369,11 @@
 <a href=#369 id=369 data-nosnippet>369</a>    ///     let (lock, cvar) = &amp;*pair2;
 <a href=#370 id=370 data-nosnippet>370</a>    ///     let mut pending = lock.lock().unwrap();
 <a href=#371 id=371 data-nosnippet>371</a>    ///     *pending = false;
-<a href=#372 id=372 data-nosnippet>372</a>    ///     // We notify the condvar that the value has changed.
+<a href=#372 id=372 data-nosnippet>372</a>    ///     // 我们通知条件变量：值已经变了。
 <a href=#373 id=373 data-nosnippet>373</a>    ///     cvar.notify_one();
 <a href=#374 id=374 data-nosnippet>374</a>    /// });
 <a href=#375 id=375 data-nosnippet>375</a>    ///
-<a href=#376 id=376 data-nosnippet>376</a>    /// // wait for the thread to start up
+<a href=#376 id=376 data-nosnippet>376</a>    /// // 等这个线程启动
 <a href=#377 id=377 data-nosnippet>377</a>    /// let (lock, cvar) = &amp;*pair;
 <a href=#378 id=378 data-nosnippet>378</a>    /// let result = cvar.wait_timeout_while(
 <a href=#379 id=379 data-nosnippet>379</a>    ///     lock.lock().unwrap(),
@@ -381,9 +381,9 @@
 <a href=#381 id=381 data-nosnippet>381</a>    ///     |&amp;mut pending| pending,
 <a href=#382 id=382 data-nosnippet>382</a>    /// ).unwrap();
 <a href=#383 id=383 data-nosnippet>383</a>    /// if result.1.timed_out() {
-<a href=#384 id=384 data-nosnippet>384</a>    ///     // timed-out without the condition ever evaluating to false.
+<a href=#384 id=384 data-nosnippet>384</a>    ///     // 超时了，而这个条件还从来没有算出过 false。
 <a href=#385 id=385 data-nosnippet>385</a>    /// }
-<a href=#386 id=386 data-nosnippet>386</a>    /// // access the locked mutex via result.0
+<a href=#386 id=386 data-nosnippet>386</a>    /// // 通过 result.0 访问被锁住的互斥锁（mutex，一次只让一个线程进入）
 <a href=#387 id=387 data-nosnippet>387</a>    /// ```
 <a href=#388 id=388 data-nosnippet>388</a>    </span><span class="attr">#[stable(feature = <span class="string">"wait_timeout_until"</span>, since = <span class="string">"1.42.0"</span>)]
 <a href=#389 id=389 data-nosnippet>389</a>    #[lint::should_not_be_called_on_const_items]
@@ -434,14 +434,14 @@
 <a href=#434 id=434 data-nosnippet>434</a>    ///     let (lock, cvar) = &amp;*pair2;
 <a href=#435 id=435 data-nosnippet>435</a>    ///     let mut started = lock.lock().unwrap();
 <a href=#436 id=436 data-nosnippet>436</a>    ///     *started = true;
-<a href=#437 id=437 data-nosnippet>437</a>    ///     // We notify the condvar that the value has changed.
+<a href=#437 id=437 data-nosnippet>437</a>    ///     // 我们通知条件变量：值已经变了。
 <a href=#438 id=438 data-nosnippet>438</a>    ///     cvar.notify_one();
 <a href=#439 id=439 data-nosnippet>439</a>    /// });
 <a href=#440 id=440 data-nosnippet>440</a>    ///
-<a href=#441 id=441 data-nosnippet>441</a>    /// // Wait for the thread to start up.
+<a href=#441 id=441 data-nosnippet>441</a>    /// // 等这个线程启动。
 <a href=#442 id=442 data-nosnippet>442</a>    /// let (lock, cvar) = &amp;*pair;
 <a href=#443 id=443 data-nosnippet>443</a>    /// let mut started = lock.lock().unwrap();
-<a href=#444 id=444 data-nosnippet>444</a>    /// // As long as the value inside the `Mutex&lt;bool&gt;` is `false`, we wait.
+<a href=#444 id=444 data-nosnippet>444</a>    /// // 只要 `Mutex&lt;bool&gt;` 里面的值是 `false`，我们就等待。
 <a href=#445 id=445 data-nosnippet>445</a>    /// while !*started {
 <a href=#446 id=446 data-nosnippet>446</a>    ///     started = cvar.wait(started).unwrap();
 <a href=#447 id=447 data-nosnippet>447</a>    /// }
@@ -475,14 +475,14 @@
 <a href=#475 id=475 data-nosnippet>475</a>    ///     let (lock, cvar) = &amp;*pair2;
 <a href=#476 id=476 data-nosnippet>476</a>    ///     let mut started = lock.lock().unwrap();
 <a href=#477 id=477 data-nosnippet>477</a>    ///     *started = true;
-<a href=#478 id=478 data-nosnippet>478</a>    ///     // We notify the condvar that the value has changed.
+<a href=#478 id=478 data-nosnippet>478</a>    ///     // 我们通知条件变量：值已经变了。
 <a href=#479 id=479 data-nosnippet>479</a>    ///     cvar.notify_all();
 <a href=#480 id=480 data-nosnippet>480</a>    /// });
 <a href=#481 id=481 data-nosnippet>481</a>    ///
-<a href=#482 id=482 data-nosnippet>482</a>    /// // Wait for the thread to start up.
+<a href=#482 id=482 data-nosnippet>482</a>    /// // 等这个线程启动。
 <a href=#483 id=483 data-nosnippet>483</a>    /// let (lock, cvar) = &amp;*pair;
 <a href=#484 id=484 data-nosnippet>484</a>    /// let mut started = lock.lock().unwrap();
-<a href=#485 id=485 data-nosnippet>485</a>    /// // As long as the value inside the `Mutex&lt;bool&gt;` is `false`, we wait.
+<a href=#485 id=485 data-nosnippet>485</a>    /// // 只要 `Mutex&lt;bool&gt;` 里面的值是 `false`，我们就等待。
 <a href=#486 id=486 data-nosnippet>486</a>    /// while !*started {
 <a href=#487 id=487 data-nosnippet>487</a>    ///     started = cvar.wait(started).unwrap();
 <a href=#488 id=488 data-nosnippet>488</a>    /// }

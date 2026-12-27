@@ -29,23 +29,23 @@
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::cell::Cell;
 <span class="kw">use </span>std::thread;
 
-<span class="comment">// explicit `const {}` block enables more efficient initialization
+<span class="comment">// 显式写出 `const {}` 代码块，可以让初始化更有效率
 </span><span class="macro">thread_local!</span>(<span class="kw">static </span>FOO: Cell&lt;u32&gt; = <span class="kw">const </span>{ Cell::new(<span class="number">1</span>) });
 
 <span class="macro">assert_eq!</span>(FOO.get(), <span class="number">1</span>);
 FOO.set(<span class="number">2</span>);
 
-<span class="comment">// each thread starts out with the initial value of 1
+<span class="comment">// 每个线程一开始的初始值都是 1
 </span><span class="kw">let </span>t = thread::spawn(<span class="kw">move </span>|| {
     <span class="macro">assert_eq!</span>(FOO.get(), <span class="number">1</span>);
     FOO.set(<span class="number">3</span>);
 });
 
-<span class="comment">// wait for the thread to complete and bail out on panic
+<span class="comment">// 等这个线程运行结束，如果它 panic 了就在这里退出
 </span>t.join().unwrap();
 
-<span class="comment">// we retain our original value of 2 despite the child thread
-</span><span class="macro">assert_eq!</span>(FOO.get(), <span class="number">2</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::cell::Cell;%0A++++use+std::thread;%0A++++%0A++++//+explicit+%60const+%7B%7D%60+block+enables+more+efficient+initialization%0A++++thread_local!(static+FOO:+Cell%3Cu32%3E+=+const+%7B+Cell::new(1)+%7D);%0A++++%0A++++assert_eq!(FOO.get(),+1);%0A++++FOO.set(2);%0A++++%0A++++//+each+thread+starts+out+with+the+initial+value+of+1%0A++++let+t+=+thread::spawn(move+%7C%7C+%7B%0A++++++++assert_eq!(FOO.get(),+1);%0A++++++++FOO.set(3);%0A++++%7D);%0A++++%0A++++//+wait+for+the+thread+to+complete+and+bail+out+on+panic%0A++++t.join().unwrap();%0A++++%0A++++//+we+retain+our+original+value+of+2+despite+the+child+thread%0A++++assert_eq!(FOO.get(),+2);%0A%7D&amp;edition=2024"></a></div><h2 id="平台特有的行为"><a class="doc-anchor" href="#%E5%B9%B3%E5%8F%B0%E7%89%B9%E6%9C%89%E7%9A%84%E8%A1%8C%E4%B8%BA">§</a><a id="platform-specific-behavior"></a>平台特有的行为</h2>
+<span class="comment">// 尽管有子线程，我们仍然保有原来的值 2
+</span><span class="macro">assert_eq!</span>(FOO.get(), <span class="number">2</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::cell::Cell;%0A++++use+std::thread;%0A++++%0A++++//+%E6%98%BE%E5%BC%8F%E5%86%99%E5%87%BA+%60const+%7B%7D%60+%E4%BB%A3%E7%A0%81%E5%9D%97%EF%BC%8C%E5%8F%AF%E4%BB%A5%E8%AE%A9%E5%88%9D%E5%A7%8B%E5%8C%96%E6%9B%B4%E6%9C%89%E6%95%88%E7%8E%87%0A++++thread_local!(static+FOO:+Cell%3Cu32%3E+=+const+%7B+Cell::new(1)+%7D);%0A++++%0A++++assert_eq!(FOO.get(),+1);%0A++++FOO.set(2);%0A++++%0A++++//+%E6%AF%8F%E4%B8%AA%E7%BA%BF%E7%A8%8B%E4%B8%80%E5%BC%80%E5%A7%8B%E7%9A%84%E5%88%9D%E5%A7%8B%E5%80%BC%E9%83%BD%E6%98%AF+1%0A++++let+t+=+thread::spawn(move+%7C%7C+%7B%0A++++++++assert_eq!(FOO.get(),+1);%0A++++++++FOO.set(3);%0A++++%7D);%0A++++%0A++++//+%E7%AD%89%E8%BF%99%E4%B8%AA%E7%BA%BF%E7%A8%8B%E8%BF%90%E8%A1%8C%E7%BB%93%E6%9D%9F%EF%BC%8C%E5%A6%82%E6%9E%9C%E5%AE%83+panic+%E4%BA%86%E5%B0%B1%E5%9C%A8%E8%BF%99%E9%87%8C%E9%80%80%E5%87%BA%0A++++t.join().unwrap();%0A++++%0A++++//+%E5%B0%BD%E7%AE%A1%E6%9C%89%E5%AD%90%E7%BA%BF%E7%A8%8B%EF%BC%8C%E6%88%91%E4%BB%AC%E4%BB%8D%E7%84%B6%E4%BF%9D%E6%9C%89%E5%8E%9F%E6%9D%A5%E7%9A%84%E5%80%BC+2%0A++++assert_eq!(FOO.get(),+2);%0A%7D&amp;edition=2024"></a></div><h2 id="平台特有的行为"><a class="doc-anchor" href="#%E5%B9%B3%E5%8F%B0%E7%89%B9%E6%9C%89%E7%9A%84%E8%A1%8C%E4%B8%BA">§</a><a id="platform-specific-behavior"></a>平台特有的行为</h2>
 <p>注意，Rust 会“尽最大努力”确保存放在线程本地存储里的各个类型的析构函数都被运行，
 但并不是所有平台都能保证
 线程本地存储里所有类型的析构函数都一定会被运行。举个
@@ -122,11 +122,11 @@ FOO.set(<span class="number">2</span>);
     <span class="kw">static </span>X: Cell&lt;i32&gt; = <span class="macro">panic!</span>(<span class="string">"!"</span>);
 }
 
-<span class="comment">// Calling X.get() here would result in a panic.
+<span class="comment">// 在这里调用 X.get() 会导致 panic。
 
-</span>X.set(<span class="number">123</span>); <span class="comment">// But X.set() is fine, as it skips the initializer above.
+</span>X.set(<span class="number">123</span>); <span class="comment">// 不过 X.set() 没问题，因为它会跳过上面的初始化代码。
 
-</span><span class="macro">assert_eq!</span>(X.get(), <span class="number">123</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::cell::Cell;%0A++++%0A++++thread_local!+%7B%0A++++++++static+X:+Cell%3Ci32%3E+=+panic!(%22!%22);%0A++++%7D%0A++++%0A++++//+Calling+X.get()+here+would+result+in+a+panic.%0A++++%0A++++X.set(123);+//+But+X.set()+is+fine,+as+it+skips+the+initializer+above.%0A++++%0A++++assert_eq!(X.get(),+123);%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.get" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.73.0">1.73.0</span> · <a class="src" href="../../src/std/thread/local.rs.html#563-568">Source</a></span><h4 class="code-header">pub fn <a href="#method.get" class="fn">get</a>(&amp;'static self) -&gt; T<div class="where">where
+</span><span class="macro">assert_eq!</span>(X.get(), <span class="number">123</span>);</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::cell::Cell;%0A++++%0A++++thread_local!+%7B%0A++++++++static+X:+Cell%3Ci32%3E+=+panic!(%22!%22);%0A++++%7D%0A++++%0A++++//+%E5%9C%A8%E8%BF%99%E9%87%8C%E8%B0%83%E7%94%A8+X.get()+%E4%BC%9A%E5%AF%BC%E8%87%B4+panic%E3%80%82%0A++++%0A++++X.set(123);+//+%E4%B8%8D%E8%BF%87+X.set()+%E6%B2%A1%E9%97%AE%E9%A2%98%EF%BC%8C%E5%9B%A0%E4%B8%BA%E5%AE%83%E4%BC%9A%E8%B7%B3%E8%BF%87%E4%B8%8A%E9%9D%A2%E7%9A%84%E5%88%9D%E5%A7%8B%E5%8C%96%E4%BB%A3%E7%A0%81%E3%80%82%0A++++%0A++++assert_eq!(X.get(),+123);%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.get" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.73.0">1.73.0</span> · <a class="src" href="../../src/std/thread/local.rs.html#563-568">Source</a></span><h4 class="code-header">pub fn <a href="#method.get" class="fn">get</a>(&amp;'static self) -&gt; T<div class="where">where
     T: <a class="trait" href="../marker/trait.Copy.html" title="trait std::marker::Copy">Copy</a>,</div></h4></section></summary><div class="docblock"><p>返回里面装着的值的一份副本。</p>
 <p>如果这个线程还没有引用过
 这个键，这会先延迟初始化这个值。</p>
@@ -231,11 +231,11 @@ X.with_borrow(|v| <span class="macro">assert_eq!</span>(<span class="kw-2">*</sp
     <span class="kw">static </span>X: RefCell&lt;Vec&lt;i32&gt;&gt; = <span class="macro">panic!</span>(<span class="string">"!"</span>);
 }
 
-<span class="comment">// Calling X.with() here would result in a panic.
+<span class="comment">// 在这里调用 X.with() 会导致 panic。
 
-</span>X.set(<span class="macro">vec!</span>[<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>]); <span class="comment">// But X.set() is fine, as it skips the initializer above.
+</span>X.set(<span class="macro">vec!</span>[<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>]); <span class="comment">// 不过 X.set() 没问题，因为它会跳过上面的初始化代码。
 
-</span>X.with_borrow(|v| <span class="macro">assert_eq!</span>(<span class="kw-2">*</span>v, <span class="macro">vec!</span>[<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>]));</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::cell::RefCell;%0A++++%0A++++thread_local!+%7B%0A++++++++static+X:+RefCell%3CVec%3Ci32%3E%3E+=+panic!(%22!%22);%0A++++%7D%0A++++%0A++++//+Calling+X.with()+here+would+result+in+a+panic.%0A++++%0A++++X.set(vec!%5B1,+2,+3%5D);+//+But+X.set()+is+fine,+as+it+skips+the+initializer+above.%0A++++%0A++++X.with_borrow(%7Cv%7C+assert_eq!(*v,+vec!%5B1,+2,+3%5D));%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.take-1" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.73.0">1.73.0</span> · <a class="src" href="../../src/std/thread/local.rs.html#794-799">Source</a></span><h4 class="code-header">pub fn <a href="#method.take-1" class="fn">take</a>(&amp;'static self) -&gt; T<div class="where">where
+</span>X.with_borrow(|v| <span class="macro">assert_eq!</span>(<span class="kw-2">*</span>v, <span class="macro">vec!</span>[<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>]));</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::cell::RefCell;%0A++++%0A++++thread_local!+%7B%0A++++++++static+X:+RefCell%3CVec%3Ci32%3E%3E+=+panic!(%22!%22);%0A++++%7D%0A++++%0A++++//+%E5%9C%A8%E8%BF%99%E9%87%8C%E8%B0%83%E7%94%A8+X.with()+%E4%BC%9A%E5%AF%BC%E8%87%B4+panic%E3%80%82%0A++++%0A++++X.set(vec!%5B1,+2,+3%5D);+//+%E4%B8%8D%E8%BF%87+X.set()+%E6%B2%A1%E9%97%AE%E9%A2%98%EF%BC%8C%E5%9B%A0%E4%B8%BA%E5%AE%83%E4%BC%9A%E8%B7%B3%E8%BF%87%E4%B8%8A%E9%9D%A2%E7%9A%84%E5%88%9D%E5%A7%8B%E5%8C%96%E4%BB%A3%E7%A0%81%E3%80%82%0A++++%0A++++X.with_borrow(%7Cv%7C+assert_eq!(*v,+vec!%5B1,+2,+3%5D));%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.take-1" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.73.0">1.73.0</span> · <a class="src" href="../../src/std/thread/local.rs.html#794-799">Source</a></span><h4 class="code-header">pub fn <a href="#method.take-1" class="fn">take</a>(&amp;'static self) -&gt; T<div class="where">where
     T: <a class="trait" href="../default/trait.Default.html" title="trait std::default::Default">Default</a>,</div></h4></section></summary><div class="docblock"><p>取走里面装着的值，并在原来的位置留下 <code>Default::default()</code>。</p>
 <p>如果这个线程还没有引用过
 这个键，这会先延迟初始化这个值。</p>

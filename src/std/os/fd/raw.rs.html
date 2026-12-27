@@ -61,7 +61,7 @@
 <a href=#61 id=61 data-nosnippet>61</a>    /// use std::os::fd::{AsRawFd, RawFd};
 <a href=#62 id=62 data-nosnippet>62</a>    ///
 <a href=#63 id=63 data-nosnippet>63</a>    /// let mut f = File::open("foo.txt")?;
-<a href=#64 id=64 data-nosnippet>64</a>    /// // Note that `raw_fd` is only valid as long as `f` exists.
+<a href=#64 id=64 data-nosnippet>64</a>    /// // 注意，只有在 `f` 还存在期间，`raw_fd` 才有效。
 <a href=#65 id=65 data-nosnippet>65</a>    /// #[cfg(any(unix, target_os = "wasi"))]
 <a href=#66 id=66 data-nosnippet>66</a>    /// let raw_fd: RawFd = f.as_raw_fd();
 <a href=#67 id=67 data-nosnippet>67</a>    /// # Ok::&lt;(), io::Error&gt;(())
@@ -104,8 +104,8 @@
 <a href=#104 id=104 data-nosnippet>104</a>    /// let f = File::open("foo.txt")?;
 <a href=#105 id=105 data-nosnippet>105</a>    /// # #[cfg(any(unix, target_os = "wasi"))]
 <a href=#106 id=106 data-nosnippet>106</a>    /// let raw_fd: RawFd = f.into_raw_fd();
-<a href=#107 id=107 data-nosnippet>107</a>    /// // SAFETY: no other functions should call `from_raw_fd`, so there
-<a href=#108 id=108 data-nosnippet>108</a>    /// // is only one owner for the file descriptor.
+<a href=#107 id=107 data-nosnippet>107</a>    /// // SAFETY: 不应该有其他函数调用 `from_raw_fd`，所以
+<a href=#108 id=108 data-nosnippet>108</a>    /// // 这个文件描述符（操作系统给打开的文件分配的编号）只有一个所有者。
 <a href=#109 id=109 data-nosnippet>109</a>    /// # #[cfg(any(unix, target_os = "wasi"))]
 <a href=#110 id=110 data-nosnippet>110</a>    /// let f = unsafe { File::from_raw_fd(raw_fd) };
 <a href=#111 id=111 data-nosnippet>111</a>    /// # Ok::&lt;(), io::Error&gt;(())

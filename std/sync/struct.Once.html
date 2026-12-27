@@ -11,8 +11,8 @@
 <span class="kw">static </span>START: Once = Once::new();
 
 START.call_once(|| {
-    <span class="comment">// run initialization here
-</span>});</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::sync::Once;%0A++++%0A++++static+START:+Once+=+Once::new();%0A++++%0A++++START.call_once(%7C%7C+%7B%0A++++++++//+run+initialization+here%0A++++%7D);%0A%7D&amp;edition=2024"></a></div></div></details><h2 id="implementations" class="section-header">Implementations<a href="#implementations" class="anchor">§</a></h2><div id="implementations-list"><details class="toggle implementors-toggle" open><summary><section id="impl-Once" class="impl"><a class="src rightside" href="../../src/std/sync/once.rs.html#78-342">Source</a><a href="#impl-Once" class="anchor">§</a><h3 class="code-header">impl <a class="struct" href="struct.Once.html" title="struct std::sync::Once">Once</a></h3></section></summary><div class="impl-items"><details class="toggle method-toggle" open><summary><section id="method.new" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.2.0, const since 1.32.0">1.2.0 (const: 1.32.0)</span> · <a class="src" href="../../src/std/sync/once.rs.html#84-86">Source</a></span><h4 class="code-header">pub const fn <a href="#method.new" class="fn">new</a>() -&gt; <a class="struct" href="struct.Once.html" title="struct std::sync::Once">Once</a></h4></section></summary><div class="docblock"><p>创建一个新的 <code>Once</code> 值。</p>
+    <span class="comment">// 在这里运行初始化
+</span>});</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::sync::Once;%0A++++%0A++++static+START:+Once+=+Once::new();%0A++++%0A++++START.call_once(%7C%7C+%7B%0A++++++++//+%E5%9C%A8%E8%BF%99%E9%87%8C%E8%BF%90%E8%A1%8C%E5%88%9D%E5%A7%8B%E5%8C%96%0A++++%7D);%0A%7D&amp;edition=2024"></a></div></div></details><h2 id="implementations" class="section-header">Implementations<a href="#implementations" class="anchor">§</a></h2><div id="implementations-list"><details class="toggle implementors-toggle" open><summary><section id="impl-Once" class="impl"><a class="src rightside" href="../../src/std/sync/once.rs.html#78-342">Source</a><a href="#impl-Once" class="anchor">§</a><h3 class="code-header">impl <a class="struct" href="struct.Once.html" title="struct std::sync::Once">Once</a></h3></section></summary><div class="impl-items"><details class="toggle method-toggle" open><summary><section id="method.new" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.2.0, const since 1.32.0">1.2.0 (const: 1.32.0)</span> · <a class="src" href="../../src/std/sync/once.rs.html#84-86">Source</a></span><h4 class="code-header">pub const fn <a href="#method.new" class="fn">new</a>() -&gt; <a class="struct" href="struct.Once.html" title="struct std::sync::Once">Once</a></h4></section></summary><div class="docblock"><p>创建一个新的 <code>Once</code> 值。</p>
 </div></details><details class="toggle method-toggle" open><summary><section id="method.call_once" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.0.0">1.0.0</span> · <a class="src" href="../../src/std/sync/once.rs.html#157-168">Source</a></span><h4 class="code-header">pub fn <a href="#method.call_once" class="fn">call_once</a>&lt;F&gt;(&amp;self, f: F)<div class="where">where
     F: <a class="trait" href="../ops/trait.FnOnce.html" title="trait std::ops::FnOnce">FnOnce</a>(),</div></h4></section></summary><div class="docblock"><p>执行某个初始化例程，且只执行一次。给定的闭包
 会在第一次调用 <code>call_once</code> 时被执行，
@@ -34,12 +34,12 @@ happens-before（先行发生）关系）。</p>
 <span class="kw">static </span><span class="kw-2">mut </span>VAL: usize = <span class="number">0</span>;
 <span class="kw">static </span>INIT: Once = Once::new();
 
-<span class="comment">// Accessing a `static mut` is unsafe much of the time, but if we do so
-// in a synchronized fashion (e.g., write once or read all) then we're
-// good to go!
+<span class="comment">// 访问 `static mut` 大多数时候都是不安全的，但如果我们是
+// 以同步（不会同时撞在一起）的方式访问的（比如只写一次，或者其余时候都只读），那我们就
+// 没问题了！
 //
-// This function will only call `expensive_computation` once, and will
-// otherwise always return the value returned from the first invocation.
+// 这个函数只会调用 `expensive_computation` 一次，
+// 其余时候总是返回第一次调用时得到的值。
 </span><span class="kw">fn </span>get_cached_val() -&gt; usize {
     <span class="kw">unsafe </span>{
         INIT.call_once(|| {
@@ -51,7 +51,7 @@ happens-before（先行发生）关系）。</p>
 
 <span class="kw">fn </span>expensive_computation() -&gt; usize {
     <span class="comment">// ...
-</span>}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::sync::Once;%0A++++%0A++++static+mut+VAL:+usize+=+0;%0A++++static+INIT:+Once+=+Once::new();%0A++++%0A++++//+Accessing+a+%60static+mut%60+is+unsafe+much+of+the+time,+but+if+we+do+so%0A++++//+in+a+synchronized+fashion+(e.g.,+write+once+or+read+all)+then+we're%0A++++//+good+to+go!%0A++++//%0A++++//+This+function+will+only+call+%60expensive_computation%60+once,+and+will%0A++++//+otherwise+always+return+the+value+returned+from+the+first+invocation.%0A++++fn+get_cached_val()+-%3E+usize+%7B%0A++++++++unsafe+%7B%0A++++++++++++INIT.call_once(%7C%7C+%7B%0A++++++++++++++++VAL+=+expensive_computation();%0A++++++++++++%7D);%0A++++++++++++VAL%0A++++++++%7D%0A++++%7D%0A++++%0A++++fn+expensive_computation()+-%3E+usize+%7B%0A++++++++//+...%0A++++2%0A++++%7D%0A%7D&amp;edition=2024"></a></div><h5 id="可能引发-panic-的情况"><a class="doc-anchor" href="#%E5%8F%AF%E8%83%BD%E5%BC%95%E5%8F%91-panic-%E7%9A%84%E6%83%85%E5%86%B5">§</a><a id="panics"></a>可能引发 panic 的情况</h5>
+</span>}</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::sync::Once;%0A++++%0A++++static+mut+VAL:+usize+=+0;%0A++++static+INIT:+Once+=+Once::new();%0A++++%0A++++//+%E8%AE%BF%E9%97%AE+%60static+mut%60+%E5%A4%A7%E5%A4%9A%E6%95%B0%E6%97%B6%E5%80%99%E9%83%BD%E6%98%AF%E4%B8%8D%E5%AE%89%E5%85%A8%E7%9A%84%EF%BC%8C%E4%BD%86%E5%A6%82%E6%9E%9C%E6%88%91%E4%BB%AC%E6%98%AF%0A++++//+%E4%BB%A5%E5%90%8C%E6%AD%A5%EF%BC%88%E4%B8%8D%E4%BC%9A%E5%90%8C%E6%97%B6%E6%92%9E%E5%9C%A8%E4%B8%80%E8%B5%B7%EF%BC%89%E7%9A%84%E6%96%B9%E5%BC%8F%E8%AE%BF%E9%97%AE%E7%9A%84%EF%BC%88%E6%AF%94%E5%A6%82%E5%8F%AA%E5%86%99%E4%B8%80%E6%AC%A1%EF%BC%8C%E6%88%96%E8%80%85%E5%85%B6%E4%BD%99%E6%97%B6%E5%80%99%E9%83%BD%E5%8F%AA%E8%AF%BB%EF%BC%89%EF%BC%8C%E9%82%A3%E6%88%91%E4%BB%AC%E5%B0%B1%0A++++//+%E6%B2%A1%E9%97%AE%E9%A2%98%E4%BA%86%EF%BC%81%0A++++//%0A++++//+%E8%BF%99%E4%B8%AA%E5%87%BD%E6%95%B0%E5%8F%AA%E4%BC%9A%E8%B0%83%E7%94%A8+%60expensive_computation%60+%E4%B8%80%E6%AC%A1%EF%BC%8C%0A++++//+%E5%85%B6%E4%BD%99%E6%97%B6%E5%80%99%E6%80%BB%E6%98%AF%E8%BF%94%E5%9B%9E%E7%AC%AC%E4%B8%80%E6%AC%A1%E8%B0%83%E7%94%A8%E6%97%B6%E5%BE%97%E5%88%B0%E7%9A%84%E5%80%BC%E3%80%82%0A++++fn+get_cached_val()+-%3E+usize+%7B%0A++++++++unsafe+%7B%0A++++++++++++INIT.call_once(%7C%7C+%7B%0A++++++++++++++++VAL+=+expensive_computation();%0A++++++++++++%7D);%0A++++++++++++VAL%0A++++++++%7D%0A++++%7D%0A++++%0A++++fn+expensive_computation()+-%3E+usize+%7B%0A++++++++//+...%0A++++2%0A++++%7D%0A%7D&amp;edition=2024"></a></div><h5 id="可能引发-panic-的情况"><a class="doc-anchor" href="#%E5%8F%AF%E8%83%BD%E5%BC%95%E5%8F%91-panic-%E7%9A%84%E6%83%85%E5%86%B5">§</a><a id="panics"></a>可能引发 panic 的情况</h5>
 <p>即使很多线程并发地调用这个方法，闭包 <code>f</code> 也只会被执行一次。
 不过，如果那个闭包发生了 panic，
 它就会<em>毒化</em>这个 <a href="struct.Once.html" title="struct std::sync::Once"><code>Once</code></a> 实例，导致以后所有对
@@ -75,25 +75,25 @@ happens-before（先行发生）关系）。</p>
 
 <span class="kw">static </span>INIT: Once = Once::new();
 
-<span class="comment">// poison the once
+<span class="comment">// 把这个 once 毒化（poison，标记成“出过错”）
 </span><span class="kw">let </span>handle = thread::spawn(|| {
     INIT.call_once(|| <span class="macro">panic!</span>());
 });
 <span class="macro">assert!</span>(handle.join().is_err());
 
-<span class="comment">// poisoning propagates
+<span class="comment">// 毒化会传播下去
 </span><span class="kw">let </span>handle = thread::spawn(|| {
     INIT.call_once(|| {});
 });
 <span class="macro">assert!</span>(handle.join().is_err());
 
-<span class="comment">// call_once_force will still run and reset the poisoned state
+<span class="comment">// call_once_force 仍然会运行，并重置毒化状态
 </span>INIT.call_once_force(|state| {
     <span class="macro">assert!</span>(state.is_poisoned());
 });
 
-<span class="comment">// once any success happens, we stop propagating the poison
-</span>INIT.call_once(|| {});</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::sync::Once;%0A++++use+std::thread;%0A++++%0A++++static+INIT:+Once+=+Once::new();%0A++++%0A++++//+poison+the+once%0A++++let+handle+=+thread::spawn(%7C%7C+%7B%0A++++++++INIT.call_once(%7C%7C+panic!());%0A++++%7D);%0A++++assert!(handle.join().is_err());%0A++++%0A++++//+poisoning+propagates%0A++++let+handle+=+thread::spawn(%7C%7C+%7B%0A++++++++INIT.call_once(%7C%7C+%7B%7D);%0A++++%7D);%0A++++assert!(handle.join().is_err());%0A++++%0A++++//+call_once_force+will+still+run+and+reset+the+poisoned+state%0A++++INIT.call_once_force(%7Cstate%7C+%7B%0A++++++++assert!(state.is_poisoned());%0A++++%7D);%0A++++%0A++++//+once+any+success+happens,+we+stop+propagating+the+poison%0A++++INIT.call_once(%7C%7C+%7B%7D);%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.is_completed" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.43.0">1.43.0</span> · <a class="src" href="../../src/std/sync/once.rs.html#273-275">Source</a></span><h4 class="code-header">pub fn <a href="#method.is_completed" class="fn">is_completed</a>(&amp;self) -&gt; <a class="primitive" href="../primitive.bool.html">bool</a></h4></section></summary><div class="docblock"><p>如果有某个 <a href="struct.Once.html#method.call_once" title="method std::sync::Once::call_once"><code>call_once()</code></a> 调用已经成功完成，就返回 <code>true</code>。
+<span class="comment">// 一旦有任何一次成功，我们就不再传播毒化
+</span>INIT.call_once(|| {});</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::sync::Once;%0A++++use+std::thread;%0A++++%0A++++static+INIT:+Once+=+Once::new();%0A++++%0A++++//+%E6%8A%8A%E8%BF%99%E4%B8%AA+once+%E6%AF%92%E5%8C%96%EF%BC%88poison%EF%BC%8C%E6%A0%87%E8%AE%B0%E6%88%90%E2%80%9C%E5%87%BA%E8%BF%87%E9%94%99%E2%80%9D%EF%BC%89%0A++++let+handle+=+thread::spawn(%7C%7C+%7B%0A++++++++INIT.call_once(%7C%7C+panic!());%0A++++%7D);%0A++++assert!(handle.join().is_err());%0A++++%0A++++//+%E6%AF%92%E5%8C%96%E4%BC%9A%E4%BC%A0%E6%92%AD%E4%B8%8B%E5%8E%BB%0A++++let+handle+=+thread::spawn(%7C%7C+%7B%0A++++++++INIT.call_once(%7C%7C+%7B%7D);%0A++++%7D);%0A++++assert!(handle.join().is_err());%0A++++%0A++++//+call_once_force+%E4%BB%8D%E7%84%B6%E4%BC%9A%E8%BF%90%E8%A1%8C%EF%BC%8C%E5%B9%B6%E9%87%8D%E7%BD%AE%E6%AF%92%E5%8C%96%E7%8A%B6%E6%80%81%0A++++INIT.call_once_force(%7Cstate%7C+%7B%0A++++++++assert!(state.is_poisoned());%0A++++%7D);%0A++++%0A++++//+%E4%B8%80%E6%97%A6%E6%9C%89%E4%BB%BB%E4%BD%95%E4%B8%80%E6%AC%A1%E6%88%90%E5%8A%9F%EF%BC%8C%E6%88%91%E4%BB%AC%E5%B0%B1%E4%B8%8D%E5%86%8D%E4%BC%A0%E6%92%AD%E6%AF%92%E5%8C%96%0A++++INIT.call_once(%7C%7C+%7B%7D);%0A%7D&amp;edition=2024"></a></div></div></details><details class="toggle method-toggle" open><summary><section id="method.is_completed" class="method"><span class="rightside"><span class="since" title="Stable since Rust version 1.43.0">1.43.0</span> · <a class="src" href="../../src/std/sync/once.rs.html#273-275">Source</a></span><h4 class="code-header">pub fn <a href="#method.is_completed" class="fn">is_completed</a>(&amp;self) -&gt; <a class="primitive" href="../primitive.bool.html">bool</a></h4></section></summary><div class="docblock"><p>如果有某个 <a href="struct.Once.html#method.call_once" title="method std::sync::Once::call_once"><code>call_once()</code></a> 调用已经成功完成，就返回 <code>true</code>。
 具体来说，<code>is_completed</code> 在
 下面的情况下会返回 false：</p>
 <ul>

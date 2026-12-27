@@ -63,17 +63,17 @@ trait 对象，因为它们不能被读出到栈上并
 <span class="kw">let </span><span class="kw-2">mut </span>v = <span class="macro">vec!</span>[Rc::new(<span class="number">0</span>), last];
 
 <span class="kw">unsafe </span>{
-    <span class="comment">// Get a raw pointer to the last element in `v`.
+    <span class="comment">// 拿到一个指向 `v` 中最后一个元素的裸指针。
     </span><span class="kw">let </span>ptr = <span class="kw-2">&amp;mut </span>v[<span class="number">1</span>] <span class="kw">as </span><span class="kw-2">*mut </span><span class="kw">_</span>;
-    <span class="comment">// Shorten `v` to prevent the last item from being dropped. We do that first,
-    // to prevent issues if the `drop_in_place` below panics.
+    <span class="comment">// 缩短 `v`，防止最后一个元素被丢弃。我们先做这一步，
+    // 以免下面的 `drop_in_place` panic 时出问题。
     </span>v.set_len(<span class="number">1</span>);
-    <span class="comment">// Without a call `drop_in_place`, the last item would never be dropped,
-    // and the memory it manages would be leaked.
+    <span class="comment">// 如果不调用 `drop_in_place`，最后一个元素就永远不会被丢弃，
+    // 它管理的内存也会泄漏。
     </span>ptr::drop_in_place(ptr);
 }
 
 <span class="macro">assert_eq!</span>(v, <span class="kw-2">&amp;</span>[<span class="number">0</span>.into()]);
 
-<span class="comment">// Ensure that the last item was dropped.
-</span><span class="macro">assert!</span>(weak.upgrade().is_none());</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::ptr;%0A++++use+std::rc::Rc;%0A++++%0A++++let+last+=+Rc::new(1);%0A++++let+weak+=+Rc::downgrade(%26last);%0A++++%0A++++let+mut+v+=+vec!%5BRc::new(0),+last%5D;%0A++++%0A++++unsafe+%7B%0A++++++++//+Get+a+raw+pointer+to+the+last+element+in+%60v%60.%0A++++++++let+ptr+=+%26mut+v%5B1%5D+as+*mut+_;%0A++++++++//+Shorten+%60v%60+to+prevent+the+last+item+from+being+dropped.+We+do+that+first,%0A++++++++//+to+prevent+issues+if+the+%60drop_in_place%60+below+panics.%0A++++++++v.set_len(1);%0A++++++++//+Without+a+call+%60drop_in_place%60,+the+last+item+would+never+be+dropped,%0A++++++++//+and+the+memory+it+manages+would+be+leaked.%0A++++++++ptr::drop_in_place(ptr);%0A++++%7D%0A++++%0A++++assert_eq!(v,+%26%5B0.into()%5D);%0A++++%0A++++//+Ensure+that+the+last+item+was+dropped.%0A++++assert!(weak.upgrade().is_none());%0A%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>
+<span class="comment">// 确认最后一个元素确实被丢弃了。
+</span><span class="macro">assert!</span>(weak.upgrade().is_none());</code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::ptr;%0A++++use+std::rc::Rc;%0A++++%0A++++let+last+=+Rc::new(1);%0A++++let+weak+=+Rc::downgrade(%26last);%0A++++%0A++++let+mut+v+=+vec!%5BRc::new(0),+last%5D;%0A++++%0A++++unsafe+%7B%0A++++++++//+%E6%8B%BF%E5%88%B0%E4%B8%80%E4%B8%AA%E6%8C%87%E5%90%91+%60v%60+%E4%B8%AD%E6%9C%80%E5%90%8E%E4%B8%80%E4%B8%AA%E5%85%83%E7%B4%A0%E7%9A%84%E8%A3%B8%E6%8C%87%E9%92%88%E3%80%82%0A++++++++let+ptr+=+%26mut+v%5B1%5D+as+*mut+_;%0A++++++++//+%E7%BC%A9%E7%9F%AD+%60v%60%EF%BC%8C%E9%98%B2%E6%AD%A2%E6%9C%80%E5%90%8E%E4%B8%80%E4%B8%AA%E5%85%83%E7%B4%A0%E8%A2%AB%E4%B8%A2%E5%BC%83%E3%80%82%E6%88%91%E4%BB%AC%E5%85%88%E5%81%9A%E8%BF%99%E4%B8%80%E6%AD%A5%EF%BC%8C%0A++++++++//+%E4%BB%A5%E5%85%8D%E4%B8%8B%E9%9D%A2%E7%9A%84+%60drop_in_place%60+panic+%E6%97%B6%E5%87%BA%E9%97%AE%E9%A2%98%E3%80%82%0A++++++++v.set_len(1);%0A++++++++//+%E5%A6%82%E6%9E%9C%E4%B8%8D%E8%B0%83%E7%94%A8+%60drop_in_place%60%EF%BC%8C%E6%9C%80%E5%90%8E%E4%B8%80%E4%B8%AA%E5%85%83%E7%B4%A0%E5%B0%B1%E6%B0%B8%E8%BF%9C%E4%B8%8D%E4%BC%9A%E8%A2%AB%E4%B8%A2%E5%BC%83%EF%BC%8C%0A++++++++//+%E5%AE%83%E7%AE%A1%E7%90%86%E7%9A%84%E5%86%85%E5%AD%98%E4%B9%9F%E4%BC%9A%E6%B3%84%E6%BC%8F%E3%80%82%0A++++++++ptr::drop_in_place(ptr);%0A++++%7D%0A++++%0A++++assert_eq!(v,+%26%5B0.into()%5D);%0A++++%0A++++//+%E7%A1%AE%E8%AE%A4%E6%9C%80%E5%90%8E%E4%B8%80%E4%B8%AA%E5%85%83%E7%B4%A0%E7%A1%AE%E5%AE%9E%E8%A2%AB%E4%B8%A2%E5%BC%83%E4%BA%86%E3%80%82%0A++++assert!(weak.upgrade().is_none());%0A%7D&amp;edition=2024"></a></div></div></details></section></div></main></body></html>

@@ -81,7 +81,7 @@
 <a href=#81 id=81 data-nosnippet>81</a>    /// let mut data = [1; 8];
 <a href=#82 id=82 data-nosnippet>82</a>    /// let mut buf = IoSliceMut::new(&amp;mut data);
 <a href=#83 id=83 data-nosnippet>83</a>    ///
-<a href=#84 id=84 data-nosnippet>84</a>    /// // Mark 3 bytes as read.
+<a href=#84 id=84 data-nosnippet>84</a>    /// // 把 3 个字节标记为已读。
 <a href=#85 id=85 data-nosnippet>85</a>    /// buf.advance(3);
 <a href=#86 id=86 data-nosnippet>86</a>    /// assert_eq!(buf.deref(), [1; 5].as_ref());
 <a href=#87 id=87 data-nosnippet>87</a>    /// ```
@@ -120,7 +120,7 @@
 <a href=#120 id=120 data-nosnippet>120</a>    ///     IoSliceMut::new(&amp;mut buf3),
 <a href=#121 id=121 data-nosnippet>121</a>    /// ][..];
 <a href=#122 id=122 data-nosnippet>122</a>    ///
-<a href=#123 id=123 data-nosnippet>123</a>    /// // Mark 10 bytes as read.
+<a href=#123 id=123 data-nosnippet>123</a>    /// // 把 10 个字节标记为已读。
 <a href=#124 id=124 data-nosnippet>124</a>    /// IoSliceMut::advance_slices(&amp;mut bufs, 10);
 <a href=#125 id=125 data-nosnippet>125</a>    /// assert_eq!(bufs[0].deref(), [2; 14].as_ref());
 <a href=#126 id=126 data-nosnippet>126</a>    /// assert_eq!(bufs[1].deref(), [3; 8].as_ref());
@@ -242,7 +242,7 @@
 <a href=#242 id=242 data-nosnippet>242</a>    /// let data = [1; 8];
 <a href=#243 id=243 data-nosnippet>243</a>    /// let mut buf = IoSlice::new(&amp;data);
 <a href=#244 id=244 data-nosnippet>244</a>    ///
-<a href=#245 id=245 data-nosnippet>245</a>    /// // Mark 3 bytes as read.
+<a href=#245 id=245 data-nosnippet>245</a>    /// // 把 3 个字节标记为已读。
 <a href=#246 id=246 data-nosnippet>246</a>    /// buf.advance(3);
 <a href=#247 id=247 data-nosnippet>247</a>    /// assert_eq!(buf.deref(), [1; 5].as_ref());
 <a href=#248 id=248 data-nosnippet>248</a>    /// ```
@@ -281,7 +281,7 @@
 <a href=#281 id=281 data-nosnippet>281</a>    ///     IoSlice::new(&amp;buf3),
 <a href=#282 id=282 data-nosnippet>282</a>    /// ][..];
 <a href=#283 id=283 data-nosnippet>283</a>    ///
-<a href=#284 id=284 data-nosnippet>284</a>    /// // Mark 10 bytes as written.
+<a href=#284 id=284 data-nosnippet>284</a>    /// // 把 10 个字节标记为已写入。
 <a href=#285 id=285 data-nosnippet>285</a>    /// IoSlice::advance_slices(&amp;mut bufs, 10);
 <a href=#286 id=286 data-nosnippet>286</a>    /// assert_eq!(bufs[0].deref(), [2; 14].as_ref());
 <a href=#287 id=287 data-nosnippet>287</a>    /// assert_eq!(bufs[1].deref(), [3; 8].as_ref());
@@ -328,7 +328,7 @@
 <a href=#328 id=328 data-nosnippet>328</a>    /// let mut io_slice = IoSlice::new(data);
 <a href=#329 id=329 data-nosnippet>329</a>    /// let tail = &amp;io_slice.as_slice()[3..];
 <a href=#330 id=330 data-nosnippet>330</a>    ///
-<a href=#331 id=331 data-nosnippet>331</a>    /// // This works because `tail` doesn't borrow `io_slice`
+<a href=#331 id=331 data-nosnippet>331</a>    /// // 这样能行得通，是因为 `tail` 没有借用 `io_slice`
 <a href=#332 id=332 data-nosnippet>332</a>    /// io_slice = IoSlice::new(tail);
 <a href=#333 id=333 data-nosnippet>333</a>    ///
 <a href=#334 id=334 data-nosnippet>334</a>    /// assert_eq!(io_slice.as_slice(), b"def");

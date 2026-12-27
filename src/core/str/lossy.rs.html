@@ -24,7 +24,7 @@
 <a href=#24 id=24 data-nosnippet>24</a>    ///     repr.push_str("c\"");
 <a href=#25 id=25 data-nosnippet>25</a>    ///     for chunk in bytes.utf8_chunks() {
 <a href=#26 id=26 data-nosnippet>26</a>    ///         for ch in chunk.valid().chars() {
-<a href=#27 id=27 data-nosnippet>27</a>    ///             // Escapes \0, \t, \r, \n, \\, \', \", and uses \u{...} for non-printable characters.
+<a href=#27 id=27 data-nosnippet>27</a>    ///             // 会转义 \0、\t、\r、\n、\\、\'、\"，并对不可打印的字符使用 \u{...}。
 <a href=#28 id=28 data-nosnippet>28</a>    ///             write!(repr, "{}", ch.escape_debug()).unwrap();
 <a href=#29 id=29 data-nosnippet>29</a>    ///         }
 <a href=#30 id=30 data-nosnippet>30</a>    ///         for byte in chunk.invalid() {
@@ -55,16 +55,16 @@
 <a href=#55 id=55 data-nosnippet>55</a>/// # &lt;a id="examples"&gt;&lt;/a&gt;示例
 <a href=#56 id=56 data-nosnippet>56</a>///
 <a href=#57 id=57 data-nosnippet>57</a>/// ```
-<a href=#58 id=58 data-nosnippet>58</a>/// // An invalid UTF-8 string
+<a href=#58 id=58 data-nosnippet>58</a>/// // 一个无效的 UTF-8 字符串
 <a href=#59 id=59 data-nosnippet>59</a>/// let bytes = b"foo\xF1\x80bar";
 <a href=#60 id=60 data-nosnippet>60</a>///
-<a href=#61 id=61 data-nosnippet>61</a>/// // Decode the first `Utf8Chunk`
+<a href=#61 id=61 data-nosnippet>61</a>/// // 解码第一个 `Utf8Chunk`
 <a href=#62 id=62 data-nosnippet>62</a>/// let chunk = bytes.utf8_chunks().next().unwrap();
 <a href=#63 id=63 data-nosnippet>63</a>///
-<a href=#64 id=64 data-nosnippet>64</a>/// // The first three characters are valid UTF-8
+<a href=#64 id=64 data-nosnippet>64</a>/// // 前三个字符是有效的 UTF-8
 <a href=#65 id=65 data-nosnippet>65</a>/// assert_eq!("foo", chunk.valid());
 <a href=#66 id=66 data-nosnippet>66</a>///
-<a href=#67 id=67 data-nosnippet>67</a>/// // The fourth character is broken
+<a href=#67 id=67 data-nosnippet>67</a>/// // 第四个字符是坏的
 <a href=#68 id=68 data-nosnippet>68</a>/// assert_eq!(b"\xF1\x80", chunk.invalid());
 <a href=#69 id=69 data-nosnippet>69</a>/// ```
 <a href=#70 id=70 data-nosnippet>70</a></span><span class="attr">#[stable(feature = <span class="string">"utf8_chunks"</span>, since = <span class="string">"1.79.0"</span>)]

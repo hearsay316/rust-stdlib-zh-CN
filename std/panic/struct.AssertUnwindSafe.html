@@ -14,18 +14,18 @@
 
 <span class="kw">let </span><span class="kw-2">mut </span>variable = <span class="number">4</span>;
 
-<span class="comment">// This code will not compile because the closure captures `&amp;mut variable`
-// which is not considered unwind safe by default.
+<span class="comment">// 这段代码无法编译，因为闭包捕获了 `&amp;mut variable`
+// 而它默认不被视为 unwind 安全（panic 展开栈时也安全）。
 
 // panic::catch_unwind(|| {
 //     variable += 3;
 // });
 
-// This, however, will compile due to the `AssertUnwindSafe` wrapper
+// 不过下面这段能编译，因为有 `AssertUnwindSafe` 这个包装器
 </span><span class="kw">let </span>result = panic::catch_unwind(AssertUnwindSafe(|| {
     variable += <span class="number">3</span>;
 }));
-<span class="comment">// ...</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::panic::%7Bself,+AssertUnwindSafe%7D;%0A++++%0A++++let+mut+variable+=+4;%0A++++%0A++++//+This+code+will+not+compile+because+the+closure+captures+%60%26mut+variable%60%0A++++//+which+is+not+considered+unwind+safe+by+default.%0A++++%0A++++//+panic::catch_unwind(%7C%7C+%7B%0A++++//+++++variable+%2B=+3;%0A++++//+%7D);%0A++++%0A++++//+This,+however,+will+compile+due+to+the+%60AssertUnwindSafe%60+wrapper%0A++++let+result+=+panic::catch_unwind(AssertUnwindSafe(%7C%7C+%7B%0A++++++++variable+%2B=+3;%0A++++%7D));%0A%7D&amp;edition=2024"></a></div>
+<span class="comment">// ...</span></code></pre><a class="test-arrow" target="_blank" title="Run code" href="https://play.rust-lang.org/?code=%23!%5Ballow(unused)%5D%0Afn+main()+%7B%0A++++use+std::panic::%7Bself,+AssertUnwindSafe%7D;%0A++++%0A++++let+mut+variable+=+4;%0A++++%0A++++//+%E8%BF%99%E6%AE%B5%E4%BB%A3%E7%A0%81%E6%97%A0%E6%B3%95%E7%BC%96%E8%AF%91%EF%BC%8C%E5%9B%A0%E4%B8%BA%E9%97%AD%E5%8C%85%E6%8D%95%E8%8E%B7%E4%BA%86+%60%26mut+variable%60%0A++++//+%E8%80%8C%E5%AE%83%E9%BB%98%E8%AE%A4%E4%B8%8D%E8%A2%AB%E8%A7%86%E4%B8%BA+unwind+%E5%AE%89%E5%85%A8%EF%BC%88panic+%E5%B1%95%E5%BC%80%E6%A0%88%E6%97%B6%E4%B9%9F%E5%AE%89%E5%85%A8%EF%BC%89%E3%80%82%0A++++%0A++++//+panic::catch_unwind(%7C%7C+%7B%0A++++//+++++variable+%2B=+3;%0A++++//+%7D);%0A++++%0A++++//+%E4%B8%8D%E8%BF%87%E4%B8%8B%E9%9D%A2%E8%BF%99%E6%AE%B5%E8%83%BD%E7%BC%96%E8%AF%91%EF%BC%8C%E5%9B%A0%E4%B8%BA%E6%9C%89+%60AssertUnwindSafe%60+%E8%BF%99%E4%B8%AA%E5%8C%85%E8%A3%85%E5%99%A8%0A++++let+result+=+panic::catch_unwind(AssertUnwindSafe(%7C%7C+%7B%0A++++++++variable+%2B=+3;%0A++++%7D));%0A%7D&amp;edition=2024"></a></div>
 <p>包装整个闭包等于笼统地断言所有被捕获的
 变量都是展开安全的。这样做的缺点是，如果将来添加了新的捕获，
 它们也会被认为是展开安全的。因此，
